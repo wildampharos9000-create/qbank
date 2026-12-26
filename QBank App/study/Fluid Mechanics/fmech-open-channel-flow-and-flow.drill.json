@@ -1,0 +1,849 @@
+{
+  "id": "fmech-open-channel-flow-and-flow",
+  "title": "Open Channel Flow and Flow Measurement",
+  "lesson": "Open Channel Flow and Flow Measurement",
+  "subject": "Fluid Mechanics",
+  "reviewer": "Open Channel Flow and Flow Measurement - Reviewer",
+  "solvingGuide": "## Spot it\nOpen-channel prompts give channel shape, slope $S$, and Manning $n$ (or Chezy $C$), or ask for best hydraulic section, critical depth, Froude number, or hydraulic jump conjugate depth and energy loss. Flow-measurement prompts name a pitot-static tube, tank orifice, tank draining time, venturi/nozzle/orifice plate, rotameter, or sharp-crested weir.\n\n## 3-Minute Steps\n1. **Uniform channel flow:** Compute $A$, $P$, and $R = A/P$, then $V = \\frac{1}{n}R^{2/3}S^{1/2}$ (SI) or $V = \\frac{1.486}{n}R^{2/3}S^{1/2}$ (US), and $Q = AV$.\n2. **Best section:** Set $R = y/2$ ($b = 2y$ for rectangle; $b = 2y(\\sqrt{1+m^2}-m)$ for trapezoid; $m = 1/\\sqrt{3}$ for half-hexagon) and solve Manning for $y$.\n3. **Critical flow and jump:** Use $y_c = (q^2/g)^{1/3}$ and $E_c = 1.5y_c$ for rectangles; check $Fr = V/\\sqrt{gD_h}$ against 1. Across a jump, use $y_2 = \\frac{y_1}{2}(\\sqrt{1+8Fr_1^2}-1)$ and $\\Delta E = (y_2-y_1)^3/(4y_1y_2)$.\n4. **Orifices and tank draining:** $Q = C_d a_0 \\sqrt{2gh}$ with $C_d = C_c C_v$. For a vertical cylinder, $t = \\frac{2A}{C_d a \\sqrt{2g}}(\\sqrt{h_1}-\\sqrt{h_2})$ with heads measured from the orifice.\n5. **Obstruction meters, pitot, and weirs:** Obstruction meter $Q = C_d E A_2 \\sqrt{2\\Delta p/\\rho}$ with $E = 1/\\sqrt{1-\\beta^4}$. Pitot $V = \\sqrt{2gh(\\rho_m/\\rho - 1)}$. Francis rectangular weir $Q = 1.84(L - 0.1nH)H^{3/2}$ (SI); 90-degree V-notch $Q = \\frac{8}{15}C_d\\sqrt{2g}\\tan(\\theta/2)H^{5/2}$.\n\n## Traps\n- Use 1.486 in Manning only for US customary units (feet); SI uses 1.\n- For non-rectangular channels, Froude number uses hydraulic depth $D_h = A/T$, not $y$.\n- Never apply Bernoulli across a hydraulic jump; momentum is conserved, not energy.\n- Include the $-1$ in $(\\rho_m/\\rho - 1)$ when a liquid pipe fluid uses a mercury manometer.\n- Weir head $H$ is measured upstream of the drawdown; exponents are $3/2$ (rectangular) and $5/2$ (V-notch).\n\n## Sanity check\n- Typical open-channel velocities are 0.6 to 3 m/s; a half-full circular pipe has the same $R = D/4$ and velocity as a full pipe.\n- After a hydraulic jump, $y_2 > y_1$, $Fr_2 < 1$, and $\\Delta E > 0$.\n- Emptying a cylindrical tank takes twice the time of draining the same volume at the initial flow rate.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "OCF1",
+          "type": "recall",
+          "ask": "Hydraulic radius $R$ and hydraulic depth $D_h$ of an open channel",
+          "reveal": "$$R = \\frac{A}{P}, \\qquad D_h = \\frac{A}{T}$$ where $A$ is flow area, $P$ is wetted perimeter, and $T$ is top water-surface width."
+        },
+        {
+          "id": "OCF2",
+          "type": "recall",
+          "ask": "Manning uniform-flow velocity equation in SI and US customary units",
+          "reveal": "$$V = \\frac{1}{n}R^{2/3}S^{1/2} \\quad (\\text{SI}), \\qquad V = \\frac{1.486}{n}R^{2/3}S^{1/2} \\quad (\\text{US})$$ with $Q = AV$, $R$ in m (or ft), and $S$ the dimensionless bed slope."
+        },
+        {
+          "id": "OCF3",
+          "type": "recall",
+          "ask": "Chezy equation and its link to Darcy friction factor $f$ and Manning $n$",
+          "reveal": "$$V = C\\sqrt{RS}, \\qquad C = \\sqrt{\\frac{8g}{f}} = \\frac{R^{1/6}}{n}$$ where $C$ has units of $\\text{m}^{1/2}/\\text{s}$ in SI."
+        },
+        {
+          "id": "OCF4",
+          "type": "recall",
+          "ask": "Best hydraulic section conditions for a rectangle and a trapezoid (fixed side slope $m$ H:1 V)",
+          "reveal": "Every best section has $R = y/2$. Rectangle: $b = 2y$ ($A = 2y^2$). Trapezoid: $b = 2y(\\sqrt{1+m^2} - m)$, with the overall best trapezoid at $m = 1/\\sqrt{3}$ (half a regular hexagon)."
+        },
+        {
+          "id": "OCF5",
+          "type": "recall",
+          "ask": "Specific energy $E$, critical depth $y_c$, and minimum specific energy $E_c$ in a rectangular channel",
+          "reveal": "$$E = y + \\frac{V^2}{2g} = y + \\frac{q^2}{2gy^2}, \\qquad y_c = \\left(\\frac{q^2}{g}\\right)^{1/3}, \\qquad E_c = \\frac{3}{2}y_c$$ where $q = Q/b$ is discharge per unit width."
+        },
+        {
+          "id": "OCF6",
+          "type": "recall",
+          "ask": "Froude number $Fr$ and the general critical-flow condition for any channel shape",
+          "reveal": "$$Fr = \\frac{V}{\\sqrt{gD_h}} = \\frac{V}{\\sqrt{gA/T}}, \\qquad \\frac{Q^2 T}{gA^3} = 1 \\text{ at critical flow}$$"
+        },
+        {
+          "id": "OCF7",
+          "type": "recall",
+          "ask": "Belanger hydraulic-jump conjugate depth ratio $y_2/y_1$ and energy loss $\\Delta E$",
+          "reveal": "$$\\frac{y_2}{y_1} = \\frac{1}{2}\\left(\\sqrt{1 + 8Fr_1^2} - 1\\right), \\qquad \\Delta E = \\frac{(y_2 - y_1)^3}{4y_1 y_2}$$ with power dissipated $P = \\gamma Q \\Delta E$."
+        },
+        {
+          "id": "OCF8",
+          "type": "recall",
+          "ask": "Pitot-static tube velocity from stagnation-static pressure difference and from a differential manometer",
+          "reveal": "$$V = \\sqrt{\\frac{2(p_0 - p)}{\\rho}} = \\sqrt{2gh\\left(\\frac{\\rho_m}{\\rho} - 1\\right)}$$ where $\\rho_m$ is manometer fluid density and $h$ is the manometer deflection."
+        },
+        {
+          "id": "OCF9",
+          "type": "recall",
+          "ask": "Tank orifice discharge $Q$, jet velocity $V_c$, and relation among $C_d$, $C_c$, and $C_v$",
+          "reveal": "$$Q = C_d a_0 \\sqrt{2gh}, \\qquad V_c = C_v\\sqrt{2gh}, \\qquad C_d = C_c C_v$$ where $a_0$ is the orifice area and jet diameter at the vena contracta is $d_c = \\sqrt{C_c}\\,d_0$."
+        },
+        {
+          "id": "OCF10",
+          "type": "recall",
+          "ask": "Time to lower the liquid level from $h_1$ to $h_2$ in a vertical cylindrical tank through a bottom orifice",
+          "reveal": "$$t = \\frac{2A}{C_d a \\sqrt{2g}}\\left(\\sqrt{h_1} - \\sqrt{h_2}\\right)$$ where $A$ is the tank cross-sectional area, $a$ is the orifice area, and $h_1, h_2$ are measured above the orifice."
+        },
+        {
+          "id": "OCF11",
+          "type": "recall",
+          "ask": "Common discharge equation for obstruction meters (venturi, flow nozzle, orifice plate)",
+          "reveal": "$$Q = C_d E A_2 \\sqrt{\\frac{2\\Delta p}{\\rho}}, \\qquad E = \\frac{1}{\\sqrt{1 - \\beta^4}}, \\qquad \\beta = \\frac{d_2}{D_1}$$ with $\\Delta p = (\\rho_m - \\rho)gh$ for a differential manometer."
+        },
+        {
+          "id": "OCF12",
+          "type": "recall",
+          "ask": "Francis rectangular weir formula (SI) and V-notch (triangular) weir discharge formula",
+          "reveal": "Rectangular (Francis, SI): $$Q = 1.84(L - 0.1nH)H^{3/2}$$ (use $3.33$ in US units, $n = 0, 1, 2$ contractions). V-notch: $$Q = \\frac{8}{15}C_d\\sqrt{2g}\\tan\\left(\\frac{\\theta}{2}\\right)H^{5/2}$$ ($1.417H^{5/2}$ at $90^\\circ$, $C_d = 0.60$)."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "OCP1",
+          "type": "numeric",
+          "vars": {
+            "b": {
+              "min": 2.0,
+              "max": 5.0,
+              "step": 0.5
+            },
+            "m": {
+              "pick": [
+                1.0,
+                1.5,
+                2.0
+              ]
+            },
+            "y": {
+              "min": 0.8,
+              "max": 1.8,
+              "step": 0.1
+            },
+            "n": {
+              "pick": [
+                0.013,
+                0.014,
+                0.015,
+                0.016,
+                0.018
+              ]
+            },
+            "S": {
+              "pick": [
+                0.0004,
+                0.0006,
+                0.0009,
+                0.0012,
+                0.0016
+              ]
+            }
+          },
+          "calc": {
+            "g": "9.81",
+            "A": "(b + m*y)*y",
+            "P": "b + 2*y*sqrt(1 + m^2)",
+            "R": "A / P",
+            "T": "b + 2*m*y",
+            "Dh": "A / T",
+            "V": "(1/n)*(R^(2/3))*(S^0.5)",
+            "Q": "A * V",
+            "Fr": "V / sqrt(g * Dh)"
+          },
+          "ensure": [
+            "Q > 1.0",
+            "Q < 50.0",
+            "V > 0.4",
+            "V < 4.5"
+          ],
+          "stem": "A trapezoidal concrete canal has a bottom width of {{b:1}} m, side slopes of {{m:1}} horizontal to 1 vertical, a uniform water depth of {{y:2}} m, Manning roughness $n = {{n:3}}$, and bed slope $S = {{S:4}}$.",
+          "parts": [
+            {
+              "ask": "Find the volume discharge $Q$ in $\\text{m}^3/\\text{s}$.",
+              "hint": "Compute $A = (b + my)y$, $P = b + 2y\\sqrt{1+m^2}$, $R = A/P$, then $Q = \\frac{1}{n}AR^{2/3}S^{1/2}$.",
+              "work": "$A = ({{b:1}} + {{m:1}}\\times{{y:2}})({{y:2}}) = {{A:3}}\\text{ m}^2$, $P = {{b:1}} + 2({{y:2}})\\sqrt{1 + {{m:1}}^2} = {{P:3}}\\text{ m}$, $R = {{R:4}}\\text{ m}$. $Q = \\frac{1}{ {{n:3}} }({{A:3}})({{R:4}})^{2/3}({{S:4}})^{1/2} = {{Q:2}}\\text{ m}^3/\\text{s}$.",
+              "answers": [
+                {
+                  "label": "Q",
+                  "value": "Q",
+                  "unit": "m^3/s",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the mean velocity $V$ in $\\text{m/s}$ and the Froude number $Fr$.",
+              "hint": "$V = Q/A$, $T = b + 2my$, $D_h = A/T$, and $Fr = V/\\sqrt{gD_h}$.",
+              "work": "$V = {{Q:3}}/{{A:3}} = {{V:3}}\\text{ m/s}$, $T = {{b:1}} + 2({{m:1}})({{y:2}}) = {{T:2}}\\text{ m}$, $D_h = {{Dh:4}}\\text{ m}$, $Fr = {{V:3}}/\\sqrt{9.81({{Dh:4}})} = {{Fr:3}}$.",
+              "answers": [
+                {
+                  "label": "V",
+                  "value": "V",
+                  "unit": "m/s",
+                  "dp": 2
+                },
+                {
+                  "label": "Fr",
+                  "value": "Fr",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "OCP2",
+          "type": "numeric",
+          "vars": {
+            "Q": {
+              "min": 3.0,
+              "max": 12.0,
+              "step": 0.5
+            },
+            "n": {
+              "pick": [
+                0.012,
+                0.013,
+                0.014,
+                0.015
+              ]
+            },
+            "S": {
+              "pick": [
+                0.0005,
+                0.0008,
+                0.001,
+                0.0015,
+                0.002
+              ]
+            }
+          },
+          "calc": {
+            "y83": "(Q * n * (2^(2/3))) / (2 * sqrt(S))",
+            "y": "y83^(3/8)",
+            "b": "2 * y",
+            "A": "2 * (y^2)",
+            "V": "Q / A"
+          },
+          "ensure": [
+            "y > 0.5",
+            "y < 3.5",
+            "V > 0.5",
+            "V < 5.0"
+          ],
+          "stem": "A rectangular concrete flume ($n = {{n:3}}$, bed slope $S = {{S:4}}$) must carry a uniform discharge of {{Q:1}} $\\text{m}^3/\\text{s}$ using the best hydraulic section.",
+          "parts": [
+            {
+              "ask": "Find the optimal depth $y$ and bottom width $b$ in m.",
+              "hint": "For a best rectangular section, $b = 2y$, $A = 2y^2$, and $R = y/2$. Substitute into Manning's equation and solve for $y^{8/3}$.",
+              "work": "$y^{8/3} = \\frac{Qn\\cdot 2^{2/3}}{2\\sqrt{S}} = \\frac{({{Q:1}})({{n:3}})(2^{2/3})}{2\\sqrt{ {{S:4}} }} = {{y83:4}} \\Rightarrow y = {{y:3}}\\text{ m}$, $b = 2y = {{b:3}}\\text{ m}$.",
+              "answers": [
+                {
+                  "label": "y",
+                  "value": "y",
+                  "unit": "m",
+                  "dp": 2
+                },
+                {
+                  "label": "b",
+                  "value": "b",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the resulting mean flow velocity $V$ in m/s.",
+              "hint": "$A = 2y^2$ and $V = Q/A$.",
+              "work": "$A = 2({{y:3}})^2 = {{A:3}}\\text{ m}^2$, $V = {{Q:1}}/{{A:3}} = {{V:3}}\\text{ m/s}$.",
+              "answers": [
+                {
+                  "label": "V",
+                  "value": "V",
+                  "unit": "m/s",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "OCP3",
+          "type": "numeric",
+          "vars": {
+            "b": {
+              "min": 3.0,
+              "max": 7.0,
+              "step": 0.5
+            },
+            "Q": {
+              "min": 8.0,
+              "max": 24.0,
+              "step": 1.0
+            },
+            "y": {
+              "min": 1.4,
+              "max": 3.0,
+              "step": 0.2
+            }
+          },
+          "calc": {
+            "g": "9.81",
+            "q": "Q / b",
+            "V": "q / y",
+            "E": "y + (V^2)/(2*g)",
+            "Fr": "V / sqrt(g*y)",
+            "yc": "((q^2)/g)^(1/3)",
+            "Emin": "1.5 * yc"
+          },
+          "ensure": [
+            "y > yc + 0.15",
+            "Fr < 0.90",
+            "Fr > 0.10"
+          ],
+          "stem": "Water flows in a rectangular channel {{b:1}} m wide at a discharge of {{Q:1}} $\\text{m}^3/\\text{s}$ and a depth of {{y:2}} m.",
+          "parts": [
+            {
+              "ask": "Find the specific energy $E$ in m and the Froude number $Fr$.",
+              "hint": "$q = Q/b$, $V = q/y$, $E = y + V^2/(2g)$, and $Fr = V/\\sqrt{gy}$.",
+              "work": "$q = {{Q:1}}/{{b:1}} = {{q:3}}\\text{ m}^2/\\text{s}$, $V = {{q:3}}/{{y:2}} = {{V:3}}\\text{ m/s}$. $E = {{y:2}} + {{V:3}}^2/(2\\times 9.81) = {{E:3}}\\text{ m}$, $Fr = {{V:3}}/\\sqrt{9.81({{y:2}})} = {{Fr:3}}$.",
+              "answers": [
+                {
+                  "label": "E",
+                  "value": "E",
+                  "unit": "m",
+                  "dp": 2
+                },
+                {
+                  "label": "Fr",
+                  "value": "Fr",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the critical depth $y_c$ and minimum specific energy $E_{\\min}$ in m.",
+              "hint": "For a rectangular channel, $y_c = (q^2/g)^{1/3}$ and $E_{\\min} = 1.5\\,y_c$.",
+              "work": "$y_c = ({{q:3}}^2 / 9.81)^{1/3} = {{yc:3}}\\text{ m}$, $E_{\\min} = 1.5({{yc:3}}) = {{Emin:3}}\\text{ m}$.",
+              "answers": [
+                {
+                  "label": "y_c",
+                  "value": "yc",
+                  "unit": "m",
+                  "dp": 3
+                },
+                {
+                  "label": "E_min",
+                  "value": "Emin",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "OCP4",
+          "type": "numeric",
+          "vars": {
+            "b": {
+              "min": 4.0,
+              "max": 10.0,
+              "step": 1.0
+            },
+            "y1": {
+              "min": 0.25,
+              "max": 0.6,
+              "step": 0.05
+            },
+            "V1": {
+              "min": 5.5,
+              "max": 9.5,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "g": "9.81",
+            "gamma": "9.81",
+            "Fr1": "V1 / sqrt(g * y1)",
+            "y2": "(y1 / 2) * (sqrt(1 + 8*(Fr1^2)) - 1)",
+            "dE": "((y2 - y1)^3) / (4 * y1 * y2)",
+            "Q": "b * y1 * V1",
+            "P": "gamma * Q * dE"
+          },
+          "ensure": [
+            "Fr1 > 2.2",
+            "Fr1 < 8.5",
+            "dE > 0.2"
+          ],
+          "stem": "A hydraulic jump forms downstream of a sluice gate in a rectangular channel {{b:1}} m wide. Just upstream of the jump, the supercritical stream has depth $y_1 = {{y1:2}}$ m and velocity $V_1 = {{V1:2}}$ m/s.",
+          "parts": [
+            {
+              "ask": "Find the upstream Froude number $Fr_1$ and the downstream conjugate depth $y_2$ in m.",
+              "hint": "$Fr_1 = V_1/\\sqrt{gy_1}$ and $y_2 = \\frac{y_1}{2}(\\sqrt{1 + 8Fr_1^2} - 1)$.",
+              "work": "$Fr_1 = {{V1:2}}/\\sqrt{9.81({{y1:2}})} = {{Fr1:3}}$. $y_2 = \\frac{ {{y1:2}} }{2}(\\sqrt{1 + 8({{Fr1:3}})^2} - 1) = {{y2:3}}\\text{ m}$.",
+              "answers": [
+                {
+                  "label": "Fr_1",
+                  "value": "Fr1",
+                  "unit": "",
+                  "dp": 2
+                },
+                {
+                  "label": "y_2",
+                  "value": "y2",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the head loss $\\Delta E$ in m and the total power dissipated $P$ in kW.",
+              "hint": "$\\Delta E = (y_2 - y_1)^3 / (4y_1 y_2)$ and $P = \\gamma Q \\Delta E$ with $\\gamma = 9.81\\text{ kN/m}^3$.",
+              "work": "$\\Delta E = ({{y2:3}} - {{y1:2}})^3 / [4({{y1:2}})({{y2:3}})] = {{dE:3}}\\text{ m}$. $Q = ({{b:1}})({{y1:2}})({{V1:2}}) = {{Q:2}}\\text{ m}^3/\\text{s}$, $P = 9.81({{Q:2}})({{dE:3}}) = {{P:1}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "Delta E",
+                  "value": "dE",
+                  "unit": "m",
+                  "dp": 2
+                },
+                {
+                  "label": "P",
+                  "value": "P",
+                  "unit": "kW",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "OCP5",
+          "type": "numeric",
+          "vars": {
+            "D": {
+              "min": 1.5,
+              "max": 3.5,
+              "step": 0.25
+            },
+            "d0_mm": {
+              "pick": [
+                30,
+                40,
+                50,
+                60,
+                75
+              ]
+            },
+            "h1": {
+              "min": 3.0,
+              "max": 6.5,
+              "step": 0.5
+            },
+            "h2": {
+              "min": 0.8,
+              "max": 2.0,
+              "step": 0.2
+            },
+            "Cc": {
+              "pick": [
+                0.61,
+                0.62,
+                0.63,
+                0.64
+              ]
+            },
+            "Cv": {
+              "pick": [
+                0.97,
+                0.98,
+                0.99
+              ]
+            }
+          },
+          "calc": {
+            "g": "9.81",
+            "Cd": "Cc * Cv",
+            "d0": "d0_mm / 1000",
+            "a0": "pi * (d0^2) / 4",
+            "A": "pi * (D^2) / 4",
+            "Vc": "Cv * sqrt(2 * g * h1)",
+            "Q_m3s": "Cd * a0 * sqrt(2 * g * h1)",
+            "Q_Ls": "Q_m3s * 1000",
+            "t_sec": "(2 * A * (sqrt(h1) - sqrt(h2))) / (Cd * a0 * sqrt(2 * g))",
+            "t_min": "t_sec / 60"
+          },
+          "ensure": [
+            "h1 > h2 + 1.0",
+            "t_min > 2.0",
+            "t_min < 180.0"
+          ],
+          "stem": "A vertical cylindrical tank of diameter {{D:2}} m holds water to an initial depth of {{h1:1}} m above a sharp-edged bottom orifice of diameter {{d0_mm}} mm ($C_c = {{Cc:2}}$, $C_v = {{Cv:2}}$).",
+          "parts": [
+            {
+              "ask": "Find the initial discharge $Q$ in L/s and initial jet velocity $V_c$ in m/s.",
+              "hint": "$C_d = C_c C_v$, $Q = C_d a_0 \\sqrt{2gh_1}$ (multiply by 1000 for L/s), and $V_c = C_v \\sqrt{2gh_1}$.",
+              "work": "$C_d = ({{Cc:2}})({{Cv:2}}) = {{Cd:4}}$, $a_0 = \\frac{\\pi}{4}({{d0:3}})^2 = {{a0:6}}\\text{ m}^2$. $V_c = {{Cv:2}}\\sqrt{2(9.81)({{h1:1}})} = {{Vc:2}}\\text{ m/s}$, $Q = {{Cd:4}}({{a0:6}})\\sqrt{2(9.81)({{h1:1}})} = {{Q_m3s:5}}\\text{ m}^3/\\text{s} = {{Q_Ls:2}}\\text{ L/s}$.",
+              "answers": [
+                {
+                  "label": "Q",
+                  "value": "Q_Ls",
+                  "unit": "L/s",
+                  "dp": 2
+                },
+                {
+                  "label": "V_c",
+                  "value": "Vc",
+                  "unit": "m/s",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the time $t$ in minutes for the water level to drop from {{h1:1}} m to {{h2:1}} m.",
+              "hint": "For a vertical cylinder, $t = \\frac{2A}{C_d a_0 \\sqrt{2g}}(\\sqrt{h_1} - \\sqrt{h_2})$ in seconds, then divide by 60.",
+              "work": "$A = \\frac{\\pi}{4}({{D:2}})^2 = {{A:3}}\\text{ m}^2$. $t = \\frac{2({{A:3}})(\\sqrt{ {{h1:1}} } - \\sqrt{ {{h2:1}} })}{({{Cd:4}})({{a0:6}})\\sqrt{2(9.81)}} = {{t_sec:1}}\\text{ s} = {{t_min:2}}\\text{ min}$.",
+              "answers": [
+                {
+                  "label": "t",
+                  "value": "t_min",
+                  "unit": "min",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "OCP6",
+          "type": "numeric",
+          "vars": {
+            "D1_mm": {
+              "pick": [
+                150,
+                200,
+                250,
+                300,
+                350
+              ]
+            },
+            "beta": {
+              "pick": [
+                0.4,
+                0.45,
+                0.5,
+                0.55,
+                0.6
+              ]
+            },
+            "dp_kPa": {
+              "min": 25,
+              "max": 90,
+              "step": 5
+            },
+            "Cd": {
+              "pick": [
+                0.96,
+                0.97,
+                0.98,
+                0.99
+              ]
+            }
+          },
+          "calc": {
+            "rho": "1000",
+            "D1": "D1_mm / 1000",
+            "d2_mm": "round(D1_mm * beta, 1)",
+            "d2": "d2_mm / 1000",
+            "b_act": "d2 / D1",
+            "E": "1 / sqrt(1 - b_act^4)",
+            "A2": "pi * (d2^2) / 4",
+            "Q_m3s": "Cd * E * A2 * sqrt(2 * (dp_kPa * 1000) / rho)",
+            "Q_Ls": "Q_m3s * 1000",
+            "V2": "Q_m3s / A2"
+          },
+          "ensure": [
+            "Q_Ls > 15",
+            "Q_Ls < 600",
+            "V2 > 2.0"
+          ],
+          "stem": "A horizontal venturi meter in a water line ($\\rho = 1000\\text{ kg/m}^3$) has an inlet diameter of {{D1_mm}} mm and a throat diameter of {{d2_mm:1}} mm. The measured pressure drop is {{dp_kPa}} kPa and the discharge coefficient is $C_d = {{Cd:2}}$.",
+          "parts": [
+            {
+              "ask": "Find the actual discharge $Q$ in L/s.",
+              "hint": "Compute $\\beta = d_2/D_1$, $E = 1/\\sqrt{1-\\beta^4}$, $A_2 = \\pi d_2^2/4$, and $Q = C_d E A_2 \\sqrt{2\\Delta p/\\rho}$.",
+              "work": "$\\beta = {{b_act:3}}$, $E = 1/\\sqrt{1-{{b_act:3}}^4} = {{E:4}}$, $A_2 = {{A2:5}}\\text{ m}^2$. $Q = ({{Cd:2}})({{E:4}})({{A2:5}})\\sqrt{2({{dp_kPa}}\\times 10^3)/1000} = {{Q_m3s:4}}\\text{ m}^3/\\text{s} = {{Q_Ls:1}}\\text{ L/s}$.",
+              "answers": [
+                {
+                  "label": "Q",
+                  "value": "Q_Ls",
+                  "unit": "L/s",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the mean velocity at the throat $V_2$ in m/s.",
+              "hint": "$V_2 = Q / A_2$.",
+              "work": "$V_2 = {{Q_m3s:4}} / {{A2:5}} = {{V2:2}}\\text{ m/s}$.",
+              "answers": [
+                {
+                  "label": "V_2",
+                  "value": "V2",
+                  "unit": "m/s",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "OCP7",
+          "type": "numeric",
+          "vars": {
+            "hm_mm": {
+              "min": 40,
+              "max": 220,
+              "step": 10
+            },
+            "SG": {
+              "pick": [
+                0.85,
+                0.9,
+                1.0
+              ]
+            },
+            "Cp": {
+              "pick": [
+                0.97,
+                0.98,
+                0.99,
+                1.0
+              ]
+            }
+          },
+          "calc": {
+            "g": "9.81",
+            "SGm": "13.6",
+            "hm": "hm_mm / 1000",
+            "rho": "SG * 1000",
+            "dp_kPa": "(SGm - SG) * 1000 * g * hm / 1000",
+            "V": "Cp * sqrt(2 * g * hm * (SGm / SG - 1))"
+          },
+          "ensure": [
+            "V > 2.0",
+            "V < 12.0"
+          ],
+          "stem": "A pitot-static tube ($C_p = {{Cp:2}}$) is inserted into a pipe carrying a liquid of specific gravity $\\text{SG} = {{SG:2}}$. It is connected to a mercury ($\\text{SG}_m = 13.6$) differential U-tube manometer that reads {{hm_mm}} mm.",
+          "parts": [
+            {
+              "ask": "Find the dynamic pressure difference $\\Delta p = p_0 - p$ in kPa.",
+              "hint": "$\\Delta p = (\\rho_m - \\rho) g h_m$.",
+              "work": "$\\Delta p = (13.6 - {{SG:2}})(1000)(9.81)({{hm:3}})/1000 = {{dp_kPa:2}}\\text{ kPa}$.",
+              "answers": [
+                {
+                  "label": "Delta p",
+                  "value": "dp_kPa",
+                  "unit": "kPa",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the local fluid velocity $V$ in m/s.",
+              "hint": "$V = C_p \\sqrt{2g h_m (\\text{SG}_m/\\text{SG} - 1)}$. Do not omit the $-1$ for a liquid pipe fluid.",
+              "work": "$V = {{Cp:2}}\\sqrt{2(9.81)({{hm:3}})(13.6/{{SG:2}} - 1)} = {{V:2}}\\text{ m/s}$.",
+              "answers": [
+                {
+                  "label": "V",
+                  "value": "V",
+                  "unit": "m/s",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "OCP8",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "min": 1.5,
+              "max": 4.0,
+              "step": 0.25
+            },
+            "Hr": {
+              "min": 0.2,
+              "max": 0.5,
+              "step": 0.05
+            },
+            "Hv": {
+              "min": 0.15,
+              "max": 0.4,
+              "step": 0.05
+            },
+            "Cdv": {
+              "pick": [
+                0.58,
+                0.59,
+                0.6,
+                0.61,
+                0.62
+              ]
+            }
+          },
+          "calc": {
+            "g": "9.81",
+            "Le": "L - 0.2 * Hr",
+            "Qr": "1.84 * Le * (Hr^1.5)",
+            "Qv_m3s": "(8/15) * Cdv * sqrt(2*g) * (Hv^2.5)",
+            "Qv_Ls": "Qv_m3s * 1000"
+          },
+          "ensure": [
+            "L > 3 * Hr",
+            "Qr > 0.15",
+            "Qv_Ls > 5.0"
+          ],
+          "stem": "An irrigation station uses two sharp-crested weirs: (1) a rectangular weir of crest length {{L:2}} m with two end contractions operating at a head of {{Hr:2}} m, and (2) a $90^\\circ$ V-notch weir ($C_d = {{Cdv:2}}$) operating at a head of {{Hv:2}} m.",
+          "parts": [
+            {
+              "ask": "Using the Francis formula (SI), find the discharge $Q_{\\text{rect}}$ over the rectangular weir in $\\text{m}^3/\\text{s}$.",
+              "hint": "With two end contractions ($n = 2$), $L_e = L - 0.1(2)H$ and $Q = 1.84 L_e H^{3/2}$.",
+              "work": "$L_e = {{L:2}} - 0.2({{Hr:2}}) = {{Le:3}}\\text{ m}$. $Q_{\\text{rect}} = 1.84({{Le:3}})({{Hr:2}})^{1.5} = {{Qr:3}}\\text{ m}^3/\\text{s}$.",
+              "answers": [
+                {
+                  "label": "Q_rect",
+                  "value": "Qr",
+                  "unit": "m^3/s",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the discharge $Q_{\\text{vee}}$ over the $90^\\circ$ V-notch weir in L/s.",
+              "hint": "$Q = \\frac{8}{15}C_d\\sqrt{2g}\\tan(45^\\circ)H^{5/2}$ in $\\text{m}^3/\\text{s}$, then multiply by 1000 for L/s.",
+              "work": "$Q_{\\text{vee}} = \\frac{8}{15}({{Cdv:2}})\\sqrt{2(9.81)}(1)({{Hv:2}})^{2.5} = {{Qv_m3s:5}}\\text{ m}^3/\\text{s} = {{Qv_Ls:1}}\\text{ L/s}$.",
+              "answers": [
+                {
+                  "label": "Q_vee",
+                  "value": "Qv_Ls",
+                  "unit": "L/s",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "OCT1",
+          "type": "recall",
+          "ask": "Open channel",
+          "reveal": "A conduit carrying a liquid with a free surface at atmospheric pressure, driven by gravity along the bed slope. A partly full pipe is an open channel, whereas a full pipe under pressure is not."
+        },
+        {
+          "id": "OCT2",
+          "type": "recall",
+          "ask": "Prismatic channel, flume, and culvert",
+          "reveal": "A prismatic channel has constant cross-section and bed slope along its length. A flume is an open channel supported above ground on a structure; a culvert is a short covered channel running under a road or embankment."
+        },
+        {
+          "id": "OCT3",
+          "type": "recall",
+          "ask": "Uniform flow and normal depth ($y_n$)",
+          "reveal": "Steady prismatic flow in which depth and velocity remain constant along the channel, so the bed slope, water-surface slope, and energy grade line are parallel. The constant depth at which gravity balances friction is the normal depth $y_n$."
+        },
+        {
+          "id": "OCT4",
+          "type": "recall",
+          "ask": "Best hydraulic section",
+          "reveal": "The cross-sectional proportions that maximize discharge for a fixed flow area, slope, and roughness by minimizing the wetted perimeter $P$. Every best hydraulic section satisfies $R = y/2$."
+        },
+        {
+          "id": "OCT5",
+          "type": "recall",
+          "ask": "Specific energy ($E$) and alternate depths",
+          "reveal": "Specific energy is the energy head measured above the channel bed, $E = y + V^2/(2g)$. For any $E$ above $E_{\\min}$ at fixed $q$, two positive depths share the same specific energy (one subcritical, one supercritical): these are alternate depths."
+        },
+        {
+          "id": "OCT6",
+          "type": "recall",
+          "ask": "Hydraulic jump and conjugate (sequent) depths",
+          "reveal": "An abrupt, turbulent transition from supercritical ($Fr_1 > 1$) to subcritical ($Fr_2 < 1$) flow that conserves momentum while dissipating energy. The upstream and downstream depths $y_1$ and $y_2$ are called conjugate (or sequent) depths."
+        },
+        {
+          "id": "OCT7",
+          "type": "recall",
+          "ask": "Vena contracta",
+          "reveal": "The narrowest cross-section of a fluid jet just downstream of a sharp-edged orifice (about half a diameter away), where streamlines become parallel and static pressure is minimum."
+        },
+        {
+          "id": "OCT8",
+          "type": "recall",
+          "ask": "Velocity-of-approach factor ($E$) and expansion factor ($Y$)",
+          "reveal": "In obstruction meters, $E = 1/\\sqrt{1 - \\beta^4}$ corrects for non-zero upstream approach velocity, while $Y < 1$ corrects for gas density dropping between the upstream tap and the throat ($Y = 1$ for liquids)."
+        },
+        {
+          "id": "OCT9",
+          "type": "recall",
+          "ask": "Rotameter (variable-area meter)",
+          "reveal": "A vertically mounted tapered tube containing a float that rises until upward fluid drag balances net float weight, maintaining a constant pressure drop while varying the annular flow area nearly linearly with $Q$."
+        },
+        {
+          "id": "OCT10",
+          "type": "recall",
+          "ask": "Suppressed weir, contracted weir, and Cipolletti weir",
+          "reveal": "A suppressed rectangular weir spans the full channel width ($n = 0$ end contractions); a contracted weir is narrower than the channel ($n = 1$ or $2$). A Cipolletti weir is trapezoidal with 1H:4V sloping sides that compensate for end contractions so $L_e = L$."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "OCC1",
+          "type": "recall",
+          "ask": "At what relative depths $y/D$ does a partly full circular pipe achieve maximum discharge and maximum velocity?",
+          "reveal": "Maximum discharge occurs at $y = 0.938D$ ($1.076\\,Q_{\\text{full}}$) and maximum velocity occurs at $y = 0.81D$ ($1.14\\,V_{\\text{full}}$). At half depth ($y = 0.5D$), $R = D/4$, so $V = V_{\\text{full}}$ and $Q = 0.5\\,Q_{\\text{full}}$."
+        },
+        {
+          "id": "OCC2",
+          "type": "recall",
+          "ask": "What happens to the water depth when a subcritical flow passes over a smooth bed hump, and what causes choking?",
+          "reveal": "In subcritical flow ($Fr < 1$), the depth falls and the water speeds up over the hump because $E_2 = E_1 - \\Delta z$ moves left along the upper branch of the specific-energy curve. If $\\Delta z > E_1 - E_c$, the flow chokes and the upstream depth must rise."
+        },
+        {
+          "id": "OCC3",
+          "type": "recall",
+          "ask": "Why can you not apply Bernoulli's equation across a hydraulic jump, and in which direction can a jump occur?",
+          "reveal": "A hydraulic jump dissipates large amounts of mechanical energy in its turbulent roller, so energy is not conserved (momentum is conserved instead). A jump can only occur from supercritical ($Fr_1 > 1$) to subcritical ($Fr_2 < 1$) flow, never the reverse."
+        },
+        {
+          "id": "OCC4",
+          "type": "recall",
+          "ask": "Why is the coefficient of discharge $C_d$ of a sharp-edged orifice always smaller than its coefficient of velocity $C_v$?",
+          "reveal": "Because $C_d = C_c C_v$. While $C_v \\approx 0.97$ to $0.99$ accounts only for small friction losses, the jet contracts to a vena contracta with $C_c \\approx 0.61$ to $0.64 < 1$, pulling $C_d$ down to about $0.60$ to $0.62$."
+        },
+        {
+          "id": "OCC5",
+          "type": "recall",
+          "ask": "Compare the time to empty a vertical cylindrical tank with the time to discharge the same volume at the initial flow rate, and state how the draining time splits between the top and bottom halves.",
+          "reveal": "Emptying takes exactly twice as long as discharging the same volume at the initial rate. Because head falls as $\\sqrt{h}$, the top half of the volume drains in $29.3\\%$ of the total time and the bottom half takes $70.7\\%$."
+        },
+        {
+          "id": "OCC6",
+          "type": "recall",
+          "ask": "Rank the three main obstruction meters (venturi meter, flow nozzle, orifice plate) from smallest to largest permanent pressure loss, and explain why the orifice plate has the largest loss.",
+          "reveal": "Smallest to largest permanent loss: venturi meter (5 to 15% of $\\Delta p$), flow nozzle, orifice plate (50 to 90% of $\\Delta p$). An orifice plate has no gradual diffuser, so the jet expands abruptly after the vena contracta and turbulent mixing dissipates most of the kinetic energy."
+        },
+        {
+          "id": "OCC7",
+          "type": "recall",
+          "ask": "Does an inclined venturi meter with a U-tube differential manometer require a separate elevation correction term $\\gamma(z_1 - z_2)$?",
+          "reveal": "No. A differential manometer connected across the two pressure taps directly measures the piezometric pressure difference $(p_1 + \\gamma z_1) - (p_2 + \\gamma z_2) = (\\rho_m - \\rho)gh$, regardless of the meter's inclination."
+        },
+        {
+          "id": "OCC8",
+          "type": "recall",
+          "ask": "Why is a V-notch weir preferred over a rectangular weir for measuring small or widely varying flows, and how does a relative head error affect $Q$?",
+          "reveal": "A V-notch gives a larger, easier-to-read head $H$ at low flow because its width narrows toward the vertex. Since $Q \\propto H^{5/2}$ for a V-notch (vs. $H^{3/2}$ for a rectangular weir), a $1\\%$ error in head causes a $2.5\\%$ error in $Q$ (vs. $1.5\\%$ for a rectangle)."
+        }
+      ]
+    }
+  ]
+}

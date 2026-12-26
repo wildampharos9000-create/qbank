@@ -1,0 +1,727 @@
+{
+  "id": "calc1-partial-differentiation",
+  "title": "Partial Differentiation",
+  "lesson": "Partial Differentiation",
+  "subject": "Calculus 1",
+  "reviewer": "Partial Differentiation - Reviewer",
+  "solvingGuide": "## Spot it\n- Partial derivatives: $\\partial z/\\partial x$, $f_x$, $f_y$, $f_{xy}$, or multi-letter functions like $P(R, S, T)$.\n- Differentials and error: total differential $dz$, linear approximation $L(x, y)$, or worst-case absolute/percentage error from 2+ measured tolerances.\n- Chain rule and implicit surfaces: $z(x(t), y(t))$ for $dz/dt$, $z(x(u, v), y(u, v))$ for $\\partial z/\\partial u$, or $F(x, y, z) = 0$ asking for $\\partial z/\\partial x$.\n- Geometry and extrema: gradient $\\nabla f$, directional derivative $D_{\\mathbf{u}} f$, steepest ascent, tangent plane/normal line, or critical points classified by the Hessian $D$.\n\n## 3-Minute Steps\n1. Direct partials: circle the target variable, treat every other letter as a constant, drop standalone terms without it, and apply ordinary rules.\n2. Error bounds: compute nominal $Q_0$ and each partial $Q_{x_i}$ in consistent units, then sum $|dQ|_{\\max} = \\sum |Q_{x_i}||\\Delta x_i|$ (or $\\sum |p_i||\\Delta x_i/x_i| \\times 100\\%$ for power laws).\n3. Chain rule and implicit: evaluate intermediate $(x_0, y_0)$ first before summing tree branches; for implicit $F = 0$, collect all terms on one side and use $\\partial z/\\partial x = -F_x/F_z$.\n4. Gradient and extrema: always normalize $\\mathbf{v}$ to $\\mathbf{u} = \\mathbf{v}/\\|\\mathbf{v}\\|$ before dotting with $\\nabla f$; for extrema, solve $f_x = f_y = 0$ by factoring and evaluate $D = f_{xx}f_{yy} - f_{xy}^2$.\n\n## Traps\n- Dropping a constant factor like $y^2$ in $xy^2$ (its $x$-partial is $y^2$), or keeping standalone $-5y$ when taking $\\partial/\\partial x$.\n- Letting negative partials (from denominators like $1/R$) subtract in $|dQ|_{\\max}$; always take absolute values so tolerances add.\n- Forgetting the minus sign in $-F_x/F_z$ or failing to move all terms to one side ($F = 0$) first.\n- Skipping normalization on $\\mathbf{v}$ in $D_{\\mathbf{u}} f = \\nabla f \\cdot \\mathbf{u}$, or using $\\langle f_x, f_y, +1 \\rangle$ instead of $\\langle f_x, f_y, -1 \\rangle$ for $z = f(x, y)$.\n- Dividing by $x$ or $y$ when solving $f_x = 0, f_y = 0$ (which drops axis critical points like $(0, 0)$), or calling $D = 0$ 'no extremum' instead of inconclusive.\n\n## Sanity check\n- Verify $|dQ|_{\\max} / Q_0$ matches the logarithmic percentage-error decimal.\n- Confirm $|D_{\\mathbf{u}} f| \\le \\|\\nabla f\\|$; any larger magnitude means $\\mathbf{v}$ was not normalized.\n- Plug $P_0$ back into the tangent plane equation to verify $0 = 0$; if $f_{xx}$ and $f_{yy}$ have opposite signs, $D < 0$ guarantees a saddle point.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "PD1F1",
+          "type": "recall",
+          "ask": "Limit definitions of the first-order partial derivatives $f_x(x, y)$ and $f_y(x, y)$",
+          "reveal": "$$f_x(x, y) = \\lim_{h \\to 0}\\frac{f(x + h, y) - f(x, y)}{h}, \\qquad f_y(x, y) = \\lim_{h \\to 0}\\frac{f(x, y + h) - f(x, y)}{h}$$ holding $y$ constant for $f_x$ and $x$ constant for $f_y$."
+        },
+        {
+          "id": "PD1F2",
+          "type": "recall",
+          "ask": "Mixed second partial derivative $f_{xy}$ in Leibniz notation and Clairaut's Theorem",
+          "reveal": "$$f_{xy} = \\frac{\\partial}{\\partial y}\\!\\left(\\frac{\\partial f}{\\partial x}\\right) = \\frac{\\partial^2 f}{\\partial y\\,\\partial x}$$ When $f_{xy}$ and $f_{yx}$ are continuous on an open disk containing $(a, b)$, $f_{xy}(a, b) = f_{yx}(a, b)$."
+        },
+        {
+          "id": "PD1F3",
+          "type": "recall",
+          "ask": "Two-dimensional Laplace's equation for a harmonic function $u(x, y)$",
+          "reveal": "$$\\frac{\\partial^2 u}{\\partial x^2} + \\frac{\\partial^2 u}{\\partial y^2} = u_{xx} + u_{yy} = 0$$"
+        },
+        {
+          "id": "PD1F4",
+          "type": "recall",
+          "ask": "Total differential $dz$ for $z = f(x, y)$ and $dw$ for $w = f(x, y, z)$",
+          "reveal": "$$dz = f_x\\,dx + f_y\\,dy, \\qquad dw = \\frac{\\partial w}{\\partial x}\\,dx + \\frac{\\partial w}{\\partial y}\\,dy + \\frac{\\partial w}{\\partial z}\\,dz$$"
+        },
+        {
+          "id": "PD1F5",
+          "type": "recall",
+          "ask": "Multivariable linear approximation (linearization) $L(x, y)$ at anchor point $(a, b)$",
+          "reveal": "$$L(x, y) = f(a, b) + f_x(a, b)(x - a) + f_y(a, b)(y - b)$$"
+        },
+        {
+          "id": "PD1F6",
+          "type": "recall",
+          "ask": "Worst-case maximum absolute error $|dQ|_{\\max}$ and power-law percentage error for $Q = C\\prod x_i^{p_i}$",
+          "reveal": "$$|dQ|_{\\max} = \\sum_{i=1}^{n} \\left|\\frac{\\partial Q}{\\partial x_i}\\right| |\\Delta x_i|, \\qquad \\text{Max \\% error} = \\sum_{i=1}^{n} |p_i|\\left|\\frac{\\Delta x_i}{x_i}\\right| \\times 100\\%$$"
+        },
+        {
+          "id": "PD1F7",
+          "type": "recall",
+          "ask": "Single-parameter multivariable chain rule for $z = f(x(t), y(t))$",
+          "reveal": "$$\\frac{dz}{dt} = \\frac{\\partial z}{\\partial x}\\frac{dx}{dt} + \\frac{\\partial z}{\\partial y}\\frac{dy}{dt}$$"
+        },
+        {
+          "id": "PD1F8",
+          "type": "recall",
+          "ask": "Multi-parameter chain rule for $\\partial z/\\partial u$ and polar coordinate partials $z_r$ and $z_\\theta$ ($x = r\\cos\\theta$, $y = r\\sin\\theta$)",
+          "reveal": "$$\\frac{\\partial z}{\\partial u} = \\frac{\\partial z}{\\partial x}\\frac{\\partial x}{\\partial u} + \\frac{\\partial z}{\\partial y}\\frac{\\partial y}{\\partial u}$$ In polar coordinates: $z_r = z_x\\cos\\theta + z_y\\sin\\theta$ and $z_\\theta = -r\\sin\\theta\\,z_x + r\\cos\\theta\\,z_y$."
+        },
+        {
+          "id": "PD1F9",
+          "type": "recall",
+          "ask": "Implicit differentiation shortcuts for $F(x, y) = 0$ and $F(x, y, z) = 0$, plus Euler's cyclic relation",
+          "reveal": "$$\\frac{dy}{dx} = -\\frac{F_x}{F_y} \\ (F_y \\neq 0), \\qquad \\frac{\\partial z}{\\partial x} = -\\frac{F_x}{F_z}, \\qquad \\frac{\\partial z}{\\partial y} = -\\frac{F_y}{F_z} \\ (F_z \\neq 0)$$ Cyclic relation: $\\left(\\frac{\\partial x}{\\partial y}\\right)_z\\left(\\frac{\\partial y}{\\partial z}\\right)_x\\left(\\frac{\\partial z}{\\partial x}\\right)_y = -1$."
+        },
+        {
+          "id": "PD1F10",
+          "type": "recall",
+          "ask": "Gradient vector $\\nabla f$, directional derivative $D_{\\mathbf{u}} f$, and maximum/minimum rates of change",
+          "reveal": "$$\\nabla f(x, y) = \\langle f_x, f_y \\rangle, \\qquad D_{\\mathbf{u}} f = \\nabla f \\cdot \\mathbf{u} = \\|\\nabla f\\|\\cos\\theta$$ where $\\mathbf{u} = \\mathbf{v}/\\|\\mathbf{v}\\|$ is a unit vector. Max increase is $+\\|\\nabla f\\|$ along $+\\nabla f/\\|\\nabla f\\|$; max decrease is $-\\|\\nabla f\\|$ along $-\\nabla f/\\|\\nabla f\\|$."
+        },
+        {
+          "id": "PD1F11",
+          "type": "recall",
+          "ask": "Tangent plane and normal line to an implicit surface $F(x, y, z) = c$ and an explicit surface $z = f(x, y)$ at $P_0(x_0, y_0, z_0)$",
+          "reveal": "Implicit: $F_x(P_0)(x - x_0) + F_y(P_0)(y - y_0) + F_z(P_0)(z - z_0) = 0$ and $\\frac{x - x_0}{F_x(P_0)} = \\frac{y - y_0}{F_y(P_0)} = \\frac{z - z_0}{F_z(P_0)}$. Explicit: $z - z_0 = f_x(x_0, y_0)(x - x_0) + f_y(x_0, y_0)(y - y_0)$ with normal $\\langle f_x, f_y, -1 \\rangle$."
+        },
+        {
+          "id": "PD1F12",
+          "type": "recall",
+          "ask": "Hessian discriminant $D(a, b)$ and classification rules of the Second Partials Test",
+          "reveal": "$$D(a, b) = f_{xx}(a, b)\\,f_{yy}(a, b) - [f_{xy}(a, b)]^2$$ At a stationary point ($f_x = f_y = 0$): $D > 0$ and $f_{xx} > 0$ gives a local minimum; $D > 0$ and $f_{xx} < 0$ gives a local maximum; $D < 0$ gives a saddle point; $D = 0$ is inconclusive."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "PD1P1",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "pick": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            "b": {
+              "min": 3,
+              "max": 12,
+              "step": 1
+            },
+            "c": {
+              "min": 2,
+              "max": 9,
+              "step": 1
+            },
+            "x0": {
+              "min": 1,
+              "max": 5,
+              "step": 1
+            },
+            "y0": {
+              "min": -4,
+              "max": 4,
+              "step": 1
+            }
+          },
+          "calc": {
+            "Px": "a * y0^2 - b",
+            "Py": "2 * a * x0 * y0"
+          },
+          "ensure": [
+            "abs((y0) - (0)) > 1e-9",
+            "abs((Px) - (0)) > 1e-9"
+          ],
+          "stem": "Given the polynomial function $P(x, y) = {{a}}xy^2 - {{b}}x + {{c}}$, evaluate its first-order partial derivatives at the point $(x, y) = ({{x0}}, {{y0}})$.",
+          "parts": [
+            {
+              "ask": "Find $\\dfrac{\\partial P}{\\partial x}$ at $({{x0}}, {{y0}})$.",
+              "hint": "Hold $y$ constant: $\\partial P / \\partial x = {{a}}y^2 - {{b}}$.",
+              "work": "$\\frac{\\partial P}{\\partial x} = {{a}}({{y0}})^2 - {{b}} = {{Px:0}}$",
+              "answers": [
+                {
+                  "label": "P_x",
+                  "value": "Px",
+                  "unit": "",
+                  "dp": 0,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find $\\dfrac{\\partial P}{\\partial y}$ at $({{x0}}, {{y0}})$.",
+              "hint": "Hold $x$ constant (so $-{{b}}x + {{c}}$ differentiates to $0$): $\\partial P / \\partial y = 2({{a}})xy$.",
+              "work": "$\\frac{\\partial P}{\\partial y} = 2({{a}})({{x0}})({{y0}}) = {{Py:0}}$",
+              "answers": [
+                {
+                  "label": "P_y",
+                  "value": "Py",
+                  "unit": "",
+                  "dp": 0,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PD1P2",
+          "type": "numeric",
+          "vars": {
+            "A": {
+              "pick": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            "B": {
+              "pick": [
+                2,
+                3,
+                4,
+                5
+              ]
+            },
+            "C": {
+              "pick": [
+                2,
+                3,
+                4,
+                5
+              ]
+            },
+            "x0": {
+              "min": 1,
+              "max": 4,
+              "step": 1
+            },
+            "y0": {
+              "min": 1,
+              "max": 4,
+              "step": 1
+            },
+            "z0": {
+              "pick": [
+                -2,
+                -1,
+                1,
+                2
+              ]
+            }
+          },
+          "calc": {
+            "K": "A*x0^2 + B*y0^2 + C*z0^2",
+            "zx": "-A*x0 / (C*z0)",
+            "zy": "-B*y0 / (C*z0)"
+          },
+          "ensure": [
+            "abs(zx) > 0.05",
+            "abs(zy) > 0.05"
+          ],
+          "stem": "An ellipsoid is defined implicitly by ${{A}}x^2 + {{B}}y^2 + {{C}}z^2 = {{K}}$, which passes through the point $({{x0}}, {{y0}}, {{z0}})$.",
+          "parts": [
+            {
+              "ask": "Find $\\dfrac{\\partial z}{\\partial x}$ at $({{x0}}, {{y0}}, {{z0}})$.",
+              "hint": "Use $\\frac{\\partial z}{\\partial x} = -\\frac{F_x}{F_z} = -\\frac{2({{A}})x}{2({{C}})z}$.",
+              "work": "$\\frac{\\partial z}{\\partial x} = -\\frac{ {{A}}({{x0}})}{ {{C}}({{z0}})} = {{zx:3}}$",
+              "answers": [
+                {
+                  "label": "dz/dx",
+                  "value": "zx",
+                  "unit": "",
+                  "dp": 3,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find $\\dfrac{\\partial z}{\\partial y}$ at $({{x0}}, {{y0}}, {{z0}})$.",
+              "hint": "Use $\\frac{\\partial z}{\\partial y} = -\\frac{F_y}{F_z} = -\\frac{2({{B}})y}{2({{C}})z}$.",
+              "work": "$\\frac{\\partial z}{\\partial y} = -\\frac{ {{B}}({{y0}})}{ {{C}}({{z0}})} = {{zy:3}}$",
+              "answers": [
+                {
+                  "label": "dz/dy",
+                  "value": "zy",
+                  "unit": "",
+                  "dp": 3,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PD1P3",
+          "type": "numeric",
+          "vars": {
+            "k": {
+              "pick": [
+                2,
+                3,
+                4
+              ]
+            },
+            "x0": {
+              "min": 2,
+              "max": 5,
+              "step": 1
+            },
+            "y0": {
+              "pick": [
+                -3,
+                -2,
+                -1,
+                1,
+                2,
+                3
+              ]
+            },
+            "dx": {
+              "pick": [
+                -0.03,
+                -0.02,
+                0.02,
+                0.03,
+                0.04
+              ]
+            },
+            "dy": {
+              "pick": [
+                -0.02,
+                -0.01,
+                0.01,
+                0.02,
+                0.03
+              ]
+            }
+          },
+          "calc": {
+            "x1": "x0 + dx",
+            "y1": "y0 + dy",
+            "zx": "2*x0 - y0",
+            "zy": "-x0 + 2*k*y0",
+            "dz": "zx*dx + zy*dy",
+            "z0": "x0^2 - x0*y0 + k*y0^2",
+            "z1": "x1^2 - x1*y1 + k*y1^2",
+            "delta_z": "z1 - z0"
+          },
+          "ensure": [
+            "abs(dz) > 0.02",
+            "abs(delta_z) > 0.02"
+          ],
+          "stem": "For the surface $z = x^2 - xy + {{k}}y^2$, the point $(x, y)$ moves from $({{x0}}, {{y0}})$ to $({{x1:2}}, {{y1:2}})$.",
+          "parts": [
+            {
+              "ask": "Compute the total differential $dz$ at $({{x0}}, {{y0}})$.",
+              "hint": "Find $z_x = 2x - y$ and $z_y = -x + 2({{k}})y$ at $({{x0}}, {{y0}})$, then compute $dz = z_x\\,dx + z_y\\,dy$.",
+              "work": "$z_x = {{zx:0}}$, $z_y = {{zy:0}}$; $dz = ({{zx:0}})({{dx:2}}) + ({{zy:0}})({{dy:2}}) = {{dz:4}}$",
+              "answers": [
+                {
+                  "label": "dz",
+                  "value": "dz",
+                  "unit": "",
+                  "dp": 4,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Compute the exact increment $\\Delta z = z({{x1:2}}, {{y1:2}}) - z({{x0}}, {{y0}})$.",
+              "hint": "Evaluate $z_0$ at $({{x0}}, {{y0}})$ and $z_1$ at $({{x1:2}}, {{y1:2}})$, then subtract $z_1 - z_0$.",
+              "work": "$z_0 = {{z0:4}}$, $z_1 = {{z1:4}}$, so $\\Delta z = {{z1:4}} - {{z0:4}} = {{delta_z:4}}$",
+              "answers": [
+                {
+                  "label": "Delta z",
+                  "value": "delta_z",
+                  "unit": "",
+                  "dp": 4,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PD1P4",
+          "type": "numeric",
+          "vars": {
+            "V": {
+              "min": 100,
+              "max": 240,
+              "step": 10
+            },
+            "R": {
+              "min": 12,
+              "max": 48,
+              "step": 4
+            },
+            "dV": {
+              "min": 0.5,
+              "max": 3.0,
+              "step": 0.5
+            },
+            "dR": {
+              "min": 0.1,
+              "max": 0.8,
+              "step": 0.1
+            }
+          },
+          "calc": {
+            "P0": "V^2 / R",
+            "dP_dV": "2*V / R",
+            "dP_dR": "-V^2 / R^2",
+            "dP_max": "abs(dP_dV)*dV + abs(dP_dR)*dR",
+            "pct_err": "(2*(dV/V) + (dR/R)) * 100"
+          },
+          "ensure": [
+            "P0 >= 200",
+            "P0 <= 3000",
+            "pct_err < 12"
+          ],
+          "stem": "Electrical power dissipated in a resistor is $P = V^2 / R$. The measured voltage is $V = {{V}} \\pm {{dV:1}}\\text{ V}$ and the resistance is $R = {{R}} \\pm {{dR:1}}\\ \\Omega$.",
+          "parts": [
+            {
+              "ask": "Estimate the maximum possible absolute error $|dP|_{\\max}$ in W.",
+              "hint": "Use $|dP|_{\\max} = |\\partial P/\\partial V|\\,|\\Delta V| + |\\partial P/\\partial R|\\,|\\Delta R|$ with $\\partial P/\\partial V = 2V/R$ and $\\partial P/\\partial R = -V^2/R^2$. Take absolute values so both terms add.",
+              "work": "$|\\partial P/\\partial V| = {{dP_dV:3}}\\text{ W/V}$, $|\\partial P/\\partial R| = |{{dP_dR:3}}|\\text{ W}/\\Omega$; $|dP|_{\\max} = ({{dP_dV:3}})({{dV:1}}) + |{{dP_dR:3}}|({{dR:1}}) = {{dP_max:2}}\\text{ W}$",
+              "answers": [
+                {
+                  "label": "|dP|_max",
+                  "value": "dP_max",
+                  "unit": "W",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Estimate the maximum possible percentage error in $P$ (in %).",
+              "hint": "From $\\ln P = 2\\ln V - \\ln R$, sum $|2|(\\Delta V/V) + |-1|(\\Delta R/R)$ and multiply by $100\\%$.",
+              "work": "$\\text{Max \\% error} = \\left(2\\cdot\\frac{ {{dV:1}} }{ {{V}} } + \\frac{ {{dR:1}} }{ {{R}} }\\right)\\times 100\\% = {{pct_err:2}}\\%$",
+              "answers": [
+                {
+                  "label": "Max % error",
+                  "value": "pct_err",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PD1P5",
+          "type": "numeric",
+          "vars": {
+            "r": {
+              "min": 10,
+              "max": 30,
+              "step": 2
+            },
+            "h": {
+              "min": 25,
+              "max": 60,
+              "step": 5
+            },
+            "dr": {
+              "min": 0.5,
+              "max": 3.0,
+              "step": 0.5
+            },
+            "dh": {
+              "min": -5.0,
+              "max": -1.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "dV_dr": "2*pi*r*h",
+            "dV_dh": "pi*r^2",
+            "dVdt": "dV_dr*dr + dV_dh*dh"
+          },
+          "ensure": [
+            "abs(dVdt) > 15"
+          ],
+          "stem": "A right circular cylinder ($V = \\pi r^2 h$) has instantaneous radius $r = {{r}}\\text{ in}$ increasing at $dr/dt = {{dr:1}}\\text{ in/s}$ and height $h = {{h}}\\text{ in}$ changing at $dh/dt = {{dh:1}}\\text{ in/s}$.",
+          "parts": [
+            {
+              "ask": "Use the multivariable chain rule to find the rate of change of volume $dV/dt$ in $\\text{in}^3/\\text{s}$ (keep the sign).",
+              "hint": "$\\frac{dV}{dt} = \\frac{\\partial V}{\\partial r}\\frac{dr}{dt} + \\frac{\\partial V}{\\partial h}\\frac{dh}{dt} = (2\\pi rh)\\frac{dr}{dt} + (\\pi r^2)\\frac{dh}{dt}$.",
+              "work": "$\\frac{dV}{dt} = 2\\pi({{r}})({{h}})({{dr:1}}) + \\pi({{r}})^2({{dh:1}}) = {{dVdt:2}}\\text{ in}^3/\\text{s}$",
+              "answers": [
+                {
+                  "label": "dV/dt",
+                  "value": "dVdt",
+                  "unit": "in^3/s",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PD1P6",
+          "type": "numeric",
+          "vars": {
+            "T0": {
+              "pick": [
+                80,
+                100,
+                120,
+                150
+              ]
+            },
+            "a": {
+              "pick": [
+                1,
+                2,
+                3
+              ]
+            },
+            "b": {
+              "pick": [
+                1,
+                2,
+                3
+              ]
+            },
+            "x0": {
+              "min": 1,
+              "max": 4,
+              "step": 1
+            },
+            "y0": {
+              "min": 1,
+              "max": 4,
+              "step": 1
+            },
+            "vx": {
+              "pick": [
+                3,
+                4,
+                5,
+                6,
+                8
+              ]
+            },
+            "vy": {
+              "pick": [
+                4,
+                5,
+                8,
+                12,
+                15
+              ]
+            }
+          },
+          "calc": {
+            "qx": "x0 + vx",
+            "qy": "y0 + vy",
+            "Tx": "-2*a*x0",
+            "Ty": "-2*b*y0",
+            "v_mag": "sqrt(vx^2 + vy^2)",
+            "DuT": "(Tx*vx + Ty*vy) / v_mag",
+            "grad_mag": "sqrt(Tx^2 + Ty^2)"
+          },
+          "ensure": [
+            "grad_mag > 1",
+            "abs(DuT) < grad_mag"
+          ],
+          "stem": "The temperature on a metal plate is $T(x, y) = {{T0}} - {{a}}x^2 - {{b}}y^2$ (in ${}^\\circ\\text{C}$, with $x, y$ in m). Consider the point $P({{x0}}, {{y0}})$ and the target point $Q({{qx}}, {{qy}})$.",
+          "parts": [
+            {
+              "ask": "Find the directional derivative $D_{\\mathbf{u}} T$ at $P({{x0}}, {{y0}})$ in the direction toward $Q({{qx}}, {{qy}})$ in ${}^\\circ\\text{C/m}$.",
+              "hint": "Compute $\\nabla T = \\langle -2({{a}})x, -2({{b}})y \\rangle$ at $P$, normalize $\\mathbf{v} = \\overrightarrow{PQ} = \\langle {{vx}}, {{vy}} \\rangle$ by $\\|\\mathbf{v}\\|$, and take $\\nabla T \\cdot \\mathbf{u}$.",
+              "work": "$\\nabla T = \\langle {{Tx:0}}, {{Ty:0}} \\rangle$, $\\|\\mathbf{v}\\| = {{v_mag:3}}$, so $D_{\\mathbf{u}} T = \\frac{({{Tx:0}})({{vx}}) + ({{Ty:0}})({{vy}})}{ {{v_mag:3}} } = {{DuT:3}}\\ {}^\\circ\\text{C/m}$",
+              "answers": [
+                {
+                  "label": "D_u T",
+                  "value": "DuT",
+                  "unit": "degC/m",
+                  "dp": 3,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the maximum rate of temperature increase (steepest ascent) at $P({{x0}}, {{y0}})$ in ${}^\\circ\\text{C/m}$.",
+              "hint": "Steepest ascent equals $+\\|\\nabla T(P)\\| = \\sqrt{T_x^2 + T_y^2}$.",
+              "work": "$\\|\\nabla T\\| = \\sqrt{({{Tx:0}})^2 + ({{Ty:0}})^2} = {{grad_mag:3}}\\ {}^\\circ\\text{C/m}$",
+              "answers": [
+                {
+                  "label": "|grad T|",
+                  "value": "grad_mag",
+                  "unit": "degC/m",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PD1P7",
+          "type": "numeric",
+          "vars": {
+            "V": {
+              "min": 16,
+              "max": 200,
+              "step": 4
+            }
+          },
+          "calc": {
+            "x_opt": "(2*V)^(1/3)",
+            "z_opt": "x_opt / 2",
+            "S_min": "3 * x_opt^2"
+          },
+          "ensure": [
+            "x_opt > 1"
+          ],
+          "stem": "An open-top rectangular tank must hold a fixed volume of $V = {{V}}\\text{ m}^3$. Use two-variable optimization ($S = xy + 2xz + 2yz$ with $z = V/(xy)$) to minimize the total inner surface area.",
+          "parts": [
+            {
+              "ask": "Find the optimal base side length $x = y$ in m.",
+              "hint": "Eliminate $z$ to get $S(x, y) = xy + 2V/y + 2V/x$, then solve $S_x = 0$ and $S_y = 0$ to obtain $x = y = (2V)^{1/3}$.",
+              "work": "$x = y = (2 \\cdot {{V}})^{1/3} = {{x_opt:3}}\\text{ m}$ (with height $z = x/2 = {{z_opt:3}}\\text{ m}$)",
+              "answers": [
+                {
+                  "label": "x",
+                  "value": "x_opt",
+                  "unit": "m",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the minimum inner surface area $S_{\\min}$ in $\\text{m}^2$.",
+              "hint": "Substitute $y = x$ and $z = x/2$ into $S = xy + 2xz + 2yz = 3x^2$.",
+              "work": "$S_{\\min} = 3({{x_opt:3}})^2 = {{S_min:2}}\\text{ m}^2$",
+              "answers": [
+                {
+                  "label": "S_min",
+                  "value": "S_min",
+                  "unit": "m^2",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "PD1T1",
+          "type": "recall",
+          "ask": "Level curve and level surface",
+          "reveal": "A level curve is the set of points in the $xy$-plane where $f(x, y) = c$ (such as an isotherm or contour). A level surface is the set of points in $\\mathbb{R}^3$ where $F(x, y, z) = c$ (such as an ellipsoid or isothermal surface)."
+        },
+        {
+          "id": "PD1T2",
+          "type": "recall",
+          "ask": "First-order partial derivative (and trace slope)",
+          "reveal": "The rate of change of a multivariable function with respect to one variable while all other independent variables are held constant. Geometrically, $f_x(x_0, y_0)$ is the tangent slope of the surface trace cut by the vertical plane $y = y_0$."
+        },
+        {
+          "id": "PD1T3",
+          "type": "recall",
+          "ask": "Mixed second partial derivative",
+          "reveal": "A second partial derivative taken with respect to two different variables: $f_{xy} = (f_x)_y = \\partial^2 f / (\\partial y\\,\\partial x)$ differentiates $x$ first, then $y$."
+        },
+        {
+          "id": "PD1T4",
+          "type": "recall",
+          "ask": "Clairaut's (Schwarz's) Theorem",
+          "reveal": "If $f_{xy}$ and $f_{yx}$ are continuous on an open disk containing $(a, b)$, then the order of differentiation does not matter: $f_{xy}(a, b) = f_{yx}(a, b)$."
+        },
+        {
+          "id": "PD1T5",
+          "type": "recall",
+          "ask": "Harmonic function",
+          "reveal": "A twice-continuously-differentiable function $u(x, y)$ that satisfies 2D Laplace's equation, $u_{xx} + u_{yy} = 0$ (governing steady-state heat conduction and irrotational potential flow)."
+        },
+        {
+          "id": "PD1T6",
+          "type": "recall",
+          "ask": "Differentiable function of two variables",
+          "reveal": "A surface $z = f(x, y)$ that is locally flat enough at $(a, b)$ that $\\Delta z$ matches the tangent-plane increment $f_x\\,\\Delta x + f_y\\,\\Delta y$ with error vanishing faster than $\\sqrt{(\\Delta x)^2 + (\\Delta y)^2}$. Continuous first partials on an open disk guarantee differentiability."
+        },
+        {
+          "id": "PD1T7",
+          "type": "recall",
+          "ask": "Total differential ($dz$)",
+          "reveal": "The linear rise $dz = f_x\\,dx + f_y\\,dy$ along the tangent plane over independent increments $dx = \\Delta x$ and $dy = \\Delta y$, used to approximate $\\Delta z$ and bound measurement errors."
+        },
+        {
+          "id": "PD1T8",
+          "type": "recall",
+          "ask": "Gradient vector ($\\nabla f$)",
+          "reveal": "The vector of first partial derivatives $\\langle f_x, f_y \\rangle$ (or $\\langle F_x, F_y, F_z \\rangle$). Whenever nonzero, it points in the direction of steepest ascent and is orthogonal to the level curve or level surface."
+        },
+        {
+          "id": "PD1T9",
+          "type": "recall",
+          "ask": "Directional derivative ($D_{\\mathbf{u}} f$)",
+          "reveal": "The instantaneous rate of change of $f$ at a point in the direction of a unit vector $\\mathbf{u}$ ($\\|\\mathbf{u}\\| = 1$), computed by $D_{\\mathbf{u}} f = \\nabla f \\cdot \\mathbf{u}$."
+        },
+        {
+          "id": "PD1T10",
+          "type": "recall",
+          "ask": "Critical point and saddle point of $f(x, y)$",
+          "reveal": "A critical point is an interior point $(a, b)$ where $f_x = f_y = 0$ (or a first partial does not exist). A saddle point is a stationary point where the surface curves upward along one cross-section and downward along another ($D < 0$), so it is neither a local maximum nor a local minimum."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "PD1C1",
+          "type": "recall",
+          "ask": "If $\\lim_{(x, y) \\to (0, 0)} f(x, y)$ gives the same value along $y = 0$ and along $y = x$, does that prove the 2D limit exists?",
+          "reveal": "No. Testing two paths can only prove a limit does not exist (if they disagree). Infinitely many curved paths remain unchecked, so matching along two lines never proves existence."
+        },
+        {
+          "id": "PD1C2",
+          "type": "recall",
+          "ask": "If both first partial derivatives $f_x(a, b)$ and $f_y(a, b)$ exist at a point, is $f(x, y)$ guaranteed to be continuous and differentiable there?",
+          "reveal": "No. Existence of $f_x$ and $f_y$ only checks slopes along the coordinate axes and does not constrain diagonal paths. Differentiability is guaranteed if $f_x$ and $f_y$ exist and are continuous on an open disk containing $(a, b)$."
+        },
+        {
+          "id": "PD1C3",
+          "type": "recall",
+          "ask": "Why do negative partial derivatives (such as $\\partial P/\\partial R = -V^2/R^2$ in $P = V^2/R$) still add rather than subtract in the worst-case error formula $|dP|_{\\max}$?",
+          "reveal": "Tolerances $\\pm \\Delta V$ and $\\pm \\Delta R$ allow each measurement to err in either direction. Overestimating $V$ ($+\\Delta V$) and underestimating $R$ ($-\\Delta R$) both push $P$ upward, so taking absolute values of every term captures the true worst-case bound."
+        },
+        {
+          "id": "PD1C4",
+          "type": "recall",
+          "ask": "For an equation of state $F(P, V, T) = 0$, why does $(\\partial P/\\partial V)_T (\\partial V/\\partial T)_P (\\partial T/\\partial P)_V$ equal $-1$ instead of $+1$?",
+          "reveal": "Each partial derivative holds a different third variable constant, so the differentials do not cancel like ordinary fractions. Substituting $-F_V/F_P$, $-F_T/F_V$, and $-F_P/F_T$ leaves three minus signs, giving Euler's cyclic identity $-1$."
+        },
+        {
+          "id": "PD1C5",
+          "type": "recall",
+          "ask": "What happens if you compute a directional derivative as $\\nabla f \\cdot \\mathbf{v}$ without dividing $\\mathbf{v}$ by $\\|\\mathbf{v}\\|$?",
+          "reveal": "The result is multiplied by $\\|\\mathbf{v}\\|$ instead of measuring change per unit distance. A quick sanity check is that $|D_{\\mathbf{u}} f|$ can never exceed $\\|\\nabla f\\|$."
+        },
+        {
+          "id": "PD1C6",
+          "type": "recall",
+          "ask": "Why is the normal vector to an explicit surface $z = f(x, y)$ equal to $\\langle f_x, f_y, -1 \\rangle$ rather than $\\langle f_x, f_y, +1 \\rangle$?",
+          "reveal": "Rewriting the explicit surface as a level surface $F(x, y, z) = f(x, y) - z = 0$ gives $F_z = -1$, so $\\nabla F = \\langle f_x, f_y, -1 \\rangle$."
+        },
+        {
+          "id": "PD1C7",
+          "type": "recall",
+          "ask": "At a stationary point where $f_{xx}$ and $f_{yy}$ have opposite signs, how can you classify the point immediately without computing $f_{xy}$?",
+          "reveal": "Because $f_{xx}f_{yy} < 0$ and $-f_{xy}^2 \\le 0$, the Hessian discriminant $D = f_{xx}f_{yy} - f_{xy}^2$ is automatically negative, guaranteeing a saddle point."
+        },
+        {
+          "id": "PD1C8",
+          "type": "recall",
+          "ask": "If the Second Partials Test yields $D(a, b) = 0$ at a stationary point, does that mean $(a, b)$ is neither a maximum nor a minimum?",
+          "reveal": "No. $D = 0$ means the test is inconclusive, so you must inspect $f(x, y) - f(a, b)$ directly. For example, $f(x, y) = x^4 + y^4$ has $D(0, 0) = 0$ yet $(0, 0)$ is a strict global minimum."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,971 @@
+{
+  "id": "econ-evaluating-engineering-alternatives",
+  "title": "Evaluating Engineering Alternatives",
+  "lesson": "Evaluating Engineering Alternatives",
+  "subject": "Engineering Economics",
+  "reviewer": "Evaluating Engineering Alternatives - Reviewer",
+  "solvingGuide": "## Spot it\n- Look for MARR (discount rate or required return), first cost $P$, salvage value $S$, life $n$, annual revenue or O&M, and whether options are mutually exclusive or independent.\n- Unequal lives: \"which is cheaper\" or \"how much can be paid\" across different lifespans, or \"permanent\" / \"perpetual\" (capitalized cost).\n- Rate of return: \"prospective return\", \"IRR\", multiple sign changes (ERR/MIRR), or two or more machines at different first costs (incremental ROR).\n- Payback and public works: \"payback\", \"payout period\", \"discounted payback\", or government projects with benefits $B$, disbenefits $D$, and costs $C$.\n\n## 3-Minute Steps\n1. Equal lives: compute $PW$ (or $FW$ or $AW$) at MARR; accept if $\\ge 0$, or pick the highest $PW$ (smallest $PW$ of cost for cost alternatives).\n2. Unequal lives: compute $EUAC = CR + \\text{operating costs}$ over one cycle of each asset ($CR = P(A/P,i,n) - S(A/F,i,n)$), or use LCM for short cycles, or cut off at a stated study period with market value. For infinite life, $CC = EUAC/i = P_0 + A/i + R(A/F,i,k)/i$.\n3. Single-project ROR: set $PW(i)=0$; without salvage solve $(P/A,i,n)=P/A$ and interpolate; with salvage or uneven flows, bracket $PW_1>0$ and $PW_2<0$ one to two points apart and interpolate. For multiple sign changes, compute ERR.\n4. Mutually exclusive ROR or B/C: order by increasing first cost, eliminate any option failing MARR or $B/C<1$, then test increments (higher cost minus lower cost) until one defender remains.\n5. Payback and B/C: simple payback is $P/A$ (Mandawe payout is $(P-S)/A$); discounted payback is $-\\ln[1-Pi/A]/\\ln(1+i)$. Conventional $B/C=(B-D)/(C_{\\text{cap}}+C_{\\text{O\\&M}})$; modified (Mandawe) $B/C=(B-D-C_{\\text{O\\&M}})/C_{\\text{cap}}$.\n\n## Traps\n- Never compare $PW$ across unequal lives without LCM replacement chains or a common study period.\n- Salvage reduces capital recovery via $-S(A/F,i,n)$, never annual operating cost.\n- Two-rate problems: charge loan interest $P i_{\\text{loan}}$ on capital and use the sinking-fund rate $i_{\\text{sf}}$ only for $(P-S)(A/F,i_{\\text{sf}},n)$.\n- Never rank mutually exclusive alternatives by highest standalone IRR or highest standalone B/C; use incremental analysis.\n- Disbenefits are subtracted from benefits in the numerator; conventional and modified B/C differ in magnitude but always agree on accept/reject.\n\n## Sanity check\n- $PW$, $FW$, and $AW$ always give the exact same ranking over a common service period ($FW = PW(F/P,i,n)$ and $AW = PW(A/P,i,n)$).\n- Linear interpolation of IRR on a convex $PW$ curve runs slightly higher than the exact root.\n- Discounted payback is always longer than simple payback, and $B/C > 1$ is equivalent to $B - D - C > 0$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "EEAF1",
+          "type": "recall",
+          "ask": "Present worth ($PW$) of a cash flow series and its equivalence links to $FW$ and $AW$ over the same service period",
+          "reveal": "$$PW = \\sum_{t=0}^{n} \\frac{C_t}{(1+i)^t}, \\qquad FW = PW(F/P,i,n), \\qquad AW = PW(A/P,i,n)$$ in pesos (at $t=0$ for $PW$), where $i$ is the MARR."
+        },
+        {
+          "id": "EEAF2",
+          "type": "recall",
+          "ask": "Future worth ($FW$) of a cash flow series at MARR $i$ over $n$ years",
+          "reveal": "$$FW = \\sum_{t=0}^{n} C_t(1+i)^{n-t} = PW(F/P,i,n)$$ in pesos at time $n$. A single project is acceptable when $FW \\ge 0$."
+        },
+        {
+          "id": "EEAF3",
+          "type": "recall",
+          "ask": "Three algebraically identical forms of Capital Recovery ($CR$) for first cost $P$, salvage $S$, life $n$, and rate $i$",
+          "reveal": "$$CR = P(A/P,i,n) - S(A/F,i,n) = (P - S)(A/P,i,n) + Si = (P - S)(A/F,i,n) + Pi$$ in pesos per year (using $(A/P) = (A/F) + i$)."
+        },
+        {
+          "id": "EEAF4",
+          "type": "recall",
+          "ask": "Equivalent Uniform Annual Cost ($EUAC$) and Annual Worth ($AW$)",
+          "reveal": "$$EUAC = CR + \\text{annual operating costs}, \\qquad AW = \\text{annual revenue} - EUAC$$ in pesos per year. Accept a single project when $AW \\ge 0$."
+        },
+        {
+          "id": "EEAF5",
+          "type": "recall",
+          "ask": "Two-rate annual cost when capital is borrowed at loan rate $i_{\\text{loan}}$ and the replacement sinking fund earns $i_{\\text{sf}}$",
+          "reveal": "$$AC = P i_{\\text{loan}} + (P - S)(A/F, i_{\\text{sf}}, n) + \\text{O\\&M} + \\text{tax}$$ in pesos per year. Each rate stays tied to its own role."
+        },
+        {
+          "id": "EEAF6",
+          "type": "recall",
+          "ask": "Capitalized cost ($CC$) with first cost $P_0$, perpetual annual cost $A$, and renewal $R$ every $k$ years, plus its link to $EUAC$",
+          "reveal": "$$CC = P_0 + \\frac{A}{i} + \\frac{R(A/F,i,k)}{i} = \\frac{EUAC}{i}$$ in pesos at time $0$."
+        },
+        {
+          "id": "EEAF7",
+          "type": "recall",
+          "ask": "Internal rate of return ($i^*$) defining equation and linear interpolation formulas (by $PW$ and by factor $f$)",
+          "reveal": "$$\\sum_{t=0}^{n} \\frac{C_t}{(1+i^*)^t} = 0, \\qquad i = i_1 + (i_2 - i_1)\\frac{PW_1}{PW_1 - PW_2} = i_1 + (i_2 - i_1)\\frac{f_1 - f}{f_1 - f_2}$$ with trial rates $i_1, i_2$ bracketing the root 1 to 2 percentage points apart."
+        },
+        {
+          "id": "EEAF8",
+          "type": "recall",
+          "ask": "Accounting rate of return (no life given) and Mandawe's sinking-fund ROR method",
+          "reveal": "$$\\text{ROR}_{\\text{acct}} = \\frac{\\text{net annual profit}}{\\text{total investment}}$$ (including working capital). Mandawe's ROR subtracts sinking-fund depreciation $(P-S)(A/F,i,n)$ plus O&M and taxes from annual revenue before dividing by $P$."
+        },
+        {
+          "id": "EEAF9",
+          "type": "recall",
+          "ask": "External rate of return ($\\text{ERR}$) with external rate $\\varepsilon$ for receipts $R_t$ and costs $K_t$",
+          "reveal": "$$\\text{ERR} = \\left[\\frac{\\sum_{\\text{receipts}} R_t(1+\\varepsilon)^{n-t}}{\\sum_{\\text{costs}} K_t(1+\\varepsilon)^{-t}}\\right]^{1/n} - 1$$ Accept when $\\text{ERR} \\ge \\text{MARR}$."
+        },
+        {
+          "id": "EEAF10",
+          "type": "recall",
+          "ask": "Simple payback period (plain textbook form) versus Mandawe's payout period with salvage value $S$",
+          "reveal": "$$n_p = \\frac{\\text{investment}}{\\text{net annual cash flow}} \\quad (\\text{plain}), \\qquad n_p = \\frac{\\text{investment} - S}{\\text{net annual cash flow}} \\quad (\\text{Mandawe})$$ in years."
+        },
+        {
+          "id": "EEAF11",
+          "type": "recall",
+          "ask": "Closed-form discounted payback period for first cost $P$, uniform net annual cash flow $A$, and MARR $i$",
+          "reveal": "$$n = -\\frac{\\ln[1 - Pi/A]}{\\ln(1 + i)}$$ in years (valid when $A > Pi$)."
+        },
+        {
+          "id": "EEAF12",
+          "type": "recall",
+          "ask": "Conventional, modified (Mandawe), and incremental benefit-cost ($B/C$) ratios with benefits $B$ and disbenefits $D$",
+          "reveal": "$$\\left(\\frac{B}{C}\\right)_{\\text{conv}} = \\frac{B - D}{C_{\\text{cap}} + C_{\\text{O\\&M}}}, \\qquad \\left(\\frac{B}{C}\\right)_{\\text{mod}} = \\frac{B - D - C_{\\text{O\\&M}}}{C_{\\text{cap}}}, \\qquad \\frac{\\Delta(B - D)}{\\Delta C} \\ge 1$$ with all quantities on the same PW or AW basis."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "EEAP1",
+          "type": "numeric",
+          "vars": {
+            "P": {
+              "min": 180000,
+              "max": 400000,
+              "step": 10000
+            },
+            "rev": {
+              "min": 120000,
+              "max": 260000,
+              "step": 5000
+            },
+            "om": {
+              "min": 50000,
+              "max": 110000,
+              "step": 5000
+            },
+            "s_pct": {
+              "pick": [
+                8,
+                10,
+                12,
+                15
+              ]
+            },
+            "tax_pct": {
+              "pick": [
+                2,
+                3,
+                4,
+                5
+              ]
+            },
+            "n": {
+              "pick": [
+                5,
+                6,
+                8,
+                10
+              ]
+            },
+            "i_pct": {
+              "pick": [
+                15,
+                18,
+                20,
+                22,
+                25
+              ]
+            }
+          },
+          "calc": {
+            "i": "i_pct / 100",
+            "S": "P * s_pct / 100",
+            "out_yr": "om + P * tax_pct / 100",
+            "PA": "(1 - (1 + i)^(-n)) / i",
+            "PF": "(1 + i)^(-n)",
+            "FP": "(1 + i)^n",
+            "PW_in": "rev * PA + S * PF",
+            "PW_out": "P + out_yr * PA",
+            "NPW": "PW_in - PW_out",
+            "NFW": "NPW * FP"
+          },
+          "ensure": [
+            "rev > out_yr + 15000",
+            "abs(NPW) > 500",
+            "NPW > -180000",
+            "NPW < 180000"
+          ],
+          "stem": "A proposed plant investment of P{{P}} will generate uniform annual revenue of P{{rev}} for {{n}} years and have a salvage value of {{s_pct}}% of first cost. Annual O&M is P{{om}}, and annual taxes and insurance are {{tax_pct}}% of first cost. The company's MARR is {{i_pct}}% before income taxes.",
+          "parts": [
+            {
+              "ask": "Find the net present worth (NPW) of the project in pesos.",
+              "hint": "Compute $S$, total annual outflow $\\text{O\\&M} + \\text{tax}$, then $NPW = \\text{rev}(P/A,i,n) + S(P/F,i,n) - P - \\text{out}_{\\text{yr}}(P/A,i,n)$.",
+              "work": "$S = {{S:2}}$, $\\text{out}_{\\text{yr}} = {{om}} + {{P}}({{tax_pct}}/100) = {{out_yr:2}}$. $(P/A, {{i_pct}}\\%, {{n}}) = {{PA:5}}$, $(P/F, {{i_pct}}\\%, {{n}}) = {{PF:5}}$. $PW_{\\text{in}} = {{PW_in:2}}$, $PW_{\\text{out}} = {{PW_out:2}}$, so $NPW = {{NPW:2}}$ pesos.",
+              "answers": [
+                {
+                  "label": "NPW",
+                  "value": "NPW",
+                  "unit": "pesos",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the equivalent net future worth (NFW) at year {{n}} in pesos.",
+              "hint": "$NFW = NPW(F/P, i, n) = NPW(1+i)^n$",
+              "work": "$(F/P, {{i_pct}}\\%, {{n}}) = {{FP:5}}$, so $NFW = ({{NPW:2}})({{FP:5}}) = {{NFW:2}}$ pesos.",
+              "answers": [
+                {
+                  "label": "NFW",
+                  "value": "NFW",
+                  "unit": "pesos",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EEAP2",
+          "type": "numeric",
+          "vars": {
+            "P1": {
+              "min": 40000,
+              "max": 120000,
+              "step": 5000
+            },
+            "S1": {
+              "min": 4000,
+              "max": 16000,
+              "step": 2000
+            },
+            "n1": {
+              "pick": [
+                4,
+                5,
+                6,
+                8
+              ]
+            },
+            "M1": {
+              "min": 3000,
+              "max": 9000,
+              "step": 1000
+            },
+            "S2": {
+              "min": 6000,
+              "max": 20000,
+              "step": 2000
+            },
+            "n2": {
+              "pick": [
+                8,
+                10,
+                12,
+                15
+              ]
+            },
+            "M2": {
+              "min": 2000,
+              "max": 7000,
+              "step": 1000
+            },
+            "i_pct": {
+              "pick": [
+                6,
+                8,
+                10,
+                12
+              ]
+            }
+          },
+          "calc": {
+            "i": "i_pct / 100",
+            "AP1": "i * (1 + i)^n1 / ((1 + i)^n1 - 1)",
+            "AF1": "i / ((1 + i)^n1 - 1)",
+            "AP2": "i * (1 + i)^n2 / ((1 + i)^n2 - 1)",
+            "AF2": "i / ((1 + i)^n2 - 1)",
+            "CR1": "P1 * AP1 - S1 * AF1",
+            "EUAC1": "CR1 + M1",
+            "P2_max": "(EUAC1 - M2 + S2 * AF2) / AP2"
+          },
+          "ensure": [
+            "n2 > n1",
+            "S1 < P1 * 0.35",
+            "M2 <= M1",
+            "P2_max > P1 + 2000",
+            "P2_max < 450000"
+          ],
+          "stem": "Machine 1 costs P{{P1}}, lasts {{n1}} years with a salvage value of P{{S1}}, and requires P{{M1}} per year in maintenance. A longer-lived Machine 2 lasts {{n2}} years with a salvage value of P{{S2}} and maintenance of P{{M2}} per year. Money is worth {{i_pct}}% (repeatability assumed).",
+          "parts": [
+            {
+              "ask": "Find the capital recovery ($CR_1$) and equivalent uniform annual cost ($EUAC_1$) of Machine 1 in pesos/yr.",
+              "hint": "$CR_1 = P_1(A/P,i,n_1) - S_1(A/F,i,n_1)$ and $EUAC_1 = CR_1 + M_1$.",
+              "work": "$(A/P, {{i_pct}}\\%, {{n1}}) = {{AP1:6}}$, $(A/F, {{i_pct}}\\%, {{n1}}) = {{AF1:6}}$. $CR_1 = {{P1}}({{AP1:6}}) - {{S1}}({{AF1:6}}) = {{CR1:2}}$ pesos/yr; $EUAC_1 = {{CR1:2}} + {{M1}} = {{EUAC1:2}}$ pesos/yr.",
+              "answers": [
+                {
+                  "label": "CR_1",
+                  "value": "CR1",
+                  "unit": "pesos/yr",
+                  "dp": 2
+                },
+                {
+                  "label": "EUAC_1",
+                  "value": "EUAC1",
+                  "unit": "pesos/yr",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "What is the maximum first cost the firm can afford to pay for Machine 2 so both machines have the same annual cost?",
+              "hint": "Set $P_2(A/P,i,n_2) - S_2(A/F,i,n_2) + M_2 = EUAC_1$ and solve for $P_2$.",
+              "work": "$(A/P, {{i_pct}}\\%, {{n2}}) = {{AP2:6}}$, $(A/F, {{i_pct}}\\%, {{n2}}) = {{AF2:6}}$. $P_2 = ({{EUAC1:2}} - {{M2}} + {{S2}} \\times {{AF2:6}}) / {{AP2:6}} = {{P2_max:2}}$ pesos.",
+              "answers": [
+                {
+                  "label": "P_2",
+                  "value": "P2_max",
+                  "unit": "pesos",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EEAP3",
+          "type": "numeric",
+          "vars": {
+            "P": {
+              "min": 480000,
+              "max": 920000,
+              "step": 40000
+            },
+            "S": {
+              "pick": [
+                0,
+                40000,
+                60000,
+                80000
+              ]
+            },
+            "n": {
+              "pick": [
+                8,
+                10,
+                12,
+                15
+              ]
+            },
+            "M": {
+              "min": 40000,
+              "max": 100000,
+              "step": 10000
+            },
+            "i_loan_pct": {
+              "pick": [
+                12,
+                15,
+                18,
+                20
+              ]
+            },
+            "i_sf_pct": {
+              "pick": [
+                8,
+                10,
+                12,
+                14,
+                16
+              ]
+            },
+            "tax_pct": {
+              "pick": [
+                1,
+                2,
+                3
+              ]
+            }
+          },
+          "calc": {
+            "i_loan": "i_loan_pct / 100",
+            "i_sf": "i_sf_pct / 100",
+            "AF_sf": "i_sf / ((1 + i_sf)^n - 1)",
+            "int_cost": "P * i_loan",
+            "sf_dep": "(P - S) * AF_sf",
+            "tax_cost": "P * tax_pct / 100",
+            "AC": "int_cost + sf_dep + M + tax_cost"
+          },
+          "ensure": [
+            "i_loan_pct > i_sf_pct",
+            "S < P * 0.25"
+          ],
+          "stem": "An ice plant evaluates equipment with first cost P{{P}}, salvage value P{{S}}, useful life {{n}} years, and annual maintenance P{{M}}. Capital is borrowed at {{i_loan_pct}}% per year, a replacement sinking fund earns {{i_sf_pct}}% compounded annually, and annual tax is {{tax_pct}}% of first cost.",
+          "parts": [
+            {
+              "ask": "Find the required annual sinking-fund deposit in pesos/yr.",
+              "hint": "Use the sinking-fund rate $i_{\\text{sf}}$: $d = (P - S)(A/F, i_{\\text{sf}}, n)$.",
+              "work": "$(A/F, {{i_sf_pct}}\\%, {{n}}) = {{AF_sf:7}}$, so $d = ({{P}} - {{S}})({{AF_sf:7}}) = {{sf_dep:2}}$ pesos/yr.",
+              "answers": [
+                {
+                  "label": "Sinking-fund deposit",
+                  "value": "sf_dep",
+                  "unit": "pesos/yr",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the total equivalent annual cost in pesos/yr.",
+              "hint": "$AC = P i_{\\text{loan}} + d + M + \\text{tax}$ (interest uses the loan rate, not the sinking-fund rate).",
+              "work": "Interest $= {{int_cost:2}}$, tax $= {{tax_cost:2}}$, so $AC = {{int_cost:2}} + {{sf_dep:2}} + {{M}} + {{tax_cost:2}} = {{AC:2}}$ pesos/yr.",
+              "answers": [
+                {
+                  "label": "Annual cost",
+                  "value": "AC",
+                  "unit": "pesos/yr",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EEAP4",
+          "type": "numeric",
+          "vars": {
+            "P0": {
+              "min": 100000,
+              "max": 350000,
+              "step": 25000
+            },
+            "A": {
+              "min": 5000,
+              "max": 25000,
+              "step": 2500
+            },
+            "R": {
+              "min": 50000,
+              "max": 250000,
+              "step": 25000
+            },
+            "k": {
+              "pick": [
+                10,
+                12,
+                15,
+                20,
+                25
+              ]
+            },
+            "i_pct": {
+              "pick": [
+                6,
+                8,
+                10,
+                12
+              ]
+            }
+          },
+          "calc": {
+            "i": "i_pct / 100",
+            "AF_k": "i / ((1 + i)^k - 1)",
+            "CC": "P0 + A / i + R * AF_k / i",
+            "EUAC": "CC * i"
+          },
+          "ensure": [
+            "R <= P0",
+            "CC > 150000"
+          ],
+          "stem": "A municipal water structure requires an initial cost of P{{P0}}, perpetual annual maintenance of P{{A}}, and a major renewal of P{{R}} every {{k}} years forever. The effective annual interest rate is {{i_pct}}%.",
+          "parts": [
+            {
+              "ask": "Find the capitalized cost ($CC$) of the structure in pesos.",
+              "hint": "$CC = P_0 + A/i + R(A/F,i,k)/i$ (do not divide $P_0$ by $i$).",
+              "work": "$(A/F, {{i_pct}}\\%, {{k}}) = {{AF_k:6}}$. $CC = {{P0}} + {{A}}/{{i:2}} + {{R}}({{AF_k:6}})/{{i:2}} = {{CC:2}}$ pesos.",
+              "answers": [
+                {
+                  "label": "CC",
+                  "value": "CC",
+                  "unit": "pesos",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the equivalent uniform annual cost ($EUAC$) for perpetual service in pesos/yr.",
+              "hint": "$EUAC = CC \\times i$",
+              "work": "$EUAC = ({{CC:2}})({{i:2}}) = {{EUAC:2}}$ pesos/yr.",
+              "answers": [
+                {
+                  "label": "EUAC",
+                  "value": "EUAC",
+                  "unit": "pesos/yr",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EEAP5",
+          "type": "numeric",
+          "vars": {
+            "P": {
+              "min": 20000,
+              "max": 80000,
+              "step": 5000
+            },
+            "i1_pct": {
+              "pick": [
+                12,
+                14,
+                16,
+                18,
+                20,
+                22,
+                24
+              ]
+            },
+            "s_pct": {
+              "pick": [
+                10,
+                15,
+                20
+              ]
+            },
+            "n": {
+              "pick": [
+                8,
+                10,
+                12
+              ]
+            },
+            "frac": {
+              "min": 0.2,
+              "max": 0.8,
+              "step": 0.1
+            }
+          },
+          "calc": {
+            "i2_pct": "i1_pct + 2",
+            "i1": "i1_pct / 100",
+            "i2": "i2_pct / 100",
+            "i_mid": "(i1_pct + 2 * frac) / 100",
+            "S": "P * s_pct / 100",
+            "A_raw": "(P - S * (1 + i_mid)^(-n)) * i_mid / (1 - (1 + i_mid)^(-n))",
+            "A": "round(A_raw / 100, 0) * 100",
+            "PA1": "(1 - (1 + i1)^(-n)) / i1",
+            "PF1": "(1 + i1)^(-n)",
+            "PA2": "(1 - (1 + i2)^(-n)) / i2",
+            "PF2": "(1 + i2)^(-n)",
+            "PW1": "-P + A * PA1 + S * PF1",
+            "PW2": "-P + A * PA2 + S * PF2",
+            "i_interp": "i1_pct + 2 * PW1 / (PW1 - PW2)"
+          },
+          "ensure": [
+            "PW1 > 40",
+            "PW2 < -40",
+            "i_interp > i1_pct + 0.05",
+            "i_interp < i2_pct - 0.05"
+          ],
+          "stem": "A small machine costs P{{P}}, produces a net annual cash flow of P{{A}} for {{n}} years, and has a salvage value of P{{S}} at year {{n}}. Use trial rates $i_1 = {{i1_pct}}\\%$ and $i_2 = {{i2_pct}}\\%$ to bracket and interpolate the rate of return.",
+          "parts": [
+            {
+              "ask": "Compute $PW_1$ at {{i1_pct}}% and $PW_2$ at {{i2_pct}}% in pesos.",
+              "hint": "$PW(i) = -P + A(P/A,i,n) + S(P/F,i,n)$.",
+              "work": "At {{i1_pct}}%: $PW_1 = -{{P}} + {{A}}({{PA1:5}}) + {{S}}({{PF1:5}}) = {{PW1:2}}$. At {{i2_pct}}%: $PW_2 = -{{P}} + {{A}}({{PA2:5}}) + {{S}}({{PF2:5}}) = {{PW2:2}}$.",
+              "answers": [
+                {
+                  "label": "PW_1",
+                  "value": "PW1",
+                  "unit": "pesos",
+                  "dp": 2
+                },
+                {
+                  "label": "PW_2",
+                  "value": "PW2",
+                  "unit": "pesos",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the linearly interpolated rate of return ($i^*$) in percent.",
+              "hint": "$i^* = i_1 + (i_2 - i_1) \\dfrac{PW_1}{PW_1 - PW_2}$.",
+              "work": "$i^* = {{i1_pct}} + 2 \\times \\dfrac{ {{PW1:2}} }{ {{PW1:2}} - ({{PW2:2}}) } = {{i_interp:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "i*",
+                  "value": "i_interp",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EEAP6",
+          "type": "numeric",
+          "vars": {
+            "C0": {
+              "min": 10000,
+              "max": 50000,
+              "step": 5000
+            },
+            "R1": {
+              "min": 35000,
+              "max": 120000,
+              "step": 5000
+            },
+            "C2": {
+              "min": 20000,
+              "max": 85000,
+              "step": 5000
+            },
+            "e_pct": {
+              "pick": [
+                8,
+                10,
+                12,
+                15,
+                18
+              ]
+            }
+          },
+          "calc": {
+            "e": "e_pct / 100",
+            "PV_cost": "C0 + C2 / (1 + e)^2",
+            "FV_rec": "R1 * (1 + e)",
+            "PW_e": "-C0 + R1 / (1 + e) - C2 / (1 + e)^2",
+            "ERR_pct": "((FV_rec / PV_cost)^(1 / 2) - 1) * 100"
+          },
+          "ensure": [
+            "R1 > C0 + 10000",
+            "C2 > C0",
+            "FV_rec > PV_cost * 0.70",
+            "FV_rec < PV_cost * 1.90",
+            "abs(ERR_pct) > 0.5",
+            "abs(PW_e) > 200"
+          ],
+          "stem": "A non-conventional project requires an initial outlay of P{{C0}} at $t=0$, returns P{{R1}} at the end of year 1, and incurs a P{{C2}} decommissioning cost at the end of year 2. Both the external reinvestment rate and finance rate equal the MARR of {{e_pct}}%.",
+          "parts": [
+            {
+              "ask": "Find the discounted present worth of costs ($PV_{\\text{costs}}$ at $t=0$) and compounded future worth of receipts ($FV_{\\text{receipts}}$ at $t=2$) in pesos.",
+              "hint": "Discount all outflows to $t=0$ and compound all inflows to $t=2$ at $\\varepsilon = {{e_pct}}\\%$.",
+              "work": "$PV_{\\text{costs}} = {{C0}} + {{C2}}/(1 + {{e:2}})^2 = {{PV_cost:2}}$ pesos; $FV_{\\text{receipts}} = {{R1}}(1 + {{e:2}}) = {{FV_rec:2}}$ pesos.",
+              "answers": [
+                {
+                  "label": "PV_costs",
+                  "value": "PV_cost",
+                  "unit": "pesos",
+                  "dp": 2
+                },
+                {
+                  "label": "FV_receipts",
+                  "value": "FV_rec",
+                  "unit": "pesos",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the External Rate of Return (ERR) in percent and the net present worth $PW$ at {{e_pct}}% in pesos.",
+              "hint": "$\\text{ERR} = (FV_{\\text{receipts}}/PV_{\\text{costs}})^{1/2} - 1$; $PW = -C_0 + R_1(1+\\varepsilon)^{-1} - C_2(1+\\varepsilon)^{-2}$.",
+              "work": "$\\text{ERR} = [({{FV_rec:2}}/{{PV_cost:2}})^{1/2} - 1] \\times 100 = {{ERR_pct:2}}\\%$; $PW = {{PW_e:2}}$ pesos.",
+              "answers": [
+                {
+                  "label": "ERR",
+                  "value": "ERR_pct",
+                  "unit": "%",
+                  "dp": 2,
+                  "neg": true
+                },
+                {
+                  "label": "PW",
+                  "value": "PW_e",
+                  "unit": "pesos",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EEAP7",
+          "type": "numeric",
+          "vars": {
+            "P": {
+              "min": 120000,
+              "max": 400000,
+              "step": 20000
+            },
+            "S": {
+              "min": 15000,
+              "max": 60000,
+              "step": 5000
+            },
+            "rev": {
+              "min": 70000,
+              "max": 180000,
+              "step": 10000
+            },
+            "om": {
+              "min": 10000,
+              "max": 40000,
+              "step": 5000
+            },
+            "i_pct": {
+              "pick": [
+                8,
+                10,
+                12,
+                15,
+                18
+              ]
+            }
+          },
+          "calc": {
+            "i": "i_pct / 100",
+            "A": "rev - om",
+            "np_plain": "P / A",
+            "np_mandawe": "(P - S) / A",
+            "np_disc": "-ln(1 - P * i / A) / ln(1 + i)"
+          },
+          "ensure": [
+            "S < P * 0.30",
+            "A > P * i * 1.25",
+            "np_plain >= 1.5",
+            "np_plain <= 6.0",
+            "np_disc <= 12.0"
+          ],
+          "stem": "A new industrial unit costs P{{P}} and has an estimated salvage value of P{{S}}. It raises annual gross revenue by P{{rev}} while adding P{{om}} per year in O&M expenses. The company's MARR is {{i_pct}}%.",
+          "parts": [
+            {
+              "ask": "Find the plain simple payback period and Mandawe's payout period (deducting salvage) in years.",
+              "hint": "Net annual cash flow $A = \\text{rev} - \\text{O\\&M}$; plain is $P/A$ and Mandawe's form is $(P-S)/A$.",
+              "work": "$A = {{rev}} - {{om}} = {{A}}$. Plain: $n_p = {{P}}/{{A}} = {{np_plain:2}}$ yr. Mandawe: $n_p = ({{P}} - {{S}})/{{A}} = {{np_mandawe:2}}$ yr.",
+              "answers": [
+                {
+                  "label": "Plain payback",
+                  "value": "np_plain",
+                  "unit": "years",
+                  "dp": 2
+                },
+                {
+                  "label": "Mandawe payout",
+                  "value": "np_mandawe",
+                  "unit": "years",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Using the closed-form formula at MARR {{i_pct}}% (without salvage), find the discounted payback period in years.",
+              "hint": "$n = -\\ln[1 - Pi/A] / \\ln(1 + i)$.",
+              "work": "$n = -\\ln[1 - ({{P}})({{i:2}})/{{A}}] / \\ln(1 + {{i:2}}) = {{np_disc:2}}$ years.",
+              "answers": [
+                {
+                  "label": "Discounted payback",
+                  "value": "np_disc",
+                  "unit": "years",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EEAP8",
+          "type": "numeric",
+          "vars": {
+            "P": {
+              "min": 200000,
+              "max": 600000,
+              "step": 50000
+            },
+            "S": {
+              "min": 20000,
+              "max": 80000,
+              "step": 10000
+            },
+            "n": {
+              "pick": [
+                8,
+                10,
+                12,
+                15
+              ]
+            },
+            "i_pct": {
+              "pick": [
+                6,
+                8,
+                10,
+                12
+              ]
+            },
+            "B": {
+              "min": 100000,
+              "max": 260000,
+              "step": 10000
+            },
+            "D": {
+              "min": 10000,
+              "max": 40000,
+              "step": 5000
+            },
+            "OM": {
+              "min": 15000,
+              "max": 50000,
+              "step": 5000
+            }
+          },
+          "calc": {
+            "i": "i_pct / 100",
+            "AP": "i * (1 + i)^n / ((1 + i)^n - 1)",
+            "AF": "i / ((1 + i)^n - 1)",
+            "C_cap": "P * AP - S * AF",
+            "BC_conv": "(B - D) / (C_cap + OM)",
+            "BC_mod": "(B - D - OM) / C_cap",
+            "net_B": "B - D - C_cap - OM"
+          },
+          "ensure": [
+            "S < P * 0.25",
+            "B - D - OM > 10000",
+            "BC_conv > 0.65",
+            "BC_conv < 3.50",
+            "abs(net_B) > 500"
+          ],
+          "stem": "A public works project has a first cost of P{{P}}, a life of {{n}} years, and a salvage value of P{{S}}. Annual public benefits are P{{B}}, annual disbenefits are P{{D}}, and annual O&M cost is P{{OM}}. The government's interest rate is {{i_pct}}%.",
+          "parts": [
+            {
+              "ask": "Find the annual capital recovery ($C_{\\text{cap}}$) in pesos/yr and the conventional B/C ratio.",
+              "hint": "$C_{\\text{cap}} = P(A/P,i,n) - S(A/F,i,n)$ and $(B/C)_{\\text{conv}} = (B - D)/(C_{\\text{cap}} + \\text{O\\&M})$.",
+              "work": "$(A/P, {{i_pct}}\\%, {{n}}) = {{AP:6}}$, $(A/F, {{i_pct}}\\%, {{n}}) = {{AF:6}}$. $C_{\\text{cap}} = {{C_cap:2}}$ pesos/yr; $(B/C)_{\\text{conv}} = ({{B}} - {{D}})/({{C_cap:2}} + {{OM}}) = {{BC_conv:2}}$.",
+              "answers": [
+                {
+                  "label": "C_cap",
+                  "value": "C_cap",
+                  "unit": "pesos/yr",
+                  "dp": 2
+                },
+                {
+                  "label": "Conventional B/C",
+                  "value": "BC_conv",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the modified (Mandawe) B/C ratio and the annual net benefit ($B - D - C$) in pesos/yr.",
+              "hint": "$(B/C)_{\\text{mod}} = (B - D - \\text{O\\&M})/C_{\\text{cap}}$ and $\\text{Net Benefit} = B - D - C_{\\text{cap}} - \\text{O\\&M}$.",
+              "work": "$(B/C)_{\\text{mod}} = ({{B}} - {{D}} - {{OM}})/{{C_cap:2}} = {{BC_mod:2}}$; $\\text{Net Benefit} = {{net_B:2}}$ pesos/yr.",
+              "answers": [
+                {
+                  "label": "Modified B/C",
+                  "value": "BC_mod",
+                  "unit": "",
+                  "dp": 2
+                },
+                {
+                  "label": "Net annual benefit",
+                  "value": "net_B",
+                  "unit": "pesos/yr",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "EEAT1",
+          "type": "recall",
+          "ask": "Minimum Attractive Rate of Return (MARR)",
+          "reveal": "The lowest return an organization will accept on a proposed investment, set as a policy decision of management from cost of capital, risk, and alternative returns. It is used as $i$ in PW, FW, and AW and as the benchmark for ROR."
+        },
+        {
+          "id": "EEAT2",
+          "type": "recall",
+          "ask": "Mutually exclusive alternatives vs. independent projects, and do-nothing",
+          "reveal": "Mutually exclusive alternatives rule each other out (pick at most one for one job); independent projects are each judged individually against MARR; do-nothing is the implicit status-quo option any revenue project must beat."
+        },
+        {
+          "id": "EEAT3",
+          "type": "recall",
+          "ask": "Revenue alternative vs. cost alternative",
+          "reveal": "A revenue alternative has both income and cost (largest PW/FW/AW wins); a cost alternative has only costs, so the lowest equivalent cost (smallest PW of cost or smallest EUAC) wins."
+        },
+        {
+          "id": "EEAT4",
+          "type": "recall",
+          "ask": "Repeatability assumption",
+          "reveal": "The assumption that service is needed over a long horizon and each asset is replaced at the end of its life by an identical unit with the same cash flows, making the comparison period the LCM of lives and making one-cycle AW equal to LCM-cycle AW."
+        },
+        {
+          "id": "EEAT5",
+          "type": "recall",
+          "ask": "Study period",
+          "reveal": "A fixed planning horizon shorter than the asset lives over which alternatives are compared without assuming replacement; any remaining asset value at the cutoff is credited as an estimated market value."
+        },
+        {
+          "id": "EEAT6",
+          "type": "recall",
+          "ask": "Capital recovery (CR) and Equivalent Uniform Annual Cost (EUAC)",
+          "reveal": "Capital recovery is the uniform annual cost that recovers first cost $P$, accounts for salvage $S$ at year $n$, and pays interest $i$. EUAC is capital recovery plus annual operating, maintenance, power, and tax costs."
+        },
+        {
+          "id": "EEAT7",
+          "type": "recall",
+          "ask": "Capitalized cost (CC)",
+          "reveal": "The present worth of providing a service perpetually (infinite life), equal to $EUAC/i$, used for long-lived infrastructure such as dams, bridges, pipelines, and roofs."
+        },
+        {
+          "id": "EEAT8",
+          "type": "recall",
+          "ask": "Internal Rate of Return (IRR) vs. External Rate of Return (ERR / MIRR)",
+          "reveal": "IRR is the rate $i^*$ that makes net $PW = 0$ (rate earned on unrecovered balance). ERR discounts all outflows to $t=0$ and compounds all inflows to $t=n$ at an external rate $\\varepsilon$ (usually MARR) to guarantee a single unique root; MIRR allows separate finance and reinvestment rates."
+        },
+        {
+          "id": "EEAT9",
+          "type": "recall",
+          "ask": "Incremental rate of return ($\\Delta\\text{ROR}$), defender, and challenger",
+          "reveal": "The IRR of the cash-flow difference (higher-cost challenger minus lower-cost defender). If $\\Delta\\text{ROR} \\ge \\text{MARR}$, the extra investment is justified and the challenger becomes the new defender."
+        },
+        {
+          "id": "EEAT10",
+          "type": "recall",
+          "ask": "Benefits ($B$), disbenefits ($D$), and costs ($C$) in public project analysis",
+          "reveal": "Benefits $B$ are advantages to the public; disbenefits $D$ are negative consequences to the public (such as lost farmland or added traffic) subtracted from $B$; costs $C$ are the government's capital and O&M outlays less salvage."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "EEAC1",
+          "type": "recall",
+          "ask": "Why do PW, FW, and AW always agree on accept/reject and ranking over the same service period?",
+          "reveal": "Because $FW = PW(F/P,i,n)$ and $AW = PW(A/P,i,n)$ multiply every alternative's PW by the exact same positive factor at the common $i$ and $n$, preserving signs and ordering."
+        },
+        {
+          "id": "EEAC2",
+          "type": "recall",
+          "ask": "Why is comparing PWs over unequal lives invalid, and why is EUAC preferred when the LCM is large?",
+          "reveal": "Unequal-life PWs measure different durations of service (two projects with equal PW and different lives have different annual cash flows). Under repeatability, one-cycle EUAC equals LCM-cycle EUAC, avoiding long replacement chains such as a 91-year LCM for 7- and 13-year machines."
+        },
+        {
+          "id": "EEAC3",
+          "type": "recall",
+          "ask": "How does salvage value enter EUAC, and does it ever reduce annual operating cost?",
+          "reveal": "Salvage value $S$ reduces capital recovery through $-S(A/F,i,n)$ (or $(P-S)(A/P,i,n)+Si$). It never reduces annual maintenance or operating costs."
+        },
+        {
+          "id": "EEAC4",
+          "type": "recall",
+          "ask": "What do Descartes' rule of signs and Norstrom's criterion tell you about multiple IRR roots?",
+          "reveal": "Descartes' rule states that positive roots of $PW(i)=0$ are at most the number of sign changes in the net cash flow sequence. Norstrom's criterion guarantees a unique positive root if the cumulative cash flow starts negative and changes sign only once."
+        },
+        {
+          "id": "EEAC5",
+          "type": "recall",
+          "ask": "Why can choosing the mutually exclusive alternative with the highest standalone IRR pick the wrong project?",
+          "reveal": "A smaller investment earning a high IRR can generate less total wealth (lower PW at MARR) than a larger investment whose extra capital still earns above the MARR. Incremental ROR checks whether the extra outlay itself beats the MARR."
+        },
+        {
+          "id": "EEAC6",
+          "type": "recall",
+          "ask": "When linearly interpolating IRR between two trial rates on a standard convex $PW(i)$ curve, is the interpolated rate slightly high or slightly low?",
+          "reveal": "Slightly high. Because the convex $PW(i)$ curve bows below the straight chord connecting $(i_1, PW_1)$ and $(i_2, PW_2)$, the chord crosses zero to the right of the true root."
+        },
+        {
+          "id": "EEAC7",
+          "type": "recall",
+          "ask": "Why is payback period only a screening tool, and how does discounted payback compare to simple payback?",
+          "reveal": "Payback ignores all cash flows after the payback year (and simple payback ignores the time value of money), so it can favor a money-losing short project over a profitable longer one. Discounted payback always exceeds simple payback because discounting shrinks each future inflow."
+        },
+        {
+          "id": "EEAC8",
+          "type": "recall",
+          "ask": "Can a project have a conventional $B/C < 1$ and a modified $B/C > 1$? Why or why not?",
+          "reveal": "No. Both $(B-D)/(C_{\\text{cap}}+C_{\\text{O\\&M}}) > 1$ and $(B-D-C_{\\text{O\\&M}})/C_{\\text{cap}} > 1$ reduce to the exact same inequality $B - D - C_{\\text{O\\&M}} > C_{\\text{cap}}$. They differ in numerical size, never in accept/reject verdict."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,809 @@
+{
+  "id": "thermo2-introductory-compressible-flow",
+  "title": "Introductory Compressible Flow",
+  "lesson": "Introductory Compressible Flow",
+  "subject": "Thermodynamics 2",
+  "reviewer": "Introductory Compressible Flow - Reviewer",
+  "solvingGuide": "## Spot it\n- Stagnation/total state, probe reading, dynamic temperature, speed of sound, Mach number.\n- Converging or converging-diverging (C-D) nozzle, choked flow, critical pressure $P^*$, back pressure $P_b$.\n- Normal or oblique shock, Fanno/Rayleigh line, combustor heating limit $q_{\\max}$, steam nozzle efficiency or velocity coefficient $C_v$.\n\n## 3-Minute Steps\n1. **Stagnation & Mach:** $T_0 = T + V^2/(2000 c_p)$, $h_0 = h + V^2/2000$, $P_0 = P(T_0/T)^{k/(k-1)}$, $c = \\sqrt{kRT}$ ($R$ in J/(kg$\\cdot$K)), $\\text{Ma} = V/c$.\n2. **Check choking first:** $P^* = P_0 [2/(k+1)]^{k/(k-1)}$ (air $0.5283 P_0$; superheated steam $0.546 P_1$; saturated steam $0.577 P_1$). For a converging nozzle, $P_e = \\max(P_b, P^*)$.\n3. **Isentropic C-D nozzle:** Use $T_0/T = 1 + \\frac{k-1}{2}\\text{Ma}^2$, $P_0/P = (T_0/T)^{k/(k-1)}$, $A/A^*$ relation, and $\\dot{m}_{\\max} = 0.0404 A^* P_0 / \\sqrt{T_0}$ (air, SI base units).\n4. **Shocks & Rayleigh:** Across a normal shock, $T_0$ stays constant, $P_0$ drops, $\\text{Ma}_2 < 1$. For Rayleigh heating, $q = c_p(T_{02} - T_{01})$ and $q_{\\max} = c_p(T_0^* - T_{01})$.\n5. **Steam nozzles:** $V_{2s} = \\sqrt{V_1^2 + 2000 \\Delta h_s} = 44.72\\sqrt{\\Delta h_s}$ (if $V_1 = 0$), $V_2 = \\sqrt{\\eta_N} V_{2s} = C_v V_{2s}$, $A = \\dot{m} v / V$.\n\n## Traps\n- Missing the factor of 1000 when mixing m/s with kJ/kg or kJ/(kg$\\cdot$K).\n- Expanding a converging nozzle all the way to $P_b < P^*$ (overstates velocity; exit stays at $P^*$).\n- Multiplying ideal velocity by $\\eta_N$ instead of $\\sqrt{\\eta_N}$ (velocity coefficient $C_v = \\sqrt{\\eta_N}$).\n- Using $k = 1.4$ for steam ($1.3$ superheated, $1.135$ saturated), CO$_2$ ($1.289$), or combustion gas ($1.33$).\n- Treating $P^*$ and $T^*$ as thermodynamic critical-point values instead of sonic ($\\text{Ma} = 1$) values.\n\n## Sanity check\n- Air speed of sound is about 340 m/s at room temperature; dynamic temperature is 5 K at 100 m/s and 45 K at 300 m/s.\n- At $\\text{Ma} = 2$ (air): $T/T_0 = 0.5556$, $P/P_0 = 0.1278$, $A/A^* = 1.6875$; behind a normal shock at $\\text{Ma}_1 = 2$: $\\text{Ma}_2 = 0.577$, $P_2/P_1 = 4.50$, $P_{02}/P_{01} = 0.721$.\n- For steam, $\\Delta h = 250$ kJ/kg gives $V \\approx 707$ m/s; actual exit steam is drier than isentropic exit steam.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "CF1F1",
+          "type": "recall",
+          "ask": "Stagnation enthalpy $h_0$ and stagnation temperature $T_0$ for an ideal gas (with $V$ in m/s and $c_p$ in kJ/(kg$\\cdot$K))",
+          "reveal": "$$h_0 = h + \\frac{V^2}{2000} \\quad (\\text{kJ/kg}), \\qquad T_0 = T + \\frac{V^2}{2000 c_p} \\quad (\\text{K})$$ The term $V^2/(2000 c_p)$ is the dynamic temperature."
+        },
+        {
+          "id": "CF1F2",
+          "type": "recall",
+          "ask": "Isentropic stagnation pressure ratio $P_0/P$ and density ratio $\\rho_0/\\rho$ from $T_0/T$",
+          "reveal": "$$\\frac{P_0}{P} = \\left(\\frac{T_0}{T}\\right)^{k/(k-1)}, \\qquad \\frac{\\rho_0}{\\rho} = \\left(\\frac{T_0}{T}\\right)^{1/(k-1)}$$ For air ($k = 1.4$), the exponents are $3.5$ and $2.5$."
+        },
+        {
+          "id": "CF1F3",
+          "type": "recall",
+          "ask": "Speed of sound $c$ (general thermodynamic form and ideal-gas form) and Mach number $\\text{Ma}$",
+          "reveal": "$$c = \\sqrt{\\left(\\frac{\\partial P}{\\partial \\rho}\\right)_s} = \\sqrt{kRT}, \\qquad \\text{Ma} = \\frac{V}{c}$$ Use $R$ in J/(kg$\\cdot$K) (287 for air) and absolute temperature $T$ in K."
+        },
+        {
+          "id": "CF1F4",
+          "type": "recall",
+          "ask": "Area-velocity and area-pressure relations for steady 1D isentropic flow",
+          "reveal": "$$\\frac{dA}{A} = -\\frac{dV}{V}\\left(1 - \\text{Ma}^2\\right) = \\frac{dP}{\\rho V^2}\\left(1 - \\text{Ma}^2\\right)$$ The sign of $(1 - \\text{Ma}^2)$ reverses between subsonic ($\\text{Ma} < 1$) and supersonic ($\\text{Ma} > 1$) flow."
+        },
+        {
+          "id": "CF1F5",
+          "type": "recall",
+          "ask": "Isentropic stagnation-to-static ratios $T_0/T$, $P_0/P$, and $\\rho_0/\\rho$ in terms of Mach number",
+          "reveal": "$$\\frac{T_0}{T} = 1 + \\frac{k-1}{2}\\text{Ma}^2, \\qquad \\frac{P_0}{P} = \\left(1 + \\frac{k-1}{2}\\text{Ma}^2\\right)^{k/(k-1)}, \\qquad \\frac{\\rho_0}{\\rho} = \\left(1 + \\frac{k-1}{2}\\text{Ma}^2\\right)^{1/(k-1)}$$"
+        },
+        {
+          "id": "CF1F6",
+          "type": "recall",
+          "ask": "Critical (sonic, $\\text{Ma} = 1$) temperature, pressure, and density ratios, plus numerical values for air ($k = 1.4$)",
+          "reveal": "$$\\frac{T^*}{T_0} = \\frac{2}{k+1}, \\qquad \\frac{P^*}{P_0} = \\left(\\frac{2}{k+1}\\right)^{k/(k-1)}, \\qquad \\frac{\\rho^*}{\\rho_0} = \\left(\\frac{2}{k+1}\\right)^{1/(k-1)}$$ For air ($k = 1.4$): $T^*/T_0 = 0.8333$, $P^*/P_0 = 0.5283$, $\\rho^*/\\rho_0 = 0.6339$."
+        },
+        {
+          "id": "CF1F7",
+          "type": "recall",
+          "ask": "Isentropic area ratio $A/A^*$ as a function of Mach number",
+          "reveal": "$$\\frac{A}{A^*} = \\frac{1}{\\text{Ma}}\\left[\\frac{2}{k+1}\\left(1 + \\frac{k-1}{2}\\text{Ma}^2\\right)\\right]^{(k+1)/[2(k-1)]}$$ For air ($k = 1.4$), the exponent is $3$. Every $A/A^* > 1$ has two Mach roots (one subsonic, one supersonic)."
+        },
+        {
+          "id": "CF1F8",
+          "type": "recall",
+          "ask": "Maximum (choked) mass flow rate $\\dot{m}_{\\max}$ through a sonic throat $A^*$ and the SI shortcut for air",
+          "reveal": "$$\\dot{m}_{\\max} = A^* P_0 \\sqrt{\\frac{k}{RT_0}} \\left(\\frac{2}{k+1}\\right)^{(k+1)/[2(k-1)]}$$ For air in SI base units ($A^*$ in $\\text{m}^2$, $P_0$ in Pa, $T_0$ in K): $\\dot{m}_{\\max} = 0.0404\\, A^* P_0 / \\sqrt{T_0}$ (kg/s)."
+        },
+        {
+          "id": "CF1F9",
+          "type": "recall",
+          "ask": "Normal shock relations for downstream Mach number $\\text{Ma}_2^2$, static pressure ratio $P_2/P_1$, and density ratio $\\rho_2/\\rho_1$",
+          "reveal": "$$\\text{Ma}_2^2 = \\frac{(k-1)\\text{Ma}_1^2 + 2}{2k\\,\\text{Ma}_1^2 - (k-1)}, \\qquad \\frac{P_2}{P_1} = \\frac{2k\\,\\text{Ma}_1^2 - (k-1)}{k+1}, \\qquad \\frac{\\rho_2}{\\rho_1} = \\frac{(k+1)\\text{Ma}_1^2}{2 + (k-1)\\text{Ma}_1^2}$$"
+        },
+        {
+          "id": "CF1F10",
+          "type": "recall",
+          "ask": "Oblique shock normal Mach components ($\\text{Ma}_{1,n}$, $\\text{Ma}_{2,n}$) and Mach angle $\\mu$",
+          "reveal": "$$\\text{Ma}_{1,n} = \\text{Ma}_1 \\sin\\beta, \\qquad \\text{Ma}_{2,n} = \\text{Ma}_2 \\sin(\\beta - \\theta), \\qquad \\sin\\mu = \\frac{1}{\\text{Ma}}$$ Use $\\text{Ma}_{1,n}$ in the normal-shock equations. The Mach angle $\\mu$ does not depend on $k$."
+        },
+        {
+          "id": "CF1F11",
+          "type": "recall",
+          "ask": "Rayleigh flow heat addition $q$, maximum heat before thermal choking $q_{\\max}$, and stagnation temperature ratio $T_0/T_0^*$",
+          "reveal": "$$q = c_p(T_{02} - T_{01}), \\qquad q_{\\max} = c_p(T_0^* - T_{01}), \\qquad \\frac{T_0}{T_0^*} = \\frac{(k+1)\\text{Ma}^2\\left[2 + (k-1)\\text{Ma}^2\\right]}{(1 + k\\,\\text{Ma}^2)^2}$$ Maximum static temperature occurs at $\\text{Ma} = 1/\\sqrt{k}$ ($0.845$ for air)."
+        },
+        {
+          "id": "CF1F12",
+          "type": "recall",
+          "ask": "Steam nozzle exit velocity $V_2$ from enthalpy drop $\\Delta h$ (kJ/kg), nozzle efficiency $\\eta_N$, and velocity coefficient $C_v$",
+          "reveal": "$$V_2 = \\sqrt{V_1^2 + 2000(h_1 - h_2)}, \\qquad \\eta_N = \\frac{h_{01} - h_2}{h_{01} - h_{2s}} = \\frac{V_2^2}{V_{2s}^2}, \\qquad C_v = \\frac{V_2}{V_{2s}} = \\sqrt{\\eta_N}$$ With $V_1 = 0$, $V_2 = 44.72\\sqrt{\\Delta h}$ m/s (or $91.51\\sqrt{\\Delta h}$ if $\\Delta h$ is in kcal/kg)."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "CF1P1",
+          "type": "numeric",
+          "vars": {
+            "P": {
+              "min": 60,
+              "max": 220,
+              "step": 5
+            },
+            "T": {
+              "min": 250,
+              "max": 350,
+              "step": 5
+            },
+            "V": {
+              "min": 140,
+              "max": 320,
+              "step": 10
+            }
+          },
+          "calc": {
+            "cp": "1.005",
+            "k": "1.4",
+            "R": "287",
+            "T0": "T + V^2 / (2000 * cp)",
+            "P0": "P * (T0 / T)^(k / (k - 1))",
+            "c": "sqrt(k * R * T)",
+            "Ma": "V / c"
+          },
+          "ensure": [
+            "Ma > 0.3",
+            "Ma < 1.1",
+            "P0 > P + 5"
+          ],
+          "stem": "Air ($k = 1.4$, $c_p = 1.005$ kJ/(kg$\\cdot$K), $R = 0.287$ kJ/(kg$\\cdot$K)) flows steadily in a duct at static pressure {{P}} kPa, static temperature {{T}} K, and velocity {{V}} m/s.",
+          "parts": [
+            {
+              "ask": "Find the stagnation temperature $T_0$ in K and isentropic stagnation pressure $P_0$ in kPa.",
+              "hint": "$T_0 = T + V^2/(2000 c_p)$ and $P_0 = P(T_0/T)^{k/(k-1)}$.",
+              "work": "$T_0 = {{T}} + \\frac{ {{V}}^2}{2000(1.005)} = {{T0:2}}\\text{ K}$; $P_0 = {{P}}\\left(\\frac{ {{T0:2}} }{ {{T}} }\\right)^{3.5} = {{P0:2}}\\text{ kPa}$",
+              "answers": [
+                {
+                  "label": "T_0",
+                  "value": "T0",
+                  "unit": "K",
+                  "dp": 2
+                },
+                {
+                  "label": "P_0",
+                  "value": "P0",
+                  "unit": "kPa",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the local speed of sound $c$ in m/s and the Mach number $\\text{Ma}$.",
+              "hint": "$c = \\sqrt{kRT}$ with $R = 287$ J/(kg$\\cdot$K), and $\\text{Ma} = V/c$.",
+              "work": "$c = \\sqrt{1.4(287)({{T}})} = {{c:2}}\\text{ m/s}$; $\\text{Ma} = \\frac{ {{V}} }{ {{c:2}} } = {{Ma:3}}$",
+              "answers": [
+                {
+                  "label": "c",
+                  "value": "c",
+                  "unit": "m/s",
+                  "dp": 2
+                },
+                {
+                  "label": "Ma",
+                  "value": "Ma",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CF1P2",
+          "type": "numeric",
+          "vars": {
+            "Vkmh": {
+              "min": 750,
+              "max": 1800,
+              "step": 25
+            },
+            "TC": {
+              "min": -58,
+              "max": 20,
+              "step": 2
+            }
+          },
+          "calc": {
+            "V": "Vkmh / 3.6",
+            "TK": "TC + 273.15",
+            "c": "sqrt(1.4 * 287 * TK)",
+            "Ma": "V / c"
+          },
+          "ensure": [
+            "Ma > 0.5",
+            "Ma < 2.0"
+          ],
+          "stem": "An aircraft flies at {{Vkmh}} km/h through air at a static temperature of {{TC}} $^\\circ$C ($k = 1.4$, $R = 287$ J/(kg$\\cdot$K)).",
+          "parts": [
+            {
+              "ask": "Find the local speed of sound $c$ in m/s.",
+              "hint": "Convert temperature to kelvin ($T = T_C + 273.15$) before using $c = \\sqrt{kRT}$.",
+              "work": "$T = {{TC}} + 273.15 = {{TK:2}}\\text{ K}$; $c = \\sqrt{1.4(287)({{TK:2}})} = {{c:2}}\\text{ m/s}$",
+              "answers": [
+                {
+                  "label": "c",
+                  "value": "c",
+                  "unit": "m/s",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the flight Mach number $\\text{Ma}$.",
+              "hint": "Convert km/h to m/s by dividing by 3.6, then compute $\\text{Ma} = V/c$.",
+              "work": "$V = \\frac{ {{Vkmh}} }{3.6} = {{V:2}}\\text{ m/s}$; $\\text{Ma} = \\frac{ {{V:2}} }{ {{c:2}} } = {{Ma:3}}$",
+              "answers": [
+                {
+                  "label": "Ma",
+                  "value": "Ma",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CF1P3",
+          "type": "numeric",
+          "vars": {
+            "T": {
+              "min": 280,
+              "max": 480,
+              "step": 10
+            },
+            "dT": {
+              "min": 20,
+              "max": 180,
+              "step": 5
+            }
+          },
+          "calc": {
+            "T0": "T + dT",
+            "Ma": "sqrt(5 * (T0 / T - 1))",
+            "c": "sqrt(1.4 * 287 * T)",
+            "V": "Ma * c"
+          },
+          "ensure": [
+            "Ma > 0.4",
+            "Ma < 2.2"
+          ],
+          "stem": "Air ($k = 1.4$, $R = 287$ J/(kg$\\cdot$K)) flows through a nozzle. At a cross section, the static temperature is {{T}} K and the stagnation temperature is {{T0}} K.",
+          "parts": [
+            {
+              "ask": "Find the local Mach number $\\text{Ma}$.",
+              "hint": "Solve $T_0/T = 1 + \\frac{k-1}{2}\\text{Ma}^2$ for $\\text{Ma}$ with $(k-1)/2 = 0.2$.",
+              "work": "$\\text{Ma} = \\sqrt{5\\left(\\frac{ {{T0}} }{ {{T}} } - 1\\right)} = {{Ma:3}}$",
+              "answers": [
+                {
+                  "label": "Ma",
+                  "value": "Ma",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the flow velocity $V$ in m/s.",
+              "hint": "Compute local speed of sound $c = \\sqrt{kRT}$ using the static temperature $T$, then $V = \\text{Ma}\\cdot c$.",
+              "work": "$c = \\sqrt{1.4(287)({{T}})} = {{c:2}}\\text{ m/s}$; $V = ({{Ma:3}})({{c:2}}) = {{V:2}}\\text{ m/s}$",
+              "answers": [
+                {
+                  "label": "V",
+                  "value": "V",
+                  "unit": "m/s",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CF1P4",
+          "type": "numeric",
+          "vars": {
+            "P0": {
+              "min": 400,
+              "max": 1200,
+              "step": 25
+            },
+            "T0": {
+              "min": 320,
+              "max": 600,
+              "step": 10
+            },
+            "Ae_cm2": {
+              "min": 4,
+              "max": 25,
+              "step": 1
+            },
+            "Pb": {
+              "pick": [
+                100,
+                120,
+                150,
+                180
+              ]
+            }
+          },
+          "calc": {
+            "k": "1.4",
+            "R": "0.287",
+            "Pratio": "(2 / (k + 1))^(k / (k - 1))",
+            "Tratio": "2 / (k + 1)",
+            "Pe": "P0 * Pratio",
+            "Te": "T0 * Tratio",
+            "Ve": "sqrt(k * 287 * Te)",
+            "rhoe": "Pe / (R * Te)",
+            "mdot": "rhoe * (Ae_cm2 * 0.0001) * Ve"
+          },
+          "ensure": [
+            "Pb < Pe - 25",
+            "mdot > 0.2",
+            "mdot < 10"
+          ],
+          "stem": "Air ($k = 1.4$, $R = 0.287$ kJ/(kg$\\cdot$K)) from a large tank at $P_0 = {{P0}}$ kPa and $T_0 = {{T0}}$ K discharges isentropically through a converging nozzle of exit area {{Ae_cm2}} $\\text{cm}^2$ into a region at back pressure $P_b = {{Pb}}$ kPa.",
+          "parts": [
+            {
+              "ask": "Find the exit pressure $P_e$ in kPa and exit temperature $T_e$ in K.",
+              "hint": "Test choking: $P^* = 0.5283 P_0$. If $P_b < P^*$, the converging nozzle is choked so $P_e = P^*$ and $T_e = T^* = 0.8333 T_0$.",
+              "work": "$P^* = 0.5283({{P0}}) = {{Pe:2}}\\text{ kPa} > {{Pb}}\\text{ kPa}$ (choked). $P_e = {{Pe:2}}\\text{ kPa}$, $T_e = \\frac{2}{2.4}({{T0}}) = {{Te:2}}\\text{ K}$",
+              "answers": [
+                {
+                  "label": "P_e",
+                  "value": "Pe",
+                  "unit": "kPa",
+                  "dp": 2
+                },
+                {
+                  "label": "T_e",
+                  "value": "Te",
+                  "unit": "K",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the exit velocity $V_e$ in m/s and mass flow rate $\\dot{m}$ in kg/s.",
+              "hint": "At the choked exit, $V_e = c^* = \\sqrt{kRT_e}$, $\\rho_e = P_e/(RT_e)$, and $\\dot{m} = \\rho_e A_e V_e$.",
+              "work": "$V_e = \\sqrt{1.4(287)({{Te:2}})} = {{Ve:2}}\\text{ m/s}$; $\\rho_e = \\frac{ {{Pe:2}} }{0.287({{Te:2}})} = {{rhoe:3}}\\text{ kg/m}^3$; $\\dot{m} = ({{rhoe:3}})({{Ae_cm2}} \\times 10^{-4})({{Ve:2}}) = {{mdot:3}}\\text{ kg/s}$",
+              "answers": [
+                {
+                  "label": "V_e",
+                  "value": "Ve",
+                  "unit": "m/s",
+                  "dp": 2
+                },
+                {
+                  "label": "\\dot{m}",
+                  "value": "mdot",
+                  "unit": "kg/s",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CF1P5",
+          "type": "numeric",
+          "vars": {
+            "P0": {
+              "min": 600,
+              "max": 1800,
+              "step": 50
+            },
+            "T0": {
+              "min": 500,
+              "max": 1000,
+              "step": 25
+            },
+            "At_cm2": {
+              "min": 10,
+              "max": 40,
+              "step": 2
+            },
+            "Mae": {
+              "min": 1.4,
+              "max": 2.6,
+              "step": 0.1
+            }
+          },
+          "calc": {
+            "k": "1.4",
+            "R": "0.287",
+            "fac": "1 + 0.2 * Mae^2",
+            "Te": "T0 / fac",
+            "Pe": "P0 / fac^3.5",
+            "A_ratio": "(1 / Mae) * ((2 / 2.4) * fac)^3",
+            "Ae_cm2": "At_cm2 * A_ratio",
+            "Ve": "Mae * sqrt(1.4 * 287 * Te)",
+            "Pt": "P0 * (2 / 2.4)^3.5",
+            "Tt": "T0 * (2 / 2.4)",
+            "rhot": "Pt / (R * Tt)",
+            "Vt": "sqrt(1.4 * 287 * Tt)",
+            "mdot": "rhot * (At_cm2 * 0.0001) * Vt"
+          },
+          "ensure": [
+            "Pe > 20",
+            "Ae_cm2 > At_cm2 + 1",
+            "mdot > 0.5"
+          ],
+          "stem": "Air ($k = 1.4$, $R = 0.287$ kJ/(kg$\\cdot$K)) enters a converging-diverging nozzle from a reservoir at $P_0 = {{P0}}$ kPa and $T_0 = {{T0}}$ K with negligible velocity. The flow is 1D isentropic with a sonic throat of area $A_t = {{At_cm2}}$ $\\text{cm}^2$ and a design exit Mach number of $\\text{Ma}_e = {{Mae:1}}$.",
+          "parts": [
+            {
+              "ask": "Find the exit temperature $T_e$ in K and exit pressure $P_e$ in kPa.",
+              "hint": "$T_e = T_0/(1 + 0.2\\text{Ma}_e^2)$ and $P_e = P_0/(1 + 0.2\\text{Ma}_e^2)^{3.5}$.",
+              "work": "$1 + 0.2({{Mae:1}})^2 = {{fac:4}}$; $T_e = \\frac{ {{T0}} }{ {{fac:4}} } = {{Te:2}}\\text{ K}$; $P_e = \\frac{ {{P0}} }{({{fac:4}})^{3.5} } = {{Pe:2}}\\text{ kPa}$",
+              "answers": [
+                {
+                  "label": "T_e",
+                  "value": "Te",
+                  "unit": "K",
+                  "dp": 2
+                },
+                {
+                  "label": "P_e",
+                  "value": "Pe",
+                  "unit": "kPa",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the exit area $A_e$ in $\\text{cm}^2$ and exit velocity $V_e$ in m/s.",
+              "hint": "Compute $A_e/A^* = \\frac{1}{\\text{Ma}_e}\\left[\\frac{2}{2.4}(1+0.2\\text{Ma}_e^2)\\right]^3$ and $V_e = \\text{Ma}_e\\sqrt{kRT_e}$.",
+              "work": "$A_e/A^* = {{A_ratio:4}}$, so $A_e = ({{A_ratio:4}})({{At_cm2}}) = {{Ae_cm2:2}}\\text{ cm}^2$; $V_e = ({{Mae:1}})\\sqrt{1.4(287)({{Te:2}})} = {{Ve:2}}\\text{ m/s}$",
+              "answers": [
+                {
+                  "label": "A_e",
+                  "value": "Ae_cm2",
+                  "unit": "cm^2",
+                  "dp": 2
+                },
+                {
+                  "label": "V_e",
+                  "value": "Ve",
+                  "unit": "m/s",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the mass flow rate $\\dot{m}$ in kg/s.",
+              "hint": "Use sonic throat properties: $\\dot{m} = \\rho^* A_t c^*$ (or $0.0404 A_t P_0 / \\sqrt{T_0}$ in SI base units).",
+              "work": "$P^* = {{Pt:2}}\\text{ kPa}$, $T^* = {{Tt:2}}\\text{ K}$, $\\rho^* = {{rhot:3}}\\text{ kg/m}^3$, $c^* = {{Vt:2}}\\text{ m/s}$; $\\dot{m} = ({{rhot:3}})({{At_cm2}} \\times 10^{-4})({{Vt:2}}) = {{mdot:3}}\\text{ kg/s}$",
+              "answers": [
+                {
+                  "label": "\\dot{m}",
+                  "value": "mdot",
+                  "unit": "kg/s",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CF1P6",
+          "type": "numeric",
+          "vars": {
+            "Ma1": {
+              "min": 1.4,
+              "max": 3.0,
+              "step": 0.1
+            },
+            "P1": {
+              "min": 60,
+              "max": 200,
+              "step": 10
+            },
+            "T1": {
+              "min": 240,
+              "max": 480,
+              "step": 15
+            }
+          },
+          "calc": {
+            "k": "1.4",
+            "cp": "1.005",
+            "R": "0.287",
+            "Ma2": "sqrt(((k - 1) * Ma1^2 + 2) / (2 * k * Ma1^2 - (k - 1)))",
+            "Pratio": "(2 * k * Ma1^2 - (k - 1)) / (k + 1)",
+            "Tratio": "(2 + (k - 1) * Ma1^2) / (2 + (k - 1) * Ma2^2)",
+            "P2": "P1 * Pratio",
+            "T2": "T1 * Tratio",
+            "ds": "cp * ln(Tratio) - R * ln(Pratio)"
+          },
+          "ensure": [
+            "Ma2 < 1",
+            "ds > 0.01"
+          ],
+          "stem": "Air ($k = 1.4$, $c_p = 1.005$ kJ/(kg$\\cdot$K), $R = 0.287$ kJ/(kg$\\cdot$K)) at $\\text{Ma}_1 = {{Ma1:1}}$, static pressure $P_1 = {{P1}}$ kPa, and static temperature $T_1 = {{T1}}$ K passes through a normal shock wave.",
+          "parts": [
+            {
+              "ask": "Find the downstream Mach number $\\text{Ma}_2$.",
+              "hint": "$\\text{Ma}_2 = \\sqrt{\\frac{0.4\\text{Ma}_1^2 + 2}{2.8\\text{Ma}_1^2 - 0.4}}$.",
+              "work": "$\\text{Ma}_2 = \\sqrt{\\frac{0.4({{Ma1:1}})^2 + 2}{2.8({{Ma1:1}})^2 - 0.4}} = {{Ma2:4}}$",
+              "answers": [
+                {
+                  "label": "Ma_2",
+                  "value": "Ma2",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find the downstream static pressure $P_2$ in kPa and static temperature $T_2$ in K.",
+              "hint": "$P_2/P_1 = (2.8\\text{Ma}_1^2 - 0.4)/2.4$ and $T_2/T_1 = (2 + 0.4\\text{Ma}_1^2)/(2 + 0.4\\text{Ma}_2^2)$.",
+              "work": "$P_2/P_1 = {{Pratio:4}} \\Rightarrow P_2 = {{P2:2}}\\text{ kPa}$; $T_2/T_1 = {{Tratio:4}} \\Rightarrow T_2 = {{T2:2}}\\text{ K}$",
+              "answers": [
+                {
+                  "label": "P_2",
+                  "value": "P2",
+                  "unit": "kPa",
+                  "dp": 2
+                },
+                {
+                  "label": "T_2",
+                  "value": "T2",
+                  "unit": "K",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the entropy rise across the shock, $s_2 - s_1$, in kJ/(kg$\\cdot$K).",
+              "hint": "$s_2 - s_1 = c_p\\ln(T_2/T_1) - R\\ln(P_2/P_1)$.",
+              "work": "$s_2 - s_1 = 1.005\\ln({{Tratio:4}}) - 0.287\\ln({{Pratio:4}}) = {{ds:4}}\\text{ kJ/(kg}\\cdot\\text{K)}$",
+              "answers": [
+                {
+                  "label": "\\Delta s",
+                  "value": "ds",
+                  "unit": "kJ/(kg·K)",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CF1P7",
+          "type": "numeric",
+          "vars": {
+            "Ma1": {
+              "min": 0.2,
+              "max": 0.55,
+              "step": 0.05
+            },
+            "T1": {
+              "min": 320,
+              "max": 600,
+              "step": 20
+            }
+          },
+          "calc": {
+            "k": "1.4",
+            "cp": "1.005",
+            "T01": "T1 * (1 + 0.2 * Ma1^2)",
+            "T0_ratio": "(k + 1) * Ma1^2 * (2 + (k - 1) * Ma1^2) / (1 + k * Ma1^2)^2",
+            "T0star": "T01 / T0_ratio",
+            "qmax": "cp * (T0star - T01)"
+          },
+          "ensure": [
+            "T0_ratio < 0.85",
+            "qmax > 150"
+          ],
+          "stem": "Air ($k = 1.4$, $c_p = 1.005$ kJ/(kg$\\cdot$K)) enters a constant-area frictionless combustor (Rayleigh flow) at $\\text{Ma}_1 = {{Ma1:2}}$ and static temperature $T_1 = {{T1}}$ K.",
+          "parts": [
+            {
+              "ask": "Find the inlet stagnation temperature $T_{01}$ in K and the critical (choking) stagnation temperature $T_0^*$ in K.",
+              "hint": "$T_{01} = T_1(1 + 0.2\\text{Ma}_1^2)$ and $\\frac{T_{01}}{T_0^*} = \\frac{(k+1)\\text{Ma}_1^2[2+(k-1)\\text{Ma}_1^2]}{(1+k\\text{Ma}_1^2)^2}$.",
+              "work": "$T_{01} = {{T1}}[1 + 0.2({{Ma1:2}})^2] = {{T01:2}}\\text{ K}$; $T_{01}/T_0^* = {{T0_ratio:4}}$, so $T_0^* = {{T0star:1}}\\text{ K}$",
+              "answers": [
+                {
+                  "label": "T_{01}",
+                  "value": "T01",
+                  "unit": "K",
+                  "dp": 2
+                },
+                {
+                  "label": "T_0^*",
+                  "value": "T0star",
+                  "unit": "K",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the maximum heat addition $q_{\\max}$ in kJ/kg before thermal choking occurs.",
+              "hint": "$q_{\\max} = c_p(T_0^* - T_{01})$.",
+              "work": "$q_{\\max} = 1.005({{T0star:1}} - {{T01:2}}) = {{qmax:1}}\\text{ kJ/kg}$",
+              "answers": [
+                {
+                  "label": "q_{\\max}",
+                  "value": "qmax",
+                  "unit": "kJ/kg",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CF1P8",
+          "type": "numeric",
+          "vars": {
+            "P1": {
+              "min": 1200,
+              "max": 3600,
+              "step": 100
+            },
+            "dhs": {
+              "min": 160,
+              "max": 520,
+              "step": 15
+            },
+            "eta_pct": {
+              "min": 85,
+              "max": 96,
+              "step": 1
+            }
+          },
+          "calc": {
+            "Pstar": "0.546 * P1",
+            "eta": "eta_pct / 100",
+            "Cv": "sqrt(eta)",
+            "V2s": "sqrt(2000 * dhs)",
+            "V2": "Cv * V2s"
+          },
+          "ensure": [
+            "V2s > 400",
+            "V2 < V2s"
+          ],
+          "stem": "Superheated steam enters a nozzle at $P_1 = {{P1}}$ kPa with negligible inlet velocity and expands with an isentropic enthalpy drop of $\\Delta h_s = {{dhs}}$ kJ/kg. The nozzle efficiency is {{eta_pct}}%.",
+          "parts": [
+            {
+              "ask": "Find the critical throat pressure $P^*$ in kPa (using the superheated steam ratio $0.546$).",
+              "hint": "For superheated steam, $P^* = 0.546 P_1$.",
+              "work": "$P^* = 0.546({{P1}}) = {{Pstar:1}}\\text{ kPa}$",
+              "answers": [
+                {
+                  "label": "P^*",
+                  "value": "Pstar",
+                  "unit": "kPa",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the ideal (isentropic) exit velocity $V_{2s}$ in m/s.",
+              "hint": "$V_{2s} = \\sqrt{2000 \\Delta h_s}$ with $\\Delta h_s$ in kJ/kg.",
+              "work": "$V_{2s} = \\sqrt{2000({{dhs}})} = {{V2s:1}}\\text{ m/s}$",
+              "answers": [
+                {
+                  "label": "V_{2s}",
+                  "value": "V2s",
+                  "unit": "m/s",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the velocity coefficient $C_v$ and the actual exit velocity $V_2$ in m/s.",
+              "hint": "$C_v = \\sqrt{\\eta_N}$ and $V_2 = C_v V_{2s}$ (never $\\eta_N V_{2s}$).",
+              "work": "$C_v = \\sqrt{ {{eta:2}} } = {{Cv:4}}$; $V_2 = ({{Cv:4}})({{V2s:1}}) = {{V2:1}}\\text{ m/s}$",
+              "answers": [
+                {
+                  "label": "C_v",
+                  "value": "Cv",
+                  "unit": "",
+                  "dp": 4
+                },
+                {
+                  "label": "V_2",
+                  "value": "V2",
+                  "unit": "m/s",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "CF1T1",
+          "type": "recall",
+          "ask": "Stagnation (total) enthalpy $h_0$ and stagnation state",
+          "reveal": "The enthalpy and thermodynamic state a moving fluid would reach if brought to rest adiabatically ($h_0 = h + V^2/2$). If the stopping process is also reversible, it is the isentropic stagnation state."
+        },
+        {
+          "id": "CF1T2",
+          "type": "recall",
+          "ask": "Dynamic temperature",
+          "reveal": "The temperature rise $V^2/(2c_p)$ that occurs when a moving ideal gas is brought to rest adiabatically. A stationary temperature probe in a fast stream reads $T_0 = T + V^2/(2c_p)$."
+        },
+        {
+          "id": "CF1T3",
+          "type": "recall",
+          "ask": "Speed of sound $c$ and Mach number $\\text{Ma}$",
+          "reveal": "The speed of sound $c = \\sqrt{(\\partial P/\\partial \\rho)_s}$ is the speed at which an infinitesimal pressure disturbance travels through a fluid; for an ideal gas $c = \\sqrt{kRT}$ depends only on temperature and gas identity. The Mach number $\\text{Ma} = V/c$ classifies flow as subsonic ($<1$), sonic ($=1$), transonic ($\\approx 1$), supersonic ($>1$), or hypersonic ($\\gg 1$)."
+        },
+        {
+          "id": "CF1T4",
+          "type": "recall",
+          "ask": "Critical properties ($P^*$, $T^*$, $\\rho^*$, $A^*$) in compressible flow",
+          "reveal": "The local fluid properties and flow area at the section where the flow reaches sonic speed ($\\text{Ma} = 1$). They are sonic-state properties, not the thermodynamic critical-point properties of the substance."
+        },
+        {
+          "id": "CF1T5",
+          "type": "recall",
+          "ask": "Choked flow",
+          "reveal": "Flow through a nozzle or duct where the throat reaches $\\text{Ma} = 1$ and the mass flow rate hits its maximum $\\dot{m}_{\\max}$. Further lowering of back pressure cannot send pressure waves upstream past the sonic throat, so mass flow stays constant."
+        },
+        {
+          "id": "CF1T6",
+          "type": "recall",
+          "ask": "Normal shock wave",
+          "reveal": "An extremely thin, adiabatic, and strongly irreversible compression discontinuity perpendicular to a supersonic flow. Across it, flow drops abruptly from supersonic ($\\text{Ma}_1 > 1$) to subsonic ($\\text{Ma}_2 < 1$) while static pressure, temperature, density, and entropy jump up."
+        },
+        {
+          "id": "CF1T7",
+          "type": "recall",
+          "ask": "Fanno line vs. Rayleigh line",
+          "reveal": "The Fanno line is the locus of states with constant stagnation enthalpy $h_0$ and constant mass flux $\\rho V$ (adiabatic constant-area flow with friction). The Rayleigh line is the locus with constant mass flux $\\rho V$ and constant impulse function $P + \\rho V^2$ (frictionless constant-area flow with heat transfer). Both peak in entropy at $\\text{Ma} = 1$, and a normal shock jumps between their two intersections."
+        },
+        {
+          "id": "CF1T8",
+          "type": "recall",
+          "ask": "Oblique shock, Mach wave, and Prandtl-Meyer expansion fan",
+          "reveal": "An oblique shock is an inclined compression shock formed when supersonic flow turns into itself (as on a wedge). A Mach wave is the vanishingly weak isentropic limit at angle $\\mu = \\sin^{-1}(1/\\text{Ma})$. A Prandtl-Meyer expansion fan is a continuous fan of Mach waves that turns supersonic flow away from itself nearly isentropically, raising $\\text{Ma}$ and lowering $P$."
+        },
+        {
+          "id": "CF1T9",
+          "type": "recall",
+          "ask": "Thermal choking (Rayleigh flow)",
+          "reveal": "The condition in frictionless constant-area duct heating where heat addition reaches $q_{\\max} = c_p(T_0^* - T_{01})$ and drives the exit flow to $\\text{Ma} = 1$. Adding more heat cannot accelerate the flow past $\\text{Ma} = 1$ and instead alters the inlet state and lowers mass flow."
+        },
+        {
+          "id": "CF1T10",
+          "type": "recall",
+          "ask": "Supersaturated steam and the Wilson line",
+          "reveal": "Supersaturated steam is metastable steam that expands rapidly past the saturation line into the wet region without yet forming droplets. The Wilson line (about 4% moisture, $x \\approx 0.96$) is the locus on the $h$-$s$ diagram where condensation begins regardless of nozzle inlet conditions."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "CF1C1",
+          "type": "recall",
+          "ask": "In steady adiabatic no-work duct flow with friction, what happens to stagnation temperature $T_0$ and stagnation pressure $P_0$ of an ideal gas?",
+          "reveal": "Stagnation enthalpy $h_0$ and stagnation temperature $T_0$ stay constant (since $q = 0$ and $w = 0$), while stagnation pressure $P_0$ decreases because irreversibility raises entropy."
+        },
+        {
+          "id": "CF1C2",
+          "type": "recall",
+          "ask": "Why can a converging nozzle never produce supersonic flow, and what happens inside it if back pressure $P_b$ drops below $P^*$?",
+          "reveal": "From $dA/A = -(dV/V)(1-\\text{Ma}^2)$, accelerating past $\\text{Ma} = 1$ requires $dA > 0$ (a diverging section). Once $P_b < P^*$, nothing changes inside the converging nozzle: exit pressure stays at $P^*$, exit Mach stays at 1, mass flow stays at $\\dot{m}_{\\max}$, and expansion to $P_b$ occurs outside."
+        },
+        {
+          "id": "CF1C3",
+          "type": "recall",
+          "ask": "In the diverging section of a supersonic converging-diverging nozzle, why does velocity keep increasing even though the flow area is expanding?",
+          "reveal": "Because density drops faster than the cross-sectional area increases in supersonic flow, so continuity ($\\dot{m} = \\rho A V = \\text{constant}$) requires velocity $V$ to rise."
+        },
+        {
+          "id": "CF1C4",
+          "type": "recall",
+          "ask": "In a converging-diverging nozzle with a normal shock standing in the diverging section ($P_E < P_b < P_C$), does lowering $P_b$ to move the shock downstream change the mass flow rate?",
+          "reveal": "No. The throat is sonic for every $P_b \\le P_C$, so mass flow is locked at $\\dot{m}_{\\max}$. Moving the shock downstream puts it at a higher upstream Mach number, which increases the stagnation-pressure loss and lowers the exit pressure."
+        },
+        {
+          "id": "CF1C5",
+          "type": "recall",
+          "ask": "Which properties increase, decrease, or stay constant across a normal shock, and why can a normal shock not occur in subsonic flow?",
+          "reveal": "Constant: $\\rho V$, $P + \\rho V^2$, $h_0$, and (for an ideal gas) $T_0$. Increase: $P$, $T$, $\\rho$, and $s$. Decrease: $\\text{Ma}$ (to $<1$), $V$, and $P_0$. A shock in subsonic flow would require $s_2 < s_1$, which violates the second law."
+        },
+        {
+          "id": "CF1C6",
+          "type": "recall",
+          "ask": "For a given supersonic $\\text{Ma}_1$ and wedge half-angle $\\theta < \\theta_{\\max}$, how do the weak and strong oblique shock solutions differ, and what happens if $\\theta > \\theta_{\\max}$?",
+          "reveal": "The weak shock (smaller wave angle $\\beta$) is the usual physical solution and usually leaves $\\text{Ma}_2$ supersonic; the strong shock (larger $\\beta$) drops $\\text{Ma}_2$ to subsonic with a much larger pressure jump. If $\\theta > \\theta_{\\max}$, the shock detaches and forms a curved bow wave."
+        },
+        {
+          "id": "CF1C7",
+          "type": "recall",
+          "ask": "How does heating in Rayleigh flow affect Mach number, stagnation pressure $P_0$, and static temperature $T$ in subsonic flow between $\\text{Ma} = 1/\\sqrt{k}$ and $\\text{Ma} = 1$?",
+          "reveal": "Heating drives $\\text{Ma}$ toward 1 from either side (raising subsonic $\\text{Ma}$, lowering supersonic $\\text{Ma}$) and always lowers stagnation pressure $P_0$. Between $\\text{Ma} = 1/\\sqrt{k}$ ($0.845$ for air) and $\\text{Ma} = 1$, heating actually lowers static temperature $T$ as kinetic energy rises faster than $h_0$."
+        },
+        {
+          "id": "CF1C8",
+          "type": "recall",
+          "ask": "What are the board critical pressure ratios for superheated and dry saturated steam, and how does nozzle friction affect exit steam quality?",
+          "reveal": "Superheated steam uses $P^*/P_1 = 0.546$ ($k = 1.3$); dry saturated steam uses $0.577$ ($n = 1.135$, board convention; Cengel prints $0.576$ for $k = 1.14$). Friction reheats the steam so $h_2 > h_{2s}$, making the actual exit steam drier (higher quality $x_2$) than the isentropic exit state."
+        }
+      ]
+    }
+  ]
+}

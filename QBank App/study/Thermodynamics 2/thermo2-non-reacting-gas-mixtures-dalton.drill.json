@@ -1,0 +1,864 @@
+{
+  "id": "thermo2-non-reacting-gas-mixtures-dalton",
+  "title": "Non-Reacting Gas Mixtures (Dalton and Amagat Laws)",
+  "lesson": "Non-Reacting Gas Mixtures (Dalton and Amagat Laws)",
+  "subject": "Thermodynamics 2",
+  "reviewer": "Non-Reacting Gas Mixtures (Dalton and Amagat Laws) - Reviewer",
+  "solvingGuide": "## Spot it\n- Given % by weight (gravimetric) or % by volume/mole (molar) of two or more non-reacting gases, or two insulated tanks/streams mixing, or high-pressure real-gas mixture volume, or entropy of mixing.\n\n## 3-Minute Steps\n1. **Convert composition first:** Volume % = mole fraction $y_i$; weight % = mass fraction $\\text{mf}_i$. From mass to mole: divide by $M_i$ and normalize. From mole to mass: multiply by $M_i$ and normalize.\n2. **Get mixture constants:** $M_m = m_m / N_m = \\sum y_i M_i$, $R_m = 8.314 / M_m = \\sum \\text{mf}_i R_i$. For ideal gases, $P_i = y_i P_m$ and $V_i = y_i V_m$.\n3. **Get mixture specific heats:** $c_{p,m} = \\sum \\text{mf}_i c_{p,i}$, $c_{v,m} = \\sum \\text{mf}_i c_{v,i}$, then $k_m = c_{p,m} / c_{v,m}$.\n4. **Adiabatic mixing:** Rigid tank ($\\Delta U = 0$) weights $T_m$ by $m_i c_{v,i}$; steady-flow chamber ($\\Delta H = 0$) weights $T_m$ by $\\dot{m}_i c_{p,i}$.\n5. **Entropy of mixing (distinct gases at equal $T, P$):** $\\Delta S_{\\text{mix}} = -R_u \\sum N_i \\ln y_i$ and $X_{\\text{dest}} = W_{\\text{min,sep}} = T_0 \\Delta S_{\\text{mix}}$.\n\n## Traps\n- Never multiply mass fraction $\\text{mf}_i$ by total pressure $P_m$; partial pressure always uses mole fraction $y_i$.\n- Never average $k_i$ directly; compute $c_{p,m}$ and $c_{v,m}$ first, then divide.\n- Do not swap $c_v$ (rigid tank) and $c_p$ (steady flow) in adiabatic mixing.\n- Do not apply $\\Delta S_{\\text{mix}}$ to identical gases (Gibbs paradox gives $\\Delta S = 0$), and always use natural log $\\ln$, never $\\log_{10}$.\n- Always use absolute pressure (kPaa) and absolute temperature (K).\n\n## Sanity check\n- Lighter gas ($M_i < M_m$) always has $y_i > \\text{mf}_i$; $M_m$ lies between the smallest and largest $M_i$.\n- $\\sum P_i = P_m$; $k_m$ falls between the lowest and highest component $k_i$ (typically $1.28$ to $1.67$).\n- $\\Delta S_{\\text{mix}} > 0$ for distinct gases, and for a binary mixture $\\Delta \\bar{s}_{\\text{mix}} \\le R_u \\ln 2 = 5.763\\ \\text{kJ/(kmol}\\cdot\\text{K)}$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "GMF1",
+          "type": "recall",
+          "ask": "Mass fraction $\\text{mf}_i$ and mole fraction $y_i$ of component $i$ in a gas mixture",
+          "reveal": "$$\\text{mf}_i = \\frac{m_i}{m_m}, \\qquad y_i = \\frac{N_i}{N_m}$$ with $\\sum_{i=1}^{k} \\text{mf}_i = 1$ and $\\sum_{i=1}^{k} y_i = 1$ (dimensionless)."
+        },
+        {
+          "id": "GMF2",
+          "type": "recall",
+          "ask": "Conversion between mass fraction $\\text{mf}_i$ and mole fraction $y_i$",
+          "reveal": "$$\\text{mf}_i = y_i \\frac{M_i}{M_m}$$ where $M_i$ is the component molar mass and $M_m$ is the apparent molar mass of the mixture (both in $\\text{kg/kmol}$)."
+        },
+        {
+          "id": "GMF3",
+          "type": "recall",
+          "ask": "Apparent (average) molar mass $M_m$ from mole fractions and from mass fractions",
+          "reveal": "$$M_m = \\frac{m_m}{N_m} = \\sum_{i=1}^{k} y_i M_i = \\frac{1}{\\sum_{i=1}^{k} (\\text{mf}_i / M_i)}$$ in $\\text{kg/kmol}$."
+        },
+        {
+          "id": "GMF4",
+          "type": "recall",
+          "ask": "Mixture gas constant $R_m$ from $M_m$ and from component gas constants $R_i$",
+          "reveal": "$$R_m = \\frac{R_u}{M_m} = \\sum_{i=1}^{k} \\text{mf}_i R_i$$ in $\\text{kJ/(kg}\\cdot\\text{K)}$, with $R_u = 8.314\\ \\text{kJ/(kmol}\\cdot\\text{K)}$."
+        },
+        {
+          "id": "GMF5",
+          "type": "recall",
+          "ask": "Dalton's law of additive pressures and Amagat's law of additive volumes (general form)",
+          "reveal": "Dalton: $$P_m = \\sum_{i=1}^{k} P_i(T_m, V_m)$$ Amagat: $$V_m = \\sum_{i=1}^{k} V_i(T_m, P_m)$$ where $P_m$ is absolute pressure ($\\text{kPa}$) and $V_m$ is total volume ($\\text{m}^3$)."
+        },
+        {
+          "id": "GMF6",
+          "type": "recall",
+          "ask": "Central ideal-gas mixture identity linking pressure fraction, volume fraction, and mole fraction",
+          "reveal": "$$\\frac{P_i}{P_m} = \\frac{V_i}{V_m} = \\frac{N_i}{N_m} = y_i$$ so $P_i = y_i P_m$ (partial pressure) and $V_i = y_i V_m$ (partial volume)."
+        },
+        {
+          "id": "GMF7",
+          "type": "recall",
+          "ask": "Real-gas mixture compressibility factor $Z_m$ and Kay's rule pseudocritical properties",
+          "reveal": "$$P_m V_m = Z_m N_m R_u T_m, \\quad Z_m = \\sum_{i=1}^{k} y_i Z_i$$ Kay's rule: $$T'_{\\text{cr},m} = \\sum_{i=1}^{k} y_i T_{\\text{cr},i}, \\quad P'_{\\text{cr},m} = \\sum_{i=1}^{k} y_i P_{\\text{cr},i}$$"
+        },
+        {
+          "id": "GMF8",
+          "type": "recall",
+          "ask": "Van der Waals equation-of-state mixing rules for mixture constants $a_m$ and $b_m$",
+          "reveal": "$$a_m = \\left(\\sum_{i=1}^{k} y_i a_i^{1/2}\\right)^2, \\qquad b_m = \\sum_{i=1}^{k} y_i b_i$$ where $a_m$ captures pairwise attraction and $b_m$ captures excluded molecular volume."
+        },
+        {
+          "id": "GMF9",
+          "type": "recall",
+          "ask": "Mixture specific heats $c_{p,m}$, $c_{v,m}$, Mayer's relation, and specific heat ratio $k_m$",
+          "reveal": "$$c_{p,m} = \\sum_{i=1}^{k} \\text{mf}_i c_{p,i}, \\quad c_{v,m} = \\sum_{i=1}^{k} \\text{mf}_i c_{v,i}, \\quad c_{p,m} - c_{v,m} = R_m, \\quad k_m = \\frac{c_{p,m}}{c_{v,m}}$$"
+        },
+        {
+          "id": "GMF10",
+          "type": "recall",
+          "ask": "Final equilibrium temperature $T_m$ for adiabatic mixing in an insulated rigid tank vs. a steady-flow mixing chamber",
+          "reveal": "Rigid tank ($\\Delta U = 0$): $$T_m = \\frac{\\sum m_i c_{v,i} T_i}{\\sum m_i c_{v,i}}$$ Steady-flow chamber ($\\Delta H = 0$): $$T_m = \\frac{\\sum \\dot{m}_i c_{p,i} T_i}{\\sum \\dot{m}_i c_{p,i}}$$"
+        },
+        {
+          "id": "GMF11",
+          "type": "recall",
+          "ask": "Entropy of mixing $\\Delta S_{\\text{mix}}$ and minimum reversible work of separation $W_{\\text{min,sep}}$ for distinct ideal gases at equal $T$ and $P$",
+          "reveal": "$$\\Delta S_{\\text{mix}} = -R_u \\sum_{i=1}^{k} N_i \\ln y_i > 0$$ $$W_{\\text{min,sep}} = X_{\\text{dest}} = T_0 \\Delta S_{\\text{mix}} = -R_u T_0 \\sum_{i=1}^{k} N_i \\ln y_i$$"
+        },
+        {
+          "id": "GMF12",
+          "type": "recall",
+          "ask": "Real-gas mixture molar enthalpy change via enthalpy departure and Dalton-law moist-air humidity ratio $\\omega$",
+          "reveal": "Real-gas departure: $$\\bar{h}_{m,2} - \\bar{h}_{m,1} = (\\bar{h}_{m,2}^* - \\bar{h}_{m,1}^*) - R_u T'_{\\text{cr},m}(Z_{h,2} - Z_{h,1})$$ Moist air: $$P = P_a + P_v, \\quad \\omega = 0.622\\frac{P_v}{P - P_v}, \\quad \\phi = \\frac{P_v}{P_g(T)}$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "GMP1",
+          "type": "numeric",
+          "vars": {
+            "mO2": {
+              "min": 2,
+              "max": 10,
+              "step": 1
+            },
+            "mN2": {
+              "min": 3,
+              "max": 12,
+              "step": 1
+            },
+            "mCH4": {
+              "min": 6,
+              "max": 20,
+              "step": 2
+            }
+          },
+          "calc": {
+            "mm": "mO2 + mN2 + mCH4",
+            "nO2": "mO2 / 32",
+            "nN2": "mN2 / 28",
+            "nCH4": "mCH4 / 16",
+            "Nm": "nO2 + nN2 + nCH4",
+            "yCH4": "nCH4 / Nm",
+            "Mm": "mm / Nm",
+            "Rm": "8.314 / Mm"
+          },
+          "ensure": [
+            "Mm > 16",
+            "Mm < 32"
+          ],
+          "stem": "A non-reacting gas mixture consists of {{mO2}} kg of $\\text{O}_2$ ($M = 32\\ \\text{kg/kmol}$), {{mN2}} kg of $\\text{N}_2$ ($M = 28\\ \\text{kg/kmol}$), and {{mCH4}} kg of $\\text{CH}_4$ ($M = 16\\ \\text{kg/kmol}$). Use $R_u = 8.314\\ \\text{kJ/(kmol}\\cdot\\text{K)}$.",
+          "parts": [
+            {
+              "ask": "Find the mole fraction of $\\text{CH}_4$.",
+              "hint": "Compute $N_i = m_i / M_i$ for each gas, sum to get $N_m$, then take $y_{\\text{CH}_4} = N_{\\text{CH}_4} / N_m$.",
+              "work": "$N_{\\text{O}_2} = {{mO2}}/32 = {{nO2:4}}$, $N_{\\text{N}_2} = {{mN2}}/28 = {{nN2:4}}$, $N_{\\text{CH}_4} = {{mCH4}}/16 = {{nCH4:4}}$ kmol; $N_m = {{Nm:4}}$ kmol; $y_{\\text{CH}_4} = {{nCH4:4}} / {{Nm:4}} = {{yCH4:4}}$.",
+              "answers": [
+                {
+                  "label": "y_CH4",
+                  "value": "yCH4",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find the apparent molar mass $M_m$ in $\\text{kg/kmol}$ and the mixture gas constant $R_m$ in $\\text{kJ/(kg}\\cdot\\text{K)}$.",
+              "hint": "$M_m = m_m / N_m$ and $R_m = R_u / M_m$.",
+              "work": "$m_m = {{mO2}} + {{mN2}} + {{mCH4}} = {{mm}}$ kg; $M_m = {{mm}} / {{Nm:4}} = {{Mm:2}}\\ \\text{kg/kmol}$; $R_m = 8.314 / {{Mm:3}} = {{Rm:3}}\\ \\text{kJ/(kg}\\cdot\\text{K)}$.",
+              "answers": [
+                {
+                  "label": "M_m",
+                  "value": "Mm",
+                  "unit": "kg/kmol",
+                  "dp": 2
+                },
+                {
+                  "label": "R_m",
+                  "value": "Rm",
+                  "unit": "kJ/(kg·K)",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "GMP2",
+          "type": "numeric",
+          "vars": {
+            "wCO2": {
+              "min": 20,
+              "max": 60,
+              "step": 5
+            },
+            "Pm": {
+              "pick": [
+                101,
+                120,
+                150,
+                200,
+                250,
+                300
+              ]
+            },
+            "tC": {
+              "min": 20,
+              "max": 60,
+              "step": 5
+            }
+          },
+          "calc": {
+            "wN2": "100 - wCO2",
+            "nCO2": "(wCO2 / 100) / 44",
+            "nN2": "(wN2 / 100) / 28",
+            "nm": "nCO2 + nN2",
+            "yCO2": "nCO2 / nm",
+            "PCO2": "yCO2 * Pm",
+            "Mm": "1 / nm",
+            "Rm": "8.314 / Mm",
+            "Tm": "tC + 273.15",
+            "rhom": "Pm / (Rm * Tm)"
+          },
+          "ensure": [
+            "PCO2 > 10",
+            "rhom > 0.5"
+          ],
+          "stem": "An ideal-gas mixture at {{Pm}} kPaa and {{tC}} ${}^\\circ\\text{C}$ has a gravimetric (by weight) analysis of {{wCO2}}% $\\text{CO}_2$ ($M = 44$) and {{wN2}}% $\\text{N}_2$ ($M = 28$). Use $R_u = 8.314\\ \\text{kJ/(kmol}\\cdot\\text{K)}$ and $T = t + 273.15\\ \\text{K}$.",
+          "parts": [
+            {
+              "ask": "Find the partial pressure of $\\text{CO}_2$ in kPaa.",
+              "hint": "Convert mass fractions to mole fractions first on a $1\\ \\text{kg}$ basis, then apply $P_{\\text{CO}_2} = y_{\\text{CO}_2} P_m$.",
+              "work": "Basis $1\\ \\text{kg}$: $n_{\\text{CO}_2} = {{nCO2:5}}$, $n_{\\text{N}_2} = {{nN2:5}}$, $n_m = {{nm:5}}$ kmol; $y_{\\text{CO}_2} = {{yCO2:4}}$; $P_{\\text{CO}_2} = ({{yCO2:4}})({{Pm}}) = {{PCO2:2}}$ kPaa.",
+              "answers": [
+                {
+                  "label": "P_CO2",
+                  "value": "PCO2",
+                  "unit": "kPaa",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the mixture density $\\rho_m$ in $\\text{kg/m}^3$.",
+              "hint": "$M_m = 1 / n_m$, $R_m = 8.314 / M_m$, and $\\rho_m = P_m / (R_m T_m)$.",
+              "work": "$M_m = 1 / {{nm:5}} = {{Mm:2}}$ kg/kmol; $R_m = 8.314 / {{Mm:2}} = {{Rm:4}}$ kJ/(kg$\\cdot$K); $\\rho_m = {{Pm}} / (({{Rm:4}})({{Tm:2}})) = {{rhom:3}}\\ \\text{kg/m}^3$.",
+              "answers": [
+                {
+                  "label": "rho_m",
+                  "value": "rhom",
+                  "unit": "kg/m^3",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "GMP3",
+          "type": "numeric",
+          "vars": {
+            "VA": {
+              "min": 0.2,
+              "max": 0.8,
+              "step": 0.1
+            },
+            "PA": {
+              "min": 200,
+              "max": 450,
+              "step": 50
+            },
+            "TA": {
+              "min": 280,
+              "max": 340,
+              "step": 10
+            },
+            "VB": {
+              "min": 0.3,
+              "max": 0.9,
+              "step": 0.1
+            },
+            "PB": {
+              "min": 350,
+              "max": 650,
+              "step": 50
+            },
+            "TB": {
+              "min": 400,
+              "max": 520,
+              "step": 10
+            }
+          },
+          "calc": {
+            "RN2": "0.2968",
+            "cvN2": "0.743",
+            "RCO2": "0.1889",
+            "cvCO2": "0.657",
+            "Ru": "8.314",
+            "mA": "PA * VA / (RN2 * TA)",
+            "mB": "PB * VB / (RCO2 * TB)",
+            "NA": "PA * VA / (Ru * TA)",
+            "NB": "PB * VB / (Ru * TB)",
+            "Nm": "NA + NB",
+            "Vm": "VA + VB",
+            "Tm": "(mA * cvN2 * TA + mB * cvCO2 * TB) / (mA * cvN2 + mB * cvCO2)",
+            "Pm": "Nm * Ru * Tm / Vm",
+            "dSA": "mA * (cvN2 * ln(Tm / TA) + RN2 * ln(Vm / VA))",
+            "dSB": "mB * (cvCO2 * ln(Tm / TB) + RCO2 * ln(Vm / VB))",
+            "Sgen": "dSA + dSB"
+          },
+          "ensure": [
+            "TB >= TA + 50",
+            "Sgen > 0.05"
+          ],
+          "stem": "Insulated rigid Tank A ($V_A = {{VA:1}}\\ \\text{m}^3$) contains $\\text{N}_2$ ($R = 0.2968$, $c_v = 0.743\\ \\text{kJ/(kg}\\cdot\\text{K)}$) at {{PA}} kPa and {{TA}} K. Insulated rigid Tank B ($V_B = {{VB:1}}\\ \\text{m}^3$) contains $\\text{CO}_2$ ($R = 0.1889$, $c_v = 0.657\\ \\text{kJ/(kg}\\cdot\\text{K)}$) at {{PB}} kPa and {{TB}} K. The valve between them is opened until equilibrium is reached.",
+          "parts": [
+            {
+              "ask": "Find the final equilibrium temperature $T_m$ in K.",
+              "hint": "For insulated rigid tanks ($Q = W = 0$, $\\Delta U = 0$), weight $T_A$ and $T_B$ by $m_i c_{v,i}$.",
+              "work": "$m_{\\text{N}_2} = {{mA:4}}$ kg, $m_{\\text{CO}_2} = {{mB:4}}$ kg; $T_m = [({{mA:4}})(0.743)({{TA}}) + ({{mB:4}})(0.657)({{TB}})] / [({{mA:4}})(0.743) + ({{mB:4}})(0.657)] = {{Tm:1}}$ K.",
+              "answers": [
+                {
+                  "label": "T_m",
+                  "value": "Tm",
+                  "unit": "K",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the final mixture pressure $P_m$ in kPa.",
+              "hint": "$P_m = N_m R_u T_m / (V_A + V_B)$ with $N_m = N_A + N_B$.",
+              "work": "$N_m = {{NA:5}} + {{NB:5}} = {{Nm:5}}$ kmol, $V_m = {{Vm:2}}\\ \\text{m}^3$; $P_m = ({{Nm:5}})(8.314)({{Tm:2}}) / {{Vm:2}} = {{Pm:1}}$ kPa.",
+              "answers": [
+                {
+                  "label": "P_m",
+                  "value": "Pm",
+                  "unit": "kPa",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the total entropy generated $S_{\\text{gen}}$ in kJ/K.",
+              "hint": "Since $Q = 0$, $S_{\\text{gen}} = \\Delta S_{\\text{N}_2} + \\Delta S_{\\text{CO}_2}$ with $\\Delta S_i = m_i[c_{v,i}\\ln(T_m/T_i) + R_i\\ln(V_m/V_i)]$.",
+              "work": "$\\Delta S_{\\text{N}_2} = {{dSA:4}}$ kJ/K, $\\Delta S_{\\text{CO}_2} = {{dSB:4}}$ kJ/K; $S_{\\text{gen}} = {{dSA:4}} + {{dSB:4}} = {{Sgen:3}}$ kJ/K.",
+              "answers": [
+                {
+                  "label": "S_gen",
+                  "value": "Sgen",
+                  "unit": "kJ/K",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "GMP4",
+          "type": "numeric",
+          "vars": {
+            "nN2": {
+              "min": 1,
+              "max": 5,
+              "step": 1
+            },
+            "nCO2": {
+              "min": 3,
+              "max": 9,
+              "step": 1
+            },
+            "Tm": {
+              "min": 290,
+              "max": 350,
+              "step": 10
+            },
+            "Pm": {
+              "min": 10,
+              "max": 20,
+              "step": 1
+            },
+            "ZN2": {
+              "pick": [
+                0.99,
+                1.0,
+                1.02,
+                1.04
+              ]
+            },
+            "ZCO2": {
+              "pick": [
+                0.28,
+                0.3,
+                0.34,
+                0.38,
+                0.42
+              ]
+            }
+          },
+          "calc": {
+            "Nm": "nN2 + nCO2",
+            "yN2": "nN2 / Nm",
+            "yCO2": "nCO2 / Nm",
+            "Tcr_m": "yN2 * 126.2 + yCO2 * 304.2",
+            "Pcr_m": "yN2 * 3.39 + yCO2 * 7.39",
+            "Zm": "yN2 * ZN2 + yCO2 * ZCO2",
+            "Videal": "Nm * 8.314 * Tm / (Pm * 1000)",
+            "Vm": "Zm * Videal"
+          },
+          "ensure": [
+            "Vm > 0.2",
+            "Vm < 5.0"
+          ],
+          "stem": "A rigid tank contains {{nN2}} kmol of $\\text{N}_2$ ($T_{\\text{cr}} = 126.2\\ \\text{K}$, $P_{\\text{cr}} = 3.39\\ \\text{MPa}$) and {{nCO2}} kmol of $\\text{CO}_2$ ($T_{\\text{cr}} = 304.2\\ \\text{K}$, $P_{\\text{cr}} = 7.39\\ \\text{MPa}$) at {{Tm}} K and {{Pm}} MPa. From the compressibility chart at $(T_m, P_m)$ under Amagat's law, $Z_{\\text{N}_2} = {{ZN2:2}}$ and $Z_{\\text{CO}_2} = {{ZCO2:2}}$.",
+          "parts": [
+            {
+              "ask": "Find Kay's rule pseudocritical temperature $T'_{\\text{cr},m}$ in K and pseudocritical pressure $P'_{\\text{cr},m}$ in MPa.",
+              "hint": "$T'_{\\text{cr},m} = \\sum y_i T_{\\text{cr},i}$ and $P'_{\\text{cr},m} = \\sum y_i P_{\\text{cr},i}$.",
+              "work": "$y_{\\text{N}_2} = {{yN2:4}}$, $y_{\\text{CO}_2} = {{yCO2:4}}$; $T'_{\\text{cr},m} = ({{yN2:4}})(126.2) + ({{yCO2:4}})(304.2) = {{Tcr_m:1}}$ K; $P'_{\\text{cr},m} = ({{yN2:4}})(3.39) + ({{yCO2:4}})(7.39) = {{Pcr_m:2}}$ MPa.",
+              "answers": [
+                {
+                  "label": "T'_cr,m",
+                  "value": "Tcr_m",
+                  "unit": "K",
+                  "dp": 1
+                },
+                {
+                  "label": "P'_cr,m",
+                  "value": "Pcr_m",
+                  "unit": "MPa",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Using Amagat's law with the given $Z_i$ values, find $Z_m$ and the tank volume $V_m$ in $\\text{m}^3$.",
+              "hint": "$Z_m = \\sum y_i Z_i$ and $V_m = Z_m N_m R_u T_m / P_m$ (convert MPa to kPa).",
+              "work": "$Z_m = ({{yN2:4}})({{ZN2:2}}) + ({{yCO2:4}})({{ZCO2:2}}) = {{Zm:3}}$; $V_{\\text{ideal}} = ({{Nm}})(8.314)({{Tm}}) / ({{Pm}} \\times 1000) = {{Videal:3}}\\ \\text{m}^3$; $V_m = ({{Zm:3}})({{Videal:3}}) = {{Vm:3}}\\ \\text{m}^3$.",
+              "answers": [
+                {
+                  "label": "Z_m",
+                  "value": "Zm",
+                  "unit": "",
+                  "dp": 3
+                },
+                {
+                  "label": "V_m",
+                  "value": "Vm",
+                  "unit": "m^3",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "GMP5",
+          "type": "numeric",
+          "vars": {
+            "mfO2": {
+              "pick": [
+                0.0625,
+                0.1,
+                0.15,
+                0.2
+              ]
+            },
+            "mfHe": {
+              "pick": [
+                0.2,
+                0.25,
+                0.3125,
+                0.35,
+                0.4
+              ]
+            },
+            "P1": {
+              "min": 600,
+              "max": 1400,
+              "step": 100
+            },
+            "P2": {
+              "pick": [
+                100,
+                120,
+                150
+              ]
+            },
+            "T1": {
+              "min": 550,
+              "max": 750,
+              "step": 25
+            },
+            "etaPct": {
+              "min": 80,
+              "max": 94,
+              "step": 2
+            }
+          },
+          "calc": {
+            "mfCO2": "1 - mfO2 - mfHe",
+            "cpm": "mfO2 * 0.918 + mfCO2 * 0.846 + mfHe * 5.1926",
+            "cvm": "mfO2 * 0.658 + mfCO2 * 0.657 + mfHe * 3.1156",
+            "Rm": "cpm - cvm",
+            "km": "cpm / cvm",
+            "T2s": "T1 * (P2 / P1)^((km - 1) / km)",
+            "eta": "etaPct / 100",
+            "T2": "T1 - eta * (T1 - T2s)",
+            "wout": "cpm * (T1 - T2)",
+            "ds": "cpm * ln(T2 / T1) - Rm * ln(P2 / P1)",
+            "xdest": "298 * ds"
+          },
+          "ensure": [
+            "mfCO2 > 0.25",
+            "P1 / P2 >= 4",
+            "T2 < T1 - 100",
+            "ds > 0.01"
+          ],
+          "stem": "An ideal-gas mixture of $\\text{O}_2$ ($c_p = 0.918$, $c_v = 0.658$), $\\text{CO}_2$ ($c_p = 0.846$, $c_v = 0.657$), and $\\text{He}$ ($c_p = 5.1926$, $c_v = 3.1156\\ \\text{kJ/(kg}\\cdot\\text{K)}$) with mass fractions {{mfO2:4}}, {{mfCO2:4}}, and {{mfHe:4}} expands steadily in an adiabatic turbine from {{P1}} kPa and {{T1}} K to {{P2}} kPa. The turbine isentropic efficiency is {{etaPct}}% and $T_0 = 298\\ \\text{K}$.",
+          "parts": [
+            {
+              "ask": "Find the mixture specific heat ratio $k_m$.",
+              "hint": "Compute $c_{p,m} = \\sum \\text{mf}_i c_{p,i}$ and $c_{v,m} = \\sum \\text{mf}_i c_{v,i}$ first, then take $k_m = c_{p,m} / c_{v,m}$.",
+              "work": "$c_{p,m} = {{cpm:4}}$, $c_{v,m} = {{cvm:4}}\\ \\text{kJ/(kg}\\cdot\\text{K)}$; $k_m = {{cpm:4}} / {{cvm:4}} = {{km:4}}$.",
+              "answers": [
+                {
+                  "label": "k_m",
+                  "value": "km",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the actual turbine work output $w_{\\text{out}}$ in kJ/kg.",
+              "hint": "Find $T_{2s} = T_1 (P_2 / P_1)^{(k_m - 1)/k_m}$, $T_2 = T_1 - \\eta_T(T_1 - T_{2s})$, and $w_{\\text{out}} = c_{p,m}(T_1 - T_2)$.",
+              "work": "$T_{2s} = {{T2s:2}}$ K, $T_2 = {{T2:2}}$ K; $w_{\\text{out}} = ({{cpm:4}})({{T1}} - {{T2:2}}) = {{wout:1}}$ kJ/kg.",
+              "answers": [
+                {
+                  "label": "w_out",
+                  "value": "wout",
+                  "unit": "kJ/kg",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the exergy destruction $x_{\\text{dest}}$ in kJ/kg.",
+              "hint": "Since composition is constant, $\\Delta s = c_{p,m}\\ln(T_2/T_1) - R_m\\ln(P_2/P_1)$ with $R_m = c_{p,m} - c_{v,m}$, and $x_{\\text{dest}} = T_0 \\Delta s$.",
+              "work": "$R_m = {{Rm:4}}$ kJ/(kg$\\cdot$K); $\\Delta s = {{ds:4}}$ kJ/(kg$\\cdot$K); $x_{\\text{dest}} = (298)({{ds:4}}) = {{xdest:1}}$ kJ/kg.",
+              "answers": [
+                {
+                  "label": "x_dest",
+                  "value": "xdest",
+                  "unit": "kJ/kg",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "GMP6",
+          "type": "numeric",
+          "vars": {
+            "N1": {
+              "min": 1,
+              "max": 6,
+              "step": 1
+            },
+            "N2": {
+              "min": 2,
+              "max": 8,
+              "step": 1
+            },
+            "T0": {
+              "min": 288,
+              "max": 318,
+              "step": 5
+            },
+            "P": {
+              "pick": [
+                100,
+                150,
+                200,
+                250,
+                300
+              ]
+            }
+          },
+          "calc": {
+            "Nm": "N1 + N2",
+            "y1": "N1 / Nm",
+            "y2": "N2 / Nm",
+            "dSm": "-8.314 * (N1 * ln(y1) + N2 * ln(y2))",
+            "WminMJ": "T0 * dSm / 1000"
+          },
+          "ensure": [
+            "dSm > 5",
+            "WminMJ > 1"
+          ],
+          "stem": "An insulated rigid tank is divided by a partition into two compartments holding {{N1}} kmol of $\\text{O}_2$ and {{N2}} kmol of $\\text{CO}_2$, both initially at {{T0}} K and {{P}} kPa. The partition is removed and the ideal gases mix completely. Surroundings are at $T_0 = {{T0}}\\ \\text{K}$.",
+          "parts": [
+            {
+              "ask": "Find the entropy of mixing $\\Delta S_m$ in kJ/K.",
+              "hint": "$\\Delta S_m = -R_u (N_1 \\ln y_1 + N_2 \\ln y_2)$ with $R_u = 8.314\\ \\text{kJ/(kmol}\\cdot\\text{K)}$.",
+              "work": "$N_m = {{Nm}}$ kmol, $y_1 = {{y1:4}}$, $y_2 = {{y2:4}}$; $\\Delta S_m = -8.314[({{N1}})\\ln({{y1:4}}) + ({{N2}})\\ln({{y2:4}})] = {{dSm:2}}$ kJ/K.",
+              "answers": [
+                {
+                  "label": "Delta S_m",
+                  "value": "dSm",
+                  "unit": "kJ/K",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the minimum reversible work of separation $W_{\\text{min,sep}}$ in MJ.",
+              "hint": "$W_{\\text{min,sep}} = X_{\\text{dest}} = T_0 \\Delta S_m$ (divide by 1000 to convert kJ to MJ).",
+              "work": "$W_{\\text{min,sep}} = ({{T0}})({{dSm:3}}) / 1000 = {{WminMJ:2}}$ MJ.",
+              "answers": [
+                {
+                  "label": "W_min,sep",
+                  "value": "WminMJ",
+                  "unit": "MJ",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "GMP7",
+          "type": "numeric",
+          "vars": {
+            "T1": {
+              "min": 200,
+              "max": 270,
+              "step": 5
+            },
+            "T2": {
+              "min": 135,
+              "max": 185,
+              "step": 5
+            },
+            "Zh1": {
+              "min": 0.6,
+              "max": 1.2,
+              "step": 0.1
+            },
+            "Zh2": {
+              "min": 2.0,
+              "max": 3.0,
+              "step": 0.2
+            }
+          },
+          "calc": {
+            "Tcr_m": "0.79 * 126.2 + 0.21 * 154.8",
+            "qIdeal": "29.1 * (T1 - T2)",
+            "qDep": "8.314 * Tcr_m * (Zh2 - Zh1)",
+            "qReal": "qIdeal + qDep"
+          },
+          "ensure": [
+            "T1 >= T2 + 30",
+            "Zh2 > Zh1 + 0.5"
+          ],
+          "stem": "High-pressure air ($79\\%$ $\\text{N}_2$ with $T_{\\text{cr}} = 126.2\\ \\text{K}$ and $21\\%$ $\\text{O}_2$ with $T_{\\text{cr}} = 154.8\\ \\text{K}$ on a mole basis) is cooled steadily at $10\\ \\text{MPa}$ from {{T1}} K to {{T2}} K. Take $\\bar{c}_p = 29.1\\ \\text{kJ/(kmol}\\cdot\\text{K)}$ and generalized enthalpy departure factors $Z_{h,1} = {{Zh1:1}}$ and $Z_{h,2} = {{Zh2:1}}$.",
+          "parts": [
+            {
+              "ask": "Find the heat rejected per kmol of air using the ideal-gas approximation in kJ/kmol.",
+              "hint": "$q_{\\text{out,ideal}} = \\bar{c}_p (T_1 - T_2)$.",
+              "work": "$q_{\\text{out,ideal}} = (29.1)({{T1}} - {{T2}}) = {{qIdeal:0}}$ kJ/kmol.",
+              "answers": [
+                {
+                  "label": "q_out,ideal",
+                  "value": "qIdeal",
+                  "unit": "kJ/kmol",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Find the real-gas heat rejected per kmol of air via Kay's rule in kJ/kmol.",
+              "hint": "Compute $T'_{\\text{cr},m} = \\sum y_i T_{\\text{cr},i}$, then $q_{\\text{out,real}} = q_{\\text{out,ideal}} + R_u T'_{\\text{cr},m}(Z_{h,2} - Z_{h,1})$.",
+              "work": "$T'_{\\text{cr},m} = 0.79(126.2) + 0.21(154.8) = {{Tcr_m:2}}$ K; $q_{\\text{out,real}} = {{qIdeal:0}} + (8.314)({{Tcr_m:2}})({{Zh2:1}} - {{Zh1:1}}) = {{qReal:0}}$ kJ/kmol.",
+              "answers": [
+                {
+                  "label": "q_out,real",
+                  "value": "qReal",
+                  "unit": "kJ/kmol",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "GMP8",
+          "type": "numeric",
+          "vars": {
+            "P": {
+              "pick": [
+                95.0,
+                98.5,
+                100.0,
+                101.325,
+                103.0
+              ]
+            },
+            "Pg": {
+              "pick": [
+                2.3392,
+                3.1698,
+                4.2469,
+                5.6291,
+                7.3851
+              ]
+            },
+            "phiPct": {
+              "min": 35,
+              "max": 85,
+              "step": 5
+            }
+          },
+          "calc": {
+            "phi": "phiPct / 100",
+            "Pv": "phi * Pg",
+            "Pa": "P - Pv",
+            "omega": "0.622 * Pv / Pa"
+          },
+          "ensure": [
+            "Pa > 85",
+            "omega > 0.005"
+          ],
+          "stem": "Atmospheric moist air is at a total pressure of {{P:3}} kPa with a water-vapor saturation pressure of $P_g = {{Pg:4}}\\ \\text{kPa}$ and relative humidity $\\phi = {{phiPct}}\\%$. Model the moist air as an ideal-gas mixture obeying Dalton's law.",
+          "parts": [
+            {
+              "ask": "Find the vapor partial pressure $P_v$ and dry-air partial pressure $P_a$ in kPa.",
+              "hint": "$P_v = \\phi P_g$ and $P_a = P - P_v$.",
+              "work": "$P_v = ({{phi:2}})({{Pg:4}}) = {{Pv:3}}$ kPa; $P_a = {{P:3}} - {{Pv:3}} = {{Pa:2}}$ kPa.",
+              "answers": [
+                {
+                  "label": "P_v",
+                  "value": "Pv",
+                  "unit": "kPa",
+                  "dp": 3
+                },
+                {
+                  "label": "P_a",
+                  "value": "Pa",
+                  "unit": "kPa",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the humidity ratio $\\omega$ in $\\text{kg}_v/\\text{kg}_a$.",
+              "hint": "$\\omega = 0.622\\,P_v / (P - P_v)$.",
+              "work": "$\\omega = 0.622({{Pv:3}} / {{Pa:2}}) = {{omega:4}}\\ \\text{kg}_v/\\text{kg}_a$.",
+              "answers": [
+                {
+                  "label": "omega",
+                  "value": "omega",
+                  "unit": "kg_v/kg_a",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "GMT1",
+          "type": "recall",
+          "ask": "Non-reacting gas mixture",
+          "reveal": "A homogeneous mixture of two or more gases in which no chemical reaction takes place during the process, so it behaves thermodynamically like a single pure substance as long as its composition stays fixed."
+        },
+        {
+          "id": "GMT2",
+          "type": "recall",
+          "ask": "Gravimetric analysis vs. molar (volumetric) analysis",
+          "reveal": "Gravimetric analysis specifies mixture composition by mass fraction ($\\text{mf}_i$, % by weight), whereas molar analysis specifies it by mole fraction ($y_i$), which equals volumetric analysis (% by volume) for ideal gases."
+        },
+        {
+          "id": "GMT3",
+          "type": "recall",
+          "ask": "Apparent (average) molar mass $M_m$",
+          "reveal": "The ratio of total mixture mass to total mixture moles ($M_m = m_m / N_m = \\sum y_i M_i$), representing the effective molar mass of the gas blend in $\\text{kg/kmol}$."
+        },
+        {
+          "id": "GMT4",
+          "type": "recall",
+          "ask": "Component pressure $P_i(T_m, V_m)$ vs. partial pressure $y_i P_m$",
+          "reveal": "Component pressure is the pressure a gas would exert alone at $(T_m, V_m)$, whereas partial pressure is the product $y_i P_m$. They are equal for ideal-gas mixtures but generally differ for real gases."
+        },
+        {
+          "id": "GMT5",
+          "type": "recall",
+          "ask": "Component volume $V_i(T_m, P_m)$ vs. partial volume $y_i V_m$",
+          "reveal": "Component volume is the volume a gas would occupy alone at $(T_m, P_m)$, whereas partial volume is $y_i V_m$. They are equal for ideal-gas mixtures but generally differ for real gases."
+        },
+        {
+          "id": "GMT6",
+          "type": "recall",
+          "ask": "Kay's rule (pseudocritical temperature and pressure)",
+          "reveal": "A real-gas mixture approximation that treats the blend as one fictitious pure gas with mole-weighted pseudocritical constants $T'_{\\text{cr},m} = \\sum y_i T_{\\text{cr},i}$ and $P'_{\\text{cr},m} = \\sum y_i P_{\\text{cr},i}$, predicting $P$-$v$-$T$ behavior within about 10%."
+        },
+        {
+          "id": "GMT7",
+          "type": "recall",
+          "ask": "Gibbs-Dalton law",
+          "reveal": "In a non-reacting ideal-gas mixture, each component behaves as if it existed alone at the mixture temperature $T_m$ and mixture volume $V_m$ (equivalently at $T_m$ and its partial pressure $P_i$), so $u_i$ and $h_i$ depend only on $T_m$ while $s_i$ depends on $T_m$ and $P_i$."
+        },
+        {
+          "id": "GMT8",
+          "type": "recall",
+          "ask": "Entropy of mixing ($\\Delta S_{\\text{mix}}$)",
+          "reveal": "The strictly positive entropy increase $\\Delta S_{\\text{mix}} = -R_u \\sum N_i \\ln y_i$ produced when distinct ideal gases at equal $T$ and $P$ diffuse irreversibly into one another, each expanding from $P$ to its partial pressure $y_i P$."
+        },
+        {
+          "id": "GMT9",
+          "type": "recall",
+          "ask": "Gibbs paradox",
+          "reveal": "The false positive entropy jump obtained if $\\Delta S_{\\text{mix}} = -R_u \\sum N_i \\ln y_i$ is applied to identical gases separated by a partition at equal $T$ and $P$; the true entropy change for identical gases is zero."
+        },
+        {
+          "id": "GMT10",
+          "type": "recall",
+          "ask": "Minimum reversible work of separation ($W_{\\text{min,sep}}$)",
+          "reveal": "The minimum work input required to separate a gas mixture back into pure components at $T_0$ and $P$, equal to the exergy destroyed during spontaneous mixing: $W_{\\text{min,sep}} = X_{\\text{dest}} = T_0 \\Delta S_{\\text{mix}}$."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "GMC1",
+          "type": "recall",
+          "ask": "When is a component's mole fraction $y_i$ larger than its mass fraction $\\text{mf}_i$?",
+          "reveal": "Whenever the component is lighter than the mixture average ($M_i < M_m$), because a small mass of light molecules contains a large number of moles (since $\\text{mf}_i = y_i M_i / M_m$)."
+        },
+        {
+          "id": "GMC2",
+          "type": "recall",
+          "ask": "Why is Amagat's law generally more accurate than Dalton's law for real-gas mixtures at high pressure?",
+          "reveal": "Amagat's law evaluates each component's $Z_i$ at the full mixture pressure $P_m$, capturing the tight molecular crowding caused by all species, whereas Dalton's law evaluates $Z_i$ alone at $V_m$ (artificially low density) and ignores crowding from other gases."
+        },
+        {
+          "id": "GMC3",
+          "type": "recall",
+          "ask": "Why is averaging component specific heat ratios directly ($\\sum \\text{mf}_i k_i$ or $\\sum y_i k_i$) incorrect for finding $k_m$?",
+          "reveal": "Because $k_m = c_{p,m} / c_{v,m} = (\\sum \\text{mf}_i c_{p,i}) / (\\sum \\text{mf}_i c_{v,i})$, and a ratio of weighted sums does not equal a weighted sum of ratios. You must compute $c_{p,m}$ and $c_{v,m}$ first, then divide."
+        },
+        {
+          "id": "GMC4",
+          "type": "recall",
+          "ask": "Which specific heat ($c_v$ or $c_p$) weights the final equilibrium temperature in adiabatic mixing of two rigid tanks vs. a steady-flow mixing chamber?",
+          "reveal": "Insulated rigid tanks have $Q = W = 0$ so $\\Delta U = 0$, weighting $T_m$ by $m_i c_{v,i}$. Adiabatic steady-flow chambers conserve enthalpy ($\\Delta H = 0$), weighting $T_m$ by $\\dot{m}_i c_{p,i}$."
+        },
+        {
+          "id": "GMC5",
+          "type": "recall",
+          "ask": "When computing $\\Delta s_m$ for a fixed-composition ideal-gas mixture undergoing compression or expansion, do you need partial pressures $P_i$?",
+          "reveal": "No. When composition is constant ($y_{i,2} = y_{i,1}$), mole fractions cancel so $P_{i,2} / P_{i,1} = P_{m,2} / P_{m,1}$, and $\\Delta s_m = c_{p,m}\\ln(T_2/T_1) - R_m\\ln(P_{m,2}/P_{m,1})$ uses total pressures directly."
+        },
+        {
+          "id": "GMC6",
+          "type": "recall",
+          "ask": "Why does using total pressure instead of partial pressure fail when calculating entropy of mixing at constant $T$ and $P$?",
+          "reveal": "At constant total pressure, $P_{m,2} / P_{m,1} = 1$ would falsely give $\\Delta S = 0$. In reality, each component expands irreversibly from $P$ to its partial pressure $P_i = y_i P < P$, producing $\\Delta S_{\\text{mix}} = -R_u \\sum N_i \\ln y_i > 0$."
+        },
+        {
+          "id": "GMC7",
+          "type": "recall",
+          "ask": "For a binary mixture of distinct ideal gases at equal $T$ and $P$, what composition maximizes molar entropy of mixing $\\Delta \\bar{s}_{\\text{mix}}$, and does it depend on gas identity or pressure?",
+          "reveal": "An equimolar 50/50 split ($y_1 = y_2 = 0.5$) maximizes $\\Delta \\bar{s}_{\\text{mix}}$ at $R_u \\ln 2 \\approx 5.763\\ \\text{kJ/(kmol}\\cdot\\text{K)}$. It depends only on mole fractions, not on gas identities, specific heats, or total pressure."
+        },
+        {
+          "id": "GMC8",
+          "type": "recall",
+          "ask": "What physical boundary separates dry non-reacting gas mixtures from moist-air psychrometrics?",
+          "reveal": "Condensation: dry non-reacting gases remain in the gas phase across normal engineering temperatures, whereas water vapor in moist air condenses whenever temperature drops below the dew point $T_{\\text{dp}} = T_{\\text{sat}}(P_v)$, changing mixture composition."
+        }
+      ]
+    }
+  ]
+}

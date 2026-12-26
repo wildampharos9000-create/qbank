@@ -1,0 +1,614 @@
+{
+  "id": "calc1-differentials-newton-raphson-and",
+  "title": "Differentials, Newton-Raphson and Indeterminate Forms",
+  "lesson": "Differentials, Newton-Raphson and Indeterminate Forms",
+  "subject": "Calculus 1",
+  "reviewer": "Differentials, Newton-Raphson and Indeterminate Forms - Reviewer",
+  "solvingGuide": "## Spot it\n- Differentials and error propagation: possible error, allowable error, approximate change, or percentage error in mensuration.\n- Linear approximation: estimate a radical or trigonometric value near a known anchor.\n- Newton-Raphson: Newton's method, initial guess $x_1$, or third approximation $x_3$.\n- Indeterminate forms: limits yielding $0/0$, $\\infty/\\infty$, $0 \\cdot \\infty$, $\\infty - \\infty$, $0^0$, $1^\\infty$, or $\\infty^0$.\n\n## 3-Minute Steps\n1. For mensuration errors, convert mixed units first (inches to feet, radius to diameter), then use $dQ = \\sum |\\partial Q/\\partial x_i|\\,|\\Delta x_i|$ or $dQ/Q = \\sum |m_i|\\,|\\Delta x_i|/x_i$.\n2. For linear approximation, pick the closest exact anchor $a$, compute $dx = x - a$ (in radians for trig), and evaluate $L(x) = f(a) + f'(a)\\,dx$.\n3. For Newton-Raphson, set $f(x) = 0$, differentiate in radian mode for trig, and iterate $x_{n+1} = x_n - f(x_n)/f'(x_n)$ keeping 5 to 6 decimals.\n4. For limits, test direct substitution first. Apply L'Hopital ($f'/g'$) only to $0/0$ or $\\infty/\\infty$; rewrite $0 \\cdot \\infty$ as a fraction, combine or rationalize $\\infty - \\infty$, and take $\\ln y = g \\ln f$ for $0^0$, $1^\\infty$, or $\\infty^0$, then exponentiate back ($e^L$).\n\n## Traps\n- Using degrees instead of radians in trig linearizations or Newton-Raphson.\n- Mixing inches and feet, or dividing diameter error $dD$ by radius $r$ instead of $D = 2r$.\n- Confusing relative error (decimal, e.g. 0.006) with percentage error (0.6%).\n- Off-by-one Newton indexing: Philippine board problems start at $x_1$, so the third approximation is $x_3$ (two updates).\n- Applying L'Hopital to determinate forms ($1/0$, $0^\\infty$, $\\cos 0$) or using the Quotient Rule instead of $f'/g'$.\n- Forgetting to exponentiate back ($e^L$) on indeterminate power limits.\n\n## Sanity check\n- Sphere volume percentage error is always $3\\times$ the radius or diameter percentage error.\n- On convergent Newton steps, $|f(x_{n+1})|$ shrinks rapidly toward $0$.\n- Test a limit numerically by plugging a point $0.001$ away from $a$ (or $x = 1000$ for $x \\to \\infty$).",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "DN1F1",
+          "type": "recall",
+          "ask": "Differential of the dependent variable $y = f(x)$",
+          "reveal": "$$dy = f'(x)\\,dx = \\left(\\frac{dy}{dx}\\right)dx$$ where $dx = \\Delta x$ is the increment of the independent variable."
+        },
+        {
+          "id": "DN1F2",
+          "type": "recall",
+          "ask": "Linearization (tangent-line approximation) $L(x)$ of $f$ at anchor $x = a$",
+          "reveal": "$$L(x) = f(a) + f'(a)(x - a)$$ giving $f(x) \\approx L(x)$ for $x$ near $a$."
+        },
+        {
+          "id": "DN1F3",
+          "type": "recall",
+          "ask": "Standard small-$x$ linearizations near $a = 0$ for $\\sin x$, $\\tan x$, $e^x$, $\\ln(1+x)$, and $(1+x)^k$",
+          "reveal": "For $|x| \\ll 1$ ($x$ in radians): $\\sin x \\approx x$, $\\tan x \\approx x$, $e^x \\approx 1 + x$, $\\ln(1 + x) \\approx x$, and $(1 + x)^k \\approx 1 + kx$."
+        },
+        {
+          "id": "DN1F4",
+          "type": "recall",
+          "ask": "Approximate absolute, relative, and percentage error of $Q = f(x)$",
+          "reveal": "Absolute error: $dQ = f'(x)\\,dx$; relative error: $\\dfrac{dQ}{Q}$; percentage error: $\\dfrac{dQ}{Q} \\times 100\\%$."
+        },
+        {
+          "id": "DN1F5",
+          "type": "recall",
+          "ask": "Worst-case (maximum) relative error for a power-law product $Q = c\\,x^m y^n z^{-p}$",
+          "reveal": "$$\\left|\\frac{dQ}{Q}\\right|_{\\max} = |m|\\left|\\frac{dx}{x}\\right| + |n|\\left|\\frac{dy}{y}\\right| + |p|\\left|\\frac{dz}{z}\\right|$$"
+        },
+        {
+          "id": "DN1F6",
+          "type": "recall",
+          "ask": "Maximum volume error $|dV|_{\\max}$ for a rectangular box $V = xyz$ with independent tolerances $|\\Delta x|, |\\Delta y|, |\\Delta z|$",
+          "reveal": "$$|dV|_{\\max} = yz|\\Delta x| + xz|\\Delta y| + xy|\\Delta z|$$"
+        },
+        {
+          "id": "DN1F7",
+          "type": "recall",
+          "ask": "Mensuration volume and surface-area relative error shortcuts for a sphere",
+          "reveal": "$$\\frac{dV}{V} = 3\\frac{dr}{r} = 3\\frac{dD}{D}, \\qquad \\frac{dS}{S} = 2\\frac{dr}{r} = 2\\frac{dD}{D}$$ with $dV = 4\\pi r^2\\,dr$."
+        },
+        {
+          "id": "DN1F8",
+          "type": "recall",
+          "ask": "Newton-Raphson iteration formula for solving $f(x) = 0$",
+          "reveal": "$$x_{n+1} = x_n - \\frac{f(x_n)}{f'(x_n)} \\qquad \\bigl(f'(x_n) \\neq 0\\bigr)$$"
+        },
+        {
+          "id": "DN1F9",
+          "type": "recall",
+          "ask": "L'Hopital's rule for $0/0$ or $\\infty/\\infty$ limits",
+          "reveal": "$$\\lim_{x \\to a} \\frac{f(x)}{g(x)} = \\lim_{x \\to a} \\frac{f'(x)}{g'(x)}$$ valid only when the quotient is $0/0$ or $\\infty/\\infty$ and the right-hand limit exists (or is $\\pm\\infty$)."
+        },
+        {
+          "id": "DN1F10",
+          "type": "recall",
+          "ask": "Growth hierarchy as $x \\to +\\infty$ for $(\\ln x)^p$, $x^q$, and $a^x$ ($p, q > 0$, $a > 1$)",
+          "reveal": "$$(\\ln x)^p \\ll x^q \\ll a^x$$ Logarithms grow slower than any positive power, and any power grows slower than any exponential with base $a > 1$."
+        },
+        {
+          "id": "DN1F11",
+          "type": "recall",
+          "ask": "Logarithmic transformation for indeterminate powers $0^0$, $1^\\infty$, and $\\infty^0$",
+          "reveal": "Set $y = [f(x)]^{g(x)}$, find $L = \\lim_{x \\to a} g(x)\\ln f(x)$, then exponentiate back: $$\\lim_{x \\to a} [f(x)]^{g(x)} = e^L$$"
+        },
+        {
+          "id": "DN1F12",
+          "type": "recall",
+          "ask": "Fast board formula for a $1^\\infty$ indeterminate power ($f(x) \\to 1$, $g(x) \\to \\pm\\infty$)",
+          "reveal": "$$\\lim_{x \\to a} [f(x)]^{g(x)} = \\exp\\!\\left(\\lim_{x \\to a} g(x)\\,[f(x) - 1]\\right)$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "DN1P1",
+          "type": "numeric",
+          "vars": {
+            "k": {
+              "pick": [
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ]
+            },
+            "dx": {
+              "min": -0.6,
+              "max": 0.8,
+              "step": 0.1
+            }
+          },
+          "calc": {
+            "a": "k^2",
+            "x": "a + dx",
+            "dy": "dx/(2*k)",
+            "L": "k + dy"
+          },
+          "ensure": [
+            "abs(dx) >= 0.1",
+            "x > 0"
+          ],
+          "stem": "Use linear approximation $L(x) = f(a) + f'(a)(x - a)$ with anchor $a = {{a}}$ to estimate $\\sqrt{ {{x:1}} }$.",
+          "parts": [
+            {
+              "ask": "Find the differential increment $dy$.",
+              "hint": "For $f(x) = \\sqrt{x}$, $f'(a) = 1/(2\\sqrt{a})$ and $dx = x - a$.",
+              "work": "$dy = \\frac{1}{2\\sqrt{ {{a}} }}({{dx:1}}) = \\frac{ {{dx:1}} }{2({{k}})} = {{dy:4}}$",
+              "answers": [
+                {
+                  "label": "dy",
+                  "value": "dy",
+                  "unit": "",
+                  "dp": 4,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the linear approximation $L({{x:1}})$.",
+              "hint": "$L(x) = \\sqrt{a} + dy$",
+              "work": "$L({{x:1}}) = {{k}} + ({{dy:4}}) = {{L:4}}$",
+              "answers": [
+                {
+                  "label": "L(x)",
+                  "value": "L",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DN1P2",
+          "type": "numeric",
+          "vars": {
+            "r": {
+              "min": 4,
+              "max": 18,
+              "step": 1
+            },
+            "dr": {
+              "min": 0.01,
+              "max": 0.08,
+              "step": 0.01
+            }
+          },
+          "calc": {
+            "dV": "4*pi*(r^2)*dr",
+            "pctV": "3*(dr/r)*100"
+          },
+          "ensure": [
+            "dV > 0.5",
+            "pctV < 10"
+          ],
+          "stem": "The radius of a sphere is measured as ${{r}}$ in with a possible error of $\\pm {{dr:2}}$ in.",
+          "parts": [
+            {
+              "ask": "Find the approximate maximum error in the computed volume in $\\text{in}^3$.",
+              "hint": "$V = \\frac{4}{3}\\pi r^3 \\implies dV = 4\\pi r^2\\,dr$",
+              "work": "$dV = 4\\pi({{r}})^2({{dr:2}}) = {{dV:3}}\\text{ in}^3$",
+              "answers": [
+                {
+                  "label": "dV",
+                  "value": "dV",
+                  "unit": "in^3",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the approximate percentage error in the computed volume.",
+              "hint": "$\\frac{dV}{V} = 3\\frac{dr}{r}$, then multiply by $100\\%$.",
+              "work": "$\\text{Percentage error} = 3\\left(\\frac{ {{dr:2}} }{ {{r}} }\\right)(100\\%) = {{pctV:2}}\\%$",
+              "answers": [
+                {
+                  "label": "Error",
+                  "value": "pctV",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DN1P3",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "min": 2,
+              "max": 7,
+              "step": 1
+            },
+            "W": {
+              "min": 3,
+              "max": 8,
+              "step": 1
+            },
+            "H": {
+              "min": 4,
+              "max": 9,
+              "step": 1
+            },
+            "n16": {
+              "pick": [
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          },
+          "calc": {
+            "tol_ft": "n16/(16*12)",
+            "dV": "(W*H + L*H + L*W)*tol_ft"
+          },
+          "ensure": [
+            "L < W",
+            "W < H"
+          ],
+          "stem": "A closed rectangular box has measured dimensions ${{L}}$ ft, ${{W}}$ ft, and ${{H}}$ ft, with a possible error of $\\pm {{n16}}/16$ in on each edge.",
+          "parts": [
+            {
+              "ask": "Approximate the maximum error in the calculated volume in $\\text{ft}^3$.",
+              "hint": "Convert the tolerance from inches to feet ($\\div 12$), then use $|dV|_{\\max} = (WH + LH + LW)|dx|$.",
+              "work": "$|dx| = \\frac{ {{n16}} }{16 \\times 12} = {{tol_ft:5}}\\text{ ft}$; $|dV|_{\\max} = (({{W}})({{H}}) + ({{L}})({{H}}) + ({{L}})({{W}}))({{tol_ft:5}}) = {{dV:4}}\\text{ ft}^3$",
+              "answers": [
+                {
+                  "label": "|dV|_max",
+                  "value": "dV",
+                  "unit": "ft^3",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DN1P4",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "min": 2,
+              "max": 7,
+              "step": 1
+            },
+            "dV": {
+              "min": 0.02,
+              "max": 0.25,
+              "step": 0.01
+            }
+          },
+          "calc": {
+            "V": "a^3",
+            "dx": "dV/(3*(a^2))"
+          },
+          "ensure": [
+            "dx >= 0.0005",
+            "dx <= 0.05"
+          ],
+          "stem": "A cubical tank is intended to hold ${{V}}$ $\\text{m}^3$. The error in the computed volume must not exceed ${{dV:2}}$ $\\text{m}^3$.",
+          "parts": [
+            {
+              "ask": "Find the allowable error in measuring the edge of the cube in meters.",
+              "hint": "Find nominal edge $x = V^{1/3}$, then solve $|dV| = 3x^2|dx|$ for $|dx|$.",
+              "work": "$x = ({{V}})^{1/3} = {{a}}\\text{ m}$; $|dx| = \\frac{ {{dV:2}} }{3({{a}})^2} = {{dx:4}}\\text{ m}$",
+              "answers": [
+                {
+                  "label": "|dx|",
+                  "value": "dx",
+                  "unit": "m",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DN1P5",
+          "type": "numeric",
+          "vars": {
+            "h": {
+              "min": 1,
+              "max": 5,
+              "step": 1
+            },
+            "c": {
+              "pick": [
+                1,
+                4,
+                9
+              ]
+            },
+            "x1": {
+              "min": 6.0,
+              "max": 11.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "f1": "(x1 - h)^2 - c",
+            "fp1": "2*(x1 - h)",
+            "x2": "x1 - f1/fp1",
+            "f2": "(x2 - h)^2 - c",
+            "fp2": "2*(x2 - h)",
+            "x3": "x2 - f2/fp2"
+          },
+          "ensure": [
+            "x1 > h + sqrt(c) + 0.5",
+            "fp1 > 0",
+            "fp2 > 0"
+          ],
+          "stem": "Newton's method is used to find a root of $f(x) = (x - {{h}})^2 - {{c}}$ starting with the first approximation $x_1 = {{x1:1}}$.",
+          "parts": [
+            {
+              "ask": "Find the second approximation $x_2$.",
+              "hint": "$f'(x) = 2(x - h)$ and $x_2 = x_1 - f(x_1)/f'(x_1)$.",
+              "work": "$f({{x1:1}}) = {{f1:4}}$, $f'({{x1:1}}) = {{fp1:4}}$, $x_2 = {{x1:1}} - \\frac{ {{f1:4}} }{ {{fp1:4}} } = {{x2:4}}$",
+              "answers": [
+                {
+                  "label": "x_2",
+                  "value": "x2",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find the third approximation $x_3$.",
+              "hint": "$x_3 = x_2 - f(x_2)/f'(x_2)$",
+              "work": "$f({{x2:4}}) = {{f2:4}}$, $f'({{x2:4}}) = {{fp2:4}}$, $x_3 = {{x2:4}} - \\frac{ {{f2:4}} }{ {{fp2:4}} } = {{x3:4}}$",
+              "answers": [
+                {
+                  "label": "x_3",
+                  "value": "x3",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DN1P6",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "min": 2,
+              "max": 9,
+              "step": 1
+            },
+            "b": {
+              "min": 2,
+              "max": 8,
+              "step": 1
+            }
+          },
+          "calc": {
+            "L": "-a/b"
+          },
+          "ensure": [
+            "abs((a) - (b)) > 1e-9"
+          ],
+          "stem": "Evaluate the $0/0$ limit using L'Hopital's rule: $$\\lim_{x \\to 0} \\frac{1 - e^{ {{a}}x }}{ {{b}}x }$$",
+          "parts": [
+            {
+              "ask": "Find the value of the limit.",
+              "hint": "Differentiate numerator and denominator separately with respect to $x$, then substitute $x = 0$.",
+              "work": "$\\lim_{x \\to 0} \\frac{-{{a}}e^{ {{a}}x }}{ {{b}} } = -\\frac{ {{a}} }{ {{b}} } = {{L:4}}$",
+              "answers": [
+                {
+                  "label": "Limit",
+                  "value": "L",
+                  "unit": "",
+                  "dp": 4,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DN1P7",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "min": 2,
+              "max": 9,
+              "step": 1
+            },
+            "c": {
+              "min": 1,
+              "max": 5,
+              "step": 1
+            }
+          },
+          "calc": {
+            "L": "a/c",
+            "ans": "exp(L)"
+          },
+          "ensure": [
+            "L <= 5",
+            "abs((a) - (c)) > 1e-9"
+          ],
+          "stem": "Evaluate the $1^\\infty$ indeterminate power limit: $$\\lim_{x \\to 0} (1 + \\sin({{a}}x))^{\\cot({{c}}x)}$$",
+          "parts": [
+            {
+              "ask": "Find the logarithmic limit $L = \\lim_{x \\to 0} \\ln y$.",
+              "hint": "Use the $1^\\infty$ identity $L = \\lim_{x \\to 0} g(x)[f(x) - 1] = \\lim_{x \\to 0} \\cot(cx)\\sin(ax)$.",
+              "work": "$L = \\lim_{x \\to 0} \\frac{\\cos({{c}}x)\\sin({{a}}x)}{\\sin({{c}}x)} = \\frac{ {{a}} }{ {{c}} } = {{L:3}}$",
+              "answers": [
+                {
+                  "label": "L",
+                  "value": "L",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the final value of the limit $e^L$.",
+              "hint": "Exponentiate back: $\\lim y = e^L$.",
+              "work": "$\\lim_{x \\to 0} y = e^{ {{L:3}} } = {{ans:3}}$",
+              "answers": [
+                {
+                  "label": "Limit",
+                  "value": "ans",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DN1P8",
+          "type": "numeric",
+          "vars": {
+            "c": {
+              "min": 1,
+              "max": 5,
+              "step": 1
+            },
+            "a": {
+              "min": 2,
+              "max": 18,
+              "step": 1
+            }
+          },
+          "calc": {
+            "c2": "c^2",
+            "ans": "a/(2*c)"
+          },
+          "ensure": [
+            "abs((a) - (2*c)) > 1e-9"
+          ],
+          "stem": "Evaluate the $\\infty - \\infty$ indeterminate difference: $$\\lim_{x \\to \\infty} \\left(\\sqrt{ {{c2}}x^2 + {{a}}x } - {{c}}x\\right)$$",
+          "parts": [
+            {
+              "ask": "Find the value of the limit.",
+              "hint": "Multiply and divide by the conjugate $\\sqrt{c^2 x^2 + ax} + cx$, then divide top and bottom by $x$.",
+              "work": "$\\lim_{x \\to \\infty} \\frac{ {{a}}x }{\\sqrt{ {{c2}}x^2 + {{a}}x } + {{c}}x} = \\frac{ {{a}} }{ {{c}} + {{c}} } = {{ans:3}}$",
+              "answers": [
+                {
+                  "label": "Limit",
+                  "value": "ans",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "DN1T1",
+          "type": "recall",
+          "ask": "Differential $dy$",
+          "reveal": "The linear vertical change along the tangent line at $x$ over an increment $dx = \\Delta x$, defined as $dy = f'(x)\\,dx$."
+        },
+        {
+          "id": "DN1T2",
+          "type": "recall",
+          "ask": "Exact increment $\\Delta y$",
+          "reveal": "The actual vertical change along the curve $y = f(x)$ between $x$ and $x + \\Delta x$, given by $\\Delta y = f(x + \\Delta x) - f(x)$."
+        },
+        {
+          "id": "DN1T3",
+          "type": "recall",
+          "ask": "Linearization $L(x)$ at $a$",
+          "reveal": "The tangent-line function $L(x) = f(a) + f'(a)(x - a)$ used to approximate $f(x)$ near $x = a$."
+        },
+        {
+          "id": "DN1T4",
+          "type": "recall",
+          "ask": "Relative (fractional) error",
+          "reveal": "The dimensionless ratio $dQ/Q$ comparing the approximate absolute error $dQ$ to the nominal value $Q$."
+        },
+        {
+          "id": "DN1T5",
+          "type": "recall",
+          "ask": "Worst-case (maximum) error bound $|dQ|_{\\max}$",
+          "reveal": "The sum of the absolute values of every partial-differential contribution, $\\sum |\\partial Q/\\partial x_i|\\,|\\Delta x_i|$, preventing opposite-sign errors from canceling."
+        },
+        {
+          "id": "DN1T6",
+          "type": "recall",
+          "ask": "Newton-Raphson method",
+          "reveal": "An iterative root-finding method that replaces $y = f(x)$ at $x_n$ by its tangent line and takes the tangent's $x$-intercept as $x_{n+1} = x_n - f(x_n)/f'(x_n)$."
+        },
+        {
+          "id": "DN1T7",
+          "type": "recall",
+          "ask": "Quadratic convergence (in Newton-Raphson)",
+          "reveal": "Near a simple root where $f'(r) \\neq 0$, the number of correct decimal digits roughly doubles on each Newton iteration."
+        },
+        {
+          "id": "DN1T8",
+          "type": "recall",
+          "ask": "Indeterminate form",
+          "reveal": "A limit expression whose value cannot be determined from the individual limits of its parts alone; the seven types are $0/0$, $\\infty/\\infty$, $0 \\cdot \\infty$, $\\infty - \\infty$, $0^0$, $\\infty^0$, and $1^\\infty$."
+        },
+        {
+          "id": "DN1T9",
+          "type": "recall",
+          "ask": "L'Hopital's rule",
+          "reveal": "A derivative-based limit rule stating that for $0/0$ or $\\infty/\\infty$ quotients, $\\lim f(x)/g(x) = \\lim f'(x)/g'(x)$ whenever the derivative limit exists (or is $\\pm\\infty$)."
+        },
+        {
+          "id": "DN1T10",
+          "type": "recall",
+          "ask": "Cauchy's Generalized Mean Value Theorem (role in L'Hopital)",
+          "reveal": "Establishes $\\frac{f(x) - f(a)}{g(x) - g(a)} = \\frac{f'(c)}{g'(c)}$ for some $c$ between $a$ and $x$, justifying the $0/0$ case of L'Hopital's rule without Taylor series."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "DN1C1",
+          "type": "recall",
+          "ask": "How does concavity determine whether $dy$ overestimates or underestimates $\\Delta y$?",
+          "reveal": "If $f$ is concave up ($f''(a) > 0$), the tangent line lies below the curve so $dy < \\Delta y$ (underestimate). If $f$ is concave down ($f''(a) < 0$), $dy > \\Delta y$ (overestimate). For linear functions ($f'' = 0$), $dy = \\Delta y$ identically."
+        },
+        {
+          "id": "DN1C2",
+          "type": "recall",
+          "ask": "Why must $\\Delta\\theta$ be converted to radians when using linear approximation on $\\sin\\theta$ or $\\cos\\theta$?",
+          "reveal": "Standard derivative formulas ($(\\sin x)' = \\cos x$, $(\\cos x)' = -\\sin x$) hold only in radian measure; multiplying $f'(a)$ by $\\Delta\\theta$ in degrees scales the increment off by a factor of $180/\\pi$."
+        },
+        {
+          "id": "DN1C3",
+          "type": "recall",
+          "ask": "Why does $dV/V = 3\\,dD/D$ hold for a sphere regardless of whether you measure radius or diameter?",
+          "reveal": "Because $r = D/2$, the factor of $1/2$ cancels in the ratio: $dr/r = (dD/2)/(D/2) = dD/D$, and volume scales with the third power of linear size."
+        },
+        {
+          "id": "DN1C4",
+          "type": "recall",
+          "ask": "What are the four main failure modes of Newton-Raphson iteration?",
+          "reveal": "(1) Zero derivative $f'(x_n) = 0$ (horizontal tangent never crosses the $x$-axis); (2) poor initial guess jumping to a distant root or outside the domain; (3) periodic oscillation or cycling (e.g. $0 \\leftrightarrow 1$ on $x^3 - 2x + 2$); (4) divergence at a vertical tangent or inflection (e.g. $x^{1/3}$ gives $x_{n+1} = -2x_n$)."
+        },
+        {
+          "id": "DN1C5",
+          "type": "recall",
+          "ask": "Under Philippine board indexing, how many Newton-Raphson updates are needed to find the third approximation from a given first approximation $x_1$?",
+          "reveal": "Two updates: compute $x_2$ from $x_1$, then compute $x_3$ from $x_2$ and stop at $x_3$ (even if $x_3$ has not yet reached the exact root)."
+        },
+        {
+          "id": "DN1C6",
+          "type": "recall",
+          "ask": "Why must you re-check the form before every L'Hopital step, and what happens if you apply it to $\\lim_{x \\to 0} \\frac{\\cos x}{6x}$?",
+          "reveal": "L'Hopital applies only to $0/0$ or $\\infty/\\infty$. Since $\\cos x / (6x)$ has form $1/0$ (determinate DNE), differentiating illegally would give $-\\sin x / 6 \\to 0$, which is false."
+        },
+        {
+          "id": "DN1C7",
+          "type": "recall",
+          "ask": "Why does L'Hopital fail on $\\lim_{x \\to \\infty} \\frac{x}{\\sqrt{x^2 + 1}}$, and how should you evaluate it?",
+          "reveal": "Differentiating flips the fraction to $\\sqrt{x^2 + 1}/x$ and a second step returns $x/\\sqrt{x^2 + 1}$ in an endless cycle. Divide top and bottom by $x = \\sqrt{x^2}$ (for $x > 0$) to get $1/\\sqrt{1 + 1/x^2} \\to 1$."
+        },
+        {
+          "id": "DN1C8",
+          "type": "recall",
+          "ask": "Why are $0^\\infty$, $\\infty^\\infty$, and $\\lim_{x \\to 0} 4^{1/x}$ NOT indeterminate forms?",
+          "reveal": "$0^\\infty = 0$ and $\\infty^\\infty = \\infty$ are determinate without competing factors. For $4^{1/x}$ as $x \\to 0$, the base is constant ($4$) while $4^{1/x} \\to +\\infty$ from $0^+$ and $0$ from $0^-$, so the two-sided limit does not exist."
+        }
+      ]
+    }
+  ]
+}

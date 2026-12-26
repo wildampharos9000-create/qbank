@@ -1,0 +1,1016 @@
+{
+  "id": "re-energy-storage-and-grid-integration",
+  "title": "Energy storage & grid integration",
+  "lesson": "Energy storage & grid integration",
+  "subject": "Renewable Energy and Energy Management",
+  "reviewer": "Energy storage & grid integration - Reviewer",
+  "solvingGuide": "## Spot it\n- BESS sizing or economics: daily load (kWh/day), autonomy days, DoD, inverter efficiency, cell V/Ah, C20 lead-acid Peukert exponent $k$, or Capex, O&M, cycles, discount rate $r$, and charging price.\n- Pumped Hydro (PHS): active reservoir volume $V$, gross head $H_{\\text{gross}}$, friction losses $h_{f,g}$ and $h_{f,p}$, and efficiencies $\\eta_t$, $\\eta_p$.\n- Flywheel or TES: rotor mass, radii ($r_o, r_i$), $N_{\\max}$ and $N_{\\min}$ in rpm; or cooling load in $\\text{TR}\\cdot\\text{h}$ with $\\Delta T$ and Figure of Merit $\\eta_{\\text{FOM}}$.\n- Green hydrogen: electrolyzer MW, hours, LHV or HHV efficiency (or SEC), compression efficiency, and fuel-cell efficiency.\n- Grid inertia or feeder voltage: $f_0 = 60\\text{ Hz}$, $S_{\\text{base}}$, $H$, trip $\\Delta P$, IBR share; or radial feeder $V_{\\text{nom}}$ (kV), $R, X$ ($\\Omega$), and PV export $P_{\\text{net}}$ (MW).\n\n## 3-Minute Steps\n1. **BESS & LCOS:** $E_{\\text{req}} = (E_{\\text{day}} N_{\\text{aut}}) / (\\text{DoD} \\cdot \\eta_{\\text{inv}} \\cdot \\eta_{\\text{derate}})$, $C_{\\text{Ah}} = 1000 E_{\\text{req}} / V_{\\text{bus}}$. For Peukert, $I_{\\text{ref}} = C_{20}/20$ and $t_{\\text{actual}} = 20(I_{\\text{ref}}/I)^k$. For LCOS, find $\\text{CRF}$, annualize Capex, add O&M and $c_{\\text{charge}}(E_{\\text{out,yr}}/\\eta_{\\text{RTE}})$, and divide by $E_{\\text{out,yr}}$.\n2. **PHS:** Subtract friction when generating ($H_{\\text{net},g} = H_{\\text{gross}} - h_{f,g}$) and add friction when pumping ($H_{\\text{net},p} = H_{\\text{gross}} + h_{f,p}$). Divide Joules by $3.6 \\times 10^9$ for MWh; check $\\eta_{\\text{PHS}} = \\eta_t \\eta_p (H_{\\text{net},g}/H_{\\text{net},p})$.\n3. **Flywheel & TES:** Convert rpm to rad/s ($\\omega = 2\\pi N/60$), compute $I = \\frac{1}{2}m(r_o^2 + r_i^2)$ and $E_{\\text{usable}} = E_{\\max}[1 - (N_{\\min}/N_{\\max})^2]$. For chilled-water TES, $Q_{\\text{kJ}} = (\\text{TR}\\cdot\\text{h})(3.517)(3600)$ and $V_w = Q_{\\text{kJ}} / (1000\\,c_p \\Delta T \\eta_{\\text{FOM}})$.\n4. **Green hydrogen:** Keep one heating-value basis ($\\text{LHV} = 33.33$, $\\text{HHV} = 39.39\\text{ kWh/kg}$). Find $\\text{SEC} = \\text{LHV}/\\eta_{\\text{elec,LHV}}$, $m_{\\text{H}_2} = E_{\\text{in}}/\\text{SEC}$, and $\\eta_{\\text{P2P}} = \\eta_{\\text{elec}} \\eta_{\\text{comp}} \\eta_{\\text{FC}}$.\n5. **Grid & feeder:** $\\text{RoCoF} = f_0 \\Delta P / (2 H_{\\text{sys}} S_{\\text{base}})$ with $H_{\\text{eff}} = (1 - \\alpha)H_{\\text{sync}}$. Feeder voltage rise: $\\Delta V / V_{\\text{nom}} = (P_{\\text{net}} R + Q_{\\text{net}} X) / V_{\\text{nom}}^2$; solve for $Q_{\\text{absorb}} = -Q_{\\text{net}}$ to cap rise within $+5\\%$.\n\n## Traps\n- Never divide LCOS by nameplate capacity $E_{\\text{nom}}$ instead of usable capacity $E_{\\text{usable}} = E_{\\text{nom}} \\cdot \\text{DoD}$.\n- Charging energy is always larger than delivered energy ($E_{\\text{in}} = E_{\\text{out}}/\\eta_{\\text{RTE}}$); PHS pump input divides by $\\eta_p$ and adds $h_{f,p}$.\n- Never mix HHV electrolyzer efficiency with LHV fuel-cell efficiency, never forget the factor of $2$ in RoCoF, and use $60\\text{ Hz}$ for Philippine grid problems.\n- To lower feeder voltage during midday solar export, the inverter must absorb reactive power ($Q_{\\text{net}} < 0$).\n\n## Sanity check\n- Utility BESS LCOS lands around $\\$0.12$ to $\\$0.30/\\text{kWh}$; PHS RTE is $70\\%$ to $80\\%$; green hydrogen P2P RTE is $28\\%$ to $42\\%$.\n- A $2:1$ flywheel speed drop always yields $75\\%$ of $E_{\\max}$; chilled-water TES needs roughly $0.40$ to $0.55\\text{ m}^3$ per $\\text{TR}\\cdot\\text{h}$ at $\\Delta T = 7\\ ^\\circ\\text{C}$.\n- Large-grid RoCoF for a $5\\%$ unit trip is about $-0.3$ to $-0.8\\text{ Hz/s}$; PDC steady-state feeder voltage stays within $\\pm 5\\%$ ($0.95$ to $1.05\\text{ pu}$).",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "ESF1",
+          "type": "recall",
+          "ask": "Round-trip efficiency ($\\eta_{\\text{RTE}}$), usable energy capacity ($E_{\\text{usable}}$), and discharge duration ($h$)",
+          "reveal": "$$\\eta_{\\text{RTE}} = \\frac{E_{\\text{out}}}{E_{\\text{in}}} = \\eta_{\\text{ch}}\\eta_{\\text{stor}}\\eta_{\\text{dis}}, \\quad E_{\\text{usable}} = E_{\\text{nom}} \\cdot \\text{DoD}, \\quad h = \\frac{E_{\\text{nom}}}{P_{\\text{rated}}}$$ with $E$ in kWh or MWh, $P_{\\text{rated}}$ in kW or MW, and $h$ in hours."
+        },
+        {
+          "id": "ESF2",
+          "type": "recall",
+          "ask": "Levelized Cost of Storage (LCOS) and Capital Recovery Factor (CRF)",
+          "reveal": "$$\\text{LCOS} = \\frac{C_{\\text{capex}} \\cdot \\text{CRF} + C_{\\text{O\\&M}} + c_{\\text{charge}} E_{\\text{in,yr}}}{E_{\\text{out,yr}}}, \\quad \\text{CRF} = \\frac{r(1+r)^n}{(1+r)^n - 1}$$ where $E_{\\text{in,yr}} = E_{\\text{out,yr}}/\\eta_{\\text{RTE}}$, $r$ is the annual discount rate, and $n$ is project life in years."
+        },
+        {
+          "id": "ESF3",
+          "type": "recall",
+          "ask": "Battery C-rate, Depth of Discharge (DoD), and battery energy efficiency ($\\eta_E$)",
+          "reveal": "$$\\text{C-rate} = \\frac{I}{C_{\\text{nom}}}, \\quad \\text{DoD} = 1 - \\text{SoC}, \\quad \\eta_E = \\eta_C \\cdot \\eta_V = \\left(\\frac{Q_{\\text{dis}}}{Q_{\\text{ch}}}\\right)\\left(\\frac{\\bar{V}_{\\text{dis}}}{\\bar{V}_{\\text{ch}}}\\right)$$ with C-rate in $\\text{h}^{-1}$ and $\\eta_C$, $\\eta_V$ dimensionless."
+        },
+        {
+          "id": "ESF4",
+          "type": "recall",
+          "ask": "Peukert's law for actual battery discharge time ($t_{\\text{actual}}$) and effective capacity ($C_{\\text{eff}}$)",
+          "reveal": "$$t_{\\text{actual}} = t_{\\text{ref}}\\left(\\frac{I_{\\text{ref}}}{I}\\right)^k, \\qquad C_{\\text{eff}} = I \\cdot t_{\\text{actual}} = C_{\\text{ref}}\\left(\\frac{I_{\\text{ref}}}{I}\\right)^{k-1}$$ where $I_{\\text{ref}} = C_{\\text{ref}}/t_{\\text{ref}}$ (commonly $t_{\\text{ref}} = 20\\text{ h}$), $k = 1.15$ to $1.30$ for lead-acid, and $k \\approx 1.02$ to $1.05$ for Li-ion."
+        },
+        {
+          "id": "ESF5",
+          "type": "recall",
+          "ask": "Off-grid / microgrid battery bank required energy ($E_{\\text{req}}$), ampere-hour capacity ($C_{\\text{Ah,req}}$), and series-parallel cell counts",
+          "reveal": "$$E_{\\text{req}} = \\frac{E_{\\text{load,day}} \\cdot N_{\\text{aut}}}{\\text{DoD}_{\\max} \\cdot \\eta_{\\text{inv}} \\cdot \\eta_{\\text{derate}}}, \\quad C_{\\text{Ah,req}} = \\frac{1000\\,E_{\\text{req}}}{V_{\\text{bus}}}, \\quad N_s = \\frac{V_{\\text{bus}}}{V_{\\text{cell}}}, \\quad N_p = \\left\\lceil \\frac{C_{\\text{Ah,req}}}{C_{\\text{cell}}} \\right\\rceil$$"
+        },
+        {
+          "id": "ESF6",
+          "type": "recall",
+          "ask": "Pumped Hydro Storage (PHS) net heads for generating and pumping and overall round-trip efficiency ($\\eta_{\\text{PHS}}$)",
+          "reveal": "$$H_{\\text{net},g} = H_{\\text{gross}} - h_{f,g}, \\qquad H_{\\text{net},p} = H_{\\text{gross}} + h_{f,p}, \\qquad \\eta_{\\text{PHS}} = \\eta_t \\eta_p \\left(\\frac{H_{\\text{net},g}}{H_{\\text{net},p}}\\right)$$ Friction reduces net head during generation and adds to required head during pumping."
+        },
+        {
+          "id": "ESF7",
+          "type": "recall",
+          "ask": "Pumped Hydro Storage generated electrical energy ($E_{\\text{gen}}$) and required pumping electrical energy ($E_{\\text{pump}}$)",
+          "reveal": "$$E_{\\text{gen}} = \\rho g V H_{\\text{net},g}\\,\\eta_t, \\qquad E_{\\text{pump}} = \\frac{\\rho g V H_{\\text{net},p}}{\\eta_p}$$ in Joules (divide by $3.6 \\times 10^9\\text{ J/MWh}$ for MWh), with $\\rho = 1000\\text{ kg/m}^3$ and $g = 9.81\\text{ m/s}^2$."
+        },
+        {
+          "id": "ESF8",
+          "type": "recall",
+          "ask": "Flywheel kinetic energy, hollow-cylinder inertia, usable energy fraction, and hoop-stress specific energy limit",
+          "reveal": "$$E = \\frac{1}{2}I\\omega^2, \\quad I = \\frac{1}{2}m(r_o^2 + r_i^2), \\quad \\frac{E_{\\text{usable}}}{E_{\\max}} = 1 - \\left(\\frac{\\omega_{\\min}}{\\omega_{\\max}}\\right)^2, \\quad \\frac{E_{\\max}}{m} = K\\left(\\frac{\\sigma_{\\max}}{\\rho}\\right)$$ with $\\omega = 2\\pi N/60$ in rad/s and $K = 0.5$ for a thin rim ($0.606$ for a uniform solid disc)."
+        },
+        {
+          "id": "ESF9",
+          "type": "recall",
+          "ask": "Sensible and latent Thermal Energy Storage (TES) capacity equations",
+          "reveal": "$$Q_{\\text{sens}} = m c_p \\Delta T \\, \\eta_{\\text{FOM}}, \\qquad Q_{\\text{lat}} = m h_{sf}$$ with $c_{p,w} = 4.186\\text{ kJ/(kg}\\cdot\\text{K)}$ for water, $h_{sf,\\text{ice}} = 333.5\\text{ kJ/kg}$ for ice, and $1\\text{ TR} = 3.517\\text{ kW}$."
+        },
+        {
+          "id": "ESF10",
+          "type": "recall",
+          "ask": "Green hydrogen electrolyzer Specific Energy Consumption (SEC), LHV/HHV efficiencies, and hydrogen mass produced",
+          "reveal": "$$\\eta_{\\text{elec,LHV}} = \\frac{33.33\\text{ kWh/kg}}{\\text{SEC}}, \\quad \\eta_{\\text{elec,HHV}} = \\frac{39.39\\text{ kWh/kg}}{\\text{SEC}}, \\quad m_{\\text{H}_2} = \\frac{E_{\\text{in}}}{\\text{SEC}}$$ where $\\text{LHV}_{\\text{H}_2} = 33.33\\text{ kWh/kg}$ ($120.0\\text{ MJ/kg}$) and $\\text{HHV}_{\\text{H}_2} = 39.39\\text{ kWh/kg}$ ($141.8\\text{ MJ/kg}$)."
+        },
+        {
+          "id": "ESF11",
+          "type": "recall",
+          "ask": "Synchronous inertia constant ($H$), initial RoCoF from the swing equation, effective inertia with IBRs, and governor droop shift ($\\Delta f$)",
+          "reveal": "$$H = \\frac{E_{\\text{kin}}}{S_{\\text{base}}}, \\quad \\text{RoCoF} = \\frac{df}{dt} = \\frac{f_0\\,\\Delta P}{2 H_{\\text{sys}} S_{\\text{sys}}}, \\quad H_{\\text{eff}} = H_{\\text{sync}}\\frac{S_{\\text{sync}}}{S_{\\text{base}}}, \\quad \\Delta f = -R \\cdot f_0 \\cdot \\frac{\\Delta P}{P_{\\text{rated}}}$$ with $f_0 = 60\\text{ Hz}$ in the Philippines and $H$ in seconds."
+        },
+        {
+          "id": "ESF12",
+          "type": "recall",
+          "ask": "Per-unit voltage rise on a radial distribution feeder under reverse DER power flow",
+          "reveal": "$$\\frac{\\Delta V}{V_{\\text{nom}}} \\approx \\frac{P_{\\text{net}} R + Q_{\\text{net}} X}{V_{\\text{nom}}^2}$$ with three-phase $P_{\\text{net}}$ in MW, $Q_{\\text{net}}$ in MVAR, per-phase $R, X$ in $\\Omega$, and line-to-line $V_{\\text{nom}}$ in kV."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "ESP1",
+          "type": "numeric",
+          "vars": {
+            "P_MW": {
+              "pick": [
+                10,
+                15,
+                20,
+                25,
+                30,
+                40,
+                50
+              ]
+            },
+            "h_dur": {
+              "pick": [
+                2,
+                4,
+                6
+              ]
+            },
+            "capex_kwh": {
+              "min": 220,
+              "max": 340,
+              "step": 20
+            },
+            "om_kw": {
+              "pick": [
+                8,
+                10,
+                12,
+                15
+              ]
+            },
+            "DoD_pct": {
+              "pick": [
+                80,
+                85,
+                90
+              ]
+            },
+            "rte_pct": {
+              "pick": [
+                82,
+                84,
+                86,
+                88,
+                90
+              ]
+            },
+            "cycles": {
+              "pick": [
+                250,
+                300,
+                330,
+                350
+              ]
+            },
+            "n_yr": {
+              "pick": [
+                12,
+                15,
+                20
+              ]
+            },
+            "r_pct": {
+              "pick": [
+                6,
+                7,
+                8,
+                9,
+                10
+              ]
+            },
+            "c_ch": {
+              "pick": [
+                0.04,
+                0.05,
+                0.06,
+                0.07
+              ]
+            }
+          },
+          "calc": {
+            "E_nom_MWh": "P_MW * h_dur",
+            "DoD": "DoD_pct / 100",
+            "rte": "rte_pct / 100",
+            "r": "r_pct / 100",
+            "E_usable_MWh": "E_nom_MWh * DoD",
+            "E_out_kWh": "E_usable_MWh * 1000 * cycles",
+            "E_out_GWh": "E_out_kWh / 1000000",
+            "E_in_kWh": "E_out_kWh / rte",
+            "E_in_GWh": "E_in_kWh / 1000000",
+            "C_capex": "E_nom_MWh * 1000 * capex_kwh",
+            "CRF": "r * (1 + r)^n_yr / ((1 + r)^n_yr - 1)",
+            "C_capex_yr": "C_capex * CRF",
+            "C_om_yr": "P_MW * 1000 * om_kw",
+            "C_ch_yr": "E_in_kWh * c_ch",
+            "C_tot_yr": "C_capex_yr + C_om_yr + C_ch_yr",
+            "LCOS_kwh": "C_tot_yr / E_out_kWh",
+            "LCOS_mwh": "LCOS_kwh * 1000"
+          },
+          "ensure": [
+            "LCOS_kwh > 0.08",
+            "LCOS_kwh < 0.45",
+            "E_out_GWh > 2"
+          ],
+          "stem": "A utility-scale lithium-ion BESS is rated at {{P_MW}} MW / {{E_nom_MWh}} MWh ({{h_dur}}-hour duration) with an installed capital cost of \\${{capex_kwh}}/kWh of nameplate capacity, fixed O&M of \\${{om_kw}}/kW-yr, allowable DoD of {{DoD_pct}}%, and AC-to-AC round-trip efficiency of {{rte_pct}}%. It executes {{cycles}} full usable cycles per year over a {{n_yr}}-year life at a {{r_pct}}% annual discount rate, charging with off-peak solar power at \\${{c_ch:2}}/kWh.",
+          "parts": [
+            {
+              "ask": "Find the annual discharged energy $E_{\\text{out,yr}}$ and annual charging energy $E_{\\text{in,yr}}$ in GWh/yr.",
+              "hint": "$E_{\\text{usable}} = E_{\\text{nom}} \\cdot \\text{DoD}$, then $E_{\\text{out,yr}} = E_{\\text{usable}} \\cdot \\text{cycles}$ and $E_{\\text{in,yr}} = E_{\\text{out,yr}} / \\eta_{\\text{RTE}}$.",
+              "work": "$E_{\\text{usable}} = ({{E_nom_MWh}})({{DoD:2}}) = {{E_usable_MWh:2}}\\text{ MWh/cycle}$; $E_{\\text{out,yr}} = {{E_out_GWh:2}}\\text{ GWh/yr}$; $E_{\\text{in,yr}} = {{E_out_GWh:2}} / {{rte:2}} = {{E_in_GWh:2}}\\text{ GWh/yr}$.",
+              "answers": [
+                {
+                  "label": "E_out,yr",
+                  "value": "E_out_GWh",
+                  "unit": "GWh/yr",
+                  "dp": 2
+                },
+                {
+                  "label": "E_in,yr",
+                  "value": "E_in_GWh",
+                  "unit": "GWh/yr",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the Levelized Cost of Storage (LCOS) in USD/kWh and USD/MWh.",
+              "hint": "Compute $\\text{CRF} = r(1+r)^n/[(1+r)^n - 1]$, sum annualized Capex, fixed O&M, and charging cost, then divide by $E_{\\text{out,yr}}$.",
+              "work": "$\\text{CRF} = {{CRF:6}}\\text{ yr}^{-1}$; $C_{\\text{tot,yr}} = {{C_tot_yr:0}}\\text{ USD/yr}$; $\\text{LCOS} = {{C_tot_yr:0}} / {{E_out_kWh:0}} = {{LCOS_kwh:4}}\\text{ USD/kWh} = {{LCOS_mwh:2}}\\text{ USD/MWh}$.",
+              "answers": [
+                {
+                  "label": "LCOS",
+                  "value": "LCOS_kwh",
+                  "unit": "USD/kWh",
+                  "dp": 4
+                },
+                {
+                  "label": "LCOS",
+                  "value": "LCOS_mwh",
+                  "unit": "USD/MWh",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ESP2",
+          "type": "numeric",
+          "vars": {
+            "E_day": {
+              "min": 10.0,
+              "max": 32.0,
+              "step": 2.0
+            },
+            "N_aut": {
+              "pick": [
+                1.5,
+                2.0,
+                2.5,
+                3.0
+              ]
+            },
+            "DoD_pct": {
+              "pick": [
+                75,
+                80,
+                85
+              ]
+            },
+            "eta_inv_pct": {
+              "pick": [
+                90,
+                92,
+                94,
+                95
+              ]
+            },
+            "eta_der_pct": {
+              "pick": [
+                92,
+                95,
+                97
+              ]
+            },
+            "V_bus": {
+              "pick": [
+                25.6,
+                51.2
+              ]
+            },
+            "C20": {
+              "pick": [
+                150,
+                200,
+                250,
+                300
+              ]
+            },
+            "I_dis": {
+              "min": 30,
+              "max": 75,
+              "step": 5
+            },
+            "k_peuk": {
+              "pick": [
+                1.15,
+                1.18,
+                1.2,
+                1.22,
+                1.25
+              ]
+            }
+          },
+          "calc": {
+            "DoD": "DoD_pct / 100",
+            "eta_inv": "eta_inv_pct / 100",
+            "eta_der": "eta_der_pct / 100",
+            "E_req": "(E_day * N_aut) / (DoD * eta_inv * eta_der)",
+            "C_Ah_req": "1000 * E_req / V_bus",
+            "I_ref": "C20 / 20",
+            "t_actual": "20 * (I_ref / I_dis)^k_peuk",
+            "C_eff": "I_dis * t_actual"
+          },
+          "ensure": [
+            "I_dis > 2 * I_ref",
+            "t_actual > 1.0",
+            "t_actual < 10.0"
+          ],
+          "stem": "(a) A remote telecom station draws an average AC load of {{E_day:1}} kWh/day and needs {{N_aut:1}} days of autonomy on a nominal {{V_bus:1}} V DC LFP battery bank with maximum DoD = {{DoD_pct}}%, inverter efficiency $\\eta_{\\text{inv}} = {{eta_inv_pct}}\\%$, and wiring/temperature derating $\\eta_{\\text{derate}} = {{eta_der_pct}}\\%$. (b) A separate backup cabinet uses a {{C20}} Ah ($C_{20}$, $t_{\\text{ref}} = 20\\text{ h}$) lead-acid battery with Peukert exponent $k = {{k_peuk:2}}$, discharged continuously at {{I_dis}} A.",
+          "parts": [
+            {
+              "ask": "Find the required LFP bank energy $E_{\\text{req}}$ (kWh) and required ampere-hour capacity $C_{\\text{Ah,req}}$ (Ah).",
+              "hint": "$E_{\\text{req}} = (E_{\\text{day}} N_{\\text{aut}}) / (\\text{DoD} \\cdot \\eta_{\\text{inv}} \\cdot \\eta_{\\text{derate}})$ and $C_{\\text{Ah,req}} = 1000 E_{\\text{req}} / V_{\\text{bus}}$.",
+              "work": "$E_{\\text{req}} = ({{E_day:1}})({{N_aut:1}}) / [({{DoD:2}})({{eta_inv:2}})({{eta_der:2}})] = {{E_req:2}}\\text{ kWh}$; $C_{\\text{Ah,req}} = 1000({{E_req:2}}) / {{V_bus:1}} = {{C_Ah_req:1}}\\text{ Ah}$.",
+              "answers": [
+                {
+                  "label": "E_req",
+                  "value": "E_req",
+                  "unit": "kWh",
+                  "dp": 2
+                },
+                {
+                  "label": "C_Ah,req",
+                  "value": "C_Ah_req",
+                  "unit": "Ah",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Using Peukert's law, find the lead-acid battery's actual runtime $t_{\\text{actual}}$ (h) and effective capacity $C_{\\text{eff}}$ (Ah).",
+              "hint": "$I_{\\text{ref}} = C_{20}/20$, $t_{\\text{actual}} = 20(I_{\\text{ref}}/I)^k$, and $C_{\\text{eff}} = I \\cdot t_{\\text{actual}}$.",
+              "work": "$I_{\\text{ref}} = {{C20}}/20 = {{I_ref:2}}\\text{ A}$; $t_{\\text{actual}} = 20({{I_ref:2}}/{{I_dis}})^{{{k_peuk:2}}} = {{t_actual:2}}\\text{ h}$; $C_{\\text{eff}} = ({{I_dis}})({{t_actual:2}}) = {{C_eff:1}}\\text{ Ah}$.",
+              "answers": [
+                {
+                  "label": "t_actual",
+                  "value": "t_actual",
+                  "unit": "h",
+                  "dp": 2
+                },
+                {
+                  "label": "C_eff",
+                  "value": "C_eff",
+                  "unit": "Ah",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ESP3",
+          "type": "numeric",
+          "vars": {
+            "H_gross": {
+              "min": 180,
+              "max": 360,
+              "step": 20
+            },
+            "V_Mm3": {
+              "min": 1.2,
+              "max": 3.6,
+              "step": 0.2
+            },
+            "hf_g": {
+              "min": 4.0,
+              "max": 10.0,
+              "step": 1.0
+            },
+            "hf_p": {
+              "min": 5.0,
+              "max": 12.0,
+              "step": 0.5
+            },
+            "t_gen": {
+              "pick": [
+                5.0,
+                6.0,
+                7.0,
+                8.0
+              ]
+            },
+            "t_pump": {
+              "pick": [
+                6.0,
+                7.0,
+                8.0,
+                9.0
+              ]
+            },
+            "eta_t_pct": {
+              "pick": [
+                88,
+                89,
+                90,
+                91,
+                92
+              ]
+            },
+            "eta_p_pct": {
+              "pick": [
+                85,
+                86,
+                88,
+                89,
+                90
+              ]
+            }
+          },
+          "calc": {
+            "eta_t": "eta_t_pct / 100",
+            "eta_p": "eta_p_pct / 100",
+            "H_net_g": "H_gross - hf_g",
+            "H_net_p": "H_gross + hf_p",
+            "E_gen_MWh": "1000 * 9.81 * (V_Mm3 * 1000000) * H_net_g * eta_t / 3600000000",
+            "P_gen_MW": "E_gen_MWh / t_gen",
+            "E_pump_MWh": "1000 * 9.81 * (V_Mm3 * 1000000) * H_net_p / (eta_p * 3600000000)",
+            "P_pump_MW": "E_pump_MWh / t_pump",
+            "eta_PHS_pct": "100 * E_gen_MWh / E_pump_MWh"
+          },
+          "ensure": [
+            "hf_p >= hf_g",
+            "eta_PHS_pct > 65",
+            "eta_PHS_pct < 85"
+          ],
+          "stem": "A pumped hydro storage plant operates with gross head $H_{\\text{gross}} = {{H_gross}}\\text{ m}$ and active water volume $V = {{V_Mm3:1}} \\times 10^6\\text{ m}^3$ ($\\rho = 1000\\text{ kg/m}^3$, $g = 9.81\\text{ m/s}^2$). Penstock friction head loss is $h_{f,g} = {{hf_g:1}}\\text{ m}$ during a {{t_gen:1}}-hour generating cycle ($\\eta_t = {{eta_t_pct}}\\%$) and $h_{f,p} = {{hf_p:1}}\\text{ m}$ during a {{t_pump:1}}-hour pumping cycle ($\\eta_p = {{eta_p_pct}}\\%$).",
+          "parts": [
+            {
+              "ask": "Find the net generating energy $E_{\\text{gen}}$ (MWh) and average generating power $P_{\\text{gen}}$ (MW).",
+              "hint": "$H_{\\text{net},g} = H_{\\text{gross}} - h_{f,g}$ and $E_{\\text{gen}} = \\rho g V H_{\\text{net},g} \\eta_t / (3.6 \\times 10^9)$ MWh.",
+              "work": "$H_{\\text{net},g} = {{H_gross}} - {{hf_g:1}} = {{H_net_g:1}}\\text{ m}$; $E_{\\text{gen}} = {{E_gen_MWh:1}}\\text{ MWh}$; $P_{\\text{gen}} = {{E_gen_MWh:1}} / {{t_gen:1}} = {{P_gen_MW:1}}\\text{ MW}$.",
+              "answers": [
+                {
+                  "label": "E_gen",
+                  "value": "E_gen_MWh",
+                  "unit": "MWh",
+                  "dp": 1
+                },
+                {
+                  "label": "P_gen",
+                  "value": "P_gen_MW",
+                  "unit": "MW",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the electrical pumping energy $E_{\\text{pump}}$ (MWh) and overall round-trip efficiency $\\eta_{\\text{PHS}}$ (%).",
+              "hint": "$H_{\\text{net},p} = H_{\\text{gross}} + h_{f,p}$, $E_{\\text{pump}} = \\rho g V H_{\\text{net},p} / (3.6 \\times 10^9\\,\\eta_p)$, and $\\eta_{\\text{PHS}} = E_{\\text{gen}} / E_{\\text{pump}}$.",
+              "work": "$H_{\\text{net},p} = {{H_gross}} + {{hf_p:1}} = {{H_net_p:1}}\\text{ m}$; $E_{\\text{pump}} = {{E_pump_MWh:1}}\\text{ MWh}$; $\\eta_{\\text{PHS}} = {{E_gen_MWh:1}} / {{E_pump_MWh:1}} = {{eta_PHS_pct:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "E_pump",
+                  "value": "E_pump_MWh",
+                  "unit": "MWh",
+                  "dp": 1
+                },
+                {
+                  "label": "eta_PHS",
+                  "value": "eta_PHS_pct",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ESP4",
+          "type": "numeric",
+          "vars": {
+            "m_rot": {
+              "min": 80,
+              "max": 200,
+              "step": 10
+            },
+            "r_o": {
+              "pick": [
+                0.3,
+                0.35,
+                0.4,
+                0.45
+              ]
+            },
+            "r_i": {
+              "pick": [
+                0.18,
+                0.2,
+                0.25,
+                0.28
+              ]
+            },
+            "N_max": {
+              "min": 18000,
+              "max": 30000,
+              "step": 2000
+            },
+            "N_ratio": {
+              "pick": [
+                0.4,
+                0.45,
+                0.5,
+                0.55
+              ]
+            },
+            "Q_TRh": {
+              "min": 800,
+              "max": 2000,
+              "step": 100
+            },
+            "dT": {
+              "pick": [
+                6.0,
+                6.5,
+                7.0,
+                7.5,
+                8.0,
+                8.5
+              ]
+            },
+            "fom_pct": {
+              "pick": [
+                85,
+                88,
+                90,
+                92
+              ]
+            }
+          },
+          "calc": {
+            "N_min": "round(N_max * N_ratio, 0)",
+            "I_rot": "0.5 * m_rot * (r_o^2 + r_i^2)",
+            "omega_max": "2 * pi * N_max / 60",
+            "E_max_MJ": "0.5 * I_rot * omega_max^2 / 1000000",
+            "E_usable_MJ": "E_max_MJ * (1 - (N_min / N_max)^2)",
+            "E_usable_kWh": "E_usable_MJ / 3.6",
+            "fom": "fom_pct / 100",
+            "Q_kJ": "Q_TRh * 3.517 * 3600",
+            "V_w": "Q_kJ / (1000 * 4.186 * dT * fom)"
+          },
+          "ensure": [
+            "r_o - r_i >= 0.08",
+            "E_usable_kWh > 2.0",
+            "V_w > 200"
+          ],
+          "stem": "(a) A hollow cylindrical carbon-fiber flywheel rotor has mass $m = {{m_rot}}\\text{ kg}$, outer radius $r_o = {{r_o:2}}\\text{ m}$, and inner radius $r_i = {{r_i:2}}\\text{ m}$, operating between $N_{\\max} = {{N_max}}\\text{ rpm}$ and $N_{\\min} = {{N_min}}\\text{ rpm}$. (b) A commercial building installs a stratified chilled-water TES tank to shift ${{Q_TRh}}\\text{ TR}\\cdot\\text{h}$ of cooling load with $\\Delta T = {{dT:1}}\\ ^\\circ\\text{C}$ and Figure of Merit $\\eta_{\\text{FOM}} = {{fom_pct}}\\%$ ($1\\text{ TR} = 3.517\\text{ kW}$, $c_p = 4.186\\text{ kJ/(kg}\\cdot\\text{K)}$, $\\rho_w = 1000\\text{ kg/m}^3$).",
+          "parts": [
+            {
+              "ask": "Find the flywheel moment of inertia $I$ ($\\text{kg}\\cdot\\text{m}^2$) and usable kinetic energy $E_{\\text{usable}}$ (kWh).",
+              "hint": "$I = \\frac{1}{2}m(r_o^2 + r_i^2)$, $\\omega_{\\max} = 2\\pi N_{\\max}/60$, $E_{\\text{usable}} = \\frac{1}{2}I\\omega_{\\max}^2[1 - (N_{\\min}/N_{\\max})^2]$, and $1\\text{ kWh} = 3.6\\text{ MJ}$.",
+              "work": "$I = 0.5({{m_rot}})({{r_o:2}}^2 + {{r_i:2}}^2) = {{I_rot:2}}\\text{ kg}\\cdot\\text{m}^2$; $E_{\\max} = {{E_max_MJ:2}}\\text{ MJ}$; $E_{\\text{usable}} = {{E_usable_MJ:2}}\\text{ MJ} = {{E_usable_kWh:2}}\\text{ kWh}$.",
+              "answers": [
+                {
+                  "label": "I",
+                  "value": "I_rot",
+                  "unit": "kg·m^2",
+                  "dp": 2
+                },
+                {
+                  "label": "E_usable",
+                  "value": "E_usable_kWh",
+                  "unit": "kWh",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the required chilled-water TES tank volume $V_w$ in $\\text{m}^3$.",
+              "hint": "$Q_{\\text{kJ}} = (\\text{TR}\\cdot\\text{h})(3.517)(3600)$ and $V_w = Q_{\\text{kJ}} / (1000\\,c_p \\Delta T \\eta_{\\text{FOM}})$.",
+              "work": "$Q_{\\text{shift}} = ({{Q_TRh}})(3.517)(3600) = {{Q_kJ:0}}\\text{ kJ}$; $V_w = {{Q_kJ:0}} / [1000(4.186)({{dT:1}})({{fom:2}})] = {{V_w:1}}\\text{ m}^3$.",
+              "answers": [
+                {
+                  "label": "V_w",
+                  "value": "V_w",
+                  "unit": "m^3",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ESP5",
+          "type": "numeric",
+          "vars": {
+            "P_MW": {
+              "pick": [
+                5.0,
+                8.0,
+                10.0,
+                12.0,
+                15.0,
+                20.0
+              ]
+            },
+            "hrs": {
+              "pick": [
+                5.0,
+                6.0,
+                7.0,
+                8.0,
+                10.0
+              ]
+            },
+            "eta_el_pct": {
+              "min": 60.0,
+              "max": 70.0,
+              "step": 1.0
+            },
+            "eta_comp_pct": {
+              "pick": [
+                88.0,
+                89.0,
+                90.0,
+                91.0,
+                92.0
+              ]
+            },
+            "eta_fc_pct": {
+              "min": 50.0,
+              "max": 60.0,
+              "step": 1.0
+            }
+          },
+          "calc": {
+            "LHV": "33.33",
+            "HHV": "39.39",
+            "eta_el": "eta_el_pct / 100",
+            "eta_comp": "eta_comp_pct / 100",
+            "eta_fc": "eta_fc_pct / 100",
+            "SEC": "LHV / eta_el",
+            "eta_hhv_pct": "100 * HHV / SEC",
+            "E_in_kWh": "P_MW * 1000 * hrs",
+            "m_H2": "E_in_kWh / SEC",
+            "E_out_MWh": "m_H2 * LHV * eta_comp * eta_fc / 1000",
+            "eta_P2P_pct": "100 * eta_el * eta_comp * eta_fc"
+          },
+          "ensure": [
+            "eta_P2P_pct > 25",
+            "eta_P2P_pct < 45"
+          ],
+          "stem": "A {{P_MW:1}} MW PEM electrolyzer absorbs surplus solar power for {{hrs:1}} hours at a system efficiency of {{eta_el_pct:1}}% on an LHV basis ($\\text{LHV}_{\\text{H}_2} = 33.33\\text{ kWh/kg}$, $\\text{HHV}_{\\text{H}_2} = 39.39\\text{ kWh/kg}$). The produced hydrogen is compressed at $\\eta_{\\text{comp}} = {{eta_comp_pct:1}}\\%$ and reconverted to AC electricity in a PEM fuel cell at $\\eta_{\\text{FC,LHV}} = {{eta_fc_pct:1}}\\%$.",
+          "parts": [
+            {
+              "ask": "Find the electrolyzer Specific Energy Consumption (SEC) in kWh/kg and total hydrogen mass $m_{\\text{H}_2}$ produced in kg.",
+              "hint": "$\\text{SEC} = \\text{LHV}_{\\text{H}_2} / \\eta_{\\text{elec,LHV}}$ and $m_{\\text{H}_2} = E_{\\text{in,kWh}} / \\text{SEC}$.",
+              "work": "$\\text{SEC} = 33.33 / {{eta_el:3}} = {{SEC:2}}\\text{ kWh/kg}$; $E_{\\text{in}} = {{E_in_kWh:0}}\\text{ kWh}$; $m_{\\text{H}_2} = {{E_in_kWh:0}} / {{SEC:2}} = {{m_H2:1}}\\text{ kg}$.",
+              "answers": [
+                {
+                  "label": "SEC",
+                  "value": "SEC",
+                  "unit": "kWh/kg",
+                  "dp": 2
+                },
+                {
+                  "label": "m_H2",
+                  "value": "m_H2",
+                  "unit": "kg",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the net AC energy delivered by the fuel cell $E_{\\text{out}}$ (MWh) and overall Power-to-Power round-trip efficiency $\\eta_{\\text{P2P}}$ (%).",
+              "hint": "$E_{\\text{out}} = m_{\\text{H}_2} \\cdot \\text{LHV} \\cdot \\eta_{\\text{comp}} \\cdot \\eta_{\\text{FC}} / 1000$ and $\\eta_{\\text{P2P}} = \\eta_{\\text{elec,LHV}} \\cdot \\eta_{\\text{comp}} \\cdot \\eta_{\\text{FC,LHV}}$.",
+              "work": "$E_{\\text{out}} = ({{m_H2:1}})(33.33)({{eta_comp:3}})({{eta_fc:3}}) / 1000 = {{E_out_MWh:2}}\\text{ MWh}$; $\\eta_{\\text{P2P}} = ({{eta_el:3}})({{eta_comp:3}})({{eta_fc:3}}) \\times 100 = {{eta_P2P_pct:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "E_out",
+                  "value": "E_out_MWh",
+                  "unit": "MWh",
+                  "dp": 2
+                },
+                {
+                  "label": "eta_P2P",
+                  "value": "eta_P2P_pct",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ESP6",
+          "type": "numeric",
+          "vars": {
+            "S_base": {
+              "pick": [
+                8000,
+                10000,
+                12000,
+                14000,
+                16000
+              ]
+            },
+            "H_sys": {
+              "min": 3.6,
+              "max": 5.2,
+              "step": 0.2
+            },
+            "P_trip": {
+              "pick": [
+                400,
+                500,
+                600,
+                650,
+                700
+              ]
+            },
+            "ibr_pct": {
+              "pick": [
+                30,
+                35,
+                40,
+                45,
+                50
+              ]
+            },
+            "P_ffr": {
+              "pick": [
+                150,
+                200,
+                250,
+                300
+              ]
+            }
+          },
+          "calc": {
+            "f0": "60",
+            "E_kin": "H_sys * S_base",
+            "RoCoF_a": "(f0 * (-P_trip)) / (2 * H_sys * S_base)",
+            "H_eff": "H_sys * (1 - ibr_pct / 100)",
+            "RoCoF_b": "(f0 * (-P_trip)) / (2 * H_eff * S_base)",
+            "t_UFLS_b": "(59.2 - 60.0) / RoCoF_b",
+            "dP_net": "-P_trip + P_ffr",
+            "RoCoF_c": "(f0 * dP_net) / (2 * H_eff * S_base)"
+          },
+          "ensure": [
+            "P_ffr < P_trip - 100",
+            "RoCoF_b < -0.25",
+            "RoCoF_b > -1.50"
+          ],
+          "stem": "A 60 Hz bulk grid has $S_{\\text{base}} = {{S_base}}\\text{ MVA}$ of online generation with synchronous inertia constant $H_{\\text{sys}} = {{H_sys:1}}\\text{ s}$, and a ${{P_trip}}\\text{ MW}$ unit suddenly trips offline ($\\Delta P = -{{P_trip}}\\text{ MW}$). At midday, inverter-based solar PV ($H = 0$) displaces {{ibr_pct}}% of synchronous capacity. A utility BESS can then inject ${{P_ffr}}\\text{ MW}$ of Fast Frequency Response ($< 200\\text{ ms}$).",
+          "parts": [
+            {
+              "ask": "Find the initial $\\text{RoCoF}_a$ (Hz/s) for the all-synchronous grid and $\\text{RoCoF}_b$ (Hz/s) at {{ibr_pct}}% IBR penetration (include the negative sign).",
+              "hint": "$\\text{RoCoF} = f_0 \\Delta P / (2 H S_{\\text{base}})$ and $H_{\\text{eff}} = (1 - \\alpha) H_{\\text{sys}}$.",
+              "work": "$\\text{RoCoF}_a = 60(-{{P_trip}}) / [2({{H_sys:1}})({{S_base}})] = {{RoCoF_a:3}}\\text{ Hz/s}$; $H_{\\text{eff}} = {{H_eff:2}}\\text{ s}$; $\\text{RoCoF}_b = 60(-{{P_trip}}) / [2({{H_eff:2}})({{S_base}})] = {{RoCoF_b:3}}\\text{ Hz/s}$.",
+              "answers": [
+                {
+                  "label": "RoCoF_a",
+                  "value": "RoCoF_a",
+                  "unit": "Hz/s",
+                  "dp": 3,
+                  "neg": true
+                },
+                {
+                  "label": "RoCoF_b",
+                  "value": "RoCoF_b",
+                  "unit": "Hz/s",
+                  "dp": 3,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "At {{ibr_pct}}% IBR penetration, find the constant-RoCoF time $t_{\\text{UFLS},b}$ (s) to reach the $59.2\\text{ Hz}$ UFLS threshold without BESS, and the improved $\\text{RoCoF}_c$ (Hz/s) with ${{P_ffr}}\\text{ MW}$ BESS FFR.",
+              "hint": "$t_{\\text{UFLS},b} = (59.2 - 60.0) / \\text{RoCoF}_b$ and $\\Delta P_{\\text{net}} = -P_{\\text{trip}} + P_{\\text{FFR}}$.",
+              "work": "$t_{\\text{UFLS},b} = -0.8 / ({{RoCoF_b:3}}) = {{t_UFLS_b:2}}\\text{ s}$; $\\Delta P_{\\text{net}} = {{dP_net:0}}\\text{ MW}$; $\\text{RoCoF}_c = 60({{dP_net:0}}) / [2({{H_eff:2}})({{S_base}})] = {{RoCoF_c:3}}\\text{ Hz/s}$.",
+              "answers": [
+                {
+                  "label": "t_UFLS,b",
+                  "value": "t_UFLS_b",
+                  "unit": "s",
+                  "dp": 2
+                },
+                {
+                  "label": "RoCoF_c",
+                  "value": "RoCoF_c",
+                  "unit": "Hz/s",
+                  "dp": 3,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ESP7",
+          "type": "numeric",
+          "vars": {
+            "P_pv": {
+              "min": 3.0,
+              "max": 5.0,
+              "step": 0.25
+            },
+            "P_load": {
+              "pick": [
+                0.4,
+                0.5,
+                0.6,
+                0.8
+              ]
+            },
+            "R_ohm": {
+              "min": 3.2,
+              "max": 4.4,
+              "step": 0.2
+            },
+            "X_ohm": {
+              "min": 2.2,
+              "max": 3.2,
+              "step": 0.2
+            },
+            "V_target_pct": {
+              "pick": [
+                3.5,
+                4.0,
+                4.5
+              ]
+            }
+          },
+          "calc": {
+            "V_nom": "13.8",
+            "P_net": "P_pv - P_load",
+            "dV_pu": "(P_net * R_ohm) / (V_nom^2)",
+            "dV_pct": "100 * dV_pu",
+            "V_PCC": "V_nom * (1 + dV_pu)",
+            "Q_absorb": "(P_net * R_ohm - (V_target_pct / 100) * V_nom^2) / X_ohm",
+            "S_inv": "sqrt(P_pv^2 + Q_absorb^2)",
+            "PF": "P_pv / S_inv"
+          },
+          "ensure": [
+            "dV_pct > 5.2",
+            "dV_pct < 10.5",
+            "Q_absorb > 0.3",
+            "PF > 0.80"
+          ],
+          "stem": "A {{P_pv:2}} MW solar PV plant connects at the end of a $13.8\\text{ kV}$ three-phase radial distribution feeder with total impedance $R = {{R_ohm:1}}\\ \\Omega/\\text{phase}$ and $X = {{X_ohm:1}}\\ \\Omega/\\text{phase}$ from the substation (held at $1.00\\text{ pu}$). At midday, local resistive load at the PCC is ${{P_load:1}}\\text{ MW}$, giving net reverse export $P_{\\text{net}} = {{P_net:2}}\\text{ MW}$.",
+          "parts": [
+            {
+              "ask": "At unity power factor ($Q_{\\text{net}} = 0$), find the percentage voltage rise $\\Delta V$ (%) and PCC line-to-line voltage $V_{\\text{PCC}}$ (kV).",
+              "hint": "$\\Delta V / V_{\\text{nom}} \\approx P_{\\text{net}} R / V_{\\text{nom}}^2$ with $P$ in MW, $R$ in $\\Omega$, and $V_{\\text{nom}}$ in kV.",
+              "work": "$\\Delta V / V_{\\text{nom}} = ({{P_net:2}})({{R_ohm:1}}) / 13.8^2 = {{dV_pu:4}} = {{dV_pct:2}}\\%$; $V_{\\text{PCC}} = 13.8(1 + {{dV_pu:4}}) = {{V_PCC:2}}\\text{ kV}$.",
+              "answers": [
+                {
+                  "label": "dV",
+                  "value": "dV_pct",
+                  "unit": "%",
+                  "dp": 2
+                },
+                {
+                  "label": "V_PCC",
+                  "value": "V_PCC",
+                  "unit": "kV",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the reactive power $Q_{\\text{absorb}}$ (MVAR) the PV inverter must absorb under Volt-VAR control to limit voltage rise to $+{{V_target_pct:1}}\\%$, and the required inverter apparent power $S_{\\text{inv}}$ (MVA).",
+              "hint": "Set $Q_{\\text{net}} = -Q_{\\text{absorb}}$ in $\\Delta V / V_{\\text{nom}} = (P_{\\text{net}} R - Q_{\\text{absorb}} X) / V_{\\text{nom}}^2$, then $S_{\\text{inv}} = \\sqrt{P_{\\text{PV}}^2 + Q_{\\text{absorb}}^2}$.",
+              "work": "$Q_{\\text{absorb}} = [({{P_net:2}})({{R_ohm:1}}) - ({{V_target_pct:1}}/100)(190.44)] / {{X_ohm:1}} = {{Q_absorb:2}}\\text{ MVAR}$; $S_{\\text{inv}} = \\sqrt{{{P_pv:2}}^2 + {{Q_absorb:2}}^2} = {{S_inv:2}}\\text{ MVA}$.",
+              "answers": [
+                {
+                  "label": "Q_absorb",
+                  "value": "Q_absorb",
+                  "unit": "MVAR",
+                  "dp": 2
+                },
+                {
+                  "label": "S_inv",
+                  "value": "S_inv",
+                  "unit": "MVA",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "EST1",
+          "type": "recall",
+          "ask": "Round-trip efficiency ($\\eta_{\\text{RTE}}$)",
+          "reveal": "The ratio of net AC electrical energy delivered back to the grid during discharge to total AC electrical energy drawn from the grid during charging over one complete cycle, including conversion and auxiliary losses."
+        },
+        {
+          "id": "EST2",
+          "type": "recall",
+          "ask": "Power-to-energy decoupling",
+          "reveal": "A storage architecture where energy capacity (reservoir volume, electrolyte tank, or hydrogen tank) scales independently of power capacity (turbine, membrane stack, or electrolyzer rating), as in PHS, VRFB, TES, and green hydrogen."
+        },
+        {
+          "id": "EST3",
+          "type": "recall",
+          "ask": "Battery Management System (BMS) vs. Power Conversion System (PCS)",
+          "reveal": "The BMS monitors cell voltages and temperatures, balances series cells, and opens DC contactors to prevent overcharge or thermal runaway. The PCS is the four-quadrant bidirectional inverter converting DC bus power to three-phase 60 Hz AC."
+        },
+        {
+          "id": "EST4",
+          "type": "recall",
+          "ask": "Depth of Discharge (DoD) and C-rate",
+          "reveal": "DoD is the fraction of nominal capacity removed from full charge ($\\text{DoD} = 1 - \\text{SoC}$). C-rate normalizes current to nominal Ah capacity ($I/C_{\\text{nom}}$), where $1\\text{C}$ discharges the rated capacity in $1\\text{ hour}$."
+        },
+        {
+          "id": "EST5",
+          "type": "recall",
+          "ask": "Peukert exponent ($k$)",
+          "reveal": "An empirical exponent measuring how sharply a battery's deliverable Ah capacity drops at high discharge currents ($k = 1.15$ to $1.30$ for lead-acid due to acid diffusion lag; $k \\approx 1.02$ to $1.05$ for Li-ion)."
+        },
+        {
+          "id": "EST6",
+          "type": "recall",
+          "ask": "Vanadium Redox Flow Battery (VRFB)",
+          "reveal": "A flow battery storing energy in external tanks of liquid vanadium sulfate electrolyte pumped through a membrane cell stack. Using vanadium on both sides prevents permanent cross-contamination and allows $100\\%$ DoD and $15{,}000$ to $20{,}000$ cycles."
+        },
+        {
+          "id": "EST7",
+          "type": "recall",
+          "ask": "Diabatic CAES vs. Adiabatic CAES",
+          "reveal": "Diabatic CAES rejects compression heat to atmosphere and burns natural gas to reheat air before expansion ($\\sim 42\\%$ to $54\\%$ RTE). Adiabatic CAES stores compression heat in a thermal bed and returns it during expansion ($\\sim 60\\%$ to $70\\%$ RTE, zero fuel)."
+        },
+        {
+          "id": "EST8",
+          "type": "recall",
+          "ask": "Net load and the solar duck curve",
+          "reveal": "Net load is total demand minus variable renewable generation ($P_{\\text{gross}} - P_{\\text{PV}} - P_{\\text{wind}}$). High solar PV hollows out midday net load into a belly and creates a steep evening ramp as the sun sets, forming the duck curve."
+        },
+        {
+          "id": "EST9",
+          "type": "recall",
+          "ask": "Inertia constant ($H$) and frequency nadir",
+          "reveal": "Inertia constant $H = E_{\\text{kin}}/S_{\\text{base}}$ (in seconds) is how long a synchronous rotor's kinetic energy could supply rated power before stopping. Frequency nadir is the lowest grid frequency reached after a trip before governors arrest the fall."
+        },
+        {
+          "id": "EST10",
+          "type": "recall",
+          "ask": "Grid-Following (GFL) vs. Grid-Forming (GFM) inverters",
+          "reveal": "GFL inverters use a Phase-Locked Loop to synchronize current injection to an existing grid voltage waveform and trip if the grid disappears. GFM inverters synthesize their own internal voltage and phase angle, providing synthetic inertia and black-start capability."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "ESC1",
+          "type": "recall",
+          "ask": "Why does stationary utility-scale BESS favor LFP ($\\text{LiFePO}_4$) over NMC despite NMC's higher specific energy?",
+          "reveal": "Stationary containers are not weight-constrained like EVs. LFP's strong P-O covalent bond resists oxygen release (thermal runaway onset $\\sim 270\\ ^\\circ\\text{C}$ vs. $\\sim 180$ to $210\\ ^\\circ\\text{C}$ for NMC), uses no cobalt, and delivers $4{,}000$ to $8{,}000$ deep cycles."
+        },
+        {
+          "id": "ESC2",
+          "type": "recall",
+          "ask": "Why does expanding storage duration from 4 hours to 10 hours raise capital cost almost linearly for Li-ion BESS, but much more slowly for VRFB or Pumped Hydro?",
+          "reveal": "In closed Li-ion cells, power and energy are coupled inside the same cells, so $2.5\\times$ duration requires $2.5\\times$ as many racks. In VRFB and PHS, power stays fixed by the stack or turbine while extra energy only needs cheaper tanks or reservoir volume."
+        },
+        {
+          "id": "ESC3",
+          "type": "recall",
+          "ask": "Why does a flywheel over a 2:1 speed window ($\\omega_{\\min} = 0.5\\,\\omega_{\\max}$) deliver 75% of its stored energy, and why does carbon fiber beat alloy steel?",
+          "reveal": "Kinetic energy scales with $\\omega^2$, so at half speed only $(0.5)^2 = 25\\%$ remains and $75\\%$ is extracted. Because specific energy is limited by $E_{\\max}/m = K(\\sigma_{\\max}/\\rho)$, carbon fiber's much higher strength-to-density ratio stores $5$ to $10\\times$ more energy per kg than steel."
+        },
+        {
+          "id": "ESC4",
+          "type": "recall",
+          "ask": "Why does penstock friction create an asymmetric head penalty in Pumped Hydro Storage?",
+          "reveal": "Friction always opposes water flow. During generation it subtracts from gross head ($H_{\\text{net},g} = H_{\\text{gross}} - h_{f,g}$), whereas during pumping the pump must lift water against both gravity and friction ($H_{\\text{net},p} = H_{\\text{gross}} + h_{f,p}$)."
+        },
+        {
+          "id": "ESC5",
+          "type": "recall",
+          "ask": "Why is green hydrogen Power-to-Power round-trip efficiency only 28% to 42%, and when does it still beat batteries?",
+          "reveal": "Three conversion losses multiply together: electrolysis ($\\sim 65\\%$ LHV), compression ($\\sim 90\\%$), and fuel-cell or turbine reconversion ($\\sim 55\\%$ LHV), giving $\\sim 32\\%$. It wins for multi-day or seasonal storage with cheap bulk tanks, or when $\\text{H}_2$ is used directly as industrial feedstock."
+        },
+        {
+          "id": "ESC6",
+          "type": "recall",
+          "ask": "How does displacing synchronous generators with Inverter-Based Resources (IBRs) affect RoCoF and UFLS, and how does BESS Fast Frequency Response help?",
+          "reveal": "Standard IBRs contribute zero physical inertia ($H = 0$), lowering $H_{\\text{eff}}$, steepening initial RoCoF, and driving frequency nadir toward the $59.2\\text{ Hz}$ Philippine UFLS trip point. BESS FFR injects active power in $< 200\\text{ ms}$, cutting the net power deficit $\\Delta P_{\\text{net}}$ immediately."
+        },
+        {
+          "id": "ESC7",
+          "type": "recall",
+          "ask": "What are the four sequential time tiers that restore a 60 Hz grid after a generator trip, and what is the Philippine Grid Code normal frequency band?",
+          "reveal": "1) Inertial response / BESS FFR ($0$ to $2\\text{ s}$), 2) Primary governor droop ($2$ to $30\\text{ s}$, arrests fall with steady-state error), 3) Secondary AGC / Regulating Reserve ($30\\text{ s}$ to $15\\text{ min}$, restores $60.00\\text{ Hz}$), and 4) Tertiary economic dispatch ($15\\text{ min}$ to hours). PGC normal band is $59.7$ to $60.3\\text{ Hz}$."
+        },
+        {
+          "id": "ESC8",
+          "type": "recall",
+          "ask": "Why does rooftop PV export cause a much larger percentage voltage rise on a 13.8 kV feeder than on a 230 kV transmission line, and how does Volt-VAR control mitigate it?",
+          "reveal": "In $\\Delta V / V_{\\text{nom}} \\approx (P_{\\text{net}} R + Q_{\\text{net}} X)/V_{\\text{nom}}^2$, $V_{\\text{nom}}^2$ is $278\\times$ smaller at $13.8\\text{ kV}$ and rural feeders have high $R/X \\ge 1$, so active export raises voltage sharply. Volt-VAR commands the inverter to absorb reactive power ($Q_{\\text{net}} < 0$), pulling $V_{\\text{PCC}}$ down within the PDC $\\pm 5\\%$ limit without curtailing solar power."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,915 @@
+{
+  "id": "amath-advanced-math-matrices-vectors-and",
+  "title": "Advanced math- matrices, vectors & complex numbers",
+  "lesson": "Advanced math- matrices, vectors & complex numbers",
+  "subject": "Advanced Mathematics for ME",
+  "reviewer": "Advanced math- matrices, vectors & complex numbers - Reviewer",
+  "solvingGuide": "## Spot it\n- $3 \\times 3$ or $4 \\times 4$ matrix asking for $\\det(A)$, $\\operatorname{adj}(A)$, $A^{-1}$, or row-operation determinant scaling.\n- $2 \\times 2$ matrix asking for eigenvalues $\\lambda$, eigenvectors, diagonalization $PDP^{-1}$, or orthogonal diagonalization.\n- 3D vectors in $\\mathbf{i}, \\mathbf{j}, \\mathbf{k}$ asking for dot/cross products, angle $\\theta$, scalar projection, parallelogram/triangle area, parallelepiped volume, $\\nabla f$, $\\nabla \\cdot \\mathbf{F}$, $\\nabla \\times \\mathbf{F}$, or conservative work.\n- Complex expressions like $(a + bi)/(c + di)$, $(a + bi)^n$, $z^{1/n}$, $\\operatorname{Ln} z$, $i^i$, $\\sin(x + iy)$, or $\\cosh(x + iy)$.\n- Closed contour integral $\\oint_C f(z)\\,dz$, real improper integral $\\int_{-\\infty}^{\\infty} f(x)\\,dx$, or Beta/Gamma integrals $\\int_0^1 x^p(1-x)^q\\,dx$ and $\\int_0^{\\pi/2} \\sin^p\\theta\\cos^q\\theta\\,d\\theta$.\n\n## 3-Minute Steps\n1. **Matrices & determinants:** Use calculator Matrix Mode for $3 \\times 3$ $\\det(A)$ and $A^{-1}$, then multiply $\\det(A) A^{-1}$ to get $\\operatorname{adj}(A)$. For $4 \\times 4$, pick a unit pivot $a_{pq} = 1$ and condense to $3 \\times 3$. For row operations, track only row scaling ($k$ per row, $k^n$ for $kA$) and swaps ($-1$ each).\n2. **Eigenvalues ($2 \\times 2$):** Compute $\\operatorname{tr}(A) = a_{11} + a_{22}$ and $\\det(A)$, solve $\\lambda^2 - \\operatorname{tr}(A)\\lambda + \\det(A) = 0$, and read an eigenvector $(-q, p)^T$ from row 1 of $(A - \\lambda I)\\mathbf{x} = \\mathbf{0}$.\n3. **3D vectors & fields:** Compute $\\mathbf{A}\\cdot\\mathbf{B}$ and $\\mathbf{A}\\times\\mathbf{B}$, then $\\theta = \\arccos(\\frac{\\mathbf{A}\\cdot\\mathbf{B}}{|\\mathbf{A}||\\mathbf{B}|})$ and $V = |\\mathbf{C}\\cdot(\\mathbf{A}\\times\\mathbf{B})|$. For line integrals, check $\\nabla \\times \\mathbf{F} = \\mathbf{0}$ first; if conservative, integrate to find $\\phi$ and take $\\phi(B) - \\phi(A)$.\n4. **Complex numbers:** Convert to polar $r\\angle\\theta$ (check quadrant). Use De Moivre for $z^n = r^n\\angle(n\\theta)$ and $z^{1/n} = r^{1/n}\\angle(\\frac{\\theta + 360^\\circ k}{n})$. Switch to **radians** for $e^{i\\theta}$, $\\operatorname{Ln} z = \\ln r + i\\theta$, and $\\sin(x+iy)$ / $\\cosh(x+iy)$.\n5. **Residues & Gamma/Beta:** Keep only poles strictly inside $C$ (or in $\\operatorname{Im}(z) > 0$ for real improper integrals), sum residues, and multiply by $2\\pi i$. For Beta integrals, shift exponents by $+1$ ($m = p+1, n = q+1$) and cancel factorials via $\\Gamma(k+1) = k!$.\n\n## Traps\n- Forgetting to transpose the cofactor matrix when forming $\\operatorname{adj}(A) = C^T$.\n- Applying Sarrus's rule to a $4 \\times 4$ determinant (it works only for $3 \\times 3$).\n- Confusing single-row scaling ($k\\det A$) with full-matrix scaling ($k^n \\det A$), or assuming $AB^{-1} = B^{-1}A$.\n- Dropping the minus sign on the $\\mathbf{j}$-component of $\\mathbf{A} \\times \\mathbf{B}$.\n- Using degrees instead of radians in $e^{i\\theta}$, $\\operatorname{Ln} z$, or $\\sin(x+iy)$, or forgetting quadrant adjustments on $\\arctan(y/x)$.\n- Counting poles outside $C$, missing the minus sign in $\\cosh^2 x - \\sinh^2 x = 1$, or dropping the leading $1/2$ in $\\int_0^{\\pi/2} \\sin^{2m-1}\\theta\\cos^{2n-1}\\theta\\,d\\theta = \\frac{1}{2}B(m, n)$.\n\n## Sanity check\n- For $A^{-1}$, row 1 of $A$ dotted with column 1 of $A^{-1}$ must equal $1$.\n- Eigenvalues must satisfy $\\lambda_1 + \\lambda_2 = \\operatorname{tr}(A)$ and $\\lambda_1\\lambda_2 = \\det(A)$.\n- Cross product must satisfy $\\mathbf{A}\\cdot(\\mathbf{A}\\times\\mathbf{B}) = 0$, and $|D_{\\hat{\\mathbf{u}} }f| \\le |\\nabla f|$.\n- All $n$-th roots share modulus $r^{1/n}$ and space evenly by $360^\\circ/n$; positive real improper integrals must yield a positive real result with all $i$ terms canceling.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "AM1F1",
+          "type": "recall",
+          "ask": "Determinant scaling, product, transpose, and inverse identities for $n \\times n$ matrices $A$ and $B$",
+          "reveal": "$$\\det(kA) = k^n \\det(A), \\qquad \\det(AB) = \\det(A)\\det(B), \\qquad \\det(A^T) = \\det(A), \\qquad \\det(A^{-1}) = \\frac{1}{\\det(A)}$$ Scaling a single row or column by $k$ multiplies $\\det(A)$ by $k$ (not $k^n$)."
+        },
+        {
+          "id": "AM1F2",
+          "type": "recall",
+          "ask": "Cofactor $C_{ij}$, classical adjoint $\\operatorname{adj}(A)$, general inverse $A^{-1}$, and the $2 \\times 2$ inverse shortcut",
+          "reveal": "$$C_{ij} = (-1)^{i+j} M_{ij}, \\qquad \\operatorname{adj}(A) = C^T, \\qquad A^{-1} = \\frac{1}{\\det(A)}\\operatorname{adj}(A)$$ For $A = \\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}$ with $ad - bc \\neq 0$: $$A^{-1} = \\frac{1}{ad - bc}\\begin{pmatrix} d & -b \\\\ -c & a \\end{pmatrix}$$"
+        },
+        {
+          "id": "AM1F3",
+          "type": "recall",
+          "ask": "Pivotal element condensation (Chio's method) for an $n \\times n$ determinant about pivot $a_{pq}$, and Cramer's rule",
+          "reveal": "$$\\det(A) = \\frac{(-1)^{p+q}}{a_{pq}^{n-2}} \\det\\left[a_{pq}a_{ij} - a_{iq}a_{pj}\\right]_{i \\neq p,\\, j \\neq q}$$ For $A\\mathbf{x} = \\mathbf{b}$ with $\\det(A) \\neq 0$, Cramer's rule gives $x_k = \\det(A_k)/\\det(A)$ where column $k$ of $A$ is replaced by $\\mathbf{b}$."
+        },
+        {
+          "id": "AM1F4",
+          "type": "recall",
+          "ask": "Characteristic equation for eigenvalues, $2 \\times 2$ trace-determinant form, and eigenvalue sum/product checks",
+          "reveal": "$$\\det(A - \\lambda I) = 0, \\qquad \\lambda^2 - \\operatorname{tr}(A)\\lambda + \\det(A) = 0 \\text{ (for } 2 \\times 2\\text{)}$$ For any $n \\times n$ matrix: $\\sum_{i=1}^{n} \\lambda_i = \\operatorname{tr}(A)$ and $\\prod_{i=1}^{n} \\lambda_i = \\det(A)$."
+        },
+        {
+          "id": "AM1F5",
+          "type": "recall",
+          "ask": "Diagonalization $A = PDP^{-1}$, matrix power $A^k$, and orthogonal diagonalization of a real symmetric matrix",
+          "reveal": "$$A = P D P^{-1}, \\qquad A^k = P D^k P^{-1}$$ where columns of $P$ are $n$ linearly independent eigenvectors and $D = \\operatorname{diag}(\\lambda_1, \\dots, \\lambda_n)$. For real symmetric $A^T = A$: $A = Q \\Lambda Q^T$ with $Q^T Q = I$."
+        },
+        {
+          "id": "AM1F6",
+          "type": "recall",
+          "ask": "3D dot product, angle $\\theta$ between vectors, scalar projection $\\operatorname{comp}_{\\mathbf{B}}(\\mathbf{A})$, and vector projection $\\operatorname{proj}_{\\mathbf{B}}(\\mathbf{A})$",
+          "reveal": "$$\\mathbf{A}\\cdot\\mathbf{B} = a_1 b_1 + a_2 b_2 + a_3 b_3 = |\\mathbf{A}||\\mathbf{B}|\\cos\\theta, \\qquad \\cos\\theta = \\frac{\\mathbf{A}\\cdot\\mathbf{B}}{|\\mathbf{A}||\\mathbf{B}|}$$ $$\\operatorname{comp}_{\\mathbf{B}}(\\mathbf{A}) = \\frac{\\mathbf{A}\\cdot\\mathbf{B}}{|\\mathbf{B}|}, \\qquad \\operatorname{proj}_{\\mathbf{B}}(\\mathbf{A}) = \\left(\\frac{\\mathbf{A}\\cdot\\mathbf{B}}{|\\mathbf{B}|^2}\\right)\\mathbf{B}$$"
+        },
+        {
+          "id": "AM1F7",
+          "type": "recall",
+          "ask": "3D cross product, scalar triple product (parallelepiped volume), and vector triple product (BAC-CAB rule)",
+          "reveal": "$$\\mathbf{A}\\times\\mathbf{B} = (a_2 b_3 - a_3 b_2)\\mathbf{i} - (a_1 b_3 - a_3 b_1)\\mathbf{j} + (a_1 b_2 - a_2 b_1)\\mathbf{k}, \\qquad |\\mathbf{A}\\times\\mathbf{B}| = |\\mathbf{A}||\\mathbf{B}|\\sin\\theta$$ $$V = |\\mathbf{A}\\cdot(\\mathbf{B}\\times\\mathbf{C})|, \\qquad \\mathbf{A}\\times(\\mathbf{B}\\times\\mathbf{C}) = \\mathbf{B}(\\mathbf{A}\\cdot\\mathbf{C}) - \\mathbf{C}(\\mathbf{A}\\cdot\\mathbf{B})$$"
+        },
+        {
+          "id": "AM1F8",
+          "type": "recall",
+          "ask": "Cartesian gradient, directional derivative, divergence, curl, Laplacian, and Fundamental Theorem for Line Integrals",
+          "reveal": "$$\\nabla f = f_x\\mathbf{i} + f_y\\mathbf{j} + f_z\\mathbf{k}, \\quad D_{\\hat{\\mathbf{u}} }f = \\nabla f \\cdot \\hat{\\mathbf{u}}, \\quad \\nabla\\cdot\\mathbf{F} = P_x + Q_y + R_z, \\quad \\nabla^2 f = f_{xx} + f_{yy} + f_{zz}$$ $$\\nabla\\times\\mathbf{F} = (R_y - Q_z)\\mathbf{i} - (R_x - P_z)\\mathbf{j} + (Q_x - P_y)\\mathbf{k}, \\qquad \\int_C \\nabla\\phi\\cdot d\\mathbf{r} = \\phi(B) - \\phi(A)$$"
+        },
+        {
+          "id": "AM1F9",
+          "type": "recall",
+          "ask": "Complex number forms, De Moivre's theorem for $z^n$, and the $n$ distinct $n$-th roots $z^{1/n}$",
+          "reveal": "$$z = x + iy = r(\\cos\\theta + i\\sin\\theta) = r\\angle\\theta = r e^{i\\theta}, \\qquad z^n = r^n\\angle(n\\theta)$$ $$w_k = r^{1/n}\\angle\\left(\\frac{\\theta + 360^\\circ k}{n}\\right), \\quad k = 0, 1, \\dots, n - 1$$"
+        },
+        {
+          "id": "AM1F10",
+          "type": "recall",
+          "ask": "Complex logarithm $\\operatorname{Ln} z$, complex power $z^c$, and complex trigonometric expansions $\\sin(x+iy)$ and $\\cos(x+iy)$",
+          "reveal": "$$\\operatorname{Ln} z = \\ln r + i\\operatorname{Arg} z \\quad (-\\pi < \\operatorname{Arg} z \\le \\pi), \\qquad z^c = e^{c\\operatorname{Ln} z}$$ $$\\sin(x + iy) = \\sin x\\cosh y + i\\cos x\\sinh y, \\qquad \\cos(x + iy) = \\cos x\\cosh y - i\\sin x\\sinh y$$ with $x$ and $\\operatorname{Arg} z$ in radians."
+        },
+        {
+          "id": "AM1F11",
+          "type": "recall",
+          "ask": "Cauchy-Riemann equations, Cauchy's Integral Formula (for derivatives), and Cauchy's Residue Theorem",
+          "reveal": "$$u_x = v_y, \\qquad u_y = -v_x$$ $$\\oint_C \\frac{f(z)}{(z - z_0)^{n+1}}\\,dz = \\frac{2\\pi i}{n!}f^{(n)}(z_0), \\qquad \\oint_C f(z)\\,dz = 2\\pi i \\sum_{j=1}^{k} \\operatorname{Res}(f, z_j)$$ for positively oriented $C$ enclosing $z_0$ (or isolated singularities $z_j$)."
+        },
+        {
+          "id": "AM1F12",
+          "type": "recall",
+          "ask": "Hyperbolic definitions, inverse hyperbolic logarithms, Gamma recursion/values, and Beta-Gamma identities",
+          "reveal": "$$\\sinh x = \\frac{e^x - e^{-x}}{2}, \\quad \\cosh x = \\frac{e^x + e^{-x}}{2}, \\quad \\operatorname{arcsinh} x = \\ln\\left(x + \\sqrt{x^2 + 1}\\right), \\quad \\operatorname{arccosh} x = \\ln\\left(x + \\sqrt{x^2 - 1}\\right)$$ $$\\Gamma(n+1) = n\\Gamma(n) = n!, \\quad \\Gamma(1/2) = \\sqrt{\\pi}, \\quad B(m, n) = \\int_0^1 x^{m-1}(1-x)^{n-1}\\,dx = 2\\int_0^{\\pi/2} \\sin^{2m-1}\\theta\\cos^{2n-1}\\theta\\,d\\theta = \\frac{\\Gamma(m)\\Gamma(n)}{\\Gamma(m+n)}$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "AM1P1",
+          "type": "numeric",
+          "vars": {
+            "a11": {
+              "pick": [
+                1,
+                2,
+                3
+              ]
+            },
+            "a12": {
+              "min": 2,
+              "max": 7,
+              "step": 1
+            },
+            "a21": {
+              "min": 2,
+              "max": 6,
+              "step": 1
+            },
+            "a22": {
+              "min": 1,
+              "max": 5,
+              "step": 1
+            },
+            "a23": {
+              "min": 2,
+              "max": 8,
+              "step": 1
+            },
+            "a32": {
+              "min": 2,
+              "max": 7,
+              "step": 1
+            },
+            "a33": {
+              "min": 2,
+              "max": 6,
+              "step": 1
+            }
+          },
+          "calc": {
+            "C11": "a22*a33 - a23*a32",
+            "C12": "-(a21*a33)",
+            "detA": "a11*C11 + a12*C12",
+            "adj21": "C12",
+            "inv11": "C11 / detA"
+          },
+          "ensure": [
+            "abs(detA) >= 5"
+          ],
+          "stem": "Consider the $3 \\times 3$ matrix $A = \\begin{pmatrix} {{a11}} & {{a12}} & 0 \\\\ {{a21}} & {{a22}} & {{a23}} \\\\ 0 & {{a32}} & {{a33}} \\end{pmatrix}$.",
+          "parts": [
+            {
+              "ask": "Find the determinant $\\det(A)$.",
+              "hint": "Expand along row 1: $\\det(A) = a_{11}(a_{22}a_{33} - a_{23}a_{32}) - a_{12}(a_{21}a_{33} - 0)$.",
+              "work": "$C_{11} = ({{a22}})({{a33}}) - ({{a23}})({{a32}}) = {{C11}}$, $C_{12} = -({{a21}})({{a33}}) = {{C12}}$, so $\\det(A) = ({{a11}})({{C11}}) + ({{a12}})({{C12}}) = {{detA}}$.",
+              "answers": [
+                {
+                  "label": "det(A)",
+                  "value": "detA",
+                  "unit": "",
+                  "dp": 0,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the $(2, 1)$ entry of the classical adjoint $\\operatorname{adj}(A)$ and the $(1, 1)$ entry of the inverse $A^{-1}$.",
+              "hint": "$\\operatorname{adj}(A) = C^T$, so $(\\operatorname{adj}(A))_{21} = C_{12}$ and $(A^{-1})_{11} = C_{11}/\\det(A)$.",
+              "work": "$(\\operatorname{adj}(A))_{21} = C_{12} = {{adj21}}$; $(A^{-1})_{11} = \\frac{C_{11}}{\\det(A)} = \\frac{ {{C11}} }{ {{detA}} } = {{inv11:4}}$.",
+              "answers": [
+                {
+                  "label": "adj(A)_21",
+                  "value": "adj21",
+                  "unit": "",
+                  "dp": 0,
+                  "neg": true
+                },
+                {
+                  "label": "(A^-1)_11",
+                  "value": "inv11",
+                  "unit": "",
+                  "dp": 4,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "AM1P2",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "min": -2,
+              "max": 6,
+              "step": 1
+            },
+            "b": {
+              "min": 1,
+              "max": 5,
+              "step": 1
+            },
+            "c": {
+              "min": 1,
+              "max": 5,
+              "step": 1
+            },
+            "d": {
+              "min": -2,
+              "max": 6,
+              "step": 1
+            }
+          },
+          "calc": {
+            "trA": "a + d",
+            "detA": "a*d - b*c",
+            "disc": "trA^2 - 4*detA",
+            "lam1": "(trA + sqrt(disc)) / 2",
+            "lam2": "(trA - sqrt(disc)) / 2"
+          },
+          "ensure": [
+            "disc >= 4"
+          ],
+          "stem": "Consider the $2 \\times 2$ matrix $A = \\begin{pmatrix} {{a}} & {{b}} \\\\ {{c}} & {{d}} \\end{pmatrix}$.",
+          "parts": [
+            {
+              "ask": "Find the trace $\\operatorname{tr}(A)$ and determinant $\\det(A)$.",
+              "hint": "$\\operatorname{tr}(A) = a + d$ and $\\det(A) = ad - bc$.",
+              "work": "$\\operatorname{tr}(A) = {{a}} + ({{d}}) = {{trA}}$; $\\det(A) = ({{a}})({{d}}) - ({{b}})({{c}}) = {{detA}}$.",
+              "answers": [
+                {
+                  "label": "tr(A)",
+                  "value": "trA",
+                  "unit": "",
+                  "dp": 0,
+                  "neg": true
+                },
+                {
+                  "label": "det(A)",
+                  "value": "detA",
+                  "unit": "",
+                  "dp": 0,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the larger eigenvalue $\\lambda_1$ and smaller eigenvalue $\\lambda_2$ of $A$.",
+              "hint": "Solve $\\lambda^2 - \\operatorname{tr}(A)\\lambda + \\det(A) = 0$ with the quadratic formula.",
+              "work": "$\\Delta = ({{trA}})^2 - 4({{detA}}) = {{disc}}$; $\\lambda_{1,2} = \\frac{ {{trA}} \\pm \\sqrt{ {{disc}} }}{2} \\implies \\lambda_1 = {{lam1:3}},\\; \\lambda_2 = {{lam2:3}}$.",
+              "answers": [
+                {
+                  "label": "lambda_1",
+                  "value": "lam1",
+                  "unit": "",
+                  "dp": 3,
+                  "neg": true
+                },
+                {
+                  "label": "lambda_2",
+                  "value": "lam2",
+                  "unit": "",
+                  "dp": 3,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "AM1P3",
+          "type": "numeric",
+          "vars": {
+            "a1": {
+              "min": 1,
+              "max": 5,
+              "step": 1
+            },
+            "a2": {
+              "min": 2,
+              "max": 6,
+              "step": 1
+            },
+            "a3": {
+              "min": 2,
+              "max": 8,
+              "step": 1
+            },
+            "b1": {
+              "min": -4,
+              "max": -1,
+              "step": 1
+            },
+            "b2": {
+              "min": 1,
+              "max": 4,
+              "step": 1
+            },
+            "b3": {
+              "min": -5,
+              "max": -1,
+              "step": 1
+            },
+            "c1": {
+              "min": 1,
+              "max": 4,
+              "step": 1
+            },
+            "c3": {
+              "min": 1,
+              "max": 4,
+              "step": 1
+            }
+          },
+          "calc": {
+            "dotAB": "a1*b1 + a2*b2 + a3*b3",
+            "magA": "sqrt(a1^2 + a2^2 + a3^2)",
+            "magB": "sqrt(b1^2 + b2^2 + b3^2)",
+            "cosT": "dotAB / (magA * magB)",
+            "theta": "acos(cosT) * 180 / pi",
+            "compBA": "dotAB / magB",
+            "cx": "a2*b3 - a3*b2",
+            "cy": "a3*b1 - a1*b3",
+            "cz": "a1*b2 - a2*b1",
+            "vol": "abs(c1*cx + c3*cz)"
+          },
+          "ensure": [
+            "abs(cosT) < 0.99",
+            "vol >= 2"
+          ],
+          "stem": "Given the 3D vectors $\\mathbf{A} = {{a1}}\\mathbf{i} + {{a2}}\\mathbf{j} + {{a3}}\\mathbf{k}$, $\\mathbf{B} = {{b1}}\\mathbf{i} + {{b2}}\\mathbf{j} + {{b3}}\\mathbf{k}$, and $\\mathbf{C} = {{c1}}\\mathbf{i} + {{c3}}\\mathbf{k}$.",
+          "parts": [
+            {
+              "ask": "Find the dot product $\\mathbf{A}\\cdot\\mathbf{B}$ and the angle $\\theta$ between $\\mathbf{A}$ and $\\mathbf{B}$ in degrees.",
+              "hint": "$\\mathbf{A}\\cdot\\mathbf{B} = a_1 b_1 + a_2 b_2 + a_3 b_3$ and $\\theta = \\arccos(\\frac{\\mathbf{A}\\cdot\\mathbf{B}}{|\\mathbf{A}||\\mathbf{B}|})$.",
+              "work": "$\\mathbf{A}\\cdot\\mathbf{B} = ({{a1}})({{b1}}) + ({{a2}})({{b2}}) + ({{a3}})({{b3}}) = {{dotAB}}$; $|\\mathbf{A}| = {{magA:4}}$, $|\\mathbf{B}| = {{magB:4}}$; $\\theta = \\arccos({{cosT:4}}) = {{theta:2}}^\\circ$.",
+              "answers": [
+                {
+                  "label": "A.B",
+                  "value": "dotAB",
+                  "unit": "",
+                  "dp": 0,
+                  "neg": true
+                },
+                {
+                  "label": "theta",
+                  "value": "theta",
+                  "unit": "deg",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the scalar projection $\\operatorname{comp}_{\\mathbf{B}}(\\mathbf{A})$ and the volume $V$ of the parallelepiped spanned by $\\mathbf{A}$, $\\mathbf{B}$, and $\\mathbf{C}$.",
+              "hint": "$\\operatorname{comp}_{\\mathbf{B}}(\\mathbf{A}) = (\\mathbf{A}\\cdot\\mathbf{B})/|\\mathbf{B}|$ and $V = |\\mathbf{C}\\cdot(\\mathbf{A}\\times\\mathbf{B})|$.",
+              "work": "$\\operatorname{comp}_{\\mathbf{B}}(\\mathbf{A}) = {{dotAB}}/{{magB:4}} = {{compBA:3}}$; $\\mathbf{A}\\times\\mathbf{B} = \\langle {{cx}}, {{cy}}, {{cz}} \\rangle$, so $V = |({{c1}})({{cx}}) + ({{c3}})({{cz}})| = {{vol}}$.",
+              "answers": [
+                {
+                  "label": "comp_B(A)",
+                  "value": "compBA",
+                  "unit": "",
+                  "dp": 3,
+                  "neg": true
+                },
+                {
+                  "label": "V",
+                  "value": "vol",
+                  "unit": "units^3",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "AM1P4",
+          "type": "numeric",
+          "vars": {
+            "k1": {
+              "min": 1,
+              "max": 4,
+              "step": 1
+            },
+            "k2": {
+              "min": 1,
+              "max": 4,
+              "step": 1
+            },
+            "x0": {
+              "min": 1,
+              "max": 3,
+              "step": 1
+            },
+            "y0": {
+              "min": -3,
+              "max": -1,
+              "step": 1
+            },
+            "z0": {
+              "min": 1,
+              "max": 3,
+              "step": 1
+            },
+            "v1": {
+              "pick": [
+                1,
+                2,
+                3
+              ]
+            },
+            "v2": {
+              "pick": [
+                -2,
+                -1,
+                1
+              ]
+            },
+            "v3": {
+              "pick": [
+                1,
+                2,
+                3
+              ]
+            }
+          },
+          "calc": {
+            "fx": "2*k1*x0*y0",
+            "fy": "k1*x0^2 + k2*z0^3",
+            "fz": "3*k2*y0*z0^2",
+            "magV": "sqrt(v1^2 + v2^2 + v3^2)",
+            "Du": "(fx*v1 + fy*v2 + fz*v3) / magV",
+            "divF": "2*k1*y0 + 6*k2*x0*z0",
+            "W": "k1*x0^2*y0 + k2*x0*z0^3"
+          },
+          "ensure": [
+            "magV > 1",
+            "abs(Du) > 0.5"
+          ],
+          "stem": "Let $f(x, y, z) = {{k1}}x^2 y + {{k2}}y z^3$ and the conservative vector field $\\mathbf{F}(x, y, z) = ({{k1}}\\cdot 2xy + {{k2}}z^3)\\mathbf{i} + ({{k1}}x^2)\\mathbf{j} + ({{k2}}\\cdot 3xz^2)\\mathbf{k}$, evaluated at $P({{x0}}, {{y0}}, {{z0}})$ with direction vector $\\mathbf{v} = {{v1}}\\mathbf{i} + ({{v2}})\\mathbf{j} + {{v3}}\\mathbf{k}$.",
+          "parts": [
+            {
+              "ask": "Find the directional derivative $D_{\\hat{\\mathbf{u}} }f(P)$ in the direction of $\\mathbf{v}$.",
+              "hint": "Compute $\\nabla f(P) = \\langle 2k_1 x_0 y_0,\\; k_1 x_0^2 + k_2 z_0^3,\\; 3k_2 y_0 z_0^2 \\rangle$ and dot with $\\hat{\\mathbf{u}} = \\mathbf{v}/|\\mathbf{v}|$.",
+              "work": "$\\nabla f(P) = \\langle {{fx}}, {{fy}}, {{fz}} \\rangle$, $|\\mathbf{v}| = {{magV:4}}$, so $D_{\\hat{\\mathbf{u}} }f(P) = \\frac{({{fx}})({{v1}}) + ({{fy}})({{v2}}) + ({{fz}})({{v3}})}{ {{magV:4}} } = {{Du:3}}$.",
+              "answers": [
+                {
+                  "label": "D_u f(P)",
+                  "value": "Du",
+                  "unit": "",
+                  "dp": 3,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the divergence $\\nabla\\cdot\\mathbf{F}$ at $P$ and the work $W = \\int_C \\mathbf{F}\\cdot d\\mathbf{r}$ along any smooth path from $(0, 0, 0)$ to $P$.",
+              "hint": "$\\nabla\\cdot\\mathbf{F} = 2k_1 y + 6k_2 xz$, and potential $\\phi(x, y, z) = k_1 x^2 y + k_2 x z^3$ gives $W = \\phi(P) - \\phi(0, 0, 0)$.",
+              "work": "$\\nabla\\cdot\\mathbf{F}(P) = 2({{k1}})({{y0}}) + 6({{k2}})({{x0}})({{z0}}) = {{divF}}$; $W = ({{k1}})({{x0}})^2({{y0}}) + ({{k2}})({{x0}})({{z0}})^3 = {{W}}$.",
+              "answers": [
+                {
+                  "label": "div F(P)",
+                  "value": "divF",
+                  "unit": "",
+                  "dp": 1,
+                  "neg": true
+                },
+                {
+                  "label": "W",
+                  "value": "W",
+                  "unit": "",
+                  "dp": 1,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "AM1P5",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "min": 2,
+              "max": 9,
+              "step": 1
+            },
+            "b": {
+              "min": 1.5,
+              "max": 6.5,
+              "step": 0.5
+            },
+            "c": {
+              "min": 2,
+              "max": 6,
+              "step": 1
+            },
+            "d": {
+              "min": 2,
+              "max": 6,
+              "step": 1
+            },
+            "p": {
+              "min": 1,
+              "max": 4,
+              "step": 1
+            },
+            "qi": {
+              "min": 1,
+              "max": 4,
+              "step": 1
+            },
+            "n": {
+              "pick": [
+                4,
+                5,
+                6
+              ]
+            }
+          },
+          "calc": {
+            "denom": "c^2 + d^2",
+            "q_re": "(a*c + b*d) / denom",
+            "q_im": "(b*c - a*d) / denom",
+            "r": "sqrt(p^2 + qi^2)",
+            "th": "atan(-qi / p)",
+            "wn_mag": "r^n",
+            "wn_re": "wn_mag * cos(n * th)",
+            "wn_im": "wn_mag * sin(n * th)"
+          },
+          "ensure": [
+            "abs(q_im) > 0.05",
+            "wn_mag < 50000"
+          ],
+          "stem": "Let $q = \\frac{ {{a}} + {{b:1}}i}{ {{c}} + {{d}}i}$ and $w = ({{p}} - {{qi}}i)^{ {{n}} }$.",
+          "parts": [
+            {
+              "ask": "Rationalize $q$ to find its real part $\\operatorname{Re}(q)$ and imaginary part $\\operatorname{Im}(q)$.",
+              "hint": "Multiply numerator and denominator by the conjugate ${{c}} - {{d}}i$ so the denominator is $c^2 + d^2$.",
+              "work": "$c^2 + d^2 = {{denom}}$; $\\operatorname{Re}(q) = \\frac{({{a}})({{c}}) + ({{b:1}})({{d}})}{ {{denom}} } = {{q_re:3}}$, $\\operatorname{Im}(q) = \\frac{({{b:1}})({{c}}) - ({{a}})({{d}})}{ {{denom}} } = {{q_im:3}}$.",
+              "answers": [
+                {
+                  "label": "Re(q)",
+                  "value": "q_re",
+                  "unit": "",
+                  "dp": 3,
+                  "neg": true
+                },
+                {
+                  "label": "Im(q)",
+                  "value": "q_im",
+                  "unit": "",
+                  "dp": 3,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Using De Moivre's theorem, find the modulus $|w|$, real part $\\operatorname{Re}(w)$, and imaginary part $\\operatorname{Im}(w)$.",
+              "hint": "For $p - q_i i$ in Quadrant IV, $r = \\sqrt{p^2 + q_i^2}$ and $\\theta = \\arctan(-q_i/p)$; then $w = r^n[\\cos(n\\theta) + i\\sin(n\\theta)]$.",
+              "work": "$r = {{r:4}}$, $\\theta = {{th:4}}\\text{ rad}$; $|w| = r^{ {{n}} } = {{wn_mag:2}}$, $\\operatorname{Re}(w) = {{wn_re:2}}$, $\\operatorname{Im}(w) = {{wn_im:2}}$.",
+              "answers": [
+                {
+                  "label": "|w|",
+                  "value": "wn_mag",
+                  "unit": "",
+                  "dp": 2
+                },
+                {
+                  "label": "Re(w)",
+                  "value": "wn_re",
+                  "unit": "",
+                  "dp": 2,
+                  "neg": true
+                },
+                {
+                  "label": "Im(w)",
+                  "value": "wn_im",
+                  "unit": "",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "AM1P6",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "min": 1.0,
+              "max": 4.0,
+              "step": 0.5
+            },
+            "b": {
+              "min": 1.0,
+              "max": 4.5,
+              "step": 0.5
+            },
+            "x": {
+              "min": 0.3,
+              "max": 1.3,
+              "step": 0.04
+            },
+            "y": {
+              "min": 0.25,
+              "max": 0.95,
+              "step": 0.06
+            }
+          },
+          "calc": {
+            "r": "sqrt(a^2 + b^2)",
+            "ln_re": "ln(r)",
+            "ln_im": "-atan(b / a)",
+            "ch_y": "(exp(y) + exp(-y)) / 2",
+            "sh_y": "(exp(y) - exp(-y)) / 2",
+            "sin_re": "sin(x) * ch_y",
+            "sin_im": "cos(x) * sh_y"
+          },
+          "ensure": [
+            "r > 1.1"
+          ],
+          "stem": "Use the standard principal branch $-\\pi < \\operatorname{Arg} z \\le \\pi$ and radian measure throughout.",
+          "parts": [
+            {
+              "ask": "Find the real and imaginary parts of the principal logarithm $\\operatorname{Ln}({{a:1}} - {{b:1}}i)$.",
+              "hint": "$\\operatorname{Ln}(a - bi) = \\ln\\sqrt{a^2 + b^2} - i\\arctan(b/a)$ in radians (Quadrant IV).",
+              "work": "$r = \\sqrt{ {{a:1}}^2 + {{b:1}}^2} = {{r:4}}$; $\\operatorname{Re} = \\ln({{r:4}}) = {{ln_re:4}}$, $\\operatorname{Im} = -\\arctan({{b:1}}/{{a:1}}) = {{ln_im:4}}\\text{ rad}$.",
+              "answers": [
+                {
+                  "label": "Re(Ln z)",
+                  "value": "ln_re",
+                  "unit": "",
+                  "dp": 4,
+                  "neg": true
+                },
+                {
+                  "label": "Im(Ln z)",
+                  "value": "ln_im",
+                  "unit": "rad",
+                  "dp": 4,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Evaluate the real and imaginary parts of $\\sin({{x:2}} + {{y:2}}i)$.",
+              "hint": "$\\sin(x + iy) = \\sin x\\cosh y + i\\cos x\\sinh y$ with $x$ in radians.",
+              "work": "$\\cosh({{y:2}}) = {{ch_y:4}}$, $\\sinh({{y:2}}) = {{sh_y:4}}$; $\\operatorname{Re} = \\sin({{x:2}})({{ch_y:4}}) = {{sin_re:4}}$, $\\operatorname{Im} = \\cos({{x:2}})({{sh_y:4}}) = {{sin_im:4}}$.",
+              "answers": [
+                {
+                  "label": "Re(sin z)",
+                  "value": "sin_re",
+                  "unit": "",
+                  "dp": 4,
+                  "neg": true
+                },
+                {
+                  "label": "Im(sin z)",
+                  "value": "sin_im",
+                  "unit": "",
+                  "dp": 4,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "AM1P7",
+          "type": "numeric",
+          "vars": {
+            "k": {
+              "min": 0.5,
+              "max": 2.0,
+              "step": 0.25
+            },
+            "a": {
+              "min": 0.5,
+              "max": 2.0,
+              "step": 0.25
+            },
+            "p": {
+              "min": 1,
+              "max": 5,
+              "step": 1
+            },
+            "q": {
+              "min": 2,
+              "max": 8,
+              "step": 1
+            }
+          },
+          "calc": {
+            "R": "a + 1",
+            "B_im": "2 * pi * k * exp(k * a)",
+            "I_real": "pi / (p * q * (p + q))"
+          },
+          "ensure": [
+            "q > p",
+            "B_im < 500"
+          ],
+          "stem": "Apply Cauchy's Integral Formula and the Residue Theorem to the following integrals.",
+          "parts": [
+            {
+              "ask": "For the counterclockwise circle $C: |z| = {{R:2}}$, the integral $\\oint_C \\frac{e^{ {{k:2}}z}}{(z - {{a:2}})^2}\\,dz$ equals $B i$. Find the real coefficient $B$.",
+              "hint": "With $f(z) = e^{kz}$ and $n = 1$ inside $C$, $\\oint_C \\frac{f(z)}{(z-a)^2}\\,dz = 2\\pi i f'(a) = 2\\pi i k e^{ka}$.",
+              "work": "$z_0 = {{a:2}}$ lies inside $|z| = {{R:2}}$; $f'(z_0) = {{k:2}}e^{({{k:2}})({{a:2}})}$, so $B = 2\\pi({{k:2}})e^{({{k:2}})({{a:2}})} = {{B_im:4}}$.",
+              "answers": [
+                {
+                  "label": "B",
+                  "value": "B_im",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Evaluate the real improper integral $I = \\int_{-\\infty}^{\\infty} \\frac{dx}{(x^2 + {{p}}^2)(x^2 + {{q}}^2)}$ using upper-half-plane residues.",
+              "hint": "Sum residues at $z = i p$ and $z = i q$ and multiply by $2\\pi i$: $I = \\frac{\\pi}{p q (p + q)}$.",
+              "work": "$I = 2\\pi i\\left[\\frac{1}{2i({{q}}^2 - {{p}}^2)}\\left(\\frac{1}{ {{p}} } - \\frac{1}{ {{q}} }\\right)\\right] = \\frac{\\pi}{({{p}})({{q}})({{p}} + {{q}})} = {{I_real:4}}$.",
+              "answers": [
+                {
+                  "label": "I",
+                  "value": "I_real",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "AM1P8",
+          "type": "numeric",
+          "vars": {
+            "u": {
+              "min": 1.0,
+              "max": 6.0,
+              "step": 0.5
+            },
+            "x": {
+              "min": 0.4,
+              "max": 1.4,
+              "step": 0.06
+            },
+            "y": {
+              "min": 0.25,
+              "max": 0.95,
+              "step": 0.06
+            },
+            "p": {
+              "min": 1,
+              "max": 12,
+              "step": 1
+            }
+          },
+          "calc": {
+            "asinh_u": "ln(u + sqrt(u^2 + 1))",
+            "ch_x": "(exp(x) + exp(-x)) / 2",
+            "cosh_re": "ch_x * cos(y)",
+            "I_scaled": "10000 * 24 / ((p + 1) * (p + 2) * (p + 3) * (p + 4) * (p + 5))"
+          },
+          "ensure": [
+            "asinh_u > 0.5"
+          ],
+          "stem": "Evaluate the following hyperbolic and Beta-Gamma expressions (use radians for trig arguments).",
+          "parts": [
+            {
+              "ask": "Find $\\operatorname{arcsinh}({{u:1}})$ and the real part of $\\cosh({{x:2}} + {{y:2}}i)$.",
+              "hint": "$\\operatorname{arcsinh}(u) = \\ln(u + \\sqrt{u^2 + 1})$ and $\\operatorname{Re}[\\cosh(x + iy)] = \\cosh x\\cos y$.",
+              "work": "$\\operatorname{arcsinh}({{u:1}}) = \\ln({{u:1}} + \\sqrt{ {{u:1}}^2 + 1}) = {{asinh_u:4}}$; $\\operatorname{Re}[\\cosh({{x:2}} + {{y:2}}i)] = \\cosh({{x:2}})\\cos({{y:2}}) = {{cosh_re:4}}$.",
+              "answers": [
+                {
+                  "label": "arcsinh(u)",
+                  "value": "asinh_u",
+                  "unit": "",
+                  "dp": 4
+                },
+                {
+                  "label": "Re(cosh z)",
+                  "value": "cosh_re",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Using the Beta and Gamma functions, evaluate $I = \\int_0^1 x^{ {{p}} }(1 - x)^4\\,dx$ and report $10^4 I$.",
+              "hint": "Match $m = p + 1$ and $n = 5$: $I = B(p+1, 5) = \\frac{p!\\,4!}{(p + 5)!} = \\frac{24}{(p+1)(p+2)(p+3)(p+4)(p+5)}$.",
+              "work": "$I = \\frac{24}{({{p}}+1)({{p}}+2)({{p}}+3)({{p}}+4)({{p}}+5)} \\implies 10^4 I = {{I_scaled:4}}$.",
+              "answers": [
+                {
+                  "label": "10^4 * I",
+                  "value": "I_scaled",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "AM1T1",
+          "type": "recall",
+          "ask": "Diagonal matrix vs. triangular matrix",
+          "reveal": "A **diagonal matrix** is a square matrix with zeros both above and below the main diagonal ($a_{ij} = 0$ for all $i \\neq j$). Having zeros on only one side defines an upper or lower **triangular matrix**."
+        },
+        {
+          "id": "AM1T2",
+          "type": "recall",
+          "ask": "Classical adjoint (adjugate) and singular matrix",
+          "reveal": "The **classical adjoint** $\\operatorname{adj}(A) = C^T$ is the transpose of the cofactor matrix. A square matrix is **singular** if $\\det(A) = 0$, meaning it has no inverse."
+        },
+        {
+          "id": "AM1T3",
+          "type": "recall",
+          "ask": "Orthogonal matrix and unitary matrix",
+          "reveal": "A real square matrix is **orthogonal** if $Q^T Q = I$ ($Q^{-1} = Q^T$); a complex square matrix is **unitary** if $U^* U = I$ ($U^{-1} = U^*$). Both preserve vector lengths and satisfy $|\\det| = 1$."
+        },
+        {
+          "id": "AM1T4",
+          "type": "recall",
+          "ask": "Rank, nullity, and the Rank-Nullity Theorem",
+          "reveal": "The **rank** of $A$ ($m \\times n$) is the number of linearly independent rows (nonzero pivots), and the **nullity** is the dimension of the null space $\\ker(A)$ (free variables); they satisfy $\\operatorname{rank}(A) + \\operatorname{nullity}(A) = n$."
+        },
+        {
+          "id": "AM1T5",
+          "type": "recall",
+          "ask": "Eigenvalue, eigenvector, and defective matrix",
+          "reveal": "A scalar $\\lambda$ and nonzero vector $\\mathbf{x}$ satisfying $A\\mathbf{x} = \\lambda\\mathbf{x}$ are an **eigenvalue** and **eigenvector** of $A$. A matrix is **defective** when $m_g(\\lambda) < m_a(\\lambda)$ for some eigenvalue, so it cannot be diagonalized and reduces instead to Jordan Canonical Form."
+        },
+        {
+          "id": "AM1T6",
+          "type": "recall",
+          "ask": "Solenoidal (incompressible) vs. irrotational (conservative) vector field",
+          "reveal": "A vector field $\\mathbf{F}$ is **solenoidal** (incompressible, zero net outward flux per unit volume) when $\\nabla \\cdot \\mathbf{F} = 0$, and **irrotational** (conservative on a simply connected domain) when $\\nabla \\times \\mathbf{F} = \\mathbf{0}$."
+        },
+        {
+          "id": "AM1T7",
+          "type": "recall",
+          "ask": "Argand plane, modulus, and principal argument $\\operatorname{Arg} z$",
+          "reveal": "The **Argand plane** plots $z = x + iy$ at $(x, y)$ with **modulus** $r = |z| = \\sqrt{x^2 + y^2}$. The **principal argument** $\\operatorname{Arg} z$ restricts the angle to $(-\\pi, \\pi]$, placing a branch cut along the negative real axis."
+        },
+        {
+          "id": "AM1T8",
+          "type": "recall",
+          "ask": "Analytic (holomorphic) function, entire function, and conformal mapping",
+          "reveal": "A function is **analytic** at $z_0$ if it is complex-differentiable on an open disk around $z_0$, and **entire** if analytic on all of $\\mathbb{C}$. An analytic map with $f'(z_0) \\neq 0$ is **conformal**, preserving both magnitude and orientation of angles."
+        },
+        {
+          "id": "AM1T9",
+          "type": "recall",
+          "ask": "Removable singularity, pole of order $m$, and essential singularity",
+          "reveal": "In a Laurent series about $z_0$, a **removable singularity** has no negative-power terms, a **pole of order $m$** has finitely many ending at $b_m/(z - z_0)^m$, and an **essential singularity** has infinitely many negative-power terms."
+        },
+        {
+          "id": "AM1T10",
+          "type": "recall",
+          "ask": "Gamma function $\\Gamma(n)$, Beta function $B(m, n)$, and error function $\\operatorname{erf}(x)$",
+          "reveal": "$\\Gamma(n) = \\int_0^{\\infty} x^{n-1}e^{-x}\\,dx$ extends $(n-1)!$ to real/complex numbers (except $0, -1, -2, \\dots$); $B(m, n) = \\Gamma(m)\\Gamma(n)/\\Gamma(m+n)$ evaluates standard polynomial/trig integrals; $\\operatorname{erf}(x) = \\frac{2}{\\sqrt{\\pi}}\\int_0^x e^{-t^2}\\,dt$ governs transient heat conduction and normal probability."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "AM1C1",
+          "type": "recall",
+          "ask": "Why is matrix 'division' $A/B$ ambiguous, and why can Sarrus's diagonal rule not be used on a $4 \\times 4$ determinant?",
+          "reveal": "Matrix multiplication is non-commutative, so right-multiplication $AB^{-1}$ and left-multiplication $B^{-1}A$ are generally different. Sarrus's rule generates only $6$ diagonal products, whereas a $4 \\times 4$ determinant has $4! = 24$ elementary terms."
+        },
+        {
+          "id": "AM1C2",
+          "type": "recall",
+          "ask": "How do the three elementary row operations affect $\\det(A)$, and how does scaling one row differ from $\\det(kA)$?",
+          "reveal": "Adding a multiple of one row to another leaves $\\det(A)$ unchanged; swapping two rows multiplies $\\det(A)$ by $-1$; multiplying one row by $k$ multiplies $\\det(A)$ by $k$, whereas scaling an entire $n \\times n$ matrix gives $\\det(kA) = k^n\\det(A)$."
+        },
+        {
+          "id": "AM1C3",
+          "type": "recall",
+          "ask": "What three properties does the Spectral Theorem guarantee for a real symmetric (or complex Hermitian) matrix, and why do they matter in ME?",
+          "reveal": "It guarantees purely **real** eigenvalues, **orthogonal** eigenvectors for distinct eigenvalues, and full diagonalizability ($m_g = m_a$, $A = Q\\Lambda Q^T$). In ME, this ensures real natural frequencies with orthogonal vibration modes and real principal stresses on orthogonal planes."
+        },
+        {
+          "id": "AM1C4",
+          "type": "recall",
+          "ask": "State the two universal second-order del identities, and explain when $\\nabla \\times \\mathbf{F} = \\mathbf{0}$ guarantees path independence.",
+          "reveal": "For any smooth fields, $\\nabla \\times (\\nabla f) = \\mathbf{0}$ (curl of a gradient is zero) and $\\nabla \\cdot (\\nabla \\times \\mathbf{F}) = 0$ (divergence of a curl is zero). Zero curl guarantees a conservative, path-independent field provided the domain is **simply connected** (no holes or singularities inside the loop)."
+        },
+        {
+          "id": "AM1C5",
+          "type": "recall",
+          "ask": "Why are $|\\sin z|$ and $|\\cos z|$ unbounded in the complex plane, and why must $\\theta$ be in radians in $e^{i\\theta}$ and $\\operatorname{Ln} z$?",
+          "reveal": "Because $\\cos(iy) = \\cosh y$ and $\\sin(iy) = i\\sinh y$ grow exponentially as $|y| \\to \\infty$. Euler's formula and the complex logarithm come from power series and calculus derivatives that hold only when angles are in radians."
+        },
+        {
+          "id": "AM1C6",
+          "type": "recall",
+          "ask": "What is the branch-cut convention difference between modern complex analysis and some older Philippine board reviewers for $\\operatorname{Ln} z$?",
+          "reveal": "Standard complex analysis defines the principal argument on $(-\\pi, \\pi]$ (so $\\operatorname{Arg}(1 - i\\sqrt{3}) = -\\pi/3$), whereas some older reviewers use $[0, 2\\pi)$ (giving $5\\pi/3$); always check which branch matches the printed MCQ choices."
+        },
+        {
+          "id": "AM1C7",
+          "type": "recall",
+          "ask": "State Osborn's Rule for converting a trigonometric identity into a hyperbolic identity, with one example.",
+          "reveal": "Replace $\\sin \\to \\sinh$ and $\\cos \\to \\cosh$, and flip the sign of every term containing a product or square of two sines. Thus $\\cos^2 x + \\sin^2 x = 1$ becomes $\\cosh^2 x - \\sinh^2 x = 1$."
+        },
+        {
+          "id": "AM1C8",
+          "type": "recall",
+          "ask": "Where does $\\Gamma(n)$ fail to exist, how is it evaluated for negative non-integers, and what are the boundary values of $\\operatorname{erf}(x)$ and $\\operatorname{erfc}(x)$?",
+          "reveal": "$\\Gamma(n)$ has simple poles (diverges) at $n = 0, -1, -2, \\dots$, while negative non-integers use $\\Gamma(n) = \\Gamma(n+1)/n$ (e.g., $\\Gamma(-1/2) = -2\\sqrt{\\pi}$). At the boundaries, $\\operatorname{erf}(0) = 0$, $\\operatorname{erf}(\\infty) = 1$, $\\operatorname{erfc}(0) = 1$, and $\\operatorname{erfc}(\\infty) = 0$."
+        }
+      ]
+    }
+  ]
+}

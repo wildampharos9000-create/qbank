@@ -2,7 +2,9 @@
 type: drill-set
 generated: drill_to_md
 drill: ppe-gas-turbine
+area: Power and Industrial Plant Engineering (PIPE)
 subject: Power Plant Design with Renewable Energy
+semester: 4th Year - 1st Semester
 topic: "Gas Turbine Power Plants (Agulan L5.0, Mallare Deck 5, Capote & Mandawe Ch. 5, ALCO Nos. 1-13, Labra pp. 32-36)"
 companion: "[[Gas Turbine Power Plants]]"
 tags:

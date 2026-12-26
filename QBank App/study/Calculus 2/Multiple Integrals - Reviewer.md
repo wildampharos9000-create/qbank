@@ -3,6 +3,7 @@ type: reviewer
 area: "Mathematics, Engineering Economics and Basic Engineering Sciences"
 subject: Calculus 2
 topic: "Multiple integrals & parametric/polar calculus"
+drill: calc2-multiple-integrals
 board-subject: MESL
 tags:
   - calculus-2

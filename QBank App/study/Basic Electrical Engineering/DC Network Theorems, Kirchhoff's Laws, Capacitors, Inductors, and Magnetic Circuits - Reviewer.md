@@ -3,6 +3,7 @@ type: reviewer
 area: "Mathematics, Engineering Economics and Basic Engineering Sciences"
 subject: Basic Electrical Engineering
 topic: "Electrical fundamentals & circuits"
+drill: bee-dc-network-theorems-kirchhoff-s
 board-subject: MESL
 tags:
   - basic-electrical-engineering

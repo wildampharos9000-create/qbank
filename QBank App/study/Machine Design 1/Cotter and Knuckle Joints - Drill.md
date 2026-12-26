@@ -2,12 +2,11 @@
 type: drill-set
 generated: drill_to_md
 drill: md1-cotter-knuckle
-area: Machine Design, Materials and Shop Practice
+area: Machine Design, Materials and Shop Practice (MDSP)
 subject: Machine Design 1
 semester: 4th Year - 1st Semester
 topic: "Khurmi Ch. 12 Cotter and Knuckle Joints"
 companion: "[[Cotter and Knuckle Joints]]"
-board-subject: MD
 tags:
   - drill
 ---
@@ -59,6 +58,7 @@ tags:
 
 > [!question]- CKF13. Cotter bending stress in a socket and spigot joint
 > $\sigma_b = \dfrac{P(d_4 + 0.5d_2)}{2tb^2}$
+
 
 ## Problems with fresh numbers
 
@@ -127,7 +127,7 @@ A knuckle joint for 100 kN has a 36 mm rod and standard proportions ($d_1 = d$, 
 >
 > $\tau = 100 \times 10^3/[2(\pi/4)(36)^2] = 49.1$ MPa
 >
-> **Answer:** $\tau = 49.12$ MPa
+> **Answer:** $tau = 49.12$ MPa
 
 > [!question]- Part 2. Find the tensile stress in the single eye and in the fork.
 > **Hint**
@@ -138,7 +138,7 @@ A knuckle joint for 100 kN has a 36 mm rod and standard proportions ($d_1 = d$, 
 >
 > eye $61.7$ MPa; fork $51.4$ MPa
 >
-> **Answer:** $\sigma_{\text{eye}} = 61.73$ MPa; $\sigma_{\text{fork}} = 51.44$ MPa
+> **Answer:** $sigma_eye = 61.73$ MPa; $sigma_fork = 51.44$ MPa
 
 ### CK4
 
@@ -183,7 +183,7 @@ A sleeve and cotter joint carries 40 kN with $\sigma_t$ = 60 MPa. The enlarged r
 
 ### CK6
 
-The strap end of a connecting rod (single gib and cotter) carries 50 kN. The adjacent circular rod diameter is 80 mm ($B_1 = d$, $t = B_1/4$). Permissible stresses are $\sigma_t$ = 25 MPa in the strap and $\tau$ = 20 MPa in the gib and cotter. Do not round intermediate values.
+The strap end of a connecting rod (single gib and cotter) carries 50 kN. The adjacent circular rod diameter is 60 mm ($B_1 = d$, $t = B_1/4$). Permissible stresses are $\sigma_t$ = 30 MPa in the strap and $\tau$ = 20 MPa in the gib and cotter. Do not round intermediate values.
 
 > [!question]- Part 1. Find the strap thickness $t_1$ at the thinnest section and $t_3$ at the cotter slot.
 > **Hint**
@@ -192,9 +192,9 @@ The strap end of a connecting rod (single gib and cotter) carries 50 kN. The adj
 >
 > **Work**
 >
-> $t = 20.00$ mm; $t_1 = 50 \times 10^3/(2 \times 80 \times 25) = 12.5$ mm; $t_3 = 12.50 \times 80/(80 - 20.00) = 16.7$ mm
+> $t = 15.00$ mm; $t_1 = 50 \times 10^3/(2 \times 60 \times 30) = 13.9$ mm; $t_3 = 13.89 \times 60/(60 - 15.00) = 18.5$ mm
 >
-> **Answer:** $t_1 = 12.50$ mm; $t_3 = 16.67$ mm
+> **Answer:** $t_1 = 13.89$ mm; $t_3 = 18.52$ mm
 
 > [!question]- Part 2. Find the combined width $B$ of gib and cotter, plus the gib width $b_1$ and cotter width $b$.
 > **Hint**
@@ -203,9 +203,10 @@ The strap end of a connecting rod (single gib and cotter) carries 50 kN. The adj
 >
 > **Work**
 >
-> $B = 50 \times 10^3/(2 \times 20.00 \times 20) = 62.5$ mm; $b_1 = 34.4$ mm; $b = 28.1$ mm
+> $B = 50 \times 10^3/(2 \times 15.00 \times 20) = 83.3$ mm; $b_1 = 45.8$ mm; $b = 37.5$ mm
 >
-> **Answer:** $B = 62.50$ mm; $b_1 = 34.38$ mm; $b = 28.13$ mm
+> **Answer:** $B = 83.33$ mm; $b_1 = 45.83$ mm; $b = 37.50$ mm
+
 
 ## Terms
 
@@ -229,6 +230,7 @@ The strap end of a connecting rod (single gib and cotter) carries 50 kN. The adj
 
 > [!question]- CKT7. Turnbuckle
 > Coupler with right- and left-hand threads that adjusts the length and tension of two tie rods.
+
 
 ## Theory check
 

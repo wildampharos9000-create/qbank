@@ -1,0 +1,864 @@
+{
+  "id": "stat-equilibrium-of-rigid-bodies",
+  "title": "Equilibrium of Rigid Bodies",
+  "lesson": "Equilibrium of Rigid Bodies",
+  "subject": "Statics of Rigid Bodies",
+  "reviewer": "Equilibrium of Rigid Bodies - Reviewer",
+  "solvingGuide": "## Spot it\n- Simply supported beam with uniform or triangular distributed loads and point loads, asking for $R_A$ or $R_B$.\n- Fixed wall or wrench support asking for $A_x$, $A_y$, and couple moment $M_A$.\n- Uniform beam on a fulcrum with shifted loads, or lever mechanical advantage.\n- Circular roller or wheel pulled horizontally over a brick or step of height $h$.\n- Weightless pinned link (two-force member) or three-force lever, or 3D plate/rod with ball-and-socket, roller, bearings, and cables.\n\n## 3-Minute Steps\n1. Draw a clean FBD: isolate the body, replace supports by their exact unknowns (2D: cable/roller = 1, pin = 2, fixed = 3; 3D: cable/roller = 1, aligned journal bearing = 2, ball-and-socket or aligned thrust bearing = 3, fixed = 6).\n2. Replace distributed loads by a single resultant at the centroid ($wL$ at $L/2$ for uniform; $\\frac{1}{2}w_o L$ at $L/3$ from peak for triangular).\n3. Sum moments first about the point or axis that intersects the most unknown forces (usually a pin, ball-and-socket, or step corner) to isolate one unknown in a single line.\n4. Use force sums ($\\sum F_x = 0$, $\\sum F_y = 0$, $\\sum F_z = 0$) for the remaining unknowns, keeping negative signs intact.\n\n## Traps\n- Do not add beam self-weight twice if the UDL says 'including its own weight'.\n- In step-climbing problems, convert diameter $D$ to radius $r = D/2$, and use $y_P = 2r - h$ for a top pull vs. $y_P = r - h$ for an axle pull.\n- A curved or bent two-force link carries force along the straight chord between its two pins, never along its curved tangent.\n- Omit local couple moments $M_x, M_z$ on 3D bearings or hinges that are properly aligned with other supports.\n- Check for improper constraints (all reactions concurrent, intersecting one 3D axis, or all parallel) even when $r = 3$ (2D) or $r = 6$ (3D).\n\n## Sanity check\n- Verify $R_A + R_B = \\sum F_{\\text{down}}$ on beams and check an unused moment equation.\n- Confirm the heavier-loaded side of a simply supported beam carries the larger reaction.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "ERBF1",
+          "type": "recall",
+          "ask": "Necessary and sufficient vector equations of static equilibrium for a rigid body",
+          "reveal": "$$\\sum \\mathbf{F} = \\mathbf{0}, \\qquad \\sum \\mathbf{M}_O = \\mathbf{0}$$ where $\\mathbf{F}$ is in $\\text{N}$ ($\\text{lb}$) and $\\mathbf{M}_O$ is in $\\text{N}\\cdot\\text{m}$ ($\\text{lb}\\cdot\\text{ft}$)."
+        },
+        {
+          "id": "ERBF2",
+          "type": "recall",
+          "ask": "Standard scalar equations of equilibrium for a 2D coplanar force system in the $x$-$y$ plane",
+          "reveal": "$$\\sum F_x = 0, \\qquad \\sum F_y = 0, \\qquad \\sum M_O = 0$$ yielding 3 independent scalar equations."
+        },
+        {
+          "id": "ERBF3",
+          "type": "recall",
+          "ask": "Two alternative independent sets of 2D equilibrium equations and the geometric condition each requires",
+          "reveal": "Set 1: $\\sum F_x = 0, \\sum M_A = 0, \\sum M_B = 0$ (line $AB$ not parallel to the $y$-axis). Set 2: $\\sum M_A = 0, \\sum M_B = 0, \\sum M_C = 0$ (points $A, B, C$ not collinear)."
+        },
+        {
+          "id": "ERBF4",
+          "type": "recall",
+          "ask": "Directional balance form of equilibrium used on Philippine board formula sheets (Capote & Mandawe)",
+          "reveal": "$$F_R = F_L, \\quad F_U = F_D, \\quad F_1 = F_2, \\quad M_A = M_B$$ (right equals left, up equals down, opposing $z$-forces equal, and opposing moments equal)."
+        },
+        {
+          "id": "ERBF5",
+          "type": "recall",
+          "ask": "Resultant magnitude and centroid location of a uniformly distributed load (UDL) of intensity $w$ over length $L$",
+          "reveal": "$$R = wL \\quad \\text{acting at } \\bar{x} = \\frac{L}{2}$$ with $w$ in $\\text{N/m}$ and $L$ in $\\text{m}$."
+        },
+        {
+          "id": "ERBF6",
+          "type": "recall",
+          "ask": "Resultant magnitude and centroid location of a triangular distributed load tapering from peak $w_o$ to $0$ over length $L$",
+          "reveal": "$$R = \\frac{1}{2}w_o L \\quad \\text{acting at } \\bar{x} = \\frac{L}{3} \\text{ from the peak end } \\left(\\frac{2L}{3} \\text{ from the zero end}\\right).$$"
+        },
+        {
+          "id": "ERBF7",
+          "type": "recall",
+          "ask": "Horizontal force $P$ applied at the top of a roller (weight $W$, radius $r$) to start pulling it over a step of height $h < r$",
+          "reveal": "$$P = W \\frac{\\sqrt{r^2 - (r - h)^2}}{2r - h}$$ obtained from $\\sum M_{\\text{corner}} = 0$ with $x_W = \\sqrt{r^2 - (r-h)^2}$ and $y_P = 2r - h$."
+        },
+        {
+          "id": "ERBF8",
+          "type": "recall",
+          "ask": "Horizontal force $P$ applied at the center (axle) of a roller (weight $W$, radius $r$) to start pulling it over a step of height $h < r$",
+          "reveal": "$$P = W \\frac{\\sqrt{r^2 - (r - h)^2}}{r - h}$$ where the pull lever arm above the step corner is $y_P = r - h$."
+        },
+        {
+          "id": "ERBF9",
+          "type": "recall",
+          "ask": "Lever moment balance equation relating effort $F_1$, load $F_2$, and perpendicular fulcrum distances $d_1, d_2$",
+          "reveal": "$$F_1 d_1 = F_2 d_2 \\implies \\frac{d_1}{d_2} = \\frac{F_2}{F_1}$$"
+        },
+        {
+          "id": "ERBF10",
+          "type": "recall",
+          "ask": "Six scalar equations of 3D rigid-body equilibrium",
+          "reveal": "$$\\sum F_x = 0, \\quad \\sum F_y = 0, \\quad \\sum F_z = 0, \\qquad \\sum M_x = 0, \\quad \\sum M_y = 0, \\quad \\sum M_z = 0$$"
+        },
+        {
+          "id": "ERBF11",
+          "type": "recall",
+          "ask": "Vector equilibrium equation for moments about an arbitrary skew axis $a$ with unit vector $\\mathbf{u}_a$",
+          "reveal": "$$\\sum M_a = \\mathbf{u}_a \\cdot \\sum (\\mathbf{r} \\times \\mathbf{F}) = 0$$ where $\\mathbf{r}$ runs from any point on axis $a$ to any point on the line of action of $\\mathbf{F}$."
+        },
+        {
+          "id": "ERBF12",
+          "type": "recall",
+          "ask": "Static determinacy classification comparing reaction unknowns $r$ against independent equations $n_{\\text{eq}}$ ($3$ in 2D, $6$ in 3D)",
+          "reveal": "$r = n_{\\text{eq}}$ (with proper non-concurrent, non-parallel geometry): statically determinate; $r > n_{\\text{eq}}$: statically indeterminate (degree $r - n_{\\text{eq}}$); $r < n_{\\text{eq}}$: partially constrained."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "ERBP1",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "pick": [
+                4,
+                5,
+                6,
+                8,
+                10
+              ]
+            },
+            "w": {
+              "min": 200,
+              "max": 600,
+              "step": 50
+            },
+            "P": {
+              "min": 100,
+              "max": 500,
+              "step": 50
+            },
+            "a": {
+              "min": 1,
+              "max": 7,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "Wudl": "w * L",
+            "Ra": "(Wudl * (L / 2) + P * (L - a)) / L",
+            "Rb": "Wudl + P - Ra"
+          },
+          "ensure": [
+            "a >= 1",
+            "a <= L - 1",
+            "Ra > 0",
+            "Rb > 0"
+          ],
+          "stem": "A simply supported beam of span {{L}} m carries a uniformly distributed load (including its own weight) of {{w}} N/m across the entire span and a concentrated downward load of {{P}} N at {{a:1}} m from the left support $A$.",
+          "parts": [
+            {
+              "ask": "Find the vertical reaction $R_A$ at the left support in N.",
+              "hint": "Replace the UDL with $W_{\\text{UDL}} = wL$ at $L/2$, then take $\\sum M_B = 0$.",
+              "work": "$W_{\\text{UDL}} = ({{w}})({{L}}) = {{Wudl:1}}\\text{ N}$ at $L/2$. From $\\sum M_B = 0$: $R_A = [({{Wudl:1}})({{L}}/2) + ({{P}})({{L}} - {{a:1}})] / {{L}} = {{Ra:1}}\\text{ N}$.",
+              "answers": [
+                {
+                  "label": "R_A",
+                  "value": "Ra",
+                  "unit": "N",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the vertical reaction $R_B$ at the right support in N.",
+              "hint": "Use $\\sum F_y = 0$: $R_B = W_{\\text{UDL}} + P - R_A$.",
+              "work": "$R_B = {{Wudl:1}} + {{P}} - {{Ra:1}} = {{Rb:1}}\\text{ N}$.",
+              "answers": [
+                {
+                  "label": "R_B",
+                  "value": "Rb",
+                  "unit": "N",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ERBP2",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "pick": [
+                6,
+                7,
+                8,
+                9,
+                10
+              ]
+            },
+            "F": {
+              "min": 400,
+              "max": 900,
+              "step": 50
+            },
+            "theta": {
+              "pick": [
+                30,
+                45,
+                60
+              ]
+            },
+            "h": {
+              "pick": [
+                0.2,
+                0.3,
+                0.4,
+                0.5
+              ]
+            },
+            "a": {
+              "pick": [
+                1.5,
+                2.0,
+                2.5,
+                3.0
+              ]
+            },
+            "P1": {
+              "min": 100,
+              "max": 300,
+              "step": 50
+            },
+            "b": {
+              "pick": [
+                4.0,
+                4.5,
+                5.0,
+                5.5
+              ]
+            },
+            "P2": {
+              "min": 150,
+              "max": 350,
+              "step": 50
+            }
+          },
+          "calc": {
+            "Fx": "F * cosd(theta)",
+            "Fy": "F * sind(theta)",
+            "Bx": "Fx",
+            "Ay": "(P1 * (L - b) + Fy * (L - a) - Fx * h) / L",
+            "By": "Fy + P1 + P2 - Ay"
+          },
+          "ensure": [
+            "b > a + 1",
+            "L > b + 1",
+            "Ay > 50",
+            "By > 50"
+          ],
+          "stem": "A horizontal beam of length {{L}} m is supported by a rocker at $A$ ($x = 0$) and a smooth pin at $B$ ($x = {{L}}$ m). Neglect beam weight. An inclined force of {{F}} N acts downward and to the right at ${{theta}}^\\circ$ below the horizontal on a bracket {{h:1}} m above the beam centerline at $x = {{a:1}}$ m. Vertical downward loads of {{P1}} N at $x = {{b:1}}$ m and {{P2}} N directly at pin $B$ also act on the beam.",
+          "parts": [
+            {
+              "ask": "Find the horizontal pin reaction magnitude $B_x$ (acting left) in N.",
+              "hint": "Sum horizontal forces: $\\sum F_x = 0 \\implies B_x = F\\cos\\theta$.",
+              "work": "$B_x = ({{F}})\\cos({{theta}}^\\circ) = {{Bx:2}}\\text{ N}$.",
+              "answers": [
+                {
+                  "label": "B_x",
+                  "value": "Bx",
+                  "unit": "N",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the upward rocker reaction $A_y$ in N.",
+              "hint": "Take $\\sum M_B = 0$ and include the clockwise moment $-F_x h$ from the offset bracket.",
+              "work": "$A_y = [({{P1}})({{L}} - {{b:1}}) + ({{Fy:2}})({{L}} - {{a:1}}) - ({{Fx:2}})({{h:1}})] / {{L}} = {{Ay:2}}\\text{ N}$.",
+              "answers": [
+                {
+                  "label": "A_y",
+                  "value": "Ay",
+                  "unit": "N",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the upward pin reaction $B_y$ in N.",
+              "hint": "Use $\\sum F_y = 0$: $B_y = F\\sin\\theta + P_1 + P_2 - A_y$.",
+              "work": "$B_y = {{Fy:2}} + {{P1}} + {{P2}} - {{Ay:2}} = {{By:2}}\\text{ N}$.",
+              "answers": [
+                {
+                  "label": "B_y",
+                  "value": "By",
+                  "unit": "N",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ERBP3",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "min": 2.0,
+              "max": 6.0,
+              "step": 0.5
+            },
+            "wo": {
+              "min": 180,
+              "max": 720,
+              "step": 60
+            },
+            "P": {
+              "min": 100,
+              "max": 600,
+              "step": 50
+            }
+          },
+          "calc": {
+            "span": "2 * L",
+            "Rtri": "0.5 * wo * L",
+            "Ra": "(Rtri * (5 * L / 3) + P * L) / span",
+            "Rb": "Rtri + P - Ra"
+          },
+          "ensure": [
+            "Ra > 0",
+            "Rb > 0"
+          ],
+          "stem": "A simply supported beam of total span $2L = {{span:1}}$ m (pin at $A$ at $x = 0$, roller at $B$ at $x = {{span:1}}$ m) carries a triangular distributed load tapering linearly from a peak intensity of {{wo}} N/m at $A$ to $0$ at midspan ($x = {{L:1}}$ m), plus a concentrated downward load of {{P}} N at midspan.",
+          "parts": [
+            {
+              "ask": "Find the vertical reaction $R_A$ at support $A$ in N.",
+              "hint": "The triangular resultant is $R_{\\text{tri}} = \\frac{1}{2}w_o L$ at $L/3$ from $A$ (so $5L/3$ from $B$). Sum moments about $B$.",
+              "work": "$R_{\\text{tri}} = 0.5({{wo}})({{L:1}}) = {{Rtri:1}}\\text{ N}$ at $5L/3$ from $B$. From $\\sum M_B = 0$: $R_A = [({{Rtri:1}})(5({{L:1}})/3) + ({{P}})({{L:1}})] / {{span:1}} = {{Ra:2}}\\text{ N}$.",
+              "answers": [
+                {
+                  "label": "R_A",
+                  "value": "Ra",
+                  "unit": "N",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the vertical reaction $R_B$ at support $B$ in N.",
+              "hint": "Use $\\sum F_y = 0$: $R_B = R_{\\text{tri}} + P - R_A$.",
+              "work": "$R_B = {{Rtri:1}} + {{P}} - {{Ra:2}} = {{Rb:2}}\\text{ N}$.",
+              "answers": [
+                {
+                  "label": "R_B",
+                  "value": "Rb",
+                  "unit": "N",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ERBP4",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "pick": [
+                0.25,
+                0.3,
+                0.35,
+                0.4
+              ]
+            },
+            "b": {
+              "pick": [
+                0.3,
+                0.35,
+                0.4,
+                0.45,
+                0.5
+              ]
+            },
+            "F1": {
+              "pick": [
+                26,
+                39,
+                52,
+                65,
+                78,
+                91
+              ]
+            },
+            "F2": {
+              "min": 20,
+              "max": 60,
+              "step": 5
+            },
+            "theta": {
+              "pick": [
+                30,
+                45,
+                60
+              ]
+            }
+          },
+          "calc": {
+            "F1x": "F1 * 5 / 13",
+            "F1y": "F1 * 12 / 13",
+            "F2x": "F2 * cosd(theta)",
+            "F2y": "F2 * sind(theta)",
+            "Ax": "F1x - F2x",
+            "Ay": "F1y + F2y",
+            "Ma": "F1y * a + F2y * (a + b)",
+            "Fa": "sqrt(Ax^2 + Ay^2)"
+          },
+          "ensure": [
+            "abs(Ax) > 0.5",
+            "Ma > 5"
+          ],
+          "stem": "A horizontal box wrench is fixed at bolt $A$, with arm segments $AB = {{a:2}}$ m and $BC = {{b:2}}$ m. At $B$, a force of {{F1}} N pulls downward and left along a $5\\text{--}12\\text{--}13$ slope ($5$ horizontal, $12$ vertical). At $C$, a force of {{F2}} N pulls downward and right at ${{theta}}^\\circ$ below the horizontal. The wrench does not turn.",
+          "parts": [
+            {
+              "ask": "Find the horizontal and vertical reaction components $A_x$ (positive right) and $A_y$ (positive up) exerted by the bolt on the wrench in N.",
+              "hint": "Apply $\\sum F_x = 0$ and $\\sum F_y = 0$: $A_x = F_1(5/13) - F_2\\cos\\theta$ and $A_y = F_1(12/13) + F_2\\sin\\theta$.",
+              "work": "$A_x = ({{F1}})(5/13) - ({{F2}})\\cos({{theta}}^\\circ) = {{Ax:2}}\\text{ N}$; $A_y = ({{F1}})(12/13) + ({{F2}})\\sin({{theta}}^\\circ) = {{Ay:2}}\\text{ N}$.",
+              "answers": [
+                {
+                  "label": "A_x",
+                  "value": "Ax",
+                  "unit": "N",
+                  "dp": 2,
+                  "neg": true
+                },
+                {
+                  "label": "A_y",
+                  "value": "Ay",
+                  "unit": "N",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the counterclockwise reaction couple moment $M_A$ at bolt $A$ in $\\text{N}\\cdot\\text{m}$.",
+              "hint": "Sum moments about $A$: only the vertical components $F_{1y}$ at distance $a$ and $F_{2y}$ at distance $a + b$ produce moments about $A$.",
+              "work": "$M_A = ({{F1y:2}})({{a:2}}) + ({{F2y:2}})({{a:2}} + {{b:2}}) = {{Ma:2}}\\text{ N}\\cdot\\text{m}$.",
+              "answers": [
+                {
+                  "label": "M_A",
+                  "value": "Ma",
+                  "unit": "N·m",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ERBP5",
+          "type": "numeric",
+          "vars": {
+            "d": {
+              "min": 0.8,
+              "max": 2.0,
+              "step": 0.2
+            },
+            "m1": {
+              "min": 200,
+              "max": 500,
+              "step": 50
+            },
+            "m2": {
+              "min": 650,
+              "max": 1400,
+              "step": 50
+            }
+          },
+          "calc": {
+            "L": "(m2 / m1) * d",
+            "Wb": "(m1 * d) / (L / 2 - d)"
+          },
+          "ensure": [
+            "m2 > 2.2 * m1",
+            "L > 2.2 * d",
+            "Wb > 50"
+          ],
+          "stem": "A uniform beam of unknown weight rests on a fulcrum {{d:1}} m from its left end. Suspending a {{m1}} kg load from the left end balances the beam. When the {{m1}} kg load is moved to the right end, a {{m2}} kg load must be suspended from the left end to restore balance.",
+          "parts": [
+            {
+              "ask": "Find the total length $L$ of the beam in m.",
+              "hint": "Write $\\sum M_{\\text{fulcrum}} = 0$ for both cases and substitute $W_b(L/2 - d) = m_1 d$ into Case 2.",
+              "work": "Case 1 gives $W_b(L/2 - {{d:1}}) = ({{m1}})({{d:1}})$. Case 2 gives $({{m2}})({{d:1}}) = ({{m1}})(L - {{d:1}}) + ({{m1}})({{d:1}}) = ({{m1}})L$, so $L = ({{m2}}/{{m1}})({{d:1}}) = {{L:2}}\\text{ m}$.",
+              "answers": [
+                {
+                  "label": "L",
+                  "value": "L",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the mass $W_b$ of the uniform beam in kg.",
+              "hint": "Substitute $L$ back into Case 1: $W_b = m_1 d / (L/2 - d)$.",
+              "work": "$W_b = ({{m1}})({{d:1}}) / ({{L:2}}/2 - {{d:1}}) = {{Wb:1}}\\text{ kg}$.",
+              "answers": [
+                {
+                  "label": "W_b",
+                  "value": "Wb",
+                  "unit": "kg",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ERBP6",
+          "type": "numeric",
+          "vars": {
+            "D": {
+              "pick": [
+                16,
+                20,
+                24,
+                28,
+                32,
+                36
+              ]
+            },
+            "W": {
+              "min": 24,
+              "max": 80,
+              "step": 4
+            },
+            "h": {
+              "min": 1.5,
+              "max": 5.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "r": "D / 2",
+            "yc": "r - h",
+            "xw": "sqrt(r^2 - yc^2)",
+            "ytop": "2 * r - h",
+            "Ptop": "W * xw / ytop",
+            "Pcen": "W * xw / yc"
+          },
+          "ensure": [
+            "h < 0.5 * r",
+            "xw > 1",
+            "Ptop > 1"
+          ],
+          "stem": "A circular roller with diameter {{D}} in weighs {{W}} lb and rests against a rectangular brick {{h:1}} in high.",
+          "parts": [
+            {
+              "ask": "Find the horizontal pull $P_{\\text{top}}$ (in lb) applied at the top of the roller needed to start rolling it over the brick.",
+              "hint": "Sum moments about the brick corner: $P_{\\text{top}}(2r - h) = W\\sqrt{r^2 - (r-h)^2}$ with $r = D/2$.",
+              "work": "$r = {{r:1}}\\text{ in}$, $x_W = \\sqrt{{{r:1}}^2 - {{yc:1}}^2} = {{xw:2}}\\text{ in}$, $y_{\\text{top}} = 2({{r:1}}) - {{h:1}} = {{ytop:1}}\\text{ in}$, so $P_{\\text{top}} = ({{W}})({{xw:2}})/{{ytop:1}} = {{Ptop:2}}\\text{ lb}$.",
+              "answers": [
+                {
+                  "label": "P_top",
+                  "value": "Ptop",
+                  "unit": "lb",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the horizontal pull $P_{\\text{center}}$ (in lb) if the pull is applied at the roller's center (axle) instead of its top.",
+              "hint": "At the axle, the pull's vertical moment arm above the brick corner shrinks to $r - h$.",
+              "work": "$P_{\\text{center}} = ({{W}})({{xw:2}})/{{yc:1}} = {{Pcen:2}}\\text{ lb}$.",
+              "answers": [
+                {
+                  "label": "P_center",
+                  "value": "Pcen",
+                  "unit": "lb",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ERBP7",
+          "type": "numeric",
+          "vars": {
+            "P": {
+              "min": 250,
+              "max": 700,
+              "step": 50
+            },
+            "xB": {
+              "pick": [
+                0.1,
+                0.15,
+                0.2
+              ]
+            },
+            "yB": {
+              "pick": [
+                0.2,
+                0.25,
+                0.3
+              ]
+            },
+            "hC": {
+              "pick": [
+                0.4,
+                0.5,
+                0.6
+              ]
+            },
+            "dx": {
+              "pick": [
+                0.2,
+                0.25,
+                0.3
+              ]
+            },
+            "dy": {
+              "pick": [
+                0.2,
+                0.25,
+                0.3
+              ]
+            }
+          },
+          "calc": {
+            "Llink": "sqrt(dx^2 + dy^2)",
+            "cosa": "dx / Llink",
+            "sina": "dy / Llink",
+            "F": "P * (yB + hC) / (yB * cosa + xB * sina)",
+            "Ax": "F * cosa - P",
+            "Ay": "F * sina",
+            "Fa": "sqrt(Ax^2 + Ay^2)"
+          },
+          "ensure": [
+            "F > 100",
+            "Fa > 100"
+          ],
+          "stem": "Lever $ABC$ (negligible weight) is pin-supported at $A(0, 0)$ and attached at $B(-{{xB:2}}, {{yB:2}})$ m to a short bent two-force link $BD$, where pin $D$ is {{dx:2}} m left and {{dy:2}} m below $B$. Point $C$ lies {{hC:2}} m directly above $B$ and carries a horizontal pull of {{P}} N to the right.",
+          "parts": [
+            {
+              "ask": "Find the axial force $F$ in two-force link $BD$ in N.",
+              "hint": "Link $BD$ acts along the straight chord from $D$ to $B$ with $\\cos\\alpha = d_x/\\sqrt{d_x^2 + d_y^2}$ and $\\sin\\alpha = d_y/\\sqrt{d_x^2 + d_y^2}$. Take $\\sum M_A = 0$ on lever $ABC$.",
+              "work": "From $\\sum M_A = 0$: $(F\\cos\\alpha)y_B + (F\\sin\\alpha)x_B = P(y_B + h_C)$, giving $F = ({{P}})({{yB:2}} + {{hC:2}}) / [({{yB:2}})({{cosa:4}}) + ({{xB:2}})({{sina:4}})] = {{F:1}}\\text{ N}$.",
+              "answers": [
+                {
+                  "label": "F",
+                  "value": "F",
+                  "unit": "N",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the magnitude of the pin reaction $F_A$ at $A$ in N.",
+              "hint": "Find $A_x = F\\cos\\alpha - P$ and $A_y = F\\sin\\alpha$, then compute $F_A = \\sqrt{A_x^2 + A_y^2}$.",
+              "work": "$A_x = {{Ax:1}}\\text{ N}$, $A_y = {{Ay:1}}\\text{ N}$, so $F_A = \\sqrt{({{Ax:1}})^2 + ({{Ay:1}})^2} = {{Fa:1}}\\text{ N}$.",
+              "answers": [
+                {
+                  "label": "F_A",
+                  "value": "Fa",
+                  "unit": "N",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ERBP8",
+          "type": "numeric",
+          "vars": {
+            "m": {
+              "min": 60,
+              "max": 160,
+              "step": 20
+            },
+            "a": {
+              "pick": [
+                2.0,
+                2.5,
+                3.0,
+                3.5,
+                4.0
+              ]
+            },
+            "b": {
+              "pick": [
+                1.5,
+                2.0,
+                2.5,
+                3.0
+              ]
+            },
+            "P": {
+              "min": 200,
+              "max": 600,
+              "step": 50
+            },
+            "My": {
+              "min": 100,
+              "max": 400,
+              "step": 50
+            }
+          },
+          "calc": {
+            "W": "m * 9.81",
+            "Az": "W / 2 + P",
+            "Tc": "(W + P) / 2 + My / a",
+            "Bz": "W + P - Az - Tc"
+          },
+          "ensure": [
+            "Az > 100",
+            "Tc > 100",
+            "Bz < -10"
+          ],
+          "stem": "A homogeneous {{m}} kg rectangular plate ({{a:1}} m along $x$, {{b:1}} m along $y$) lies in the horizontal $x$-$y$ plane with one corner at $O(0,0,0)$. It is supported by a roller at $A({{a:1}}, 0, 0)$ m, a ball-and-socket joint at $B({{a:1}}, {{b:1}}, 0)$ m, and a vertical cord at $C(0, {{b:1}}, 0)$ m. A downward load of {{P}} N acts at $({{a:1}}/2, 0, 0)$ m and a couple moment of {{My}} $\\text{N}\\cdot\\text{m}$ acts about the $+y$ axis. Use $g = 9.81\\text{ m/s}^2$.",
+          "parts": [
+            {
+              "ask": "Find the upward roller reaction $A_z$ in N.",
+              "hint": "Sum moments about the shifted axis $x'$ along $y = b$ (passing through $B$ and $C$): $W(b/2) + P(b) - A_z(b) = 0$.",
+              "work": "$W = ({{m}})(9.81) = {{W:1}}\\text{ N}$. From $\\sum M_{x'} = 0$: $A_z = W/2 + P = {{W:1}}/2 + {{P}} = {{Az:1}}\\text{ N}$.",
+              "answers": [
+                {
+                  "label": "A_z",
+                  "value": "Az",
+                  "unit": "N",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the vertical cord tension $T_C$ in N.",
+              "hint": "Sum moments about the shifted axis $y'$ along $x = a$ (passing through $A$ and $B$): $-P(a/2) - W(a/2) - M_y + T_C(a) = 0$.",
+              "work": "$T_C = (W + P)/2 + M_y/a = ({{W:1}} + {{P}})/2 + {{My}}/{{a:1}} = {{Tc:2}}\\text{ N}$.",
+              "answers": [
+                {
+                  "label": "T_C",
+                  "value": "Tc",
+                  "unit": "N",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the vertical ball-and-socket reaction $B_z$ (positive upward) in N.",
+              "hint": "Use $\\sum F_z = 0$: $B_z = W + P - A_z - T_C$. Expect a negative value (downward).",
+              "work": "$B_z = {{W:1}} + {{P}} - {{Az:1}} - {{Tc:2}} = {{Bz:2}}\\text{ N}$.",
+              "answers": [
+                {
+                  "label": "B_z",
+                  "value": "Bz",
+                  "unit": "N",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "ERBT1",
+          "type": "recall",
+          "ask": "Free-body diagram (FBD)",
+          "reveal": "An isolated sketch of a body's outline with all supports and contacting bodies removed and replaced by their reactive forces and couple moments, together with all applied loads, weight, axes, and dimensions."
+        },
+        {
+          "id": "ERBT2",
+          "type": "recall",
+          "ask": "Rigid-body idealization",
+          "reveal": "The modeling assumption that structural deformations under load are small enough that force lines of action, angles, and moment arms remain unchanged."
+        },
+        {
+          "id": "ERBT3",
+          "type": "recall",
+          "ask": "Two-force member",
+          "reveal": "A weightless rigid body subjected to forces at only two points with no applied couple moments; in equilibrium, the two forces must be equal, opposite, and collinear along the straight line joining the two points."
+        },
+        {
+          "id": "ERBT4",
+          "type": "recall",
+          "ask": "Three-force member",
+          "reveal": "A rigid body subjected to exactly three non-zero forces with no external couple moments; in equilibrium, the three lines of action must either be concurrent at one point or all parallel."
+        },
+        {
+          "id": "ERBT5",
+          "type": "recall",
+          "ask": "Smooth pin (or hinge) support in 2D",
+          "reveal": "A 2D connection that prevents translation in any in-plane direction but allows free rotation, producing 2 unknown orthogonal force components ($F_x, F_y$) and zero couple moment."
+        },
+        {
+          "id": "ERBT6",
+          "type": "recall",
+          "ask": "Fixed (cantilever) support",
+          "reveal": "A rigid connection that prevents all translation and rotation, exerting 3 unknowns ($F_x, F_y, M$) in 2D or 6 unknowns ($F_x, F_y, F_z, M_x, M_y, M_z$) in 3D."
+        },
+        {
+          "id": "ERBT7",
+          "type": "recall",
+          "ask": "Ball-and-socket joint",
+          "reveal": "A 3D support that prevents translation in all three coordinate directions while allowing free rotation about all axes, producing 3 unknown force components ($F_x, F_y, F_z$)."
+        },
+        {
+          "id": "ERBT8",
+          "type": "recall",
+          "ask": "Statically determinate body",
+          "reveal": "A properly constrained rigid body whose number of independent support unknowns equals the number of equilibrium equations ($r = 3$ in 2D, $r = 6$ in 3D), allowing all reactions to be solved uniquely by statics alone."
+        },
+        {
+          "id": "ERBT9",
+          "type": "recall",
+          "ask": "Statically indeterminate (redundant) body",
+          "reveal": "A body with more support reaction unknowns than independent equilibrium equations ($r > n_{\\text{eq}}$); statics alone cannot solve all reactions without deformation compatibility equations."
+        },
+        {
+          "id": "ERBT10",
+          "type": "recall",
+          "ask": "Improperly constrained body",
+          "reveal": "A body that has $r \\ge n_{\\text{eq}}$ reactions but remains unstable because all reactive forces are concurrent (2D), intersect a common axis (3D), or are all parallel."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "ERBC1",
+          "type": "recall",
+          "ask": "Why do internal forces between particles inside a rigid body never appear on a whole-body free-body diagram?",
+          "reveal": "By Newton's Third Law, internal forces occur in equal, opposite, collinear pairs that cancel identically in both $\\sum \\mathbf{F}$ and $\\sum \\mathbf{M}_O$."
+        },
+        {
+          "id": "ERBC2",
+          "type": "recall",
+          "ask": "If $\\sum \\mathbf{F} = \\mathbf{0}$ and $\\sum \\mathbf{M}_O = \\mathbf{0}$ at one point $O$, does moment equilibrium automatically hold about every other point $A$?",
+          "reveal": "Yes. Because $\\sum \\mathbf{M}_A = \\mathbf{r} \\times \\mathbf{F}_R + (\\mathbf{M}_R)_O = \\mathbf{r} \\times \\mathbf{0} + \\mathbf{0} = \\mathbf{0}$, moment equilibrium holds everywhere in space."
+        },
+        {
+          "id": "ERBC3",
+          "type": "recall",
+          "ask": "For an L-shaped or curved two-force link pinned at $B$ and $D$, what is the direction of the force acting at pin $B$?",
+          "reveal": "It acts along the straight chord joining pins $B$ and $D$, never along the tangent of the bent or curved arm."
+        },
+        {
+          "id": "ERBC4",
+          "type": "recall",
+          "ask": "What does a negative value for an unknown reaction mean, and what physical warning does it give for a unilateral roller resting on a ledge?",
+          "reveal": "A negative sign means the reaction acts opposite to the arrow assumed on the FBD (keep the negative sign in later equations). For a one-way roller on a ledge, it warns that the body lifts off the support."
+        },
+        {
+          "id": "ERBC5",
+          "type": "recall",
+          "ask": "Why can you not use $\\sum M_A = 0, \\sum M_B = 0, \\sum M_C = 0$ as your three 2D equilibrium equations if $A, B, C$ are collinear?",
+          "reveal": "Any resultant force acting along the straight line through $A, B,$ and $C$ produces zero moment about all three points, so those three equations cannot detect or eliminate it."
+        },
+        {
+          "id": "ERBC6",
+          "type": "recall",
+          "ask": "Why does cord tension stay constant on both sides of a frictionless pulley?",
+          "reveal": "Summing moments about the frictionless axle pin gives $T_1 r - T_2 r = 0$, which forces $T_1 = T_2$ regardless of the wrap angle."
+        },
+        {
+          "id": "ERBC7",
+          "type": "recall",
+          "ask": "When a horizontal shaft is supported by two properly aligned journal bearings, how many unknown reactions do you draw at each bearing?",
+          "reveal": "Two perpendicular radial force components only (zero couple moments $M_x, M_z$), because the separated pair of bearings already prevents shaft rotation through force couples."
+        },
+        {
+          "id": "ERBC8",
+          "type": "recall",
+          "ask": "A 3D rod is supported by two ball-and-socket joints ($r = 6$). Why is it still unstable under an offset transverse load?",
+          "reveal": "All six reaction components intersect the single axis joining the two joints, leaving an unresisted torque about that axis (improper constraint)."
+        },
+        {
+          "id": "ERBC9",
+          "type": "recall",
+          "ask": "When pulling a heavy roller over a brick step, does pulling horizontally at the center require more or less force than pulling horizontally at the top?",
+          "reveal": "More force. The weight moment arm $x_W$ about the step corner is unchanged, while the pull's lever arm shrinks from $2r - h$ (at the top) to $r - h$ (at the center)."
+        }
+      ]
+    }
+  ]
+}

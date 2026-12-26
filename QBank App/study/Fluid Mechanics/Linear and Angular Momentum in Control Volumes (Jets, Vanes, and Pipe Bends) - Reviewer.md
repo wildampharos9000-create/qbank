@@ -3,6 +3,7 @@ type: reviewer
 area: Power and Industrial Plant Engineering
 subject: Fluid Mechanics
 topic: "Fluid flow & energy equations"
+drill: fmech-linear-and-angular-momentum-in
 board-subject: PIPE
 tags:
   - fluid-mechanics

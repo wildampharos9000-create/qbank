@@ -1,0 +1,1070 @@
+{
+  "id": "acv-hvac-system-configurations-unitary",
+  "title": "HVAC System Configurations - Unitary, All-Air (CAV and VAV), and Chilled-Water Hydronics",
+  "lesson": "HVAC System Configurations - Unitary, All-Air (CAV and VAV), and Chilled-Water Hydronics",
+  "subject": "Air Conditioning and Ventilation",
+  "reviewer": "HVAC System Configurations - Unitary, All-Air (CAV and VAV), and Chilled-Water Hydronics - Reviewer",
+  "solvingGuide": "## Spot it\n- Unitary DX: given cooling capacity (kW, Btu/h, TR), input power (W, kW, hp), EER/SEER, or room gains for unit count.\n- AHU coil & CAV: given coil airflow and face velocity, single-row bypass factor with $n$ rows, part-load sensible drop, or hot/cold deck temps.\n- VAV fan: given airflow turndown ratio $\\dot{V}_2/\\dot{V}_1$, VFD static-pressure floor, or damper throttling pressure.\n- Central plant: given chiller TR, COP or kW/TR, CHW/CW $\\Delta T$, decoupler flows, or 4-point AHRI 550/590 IPLV table.\n\n## 3-Minute Steps\n1. Convert power and cooling to consistent units ($1\\text{ TR} = 3.516\\text{ kW} = 12{,}000\\text{ Btu/h}$, $1\\text{ hp} = 0.7457\\text{ kW}$, $1\\text{ W} = 3.412\\text{ Btu/h}$).\n2. For conduit sizing, compute $\\dot{V} = \\dot{Q}/(\\rho c_p \\Delta T)$ and $A = \\dot{V}/v$. For coils, $A_f = \\dot{V}/v_f$ and $\\text{BF}_n = (\\text{BF}_1)^n$ in series.\n3. For CAV part load, size constant $\\dot{m}_z$ from peak load, find $t_s$, then $\\dot{Q}_{\\text{reheat}} = \\dot{Q}_{s,\\text{peak}} - \\dot{Q}_{s,\\text{part}}$ or dual-duct $\\dot{m}_h/\\dot{m}_z = (t_s - t_c)/(t_h - t_c)$.\n4. For VAV VFD, apply cube law $\\dot{W}_2 = \\dot{W}_1 f^3$ (or fixed-SP formula); for damper throttling, compute $\\Delta p_{\\text{damper}} = \\Delta p_{\\text{fan}} - R\\dot{V}_2^2$.\n5. For central chillers, add $\\dot{W}_{\\text{comp}}$ to $\\dot{Q}_{\\text{evap}}$ for condenser heat rejection, use $\\dot{V}_w = \\dot{Q}/(4.187\\,\\Delta T)$ in L/s, and use the harmonic mean for IPLV in kW/TR.\n\n## Traps\n- Use harmonic mean for IPLV in kW/TR, arithmetic mean only for COP or EER.\n- Always add compressor power to evaporator load when finding condenser-water flow ($3.0\\text{ gpm/TR}$ vs. $2.4\\text{ gpm/TR}$).\n- Coils in series multiply as $(\\text{BF}_1)^n$; coils in parallel keep the same BF.\n- Never apply the VFD cube law to constant-speed outlet damper throttling.\n- Always round up unitary AC unit counts to the next whole integer.\n\n## Sanity check\n- Unitary AC: $\\text{COP} \\approx 2.8\\text{ to }4.5$, $\\text{EER} \\approx 9.5\\text{ to }15$, specific power $\\approx 0.8\\text{ to }1.25\\text{ kW/TR}$.\n- Coil face velocity: $2.0\\text{ to }2.5\\text{ m/s}$ ($400\\text{ to }500\\text{ fpm}$); $0 < \\text{BF} < 1$.\n- Centrifugal chiller: $0.55\\text{ to }0.70\\text{ kW/TR}$ full load, $0.38\\text{ to }0.52\\text{ kW/TR}$ IPLV; CW flow is about $20\\%\\text{ to }25\\%$ larger than CHW flow at equal $\\Delta T$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "HSF1",
+          "type": "recall",
+          "ask": "Volumetric flow rate $\\dot{V}$ and conduit cross-sectional area $A$ for a single-phase fluid carrying cooling load $\\dot{Q}$ across temperature change $\\Delta T$ at velocity $v$",
+          "reveal": "$$\\dot{V} = \\frac{\\dot{Q}}{\\rho\\, c_p\\, \\Delta T}, \\qquad A = \\frac{\\dot{V}}{v} = \\frac{\\dot{Q}}{\\rho\\, c_p\\, \\Delta T\\, v}$$ with $\\dot{Q}$ in kW, $\\rho$ in $\\text{kg/m}^3$, $c_p$ in $\\text{kJ/(kg}\\cdot\\text{K)}$, $\\Delta T$ in K, and $v$ in m/s."
+        },
+        {
+          "id": "HSF2",
+          "type": "recall",
+          "ask": "Conversion formulas linking $\\text{COP}$, $\\text{EER}$, and specific power $\\text{kW/TR}$",
+          "reveal": "$$\\text{COP} = \\frac{\\dot{Q}}{\\dot{W}_{\\text{elec}}}, \\qquad \\text{EER} = 3.412\\,\\text{COP}, \\qquad \\frac{\\text{kW}}{\\text{TR}} = \\frac{3.516}{\\text{COP}} = \\frac{12}{\\text{EER}}$$ with $\\text{EER}$ in $\\text{Btu/(W}\\cdot\\text{h)}$ and $1\\text{ TR} = 3.516\\text{ kW} = 12{,}000\\text{ Btu/h}$."
+        },
+        {
+          "id": "HSF3",
+          "type": "recall",
+          "ask": "Annual electrical energy consumption $E_{\\text{annual}}$ from average cooling load $\\dot{Q}_{\\text{avg}}$, $\\text{SEER}$, and annual operating hours $t_{\\text{annual}}$",
+          "reveal": "$$E_{\\text{annual}} = \\frac{\\dot{Q}_{\\text{avg}}}{\\text{SEER}} \\cdot t_{\\text{annual}}$$ with $\\dot{Q}_{\\text{avg}}$ in Btu/h, $\\text{SEER}$ in $\\text{Btu/(W}\\cdot\\text{h)}$, $t_{\\text{annual}}$ in h/yr, and $E_{\\text{annual}}$ in Wh/yr (divide by 1,000 for kWh/yr)."
+        },
+        {
+          "id": "HSF4",
+          "type": "recall",
+          "ask": "Cooling coil gross face area $A_f$ and overall bypass factor $\\text{BF}_n$ for $n$ identical rows in series",
+          "reveal": "$$A_f = \\frac{\\dot{V}}{v_f}, \\qquad \\text{BF}_n = (\\text{BF}_1)^n$$ where design face velocity $v_f$ is $2.0\\text{ to }2.5\\text{ m/s}$ ($400\\text{ to }500\\text{ fpm}$). For identical coils in parallel, $\\text{BF}$ stays unchanged."
+        },
+        {
+          "id": "HSF5",
+          "type": "recall",
+          "ask": "Terminal-reheat CAV reheat power penalty $\\dot{Q}_{\\text{reheat}}$ for a zone operating at part load $\\dot{Q}_{s,\\text{part}}$ below peak load $\\dot{Q}_{s,\\text{peak}}$",
+          "reveal": "$$\\dot{Q}_{\\text{reheat}} = \\dot{m}_z c_{p,a}(t_{s,\\text{req}} - t_c) = \\dot{Q}_{s,\\text{peak}} - \\dot{Q}_{s,\\text{part}}$$ where $\\dot{m}_z$ is the constant zone mass airflow (kg/s) and $t_c$ is the central cold-coil leaving temperature ($^\\circ\\text{C}$)."
+        },
+        {
+          "id": "HSF6",
+          "type": "recall",
+          "ask": "Dual-duct CAV mixing-box hot-deck mass fraction $\\dot{m}_h / \\dot{m}_z$ and cold-deck mass flow $\\dot{m}_c$",
+          "reveal": "$$\\frac{\\dot{m}_h}{\\dot{m}_z} = \\frac{t_s - t_c}{t_h - t_c}, \\qquad \\dot{m}_c = \\dot{m}_z - \\dot{m}_h$$ where $t_s$ is the required zone supply temperature, $t_c$ is the cold-deck temperature, and $t_h$ is the hot-deck temperature."
+        },
+        {
+          "id": "HSF7",
+          "type": "recall",
+          "ask": "VAV fan affinity laws relating volumetric flow, pressure, and shaft power to fan speed ratio $N_2 / N_1$",
+          "reveal": "$$\\frac{\\dot{V}_2}{\\dot{V}_1} = \\frac{N_2}{N_1}, \\qquad \\frac{\\Delta p_2}{\\Delta p_1} = \\left(\\frac{N_2}{N_1}\\right)^2, \\qquad \\frac{\\dot{W}_2}{\\dot{W}_1} = \\left(\\frac{N_2}{N_1}\\right)^3 = \\left(\\frac{\\dot{V}_2}{\\dot{V}_1}\\right)^3$$ valid along an ideal parabolic system resistance curve ($\\Delta p = R\\dot{V}^2$)."
+        },
+        {
+          "id": "HSF8",
+          "type": "recall",
+          "ask": "VFD fan power fraction $\\dot{W} / \\dot{W}_1$ when holding a fixed duct static-pressure setpoint $\\Delta p_{\\text{min}}$ at flow fraction $f = \\dot{V}/\\dot{V}_1$",
+          "reveal": "$$\\frac{\\dot{W}}{\\dot{W}_1} = f\\left[\\frac{\\Delta p_{\\text{min}}}{\\Delta p_1} + \\left(1 - \\frac{\\Delta p_{\\text{min}}}{\\Delta p_1}\\right)f^2\\right]$$ where $\\Delta p_1$ is design total pressure."
+        },
+        {
+          "id": "HSF9",
+          "type": "recall",
+          "ask": "Air power wasted $\\Delta\\dot{W}_{\\text{waste}}$ across an outlet throttling damper at reduced flow $\\dot{V}_2$",
+          "reveal": "$$\\Delta\\dot{W}_{\\text{waste}} = \\dot{V}_2\\,\\Delta p_{\\text{damper}} = \\dot{V}_2\\,(\\Delta p_{\\text{fan}} - \\Delta p_{\\text{sys}})$$ with $\\dot{V}_2$ in $\\text{m}^3/\\text{s}$, pressures in Pa, and $\\Delta\\dot{W}_{\\text{waste}}$ in W."
+        },
+        {
+          "id": "HSF10",
+          "type": "recall",
+          "ask": "Induction ratio $\\text{IR}$, total supply airflow, and room latent heat balance for a high-pressure air-water induction unit",
+          "reveal": "$$\\text{IR} = \\frac{\\dot{V}_{\\text{sec}}}{\\dot{V}_{\\text{pri}}}, \\qquad \\dot{V}_{\\text{supply}} = \\dot{V}_{\\text{pri}}(1 + \\text{IR}), \\qquad \\text{RLH} = 50\\,(\\text{cmm})_1\\,(W_i - W_1)$$ with $\\text{RLH}$ in kW, $(\\text{cmm})_1$ in $\\text{m}^3/\\text{min}$, and $W$ in $\\text{kg}_w/\\text{kg}_{\\text{d.a.}}$. Typical $\\text{IR} = 3\\text{ to }5$."
+        },
+        {
+          "id": "HSF11",
+          "type": "recall",
+          "ask": "Hydronic water flow rate equations in L/s and gpm, plus standard CHW and CW flow rules of thumb at $\\Delta T = 10\\ ^\\circ\\text{F}$",
+          "reveal": "$$\\dot{V}_w\\ [\\text{L/s}] = \\frac{\\dot{Q}\\ [\\text{kW}]}{4.187\\,\\Delta T\\ [\\text{K}]}, \\qquad \\dot{V}_w\\ [\\text{gpm}] = \\frac{\\dot{Q}\\ [\\text{Btu/h}]}{500\\,\\Delta T\\ [{}^\\circ\\text{F}]}$$ Standard rules at $10\\ ^\\circ\\text{F}$ ($5.56\\ ^\\circ\\text{C}$): $2.4\\text{ gpm/TR}$ ($0.151\\text{ L/(s}\\cdot\\text{TR)}$) for chilled water and $3.0\\text{ gpm/TR}$ ($0.189\\text{ L/(s}\\cdot\\text{TR)}$) for condenser water."
+        },
+        {
+          "id": "HSF12",
+          "type": "recall",
+          "ask": "Chiller condenser heat rejection $\\dot{Q}_{\\text{cond}}$ and AHRI Standard 550/590 IPLV formulas in $\\text{kW/TR}$ and in $\\text{COP}$",
+          "reveal": "$$\\dot{Q}_{\\text{cond}} = \\dot{Q}_{\\text{evap}} + \\dot{W}_{\\text{comp}} = \\dot{Q}_{\\text{evap}}\\left(1 + \\frac{1}{\\text{COP}}\\right)$$ $$\\text{IPLV}_{\\text{kW/TR}} = \\frac{1}{\\frac{0.01}{A} + \\frac{0.42}{B} + \\frac{0.45}{C} + \\frac{0.12}{D}}, \\qquad \\text{IPLV}_{\\text{COP}} = 0.01A + 0.42B + 0.45C + 0.12D$$ where $A, B, C, D$ are ratings at $100\\%, 75\\%, 50\\%, 25\\%$ load."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "HSP1",
+          "type": "numeric",
+          "vars": {
+            "Q": {
+              "min": 60,
+              "max": 220,
+              "step": 10
+            },
+            "dTa": {
+              "min": 9.0,
+              "max": 13.0,
+              "step": 0.5
+            },
+            "va": {
+              "min": 5.0,
+              "max": 8.0,
+              "step": 0.5
+            },
+            "dTw": {
+              "min": 4.5,
+              "max": 7.0,
+              "step": 0.5
+            },
+            "vw": {
+              "min": 1.5,
+              "max": 2.5,
+              "step": 0.25
+            }
+          },
+          "calc": {
+            "rho_a": "1.20",
+            "cp_a": "1.005",
+            "rho_w": "1000",
+            "cp_w": "4.187",
+            "Va": "Q / (rho_a * cp_a * dTa)",
+            "Aa": "Va / va",
+            "Da_mm": "sqrt(4 * Aa / pi) * 1000",
+            "Vw_Ls": "Q / (cp_w * dTw)",
+            "Aw": "(Vw_Ls / 1000) / vw",
+            "Dw_mm": "sqrt(4 * Aw / pi) * 1000",
+            "area_ratio": "Aa / Aw"
+          },
+          "ensure": [
+            "Da_mm > 500",
+            "Dw_mm > 25",
+            "area_ratio > 200"
+          ],
+          "stem": "A building floor requires $\\dot{Q} = {{Q}}\\text{ kW}$ of sensible cooling. Compare an all-air supply duct ($\\Delta T_a = {{dTa:1}}\\text{ K}$, $v_a = {{va:1}}\\text{ m/s}$, $\\rho_a = 1.20\\text{ kg/m}^3$, $c_{p,a} = 1.005\\text{ kJ/(kg}\\cdot\\text{K)}$) against a chilled-water supply pipe ($\\Delta T_w = {{dTw:1}}\\text{ K}$, $v_w = {{vw:2}}\\text{ m/s}$, $\\rho_w = 1{,}000\\text{ kg/m}^3$, $c_{p,w} = 4.187\\text{ kJ/(kg}\\cdot\\text{K)}$).",
+          "parts": [
+            {
+              "ask": "Find the air volumetric flow rate $\\dot{V}_a$ (in $\\text{m}^3/\\text{s}$) and equivalent round duct diameter $D_{\\text{duct}}$ (in mm).",
+              "hint": "$\\dot{V}_a = \\dot{Q}/(\\rho_a c_{p,a} \\Delta T_a)$, $A_{\\text{duct}} = \\dot{V}_a/v_a$, $D = \\sqrt{4A/\\pi}$.",
+              "work": "$\\dot{V}_a = {{Q}}/((1.20)(1.005)({{dTa:1}})) = {{Va:3}}\\text{ m}^3/\\text{s}$; $A_{\\text{duct}} = {{Va:3}}/{{va:1}} = {{Aa:4}}\\text{ m}^2$; $D_{\\text{duct}} = \\sqrt{4({{Aa:4}})/\\pi} \\times 1000 = {{Da_mm:1}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "V_a",
+                  "value": "Va",
+                  "unit": "m^3/s",
+                  "dp": 2
+                },
+                {
+                  "label": "D_duct",
+                  "value": "Da_mm",
+                  "unit": "mm",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Find the chilled-water flow rate $\\dot{V}_w$ (in L/s), equivalent pipe diameter $D_{\\text{pipe}}$ (in mm), and duct-to-pipe area ratio $A_{\\text{duct}}/A_{\\text{pipe}}$.",
+              "hint": "$\\dot{V}_w = \\dot{Q}/(4.187\\,\\Delta T_w)$ in L/s; convert to $\\text{m}^3/\\text{s}$ before dividing by $v_w$.",
+              "work": "$\\dot{V}_w = {{Q}}/((4.187)({{dTw:1}})) = {{Vw_Ls:3}}\\text{ L/s}$; $A_{\\text{pipe}} = ({{Vw_Ls:3}}/1000)/{{vw:2}} = {{Aw:6}}\\text{ m}^2$; $D_{\\text{pipe}} = {{Dw_mm:1}}\\text{ mm}$; ratio $= {{Aa:4}}/{{Aw:6}} = {{area_ratio:1}}$",
+              "answers": [
+                {
+                  "label": "V_w",
+                  "value": "Vw_Ls",
+                  "unit": "L/s",
+                  "dp": 2
+                },
+                {
+                  "label": "D_pipe",
+                  "value": "Dw_mm",
+                  "unit": "mm",
+                  "dp": 1
+                },
+                {
+                  "label": "A_duct/A_pipe",
+                  "value": "area_ratio",
+                  "unit": "",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "HSP2",
+          "type": "numeric",
+          "vars": {
+            "Q_kW": {
+              "min": 2.5,
+              "max": 7.5,
+              "step": 0.5
+            },
+            "W_kW": {
+              "min": 0.7,
+              "max": 2.4,
+              "step": 0.05
+            },
+            "hrs_day": {
+              "pick": [
+                6,
+                8,
+                10,
+                12
+              ]
+            },
+            "days_yr": {
+              "pick": [
+                120,
+                140,
+                180,
+                220,
+                260
+              ]
+            },
+            "rate": {
+              "pick": [
+                10.5,
+                11.5,
+                12.0,
+                12.5,
+                13.0
+              ]
+            }
+          },
+          "calc": {
+            "COP": "Q_kW / W_kW",
+            "EER": "3.412 * COP",
+            "kW_TR": "3.516 / COP",
+            "E_yr": "W_kW * hrs_day * days_yr",
+            "cost_yr": "E_yr * rate"
+          },
+          "ensure": [
+            "COP >= 2.6",
+            "COP <= 4.8"
+          ],
+          "stem": "A commercial split air conditioner delivers $\\dot{Q} = {{Q_kW:1}}\\text{ kW}$ of cooling while drawing $\\dot{W}_{\\text{elec}} = {{W_kW:2}}\\text{ kW}$ of electrical power. It runs at that average draw for {{hrs_day}} h/day over {{days_yr}} days/year at an electricity tariff of PHP {{rate:2}}/kWh. Use $1\\text{ W} = 3.412\\text{ Btu/h}$ and $1\\text{ TR} = 3.516\\text{ kW}$.",
+          "parts": [
+            {
+              "ask": "Determine its $\\text{COP}$, $\\text{EER}$ in $\\text{Btu/(W}\\cdot\\text{h)}$, and specific power in $\\text{kW/TR}$.",
+              "hint": "$\\text{COP} = \\dot{Q}/\\dot{W}_{\\text{elec}}$, $\\text{EER} = 3.412\\,\\text{COP}$, $\\text{kW/TR} = 3.516/\\text{COP}$.",
+              "work": "$\\text{COP} = {{Q_kW:1}}/{{W_kW:2}} = {{COP:3}}$; $\\text{EER} = 3.412({{COP:3}}) = {{EER:2}}\\text{ Btu/(W}\\cdot\\text{h)}$; $\\text{kW/TR} = 3.516/{{COP:3}} = {{kW_TR:3}}\\text{ kW/TR}$",
+              "answers": [
+                {
+                  "label": "COP",
+                  "value": "COP",
+                  "unit": "",
+                  "dp": 2
+                },
+                {
+                  "label": "EER",
+                  "value": "EER",
+                  "unit": "Btu/(W*h)",
+                  "dp": 2
+                },
+                {
+                  "label": "kW/TR",
+                  "value": "kW_TR",
+                  "unit": "kW/TR",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Compute the annual electrical energy consumption (in kWh/yr) and annual operating cost (in PHP/yr).",
+              "hint": "$E_{\\text{annual}} = \\dot{W}_{\\text{elec}} \\cdot h_{\\text{day}} \\cdot d_{\\text{yr}}$ and $\\text{Cost} = E_{\\text{annual}} \\cdot \\text{tariff}$.",
+              "work": "$E_{\\text{annual}} = ({{W_kW:2}})({{hrs_day}})({{days_yr}}) = {{E_yr:1}}\\text{ kWh/yr}$; $\\text{Cost} = ({{E_yr:1}})({{rate:2}}) = {{cost_yr:0}}\\text{ PHP/yr}$",
+              "answers": [
+                {
+                  "label": "E_annual",
+                  "value": "E_yr",
+                  "unit": "kWh/yr",
+                  "dp": 1
+                },
+                {
+                  "label": "Cost",
+                  "value": "cost_yr",
+                  "unit": "PHP/yr",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "HSP3",
+          "type": "numeric",
+          "vars": {
+            "V_cfm": {
+              "min": 1800,
+              "max": 6000,
+              "step": 200
+            },
+            "vf_fpm": {
+              "pick": [
+                400,
+                425,
+                450,
+                475,
+                500
+              ]
+            },
+            "BF1": {
+              "pick": [
+                0.3,
+                0.3333,
+                0.35,
+                0.4,
+                0.45,
+                0.5
+              ]
+            },
+            "n_rows": {
+              "pick": [
+                3,
+                4,
+                5,
+                6
+              ]
+            }
+          },
+          "calc": {
+            "Af": "V_cfm / vf_fpm",
+            "BFn": "BF1 ^ n_rows",
+            "CFn": "1 - BFn"
+          },
+          "ensure": [
+            "Af >= 3.5",
+            "BFn >= 0.002",
+            "BFn <= 0.25"
+          ],
+          "stem": "An AHU cooling coil handles $\\dot{V} = {{V_cfm}}\\text{ cfm}$ at a design face velocity of $v_f = {{vf_fpm}}\\text{ fpm}$. A single row of finned tubing has a bypass factor of $\\text{BF}_1 = {{BF1:4}}$, and the coil has $n = {{n_rows}}$ identical rows in series along the airflow.",
+          "parts": [
+            {
+              "ask": "Find the required gross coil face area $A_f$ in $\\text{ft}^2$.",
+              "hint": "$A_f = \\dot{V}/v_f$ with $\\dot{V}$ in cfm and $v_f$ in fpm.",
+              "work": "$A_f = {{V_cfm}}/{{vf_fpm}} = {{Af:2}}\\text{ ft}^2$",
+              "answers": [
+                {
+                  "label": "A_f",
+                  "value": "Af",
+                  "unit": "ft^2",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Compute the overall $n$-row series bypass factor $\\text{BF}_n$ and contact factor $\\text{CF}_n$.",
+              "hint": "$\\text{BF}_n = (\\text{BF}_1)^n$ and $\\text{CF}_n = 1 - \\text{BF}_n$.",
+              "work": "$\\text{BF}_n = ({{BF1:4}})^{ {{n_rows}} } = {{BFn:4}}$; $\\text{CF}_n = 1 - {{BFn:4}} = {{CFn:4}}$",
+              "answers": [
+                {
+                  "label": "BF_n",
+                  "value": "BFn",
+                  "unit": "",
+                  "dp": 4
+                },
+                {
+                  "label": "CF_n",
+                  "value": "CFn",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "HSP4",
+          "type": "numeric",
+          "vars": {
+            "Q_peak": {
+              "min": 16,
+              "max": 36,
+              "step": 2
+            },
+            "Q_part": {
+              "min": 6,
+              "max": 22,
+              "step": 1
+            },
+            "ti": {
+              "pick": [
+                23.0,
+                24.0,
+                25.0
+              ]
+            },
+            "tc": {
+              "pick": [
+                12.0,
+                12.5,
+                13.0,
+                13.5
+              ]
+            },
+            "th": {
+              "pick": [
+                36.0,
+                38.0,
+                40.0,
+                42.0
+              ]
+            }
+          },
+          "calc": {
+            "cpa": "1.005",
+            "mz": "Q_peak / (cpa * (ti - tc))",
+            "ts": "ti - Q_part / (mz * cpa)",
+            "Q_reheat": "Q_peak - Q_part",
+            "fh": "(ts - tc) / (th - tc)",
+            "mh": "fh * mz",
+            "mc": "mz - mh"
+          },
+          "ensure": [
+            "Q_part < Q_peak - 4",
+            "Q_part >= 0.25 * Q_peak",
+            "ts > tc + 1.5",
+            "ts < ti - 1.5"
+          ],
+          "stem": "A constant-air-volume (CAV) zone maintained at $t_i = {{ti:1}}\\ ^\\circ\\text{C}$ has a design peak sensible load of $\\dot{Q}_{s,\\text{peak}} = {{Q_peak:1}}\\text{ kW}$ sized for a central cold-coil leaving temperature of $t_c = {{tc:1}}\\ ^\\circ\\text{C}$. At part load, the zone sensible load drops to $\\dot{Q}_{s,\\text{part}} = {{Q_part:1}}\\text{ kW}$. Use $c_{p,a} = 1.005\\text{ kJ/(kg}\\cdot\\text{K)}$.",
+          "parts": [
+            {
+              "ask": "Find the constant zone mass airflow $\\dot{m}_z$ (in kg/s) and the required part-load supply temperature $t_s$ (in $^\\circ\\text{C}$).",
+              "hint": "$\\dot{m}_z = \\dot{Q}_{s,\\text{peak}}/[c_{p,a}(t_i - t_c)]$ and $t_s = t_i - \\dot{Q}_{s,\\text{part}}/(\\dot{m}_z c_{p,a})$.",
+              "work": "$\\dot{m}_z = {{Q_peak:1}}/((1.005)({{ti:1}} - {{tc:1}})) = {{mz:3}}\\text{ kg/s}$; $t_s = {{ti:1}} - {{Q_part:1}}/(({{mz:3}})(1.005)) = {{ts:2}}\\ ^\\circ\\text{C}$",
+              "answers": [
+                {
+                  "label": "m_z",
+                  "value": "mz",
+                  "unit": "kg/s",
+                  "dp": 3
+                },
+                {
+                  "label": "t_s",
+                  "value": "ts",
+                  "unit": "C",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "In a terminal-reheat CAV system, find the reheat power wasted $\\dot{Q}_{\\text{reheat}}$ (in kW).",
+              "hint": "$\\dot{Q}_{\\text{reheat}} = \\dot{m}_z c_{p,a}(t_s - t_c) = \\dot{Q}_{s,\\text{peak}} - \\dot{Q}_{s,\\text{part}}$.",
+              "work": "$\\dot{Q}_{\\text{reheat}} = {{Q_peak:1}} - {{Q_part:1}} = {{Q_reheat:1}}\\text{ kW}$",
+              "answers": [
+                {
+                  "label": "Q_reheat",
+                  "value": "Q_reheat",
+                  "unit": "kW",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "If the zone instead uses a dual-duct CAV mixing box with hot deck $t_h = {{th:1}}\\ ^\\circ\\text{C}$ and cold deck $t_c = {{tc:1}}\\ ^\\circ\\text{C}$, find the hot-deck mass flow $\\dot{m}_h$ and cold-deck mass flow $\\dot{m}_c$ (in kg/s).",
+              "hint": "$\\dot{m}_h/\\dot{m}_z = (t_s - t_c)/(t_h - t_c)$ and $\\dot{m}_c = \\dot{m}_z - \\dot{m}_h$.",
+              "work": "$\\dot{m}_h/\\dot{m}_z = ({{ts:2}} - {{tc:1}})/({{th:1}} - {{tc:1}}) = {{fh:3}}$; $\\dot{m}_h = {{mh:3}}\\text{ kg/s}$; $\\dot{m}_c = {{mz:3}} - {{mh:3}} = {{mc:3}}\\text{ kg/s}$",
+              "answers": [
+                {
+                  "label": "m_h",
+                  "value": "mh",
+                  "unit": "kg/s",
+                  "dp": 3
+                },
+                {
+                  "label": "m_c",
+                  "value": "mc",
+                  "unit": "kg/s",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "HSP5",
+          "type": "numeric",
+          "vars": {
+            "V1": {
+              "min": 2.4,
+              "max": 6.0,
+              "step": 0.2
+            },
+            "dp1": {
+              "min": 420,
+              "max": 720,
+              "step": 20
+            },
+            "frac": {
+              "pick": [
+                0.55,
+                0.6,
+                0.65,
+                0.7,
+                0.75
+              ]
+            },
+            "fan_ratio": {
+              "pick": [
+                0.78,
+                0.8,
+                0.82,
+                0.85,
+                0.88
+              ]
+            }
+          },
+          "calc": {
+            "V2": "round(V1 * frac, 2)",
+            "dpB": "round(dp1 * fan_ratio, 0)",
+            "R": "dp1 / (V1 ^ 2)",
+            "dpC": "R * (V2 ^ 2)",
+            "dp_damper": "dpB - dpC",
+            "W_waste": "V2 * dp_damper"
+          },
+          "ensure": [
+            "dp_damper >= 50",
+            "W_waste >= 100"
+          ],
+          "stem": "A duct system has a design total pressure loss of $\\Delta p_1 = {{dp1}}\\text{ Pa}$ at $\\dot{V}_1 = {{V1:1}}\\text{ m}^3/\\text{s}$ (parabolic resistance $\\Delta p = R\\dot{V}^2$). When a constant-speed outlet damper throttles flow down to $\\dot{V}_2 = {{V2:2}}\\text{ m}^3/\\text{s}$, the fan curve produces $\\Delta p_B = {{dpB}}\\text{ Pa}$.",
+          "parts": [
+            {
+              "ask": "Compute the system resistance constant $R$ (in $\\text{Pa}\\cdot\\text{s}^2/\\text{m}^6$) and the unthrottled system pressure loss $\\Delta p_C$ (in Pa) at $\\dot{V}_2$.",
+              "hint": "$R = \\Delta p_1 / \\dot{V}_1^2$ and $\\Delta p_C = R\\dot{V}_2^2$.",
+              "work": "$R = {{dp1}}/({{V1:1}})^2 = {{R:2}}\\text{ Pa}\\cdot\\text{s}^2/\\text{m}^6$; $\\Delta p_C = ({{R:2}})({{V2:2}})^2 = {{dpC:1}}\\text{ Pa}$",
+              "answers": [
+                {
+                  "label": "R",
+                  "value": "R",
+                  "unit": "Pa*s^2/m^6",
+                  "dp": 2
+                },
+                {
+                  "label": "dp_C",
+                  "value": "dpC",
+                  "unit": "Pa",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the pressure drop across the throttling damper $\\Delta p_{\\text{damper}}$ (in Pa) and the air power wasted $\\Delta\\dot{W}_{\\text{waste}}$ (in W).",
+              "hint": "$\\Delta p_{\\text{damper}} = \\Delta p_B - \\Delta p_C$ and $\\Delta\\dot{W}_{\\text{waste}} = \\dot{V}_2\\,\\Delta p_{\\text{damper}}$.",
+              "work": "$\\Delta p_{\\text{damper}} = {{dpB}} - {{dpC:1}} = {{dp_damper:1}}\\text{ Pa}$; $\\Delta\\dot{W}_{\\text{waste}} = ({{V2:2}})({{dp_damper:1}}) = {{W_waste:1}}\\text{ W}$",
+              "answers": [
+                {
+                  "label": "dp_damper",
+                  "value": "dp_damper",
+                  "unit": "Pa",
+                  "dp": 1
+                },
+                {
+                  "label": "W_waste",
+                  "value": "W_waste",
+                  "unit": "W",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "HSP6",
+          "type": "numeric",
+          "vars": {
+            "W1": {
+              "min": 8.0,
+              "max": 28.0,
+              "step": 1.0
+            },
+            "V1": {
+              "min": 6.0,
+              "max": 16.0,
+              "step": 1.0
+            },
+            "f": {
+              "pick": [
+                0.45,
+                0.5,
+                0.55,
+                0.6,
+                0.65,
+                0.7,
+                0.75,
+                0.8
+              ]
+            },
+            "p_frac": {
+              "pick": [
+                0.15,
+                0.2,
+                0.25,
+                0.3
+              ]
+            }
+          },
+          "calc": {
+            "V2": "V1 * f",
+            "p_pct": "p_frac * 100",
+            "W_ideal": "W1 * (f ^ 3)",
+            "save_ideal": "W1 - W_ideal",
+            "W_sp": "W1 * f * (p_frac + (1 - p_frac) * (f ^ 2))",
+            "save_sp": "W1 - W_sp"
+          },
+          "ensure": [
+            "W_sp > W_ideal",
+            "save_sp > 1.0"
+          ],
+          "stem": "An office floor VAV supply fan draws $\\dot{W}_1 = {{W1:1}}\\text{ kW}$ at design airflow $\\dot{V}_1 = {{V1:1}}\\text{ m}^3/\\text{s}$. At part load, VAV boxes throttle total airflow down to $\\dot{V}_2 = {{V2:2}}\\text{ m}^3/\\text{s}$ at constant supply air temperature.",
+          "parts": [
+            {
+              "ask": "Under ideal VFD cube-law speed control, find the part-load fan power $\\dot{W}_{\\text{VFD,ideal}}$ and power saved (both in kW).",
+              "hint": "$f = \\dot{V}_2/\\dot{V}_1$, $\\dot{W}_{\\text{ideal}} = \\dot{W}_1 f^3$, and $\\text{Saved} = \\dot{W}_1 - \\dot{W}_{\\text{ideal}}$.",
+              "work": "$f = {{V2:2}}/{{V1:1}} = {{f:2}}$; $\\dot{W}_{\\text{ideal}} = ({{W1:1}})({{f:2}})^3 = {{W_ideal:2}}\\text{ kW}$; $\\text{Saved} = {{W1:1}} - {{W_ideal:2}} = {{save_ideal:2}}\\text{ kW}$",
+              "answers": [
+                {
+                  "label": "W_ideal",
+                  "value": "W_ideal",
+                  "unit": "kW",
+                  "dp": 2
+                },
+                {
+                  "label": "Saved_ideal",
+                  "value": "save_ideal",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "If the VFD instead holds a fixed duct static-pressure setpoint equal to {{p_pct:0}}% of design total pressure, find the fan power $\\dot{W}_{\\text{VFD,SP}}$ and power saved (both in kW).",
+              "hint": "$\\dot{W}_{\\text{SP}} = \\dot{W}_1 f [p_{\\text{frac}} + (1 - p_{\\text{frac}}) f^2]$.",
+              "work": "$\\dot{W}_{\\text{SP}} = ({{W1:1}})({{f:2}})[{{p_frac:2}} + (1 - {{p_frac:2}})({{f:2}})^2] = {{W_sp:2}}\\text{ kW}$; $\\text{Saved} = {{W1:1}} - {{W_sp:2}} = {{save_sp:2}}\\text{ kW}$",
+              "answers": [
+                {
+                  "label": "W_SP",
+                  "value": "W_sp",
+                  "unit": "kW",
+                  "dp": 2
+                },
+                {
+                  "label": "Saved_SP",
+                  "value": "save_sp",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "HSP7",
+          "type": "numeric",
+          "vars": {
+            "cmm1": {
+              "min": 6,
+              "max": 14,
+              "step": 1
+            },
+            "IR": {
+              "pick": [
+                3,
+                4,
+                5
+              ]
+            },
+            "t1": {
+              "pick": [
+                11.0,
+                12.0,
+                13.0
+              ]
+            },
+            "W1": {
+              "pick": [
+                0.0072,
+                0.0077,
+                0.008,
+                0.0084
+              ]
+            },
+            "h1": {
+              "pick": [
+                30.0,
+                31.5,
+                33.0
+              ]
+            },
+            "ho": {
+              "pick": [
+                66.0,
+                68.0,
+                72.0,
+                76.0
+              ]
+            },
+            "ti": {
+              "pick": [
+                23.0,
+                24.0,
+                25.0
+              ]
+            },
+            "RSH": {
+              "min": 4.0,
+              "max": 9.0,
+              "step": 0.5
+            },
+            "RLH": {
+              "min": 0.8,
+              "max": 2.4,
+              "step": 0.2
+            }
+          },
+          "calc": {
+            "cmm2": "IR * cmm1",
+            "cmms": "cmm1 + cmm2",
+            "ts": "ti - RSH / (0.0204 * cmms)",
+            "Wi": "W1 + RLH / (50 * cmm1)",
+            "t2": "(cmms * ts - cmm1 * t1) / cmm2",
+            "Q_central": "0.02 * cmm1 * (ho - h1)"
+          },
+          "ensure": [
+            "ts > t1 + 2.0",
+            "ts < ti - 2.0",
+            "t2 > t1 + 2.0",
+            "t2 < ti - 1.0",
+            "Wi < 0.014"
+          ],
+          "stem": "A central primary-air plant cools outdoor air ($h_o = {{ho:1}}\\text{ kJ/kg}$) to primary air at $t_1 = {{t1:1}}\\ ^\\circ\\text{C}$, $W_1 = {{W1:4}}\\text{ kg/kg}$, and $h_1 = {{h1:1}}\\text{ kJ/kg}$. A room induction unit with induction ratio $\\text{IR} = {{IR}}$ receives $(\\text{cmm})_1 = {{cmm1}}\\text{ cmm}$ of primary air and maintains the room at $t_i = {{ti:1}}\\ ^\\circ\\text{C}$ using a sensible-only room coil. Room loads are $\\text{RSH} = {{RSH:1}}\\text{ kW}$ and $\\text{RLH} = {{RLH:1}}\\text{ kW}$. Use Arora standard air factors: $\\text{RSH} = 0.0204(\\text{cmm})\\Delta t$, $\\text{RLH} = 50(\\text{cmm})_1(W_i - W_1)$, $\\dot{Q} = 0.02(\\text{cmm})\\Delta h$.",
+          "parts": [
+            {
+              "ask": "Find the total supply airflow $(\\text{cmm})_s$ (in cmm) and supply air temperature $t_s$ (in $^\\circ\\text{C}$).",
+              "hint": "$(\\text{cmm})_s = (\\text{cmm})_1(1 + \\text{IR})$ and $t_s = t_i - \\text{RSH}/[0.0204(\\text{cmm})_s]$.",
+              "work": "$(\\text{cmm})_2 = ({{IR}})({{cmm1}}) = {{cmm2}}\\text{ cmm}$; $(\\text{cmm})_s = {{cmm1}} + {{cmm2}} = {{cmms}}\\text{ cmm}$; $t_s = {{ti:1}} - {{RSH:1}}/((0.0204)({{cmms}})) = {{ts:2}}\\ ^\\circ\\text{C}$",
+              "answers": [
+                {
+                  "label": "cmm_s",
+                  "value": "cmms",
+                  "unit": "cmm",
+                  "dp": 0
+                },
+                {
+                  "label": "t_s",
+                  "value": "ts",
+                  "unit": "C",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the room humidity ratio $W_i$ (in kg/kg d.a.), the air temperature leaving the room coil $t_2$ (in $^\\circ\\text{C}$), and the central primary-air plant cooling load $\\dot{Q}_{\\text{central}}$ (in kW).",
+              "hint": "$W_i = W_1 + \\text{RLH}/[50(\\text{cmm})_1]$, $t_2 = [(\\text{cmm})_s t_s - (\\text{cmm})_1 t_1]/(\\text{cmm})_2$, $\\dot{Q}_{\\text{central}} = 0.02(\\text{cmm})_1(h_o - h_1)$.",
+              "work": "$W_i = {{W1:4}} + {{RLH:1}}/(50 \\times {{cmm1}}) = {{Wi:4}}\\text{ kg/kg}$; $t_2 = (({{cmms}})({{ts:2}}) - ({{cmm1}})({{t1:1}}))/{{cmm2}} = {{t2:2}}\\ ^\\circ\\text{C}$; $\\dot{Q}_{\\text{central}} = 0.02({{cmm1}})({{ho:1}} - {{h1:1}}) = {{Q_central:2}}\\text{ kW}$",
+              "answers": [
+                {
+                  "label": "W_i",
+                  "value": "Wi",
+                  "unit": "kg/kg",
+                  "dp": 4
+                },
+                {
+                  "label": "t_2",
+                  "value": "t2",
+                  "unit": "C",
+                  "dp": 2
+                },
+                {
+                  "label": "Q_central",
+                  "value": "Q_central",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "HSP8",
+          "type": "numeric",
+          "vars": {
+            "TR": {
+              "min": 150,
+              "max": 500,
+              "step": 25
+            },
+            "COP": {
+              "min": 4.8,
+              "max": 6.2,
+              "step": 0.2
+            },
+            "T_chws": {
+              "pick": [
+                6.5,
+                6.7,
+                7.0
+              ]
+            },
+            "dT_chw": {
+              "pick": [
+                5.0,
+                5.5,
+                6.0
+              ]
+            },
+            "dT_cw": {
+              "pick": [
+                5.0,
+                5.5,
+                5.6,
+                6.0
+              ]
+            },
+            "sec_frac": {
+              "pick": [
+                0.55,
+                0.6,
+                0.65,
+                0.7,
+                0.75
+              ]
+            },
+            "A": {
+              "pick": [
+                0.6,
+                0.62,
+                0.64,
+                0.66,
+                0.68
+              ]
+            },
+            "B": {
+              "pick": [
+                0.48,
+                0.5,
+                0.52,
+                0.54
+              ]
+            },
+            "C": {
+              "pick": [
+                0.4,
+                0.42,
+                0.44,
+                0.46
+              ]
+            },
+            "D": {
+              "pick": [
+                0.52,
+                0.55,
+                0.58,
+                0.6
+              ]
+            }
+          },
+          "calc": {
+            "T_chwr": "T_chws + dT_chw",
+            "Q_evap": "TR * 3.516",
+            "W_comp": "Q_evap / COP",
+            "Q_cond": "Q_evap + W_comp",
+            "V_chw": "Q_evap / (4.187 * dT_chw)",
+            "V_cw": "Q_cond / (4.187 * dT_cw)",
+            "V_sec": "round(V_chw * sec_frac, 1)",
+            "V_byp": "V_chw - V_sec",
+            "T_ewt": "(V_sec * T_chwr + V_byp * T_chws) / V_chw",
+            "IPLV": "1 / (0.01/A + 0.42/B + 0.45/C + 0.12/D)",
+            "IPLV_COP": "3.516 / IPLV"
+          },
+          "ensure": [
+            "V_byp > 2.0",
+            "C < B",
+            "B < A"
+          ],
+          "stem": "A ${{TR}}\\text{ TR}$ water-cooled centrifugal chiller has full-load $\\text{COP} = {{COP:1}}$, supplies chilled water at ${{T_chws:1}}\\ ^\\circ\\text{C}$ with $\\Delta T_{\\text{CHW}} = {{dT_chw:1}}\\text{ K}$ (returning at ${{T_chwr:1}}\\ ^\\circ\\text{C}$), and rejects heat to condenser water across $\\Delta T_{\\text{CW}} = {{dT_cw:1}}\\text{ K}$. Use $1\\text{ TR} = 3.516\\text{ kW}$ and $c_{p,w} = 4.187\\text{ kJ/(kg}\\cdot\\text{K)}$.",
+          "parts": [
+            {
+              "ask": "Find the evaporator load $\\dot{Q}_{\\text{evap}}$, compressor power $\\dot{W}_{\\text{comp}}$, and condenser heat rejection $\\dot{Q}_{\\text{cond}}$ (all in kW).",
+              "hint": "$\\dot{Q}_{\\text{evap}} = 3.516\\,\\text{TR}$, $\\dot{W}_{\\text{comp}} = \\dot{Q}_{\\text{evap}}/\\text{COP}$, $\\dot{Q}_{\\text{cond}} = \\dot{Q}_{\\text{evap}} + \\dot{W}_{\\text{comp}}$.",
+              "work": "$\\dot{Q}_{\\text{evap}} = ({{TR}})(3.516) = {{Q_evap:1}}\\text{ kW}$; $\\dot{W}_{\\text{comp}} = {{Q_evap:1}}/{{COP:1}} = {{W_comp:1}}\\text{ kW}$; $\\dot{Q}_{\\text{cond}} = {{Q_evap:1}} + {{W_comp:1}} = {{Q_cond:1}}\\text{ kW}$",
+              "answers": [
+                {
+                  "label": "Q_evap",
+                  "value": "Q_evap",
+                  "unit": "kW",
+                  "dp": 1
+                },
+                {
+                  "label": "W_comp",
+                  "value": "W_comp",
+                  "unit": "kW",
+                  "dp": 1
+                },
+                {
+                  "label": "Q_cond",
+                  "value": "Q_cond",
+                  "unit": "kW",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the chilled-water flow $\\dot{V}_{\\text{CHW}}$ and condenser-water flow $\\dot{V}_{\\text{CW}}$ (in L/s). In a primary-secondary loop where secondary flow drops to ${{V_sec:1}}\\text{ L/s}$ (still returning at ${{T_chwr:1}}\\ ^\\circ\\text{C}$), find the chiller entering water temperature $T_{\\text{EWT}}$ (in $^\\circ\\text{C}$).",
+              "hint": "$\\dot{V}_w = \\dot{Q}/(4.187\\,\\Delta T)$; $\\dot{V}_{\\text{bypass}} = \\dot{V}_{\\text{pri}} - \\dot{V}_{\\text{sec}}$; $T_{\\text{EWT}} = (\\dot{V}_{\\text{sec}} T_{\\text{CHWR}} + \\dot{V}_{\\text{bypass}} T_{\\text{CHWS}})/\\dot{V}_{\\text{pri}}$.",
+              "work": "$\\dot{V}_{\\text{CHW}} = {{Q_evap:1}}/(4.187 \\times {{dT_chw:1}}) = {{V_chw:2}}\\text{ L/s}$; $\\dot{V}_{\\text{CW}} = {{Q_cond:1}}/(4.187 \\times {{dT_cw:1}}) = {{V_cw:2}}\\text{ L/s}$; $T_{\\text{EWT}} = [({{V_sec:1}})({{T_chwr:1}}) + ({{V_byp:2}})({{T_chws:1}})]/{{V_chw:2}} = {{T_ewt:2}}\\ ^\\circ\\text{C}$",
+              "answers": [
+                {
+                  "label": "V_CHW",
+                  "value": "V_chw",
+                  "unit": "L/s",
+                  "dp": 2
+                },
+                {
+                  "label": "V_CW",
+                  "value": "V_cw",
+                  "unit": "L/s",
+                  "dp": 2
+                },
+                {
+                  "label": "T_EWT",
+                  "value": "T_ewt",
+                  "unit": "C",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Given AHRI 550/590 part-load ratings $A = {{A:2}}$, $B = {{B:2}}$, $C = {{C:2}}$, and $D = {{D:2}}\\text{ kW/TR}$ at $100\\%, 75\\%, 50\\%, 25\\%$ load, compute the chiller's $\\text{IPLV}$ (in kW/TR) and equivalent $\\text{IPLV}_{\\text{COP}}$.",
+              "hint": "Use the harmonic mean: $\\text{IPLV} = 1/(0.01/A + 0.42/B + 0.45/C + 0.12/D)$, then $\\text{IPLV}_{\\text{COP}} = 3.516/\\text{IPLV}$.",
+              "work": "$\\text{IPLV} = 1/(0.01/{{A:2}} + 0.42/{{B:2}} + 0.45/{{C:2}} + 0.12/{{D:2}}) = {{IPLV:3}}\\text{ kW/TR}$; $\\text{IPLV}_{\\text{COP}} = 3.516/{{IPLV:3}} = {{IPLV_COP:2}}$",
+              "answers": [
+                {
+                  "label": "IPLV",
+                  "value": "IPLV",
+                  "unit": "kW/TR",
+                  "dp": 3
+                },
+                {
+                  "label": "IPLV_COP",
+                  "value": "IPLV_COP",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "HST1",
+          "type": "recall",
+          "ask": "Thermal distribution system",
+          "reveal": "The network of ducts, pipes, fans, pumps, coils, and terminal units that conveys cooling or heating from the central plant to conditioned spaces and returns warmed fluid to the plant; classified by ASHRAE into unitary/DX, all-air, all-water, and air-water."
+        },
+        {
+          "id": "HST2",
+          "type": "recall",
+          "ask": "Direct-expansion (DX) / unitary air conditioner",
+          "reveal": "A factory-assembled air conditioner (window, split, multi-split, packaged RTU, or VRF) whose refrigerant evaporator coil sits directly in the room airstream, eliminating any intermediate chilled-water loop."
+        },
+        {
+          "id": "HST3",
+          "type": "recall",
+          "ask": "Variable Refrigerant Flow (VRF / VRV) system",
+          "reveal": "A multi-zone DX system linking an inverter-driven variable-speed outdoor compressor bank to multiple indoor units via shared refrigerant headers and EEVs; 3-pipe heat-recovery VRF can cool one zone while simultaneously heating another."
+        },
+        {
+          "id": "HST4",
+          "type": "recall",
+          "ask": "Draw-through vs. blow-through AHU",
+          "reveal": "In a draw-through AHU, the supply fan sits downstream of the cooling coil so fan motor heat enters the supply air and adds to room sensible load. In a blow-through AHU, the fan sits upstream of the coil so the coil absorbs fan heat (required for dual-duct and multizone units)."
+        },
+        {
+          "id": "HST5",
+          "type": "recall",
+          "ask": "Air-side economizer",
+          "reveal": "An AHU intake mixing assembly with three coordinated dampers (outdoor air, return air, and relief/exhaust) that brings in up to 100% outdoor air for free cooling whenever outdoor dry-bulb temperature or enthalpy is lower than return air."
+        },
+        {
+          "id": "HST6",
+          "type": "recall",
+          "ask": "Bucking (in CAV systems)",
+          "reveal": "Simultaneous cooling and heating of the same airstream (overcooling air at a central cold coil and then reheating it at a terminal coil or mixing it with a hot deck), which wastes energy at both the chiller and the heater."
+        },
+        {
+          "id": "HST7",
+          "type": "recall",
+          "ask": "Static-pressure reset (trim-and-respond control)",
+          "reveal": "A VAV building-automation strategy that lowers the duct static-pressure setpoint $\\Delta p_{\\text{min}}$ until the most-open VAV box damper sits near 85% to 90%, keeping VFD fan power close to the ideal cube law."
+        },
+        {
+          "id": "HST8",
+          "type": "recall",
+          "ask": "Dedicated Outdoor Air System (DOAS)",
+          "reveal": "A small central AHU that pre-cools and dehumidifies 100% outdoor ventilation air to room dew point before delivering it to rooms served by local fan-coil units, creating an air-water hybrid."
+        },
+        {
+          "id": "HST9",
+          "type": "recall",
+          "ask": "Hydraulic decoupler (bypass bridge)",
+          "reveal": "A short, near-zero-pressure-drop pipe connecting the chilled-water supply and return headers in a primary-secondary loop so constant-flow primary chiller pumps remain hydraulically independent of variable-flow VFD secondary building pumps."
+        },
+        {
+          "id": "HST10",
+          "type": "recall",
+          "ask": "Low-$\\Delta T$ syndrome",
+          "reveal": "A central chilled-water plant fault in which chilled water returns colder than design (often caused by 3-way bypass valves or fouled coils), forcing the plant to pump excess water and stage extra chillers to meet load."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "HSC1",
+          "type": "recall",
+          "ask": "Why do designers switch from all-air distribution to chilled-water hydronics in tall office towers?",
+          "reveal": "At equal $\\Delta T$, liquid water carries about 3,470 times more thermal energy per unit volume than air. Even with air at twice the $\\Delta T$ and three times the velocity, an air duct still needs roughly 580 times the cross-sectional area of a chilled-water pipe for the same cooling load."
+        },
+        {
+          "id": "HSC2",
+          "type": "recall",
+          "ask": "State the four Philippine ME board / PSME Code rules for window air-conditioning units.",
+          "reveal": "Slant the cabinet slightly toward the outside for condensate drainage; clean or replace filters semi-annually; install exhaust ducts discharging over corridors or sidewalks at least 2.10 m above the floor; size condensate drain piping at least 19 mm (3/4 in.) nominal."
+        },
+        {
+          "id": "HSC3",
+          "type": "recall",
+          "ask": "Why is cooling coil face velocity limited to $2.0\\text{ to }2.5\\text{ m/s}$ ($400\\text{ to }500\\text{ fpm}$), and how do series vs. parallel coils affect bypass factor?",
+          "reveal": "Higher face velocities strip condensed droplets off wet fins and blow water downstream (condensate carryover). Identical rows in series multiply as $\\text{BF}_n = (\\text{BF}_1)^n$, whereas identical coils placed in parallel side by side keep the same $\\text{BF}$."
+        },
+        {
+          "id": "HSC4",
+          "type": "recall",
+          "ask": "In AHU face-and-bypass part-load control, which airstream must bypass the cooling coil, and what happens if mixed air is bypassed instead?",
+          "reveal": "Only recirculated return air may bypass the cooling coil, forcing 100% of outdoor ventilation air through the cold coil. Bypassing mixed air sends humid outdoor air straight into the supply fan and drives room relative humidity upward."
+        },
+        {
+          "id": "HSC5",
+          "type": "recall",
+          "ask": "How do the hot-air and cold-air dampers move in a dual-duct CAV mixing box, and why does the system waste energy at part load?",
+          "reveal": "Both dampers are mechanically linked on one actuator so hot airflow varies inversely with cold airflow, keeping total zone volume constant. Mixing cooled cold-deck air with heated hot-deck air creates simultaneous cooling and heating (mixing loss)."
+        },
+        {
+          "id": "HSC6",
+          "type": "recall",
+          "ask": "Why cannot a VAV terminal box close completely to 0% airflow during occupied hours, and what is the typical minimum stop?",
+          "reveal": "A VAV box holds a minimum stop of 20% to 30% of design airflow. Closing further starves occupants of ASHRAE 62.1 ventilation air and drops diffuser discharge velocity so cold $13\\ ^\\circ\\text{C}$ supply air loses Coanda ceiling attachment and dumps onto occupants."
+        },
+        {
+          "id": "HSC7",
+          "type": "recall",
+          "ask": "In a high-pressure air-water induction unit, where is the room latent heat load removed, and why are 3-pipe FCU systems obsolete?",
+          "reveal": "All room latent moisture is removed at the central primary-air plant so the room coil stays dry (sensible cooling only, no room condensate pan). Three-pipe FCU systems are obsolete because mixing chilled and hot return water in one common return header wastes energy at both chiller and boiler."
+        },
+        {
+          "id": "HSC8",
+          "type": "recall",
+          "ask": "In a primary-secondary chilled-water loop, what does upward flow through the hydraulic decoupler (return header to supply header) indicate, and what action is required?",
+          "reveal": "Upward flow means secondary building demand exceeds primary chiller flow ($\\dot{V}_{\\text{sec}} > \\dot{V}_{\\text{pri}}$), so warm return water is blending into the supply header and raising supply temperature. The plant must stage on an additional chiller and its primary pump."
+        }
+      ]
+    }
+  ]
+}

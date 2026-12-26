@@ -2,7 +2,9 @@
 type: drill-set
 generated: drill_to_md
 drill: md2-pressure-vessels
+area: Machine Design, Materials and Shop Practice (MDSP)
 subject: Machine Design 2
+semester: 4th Year - 2nd Semester
 topic: "Pressure Vessels and Pipes (Khurmi Ch. 7-8; Llovido Sec. A)"
 companion: "[[Pressure Vessels]]"
 tags:

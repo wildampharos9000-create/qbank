@@ -2,7 +2,9 @@
 type: drill-set
 generated: drill_to_md
 drill: ppe-supercritical-steam-cycles
+area: Power and Industrial Plant Engineering (PIPE)
 subject: Power Plant Design with Renewable Energy
+semester: 4th Year - 1st Semester
 topic: "Supercritical Steam Cycles, Ultra-Supercritical Metallurgy, and Sliding-Pressure Operation (optional)"
 companion: "[[Supercritical Steam Cycles, Ultra-Supercritical Metallurgy, and Sliding-Pressure Operation (optional)]]"
 tags:

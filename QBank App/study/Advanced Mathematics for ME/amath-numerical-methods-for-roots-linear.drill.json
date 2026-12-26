@@ -1,0 +1,910 @@
+{
+  "id": "amath-numerical-methods-for-roots-linear",
+  "title": "Numerical Methods for Roots, Linear Systems, Interpolation, and Quadrature",
+  "lesson": "Numerical Methods for Roots, Linear Systems, Interpolation, and Quadrature",
+  "subject": "Advanced Mathematics for ME",
+  "reviewer": "Numerical Methods for Roots, Linear Systems, Interpolation, and Quadrature - Reviewer",
+  "solvingGuide": "## Spot it\n- \"Minimum iterations for tolerance $\\varepsilon$\" -> Bisection formula $n = \\lceil \\ln((b-a)/\\varepsilon)/\\ln 2 \\rceil$.\n- \"After 2 iterations from $x_0$\" with explicit $f(x)$ -> Newton-Raphson $x_{k+1} = x_k - f(x_k)/f'(x_k)$ (use calculator `ANS`).\n- \"Will Jacobi / Gauss-Seidel converge?\" -> check strict diagonal dominance; swap rows if needed before deciding.\n- Exact table lookup (2 to 3 points) -> Lagrange (check $\\sum L_i = 1$). Adding a point or building a table -> Newton divided differences. Noisy data or $R^2$ -> linear least-squares (`STAT` mode `A + BX`).\n- Quadrature on uniform grid -> check segment count $n$ (points minus 1): even $n$ uses Simpson's 1/3; multiple of 3 uses Simpson's 3/8; irregular spacing uses unequal-panel Trapezoidal.\n\n## 3-Minute Steps\n1. Identify the method family from the prompt wording and write the update or quadrature rule first.\n2. Put your calculator in `RAD` mode before any trig root-finding or finite-difference calculation.\n3. For linear solvers, verify pivot size (partial pivoting) or row order (strict diagonal dominance) before iterating.\n4. For Gauss-Legendre on $[a, b]$, map $x(t) = \\frac{b-a}{2}t + \\frac{a+b}{2}$ and multiply the final weighted sum by the Jacobian $(b-a)/2$.\n\n## Traps\n- Confusing data points with segments $n$: 5 points give $n = 4$ segments, not 5. Simpson's 1/3 needs even $n$ (odd number of points).\n- Leaving the calculator in `DEG` mode when differentiating or evaluating $\\sin(0.5t)$.\n- Forgetting the outer $(b-a)/2$ Jacobian factor in Gauss-Legendre quadrature.\n- Assuming $\\varepsilon_a < \\varepsilon_s$ guarantees $\\varepsilon_t < \\varepsilon_s$ on slowly converging iterations.\n- Mixing up Simpson's 1/3 interior weights: odd indices ($y_1, y_3, \\dots$) get 4, even interior indices ($y_2, y_4, \\dots$) get 2, endpoints get 1.\n\n## Sanity check\n- Root iterates $x_k$ must make $|f(x_k)|$ shrink sharply toward zero.\n- Lagrange basis weights must sum to $\\sum L_i(x) = 1$; Gauss-Legendre weights on $[-1, 1]$ sum to 2.\n- Any quadrature result must lie between $(b-a)\\min f$ and $(b-a)\\max f$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "NM1F1",
+          "type": "recall",
+          "ask": "Approximate percent relative error $\\varepsilon_a$ and Scarborough stopping criterion $\\varepsilon_s$ for $n$ significant figures",
+          "reveal": "$$\\varepsilon_a = \\left|\\frac{x_{k+1} - x_k}{x_{k+1}}\\right| \\times 100\\%, \\qquad \\varepsilon_s = (0.5 \\times 10^{2 - n})\\%$$ Stop when $\\varepsilon_a < \\varepsilon_s$ (for $n = 3$, $\\varepsilon_s = 0.05\\%$; for $n = 4$, $\\varepsilon_s = 0.005\\%$)."
+        },
+        {
+          "id": "NM1F2",
+          "type": "recall",
+          "ask": "Matrix infinity norm $\\|A\\|_\\infty$ and matrix condition number $\\kappa(A)$ with relative perturbation bound",
+          "reveal": "$$\\|A\\|_\\infty = \\max_{1 \\le i \\le n} \\sum_{j=1}^{n} |a_{ij}|, \\qquad \\kappa(A) = \\|A\\|\\,\\|A^{-1}\\| \\ge 1$$ Relative solution error obeys $\\frac{\\|\\Delta\\mathbf{x}\\|}{\\|\\mathbf{x}\\|} \\le \\kappa(A)\\frac{\\|\\Delta\\mathbf{b}\\|}{\\|\\mathbf{b}\\|}$."
+        },
+        {
+          "id": "NM1F3",
+          "type": "recall",
+          "ask": "Minimum number of Bisection iterations $n$ to guarantee bracket width at most $\\varepsilon$ starting from $[a, b]$",
+          "reveal": "$$n \\ge \\left\\lceil \\log_2\\!\\left(\\frac{b - a}{\\varepsilon}\\right) \\right\\rceil = \\left\\lceil \\frac{\\ln[(b - a)/\\varepsilon]}{\\ln 2} \\right\\rceil$$"
+        },
+        {
+          "id": "NM1F4",
+          "type": "recall",
+          "ask": "False Position (Regula Falsi) and Secant method update formulas",
+          "reveal": "False Position: $$c = b - \\frac{f(b)(b - a)}{f(b) - f(a)}$$ (keeps the sign-changing subinterval). Secant: $$x_{k+1} = x_k - \\frac{f(x_k)(x_k - x_{k-1})}{f(x_k) - f(x_{k-1})}$$ (drops $x_{k-1}$ without checking signs; superlinear order $p \\approx 1.618$)."
+        },
+        {
+          "id": "NM1F5",
+          "type": "recall",
+          "ask": "1D Newton-Raphson update rule and modified Newton-Raphson for a root of known multiplicity $m$ (or unknown $m$)",
+          "reveal": "Standard Newton: $$x_{k+1} = x_k - \\frac{f(x_k)}{f'(x_k)}$$ Known multiplicity $m$: $$x_{k+1} = x_k - m\\frac{f(x_k)}{f'(x_k)}$$ Unknown multiplicity: $$x_{k+1} = x_k - \\frac{f(x_k)f'(x_k)}{[f'(x_k)]^2 - f(x_k)f''(x_k)}$$"
+        },
+        {
+          "id": "NM1F6",
+          "type": "recall",
+          "ask": "Multivariable Newton-Raphson system update using the Jacobian matrix $J(\\mathbf{x}_k)$",
+          "reveal": "$$J(\\mathbf{x}_k)\\,\\Delta\\mathbf{x}_k = -\\mathbf{F}(\\mathbf{x}_k), \\qquad \\mathbf{x}_{k+1} = \\mathbf{x}_k + \\Delta\\mathbf{x}_k$$ where $J_{ij} = \\partial F_i / \\partial x_j$. Solve the linear system for $\\Delta\\mathbf{x}_k$ directly instead of computing $J^{-1}$."
+        },
+        {
+          "id": "NM1F7",
+          "type": "recall",
+          "ask": "Gauss-Seidel and Successive Over-Relaxation (SOR) component update formulas for $A\\mathbf{x} = \\mathbf{b}$",
+          "reveal": "Gauss-Seidel: $$x_{i,\\text{GS}}^{(k+1)} = \\frac{1}{a_{ii}}\\left(b_i - \\sum_{j < i} a_{ij}x_j^{(k+1)} - \\sum_{j > i} a_{ij}x_j^{(k)}\\right)$$ SOR: $$x_i^{(k+1)} = (1 - \\omega)x_i^{(k)} + \\omega x_{i,\\text{GS}}^{(k+1)}$$"
+        },
+        {
+          "id": "NM1F8",
+          "type": "recall",
+          "ask": "Rayleigh quotient $R(\\mathbf{v}_k)$ for a symmetric matrix $A$ in the Power Method",
+          "reveal": "$$R(\\mathbf{v}_k) = \\frac{\\mathbf{v}_k^T A \\mathbf{v}_k}{\\mathbf{v}_k^T \\mathbf{v}_k}$$ For symmetric matrices ($A = A^T$), the Rayleigh quotient squares the convergence rate of the eigenvalue estimate."
+        },
+        {
+          "id": "NM1F9",
+          "type": "recall",
+          "ask": "Lagrange interpolating polynomial $P_n(x)$, its basis polynomials $L_i(x)$, and the polynomial interpolation error $R_n(x)$",
+          "reveal": "$$P_n(x) = \\sum_{i=0}^{n} y_i L_i(x), \\qquad L_i(x) = \\prod_{\\substack{j=0 \\\\ j \\neq i}}^{n} \\frac{x - x_j}{x_i - x_j}$$ with $\\sum L_i(x) = 1$, and error $$R_n(x) = \\frac{f^{(n+1)}(\\xi)}{(n+1)!}\\prod_{i=0}^{n}(x - x_i)$$"
+        },
+        {
+          "id": "NM1F10",
+          "type": "recall",
+          "ask": "Linear least-squares normal equations for $\\hat{y} = a_0 + a_1 x$ and coefficient of determination $R^2$",
+          "reveal": "$$a_1 = \\frac{n\\sum x_i y_i - (\\sum x_i)(\\sum y_i)}{n\\sum x_i^2 - (\\sum x_i)^2}, \\qquad a_0 = \\bar{y} - a_1\\bar{x}, \\qquad R^2 = 1 - \\frac{S_r}{S_t} = 1 - \\frac{\\sum (y_i - \\hat{y}_i)^2}{\\sum (y_i - \\bar{y})^2}$$"
+        },
+        {
+          "id": "NM1F11",
+          "type": "recall",
+          "ask": "Central $O(h^2)$ first and second finite-difference formulas and $O(h^2) \\to O(h^4)$ Richardson extrapolation",
+          "reveal": "$$f'(x_0) \\approx \\frac{f(x_0+h) - f(x_0-h)}{2h}, \\qquad f''(x_0) \\approx \\frac{f(x_0+h) - 2f(x_0) + f(x_0-h)}{h^2}$$ Richardson extrapolation: $$D_{\\text{Rich}} = \\frac{4D(h/2) - D(h)}{3} = f'(x_0) + O(h^4)$$"
+        },
+        {
+          "id": "NM1F12",
+          "type": "recall",
+          "ask": "Composite Trapezoidal, Composite Simpson's 1/3, Romberg recursion $R_{k,j}$, and Gauss-Legendre mapping on $[a, b]$",
+          "reveal": "$$I_T = \\frac{h}{2}\\left(y_0 + 2\\sum_{i=1}^{n-1} y_i + y_n\\right), \\qquad I_{S1/3} = \\frac{h}{3}\\left(y_0 + 4\\sum_{\\text{odd}} y_i + 2\\sum_{\\text{even}} y_i + y_n\\right)$$ Romberg: $$R_{k,j} = \\frac{4^{j-1}R_{k,j-1} - R_{k-1,j-1}}{4^{j-1} - 1}$$ Gauss-Legendre: $$\\int_a^b f(x)\\,dx \\approx \\frac{b-a}{2}\\sum_{i=1}^{n} w_i f\\!\\left(\\frac{b-a}{2}t_i + \\frac{a+b}{2}\\right)$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "NM1P1",
+          "type": "numeric",
+          "vars": {
+            "d": {
+              "min": 0.001,
+              "max": 0.025,
+              "step": 0.001
+            },
+            "x0": {
+              "min": 1,
+              "max": 5,
+              "step": 1
+            },
+            "db": {
+              "pick": [
+                0.001,
+                0.002,
+                0.003,
+                0.004,
+                0.005
+              ]
+            }
+          },
+          "calc": {
+            "a22": "1 + d",
+            "b1": "2 * x0",
+            "b2": "(2 + d) * x0",
+            "b2p": "b2 + db",
+            "normA": "2 + d",
+            "normAinv": "(2 + d) / d",
+            "kappa": "normA * normAinv",
+            "dx": "db / d",
+            "x1p": "x0 - dx",
+            "x2p": "x0 + dx",
+            "rel_x_pct": "(dx / x0) * 100"
+          },
+          "ensure": [
+            "kappa > 50",
+            "rel_x_pct > 1"
+          ],
+          "stem": "Consider the nearly singular linear system $A\\mathbf{x} = \\mathbf{b}$ with $A = \\begin{bmatrix} 1 & 1 \\\\ 1 & {{a22:3}} \\end{bmatrix}$ and $\\mathbf{b} = [{{b1:0}},\\; {{b2:3}}]^T$, whose exact solution is $\\mathbf{x} = [{{x0:0}},\\; {{x0:0}}]^T$. Suppose the second entry of $\\mathbf{b}$ is perturbed to ${{b2p:3}}$ (so $\\Delta b_2 = {{db:3}}$).",
+          "parts": [
+            {
+              "ask": "Compute the infinity-norm condition number $\\kappa_\\infty(A) = \\|A\\|_\\infty \\|A^{-1}\\|_\\infty$.",
+              "hint": "$\\det(A) = d$, $\\|A\\|_\\infty = 2 + d$, and $\\|A^{-1}\\|_\\infty = (2 + d)/d$.",
+              "work": "$\\|A\\|_\\infty = 1 + {{a22:3}} = {{normA:3}}$, $\\|A^{-1}\\|_\\infty = {{normA:3}}/{{d:3}} = {{normAinv:2}}$, so $\\kappa_\\infty(A) = ({{normA:3}})({{normAinv:2}}) = {{kappa:1}}$.",
+              "answers": [
+                {
+                  "label": "kappa_inf",
+                  "value": "kappa",
+                  "unit": "",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the perturbed component $x_1'$ and the relative solution error $\\|\\Delta\\mathbf{x}\\|_\\infty / \\|\\mathbf{x}\\|_\\infty$ in percent.",
+              "hint": "Subtract row 1 from row 2: ${{d:3}} x_2' = {{d:3}}({{x0:0}}) + {{db:3}}$, then $x_1' = {{b1:0}} - x_2'$.",
+              "work": "$\\Delta x_2 = {{db:3}}/{{d:3}} = {{dx:4}}$, giving $x_2' = {{x2p:4}}$ and $x_1' = {{x0:0}} - {{dx:4}} = {{x1p:4}}$. Relative error $= ({{dx:4}}/{{x0:0}}) \\times 100\\% = {{rel_x_pct:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "x1'",
+                  "value": "x1p",
+                  "unit": "",
+                  "dp": 3,
+                  "neg": true
+                },
+                {
+                  "label": "rel_err",
+                  "value": "rel_x_pct",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "NM1P2",
+          "type": "numeric",
+          "vars": {
+            "eD": {
+              "min": 0.0005,
+              "max": 0.004,
+              "step": 0.0005
+            },
+            "Re": {
+              "pick": [
+                50000,
+                80000,
+                100000,
+                150000,
+                200000,
+                300000,
+                500000
+              ]
+            },
+            "x0": {
+              "pick": [
+                5.5,
+                6.0,
+                6.5,
+                7.0
+              ]
+            },
+            "width": {
+              "pick": [
+                1.0,
+                2.0,
+                3.0,
+                5.0,
+                8.0
+              ]
+            },
+            "tol": {
+              "pick": [
+                1e-05,
+                2e-05,
+                5e-05,
+                0.0001,
+                0.0002,
+                0.0005,
+                0.001,
+                0.002,
+                0.005,
+                0.01
+              ]
+            }
+          },
+          "calc": {
+            "n_raw": "ln(width / tol) / ln(2)",
+            "n_bis": "round(n_raw + 0.499999, 0)",
+            "A": "eD / 3.7",
+            "B": "2.51 / Re",
+            "arg0": "A + B * x0",
+            "g0": "x0 + 2 * ln(arg0) / ln(10)",
+            "gp0": "1 + (2 / ln(10)) * (B / arg0)",
+            "x1": "x0 - g0 / gp0",
+            "f1": "1 / (x1 ^ 2)"
+          },
+          "ensure": [
+            "abs(n_raw - round(n_raw, 0)) > 0.02",
+            "x1 > 4.0",
+            "x1 < 10.0",
+            "f1 > 0.01",
+            "f1 < 0.06"
+          ],
+          "stem": "Turbulent pipe flow has relative roughness $\\varepsilon/D = {{eD:4}}$ and Reynolds number $\\text{Re} = {{Re:0}}$. Using $x = 1/\\sqrt{f}$, the Colebrook-White equation is $g(x) = x + 2\\log_{10}(A + Bx) = 0$ with $A = (\\varepsilon/D)/3.7$ and $B = 2.51/\\text{Re}$.",
+          "parts": [
+            {
+              "ask": "Find the minimum integer number of Bisection iterations needed to reduce an initial bracket of width ${{width:1}}$ to at most $\\varepsilon = {{tol:5}}$.",
+              "hint": "$n = \\lceil \\ln((b-a)/\\varepsilon)/\\ln 2 \\rceil$.",
+              "work": "$n = \\lceil \\ln({{width:1}}/{{tol:5}})/\\ln 2 \\rceil = \\lceil {{n_raw:3}} \\rceil = {{n_bis:0}}$.",
+              "answers": [
+                {
+                  "label": "n",
+                  "value": "n_bis",
+                  "unit": "iterations",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Perform 1 Newton-Raphson iteration from $x_0 = {{x0:1}}$ to find $x_1$ and the resulting Darcy friction factor $f_1 = 1/x_1^2$.",
+              "hint": "$g'(x) = 1 + \\frac{2}{\\ln 10}\\frac{B}{A + Bx}$ and $x_1 = x_0 - g(x_0)/g'(x_0)$.",
+              "work": "$g({{x0:1}}) = {{g0:5}}$, $g'({{x0:1}}) = {{gp0:5}}$, so $x_1 = {{x0:1}} - ({{g0:5}})/({{gp0:5}}) = {{x1:5}}$ and $f_1 = 1/({{x1:5}})^2 = {{f1:5}}$.",
+              "answers": [
+                {
+                  "label": "x1",
+                  "value": "x1",
+                  "unit": "",
+                  "dp": 4
+                },
+                {
+                  "label": "f1",
+                  "value": "f1",
+                  "unit": "",
+                  "dp": 5
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "NM1P3",
+          "type": "numeric",
+          "vars": {
+            "R2": {
+              "pick": [
+                8,
+                10,
+                12,
+                14,
+                16,
+                18,
+                20
+              ]
+            },
+            "c": {
+              "pick": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            "x0": {
+              "pick": [
+                1.5,
+                2.0,
+                2.5,
+                3.0
+              ]
+            },
+            "y0": {
+              "pick": [
+                1.5,
+                2.0,
+                2.5,
+                3.0
+              ]
+            }
+          },
+          "calc": {
+            "F1": "x0 ^ 2 + y0 ^ 2 - R2",
+            "F2": "x0 ^ 2 - y0 - c",
+            "dy": "(F2 - F1) / (2 * y0 + 1)",
+            "dx": "(dy - F2) / (2 * x0)",
+            "x1": "x0 + dx",
+            "y1": "y0 + dy"
+          },
+          "ensure": [
+            "abs(F1) + abs(F2) > 0.5",
+            "x1 > 0.5",
+            "y1 > 0.5",
+            "abs(dx) < 1.5",
+            "abs(dy) < 1.5"
+          ],
+          "stem": "Find the first-quadrant intersection of the circle $x^2 + y^2 = {{R2:0}}$ and the parabola $y = x^2 - {{c:0}}$ using multivariable Newton-Raphson with $F_1(x,y) = x^2 + y^2 - {{R2:0}} = 0$ and $F_2(x,y) = x^2 - y - {{c:0}} = 0$, starting from $(x_0, y_0) = ({{x0:1}},\\; {{y0:1}})$.",
+          "parts": [
+            {
+              "ask": "Compute the updated coordinates $x_1$ and $y_1$ after 1 iteration of multivariable Newton-Raphson.",
+              "hint": "Form $J = \\begin{bmatrix} 2x_0 & 2y_0 \\\\ 2x_0 & -1 \\end{bmatrix}$ and solve $J\\,\\Delta\\mathbf{x}_0 = -\\mathbf{F}(x_0, y_0)$.",
+              "work": "$F_1 = {{F1:3}}$, $F_2 = {{F2:3}}$. Subtracting row 2 from row 1 gives $(2({{y0:1}}) + 1)\\Delta y = F_2 - F_1 \\implies \\Delta y = {{dy:4}}$. Row 2 gives $\\Delta x = (\\Delta y - F_2)/(2({{x0:1}})) = {{dx:4}}$. Thus $x_1 = {{x1:4}}$ and $y_1 = {{y1:4}}$.",
+              "answers": [
+                {
+                  "label": "x1",
+                  "value": "x1",
+                  "unit": "",
+                  "dp": 4
+                },
+                {
+                  "label": "y1",
+                  "value": "y1",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "NM1P4",
+          "type": "numeric",
+          "vars": {
+            "b1": {
+              "min": 80,
+              "max": 160,
+              "step": 10
+            },
+            "b2": {
+              "min": 10,
+              "max": 60,
+              "step": 10
+            },
+            "b3": {
+              "min": 160,
+              "max": 260,
+              "step": 10
+            }
+          },
+          "calc": {
+            "y1": "b1",
+            "y2": "b2 + 0.5 * y1",
+            "y3": "b3 + (2 / 3) * y2",
+            "T3": "0.75 * y3",
+            "T2": "(y2 + T3) / 1.5",
+            "T1": "(b1 + T2) / 2"
+          },
+          "ensure": [
+            "T1 > 50",
+            "T3 > 50"
+          ],
+          "stem": "Three interior nodes along a 1D heated rod satisfy the steady-state tridiagonal balance $A\\mathbf{T} = \\mathbf{b}$ with $A = \\begin{bmatrix} 2 & -1 & 0 \\\\ -1 & 2 & -1 \\\\ 0 & -1 & 2 \\end{bmatrix}$ and $\\mathbf{b} = [{{b1:0}},\\; {{b2:0}},\\; {{b3:0}}]^T$ ($^\\circ\\text{C}$). Its Doolittle LU factors are $L = \\begin{bmatrix} 1 & 0 & 0 \\\\ -1/2 & 1 & 0 \\\\ 0 & -2/3 & 1 \\end{bmatrix}$ and $U = \\begin{bmatrix} 2 & -1 & 0 \\\\ 0 & 3/2 & -1 \\\\ 0 & 0 & 4/3 \\end{bmatrix}$.",
+          "parts": [
+            {
+              "ask": "Solve $L\\mathbf{y} = \\mathbf{b}$ by forward substitution to find $y_3$.",
+              "hint": "$y_1 = b_1$, $y_2 = b_2 + 0.5y_1$, and $y_3 = b_3 + (2/3)y_2$.",
+              "work": "$y_1 = {{y1:1}}$, $y_2 = {{b2:0}} + 0.5({{y1:1}}) = {{y2:2}}$, $y_3 = {{b3:0}} + \\frac{2}{3}({{y2:2}}) = {{y3:3}}$.",
+              "answers": [
+                {
+                  "label": "y3",
+                  "value": "y3",
+                  "unit": "deg C",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Solve $U\\mathbf{T} = \\mathbf{y}$ by back substitution to find $T_1$, $T_2$, and $T_3$ in $^\\circ\\text{C}$.",
+              "hint": "$T_3 = y_3 / (4/3)$, $T_2 = (y_2 + T_3) / (3/2)$, and $T_1 = (y_1 + T_2) / 2$.",
+              "work": "$T_3 = 0.75({{y3:3}}) = {{T3:2}}\\,^\\circ\\text{C}$, $T_2 = ({{y2:2}} + {{T3:2}})/1.5 = {{T2:2}}\\,^\\circ\\text{C}$, $T_1 = ({{b1:0}} + {{T2:2}})/2 = {{T1:2}}\\,^\\circ\\text{C}$.",
+              "answers": [
+                {
+                  "label": "T1",
+                  "value": "T1",
+                  "unit": "deg C",
+                  "dp": 2
+                },
+                {
+                  "label": "T2",
+                  "value": "T2",
+                  "unit": "deg C",
+                  "dp": 2
+                },
+                {
+                  "label": "T3",
+                  "value": "T3",
+                  "unit": "deg C",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "NM1P5",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "pick": [
+                4,
+                5,
+                6
+              ]
+            },
+            "b1": {
+              "min": 10,
+              "max": 20,
+              "step": 1
+            },
+            "b2": {
+              "min": 6,
+              "max": 16,
+              "step": 2
+            },
+            "b3": {
+              "min": 6,
+              "max": 16,
+              "step": 2
+            },
+            "w": {
+              "pick": [
+                1.05,
+                1.1,
+                1.15,
+                1.2
+              ]
+            }
+          },
+          "calc": {
+            "gs1_1": "b1 / a",
+            "gs1_2": "(b2 + gs1_1) / a",
+            "gs1_3": "(b3 + gs1_2) / a",
+            "gs2_1": "(b1 + gs1_2) / a",
+            "gs2_2": "(b2 + gs2_1 + gs1_3) / a",
+            "gs2_3": "(b3 + gs2_2) / a",
+            "sor1_1": "w * (b1 / a)",
+            "sor1_2": "w * ((b2 + sor1_1) / a)",
+            "sor1_3": "w * ((b3 + sor1_2) / a)"
+          },
+          "ensure": [
+            "gs2_2 > 1.0",
+            "sor1_2 > 1.0"
+          ],
+          "stem": "Consider the strictly diagonally dominant linear system ${{a:0}}x_1 - x_2 = {{b1:0}}$, $-x_1 + {{a:0}}x_2 - x_3 = {{b2:0}}$, and $-x_2 + {{a:0}}x_3 = {{b3:0}}$, starting from $\\mathbf{x}^{(0)} = [0,\\; 0,\\; 0]^T$.",
+          "parts": [
+            {
+              "ask": "Run 2 iterations of Gauss-Seidel to find $x_2^{(2)}$ and $x_3^{(2)}$.",
+              "hint": "Substitute each new value immediately: $x_1 = ({{b1:0}} + x_2)/{{a:0}}$, $x_2 = ({{b2:0}} + x_1 + x_3)/{{a:0}}$, $x_3 = ({{b3:0}} + x_2)/{{a:0}}$.",
+              "work": "At $k=1$: $x_1^{(1)} = {{gs1_1:4}}$, $x_2^{(1)} = {{gs1_2:4}}$, $x_3^{(1)} = {{gs1_3:4}}$. At $k=2$: $x_1^{(2)} = {{gs2_1:4}}$, $x_2^{(2)} = ({{b2:0}} + {{gs2_1:4}} + {{gs1_3:4}})/{{a:0}} = {{gs2_2:4}}$, $x_3^{(2)} = ({{b3:0}} + {{gs2_2:4}})/{{a:0}} = {{gs2_3:4}}$.",
+              "answers": [
+                {
+                  "label": "x2^(2)",
+                  "value": "gs2_2",
+                  "unit": "",
+                  "dp": 4
+                },
+                {
+                  "label": "x3^(2)",
+                  "value": "gs2_3",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Run 1 iteration of SOR with relaxation factor $\\omega = {{w:2}}$ from $\\mathbf{x}^{(0)} = [0,\\; 0,\\; 0]^T$ to find $x_2^{(1)}$ and $x_3^{(1)}$.",
+              "hint": "From zero initial values, $x_i^{(1)} = \\omega\\,x_{i,\\text{GS}}^{(1)}$, using the already relaxed values for earlier components.",
+              "work": "$x_1^{(1)} = {{w:2}}({{b1:0}}/{{a:0}}) = {{sor1_1:4}}$, $x_2^{(1)} = {{w:2}}[({{b2:0}} + {{sor1_1:4}})/{{a:0}}] = {{sor1_2:4}}$, $x_3^{(1)} = {{w:2}}[({{b3:0}} + {{sor1_2:4}})/{{a:0}}] = {{sor1_3:4}}$.",
+              "answers": [
+                {
+                  "label": "x2_SOR^(1)",
+                  "value": "sor1_2",
+                  "unit": "",
+                  "dp": 4
+                },
+                {
+                  "label": "x3_SOR^(1)",
+                  "value": "sor1_3",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "NM1P6",
+          "type": "numeric",
+          "vars": {
+            "T0": {
+              "pick": [
+                10,
+                20,
+                30
+              ]
+            },
+            "dT": {
+              "pick": [
+                10,
+                20,
+                25
+              ]
+            },
+            "frac": {
+              "min": 0.15,
+              "max": 1.85,
+              "step": 0.05
+            },
+            "y0": {
+              "min": 0.9,
+              "max": 1.3,
+              "step": 0.02
+            },
+            "y1": {
+              "min": 0.55,
+              "max": 0.85,
+              "step": 0.02
+            },
+            "y2": {
+              "min": 0.3,
+              "max": 0.52,
+              "step": 0.02
+            }
+          },
+          "calc": {
+            "T1": "T0 + dT",
+            "T2": "T0 + 2 * dT",
+            "Tq": "T0 + frac * dT",
+            "L0": "((Tq - T1) * (Tq - T2)) / ((T0 - T1) * (T0 - T2))",
+            "L1": "((Tq - T0) * (Tq - T2)) / ((T1 - T0) * (T1 - T2))",
+            "L2": "((Tq - T0) * (Tq - T1)) / ((T2 - T0) * (T2 - T1))",
+            "P2": "L0 * y0 + L1 * y1 + L2 * y2"
+          },
+          "ensure": [
+            "y0 > y1 + 0.12",
+            "y1 > y2 + 0.08",
+            "(y0 - y1) > (y1 - y2)",
+            "abs(frac - 1.0) > 0.08",
+            "P2 > 0.2"
+          ],
+          "stem": "Liquid dynamic viscosity $\\mu$ (in $\\text{mPa}\\cdot\\text{s}$) is tabulated at three temperatures: $({{T0:0}}\\,^\\circ\\text{C},\\; {{y0:3}})$, $({{T1:0}}\\,^\\circ\\text{C},\\; {{y1:3}})$, and $({{T2:0}}\\,^\\circ\\text{C},\\; {{y2:3}})$. Estimate $\\mu({{Tq:1}}\\,^\\circ\\text{C})$ using a quadratic Lagrange interpolating polynomial.",
+          "parts": [
+            {
+              "ask": "Compute the Lagrange basis weights $L_0({{Tq:1}})$ and $L_1({{Tq:1}})$.",
+              "hint": "$L_0(T) = \\frac{(T - T_1)(T - T_2)}{(T_0 - T_1)(T_0 - T_2)}$ and $L_1(T) = \\frac{(T - T_0)(T - T_2)}{(T_1 - T_0)(T_1 - T_2)}$.",
+              "work": "$L_0({{Tq:1}}) = {{L0:4}}$, $L_1({{Tq:1}}) = {{L1:4}}$, and $L_2({{Tq:1}}) = {{L2:4}}$ (check: $L_0 + L_1 + L_2 = 1$).",
+              "answers": [
+                {
+                  "label": "L0",
+                  "value": "L0",
+                  "unit": "",
+                  "dp": 4,
+                  "neg": true
+                },
+                {
+                  "label": "L1",
+                  "value": "L1",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Evaluate the quadratic Lagrange estimate $P_2({{Tq:1}})$ in $\\text{mPa}\\cdot\\text{s}$.",
+              "hint": "$P_2(T) = L_0 y_0 + L_1 y_1 + L_2 y_2$.",
+              "work": "$P_2({{Tq:1}}) = ({{L0:4}})({{y0:3}}) + ({{L1:4}})({{y1:3}}) + ({{L2:4}})({{y2:3}}) = {{P2:4}}\\text{ mPa}\\cdot\\text{s}$.",
+              "answers": [
+                {
+                  "label": "mu",
+                  "value": "P2",
+                  "unit": "mPa*s",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "NM1P7",
+          "type": "numeric",
+          "vars": {
+            "A": {
+              "min": 6,
+              "max": 20,
+              "step": 1
+            },
+            "w": {
+              "pick": [
+                0.4,
+                0.5,
+                0.6,
+                0.8,
+                1.0
+              ]
+            },
+            "t0": {
+              "pick": [
+                0.8,
+                1.0,
+                1.2,
+                1.5
+              ]
+            },
+            "h": {
+              "pick": [
+                0.1,
+                0.2
+              ]
+            }
+          },
+          "calc": {
+            "H": "2 * h",
+            "tm2": "t0 - 2 * h",
+            "tm1": "t0 - h",
+            "tp1": "t0 + h",
+            "tp2": "t0 + 2 * h",
+            "sm2": "A * sin(w * tm2)",
+            "sm1": "A * sin(w * tm1)",
+            "s0": "A * sin(w * t0)",
+            "sp1": "A * sin(w * tp1)",
+            "sp2": "A * sin(w * tp2)",
+            "DcH": "(sp2 - sm2) / (2 * H)",
+            "Dch": "(sp1 - sm1) / (2 * h)",
+            "Drich": "(4 * Dch - DcH) / 3",
+            "acc": "(sp1 - 2 * s0 + sm1) / (h ^ 2)"
+          },
+          "ensure": [
+            "cos(w * t0) > 0.25",
+            "sin(w * t0) > 0.25",
+            "tm2 > 0.1"
+          ],
+          "stem": "A cam follower displacement $s(t) = {{A:0}}\\sin({{w:1}}t)$ (mm, with $t$ in s and angle in radians) is sampled around $t_0 = {{t0:1}}\\text{ s}$ with step $h = {{h:1}}\\text{ s}$: $s({{tm2:1}}) = {{sm2:6}}$, $s({{tm1:1}}) = {{sm1:6}}$, $s({{t0:1}}) = {{s0:6}}$, $s({{tp1:1}}) = {{sp1:6}}$, and $s({{tp2:1}}) = {{sp2:6}}\\text{ mm}$.",
+          "parts": [
+            {
+              "ask": "Compute the central-difference velocity $D_{\\text{cen}}({{h:1}})$ and the $O(h^4)$ Richardson-extrapolated velocity $D_{\\text{Rich}}$ at $t_0 = {{t0:1}}\\text{ s}$ (combining step ${{H:1}}\\text{ s}$ and ${{h:1}}\\text{ s}$).",
+              "hint": "$D_{\\text{cen}}(h) = [s(t_0+h) - s(t_0-h)]/(2h)$ and $D_{\\text{Rich}} = [4D_{\\text{cen}}(h) - D_{\\text{cen}}(2h)]/3$.",
+              "work": "$D_{\\text{cen}}({{H:1}}) = ({{sp2:6}} - {{sm2:6}})/(2 \\times {{H:1}}) = {{DcH:5}}\\text{ mm/s}$, $D_{\\text{cen}}({{h:1}}) = ({{sp1:6}} - {{sm1:6}})/(2 \\times {{h:1}}) = {{Dch:5}}\\text{ mm/s}$, and $D_{\\text{Rich}} = [4({{Dch:5}}) - {{DcH:5}}]/3 = {{Drich:5}}\\text{ mm/s}$.",
+              "answers": [
+                {
+                  "label": "D_cen(h)",
+                  "value": "Dch",
+                  "unit": "mm/s",
+                  "dp": 4
+                },
+                {
+                  "label": "D_Rich",
+                  "value": "Drich",
+                  "unit": "mm/s",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Estimate the acceleration $a({{t0:1}}) = s''({{t0:1}})$ in $\\text{mm/s}^2$ using the central second difference with $h = {{h:1}}\\text{ s}$.",
+              "hint": "$s''(t_0) \\approx [s(t_0+h) - 2s(t_0) + s(t_0-h)]/h^2$.",
+              "work": "$a({{t0:1}}) = [{{sp1:6}} - 2({{s0:6}}) + {{sm1:6}}]/({{h:1}})^2 = {{acc:4}}\\text{ mm/s}^2$.",
+              "answers": [
+                {
+                  "label": "a",
+                  "value": "acc",
+                  "unit": "mm/s^2",
+                  "dp": 3,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "NM1P8",
+          "type": "numeric",
+          "vars": {
+            "C": {
+              "min": 120,
+              "max": 360,
+              "step": 20
+            },
+            "V1": {
+              "pick": [
+                1.0,
+                1.2,
+                1.5,
+                2.0
+              ]
+            },
+            "dV": {
+              "pick": [
+                1.6,
+                2.0,
+                2.4,
+                2.8,
+                3.2
+              ]
+            }
+          },
+          "calc": {
+            "V2": "V1 + dV",
+            "h1": "dV",
+            "h2": "dV / 2",
+            "h4": "dV / 4",
+            "y0": "C / V1",
+            "y1": "C / (V1 + h4)",
+            "y2": "C / (V1 + 2 * h4)",
+            "y3": "C / (V1 + 3 * h4)",
+            "y4": "C / V2",
+            "R11": "(h1 / 2) * (y0 + y4)",
+            "R21": "(h2 / 2) * (y0 + 2 * y2 + y4)",
+            "R31": "(h4 / 2) * (y0 + 2 * (y1 + y2 + y3) + y4)",
+            "R22": "(4 * R21 - R11) / 3",
+            "R32": "(4 * R31 - R21) / 3",
+            "R33": "(16 * R32 - R22) / 15",
+            "mid": "(V1 + V2) / 2",
+            "half": "(V2 - V1) / 2",
+            "Vg1": "mid - half / sqrt(3)",
+            "Vg2": "mid + half / sqrt(3)",
+            "Wgl2": "half * (C / Vg1 + C / Vg2)"
+          },
+          "ensure": [
+            "R33 > 50",
+            "Wgl2 > 50"
+          ],
+          "stem": "An ideal gas expands isothermally from $V_1 = {{V1:1}}\\text{ m}^3$ to $V_2 = {{V2:1}}\\text{ m}^3$ along $p(V) = {{C:0}}/V$ (kPa), so the boundary work is $W = \\int_{{{V1:1}}}^{{{V2:1}}} \\frac{{{C:0}}}{V}\\,dV$ (kJ).",
+          "parts": [
+            {
+              "ask": "Compute the Composite Simpson's 1/3 estimate ($R_{3,2}$, $n = 4$ panels) and the Romberg $O(h^6)$ estimate $R_{3,3}$ in kJ.",
+              "hint": "Build Trapezoidal values $R_{1,1}$ ($n=1$), $R_{2,1}$ ($n=2$), and $R_{3,1}$ ($n=4$), then apply $R_{k,2} = (4R_{k,1} - R_{k-1,1})/3$ and $R_{3,3} = (16R_{3,2} - R_{2,2})/15$.",
+              "work": "$R_{1,1} = {{R11:3}}$, $R_{2,1} = {{R21:3}}$, $R_{3,1} = {{R31:3}}\\text{ kJ}$. Column 2: $R_{2,2} = {{R22:3}}$, $R_{3,2} = {{R32:3}}\\text{ kJ}$. Column 3: $R_{3,3} = [16({{R32:3}}) - {{R22:3}}]/15 = {{R33:3}}\\text{ kJ}$.",
+              "answers": [
+                {
+                  "label": "R3,2 (Simpson 1/3)",
+                  "value": "R32",
+                  "unit": "kJ",
+                  "dp": 2
+                },
+                {
+                  "label": "R3,3 (Romberg)",
+                  "value": "R33",
+                  "unit": "kJ",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Evaluate the same integral using 2-point Gauss-Legendre quadrature ($t_i = \\pm 1/\\sqrt{3}$, $w_i = 1$) in kJ.",
+              "hint": "Map $V(t) = \\frac{V_2 - V_1}{2}t + \\frac{V_1 + V_2}{2}$ and multiply the sum by $\\frac{V_2 - V_1}{2}$.",
+              "work": "Midpoint $= {{mid:2}}$, half-width $= {{half:2}}$. Sample nodes $V_1^* = {{Vg1:4}}$, $V_2^* = {{Vg2:4}}\\text{ m}^3$. $W_{\\text{GL2}} = ({{half:2}})[{{C:0}}/{{Vg1:4}} + {{C:0}}/{{Vg2:4}}] = {{Wgl2:3}}\\text{ kJ}$.",
+              "answers": [
+                {
+                  "label": "W_GL2",
+                  "value": "Wgl2",
+                  "unit": "kJ",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "NM1T1",
+          "type": "recall",
+          "ask": "Machine epsilon ($\\varepsilon_{\\text{mach}}$)",
+          "reveal": "The smallest positive floating-point number such that $1 + \\varepsilon_{\\text{mach}} > 1$. In IEEE 754 double precision (64-bit), $\\varepsilon_{\\text{mach}} = 2^{-52} \\approx 2.22 \\times 10^{-16}$ (15 to 17 decimal digits); in single precision (32-bit), $2^{-23} \\approx 1.19 \\times 10^{-7}$."
+        },
+        {
+          "id": "NM1T2",
+          "type": "recall",
+          "ask": "Catastrophic cancellation",
+          "reveal": "Severe loss of significant digits when two nearly equal floating-point numbers are subtracted, leaving behind noisy trailing rounding digits as the entire result (for example, $-b - \\sqrt{b^2 - 4ac}$ when $b^2 \\gg 4ac$, cured by rationalizing the numerator)."
+        },
+        {
+          "id": "NM1T3",
+          "type": "recall",
+          "ask": "Problem conditioning vs. algorithm stability",
+          "reveal": "Conditioning is an intrinsic property of the mathematical problem (how sensitive the exact output is to small input perturbations, measured by $\\kappa$). Stability is a property of the numerical method (whether the algorithm amplifies round-off errors unnecessarily)."
+        },
+        {
+          "id": "NM1T4",
+          "type": "recall",
+          "ask": "One-sided stagnation and the Illinois modification",
+          "reveal": "In False Position on strongly curved functions, one bracket endpoint stays fixed while the other creeps slowly toward the root. The Illinois modification halves the stored function value of any endpoint that repeats twice in a row to restore fast convergence."
+        },
+        {
+          "id": "NM1T5",
+          "type": "recall",
+          "ask": "Partial pivoting",
+          "reveal": "Before eliminating column $k$ in Gaussian elimination, swapping row $k$ with the row at or below the diagonal holding the largest $|a_{ik}|$. This avoids zero or tiny pivots and keeps every elimination multiplier bounded by $|m_{ik}| \\le 1$."
+        },
+        {
+          "id": "NM1T6",
+          "type": "recall",
+          "ask": "Strict diagonal dominance",
+          "reveal": "A matrix property where $|a_{ii}| > \\sum_{j \\neq i} |a_{ij}|$ holds for every row $i$. It is a fast sufficient condition guaranteeing that both Jacobi and Gauss-Seidel converge from any starting guess."
+        },
+        {
+          "id": "NM1T7",
+          "type": "recall",
+          "ask": "Spectral radius $\\rho(T)$",
+          "reveal": "The largest eigenvalue magnitude $\\rho(T) = \\max_i |\\lambda_i(T)|$ of an iteration matrix $T$. A stationary linear solver $\\mathbf{x}^{(k+1)} = T\\mathbf{x}^{(k)} + \\mathbf{c}$ converges for every initial guess if and only if $\\rho(T) < 1$."
+        },
+        {
+          "id": "NM1T8",
+          "type": "recall",
+          "ask": "Runge's phenomenon",
+          "reveal": "Violent boundary oscillations that grow instead of shrinking when a high-degree single interpolating polynomial is fitted to equally spaced nodes (such as $1/(1 + 25x^2)$ on $[-1, 1]$). Cured by Chebyshev nodes or piecewise cubic splines."
+        },
+        {
+          "id": "NM1T9",
+          "type": "recall",
+          "ask": "Natural cubic spline vs. clamped cubic spline",
+          "reveal": "Both join adjacent data points with piecewise cubics that are $C^0$, $C^1$, and $C^2$ continuous at every interior knot (minimum bending energy). A natural spline sets $S''(x_0) = S''(x_n) = 0$ (zero end bending moment), whereas a clamped spline prescribes the end slopes $S'(x_0)$ and $S'(x_n)$."
+        },
+        {
+          "id": "NM1T10",
+          "type": "recall",
+          "ask": "Gauss-Legendre quadrature",
+          "reveal": "An open quadrature rule that chooses both the $n$ interior nodes $t_i \\in (-1, 1)$ (roots of the $n$-th Legendre polynomial $P_n$) and the $n$ weights $w_i$ ($\\sum w_i = 2$) to integrate every polynomial up to degree $2n - 1$ exactly."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "NM1C1",
+          "type": "recall",
+          "ask": "Why does finite-difference total error follow a U-shaped curve as $h \\to 0$, and what are the optimal step sizes for forward and central differences in double precision?",
+          "reveal": "Shrinking $h$ cuts truncation error ($O(h)$ or $O(h^2)$) but triggers catastrophic cancellation in $f(x+h) - f(x)$ and magnifies round-off by $1/h$. Total error minimizes near $h_{\\text{opt}} \\approx \\sqrt{\\varepsilon_{\\text{mach}}} \\approx 1.5 \\times 10^{-8}$ (forward) and $h_{\\text{opt}} \\approx \\varepsilon_{\\text{mach}}^{1/3} \\approx 6 \\times 10^{-6}$ (central)."
+        },
+        {
+          "id": "NM1C2",
+          "type": "recall",
+          "ask": "Why does satisfying $\\varepsilon_a < \\varepsilon_s$ NOT guarantee that the true error $\\varepsilon_t$ is below $\\varepsilon_s$?",
+          "reveal": "Because $\\varepsilon_a$ only measures the step change between consecutive iterates, not the true distance to the root. Slowly converging iterations (such as standard Newton on a multiple root or Gauss-Seidel with $\\rho \\approx 0.99$) take tiny steps even when still far from the true answer."
+        },
+        {
+          "id": "NM1C3",
+          "type": "recall",
+          "ask": "Why does Newton-Raphson converge quadratically ($p = 2$) at a simple root, and what happens at a root of multiplicity $m \\ge 2$?",
+          "reveal": "For $g(x) = x - f(x)/f'(x)$, $g'(x) = f(x)f''(x)/[f'(x)]^2$ vanishes at a simple root ($f(r) = 0, f'(r) \\neq 0$), killing the linear error term so $e_{k+1} \\approx \\frac{f''(r)}{2f'(r)}e_k^2$. At multiplicity $m \\ge 2$, $g'(r) = (m-1)/m \\neq 0$, degrading convergence to slow linear unless Modified Newton is used."
+        },
+        {
+          "id": "NM1C4",
+          "type": "recall",
+          "ask": "When should you use LU decomposition, Cholesky factorization, or the Thomas algorithm, and how do their flop counts compare?",
+          "reveal": "Use LU ($\\approx \\frac{2}{3}n^3$ flops) when solving the same matrix $A$ for multiple right-hand sides $\\mathbf{b}$ (each reuse costs only $O(n^2)$). Use Cholesky ($\\approx \\frac{1}{3}n^3$ flops, no pivoting) for symmetric positive definite matrices. Use the Thomas algorithm ($O(n)$, about $8n$ flops) for tridiagonal systems."
+        },
+        {
+          "id": "NM1C5",
+          "type": "recall",
+          "ask": "How do Jacobi, Gauss-Seidel, and SOR differ, and what ranges of $\\omega$ give over-relaxation, under-relaxation, or divergence?",
+          "reveal": "Jacobi uses only previous-iteration values $\\mathbf{x}^{(k)}$; Gauss-Seidel plugs in newly updated components immediately; SOR blends old and Gauss-Seidel values via $\\omega$. Over-relaxation ($1 < \\omega < 2$) accelerates smooth elliptic systems, under-relaxation ($0 < \\omega < 1$) damps oscillations, and $\\omega \\le 0$ or $\\omega \\ge 2$ diverges."
+        },
+        {
+          "id": "NM1C6",
+          "type": "recall",
+          "ask": "In vibration analysis ($K\\mathbf{u} = \\omega^2 M\\mathbf{u}$), how do you find the smallest eigenvalue (fundamental natural frequency) without explicitly inverting the matrix?",
+          "reveal": "Use the Inverse Power Method (with shift $\\mu = 0$ for the smallest-magnitude eigenvalue, or shift $\\mu$ for the eigenvalue closest to $\\mu$): factor $(A - \\mu I) = LU$ once and solve $(A - \\mu I)\\mathbf{w}_k = \\mathbf{v}_{k-1}$ by triangular substitution at each step."
+        },
+        {
+          "id": "NM1C7",
+          "type": "recall",
+          "ask": "When should you choose interpolation over least-squares regression, and how do you linearize exponential, power-law, and saturation-growth models?",
+          "reveal": "Interpolate high-precision tabulated data (such as steam or viscosity tables); use least-squares regression for noisy lab measurements. Linearize $y = \\alpha e^{\\beta x}$ as $\\ln y$ vs. $x$, $y = \\alpha x^\\beta$ as $\\ln y$ vs. $\\ln x$, and $y = \\frac{\\alpha x}{\\beta + x}$ as $1/y$ vs. $1/x$."
+        },
+        {
+          "id": "NM1C8",
+          "type": "recall",
+          "ask": "Why does Composite Simpson's 1/3 require even $n$ (odd number of points), what do you do if uniform $n \\ge 5$ is odd, and how does Romberg integration relate to Simpson's 1/3?",
+          "reveal": "Simpson's 1/3 fits a quadratic across every pair of panels, so $n$ must be even (and it integrates cubics exactly). If $n \\ge 5$ is odd, apply Simpson's 1/3 to the first $n - 3$ panels and Simpson's 3/8 to the last 3 panels to keep $O(h^4)$ accuracy. In Romberg integration, column 2 ($R_{k,2} = (4R_{k,1} - R_{k-1,1})/3$) is algebraically identical to Composite Simpson's 1/3."
+        }
+      ]
+    }
+  ]
+}

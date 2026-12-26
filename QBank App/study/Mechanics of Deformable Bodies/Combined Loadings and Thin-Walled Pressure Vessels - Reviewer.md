@@ -3,6 +3,7 @@ type: reviewer
 area: "Machine Design, Materials and Shop Practice"
 subject: Mechanics of Deformable Bodies
 topic: "Columns & combined loading"
+drill: def-combined-loadings-and-thin-walled
 board-subject: MD
 tags:
   - mechanics-of-deformable-bodies

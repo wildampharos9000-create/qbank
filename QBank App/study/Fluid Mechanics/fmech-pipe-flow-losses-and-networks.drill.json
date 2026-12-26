@@ -1,0 +1,1123 @@
+{
+  "id": "fmech-pipe-flow-losses-and-networks",
+  "title": "Pipe Flow, Losses and Networks",
+  "lesson": "Pipe Flow, Losses and Networks",
+  "subject": "Fluid Mechanics",
+  "reviewer": "Pipe Flow, Losses and Networks - Reviewer",
+  "solvingGuide": "## Spot it\n- **Regimes & laminar flow:** \"Reynolds number\", \"laminar or turbulent\", \"largest flow that stays laminar\", heavy oil viscosity in Pa*s or stokes.\n- **Turbulent friction & empirical:** roughness $\\varepsilon$ or Moody chart (Darcy-Weisbach + Colebrook/Swamee-Jain), Hazen-Williams $C$, or Manning $n$.\n- **Non-circular & minor losses:** rectangular duct, annulus, partly full pipe, entrance/exit/valves/elbows, sudden enlargement, equivalent length $L_e$.\n- **Systems & pumps:** series or parallel pipes, three reservoirs, Hardy Cross loop correction, total dynamic head $H_p$, shaft/motor power, operating point.\n\n## 3-Minute Steps\n1. **Get $V$ and $Re$:** $V = 4Q/(\\pi D^2)$, then $Re = VD/\\nu = \\rho VD/\\mu = 4\\dot{m}/(\\pi D\\mu)$. For non-circular ducts replace $D$ with $D_h = 4A/P_{\\text{wetted}}$.\n2. **Get friction factor $f$:** If laminar ($Re \\le 2000$ reviewer, $< 2300$ textbook), $f = 64/Re$ (roughness ignored). If turbulent ($Re > 4000$), use Swamee-Jain or iterate Colebrook from $f_0 = 0.02$.\n3. **Apply head loss and energy:** $h_f = f(L/D)(V^2/2g) = 8fLQ^2/(\\pi^2 g D^5)$, minor losses $h_m = K(V^2/2g)$ (default entrance $K = 0.5$, exit $K = 1.0$). For Type 2 ($Q$) or Type 3 ($D$), guess $f = 0.02$, solve, and update $f$ once or twice.\n4. **Networks & pumps:** Series adds $h_f$ at common $Q$; parallel adds $Q$ at common $h_f$; Hardy Cross corrects $\\Delta Q = -\\sum rQ|Q| / (2\\sum r|Q|)$; pump head $H_p = \\Delta z + \\Delta p/\\gamma + h_f + \\sum h_m$ and $P_{\\text{hyd}} = \\gamma Q H_p$.\n\n## Traps\n- **Darcy vs. Fanning:** A turbulent $f$ between 0.002 and 0.01 is Fanning ($f_F = f/4$); multiply by 4 for Darcy.\n- **Laminar formula misuse:** Never apply $f = 64/Re$ to turbulent flow; roughness only matters in turbulent flow.\n- **Missing exit loss or radius given:** A pipe discharging into a tank loses $K = 1.0$ velocity head; double radius to get $D$.\n- **Wetted perimeter:** Exclude the free surface in partly full pipes and open channels (a half-full pipe still has $R_h = D/4$).\n- **Hazen-Williams $C$:** Higher $C$ means a smoother pipe; SI constants (0.849, 10.67) differ from English (1.318).\n- **Series vs. parallel & Hardy Cross sign:** Never add branch head losses in parallel; if clockwise losses exceed counterclockwise ($\\sum rQ|Q| > 0$), $\\Delta Q$ is negative.\n\n## Sanity check\n- Water at ordinary speed in any pipe over 25 mm is turbulent ($Re \\sim 10^5$); Darcy $f$ is 0.008 to 0.1.\n- Doubling $D$ at fixed $Q$ cuts laminar $\\Delta p$ to $1/16$ and turbulent $h_f$ (fixed $f$) to $1/32$.\n- In series, the smallest pipe carries most of the loss; in parallel, the shorter or wider pipe carries more flow.\n- Pump head $H_p$ must always exceed static lift $\\Delta z$; closing a valve shifts the operating point left (less $Q$, higher $H$).",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "PF1F1",
+          "type": "recall",
+          "ask": "Reynolds number $Re$ for a circular pipe (in terms of $V$, $Q$, and $\\dot{m}$) and the laminar/turbulent regime thresholds",
+          "reveal": "$$Re = \\frac{\\rho V D}{\\mu} = \\frac{V D}{\\nu} = \\frac{4Q}{\\pi D \\nu} = \\frac{4\\dot{m}}{\\pi D \\mu}$$ Laminar: $Re < 2300$ (reviewer: $Re \\le 2000$); transitional: $2300 < Re < 4000$; turbulent: $Re > 4000$."
+        },
+        {
+          "id": "PF1F2",
+          "type": "recall",
+          "ask": "Hydrodynamic entrance length $L_e$ correlations for laminar and turbulent pipe flow",
+          "reveal": "$$L_{e,\\text{lam}} \\approx 0.05\\,Re\\,D$$ $$L_{e,\\text{turb}} \\approx 4.4\\,Re^{1/6}D \\text{ (White)} \\quad \\text{or} \\quad 1.359\\,Re^{1/4}D \\text{ (Cengel)}$$ Rough turbulent rule of thumb: $L_e \\approx 10D$ to $30D$."
+        },
+        {
+          "id": "PF1F3",
+          "type": "recall",
+          "ask": "Hagen-Poiseuille laminar pipe flow equations: velocity profile $u(r)$, mean-to-max velocity, discharge $Q$, head loss $h_f$, friction factor $f$, and wall shear stress $\\tau_w$",
+          "reveal": "$$u(r) = u_{\\max}\\left(1 - \\frac{r^2}{R^2}\\right), \\quad V = \\frac{u_{\\max}}{2}, \\quad Q = \\frac{\\pi D^4 \\Delta p}{128\\mu L}$$ $$h_f = \\frac{32\\mu L V}{\\gamma D^2}, \\quad f = \\frac{64}{Re}, \\quad \\tau_w = \\frac{\\Delta p\\,D}{4L} = \\frac{f\\rho V^2}{8}$$"
+        },
+        {
+          "id": "PF1F4",
+          "type": "recall",
+          "ask": "Darcy-Weisbach head loss equation (in terms of $V$ and $Q$), pressure drop $\\Delta p$, hydraulic gradient $S$, and Fanning friction factor $f_F$",
+          "reveal": "$$h_f = f\\frac{L}{D}\\frac{V^2}{2g} = \\frac{8 f L Q^2}{\\pi^2 g D^5}, \\qquad \\Delta p = \\rho g h_f, \\qquad S = \\frac{h_f}{L}, \\qquad f_F = \\frac{f}{4}$$"
+        },
+        {
+          "id": "PF1F5",
+          "type": "recall",
+          "ask": "Colebrook-White equation for turbulent friction factor $f$ and its fully rough (von Karman) limit",
+          "reveal": "$$\\frac{1}{\\sqrt{f}} = -2\\log_{10}\\left(\\frac{\\varepsilon/D}{3.7} + \\frac{2.51}{Re\\sqrt{f}}\\right)$$ Fully rough limit: $$\\frac{1}{\\sqrt{f}} = -2\\log_{10}\\left(\\frac{\\varepsilon/D}{3.7}\\right)$$"
+        },
+        {
+          "id": "PF1F6",
+          "type": "recall",
+          "ask": "Explicit turbulent friction-factor formulas: Swamee-Jain, Haaland, and Blasius (smooth pipe, $Re < 10^5$)",
+          "reveal": "Swamee-Jain: $$f = 0.25\\left[\\log_{10}\\left(\\frac{\\varepsilon/D}{3.7} + \\frac{5.74}{Re^{0.9}}\\right)\\right]^{-2}$$ Haaland: $$\\frac{1}{\\sqrt{f}} = -1.8\\log_{10}\\left[\\left(\\frac{\\varepsilon/D}{3.7}\\right)^{1.11} + \\frac{6.9}{Re}\\right]$$ Blasius: $f = 0.316\\,Re^{-0.25}$."
+        },
+        {
+          "id": "PF1F7",
+          "type": "recall",
+          "ask": "Hazen-Williams formula in SI (velocity form and full circular pipe head-loss form) and its English velocity constant",
+          "reveal": "$$V = 0.849\\,C\\,R_h^{0.63} S^{0.54} \\text{ (SI)}, \\qquad h_f = \\frac{10.67\\,L\\,Q^{1.852}}{C^{1.852} D^{4.87}}$$ In English units (ft/s, ft), replace $0.849$ with $1.318$. Higher $C$ means a smoother pipe."
+        },
+        {
+          "id": "PF1F8",
+          "type": "recall",
+          "ask": "Manning formula in SI (velocity form, full circular pipe head-loss form, and equivalent Darcy $f$)",
+          "reveal": "$$V = \\frac{1}{n} R_h^{2/3} S^{1/2}, \\qquad h_f = \\frac{10.29\\,n^2 Q^2 L}{D^{16/3}}, \\qquad f = \\frac{8 g n^2}{R_h^{1/3}}$$"
+        },
+        {
+          "id": "PF1F9",
+          "type": "recall",
+          "ask": "Hydraulic radius $R_h$ and hydraulic diameter $D_h$, plus $D_h$ for a full circle, rectangle ($a \\times b$), annulus ($D_o, D_i$), and equilateral triangle (side $a$)",
+          "reveal": "$$R_h = \\frac{A}{P_{\\text{wetted}}}, \\qquad D_h = 4R_h = \\frac{4A}{P_{\\text{wetted}}}$$ Circle: $D_h = D$ ($R_h = D/4$); rectangle: $D_h = \\frac{2ab}{a+b}$; annulus: $D_h = D_o - D_i$; equilateral triangle: $D_h = \\frac{a}{\\sqrt{3}}$."
+        },
+        {
+          "id": "PF1F10",
+          "type": "recall",
+          "ask": "Minor head loss $h_m$, fitting equivalent length $L_e$, Borda-Carnot sudden enlargement loss, and sudden contraction $K_c$ correlation",
+          "reveal": "$$h_m = K\\frac{V^2}{2g}, \\qquad L_e = \\frac{K D}{f}$$ Sudden enlargement: $h_m = \\frac{(V_1 - V_2)^2}{2g} = \\left(1 - \\frac{A_1}{A_2}\\right)^2\\frac{V_1^2}{2g}$. Sudden contraction: $K_c \\approx 0.5\\left(1 - \\frac{A_2}{A_1}\\right)^{0.75}$ on $V_2$."
+        },
+        {
+          "id": "PF1F11",
+          "type": "recall",
+          "ask": "Series and parallel pipe governing rules, series equivalent length $L_{\\text{eq}}$ (at equal $f$), and parallel flow-split proportionality",
+          "reveal": "Series: $Q_1 = Q_2 = Q_3$, $h_{f,\\text{tot}} = \\sum h_{fi}$, and $L_{\\text{eq}} = \\sum L_i\\left(\\frac{D_0}{D_i}\\right)^5$. Parallel: $h_{f1} = h_{f2} = h_{f3}$, $Q = \\sum Q_i$, and $Q_i \\propto \\sqrt{\\frac{D_i^5}{f_i L_i}}$."
+        },
+        {
+          "id": "PF1F12",
+          "type": "recall",
+          "ask": "Hardy Cross loop correction $\\Delta Q$ (with Darcy resistance $r$) and pipeline pump total dynamic head $H_p$ and power equations",
+          "reveal": "$$\\Delta Q = -\\frac{\\sum r Q|Q|}{2\\sum r|Q|}, \\qquad r = \\frac{8 f L}{\\pi^2 g D^5}$$ $$H_p = (z_2 - z_1) + \\frac{p_2 - p_1}{\\gamma} + h_f + \\sum h_m, \\quad P_{\\text{hyd}} = \\gamma Q H_p, \\quad P_{\\text{shaft}} = \\frac{P_{\\text{hyd}}}{\\eta_p}, \\quad P_{\\text{motor}} = \\frac{P_{\\text{shaft}}}{\\eta_m}$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "PF1P1",
+          "type": "numeric",
+          "vars": {
+            "rho": {
+              "pick": [
+                850,
+                860,
+                870,
+                880,
+                890,
+                900,
+                910
+              ]
+            },
+            "mu": {
+              "min": 0.08,
+              "max": 0.24,
+              "step": 0.02
+            },
+            "QL": {
+              "min": 0.25,
+              "max": 0.8,
+              "step": 0.05
+            },
+            "Dmm": {
+              "min": 20,
+              "max": 40,
+              "step": 1
+            },
+            "L": {
+              "min": 15,
+              "max": 50,
+              "step": 5
+            }
+          },
+          "calc": {
+            "g": "9.81",
+            "Q": "QL / 1000",
+            "D": "Dmm / 1000",
+            "A": "pi * D^2 / 4",
+            "V": "Q / A",
+            "Re": "rho * V * D / mu",
+            "f": "64 / Re",
+            "dp_Pa": "128 * mu * L * Q / (pi * D^4)",
+            "dp_kPa": "dp_Pa / 1000",
+            "hf": "dp_Pa / (rho * g)",
+            "tau_w": "dp_Pa * D / (4 * L)",
+            "P_W": "Q * dp_Pa",
+            "r_mm": "(Dmm / 2) / sqrt(2)"
+          },
+          "ensure": [
+            "Re >= 30",
+            "Re <= 1800",
+            "dp_kPa >= 5",
+            "dp_kPa <= 800"
+          ],
+          "stem": "Oil ($\\rho = {{rho}}$ kg/m$^3$, $\\mu = {{mu:2}}$ Pa$\\cdot$s) flows at {{QL:2}} L/s through a horizontal smooth tube of inside diameter {{Dmm}} mm and length {{L}} m. Assume fully developed flow and $g = 9.81$ m/s$^2$.",
+          "parts": [
+            {
+              "ask": "Find the Reynolds number $Re$ and Darcy friction factor $f$.",
+              "hint": "Find $V = 4Q/(\\pi D^2)$, then $Re = \\rho V D/\\mu$ and $f = 64/Re$ for laminar flow.",
+              "work": "$V = \\frac{4({{Q:6}})}{\\pi({{D:3}})^2} = {{V:4}}\\text{ m/s}$, $Re = \\frac{({{rho}})({{V:4}})({{D:3}})}{{{mu:2}}} = {{Re:1}}$ (laminar), $f = \\frac{64}{{{Re:1}}} = {{f:4}}$.",
+              "answers": [
+                {
+                  "label": "Re",
+                  "value": "Re",
+                  "unit": "",
+                  "dp": 1
+                },
+                {
+                  "label": "f",
+                  "value": "f",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find the pressure drop $\\Delta p$ in kPa, head loss $h_f$ in m of oil, and wall shear stress $\\tau_w$ in Pa.",
+              "hint": "$\\Delta p = 128\\mu L Q/(\\pi D^4)$, $h_f = \\Delta p/(\\rho g)$, and $\\tau_w = \\Delta p\\,D/(4L)$.",
+              "work": "$\\Delta p = \\frac{128({{mu:2}})({{L}})({{Q:6}})}{\\pi({{D:3}})^4} = {{dp_kPa:1}}\\text{ kPa}$, $h_f = \\frac{{{dp_Pa:0}}}{({{rho}})(9.81)} = {{hf:2}}\\text{ m}$, $\\tau_w = \\frac{({{dp_Pa:0}})({{D:3}})}{4({{L}})} = {{tau_w:1}}\\text{ Pa}$.",
+              "answers": [
+                {
+                  "label": "Delta p",
+                  "value": "dp_kPa",
+                  "unit": "kPa",
+                  "dp": 1
+                },
+                {
+                  "label": "h_f",
+                  "value": "hf",
+                  "unit": "m",
+                  "dp": 2
+                },
+                {
+                  "label": "tau_w",
+                  "value": "tau_w",
+                  "unit": "Pa",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the hydraulic pumping power $P$ in W and the radius $r$ in mm where local velocity equals the mean velocity.",
+              "hint": "$P = Q\\,\\Delta p$ and $r = R/\\sqrt{2}$ for a laminar parabolic profile.",
+              "work": "$P = ({{Q:6}})({{dp_Pa:0}}) = {{P_W:1}}\\text{ W}$, $r = \\frac{{{Dmm}}/2}{\\sqrt{2}} = {{r_mm:2}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "P",
+                  "value": "P_W",
+                  "unit": "W",
+                  "dp": 1
+                },
+                {
+                  "label": "r",
+                  "value": "r_mm",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PF1P2",
+          "type": "numeric",
+          "vars": {
+            "QL": {
+              "min": 15,
+              "max": 75,
+              "step": 5
+            },
+            "L": {
+              "min": 200,
+              "max": 900,
+              "step": 50
+            },
+            "Dmm": {
+              "pick": [
+                100,
+                125,
+                150,
+                200,
+                250
+              ]
+            },
+            "eps_mm": {
+              "pick": [
+                0.045,
+                0.046,
+                0.12,
+                0.15,
+                0.26
+              ]
+            }
+          },
+          "calc": {
+            "g": "9.81",
+            "rho": "1000",
+            "nu": "1.004e-6",
+            "Q": "QL / 1000",
+            "D": "Dmm / 1000",
+            "V": "4 * Q / (pi * D^2)",
+            "Re": "V * D / nu",
+            "ed": "eps_mm / Dmm",
+            "f0": "0.02",
+            "f1": "(-2 * ln(ed/3.7 + 2.51/(Re*sqrt(f0))) / ln(10))^(-2)",
+            "f2": "(-2 * ln(ed/3.7 + 2.51/(Re*sqrt(f1))) / ln(10))^(-2)",
+            "f3": "(-2 * ln(ed/3.7 + 2.51/(Re*sqrt(f2))) / ln(10))^(-2)",
+            "f": "(-2 * ln(ed/3.7 + 2.51/(Re*sqrt(f3))) / ln(10))^(-2)",
+            "hf": "f * (L / D) * V^2 / (2 * g)",
+            "dp_kPa": "rho * g * hf / 1000",
+            "tau_w": "f * rho * V^2 / 8"
+          },
+          "ensure": [
+            "V >= 0.6",
+            "V <= 4.5",
+            "Re >= 50000",
+            "hf >= 1.5",
+            "hf <= 80"
+          ],
+          "stem": "Water at 20 deg C ($\\rho = 1000$ kg/m$^3$, $\\nu = 1.004\\times 10^{-6}$ m$^2$/s) flows at {{QL}} L/s through {{L}} m of horizontal pipe with inside diameter {{Dmm}} mm and roughness $\\varepsilon = {{eps_mm:3}}$ mm. Use Colebrook-White and $g = 9.81$ m/s$^2$.",
+          "parts": [
+            {
+              "ask": "Find the mean velocity $V$ in m/s and the converged Colebrook friction factor $f$.",
+              "hint": "$V = 4Q/(\\pi D^2)$, $Re = VD/\\nu$, then iterate $1/\\sqrt{f} = -2\\log_{10}(\\varepsilon/(3.7D) + 2.51/(Re\\sqrt{f}))$ from $f_0 = 0.02$.",
+              "work": "$V = \\frac{4({{Q:4}})}{\\pi({{D:3}})^2} = {{V:3}}\\text{ m/s}$, $Re = {{Re:0}}$, $\\varepsilon/D = {{ed:6}}$, Colebrook gives $f = {{f:5}}$.",
+              "answers": [
+                {
+                  "label": "V",
+                  "value": "V",
+                  "unit": "m/s",
+                  "dp": 3
+                },
+                {
+                  "label": "f",
+                  "value": "f",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find the head loss $h_f$ in m, pressure drop $\\Delta p$ in kPa, and wall shear stress $\\tau_w$ in Pa.",
+              "hint": "$h_f = f(L/D)(V^2/2g)$, $\\Delta p = \\rho g h_f$, and $\\tau_w = (f/8)\\rho V^2$.",
+              "work": "$h_f = ({{f:5}})\\frac{{{L}}}{{{D:3}}}\\frac{{{V:3}}^2}{2(9.81)} = {{hf:2}}\\text{ m}$, $\\Delta p = 9.81({{hf:2}}) = {{dp_kPa:1}}\\text{ kPa}$, $\\tau_w = \\frac{{{f:5}}}{8}(1000)({{V:3}})^2 = {{tau_w:2}}\\text{ Pa}$.",
+              "answers": [
+                {
+                  "label": "h_f",
+                  "value": "hf",
+                  "unit": "m",
+                  "dp": 2
+                },
+                {
+                  "label": "Delta p",
+                  "value": "dp_kPa",
+                  "unit": "kPa",
+                  "dp": 1
+                },
+                {
+                  "label": "tau_w",
+                  "value": "tau_w",
+                  "unit": "Pa",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PF1P3",
+          "type": "numeric",
+          "vars": {
+            "Dmm": {
+              "pick": [
+                200,
+                250,
+                300,
+                350,
+                400,
+                450
+              ]
+            },
+            "L": {
+              "min": 400,
+              "max": 1500,
+              "step": 100
+            },
+            "Q": {
+              "min": 0.05,
+              "max": 0.25,
+              "step": 0.01
+            },
+            "C": {
+              "pick": [
+                100,
+                110,
+                120,
+                130,
+                140,
+                150
+              ]
+            },
+            "h_lim": {
+              "min": 5,
+              "max": 20,
+              "step": 1
+            },
+            "n_man": {
+              "pick": [
+                0.011,
+                0.012,
+                0.013,
+                0.014,
+                0.015
+              ]
+            }
+          },
+          "calc": {
+            "D": "Dmm / 1000",
+            "V": "4 * Q / (pi * D^2)",
+            "hf_hw": "10.67 * L * Q^1.852 / (C^1.852 * D^4.87)",
+            "Q_lim": "(h_lim * C^1.852 * D^4.87 / (10.67 * L))^(1 / 1.852)",
+            "hf_man": "10.29 * n_man^2 * Q^2 * L / (D^(16 / 3))"
+          },
+          "ensure": [
+            "V >= 0.6",
+            "V <= 3.0",
+            "hf_hw >= 1.5",
+            "hf_hw <= 45"
+          ],
+          "stem": "A full circular water main of diameter {{Dmm}} mm and length {{L}} m carries {{Q:2}} m$^3$/s. Compare the empirical Hazen-Williams formula ($C = {{C}}$) and the Manning formula ($n = {{n_man:3}}$) in SI units.",
+          "parts": [
+            {
+              "ask": "Find the head loss $h_{f,\\text{HW}}$ in m at {{Q:2}} m$^3$/s by Hazen-Williams.",
+              "hint": "$h_f = 10.67 L Q^{1.852} / (C^{1.852} D^{4.87})$.",
+              "work": "$h_{f,\\text{HW}} = \\frac{10.67({{L}})({{Q:2}})^{1.852}}{{{C}}^{1.852}({{D:3}})^{4.87}} = {{hf_hw:2}}\\text{ m}$.",
+              "answers": [
+                {
+                  "label": "h_f,HW",
+                  "value": "hf_hw",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the flow rate $Q_{\\max}$ in m$^3$/s if the Hazen-Williams head loss is limited to {{h_lim}} m.",
+              "hint": "Invert Hazen-Williams: $Q = [h_f C^{1.852} D^{4.87} / (10.67 L)]^{1/1.852}$.",
+              "work": "$Q_{\\max} = \\left[\\frac{({{h_lim}})({{C}})^{1.852}({{D:3}})^{4.87}}{10.67({{L}})}\\right]^{1/1.852} = {{Q_lim:3}}\\text{ m}^3\\text{/s}$.",
+              "answers": [
+                {
+                  "label": "Q_max",
+                  "value": "Q_lim",
+                  "unit": "m^3/s",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the Manning head loss $h_{f,\\text{M}}$ in m at the original flow {{Q:2}} m$^3$/s.",
+              "hint": "$h_f = 10.29 n^2 Q^2 L / D^{16/3}$.",
+              "work": "$h_{f,\\text{M}} = \\frac{10.29({{n_man:3}})^2({{Q:2}})^2({{L}})}{({{D:3}})^{16/3}} = {{hf_man:2}}\\text{ m}$.",
+              "answers": [
+                {
+                  "label": "h_f,M",
+                  "value": "hf_man",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PF1P4",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "min": 0.3,
+              "max": 0.7,
+              "step": 0.05
+            },
+            "b": {
+              "min": 0.2,
+              "max": 0.45,
+              "step": 0.05
+            },
+            "V": {
+              "min": 5.0,
+              "max": 14.0,
+              "step": 0.5
+            },
+            "L": {
+              "min": 15,
+              "max": 60,
+              "step": 5
+            },
+            "eps_mm": {
+              "pick": [
+                0.045,
+                0.09,
+                0.15
+              ]
+            }
+          },
+          "calc": {
+            "rho": "1.2",
+            "mu": "1.81e-5",
+            "A": "a * b",
+            "P_wet": "2 * (a + b)",
+            "Dh": "4 * A / P_wet",
+            "Q": "A * V",
+            "Re": "rho * V * Dh / mu",
+            "ed": "(eps_mm / 1000) / Dh",
+            "f0": "0.02",
+            "f1": "(-2 * ln(ed/3.7 + 2.51/(Re*sqrt(f0))) / ln(10))^(-2)",
+            "f2": "(-2 * ln(ed/3.7 + 2.51/(Re*sqrt(f1))) / ln(10))^(-2)",
+            "f3": "(-2 * ln(ed/3.7 + 2.51/(Re*sqrt(f2))) / ln(10))^(-2)",
+            "f": "(-2 * ln(ed/3.7 + 2.51/(Re*sqrt(f3))) / ln(10))^(-2)",
+            "dp_Pa": "f * (L / Dh) * (rho * V^2 / 2)"
+          },
+          "ensure": [
+            "a >= b",
+            "a / b <= 3.0",
+            "Re >= 50000"
+          ],
+          "stem": "Air at 20 deg C ($\\rho = 1.2$ kg/m$^3$, $\\mu = 1.81\\times 10^{-5}$ Pa$\\cdot$s) moves at {{V:1}} m/s through a {{a:2}} m by {{b:2}} m rectangular galvanized sheet-metal duct ($\\varepsilon = {{eps_mm:3}}$ mm) of length {{L}} m.",
+          "parts": [
+            {
+              "ask": "Find the hydraulic diameter $D_h$ in m and the volume flow rate $Q$ in m$^3$/s.",
+              "hint": "$D_h = 4A/P = 2ab/(a+b)$ and $Q = abV$.",
+              "work": "$D_h = \\frac{2({{a:2}})({{b:2}})}{{{a:2}} + {{b:2}}} = {{Dh:4}}\\text{ m}$, $Q = ({{a:2}})({{b:2}})({{V:1}}) = {{Q:3}}\\text{ m}^3\\text{/s}$.",
+              "answers": [
+                {
+                  "label": "D_h",
+                  "value": "Dh",
+                  "unit": "m",
+                  "dp": 4
+                },
+                {
+                  "label": "Q",
+                  "value": "Q",
+                  "unit": "m^3/s",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the Colebrook friction factor $f$ and the pressure drop $\\Delta p$ in Pa.",
+              "hint": "$Re = \\rho V D_h/\\mu$, $\\varepsilon/D_h$, iterate Colebrook, then $\\Delta p = f(L/D_h)(\\rho V^2/2)$.",
+              "work": "$Re = {{Re:0}}$, $\\varepsilon/D_h = {{ed:6}}$, Colebrook gives $f = {{f:5}}$, $\\Delta p = ({{f:5}})\\frac{{{L}}}{{{Dh:4}}}\\frac{1.2({{V:1}})^2}{2} = {{dp_Pa:1}}\\text{ Pa}$.",
+              "answers": [
+                {
+                  "label": "f",
+                  "value": "f",
+                  "unit": "",
+                  "dp": 4
+                },
+                {
+                  "label": "Delta p",
+                  "value": "dp_Pa",
+                  "unit": "Pa",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PF1P5",
+          "type": "numeric",
+          "vars": {
+            "V1": {
+              "min": 2.5,
+              "max": 6.5,
+              "step": 0.5
+            },
+            "D1mm": {
+              "pick": [
+                75,
+                100,
+                125,
+                150
+              ]
+            },
+            "D2mm": {
+              "pick": [
+                150,
+                200,
+                250,
+                300
+              ]
+            },
+            "Kelb": {
+              "pick": [
+                0.3,
+                0.5,
+                0.9,
+                1.5
+              ]
+            },
+            "f_pipe": {
+              "pick": [
+                0.016,
+                0.018,
+                0.0191,
+                0.02,
+                0.022
+              ]
+            }
+          },
+          "calc": {
+            "g": "9.81",
+            "rho": "1000",
+            "D1": "D1mm / 1000",
+            "area_ratio": "(D1mm / D2mm)^2",
+            "V2": "V1 * area_ratio",
+            "hm": "(V1 - V2)^2 / (2 * g)",
+            "dp_ideal_kPa": "rho * (V1^2 - V2^2) / 2000",
+            "dp_act_kPa": "dp_ideal_kPa - rho * g * hm / 1000",
+            "Le": "Kelb * D1 / f_pipe"
+          },
+          "ensure": [
+            "D2mm >= 1.5 * D1mm",
+            "hm >= 0.1",
+            "dp_act_kPa >= 0.5"
+          ],
+          "stem": "Water ($\\rho = 1000$ kg/m$^3$) flows at {{V1:1}} m/s in a horizontal {{D1mm}} mm pipe that enters a {{D2mm}} mm pipe through a sudden enlargement. Upstream in the {{D1mm}} mm pipe sits an elbow with $K = {{Kelb:1}}$ where the Darcy friction factor is $f = {{f_pipe:4}}$.",
+          "parts": [
+            {
+              "ask": "Find the downstream velocity $V_2$ in m/s and the Borda-Carnot head loss $h_m$ in m.",
+              "hint": "$V_2 = V_1(D_1/D_2)^2$ and $h_m = (V_1 - V_2)^2/(2g)$.",
+              "work": "$V_2 = ({{V1:1}})({{D1mm}}/{{D2mm}})^2 = {{V2:2}}\\text{ m/s}$, $h_m = \\frac{({{V1:1}} - {{V2:2}})^2}{2(9.81)} = {{hm:3}}\\text{ m}$.",
+              "answers": [
+                {
+                  "label": "V_2",
+                  "value": "V2",
+                  "unit": "m/s",
+                  "dp": 2
+                },
+                {
+                  "label": "h_m",
+                  "value": "hm",
+                  "unit": "m",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the actual static pressure rise $\\Delta p_{\\text{act}}$ in kPa across the sudden enlargement.",
+              "hint": "$\\Delta p_{\\text{act}} = \\frac{1}{2}\\rho(V_1^2 - V_2^2) - \\rho g h_m$.",
+              "work": "$\\Delta p_{\\text{ideal}} = {{dp_ideal_kPa:2}}\\text{ kPa}$, $\\Delta p_{\\text{act}} = {{dp_ideal_kPa:2}} - 9.81({{hm:3}}) = {{dp_act_kPa:2}}\\text{ kPa}$.",
+              "answers": [
+                {
+                  "label": "Delta p_act",
+                  "value": "dp_act_kPa",
+                  "unit": "kPa",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the equivalent length $L_e$ in m of the upstream elbow in the {{D1mm}} mm pipe.",
+              "hint": "$L_e = K D_1 / f$.",
+              "work": "$L_e = \\frac{({{Kelb:1}})({{D1:3}})}{{{f_pipe:4}}} = {{Le:2}}\\text{ m}$.",
+              "answers": [
+                {
+                  "label": "L_e",
+                  "value": "Le",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PF1P6",
+          "type": "numeric",
+          "vars": {
+            "H": {
+              "min": 8,
+              "max": 28,
+              "step": 2
+            },
+            "L": {
+              "min": 50,
+              "max": 200,
+              "step": 10
+            },
+            "Dmm": {
+              "pick": [
+                75,
+                100,
+                125,
+                150
+              ]
+            },
+            "eps_mm": {
+              "pick": [
+                0.045,
+                0.046,
+                0.15,
+                0.26
+              ]
+            },
+            "Nelb": {
+              "min": 2,
+              "max": 6,
+              "step": 1
+            },
+            "Kelb": {
+              "pick": [
+                0.3,
+                0.5,
+                0.7,
+                0.9,
+                1.1
+              ]
+            }
+          },
+          "calc": {
+            "g": "9.81",
+            "nu": "1.004e-6",
+            "D": "Dmm / 1000",
+            "ed": "eps_mm / Dmm",
+            "sumK": "0.5 + Nelb * Kelb + 0.2 + 1.0",
+            "f0": "0.02",
+            "V1": "sqrt(2 * g * H / (f0 * (L / D) + sumK))",
+            "Re1": "V1 * D / nu",
+            "f1": "(-2 * ln(ed/3.7 + 2.51/(Re1*sqrt(f0))) / ln(10))^(-2)",
+            "V2": "sqrt(2 * g * H / (f1 * (L / D) + sumK))",
+            "Re2": "V2 * D / nu",
+            "f2": "(-2 * ln(ed/3.7 + 2.51/(Re2*sqrt(f1))) / ln(10))^(-2)",
+            "V3": "sqrt(2 * g * H / (f2 * (L / D) + sumK))",
+            "Re3": "V3 * D / nu",
+            "f": "(-2 * ln(ed/3.7 + 2.51/(Re3*sqrt(f2))) / ln(10))^(-2)",
+            "V": "sqrt(2 * g * H / (f * (L / D) + sumK))",
+            "QL": "V * (pi * D^2 / 4) * 1000",
+            "hm_tot": "sumK * V^2 / (2 * g)"
+          },
+          "ensure": [
+            "V >= 1.0",
+            "V <= 5.5",
+            "Re3 >= 50000"
+          ],
+          "stem": "Two open reservoirs differ in water surface elevation by {{H}} m and are joined by {{L}} m of {{Dmm}} mm steel pipe ($\\varepsilon = {{eps_mm:3}}$ mm). Fittings include a sharp-edged entrance ($K = 0.5$), {{Nelb}} elbows ($K = {{Kelb:1}}$ each), a fully open gate valve ($K = 0.2$), and a submerged exit ($K = 1.0$). Water is at 20 deg C ($\\nu = 1.004\\times 10^{-6}$ m$^2$/s).",
+          "parts": [
+            {
+              "ask": "Find the total minor loss coefficient $\\sum K$ and the converged pipe velocity $V$ in m/s.",
+              "hint": "$H = (fL/D + \\sum K)(V^2/2g)$; guess $f = 0.02$, solve for $V$ and $Re$, and update $f$ with Colebrook.",
+              "work": "$\\sum K = 0.5 + {{Nelb}}({{Kelb:1}}) + 0.2 + 1.0 = {{sumK:2}}$; iterating Colebrook converges at $f = {{f:5}}$, $V = {{V:2}}\\text{ m/s}$.",
+              "answers": [
+                {
+                  "label": "sum K",
+                  "value": "sumK",
+                  "unit": "",
+                  "dp": 2
+                },
+                {
+                  "label": "V",
+                  "value": "V",
+                  "unit": "m/s",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the volume flow rate $Q$ in L/s and the total minor head loss $\\sum h_m$ in m.",
+              "hint": "$Q = V(\\pi D^2/4)$ and $\\sum h_m = (\\sum K)(V^2/2g)$.",
+              "work": "$Q = ({{V:3}})\\frac{\\pi({{D:3}})^2}{4}(1000) = {{QL:1}}\\text{ L/s}$, $\\sum h_m = ({{sumK:2}})\\frac{{{V:3}}^2}{2(9.81)} = {{hm_tot:2}}\\text{ m}$.",
+              "answers": [
+                {
+                  "label": "Q",
+                  "value": "QL",
+                  "unit": "L/s",
+                  "dp": 1
+                },
+                {
+                  "label": "sum h_m",
+                  "value": "hm_tot",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PF1P7",
+          "type": "numeric",
+          "vars": {
+            "Qtot_L": {
+              "min": 80,
+              "max": 160,
+              "step": 10
+            },
+            "frac1": {
+              "pick": [
+                0.35,
+                0.4,
+                0.45,
+                0.55,
+                0.6,
+                0.65,
+                0.7
+              ]
+            },
+            "L1": {
+              "pick": [
+                400,
+                500,
+                600,
+                700
+              ]
+            },
+            "L2": {
+              "pick": [
+                300,
+                400,
+                500
+              ]
+            },
+            "L3": {
+              "pick": [
+                400,
+                500,
+                600
+              ]
+            },
+            "L4": {
+              "pick": [
+                500,
+                600,
+                700,
+                800
+              ]
+            },
+            "f_loop": {
+              "pick": [
+                0.018,
+                0.02,
+                0.022,
+                0.025
+              ]
+            }
+          },
+          "calc": {
+            "g": "9.81",
+            "D1": "0.200",
+            "D2": "0.150",
+            "D3": "0.150",
+            "D4": "0.200",
+            "Qtot": "Qtot_L / 1000",
+            "Q10": "Qtot * frac1",
+            "Q20": "Qtot - Q10",
+            "Q10_L": "Q10 * 1000",
+            "Q20_L": "Q20 * 1000",
+            "r1": "8 * f_loop * L1 / (pi^2 * g * D1^5)",
+            "r2": "8 * f_loop * L2 / (pi^2 * g * D2^5)",
+            "r3": "8 * f_loop * L3 / (pi^2 * g * D3^5)",
+            "r4": "8 * f_loop * L4 / (pi^2 * g * D4^5)",
+            "rA": "r1 + r2",
+            "rB": "r3 + r4",
+            "sum_hf": "rA * Q10^2 - rB * Q20^2",
+            "denom": "2 * (rA * Q10 + rB * Q20)",
+            "dQ": "-sum_hf / denom",
+            "dQ_L": "dQ * 1000",
+            "Q1_new_L": "(Q10 + dQ) * 1000",
+            "Q1_exact": "Qtot / (1 + sqrt(rA / rB))",
+            "hf_exact": "rA * Q1_exact^2"
+          },
+          "ensure": [
+            "abs(sum_hf) >= 2.0",
+            "abs(dQ_L) >= 0.5",
+            "Q1_new_L > 10",
+            "Q1_new_L < Qtot_L - 10"
+          ],
+          "stem": "A total flow of {{Qtot_L}} L/s enters node A and leaves node C through a single loop with $f = {{f_loop:3}}$ in all pipes. Clockwise path A-B-C has pipe 1 ({{L1}} m, 200 mm) and pipe 2 ({{L2}} m, 150 mm); counterclockwise path A-D-C has pipe 3 ({{L3}} m, 150 mm) and pipe 4 ({{L4}} m, 200 mm). Start Hardy Cross with {{Q10_L:1}} L/s along A-B-C and {{Q20_L:1}} L/s along A-D-C.",
+          "parts": [
+            {
+              "ask": "Find the signed clockwise loop head imbalance $\\sum rQ|Q|$ in m and the first-iteration Hardy Cross correction $\\Delta Q$ in L/s.",
+              "hint": "$r = 8fL/(\\pi^2 g D^5)$; clockwise positive, counterclockwise negative; $\\Delta Q = -\\sum rQ|Q| / (2\\sum r|Q|)$.",
+              "work": "$r_{\\text{ABC}} = {{rA:1}}$, $r_{\\text{ADC}} = {{rB:1}}\\text{ s}^2/\\text{m}^5$; $\\sum rQ|Q| = {{sum_hf:2}}\\text{ m}$, $2\\sum r|Q| = {{denom:1}}$, $\\Delta Q = {{dQ_L:2}}\\text{ L/s}$.",
+              "answers": [
+                {
+                  "label": "sum h_f",
+                  "value": "sum_hf",
+                  "unit": "m",
+                  "dp": 2,
+                  "neg": true
+                },
+                {
+                  "label": "Delta Q",
+                  "value": "dQ_L",
+                  "unit": "L/s",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the updated flow in path A-B-C after Iteration 1 (in L/s) and the exact balanced head loss from A to C (in m).",
+              "hint": "$Q_{\\text{ABC,1}} = Q_{\\text{ABC,0}} + \\Delta Q$; exact balance satisfies $r_{\\text{ABC}} Q_1^2 = r_{\\text{ADC}} (Q_{\\text{tot}} - Q_1)^2$.",
+              "work": "$Q_{\\text{ABC,1}} = {{Q10_L:1}} + ({{dQ_L:2}}) = {{Q1_new_L:2}}\\text{ L/s}$; exact balanced $h_{f,\\text{AC}} = {{hf_exact:1}}\\text{ m}$.",
+              "answers": [
+                {
+                  "label": "Q_ABC,1",
+                  "value": "Q1_new_L",
+                  "unit": "L/s",
+                  "dp": 2
+                },
+                {
+                  "label": "h_f,AC",
+                  "value": "hf_exact",
+                  "unit": "m",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PF1P8",
+          "type": "numeric",
+          "vars": {
+            "QL": {
+              "min": 30,
+              "max": 90,
+              "step": 5
+            },
+            "dz": {
+              "min": 15,
+              "max": 50,
+              "step": 5
+            },
+            "L": {
+              "min": 500,
+              "max": 1800,
+              "step": 100
+            },
+            "Dmm": {
+              "pick": [
+                150,
+                200,
+                250
+              ]
+            },
+            "eps_mm": {
+              "pick": [
+                0.045,
+                0.046,
+                0.15
+              ]
+            },
+            "sumK": {
+              "min": 4.0,
+              "max": 10.0,
+              "step": 0.5
+            },
+            "eta_p": {
+              "min": 70,
+              "max": 85,
+              "step": 5
+            },
+            "eta_m": {
+              "pick": [
+                88,
+                90,
+                92,
+                94
+              ]
+            }
+          },
+          "calc": {
+            "g": "9.81",
+            "gamma": "9.81",
+            "nu": "1.004e-6",
+            "Q": "QL / 1000",
+            "D": "Dmm / 1000",
+            "V": "4 * Q / (pi * D^2)",
+            "vh": "V^2 / (2 * g)",
+            "Re": "V * D / nu",
+            "ed": "eps_mm / Dmm",
+            "f0": "0.02",
+            "f1": "(-2 * ln(ed/3.7 + 2.51/(Re*sqrt(f0))) / ln(10))^(-2)",
+            "f2": "(-2 * ln(ed/3.7 + 2.51/(Re*sqrt(f1))) / ln(10))^(-2)",
+            "f3": "(-2 * ln(ed/3.7 + 2.51/(Re*sqrt(f2))) / ln(10))^(-2)",
+            "f": "(-2 * ln(ed/3.7 + 2.51/(Re*sqrt(f3))) / ln(10))^(-2)",
+            "hf": "f * (L / D) * vh",
+            "hm": "sumK * vh",
+            "Hp": "dz + hf + hm",
+            "Phyd_kW": "gamma * Q * Hp",
+            "Pshaft_kW": "Phyd_kW / (eta_p / 100)",
+            "Pshaft_hp": "Pshaft_kW / 0.746",
+            "Pmotor_kW": "Pshaft_kW / (eta_m / 100)"
+          },
+          "ensure": [
+            "V >= 0.8",
+            "V <= 3.5",
+            "Re >= 80000",
+            "Hp <= 140"
+          ],
+          "stem": "A pump lifts water at 20 deg C ($\\gamma = 9.81$ kN/m$^3$, $\\nu = 1.004\\times 10^{-6}$ m$^2$/s) at {{QL}} L/s between two open reservoirs differing in elevation by {{dz}} m through {{L}} m of {{Dmm}} mm steel pipe ($\\varepsilon = {{eps_mm:3}}$ mm). Total minor loss coefficient is $\\sum K = {{sumK:1}}$, pump efficiency is {{eta_p}}%, and motor efficiency is {{eta_m}}%.",
+          "parts": [
+            {
+              "ask": "Find the Colebrook friction factor $f$ and the required total dynamic head $H_p$ in m.",
+              "hint": "$H_p = \\Delta z + (fL/D + \\sum K)(V^2/2g)$.",
+              "work": "$V = {{V:3}}\\text{ m/s}$, $Re = {{Re:0}}$, $f = {{f:5}}$; $h_f = {{hf:2}}\\text{ m}$, $\\sum h_m = {{hm:2}}\\text{ m}$, $H_p = {{dz}} + {{hf:2}} + {{hm:2}} = {{Hp:2}}\\text{ m}$.",
+              "answers": [
+                {
+                  "label": "f",
+                  "value": "f",
+                  "unit": "",
+                  "dp": 5
+                },
+                {
+                  "label": "H_p",
+                  "value": "Hp",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the hydraulic power $P_{\\text{hyd}}$ in kW, shaft power $P_{\\text{shaft}}$ in hp ($1\\text{ hp} = 0.746\\text{ kW}$), and motor input power $P_{\\text{motor}}$ in kW.",
+              "hint": "$P_{\\text{hyd}} = \\gamma Q H_p$, $P_{\\text{shaft}} = P_{\\text{hyd}}/\\eta_p$, $P_{\\text{motor}} = P_{\\text{shaft}}/\\eta_m$.",
+              "work": "$P_{\\text{hyd}} = 9.81({{Q:3}})({{Hp:2}}) = {{Phyd_kW:2}}\\text{ kW}$, $P_{\\text{shaft}} = \\frac{{{Phyd_kW:2}}}{{{eta_p}}/100} = {{Pshaft_kW:2}}\\text{ kW} = {{Pshaft_hp:1}}\\text{ hp}$, $P_{\\text{motor}} = \\frac{{{Pshaft_kW:2}}}{{{eta_m}}/100} = {{Pmotor_kW:2}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "P_hyd",
+                  "value": "Phyd_kW",
+                  "unit": "kW",
+                  "dp": 2
+                },
+                {
+                  "label": "P_shaft",
+                  "value": "Pshaft_hp",
+                  "unit": "hp",
+                  "dp": 1
+                },
+                {
+                  "label": "P_motor",
+                  "value": "Pmotor_kW",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "PF1T1",
+          "type": "recall",
+          "ask": "Reynolds number ($Re$) and critical (transitional) zone",
+          "reveal": "Dimensionless ratio of inertial forces to viscous forces in a flow ($Re = VD/\\nu$). Between $Re \\approx 2000$ (or 2300) and 4000 lies the transitional zone where turbulence occurs intermittently and $f$ is unpredictable."
+        },
+        {
+          "id": "PF1T2",
+          "type": "recall",
+          "ask": "Hydrodynamic entrance length ($L_e$)",
+          "reveal": "Distance from a pipe inlet to where wall boundary layers merge and the velocity profile becomes fully developed (within 1 to 2% of centerline speed). Wall shear and pressure gradient are steeper inside the entrance region."
+        },
+        {
+          "id": "PF1T3",
+          "type": "recall",
+          "ask": "Hagen-Poiseuille flow",
+          "reveal": "Steady, incompressible, fully developed laminar flow in a circular pipe. It has a parabolic velocity profile ($V = u_{\\max}/2$), head loss proportional to $V$ (not $V^2$), and $f = 64/Re$ independent of wall roughness."
+        },
+        {
+          "id": "PF1T4",
+          "type": "recall",
+          "ask": "Darcy (Moody) friction factor ($f$) vs. Fanning friction factor ($f_F$)",
+          "reveal": "Darcy $f$ appears in $h_f = f(L/D)(V^2/2g)$ and ranges from 0.008 to 0.1 in turbulent flow. Fanning $f_F = f/4 = \\tau_w / (\\tfrac{1}{2}\\rho V^2)$ ranges from 0.002 to 0.025 and requires a factor of 4 in the head-loss equation."
+        },
+        {
+          "id": "PF1T5",
+          "type": "recall",
+          "ask": "Relative roughness ($\\varepsilon/D$) and fully rough flow",
+          "reveal": "Ratio of mean wall-projection height $\\varepsilon$ to pipe inside diameter $D$. In fully rough (fully turbulent) flow at high $Re$, roughness pokes completely through the viscous sublayer and $f$ depends on $\\varepsilon/D$ alone."
+        },
+        {
+          "id": "PF1T6",
+          "type": "recall",
+          "ask": "Hydraulic gradient ($S$), EGL, and HGL",
+          "reveal": "Hydraulic gradient $S = h_f/L$ is the slope of the hydraulic grade line (HGL, $z + p/\\gamma$) in a uniform pipe. The energy grade line (EGL, $z + p/\\gamma + V^2/2g$) lies parallel above the HGL by the velocity head $V^2/2g$."
+        },
+        {
+          "id": "PF1T7",
+          "type": "recall",
+          "ask": "Hydraulic radius ($R_h$) and hydraulic diameter ($D_h$)",
+          "reveal": "$R_h = A/P_{\\text{wetted}}$ and $D_h = 4R_h = 4A/P_{\\text{wetted}}$, where $P_{\\text{wetted}}$ counts only solid walls in contact with fluid (excluding any free liquid surface)."
+        },
+        {
+          "id": "PF1T8",
+          "type": "recall",
+          "ask": "Minor losses and equivalent length ($L_e$)",
+          "reveal": "Minor losses are concentrated head losses ($h_m = K V^2/2g$) at entrances, exits, bends, valves, and area changes. Equivalent length $L_e = KD/f$ is the straight pipe length that produces the same head loss as a fitting."
+        },
+        {
+          "id": "PF1T9",
+          "type": "recall",
+          "ask": "Piezometric head at a junction ($h_J$) and Hardy Cross method",
+          "reveal": "$h_J = z_J + p_J/\\gamma$ is the single HGL elevation shared by all pipes meeting at a junction. The Hardy Cross method iteratively adjusts loop flows until $\\sum Q = 0$ at every node and $\\sum h_f = 0$ around every closed loop."
+        },
+        {
+          "id": "PF1T10",
+          "type": "recall",
+          "ask": "Total dynamic head ($H_p$), system curve, and operating point",
+          "reveal": "$H_p$ is the total head a pump must supply (static lift plus pressure-head rise plus friction and minor losses). The system curve plots required head $H_{\\text{sys}}(Q)$ vs. $Q$; where it intersects the pump head curve is the operating point."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "PF1C1",
+          "type": "recall",
+          "ask": "If pipe diameter $D$ is doubled at the same volume flow rate $Q$, by what factor does head loss (or $\\Delta p$) change in laminar flow vs. turbulent flow with fixed $f$?",
+          "reveal": "Laminar flow scales as $\\Delta p \\propto Q/D^4$, so doubling $D$ cuts $\\Delta p$ to $1/16$. Turbulent flow with fixed $f$ scales as $h_f \\propto Q^2/D^5$, so doubling $D$ cuts $h_f$ to $1/32$ (and slightly more as $f$ drops)."
+        },
+        {
+          "id": "PF1C2",
+          "type": "recall",
+          "ask": "Why does wall roughness have zero effect on $f$ in laminar flow yet control $f$ completely at very high turbulent $Re$?",
+          "reveal": "In laminar flow, viscosity keeps fluid in smooth layers that glide over wall projections. In turbulent flow, a thin viscous sublayer shields the wall at low $Re$, but as $Re$ grows the sublayer thins until projections protrude and form drag dominates, making $f$ depend only on $\\varepsilon/D$."
+        },
+        {
+          "id": "PF1C3",
+          "type": "recall",
+          "ask": "A turbulent water-pipe problem gives $f = 0.0045$, and plugging it into $h_f = f(L/D)(V^2/2g)$ yields an unusually small loss. What is the trap?",
+          "reveal": "The given value is a Fanning friction factor ($f_F = f/4$), not Darcy. Multiply by 4 to get the Darcy value $f = 0.018$, which sits in the normal turbulent range of 0.008 to 0.1."
+        },
+        {
+          "id": "PF1C4",
+          "type": "recall",
+          "ask": "When do minor losses exceed major friction losses, and what default $K$ values apply to unstated sharp entrances and submerged exits?",
+          "reveal": "Minor losses dominate in short piping runs with many fittings whenever $\\sum K > fL/D$. On the board, an unstated sharp-edged entrance takes $K = 0.5$ and a submerged pipe exit into a tank or atmosphere takes $K = 1.0$."
+        },
+        {
+          "id": "PF1C5",
+          "type": "recall",
+          "ask": "How does the hydraulic radius $R_h$ of a circular pipe flowing exactly half full compare to the same pipe flowing completely full?",
+          "reveal": "They are identical: $R_h = D/4$. Both the flow area $A$ and the wetted perimeter $P_{\\text{wetted}}$ are halved because the free water surface carries no wall shear and is excluded from $P_{\\text{wetted}}$."
+        },
+        {
+          "id": "PF1C6",
+          "type": "recall",
+          "ask": "Two parallel pipes have the same diameter and equal $f$, but pipe 1 is half as long as pipe 2. Which takes more flow, and what fraction does it carry?",
+          "reveal": "Because parallel branches share $h_f$ and $Q \\propto 1/\\sqrt{L}$, the shorter pipe takes more flow: $Q_1/Q_2 = \\sqrt{2} = 1.414$, so the shorter branch carries $1.414 / (1 + 1.414) = 58.6\\%$ of total flow."
+        },
+        {
+          "id": "PF1C7",
+          "type": "recall",
+          "ask": "In a three-reservoir problem (A highest, B middle, C lowest), how do you quickly determine whether reservoir B receives water or supplies water?",
+          "reveal": "Set a test junction head $h_J = z_B$ so $Q_B = 0$ and compare $Q_A$ (inflow from A) against $Q_C$ (outflow to C). If $Q_A > Q_C$, excess inflow forces $h_J > z_B$ and B fills; if $Q_A < Q_C$, $h_J < z_B$ and B feeds the junction."
+        },
+        {
+          "id": "PF1C8",
+          "type": "recall",
+          "ask": "What happens to a pump's operating point (flow $Q$ and head $H$) when a throttling gate valve in the discharge line is partially closed?",
+          "reveal": "Closing the valve raises $\\sum K$, which steepens the system curve. Its intersection with the falling pump curve shifts left to a lower flow rate $Q$ and a higher pump head $H$, with the valve dissipating the extra head as loss."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,758 @@
+{
+  "id": "def-stress-strain-and-mechanical",
+  "title": "Stress, Strain and Mechanical Properties",
+  "lesson": "Stress, Strain and Mechanical Properties",
+  "subject": "Mechanics of Deformable Bodies",
+  "reviewer": "Stress, Strain and Mechanical Properties - Reviewer",
+  "solvingGuide": "## Spot it\nLook for axial load and allowable stress sizing, single or double shear on pins and rivets, hole punching, bearing stress, inclined planes, factor of safety (yield vs. ultimate), tensile test data, elastic constants ($E, G, K, \\nu$), thermal restraint, or suddenly applied and dropped-weight impact loads.\n\n## 3-Minute Steps\n1. Lock units first: convert kN to N, GPa to MPa ($\\text{N/mm}^2$), m to mm, or kip/ksi to lb/psi.\n2. Match the resisting area to the mode: net perpendicular area $A$ for tension/compression, $n(\\pi d^2/4)$ for shear planes ($n=1$ single, $n=2$ double), $\\pi d t$ for punching, and projected $d t n$ for bearing.\n3. Apply the governing relation: $\\delta = PL/(AE)$, $G = E/[2(1+\\nu)]$, $K = E/[3(1-2\\nu)]$, $\\sigma_{th} = E\\alpha\\Delta T$, or $\\sigma_i = (W/A)(1 + \\sqrt{1 + 2h/\\delta_{st}})$.\n4. Check signs and round up to a standard size when sizing a member.\n\n## Traps\n- Counting only one shear plane on a clevis pin or double-cover butt joint (double shear cuts area demand in half and diameter by $0.707$).\n- Confusing projected bearing area ($d t$) with punching shear area ($\\pi d t$).\n- Dividing percent elongation by the final length instead of the original gauge length.\n- Assuming plane stress ($\\sigma_z = 0$) gives zero out-of-plane strain ($\\epsilon_z \\ne 0$).\n- Treating a suddenly applied load ($h = 0$, $\\sigma = 2W/A$) as a gradual load, or forgetting $h + \\delta$ in dropped-weight impact.\n\n## Sanity check\n- Steel: $E \\approx 200\\text{ GPa}$, $\\nu \\approx 0.30$, $G \\approx 77\\text{ GPa}$, $K \\approx 167\\text{ GPa}$.\n- For an isotropic solid, $-1 < \\nu \\le 0.5$ (ordinary metals $0.25$ to $0.36$).\n- Impact factor $n \\ge 2$ always; a longer, more flexible bar lowers impact stress.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "SS1F1",
+          "type": "recall",
+          "ask": "Normal stress, normal strain, Hooke's law, and axial elongation of a uniform bar",
+          "reveal": "$$\\sigma = \\frac{P}{A}, \\quad \\epsilon = \\frac{\\delta}{L}, \\quad \\sigma = E\\epsilon, \\quad \\delta = \\frac{PL}{AE}$$ with $P$ in N, $A$ in $\\text{mm}^2$, $\\sigma$ and $E$ in MPa ($\\text{N/mm}^2$), and $L, \\delta$ in mm."
+        },
+        {
+          "id": "SS1F2",
+          "type": "recall",
+          "ask": "Average shear stress on a circular pin in single shear versus double shear",
+          "reveal": "Single shear (1 plane): $$\\tau = \\frac{P}{\\pi d^2/4} = \\frac{4P}{\\pi d^2}$$ Double shear (2 planes): $$\\tau = \\frac{P}{2(\\pi d^2/4)} = \\frac{2P}{\\pi d^2}$$"
+        },
+        {
+          "id": "SS1F3",
+          "type": "recall",
+          "ask": "Force to punch a circular hole of diameter $d$ in a plate of thickness $t$, and the smallest punchable hole diameter",
+          "reveal": "Punching force: $$P = \\pi d t \\tau_u$$ Smallest punchable hole (limited by punch compressive stress $\\sigma_c$): $$d_{\\min} = \\frac{4 t \\tau_u}{\\sigma_c}$$"
+        },
+        {
+          "id": "SS1F4",
+          "type": "recall",
+          "ask": "Bearing (crushing) stress for $n$ pins/rivets and average bearing pressure on a journal",
+          "reveal": "Bearing stress: $$\\sigma_b = \\frac{P}{d t n}$$ Bearing pressure (members in relative motion): $$p_b = \\frac{P}{l d}$$ both computed on the projected rectangular area."
+        },
+        {
+          "id": "SS1F5",
+          "type": "recall",
+          "ask": "Normal stress and shear stress on an inclined plane whose normal makes angle $\\theta$ with an axially loaded bar",
+          "reveal": "$$\\sigma_\\theta = \\sigma_0 \\cos^2\\theta, \\quad \\tau_\\theta = \\sigma_0 \\sin\\theta\\cos\\theta = \\frac{\\sigma_0}{2}\\sin 2\\theta$$ where $\\sigma_0 = P/A$ and $\\tau_{\\max} = \\sigma_0/2$ at $\\theta = 45^\\circ$."
+        },
+        {
+          "id": "SS1F6",
+          "type": "recall",
+          "ask": "Factor of safety $N$ and allowable stress $\\sigma_{\\text{all}}$",
+          "reveal": "$$N = \\frac{\\sigma_{\\text{fail}}}{\\sigma_{\\text{all}}}, \\quad \\sigma_{\\text{all}} = \\frac{\\sigma_{\\text{fail}}}{N}$$ Use yield stress $\\sigma_y$ for ductile materials and ultimate stress $\\sigma_u$ for brittle materials."
+        },
+        {
+          "id": "SS1F7",
+          "type": "recall",
+          "ask": "Percent elongation and percent reduction in area from a tensile test",
+          "reveal": "$$\\text{Percent elongation} = \\frac{L_f - L_0}{L_0} \\times 100\\%, \\quad \\text{Percent RA} = \\frac{A_0 - A_f}{A_0} \\times 100\\%$$ using original gauge length $L_0$ and original area $A_0$ in the denominators."
+        },
+        {
+          "id": "SS1F8",
+          "type": "recall",
+          "ask": "Axial elastic strain energy $U$, modulus of resilience $u_r$, and shear strain energy per unit volume",
+          "reveal": "$$U = \\frac{\\sigma^2}{2E}V, \\quad u_r = \\frac{\\sigma_{pl}^2}{2E} \\approx \\frac{\\sigma_y^2}{2E}, \\quad u_{\\text{shear}} = \\frac{\\tau^2}{2G}$$ with $U$ in J ($\\text{N}\\cdot\\text{m}$) and $u_r$ in $\\text{J/m}^3$ (Pa)."
+        },
+        {
+          "id": "SS1F9",
+          "type": "recall",
+          "ask": "Poisson's ratio $\\nu$, shear strain $\\gamma$, and Hooke's law in shear",
+          "reveal": "$$\\nu = -\\frac{\\epsilon_{\\text{lat}}}{\\epsilon_{\\text{long}}}, \\quad \\gamma = \\frac{\\delta_s}{h}, \\quad \\tau = G\\gamma$$ where $G$ is the shear modulus (modulus of rigidity)."
+        },
+        {
+          "id": "SS1F10",
+          "type": "recall",
+          "ask": "Volumetric strain under uniaxial load, and the relations connecting $E$, $G$, $K$, and $\\nu$",
+          "reveal": "$$\\epsilon_v = \\epsilon(1 - 2\\nu), \\quad G = \\frac{E}{2(1+\\nu)}, \\quad K = \\frac{E}{3(1-2\\nu)}$$ Inverse forms: $$E = \\frac{9KG}{3K+G}, \\quad \\nu = \\frac{3K-2G}{2(3K+G)}$$"
+        },
+        {
+          "id": "SS1F11",
+          "type": "recall",
+          "ask": "Generalized Hooke's law for 3D normal stresses ($\\sigma_x, \\sigma_y, \\sigma_z$)",
+          "reveal": "$$\\epsilon_x = \\frac{1}{E}[\\sigma_x - \\nu(\\sigma_y + \\sigma_z)]$$ with cyclic permutations for $\\epsilon_y$ and $\\epsilon_z$, and $\\epsilon_v = \\epsilon_x + \\epsilon_y + \\epsilon_z = \\frac{1-2\\nu}{E}(\\sigma_x + \\sigma_y + \\sigma_z)$."
+        },
+        {
+          "id": "SS1F12",
+          "type": "recall",
+          "ask": "Free thermal expansion, fully restrained thermal stress, and impact stress for a weight $W$ dropped through height $h$",
+          "reveal": "$$\\delta_T = \\alpha L \\Delta T, \\quad \\sigma_{th} = E\\alpha\\Delta T$$ Impact: $$\\sigma_i = \\frac{W}{A}\\left(1 + \\sqrt{1 + \\frac{2hAE}{WL}}\\right) = \\sigma_{st}\\left(1 + \\sqrt{1 + \\frac{2h}{\\delta_{st}}}\\right)$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "SS1P1",
+          "type": "numeric",
+          "vars": {
+            "Ptot": {
+              "min": 1200,
+              "max": 4800,
+              "step": 200
+            },
+            "sall": {
+              "min": 65,
+              "max": 120,
+              "step": 5
+            },
+            "E": {
+              "pick": [
+                190,
+                200,
+                205,
+                210
+              ]
+            },
+            "L": {
+              "min": 1.5,
+              "max": 4.0,
+              "step": 0.25
+            }
+          },
+          "calc": {
+            "P1": "Ptot*1000/2",
+            "A": "P1/sall",
+            "d": "sqrt(4*A/pi)",
+            "delta": "sall*(L*1000)/(E*1000)"
+          },
+          "ensure": [
+            "d > 60",
+            "d < 250",
+            "delta > 0.3",
+            "delta < 3.0"
+          ],
+          "stem": "A hydraulic press exerts a total tensile load of {{Ptot}} kN carried equally by two identical steel tie rods, each {{L:2}} m long. The allowable tensile stress is {{sall}} MPa and $E = {{E}}$ GPa.",
+          "parts": [
+            {
+              "ask": "Find the minimum required diameter of each rod in mm.",
+              "hint": "Each rod carries $P_1 = P_{\\text{tot}}/2$; use $A = P_1/\\sigma_{\\text{all}}$ and $d = \\sqrt{4A/\\pi}$.",
+              "work": "$P_1 = {{Ptot}}\\times 1000/2 = {{P1:0}}\\text{ N}$, $A = {{P1:0}}/{{sall}} = {{A:1}}\\text{ mm}^2$, $d = \\sqrt{4({{A:1}})/\\pi} = {{d:2}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "d",
+                  "value": "d",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the axial elongation of each rod in mm at the allowable stress.",
+              "hint": "Use $\\delta = \\sigma_{\\text{all}} L / E$ with $L$ in mm and $E$ in MPa.",
+              "work": "$\\delta = ({{sall}})({{L:2}}\\times 1000)/({{E}}\\times 1000) = {{delta:3}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "delta",
+                  "value": "delta",
+                  "unit": "mm",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SS1P2",
+          "type": "numeric",
+          "vars": {
+            "d": {
+              "min": 25,
+              "max": 80,
+              "step": 5
+            },
+            "t": {
+              "min": 4,
+              "max": 16,
+              "step": 1
+            },
+            "tau_u": {
+              "min": 260,
+              "max": 420,
+              "step": 20
+            },
+            "sc": {
+              "pick": [
+                900,
+                1000,
+                1100,
+                1200,
+                1300
+              ]
+            }
+          },
+          "calc": {
+            "A_sh": "pi*d*t",
+            "P_kN": "A_sh*tau_u/1000",
+            "d_min": "4*t*tau_u/sc"
+          },
+          "ensure": [
+            "d > d_min",
+            "P_kN > 50",
+            "P_kN < 1500"
+          ],
+          "stem": "A circular hole of diameter {{d}} mm is to be punched in a steel plate {{t}} mm thick having an ultimate shear strength $\\tau_u = {{tau_u}}$ MPa. The punch material has an allowable compressive stress $\\sigma_c = {{sc}}$ MPa.",
+          "parts": [
+            {
+              "ask": "Find the force required to punch the hole in kN.",
+              "hint": "The sheared area is the cylindrical slug surface $A = \\pi d t$, and $P = \\pi d t \\tau_u$.",
+              "work": "$A = \\pi({{d}})({{t}}) = {{A_sh:2}}\\text{ mm}^2$; $P = ({{A_sh:2}})({{tau_u}})/1000 = {{P_kN:2}}\\text{ kN}$.",
+              "answers": [
+                {
+                  "label": "P",
+                  "value": "P_kN",
+                  "unit": "kN",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the smallest hole diameter that can be punched in this plate in mm.",
+              "hint": "Equate punching force to punch compressive capacity: $d_{\\min} = 4 t \\tau_u / \\sigma_c$.",
+              "work": "$d_{\\min} = 4({{t}})({{tau_u}})/({{sc}}) = {{d_min:2}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "d_min",
+                  "value": "d_min",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SS1P3",
+          "type": "numeric",
+          "vars": {
+            "P": {
+              "min": 30,
+              "max": 120,
+              "step": 5
+            },
+            "dp": {
+              "min": 16,
+              "max": 36,
+              "step": 2
+            },
+            "te": {
+              "min": 16,
+              "max": 34,
+              "step": 2
+            },
+            "tc": {
+              "min": 8,
+              "max": 18,
+              "step": 1
+            }
+          },
+          "calc": {
+            "tau": "(P*1000)/(2*(pi/4)*dp^2)",
+            "sb_eye": "(P*1000)/(dp*te)",
+            "sb_clevis": "(P*1000)/(2*dp*tc)"
+          },
+          "ensure": [
+            "tau >= 25",
+            "tau <= 120",
+            "sb_eye >= 40",
+            "sb_eye <= 220",
+            "sb_clevis >= 40",
+            "sb_clevis <= 220"
+          ],
+          "stem": "A rod eye of thickness {{te}} mm is connected to a clevis made of two plates, each {{tc}} mm thick, by a {{dp}} mm diameter pin in double shear. The joint carries an axial pull of {{P}} kN.",
+          "parts": [
+            {
+              "ask": "Find the average shear stress in the pin in MPa.",
+              "hint": "In double shear, two cross-sections resist the load: $\\tau = P / [2(\\pi/4)d_p^2]$.",
+              "work": "$\\tau = ({{P}}\\times 1000)/[2(\\pi/4)({{dp}})^2] = {{tau:2}}\\text{ MPa}$.",
+              "answers": [
+                {
+                  "label": "tau",
+                  "value": "tau",
+                  "unit": "MPa",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the bearing stress on the rod eye and on the clevis plates in MPa.",
+              "hint": "Use projected area $d_p t_e$ for the eye and $2 d_p t_c$ for the two clevis plates.",
+              "work": "Eye: $\\sigma_{b,e} = ({{P}}\\times 1000)/[({{dp}})({{te}})] = {{sb_eye:2}}\\text{ MPa}$. Clevis: $\\sigma_{b,c} = ({{P}}\\times 1000)/[2({{dp}})({{tc}})] = {{sb_clevis:2}}\\text{ MPa}$.",
+              "answers": [
+                {
+                  "label": "sigma_b,eye",
+                  "value": "sb_eye",
+                  "unit": "MPa",
+                  "dp": 2
+                },
+                {
+                  "label": "sigma_b,clevis",
+                  "value": "sb_clevis",
+                  "unit": "MPa",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SS1P4",
+          "type": "numeric",
+          "vars": {
+            "b": {
+              "min": 15,
+              "max": 40,
+              "step": 5
+            },
+            "P": {
+              "min": 25,
+              "max": 180,
+              "step": 5
+            },
+            "theta": {
+              "min": 15,
+              "max": 70,
+              "step": 5
+            }
+          },
+          "calc": {
+            "s0": "(P*1000)/(b^2)",
+            "s_th": "s0*(cosd(theta))^2",
+            "t_th": "s0*sind(theta)*cosd(theta)"
+          },
+          "ensure": [
+            "s0 >= 40",
+            "s0 <= 220",
+            "abs((theta) - (45)) > 1e-9"
+          ],
+          "stem": "A square bar of side {{b}} mm carries an axial tensile load of {{P}} kN. Consider an inclined plane whose normal makes an angle $\\theta = {{theta}}^\\circ$ with the bar axis.",
+          "parts": [
+            {
+              "ask": "Find the normal stress $\\sigma_\\theta$ and shear stress $\\tau_\\theta$ on the inclined plane in MPa.",
+              "hint": "First find $\\sigma_0 = P/b^2$, then $\\sigma_\\theta = \\sigma_0\\cos^2\\theta$ and $\\tau_\\theta = \\sigma_0\\sin\\theta\\cos\\theta$.",
+              "work": "$\\sigma_0 = ({{P}}\\times 1000)/({{b}})^2 = {{s0:2}}\\text{ MPa}$; $\\sigma_\\theta = {{s0:2}}\\cos^2({{theta}}^\\circ) = {{s_th:2}}\\text{ MPa}$; $\\tau_\\theta = {{s0:2}}\\sin({{theta}}^\\circ)\\cos({{theta}}^\\circ) = {{t_th:2}}\\text{ MPa}$.",
+              "answers": [
+                {
+                  "label": "sigma_theta",
+                  "value": "s_th",
+                  "unit": "MPa",
+                  "dp": 2
+                },
+                {
+                  "label": "tau_theta",
+                  "value": "t_th",
+                  "unit": "MPa",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SS1P5",
+          "type": "numeric",
+          "vars": {
+            "d0": {
+              "pick": [
+                12,
+                14,
+                16,
+                18,
+                20
+              ]
+            },
+            "L0": {
+              "pick": [
+                40,
+                50,
+                60,
+                80,
+                100
+              ]
+            },
+            "sy_target": {
+              "min": 220,
+              "max": 340,
+              "step": 10
+            },
+            "ratio_u": {
+              "min": 1.45,
+              "max": 1.85,
+              "step": 0.05
+            },
+            "elong_frac": {
+              "min": 0.18,
+              "max": 0.42,
+              "step": 0.02
+            },
+            "neck_ratio": {
+              "min": 0.68,
+              "max": 0.84,
+              "step": 0.02
+            }
+          },
+          "calc": {
+            "A0": "(pi/4)*d0^2",
+            "Py": "round(sy_target*A0/1000, 1)",
+            "Pu": "round(sy_target*ratio_u*A0/1000, 1)",
+            "Lf": "round(L0*(1 + elong_frac), 1)",
+            "df": "round(d0*neck_ratio, 1)",
+            "sy": "(Py*1000)/A0",
+            "su": "(Pu*1000)/A0",
+            "elong": "((Lf - L0)/L0)*100",
+            "Af": "(pi/4)*df^2",
+            "ra": "((A0 - Af)/A0)*100"
+          },
+          "ensure": [
+            "Pu > Py + 10",
+            "Lf > L0 + 5",
+            "df < d0 - 1.5",
+            "ra > 25",
+            "ra < 65"
+          ],
+          "stem": "A mild steel tensile specimen of original diameter {{d0}} mm and gauge length {{L0}} mm yields at a load of {{Py:1}} kN and reaches a maximum load of {{Pu:1}} kN. After fracture, the final gauge length is {{Lf:1}} mm and the neck diameter is {{df:1}} mm.",
+          "parts": [
+            {
+              "ask": "Find the engineering yield stress $\\sigma_y$ and ultimate stress $\\sigma_u$ in MPa.",
+              "hint": "Divide both loads by the original cross-sectional area $A_0 = (\\pi/4)d_0^2$.",
+              "work": "$A_0 = (\\pi/4)({{d0}})^2 = {{A0:2}}\\text{ mm}^2$; $\\sigma_y = ({{Py:1}}\\times 1000)/{{A0:2}} = {{sy:1}}\\text{ MPa}$; $\\sigma_u = ({{Pu:1}}\\times 1000)/{{A0:2}} = {{su:1}}\\text{ MPa}$.",
+              "answers": [
+                {
+                  "label": "sigma_y",
+                  "value": "sy",
+                  "unit": "MPa",
+                  "dp": 1
+                },
+                {
+                  "label": "sigma_u",
+                  "value": "su",
+                  "unit": "MPa",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the percent elongation and percent reduction in area.",
+              "hint": "Use original gauge length $L_0$ and original area $A_0$ in the denominators.",
+              "work": "$\\text{Elongation} = (({{Lf:1}} - {{L0}})/{{L0}})\\times 100 = {{elong:1}}\\%$; $A_f = (\\pi/4)({{df:1}})^2 = {{Af:2}}\\text{ mm}^2$; $\\text{RA} = (({{A0:2}} - {{Af:2}})/{{A0:2}})\\times 100 = {{ra:1}}\\%$.",
+              "answers": [
+                {
+                  "label": "Elongation",
+                  "value": "elong",
+                  "unit": "%",
+                  "dp": 1
+                },
+                {
+                  "label": "RA",
+                  "value": "ra",
+                  "unit": "%",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SS1P6",
+          "type": "numeric",
+          "vars": {
+            "E": {
+              "pick": [
+                70,
+                100,
+                110,
+                190,
+                200,
+                210
+              ]
+            },
+            "nu": {
+              "min": 0.25,
+              "max": 0.35,
+              "step": 0.01
+            },
+            "sx": {
+              "min": 60,
+              "max": 180,
+              "step": 10
+            },
+            "sy_comp": {
+              "min": 30,
+              "max": 140,
+              "step": 10
+            }
+          },
+          "calc": {
+            "sy": "-sy_comp",
+            "G": "E/(2*(1+nu))",
+            "K": "E/(3*(1-2*nu))",
+            "ex_u": "1000*(sx - nu*sy)/E",
+            "ey_u": "1000*(sy - nu*sx)/E",
+            "ez_u": "1000*(-nu*(sx + sy))/E"
+          },
+          "ensure": [
+            "abs((sx) - (sy_comp)) > 1e-9",
+            "abs(ez_u) >= 15"
+          ],
+          "stem": "An isotropic metal element with $E = {{E}}$ GPa and $\\nu = {{nu:2}}$ is in plane stress ($\\sigma_z = 0$) under $\\sigma_x = {{sx}}$ MPa (tension) and $\\sigma_y = -{{sy_comp}}$ MPa (compression).",
+          "parts": [
+            {
+              "ask": "Find the shear modulus $G$ and bulk modulus $K$ in GPa.",
+              "hint": "Use $G = E/[2(1+\\nu)]$ and $K = E/[3(1-2\\nu)]$.",
+              "work": "$G = {{E}}/[2(1 + {{nu:2}})] = {{G:2}}\\text{ GPa}$; $K = {{E}}/[3(1 - 2({{nu:2}}))] = {{K:2}}\\text{ GPa}$.",
+              "answers": [
+                {
+                  "label": "G",
+                  "value": "G",
+                  "unit": "GPa",
+                  "dp": 2
+                },
+                {
+                  "label": "K",
+                  "value": "K",
+                  "unit": "GPa",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the three normal strains $\\epsilon_x$, $\\epsilon_y$, and $\\epsilon_z$ in microstrain ($10^{-6}$).",
+              "hint": "Use generalized Hooke's law with $\\sigma_z = 0$: $\\epsilon_x = (\\sigma_x - \\nu\\sigma_y)/E$, $\\epsilon_y = (\\sigma_y - \\nu\\sigma_x)/E$, $\\epsilon_z = -\\nu(\\sigma_x + \\sigma_y)/E$, then multiply by $10^6$ (or $1000/E_{\\text{GPa}}$).",
+              "work": "$\\epsilon_x = 1000[{{sx}} - {{nu:2}}(-{{sy_comp}})]/{{E}} = {{ex_u:1}}\\ \\mu\\varepsilon$; $\\epsilon_y = 1000[-{{sy_comp}} - {{nu:2}}({{sx}})]/{{E}} = {{ey_u:1}}\\ \\mu\\varepsilon$; $\\epsilon_z = 1000[-{{nu:2}}({{sx}} - {{sy_comp}})]/{{E}} = {{ez_u:1}}\\ \\mu\\varepsilon$.",
+              "answers": [
+                {
+                  "label": "eps_x",
+                  "value": "ex_u",
+                  "unit": "microstrain",
+                  "dp": 1
+                },
+                {
+                  "label": "eps_y",
+                  "value": "ey_u",
+                  "unit": "microstrain",
+                  "dp": 1,
+                  "neg": true
+                },
+                {
+                  "label": "eps_z",
+                  "value": "ez_u",
+                  "unit": "microstrain",
+                  "dp": 1,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SS1P7",
+          "type": "numeric",
+          "vars": {
+            "W": {
+              "min": 400,
+              "max": 2400,
+              "step": 100
+            },
+            "h": {
+              "min": 15,
+              "max": 100,
+              "step": 5
+            },
+            "d": {
+              "min": 12,
+              "max": 30,
+              "step": 2
+            },
+            "L": {
+              "min": 1.5,
+              "max": 5.0,
+              "step": 0.5
+            },
+            "E": {
+              "pick": [
+                190,
+                200,
+                210
+              ]
+            }
+          },
+          "calc": {
+            "A": "(pi/4)*d^2",
+            "s_st": "W/A",
+            "d_st": "W*(L*1000)/(A*(E*1000))",
+            "n_imp": "1 + sqrt(1 + 2*h/d_st)",
+            "s_i": "s_st*n_imp"
+          },
+          "ensure": [
+            "s_i >= 30",
+            "s_i <= 260",
+            "d_st >= 0.01"
+          ],
+          "stem": "A weight of {{W}} N falls through a free-fall height of {{h}} mm onto a collar at the bottom end of a vertical round steel rod of diameter {{d}} mm, length {{L:1}} m, and $E = {{E}}$ GPa.",
+          "parts": [
+            {
+              "ask": "Find the static stress $\\sigma_{st}$ in MPa and static elongation $\\delta_{st}$ in mm.",
+              "hint": "Use $A = (\\pi/4)d^2$, $\\sigma_{st} = W/A$, and $\\delta_{st} = WL/(AE)$.",
+              "work": "$A = (\\pi/4)({{d}})^2 = {{A:2}}\\text{ mm}^2$; $\\sigma_{st} = {{W}}/{{A:2}} = {{s_st:3}}\\text{ MPa}$; $\\delta_{st} = ({{W}})({{L:1}}\\times 1000)/[({{A:2}})({{E}}\\times 1000)] = {{d_st:4}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "sigma_st",
+                  "value": "s_st",
+                  "unit": "MPa",
+                  "dp": 3
+                },
+                {
+                  "label": "delta_st",
+                  "value": "d_st",
+                  "unit": "mm",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find the impact factor $n$ and the maximum instantaneous impact stress $\\sigma_i$ in MPa.",
+              "hint": "Use $n = 1 + \\sqrt{1 + 2h/\\delta_{st}}$ and $\\sigma_i = n\\sigma_{st}$.",
+              "work": "$n = 1 + \\sqrt{1 + 2({{h}})/{{d_st:4}}} = {{n_imp:2}}$; $\\sigma_i = ({{n_imp:2}})({{s_st:3}}) = {{s_i:1}}\\text{ MPa}$.",
+              "answers": [
+                {
+                  "label": "n",
+                  "value": "n_imp",
+                  "unit": "",
+                  "dp": 2
+                },
+                {
+                  "label": "sigma_i",
+                  "value": "s_i",
+                  "unit": "MPa",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "SS1T1",
+          "type": "recall",
+          "ask": "Normal stress versus shear stress",
+          "reveal": "Normal stress ($\\sigma = P/A$) acts perpendicular to the resisting cross-section (tension or compression); shear stress ($\\tau = V/A$) acts tangentially, parallel to the resisting section."
+        },
+        {
+          "id": "SS1T2",
+          "type": "recall",
+          "ask": "Bearing (crushing) stress versus bearing pressure",
+          "reveal": "Both are localized compressive stresses on the projected contact area ($d t$ or $l d$). Bearing stress applies to contacting members at rest (rivet and plate), while bearing pressure applies to members in relative motion (journal and bearing)."
+        },
+        {
+          "id": "SS1T3",
+          "type": "recall",
+          "ask": "Proportional limit versus elastic limit",
+          "reveal": "The proportional limit is the highest stress at which stress remains linearly proportional to strain (Hooke's law ends). The elastic limit is the highest stress that produces no permanent set upon unloading."
+        },
+        {
+          "id": "SS1T4",
+          "type": "recall",
+          "ask": "0.2 percent offset yield strength",
+          "reveal": "The yield stress defined for metals without a sharp yield point (such as aluminium alloys) by drawing a line parallel to the elastic slope from strain $0.002$ ($0.2\\%$) to intersect the stress-strain curve."
+        },
+        {
+          "id": "SS1T5",
+          "type": "recall",
+          "ask": "Engineering (nominal) stress versus true stress",
+          "reveal": "Engineering stress divides load by the original cross-sectional area $A_0$; true stress divides load by the actual instantaneous area, so after necking true stress keeps rising even as engineering stress drops."
+        },
+        {
+          "id": "SS1T6",
+          "type": "recall",
+          "ask": "Ductile material versus brittle material",
+          "reveal": "A ductile material (mild steel, aluminium, copper) undergoes large plastic deformation before fracture (typically $> 5\\%$ elongation). A brittle material (cast iron, glass, concrete) fractures with little plastic strain and has no useful yield point."
+        },
+        {
+          "id": "SS1T7",
+          "type": "recall",
+          "ask": "Proof resilience and modulus of resilience",
+          "reveal": "Proof resilience is the maximum elastic strain energy a body can store up to the elastic limit. Modulus of resilience ($u_r = \\sigma_{pl}^2/2E$) is proof resilience per unit volume, measuring shock absorption without permanent deformation."
+        },
+        {
+          "id": "SS1T8",
+          "type": "recall",
+          "ask": "Modulus of toughness",
+          "reveal": "The total strain energy per unit volume absorbed up to fracture, equal to the entire area under the stress-strain curve. It measures a material's ability to absorb energy through plastic deformation without breaking."
+        },
+        {
+          "id": "SS1T9",
+          "type": "recall",
+          "ask": "Poisson's ratio ($\\nu$)",
+          "reveal": "Within the elastic range, the negative ratio of lateral (transverse) strain to longitudinal (axial) strain under uniaxial stress: $\\nu = -\\epsilon_{\\text{lat}}/\\epsilon_{\\text{long}}$."
+        },
+        {
+          "id": "SS1T10",
+          "type": "recall",
+          "ask": "Volumetric strain (dilatation) and bulk modulus ($K$)",
+          "reveal": "Volumetric strain is the change in volume divided by original volume ($\\epsilon_v = \\delta V/V = \\epsilon_x + \\epsilon_y + \\epsilon_z$). Bulk modulus is the ratio of equal hydrostatic stress on all faces to the resulting volumetric strain ($K = \\sigma/\\epsilon_v$)."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "SS1C1",
+          "type": "recall",
+          "ask": "For the same load and allowable shear stress, how does a pin's required diameter in double shear compare with single shear?",
+          "reveal": "Double shear provides two resisting planes, doubling the shear area, so the required pin diameter is $1/\\sqrt{2} \\approx 0.707$ times the single-shear diameter."
+        },
+        {
+          "id": "SS1C2",
+          "type": "recall",
+          "ask": "Why is the bearing area of a pin in a plate taken as $d \\times t$ rather than $\\pi d t$?",
+          "reveal": "The resultant of the contact pressure in the direction of the load acts over the projected flat rectangle $d \\times t$. By contrast, $\\pi d t$ is the cylindrical shear surface cut during punching."
+        },
+        {
+          "id": "SS1C3",
+          "type": "recall",
+          "ask": "At what plane angle does maximum shear stress occur in a bar under pure axial tension, and what is its magnitude?",
+          "reveal": "Maximum shear stress occurs on planes at $45^\\circ$ to the bar axis with magnitude $\\tau_{\\max} = \\sigma_0/2$, which is why ductile mild steel exhibits $45^\\circ$ slip lines when pulled."
+        },
+        {
+          "id": "SS1C4",
+          "type": "recall",
+          "ask": "How does the failure-stress basis for the factor of safety differ between mild steel, cast iron, and aluminium?",
+          "reveal": "Mild steel (ductile with a clear yield) uses yield stress; cast iron (brittle) uses ultimate stress; aluminium (ductile with no sharp yield point) uses its $0.2\\%$ offset yield strength."
+        },
+        {
+          "id": "SS1C5",
+          "type": "recall",
+          "ask": "What is the theoretical range of Poisson's ratio $\\nu$ for an isotropic elastic solid, and what happens to $K$ as $\\nu \\to 0.5$?",
+          "reveal": "For an isotropic elastic solid, $-1 < \\nu \\le 0.5$ (ordinary engineering materials lie between $0$ and $0.5$). As $\\nu \\to 0.5$, the material becomes incompressible and the bulk modulus $K = E/[3(1-2\\nu)]$ approaches infinity."
+        },
+        {
+          "id": "SS1C6",
+          "type": "recall",
+          "ask": "In a thin plate under plane stress ($\\sigma_z = 0$), is the out-of-plane strain $\\epsilon_z$ equal to zero?",
+          "reveal": "No. Because of Poisson's effect, $\\epsilon_z = -(\\nu/E)(\\sigma_x + \\sigma_y) \\ne 0$, so the plate still thins or thickens. Only in plane strain is $\\epsilon_z = 0$, which requires $\\sigma_z = \\nu(\\sigma_x + \\sigma_y)$."
+        },
+        {
+          "id": "SS1C7",
+          "type": "recall",
+          "ask": "Does the thermal stress in a fully restrained uniform bar depend on its length $L$?",
+          "reveal": "No. While free thermal expansion $\\delta_T = \\alpha L \\Delta T$ is proportional to $L$, the restrained thermal stress $\\sigma_{th} = E\\alpha\\Delta T$ is independent of length (heating causes compression, cooling causes tension)."
+        },
+        {
+          "id": "SS1C8",
+          "type": "recall",
+          "ask": "How do stress and strain energy change under a suddenly applied load ($h = 0$) compared to a gradual load, and why does a longer bar resist impact better?",
+          "reveal": "A suddenly applied load produces twice the stress ($2W/A$) and four times the strain energy at maximum extension compared to a gradual load. A longer bar has larger static deflection $\\delta_{st}$ and volume $V$, lowering the impact factor and spreading impact energy over more material."
+        }
+      ]
+    }
+  ]
+}

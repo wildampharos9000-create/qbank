@@ -1,0 +1,1082 @@
+{
+  "id": "emgmt-project-scheduling-cpm-and-pert",
+  "title": "Project Scheduling (CPM and PERT), Operations, and Inventory Control (EOQ)",
+  "lesson": "Project Scheduling (CPM and PERT), Operations, and Inventory Control (EOQ)",
+  "subject": "Engineering Management",
+  "reviewer": "Project Scheduling (CPM and PERT), Operations, and Inventory Control (EOQ) - Reviewer",
+  "solvingGuide": "## Spot it\n- Activity table with single durations and predecessors: CPM forward/backward pass and floats.\n- Three-time estimates $(a, m, b)$: PERT expected time, critical-path variance, and normal $Z$-score.\n- Normal vs crash times/costs with daily indirect cost: cost slope $S_c$ and least-cost crashing.\n- Design vs effective capacity or multi-site fixed/variable costs: $U$, $E$, and crossover $Q_{ij}^*$.\n- Available minutes/day + task list, or $n$ jobs on 2 machines: line balancing or Johnson's Rule.\n- Annual demand $D$, setup/order cost $S$, holding cost $H$ (or $ic$), optional $p$, $\\sigma_d$, $\\sigma_{LT}$, or Kanban: EOQ, EPQ, discounts, ROP, or $N_k$.\n\n## 3-Minute Steps\n1. **CPM:** Forward pass takes **MAX** at merges ($\\text{EF}=\\text{ES}+d$); backward pass takes **MIN** at bursts ($\\text{LS}=\\text{LF}-d$). $TF=\\text{LS}-\\text{ES}$; $FF=\\min(\\text{ES}_{\\text{succ}})-\\text{EF}$.\n2. **PERT:** Compute $t_e=(a+4m+b)/6$ and $\\sigma^2=((b-a)/6)^2$. Sum $t_e$ and $\\sigma^2$ along the critical path only; $\\sigma_T=\\sqrt{\\sum \\sigma_i^2}$; $Z=(D-T_E)/\\sigma_T$.\n3. **Crashing:** Rank critical activities by $S_c=(C_c-C_n)/(t_n-t_c)$. Crash cheapest critical task 1 day at a time; once two paths tie, crash a common task or one per path. Stop for least cost when marginal crash cost exceeds daily indirect cost.\n4. **Operations & Line Balance:** $U=\\text{Actual}/\\text{Design}$, $E=\\text{Actual}/\\text{Effective}$, $Q_{ij}^*=(F_j-F_i)/(v_i-v_j)$, $CT=\\text{Avail Time}/D$, $N_{\\min}=\\lceil \\sum t_i/CT \\rceil$. For Johnson's Rule, smallest time on M1 goes first, on M2 goes last.\n5. **EOQ / EPQ / ROP:** Match time units first ($D$ and $H$ annual; $d$ and $p$ same unit). $Q^*=\\sqrt{2DS/H}$; EPQ divides $H$ by $(1-d/p)$; discounts must compare $Dc + DS/Q + QH/2$. $\\text{ROP}=\\bar{d}\\bar{L}+Z\\sigma_L$; $N_k=\\lceil dL(1+\\alpha)/C \\rceil$.\n\n## Traps\n- Mixing MAX on forward pass with MIN on backward pass, or crashing only one of two tied critical paths.\n- Adding PERT standard deviations instead of variances, or including non-critical variances in $\\sigma_T^2$.\n- Swapping utilization (design capacity) and efficiency (effective capacity), or multiplying design capacity by $E$.\n- Rounding $N_{\\min}$ or Kanban count $N_k$ down instead of up.\n- Leaving $H$ as a decimal rate $i$ instead of $H=ic$, omitting $Dc$ in quantity discounts, or using $\\sigma_d L$ instead of $\\sigma_d\\sqrt{L}$.\n\n## Sanity check\n- Critical path is the longest path ($TF=0$); $0 \\le IF \\le FF \\le TF$; $P(T \\le T_E)=50\\%$.\n- $E \\ge U$ always; at pure EOQ, annual ordering cost equals annual holding cost; $Q_p^* > Q^*$; $\\text{ROP} > \\bar{d}\\bar{L}$ for CSL $> 50\\%$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "PSF1",
+          "type": "recall",
+          "ask": "CPM forward pass ($\\text{ES}_j, \\text{EF}_j$) and backward pass ($\\text{LF}_i, \\text{LS}_i$) equations",
+          "reveal": "$$\\text{ES}_j = \\max_{i \\in \\text{Pred}(j)}(\\text{EF}_i), \\quad \\text{EF}_j = \\text{ES}_j + d_j$$ $$\\text{LF}_i = \\min_{k \\in \\text{Succ}(i)}(\\text{LS}_k), \\quad \\text{LS}_i = \\text{LF}_i - d_i$$ Start at $\\text{ES} = 0$; end at $\\text{LF} = T = \\max(\\text{EF})$."
+        },
+        {
+          "id": "PSF2",
+          "type": "recall",
+          "ask": "CPM four float formulas ($TF, FF, INTF, IF$) and their ordering",
+          "reveal": "$$TF = \\text{LS} - \\text{ES} = \\text{LF} - \\text{EF}, \\quad FF = \\min(\\text{ES}_{\\text{succ}}) - \\text{EF}, \\quad INTF = TF - FF$$ $$IF = \\max\\left(0,\\ \\min(\\text{ES}_{\\text{succ}}) - \\max(\\text{LF}_{\\text{pred}}) - d\\right)$$ Always $0 \\le IF \\le FF \\le TF$ (in time units)."
+        },
+        {
+          "id": "PSF3",
+          "type": "recall",
+          "ask": "PERT activity expected duration $t_e$, standard deviation $\\sigma$, and variance $\\sigma^2$",
+          "reveal": "$$t_e = \\frac{a + 4m + b}{6}, \\qquad \\sigma = \\frac{b - a}{6}, \\qquad \\sigma^2 = \\left(\\frac{b - a}{6}\\right)^2$$ where $a$ is optimistic, $m$ is most likely, and $b$ is pessimistic time."
+        },
+        {
+          "id": "PSF4",
+          "type": "recall",
+          "ask": "PERT critical-path standard deviation $\\sigma_T$, completion $Z$-score, and confidence deadline $D$",
+          "reveal": "$$\\sigma_T = \\sqrt{\\sum_{i \\in \\text{CP}} \\sigma_i^2}, \\qquad Z = \\frac{D - T_E}{\\sigma_T}, \\qquad D = T_E + Z_{\\alpha}\\sigma_T$$ Upper-tail $Z$: $90\\% = 1.282$, $95\\% = 1.645$, $97.5\\% = 1.960$, $99\\% = 2.326$."
+        },
+        {
+          "id": "PSF5",
+          "type": "recall",
+          "ask": "Schedule crashing cost slope $S_c$ and maximum crash time $\\Delta t_{\\max}$",
+          "reveal": "$$S_c = \\frac{C_c - C_n}{t_n - t_c}, \\qquad \\Delta t_{\\max} = t_n - t_c$$ with $S_c$ in currency per time unit (e.g., PHP/day)."
+        },
+        {
+          "id": "PSF6",
+          "type": "recall",
+          "ask": "Capacity utilization $U$, efficiency $E$, and expected output",
+          "reveal": "$$U = \\frac{\\text{Actual Output}}{\\text{Design Capacity}}, \\qquad E = \\frac{\\text{Actual Output}}{\\text{Effective Capacity}}, \\qquad \\text{Expected Output} = (\\text{Effective Capacity}) \\times E$$ Always $E \\ge U$ because effective capacity $\\le$ design capacity."
+        },
+        {
+          "id": "PSF7",
+          "type": "recall",
+          "ask": "Break-even volume $Q_{\\text{BE}}$, two-site crossover volume $Q_{ij}^*$, and center of gravity $(\\bar{x}, \\bar{y})$",
+          "reveal": "$$Q_{\\text{BE}} = \\frac{F}{P - v}, \\qquad Q_{ij}^* = \\frac{F_j - F_i}{v_i - v_j}, \\qquad \\bar{x} = \\frac{\\sum w_i x_i}{\\sum w_i}, \\quad \\bar{y} = \\frac{\\sum w_i y_i}{\\sum w_i}$$"
+        },
+        {
+          "id": "PSF8",
+          "type": "recall",
+          "ask": "Assembly-line cycle time $CT$, theoretical minimum stations $N_{\\min}$, line efficiency $\\eta_{\\text{line}}$, and balance delay",
+          "reveal": "$$CT = \\frac{\\text{Available Time}}{D}, \\quad N_{\\min} = \\left\\lceil \\frac{\\sum t_i}{CT} \\right\\rceil, \\quad \\eta_{\\text{line}} = \\frac{\\sum t_i}{N_{\\text{actual}} \\cdot CT} \\times 100\\%, \\quad \\text{Balance Delay} = 100\\% - \\eta_{\\text{line}}$$"
+        },
+        {
+          "id": "PSF9",
+          "type": "recall",
+          "ask": "Little's Law relating work-in-process, throughput rate, and flow time",
+          "reveal": "$$L = \\lambda W \\qquad \\text{or} \\qquad \\text{WIP} = \\text{Throughput Rate} \\times \\text{Flow Time}$$ Valid in steady state regardless of arrival or service distribution."
+        },
+        {
+          "id": "PSF10",
+          "type": "recall",
+          "ask": "Classical EOQ lot size $Q^*$, minimum annual variable cost $TC^*$, and off-optimum sensitivity ratio",
+          "reveal": "$$Q^* = \\sqrt{\\frac{2DS}{H}}, \\qquad TC^* = \\sqrt{2DSH}, \\qquad \\frac{TC(kQ^*)}{TC^*} = \\frac{1}{2}\\left(k + \\frac{1}{k}\\right)$$ where $H = ic$ is annual holding cost per unit and $D$ is annual demand."
+        },
+        {
+          "id": "PSF11",
+          "type": "recall",
+          "ask": "Economic Production Quantity $Q_p^*$, peak stock $I_{\\max}$, and minimum annual setup plus holding cost $TC_p^*$",
+          "reveal": "$$Q_p^* = \\sqrt{\\frac{2DS}{H\\left(1 - \\frac{d}{p}\\right)}}, \\qquad I_{\\max} = Q_p^*\\left(1 - \\frac{d}{p}\\right), \\qquad TC_p^* = \\sqrt{2DSH\\left(1 - \\frac{d}{p}\\right)}$$ with $d$ and $p$ in the same time units and $p > d$."
+        },
+        {
+          "id": "PSF12",
+          "type": "recall",
+          "ask": "Stochastic reorder point $\\text{ROP}$, lead-time standard deviation $\\sigma_L$, newsvendor critical ratio, and Kanban container count $N_k$",
+          "reveal": "$$\\text{ROP} = \\bar{d}\\bar{L} + Z\\sigma_L, \\qquad \\sigma_L = \\sigma_d\\sqrt{L}\\ (\\text{fixed } L), \\qquad \\sigma_L = \\sqrt{\\bar{L}\\sigma_d^2 + \\bar{d}^2\\sigma_{LT}^2}\\ (\\text{both variable})$$ $$P(\\text{Demand} \\le Q^*) = \\frac{C_u}{C_u + C_o}, \\qquad N_k = \\left\\lceil \\frac{dL(1 + \\alpha)}{C} \\right\\rceil$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "PSP1",
+          "type": "numeric",
+          "vars": {
+            "dA": {
+              "min": 2,
+              "max": 6,
+              "step": 1
+            },
+            "dB": {
+              "min": 5,
+              "max": 9,
+              "step": 1
+            },
+            "dC": {
+              "min": 3,
+              "max": 7,
+              "step": 1
+            },
+            "dD": {
+              "min": 6,
+              "max": 10,
+              "step": 1
+            },
+            "dE": {
+              "min": 2,
+              "max": 5,
+              "step": 1
+            },
+            "dF": {
+              "min": 4,
+              "max": 8,
+              "step": 1
+            },
+            "dG": {
+              "min": 4,
+              "max": 7,
+              "step": 1
+            },
+            "dH": {
+              "min": 2,
+              "max": 5,
+              "step": 1
+            },
+            "dI": {
+              "min": 3,
+              "max": 6,
+              "step": 1
+            }
+          },
+          "calc": {
+            "EFA": "dA",
+            "EFB": "EFA + dB",
+            "EFC": "EFA + dC",
+            "EFD": "EFB + dD",
+            "ESE": "max(EFB, EFC)",
+            "EFE": "ESE + dE",
+            "ESF": "EFC",
+            "EFF": "ESF + dF",
+            "ESG": "max(EFD, EFE)",
+            "EFG": "ESG + dG",
+            "ESH": "max(EFE, EFF)",
+            "EFH": "ESH + dH",
+            "ESI": "max(EFG, EFH)",
+            "T": "ESI + dI",
+            "LSI": "T - dI",
+            "LSH": "LSI - dH",
+            "LSG": "LSI - dG",
+            "LFE": "min(LSG, LSH)",
+            "LSE": "LFE - dE",
+            "TFE": "LSE - ESE",
+            "FFE": "min(ESG, ESH) - EFE",
+            "INTFE": "TFE - FFE"
+          },
+          "ensure": [
+            "EFG > EFH",
+            "EFD > EFE",
+            "TFE >= 2",
+            "FFE >= 1",
+            "INTFE >= 1"
+          ],
+          "stem": "A mechanical plant overhaul has nine Finish-to-Start activities (durations in days): A ({{dA}}, none), B ({{dB}}, A), C ({{dC}}, A), D ({{dD}}, B), E ({{dE}}, B and C), F ({{dF}}, C), G ({{dG}}, D and E), H ({{dH}}, E and F), and I ({{dI}}, G and H).",
+          "parts": [
+            {
+              "ask": "Find the project duration $T$ in days.",
+              "hint": "Run the forward pass taking MAX at merges E, G, H, and I.",
+              "work": "$\\text{EF}_A={{EFA}}$, $\\text{EF}_B={{EFB}}$, $\\text{EF}_C={{EFC}}$, $\\text{EF}_D={{EFD}}$, $\\text{EF}_E={{EFE}}$, $\\text{EF}_F={{EFF}}$, $\\text{EF}_G={{EFG}}$, $\\text{EF}_H={{EFH}}$, $T=\\max({{EFG}},{{EFH}})+{{dI}}={{T}}\\text{ days}$.",
+              "answers": [
+                {
+                  "label": "T",
+                  "value": "T",
+                  "unit": "days",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Find the Total Float ($TF_E$) and Free Float ($FF_E$) of Activity E in days.",
+              "hint": "$TF_E = \\text{LF}_E - \\text{EF}_E$ where $\\text{LF}_E = \\min(\\text{LS}_G, \\text{LS}_H)$; $FF_E = \\min(\\text{ES}_G, \\text{ES}_H) - \\text{EF}_E$.",
+              "work": "$\\text{LS}_I={{LSI}}$, $\\text{LS}_G={{LSG}}$, $\\text{LS}_H={{LSH}}$, so $\\text{LF}_E=\\min({{LSG}},{{LSH}})={{LFE}}$ and $TF_E={{LFE}}-{{EFE}}={{TFE}}\\text{ days}$. $FF_E=\\min({{ESG}},{{ESH}})-{{EFE}}={{FFE}}\\text{ days}$.",
+              "answers": [
+                {
+                  "label": "TF_E",
+                  "value": "TFE",
+                  "unit": "days",
+                  "dp": 0
+                },
+                {
+                  "label": "FF_E",
+                  "value": "FFE",
+                  "unit": "days",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PSP2",
+          "type": "numeric",
+          "vars": {
+            "aA": {
+              "min": 2,
+              "max": 4,
+              "step": 1
+            },
+            "mA": {
+              "min": 4,
+              "max": 6,
+              "step": 1
+            },
+            "bA": {
+              "min": 6,
+              "max": 10,
+              "step": 1
+            },
+            "aB": {
+              "min": 3,
+              "max": 5,
+              "step": 1
+            },
+            "mB": {
+              "min": 6,
+              "max": 8,
+              "step": 1
+            },
+            "bB": {
+              "min": 11,
+              "max": 16,
+              "step": 1
+            },
+            "aD": {
+              "min": 5,
+              "max": 7,
+              "step": 1
+            },
+            "mD": {
+              "min": 8,
+              "max": 10,
+              "step": 1
+            },
+            "bD": {
+              "min": 11,
+              "max": 15,
+              "step": 1
+            },
+            "aF": {
+              "min": 2,
+              "max": 4,
+              "step": 1
+            },
+            "mF": {
+              "min": 5,
+              "max": 7,
+              "step": 1
+            },
+            "bF": {
+              "min": 10,
+              "max": 15,
+              "step": 1
+            },
+            "aG": {
+              "min": 2,
+              "max": 3,
+              "step": 1
+            },
+            "mG": {
+              "min": 4,
+              "max": 5,
+              "step": 1
+            },
+            "bG": {
+              "min": 6,
+              "max": 8,
+              "step": 1
+            },
+            "offset": {
+              "pick": [
+                -2,
+                -1,
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          },
+          "calc": {
+            "tA": "(aA + 4*mA + bA)/6",
+            "tB": "(aB + 4*mB + bB)/6",
+            "tD": "(aD + 4*mD + bD)/6",
+            "tF": "(aF + 4*mF + bF)/6",
+            "tG": "(aG + 4*mG + bG)/6",
+            "vA": "((bA - aA)/6)^2",
+            "vB": "((bB - aB)/6)^2",
+            "vD": "((bD - aD)/6)^2",
+            "vF": "((bF - aF)/6)^2",
+            "vG": "((bG - aG)/6)^2",
+            "TE": "tA + tB + tD + tF + tG",
+            "varT": "vA + vB + vD + vF + vG",
+            "sigT": "sqrt(varT)",
+            "Dtarget": "round(TE, 0) + offset",
+            "Z": "(Dtarget - TE)/sigT",
+            "D95": "TE + 1.645*sigT"
+          },
+          "ensure": [
+            "aA < mA",
+            "mA < bA",
+            "aB < mB",
+            "mB < bB",
+            "aD < mD",
+            "mD < bD",
+            "aF < mF",
+            "mF < bF",
+            "aG < mG",
+            "mG < bG",
+            "sigT > 1.5",
+            "abs(Z) > 0.2"
+          ],
+          "stem": "The critical path A-B-D-F-G of a turbine-generator retrofit has PERT three-time estimates $(a, m, b)$ in days: A $({{aA}}, {{mA}}, {{bA}})$, B $({{aB}}, {{mB}}, {{bB}})$, D $({{aD}}, {{mD}}, {{bD}})$, F $({{aF}}, {{mF}}, {{bF}})$, and G $({{aG}}, {{mG}}, {{bG}})$.",
+          "parts": [
+            {
+              "ask": "Find the expected project duration $T_E$ and critical-path standard deviation $\\sigma_T$ in days.",
+              "hint": "Compute $t_e=(a+4m+b)/6$ and $\\sigma^2=((b-a)/6)^2$ for each task, sum variances along the critical path, then take the square root.",
+              "work": "$T_E = {{tA:2}} + {{tB:2}} + {{tD:2}} + {{tF:2}} + {{tG:2}} = {{TE:2}}\\text{ days}$; $\\sigma_T^2 = {{varT:3}}\\text{ days}^2 \\implies \\sigma_T = \\sqrt{{{varT:3}}} = {{sigT:3}}\\text{ days}$.",
+              "answers": [
+                {
+                  "label": "T_E",
+                  "value": "TE",
+                  "unit": "days",
+                  "dp": 2
+                },
+                {
+                  "label": "sigma_T",
+                  "value": "sigT",
+                  "unit": "days",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the standard normal $Z$-score for a target deadline of $D = {{Dtarget}}$ days, and the 95% confidence deadline $D_{0.95}$ ($Z_{0.95} = 1.645$) in days.",
+              "hint": "$Z = (D - T_E)/\\sigma_T$ and $D_{0.95} = T_E + 1.645\\,\\sigma_T$.",
+              "work": "$Z = ({{Dtarget}} - {{TE:2}})/{{sigT:3}} = {{Z:3}}$; $D_{0.95} = {{TE:2}} + 1.645({{sigT:3}}) = {{D95:2}}\\text{ days}$.",
+              "answers": [
+                {
+                  "label": "Z",
+                  "value": "Z",
+                  "unit": "",
+                  "dp": 3,
+                  "neg": true
+                },
+                {
+                  "label": "D_95",
+                  "value": "D95",
+                  "unit": "days",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PSP3",
+          "type": "numeric",
+          "vars": {
+            "tnA": {
+              "min": 4,
+              "max": 6,
+              "step": 1
+            },
+            "dtA": {
+              "min": 1,
+              "max": 3,
+              "step": 1
+            },
+            "CnA": {
+              "min": 100,
+              "max": 140,
+              "step": 10
+            },
+            "SA": {
+              "min": 10,
+              "max": 19,
+              "step": 1
+            },
+            "tnB": {
+              "min": 6,
+              "max": 9,
+              "step": 1
+            },
+            "dtB": {
+              "min": 2,
+              "max": 4,
+              "step": 1
+            },
+            "CnB": {
+              "min": 180,
+              "max": 240,
+              "step": 10
+            },
+            "SB": {
+              "min": 18,
+              "max": 25,
+              "step": 1
+            },
+            "gap": {
+              "min": 1,
+              "max": 3,
+              "step": 1
+            },
+            "tnF": {
+              "min": 3,
+              "max": 5,
+              "step": 1
+            },
+            "SF": {
+              "min": 32,
+              "max": 42,
+              "step": 2
+            },
+            "Ind": {
+              "min": 24,
+              "max": 30,
+              "step": 1
+            },
+            "otherDirect": {
+              "min": 500,
+              "max": 700,
+              "step": 20
+            }
+          },
+          "calc": {
+            "tcA": "tnA - dtA",
+            "CcA": "CnA + SA*dtA",
+            "tcB": "tnB - dtB",
+            "CcB": "CnB + SB*dtB",
+            "Tnorm": "tnA + tnB + 6 + tnF",
+            "Tpath2": "Tnorm - gap",
+            "DirNorm": "CnA + CnB + otherDirect",
+            "TCnorm": "DirNorm + Ind*Tnorm",
+            "crashB": "min(dtB, gap)",
+            "Topt": "Tnorm - dtA - crashB",
+            "DirOpt": "DirNorm + SA*dtA + SB*crashB",
+            "TCopt": "DirOpt + Ind*Topt"
+          },
+          "ensure": [
+            "SA < SB",
+            "SB < Ind",
+            "Ind < SF",
+            "dtB >= gap",
+            "tcA >= 1",
+            "tcB >= 2"
+          ],
+          "stem": "A chiller-plant installation has two parallel paths: Path 1 (A-B-D-F, normal length {{Tnorm}} days) and Path 2 (A-C-E-F, normal length {{Tpath2}} days). Total normal direct cost is PHP {{DirNorm}}k and indirect overhead is PHP {{Ind}}k/day. Common activity A has normal $(t_n={{tnA}}\\text{ d}, C_n=\\text{PHP }{{CnA}}\\text{k})$ and crash $(t_c={{tcA}}\\text{ d}, C_c=\\text{PHP }{{CcA}}\\text{k})$. Path-1 activity B has normal $(t_n={{tnB}}\\text{ d}, C_n=\\text{PHP }{{CnB}}\\text{k})$ and crash $(t_c={{tcB}}\\text{ d}, C_c=\\text{PHP }{{CcB}}\\text{k})$. Common activity F has slope PHP {{SF}}k/day, while C, D, and E each have slopes above PHP {{Ind}}k/day.",
+          "parts": [
+            {
+              "ask": "Find the crash cost slopes $S_A$ and $S_B$ in PHP thousands per day.",
+              "hint": "$S_c = (C_c - C_n)/(t_n - t_c)$.",
+              "work": "$S_A = ({{CcA}} - {{CnA}})/({{tnA}} - {{tcA}}) = {{SA}}\\text{ PHP k/d}$; $S_B = ({{CcB}} - {{CnB}})/({{tnB}} - {{tcB}}) = {{SB}}\\text{ PHP k/d}$.",
+              "answers": [
+                {
+                  "label": "S_A",
+                  "value": "SA",
+                  "unit": "PHP k/d",
+                  "dp": 1
+                },
+                {
+                  "label": "S_B",
+                  "value": "SB",
+                  "unit": "PHP k/d",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the least-cost project duration $T_{\\text{opt}}$ (days) and minimum total project cost $TC_{\\text{opt}}$ (PHP thousands).",
+              "hint": "Crash A by $\\Delta t_A$ days, then crash B until Path 1 ties Path 2; once both paths are critical, check if the next day's marginal cost exceeds indirect cost PHP {{Ind}}k/day.",
+              "work": "Crash A by {{dtA}} d ($+{{SA}}\\times{{dtA}}$) and B by {{crashB}} d ($+{{SB}}\\times{{crashB}}$) so both paths reach {{Topt}} d; next day costs at least PHP {{SF}}k/d $>$ PHP {{Ind}}k/d. $TC_{\\text{opt}} = {{DirOpt}} + {{Ind}}({{Topt}}) = {{TCopt}}\\text{ PHP k}$.",
+              "answers": [
+                {
+                  "label": "T_opt",
+                  "value": "Topt",
+                  "unit": "days",
+                  "dp": 0
+                },
+                {
+                  "label": "TC_opt",
+                  "value": "TCopt",
+                  "unit": "PHP k",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PSP4",
+          "type": "numeric",
+          "vars": {
+            "Cdes": {
+              "min": 900,
+              "max": 1800,
+              "step": 100
+            },
+            "effRatio": {
+              "pick": [
+                0.75,
+                0.8,
+                0.85
+              ]
+            },
+            "actRatio": {
+              "min": 0.78,
+              "max": 0.94,
+              "step": 0.01
+            },
+            "FA": {
+              "min": 600000,
+              "max": 1200000,
+              "step": 100000
+            },
+            "FB": {
+              "min": 1300000,
+              "max": 2100000,
+              "step": 100000
+            },
+            "vA": {
+              "min": 120,
+              "max": 180,
+              "step": 10
+            },
+            "vB": {
+              "min": 80,
+              "max": 110,
+              "step": 10
+            },
+            "P": {
+              "min": 150,
+              "max": 220,
+              "step": 5
+            }
+          },
+          "calc": {
+            "Ceff": "Cdes * effRatio",
+            "Actual": "Ceff * actRatio",
+            "U": "(Actual / Cdes) * 100",
+            "E": "(Actual / Ceff) * 100",
+            "QAB": "(FB - FA) / (vA - vB)",
+            "QBE": "FB / (P - vB)"
+          },
+          "ensure": [
+            "FB > FA",
+            "vA > vB",
+            "P > vB + 25",
+            "QAB >= 5000",
+            "QAB <= 50000"
+          ],
+          "stem": "(a) A fabrication shop has design capacity {{Cdes}} brackets/day, effective capacity {{Ceff:0}} brackets/day, and actual output {{Actual:0}} brackets/day. (b) Two plant sites have annual fixed and unit variable costs: Site A ($F_A = \\text{PHP }{{FA}}$, $v_A = \\text{PHP }{{vA}}/\\text{unit}$) and Site B ($F_B = \\text{PHP }{{FB}}$, $v_B = \\text{PHP }{{vB}}/\\text{unit}$), with unit selling price $P = \\text{PHP }{{P}}/\\text{unit}$.",
+          "parts": [
+            {
+              "ask": "Find the shop's utilization $U$ (%) and efficiency $E$ (%).",
+              "hint": "$U = (\\text{Actual}/\\text{Design})\\times 100\\%$ and $E = (\\text{Actual}/\\text{Effective})\\times 100\\%$.",
+              "work": "$U = ({{Actual:0}}/{{Cdes}})\\times 100\\% = {{U:1}}\\%$; $E = ({{Actual:0}}/{{Ceff:0}})\\times 100\\% = {{E:1}}\\%$.",
+              "answers": [
+                {
+                  "label": "U",
+                  "value": "U",
+                  "unit": "%",
+                  "dp": 1
+                },
+                {
+                  "label": "E",
+                  "value": "E",
+                  "unit": "%",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the crossover volume $Q_{AB}^*$ between Sites A and B, and the break-even volume $Q_{\\text{BE}}$ for Site B (units/year).",
+              "hint": "$Q_{AB}^* = (F_B - F_A)/(v_A - v_B)$ and $Q_{\\text{BE}} = F_B/(P - v_B)$.",
+              "work": "$Q_{AB}^* = ({{FB}} - {{FA}})/({{vA}} - {{vB}}) = {{QAB:0}}\\text{ units/yr}$; $Q_{\\text{BE}} = {{FB}}/({{P}} - {{vB}}) = {{QBE:0}}\\text{ units/yr}$.",
+              "answers": [
+                {
+                  "label": "Q_AB",
+                  "value": "QAB",
+                  "unit": "units/yr",
+                  "dp": 0
+                },
+                {
+                  "label": "Q_BE",
+                  "value": "QBE",
+                  "unit": "units/yr",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PSP5",
+          "type": "numeric",
+          "vars": {
+            "Tavail": {
+              "pick": [
+                420,
+                450,
+                480
+              ]
+            },
+            "D": {
+              "min": 200,
+              "max": 360,
+              "step": 20
+            },
+            "sumT": {
+              "min": 4.2,
+              "max": 7.8,
+              "step": 0.2
+            },
+            "flowMin": {
+              "min": 12,
+              "max": 36,
+              "step": 3
+            }
+          },
+          "calc": {
+            "CT": "Tavail / D",
+            "Nraw": "sumT / CT",
+            "Nmin": "round(Nraw + 0.499999, 0)",
+            "eta": "(sumT / (Nmin * CT)) * 100",
+            "BD": "100 - eta",
+            "ratePerMin": "D / Tavail",
+            "WIP": "ratePerMin * flowMin"
+          },
+          "ensure": [
+            "Nraw > 2.1",
+            "Nraw < 7.9",
+            "abs(Nraw - round(Nraw, 0)) > 0.08",
+            "eta >= 65",
+            "eta <= 96"
+          ],
+          "stem": "A pump assembly line operates {{Tavail}} minutes/day to meet a daily demand of {{D}} units/day. The sum of all elementary task times is $\\sum t_i = {{sumT:1}}$ minutes, and the line achieves its theoretical minimum number of stations. Average flow time through the line is {{flowMin}} minutes.",
+          "parts": [
+            {
+              "ask": "Find the cycle time $CT$ (min/unit) and theoretical minimum number of stations $N_{\\min}$.",
+              "hint": "$CT = \\text{Available Time}/D$ and $N_{\\min} = \\lceil \\sum t_i / CT \\rceil$ (always round up).",
+              "work": "$CT = {{Tavail}}/{{D}} = {{CT:2}}\\text{ min/unit}$; $N_{\\min} = \\lceil {{sumT:1}}/{{CT:2}} \\rceil = \\lceil {{Nraw:3}} \\rceil = {{Nmin}}\\text{ stations}$.",
+              "answers": [
+                {
+                  "label": "CT",
+                  "value": "CT",
+                  "unit": "min/unit",
+                  "dp": 2
+                },
+                {
+                  "label": "N_min",
+                  "value": "Nmin",
+                  "unit": "stations",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Find the line efficiency $\\eta_{\\text{line}}$ (%), balance delay (%), and steady-state WIP (units) by Little's Law.",
+              "hint": "$\\eta_{\\text{line}} = (\\sum t_i / (N_{\\min} \\cdot CT)) \\times 100\\%$; $\\text{WIP} = (D/\\text{Available Time}) \\times W$.",
+              "work": "$\\eta_{\\text{line}} = {{sumT:1}}/({{Nmin}}\\times{{CT:2}})\\times 100\\% = {{eta:2}}\\%$; $\\text{BD} = 100 - {{eta:2}} = {{BD:2}}\\%$; $\\text{WIP} = ({{D}}/{{Tavail}})({{flowMin}}) = {{WIP:2}}\\text{ units}$.",
+              "answers": [
+                {
+                  "label": "eta_line",
+                  "value": "eta",
+                  "unit": "%",
+                  "dp": 2
+                },
+                {
+                  "label": "BD",
+                  "value": "BD",
+                  "unit": "%",
+                  "dp": 2
+                },
+                {
+                  "label": "WIP",
+                  "value": "WIP",
+                  "unit": "units",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PSP6",
+          "type": "numeric",
+          "vars": {
+            "D": {
+              "min": 8000,
+              "max": 24000,
+              "step": 2000
+            },
+            "c": {
+              "min": 30,
+              "max": 80,
+              "step": 10
+            },
+            "S": {
+              "min": 300,
+              "max": 900,
+              "step": 50
+            },
+            "ipct": {
+              "pick": [
+                15,
+                20,
+                25,
+                30
+              ]
+            },
+            "kMult": {
+              "pick": [
+                1.2,
+                1.25,
+                1.4,
+                1.5
+              ]
+            }
+          },
+          "calc": {
+            "H": "(ipct / 100) * c",
+            "Qstar": "sqrt(2 * D * S / H)",
+            "TCstar": "sqrt(2 * D * S * H)",
+            "Qalt": "round(Qstar * kMult, 0)",
+            "TCalt": "(D / Qalt) * S + (Qalt / 2) * H",
+            "penPct": "((TCalt - TCstar) / TCstar) * 100"
+          },
+          "ensure": [
+            "Qstar >= 300",
+            "Qstar <= 5000",
+            "penPct >= 1.0"
+          ],
+          "stem": "A plant uses $D = {{D}}$ ball bearings per year at PHP {{c}} each. Ordering cost is $S = \\text{PHP }{{S}}$ per order and annual carrying rate is $i = {{ipct}}\\%$.",
+          "parts": [
+            {
+              "ask": "Find the classical EOQ $Q^*$ (units) and minimum annual ordering plus holding cost $TC^*$ (PHP/yr).",
+              "hint": "First compute $H = ic$; then $Q^* = \\sqrt{2DS/H}$ and $TC^* = \\sqrt{2DSH}$.",
+              "work": "$H = ({{ipct}}\\%)({{c}}) = \\text{PHP }{{H:2}}/\\text{unit-yr}$; $Q^* = \\sqrt{2({{D}})({{S}})/{{H:2}}} = {{Qstar:2}}\\text{ units}$; $TC^* = \\sqrt{2({{D}})({{S}})({{H:2}})} = \\text{PHP }{{TCstar:2}}/\\text{yr}$.",
+              "answers": [
+                {
+                  "label": "Q*",
+                  "value": "Qstar",
+                  "unit": "units",
+                  "dp": 2
+                },
+                {
+                  "label": "TC*",
+                  "value": "TCstar",
+                  "unit": "PHP/yr",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the percentage variable-cost penalty if management orders $Q = {{Qalt}}$ bearings per order instead of $Q^*$.",
+              "hint": "Compute $TC(Q) = (D/Q)S + (Q/2)H$ and compare with $TC^*$.",
+              "work": "$TC({{Qalt}}) = ({{D}}/{{Qalt}})({{S}}) + ({{Qalt}}/2)({{H:2}}) = \\text{PHP }{{TCalt:2}}/\\text{yr}$; $\\text{Penalty} = ({{TCalt:2}} - {{TCstar:2}})/{{TCstar:2}} \\times 100\\% = {{penPct:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "Penalty",
+                  "value": "penPct",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PSP7",
+          "type": "numeric",
+          "vars": {
+            "D": {
+              "min": 10000,
+              "max": 25000,
+              "step": 2500
+            },
+            "days": {
+              "pick": [
+                250,
+                300
+              ]
+            },
+            "p": {
+              "min": 150,
+              "max": 350,
+              "step": 25
+            },
+            "S": {
+              "min": 800,
+              "max": 2400,
+              "step": 100
+            },
+            "H": {
+              "min": 8,
+              "max": 20,
+              "step": 2
+            }
+          },
+          "calc": {
+            "d": "D / days",
+            "fac": "1 - d / p",
+            "Qp": "sqrt(2 * D * S / (H * fac))",
+            "Imax": "Qp * fac",
+            "tp": "Qp / p",
+            "TCp": "sqrt(2 * D * S * H * fac)"
+          },
+          "ensure": [
+            "p > d * 1.4",
+            "fac > 0.25",
+            "Qp >= 500",
+            "Qp <= 8000"
+          ],
+          "stem": "A machine shop fabricates flanges at $p = {{p}}$ units/day against steady annual demand of $D = {{D}}$ units/year over {{days}} working days/year. Setup cost is $S = \\text{PHP }{{S}}$ per run and holding cost is $H = \\text{PHP }{{H}}/\\text{unit-yr}$.",
+          "parts": [
+            {
+              "ask": "Find the Economic Production Quantity $Q_p^*$ (units) and maximum inventory level $I_{\\max}$ (units).",
+              "hint": "Convert $d = D/\\text{days}$, compute $1 - d/p$, then $Q_p^* = \\sqrt{2DS/[H(1-d/p)]}$ and $I_{\\max} = Q_p^*(1-d/p)$.",
+              "work": "$d = {{D}}/{{days}} = {{d:2}}\\text{ units/day}$, $1 - d/p = {{fac:3}}$; $Q_p^* = \\sqrt{2({{D}})({{S}})/({{H}}\\times{{fac:3}})} = {{Qp:2}}\\text{ units}$; $I_{\\max} = {{Qp:2}}({{fac:3}}) = {{Imax:2}}\\text{ units}$.",
+              "answers": [
+                {
+                  "label": "Q_p*",
+                  "value": "Qp",
+                  "unit": "units",
+                  "dp": 2
+                },
+                {
+                  "label": "I_max",
+                  "value": "Imax",
+                  "unit": "units",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the production run length $t_p$ (days) and minimum annual setup plus holding cost $TC_p^*$ (PHP/yr).",
+              "hint": "$t_p = Q_p^*/p$ and $TC_p^* = \\sqrt{2DSH(1-d/p)}$.",
+              "work": "$t_p = {{Qp:2}}/{{p}} = {{tp:2}}\\text{ days}$; $TC_p^* = \\sqrt{2({{D}})({{S}})({{H}})({{fac:3}})} = \\text{PHP }{{TCp:2}}/\\text{yr}$.",
+              "answers": [
+                {
+                  "label": "t_p",
+                  "value": "tp",
+                  "unit": "days",
+                  "dp": 2
+                },
+                {
+                  "label": "TC_p*",
+                  "value": "TCp",
+                  "unit": "PHP/yr",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PSP8",
+          "type": "numeric",
+          "vars": {
+            "dbar": {
+              "min": 30,
+              "max": 80,
+              "step": 5
+            },
+            "sigd": {
+              "min": 4,
+              "max": 12,
+              "step": 1
+            },
+            "Lbar": {
+              "pick": [
+                4,
+                9,
+                16
+              ]
+            },
+            "sigLT": {
+              "min": 0.5,
+              "max": 2.5,
+              "step": 0.5
+            },
+            "Z": {
+              "pick": [
+                1.282,
+                1.645,
+                2.326
+              ]
+            }
+          },
+          "calc": {
+            "muL": "dbar * Lbar",
+            "sigL1": "sigd * sqrt(Lbar)",
+            "SS1": "Z * sigL1",
+            "ROP1": "muL + SS1",
+            "sigL2": "sqrt(Lbar * sigd^2 + dbar^2 * sigLT^2)",
+            "SS2": "Z * sigL2",
+            "ROP2": "muL + SS2"
+          },
+          "ensure": [
+            "SS2 > SS1 * 1.2",
+            "ROP2 < 3000"
+          ],
+          "stem": "A chemical plant consumes mechanical seals at $\\bar{d} = {{dbar}}$ units/day with daily standard deviation $\\sigma_d = {{sigd}}$ units/day and mean replenishment lead time $\\bar{L} = {{Lbar}}$ days. Management targets a cycle service level corresponding to $Z = {{Z}}$.",
+          "parts": [
+            {
+              "ask": "If lead time is constant ($\\sigma_{LT} = 0$), find the safety stock $SS_1$ and reorder point $\\text{ROP}_1$ in units.",
+              "hint": "$\\sigma_L = \\sigma_d\\sqrt{L}$, $SS = Z\\sigma_L$, and $\\text{ROP} = \\bar{d}L + SS$.",
+              "work": "$\\sigma_{L1} = {{sigd}}\\sqrt{{{Lbar}}} = {{sigL1:2}}\\text{ units}$; $SS_1 = {{Z}}({{sigL1:2}}) = {{SS1:2}}\\text{ units}$; $\\text{ROP}_1 = {{muL}} + {{SS1:2}} = {{ROP1:2}}\\text{ units}$.",
+              "answers": [
+                {
+                  "label": "SS_1",
+                  "value": "SS1",
+                  "unit": "units",
+                  "dp": 2
+                },
+                {
+                  "label": "ROP_1",
+                  "value": "ROP1",
+                  "unit": "units",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "If lead time also varies with $\\sigma_{LT} = {{sigLT:1}}$ days, find the updated safety stock $SS_2$ and reorder point $\\text{ROP}_2$ in units.",
+              "hint": "$\\sigma_L = \\sqrt{\\bar{L}\\sigma_d^2 + \\bar{d}^2\\sigma_{LT}^2}$.",
+              "work": "$\\sigma_{L2} = \\sqrt{{{Lbar}}({{sigd}}^2) + ({{dbar}}^2)({{sigLT:1}}^2)} = {{sigL2:2}}\\text{ units}$; $SS_2 = {{Z}}({{sigL2:2}}) = {{SS2:2}}\\text{ units}$; $\\text{ROP}_2 = {{muL}} + {{SS2:2}} = {{ROP2:2}}\\text{ units}$.",
+              "answers": [
+                {
+                  "label": "SS_2",
+                  "value": "SS2",
+                  "unit": "units",
+                  "dp": 2
+                },
+                {
+                  "label": "ROP_2",
+                  "value": "ROP2",
+                  "unit": "units",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "PST1",
+          "type": "recall",
+          "ask": "Activity-on-Node (AON) vs Activity-on-Arrow (AOA) and the two roles of a dummy activity",
+          "reveal": "AON puts tasks in boxes with arrows for precedence (no dummies needed); AOA puts tasks on arrows between event circles and uses zero-duration, zero-cost dummy arrows for shared logic (logic dummy) or to give parallel tasks unique $(i,j)$ event pairs (uniqueness dummy)."
+        },
+        {
+          "id": "PST2",
+          "type": "recall",
+          "ask": "Four AON precedence links (FS, SS, FF, SF), lag, and lead",
+          "reveal": "Finish-to-Start (FS, board default), Start-to-Start (SS), Finish-to-Finish (FF), and Start-to-Finish (SF). A lag adds mandatory waiting time (e.g., curing); a lead overlaps the successor ahead of the predecessor's completion."
+        },
+        {
+          "id": "PST3",
+          "type": "recall",
+          "ask": "Distinction among Total Float ($TF$), Free Float ($FF$), Interfering Float ($INTF$), and Independent Float ($IF$)",
+          "reveal": "$TF$ is max delay without delaying project end $T$; $FF$ is max delay without pushing any immediate successor past its $\\text{ES}$; $INTF = TF - FF$ consumes downstream float; $IF$ is delay available even if predecessors end at $\\text{LF}$ and successors start at $\\text{ES}$."
+        },
+        {
+          "id": "PST4",
+          "type": "recall",
+          "ask": "PERT three-time estimates ($a, m, b$) and right-skewed beta distribution",
+          "reveal": "Optimistic ($a$), most likely ($m$), and pessimistic ($b$) durations modeled by a beta distribution. When $b - m > m - a$, the distribution is right-skewed and expected time $t_e > m$."
+        },
+        {
+          "id": "PST5",
+          "type": "recall",
+          "ask": "Merge-event bias in PERT",
+          "reveal": "Single-path PERT computes variance along only the expected critical path, so when a parallel near-critical path with high variance merges at completion, single-path PERT overstates the true on-time probability."
+        },
+        {
+          "id": "PST6",
+          "type": "recall",
+          "ask": "Schedule crashing vs fast tracking",
+          "reveal": "Crashing adds overtime, crews, or faster equipment to shorten critical tasks at higher direct cost; fast tracking overlaps tasks originally planned in sequence, raising rework risk."
+        },
+        {
+          "id": "PST7",
+          "type": "recall",
+          "ask": "Resource smoothing vs resource leveling",
+          "reveal": "Resource smoothing shifts non-critical tasks strictly within available float to reduce peaks without changing project duration $T$; resource leveling enforces a hard resource cap and may extend $T$."
+        },
+        {
+          "id": "PST8",
+          "type": "recall",
+          "ask": "Design capacity vs effective capacity",
+          "reveal": "Design capacity is the theoretical maximum output under ideal continuous operation; effective capacity subtracts planned maintenance, tool changeovers, shift breaks, and product-mix losses."
+        },
+        {
+          "id": "PST9",
+          "type": "recall",
+          "ask": "Single-machine dispatching rules (FCFS, SPT, EDD, CR) and Johnson's Rule",
+          "reveal": "FCFS follows arrival order; SPT minimizes average flow time and WIP; EDD minimizes maximum lateness; CR = time remaining / work remaining ($<1$ is late). Johnson's Rule minimizes makespan on a 2-machine flow shop (shortest M1 time goes first; shortest M2 time goes last)."
+        },
+        {
+          "id": "PST10",
+          "type": "recall",
+          "ask": "ABC and VED classification, plus independent vs dependent demand",
+          "reveal": "ABC ranks items by annual usage value ($D \\times c$: Class A is ~10-20% of SKUs, ~70-80% of value); VED ranks maintenance spares as Vital, Essential, or Desirable. Independent demand (finished goods, spares) uses EOQ/ROP; dependent demand (subassemblies) uses MRP and BOM explosion."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "PSC1",
+          "type": "recall",
+          "ask": "An activity has $TF = 6$ days and $FF = 2$ days. If it slips by 4 days, what happens to the project end date and to its immediate successors?",
+          "reveal": "Project duration does not change because $4 \\le TF = 6$ days, but at least one immediate successor is pushed past its $\\text{ES}$ by $4 - 2 = 2$ days (consuming 2 days of interfering float)."
+        },
+        {
+          "id": "PSC2",
+          "type": "recall",
+          "ask": "Two independent critical-path activities have $\\sigma_1 = 3$ days and $\\sigma_2 = 4$ days. Why is $\\sigma_T = 5$ days instead of 7 days?",
+          "reveal": "Independent random variables add variances, not standard deviations: $\\sigma_T = \\sqrt{3^2 + 4^2} = 5$ days. Adding standard deviations assumes perfect positive correlation and severely overstates uncertainty."
+        },
+        {
+          "id": "PSC3",
+          "type": "recall",
+          "ask": "What is the PERT probability of finishing exactly by the expected critical-path duration $T_E$, and why is $t_e > m$ when $b - m > m - a$?",
+          "reveal": "At $D = T_E$, $Z = 0$, so $P(T \\le T_E) = 50\\%$. When $b - m > m - a$, the heavy pessimistic right tail pulls the weighted mean $t_e = (a + 4m + b)/6$ above the mode $m$."
+        },
+        {
+          "id": "PSC4",
+          "type": "recall",
+          "ask": "When two parallel paths are simultaneously critical during crashing, what must you crash to cut $T$ by 1 day, and when do you stop for least total cost?",
+          "reveal": "Crash the cheaper of one common activity on both paths or one activity from each path (combined slope $S_{c1} + S_{c2}$). Stop for minimum total cost as soon as the next available marginal crash cost exceeds daily indirect cost saved."
+        },
+        {
+          "id": "PSC5",
+          "type": "recall",
+          "ask": "Why is a plant's efficiency $E$ always greater than or equal to its utilization $U$, and which capacity is used to forecast output?",
+          "reveal": "Because effective capacity $\\le$ design capacity, dividing actual output by effective capacity gives $E \\ge U$. Forecast expected output by multiplying effective capacity by historical efficiency (never design capacity by $E$)."
+        },
+        {
+          "id": "PSC6",
+          "type": "recall",
+          "ask": "If annual demand $D$ quadruples while $S$ and $H$ stay fixed, how do classical EOQ $Q^*$ and orders per year $N^*$ change?",
+          "reveal": "$Q^* = \\sqrt{2DS/H}$ increases by $\\sqrt{4} = 2$ (doubles), and $N^* = D/Q^*$ changes by $4/2 = 2$ (also doubles). Because the total cost curve is flat near $Q^*$, small rounding errors barely raise annual cost."
+        },
+        {
+          "id": "PSC7",
+          "type": "recall",
+          "ask": "Why is the EPQ lot size $Q_p^*$ larger than classical EOQ $Q^*$, and why must quantity-discount comparisons include purchase cost $Dc$?",
+          "reveal": "In EPQ, units are consumed at rate $d$ while being produced at rate $p$, so peak stock is only $Q_p(1 - d/p)$, lowering effective holding cost and increasing optimal lot size. In quantity discounts, unit price $c$ changes across tiers, so $Dc$ is no longer constant and dominates total annual cost."
+        },
+        {
+          "id": "PSC8",
+          "type": "recall",
+          "ask": "Why does safety stock scale with $\\sqrt{L}$ under fixed lead time, and why does lead-time variability $\\sigma_{LT}$ inflate safety stock much faster than daily demand variability $\\sigma_d$?",
+          "reveal": "Independent daily demand variances add over $L$ days ($\\text{Var} = L\\sigma_d^2$), giving $\\sigma_L = \\sigma_d\\sqrt{L}$. By contrast, lead-time standard deviation $\\sigma_{LT}$ multiplies average daily demand $\\bar{d}$ directly inside $\\sqrt{\\bar{L}\\sigma_d^2 + \\bar{d}^2\\sigma_{LT}^2}$."
+        }
+      ]
+    }
+  ]
+}

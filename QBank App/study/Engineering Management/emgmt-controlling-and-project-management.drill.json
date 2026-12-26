@@ -1,0 +1,1116 @@
+{
+  "id": "emgmt-controlling-and-project-management",
+  "title": "Controlling and Project Management",
+  "lesson": "Controlling and Project Management",
+  "subject": "Engineering Management",
+  "reviewer": "Controlling and Project Management - Reviewer",
+  "solvingGuide": "## Spot it\n- Timing of a check (before, during, after) or control steps: feedforward, concurrent, feedback; set standards, measure, compare, correct.\n- Static vs. actual budget, or material price per kg and kg used: flexible budget, volume/spending variance, price/quantity variance.\n- Subgroup grand mean $\\bar{\\bar{X}}$ and average range $\\bar{R}$: sample-mean control limits ($\\text{UCL}, \\text{LCL}$).\n- Activity table with durations and predecessors: CPM forward/backward pass, critical path, total float, free float.\n- Three-time estimates $(a, m, b)$ and a target date: PERT $t_e$, critical-path variance $\\sigma_T^2$, and normal $Z$-score.\n- Normal/crash times and costs plus daily indirect cost: cost slope and least-cost crashing.\n- BAC, planned %, actual %, and AC: EVM variances ($\\text{CV}, \\text{SV}$), indices ($\\text{CPI}, \\text{SPI}$), and forecasts ($\\text{EAC}, \\text{ETC}, \\text{VAC}, \\text{TCPI}$).\n- Risk probabilities and cost impacts: EMV and contingency reserve.\n\n## 3-Minute Steps\n1. **Budgets & Variances:** Restate budget at actual output (flexible). Volume = flexible - static; Spending = actual - flexible. Price = $(P_a - P_s)Q_a$; Quantity = $(Q_a - Q_s)P_s$ with $Q_s$ at actual output.\n2. **Control Limits:** $\\text{UCL} = \\bar{\\bar{X}} + A_2\\bar{R}$, $\\text{LCL} = \\bar{\\bar{X}} - A_2\\bar{R}$ ($A_2 = 0.577$ for $n = 5$).\n3. **CPM:** Forward pass takes MAX at merges ($\\text{EF} = \\text{ES} + d$); backward pass takes MIN at bursts ($\\text{LS} = \\text{LF} - d$). $\\text{TF} = \\text{LS} - \\text{ES}$; $\\text{FF} = \\min(\\text{ES}_{\\text{succ}}) - \\text{EF}$.\n4. **PERT:** $t_e = (a + 4m + b)/6$, $\\sigma^2 = ((b - a)/6)^2$. Sum $t_e$ and $\\sigma^2$ on the critical path only; $\\sigma_T = \\sqrt{\\sum \\sigma_i^2}$; $Z = (D - T_E)/\\sigma_T$; $D = T_E + z\\sigma_T$.\n5. **Crashing:** Compute cost slope $S_c = (C_c - C_n)/(t_n - t_c)$. Crash cheapest critical activity 1 day at a time; if two paths tie, crash a common activity or one on each. Stop when marginal crash cost is not less than daily indirect cost.\n6. **EVM & Risk:** $\\text{PV} = \\%_{\\text{plan}}\\text{BAC}$, $\\text{EV} = \\%_{\\text{act}}\\text{BAC}$. Start every formula from EV: $\\text{CV} = \\text{EV} - \\text{AC}$, $\\text{SV} = \\text{EV} - \\text{PV}$, $\\text{CPI} = \\text{EV}/\\text{AC}$, $\\text{SPI} = \\text{EV}/\\text{PV}$. Default $\\text{EAC} = \\text{BAC}/\\text{CPI}$. Contingency = $\\sum p_i \\times \\text{impact}_i$.\n\n## Traps\n- Opposite variance signs: accounting cost variance ($\\text{actual} - \\text{standard}$) is positive when unfavorable; EVM variance ($\\text{EV} - \\text{AC}$ or $\\text{EV} - \\text{PV}$) is negative when bad.\n- Using static planned output instead of actual output for $Q_s$ in material quantity variance.\n- Adding PERT standard deviations instead of variances, or including non-critical activities in $\\sigma_T^2$.\n- Crashing a non-critical activity or forgetting to shorten both paths when a second path becomes critical.\n- Confusing EV (budgeted value of work done) with AC (actual money spent), or averaging work-package CPI/SPI instead of summing money first.\n\n## Sanity check\n- Price variance + Quantity variance = actual cost - flexible budget cost.\n- $0 \\le \\text{IF} \\le \\text{FF} \\le \\text{TF}$; critical path is the longest path ($\\text{TF} = 0$); $P(T \\le T_E) = 50\\%$.\n- In EVM, index $> 1$ and variance $> 0$ are favorable; $\\text{CPI} < 1$ implies $\\text{EAC} > \\text{BAC}$ and $\\text{VAC} < 0$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "CPM1F1",
+          "type": "recall",
+          "ask": "Static budget variance, volume variance, and spending variance (accounting sign convention)",
+          "reveal": "$$V_{\\text{static}} = \\text{Actual} - \\text{Static}, \\quad V_{\\text{volume}} = \\text{Flexible} - \\text{Static}, \\quad V_{\\text{spending}} = \\text{Actual} - \\text{Flexible}$$ In cost accounting, a positive variance is unfavorable (U) and a negative variance is favorable (F)."
+        },
+        {
+          "id": "CPM1F2",
+          "type": "recall",
+          "ask": "Direct material price variance and quantity (usage) variance",
+          "reveal": "$$\\text{Price variance} = (P_a - P_s)Q_a, \\qquad \\text{Quantity variance} = (Q_a - Q_s)P_s$$ where $P_a, P_s$ are actual and standard prices (PHP/unit), $Q_a$ is actual quantity used, and $Q_s$ is standard quantity allowed for the actual output. Their sum equals the flexible-budget spending variance."
+        },
+        {
+          "id": "CPM1F3",
+          "type": "recall",
+          "ask": "Statistical control limits ($\\text{UCL}$ and $\\text{LCL}$) for sample means using $\\bar{\\bar{X}}$ and $\\bar{R}$",
+          "reveal": "$$\\text{UCL} = \\bar{\\bar{X}} + A_2\\bar{R}, \\qquad \\text{LCL} = \\bar{\\bar{X}} - A_2\\bar{R}$$ where $\\bar{\\bar{X}}$ is the grand mean, $\\bar{R}$ is the average sample range, and $A_2 = 3/(d_2\\sqrt{n})$ ($A_2 = 0.577$ for $n = 5$)."
+        },
+        {
+          "id": "CPM1F4",
+          "type": "recall",
+          "ask": "CPM forward pass ($\\text{ES}, \\text{EF}, T$) and backward pass ($\\text{LF}, \\text{LS}$) equations",
+          "reveal": "$$\\text{ES} = \\max(\\text{EF}_{\\text{pred}}), \\quad \\text{EF} = \\text{ES} + d, \\quad T = \\max(\\text{EF})$$ $$\\text{LF} = \\min(\\text{LS}_{\\text{succ}}), \\quad \\text{LS} = \\text{LF} - d$$ Start activities with no predecessors at $\\text{ES} = 0$; end activities with no successors at $\\text{LF} = T$."
+        },
+        {
+          "id": "CPM1F5",
+          "type": "recall",
+          "ask": "CPM total float ($\\text{TF}$), free float ($\\text{FF}$), and independent float ($\\text{IF}$)",
+          "reveal": "$$\\text{TF} = \\text{LS} - \\text{ES} = \\text{LF} - \\text{EF}, \\qquad \\text{FF} = \\min(\\text{ES}_{\\text{succ}}) - \\text{EF}$$ $$\\text{IF} = \\max\\bigl(0,\\ \\min(\\text{ES}_{\\text{succ}}) - \\max(\\text{LF}_{\\text{pred}}) - d\\bigr)$$ Always $0 \\le \\text{IF} \\le \\text{FF} \\le \\text{TF}$."
+        },
+        {
+          "id": "CPM1F6",
+          "type": "recall",
+          "ask": "PERT activity expected duration ($t_e$), standard deviation ($\\sigma$), and variance ($\\sigma^2$)",
+          "reveal": "$$t_e = \\frac{a + 4m + b}{6}, \\qquad \\sigma = \\frac{b - a}{6}, \\qquad \\sigma^2 = \\left(\\frac{b - a}{6}\\right)^2$$ where $a$ is optimistic, $m$ is most likely, and $b$ is pessimistic duration (beta distribution)."
+        },
+        {
+          "id": "CPM1F7",
+          "type": "recall",
+          "ask": "PERT critical-path variance ($\\sigma_T^2$), completion $Z$-score, and target date ($D$) for a given confidence",
+          "reveal": "$$\\sigma_T^2 = \\sum \\sigma_{\\text{critical}}^2, \\qquad z = \\frac{D - T_E}{\\sigma_T}, \\qquad D = T_E + z\\sigma_T$$ Only critical-path variances are summed; $P(T \\le D) = \\Phi(z)$ with common values $z_{0.90} = 1.28$, $z_{0.95} = 1.645$, $z_{0.975} = 1.96$, $z_{0.99} = 2.33$."
+        },
+        {
+          "id": "CPM1F8",
+          "type": "recall",
+          "ask": "Crashing cost slope ($S_c$) and total project cost ($C$)",
+          "reveal": "$$\\text{Cost slope} = \\frac{C_{\\text{crash}} - C_{\\text{normal}}}{t_{\\text{normal}} - t_{\\text{crash}}}, \\qquad C_{\\text{total}} = C_{\\text{direct}} + C_{\\text{indirect}}$$ Units of cost slope are PHP/day; stop crashing for least cost when the marginal slope is not less than the daily indirect cost."
+        },
+        {
+          "id": "CPM1F9",
+          "type": "recall",
+          "ask": "EVM planned value ($\\text{PV}$), earned value ($\\text{EV}$), cost variance ($\\text{CV}$), and schedule variance ($\\text{SV}$)",
+          "reveal": "$$\\text{PV} = \\%_{\\text{planned}} \\times \\text{BAC}, \\qquad \\text{EV} = \\%_{\\text{actual}} \\times \\text{BAC}$$ $$\\text{CV} = \\text{EV} - \\text{AC}, \\qquad \\text{SV} = \\text{EV} - \\text{PV}$$ In EVM, negative variances mean over budget ($\\text{CV} < 0$) or behind schedule ($\\text{SV} < 0$)."
+        },
+        {
+          "id": "CPM1F10",
+          "type": "recall",
+          "ask": "EVM cost performance index ($\\text{CPI}$), schedule performance index ($\\text{SPI}$), and rough time forecast",
+          "reveal": "$$\\text{CPI} = \\frac{\\text{EV}}{\\text{AC}}, \\qquad \\text{SPI} = \\frac{\\text{EV}}{\\text{PV}}, \\qquad \\text{Forecast duration} \\approx \\frac{\\text{Planned duration}}{\\text{SPI}}$$ Indices below $1$ mean over budget ($\\text{CPI} < 1$) or behind schedule ($\\text{SPI} < 1$)."
+        },
+        {
+          "id": "CPM1F11",
+          "type": "recall",
+          "ask": "Three EVM Estimate at Completion ($\\text{EAC}$) forms, plus $\\text{ETC}$, $\\text{VAC}$, and $\\text{TCPI}$",
+          "reveal": "$$\\text{EAC}_1 = \\frac{\\text{BAC}}{\\text{CPI}} \\text{ (typical)}, \\quad \\text{EAC}_2 = \\text{AC} + (\\text{BAC} - \\text{EV}) \\text{ (one-off)}, \\quad \\text{EAC}_3 = \\text{AC} + \\frac{\\text{BAC} - \\text{EV}}{\\text{CPI}\\cdot\\text{SPI}}$$ $$\\text{ETC} = \\text{EAC} - \\text{AC}, \\quad \\text{VAC} = \\text{BAC} - \\text{EAC}, \\quad \\text{TCPI}_{\\text{BAC}} = \\frac{\\text{BAC} - \\text{EV}}{\\text{BAC} - \\text{AC}}, \\quad \\text{TCPI}_{\\text{EAC}} = \\frac{\\text{BAC} - \\text{EV}}{\\text{EAC} - \\text{AC}}$$"
+        },
+        {
+          "id": "CPM1F12",
+          "type": "recall",
+          "ask": "Expected Monetary Value ($\\text{EMV}$) of a risk and total contingency reserve",
+          "reveal": "$$\\text{EMV}_i = p_i \\times \\text{Impact}_i, \\qquad \\text{Contingency reserve} = \\sum \\text{EMV}_i$$ For independent risks, individual EMVs add directly to set the contingency reserve (PHP)."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "CPM1P1",
+          "type": "numeric",
+          "vars": {
+            "c_s": {
+              "min": 15,
+              "max": 45,
+              "step": 5
+            },
+            "Q_plan": {
+              "min": 6000,
+              "max": 14000,
+              "step": 1000
+            },
+            "dQ": {
+              "pick": [
+                -2000,
+                -1500,
+                -1000,
+                1000,
+                1500,
+                2000,
+                2500
+              ]
+            },
+            "spend_err": {
+              "pick": [
+                -18000,
+                -12000,
+                -6000,
+                6000,
+                10000,
+                12000,
+                16000,
+                22000
+              ]
+            }
+          },
+          "calc": {
+            "Q_act": "Q_plan + dQ",
+            "static_b": "c_s * Q_plan",
+            "flex_b": "c_s * Q_act",
+            "C_act": "flex_b + spend_err",
+            "V_static": "C_act - static_b",
+            "V_vol": "flex_b - static_b",
+            "V_spend": "C_act - flex_b"
+          },
+          "ensure": [
+            "Q_act > 2000",
+            "C_act > 20000",
+            "abs(V_static) >= 2000"
+          ],
+          "stem": "A manufacturing budget allows direct material of PHP {{c_s}} per unit for a planned {{Q_plan}} units (static budget PHP {{static_b}}). The plant actually produces {{Q_act}} units and spends PHP {{C_act}} on direct material. Use the cost-accounting sign convention (positive = unfavorable, negative = favorable).",
+          "parts": [
+            {
+              "ask": "Find the static budget variance and the flexible budget at actual output (PHP).",
+              "hint": "$V_{\\text{static}} = C_{\\text{act}} - \\text{Static}$; $\\text{Flexible} = c_s Q_{\\text{act}}$.",
+              "work": "$V_{\\text{static}} = {{C_act}} - {{static_b}} = {{V_static:0}}\\text{ PHP}$; $\\text{Flexible} = ({{c_s}})({{Q_act}}) = {{flex_b:0}}\\text{ PHP}$.",
+              "answers": [
+                {
+                  "label": "V_static",
+                  "value": "V_static",
+                  "unit": "PHP",
+                  "dp": 0,
+                  "neg": true
+                },
+                {
+                  "label": "Flexible budget",
+                  "value": "flex_b",
+                  "unit": "PHP",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Split the static variance into the volume variance and the spending variance (PHP).",
+              "hint": "$V_{\\text{volume}} = \\text{Flexible} - \\text{Static}$; $V_{\\text{spending}} = C_{\\text{act}} - \\text{Flexible}$.",
+              "work": "$V_{\\text{volume}} = {{flex_b:0}} - {{static_b}} = {{V_vol:0}}\\text{ PHP}$; $V_{\\text{spending}} = {{C_act}} - {{flex_b:0}} = {{V_spend:0}}\\text{ PHP}$.",
+              "answers": [
+                {
+                  "label": "V_volume",
+                  "value": "V_vol",
+                  "unit": "PHP",
+                  "dp": 0,
+                  "neg": true
+                },
+                {
+                  "label": "V_spending",
+                  "value": "V_spend",
+                  "unit": "PHP",
+                  "dp": 0,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CPM1P2",
+          "type": "numeric",
+          "vars": {
+            "q_u": {
+              "pick": [
+                1.5,
+                2,
+                2.5,
+                3
+              ]
+            },
+            "P_s": {
+              "min": 30,
+              "max": 70,
+              "step": 5
+            },
+            "N_act": {
+              "min": 6000,
+              "max": 14000,
+              "step": 1000
+            },
+            "dP": {
+              "pick": [
+                -2.5,
+                -1.5,
+                -1.0,
+                1.0,
+                1.5,
+                2.0,
+                3.0
+              ]
+            },
+            "dQ": {
+              "pick": [
+                -1200,
+                -800,
+                -500,
+                400,
+                600,
+                800,
+                1200
+              ]
+            }
+          },
+          "calc": {
+            "P_a": "P_s + dP",
+            "Q_s": "q_u * N_act",
+            "Q_a": "Q_s + dQ",
+            "V_price": "(P_a - P_s) * Q_a",
+            "V_qty": "(Q_a - Q_s) * P_s",
+            "V_tot": "V_price + V_qty"
+          },
+          "ensure": [
+            "Q_a > 1000",
+            "P_a > 10",
+            "abs(V_tot) >= 1000"
+          ],
+          "stem": "The standard for one unit of a product is {{q_u:1}} kg of material at PHP {{P_s}} per kg. In a month the plant produces {{N_act}} units, uses {{Q_a:0}} kg of material, and pays PHP {{P_a:2}} per kg. Use the cost-accounting sign convention (positive = unfavorable, negative = favorable).",
+          "parts": [
+            {
+              "ask": "Find the standard quantity allowed $Q_s$ (kg) for actual output.",
+              "hint": "$Q_s = q_u \\times N_{\\text{act}}$.",
+              "work": "$Q_s = ({{q_u:1}})({{N_act}}) = {{Q_s:0}}\\text{ kg}$.",
+              "answers": [
+                {
+                  "label": "Q_s",
+                  "value": "Q_s",
+                  "unit": "kg",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Find the material price variance, quantity variance, and total flexible-budget variance (PHP).",
+              "hint": "$V_{\\text{price}} = (P_a - P_s)Q_a$; $V_{\\text{qty}} = (Q_a - Q_s)P_s$.",
+              "work": "$V_{\\text{price}} = ({{P_a:2}} - {{P_s}})({{Q_a:0}}) = {{V_price:0}}\\text{ PHP}$; $V_{\\text{qty}} = ({{Q_a:0}} - {{Q_s:0}})({{P_s}}) = {{V_qty:0}}\\text{ PHP}$; Total $= {{V_tot:0}}\\text{ PHP}$.",
+              "answers": [
+                {
+                  "label": "V_price",
+                  "value": "V_price",
+                  "unit": "PHP",
+                  "dp": 0,
+                  "neg": true
+                },
+                {
+                  "label": "V_qty",
+                  "value": "V_qty",
+                  "unit": "PHP",
+                  "dp": 0,
+                  "neg": true
+                },
+                {
+                  "label": "V_total",
+                  "value": "V_tot",
+                  "unit": "PHP",
+                  "dp": 0,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CPM1P3",
+          "type": "numeric",
+          "vars": {
+            "X_bar": {
+              "min": 25.0,
+              "max": 85.0,
+              "step": 0.5
+            },
+            "R_bar": {
+              "min": 0.8,
+              "max": 4.4,
+              "step": 0.2
+            }
+          },
+          "calc": {
+            "A2": "0.577",
+            "UCL": "X_bar + A2 * R_bar",
+            "LCL": "X_bar - A2 * R_bar"
+          },
+          "ensure": [
+            "LCL > 5"
+          ],
+          "stem": "A machined shaft diameter is sampled in subgroups of $n = 5$. The grand mean of the sample means is $\\bar{\\bar{X}} = {{X_bar:2}}$ mm and the average sample range is $\\bar{R} = {{R_bar:1}}$ mm. For $n = 5$, use $A_2 = 0.577$.",
+          "parts": [
+            {
+              "ask": "Find the upper control limit ($\\text{UCL}$) and lower control limit ($\\text{LCL}$) in mm.",
+              "hint": "$\\text{UCL} = \\bar{\\bar{X}} + A_2\\bar{R}$, $\\text{LCL} = \\bar{\\bar{X}} - A_2\\bar{R}$.",
+              "work": "$\\text{UCL} = {{X_bar:2}} + (0.577)({{R_bar:1}}) = {{UCL:3}}\\text{ mm}$; $\\text{LCL} = {{X_bar:2}} - (0.577)({{R_bar:1}}) = {{LCL:3}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "UCL",
+                  "value": "UCL",
+                  "unit": "mm",
+                  "dp": 3
+                },
+                {
+                  "label": "LCL",
+                  "value": "LCL",
+                  "unit": "mm",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CPM1P4",
+          "type": "numeric",
+          "vars": {
+            "dA": {
+              "min": 2,
+              "max": 5,
+              "step": 1
+            },
+            "dB": {
+              "min": 4,
+              "max": 8,
+              "step": 1
+            },
+            "dC": {
+              "min": 2,
+              "max": 5,
+              "step": 1
+            },
+            "dD": {
+              "min": 5,
+              "max": 9,
+              "step": 1
+            },
+            "dE": {
+              "min": 2,
+              "max": 4,
+              "step": 1
+            },
+            "dF": {
+              "min": 3,
+              "max": 6,
+              "step": 1
+            },
+            "dG": {
+              "min": 2,
+              "max": 5,
+              "step": 1
+            },
+            "dH": {
+              "min": 3,
+              "max": 7,
+              "step": 1
+            }
+          },
+          "calc": {
+            "EF_A": "dA",
+            "ES_B": "EF_A",
+            "EF_B": "ES_B + dB",
+            "ES_C": "EF_A",
+            "EF_C": "ES_C + dC",
+            "ES_D": "EF_B",
+            "EF_D": "ES_D + dD",
+            "ES_E": "EF_C",
+            "EF_E": "ES_E + dE",
+            "ES_F": "EF_C",
+            "EF_F": "ES_F + dF",
+            "ES_G": "max(EF_D, EF_E)",
+            "EF_G": "ES_G + dG",
+            "ES_H": "max(EF_F, EF_G)",
+            "EF_H": "ES_H + dH",
+            "T": "EF_H",
+            "LF_H": "T",
+            "LS_H": "LF_H - dH",
+            "LF_G": "LS_H",
+            "LS_G": "LF_G - dG",
+            "LF_F": "LS_H",
+            "LS_F": "LF_F - dF",
+            "LF_E": "LS_G",
+            "LS_E": "LF_E - dE",
+            "LF_D": "LS_G",
+            "LS_D": "LF_D - dD",
+            "LF_C": "min(LS_E, LS_F)",
+            "LS_C": "LF_C - dC",
+            "TF_C": "LS_C - ES_C",
+            "FF_E": "ES_G - EF_E",
+            "TF_F": "LS_F - ES_F"
+          },
+          "ensure": [
+            "EF_D > EF_E + 1",
+            "EF_G > EF_F + 1",
+            "TF_C >= 2",
+            "TF_F >= 2"
+          ],
+          "stem": "A pump-station project has eight finish-to-start activities with durations (days): A = {{dA}} (pred: none), B = {{dB}} (pred: A), C = {{dC}} (pred: A), D = {{dD}} (pred: B), E = {{dE}} (pred: C), F = {{dF}} (pred: C), G = {{dG}} (pred: D, E), and H = {{dH}} (pred: F, G).",
+          "parts": [
+            {
+              "ask": "Find the total project duration $T$ (days) along the critical path.",
+              "hint": "Run the forward pass: $\\text{ES} = \\max(\\text{EF}_{\\text{pred}})$ and $\\text{EF} = \\text{ES} + d$.",
+              "work": "Path A-B-D-G-H $= {{dA}} + {{dB}} + {{dD}} + {{dG}} + {{dH}} = {{T:0}}\\text{ days}$ (longest path).",
+              "answers": [
+                {
+                  "label": "T",
+                  "value": "T",
+                  "unit": "days",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Find the total float of C ($\\text{TF}_C$), the free float of E ($\\text{FF}_E$), and the total float of F ($\\text{TF}_F$) in days.",
+              "hint": "$\\text{TF} = \\text{LS} - \\text{ES}$; $\\text{FF}_E = \\text{ES}_G - \\text{EF}_E$.",
+              "work": "$\\text{LS}_E = {{LS_E:0}}$, $\\text{LS}_F = {{LS_F:0}}$, so $\\text{LF}_C = \\min({{LS_E:0}}, {{LS_F:0}}) = {{LF_C:0}}$, $\\text{LS}_C = {{LS_C:0}}$, $\\text{TF}_C = {{LS_C:0}} - {{ES_C:0}} = {{TF_C:0}}\\text{ d}$; $\\text{FF}_E = {{ES_G:0}} - {{EF_E:0}} = {{FF_E:0}}\\text{ d}$; $\\text{TF}_F = {{LS_F:0}} - {{ES_F:0}} = {{TF_F:0}}\\text{ d}$.",
+              "answers": [
+                {
+                  "label": "TF_C",
+                  "value": "TF_C",
+                  "unit": "days",
+                  "dp": 0
+                },
+                {
+                  "label": "FF_E",
+                  "value": "FF_E",
+                  "unit": "days",
+                  "dp": 0
+                },
+                {
+                  "label": "TF_F",
+                  "value": "TF_F",
+                  "unit": "days",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CPM1P5",
+          "type": "numeric",
+          "vars": {
+            "aA": {
+              "min": 1,
+              "max": 3,
+              "step": 1
+            },
+            "mA": {
+              "min": 3,
+              "max": 5,
+              "step": 1
+            },
+            "bA": {
+              "min": 5,
+              "max": 7,
+              "step": 1
+            },
+            "aB": {
+              "min": 2,
+              "max": 4,
+              "step": 1
+            },
+            "mB": {
+              "min": 4,
+              "max": 6,
+              "step": 1
+            },
+            "bB": {
+              "min": 7,
+              "max": 10,
+              "step": 1
+            },
+            "aD": {
+              "min": 3,
+              "max": 5,
+              "step": 1
+            },
+            "mD": {
+              "min": 6,
+              "max": 8,
+              "step": 1
+            },
+            "bD": {
+              "min": 9,
+              "max": 13,
+              "step": 1
+            },
+            "aG": {
+              "min": 1,
+              "max": 3,
+              "step": 1
+            },
+            "mG": {
+              "min": 3,
+              "max": 4,
+              "step": 1
+            },
+            "bG": {
+              "min": 5,
+              "max": 7,
+              "step": 1
+            },
+            "aH": {
+              "min": 2,
+              "max": 4,
+              "step": 1
+            },
+            "mH": {
+              "min": 5,
+              "max": 7,
+              "step": 1
+            },
+            "bH": {
+              "min": 8,
+              "max": 11,
+              "step": 1
+            },
+            "d_off": {
+              "pick": [
+                -3,
+                -2,
+                -1,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          },
+          "calc": {
+            "tA": "(aA + 4*mA + bA)/6",
+            "vA": "((bA - aA)/6)^2",
+            "tB": "(aB + 4*mB + bB)/6",
+            "vB": "((bB - aB)/6)^2",
+            "tD": "(aD + 4*mD + bD)/6",
+            "vD": "((bD - aD)/6)^2",
+            "tG": "(aG + 4*mG + bG)/6",
+            "vG": "((bG - aG)/6)^2",
+            "tH": "(aH + 4*mH + bH)/6",
+            "vH": "((bH - aH)/6)^2",
+            "T_E": "tA + tB + tD + tG + tH",
+            "var_T": "vA + vB + vD + vG + vH",
+            "sig_T": "sqrt(var_T)",
+            "D_target": "round(T_E, 0) + d_off",
+            "Z": "(D_target - T_E) / sig_T",
+            "D_95": "T_E + 1.645 * sig_T"
+          },
+          "ensure": [
+            "aA < mA",
+            "mA < bA",
+            "aB < mB",
+            "mB < bB",
+            "aD < mD",
+            "mD < bD",
+            "aG < mG",
+            "mG < bG",
+            "aH < mH",
+            "mH < bH",
+            "abs(Z) >= 0.2",
+            "abs(Z) <= 2.6"
+          ],
+          "stem": "The five activities on the critical path of a PERT network have three-time estimates $(a, m, b)$ in days: A = ({{aA}}, {{mA}}, {{bA}}), B = ({{aB}}, {{mB}}, {{bB}}), D = ({{aD}}, {{mD}}, {{bD}}), G = ({{aG}}, {{mG}}, {{bG}}), and H = ({{aH}}, {{mH}}, {{bH}}). The client sets a target deadline of $D = {{D_target:0}}$ days.",
+          "parts": [
+            {
+              "ask": "Find the expected critical-path duration $T_E$ (days) and critical-path standard deviation $\\sigma_T$ (days).",
+              "hint": "$t_e = (a + 4m + b)/6$, $\\sigma^2 = ((b - a)/6)^2$, and $\\sigma_T = \\sqrt{\\sum \\sigma_i^2}$.",
+              "work": "$T_E = {{tA:2}} + {{tB:2}} + {{tD:2}} + {{tG:2}} + {{tH:2}} = {{T_E:2}}\\text{ days}$; $\\sigma_T^2 = {{var_T:3}}$, so $\\sigma_T = \\sqrt{{{var_T:3}}} = {{sig_T:3}}\\text{ days}$.",
+              "answers": [
+                {
+                  "label": "T_E",
+                  "value": "T_E",
+                  "unit": "days",
+                  "dp": 2
+                },
+                {
+                  "label": "sigma_T",
+                  "value": "sig_T",
+                  "unit": "days",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the standard normal $Z$-score for finishing by day {{D_target:0}}, and the 95% confidence completion date $D_{95}$ (use $z_{0.95} = 1.645$).",
+              "hint": "$Z = (D - T_E)/\\sigma_T$; $D_{95} = T_E + 1.645\\sigma_T$.",
+              "work": "$Z = ({{D_target:0}} - {{T_E:2}})/{{sig_T:3}} = {{Z:3}}$; $D_{95} = {{T_E:2}} + 1.645({{sig_T:3}}) = {{D_95:2}}\\text{ days}$.",
+              "answers": [
+                {
+                  "label": "Z",
+                  "value": "Z",
+                  "unit": "",
+                  "dp": 3,
+                  "neg": true
+                },
+                {
+                  "label": "D_95",
+                  "value": "D_95",
+                  "unit": "days",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CPM1P6",
+          "type": "numeric",
+          "vars": {
+            "tA_n": {
+              "min": 4,
+              "max": 6,
+              "step": 1
+            },
+            "crashA": {
+              "pick": [
+                1,
+                2,
+                3
+              ]
+            },
+            "cA_n": {
+              "min": 80,
+              "max": 140,
+              "step": 10
+            },
+            "sA_val": {
+              "min": 20,
+              "max": 35,
+              "step": 5
+            },
+            "tB_n": {
+              "min": 5,
+              "max": 8,
+              "step": 1
+            },
+            "cB_n": {
+              "min": 160,
+              "max": 240,
+              "step": 20
+            },
+            "tC_n": {
+              "min": 4,
+              "max": 6,
+              "step": 1
+            },
+            "cC_n": {
+              "min": 120,
+              "max": 180,
+              "step": 15
+            },
+            "tD_n": {
+              "min": 6,
+              "max": 9,
+              "step": 1
+            },
+            "crashD": {
+              "pick": [
+                2,
+                3
+              ]
+            },
+            "cD_n": {
+              "min": 240,
+              "max": 340,
+              "step": 20
+            },
+            "sD_val": {
+              "min": 50,
+              "max": 70,
+              "step": 5
+            },
+            "tE_n": {
+              "min": 3,
+              "max": 5,
+              "step": 1
+            },
+            "cE_n": {
+              "min": 100,
+              "max": 160,
+              "step": 10
+            },
+            "tF_n": {
+              "min": 3,
+              "max": 5,
+              "step": 1
+            },
+            "cF_n": {
+              "min": 80,
+              "max": 130,
+              "step": 10
+            },
+            "C_ind": {
+              "min": 40,
+              "max": 45,
+              "step": 5
+            }
+          },
+          "calc": {
+            "tA_c": "tA_n - crashA",
+            "cA_c": "cA_n + sA_val * crashA",
+            "tD_c": "tD_n - crashD",
+            "cD_c": "cD_n + sD_val * crashD",
+            "S_A": "(cA_c - cA_n) / (tA_n - tA_c)",
+            "S_D": "(cD_c - cD_n) / (tD_n - tD_c)",
+            "T_norm": "tA_n + tB_n + tD_n + tF_n",
+            "T_opt": "T_norm - crashA",
+            "C_dir_norm": "cA_n + cB_n + cC_n + cD_n + cE_n + cF_n",
+            "C_dir_opt": "C_dir_norm + (cA_c - cA_n)",
+            "TC_opt": "C_dir_opt + C_ind * T_opt"
+          },
+          "ensure": [
+            "tA_c >= 1",
+            "tB_n + tD_n >= tC_n + tE_n + 2",
+            "S_A < C_ind",
+            "S_D > C_ind"
+          ],
+          "stem": "A six-activity project has two paths: A-B-D-F and A-C-E-F. Normal durations (days) and normal direct costs (PHP thousand) are: A ({{tA_n}} d, {{cA_n}}), B ({{tB_n}} d, {{cB_n}}), C ({{tC_n}} d, {{cC_n}}), D ({{tD_n}} d, {{cD_n}}), E ({{tE_n}} d, {{cE_n}}), and F ({{tF_n}} d, {{cF_n}}). Activity A can be crashed to {{tA_c}} days at a crash cost of {{cA_c}}, and activity D can be crashed to {{tD_c}} days at a crash cost of {{cD_c}}. Activities B, E, and F each have cost slopes of 75 PHP thousand/day. Daily indirect cost is PHP {{C_ind}} thousand/day.",
+          "parts": [
+            {
+              "ask": "Find the cost slopes of A ($S_A$) and D ($S_D$) in PHP thousand/day.",
+              "hint": "$S_c = (C_{\\text{crash}} - C_{\\text{normal}})/(t_{\\text{normal}} - t_{\\text{crash}})$.",
+              "work": "$S_A = ({{cA_c}} - {{cA_n}})/({{tA_n}} - {{tA_c}}) = {{S_A:1}}$; $S_D = ({{cD_c}} - {{cD_n}})/({{tD_n}} - {{tD_c}}) = {{S_D:1}}\\text{ PHP thousand/day}$.",
+              "answers": [
+                {
+                  "label": "S_A",
+                  "value": "S_A",
+                  "unit": "PHP thousand/day",
+                  "dp": 1
+                },
+                {
+                  "label": "S_D",
+                  "value": "S_D",
+                  "unit": "PHP thousand/day",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the least-cost project duration $T_{\\text{opt}}$ (days) and minimum total project cost $TC_{\\text{opt}}$ (PHP thousand).",
+              "hint": "Crash only critical activities whose slope is strictly below daily indirect cost {{C_ind}}.",
+              "work": "Normal critical path A-B-D-F $= {{T_norm:0}}\\text{ d}$, normal direct cost $= {{C_dir_norm:0}}$. Only A has slope ${{S_A:1}} < {{C_ind}}$, so crash A by {{crashA}} d to $T_{\\text{opt}} = {{T_opt:0}}\\text{ d}$. Direct $= {{C_dir_opt:0}}$, indirect $= ({{C_ind}})({{T_opt:0}})$, total $= {{TC_opt:0}}\\text{ PHP thousand}$.",
+              "answers": [
+                {
+                  "label": "T_opt",
+                  "value": "T_opt",
+                  "unit": "days",
+                  "dp": 0
+                },
+                {
+                  "label": "TC_opt",
+                  "value": "TC_opt",
+                  "unit": "PHP thousand",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CPM1P7",
+          "type": "numeric",
+          "vars": {
+            "BAC": {
+              "min": 2400,
+              "max": 7200,
+              "step": 400
+            },
+            "p_plan": {
+              "min": 40,
+              "max": 70,
+              "step": 5
+            },
+            "p_act": {
+              "min": 35,
+              "max": 68,
+              "step": 3
+            },
+            "ac_pct": {
+              "min": 38,
+              "max": 74,
+              "step": 4
+            }
+          },
+          "calc": {
+            "PV": "BAC * p_plan / 100",
+            "EV": "BAC * p_act / 100",
+            "AC": "BAC * ac_pct / 100",
+            "CV": "EV - AC",
+            "SV": "EV - PV",
+            "CPI": "EV / AC",
+            "SPI": "EV / PV",
+            "EAC": "BAC / CPI",
+            "VAC": "BAC - EAC",
+            "TCPI": "(BAC - EV) / (BAC - AC)"
+          },
+          "ensure": [
+            "abs(CV) >= 30",
+            "abs(SV) >= 30",
+            "CPI >= 0.6",
+            "CPI <= 1.4",
+            "BAC - AC >= 400"
+          ],
+          "stem": "A project has a budget at completion $\\text{BAC} = \\text{PHP } {{BAC:0}}$ thousand. At the status date, the schedule calls for {{p_plan}}% of the work to be complete, actual work complete is {{p_act}}%, and actual cost spent is $\\text{AC} = \\text{PHP } {{AC:0}}$ thousand.",
+          "parts": [
+            {
+              "ask": "Find the cost variance ($\\text{CV}$) and schedule variance ($\\text{SV}$) in PHP thousand.",
+              "hint": "$\\text{PV} = \\%_{\\text{plan}}\\text{BAC}$, $\\text{EV} = \\%_{\\text{act}}\\text{BAC}$, $\\text{CV} = \\text{EV} - \\text{AC}$, $\\text{SV} = \\text{EV} - \\text{PV}$.",
+              "work": "$\\text{PV} = {{PV:1}}$, $\\text{EV} = {{EV:1}}$; $\\text{CV} = {{EV:1}} - {{AC:0}} = {{CV:1}}\\text{ PHP thousand}$; $\\text{SV} = {{EV:1}} - {{PV:1}} = {{SV:1}}\\text{ PHP thousand}$.",
+              "answers": [
+                {
+                  "label": "CV",
+                  "value": "CV",
+                  "unit": "PHP thousand",
+                  "dp": 1,
+                  "neg": true
+                },
+                {
+                  "label": "SV",
+                  "value": "SV",
+                  "unit": "PHP thousand",
+                  "dp": 1,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find $\\text{CPI}$ and $\\text{SPI}$.",
+              "hint": "$\\text{CPI} = \\text{EV}/\\text{AC}$, $\\text{SPI} = \\text{EV}/\\text{PV}$.",
+              "work": "$\\text{CPI} = {{EV:1}}/{{AC:0}} = {{CPI:3}}$; $\\text{SPI} = {{EV:1}}/{{PV:1}} = {{SPI:3}}$.",
+              "answers": [
+                {
+                  "label": "CPI",
+                  "value": "CPI",
+                  "unit": "",
+                  "dp": 3
+                },
+                {
+                  "label": "SPI",
+                  "value": "SPI",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Assuming current cost performance continues, find $\\text{EAC}$ (PHP thousand), $\\text{VAC}$ (PHP thousand), and $\\text{TCPI}$ to finish on $\\text{BAC}$.",
+              "hint": "$\\text{EAC} = \\text{BAC}/\\text{CPI}$, $\\text{VAC} = \\text{BAC} - \\text{EAC}$, $\\text{TCPI} = (\\text{BAC} - \\text{EV})/(\\text{BAC} - \\text{AC})$.",
+              "work": "$\\text{EAC} = {{BAC:0}}/{{CPI:4}} = {{EAC:1}}$; $\\text{VAC} = {{BAC:0}} - {{EAC:1}} = {{VAC:1}}$; $\\text{TCPI} = ({{BAC:0}} - {{EV:1}})/({{BAC:0}} - {{AC:0}}) = {{TCPI:3}}$.",
+              "answers": [
+                {
+                  "label": "EAC",
+                  "value": "EAC",
+                  "unit": "PHP thousand",
+                  "dp": 1
+                },
+                {
+                  "label": "VAC",
+                  "value": "VAC",
+                  "unit": "PHP thousand",
+                  "dp": 1,
+                  "neg": true
+                },
+                {
+                  "label": "TCPI",
+                  "value": "TCPI",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CPM1P8",
+          "type": "numeric",
+          "vars": {
+            "p1": {
+              "min": 15,
+              "max": 45,
+              "step": 5
+            },
+            "I1": {
+              "min": 200,
+              "max": 600,
+              "step": 50
+            },
+            "p2": {
+              "min": 10,
+              "max": 35,
+              "step": 5
+            },
+            "I2": {
+              "min": 500,
+              "max": 1200,
+              "step": 100
+            },
+            "p3": {
+              "min": 5,
+              "max": 25,
+              "step": 5
+            },
+            "I3": {
+              "min": 150,
+              "max": 450,
+              "step": 50
+            }
+          },
+          "calc": {
+            "EMV1": "(p1 / 100) * I1",
+            "EMV2": "(p2 / 100) * I2",
+            "EMV3": "(p3 / 100) * I3",
+            "CR": "EMV1 + EMV2 + EMV3"
+          },
+          "ensure": [
+            "abs((EMV1) - (EMV2)) > 1e-9",
+            "abs((EMV2) - (EMV3)) > 1e-9",
+            "CR >= 100"
+          ],
+          "stem": "Three independent threats appear on a project risk register: late turbine delivery (probability {{p1}}%, cost impact PHP {{I1}} thousand), poor soil conditions (probability {{p2}}%, impact PHP {{I2}} thousand), and permit delay (probability {{p3}}%, impact PHP {{I3}} thousand).",
+          "parts": [
+            {
+              "ask": "Find the Expected Monetary Value ($\\text{EMV}$) of each threat in PHP thousand.",
+              "hint": "$\\text{EMV}_i = p_i \\times \\text{Impact}_i$.",
+              "work": "$\\text{EMV}_1 = ({{p1}}/100)({{I1}}) = {{EMV1:1}}$; $\\text{EMV}_2 = ({{p2}}/100)({{I2}}) = {{EMV2:1}}$; $\\text{EMV}_3 = ({{p3}}/100)({{I3}}) = {{EMV3:1}}\\text{ PHP thousand}$.",
+              "answers": [
+                {
+                  "label": "EMV_1",
+                  "value": "EMV1",
+                  "unit": "PHP thousand",
+                  "dp": 1
+                },
+                {
+                  "label": "EMV_2",
+                  "value": "EMV2",
+                  "unit": "PHP thousand",
+                  "dp": 1
+                },
+                {
+                  "label": "EMV_3",
+                  "value": "EMV3",
+                  "unit": "PHP thousand",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the total contingency reserve required (PHP thousand).",
+              "hint": "Sum the EMVs of all independent risks.",
+              "work": "$\\text{Contingency} = {{EMV1:1}} + {{EMV2:1}} + {{EMV3:1}} = {{CR:1}}\\text{ PHP thousand}$.",
+              "answers": [
+                {
+                  "label": "Contingency reserve",
+                  "value": "CR",
+                  "unit": "PHP thousand",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "CPM1T1",
+          "type": "recall",
+          "ask": "Controlling (definition and four steps)",
+          "reveal": "Monitoring actual performance, comparing it with the plan, and correcting significant deviations. The four steps are: (1) set standards, (2) measure actual performance, (3) compare actual with standard, and (4) take corrective action."
+        },
+        {
+          "id": "CPM1T2",
+          "type": "recall",
+          "ask": "Management by exception",
+          "reveal": "A control principle in which managers intervene only when deviations exceed the allowed range of variation, keeping attention on significant exceptions."
+        },
+        {
+          "id": "CPM1T3",
+          "type": "recall",
+          "ask": "Feedforward, concurrent, and feedback control",
+          "reveal": "Feedforward (preventive) acts before work begins on inputs; concurrent (screening/real-time) acts during work via direct supervision or in-process checks; feedback (post-action) acts after work finishes on outputs."
+        },
+        {
+          "id": "CPM1T4",
+          "type": "recall",
+          "ask": "Balanced Scorecard (Kaplan and Norton) and its four perspectives in board order",
+          "reveal": "A performance system combining financial and non-financial KPIs across four perspectives: financial (lagging), customer, internal business process, and learning and growth (the last three are leading drivers)."
+        },
+        {
+          "id": "CPM1T5",
+          "type": "recall",
+          "ask": "Static budget, flexible budget, and zero-based budget",
+          "reveal": "A static budget fixes costs for one planned output level; a flexible budget restates budgeted costs at the actual output level reached; a zero-based budget requires every item to be justified from zero each period rather than rolled forward."
+        },
+        {
+          "id": "CPM1T6",
+          "type": "recall",
+          "ask": "Project vs. operation, and the triple constraint",
+          "reveal": "A project is a temporary endeavor creating a unique product, service, or result; an operation is ongoing and repetitive. The triple constraint is scope, time, and cost (with quality shaped by balancing them)."
+        },
+        {
+          "id": "CPM1T7",
+          "type": "recall",
+          "ask": "PMBOK (6th ed.) five process groups and project charter",
+          "reveal": "The five process groups are initiating, planning, executing, monitoring and controlling, and closing. The project charter is the initiating document that formally authorizes the project and names the project manager."
+        },
+        {
+          "id": "CPM1T8",
+          "type": "recall",
+          "ask": "Work Breakdown Structure (WBS), work package, and the 100% rule",
+          "reveal": "A WBS is a deliverable-oriented hierarchy decomposing total project scope down to the work package (the lowest managed level for cost and duration). The 100% rule requires child elements to account for 100% of the parent's scope and no more."
+        },
+        {
+          "id": "CPM1T9",
+          "type": "recall",
+          "ask": "Gantt chart, milestone, and dummy activity",
+          "reveal": "A Gantt chart is a horizontal bar chart of activity durations and progress over time; a milestone is a zero-duration event drawn as a diamond; a dummy activity is a zero-duration, zero-cost dashed arrow in an AOA network carrying a pure dependency."
+        },
+        {
+          "id": "CPM1T10",
+          "type": "recall",
+          "ask": "Crashing vs. fast tracking, and resource smoothing vs. resource leveling",
+          "reveal": "Crashing adds resources to critical tasks to shorten duration (raises direct cost), while fast tracking overlaps sequential tasks (raises risk). Resource smoothing shifts non-critical tasks inside float (end date fixed), while PMBOK resource leveling enforces a resource limit even if the end date extends."
+        },
+        {
+          "id": "CPM1T11",
+          "type": "recall",
+          "ask": "Contingency reserve, management reserve, and the four threat responses",
+          "reveal": "Contingency reserve covers identified risks ('known unknowns') inside the cost baseline; management reserve covers unforeseen work ('unknown unknowns') outside the baseline. The four threat responses are avoid, transfer (e.g., insurance), mitigate, and accept."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "CPM1C1",
+          "type": "recall",
+          "ask": "Why are planning and controlling called twin functions, and what are the two possible corrective actions when a variance exceeds the allowed range?",
+          "reveal": "Control cannot work without planning because plans supply the standards against which actual performance is compared. When a deviation exceeds the allowed range, a manager either corrects performance (fix the process, add resources, retrain) or revises the standard if it was unrealistic."
+        },
+        {
+          "id": "CPM1C2",
+          "type": "recall",
+          "ask": "Why is a static budget misleading for judging cost control when actual production exceeds planned production?",
+          "reveal": "A static budget mixes volume effects (producing more units naturally requires more variable material) with true spending efficiency. Restating the budget at actual output (a flexible budget) isolates the true spending variance that requires corrective action."
+        },
+        {
+          "id": "CPM1C3",
+          "type": "recall",
+          "ask": "How do cost variance sign conventions differ between cost accounting and Earned Value Management (EVM)?",
+          "reveal": "In cost accounting, variance is actual minus standard, so a positive cost variance is unfavorable (overspend). In EVM, $\\text{CV} = \\text{EV} - \\text{AC}$ and $\\text{SV} = \\text{EV} - \\text{PV}$, so a negative variance is unfavorable (over budget or behind schedule)."
+        },
+        {
+          "id": "CPM1C4",
+          "type": "recall",
+          "ask": "On a statistical control chart, what is the difference between points inside the control limits and a point outside the limits?",
+          "reveal": "Variation inside the three-sigma control limits is common-cause (inherent random) variation and should not be chased. A point outside the limits (or a systematic run) signals an assignable cause that requires investigation and correction."
+        },
+        {
+          "id": "CPM1C5",
+          "type": "recall",
+          "ask": "How do stakeholder ability to influence scope and the cost of making changes evolve across a project life cycle?",
+          "reveal": "Stakeholder ability to influence scope and cost is highest at the start of the project and drops steadily as work progresses, while the cost of changes and correcting errors rises sharply. That is why planning effort is front-loaded."
+        },
+        {
+          "id": "CPM1C6",
+          "type": "recall",
+          "ask": "How do the WBS, schedule, and OBS divide project questions, and what limitation of a Gantt chart does a network diagram solve?",
+          "reveal": "The WBS defines what is delivered, the schedule defines when, and the OBS defines who is responsible. A Gantt chart shows durations and progress clearly but shows dependencies poorly and does not identify which task delays will slip the project end date; a network diagram supplies precedence, floats, and the critical path."
+        },
+        {
+          "id": "CPM1C7",
+          "type": "recall",
+          "ask": "Why does total float belong to a path rather than an activity alone, and how does free float differ from total float?",
+          "reveal": "Delaying an activity within its total float can push back the earliest start of its successors and consume the float of the whole path. Free float is the delay an activity can absorb without delaying the earliest start of any successor, so $\\text{FF} \\le \\text{TF}$ always."
+        },
+        {
+          "id": "CPM1C8",
+          "type": "recall",
+          "ask": "Why does PERT's single-critical-path calculation give an optimistic completion probability (merge-event bias)?",
+          "reveal": "A project finishes only when the latest path finishes, so a near-critical path with a large variance can overtake the nominal critical path. Computing probability from the critical path alone ignores the risk that parallel paths finish late."
+        },
+        {
+          "id": "CPM1C9",
+          "type": "recall",
+          "ask": "In EVM, why does schedule variance ($\\text{SV}$) always return to zero at 100% completion even for a late project, and how must project-level CPI and SPI be calculated from work packages?",
+          "reveal": "At 100% completion, both $\\text{EV}$ and $\\text{PV}$ equal $\\text{BAC}$, forcing $\\text{SV} = \\text{EV} - \\text{PV} = 0$ regardless of lateness. Project-level $\\text{CPI}$ and $\\text{SPI}$ must be computed from the summed work-package money ($\\sum\\text{EV}/\\sum\\text{AC}$ and $\\sum\\text{EV}/\\sum\\text{PV}$), never by averaging individual package indices."
+        }
+      ]
+    }
+  ]
+}

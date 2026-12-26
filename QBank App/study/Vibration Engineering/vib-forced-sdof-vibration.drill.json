@@ -1,0 +1,1075 @@
+{
+  "id": "vib-forced-sdof-vibration",
+  "title": "Forced SDOF Vibration, Transmissibility, Isolation, and Shaft Critical Speed",
+  "lesson": "Forced SDOF Vibration, Transmissibility, Isolation, and Shaft Critical Speed",
+  "subject": "Vibration Engineering",
+  "reviewer": "Forced SDOF Vibration, Transmissibility, Isolation, and Shaft Critical Speed - Reviewer",
+  "solvingGuide": "## Spot it\n- Forced SDOF response ($m, k, c, F_0, f$): asks for $X, V, A, \\phi$, peak frequencies, or resonant startup cycles $N_{90}$.\n- Non-viscous damping: half-power frequencies $f_1, f_2$, dry friction $\\mu N$ (Coulomb), or structural loss factor $\\eta$.\n- Rotating unbalance or balancing: eccentric mass $m_0 e$ at speed $N$, ISO grade $G$, or two-plane correction masses $m_A, m_B$.\n- Base excitation or isolator sizing: road/floor motion $Y$ (or speed $v$ over wavelength $\\lambda$), rattle space $2Z$, target isolation $\\eta_{\\text{iso}}$, or flexible floor check.\n- Shaft critical speed: circular shaft ($d, L, E$) with single or multiple disks, support type, bearing stiffness $k_b$, axial thrust $P$, or Rayleigh/Dunkerley bounds.\n\n## 3-Minute Steps\n1. Forced SDOF: compute $\\omega_n = \\sqrt{k/m}$, $\\zeta = c/(2\\sqrt{km})$, $r = \\omega/\\omega_n$, and $M(r) = [(1 - r^2)^2 + (2\\zeta r)^2]^{-1/2}$. Then $X = (F_0/k)M$, $V = \\omega X$, $A = \\omega^2 X$; add $180^\\circ$ to $\\tan^{-1}[2\\zeta r/(1 - r^2)]$ when $r > 1$.\n2. Bandwidth and Coulomb: $Q = f_n/(f_2 - f_1)$, $\\zeta = 1/(2Q)$; Coulomb breakaway $F_{\\text{crit}} = (4/\\pi)\\mu N$; structural damping replaces $2\\zeta r$ with $\\eta$.\n3. Unbalance and balancing: $X = (m_0 e/M)r^2 M(r)$ with peak at $r_p = 1/\\sqrt{1 - 2\\zeta^2}$; ISO $e_{\\text{per}} = G/\\omega$, $U_{\\text{per}} = m_{\\text{rotor}} e_{\\text{per}}$; for two-plane balance, set $z_A = 0$, sum moments about A for $m_B$, then sum forces for $m_A$.\n4. Base excitation and isolators: $f = v/\\lambda$ ($v$ in m/s), $X = T_r Y$, peak-to-peak stroke $= 2Z = 2Y r^2 M(r)$, $F_T = m\\omega^2 X$. For sizing, set $T_r = 1 - \\eta_{\\text{iso}}$; solve $r = \\sqrt{1 + 1/T_r}$ (undamped) or the quadratic in $u = r^2$ (damped), then $k_{\\text{total}} = M_{\\text{total}}(\\omega/r)^2$.\n5. Shaft critical speed: use $I = \\pi d^4/64$. Combine bearing pedestals in series ($1/k_{\\text{eff}} = 1/k_{\\text{shaft}} + 1/(2k_b)$), apply $\\sqrt{1 \\mp P/P_{\\text{cr}}}$ for axial thrust, and bracket multi-disk shafts with Dunkerley (lower) and Rayleigh (upper).\n\n## Traps\n- Adding $180^\\circ$ to $\\phi$ when $r > 1$ is mandatory because $\\tan^{-1}$ returns a negative angle.\n- Rotating unbalance peaks above $r = 1$, whereas constant-force displacement peaks below $r = 1$.\n- Coulomb friction fails to cap resonance whenever $F_0 > (4/\\pi)\\mu N$.\n- Convert road speed from km/h to m/s by dividing by $3.6$, and do not confuse $Z$ with peak-to-peak stroke $2Z$.\n- Adding an inertia block lowers $X$ and CG height, but required $\\delta_{\\text{st}}$ stays unchanged.\n- Never use polar $J = \\pi d^4/32$ for shaft bending, and never add bearing stiffness in parallel with shaft stiffness.\n\n## Sanity check\n- At $r = 1$: $M = 1/(2\\zeta)$ and $\\phi = 90^\\circ$.\n- Above $r = \\sqrt{2}$: $T_r < 1$ (isolation), while relative travel $Z \\to Y$ at high $r$.\n- On upper floors: verify $\\delta_{\\text{st}} \\ge (3\\text{ to }5)\\delta_{\\text{floor}}$.\n- Multi-rotor bounds must satisfy $N_{1,\\text{Dunkerley}} \\le N_{1,\\text{exact}} \\le N_{1,\\text{Rayleigh}}$, and stiff shafts need $N_{\\text{op}} \\le 0.75 N_c$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "FSD1F1",
+          "type": "recall",
+          "ask": "Magnification factor $M(r)$ and phase lag $\\phi(r)$ for a viscously damped forced SDOF system",
+          "reveal": "$$M(r) = \\frac{1}{\\sqrt{(1 - r^2)^2 + (2\\zeta r)^2}}, \\qquad \\tan\\phi = \\frac{2\\zeta r}{1 - r^2}$$ where $r = \\omega/\\omega_n$; add $180^\\circ$ to $\\tan^{-1}$ when $r > 1$."
+        },
+        {
+          "id": "FSD1F2",
+          "type": "recall",
+          "ask": "Exact resonance peak frequency ratios for displacement ($r_p$), velocity ($r_v$), and acceleration ($r_a$) under constant-amplitude harmonic forcing ($\\zeta < 1/\\sqrt{2}$)",
+          "reveal": "$$r_p = \\sqrt{1 - 2\\zeta^2} < 1, \\qquad r_v = 1, \\qquad r_a = \\frac{1}{\\sqrt{1 - 2\\zeta^2}} > 1$$"
+        },
+        {
+          "id": "FSD1F3",
+          "type": "recall",
+          "ask": "Damped resonant startup amplitude envelope $X_{\\text{env}}(t)$ and cycles $N_{90}$ needed to reach $90\\%$ of steady-state resonant amplitude",
+          "reveal": "$$X_{\\text{env}}(t) \\approx \\frac{\\delta_{\\text{st}}}{2\\zeta}\\left(1 - e^{-\\zeta\\omega_n t}\\right), \\qquad N_{90} = \\frac{-\\ln(0.10)}{2\\pi\\zeta} \\approx \\frac{0.366}{\\zeta}$$"
+        },
+        {
+          "id": "FSD1F4",
+          "type": "recall",
+          "ask": "Half-power bandwidth relations for quality factor $Q$ and light damping ratio $\\zeta$ ($\\zeta \\le 0.1$)",
+          "reveal": "$$Q = \\frac{1}{2\\zeta} \\approx \\frac{f_n}{f_2 - f_1} \\implies \\zeta \\approx \\frac{f_2 - f_1}{2f_n}$$ where $f_1, f_2$ are the frequencies at $0.707 M_{\\max}$."
+        },
+        {
+          "id": "FSD1F5",
+          "type": "recall",
+          "ask": "Coulomb dry-friction critical breakaway force $F_{\\text{crit}}$, steady-state amplitude $X$, and equivalent viscous damping $c_{\\text{eq}}$",
+          "reveal": "$$F_{\\text{crit}} = \\frac{4}{\\pi}\\mu N, \\qquad X = \\frac{F_0/k}{|1 - r^2|}\\sqrt{1 - \\left(\\frac{4\\mu N}{\\pi F_0}\\right)^2}, \\qquad c_{\\text{eq}} = \\frac{4\\mu N}{\\pi\\omega X}$$"
+        },
+        {
+          "id": "FSD1F6",
+          "type": "recall",
+          "ask": "Structural (hysteretic) damped steady-state amplitude $X$, phase angle $\\phi$, and equivalent viscous damping $c_{\\text{eq}}$ in terms of loss factor $\\eta$",
+          "reveal": "$$X = \\frac{F_0/k}{\\sqrt{(1 - r^2)^2 + \\eta^2}}, \\qquad \\tan\\phi = \\frac{\\eta}{1 - r^2}, \\qquad c_{\\text{eq}} = \\frac{\\eta k}{\\omega}$$"
+        },
+        {
+          "id": "FSD1F7",
+          "type": "recall",
+          "ask": "Rotating unbalance steady-state amplitude ratio $MX/(m_0 e)$ and exact peak frequency ratio $r_p$",
+          "reveal": "$$\\frac{MX}{m_0 e} = \\frac{r^2}{\\sqrt{(1 - r^2)^2 + (2\\zeta r)^2}}, \\qquad r_p = \\frac{1}{\\sqrt{1 - 2\\zeta^2}} > 1$$"
+        },
+        {
+          "id": "FSD1F8",
+          "type": "recall",
+          "ask": "ISO 21940-11 balance quality grade $G$ and permissible residual unbalance $U_{\\text{per}}$",
+          "reveal": "$$G = e_{\\text{per}}\\omega \\implies U_{\\text{per}} = m_{\\text{rotor}} e_{\\text{per}} = \\frac{m_{\\text{rotor}} G}{\\omega}$$ with $G$ in $\\text{mm/s}$, $\\omega$ in $\\text{rad/s}$, and $e_{\\text{per}}$ in $\\text{mm}$."
+        },
+        {
+          "id": "FSD1F9",
+          "type": "recall",
+          "ask": "Force and displacement transmissibility $T_r$, relative base-excitation travel $Z/Y$, and transmitted force $F_T$ in base excitation",
+          "reveal": "$$T_r = \\frac{F_T}{F_0} = \\frac{X}{Y} = \\sqrt{\\frac{1 + (2\\zeta r)^2}{(1 - r^2)^2 + (2\\zeta r)^2}}, \\qquad \\frac{Z}{Y} = \\frac{r^2}{\\sqrt{(1 - r^2)^2 + (2\\zeta r)^2}}, \\qquad F_T = m\\omega^2 X$$"
+        },
+        {
+          "id": "FSD1F10",
+          "type": "recall",
+          "ask": "Undamped isolator frequency ratio $r$ and required static deflection $\\delta_{\\text{st}}$ for target transmissibility $T_r = 1 - \\eta_{\\text{iso}}$",
+          "reveal": "$$r = \\sqrt{1 + \\frac{1}{T_r}}, \\qquad \\delta_{\\text{st}} = \\frac{g}{\\omega^2}\\left(1 + \\frac{1}{T_r}\\right)$$"
+        },
+        {
+          "id": "FSD1F11",
+          "type": "recall",
+          "ask": "Bearing series compliance $k_{\\text{eff}}$ (two identical bearings of stiffness $k_b$) and axial thrust effect on shaft critical speed $N_{c,\\text{axial}}$",
+          "reveal": "$$\\frac{1}{k_{\\text{eff}}} = \\frac{1}{k_{\\text{shaft}}} + \\frac{1}{2k_b}, \\qquad N_{c,\\text{axial}} = N_c\\sqrt{1 \\mp \\frac{P}{P_{\\text{cr}}}}$$ with $P_{\\text{cr}} = \\pi^2 EI/L^2$ (minus for compression, plus for tension)."
+        },
+        {
+          "id": "FSD1F12",
+          "type": "recall",
+          "ask": "Rayleigh upper bound and Dunkerley lower bound for a multi-rotor shaft (including bare shaft frequency $\\omega_{00}$)",
+          "reveal": "$$\\omega_{1,\\text{Rayleigh}} = \\sqrt{\\frac{g\\sum W_i y_i}{\\sum W_i y_i^2}}, \\qquad \\frac{1}{\\omega_{1,\\text{Dunkerley}}^2} = \\frac{1}{\\omega_{00}^2} + \\sum \\frac{1}{\\omega_{ii}^2}$$ where $\\omega_{00} = \\pi^2\\sqrt{EI/(\\rho A L^4)}$ for a uniform simply supported shaft."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "FSD1P1",
+          "type": "numeric",
+          "vars": {
+            "m": {
+              "min": 15,
+              "max": 45,
+              "step": 5
+            },
+            "k": {
+              "min": 6000,
+              "max": 18000,
+              "step": 1000
+            },
+            "c": {
+              "min": 80,
+              "max": 240,
+              "step": 10
+            },
+            "F0": {
+              "min": 180,
+              "max": 480,
+              "step": 20
+            },
+            "f": {
+              "min": 2.6,
+              "max": 5.0,
+              "step": 0.2
+            }
+          },
+          "calc": {
+            "wn": "sqrt(k/m)",
+            "fn": "wn/(2*pi)",
+            "zeta": "c/(2*sqrt(k*m))",
+            "w": "2*pi*f",
+            "r": "w/wn",
+            "M": "1/sqrt((1 - r^2)^2 + (2*zeta*r)^2)",
+            "Xmm": "(F0/k)*M*1000",
+            "phi": "180 + atan(2*zeta*r/(1 - r^2))*180/pi",
+            "fp": "fn*sqrt(1 - 2*zeta^2)",
+            "N90": "-ln(0.10)/(2*pi*zeta)"
+          },
+          "ensure": [
+            "zeta >= 0.05",
+            "zeta <= 0.35",
+            "r >= 1.12",
+            "r <= 1.85",
+            "Xmm >= 5",
+            "Xmm <= 150"
+          ],
+          "stem": "A {{m}} kg reciprocating pump sub-assembly rests on elastic mounts with total stiffness $k = {{k}}$ N/m and viscous damping $c = {{c}}$ N·s/m. A vertical harmonic force of amplitude $F_0 = {{F0}}$ N acts at $f = {{f:1}}$ Hz.",
+          "parts": [
+            {
+              "ask": "Find the steady-state displacement amplitude $X$ (mm) and phase lag $\\phi$ (degrees).",
+              "hint": "$\\omega_n = \\sqrt{k/m}$, $\\zeta = c/(2\\sqrt{km})$, $r = 2\\pi f/\\omega_n$, $X = (F_0/k)M(r)$. Since $r > 1$, add $180^\\circ$ to $\\tan^{-1}[2\\zeta r/(1 - r^2)]$.",
+              "work": "$\\omega_n = {{wn:2}}\\text{ rad/s}$, $\\zeta = {{zeta:3}}$, $r = {{r:3}}$, $M(r) = {{M:3}}$. $X = ({{F0}}/{{k}})({{M:3}})(1000) = {{Xmm:1}}\\text{ mm}$, $\\phi = 180^\\circ + \\tan^{-1}[2({{zeta:3}})({{r:3}})/(1 - {{r:3}}^2)] = {{phi:1}}^\\circ$.",
+              "answers": [
+                {
+                  "label": "X",
+                  "value": "Xmm",
+                  "unit": "mm",
+                  "dp": 1
+                },
+                {
+                  "label": "phi",
+                  "value": "phi",
+                  "unit": "deg",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the exact frequency $f_p$ (Hz) at which steady-state displacement peaks.",
+              "hint": "$r_p = \\sqrt{1 - 2\\zeta^2}$ and $f_p = r_p f_n$.",
+              "work": "$f_n = {{fn:3}}\\text{ Hz}$, $f_p = ({{fn:3}})\\sqrt{1 - 2({{zeta:3}})^2} = {{fp:2}}\\text{ Hz}$.",
+              "answers": [
+                {
+                  "label": "f_p",
+                  "value": "fp",
+                  "unit": "Hz",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the number of cycles $N_{90}$ at resonance needed to reach $90\\%$ of steady-state resonant amplitude starting from rest.",
+              "hint": "$1 - e^{-\\zeta(2\\pi N_{90})} = 0.90 \\implies N_{90} = -\\ln(0.10)/(2\\pi\\zeta)$.",
+              "work": "$N_{90} = \\frac{-\\ln(0.10)}{2\\pi({{zeta:3}})} = {{N90:2}}\\text{ cycles}$.",
+              "answers": [
+                {
+                  "label": "N_90",
+                  "value": "N90",
+                  "unit": "cycles",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FSD1P2",
+          "type": "numeric",
+          "vars": {
+            "m": {
+              "min": 30,
+              "max": 80,
+              "step": 5
+            },
+            "mu": {
+              "pick": [
+                0.1,
+                0.12,
+                0.15,
+                0.18,
+                0.2
+              ]
+            },
+            "k": {
+              "min": 12000,
+              "max": 32000,
+              "step": 2000
+            },
+            "F0": {
+              "min": 90,
+              "max": 240,
+              "step": 10
+            },
+            "r": {
+              "pick": [
+                0.65,
+                0.7,
+                0.75,
+                0.8,
+                0.85
+              ]
+            }
+          },
+          "calc": {
+            "g": "9.80665",
+            "Fd": "mu*m*g",
+            "Fcrit": "4*Fd/pi",
+            "Xmm": "((F0/k)/abs(1 - r^2))*sqrt(1 - (Fcrit/F0)^2)*1000",
+            "wn": "sqrt(k/m)",
+            "w": "r*wn",
+            "ceq": "4*Fd/(pi*w*(Xmm/1000))"
+          },
+          "ensure": [
+            "F0 > 1.15*Fcrit",
+            "F0 < 2.8*Fcrit",
+            "Xmm >= 2",
+            "Xmm <= 60"
+          ],
+          "stem": "A {{m}} kg machine slide rides on dry cast-iron ways ($\\mu = {{mu:2}}$) tied to a spring of stiffness $k = {{k}}$ N/m. A harmonic force $F_0 = {{F0}}$ N drives the slide at frequency ratio $r = {{r:2}}$. Use $g = 9.80665\\text{ m/s}^2$.",
+          "parts": [
+            {
+              "ask": "Find the critical harmonic force threshold $F_{\\text{crit}}$ (N) above which resonant amplitude becomes unbounded.",
+              "hint": "$F_d = \\mu mg$ and $F_{\\text{crit}} = (4/\\pi)F_d$.",
+              "work": "$F_d = ({{mu:2}})({{m}})(9.80665) = {{Fd:2}}\\text{ N}$, $F_{\\text{crit}} = (4/\\pi)({{Fd:2}}) = {{Fcrit:2}}\\text{ N}$.",
+              "answers": [
+                {
+                  "label": "F_crit",
+                  "value": "Fcrit",
+                  "unit": "N",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the steady-state displacement amplitude $X$ (mm) at $r = {{r:2}}$.",
+              "hint": "$X = \\frac{F_0/k}{|1 - r^2|}\\sqrt{1 - (F_{\\text{crit}}/F_0)^2}$.",
+              "work": "$X = \\frac{{{F0}}/{{k}}}{|1 - {{r:2}}^2|}\\sqrt{1 - ({{Fcrit:2}}/{{F0}})^2} \\times 1000 = {{Xmm:2}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "X",
+                  "value": "Xmm",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the equivalent viscous damping coefficient $c_{\\text{eq}}$ (N·s/m) at this operating point.",
+              "hint": "$\\omega = r\\sqrt{k/m}$ and $c_{\\text{eq}} = 4F_d/(\\pi\\omega X)$ with $X$ in meters.",
+              "work": "$\\omega = ({{r:2}})\\sqrt{{{k}}/{{m}}} = {{w:2}}\\text{ rad/s}$, $c_{\\text{eq}} = \\frac{4({{Fd:2}})}{\\pi({{w:2}})({{Xmm:2}}/1000)} = {{ceq:1}}\\text{ N}\\cdot\\text{s/m}$.",
+              "answers": [
+                {
+                  "label": "c_eq",
+                  "value": "ceq",
+                  "unit": "N*s/m",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FSD1P3",
+          "type": "numeric",
+          "vars": {
+            "M": {
+              "min": 60,
+              "max": 140,
+              "step": 10
+            },
+            "mrot": {
+              "min": 25,
+              "max": 60,
+              "step": 5
+            },
+            "k": {
+              "min": 20000,
+              "max": 52000,
+              "step": 4000
+            },
+            "zeta": {
+              "pick": [
+                0.08,
+                0.1,
+                0.12,
+                0.15,
+                0.18
+              ]
+            },
+            "N": {
+              "pick": [
+                1200,
+                1450,
+                1500,
+                1750,
+                1800,
+                2400
+              ]
+            },
+            "m0": {
+              "min": 0.1,
+              "max": 0.3,
+              "step": 0.05
+            },
+            "emm": {
+              "min": 80,
+              "max": 160,
+              "step": 20
+            },
+            "G": {
+              "pick": [
+                2.5,
+                6.3
+              ]
+            }
+          },
+          "calc": {
+            "wn": "sqrt(k/M)",
+            "Nn": "30*wn/pi",
+            "w": "2*pi*N/60",
+            "r": "w/wn",
+            "Xmm": "(m0*emm/M)*r^2/sqrt((1 - r^2)^2 + (2*zeta*r)^2)",
+            "Np": "Nn/sqrt(1 - 2*zeta^2)",
+            "F0": "m0*(emm/1000)*w^2",
+            "Tr": "sqrt((1 + (2*zeta*r)^2)/((1 - r^2)^2 + (2*zeta*r)^2))",
+            "FT": "F0*Tr",
+            "Uper": "mrot*(G/w)*1000"
+          },
+          "ensure": [
+            "mrot < 0.75*M",
+            "r >= 4.0",
+            "r <= 15.0"
+          ],
+          "stem": "A {{M}} kg industrial blower assembly rests on mounts of total stiffness $k = {{k}}$ N/m and damping ratio $\\zeta = {{zeta:2}}$. Its {{mrot}} kg impeller runs at $N = {{N}}$ rpm and carries a rotating unbalance of $m_0 = {{m0:2}}$ kg at radius $e = {{emm}}$ mm. The rotor is specified to ISO balance grade G{{G:1}} ($G = {{G:1}}$ mm/s).",
+          "parts": [
+            {
+              "ask": "Find the steady-state amplitude $X$ (mm) at {{N}} rpm and the exact run-up peak speed $N_p$ (rpm).",
+              "hint": "$X = (m_0 e/M)r^2/\\sqrt{(1 - r^2)^2 + (2\\zeta r)^2}$ and $N_p = N_n/\\sqrt{1 - 2\\zeta^2}$.",
+              "work": "$\\omega_n = {{wn:2}}\\text{ rad/s}$ ($N_n = {{Nn:1}}\\text{ rpm}$), $\\omega = {{w:1}}\\text{ rad/s}$, $r = {{r:3}}$. $X = {{Xmm:3}}\\text{ mm}$ and $N_p = {{Nn:1}}/\\sqrt{1 - 2({{zeta:2}})^2} = {{Np:1}}\\text{ rpm}$.",
+              "answers": [
+                {
+                  "label": "X",
+                  "value": "Xmm",
+                  "unit": "mm",
+                  "dp": 3
+                },
+                {
+                  "label": "N_p",
+                  "value": "Np",
+                  "unit": "rpm",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the dynamic force $F_T$ (N) transmitted to the floor at {{N}} rpm.",
+              "hint": "$F_0 = m_0 e \\omega^2$ (with $e$ in meters) and $F_T = F_0 T_r$.",
+              "work": "$F_0 = {{F0:1}}\\text{ N}$, $T_r = {{Tr:4}}$, so $F_T = ({{F0:1}})({{Tr:4}}) = {{FT:1}}\\text{ N}$.",
+              "answers": [
+                {
+                  "label": "F_T",
+                  "value": "FT",
+                  "unit": "N",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the ISO G{{G:1}} permissible residual unbalance $U_{\\text{per}}$ ($\\text{g}\\cdot\\text{mm}$) for the {{mrot}} kg rotor.",
+              "hint": "$e_{\\text{per}} = G/\\omega$ (mm), then $U_{\\text{per}} = m_{\\text{rotor}}(e_{\\text{per}}\\times 1000)$ in $\\text{g}\\cdot\\text{mm}$.",
+              "work": "$U_{\\text{per}} = ({{mrot}})({{G:1}}/{{w:1}})(1000) = {{Uper:0}}\\text{ g}\\cdot\\text{mm}$.",
+              "answers": [
+                {
+                  "label": "U_per",
+                  "value": "Uper",
+                  "unit": "g*mm",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FSD1P4",
+          "type": "numeric",
+          "vars": {
+            "m": {
+              "min": 800,
+              "max": 1800,
+              "step": 100
+            },
+            "k": {
+              "min": 60000,
+              "max": 140000,
+              "step": 8000
+            },
+            "zeta": {
+              "pick": [
+                0.15,
+                0.2,
+                0.25,
+                0.3,
+                0.35
+              ]
+            },
+            "vkmh": {
+              "min": 45,
+              "max": 81,
+              "step": 3
+            },
+            "Ymm": {
+              "min": 12,
+              "max": 30,
+              "step": 2
+            },
+            "lam": {
+              "pick": [
+                4.5,
+                5.0,
+                6.0,
+                7.5,
+                8.0
+              ]
+            }
+          },
+          "calc": {
+            "v": "vkmh/3.6",
+            "f": "v/lam",
+            "w": "2*pi*f",
+            "wn": "sqrt(k/m)",
+            "fn": "wn/(2*pi)",
+            "r": "w/wn",
+            "denom": "sqrt((1 - r^2)^2 + (2*zeta*r)^2)",
+            "Tr": "sqrt(1 + (2*zeta*r)^2)/denom",
+            "Xmm": "Tr*Ymm",
+            "stroke": "2*Ymm*r^2/denom",
+            "FTkN": "m*w^2*(Xmm/1000)/1000",
+            "vres": "fn*lam*3.6"
+          },
+          "ensure": [
+            "r >= 1.50",
+            "r <= 3.50"
+          ],
+          "stem": "A {{m}} kg trailer-mounted generator skid rides on a suspension of total stiffness $k = {{k}}$ N/m and damping ratio $\\zeta = {{zeta:2}}$. It travels at $v = {{vkmh}}$ km/h over a sinusoidal corrugated road of amplitude $Y = {{Ymm}}$ mm and wavelength $\\lambda = {{lam:1}}$ m.",
+          "parts": [
+            {
+              "ask": "Find the frequency ratio $r$ and the absolute vertical amplitude $X$ (mm) of the generator skid.",
+              "hint": "Convert $v$ to m/s by dividing by $3.6$, then $f = v/\\lambda$, $r = 2\\pi f/\\sqrt{k/m}$, and $X = T_r Y$.",
+              "work": "$v = {{v:2}}\\text{ m/s}$, $f = {{f:2}}\\text{ Hz}$, $\\omega_n = {{wn:3}}\\text{ rad/s}$, $r = {{r:3}}$, $T_r = {{Tr:4}}$, $X = ({{Tr:4}})({{Ymm}}) = {{Xmm:2}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "r",
+                  "value": "r",
+                  "unit": "",
+                  "dp": 3
+                },
+                {
+                  "label": "X",
+                  "value": "Xmm",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the required minimum suspension stroke (peak-to-peak relative travel $2Z$) in mm.",
+              "hint": "$Z/Y = r^2/\\sqrt{(1 - r^2)^2 + (2\\zeta r)^2}$ and peak-to-peak stroke $= 2Z$.",
+              "work": "$\\text{stroke} = 2({{Ymm}})\\frac{{{r:3}}^2}{{{denom:4}}} = {{stroke:1}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "2Z",
+                  "value": "stroke",
+                  "unit": "mm",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the peak dynamic force $F_T$ (kN) transmitted to the skid frame and the resonant travel speed $v_{\\text{res}}$ (km/h).",
+              "hint": "$F_T = m\\omega^2 X$ and $v_{\\text{res}} = 3.6 f_n \\lambda$.",
+              "work": "$F_T = ({{m}})({{w:2}})^2({{Xmm:2}}/1000)/1000 = {{FTkN:2}}\\text{ kN}$, $v_{\\text{res}} = 3.6({{fn:3}})({{lam:1}}) = {{vres:1}}\\text{ km/h}$.",
+              "answers": [
+                {
+                  "label": "F_T",
+                  "value": "FTkN",
+                  "unit": "kN",
+                  "dp": 2
+                },
+                {
+                  "label": "v_res",
+                  "value": "vres",
+                  "unit": "km/h",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FSD1P5",
+          "type": "numeric",
+          "vars": {
+            "Mmach": {
+              "min": 400,
+              "max": 1000,
+              "step": 100
+            },
+            "Mblk": {
+              "min": 600,
+              "max": 1600,
+              "step": 100
+            },
+            "N": {
+              "pick": [
+                1150,
+                1200,
+                1450,
+                1500,
+                1750,
+                1800
+              ]
+            },
+            "nm": {
+              "pick": [
+                4,
+                6,
+                8
+              ]
+            },
+            "zeta": {
+              "pick": [
+                0.05,
+                0.06,
+                0.08,
+                0.1
+              ]
+            },
+            "etaPct": {
+              "pick": [
+                80,
+                85,
+                88,
+                90,
+                92
+              ]
+            }
+          },
+          "calc": {
+            "g": "9.80665",
+            "Mtot": "Mmach + Mblk",
+            "w": "2*pi*N/60",
+            "Tr": "1 - etaPct/100",
+            "Aq": "Tr^2",
+            "Bq": "Tr^2*(4*zeta^2 - 2) - 4*zeta^2",
+            "Cq": "Tr^2 - 1",
+            "u": "(-Bq + sqrt(Bq^2 - 4*Aq*Cq))/(2*Aq)",
+            "rd": "sqrt(u)",
+            "wn": "w/rd",
+            "ktotkN": "Mtot*wn^2/1000",
+            "kmountkN": "ktotkN/nm",
+            "dstmm": "(Mtot*g/(ktotkN*1000))*1000"
+          },
+          "ensure": [
+            "Mblk >= 1.2*Mmach",
+            "Mblk <= 2.5*Mmach",
+            "rd > 2.2",
+            "rd < 8.0"
+          ],
+          "stem": "A {{Mmach}} kg centrifugal chiller running at $N = {{N}}$ rpm is bolted onto a {{Mblk}} kg concrete inertia block and supported by {{nm}} identical elastomeric mounts having damping ratio $\\zeta = {{zeta:2}}$. Specify the mounts to achieve ${{etaPct}}\\%$ force isolation. Use $g = 9.80665\\text{ m/s}^2$.",
+          "parts": [
+            {
+              "ask": "Find the exact required damped frequency ratio $r_{\\text{damped}}$.",
+              "hint": "Set $T_r = 1 - \\eta_{\\text{iso}}$ and solve $T_r^2 u^2 + [T_r^2(4\\zeta^2 - 2) - 4\\zeta^2]u + (T_r^2 - 1) = 0$ for $u = r^2 > 2$.",
+              "work": "$T_r = {{Tr:2}}$, $u = {{u:3}}$, so $r_{\\text{damped}} = \\sqrt{{{u:3}}} = {{rd:2}}$.",
+              "answers": [
+                {
+                  "label": "r_damped",
+                  "value": "rd",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the required stiffness per mount $k_{\\text{mount}}$ (kN/m).",
+              "hint": "$\\omega_n = \\omega/r_{\\text{damped}}$, $k_{\\text{total}} = (M_{\\text{mach}} + M_{\\text{block}})\\omega_n^2$, $k_{\\text{mount}} = k_{\\text{total}}/n$.",
+              "work": "$\\omega = {{w:2}}\\text{ rad/s}$, $\\omega_n = {{wn:2}}\\text{ rad/s}$, $k_{\\text{total}} = {{ktotkN:1}}\\text{ kN/m}$, $k_{\\text{mount}} = {{ktotkN:1}}/{{nm}} = {{kmountkN:1}}\\text{ kN/m}$.",
+              "answers": [
+                {
+                  "label": "k_mount",
+                  "value": "kmountkN",
+                  "unit": "kN/m",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the static deflection $\\delta_{\\text{st}}$ (mm) of the mounts under the total weight.",
+              "hint": "$\\delta_{\\text{st}} = M_{\\text{total}} g / k_{\\text{total}}$.",
+              "work": "$\\delta_{\\text{st}} = ({{Mtot}})(9.80665)/({{ktotkN:1}}\\times 10^3) \\times 1000 = {{dstmm:2}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "delta_st",
+                  "value": "dstmm",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FSD1P6",
+          "type": "numeric",
+          "vars": {
+            "dmm": {
+              "pick": [
+                40,
+                45,
+                50,
+                55,
+                60,
+                65
+              ]
+            },
+            "L": {
+              "min": 0.6,
+              "max": 1.2,
+              "step": 0.1
+            },
+            "m": {
+              "min": 15,
+              "max": 50,
+              "step": 5
+            },
+            "kbMN": {
+              "pick": [
+                10,
+                12,
+                15,
+                20,
+                25,
+                30
+              ]
+            },
+            "PkN": {
+              "min": 20,
+              "max": 80,
+              "step": 10
+            }
+          },
+          "calc": {
+            "E": "200000000000",
+            "I": "pi*(dmm/1000)^4/64",
+            "kss": "48*E*I/L^3",
+            "Ncss": "(30/pi)*sqrt(kss/m)",
+            "keff": "1/(1/kss + 1/(2*kbMN*1000000))",
+            "Ncbrg": "(30/pi)*sqrt(keff/m)",
+            "Pcr": "pi^2*E*I/L^2",
+            "Ncax": "Ncss*sqrt(1 - (PkN*1000)/Pcr)"
+          },
+          "ensure": [
+            "(PkN*1000)/Pcr < 0.45",
+            "(PkN*1000)/Pcr > 0.02",
+            "Ncss >= 1200",
+            "Ncss <= 12000"
+          ],
+          "stem": "A solid steel shaft ($d = {{dmm}}$ mm, $L = {{L:2}}$ m, $E = 200$ GPa) carries a centered {{m}} kg impeller. Neglect shaft self-weight.",
+          "parts": [
+            {
+              "ask": "Find the lowest critical speed $N_{c,\\text{ss}}$ (rpm) for rigid self-aligning (simply supported) bearings.",
+              "hint": "$I = \\pi d^4/64$, $k_{\\text{ss}} = 48EI/L^3$, and $N_c = (30/\\pi)\\sqrt{k_{\\text{ss}}/m}$.",
+              "work": "$k_{\\text{ss}} = 48EI/L^3 = {{kss:0}}\\text{ N/m}$, $N_{c,\\text{ss}} = (30/\\pi)\\sqrt{{{kss:0}}/{{m}}} = {{Ncss:0}}\\text{ rpm}$.",
+              "answers": [
+                {
+                  "label": "N_c,ss",
+                  "value": "Ncss",
+                  "unit": "rpm",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Find the critical speed $N_{c,\\text{brg}}$ (rpm) when each simply supported bearing pedestal has radial stiffness $k_b = {{kbMN}}$ MN/m.",
+              "hint": "Combine shaft stiffness and $2k_b$ in series: $1/k_{\\text{eff}} = 1/k_{\\text{ss}} + 1/(2k_b)$.",
+              "work": "$k_{\\text{eff}} = (1/{{kss:0}} + 1/(2\\times {{kbMN}}\\times 10^6))^{-1} = {{keff:0}}\\text{ N/m}$, $N_{c,\\text{brg}} = {{Ncbrg:0}}\\text{ rpm}$.",
+              "answers": [
+                {
+                  "label": "N_c,brg",
+                  "value": "Ncbrg",
+                  "unit": "rpm",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Find the critical speed $N_{c,\\text{axial}}$ (rpm) of the rigid simply supported shaft under a steady axial compressive thrust of $P = {{PkN}}$ kN.",
+              "hint": "$P_{\\text{cr}} = \\pi^2 EI/L^2$ and $N_{c,\\text{axial}} = N_{c,\\text{ss}}\\sqrt{1 - P/P_{\\text{cr}}}$.",
+              "work": "$P_{\\text{cr}} = {{Pcr:0}}\\text{ N}$, $N_{c,\\text{axial}} = ({{Ncss:0}})\\sqrt{1 - ({{PkN}}\\times 10^3)/{{Pcr:0}}} = {{Ncax:0}}\\text{ rpm}$.",
+              "answers": [
+                {
+                  "label": "N_c,axial",
+                  "value": "Ncax",
+                  "unit": "rpm",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FSD1P7",
+          "type": "numeric",
+          "vars": {
+            "dmm": {
+              "pick": [
+                35,
+                40,
+                45,
+                50,
+                55
+              ]
+            },
+            "L": {
+              "pick": [
+                0.8,
+                1.0,
+                1.2,
+                1.4
+              ]
+            },
+            "m1": {
+              "min": 10,
+              "max": 30,
+              "step": 5
+            },
+            "m2": {
+              "min": 15,
+              "max": 40,
+              "step": 5
+            }
+          },
+          "calc": {
+            "g": "9.80665",
+            "E": "200000000000",
+            "rho": "7850",
+            "x1": "0.30*L",
+            "x2": "0.70*L",
+            "b1": "0.70*L",
+            "b2": "0.30*L",
+            "I": "pi*(dmm/1000)^4/64",
+            "EI": "E*I",
+            "a11": "x1^2*b1^2/(3*EI*L)",
+            "a12": "b2*x1*(L^2 - b2^2 - x1^2)/(6*EI*L)",
+            "W1": "m1*g",
+            "W2": "m2*g",
+            "y1": "a11*W1 + a12*W2",
+            "y2": "a12*W1 + a11*W2",
+            "NRay": "(30/pi)*sqrt(g*(W1*y1 + W2*y2)/(W1*y1^2 + W2*y2^2))",
+            "N11": "(30/pi)*sqrt(g/(a11*W1))",
+            "N22": "(30/pi)*sqrt(g/(a11*W2))",
+            "NDunk": "1/sqrt(1/N11^2 + 1/N22^2)",
+            "A": "pi*(dmm/1000)^2/4",
+            "N00": "(30/pi)*pi^2*sqrt(EI/(rho*A*L^4))",
+            "Nfull": "1/sqrt(1/N00^2 + 1/N11^2 + 1/N22^2)"
+          },
+          "ensure": [
+            "m2 >= m1",
+            "NRay >= 800",
+            "NRay <= 6000"
+          ],
+          "stem": "A uniform simply supported steel shaft ($d = {{dmm}}$ mm, $L = {{L:2}}$ m, $E = 200$ GPa, $\\rho = 7850\\text{ kg/m}^3$) carries two rotors: $m_1 = {{m1}}$ kg at $x_1 = {{x1:2}}$ m and $m_2 = {{m2}}$ kg at $x_2 = {{x2:2}}$ m from the left bearing. Use $g = 9.80665\\text{ m/s}^2$.",
+          "parts": [
+            {
+              "ask": "Find Rayleigh's upper bound $N_{1,\\text{Rayleigh}}$ (rpm), neglecting shaft self-weight.",
+              "hint": "Compute $\\alpha_{11} = \\alpha_{22} = a^2 b^2/(3EIL)$, $\\alpha_{12} = b_2 x_1(L^2 - b_2^2 - x_1^2)/(6EIL)$, $y_i = \\sum \\alpha_{ij} W_j$, and $\\omega_1 = \\sqrt{g\\sum W_i y_i / \\sum W_i y_i^2}$.",
+              "work": "$N_{1,\\text{Rayleigh}} = (30/\\pi)\\sqrt{\\frac{g(W_1 y_1 + W_2 y_2)}{W_1 y_1^2 + W_2 y_2^2}} = {{NRay:0}}\\text{ rpm}$.",
+              "answers": [
+                {
+                  "label": "N_1,Rayleigh",
+                  "value": "NRay",
+                  "unit": "rpm",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Find Dunkerley's lower bound $N_{1,\\text{Dunkerley}}$ (rpm) for the two disks alone.",
+              "hint": "$N_{ii} = (30/\\pi)\\sqrt{g/(\\alpha_{ii} W_i)}$ and $1/N_1^2 = 1/N_{11}^2 + 1/N_{22}^2$.",
+              "work": "$N_{11} = {{N11:0}}\\text{ rpm}$, $N_{22} = {{N22:0}}\\text{ rpm}$, $N_{1,\\text{Dunkerley}} = (1/{{N11:0}}^2 + 1/{{N22:0}}^2)^{-1/2} = {{NDunk:0}}\\text{ rpm}$.",
+              "answers": [
+                {
+                  "label": "N_1,Dunkerley",
+                  "value": "NDunk",
+                  "unit": "rpm",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Find Dunkerley's lower bound $N_{1,\\text{full}}$ (rpm) when the distributed mass of the steel shaft is included.",
+              "hint": "$N_{00} = (30/\\pi)\\pi^2\\sqrt{EI/(\\rho A L^4)}$ and add $1/N_{00}^2$ inside Dunkerley's sum.",
+              "work": "$N_{00} = {{N00:0}}\\text{ rpm}$, so $N_{1,\\text{full}} = (1/{{N00:0}}^2 + 1/{{N11:0}}^2 + 1/{{N22:0}}^2)^{-1/2} = {{Nfull:0}}\\text{ rpm}$.",
+              "answers": [
+                {
+                  "label": "N_1,full",
+                  "value": "Nfull",
+                  "unit": "rpm",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FSD1P8",
+          "type": "numeric",
+          "vars": {
+            "m1": {
+              "min": 1.2,
+              "max": 3.0,
+              "step": 0.2
+            },
+            "r1": {
+              "pick": [
+                0.12,
+                0.15,
+                0.18,
+                0.2
+              ]
+            },
+            "z1": {
+              "pick": [
+                0.15,
+                0.2,
+                0.25
+              ]
+            },
+            "m2": {
+              "min": 1.0,
+              "max": 2.6,
+              "step": 0.2
+            },
+            "r2": {
+              "pick": [
+                0.15,
+                0.18,
+                0.2,
+                0.24
+              ]
+            },
+            "z2": {
+              "pick": [
+                0.5,
+                0.55,
+                0.6,
+                0.65
+              ]
+            },
+            "L": {
+              "pick": [
+                0.8,
+                0.9,
+                1.0
+              ]
+            },
+            "rc": {
+              "pick": [
+                0.2,
+                0.25,
+                0.3
+              ]
+            }
+          },
+          "calc": {
+            "mBx": "-(m1*r1*z1)/(rc*L)",
+            "mBy": "-(m2*r2*z2)/(rc*L)",
+            "mB": "sqrt(mBx^2 + mBy^2)",
+            "thetaB": "180 + atan(mBy/mBx)*180/pi",
+            "mAx": "-(m1*r1 + mBx*rc)/rc",
+            "mAy": "-(m2*r2 + mBy*rc)/rc",
+            "mA": "sqrt(mAx^2 + mAy^2)",
+            "thetaA": "180 + atan(mAy/mAx)*180/pi"
+          },
+          "ensure": [
+            "z2 < L - 0.12",
+            "mA >= 0.3",
+            "mB >= 0.3"
+          ],
+          "stem": "A long rigid rotor carries two unbalance masses: $m_1 = {{m1:1}}$ kg at $r_1 = {{r1:2}}$ m, $\\theta_1 = 0^\\circ$, $z_1 = {{z1:2}}$ m; and $m_2 = {{m2:1}}$ kg at $r_2 = {{r2:2}}$ m, $\\theta_2 = 90^\\circ$, $z_2 = {{z2:2}}$ m. Correction masses $m_A$ (at $z_A = 0$) and $m_B$ (at $z_B = {{L:2}}$ m) will be mounted at correction radius $r_c = {{rc:2}}$ m.",
+          "parts": [
+            {
+              "ask": "Find the required correction mass $m_B$ (kg) and its angular position $\\theta_B$ (degrees) at Plane B.",
+              "hint": "Take moments about Plane A ($z_A = 0$): $(m_B)_x = -m_1 r_1 z_1/(r_c L)$ and $(m_B)_y = -m_2 r_2 z_2/(r_c L)$. Both components are negative (quadrant III).",
+              "work": "$(m_B)_x = {{mBx:3}}\\text{ kg}$, $(m_B)_y = {{mBy:3}}\\text{ kg}$, $m_B = {{mB:3}}\\text{ kg}$, $\\theta_B = 180^\\circ + \\tan^{-1}({{mBy:3}}/{{mBx:3}}) = {{thetaB:1}}^\\circ$.",
+              "answers": [
+                {
+                  "label": "m_B",
+                  "value": "mB",
+                  "unit": "kg",
+                  "dp": 3
+                },
+                {
+                  "label": "theta_B",
+                  "value": "thetaB",
+                  "unit": "deg",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the required correction mass $m_A$ (kg) and its angular position $\\theta_A$ (degrees) at Plane A.",
+              "hint": "Enforce radial force equilibrium: $(m_A)_x = -(m_1 r_1 + (m_B)_x r_c)/r_c$ and $(m_A)_y = -(m_2 r_2 + (m_B)_y r_c)/r_c$.",
+              "work": "$(m_A)_x = {{mAx:3}}\\text{ kg}$, $(m_A)_y = {{mAy:3}}\\text{ kg}$, $m_A = {{mA:3}}\\text{ kg}$, $\\theta_A = 180^\\circ + \\tan^{-1}({{mAy:3}}/{{mAx:3}}) = {{thetaA:1}}^\\circ$.",
+              "answers": [
+                {
+                  "label": "m_A",
+                  "value": "mA",
+                  "unit": "kg",
+                  "dp": 3
+                },
+                {
+                  "label": "theta_A",
+                  "value": "thetaA",
+                  "unit": "deg",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "FSD1T1",
+          "type": "recall",
+          "ask": "Receptance, mobility, and accelerance (complex FRFs)",
+          "reveal": "Complex ratios of steady-state harmonic output to input force $F_0$: receptance $H(\\omega) = \\bar{X}/F_0$ (displacement/force), mobility $Y(\\omega) = j\\omega H(\\omega)$ (velocity/force), and accelerance $A(\\omega) = -\\omega^2 H(\\omega)$ (acceleration/force)."
+        },
+        {
+          "id": "FSD1T2",
+          "type": "recall",
+          "ask": "Beating (in undamped forced vibration)",
+          "reveal": "Slow periodic modulation of oscillation amplitude when an undamped system is driven close to its natural frequency ($\\omega \\approx \\omega_n$), pulsing at beat frequency $\\omega_b = |\\omega_n - \\omega|$."
+        },
+        {
+          "id": "FSD1T3",
+          "type": "recall",
+          "ask": "Half-power bandwidth ($\\Delta f = f_2 - f_1$)",
+          "reveal": "The frequency span between the two points on either side of resonance where response amplitude drops to $M_{\\max}/\\sqrt{2} \\approx 0.707 M_{\\max}$ (half the peak dissipated power), giving $\\zeta \\approx \\Delta f/(2f_n)$ for light damping."
+        },
+        {
+          "id": "FSD1T4",
+          "type": "recall",
+          "ask": "Equivalent viscous damping ($c_{\\text{eq}}$)",
+          "reveal": "The fictitious linear viscous damping coefficient $c_{\\text{eq}} = \\Delta W/(\\pi\\omega X^2)$ that dissipates the exact same mechanical energy per cycle as a non-viscous damper (Coulomb or structural) at frequency $\\omega$ and amplitude $X$."
+        },
+        {
+          "id": "FSD1T5",
+          "type": "recall",
+          "ask": "Structural loss factor ($\\eta$)",
+          "reveal": "The dimensionless ratio $\\eta = h/k$ measuring frequency-independent internal material hysteresis damping ($\\Delta W = \\pi\\eta k X^2$), acting identically to $2\\zeta$ at exact resonance."
+        },
+        {
+          "id": "FSD1T6",
+          "type": "recall",
+          "ask": "ISO 21940-11 balance quality grade ($G$)",
+          "reveal": "The constant peripheral velocity product $G = e_{\\text{per}}\\omega$ (in mm/s) that limits permissible residual unbalance $U_{\\text{per}} = m_{\\text{rotor}} G/\\omega$ for a rotor class (for example, G6.3 for pumps/fans and G2.5 for turbines)."
+        },
+        {
+          "id": "FSD1T7",
+          "type": "recall",
+          "ask": "Rattle space (relative suspension travel $Z$)",
+          "reveal": "The relative displacement $z(t) = x(t) - y(t)$ across a base-excited suspension or isolator; its peak-to-peak travel $2Z$ sets the minimum clearance needed to prevent bottoming out."
+        },
+        {
+          "id": "FSD1T8",
+          "type": "recall",
+          "ask": "Concrete inertia block (seismic base)",
+          "reveal": "A reinforced concrete mass cast into a steel channel frame between a vibrating machine and its spring isolators to lower vibration amplitude $X$, lower the combined center of gravity, and stabilize rocking."
+        },
+        {
+          "id": "FSD1T9",
+          "type": "recall",
+          "ask": "Jeffcott rotor and synchronous whirling",
+          "reveal": "A single eccentric disk on a massless flexible shaft whose bow rotates at the spin speed $\\omega$, peaking violently at $\\omega_c = \\sqrt{k/m}$ and self-centering ($r_s \\to e$, $\\phi \\to 180^\\circ$) at supercritical speeds."
+        },
+        {
+          "id": "FSD1T10",
+          "type": "recall",
+          "ask": "Flexibility influence coefficient ($\\alpha_{ij}$)",
+          "reveal": "The transverse static deflection (m/N) at shaft station $i$ caused by a unit load ($1$ N) applied at station $j$; by Maxwell's reciprocity theorem, $\\alpha_{ij} = \\alpha_{ji}$."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "FSD1C1",
+          "type": "recall",
+          "ask": "Under constant-amplitude harmonic forcing with light damping ($\\zeta < 0.707$), rank the peak frequencies of displacement, velocity, and acceleration from lowest to highest, and state why velocity peaks at $r = 1$.",
+          "reveal": "Displacement ($r_p = \\sqrt{1 - 2\\zeta^2}$) $<$ Velocity ($r_v = 1$) $<$ Acceleration ($r_a = 1/\\sqrt{1 - 2\\zeta^2}$). Velocity peaks at exact $r = 1$ because spring and inertia forces cancel, leaving the driving force $100\\%$ in phase with velocity ($\\sin\\phi = 1$) for maximum power transfer."
+        },
+        {
+          "id": "FSD1C2",
+          "type": "recall",
+          "ask": "Why can dry Coulomb friction fail to limit resonant amplitude even when $\\mu$ is large?",
+          "reveal": "Viscous loss grows as $X^2$ and always overtakes linear input work $\\pi F_0 X$, whereas Coulomb loss grows only linearly as $4\\mu N X$. Whenever $F_0 > (4/\\pi)\\mu N \\approx 1.273\\mu N$, energy input exceeds friction loss at every amplitude at $r = 1$ and motion grows without bound."
+        },
+        {
+          "id": "FSD1C3",
+          "type": "recall",
+          "ask": "How does rotating unbalance differ from constant-force excitation in peak location and high-speed behavior?",
+          "reveal": "Rotating unbalance peaks above $r = 1$ at $r_p = 1/\\sqrt{1 - 2\\zeta^2}$ (not below $r = 1$) because $F_0 = m_0 e\\omega^2$ scales with $\\omega^2$, and as $r \\to \\infty$ its amplitude approaches the constant self-centering limit $X \\to m_0 e/M$ rather than zero."
+        },
+        {
+          "id": "FSD1C4",
+          "type": "recall",
+          "ask": "Why is static balancing ($\\sum m_i \\mathbf{r}_i = \\mathbf{0}$) insufficient for a long rotor?",
+          "reveal": "Two equal opposite unbalances separated axially satisfy $\\sum m_i \\mathbf{r}_i = \\mathbf{0}$ (zero net force) yet still generate a rotating rocking couple $mr\\omega^2 d$ that hammers both bearings out of phase unless moment equilibrium $\\sum m_i \\mathbf{r}_i z_i = \\mathbf{0}$ is also satisfied."
+        },
+        {
+          "id": "FSD1C5",
+          "type": "recall",
+          "ask": "Why is $\\zeta \\approx 0.65$ to $0.707$ optimal for a damped seismic accelerometer?",
+          "reveal": "At $\\zeta \\approx 0.707$, the phase lag $\\phi(r) \\approx (\\pi/2)r$ stays nearly linear with frequency up to $r = 1$ (giving all harmonics the same time delay so complex waveforms do not distort), while $M(r)$ stays within $\\pm 2\\%$ of unity up to $r \\approx 0.4$."
+        },
+        {
+          "id": "FSD1C6",
+          "type": "recall",
+          "ask": "If you double the mass of a concrete inertia block while keeping the same target isolation efficiency at the same speed, how do required static deflection $\\delta_{\\text{st}}$ and total spring stiffness $k_{\\text{total}}$ change?",
+          "reveal": "Required static deflection $\\delta_{\\text{st}} = (g/\\omega^2)r^2$ stays unchanged because $\\omega$ and $r$ did not change. Total spring stiffness $k_{\\text{total}} = M_{\\text{total}}\\omega_n^2$ must increase in direct proportion to the larger total mounted mass."
+        },
+        {
+          "id": "FSD1C7",
+          "type": "recall",
+          "ask": "How do (a) changing supports from simply supported to fixed-fixed, (b) flexible bearings, and (c) axial compressive thrust affect a shaft's critical speed $N_c$?",
+          "reveal": "(a) Fixed-fixed quadruples stiffness ($192/48 = 4$) and doubles $N_c$. (b) Flexible bearings act in series with shaft bending and lower $N_c$. (c) Axial compression softens transverse stiffness and lowers $N_c$ by $\\sqrt{1 - P/P_{\\text{cr}}}$."
+        },
+        {
+          "id": "FSD1C8",
+          "type": "recall",
+          "ask": "Between Dunkerley's formula and Rayleigh's method, which is the lower bound and which should you use to size a stiff shaft ($N_{\\text{op}} \\le 0.75 N_c$)?",
+          "reveal": "Dunkerley's formula is always the lower bound and Rayleigh's method is always the upper bound ($N_{1,\\text{Dunkerley}} \\le N_{1,\\text{exact}} \\le N_{1,\\text{Rayleigh}}$). Use Dunkerley for stiff-shaft sizing so $N_{\\text{op}} \\le 0.75 N_{1,\\text{Dunkerley}}$ guarantees safe clearance below the true critical speed."
+        }
+      ]
+    }
+  ]
+}

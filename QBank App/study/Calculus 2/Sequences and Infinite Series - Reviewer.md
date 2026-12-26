@@ -3,6 +3,7 @@ type: reviewer
 area: "Mathematics, Engineering Economics and Basic Engineering Sciences"
 subject: Calculus 2
 topic: "Infinite sequences & series"
+drill: calc2-sequences-and-infinite-series
 board-subject: MESL
 tags:
   - calculus-2

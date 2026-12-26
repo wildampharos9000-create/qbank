@@ -1,0 +1,981 @@
+{
+  "id": "fmach-pumps",
+  "title": "Pumps",
+  "lesson": "Pumps",
+  "subject": "Fluid Machineries",
+  "reviewer": "Pumps - Reviewer",
+  "solvingGuide": "## Spot it\n- Flange gauges, pipe diameters/areas, vacuum reading, or reservoir elevations -> total dynamic head $H$ and power chain ($P_w, P_b, P_i$).\n- Boiler feed pump with head in hundreds of meters, enthalpy, or efficiency -> work per kg $w_p = 0.00981H$ and temperature rise from lost work.\n- Pump curve $H = A - BQ^2$ with system curve $H_{\\text{sys}} = H_{\\text{static}} + KQ^2$ -> operating point (single, series, or parallel).\n- Speed or impeller diameter change at same efficiency -> affinity laws ($Q \\propto N$, $H \\propto N^2$, $P \\propto N^3$; watch for 'increase in').\n- Double suction, multistage, or tip-speed impeller diameter -> US specific speed $N_s$ (rpm, gpm, ft) and $\\pi DN = \\sqrt{2gh}$.\n- Suction lift, hot water vapor pressure, or cavitation -> $\\text{NPSH}_A$ in absolute pressure.\n- Bore, stroke, rpm, double-acting, and slip -> reciprocating displacement $V_D$ and actual flow $Q = e_v V_D$.\n\n## 3-Minute Steps\n1. **Total head $H$:** Use gauge form $H = (P_d - P_s)/\\gamma + (z_d - z_s) + (V_d^2 - V_s^2)/(2g)$ for flange gauges (vacuum enters negative), or reservoir form $H = (Z_d - Z_s) + (P_{\\text{tank}} - P_{\\text{source}})/\\gamma + h_{f,s} + h_{f,d}$ for free surfaces.\n2. **Power chain:** $P_w = \\gamma Q H$ ($9.81\\,\\text{SG}\\,QH$ in kW; $wQH/550$ in hp), then $P_b = P_w/e_p$ and $P_i = P_b/e_m = P_w/(e_p e_m)$.\n3. **Boiler feed pump:** $w_p = 0.00981H$ kJ/kg (or $v\\Delta P$), $w_{\\text{shaft}} = w_p/e_p$, lost heat $q = w_p(1/e_p - 1)$, and $\\Delta t = q/c_p$.\n4. **Affinity laws:** Scale $Q$ linearly, $H$ by square, and $P$ by cube of $N_2/N_1$ (or $D_2/D_1$ for small trim). Subtract the original value if asked for the increase.\n5. **Specific speed & stages:** Convert $Q$ to gpm (halve for double suction) and $H$ to ft per stage, then $N_s = N\\sqrt{Q}/H^{3/4}$. Stages $= H_{\\text{total}}/H_{\\text{stage}}$ rounded up.\n6. **NPSH:** $\\text{NPSH}_A = (P_0 - P_v)/\\gamma + z_s - h_{f,s}$ using absolute pressures ($z_s < 0$ for suction lift). No cavitation when $\\text{NPSH}_A \\ge \\text{NPSH}_R$.\n\n## Traps\n- Dropping the negative sign on a suction vacuum gauge (e.g., inHg or mmHg vacuum), which subtracts instead of adding in $P_d - P_s$.\n- Dividing by pump efficiency when asked for hydraulic (water) power, or forgetting motor efficiency when asked for motor input.\n- Reporting the new $Q_2, H_2, P_2$ when an affinity question asks for the increase ($Q_2 - Q_1$, etc.).\n- Forgetting to halve $Q$ for double-suction $N_s$, or mixing meters and feet when counting stages.\n- Using gauge instead of absolute pressure in $\\text{NPSH}_A$, or forgetting that suction lift makes $z_s$ negative.\n\n## Sanity check\n- Gauge-form head is usually close to discharge pressure head plus lift when pipe velocities are modest.\n- Boiler feed pump water leaves only about 0.5 to 2 K warmer than it entered.\n- Radial centrifugal pumps have US $N_s$ roughly 500 to 4000, mixed flow 4000 to 9000, axial above 9000.\n- Cold sea-level water ideal maximum suction lift is about 10.1 m; hot water has far less NPSH available.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "PMPF1",
+          "type": "recall",
+          "ask": "The four pump heads: pressure head, velocity head, friction head (Darcy and Morse), and static head",
+          "reveal": "Pressure head: $$h_p = \\frac{P}{\\gamma}$$ Velocity head: $$h_v = \\frac{V^2}{2g}$$ Friction head: $$h_f = \\frac{fLV^2}{2gD} \\text{ (Darcy)}, \\quad h_f = \\frac{2fLV^2}{gD} \\text{ (Morse)}$$ Static head: $$H_{\\text{static}} = Z_d - Z_s$$"
+        },
+        {
+          "id": "PMPF2",
+          "type": "recall",
+          "ask": "Total dynamic head $H$ in gauge form (pump flanges) and reservoir form (two free surfaces)",
+          "reveal": "Gauge form: $$H = \\frac{P_d - P_s}{\\gamma} + (z_d - z_s) + \\frac{V_d^2 - V_s^2}{2g}$$ Reservoir form: $$H = (Z_d - Z_s) + \\frac{P_{\\text{tank}} - P_{\\text{source}}}{\\gamma} + h_{f,s} + h_{f,d}$$ Vacuum $P_s$ enters as negative; source below centerline has negative $Z_s$."
+        },
+        {
+          "id": "PMPF3",
+          "type": "recall",
+          "ask": "Hydraulic (water) power $P_w$ in SI (volume flow, mass flow, pressure rise) and English units (hp)",
+          "reveal": "SI (kW): $$P_w = \\gamma Q H = 9.81\\,(\\text{SG})\\,Q H = 0.00981\\,\\dot{m} H = Q\\Delta P = \\dot{m}v\\Delta P$$ English (hp): $$P_w = \\frac{w Q H}{550} = \\frac{w\\,(\\text{gpm}/7.481)\\,H}{33{,}000}$$ with $Q$ in $\\text{ft}^3/\\text{s}$, $w$ in $\\text{lb/ft}^3$, and $H$ in ft."
+        },
+        {
+          "id": "PMPF4",
+          "type": "recall",
+          "ask": "Pump efficiency $e_p$, motor efficiency $e_m$, overall efficiency $e$, and shaft torque power relation",
+          "reveal": "$$e_p = \\frac{P_w}{P_b}, \\quad e_m = \\frac{P_b}{P_i}, \\quad e = \\frac{P_w}{P_i} = e_p e_m, \\quad P_b = \\frac{2\\pi T N}{60}$$ where $P_b$ is in W for torque $T$ in $\\text{N}\\cdot\\text{m}$ and speed $N$ in rpm."
+        },
+        {
+          "id": "PMPF5",
+          "type": "recall",
+          "ask": "Boiler feed pump ideal work per kg $w_p$, shaft work $w_{\\text{shaft}}$, and water temperature rise $\\Delta t$",
+          "reveal": "$$w_p = gH = 0.00981\\,H = v\\Delta P \\text{ (kJ/kg)}, \\quad w_{\\text{shaft}} = \\frac{w_p}{e_p}, \\quad \\Delta t = \\frac{w_p(1/e_p - 1)}{c_p}$$ with $H$ in m and $c_p \\approx 4.187\\text{ kJ/(kg}\\cdot\\text{K)}$."
+        },
+        {
+          "id": "PMPF6",
+          "type": "recall",
+          "ask": "System head curve $H_{\\text{sys}}$ and combined head/flow rules for two identical pumps in series vs. parallel",
+          "reveal": "$$H_{\\text{sys}} = H_{\\text{static}} + KQ^2$$ Series: same flow $Q$, heads add ($H_{\\text{ser}} = 2H_p(Q)$). Parallel: same head $H$, flows add ($H_{\\text{par}} = H_p(Q/2)$)."
+        },
+        {
+          "id": "PMPF7",
+          "type": "recall",
+          "ask": "Pump affinity laws for speed change $N$ (constant $D$) and impeller trim $D$ (constant $N$)",
+          "reveal": "Speed change: $$\\frac{Q_1}{Q_2} = \\frac{N_1}{N_2}, \\quad \\frac{H_1}{H_2} = \\left(\\frac{N_1}{N_2}\\right)^2, \\quad \\frac{P_1}{P_2} = \\left(\\frac{N_1}{N_2}\\right)^3$$ Impeller trim (small trim, same $N$): $$\\frac{Q_1}{Q_2} = \\frac{D_1}{D_2}, \\quad \\frac{H_1}{H_2} = \\left(\\frac{D_1}{D_2}\\right)^2, \\quad \\frac{P_1}{P_2} = \\left(\\frac{D_1}{D_2}\\right)^3$$"
+        },
+        {
+          "id": "PMPF8",
+          "type": "recall",
+          "ask": "Exact geometric similarity relations for two similar pumps of different speed $N$ and diameter $D$",
+          "reveal": "$$Q \\propto ND^3, \\qquad H \\propto N^2D^2, \\qquad P \\propto N^3D^5$$ so $\\dfrac{Q_1}{N_1 D_1^3} = \\dfrac{Q_2}{N_2 D_2^3}$ at homologous points."
+        },
+        {
+          "id": "PMPF9",
+          "type": "recall",
+          "ask": "Pump specific speed $N_s$ in US units and conversion from dimensionless SI specific speed $\\omega_s$",
+          "reveal": "$$N_s = \\frac{N\\sqrt{Q}}{H^{3/4}}$$ with $N$ in rpm, $Q$ in gpm (half total $Q$ for double suction), and $H$ in ft per stage. Dimensionless SI: $$\\omega_s = \\frac{\\omega\\sqrt{Q}}{(gH)^{3/4}}, \\qquad N_s(\\text{US}) = 2733\\,\\omega_s$$"
+        },
+        {
+          "id": "PMPF10",
+          "type": "recall",
+          "ask": "Allowable head per stage from a specific speed limit and the board tip-speed rule for impeller diameter $D$",
+          "reveal": "Head per stage: $$H_{\\text{stage}} = \\left(\\frac{N\\sqrt{Q}}{N_s}\\right)^{4/3}, \\qquad n = \\left\\lceil \\frac{H_{\\text{total}}}{H_{\\text{stage}}} \\right\\rceil$$ Board tip-speed rule ($K_u = 1$): $$\\pi D N = \\sqrt{2gh}$$ with $N$ in rev/s."
+        },
+        {
+          "id": "PMPF11",
+          "type": "recall",
+          "ask": "Net positive suction head available ($\\text{NPSH}_A$) from a supply tank and the no-cavitation criterion",
+          "reveal": "$$\\text{NPSH}_A = \\frac{P_0 - P_v}{\\gamma} + z_s - h_{f,s}$$ using absolute pressures ($z_s > 0$ flooded, $z_s < 0$ suction lift). No cavitation when $\\text{NPSH}_A \\ge \\text{NPSH}_R$."
+        },
+        {
+          "id": "PMPF12",
+          "type": "recall",
+          "ask": "Double-acting reciprocating pump displacement $V_D$ (rod neglected and considered), slip $S$, percent slip $\\%S$, and volumetric efficiency $e_v$",
+          "reveal": "Rod neglected: $$V_D = \\frac{\\pi D^2 L N}{2}$$ Rod considered: $$V_D = \\frac{\\pi D^2}{4}LN + \\frac{\\pi}{4}(D^2 - d^2)LN$$ Slip and efficiency: $$S = V_D - Q, \\quad \\%S = \\frac{V_D - Q}{V_D}\\times 100, \\quad e_v = \\frac{Q}{V_D} = 1 - \\frac{\\%S}{100}$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "PMPP1",
+          "type": "numeric",
+          "vars": {
+            "mdot": {
+              "min": 30,
+              "max": 90,
+              "step": 2
+            },
+            "zs_below": {
+              "min": 1.0,
+              "max": 2.0,
+              "step": 0.1
+            },
+            "zd_below": {
+              "min": 0.2,
+              "max": 0.9,
+              "step": 0.1
+            },
+            "Ps": {
+              "min": 40,
+              "max": 110,
+              "step": 5
+            },
+            "Pd": {
+              "min": 250,
+              "max": 520,
+              "step": 10
+            },
+            "As": {
+              "pick": [
+                0.065,
+                0.075,
+                0.085,
+                0.093,
+                0.105,
+                0.12
+              ]
+            },
+            "Ad": {
+              "pick": [
+                0.045,
+                0.055,
+                0.062,
+                0.069,
+                0.078
+              ]
+            },
+            "ep": {
+              "min": 65,
+              "max": 85,
+              "step": 5
+            }
+          },
+          "calc": {
+            "Q": "mdot / 1000",
+            "Vs": "Q / As",
+            "Vd": "Q / Ad",
+            "hp": "(Pd - Ps) / 9.81",
+            "dz": "zs_below - zd_below",
+            "hv": "(Vd^2 - Vs^2) / (2 * 9.81)",
+            "H": "hp + dz + hv",
+            "Pw": "9.81 * Q * H",
+            "Pb": "Pw / (ep / 100)"
+          },
+          "ensure": [
+            "As > Ad",
+            "zs_below > zd_below",
+            "Pd > Ps + 100",
+            "Vs < 3.0",
+            "Vd < 4.0",
+            "H > 15",
+            "H < 80"
+          ],
+          "stem": "Water ($\\rho = 1000\\text{ kg/m}^3$) flows through a pump at {{mdot}} kg/s. The intake gauge sits {{zs_below:1}} m below the pump centerline and reads {{Ps}} kPa gauge; the discharge gauge sits {{zd_below:1}} m below the pump centerline and reads {{Pd}} kPa gauge. The intake and discharge pipe areas are {{As:3}} $\\text{m}^2$ and {{Ad:3}} $\\text{m}^2$, and the pump efficiency is {{ep}}\\%.",
+          "parts": [
+            {
+              "ask": "Find the total dynamic head $H$ in m.",
+              "hint": "Use the gauge form $H = (P_d - P_s)/\\gamma + (z_d - z_s) + (V_d^2 - V_s^2)/(2g)$ with each gauge below the centerline entered as a negative elevation.",
+              "work": "$Q = {{Q:4}}\\text{ m}^3/\\text{s}$, $V_s = {{Vs:3}}\\text{ m/s}$, $V_d = {{Vd:3}}\\text{ m/s}$. $H = ({{Pd}} - {{Ps}})/9.81 + ({{zs_below:1}} - {{zd_below:1}}) + ({{Vd:3}}^2 - {{Vs:3}}^2)/(2\\cdot 9.81) = {{hp:3}} + {{dz:2}} + {{hv:3}} = {{H:3}}\\text{ m}$.",
+              "answers": [
+                {
+                  "label": "H",
+                  "value": "H",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the hydraulic (water) power $P_w$ and the brake power $P_b$ in kW.",
+              "hint": "$P_w = \\gamma Q H$ does not use pump efficiency; divide by $e_p$ to get $P_b$.",
+              "work": "$P_w = (9.81)({{Q:4}})({{H:3}}) = {{Pw:2}}\\text{ kW}$; $P_b = {{Pw:2}}/({{ep}}/100) = {{Pb:2}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "P_w",
+                  "value": "Pw",
+                  "unit": "kW",
+                  "dp": 2
+                },
+                {
+                  "label": "P_b",
+                  "value": "Pb",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PMPP2",
+          "type": "numeric",
+          "vars": {
+            "zA": {
+              "min": 6,
+              "max": 14,
+              "step": 2
+            },
+            "zB": {
+              "min": 45,
+              "max": 90,
+              "step": 5
+            },
+            "zp": {
+              "min": 2,
+              "max": 6,
+              "step": 1
+            },
+            "Ds_mm": {
+              "pick": [
+                150,
+                200,
+                250
+              ]
+            },
+            "Dd_mm": {
+              "pick": [
+                100,
+                125,
+                150,
+                200
+              ]
+            },
+            "Ks": {
+              "min": 2,
+              "max": 6,
+              "step": 1
+            },
+            "Kd": {
+              "min": 12,
+              "max": 30,
+              "step": 2
+            },
+            "eo": {
+              "min": 68,
+              "max": 84,
+              "step": 2
+            },
+            "QL": {
+              "min": 8,
+              "max": 28,
+              "step": 2
+            }
+          },
+          "calc": {
+            "Q": "QL / 1000",
+            "Ds": "Ds_mm / 1000",
+            "Dd": "Dd_mm / 1000",
+            "Vs": "Q / ((pi / 4) * Ds^2)",
+            "Vd": "Q / ((pi / 4) * Dd^2)",
+            "hvs": "Vs^2 / (2 * 9.81)",
+            "hvd": "Vd^2 / (2 * 9.81)",
+            "hLs": "Ks * hvs",
+            "hLd": "Kd * hvd",
+            "H": "(zB - zA) + hLs + hLd",
+            "Pw": "9.81 * Q * H",
+            "Pin": "Pw / (eo / 100)",
+            "Ps": "9.81 * ((zA - zp) - hvs - hLs)",
+            "Pd": "9.81 * ((zB - zp) + hLd - hvd)"
+          },
+          "ensure": [
+            "Ds_mm > Dd_mm",
+            "zA > zp + 2",
+            "Vs < 2.5",
+            "Vd < 3.5",
+            "Ps > 10",
+            "Pd > 300"
+          ],
+          "stem": "Water is pumped at {{QL}} L/s from open reservoir A at {{zA}} m elevation to open reservoir B at {{zB}} m elevation. The pump centerline is at {{zp}} m elevation. The suction pipe ({{Ds_mm}} mm ID) has a head loss of {{Ks}} times its velocity head, and the discharge pipe ({{Dd_mm}} mm ID) has a head loss of {{Kd}} times its velocity head. Overall system efficiency is {{eo}}\\%.",
+          "parts": [
+            {
+              "ask": "Find the total dynamic head $H$ (m) and motor input power $P_{\\text{in}}$ (kW).",
+              "hint": "Between two open reservoirs at rest, $H = (z_B - z_A) + h_{L,s} + h_{L,d}$ and $P_{\\text{in}} = \\gamma Q H / e_o$.",
+              "work": "$V_s = {{Vs:3}}\\text{ m/s}$, $V_d = {{Vd:3}}\\text{ m/s}$, $h_{L,s} = {{hLs:4}}\\text{ m}$, $h_{L,d} = {{hLd:4}}\\text{ m}$. $H = ({{zB}} - {{zA}}) + {{hLs:4}} + {{hLd:4}} = {{H:3}}\\text{ m}$. $P_{\\text{in}} = (9.81)({{Q:3}})({{H:3}})/({{eo}}/100) = {{Pin:2}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "H",
+                  "value": "H",
+                  "unit": "m",
+                  "dp": 2
+                },
+                {
+                  "label": "P_in",
+                  "value": "Pin",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the suction gauge reading $P_s$ and discharge gauge reading $P_d$ at the pump centerline in kPa.",
+              "hint": "Apply Bernoulli from reservoir A to the suction flange ($P_s/\\gamma = (z_A - z_p) - V_s^2/(2g) - h_{L,s}$) and from the discharge flange to reservoir B ($P_d/\\gamma = (z_B - z_p) + h_{L,d} - V_d^2/(2g)$).",
+              "work": "$P_s = 9.81[({{zA}} - {{zp}}) - {{hvs:4}} - {{hLs:4}}] = {{Ps:1}}\\text{ kPa}$; $P_d = 9.81[({{zB}} - {{zp}}) + {{hLd:4}} - {{hvd:4}}] = {{Pd:1}}\\text{ kPa}$.",
+              "answers": [
+                {
+                  "label": "P_s",
+                  "value": "Ps",
+                  "unit": "kPa",
+                  "dp": 1
+                },
+                {
+                  "label": "P_d",
+                  "value": "Pd",
+                  "unit": "kPa",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PMPP3",
+          "type": "numeric",
+          "vars": {
+            "Qgpm": {
+              "min": 60,
+              "max": 200,
+              "step": 10
+            },
+            "w": {
+              "pick": [
+                61.424,
+                61.8,
+                62.1,
+                62.4
+              ]
+            },
+            "Pd_psig": {
+              "min": 90,
+              "max": 220,
+              "step": 10
+            },
+            "Pvac_inHg": {
+              "min": 2,
+              "max": 12,
+              "step": 1
+            },
+            "Ds_in": {
+              "pick": [
+                4,
+                5,
+                6,
+                8
+              ]
+            },
+            "Dd_in": {
+              "pick": [
+                3,
+                4,
+                5,
+                6
+              ]
+            },
+            "ep": {
+              "min": 65,
+              "max": 85,
+              "step": 5
+            },
+            "em": {
+              "min": 75,
+              "max": 90,
+              "step": 5
+            }
+          },
+          "calc": {
+            "Qcfs": "Qgpm / (7.481 * 60)",
+            "Vs": "Qcfs / ((pi / 4) * (Ds_in / 12)^2)",
+            "Vd": "Qcfs / ((pi / 4) * (Dd_in / 12)^2)",
+            "Ps_psig": "-Pvac_inHg * (14.7 / 29.92)",
+            "H": "((Pd_psig - Ps_psig) * 144) / w + (Vd^2 - Vs^2) / (2 * 32.2)",
+            "whp": "(w * Qcfs * H) / 550",
+            "bhp": "whp / (ep / 100)",
+            "Pin_kw": "(bhp / (em / 100)) * 0.746"
+          },
+          "ensure": [
+            "Ds_in > Dd_in",
+            "Vs < 8",
+            "Vd < 12",
+            "H > 150",
+            "H < 600"
+          ],
+          "stem": "A pump delivers {{Qgpm}} gpm of water (specific weight $w = {{w:3}}\\text{ lb/ft}^3$) at a discharge pressure of {{Pd_psig}} psig. The suction gauge reads {{Pvac_inHg}} inHg vacuum at the same elevation. Suction and discharge pipe diameters are {{Ds_in}} in and {{Dd_in}} in. Pump efficiency is {{ep}}\\% and motor efficiency is {{em}}\\%. Use $1\\text{ hp} = 0.746\\text{ kW}$.",
+          "parts": [
+            {
+              "ask": "Find the suction gauge pressure $P_s$ in psig (include the negative sign) and the total dynamic head $H$ in ft.",
+              "hint": "Convert inHg vacuum to negative psig using $14.7/29.92$, then compute $H = (P_d - P_s)(144)/w + (V_d^2 - V_s^2)/(2g)$.",
+              "work": "$P_s = -{{Pvac_inHg}}(14.7/29.92) = {{Ps_psig:3}}\\text{ psig}$. $Q = {{Qcfs:4}}\\text{ ft}^3/\\text{s}$, $V_s = {{Vs:3}}\\text{ ft/s}$, $V_d = {{Vd:3}}\\text{ ft/s}$. $H = [{{Pd_psig}} - ({{Ps_psig:3}})](144)/{{w:3}} + ({{Vd:3}}^2 - {{Vs:3}}^2)/64.4 = {{H:1}}\\text{ ft}$.",
+              "answers": [
+                {
+                  "label": "P_s",
+                  "value": "Ps_psig",
+                  "unit": "psig",
+                  "dp": 3,
+                  "neg": true
+                },
+                {
+                  "label": "H",
+                  "value": "H",
+                  "unit": "ft",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the water horsepower (hp) and the electrical power input to the drive motor (kW).",
+              "hint": "$\\text{whp} = wQH/550$, then divide by $e_p$ and $e_m$, and multiply by $0.746\\text{ kW/hp}$.",
+              "work": "$\\text{whp} = ({{w:3}})({{Qcfs:4}})({{H:1}})/550 = {{whp:2}}\\text{ hp}$; $P_{\\text{in}} = [{{whp:2}}/({{ep}}/100 \\cdot {{em}}/100)](0.746) = {{Pin_kw:2}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "whp",
+                  "value": "whp",
+                  "unit": "hp",
+                  "dp": 2
+                },
+                {
+                  "label": "P_in",
+                  "value": "Pin_kw",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PMPP4",
+          "type": "numeric",
+          "vars": {
+            "t1": {
+              "min": 140,
+              "max": 210,
+              "step": 5
+            },
+            "H": {
+              "min": 500,
+              "max": 1400,
+              "step": 25
+            },
+            "ep": {
+              "min": 60,
+              "max": 82,
+              "step": 2
+            }
+          },
+          "calc": {
+            "wp": "0.00981 * H",
+            "wshaft": "wp / (ep / 100)",
+            "qloss": "wshaft - wp",
+            "dt": "qloss / 4.187",
+            "t2": "t1 + dt"
+          },
+          "ensure": [
+            "dt > 0.2",
+            "dt < 3.0"
+          ],
+          "stem": "A boiler feed pump receives water at {{t1}} $^\\circ\\text{C}$ and pumps it against a total head of {{H}} m with a pump efficiency of {{ep}}\\%. Assuming the temperature rise comes entirely from pump inefficiency and taking $c_p = 4.187\\text{ kJ/(kg}\\cdot\\text{K)}$, analyze the pump work and exit temperature.",
+          "parts": [
+            {
+              "ask": "Find the ideal pump work $w_p$ and the actual shaft work per kilogram $w_{\\text{shaft}}$ in kJ/kg.",
+              "hint": "$w_p = 0.00981\\,H$ kJ/kg and $w_{\\text{shaft}} = w_p/e_p$.",
+              "work": "$w_p = 0.00981({{H}}) = {{wp:3}}\\text{ kJ/kg}$; $w_{\\text{shaft}} = {{wp:3}}/({{ep}}/100) = {{wshaft:3}}\\text{ kJ/kg}$.",
+              "answers": [
+                {
+                  "label": "w_p",
+                  "value": "wp",
+                  "unit": "kJ/kg",
+                  "dp": 3
+                },
+                {
+                  "label": "w_shaft",
+                  "value": "wshaft",
+                  "unit": "kJ/kg",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Estimate the water temperature rise $\\Delta t$ (K) and the leaving water temperature $t_2$ ($^\\circ\\text{C}$).",
+              "hint": "Lost work $q = w_{\\text{shaft}} - w_p$ heats the water: $\\Delta t = q/c_p$.",
+              "work": "$q = {{wshaft:3}} - {{wp:3}} = {{qloss:3}}\\text{ kJ/kg}$; $\\Delta t = {{qloss:3}}/4.187 = {{dt:3}}\\text{ K}$; $t_2 = {{t1}} + {{dt:3}} = {{t2:2}}\\,^\\circ\\text{C}$.",
+              "answers": [
+                {
+                  "label": "Delta t",
+                  "value": "dt",
+                  "unit": "K",
+                  "dp": 3
+                },
+                {
+                  "label": "t_2",
+                  "value": "t2",
+                  "unit": "C",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PMPP5",
+          "type": "numeric",
+          "vars": {
+            "A": {
+              "min": 30,
+              "max": 70,
+              "step": 5
+            },
+            "B": {
+              "pick": [
+                0.005,
+                0.008,
+                0.01,
+                0.012,
+                0.015
+              ]
+            },
+            "Hst": {
+              "min": 6,
+              "max": 20,
+              "step": 2
+            },
+            "K": {
+              "pick": [
+                0.002,
+                0.003,
+                0.004,
+                0.005,
+                0.006
+              ]
+            }
+          },
+          "calc": {
+            "Q1": "sqrt((A - Hst) / (B + K))",
+            "H1": "Hst + K * Q1^2",
+            "Qser": "sqrt((2 * A - Hst) / (2 * B + K))",
+            "Qpar": "sqrt((A - Hst) / (B / 4 + K))"
+          },
+          "ensure": [
+            "A > Hst + 12",
+            "Q1 > 20",
+            "Q1 < 120",
+            "Qpar > Q1"
+          ],
+          "stem": "A single centrifugal pump has the head-capacity curve $H = {{A}} - {{B:3}}Q^2$ ($H$ in m, $Q$ in L/s). It feeds a piping system whose system curve is $H_{\\text{sys}} = {{Hst}} + {{K:3}}Q^2$.",
+          "parts": [
+            {
+              "ask": "Find the operating flow $Q_1$ (L/s) and head $H_1$ (m) with one pump running.",
+              "hint": "Set $A - BQ^2 = H_{\\text{st}} + KQ^2$ and solve for $Q$.",
+              "work": "$Q_1 = \\sqrt{({{A}} - {{Hst}})/({{B:3}} + {{K:3}})} = {{Q1:1}}\\text{ L/s}$; $H_1 = {{Hst}} + {{K:3}}({{Q1:1}})^2 = {{H1:1}}\\text{ m}$.",
+              "answers": [
+                {
+                  "label": "Q_1",
+                  "value": "Q1",
+                  "unit": "L/s",
+                  "dp": 1
+                },
+                {
+                  "label": "H_1",
+                  "value": "H1",
+                  "unit": "m",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the operating flow with two identical pumps in series ($Q_{\\text{ser}}$) and in parallel ($Q_{\\text{par}}$) in L/s.",
+              "hint": "Series doubles $A$ and $B$: $2A - 2BQ^2 = H_{\\text{st}} + KQ^2$. Parallel divides $B$ by $4$: $A - (B/4)Q^2 = H_{\\text{st}} + KQ^2$.",
+              "work": "Series: $Q_{\\text{ser}} = \\sqrt{(2\\cdot {{A}} - {{Hst}})/(2\\cdot {{B:3}} + {{K:3}})} = {{Qser:1}}\\text{ L/s}$. Parallel: $Q_{\\text{par}} = \\sqrt{({{A}} - {{Hst}})/({{B:3}}/4 + {{K:3}})} = {{Qpar:1}}\\text{ L/s}$.",
+              "answers": [
+                {
+                  "label": "Q_ser",
+                  "value": "Qser",
+                  "unit": "L/s",
+                  "dp": 1
+                },
+                {
+                  "label": "Q_par",
+                  "value": "Qpar",
+                  "unit": "L/s",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PMPP6",
+          "type": "numeric",
+          "vars": {
+            "N1": {
+              "pick": [
+                100,
+                120,
+                350,
+                900,
+                1170,
+                1450,
+                1750
+              ]
+            },
+            "r": {
+              "min": 1.06,
+              "max": 1.32,
+              "step": 0.02
+            },
+            "Q1": {
+              "min": 20,
+              "max": 80,
+              "step": 5
+            },
+            "H1": {
+              "min": 20,
+              "max": 60,
+              "step": 5
+            },
+            "P1": {
+              "min": 8,
+              "max": 40,
+              "step": 2
+            }
+          },
+          "calc": {
+            "N2": "round(N1 * r, 0)",
+            "ratio": "N2 / N1",
+            "Q2": "Q1 * ratio",
+            "dQ": "Q2 - Q1",
+            "H2": "H1 * ratio^2",
+            "dH": "H2 - H1",
+            "P2": "P1 * ratio^3",
+            "dP": "P2 - P1"
+          },
+          "ensure": [
+            "N2 > N1 + 5",
+            "dQ > 1.5",
+            "dH > 2.0",
+            "dP > 1.0"
+          ],
+          "stem": "A centrifugal pump running at {{N1}} rpm delivers {{Q1}} L/s against a head of {{H1}} m and draws {{P1}} kW. The pump speed is increased to {{N2}} rpm at the same efficiency.",
+          "parts": [
+            {
+              "ask": "Find the new capacity $Q_2$ and the increase in capacity $\\Delta Q$ in L/s.",
+              "hint": "$Q_2 = Q_1(N_2/N_1)$ and $\\Delta Q = Q_2 - Q_1$.",
+              "work": "$N_2/N_1 = {{N2}}/{{N1}} = {{ratio:4}}$; $Q_2 = {{Q1}}({{ratio:4}}) = {{Q2:2}}\\text{ L/s}$; $\\Delta Q = {{Q2:2}} - {{Q1}} = {{dQ:2}}\\text{ L/s}$.",
+              "answers": [
+                {
+                  "label": "Q_2",
+                  "value": "Q2",
+                  "unit": "L/s",
+                  "dp": 2
+                },
+                {
+                  "label": "Delta Q",
+                  "value": "dQ",
+                  "unit": "L/s",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the increase in head $\\Delta H$ (m) and the increase in power $\\Delta P$ (kW).",
+              "hint": "Compute $H_2 = H_1(N_2/N_1)^2$ and $P_2 = P_1(N_2/N_1)^3$, then subtract $H_1$ and $P_1$.",
+              "work": "$H_2 = {{H1}}({{ratio:4}})^2 = {{H2:2}}\\text{ m} \\Rightarrow \\Delta H = {{dH:2}}\\text{ m}$. $P_2 = {{P1}}({{ratio:4}})^3 = {{P2:2}}\\text{ kW} \\Rightarrow \\Delta P = {{dP:2}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "Delta H",
+                  "value": "dH",
+                  "unit": "m",
+                  "dp": 2
+                },
+                {
+                  "label": "Delta P",
+                  "value": "dP",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PMPP7",
+          "type": "numeric",
+          "vars": {
+            "Qm3h": {
+              "min": 500,
+              "max": 1400,
+              "step": 50
+            },
+            "tide": {
+              "min": 1.2,
+              "max": 2.6,
+              "step": 0.2
+            },
+            "zhigh": {
+              "min": 1.8,
+              "max": 3.4,
+              "step": 0.2
+            },
+            "zd": {
+              "min": 2.5,
+              "max": 8.0,
+              "step": 0.5
+            },
+            "hfs": {
+              "min": 0.4,
+              "max": 1.4,
+              "step": 0.2
+            },
+            "hfd": {
+              "min": 1.5,
+              "max": 5.0,
+              "step": 0.5
+            },
+            "N": {
+              "pick": [
+                1160,
+                1450,
+                1750,
+                1770
+              ]
+            }
+          },
+          "calc": {
+            "Hm": "tide + zhigh + hfs + zd + hfd",
+            "Hft": "Hm * 3.281",
+            "Qeye_gpm": "((Qm3h / 2) * 1000) / (3.785 * 60)",
+            "Ns": "(N * sqrt(Qeye_gpm)) / (Hft^0.75)"
+          },
+          "ensure": [
+            "Hm > 8",
+            "Hm < 25",
+            "Ns > 1000",
+            "Ns < 10000"
+          ],
+          "stem": "A double-suction, single-stage centrifugal pump delivers {{Qm3h}} $\\text{m}^3/\\text{h}$ of sea water (SG = 1.03) from a tidal source whose level varies {{tide:1}} m between high tide and low tide. The pump centerline is {{zhigh:1}} m above high tide and discharges {{zd:1}} m above the centerline. Suction pipe head loss is {{hfs:1}} m and discharge loss is {{hfd:1}} m. The pump is coupled to a {{N}} rpm motor. Use $1\\text{ m} = 3.281\\text{ ft}$ and $1\\text{ gal} = 3.785\\text{ L}$.",
+          "parts": [
+            {
+              "ask": "Find the worst-case (low-tide) total head $H$ in ft and the flow per impeller eye $Q_{\\text{eye}}$ in gpm.",
+              "hint": "At low tide, suction lift is high-tide lift plus tide range. Halve the total flow for double suction before converting to gpm.",
+              "work": "$H = ({{tide:1}} + {{zhigh:1}} + {{hfs:1}}) + ({{zd:1}} + {{hfd:1}}) = {{Hm:2}}\\text{ m} = {{Hft:2}}\\text{ ft}$. $Q_{\\text{eye}} = ({{Qm3h}}/2)(1000)/(3.785\\cdot 60) = {{Qeye_gpm:1}}\\text{ gpm}$.",
+              "answers": [
+                {
+                  "label": "H",
+                  "value": "Hft",
+                  "unit": "ft",
+                  "dp": 2
+                },
+                {
+                  "label": "Q_eye",
+                  "value": "Qeye_gpm",
+                  "unit": "gpm",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the US specific speed $N_s$ in rpm.",
+              "hint": "$N_s = N\\sqrt{Q_{\\text{eye}}}/H^{3/4}$ with $Q_{\\text{eye}}$ in gpm and $H$ in ft. Specific gravity does not enter.",
+              "work": "$N_s = {{N}}\\sqrt{ {{Qeye_gpm:1}} } / ({{Hft:2}})^{3/4} = {{Ns:0}}\\text{ rpm}$.",
+              "answers": [
+                {
+                  "label": "N_s",
+                  "value": "Ns",
+                  "unit": "rpm",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PMPP8",
+          "type": "numeric",
+          "vars": {
+            "Pv": {
+              "min": 2.5,
+              "max": 42.5,
+              "step": 2.5
+            },
+            "rho": {
+              "pick": [
+                972,
+                978,
+                983,
+                988,
+                992,
+                998
+              ]
+            },
+            "Patm": {
+              "pick": [
+                98.0,
+                100.0,
+                101.325
+              ]
+            },
+            "z_lift": {
+              "min": 1.5,
+              "max": 4.2,
+              "step": 0.3
+            },
+            "hfs": {
+              "min": 0.4,
+              "max": 1.4,
+              "step": 0.2
+            },
+            "NPSHR": {
+              "min": 2.5,
+              "max": 4.5,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "gamma": "(rho * 9.81) / 1000",
+            "NPSHA": "(Patm - Pv) / gamma - z_lift - hfs",
+            "z_max": "(Patm - Pv) / gamma - hfs - NPSHR"
+          },
+          "ensure": [
+            "NPSHA > 0.5",
+            "z_max > 0.3"
+          ],
+          "stem": "A pump draws warm water (vapor pressure $P_v = {{Pv:2}}\\text{ kPa}$, density $\\rho = {{rho}}\\text{ kg/m}^3$) from an open tank at atmospheric pressure {{Patm:3}} kPa through a suction lift of {{z_lift:1}} m. The suction-line friction loss is {{hfs:1}} m, and the pump requires $\\text{NPSH}_R = {{NPSHR:1}}\\text{ m}$.",
+          "parts": [
+            {
+              "ask": "Find the net positive suction head available ($\\text{NPSH}_A$) in m.",
+              "hint": "$\\text{NPSH}_A = (P_{\\text{atm}} - P_v)/\\gamma - z_{\\text{lift}} - h_{f,s}$ with $\\gamma = \\rho g/1000$ in $\\text{kN/m}^3$.",
+              "work": "$\\gamma = ({{rho}})(9.81)/1000 = {{gamma:3}}\\text{ kN/m}^3$. $\\text{NPSH}_A = ({{Patm:3}} - {{Pv:2}})/{{gamma:3}} - {{z_lift:1}} - {{hfs:1}} = {{NPSHA:2}}\\text{ m}$.",
+              "answers": [
+                {
+                  "label": "NPSH_A",
+                  "value": "NPSHA",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the maximum allowable suction lift $z_{\\text{max}}$ (m) to avoid cavitation at the given $\\text{NPSH}_R$.",
+              "hint": "Set $\\text{NPSH}_A = \\text{NPSH}_R$ and solve for $z_{\\text{lift}}$.",
+              "work": "$z_{\\text{max}} = ({{Patm:3}} - {{Pv:2}})/{{gamma:3}} - {{hfs:1}} - {{NPSHR:1}} = {{z_max:2}}\\text{ m}$.",
+              "answers": [
+                {
+                  "label": "z_max",
+                  "value": "z_max",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "PMPT1",
+          "type": "recall",
+          "ask": "Centrifugal pump (volute vs. diffuser casing)",
+          "reveal": "A kinetic pump that imparts velocity to liquid with a high-speed rotating impeller and converts it to pressure in either a spiral **volute** casing or stationary **diffuser** (turbine) vanes."
+        },
+        {
+          "id": "PMPT2",
+          "type": "recall",
+          "ask": "Positive displacement pump (rotary vs. reciprocating)",
+          "reveal": "A pump whose flow is fixed by displacement and speed: **rotary** pumps use rotating gears, screws, cams, or vanes inside a fixed casing, while **reciprocating** pumps use a back-and-forth piston or plunger with valves."
+        },
+        {
+          "id": "PMPT3",
+          "type": "recall",
+          "ask": "Foot valve with strainer and discharge check valve",
+          "reveal": "The **foot valve with strainer** sits at the bottom of the suction pipe to keep the suction line primed and block debris; the **discharge check valve** prevents backflow when the pump stops."
+        },
+        {
+          "id": "PMPT4",
+          "type": "recall",
+          "ask": "Double-suction impeller vs. multistage pump",
+          "reveal": "A **double-suction** impeller admits liquid from both sides so each eye carries half the total flow; a **multistage** pump places several impellers in series on one shaft so each stage adds its own head."
+        },
+        {
+          "id": "PMPT5",
+          "type": "recall",
+          "ask": "Closed, semi-open, and open impellers",
+          "reveal": "**Closed** impellers are shrouded on both sides for clean liquids, **semi-open** impellers have one shroud, and **open** impellers have no shrouds to pass liquids carrying solids."
+        },
+        {
+          "id": "PMPT6",
+          "type": "recall",
+          "ask": "Total dynamic head (TDH)",
+          "reveal": "The total energy per unit weight added by the pump, equal to the algebraic sum of static head, pressure head difference, velocity head difference, and suction plus discharge friction heads."
+        },
+        {
+          "id": "PMPT7",
+          "type": "recall",
+          "ask": "Shutoff head and best efficiency point (BEP)",
+          "reveal": "**Shutoff head** is the maximum head a centrifugal pump develops at zero flow (closed discharge valve); the **BEP** is the flow and head where pump efficiency peaks."
+        },
+        {
+          "id": "PMPT8",
+          "type": "recall",
+          "ask": "Specific speed ($N_s$)",
+          "reveal": "The speed (rpm) at which a geometrically similar impeller would run to deliver 1 gpm against 1 ft of head; it classifies impeller shape from radial to mixed to axial flow."
+        },
+        {
+          "id": "PMPT9",
+          "type": "recall",
+          "ask": "Cavitation",
+          "reveal": "Formation of vapor bubbles where absolute liquid pressure drops to vapor pressure (typically at the impeller vane inlet), followed by violent collapse downstream causing noise, vibration, pitting, and head/efficiency loss."
+        },
+        {
+          "id": "PMPT10",
+          "type": "recall",
+          "ask": "$\\text{NPSH}_A$ vs. $\\text{NPSH}_R$",
+          "reveal": "$\\text{NPSH}_A$ (available) is the suction head above vapor pressure supplied by the **installation**; $\\text{NPSH}_R$ (required) is the minimum suction head demanded by the **pump** at its speed and flow to prevent cavitation."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "PMPC1",
+          "type": "recall",
+          "ask": "Why does a reciprocating pump require a relief valve while a centrifugal pump can run briefly against a closed discharge valve?",
+          "reveal": "A positive displacement pump forces a fixed volume per stroke regardless of pressure, so a closed discharge valve builds pressure until something ruptures; a centrifugal pump simply churns at its finite shutoff head."
+        },
+        {
+          "id": "PMPC2",
+          "type": "recall",
+          "ask": "How does a suction vacuum gauge reading enter $(P_d - P_s)/\\gamma$, and what error happens if you drop its sign?",
+          "reveal": "A vacuum reading is below atmospheric pressure, so $P_s$ enters as a **negative** number and $P_d - P_s$ adds the magnitudes; dropping the sign subtracts the vacuum and underestimates total head."
+        },
+        {
+          "id": "PMPC3",
+          "type": "recall",
+          "ask": "Why is pump efficiency excluded when computing hydraulic (water) power $P_w$?",
+          "reveal": "Hydraulic power $P_w = \\gamma Q H$ is the energy actually delivered to the liquid; pump efficiency relates $P_w$ to shaft brake power ($P_b = P_w/e_p$), and overall efficiency relates $P_w$ to motor input ($P_i = P_w/(e_p e_m)$)."
+        },
+        {
+          "id": "PMPC4",
+          "type": "recall",
+          "ask": "Do two identical pumps in series double the head, or in parallel double the flow, on a real piping system?",
+          "reveal": "No. Series doubles head at a given flow and parallel doubles flow at a given head, but because the system curve rises with $Q^2$, the new operating point gives less than double; use series on steep systems and parallel on flat systems."
+        },
+        {
+          "id": "PMPC5",
+          "type": "recall",
+          "ask": "Along what curve do homologous points move when pump speed changes, and why does power rise much faster than flow?",
+          "reveal": "Homologous points move along a parabola $H \\propto Q^2$ because $Q \\propto N$ and $H \\propto N^2$; since $P \\propto Q H$, power scales as $N^3$, so a small speed increase causes a large jump in power."
+        },
+        {
+          "id": "PMPC6",
+          "type": "recall",
+          "ask": "How does impeller geometry vary with US specific speed $N_s$, and why are high-head, low-flow pumps multistaged?",
+          "reveal": "Low $N_s$ (about 500 to 4000) gives narrow radial impellers, 4000 to 9000 gives mixed flow, and above 9000 gives axial propellers. Below $N_s \\approx 500$ a single stage is inefficient, so total head is split across multiple stages."
+        },
+        {
+          "id": "PMPC7",
+          "type": "recall",
+          "ask": "Why are boiler feed pumps placed below an elevated deaerator instead of lifting hot water from a sump?",
+          "reveal": "Hot water has a high vapor pressure, and in a saturated deaerator $P_0 = P_v$ so $(P_0 - P_v)/\\gamma = 0$; only positive static elevation $z_s$ above the pump centerline remains to supply $\\text{NPSH}_A$."
+        },
+        {
+          "id": "PMPC8",
+          "type": "recall",
+          "ask": "List five practical ways to eliminate cavitation in a pumping installation.",
+          "reveal": "Lower the pump or raise the source tank, shorten and enlarge the suction pipe to cut $h_{f,s}$, reduce pump speed or flow, switch to a double-suction impeller or add an inducer, or cool the liquid to lower $P_v$."
+        }
+      ]
+    }
+  ]
+}

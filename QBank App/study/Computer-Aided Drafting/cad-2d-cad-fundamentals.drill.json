@@ -1,0 +1,854 @@
+{
+  "id": "cad-2d-cad-fundamentals",
+  "title": "2D CAD fundamentals",
+  "lesson": "2D CAD fundamentals",
+  "subject": "Computer-Aided Drafting",
+  "reviewer": "2D CAD fundamentals - Reviewer",
+  "solvingGuide": "## Spot it\n- Coordinate tracking & polygons: `@dX,dY`, `@L<theta`, WCS/UCS, closing vectors, or Inscribed (`I`) vs. Circumscribed (`C`) bolt/nut hexagons.\n- Polar arrays & chamfers: bolt circle `PCD`, `N` equally spaced holes (full circle or open arc), or `D x angle` chamfer on a $90^\\circ$ corner.\n- Viewport scale & sheet fit: Model Space ($1:1$), Paper Space layouts, ISO A3/A4 margins, standard ISO 5455 scales, and paper footprints.\n- Annotation & linetypes: non-annotative Model Space text height $h_{\\text{model}}$, annotative scaling, `DIMSTYLE`, and `PSLTSCALE` / `MSLTSCALE` / `LTSCALE`.\n\n## 3-Minute Steps\n1. Coordinates & polygons: resolve `@L<theta` using $\\Delta X = L\\cos\\theta$ and $\\Delta Y = L\\sin\\theta$ (CCW from $+X$); accumulate $(X_k, Y_k)$; map across flats ($F$) to Circumscribed (`C`) with $r = F/2$ and across corners ($D$) to Inscribed (`I`) with $R = D/2$, linked by $r = R\\cos(180^\\circ/n)$.\n2. Polar array & chamfer: set $R_{\\text{pcd}} = \\text{PCD}/2$ and $\\Delta\\theta = 360^\\circ/N$ (or $\\Delta\\theta_{\\text{fill}}/(N-1)$ for an open arc); compute $X_k = X_c + R_{\\text{pcd}}\\cos\\theta_k$, $Y_k = Y_c + R_{\\text{pcd}}\\sin\\theta_k$, and $c_{\\text{adj}} = 2R_{\\text{pcd}}\\sin(\\Delta\\theta/2)$; for a $90^\\circ$ chamfer use $D_2 = D_1\\tan\\theta$ and $L_{\\text{ch}} = D_1/\\cos\\theta$.\n3. Sheet fit & viewport scale: subtract ISO 5457 margins ($20\\text{ mm}$ left, $10\\text{ mm}$ top/right/bottom); compute $\\text{RF}_{\\max} = \\min(W_{\\text{avail}}/W_{\\text{model}},\\, H_{\\text{avail}}/H_{\\text{model}})$ and pick the next smaller standard ISO 5455 scale; check $L_{\\text{paper}} = L_{\\text{model}} \\times \\text{RF}$.\n4. Model Space text & linetypes: compute $h_{\\text{model}} = h_{\\text{paper}}/\\text{RF}$ ($n\\cdot h_{\\text{paper}}$ for $1:n$ reduced views; $h_{\\text{paper}}/n$ for $n:1$ enlarged views); set `PSLTSCALE = 1`, `MSLTSCALE = 1`, and `LTSCALE = 1`.\n\n## Traps\n- Never scale Model Space geometry to fit a title block, and never plot Paper Space using Fit to Paper (always plot layouts at $1:1$).\n- Selecting Inscribed (`I`) instead of Circumscribed (`C`) for a hex nut across flats ($F$) undersizes the nut by $13.4\\%$.\n- For Quadrant II, III, or IV closing vectors, adjust $\\arctan(\\Delta Y/\\Delta X)$ by $+180^\\circ$ or $+360^\\circ$ based on the signs of $\\Delta X$ and $\\Delta Y$.\n- Do not plug $\\text{PCD}$ (diameter) where $R_{\\text{pcd}}$ (radius) is required, and do not multiply by $n$ on an enlarged $n:1$ detail view.\n- `STRETCH` requires a right-to-left Crossing window (green dashed); left-to-right blue Window only moves fully enclosed objects.\n\n## Sanity check\n- For a regular hexagon, $F/D = \\cos 30^\\circ = 0.8660$ ($F < D$ always), and for a 6-hole bolt circle, $c_{\\text{adj}} = R_{\\text{pcd}}$.\n- A $45^\\circ$ chamfer gives $D_2 = D_1$ and $L_{\\text{ch}} = \\sqrt{2}\\,D_1$.\n- Multiplying computed $h_{\\text{model}}$ back by $\\text{RF}$ must recover $h_{\\text{paper}}$ exactly.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "CAD4F1",
+          "type": "recall",
+          "ask": "Relative Cartesian coordinate update (`@dX,dY`) from previous point $(X_{k-1}, Y_{k-1})$",
+          "reveal": "$$X_k = X_{k-1} + \\Delta X, \\qquad Y_k = Y_{k-1} + \\Delta Y$$ All coordinates in consistent real-world units ($\\text{mm}$ or $\\text{in.}$)."
+        },
+        {
+          "id": "CAD4F2",
+          "type": "recall",
+          "ask": "Relative polar coordinate entry (`@L<theta`) resolved into Cartesian displacements $\\Delta X$ and $\\Delta Y$",
+          "reveal": "$$\\Delta X = L\\cos\\theta, \\qquad \\Delta Y = L\\sin\\theta$$ where $L$ is distance and $\\theta$ is measured counterclockwise (CCW) from the $+X$ axis."
+        },
+        {
+          "id": "CAD4F3",
+          "type": "recall",
+          "ask": "Closing vector length $L$ and displacement components from last vertex $(X_n, Y_n)$ back to start $(X_1, Y_1)$",
+          "reveal": "$$\\Delta X = X_1 - X_n, \\qquad \\Delta Y = Y_1 - Y_n, \\qquad L = \\sqrt{\\Delta X^2 + \\Delta Y^2}$$ Determine the polar angle $\\theta$ in $[0^\\circ, 360^\\circ)$ from the quadrant signs of $(\\Delta X, \\Delta Y)$."
+        },
+        {
+          "id": "CAD4F4",
+          "type": "recall",
+          "ask": "Regular $n$-gon relation between circumscribed radius $r$ (apothem), inscribed radius $R$ (circumradius), and side length $s$ (plus the hexagon $F/D$ ratio)",
+          "reveal": "$$r = R\\cos\\!\\left(\\frac{180^\\circ}{n}\\right), \\qquad s = 2R\\sin\\!\\left(\\frac{180^\\circ}{n}\\right) = 2r\\tan\\!\\left(\\frac{180^\\circ}{n}\\right)$$ For a regular hexagon ($n = 6$), $F = 2r = \\frac{\\sqrt{3}}{2}D \\approx 0.8660\\,D$ and $s = R = D/2$."
+        },
+        {
+          "id": "CAD4F5",
+          "type": "recall",
+          "ask": "Circular arc sagitta (arch height) $h$, included central angle $\\theta$, and arc length $L_{\\text{arc}}$ from chord $c$ and radius $R_{\\text{arc}}$",
+          "reveal": "$$h = R_{\\text{arc}} - \\sqrt{R_{\\text{arc}}^2 - (c/2)^2}, \\qquad \\theta = 2\\arcsin\\!\\left(\\frac{c/2}{R_{\\text{arc}}}\\right), \\qquad L_{\\text{arc}} = R_{\\text{arc}}\\,\\theta_{\\text{rad}}$$"
+        },
+        {
+          "id": "CAD4F6",
+          "type": "recall",
+          "ask": "Polar array angular increment $\\Delta\\theta$ for $N$ items over a full circle ($360^\\circ$) vs. an open arc fill angle $\\Delta\\theta_{\\text{fill}} < 360^\\circ$",
+          "reveal": "Full circle: $$\\Delta\\theta = \\frac{360^\\circ}{N}$$ Open arc ($\\Delta\\theta_{\\text{fill}} < 360^\\circ$): $$\\Delta\\theta = \\frac{\\Delta\\theta_{\\text{fill}}}{N - 1}$$"
+        },
+        {
+          "id": "CAD4F7",
+          "type": "recall",
+          "ask": "Bolt-circle hole center coordinates $(X_k, Y_k)$ and adjacent center-to-center chord distance $c_{\\text{adj}}$ on pitch circle diameter $\\text{PCD}$",
+          "reveal": "$$X_k = X_c + R_{\\text{pcd}}\\cos\\theta_k, \\qquad Y_k = Y_c + R_{\\text{pcd}}\\sin\\theta_k, \\qquad c_{\\text{adj}} = 2 R_{\\text{pcd}}\\sin\\!\\left(\\frac{\\Delta\\theta}{2}\\right)$$ where $R_{\\text{pcd}} = \\text{PCD}/2$."
+        },
+        {
+          "id": "CAD4F8",
+          "type": "recall",
+          "ask": "Distance-Angle chamfer second setback $D_2$ and bevel face length $L_{\\text{ch}}$ on a $90^\\circ$ corner given first setback $D_1$ and bevel angle $\\theta$",
+          "reveal": "$$D_2 = D_1\\tan\\theta, \\qquad L_{\\text{ch}} = \\frac{D_1}{\\cos\\theta}$$ For a $45^\\circ$ chamfer, $D_2 = D_1$ and $L_{\\text{ch}} = \\sqrt{2}\\,D_1$."
+        },
+        {
+          "id": "CAD4F9",
+          "type": "recall",
+          "ask": "Usable ISO 5457 drawing field width $W_{\\text{field}}$ and height $H_{\\text{field}}$ from trimmed sheet dimensions $W_{\\text{sheet}} \\times H_{\\text{sheet}}$",
+          "reveal": "$$W_{\\text{field}} = W_{\\text{sheet}} - 20\\text{ mm} - 10\\text{ mm}, \\qquad H_{\\text{field}} = H_{\\text{sheet}} - 10\\text{ mm} - 10\\text{ mm}$$ ($20\\text{ mm}$ left filing margin; $10\\text{ mm}$ top, right, and bottom margins)."
+        },
+        {
+          "id": "CAD4F10",
+          "type": "recall",
+          "ask": "Viewport scale representative fraction $\\text{RF}$ and plotted paper length $L_{\\text{paper}}$ from full-scale Model Space length $L_{\\text{model}}$",
+          "reveal": "$$\\text{RF} = \\frac{L_{\\text{paper}}}{L_{\\text{model}}}, \\qquad L_{\\text{paper}} = L_{\\text{model}} \\times \\text{RF}$$ with Paper Space layouts always plotted at $1:1$."
+        },
+        {
+          "id": "CAD4F11",
+          "type": "recall",
+          "ask": "Non-annotative Model Space text height $h_{\\text{model}}$ required to plot at paper height $h_{\\text{paper}}$ through a viewport of scale $\\text{RF}$",
+          "reveal": "$$h_{\\text{model}} = \\frac{h_{\\text{paper}}}{\\text{RF}}$$ For a $1:n$ reduced viewport, $h_{\\text{model}} = n\\cdot h_{\\text{paper}}$; for an $n:1$ enlarged detail viewport, $h_{\\text{model}} = h_{\\text{paper}}/n$."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "CAD4P1",
+          "type": "numeric",
+          "vars": {
+            "X1": {
+              "min": 10,
+              "max": 40,
+              "step": 5
+            },
+            "Y1": {
+              "min": 10,
+              "max": 35,
+              "step": 5
+            },
+            "L1": {
+              "min": 90,
+              "max": 160,
+              "step": 10
+            },
+            "L2": {
+              "min": 45,
+              "max": 85,
+              "step": 5
+            },
+            "L3": {
+              "min": 35,
+              "max": 70,
+              "step": 5
+            },
+            "th3": {
+              "pick": [
+                120,
+                130,
+                135,
+                140,
+                145,
+                150,
+                155,
+                160
+              ]
+            },
+            "L4": {
+              "min": 25,
+              "max": 55,
+              "step": 5
+            }
+          },
+          "calc": {
+            "X2": "X1 + L1",
+            "Y2": "Y1",
+            "X3": "X2",
+            "Y3": "Y2 + L2",
+            "X4": "X3 + L3 * cosd(th3)",
+            "Y4": "Y3 + L3 * sind(th3)",
+            "X5": "X4 - L4",
+            "Y5": "Y4",
+            "dX": "X1 - X5",
+            "dY": "Y1 - Y5",
+            "L51": "sqrt(dX^2 + dY^2)",
+            "th51": "180 + atan(abs(dY) / abs(dX)) * 180 / pi",
+            "Ptot": "L1 + L2 + L3 + L4 + L51",
+            "A": "0.5 * abs((X1*Y2 - X2*Y1) + (X2*Y3 - X3*Y2) + (X3*Y4 - X4*Y3) + (X4*Y5 - X5*Y4) + (X5*Y1 - X1*Y5))"
+          },
+          "ensure": [
+            "X5 > X1 + 10",
+            "Y5 > Y1 + 20",
+            "dX < -10",
+            "dY < -20"
+          ],
+          "stem": "A drafter traces a closed steel mounting bracket profile in Model Space (mm) starting at absolute point $P_1 = ({{X1}}, {{Y1}})\\text{ mm}$ with sequential entries: `@{{L1}},0` to $P_2$, `@{{L2}}<90` to $P_3$, `@{{L3}}<{{th3}}` to $P_4$, `@-{{L4}},0` to $P_5$, and `C` (Close back to $P_1$).",
+          "parts": [
+            {
+              "ask": "Find the absolute coordinates $(X_5, Y_5)$ of vertex $P_5$ in mm.",
+              "hint": "Accumulate $X_k = X_{k-1} + \\Delta X$ and $Y_k = Y_{k-1} + \\Delta Y$, resolving `@{{L3}}<{{th3}}` with $\\cos({{th3}}^\\circ)$ and $\\sin({{th3}}^\\circ)$.",
+              "work": "$P_2 = ({{X2:2}}, {{Y2:2}})$, $P_3 = ({{X3:2}}, {{Y3:2}})$, $P_4 = ({{X4:2}}, {{Y4:2}})$, so $X_5 = {{X4:2}} - {{L4}} = {{X5:2}}\\text{ mm}$ and $Y_5 = {{Y5:2}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "X_5",
+                  "value": "X5",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "Y_5",
+                  "value": "Y5",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the closing vector from $P_5$ to $P_1$: relative Cartesian $(\\Delta X, \\Delta Y)$ and length $L_{51}$ in mm.",
+              "hint": "$\\Delta X = X_1 - X_5$, $\\Delta Y = Y_1 - Y_5$, and $L_{51} = \\sqrt{\\Delta X^2 + \\Delta Y^2}$.",
+              "work": "$\\Delta X = {{X1}} - {{X5:2}} = {{dX:2}}\\text{ mm}$, $\\Delta Y = {{Y1}} - {{Y5:2}} = {{dY:2}}\\text{ mm}$, $L_{51} = \\sqrt{({{dX:2}})^2 + ({{dY:2}})^2} = {{L51:2}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "Delta X",
+                  "value": "dX",
+                  "unit": "mm",
+                  "dp": 2,
+                  "neg": true
+                },
+                {
+                  "label": "Delta Y",
+                  "value": "dY",
+                  "unit": "mm",
+                  "dp": 2,
+                  "neg": true
+                },
+                {
+                  "label": "L_51",
+                  "value": "L51",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the closing vector CCW polar angle $\\theta_{51}$ (deg), total perimeter $P_{\\text{total}}$ (mm), and enclosed area $A$ ($\\text{mm}^2$).",
+              "hint": "Both $\\Delta X < 0$ and $\\Delta Y < 0$ (Quadrant III), so $\\theta_{51} = 180^\\circ + \\arctan(|\\Delta Y|/|\\Delta X|)$; sum all five edges for $P_{\\text{total}}$ and use the Shoelace formula for $A$.",
+              "work": "$\\theta_{51} = 180^\\circ + \\arctan(|{{dY:2}}|/|{{dX:2}}|) = {{th51:2}}^\\circ$; $P_{\\text{total}} = {{L1}} + {{L2}} + {{L3}} + {{L4}} + {{L51:2}} = {{Ptot:2}}\\text{ mm}$; Shoelace area $A = {{A:2}}\\text{ mm}^2$.",
+              "answers": [
+                {
+                  "label": "theta_51",
+                  "value": "th51",
+                  "unit": "deg",
+                  "dp": 2
+                },
+                {
+                  "label": "P_total",
+                  "value": "Ptot",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "A",
+                  "value": "A",
+                  "unit": "mm^2",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CAD4P2",
+          "type": "numeric",
+          "vars": {
+            "F": {
+              "pick": [
+                13,
+                16,
+                17,
+                18,
+                19,
+                21,
+                22,
+                24,
+                27,
+                30,
+                32,
+                34,
+                36,
+                41,
+                46,
+                50,
+                55,
+                60
+              ]
+            }
+          },
+          "calc": {
+            "r": "F / 2",
+            "R": "r / cosd(30)",
+            "D": "2 * R",
+            "s": "R",
+            "F_wrong": "2 * r * cosd(30)",
+            "dF": "F - F_wrong"
+          },
+          "ensure": [
+            "D > F",
+            "dF > 1"
+          ],
+          "stem": "A drafter draws the top view of a standard ISO hexagonal nut specified by wrench size (distance across flats) $F = {{F:1}}\\text{ mm}$ using `POLYGON` (6 sides).",
+          "parts": [
+            {
+              "ask": "Using Circumscribed about circle (`C`), find the required input radius $r$, resulting across-corners diameter $D$, and side length $s$ in mm.",
+              "hint": "$r = F/2$, $R = r/\\cos 30^\\circ$, $D = 2R$, and $s = R$ for a regular hexagon.",
+              "work": "$r = {{F:1}}/2 = {{r:2}}\\text{ mm}$, $R = {{r:2}}/\\cos 30^\\circ = {{R:2}}\\text{ mm}$, $D = 2({{R:2}}) = {{D:2}}\\text{ mm}$, $s = {{s:2}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "r",
+                  "value": "r",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "D",
+                  "value": "D",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "s",
+                  "value": "s",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "If the drafter mistakenly picks Inscribed (`I`) with radius ${{r:2}}\\text{ mm}$, find the resulting across-flats width $F_{\\text{wrong}}$ and the undersize error $\\Delta F = F - F_{\\text{wrong}}$ in mm.",
+              "hint": "$F_{\\text{wrong}} = 2 R_{\\text{wrong}} \\cos 30^\\circ$ where $R_{\\text{wrong}} = r$.",
+              "work": "$F_{\\text{wrong}} = 2({{r:2}})\\cos 30^\\circ = {{F_wrong:2}}\\text{ mm}$; $\\Delta F = {{F:1}} - {{F_wrong:2}} = {{dF:2}}\\text{ mm}$ ($13.40\\%$ undersized).",
+              "answers": [
+                {
+                  "label": "F_wrong",
+                  "value": "F_wrong",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "Delta F",
+                  "value": "dF",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CAD4P3",
+          "type": "numeric",
+          "vars": {
+            "c": {
+              "min": 40,
+              "max": 120,
+              "step": 4
+            },
+            "R_arc": {
+              "min": 30,
+              "max": 100,
+              "step": 2
+            }
+          },
+          "calc": {
+            "half_c": "c / 2",
+            "h": "R_arc - sqrt(R_arc^2 - half_c^2)",
+            "th_rad": "2 * asin(half_c / R_arc)",
+            "th_deg": "th_rad * 180 / pi",
+            "L_arc": "R_arc * th_rad"
+          },
+          "ensure": [
+            "R_arc > half_c + 4",
+            "half_c / R_arc >= 0.35",
+            "half_c / R_arc <= 0.94"
+          ],
+          "stem": "A circular cover plate cutout has chord length $c = {{c:1}}\\text{ mm}$ and circular arc radius $R_{\\text{arc}} = {{R_arc:1}}\\text{ mm}$. You need to verify the 3-point `ARC` midpoint and arc length.",
+          "parts": [
+            {
+              "ask": "Find the sagitta (arch height) $h$ in mm.",
+              "hint": "$h = R_{\\text{arc}} - \\sqrt{R_{\\text{arc}}^2 - (c/2)^2}$.",
+              "work": "$c/2 = {{half_c:1}}\\text{ mm}$; $h = {{R_arc:1}} - \\sqrt{{{R_arc:1}}^2 - {{half_c:1}}^2} = {{h:2}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "h",
+                  "value": "h",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the included central angle $\\theta$ (deg) and true arc length $L_{\\text{arc}}$ (mm).",
+              "hint": "$\\theta = 2\\arcsin((c/2)/R_{\\text{arc}})$ and $L_{\\text{arc}} = R_{\\text{arc}}\\cdot\\theta_{\\text{rad}}$.",
+              "work": "$\\theta = 2\\arcsin({{half_c:1}}/{{R_arc:1}}) = {{th_deg:2}}^\\circ$; $L_{\\text{arc}} = ({{R_arc:1}})({{th_rad:4}}) = {{L_arc:2}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "theta",
+                  "value": "th_deg",
+                  "unit": "deg",
+                  "dp": 2
+                },
+                {
+                  "label": "L_arc",
+                  "value": "L_arc",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CAD4P4",
+          "type": "numeric",
+          "vars": {
+            "Xc": {
+              "min": 60,
+              "max": 160,
+              "step": 10
+            },
+            "Yc": {
+              "min": 60,
+              "max": 160,
+              "step": 10
+            },
+            "N": {
+              "pick": [
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                12,
+                15,
+                16,
+                18,
+                20
+              ]
+            },
+            "PCD": {
+              "min": 100,
+              "max": 260,
+              "step": 10
+            },
+            "th1": {
+              "pick": [
+                0,
+                15,
+                20,
+                22.5,
+                30,
+                36,
+                45
+              ]
+            },
+            "D1": {
+              "min": 4,
+              "max": 16,
+              "step": 1
+            },
+            "th_ch": {
+              "pick": [
+                20,
+                25,
+                30,
+                35,
+                40,
+                45,
+                50,
+                55,
+                60
+              ]
+            }
+          },
+          "calc": {
+            "Rpcd": "PCD / 2",
+            "dth": "360 / N",
+            "X1": "Xc + Rpcd * cosd(th1)",
+            "Y1": "Yc + Rpcd * sind(th1)",
+            "c_adj": "2 * Rpcd * sind(dth / 2)",
+            "D2": "D1 * tand(th_ch)",
+            "L_ch": "D1 / cosd(th_ch)"
+          },
+          "ensure": [
+            "c_adj > 15",
+            "L_ch > D1"
+          ],
+          "stem": "A circular pipe flange centered at $(X_c, Y_c) = ({{Xc:1}}, {{Yc:1}})\\text{ mm}$ has $N = {{N}}$ equally spaced bolt holes in a full-circle polar array on pitch circle diameter $\\text{PCD} = {{PCD:1}}\\text{ mm}$, with Hole 1 at $\\theta_1 = {{th1:1}}^\\circ$ CCW from $+X$. Separately, a $90^\\circ$ shaft shoulder corner receives a Distance-Angle chamfer of $D_1 = {{D1:1}}\\text{ mm} \\times {{th_ch}}^\\circ$.",
+          "parts": [
+            {
+              "ask": "Find the polar array angular spacing $\\Delta\\theta$ (deg) and adjacent bolt-hole chord distance $c_{\\text{adj}}$ (mm).",
+              "hint": "$R_{\\text{pcd}} = \\text{PCD}/2$, $\\Delta\\theta = 360^\\circ/N$, and $c_{\\text{adj}} = 2R_{\\text{pcd}}\\sin(\\Delta\\theta/2)$.",
+              "work": "$R_{\\text{pcd}} = {{Rpcd:1}}\\text{ mm}$, $\\Delta\\theta = 360^\\circ/{{N}} = {{dth:2}}^\\circ$, $c_{\\text{adj}} = 2({{Rpcd:1}})\\sin({{dth:2}}^\\circ/2) = {{c_adj:2}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "Delta theta",
+                  "value": "dth",
+                  "unit": "deg",
+                  "dp": 2
+                },
+                {
+                  "label": "c_adj",
+                  "value": "c_adj",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the exact center coordinates $(X_1, Y_1)$ of Hole 1 in mm.",
+              "hint": "$X_1 = X_c + R_{\\text{pcd}}\\cos\\theta_1$ and $Y_1 = Y_c + R_{\\text{pcd}}\\sin\\theta_1$.",
+              "work": "$X_1 = {{Xc:1}} + {{Rpcd:1}}\\cos({{th1:1}}^\\circ) = {{X1:2}}\\text{ mm}$, $Y_1 = {{Yc:1}} + {{Rpcd:1}}\\sin({{th1:1}}^\\circ) = {{Y1:2}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "X_1",
+                  "value": "X1",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "Y_1",
+                  "value": "Y1",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the chamfer second setback $D_2$ (mm) and bevel face length $L_{\\text{ch}}$ (mm).",
+              "hint": "$D_2 = D_1\\tan\\theta_{\\text{ch}}$ and $L_{\\text{ch}} = D_1/\\cos\\theta_{\\text{ch}}$.",
+              "work": "$D_2 = ({{D1:1}})\\tan({{th_ch}}^\\circ) = {{D2:2}}\\text{ mm}$; $L_{\\text{ch}} = {{D1:1}}/\\cos({{th_ch}}^\\circ) = {{L_ch:2}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "D_2",
+                  "value": "D2",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "L_ch",
+                  "value": "L_ch",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CAD4P5",
+          "type": "numeric",
+          "vars": {
+            "Wm": {
+              "min": 600,
+              "max": 2400,
+              "step": 100
+            },
+            "Hm": {
+              "min": 400,
+              "max": 1400,
+              "step": 80
+            },
+            "n1": {
+              "pick": [
+                2,
+                5,
+                10,
+                20
+              ]
+            },
+            "w_det": {
+              "min": 25,
+              "max": 75,
+              "step": 5
+            },
+            "n2": {
+              "pick": [
+                2,
+                4,
+                5
+              ]
+            },
+            "h_paper": {
+              "pick": [
+                2.5,
+                3.0,
+                3.5,
+                4.0,
+                5.0
+              ]
+            }
+          },
+          "calc": {
+            "Wp1": "Wm / n1",
+            "Hp1": "Hm / n1",
+            "Wp2": "w_det * n2",
+            "hm1": "h_paper * n1",
+            "hm2": "h_paper / n2",
+            "h_plot": "hm1 * n2"
+          },
+          "ensure": [
+            "Wp1 >= 60",
+            "Wp1 <= 360",
+            "Hp1 >= 40",
+            "Hp1 <= 240",
+            "Wp2 <= 250"
+          ],
+          "stem": "A Paper Space layout displays a pump skid ($W_{\\text{model}} = {{Wm}}\\text{ mm} \\times H_{\\text{model}} = {{Hm}}\\text{ mm}$) through a $1:{{n1}}$ reduced main viewport and a seal housing ($w_{\\text{det}} = {{w_det}}\\text{ mm}$ wide) through a ${{n2}}:1$ enlarged detail viewport. Target printed text height is $h_{\\text{paper}} = {{h_paper:1}}\\text{ mm}$.",
+          "parts": [
+            {
+              "ask": "Find the main-view paper footprint $(W_{\\text{paper},1}, H_{\\text{paper},1})$ and detail-view paper width $W_{\\text{paper},2}$ in mm.",
+              "hint": "$L_{\\text{paper}} = L_{\\text{model}} \\times \\text{RF}$, where $\\text{RF}_1 = 1/{{n1}}$ and $\\text{RF}_2 = {{n2}}$.",
+              "work": "$W_{\\text{paper},1} = {{Wm}}/{{n1}} = {{Wp1:1}}\\text{ mm}$, $H_{\\text{paper},1} = {{Hm}}/{{n1}} = {{Hp1:1}}\\text{ mm}$, $W_{\\text{paper},2} = ({{w_det}})({{n2}}) = {{Wp2:1}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "W_paper,1",
+                  "value": "Wp1",
+                  "unit": "mm",
+                  "dp": 1
+                },
+                {
+                  "label": "H_paper,1",
+                  "value": "Hp1",
+                  "unit": "mm",
+                  "dp": 1
+                },
+                {
+                  "label": "W_paper,2",
+                  "value": "Wp2",
+                  "unit": "mm",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the required non-annotative Model Space text heights $h_{\\text{model},1}$ (main view) and $h_{\\text{model},2}$ (detail view), plus the plotted height $h_{\\text{plotted}}$ if the main-view text appears inside the ${{n2}}:1$ detail viewport.",
+              "hint": "$h_{\\text{model}} = h_{\\text{paper}}/\\text{RF}$; cross-viewport plotted height is $h_{\\text{plotted}} = h_{\\text{model},1} \\times \\text{RF}_2$.",
+              "work": "$h_{\\text{model},1} = ({{h_paper:1}})({{n1}}) = {{hm1:2}}\\text{ mm}$; $h_{\\text{model},2} = {{h_paper:1}}/{{n2}} = {{hm2:2}}\\text{ mm}$; $h_{\\text{plotted}} = ({{hm1:2}})({{n2}}) = {{h_plot:1}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "h_model,1",
+                  "value": "hm1",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "h_model,2",
+                  "value": "hm2",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "h_plotted",
+                  "value": "h_plot",
+                  "unit": "mm",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CAD4P6",
+          "type": "numeric",
+          "vars": {
+            "X0": {
+              "min": 10,
+              "max": 60,
+              "step": 5
+            },
+            "Y0": {
+              "min": 10,
+              "max": 50,
+              "step": 5
+            },
+            "L": {
+              "min": 50,
+              "max": 140,
+              "step": 10
+            },
+            "th": {
+              "min": 105,
+              "max": 255,
+              "step": 5
+            },
+            "th_fill": {
+              "pick": [
+                90,
+                120,
+                135,
+                150,
+                180,
+                210,
+                240,
+                270
+              ]
+            },
+            "N_open": {
+              "pick": [
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ]
+            }
+          },
+          "calc": {
+            "dX": "L * cosd(th)",
+            "dY": "L * sind(th)",
+            "Xend": "X0 + dX",
+            "Yend": "Y0 + dY",
+            "dth_open": "th_fill / (N_open - 1)"
+          },
+          "ensure": [
+            "dX < -5",
+            "abs(dY) > 5"
+          ],
+          "stem": "A line starts at absolute point $({{X0}}, {{Y0}})\\text{ mm}$ and extends by relative polar input `@{{L}}<{{th}}`. Separately, an open-arc polar array places $N = {{N_open}}$ equally spaced cooling slots across a total fill angle of $\\Delta\\theta_{\\text{fill}} = {{th_fill}}^\\circ$.",
+          "parts": [
+            {
+              "ask": "Find the relative displacement $\\Delta X$ and the absolute endpoint coordinates $(X_{\\text{end}}, Y_{\\text{end}})$ in mm.",
+              "hint": "$\\Delta X = L\\cos\\theta$, $X_{\\text{end}} = X_0 + \\Delta X$, and $Y_{\\text{end}} = Y_0 + L\\sin\\theta$. Watch signs in Quadrants II and III.",
+              "work": "$\\Delta X = ({{L}})\\cos({{th}}^\\circ) = {{dX:2}}\\text{ mm}$; $X_{\\text{end}} = {{X0}} + ({{dX:2}}) = {{Xend:2}}\\text{ mm}$; $Y_{\\text{end}} = {{Y0}} + ({{L}})\\sin({{th}}^\\circ) = {{Yend:2}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "Delta X",
+                  "value": "dX",
+                  "unit": "mm",
+                  "dp": 2,
+                  "neg": true
+                },
+                {
+                  "label": "X_end",
+                  "value": "Xend",
+                  "unit": "mm",
+                  "dp": 2,
+                  "neg": true
+                },
+                {
+                  "label": "Y_end",
+                  "value": "Yend",
+                  "unit": "mm",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the angular spacing $\\Delta\\theta_{\\text{open}}$ between adjacent slots in the open-arc polar array (deg).",
+              "hint": "For an open arc ($\\Delta\\theta_{\\text{fill}} < 360^\\circ$), $N$ items create $N - 1$ spaces: $\\Delta\\theta_{\\text{open}} = \\Delta\\theta_{\\text{fill}}/(N - 1)$.",
+              "work": "$\\Delta\\theta_{\\text{open}} = {{th_fill}}^\\circ / ({{N_open}} - 1) = {{dth_open:2}}^\\circ$.",
+              "answers": [
+                {
+                  "label": "Delta theta_open",
+                  "value": "dth_open",
+                  "unit": "deg",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "CAD4T1",
+          "type": "recall",
+          "ask": "World Coordinate System (WCS) vs. User Coordinate System (UCS)",
+          "reveal": "**WCS** is the fixed, permanent 3D Cartesian frame in every CAD file with origin $(0,0,0)$, $+X$ right, $+Y$ up, and $+Z$ out. **UCS** is a temporary shifted or rotated local frame aligned to an inclined edge or local datum while leaving the WCS unchanged underneath."
+        },
+        {
+          "id": "CAD4T2",
+          "type": "recall",
+          "ask": "Object Snap (OSNAP, `F3`) and the running-OSNAP rule for `Nearest`",
+          "reveal": "**OSNAP** locks the cursor to exact mathematical features (Endpoint, Midpoint, Center, Quadrant, Intersection, Tangent, Perpendicular) with zero gap. Never leave **Nearest** active in running OSNAP because it pulls lines off exact endpoints and creates tiny gaps that break hatching and 3D extrusion."
+        },
+        {
+          "id": "CAD4T3",
+          "type": "recall",
+          "ask": "Ortho (`F8`), Polar Tracking (`F10`), and Object Snap Tracking (`OTRACK`, `F11`)",
+          "reveal": "**Ortho (`F8`)** restricts movement to $90^\\circ$ increments; **Polar Tracking (`F10`)** snaps along preset angle increments (e.g., $15^\\circ, 30^\\circ, 45^\\circ$) and is mutually exclusive with Ortho; **OTRACK (`F11`)** projects temporary alignment rays from hovered OSNAP points."
+        },
+        {
+          "id": "CAD4T4",
+          "type": "recall",
+          "ask": "`LINE` vs. `PLINE` (2D Polyline)",
+          "reveal": "**`LINE`** creates independent straight segments. **`PLINE`** joins straight and circular arc segments into one continuous entity for one-click area/perimeter queries, simultaneous offsets, closed hatch boundaries, CNC cutting paths, and 3D extrusion."
+        },
+        {
+          "id": "CAD4T5",
+          "type": "recall",
+          "ask": "`POLYGON` creation options: Inscribed (`I`), Circumscribed (`C`), and Edge (`E`)",
+          "reveal": "**Inscribed (`I`)** places vertices on a circle of radius $R$ (across corners $D = 2R$). **Circumscribed (`C`)** places flat midpoints tangent to radius $r$ (across flats $F = 2r$, used for hex bolt heads and nuts). **Edge (`E`)** sets one side length $s$ directly."
+        },
+        {
+          "id": "CAD4T6",
+          "type": "recall",
+          "ask": "Window selection (left-to-right) vs. Crossing selection (right-to-left)",
+          "reveal": "**Window** (drag left-to-right, solid blue box) selects only objects completely enclosed inside the box. **Crossing** (drag right-to-left, dashed green box) selects objects enclosed inside or touched by the box boundary (required for `STRETCH`)."
+        },
+        {
+          "id": "CAD4T7",
+          "type": "recall",
+          "ask": "`ByLayer` discipline and Layer `0` block inheritance",
+          "reveal": "**`ByLayer`** lets the layer govern color, linetype, and lineweight instead of hard-coded object overrides. Block source geometry drawn on **Layer `0`** with `ByLayer` properties acts like a chameleon and inherits the target layer's properties upon insertion."
+        },
+        {
+          "id": "CAD4T8",
+          "type": "recall",
+          "ask": "Layer states: `Off`, `Freeze`, `VP Freeze`, `Lock`, and `Defpoints`",
+          "reveal": "**Off** hides objects but still scans them in regeneration; **Freeze** hides and excludes them from regeneration; **VP Freeze** hides a layer in one Paper Space viewport only; **Lock** blocks edits while keeping OSNAP active; **`Defpoints`** is a fixed No-Plot system layer for dimension points."
+        },
+        {
+          "id": "CAD4T9",
+          "type": "recall",
+          "ask": "Standard ANSI mechanical section hatch patterns (`ANSI31`, `ANSI32`, `ANSI33`, `ANSI37`)",
+          "reveal": "**`ANSI31`**: cast iron / general-purpose $45^\\circ$ lines; **`ANSI32`**: steel (paired $45^\\circ$ lines); **`ANSI33`**: bronze, brass, and copper alloys (alternating solid/dashed); **`ANSI37`**: lead, zinc, white metal, and bearing babbitt (cross-hatched $45^\\circ$ grid)."
+        },
+        {
+          "id": "CAD4T10",
+          "type": "recall",
+          "ask": "Plot style tables (`.ctb` vs. `.stb`) and core 2D CAD file formats (`.dwg`, `.dxf`, `.dwt`, `.bak`)",
+          "reveal": "**`.ctb`** maps ACI screen colors to plotted lineweights; **`.stb`** assigns named plot styles independent of screen color. **`.dwg`** is native binary, **`.dxf`** is open CNC/exchange format, **`.dwt`** is a drawing template, and **`.bak`** is the previous-save backup."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "CAD4C1",
+          "type": "recall",
+          "ask": "Why must Model Space geometry always be drawn at $1:1$ full scale, and why must Paper Space layouts always be plotted at $1:1$ (never Fit to Paper)?",
+          "reveal": "Drawing at $1:1$ preserves exact real-world dimensions for CNC/CAM export, associative dimensions, area queries, and multi-viewport XREFs. Plotting Paper Space at Fit to Paper applies an arbitrary scale distortion (e.g., $1:1.043$) that invalidates the sheet's stated engineering scale."
+        },
+        {
+          "id": "CAD4C2",
+          "type": "recall",
+          "ask": "With Dynamic Input (`DYNMODE`) enabled, how does CAD interpret bare `110,0`, and what prefix forces an absolute coordinate?",
+          "reveal": "With Dynamic Input on, bare `110,0` in the on-screen tooltip defaults to **relative** coordinates (`@110,0`). Prefix the entry with `#` (for example, `#20,15`) to force an absolute coordinate."
+        },
+        {
+          "id": "CAD4C3",
+          "type": "recall",
+          "ask": "Why should you never substitute a NURBS `SPLINE` for a circular fillet or machined arc?",
+          "reveal": "A NURBS `SPLINE` has continuously varying curvature, so it cannot be dimensioned with a true single radius `R` or machined with a single CNC circular interpolation command (`G02`/`G03`). Use `ARC` or `FILLET` for circular blends."
+        },
+        {
+          "id": "CAD4C4",
+          "type": "recall",
+          "ask": "What happens if you use a left-to-right blue Window box to select the right edge of a plate inside `STRETCH`?",
+          "reveal": "Nothing stretches: objects completely enclosed inside the blue Window move rigidly (like `MOVE`). `STRETCH` requires a right-to-left green dashed **Crossing** window so the horizontal top and bottom edges cross the selection box and elongate."
+        },
+        {
+          "id": "CAD4C5",
+          "type": "recall",
+          "ask": "A drafter builds an M16 bolt block on Layer `M-OBJECT` (blue, thick) and inserts it onto Layer `M-PHANTOM` (purple, thin, phantom). How does the inserted bolt display?",
+          "reveal": "It stays **blue, thick, and continuous** (locked to `M-OBJECT`). To inherit the target layer's properties on insertion, the block's source geometry must be drawn on **Layer `0`** with properties set to **`ByLayer`**."
+        },
+        {
+          "id": "CAD4C6",
+          "type": "recall",
+          "ask": "What is the difference between XREF `Attach` and `Overlay`, and which one prevents circular reference loops?",
+          "reveal": "**`Attach`** propagates nested XREFs into downstream host drawings, risking circular reference loops if two files cross-reference each other. **`Overlay`** displays only in the immediate host drawing, ignores nested levels, and prevents circular loops."
+        },
+        {
+          "id": "CAD4C7",
+          "type": "recall",
+          "ask": "Why do dashed hidden lines sometimes plot as solid continuous lines in a Paper Space viewport even when they look dashed in Model Space, and what settings fix this?",
+          "reveal": "`PSLTSCALE` is set to `0` (scaling dashes in Model Space units instead of Paper Space units) or `LTSCALE` mismatches the viewport scale. Setting **`PSLTSCALE = 1`**, **`MSLTSCALE = 1`**, and **`LTSCALE = 1`** keeps physical dash lengths uniform across all viewports."
+        },
+        {
+          "id": "CAD4C8",
+          "type": "recall",
+          "ask": "Under ASME Y14.5, how does leading-zero suppression in `DIMSTYLE` differ between metric and inch drawings, and what do `DIMASSOC = 2`, `MIRRTEXT = 0`, and `FILLET` with $R = 0$ do?",
+          "reveal": "Metric retains leading zeros (`0.50`) while inch omits them (`.50`). `DIMASSOC = 2` keeps dimensions linked to geometry, `MIRRTEXT = 0` keeps mirrored text readable, and `FILLET` with $R = 0$ joins two non-parallel lines into a sharp corner."
+        }
+      ]
+    }
+  ]
+}

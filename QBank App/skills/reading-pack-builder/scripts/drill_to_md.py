@@ -43,30 +43,44 @@ GROUP_BOARD = {"Machine design": "MD", "Mathematics": "MESL", "Power and Industr
 
 
 def calc(src, env):
-    """The drill engine's formula language (+ - * / ^ ( ), functions, < > <= >=). None if it fails."""
+    """The drill engine's formula language (+ - * / ^ ( ), functions, < > <= >= == != && ||). None if it fails."""
     src = str(src)
-    if not re.fullmatch(r"[\sA-Za-z0-9_.+\-*/^(),<>=]*", src):
+    if not re.fullmatch(r"[\sA-Za-z0-9_.+\-*/^(),<>=!&|]*", src):
         return None
+    sci = []
+
+    def save_sci(m):
+        sci.append(m.group(0))
+        return f"__SCI{len(sci) - 1}__"
+
+    prepped = re.sub(r"(?<![A-Za-z0-9_.])(?:\d+\.?\d*|\.\d+)[eE][-+]?\d+(?![A-Za-z0-9_])", save_sci, src)
+    prepped = prepped.replace("^", "**").replace("&&", " and ").replace("||", " or ")
     unknown = []
 
     def rename(m):
         name = m.group(0)
+        if name.startswith("__SCI") and name.endswith("__"):
+            return sci[int(name[5:-2])]
+        if name in ("and", "or"):
+            return name
         if name in env:
             return "v_" + name            # drill names such as `del` are Python keywords
         if name in FUNCS or name == "pi":
             return name
-        if re.fullmatch(r"[eE]\d*", name):        # exponent of a number: 1e3
-            return name
         unknown.append(name)
         return name
-    py = re.sub(r"(?<![\w.])[A-Za-z_]\w*", rename, src.replace("^", "**"))
+    py = re.sub(r"(?<![\w.])[A-Za-z_]\w*", rename, prepped)
     if unknown:
         return None
     try:
         v = eval(py, {"__builtins__": {}}, {**FUNCS, "pi": math.pi, **{"v_" + k: x for k, x in env.items()}})
+        if isinstance(v, complex):
+            return None
+        if isinstance(v, bool):
+            v = 1.0 if v else 0.0
+        v = float(v)
     except Exception:
         return None
-    v = float(v)
     return v if math.isfinite(v) else None
 
 

@@ -3,6 +3,7 @@ type: reviewer
 area: "Mathematics, Engineering Economics and Basic Engineering Sciences"
 subject: Differential Equations
 topic: "Differential equations"
+drill: de-ode-fundamentals-and-qualitative
 board-subject: MESL
 tags:
   - differential-equations

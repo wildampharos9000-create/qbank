@@ -3,6 +3,7 @@ type: reviewer
 area: "Mathematics, Engineering Economics and Basic Engineering Sciences"
 subject: Basic Electronics
 topic: "Electronics & instrumentation devices"
+drill: belec-electronics-and-instrumentation
 lesson: "Electronics & instrumentation devices"
 board-subject: MESL
 tags:

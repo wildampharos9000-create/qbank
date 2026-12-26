@@ -1,0 +1,984 @@
+{
+  "id": "mshop-metal-cutting-mechanics-tool",
+  "title": "Metal Cutting Mechanics, Tool Geometry, Tool Materials, and Cutting Fluids",
+  "lesson": "Metal Cutting Mechanics, Tool Geometry, Tool Materials, and Cutting Fluids",
+  "subject": "Machine Shop Theory",
+  "reviewer": "Metal Cutting Mechanics, Tool Geometry, Tool Materials, and Cutting Fluids - Reviewer",
+  "solvingGuide": "## Spot it\n- **Orthogonal wedge & chips:** Given two of $(\\alpha, \\beta, \\gamma)$ or $(t_0, t_c, \\alpha, V)$.\n- **Merchant's circle:** Given dynamometer forces $(F_c, F_t)$, $\\alpha$, $\\phi$ (or $r$), $t_0, w, V$.\n- **ASA signature & finish:** Given a 7-element string $\\alpha_b\\text{-}\\alpha_s\\text{-}\\theta_e\\text{-}\\theta_s\\text{-}C_e\\text{-}C_s\\text{-}r_n$ and feed $f$.\n- **Taylor tool life & economics:** Given two test points $(V_1, T_1)$ and $(V_2, T_2)$, or $(n, C, t_c, C_t, C_o)$.\n- **Speeds, MRR, power & coolant:** Given $D, V, f, d, u, \\eta_m$ or cutting power $P_c$, heat split, and coolant flow $Q$.\n\n## 3-Minute Steps\n1. **Wedge & chip:** $\\alpha + \\beta + \\gamma = 90^\\circ$, $r = t_0/t_c < 1$, $\\tan\\phi = r\\cos\\alpha/(1 - r\\sin\\alpha)$, $\\gamma_s = \\cot\\phi + \\tan(\\phi - \\alpha)$, $V_c = Vr$, $V_s = V\\cos\\alpha/\\cos(\\phi - \\alpha)$.\n2. **Merchant's circle:** $F_s = F_c\\cos\\phi - F_t\\sin\\phi$, $\\tau_s = F_s\\sin\\phi/(t_0 w)$; $F = F_c\\sin\\alpha + F_t\\cos\\alpha$, $N = F_c\\cos\\alpha - F_t\\sin\\alpha$, $\\mu = F/N = \\tan\\beta_f$; $\\phi_{\\text{Merchant}} = 45^\\circ + \\alpha/2 - \\beta_f/2$.\n3. **Roughness & ISO angle:** $\\kappa_r = 90^\\circ - C_s$; $R_{\\max} = f^2/(8r_n)$, $R_a = f^2/(32r_n)$.\n4. **Taylor & economics:** $n = \\ln(V_2/V_1)/\\ln(T_1/T_2)$, $C = V_1 T_1^n$; $T_{\\min} = (1/n - 1)(t_c + C_t/C_o)$, $T_{\\max} = (1/n - 1)t_c$, $V = C/T^n$.\n5. **RPM, power & coolant:** $N = 1000V/(\\pi D)$ (SI) or $12V/(\\pi D) \\approx 4V/D$ (US); $\\text{MRR} = (1000V)fd/60$ ($\\text{mm}^3/\\text{s}$); $P_c = u\\cdot\\text{MRR}$, $P_m = P_c/\\eta_m$; $\\Delta T = \\dot{Q}_{\\text{cool}}/(\\dot{m}c_p)$.\n\n## Traps\n- Inverting the Taylor denominator: use $\\ln(T_1/T_2)$ under $\\ln(V_2/V_1)$ so $n > 0$.\n- Mixing min and s in $P_c = u\\cdot\\text{MRR}$: divide $\\text{mm}^3/\\text{min}$ by $60$ before multiplying by $u$ in $\\text{J/mm}^3$.\n- Multiplying by $\\eta_m$ instead of dividing: motor power is always $P_m = P_c/\\eta_m > P_c$.\n- Using positive rake on brass (needs $0^\\circ$) or diamond on steel (dissolves in iron; use CBN).\n\n## Sanity check\n- Always verify $r < 1$, $V_c < V$, and $15^\\circ < \\phi < 40^\\circ$ for steel.\n- Higher cutting speed always gives shorter tool life, and $T_{\\min} > T_{\\max}$ always.\n- Check $P_s + P_f = P_c$ and $F_s^2 + F_n^2 = F^2 + N^2 = F_c^2 + F_t^2$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "MCMF1",
+          "type": "recall",
+          "ask": "Orthogonal cutting wedge identity relating rake angle $\\alpha$, lip angle $\\beta$, and clearance angle $\\gamma$, plus the cutting angle $\\theta_{\\text{cut}}$",
+          "reveal": "$$\\alpha + \\beta + \\gamma = 90^\\circ \\qquad\\text{and}\\qquad \\theta_{\\text{cut}} = \\beta + \\gamma = 90^\\circ - \\alpha$$"
+        },
+        {
+          "id": "MCMF2",
+          "type": "recall",
+          "ask": "Chip thickness ratio $r$, chip compression ratio $r_c$, and shear plane angle $\\phi$ in orthogonal cutting",
+          "reveal": "$$r = \\frac{t_0}{t_c} = \\frac{V_c}{V} < 1, \\qquad r_c = \\frac{1}{r} > 1, \\qquad \\tan\\phi = \\frac{r\\cos\\alpha}{1 - r\\sin\\alpha}$$"
+        },
+        {
+          "id": "MCMF3",
+          "type": "recall",
+          "ask": "Shear strain $\\gamma_s$, chip velocity $V_c$, and shear velocity $V_s$ in orthogonal cutting",
+          "reveal": "$$\\gamma_s = \\cot\\phi + \\tan(\\phi - \\alpha), \\qquad V_c = V r, \\qquad V_s = \\frac{V\\cos\\alpha}{\\cos(\\phi - \\alpha)}$$"
+        },
+        {
+          "id": "MCMF4",
+          "type": "recall",
+          "ask": "Merchant's circle equations for shear force $F_s$, normal shear-plane force $F_n$, and dynamic shear stress $\\tau_s$",
+          "reveal": "$$F_s = F_c\\cos\\phi - F_t\\sin\\phi, \\qquad F_n = F_c\\sin\\phi + F_t\\cos\\phi, \\qquad \\tau_s = \\frac{F_s}{A_s} = \\frac{F_s\\sin\\phi}{t_0 w}$$"
+        },
+        {
+          "id": "MCMF5",
+          "type": "recall",
+          "ask": "Tool-chip friction force $F$, normal force $N$, coefficient of friction $\\mu$, and Merchant's minimum-energy shear angle $\\phi$",
+          "reveal": "$$F = F_c\\sin\\alpha + F_t\\cos\\alpha, \\quad N = F_c\\cos\\alpha - F_t\\sin\\alpha, \\quad \\mu = \\tan\\beta_f = \\frac{F}{N}, \\quad \\phi = 45^\\circ + \\frac{\\alpha}{2} - \\frac{\\beta_f}{2}$$"
+        },
+        {
+          "id": "MCMF6",
+          "type": "recall",
+          "ask": "Cutting power balance ($P_c, P_s, P_f$) and specific cutting energy $u$",
+          "reveal": "$$P_c = F_c V = F_s V_s + F V_c = u \\cdot \\text{MRR}, \\qquad u = \\frac{P_c}{\\text{MRR}} = \\frac{F_c}{t_0 w}$$ with $u$ in $\\text{J/mm}^3 = \\text{W}\\cdot\\text{s/mm}^3$."
+        },
+        {
+          "id": "MCMF7",
+          "type": "recall",
+          "ask": "ASA 7-element single-point tool signature in strict order and its conversion to ISO entering angle $\\kappa_r$",
+          "reveal": "$$\\alpha_b\\text{-}\\alpha_s\\text{-}\\theta_e\\text{-}\\theta_s\\text{-}C_e\\text{-}C_s\\text{-}r_n \\qquad\\text{and}\\qquad \\kappa_r = 90^\\circ - C_s$$ (back rake, side rake, end relief, side relief, ECEA, SCEA, nose radius)."
+        },
+        {
+          "id": "MCMF8",
+          "type": "recall",
+          "ask": "Ideal turning surface roughness: peak-to-valley $R_{\\max}$ and arithmetic average $R_a$ in terms of feed $f$ and nose radius $r_n$",
+          "reveal": "$$R_{\\max} \\approx \\frac{f^2}{8 r_n} \\qquad\\text{and}\\qquad R_a \\approx \\frac{f^2}{32 r_n}$$ in the same length units as $f$ and $r_n$."
+        },
+        {
+          "id": "MCMF9",
+          "type": "recall",
+          "ask": "Basic Taylor tool-life equation, two-point formula for $n$, and extended Taylor equation",
+          "reveal": "$$V T^n = C, \\qquad n = \\frac{\\ln(V_2/V_1)}{\\ln(T_1/T_2)}, \\qquad V T^n f^a d^b = K$$ with $T$ in min and exponent hierarchy $1 > a > b$."
+        },
+        {
+          "id": "MCMF10",
+          "type": "recall",
+          "ask": "Gilbert's optimum tool lives for minimum cost per piece ($T_{\\min}$) and maximum production rate ($T_{\\max}$)",
+          "reveal": "$$T_{\\min} = \\left(\\frac{1}{n} - 1\\right)\\left(t_c + \\frac{C_t}{C_o}\\right), \\qquad T_{\\max} = \\left(\\frac{1}{n} - 1\\right) t_c, \\qquad V_{\\text{opt}} = \\frac{C}{T_{\\text{opt}}^n}$$"
+        },
+        {
+          "id": "MCMF11",
+          "type": "recall",
+          "ask": "Spindle speed $N$ in SI and US customary units, turning MRR, and required motor power $P_m$",
+          "reveal": "$$N = \\frac{1000V}{\\pi D}\\;(\\text{SI}), \\quad N = \\frac{12V}{\\pi D} \\approx \\frac{4V}{D}\\;(\\text{US}), \\quad \\text{MRR} = V f d, \\quad P_m = \\frac{P_c}{\\eta_m}$$"
+        },
+        {
+          "id": "MCMF12",
+          "type": "recall",
+          "ask": "Machinability rating formula referenced to AISI B1112 and coolant bulk temperature rise $\\Delta T$",
+          "reveal": "$$\\text{MR} = \\frac{V_{60,\\text{workpiece}}}{V_{60,\\text{B1112}}} \\times 100\\% \\qquad\\text{and}\\qquad \\Delta T = \\frac{\\dot{Q}_{\\text{cool}}}{\\dot{m} c_p}$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "MCMP1",
+          "type": "numeric",
+          "vars": {
+            "t0": {
+              "min": 0.16,
+              "max": 0.34,
+              "step": 0.02
+            },
+            "tc": {
+              "min": 0.36,
+              "max": 0.8,
+              "step": 0.04
+            },
+            "V": {
+              "min": 80,
+              "max": 180,
+              "step": 10
+            },
+            "gamma": {
+              "pick": [
+                5,
+                6,
+                7,
+                8
+              ]
+            },
+            "beta": {
+              "min": 66,
+              "max": 78,
+              "step": 1
+            }
+          },
+          "calc": {
+            "alpha": "90 - beta - gamma",
+            "r": "t0 / tc",
+            "phi": "atan((r * cosd(alpha)) / (1 - r * sind(alpha))) * 180 / pi",
+            "gamma_s": "1 / tand(phi) + tand(phi - alpha)",
+            "Vc": "V * r",
+            "Vs": "V * cosd(alpha) / cosd(phi - alpha)"
+          },
+          "ensure": [
+            "alpha >= 5",
+            "alpha <= 18",
+            "r >= 0.32",
+            "r <= 0.62",
+            "phi > 16",
+            "phi < 40"
+          ],
+          "stem": "In an orthogonal cutting test on mild steel, uncut chip thickness is $t_0 = {{t0:2}}\\text{ mm}$, deformed chip thickness is $t_c = {{tc:2}}\\text{ mm}$, and cutting speed is $V = {{V}}\\text{ m/min}$. The tool has clearance angle $\\gamma = {{gamma}}^\\circ$ and lip angle $\\beta = {{beta}}^\\circ$.",
+          "parts": [
+            {
+              "ask": "Find the rake angle $\\alpha$ (in degrees) and chip thickness ratio $r$.",
+              "hint": "Use $\\alpha + \\beta + \\gamma = 90^\\circ$ and $r = t_0 / t_c$.",
+              "work": "$\\alpha = 90^\\circ - {{beta}}^\\circ - {{gamma}}^\\circ = {{alpha}}^\\circ$; $r = {{t0:2}} / {{tc:2}} = {{r:3}}$",
+              "answers": [
+                {
+                  "label": "alpha",
+                  "value": "alpha",
+                  "unit": "deg",
+                  "dp": 0
+                },
+                {
+                  "label": "r",
+                  "value": "r",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the shear plane angle $\\phi$ (in degrees) and shear strain $\\gamma_s$.",
+              "hint": "$\\tan\\phi = r\\cos\\alpha / (1 - r\\sin\\alpha)$ and $\\gamma_s = \\cot\\phi + \\tan(\\phi - \\alpha)$.",
+              "work": "$\\phi = \\arctan\\left(\\frac{{{r:3}}\\cos {{alpha}}^\\circ}{1 - {{r:3}}\\sin {{alpha}}^\\circ}\\right) = {{phi:2}}^\\circ$; $\\gamma_s = \\cot({{phi:2}}^\\circ) + \\tan({{phi:2}}^\\circ - {{alpha}}^\\circ) = {{gamma_s:2}}$",
+              "answers": [
+                {
+                  "label": "phi",
+                  "value": "phi",
+                  "unit": "deg",
+                  "dp": 2
+                },
+                {
+                  "label": "gamma_s",
+                  "value": "gamma_s",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the chip velocity $V_c$ and shear velocity $V_s$ in $\\text{m/min}$.",
+              "hint": "$V_c = V r$ and $V_s = V\\cos\\alpha / \\cos(\\phi - \\alpha)$.",
+              "work": "$V_c = ({{V}})({{r:3}}) = {{Vc:1}}\\text{ m/min}$; $V_s = \\frac{({{V}})\\cos {{alpha}}^\\circ}{\\cos({{phi:2}}^\\circ - {{alpha}}^\\circ)} = {{Vs:1}}\\text{ m/min}$",
+              "answers": [
+                {
+                  "label": "Vc",
+                  "value": "Vc",
+                  "unit": "m/min",
+                  "dp": 1
+                },
+                {
+                  "label": "Vs",
+                  "value": "Vs",
+                  "unit": "m/min",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MCMP2",
+          "type": "numeric",
+          "vars": {
+            "t0": {
+              "pick": [
+                0.16,
+                0.18,
+                0.2,
+                0.22,
+                0.25,
+                0.28
+              ]
+            },
+            "w": {
+              "min": 2.5,
+              "max": 4.5,
+              "step": 0.5
+            },
+            "alpha": {
+              "min": 8,
+              "max": 16,
+              "step": 2
+            },
+            "V": {
+              "min": 100,
+              "max": 180,
+              "step": 10
+            },
+            "r": {
+              "min": 0.4,
+              "max": 0.56,
+              "step": 0.02
+            },
+            "Fc": {
+              "min": 650,
+              "max": 1150,
+              "step": 25
+            },
+            "Ft": {
+              "min": 240,
+              "max": 480,
+              "step": 20
+            }
+          },
+          "calc": {
+            "phi": "atan((r * cosd(alpha)) / (1 - r * sind(alpha))) * 180 / pi",
+            "As": "t0 * w / sind(phi)",
+            "Fs": "Fc * cosd(phi) - Ft * sind(phi)",
+            "tau_s": "Fs / As",
+            "F": "Fc * sind(alpha) + Ft * cosd(alpha)",
+            "Nf": "Fc * cosd(alpha) - Ft * sind(alpha)",
+            "mu": "F / Nf",
+            "beta_f": "atan(mu) * 180 / pi",
+            "phi_M": "45 + alpha / 2 - beta_f / 2",
+            "Pc": "Fc * (V / 60) / 1000",
+            "u": "Fc / (1000 * t0 * w)"
+          },
+          "ensure": [
+            "Fs > 250",
+            "Nf > 400",
+            "mu > 0.35",
+            "mu < 1.05",
+            "tau_s > 200",
+            "tau_s < 750",
+            "phi_M > 18",
+            "phi_M < 42"
+          ],
+          "stem": "An orthogonal turning test on carbon steel uses $t_0 = {{t0:2}}\\text{ mm}$, $w = {{w:1}}\\text{ mm}$, rake angle $\\alpha = {{alpha}}^\\circ$, and cutting speed $V = {{V}}\\text{ m/min}$. The chip thickness ratio is $r = {{r:2}}$, and the dynamometer reads $F_c = {{Fc}}\\text{ N}$ and $F_t = {{Ft}}\\text{ N}$.",
+          "parts": [
+            {
+              "ask": "Find the shear force $F_s$ (in N) and dynamic shear stress $\\tau_s$ (in MPa).",
+              "hint": "Find $\\phi$ first, then $F_s = F_c\\cos\\phi - F_t\\sin\\phi$ and $\\tau_s = F_s\\sin\\phi / (t_0 w)$.",
+              "work": "$\\phi = {{phi:2}}^\\circ$, $A_s = {{As:3}}\\text{ mm}^2$, $F_s = {{Fc}}\\cos {{phi:2}}^\\circ - {{Ft}}\\sin {{phi:2}}^\\circ = {{Fs:1}}\\text{ N}$, $\\tau_s = {{Fs:1}}/{{As:3}} = {{tau_s:1}}\\text{ MPa}$",
+              "answers": [
+                {
+                  "label": "Fs",
+                  "value": "Fs",
+                  "unit": "N",
+                  "dp": 1
+                },
+                {
+                  "label": "tau_s",
+                  "value": "tau_s",
+                  "unit": "MPa",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the tool-chip friction coefficient $\\mu$ and Merchant's theoretical shear angle $\\phi_{\\text{Merchant}}$ (in degrees).",
+              "hint": "$F = F_c\\sin\\alpha + F_t\\cos\\alpha$, $N = F_c\\cos\\alpha - F_t\\sin\\alpha$, $\\mu = F/N = \\tan\\beta_f$, $\\phi_{\\text{Merchant}} = 45^\\circ + \\alpha/2 - \\beta_f/2$.",
+              "work": "$F = {{F:1}}\\text{ N}$, $N = {{Nf:1}}\\text{ N}$, $\\mu = {{mu:3}}$, $\\beta_f = {{beta_f:2}}^\\circ$, $\\phi_{\\text{Merchant}} = 45^\\circ + {{alpha}}/2 - {{beta_f:2}}/2 = {{phi_M:2}}^\\circ$",
+              "answers": [
+                {
+                  "label": "mu",
+                  "value": "mu",
+                  "unit": "",
+                  "dp": 3
+                },
+                {
+                  "label": "phi_Merchant",
+                  "value": "phi_M",
+                  "unit": "deg",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the total cutting power $P_c$ (in kW) and specific cutting energy $u$ (in $\\text{J/mm}^3$).",
+              "hint": "$P_c = F_c (V/60) / 1000$ and $u = P_c / \\text{MRR} = F_c / (1000 t_0 w)$.",
+              "work": "$P_c = ({{Fc}})({{V}}/60)/1000 = {{Pc:2}}\\text{ kW}$; $u = {{Fc}} / (1000 \\times {{t0:2}} \\times {{w:1}}) = {{u:2}}\\text{ J/mm}^3$",
+              "answers": [
+                {
+                  "label": "Pc",
+                  "value": "Pc",
+                  "unit": "kW",
+                  "dp": 2
+                },
+                {
+                  "label": "u",
+                  "value": "u",
+                  "unit": "J/mm^3",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MCMP3",
+          "type": "numeric",
+          "vars": {
+            "ab": {
+              "pick": [
+                6,
+                8,
+                10,
+                12
+              ]
+            },
+            "as_ang": {
+              "pick": [
+                10,
+                12,
+                14,
+                16
+              ]
+            },
+            "te": {
+              "pick": [
+                5,
+                6,
+                7,
+                8
+              ]
+            },
+            "ts": {
+              "pick": [
+                5,
+                6,
+                7,
+                8
+              ]
+            },
+            "Ce": {
+              "pick": [
+                8,
+                10,
+                12,
+                15
+              ]
+            },
+            "Cs": {
+              "min": 5,
+              "max": 30,
+              "step": 1
+            },
+            "rn": {
+              "pick": [
+                0.4,
+                0.6,
+                0.8,
+                1.0,
+                1.2,
+                1.6
+              ]
+            },
+            "f": {
+              "min": 0.1,
+              "max": 0.3,
+              "step": 0.02
+            }
+          },
+          "calc": {
+            "kappa_r": "90 - Cs",
+            "R_max": "(f^2 / (8 * rn)) * 1000",
+            "R_a": "(f^2 / (32 * rn)) * 1000"
+          },
+          "ensure": [
+            "R_a >= 0.25",
+            "R_a <= 6.0"
+          ],
+          "stem": "A right-hand HSS single-point lathe tool has the ASA signature `{{ab}}-{{as_ang}}-{{te}}-{{ts}}-{{Ce}}-{{Cs}}-{{rn:1}}` (with nose radius in mm). It finishes a mild steel shaft at a feed of $f = {{f:2}}\\text{ mm/rev}$.",
+          "parts": [
+            {
+              "ask": "Find the equivalent ISO entering angle $\\kappa_r$ in degrees.",
+              "hint": "The 6th element is SCEA $C_s$, and $\\kappa_r = 90^\\circ - C_s$.",
+              "work": "$C_s = {{Cs}}^\\circ$, so $\\kappa_r = 90^\\circ - {{Cs}}^\\circ = {{kappa_r}}^\\circ$",
+              "answers": [
+                {
+                  "label": "kappa_r",
+                  "value": "kappa_r",
+                  "unit": "deg",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Find the ideal peak-to-valley roughness $R_{\\max}$ and average roughness $R_a$ in $\\mu\\text{m}$.",
+              "hint": "$R_{\\max} = f^2/(8 r_n)$ and $R_a = f^2/(32 r_n)$; multiply mm by $1000$ to get $\\mu\\text{m}$.",
+              "work": "$R_{\\max} = \\frac{({{f:2}})^2}{8({{rn:1}})} \\times 1000 = {{R_max:2}}\\,\\mu\\text{m}$; $R_a = \\frac{({{f:2}})^2}{32({{rn:1}})} \\times 1000 = {{R_a:2}}\\,\\mu\\text{m}$",
+              "answers": [
+                {
+                  "label": "R_max",
+                  "value": "R_max",
+                  "unit": "um",
+                  "dp": 2
+                },
+                {
+                  "label": "R_a",
+                  "value": "R_a",
+                  "unit": "um",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MCMP4",
+          "type": "numeric",
+          "vars": {
+            "V1": {
+              "min": 20,
+              "max": 45,
+              "step": 5
+            },
+            "V2": {
+              "min": 60,
+              "max": 120,
+              "step": 5
+            },
+            "T1": {
+              "min": 45,
+              "max": 120,
+              "step": 5
+            },
+            "T2": {
+              "min": 6,
+              "max": 24,
+              "step": 2
+            },
+            "T3": {
+              "pick": [
+                3,
+                4,
+                5,
+                6,
+                10,
+                15
+              ]
+            },
+            "pct": {
+              "pick": [
+                15,
+                20,
+                25,
+                30,
+                35
+              ]
+            }
+          },
+          "calc": {
+            "n": "ln(V2 / V1) / ln(T1 / T2)",
+            "C": "V1 * T1^n",
+            "V3": "C / T3^n",
+            "V_new": "V1 * (1 + pct / 100)",
+            "T_new": "(C / V_new)^(1 / n)",
+            "drop_pct": "((T1 - T_new) / T1) * 100"
+          },
+          "ensure": [
+            "V2 >= V1 * 1.35",
+            "V2 <= V1 * 2.4",
+            "T1 >= T2 * 3.0",
+            "n >= 0.14",
+            "n <= 0.42",
+            "abs((T3) - (T2)) > 1e-9",
+            "drop_pct >= 20",
+            "drop_pct <= 92"
+          ],
+          "stem": "In a turning test with a carbide insert on alloy steel, tool life is $T_1 = {{T1}}\\text{ min}$ at $V_1 = {{V1}}\\text{ m/min}$ and $T_2 = {{T2}}\\text{ min}$ at $V_2 = {{V2}}\\text{ m/min}$.",
+          "parts": [
+            {
+              "ask": "Find the Taylor exponent $n$ and Taylor constant $C$ (in $\\text{m/min}$).",
+              "hint": "$n = \\ln(V_2/V_1) / \\ln(T_1/T_2)$ and $C = V_1 T_1^n$.",
+              "work": "$n = \\frac{\\ln({{V2}}/{{V1}})}{\\ln({{T1}}/{{T2}})} = {{n:3}}$; $C = ({{V1}})({{T1}})^{{{n:3}}} = {{C:1}}\\text{ m/min}$",
+              "answers": [
+                {
+                  "label": "n",
+                  "value": "n",
+                  "unit": "",
+                  "dp": 3
+                },
+                {
+                  "label": "C",
+                  "value": "C",
+                  "unit": "m/min",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the cutting speed $V_3$ (in $\\text{m/min}$) that yields a tool life of $T_3 = {{T3}}\\text{ min}$.",
+              "hint": "$V_3 = C / T_3^n$.",
+              "work": "$V_3 = {{C:1}} / ({{T3}})^{{{n:3}}} = {{V3:1}}\\text{ m/min}$",
+              "answers": [
+                {
+                  "label": "V3",
+                  "value": "V3",
+                  "unit": "m/min",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the percentage drop in tool life if cutting speed is raised by ${{pct}}\\%$ above $V_1$.",
+              "hint": "Find $T_{\\text{new}} = (C / V_{\\text{new}})^{1/n}$, then compute $(T_1 - T_{\\text{new}})/T_1 \\times 100\\%$.",
+              "work": "$V_{\\text{new}} = {{V_new:2}}\\text{ m/min}$, $T_{\\text{new}} = {{T_new:2}}\\text{ min}$, $\\text{Drop} = \\frac{{{T1}} - {{T_new:2}}}{{{T1}}} \\times 100\\% = {{drop_pct:1}}\\%$",
+              "answers": [
+                {
+                  "label": "Drop",
+                  "value": "drop_pct",
+                  "unit": "%",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MCMP5",
+          "type": "numeric",
+          "vars": {
+            "n": {
+              "pick": [
+                0.125,
+                0.15,
+                0.18,
+                0.2,
+                0.25,
+                0.3
+              ]
+            },
+            "C": {
+              "min": 60,
+              "max": 180,
+              "step": 10
+            },
+            "tc": {
+              "min": 1.5,
+              "max": 5.0,
+              "step": 0.5
+            },
+            "Co_hr": {
+              "min": 420,
+              "max": 900,
+              "step": 60
+            },
+            "Ct": {
+              "min": 80,
+              "max": 300,
+              "step": 20
+            }
+          },
+          "calc": {
+            "Co": "Co_hr / 60",
+            "T_min": "(1 / n - 1) * (tc + Ct / Co)",
+            "V_min": "C / (T_min^n)",
+            "T_max": "(1 / n - 1) * tc",
+            "V_max": "C / (T_max^n)"
+          },
+          "ensure": [
+            "T_min > 25",
+            "T_min < 350",
+            "T_max >= 5",
+            "V_min > 20",
+            "V_max < 150"
+          ],
+          "stem": "A turning tool has Taylor parameters $n = {{n:3}}$ and $C = {{C}}\\text{ m/min}$. Changing the edge takes $t_c = {{tc:1}}\\text{ min}$, the machine-plus-operator rate is $C_o = {{Co_hr}}\\text{ PHP/hr}$, and each cutting edge costs $C_t = {{Ct}}\\text{ PHP}$.",
+          "parts": [
+            {
+              "ask": "Find the tool life $T_{\\min}$ (min) and cutting speed $V_{\\min}$ (m/min) for minimum cost per piece.",
+              "hint": "Convert $C_o$ to PHP/min first; $T_{\\min} = (1/n - 1)(t_c + C_t/C_o)$ and $V_{\\min} = C / T_{\\min}^n$.",
+              "work": "$C_o = {{Co:1}}\\text{ PHP/min}$, $T_{\\min} = (1/{{n:3}} - 1)({{tc:1}} + {{Ct}}/{{Co:1}}) = {{T_min:1}}\\text{ min}$, $V_{\\min} = {{C}} / {{T_min:1}}^{{{n:3}}} = {{V_min:1}}\\text{ m/min}$",
+              "answers": [
+                {
+                  "label": "T_min",
+                  "value": "T_min",
+                  "unit": "min",
+                  "dp": 1
+                },
+                {
+                  "label": "V_min",
+                  "value": "V_min",
+                  "unit": "m/min",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the tool life $T_{\\max}$ (min) and cutting speed $V_{\\max}$ (m/min) for maximum production rate.",
+              "hint": "$T_{\\max} = (1/n - 1) t_c$ and $V_{\\max} = C / T_{\\max}^n$.",
+              "work": "$T_{\\max} = (1/{{n:3}} - 1)({{tc:1}}) = {{T_max:1}}\\text{ min}$, $V_{\\max} = {{C}} / {{T_max:1}}^{{{n:3}}} = {{V_max:1}}\\text{ m/min}$",
+              "answers": [
+                {
+                  "label": "T_max",
+                  "value": "T_max",
+                  "unit": "min",
+                  "dp": 1
+                },
+                {
+                  "label": "V_max",
+                  "value": "V_max",
+                  "unit": "m/min",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MCMP6",
+          "type": "numeric",
+          "vars": {
+            "D": {
+              "min": 40,
+              "max": 120,
+              "step": 5
+            },
+            "V": {
+              "min": 75,
+              "max": 145,
+              "step": 5
+            },
+            "f": {
+              "min": 0.2,
+              "max": 0.4,
+              "step": 0.05
+            },
+            "d": {
+              "min": 1.5,
+              "max": 4.0,
+              "step": 0.5
+            },
+            "u": {
+              "pick": [
+                1.8,
+                2.0,
+                2.2,
+                2.4,
+                2.6,
+                2.8
+              ]
+            },
+            "eta": {
+              "pick": [
+                0.75,
+                0.78,
+                0.8,
+                0.82,
+                0.85
+              ]
+            }
+          },
+          "calc": {
+            "N": "1000 * V / (pi * D)",
+            "vf": "f * N",
+            "MRR_s": "(1000 * V * f * d) / 60",
+            "Pc": "u * MRR_s / 1000",
+            "Fc": "(Pc * 1000) / (V / 60)",
+            "Pm": "Pc / eta"
+          },
+          "ensure": [
+            "N > 150",
+            "N < 1200",
+            "Pm > 0.8",
+            "Pm < 18"
+          ],
+          "stem": "A ${{D}}\\text{ mm}$ diameter AISI 1045 steel bar is rough-turned at $V = {{V}}\\text{ m/min}$, feed $f = {{f:2}}\\text{ mm/rev}$, and depth of cut $d = {{d:1}}\\text{ mm}$. Take specific cutting energy $u = {{u:1}}\\text{ J/mm}^3$ and machine drive efficiency $\\eta_m = {{eta:2}}$.",
+          "parts": [
+            {
+              "ask": "Find the spindle speed $N$ (rpm) and linear feed rate $v_f$ (mm/min).",
+              "hint": "$N = 1000V / (\\pi D)$ and $v_f = f N$.",
+              "work": "$N = \\frac{1000({{V}})}{\\pi({{D}})} = {{N:1}}\\text{ rpm}$; $v_f = ({{f:2}})({{N:1}}) = {{vf:1}}\\text{ mm/min}$",
+              "answers": [
+                {
+                  "label": "N",
+                  "value": "N",
+                  "unit": "rpm",
+                  "dp": 1
+                },
+                {
+                  "label": "vf",
+                  "value": "vf",
+                  "unit": "mm/min",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the material removal rate $\\text{MRR}$ (in $\\text{mm}^3/\\text{s}$) and tangential cutting force $F_c$ (in N).",
+              "hint": "$\\text{MRR} = (1000 V f d)/60$ in $\\text{mm}^3/\\text{s}$, $P_c = u\\cdot\\text{MRR}$, and $F_c = P_c / (V/60)$.",
+              "work": "$\\text{MRR} = \\frac{1000({{V}})({{f:2}})({{d:1}})}{60} = {{MRR_s:1}}\\text{ mm}^3/\\text{s}$; $F_c = \\frac{{{Pc:2}} \\times 1000}{{{V}}/60} = {{Fc:0}}\\text{ N}$",
+              "answers": [
+                {
+                  "label": "MRR",
+                  "value": "MRR_s",
+                  "unit": "mm^3/s",
+                  "dp": 1
+                },
+                {
+                  "label": "Fc",
+                  "value": "Fc",
+                  "unit": "N",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Find the cutting power $P_c$ and required motor power $P_m$ in kW.",
+              "hint": "$P_c = u \\cdot \\text{MRR} / 1000$ and $P_m = P_c / \\eta_m$.",
+              "work": "$P_c = ({{u:1}})({{MRR_s:1}})/1000 = {{Pc:2}}\\text{ kW}$; $P_m = {{Pc:2}} / {{eta:2}} = {{Pm:2}}\\text{ kW}$",
+              "answers": [
+                {
+                  "label": "Pc",
+                  "value": "Pc",
+                  "unit": "kW",
+                  "dp": 2
+                },
+                {
+                  "label": "Pm",
+                  "value": "Pm",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MCMP7",
+          "type": "numeric",
+          "vars": {
+            "Pc": {
+              "min": 2.4,
+              "max": 7.2,
+              "step": 0.3
+            },
+            "p_chip": {
+              "pick": [
+                70,
+                72,
+                75,
+                78,
+                80
+              ]
+            },
+            "p_tool": {
+              "pick": [
+                10,
+                12,
+                14,
+                15,
+                18
+              ]
+            },
+            "Q_Lmin": {
+              "min": 2.5,
+              "max": 6.5,
+              "step": 0.5
+            },
+            "f_abs": {
+              "pick": [
+                50,
+                55,
+                60,
+                65,
+                70
+              ]
+            }
+          },
+          "calc": {
+            "p_work": "100 - p_chip - p_tool",
+            "Q_chip": "Pc * 1000 * (p_chip / 100)",
+            "Q_tool": "Pc * 1000 * (p_tool / 100)",
+            "Q_cool": "Pc * 1000 * (f_abs / 100)",
+            "m_dot": "Q_Lmin / 60",
+            "dT": "Q_cool / (m_dot * 4180)"
+          },
+          "ensure": [
+            "p_work >= 5",
+            "p_work <= 18",
+            "dT >= 3.0",
+            "dT <= 25.0"
+          ],
+          "stem": "A continuous carbide turning cut draws $P_c = {{Pc:1}}\\text{ kW}$ at the cutting edge. Heat partitions ${{p_chip}}\\%$ into the chip, ${{p_tool}}\\%$ into the tool, and ${{p_work}}\\%$ into the workpiece. A water-based emulsion ($c_p = 4.18\\text{ kJ/(kg}\\cdot\\text{K)}$, $\\rho = 1.0\\text{ kg/L}$) flows at $Q = {{Q_Lmin:1}}\\text{ L/min}$ and absorbs ${{f_abs}}\\%$ of total cutting heat.",
+          "parts": [
+            {
+              "ask": "Find the heat rates entering the chip ($\\dot{Q}_{\\text{chip}}$) and tool ($\\dot{Q}_{\\text{tool}}$) in watts.",
+              "hint": "Multiply $P_c \\times 1000$ by each percentage fraction.",
+              "work": "$\\dot{Q}_{\\text{chip}} = ({{p_chip}}/100)({{Pc:1}} \\times 1000) = {{Q_chip:0}}\\text{ W}$; $\\dot{Q}_{\\text{tool}} = ({{p_tool}}/100)({{Pc:1}} \\times 1000) = {{Q_tool:0}}\\text{ W}$",
+              "answers": [
+                {
+                  "label": "Q_chip",
+                  "value": "Q_chip",
+                  "unit": "W",
+                  "dp": 0
+                },
+                {
+                  "label": "Q_tool",
+                  "value": "Q_tool",
+                  "unit": "W",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Find the bulk temperature rise $\\Delta T$ of the coolant stream in ${}^\\circ\\text{C}$.",
+              "hint": "$\\dot{m} = Q\\rho / 60$ (kg/s) and $\\Delta T = \\dot{Q}_{\\text{cool}} / (\\dot{m} c_p)$ with $c_p = 4180\\text{ J/(kg}\\cdot\\text{K)}$.",
+              "work": "$\\dot{Q}_{\\text{cool}} = {{Q_cool:0}}\\text{ W}$, $\\dot{m} = {{m_dot:4}}\\text{ kg/s}$, $\\Delta T = \\frac{{{Q_cool:0}}}{({{m_dot:4}})(4180)} = {{dT:2}}{}^\\circ\\text{C}$",
+              "answers": [
+                {
+                  "label": "Delta T",
+                  "value": "dT",
+                  "unit": "degC",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "MCMT1",
+          "type": "recall",
+          "ask": "Orthogonal cutting vs. oblique cutting",
+          "reveal": "Orthogonal cutting is a 2D model with a straight edge perpendicular to cutting velocity $V$; oblique cutting has an inclined cutting edge so the chip flows sideways at an angle (true of most real turning, drilling, and milling)."
+        },
+        {
+          "id": "MCMT2",
+          "type": "recall",
+          "ask": "Primary, secondary, and tertiary deformation zones",
+          "reveal": "Primary shear zone: plastic shear forming the chip ($70\\%$ to $75\\%$ of heat). Secondary zone: chip sliding/sticking friction on the rake face ($20\\%$ to $25\\%$ of heat, drives crater wear). Tertiary zone: flank rubbing on the machined surface (governs flank wear and finish)."
+        },
+        {
+          "id": "MCMT3",
+          "type": "recall",
+          "ask": "Built-up edge (BUE)",
+          "reveal": "Workpiece metal that pressure-welds onto the tool rake face at low-to-medium speeds, strain-hardens, and periodically breaks off, leaving a rough torn surface and pulling out tool particles."
+        },
+        {
+          "id": "MCMT4",
+          "type": "recall",
+          "ask": "Chip breaker",
+          "reveal": "A step or groove ground into the tool face (or molded into a carbide insert) that curls continuous ductile chips tightly until they strike the workpiece or flank and snap into short, safe segments."
+        },
+        {
+          "id": "MCMT5",
+          "type": "recall",
+          "ask": "Side cutting edge angle (SCEA, $C_s$) vs. ISO entering angle ($\\kappa_r$)",
+          "reveal": "ASA SCEA ($C_s$) is the angle of the main cutting edge relative to the shank axis ($0^\\circ$ to $30^\\circ$); ISO entering angle is its complement $\\kappa_r = 90^\\circ - C_s$. Raising $C_s$ thins the chip and cushions entry shock, but raises radial force."
+        },
+        {
+          "id": "MCMT6",
+          "type": "recall",
+          "ask": "Red hardness (hot hardness)",
+          "reveal": "The ability of a cutting tool material to retain its hardness and cutting edge strength at elevated cutting temperatures ($600{}^\\circ\\text{C}$ for HSS, $900$ to $1000{}^\\circ\\text{C}$ for carbide, $> 1200{}^\\circ\\text{C}$ for ceramics)."
+        },
+        {
+          "id": "MCMT7",
+          "type": "recall",
+          "ask": "18-4-1 High-Speed Steel (T-series) vs. M-series HSS",
+          "reveal": "Classic T-series HSS contains $18\\%$ tungsten (W), $4\\%$ chromium (Cr), and $1\\%$ vanadium (V) (around $62\\text{ HRC}$, red hardness $\\sim 600{}^\\circ\\text{C}$); M-series replaces most tungsten with molybdenum (Mo) for tougher, lower-cost drills and end mills."
+        },
+        {
+          "id": "MCMT8",
+          "type": "recall",
+          "ask": "CVD vs. PVD tool coatings",
+          "reveal": "CVD ($900$ to $1050{}^\\circ\\text{C}$) deposits thick multilayer coatings ($\\text{TiCN}+\\text{Al}_2\\text{O}_3+\\text{TiN}$) for continuous turning; PVD ($400$ to $550{}^\\circ\\text{C}$) keeps sharp edges with compressive stress ($\\text{TiAlN}$) for milling, drills, and interrupted cuts."
+        },
+        {
+          "id": "MCMT9",
+          "type": "recall",
+          "ask": "Flank wear ($V_B$) and ISO 3685 tool-life criterion vs. crater wear ($K_T$)",
+          "reveal": "Flank wear is a flat wear land on the tool flank; ISO 3685 defines tool life at $V_B = 0.30\\text{ mm}$ uniform (or $0.60\\text{ mm}$ max localized). Crater wear is a diffusion-driven concave hollow on the rake face behind the edge."
+        },
+        {
+          "id": "MCMT10",
+          "type": "recall",
+          "ask": "AISI B1112 machinability rating (MR)",
+          "reveal": "A relative benchmark assigning cold-drawn AISI B1112 free-machining resulfurized steel $100\\%$ machinability (at $180\\text{ fpm}$ with HSS); alloys above $100\\%$ (brass, aluminum) cut faster, while those below $100\\%$ (stainless, titanium) cut slower."
+        },
+        {
+          "id": "MCMT11",
+          "type": "recall",
+          "ask": "Soluble oil emulsion vs. straight (neat) cutting oil",
+          "reveal": "Soluble oil emulsions (typically $1$ part oil to $10$ to $20$ parts water) balance cooling and lubrication for general turning, drilling, and milling; straight oils ($100\\%$ oil with EP additives) give maximum lubrication for slow, heavy-pressure tapping, broaching, and threading."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "MCMC1",
+          "type": "recall",
+          "ask": "Why is the deformed chip thickness $t_c$ always larger than $t_0$, and what does that mean for chip velocity $V_c$?",
+          "reveal": "Metal deforms plastically at nearly constant volume (incompressibility) with nearly constant width $w$, so mass continuity $V t_0 w = V_c t_c w$ forces $r = t_0/t_c = V_c/V < 1$. The chip thickens and slows down below $V$."
+        },
+        {
+          "id": "MCMC2",
+          "type": "recall",
+          "ask": "How does increasing rake angle $\\alpha$ or reducing friction angle $\\beta_f$ affect the shear plane angle $\\phi$ and cutting force?",
+          "reveal": "By Merchant's relation $\\phi = 45^\\circ + \\alpha/2 - \\beta_f/2$, higher $\\alpha$ or lower $\\beta_f$ increases $\\phi$, which shortens the shear plane, lowers shear strain, and reduces cutting force and power."
+        },
+        {
+          "id": "MCMC3",
+          "type": "recall",
+          "ask": "When do you select positive rake, zero rake, and negative rake?",
+          "reveal": "Positive rake ($+5^\\circ$ to $+35^\\circ$) for HSS on ductile steels and aluminum to lower force and BUE; zero rake ($0^\\circ$) for free-cutting brass so the tool does not dig in; negative rake ($-5^\\circ$ to $-10^\\circ$) for brittle carbides, ceramics, and CBN to keep the edge in compression."
+        },
+        {
+          "id": "MCMC4",
+          "type": "recall",
+          "ask": "Why is diamond never used to machine hardened steel, even though diamond is harder than CBN?",
+          "reveal": "Carbon has strong chemical affinity for iron above $700{}^\\circ\\text{C}$, so diamond rapidly graphitizes and dissolves into hot steel chips. Cubic boron nitride (CBN) stays chemically inert with iron above $1000{}^\\circ\\text{C}$ ($1800{}^\\circ\\text{F}$)."
+        },
+        {
+          "id": "MCMC5",
+          "type": "recall",
+          "ask": "In the extended Taylor equation $V T^n f^a d^b = K$ ($1 > a > b$), which parameter should you increase first to raise MRR with the smallest tool-life penalty?",
+          "reveal": "Increase depth of cut $d$ first and feed $f$ second while keeping cutting speed $V$ down, because $T \\propto V^{-1/n} f^{-a/n} d^{-b/n}$ makes $V$ far more damaging to tool life than $f$ or $d$."
+        },
+        {
+          "id": "MCMC6",
+          "type": "recall",
+          "ask": "Should front (end) clearance angle be smaller for a small-diameter shaft or a large-diameter shaft?",
+          "reveal": "Smaller for a large-diameter shaft: a small shaft curves away steeply below the tool nose and needs larger front clearance to prevent flank rubbing, whereas a large shaft is flatter at the contact zone."
+        },
+        {
+          "id": "MCMC7",
+          "type": "recall",
+          "ask": "How does cutting heat partition between chip, tool, and workpiece shift when moving from low HSS speeds to high carbide speeds?",
+          "reveal": "At low speeds heat conducts back into the tool and work (roughly $50\\%$ chip, $25\\%$ tool, $25\\%$ work); at high carbide speeds the fast-moving chip carries away $75\\%$ to $85\\%$ of the heat, leaving only $10\\%$ to $15\\%$ in the tool and $5\\%$ to $10\\%$ in the workpiece."
+        },
+        {
+          "id": "MCMC8",
+          "type": "recall",
+          "ask": "Why is gray cast iron normally machined dry instead of with flood coolant?",
+          "reveal": "Free graphite flakes in gray cast iron provide natural solid lubrication and short discontinuous chips; flooding it with coolant turns fine iron dust and graphite into an abrasive paste that clogs and scores machine ways."
+        },
+        {
+          "id": "MCMC9",
+          "type": "recall",
+          "ask": "Why can intermittent flood cooling crack a ceramic or carbide face-milling insert, and what alternatives prevent it?",
+          "reveal": "Rapid alternating heating in the cut and quenching by water-based coolant causes thermal shock cracking. Run dry (letting the hot chip carry away $>80\\%$ of the heat), use minimum quantity lubrication (MQL), or maintain uninterrupted flood coverage."
+        }
+      ]
+    }
+  ]
+}

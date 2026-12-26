@@ -3,6 +3,7 @@ type: reviewer
 area: "Mathematics, Engineering Economics and Basic Engineering Sciences"
 subject: Advanced Mathematics for ME
 topic: "Advanced math: matrices, vectors & complex numbers"
+drill: amath-advanced-math-matrices-vectors-and
 board-subject: MESL
 tags:
   - advanced-mathematics-for-me

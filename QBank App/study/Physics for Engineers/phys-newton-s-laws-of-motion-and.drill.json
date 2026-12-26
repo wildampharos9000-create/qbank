@@ -1,0 +1,737 @@
+{
+  "id": "phys-newton-s-laws-of-motion-and",
+  "title": "Newton's Laws of Motion and Particle Dynamics",
+  "lesson": "Newton's Laws of Motion and Particle Dynamics",
+  "subject": "Physics for Engineers",
+  "reviewer": "Newton's Laws of Motion and Particle Dynamics - Reviewer",
+  "solvingGuide": "## Spot it\n- Forces, mass/weight in lbm and lbf ($g_c$), Atwood pulleys, elevator scales, rough inclines, flat belt friction, terminal speed in linear or quadratic drag, conical pendulums, or flat and banked highway curves.\n\n## 3-Minute Steps\n1. Lock unit consistency first: divide $m a$ and $m g$ by $g_c = 32.174\\text{ lbm}\\cdot\\text{ft}/(\\text{lbf}\\cdot\\text{s}^2)$ in English Engineering units; convert $\\text{km/h}$ to $\\text{m/s}$ ($\\div 3.6$) and belt wrap angle $\\beta$ to radians ($\\times \\pi/180^\\circ$).\n2. Isolate each body with an FBD, align one axis with acceleration, and solve $\\sum F_{\\perp} = 0$ for normal force $N$ before computing friction $f = \\mu N$.\n3. Pick the governing model: coupled incline/Atwood ($\\sum F = m a$), belt friction ($T_1/T_2 = e^{\\mu\\beta}$), drag ($v_t = mg/b$ or $\\sqrt{2mg/(\\rho C_d A)}$), conical pendulum ($T = W\\sec\\theta$, $\\tan\\theta = v^2/(gr)$), or banked curve ($\\tan\\theta$ and $\\tan(\\theta \\pm \\phi)$).\n\n## Traps\n- Forgetting $g_c = 32.174$ when mass is in $\\text{lbm}$ and force is in $\\text{lbf}$.\n- Assuming $N = W$ on an incline instead of $N = W\\cos\\theta$, or plugging degrees into $e^{\\mu\\beta}$.\n- Using sphere surface area $4\\pi r^2$ instead of projected frontal area $\\pi r^2 = \\pi D^2/4$ in quadratic drag.\n- Double-counting $mv^2/r$ by mixing inertial centripetal force and D'Alembert's outward REF on opposite sides.\n\n## Sanity check\n- Atwood tension always lies strictly between $m_1 g$ and $m_2 g$; conical pendulum tension $T$ always exceeds $W$.\n- On a rough banked curve with $\\theta > \\phi$, speeds always order as $v_{\\min} < v_{\\text{ideal}} < v_{\\max}$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "NLF1",
+          "type": "recall",
+          "ask": "Newton's Second Law in SI and in English Engineering units (with $g_c$)",
+          "reveal": "SI: $$\\sum \\mathbf{F} = \\frac{d\\mathbf{p}}{dt} = m\\mathbf{a}$$ English Engineering: $$\\sum \\mathbf{F} = \\frac{m\\mathbf{a}}{g_c}$$ where $g_c = 32.174\\text{ lbm}\\cdot\\text{ft}/(\\text{lbf}\\cdot\\text{s}^2)$."
+        },
+        {
+          "id": "NLF2",
+          "type": "recall",
+          "ask": "Weight formula in SI and in English Engineering units",
+          "reveal": "SI: $$W = mg$$ ($g \\approx 9.81\\text{ m/s}^2$). English Engineering: $$W = \\frac{mg}{g_c}$$ with $m$ in $\\text{lbm}$, $g$ in $\\text{ft/s}^2$, and $W$ in $\\text{lbf}$."
+        },
+        {
+          "id": "NLF3",
+          "type": "recall",
+          "ask": "Atwood machine acceleration $a$ and cord tension $T$ (with $m_2 > m_1$)",
+          "reveal": "$$a = \\frac{m_2 - m_1}{m_2 + m_1} g, \\qquad T = \\frac{2 m_1 m_2}{m_1 + m_2} g = m_1(g + a)$$ with $m_1, m_2$ in $\\text{kg}$ and $T$ in $\\text{N}$."
+        },
+        {
+          "id": "NLF4",
+          "type": "recall",
+          "ask": "Apparent weight (scale reading $N$) inside an elevator with vertical acceleration $a_y$ (positive upward)",
+          "reveal": "$$N = m(g + a_y)$$ where $a_y > 0$ for upward acceleration and $a_y < 0$ for downward acceleration (or upward braking)."
+        },
+        {
+          "id": "NLF5",
+          "type": "recall",
+          "ask": "Static friction bound, kinetic friction, angle of friction $\\phi$, and angle of repose $\\theta_r$",
+          "reveal": "$$0 \\le f_s \\le \\mu_s N, \\qquad f_k = \\mu_k N, \\qquad \\tan\\phi = \\mu, \\qquad \\theta_r = \\phi_s = \\arctan(\\mu_s)$$"
+        },
+        {
+          "id": "NLF6",
+          "type": "recall",
+          "ask": "Flat belt (capstan) friction equation relating tight-side tension $T_1$ and slack-side tension $T_2$",
+          "reveal": "$$\\frac{T_1}{T_2} = e^{\\mu\\beta} \\quad \\Longleftrightarrow \\quad \\ln\\left(\\frac{T_1}{T_2}\\right) = \\mu\\beta$$ where contact wrap angle $\\beta$ must be in **radians**."
+        },
+        {
+          "id": "NLF7",
+          "type": "recall",
+          "ask": "Linear fluid drag force, terminal speed $v_t$, time constant $\\tau$, and velocity profile $v(t)$ from rest",
+          "reveal": "$$F_d = bv, \\qquad v_t = \\frac{mg}{b}, \\qquad \\tau = \\frac{m}{b}, \\qquad v(t) = v_t\\left(1 - e^{-bt/m}\\right)$$"
+        },
+        {
+          "id": "NLF8",
+          "type": "recall",
+          "ask": "Quadratic aerodynamic drag force, terminal speed $v_t$, and velocity profile $v(t)$ from rest",
+          "reveal": "$$F_d = \\frac{1}{2}\\rho C_d A v^2, \\qquad v_t = \\sqrt{\\frac{2mg}{\\rho C_d A}}, \\qquad v(t) = v_t\\tanh\\left(\\frac{gt}{v_t}\\right)$$ where $A$ is the projected frontal area ($\\pi D^2/4$ for a sphere)."
+        },
+        {
+          "id": "NLF9",
+          "type": "recall",
+          "ask": "D'Alembert dynamic equilibrium equation and normal centripetal force / REF magnitude",
+          "reveal": "$$\\sum \\mathbf{F} - m\\mathbf{a} = \\mathbf{0} \\quad (\\text{REF} = -m\\mathbf{a}), \\qquad F_n = m a_n = \\frac{mv^2}{r} = m r \\omega^2$$"
+        },
+        {
+          "id": "NLF10",
+          "type": "recall",
+          "ask": "Conical pendulum cord tension $T$, angle relation $\\tan\\theta$, and revolution period $t$",
+          "reveal": "$$T = W\\sec\\theta, \\qquad \\tan\\theta = \\frac{v^2}{gr}, \\qquad t = 2\\pi\\sqrt{\\frac{h}{g}} = 2\\pi\\sqrt{\\frac{L\\cos\\theta}{g}}$$ with $r = L\\sin\\theta$ and small-angle limit $t_{\\max} = 2\\pi\\sqrt{L/g}$."
+        },
+        {
+          "id": "NLF11",
+          "type": "recall",
+          "ask": "Maximum safe speed on a flat (unbanked) circular curve and ideal banking angle $\\theta$ (zero friction)",
+          "reveal": "Flat curve: $$v_{\\max,\\text{flat}} = \\sqrt{\\mu_s g r}$$ Ideally banked curve: $$\\tan\\theta = \\frac{v^2}{gr} \\implies v_{\\text{ideal}} = \\sqrt{gr\\tan\\theta}$$"
+        },
+        {
+          "id": "NLF12",
+          "type": "recall",
+          "ask": "Rough banked highway curve equations for maximum speed $v_{\\max}$ and minimum speed $v_{\\min}$",
+          "reveal": "$$\\tan(\\theta + \\phi) = \\frac{v_{\\max}^2}{gr}, \\qquad \\tan(\\theta - \\phi) = \\frac{v_{\\min}^2}{gr} \\text{ (when } \\theta > \\phi\\text{)}$$ where $\\phi = \\arctan(\\mu_s)$."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "NLP1",
+          "type": "numeric",
+          "vars": {
+            "m": {
+              "min": 80,
+              "max": 300,
+              "step": 10
+            },
+            "g_moon": {
+              "pick": [
+                5.3,
+                5.4,
+                5.47,
+                5.55
+              ]
+            },
+            "a": {
+              "min": 3.0,
+              "max": 12.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "gc": "32.174",
+            "g_earth": "32.174",
+            "W_earth": "m*g_earth/gc",
+            "W_moon": "m*g_moon/gc",
+            "T": "W_earth + m*a/gc"
+          },
+          "ensure": [
+            "W_moon > 10",
+            "T > W_earth"
+          ],
+          "stem": "A machine component has a mass of {{m}} lbm. Use $g_c = 32.174\\text{ lbm}\\cdot\\text{ft}/(\\text{lbf}\\cdot\\text{s}^2)$, Earth gravity $g = 32.174\\text{ ft/s}^2$, and lunar gravity $g_{\\text{moon}} = {{g_moon:2}}\\text{ ft/s}^2$.",
+          "parts": [
+            {
+              "ask": "Find the weight of the component on the Moon in lbf.",
+              "hint": "$W_{\\text{moon}} = m g_{\\text{moon}} / g_c$",
+              "work": "$W_{\\text{moon}} = ({{m}})({{g_moon:2}}) / 32.174 = {{W_moon:2}}\\text{ lbf}$",
+              "answers": [
+                {
+                  "label": "W_moon",
+                  "value": "W_moon",
+                  "unit": "lbf",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the cable tension $T$ required to accelerate the component vertically upward on Earth at {{a:1}} ft/s$^2$.",
+              "hint": "$T = W_{\\text{earth}} + m a / g_c$",
+              "work": "$T = {{W_earth:2}} + ({{m}})({{a:1}})/32.174 = {{T:2}}\\text{ lbf}$",
+              "answers": [
+                {
+                  "label": "T",
+                  "value": "T",
+                  "unit": "lbf",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "NLP2",
+          "type": "numeric",
+          "vars": {
+            "m1": {
+              "min": 2.0,
+              "max": 8.0,
+              "step": 0.5
+            },
+            "dm": {
+              "min": 1.0,
+              "max": 6.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "g": "9.81",
+            "m2": "m1 + dm",
+            "a": "(m2 - m1)/(m2 + m1)*g",
+            "T": "2*m1*m2*g/(m1 + m2)"
+          },
+          "ensure": [
+            "a > 0.5",
+            "a < 8.5"
+          ],
+          "stem": "Two blocks of mass $m_1 = {{m1:1}}\\text{ kg}$ and $m_2 = {{m2:1}}\\text{ kg}$ hang from a light, inextensible cord over a smooth, massless pulley (Atwood machine). Use $g = 9.81\\text{ m/s}^2$.",
+          "parts": [
+            {
+              "ask": "Find the acceleration magnitude $a$ of the blocks in $\\text{m/s}^2$.",
+              "hint": "$a = \\frac{m_2 - m_1}{m_2 + m_1} g$",
+              "work": "$a = \\frac{{{m2:1}} - {{m1:1}}}{{{m2:1}} + {{m1:1}}}(9.81) = {{a:3}}\\text{ m/s}^2$",
+              "answers": [
+                {
+                  "label": "a",
+                  "value": "a",
+                  "unit": "m/s^2",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the cord tension $T$ in N.",
+              "hint": "$T = m_1(g + a) = \\frac{2 m_1 m_2 g}{m_1 + m_2}$",
+              "work": "$T = ({{m1:1}})(9.81 + {{a:3}}) = {{T:2}}\\text{ N}$",
+              "answers": [
+                {
+                  "label": "T",
+                  "value": "T",
+                  "unit": "N",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "NLP3",
+          "type": "numeric",
+          "vars": {
+            "mA": {
+              "min": 8.0,
+              "max": 20.0,
+              "step": 1.0
+            },
+            "mB": {
+              "min": 8.0,
+              "max": 22.0,
+              "step": 1.0
+            },
+            "theta": {
+              "min": 20,
+              "max": 45,
+              "step": 5
+            },
+            "muk": {
+              "min": 0.12,
+              "max": 0.3,
+              "step": 0.02
+            }
+          },
+          "calc": {
+            "g": "9.81",
+            "WA": "mA*g",
+            "WB": "mB*g",
+            "NA": "WA*cosd(theta)",
+            "fA": "muk*NA",
+            "WAsin": "WA*sind(theta)",
+            "a": "(WB - WAsin - fA)/(mA + mB)",
+            "T": "WB - mB*a"
+          },
+          "ensure": [
+            "WB > WAsin + fA + 5",
+            "a > 0.25",
+            "a < 6.0"
+          ],
+          "stem": "Block $A$ ($m_A = {{mA:1}}\\text{ kg}$) rests on a ${{theta}}^\\circ$ rough incline ($\\mu_k = {{muk:2}}$) and connects by a light cord over a frictionless pulley to a hanging block $B$ ($m_B = {{mB:1}}\\text{ kg}$). Block $B$ moves downward and pulls Block $A$ up the incline ($g = 9.81\\text{ m/s}^2$).",
+          "parts": [
+            {
+              "ask": "Find the acceleration $a$ of the system in $\\text{m/s}^2$.",
+              "hint": "$a = (W_B - W_A\\sin\\theta - \\mu_k W_A\\cos\\theta)/(m_A + m_B)$",
+              "work": "$W_B = {{WB:2}}\\text{ N}$, $W_A\\sin{{theta}}^\\circ = {{WAsin:2}}\\text{ N}$, $f_A = {{fA:2}}\\text{ N}$, so $a = ({{WB:2}} - {{WAsin:2}} - {{fA:2}})/({{mA:1}} + {{mB:1}}) = {{a:3}}\\text{ m/s}^2$",
+              "answers": [
+                {
+                  "label": "a",
+                  "value": "a",
+                  "unit": "m/s^2",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the cord tension $T$ in N.",
+              "hint": "$T = W_B - m_B a$",
+              "work": "$T = {{WB:2}} - ({{mB:1}})({{a:3}}) = {{T:2}}\\text{ N}$",
+              "answers": [
+                {
+                  "label": "T",
+                  "value": "T",
+                  "unit": "N",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "NLP4",
+          "type": "numeric",
+          "vars": {
+            "T2": {
+              "min": 200,
+              "max": 800,
+              "step": 25
+            },
+            "deg": {
+              "min": 150,
+              "max": 300,
+              "step": 15
+            },
+            "mu": {
+              "min": 0.2,
+              "max": 0.4,
+              "step": 0.02
+            }
+          },
+          "calc": {
+            "beta": "deg*pi/180",
+            "T1": "T2*exp(mu*beta)"
+          },
+          "ensure": [
+            "T1 > T2*1.5",
+            "T1 < 10000"
+          ],
+          "stem": "A flat belt wraps around a stationary cylindrical drum over a contact arc of ${{deg}}^\\circ$ with static friction coefficient $\\mu = {{mu:2}}$. The slack-side tension is $T_2 = {{T2}}\\text{ N}$.",
+          "parts": [
+            {
+              "ask": "Find the maximum tight-side tension $T_1$ just before slipping occurs, in N.",
+              "hint": "Convert $\\beta$ to radians first: $\\beta = \\theta^\\circ (\\pi/180^\\circ)$, then $T_1 = T_2 e^{\\mu\\beta}$.",
+              "work": "$\\beta = {{deg}}^\\circ(\\pi/180^\\circ) = {{beta:4}}\\text{ rad}$; $T_1 = {{T2}}\\exp({{mu:2}}\\times {{beta:4}}) = {{T1:1}}\\text{ N}$",
+              "answers": [
+                {
+                  "label": "T1",
+                  "value": "T1",
+                  "unit": "N",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "NLP5",
+          "type": "numeric",
+          "vars": {
+            "m": {
+              "min": 0.05,
+              "max": 0.25,
+              "step": 0.01
+            },
+            "b": {
+              "min": 0.1,
+              "max": 0.4,
+              "step": 0.02
+            },
+            "t": {
+              "min": 0.4,
+              "max": 1.6,
+              "step": 0.1
+            }
+          },
+          "calc": {
+            "g": "9.81",
+            "vt": "m*g/b",
+            "tau": "m/b",
+            "v_t": "vt*(1 - exp(-t/tau))",
+            "t90": "-tau*ln(0.10)"
+          },
+          "ensure": [
+            "tau > 0.20",
+            "tau < 2.0",
+            "t/tau > 0.3",
+            "t/tau < 3.5"
+          ],
+          "stem": "A small sensor sphere of mass $m = {{m:3}}\\text{ kg}$ is released from rest in a viscous oil where linear drag obeys $F_d = bv$ with $b = {{b:2}}\\text{ N}\\cdot\\text{s/m}$ ($g = 9.81\\text{ m/s}^2$; neglect buoyancy).",
+          "parts": [
+            {
+              "ask": "Find the terminal speed $v_t$ in $\\text{m/s}$.",
+              "hint": "$v_t = mg/b$",
+              "work": "$v_t = ({{m:3}})(9.81)/{{b:2}} = {{vt:3}}\\text{ m/s}$",
+              "answers": [
+                {
+                  "label": "v_t",
+                  "value": "vt",
+                  "unit": "m/s",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the downward speed at $t = {{t:2}}\\text{ s}$, in $\\text{m/s}$.",
+              "hint": "$v(t) = v_t(1 - e^{-t/\\tau})$ with $\\tau = m/b$",
+              "work": "$\\tau = {{m:3}}/{{b:2}} = {{tau:3}}\\text{ s}$; $v({{t:2}}) = {{vt:3}}(1 - e^{-{{t:2}}/{{tau:3}}}) = {{v_t:3}}\\text{ m/s}$",
+              "answers": [
+                {
+                  "label": "v(t)",
+                  "value": "v_t",
+                  "unit": "m/s",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the time $t_{90\\%}$ required to reach $90\\%$ of $v_t$, in s.",
+              "hint": "$e^{-t/\\tau} = 0.10 \\implies t_{90\\%} = -\\tau\\ln(0.10)$",
+              "work": "$t_{90\\%} = -({{tau:3}})\\ln(0.10) = {{t90:3}}\\text{ s}$",
+              "answers": [
+                {
+                  "label": "t_90",
+                  "value": "t90",
+                  "unit": "s",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "NLP6",
+          "type": "numeric",
+          "vars": {
+            "m": {
+              "min": 1.0,
+              "max": 6.0,
+              "step": 0.5
+            },
+            "D": {
+              "min": 0.08,
+              "max": 0.22,
+              "step": 0.02
+            },
+            "t": {
+              "min": 1.5,
+              "max": 4.5,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "g": "9.81",
+            "rho": "1.225",
+            "Cd": "0.47",
+            "A": "pi*D^2/4",
+            "vt": "sqrt(2*m*g/(rho*Cd*A))",
+            "u": "g*t/vt",
+            "v_t": "vt*(exp(2*u) - 1)/(exp(2*u) + 1)"
+          },
+          "ensure": [
+            "vt > 25",
+            "vt < 150",
+            "u > 0.15",
+            "u < 2.0"
+          ],
+          "stem": "A solid sphere of mass $m = {{m:1}}\\text{ kg}$ and diameter $D = {{D:2}}\\text{ m}$ ($C_d = 0.47$) is dropped from rest in air ($\\rho = 1.225\\text{ kg/m}^3$, $g = 9.81\\text{ m/s}^2$) under quadratic drag.",
+          "parts": [
+            {
+              "ask": "Find its terminal velocity $v_t$ in $\\text{m/s}$.",
+              "hint": "$A = \\pi D^2/4$ and $v_t = \\sqrt{2mg/(\\rho C_d A)}$",
+              "work": "$A = \\pi({{D:2}})^2/4 = {{A:5}}\\text{ m}^2$; $v_t = \\sqrt{2({{m:1}})(9.81)/(1.225\\times 0.47\\times {{A:5}})} = {{vt:2}}\\text{ m/s}$",
+              "answers": [
+                {
+                  "label": "v_t",
+                  "value": "vt",
+                  "unit": "m/s",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find its downward speed ${{t:1}}\\text{ s}$ after release, in $\\text{m/s}$.",
+              "hint": "$v(t) = v_t\\tanh(gt/v_t)$",
+              "work": "$gt/v_t = (9.81)({{t:1}})/{{vt:2}} = {{u:4}}$; $v({{t:1}}) = {{vt:2}}\\tanh({{u:4}}) = {{v_t:2}}\\text{ m/s}$",
+              "answers": [
+                {
+                  "label": "v(t)",
+                  "value": "v_t",
+                  "unit": "m/s",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "NLP7",
+          "type": "numeric",
+          "vars": {
+            "m": {
+              "min": 0.3,
+              "max": 1.5,
+              "step": 0.1
+            },
+            "L": {
+              "min": 0.8,
+              "max": 2.4,
+              "step": 0.2
+            },
+            "theta": {
+              "min": 20,
+              "max": 55,
+              "step": 5
+            }
+          },
+          "calc": {
+            "g": "9.81",
+            "W": "m*g",
+            "r": "L*sind(theta)",
+            "h": "L*cosd(theta)",
+            "T": "W/cosd(theta)",
+            "v": "sqrt(g*r*tand(theta))",
+            "t": "2*pi*sqrt(h/g)"
+          },
+          "ensure": [
+            "T > W",
+            "v > 0.5"
+          ],
+          "stem": "A ${{m:2}}\\text{ kg}$ bob swings as a conical pendulum on a ${{L:2}}\\text{ m}$ cord inclined at $\\theta = {{theta}}^\\circ$ to the vertical ($g = 9.81\\text{ m/s}^2$).",
+          "parts": [
+            {
+              "ask": "Find the cord tension $T$ in N.",
+              "hint": "$T = W\\sec\\theta = mg/\\cos\\theta$",
+              "work": "$W = ({{m:2}})(9.81) = {{W:3}}\\text{ N}$; $T = {{W:3}}/\\cos{{theta}}^\\circ = {{T:3}}\\text{ N}$",
+              "answers": [
+                {
+                  "label": "T",
+                  "value": "T",
+                  "unit": "N",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the tangential speed $v$ of the bob in $\\text{m/s}$.",
+              "hint": "$r = L\\sin\\theta$ and $v = \\sqrt{gr\\tan\\theta}$",
+              "work": "$r = {{L:2}}\\sin{{theta}}^\\circ = {{r:3}}\\text{ m}$; $v = \\sqrt{(9.81)({{r:3}})\\tan{{theta}}^\\circ} = {{v:3}}\\text{ m/s}$",
+              "answers": [
+                {
+                  "label": "v",
+                  "value": "v",
+                  "unit": "m/s",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the period of revolution $t$ in s.",
+              "hint": "$t = 2\\pi\\sqrt{h/g}$ with $h = L\\cos\\theta$",
+              "work": "$h = {{L:2}}\\cos{{theta}}^\\circ = {{h:4}}\\text{ m}$; $t = 2\\pi\\sqrt{{{h:4}}/9.81} = {{t:3}}\\text{ s}$",
+              "answers": [
+                {
+                  "label": "t",
+                  "value": "t",
+                  "unit": "s",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "NLP8",
+          "type": "numeric",
+          "vars": {
+            "r": {
+              "min": 80,
+              "max": 220,
+              "step": 20
+            },
+            "v_kmh": {
+              "min": 54,
+              "max": 108,
+              "step": 9
+            },
+            "mus": {
+              "min": 0.25,
+              "max": 0.45,
+              "step": 0.05
+            }
+          },
+          "calc": {
+            "g": "9.81",
+            "v_des": "v_kmh/3.6",
+            "v_flat": "sqrt(mus*g*r)",
+            "theta": "atan(v_des^2/(g*r))*180/pi",
+            "phi": "atan(mus)*180/pi",
+            "v_max": "sqrt(g*r*tand(theta + phi))"
+          },
+          "ensure": [
+            "theta > 8",
+            "theta < 35",
+            "theta + phi < 65"
+          ],
+          "stem": "A highway curve has radius $r = {{r}}\\text{ m}$ and design speed ${{v_kmh}}\\text{ km/h}$ ($g = 9.81\\text{ m/s}^2$). Tire-road static friction is $\\mu_s = {{mus:2}}$.",
+          "parts": [
+            {
+              "ask": "If the curve were flat, find the maximum safe speed $v_{\\text{flat}}$ in $\\text{m/s}$.",
+              "hint": "$v_{\\text{flat}} = \\sqrt{\\mu_s g r}$",
+              "work": "$v_{\\text{flat}} = \\sqrt{({{mus:2}})(9.81)({{r}})} = {{v_flat:2}}\\text{ m/s}$",
+              "answers": [
+                {
+                  "label": "v_flat",
+                  "value": "v_flat",
+                  "unit": "m/s",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the ideal banking angle $\\theta$ (in degrees) for the design speed with zero lateral friction.",
+              "hint": "Convert $v$ to $\\text{m/s}$ ($\\div 3.6$), then $\\theta = \\arctan(v^2/(gr))$.",
+              "work": "$v_{\\text{design}} = {{v_kmh}}/3.6 = {{v_des:2}}\\text{ m/s}$; $\\theta = \\arctan({{v_des:2}}^2/(9.81\\times {{r}})) = {{theta:2}}^\\circ$",
+              "answers": [
+                {
+                  "label": "theta",
+                  "value": "theta",
+                  "unit": "deg",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "With that banking angle $\\theta$ and $\\mu_s = {{mus:2}}$, find the maximum safe speed $v_{\\max}$ in $\\text{m/s}$ before skidding outward.",
+              "hint": "$\\phi = \\arctan(\\mu_s)$ and $v_{\\max} = \\sqrt{gr\\tan(\\theta + \\phi)}$",
+              "work": "$\\phi = \\arctan({{mus:2}}) = {{phi:2}}^\\circ$; $v_{\\max} = \\sqrt{(9.81)({{r}})\\tan({{theta:2}}^\\circ + {{phi:2}}^\\circ)} = {{v_max:2}}\\text{ m/s}$",
+              "answers": [
+                {
+                  "label": "v_max",
+                  "value": "v_max",
+                  "unit": "m/s",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "NLT1",
+          "type": "recall",
+          "ask": "Inertial reference frame",
+          "reveal": "A non-accelerating coordinate frame (at rest or moving at constant velocity in a straight line) in which Newton's laws of motion hold directly without fictitious forces."
+        },
+        {
+          "id": "NLT2",
+          "type": "recall",
+          "ask": "Kinetics (vs. kinematics)",
+          "reveal": "The branch of dynamics that relates a body's acceleration directly to the applied forces and its mass, whereas kinematics describes only the geometry of motion."
+        },
+        {
+          "id": "NLT3",
+          "type": "recall",
+          "ask": "Inertia",
+          "reveal": "The natural tendency of matter to resist any change in its state of rest or uniform straight-line velocity, quantified by mass $m$."
+        },
+        {
+          "id": "NLT4",
+          "type": "recall",
+          "ask": "Mass vs. weight",
+          "reveal": "Mass ($m$) is the scalar quantity of matter and measure of translational inertia (invariant with location); weight ($W = mg$ or $mg/g_c$) is the local gravitational force on that mass."
+        },
+        {
+          "id": "NLT5",
+          "type": "recall",
+          "ask": "Free-Body Diagram (FBD)",
+          "reveal": "An isolated sketch of a single chosen body separated from all supports and contacts, showing every external force acting on that body along with coordinate axes and acceleration."
+        },
+        {
+          "id": "NLT6",
+          "type": "recall",
+          "ask": "Angle of friction ($\\phi$) and angle of repose ($\\theta_r$)",
+          "reveal": "The angle of friction $\\phi$ is the angle between the total surface reaction $R = \\sqrt{N^2 + f^2}$ and the normal line ($\\tan\\phi = \\mu$). The angle of repose $\\theta_r$ is the critical incline tilt at which sliding just begins ($\\theta_r = \\phi_s = \\arctan\\mu_s$)."
+        },
+        {
+          "id": "NLT7",
+          "type": "recall",
+          "ask": "Terminal velocity ($v_t$)",
+          "reveal": "The steady vertical speed reached by a falling body when upward fluid drag (plus buoyancy, if significant) balances downward weight, reducing net force and acceleration to zero."
+        },
+        {
+          "id": "NLT8",
+          "type": "recall",
+          "ask": "Centripetal force",
+          "reveal": "The real net radially inward force ($\\sum F_n = mv^2/r$) supplied by tension, gravity, normal force, or friction that produces inward normal acceleration along a curved path."
+        },
+        {
+          "id": "NLT9",
+          "type": "recall",
+          "ask": "D'Alembert's Principle and Reversed Effective Force (REF)",
+          "reveal": "A method that converts a dynamics problem into static equilibrium ($\\sum \\mathbf{F} - m\\mathbf{a} = \\mathbf{0}$) by adding the fictitious Reversed Effective Force ($\\text{REF} = -m\\mathbf{a}$) opposite the acceleration vector."
+        },
+        {
+          "id": "NLT10",
+          "type": "recall",
+          "ask": "Conical pendulum",
+          "reveal": "A bob on a cord of length $L$ sweeping out a horizontal circle of radius $r = L\\sin\\theta$ at constant speed while maintaining a steady angle $\\theta$ from the vertical and height $h = L\\cos\\theta$."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "NLC1",
+          "type": "recall",
+          "ask": "A crate sits at rest on a floor. Are its weight $\\mathbf{W}$ and the floor's upward normal force $\\mathbf{N}$ a Newton's Third Law action-reaction pair?",
+          "reveal": "No. Both $\\mathbf{W}$ and $\\mathbf{N}$ act on the same body (the crate). Action-reaction pairs always act on two different bodies and belong to the same physical interaction (Earth pulling crate vs. crate pulling Earth; floor pushing crate vs. crate pushing floor)."
+        },
+        {
+          "id": "NLC2",
+          "type": "recall",
+          "ask": "An elevator moving upward slows down as it approaches the top floor. Does a bathroom scale under a passenger read more or less than $mg$?",
+          "reveal": "Less than $mg$. Moving upward while slowing down means acceleration points downward ($a_y < 0$), so $N = m(g + a_y) < mg$."
+        },
+        {
+          "id": "NLC3",
+          "type": "recall",
+          "ask": "Does equilibrium ($\\sum \\mathbf{F} = \\mathbf{0}$) require a body to be at rest?",
+          "reveal": "No. Equilibrium means zero acceleration ($\\mathbf{a} = \\mathbf{0}$), which includes both static rest ($\\mathbf{v} = \\mathbf{0}$) and steady straight-line motion at constant velocity (dynamic equilibrium)."
+        },
+        {
+          "id": "NLC4",
+          "type": "recall",
+          "ask": "If you double the mass of a block resting on a rough ramp, how do the normal force, maximum static friction, and angle of repose change?",
+          "reveal": "Both normal force ($N = mg\\cos\\theta$) and maximum static friction ($\\mu_s mg\\cos\\theta$) double, while the angle of repose ($\\theta_r = \\arctan\\mu_s$) stays unchanged because mass cancels out."
+        },
+        {
+          "id": "NLC5",
+          "type": "recall",
+          "ask": "Two solid steel spheres (diameters $5\\text{ cm}$ and $10\\text{ cm}$, identical $C_d$) fall in air under quadratic drag. Which reaches a higher terminal speed, and by what factor?",
+          "reveal": "The $10\\text{ cm}$ sphere reaches a higher terminal speed by a factor of $\\sqrt{2} \\approx 1.414$, because $m \\propto D^3$ and $A \\propto D^2$, giving $v_t = \\sqrt{2mg/(\\rho C_d A)} \\propto \\sqrt{D}$."
+        },
+        {
+          "id": "NLC6",
+          "type": "recall",
+          "ask": "How does the inertial-frame view of circular motion differ from D'Alembert's Principle, and what is the common double-counting trap?",
+          "reveal": "In an inertial frame, real inward forces equal $mv^2/r$ (no outward force exists); in D'Alembert's convention, an outward normal REF ($mv^2/r$, called centrifugal force) is added to write $\\sum F_{\\text{inward}} - mv^2/r = 0$. Never place $mv^2/r$ on both sides of the same equation."
+        },
+        {
+          "id": "NLC7",
+          "type": "recall",
+          "ask": "On an icy road ($\\mu_s \\approx 0$), what happens to a car entering a banked curve of angle $\\theta$ at the exact design speed $v = \\sqrt{gr\\tan\\theta}$?",
+          "reveal": "It rounds the curve without skidding, because the horizontal component of the normal force ($N\\sin\\theta$) supplies $100\\%$ of the required centripetal force $mv^2/r$ and zero lateral friction is needed."
+        },
+        {
+          "id": "NLC8",
+          "type": "recall",
+          "ask": "What happens to the revolution period of a conical pendulum as its angular speed decreases toward zero ($\\theta \\to 0$)?",
+          "reveal": "Because $t = 2\\pi\\sqrt{L\\cos\\theta/g}$ and $\\cos\\theta \\to 1$ as $\\theta \\to 0$, the vertical height $h$ approaches $L$ and the period rises to its small-angle maximum bound $t_{\\max} = 2\\pi\\sqrt{L/g}$."
+        }
+      ]
+    }
+  ]
+}

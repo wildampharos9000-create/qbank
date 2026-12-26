@@ -1,0 +1,815 @@
+{
+  "id": "dyn-planar-kinematics-of-rigid-bodies",
+  "title": "Planar Kinematics of Rigid Bodies - Instantaneous Centers and Relative Motion",
+  "lesson": "Planar Kinematics of Rigid Bodies - Instantaneous Centers and Relative Motion",
+  "subject": "Dynamics of Rigid Bodies",
+  "reviewer": "Planar Kinematics of Rigid Bodies - Instantaneous Centers and Relative Motion - Reviewer",
+  "solvingGuide": "## Spot it\n- Belt, cord, stepped drum, or meshing gears: fixed-axis rotation with no-slip rim coupling.\n- Sliding ladder or hydraulic cylinder raising a hinged boom: single-DOF absolute motion differentiation.\n- Velocity-only question on a linkage, rolling wheel, dual-radius spool, or rack-and-pinion: Instantaneous Center (IC) or translating-frame relative velocity.\n- Angular or linear acceleration of a linkage or rolling wheel: translating-frame relative acceleration (always run velocity analysis first).\n- Collar or pin sliding along a straight or curved rotating slot: rotating reference frame with Coriolis acceleration.\n\n## 3-Minute Steps\n1. Convert rpm to rad/s first ($\\omega = 2\\pi N / 60$) and set a clear sign convention ($+x$ right, $+y$ up, $+\\mathbf{k}$ CCW).\n2. For absolute motion, write $x(\\theta)$, $y(\\theta)$, or $s^2 = a^2 + b^2 - 2ab\\cos\\theta$ and differentiate symbolically twice before plugging in $\\theta$.\n3. For velocities, locate the IC (ground contact, intersecting perpendiculars, or parallel-tip similar triangles) and compute $\\omega = v_A / r_{A/\\text{IC}}$ and $v_B = \\omega r_{B/\\text{IC}}$.\n4. For rigid-link accelerations, find $\\omega$ first, compute $\\mathbf{a}_A$ (including $r\\omega^2$ on circular paths), and expand $\\mathbf{a}_B = \\mathbf{a}_A + \\boldsymbol{\\alpha}\\times\\mathbf{r}_{B/A} - \\omega^2\\mathbf{r}_{B/A}$ in $\\mathbf{i}$ and $\\mathbf{j}$.\n5. For sliding on a rotating link, solve $\\mathbf{v}_B = \\mathbf{v}_A + \\boldsymbol{\\Omega}\\times\\mathbf{r}_{B/A} + \\mathbf{v}_{\\text{rel}}$ first, then include $2\\boldsymbol{\\Omega}\\times\\mathbf{v}_{\\text{rel}}$ and (if curved) $v_{\\text{rel}}^2/\\rho$.\n\n## Traps\n- Never set $\\mathbf{a}_{\\text{IC}} = \\mathbf{0}$ (a flat-ground rolling contact point accelerates upward at $a_C = R\\omega^2$).\n- Never equate normal accelerations ($r_1\\omega_1^2 \\neq r_2\\omega_2^2$) across a belt or gear mesh; only tangential components match.\n- Always define $\\mathbf{r}_{B/A} = \\mathbf{r}_B - \\mathbf{r}_A$ from base $A$ to target $B$.\n- Never drop the factor of 2 in Coriolis acceleration ($2\\boldsymbol{\\Omega}\\times\\mathbf{v}_{\\text{rel}}$) or omit $v_{\\text{rel}}^2/\\rho$ on a curved slot.\n- Never substitute a numerical angle $\\theta$ before differentiating in absolute motion analysis.\n\n## Sanity check\n- On a sliding ladder of length $L$, midpoint $G$ moves on a circle of radius $L/2$, so $v_G = (L/2)|\\omega|$.\n- For a gear between two parallel racks with signed speeds $v_A$ and $v_B$, check $v_G = (v_A + v_B)/2$ and $\\omega = (v_A - v_B)/(2R)$.\n- On a straight rotating rod pivoted at fixed $O$, the five-term equation must reduce to polar coordinates: $a_r = \\ddot{r} - r\\Omega^2$ and $a_\\theta = r\\dot{\\Omega} + 2\\Omega\\dot{r}$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "PKF1",
+          "type": "recall",
+          "ask": "Angular speed conversion from rpm and the three constant angular acceleration equations",
+          "reveal": "$$\\omega = \\frac{2\\pi N}{60}, \\qquad \\omega_f = \\omega_0 + \\alpha t, \\qquad \\theta = \\omega_0 t + \\frac{1}{2}\\alpha t^2, \\qquad \\omega_f^2 = \\omega_0^2 + 2\\alpha\\theta$$ with $N$ in rpm, $\\theta$ in rad, $\\omega$ in rad/s, $\\alpha$ in $\\text{rad/s}^2$, and $t$ in s."
+        },
+        {
+          "id": "PKF2",
+          "type": "recall",
+          "ask": "Vector and scalar velocity and acceleration of a point at radius $r$ in planar fixed-axis rotation",
+          "reveal": "$$\\mathbf{v}_P = \\boldsymbol{\\omega} \\times \\mathbf{r}, \\qquad \\mathbf{a}_P = \\boldsymbol{\\alpha} \\times \\mathbf{r} - \\omega^2\\mathbf{r}$$ Scalar magnitudes: $v = r\\omega$, $a_t = r|\\alpha|$, $a_n = r\\omega^2 = v^2/r$, and $a = \\sqrt{a_t^2 + a_n^2}$."
+        },
+        {
+          "id": "PKF3",
+          "type": "recall",
+          "ask": "No-slip tangential coupling equations for belt-driven pulleys or meshing gears",
+          "reveal": "$$v_{\\text{belt}} = r_A\\omega_A = r_B\\omega_B, \\qquad a_{t,\\text{belt}} = r_A\\alpha_A = r_B\\alpha_B$$ with $r$ in m, $\\omega$ in rad/s, and $\\alpha$ in $\\text{rad/s}^2$. Normal accelerations do not match when $r_A \\neq r_B$."
+        },
+        {
+          "id": "PKF4",
+          "type": "recall",
+          "ask": "Planar relative-velocity equation in a translating frame and its 2D cross-product expansion",
+          "reveal": "$$\\mathbf{v}_B = \\mathbf{v}_A + \\boldsymbol{\\omega} \\times \\mathbf{r}_{B/A}, \\qquad (\\omega\\mathbf{k}) \\times (r_x\\mathbf{i} + r_y\\mathbf{j}) = -\\omega r_y\\mathbf{i} + \\omega r_x\\mathbf{j}$$ where $\\mathbf{r}_{B/A} = \\mathbf{r}_B - \\mathbf{r}_A$ points from base $A$ to target $B$."
+        },
+        {
+          "id": "PKF5",
+          "type": "recall",
+          "ask": "Instantaneous Center (IC) velocity relation and angular velocity formula",
+          "reveal": "$$\\mathbf{v}_P = \\boldsymbol{\\omega} \\times \\mathbf{r}_{P/\\text{IC}}, \\qquad v_P = \\omega\\,r_{P/\\text{IC}}, \\qquad \\omega = \\frac{v_A}{r_{A/\\text{IC}}} = \\frac{v_B}{r_{B/\\text{IC}}}$$ Valid for velocity only, never for acceleration."
+        },
+        {
+          "id": "PKF6",
+          "type": "recall",
+          "ask": "Total count of instantaneous centers for an $n$-link mechanism and the Aronhold-Kennedy angular velocity ratio",
+          "reveal": "$$N = \\frac{n(n - 1)}{2}, \\qquad \\frac{\\omega_j}{\\omega_i} = \\frac{\\overline{I_{1i}I_{ij}}}{\\overline{I_{1j}I_{ij}}}$$ where $n$ includes ground link 1. Links $i$ and $j$ rotate in the same sense if $I_{ij}$ lies outside segment $I_{1i}I_{1j}$, and opposite if between them."
+        },
+        {
+          "id": "PKF7",
+          "type": "recall",
+          "ask": "Pure rolling without slipping on flat ground: center kinematics and bottom contact-point acceleration",
+          "reveal": "$$s_G = R\\theta, \\qquad v_G = R\\omega, \\qquad a_G = R\\alpha, \\qquad \\mathbf{a}_C = R\\omega^2\\mathbf{j}$$ where $R$ is the outer radius and $C$ is the ground contact point (accelerating straight upward toward $G$)."
+        },
+        {
+          "id": "PKF8",
+          "type": "recall",
+          "ask": "Dual-radius spool (outer radius $R$, inner hub $r$) horizontal cord pull speeds for bottom pull and top pull",
+          "reveal": "Bottom pull ($P$): $$v_P = \\omega(R - r)$$ Top pull ($Q$): $$v_Q = \\omega(R + r)$$ In both cases, pure rolling gives $v_G = \\omega R$ in the pull direction."
+        },
+        {
+          "id": "PKF9",
+          "type": "recall",
+          "ask": "Center velocity and angular velocity shortcuts for a gear of radius $R$ between two parallel moving racks",
+          "reveal": "$$v_G = \\frac{v_A + v_B}{2}, \\qquad \\omega = \\frac{v_A - v_B}{2R}$$ where $v_A$ (top) and $v_B$ (bottom) are signed parallel rack velocities and positive $\\omega$ is clockwise when $v_A > v_B$."
+        },
+        {
+          "id": "PKF10",
+          "type": "recall",
+          "ask": "Planar relative-acceleration equation in a translating frame and its Cartesian component expansion",
+          "reveal": "$$\\mathbf{a}_B = \\mathbf{a}_A + \\boldsymbol{\\alpha} \\times \\mathbf{r}_{B/A} - \\omega^2\\mathbf{r}_{B/A}$$ Components for $\\mathbf{r}_{B/A} = r_x\\mathbf{i} + r_y\\mathbf{j}$: $a_{Bx} = a_{Ax} - \\alpha r_y - \\omega^2 r_x$ and $a_{By} = a_{Ay} + \\alpha r_x - \\omega^2 r_y$."
+        },
+        {
+          "id": "PKF11",
+          "type": "recall",
+          "ask": "Transport theorem and the rotating-frame velocity and five-term acceleration equations",
+          "reveal": "$$\\left(\\frac{d\\mathbf{Q}}{dt}\\right)_{\\text{fixed}} = \\left(\\frac{d\\mathbf{Q}}{dt}\\right)_{\\text{rel}} + \\boldsymbol{\\Omega} \\times \\mathbf{Q}$$ $$\\mathbf{v}_B = \\mathbf{v}_A + \\boldsymbol{\\Omega} \\times \\mathbf{r}_{B/A} + (\\mathbf{v}_{B/A})_{\\text{rel}}$$ $$\\mathbf{a}_B = \\mathbf{a}_A + \\dot{\\boldsymbol{\\Omega}} \\times \\mathbf{r}_{B/A} + \\boldsymbol{\\Omega} \\times (\\boldsymbol{\\Omega} \\times \\mathbf{r}_{B/A}) + 2\\boldsymbol{\\Omega} \\times (\\mathbf{v}_{B/A})_{\\text{rel}} + (\\mathbf{a}_{B/A})_{\\text{rel}}$$"
+        },
+        {
+          "id": "PKF12",
+          "type": "recall",
+          "ask": "Coriolis acceleration formula and curved-slot relative normal acceleration",
+          "reveal": "$$\\mathbf{a}_{\\text{Cor}} = 2\\boldsymbol{\\Omega} \\times (\\mathbf{v}_{B/A})_{\\text{rel}}, \\qquad |\\mathbf{a}_{\\text{Cor}}| = 2\\Omega v_{\\text{rel}}, \\qquad |(\\mathbf{a}_{B/A})_{\\text{rel}, n}| = \\frac{v_{\\text{rel}}^2}{\\rho}$$ where $\\mathbf{a}_{\\text{Cor}}$ is rotated $90^\\circ$ from $\\mathbf{v}_{\\text{rel}}$ in the sense of $\\boldsymbol{\\Omega}$, and $(\\mathbf{a}_{B/A})_{\\text{rel}, n}$ points toward the slot's center of curvature."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "PKP1",
+          "type": "numeric",
+          "vars": {
+            "rA": {
+              "min": 0.06,
+              "max": 0.12,
+              "step": 0.02
+            },
+            "alphaA": {
+              "min": 6,
+              "max": 18,
+              "step": 2
+            },
+            "RB": {
+              "min": 0.2,
+              "max": 0.36,
+              "step": 0.04
+            },
+            "rB": {
+              "min": 0.08,
+              "max": 0.16,
+              "step": 0.02
+            },
+            "t": {
+              "min": 2.0,
+              "max": 5.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "omegaA": "alphaA*t",
+            "vBelt": "rA*omegaA",
+            "atBelt": "rA*alphaA",
+            "omegaB": "vBelt/RB",
+            "alphaB": "atBelt/RB",
+            "vC": "rB*omegaB",
+            "aC": "rB*alphaB",
+            "sC": "0.5*aC*t^2",
+            "aPt": "RB*alphaB",
+            "aPn": "RB*omegaB^2",
+            "aP": "sqrt(aPt^2 + aPn^2)"
+          },
+          "ensure": [
+            "RB > rB + 0.05",
+            "RB > rA + 0.05",
+            "aP > 1",
+            "aP < 500"
+          ],
+          "stem": "A motor pulley $A$ of radius $r_A = {{rA:2}}$ m starts from rest with constant angular acceleration $\\alpha_A = {{alphaA}}$ $\\text{rad/s}^2$. A non-slipping belt connects $A$ to the outer rim ($R_B = {{RB:2}}$ m) of stepped pulley $B$. A cord wound on the inner hub of $B$ ($r_B = {{rB:2}}$ m) hoists load $C$ vertically upward. Evaluate at $t = {{t:1}}$ s.",
+          "parts": [
+            {
+              "ask": "Find the upward velocity $v_C$ (m/s) and upward displacement $s_C$ (m) of load $C$.",
+              "hint": "Match belt tangential speed and acceleration ($r_A\\omega_A = R_B\\omega_B$, $r_A\\alpha_A = R_B\\alpha_B$), then use $v_C = r_B\\omega_B$ and $s_C = \\frac{1}{2}(r_B\\alpha_B)t^2$.",
+              "work": "$\\omega_A = ({{alphaA}})({{t:1}}) = {{omegaA:2}}\\text{ rad/s}$, $\\omega_B = ({{rA:2}}/{{RB:2}})({{omegaA:2}}) = {{omegaB:2}}\\text{ rad/s}$, $\\alpha_B = ({{rA:2}}/{{RB:2}})({{alphaA}}) = {{alphaB:3}}\\text{ rad/s}^2$. Thus $v_C = ({{rB:2}})({{omegaB:2}}) = {{vC:3}}\\text{ m/s}$, $a_C = ({{rB:2}})({{alphaB:3}}) = {{aC:3}}\\text{ m/s}^2$, and $s_C = 0.5({{aC:3}})({{t:1}})^2 = {{sC:3}}\\text{ m}$.",
+              "answers": [
+                {
+                  "label": "v_C",
+                  "value": "vC",
+                  "unit": "m/s",
+                  "dp": 2
+                },
+                {
+                  "label": "s_C",
+                  "value": "sC",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the magnitude of total acceleration $a_P$ ($\\text{m/s}^2$) of a point $P$ on the outer rim of pulley $B$.",
+              "hint": "$a_{P,t} = R_B\\alpha_B$, $a_{P,n} = R_B\\omega_B^2$, and $a_P = \\sqrt{a_{P,t}^2 + a_{P,n}^2}$.",
+              "work": "$a_{P,t} = ({{RB:2}})({{alphaB:3}}) = {{aPt:3}}\\text{ m/s}^2$, $a_{P,n} = ({{RB:2}})({{omegaB:2}})^2 = {{aPn:2}}\\text{ m/s}^2$, so $a_P = \\sqrt{{{aPt:3}}^2 + {{aPn:2}}^2} = {{aP:2}}\\text{ m/s}^2$.",
+              "answers": [
+                {
+                  "label": "a_P",
+                  "value": "aP",
+                  "unit": "m/s^2",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PKP2",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "min": 3.0,
+              "max": 7.0,
+              "step": 0.5
+            },
+            "vA": {
+              "min": 1.0,
+              "max": 3.5,
+              "step": 0.25
+            },
+            "theta": {
+              "pick": [
+                25,
+                30,
+                35,
+                40,
+                45,
+                50,
+                55,
+                60
+              ]
+            }
+          },
+          "calc": {
+            "omega": "-vA/(L*sind(theta))",
+            "alpha": "-(cosd(theta)/sind(theta))*omega^2",
+            "vB": "L*cosd(theta)*omega",
+            "vG": "0.5*L*abs(omega)"
+          },
+          "ensure": [
+            "abs(omega) > 0.1",
+            "abs(alpha) < 50"
+          ],
+          "stem": "A rigid ladder $AB$ of length $L = {{L:1}}$ m leans against a smooth vertical wall at $B$ and rests on a horizontal floor at $A$. End $A$ is pulled to the right along the floor at constant speed $v_A = {{vA:2}}$ m/s ($a_A = 0$). Take $\\theta$ CCW from the floor at $A$ (so CCW rotation is positive). Evaluate at $\\theta = {{theta}}^\\circ$.",
+          "parts": [
+            {
+              "ask": "Find the signed angular velocity $\\omega = \\dot{\\theta}$ (rad/s) and signed angular acceleration $\\alpha = \\ddot{\\theta}$ ($\\text{rad/s}^2$) of the ladder.",
+              "hint": "Differentiate $x_A = L\\cos\\theta$ twice: $v_A = -L\\sin\\theta\\,\\dot{\\theta}$ and $0 = -L\\sin\\theta\\,\\ddot{\\theta} - L\\cos\\theta\\,\\dot{\\theta}^2$.",
+              "work": "$\\omega = -\\frac{{{vA:2}}}{({{L:1}})\\sin {{theta}}^\\circ} = {{omega:3}}\\text{ rad/s}$; $\\alpha = -\\frac{\\cos {{theta}}^\\circ}{\\sin {{theta}}^\\circ}({{omega:3}})^2 = {{alpha:3}}\\text{ rad/s}^2$.",
+              "answers": [
+                {
+                  "label": "omega",
+                  "value": "omega",
+                  "unit": "rad/s",
+                  "dp": 3,
+                  "neg": true
+                },
+                {
+                  "label": "alpha",
+                  "value": "alpha",
+                  "unit": "rad/s^2",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the speed $v_G$ (m/s) of the ladder's midpoint $G$.",
+              "hint": "Midpoint $G$ traces a circle of radius $L/2$ about the wall-floor corner, so $v_G = (L/2)|\\omega|$.",
+              "work": "$v_G = 0.5({{L:1}})|{{omega:3}}| = {{vG:3}}\\text{ m/s}$ (also equals $\\sqrt{(v_A/2)^2 + (v_B/2)^2}$ with $v_B = {{vB:3}}\\text{ m/s}$).",
+              "answers": [
+                {
+                  "label": "v_G",
+                  "value": "vG",
+                  "unit": "m/s",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PKP3",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "min": 1.6,
+              "max": 3.0,
+              "step": 0.2
+            },
+            "b": {
+              "min": 1.2,
+              "max": 2.4,
+              "step": 0.3
+            },
+            "theta": {
+              "pick": [
+                35,
+                40,
+                45,
+                50,
+                55,
+                60,
+                65,
+                70
+              ]
+            },
+            "sdot": {
+              "min": 0.25,
+              "max": 0.8,
+              "step": 0.05
+            },
+            "sddot": {
+              "min": 0.05,
+              "max": 0.35,
+              "step": 0.05
+            }
+          },
+          "calc": {
+            "s": "sqrt(a^2 + b^2 - 2*a*b*cosd(theta))",
+            "omega": "(s*sdot)/(a*b*sind(theta))",
+            "alpha": "(sdot^2 + s*sddot - a*b*cosd(theta)*omega^2)/(a*b*sind(theta))"
+          },
+          "ensure": [
+            "s > 0.5",
+            "omega > 0.05",
+            "omega < 5"
+          ],
+          "stem": "A hinged boom $OA$ is pivoted at $O$ on a horizontal deck. A hydraulic cylinder connects fixed deck pin $C$ (distance $b = {{b:1}}$ m horizontally from $O$) to boom pin $A$ (distance $a = {{a:1}}$ m along the boom from $O$). At $\\theta = {{theta}}^\\circ$ above the deck, the cylinder extends at $\\dot{s} = {{sdot:2}}$ m/s and accelerates at $\\ddot{s} = {{sddot:2}}$ $\\text{m/s}^2$.",
+          "parts": [
+            {
+              "ask": "Find the CCW angular velocity $\\dot{\\theta}$ (rad/s) and signed angular acceleration $\\ddot{\\theta}$ ($\\text{rad/s}^2$, CCW positive) of the boom.",
+              "hint": "Use $s^2 = a^2 + b^2 - 2ab\\cos\\theta$, then differentiate twice: $s\\dot{s} = ab\\sin\\theta\\,\\dot{\\theta}$ and $\\dot{s}^2 + s\\ddot{s} = ab\\cos\\theta\\,\\dot{\\theta}^2 + ab\\sin\\theta\\,\\ddot{\\theta}$.",
+              "work": "$s = \\sqrt{{{a:1}}^2 + {{b:1}}^2 - 2({{a:1}})({{b:1}})\\cos {{theta}}^\\circ} = {{s:4}}\\text{ m}$. Then $\\dot{\\theta} = \\frac{({{s:4}})({{sdot:2}})}{({{a:1}})({{b:1}})\\sin {{theta}}^\\circ} = {{omega:3}}\\text{ rad/s}$, and $\\ddot{\\theta} = \\frac{{{sdot:2}}^2 + ({{s:4}})({{sddot:2}}) - ({{a:1}})({{b:1}})\\cos {{theta}}^\\circ ({{omega:3}})^2}{({{a:1}})({{b:1}})\\sin {{theta}}^\\circ} = {{alpha:3}}\\text{ rad/s}^2$.",
+              "answers": [
+                {
+                  "label": "omega",
+                  "value": "omega",
+                  "unit": "rad/s",
+                  "dp": 3
+                },
+                {
+                  "label": "alpha",
+                  "value": "alpha",
+                  "unit": "rad/s^2",
+                  "dp": 3,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PKP4",
+          "type": "numeric",
+          "vars": {
+            "R": {
+              "min": 0.25,
+              "max": 0.6,
+              "step": 0.05
+            },
+            "r": {
+              "min": 0.1,
+              "max": 0.3,
+              "step": 0.05
+            },
+            "vPull": {
+              "min": 0.6,
+              "max": 2.4,
+              "step": 0.2
+            }
+          },
+          "calc": {
+            "omegaBot": "vPull/(R - r)",
+            "vGBot": "omegaBot*R",
+            "omegaTop": "vPull/(R + r)",
+            "vGTop": "omegaTop*R"
+          },
+          "ensure": [
+            "R - r >= 0.09"
+          ],
+          "stem": "A cable spool of outer radius $R = {{R:2}}$ m and inner hub radius $r = {{r:2}}$ m rolls without slipping on a horizontal floor while a horizontal cord on the inner hub is pulled to the right at $v = {{vPull:2}}$ m/s.",
+          "parts": [
+            {
+              "ask": "When pulled from the bottom of the inner hub (point $P$), find the CW angular speed $\\omega_1$ (rad/s) and center speed $v_{G1}$ (m/s).",
+              "hint": "Height of $P$ above ground IC is $R - r$, so $\\omega_1 = v / (R - r)$ and $v_{G1} = \\omega_1 R$.",
+              "work": "$\\omega_1 = \\frac{{{vPull:2}}}{{{R:2}} - {{r:2}}} = {{omegaBot:2}}\\text{ rad/s}$ CW, and $v_{G1} = ({{omegaBot:2}})({{R:2}}) = {{vGBot:2}}\\text{ m/s}$ right.",
+              "answers": [
+                {
+                  "label": "omega_1",
+                  "value": "omegaBot",
+                  "unit": "rad/s",
+                  "dp": 2
+                },
+                {
+                  "label": "v_{G1}",
+                  "value": "vGBot",
+                  "unit": "m/s",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "When pulled from the top of the inner hub (point $Q$), find the CW angular speed $\\omega_2$ (rad/s) and center speed $v_{G2}$ (m/s).",
+              "hint": "Height of $Q$ above ground IC is $R + r$, so $\\omega_2 = v / (R + r)$ and $v_{G2} = \\omega_2 R$.",
+              "work": "$\\omega_2 = \\frac{{{vPull:2}}}{{{R:2}} + {{r:2}}} = {{omegaTop:2}}\\text{ rad/s}$ CW, and $v_{G2} = ({{omegaTop:2}})({{R:2}}) = {{vGTop:3}}\\text{ m/s}$ right.",
+              "answers": [
+                {
+                  "label": "omega_2",
+                  "value": "omegaTop",
+                  "unit": "rad/s",
+                  "dp": 2
+                },
+                {
+                  "label": "v_{G2}",
+                  "value": "vGTop",
+                  "unit": "m/s",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PKP5",
+          "type": "numeric",
+          "vars": {
+            "R": {
+              "min": 0.12,
+              "max": 0.3,
+              "step": 0.02
+            },
+            "vA": {
+              "min": 1.2,
+              "max": 4.2,
+              "step": 0.3
+            },
+            "vBmag": {
+              "min": 0.6,
+              "max": 3.6,
+              "step": 0.3
+            }
+          },
+          "calc": {
+            "d": "2*R*vA/(vA + vBmag)",
+            "omega": "(vA + vBmag)/(2*R)",
+            "vG": "(vA - vBmag)/2"
+          },
+          "ensure": [
+            "abs(vA - vBmag) >= 0.25"
+          ],
+          "stem": "A spur gear of pitch radius $R = {{R:2}}$ m meshes without slipping between two parallel horizontal racks. The top rack moves to the right at $v_A = {{vA:1}}$ m/s, and the bottom rack moves to the left at $v_B = {{vBmag:1}}$ m/s.",
+          "parts": [
+            {
+              "ask": "Using the Instantaneous Center method, find the CW angular speed $\\omega$ (rad/s) of the gear and the signed center velocity $v_G$ (m/s, positive to the right).",
+              "hint": "Locate the IC at distance $d$ below top point $A$ via $v_A/d = v_B/(2R - d)$, or use $\\omega = (v_A - (-v_B))/(2R)$ and $v_G = (v_A + (-v_B))/2$.",
+              "work": "$d = \\frac{2({{R:2}})({{vA:1}})}{{{vA:1}} + {{vBmag:1}}} = {{d:4}}\\text{ m}$, $\\omega = \\frac{{{vA:1}} + {{vBmag:1}}}{2({{R:2}})} = {{omega:2}}\\text{ rad/s}$ CW, and $v_G = \\frac{{{vA:1}} - {{vBmag:1}}}{2} = {{vG:3}}\\text{ m/s}$.",
+              "answers": [
+                {
+                  "label": "omega",
+                  "value": "omega",
+                  "unit": "rad/s",
+                  "dp": 2
+                },
+                {
+                  "label": "v_G",
+                  "value": "vG",
+                  "unit": "m/s",
+                  "dp": 3,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PKP6",
+          "type": "numeric",
+          "vars": {
+            "r": {
+              "min": 0.1,
+              "max": 0.25,
+              "step": 0.05
+            },
+            "L": {
+              "min": 0.35,
+              "max": 0.7,
+              "step": 0.05
+            },
+            "omegaOA": {
+              "min": 6,
+              "max": 18,
+              "step": 2
+            },
+            "theta": {
+              "pick": [
+                30,
+                35,
+                40,
+                45,
+                50,
+                55,
+                60,
+                65,
+                70
+              ]
+            }
+          },
+          "calc": {
+            "xA": "r*cosd(theta)",
+            "yA": "r*sind(theta)",
+            "xBA": "sqrt(L^2 - yA^2)",
+            "xB": "xA + xBA",
+            "yIC": "xB*tand(theta)",
+            "rAIC": "sqrt((xB - xA)^2 + (yIC - yA)^2)",
+            "vA": "r*omegaOA",
+            "omegaABmag": "vA/rAIC",
+            "vBleft": "omegaABmag*yIC",
+            "aAx": "-omegaOA^2*xA",
+            "aAy": "-omegaOA^2*yA",
+            "rBx": "xBA",
+            "rBy": "-yA",
+            "alphaAB": "(-aAy + omegaABmag^2*rBy)/rBx",
+            "aB": "aAx - alphaAB*rBy - omegaABmag^2*rBx"
+          },
+          "ensure": [
+            "L >= 2.2*r",
+            "xBA > 0.15",
+            "rAIC > 0.1"
+          ],
+          "stem": "In a horizontal slider-crank mechanism, crank $OA$ ($r = {{r:2}}$ m) rotates CCW at constant $\\omega_{OA} = {{omegaOA}}$ rad/s ($\\alpha_{OA} = 0$). Connecting rod $AB$ has length $L = {{L:2}}$ m, and piston $B$ slides along the $+x$-axis. Evaluate at crank angle $\\theta = {{theta}}^\\circ$ above $+x$.",
+          "parts": [
+            {
+              "ask": "Using the Instantaneous Center of rod $AB$, find the CW angular speed $\\omega_{AB}$ (rad/s) and the leftward piston speed $v_B$ (m/s).",
+              "hint": "Find $y_A = r\\sin\\theta$, $x_B = r\\cos\\theta + \\sqrt{L^2 - y_A^2}$, and $y_{\\text{IC}} = x_B\\tan\\theta$; then $\\omega_{AB} = v_A / r_{A/\\text{IC}}$ and $v_B = \\omega_{AB} y_{\\text{IC}}$.",
+              "work": "$x_A = {{xA:4}}\\text{ m}$, $y_A = {{yA:4}}\\text{ m}$, $x_B = {{xB:4}}\\text{ m}$, $y_{\\text{IC}} = {{yIC:4}}\\text{ m}$, $r_{A/\\text{IC}} = {{rAIC:4}}\\text{ m}$, $v_A = {{vA:3}}\\text{ m/s}$. Thus $\\omega_{AB} = {{vA:3}}/{{rAIC:4}} = {{omegaABmag:3}}\\text{ rad/s}$ CW and $v_B = ({{omegaABmag:3}})({{yIC:4}}) = {{vBleft:3}}\\text{ m/s}$ left.",
+              "answers": [
+                {
+                  "label": "omega_{AB}",
+                  "value": "omegaABmag",
+                  "unit": "rad/s",
+                  "dp": 2
+                },
+                {
+                  "label": "v_B",
+                  "value": "vBleft",
+                  "unit": "m/s",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the signed angular acceleration $\\alpha_{AB}$ ($\\text{rad/s}^2$, CCW positive) and signed horizontal piston acceleration $a_B$ ($\\text{m/s}^2$, positive to the right).",
+              "hint": "With $\\mathbf{a}_A = -\\omega_{OA}^2\\mathbf{r}_A$ and $\\mathbf{r}_{B/A} = (x_B - x_A)\\mathbf{i} - y_A\\mathbf{j}$, solve $0 = a_{Ay} + \\alpha_{AB}r_{Bx} - \\omega_{AB}^2 r_{By}$ for $\\alpha_{AB}$, then $a_B = a_{Ax} - \\alpha_{AB}r_{By} - \\omega_{AB}^2 r_{Bx}$.",
+              "work": "$a_{Ax} = {{aAx:2}}\\text{ m/s}^2$, $a_{Ay} = {{aAy:2}}\\text{ m/s}^2$, $\\mathbf{r}_{B/A} = {{rBx:4}}\\mathbf{i} + ({{rBy:4}})\\mathbf{j}\\text{ m}$. Solving the $\\mathbf{j}$-component gives $\\alpha_{AB} = {{alphaAB:2}}\\text{ rad/s}^2$, and the $\\mathbf{i}$-component gives $a_B = {{aB:2}}\\text{ m/s}^2$.",
+              "answers": [
+                {
+                  "label": "alpha_{AB}",
+                  "value": "alphaAB",
+                  "unit": "rad/s^2",
+                  "dp": 1,
+                  "neg": true
+                },
+                {
+                  "label": "a_B",
+                  "value": "aB",
+                  "unit": "m/s^2",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PKP7",
+          "type": "numeric",
+          "vars": {
+            "R": {
+              "min": 0.2,
+              "max": 0.6,
+              "step": 0.05
+            },
+            "vG": {
+              "min": 2.0,
+              "max": 8.0,
+              "step": 0.5
+            },
+            "aG": {
+              "min": 1.0,
+              "max": 5.0,
+              "step": 0.2
+            }
+          },
+          "calc": {
+            "omega": "vG/R",
+            "alpha": "aG/R",
+            "aC": "R*omega^2",
+            "aT": "sqrt((2*aG)^2 + (R*omega^2)^2)",
+            "aD": "sqrt((aG - R*omega^2)^2 + aG^2)"
+          },
+          "ensure": [
+            "aC > 5",
+            "aC < 400"
+          ],
+          "stem": "A wheel of radius $R = {{R:2}}$ m rolls to the right without slipping on a flat horizontal road. At this instant, center $G$ has velocity $v_G = {{vG:1}}$ m/s to the right and acceleration $a_G = {{aG:1}}$ $\\text{m/s}^2$ to the right.",
+          "parts": [
+            {
+              "ask": "Find the upward acceleration magnitude $a_C$ ($\\text{m/s}^2$) of the bottom contact point $C$.",
+              "hint": "Pure rolling on flat ground gives $\\omega = v_G/R$ and $\\mathbf{a}_C = R\\omega^2\\mathbf{j}$.",
+              "work": "$\\omega = {{vG:1}}/{{R:2}} = {{omega:2}}\\text{ rad/s}$, so $a_C = ({{R:2}})({{omega:2}})^2 = {{aC:2}}\\text{ m/s}^2$ straight upward.",
+              "answers": [
+                {
+                  "label": "a_C",
+                  "value": "aC",
+                  "unit": "m/s^2",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the acceleration magnitudes of top rim point $T$ ($a_T$) and leading horizontal rim point $D$ ($a_D$) in $\\text{m/s}^2$.",
+              "hint": "Apply $\\mathbf{a}_P = a_G\\mathbf{i} + (-\\alpha\\mathbf{k})\\times\\mathbf{r}_{P/G} - \\omega^2\\mathbf{r}_{P/G}$ with $\\mathbf{r}_{T/G} = R\\mathbf{j}$ and $\\mathbf{r}_{D/G} = R\\mathbf{i}$.",
+              "work": "$\\mathbf{a}_T = (2a_G)\\mathbf{i} - (R\\omega^2)\\mathbf{j} \\implies a_T = \\sqrt{(2\\cdot{{aG:1}})^2 + {{aC:2}}^2} = {{aT:2}}\\text{ m/s}^2$; $\\mathbf{a}_D = (a_G - R\\omega^2)\\mathbf{i} - a_G\\mathbf{j} \\implies a_D = \\sqrt{({{aG:1}} - {{aC:2}})^2 + {{aG:1}}^2} = {{aD:2}}\\text{ m/s}^2$.",
+              "answers": [
+                {
+                  "label": "a_T",
+                  "value": "aT",
+                  "unit": "m/s^2",
+                  "dp": 2
+                },
+                {
+                  "label": "a_D",
+                  "value": "aD",
+                  "unit": "m/s^2",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PKP8",
+          "type": "numeric",
+          "vars": {
+            "Omega": {
+              "min": 2.0,
+              "max": 6.0,
+              "step": 0.5
+            },
+            "OmegaDot": {
+              "min": 1.0,
+              "max": 4.0,
+              "step": 0.5
+            },
+            "rP": {
+              "min": 0.25,
+              "max": 0.6,
+              "step": 0.05
+            },
+            "rho": {
+              "min": 0.3,
+              "max": 0.8,
+              "step": 0.05
+            },
+            "vrel": {
+              "min": 1.0,
+              "max": 3.5,
+              "step": 0.5
+            },
+            "arelt": {
+              "min": 0.5,
+              "max": 3.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "vP": "Omega*rP + vrel",
+            "aCent": "-Omega^2*rP",
+            "aCor": "-2*Omega*vrel",
+            "aRelN": "-vrel^2/rho",
+            "aPx": "aCent + aCor + aRelN",
+            "aPy": "OmegaDot*rP + arelt",
+            "aP": "sqrt(aPx^2 + aPy^2)"
+          },
+          "ensure": [
+            "aP > 5",
+            "aP < 250"
+          ],
+          "stem": "A circular disk rotates CCW about fixed center $O$ with $\\Omega = {{Omega:1}}$ rad/s and $\\dot{\\Omega} = {{OmegaDot:1}}$ $\\text{rad/s}^2$. A circular-arc slot of radius of curvature $\\rho = {{rho:2}}$ m is cut into the disk. At this instant, collar $P$ is at $\\mathbf{r}_P = {{rP:2}}\\mathbf{i}$ m, the slot tangent points along $+\\mathbf{j}$, and the slot's center of curvature lies to the left ($-\\mathbf{i}$). Relative to the disk, the collar moves along $+\\mathbf{j}$ at $v_{\\text{rel}} = {{vrel:1}}$ m/s with tangential acceleration $(a_{\\text{rel}})_t = {{arelt:1}}$ $\\text{m/s}^2$.",
+          "parts": [
+            {
+              "ask": "Find the absolute speed $v_P$ (m/s) of collar $P$.",
+              "hint": "$\\mathbf{v}_P = \\boldsymbol{\\Omega}\\times\\mathbf{r}_P + \\mathbf{v}_{\\text{rel}}$, where both terms point along $+\\mathbf{j}$.",
+              "work": "$v_P = ({{Omega:1}})({{rP:2}}) + {{vrel:1}} = {{vP:2}}\\text{ m/s}$ along $+\\mathbf{j}$.",
+              "answers": [
+                {
+                  "label": "v_P",
+                  "value": "vP",
+                  "unit": "m/s",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the signed $x$-component $a_{Px}$ ($\\text{m/s}^2$) and total acceleration magnitude $a_P$ ($\\text{m/s}^2$) of collar $P$.",
+              "hint": "Sum all five terms: along $\\mathbf{i}$, combine $-\\Omega^2 r_P$, Coriolis $2(\\Omega\\mathbf{k})\\times(v_{\\text{rel}}\\mathbf{j}) = -2\\Omega v_{\\text{rel}}\\mathbf{i}$, and curved-slot normal $-v_{\\text{rel}}^2/\\rho$; along $\\mathbf{j}$, combine $\\dot{\\Omega}r_P + (a_{\\text{rel}})_t$.",
+              "work": "$a_{Px} = ({{aCent:2}}) + ({{aCor:2}}) + ({{aRelN:2}}) = {{aPx:2}}\\text{ m/s}^2$, $a_{Py} = ({{OmegaDot:1}})({{rP:2}}) + {{arelt:1}} = {{aPy:2}}\\text{ m/s}^2$, so $a_P = \\sqrt{({{aPx:2}})^2 + ({{aPy:2}})^2} = {{aP:2}}\\text{ m/s}^2$.",
+              "answers": [
+                {
+                  "label": "a_{Px}",
+                  "value": "aPx",
+                  "unit": "m/s^2",
+                  "dp": 2,
+                  "neg": true
+                },
+                {
+                  "label": "a_P",
+                  "value": "aP",
+                  "unit": "m/s^2",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "PKT1",
+          "type": "recall",
+          "ask": "Rigid body (kinematic definition)",
+          "reveal": "An idealized body in which the distance between any two particles stays strictly constant ($|\\mathbf{r}_{B/A}| = \\text{const}$), so every scribed line rotates through the same $\\Delta\\theta$ and $\\boldsymbol{\\omega}, \\boldsymbol{\\alpha}$ belong to the entire body."
+        },
+        {
+          "id": "PKT2",
+          "type": "recall",
+          "ask": "Rectilinear vs. curvilinear translation",
+          "reveal": "Both have $\\omega = 0$ and $\\alpha = 0$ with every body-fixed line staying parallel to its original orientation; particles follow parallel straight lines in rectilinear translation and congruent curved paths in curvilinear translation."
+        },
+        {
+          "id": "PKT3",
+          "type": "recall",
+          "ask": "General plane motion",
+          "reveal": "Planar rigid-body motion combining simultaneous translation and rotation, such as a rolling wheel, a sliding ladder, or the connecting rod of a slider-crank mechanism."
+        },
+        {
+          "id": "PKT4",
+          "type": "recall",
+          "ask": "Absolute motion analysis",
+          "reveal": "A scalar kinematics method for single-degree-of-freedom mechanisms that writes a direct geometric position relation between a linear coordinate $s$ and an angle $\\theta$, then differentiates symbolically once for velocity and twice for acceleration."
+        },
+        {
+          "id": "PKT5",
+          "type": "recall",
+          "ask": "Instantaneous Center of Zero Velocity (IC)",
+          "reveal": "The unique point in the plane of motion (on the body or its rigid extension) that has zero instantaneous linear velocity ($\\mathbf{v}_{\\text{IC}} = \\mathbf{0}$) at a given instant whenever $\\omega \\neq 0$."
+        },
+        {
+          "id": "PKT6",
+          "type": "recall",
+          "ask": "Space centrode and body centrode",
+          "reveal": "The space centrode is the locus of successive IC positions traced in the fixed reference plane, and the body centrode is the locus traced on the moving body; at every instant, the body centrode rolls without slipping on the space centrode."
+        },
+        {
+          "id": "PKT7",
+          "type": "recall",
+          "ask": "Aronhold-Kennedy theorem of three centers",
+          "reveal": "For any three rigid bodies $i, j, k$ in planar motion, their three relative instantaneous centers $I_{ij}$, $I_{jk}$, and $I_{ik}$ are collinear."
+        },
+        {
+          "id": "PKT8",
+          "type": "recall",
+          "ask": "Transport theorem",
+          "reveal": "The vector differentiation rule relating a vector's time rate of change in a fixed frame to its rate of change in a frame rotating at $\\boldsymbol{\\Omega}$: $(d\\mathbf{Q}/dt)_{\\text{fixed}} = (d\\mathbf{Q}/dt)_{\\text{rel}} + \\boldsymbol{\\Omega} \\times \\mathbf{Q}$."
+        },
+        {
+          "id": "PKT9",
+          "type": "recall",
+          "ask": "Coriolis acceleration",
+          "reveal": "The cross-coupling acceleration $2\\boldsymbol{\\Omega} \\times (\\mathbf{v}_{B/A})_{\\text{rel}}$ arising whenever a particle moves with relative velocity $\\mathbf{v}_{\\text{rel}}$ inside a reference frame rotating at $\\boldsymbol{\\Omega}$, combining frame rotation of $\\mathbf{v}_{\\text{rel}}$ and changing frame speed with radius."
+        },
+        {
+          "id": "PKT10",
+          "type": "recall",
+          "ask": "Coincident point ($B'$) in rotating-frame analysis",
+          "reveal": "The material point fixed on the rotating link that lies directly underneath the sliding pin or collar $B$ at the instant considered, so $\\mathbf{v}_B = \\mathbf{v}_{B'} + \\mathbf{v}_{\\text{rel}}$ and $\\mathbf{a}_B = \\mathbf{a}_{B'} + 2\\boldsymbol{\\Omega}\\times\\mathbf{v}_{\\text{rel}} + \\mathbf{a}_{\\text{rel}}$."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "PKC1",
+          "type": "recall",
+          "ask": "A Ferris wheel rotates at constant $\\omega$ while a pivoted gondola stays upright. What are the gondola's $\\omega$, $\\alpha$, and particle acceleration?",
+          "reveal": "The gondola is in curvilinear translation, so $\\omega_{\\text{gondola}} = 0$ and $\\alpha_{\\text{gondola}} = 0$. Every point on the gondola still traces a circle of radius $R$ and has centripetal acceleration $R\\omega^2$ toward the wheel center."
+        },
+        {
+          "id": "PKC2",
+          "type": "recall",
+          "ask": "At the contact pitch point of two meshing gears (or rims of two belt-coupled pulleys) with $r_A \\neq r_B$, do tangential and normal accelerations match?",
+          "reveal": "Only tangential accelerations match ($r_A\\alpha_A = r_B\\alpha_B$). Normal accelerations differ because $a_n = v^2/r$: the smaller pulley or gear has the larger normal acceleration by the ratio $r_B/r_A$."
+        },
+        {
+          "id": "PKC3",
+          "type": "recall",
+          "ask": "A wheel of radius $R$ rolls without slipping on flat ground at center speed $v_G$. What are the speeds of the bottom contact point $C$, top point $T$, and horizontal-diameter rim point $D$?",
+          "reveal": "Bottom contact $C$ is the IC so $v_C = 0$; top point $T$ is $2R$ above $C$ so $v_T = 2v_G$; point $D$ is at chord distance $\\sqrt{2}R$ from $C$ so $v_D = \\sqrt{2}\\,v_G$ at $45^\\circ$ from horizontal."
+        },
+        {
+          "id": "PKC4",
+          "type": "recall",
+          "ask": "A dual-radius spool ($R > r$) rests on a rough floor. If you pull a horizontal cord to the right from the bottom of the inner hub, which way does it roll and how does $v_G$ compare to $v_P$?",
+          "reveal": "It rolls to the right (CW) and winds the cord onto the hub. Because the pull point is at height $R - r > 0$ above the ground contact IC, moving it right drives CW rotation with $v_G = v_P \\frac{R}{R - r} > v_P$."
+        },
+        {
+          "id": "PKC5",
+          "type": "recall",
+          "ask": "At an instant when two points on a rigid link have equal, parallel velocities ($\\mathbf{v}_A = \\mathbf{v}_B$), where is the IC and what is $\\omega$?",
+          "reveal": "The line connecting the velocity tips is parallel to line $AB$, so the IC lies at infinity and $\\omega = 0$ (instantaneous translation)."
+        },
+        {
+          "id": "PKC6",
+          "type": "recall",
+          "ask": "Why is it wrong to set $\\mathbf{a}_{\\text{IC}} = \\mathbf{0}$ in a relative-acceleration equation for a rolling wheel?",
+          "reveal": "The IC continuously shifts to new material points, so the particle currently at the IC has zero velocity but nonzero acceleration. On flat ground, the contact point accelerates straight upward at $\\mathbf{a}_C = R\\omega^2\\mathbf{j}$ toward center $G$."
+        },
+        {
+          "id": "PKC7",
+          "type": "recall",
+          "ask": "A collar slides radially inward along a straight rod rotating clockwise. Which way does the Coriolis acceleration point?",
+          "reveal": "Rotate $\\mathbf{v}_{\\text{rel}}$ by $90^\\circ$ in the clockwise sense (the sense of $\\boldsymbol{\\Omega}$). For a rod pointing along $+\\mathbf{i}$, inward $\\mathbf{v}_{\\text{rel}}$ is $-\\mathbf{i}$, so $2\\boldsymbol{\\Omega}\\times\\mathbf{v}_{\\text{rel}}$ points along $+\\mathbf{j}$."
+        },
+        {
+          "id": "PKC8",
+          "type": "recall",
+          "ask": "What extra normal acceleration term must be included (a) for a collar in a curved rotating slot of radius $\\rho$, and (b) for a wheel of radius $R$ rolling on a curved track of radius $\\rho$?",
+          "reveal": "(a) Include relative normal acceleration $(\\mathbf{a}_{\\text{rel}})_n = v_{\\text{rel}}^2/\\rho$ toward the slot's center of curvature. (b) Center $G$ moves on a circular path of radius $\\rho_G = \\rho \\mp R$, adding normal acceleration $a_{G,n} = v_G^2/\\rho_G$ perpendicular to the track."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,793 @@
+{
+  "id": "eda-random-variables-and-discrete",
+  "title": "Random Variables and Discrete-Continuous Probability Distributions",
+  "lesson": "Random Variables and Discrete-Continuous Probability Distributions",
+  "subject": "Engineering Data Analysis",
+  "reviewer": "Random Variables and Discrete-Continuous Probability Distributions - Reviewer",
+  "solvingGuide": "## Spot it\n- Continuous PDF $f(x) = k\\,g(x)$ on $[a, b]$ asking for $k$, $F(x)$, interval probability, $\\mu$, or $\\sigma^2$.\n- Discrete defect/arrival counts (fixed $n$ -> Binomial/Multinomial; finite lot without replacement -> Hypergeometric; trials until 1st or $r$-th success -> Geometric/Negative Binomial; rate per unit -> Poisson).\n- Inverse Normal design limits, large-$n$ Binomial continuity correction ($\\pm 0.5$), Exponential/Erlang/Weibull reliability ($R(t)$, $B_{10}$), or tolerance stack-up ($C = D_B - D_S$).\n\n## 3-Minute Steps\n1. **Continuous PDF:** Solve $k \\int_a^b g(x)\\,dx = 1$, integrate for $F(x)$ or $P(c \\le X \\le d)$, then compute $\\mu = E[X]$ and $\\sigma^2 = E[X^2] - \\mu^2$.\n2. **Discrete models:** Match replacement and stopping rules; for Poisson, always rescale $\\mu = \\lambda t$ first.\n3. **Normal & continuity:** For inverse design, read signed $z$ from left-tail area and solve $x = \\mu + z\\sigma$; for discrete-to-normal, expand by $0.5$ to include $k$ or shrink by $0.5$ to exclude $k$.\n4. **Reliability:** Exponential uses $R(t) = e^{-\\lambda t}$ (memoryless); Erlang-$r$ uses $P(T_r > t) = \\sum_{k=0}^{r-1} (\\lambda t)^k e^{-\\lambda t}/k!$; Weibull uses $R(t) = \\exp[-(t/\\eta)^\\beta]$ and $t_p = \\eta[-\\ln(1-p)]^{1/\\beta}$.\n5. **Tolerance stack-up:** Keep signs in $\\mu = \\sum a_i \\mu_i$, add variances via $\\sigma^2 = \\sum a_i^2 \\sigma_i^2$, then standardize $Z = (\\text{limit} - \\mu)/\\sigma$.\n\n## Traps\n- Rejecting a valid PDF because $f(x) > 1$ (only the integral must equal 1).\n- Subtracting variances for $X - Y$ or adding standard deviations linearly instead of root-sum-square.\n- Forgetting $\\text{Var}(aX + b) = a^2\\text{Var}(X)$ or forgetting to rescale $\\lambda t$ in Poisson problems.\n- Assuming $P(T > \\text{MTBF}) = 0.50$ for Exponential lifetimes (it is $e^{-1} = 36.8\\%$, not $50\\%$) or declaring $(X, Y)$ independent on a triangular support.\n\n## Sanity check\n- Mean $\\mu$ lies inside the support; $\\sigma^2 > 0$; $R(t)$ decreases from 1 to 0 with $R(\\eta) = 0.3679$; and $\\sigma_{X-Y} > \\max(\\sigma_X, \\sigma_Y)$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "RV1F1",
+          "type": "recall",
+          "ask": "Normalization condition and FTC bridge between a continuous PDF $f(x)$ and CDF $F(x)$",
+          "reveal": "$$\\int_{-\\infty}^{\\infty} f(x)\\,dx = 1, \\qquad F(x) = \\int_{-\\infty}^{x} f(t)\\,dt, \\qquad f(x) = \\frac{dF(x)}{dx}$$ with $f(x) \\ge 0$ for all $x$."
+        },
+        {
+          "id": "RV1F2",
+          "type": "recall",
+          "ask": "Law of the Unconscious Statistician (LOTUS) and computational variance shortcut",
+          "reveal": "$$E[g(X)] = \\sum_x g(x)p(x) \\quad \\text{or} \\quad \\int_{-\\infty}^{\\infty} g(x)f(x)\\,dx, \\qquad \\sigma^2 = E[X^2] - \\mu^2$$"
+        },
+        {
+          "id": "RV1F3",
+          "type": "recall",
+          "ask": "Mean, variance, and standard deviation of a linear transformation $Y = aX + b$",
+          "reveal": "$$E[aX + b] = aE[X] + b, \\qquad \\text{Var}(aX + b) = a^2\\text{Var}(X), \\qquad \\text{SD}(aX + b) = |a|\\,\\sigma_X$$"
+        },
+        {
+          "id": "RV1F4",
+          "type": "recall",
+          "ask": "Chebyshev's theorem lower bound for $k > 1$",
+          "reveal": "$$P(|X - \\mu| < k\\sigma) \\ge 1 - \\frac{1}{k^2}$$ (equivalently, tail probability $P(|X - \\mu| \\ge k\\sigma) \\le 1/k^2$)."
+        },
+        {
+          "id": "RV1F5",
+          "type": "recall",
+          "ask": "Moment generating function $M_X(t)$ and how it extracts the $k$-th raw moment",
+          "reveal": "$$M_X(t) = E[e^{tX}], \\qquad E[X^k] = \\left.\\frac{d^k M_X(t)}{dt^k}\\right|_{t=0}$$"
+        },
+        {
+          "id": "RV1F6",
+          "type": "recall",
+          "ask": "Hypergeometric PMF, mean, and variance for sample $n$ from lot $N$ with $K$ defectives",
+          "reveal": "$$h(x; N, n, K) = \\frac{\\binom{K}{x}\\binom{N-K}{n-x}}{\\binom{N}{n}}, \\quad \\mu = n\\frac{K}{N}, \\quad \\sigma^2 = n\\frac{K}{N}\\left(1 - \\frac{K}{N}\\right)\\frac{N-n}{N-1}$$"
+        },
+        {
+          "id": "RV1F7",
+          "type": "recall",
+          "ask": "Negative Binomial PMF, mean, and variance for total trials $x$ until the $r$-th success",
+          "reveal": "$$b^*(x; r, p) = \\binom{x-1}{r-1} p^r q^{x-r} \\quad (x \\ge r), \\qquad \\mu = \\frac{r}{p}, \\qquad \\sigma^2 = \\frac{rq}{p^2}$$"
+        },
+        {
+          "id": "RV1F8",
+          "type": "recall",
+          "ask": "Scaled Poisson PMF, mean, and variance for rate $\\lambda$ over interval $t$",
+          "reveal": "$$P(X = x) = \\frac{(\\lambda t)^x e^{-\\lambda t}}{x!} \\quad (x = 0, 1, 2, \\dots), \\qquad \\mu = \\sigma^2 = \\lambda t$$"
+        },
+        {
+          "id": "RV1F9",
+          "type": "recall",
+          "ask": "Continuous Uniform $U(a, b)$ PDF, mean, and variance",
+          "reveal": "$$f(x) = \\frac{1}{b-a} \\quad (a \\le x \\le b), \\qquad \\mu = \\frac{a+b}{2}, \\qquad \\sigma^2 = \\frac{(b-a)^2}{12}$$"
+        },
+        {
+          "id": "RV1F10",
+          "type": "recall",
+          "ask": "Inverse Normal quantile formula and Lognormal CDF when $\\ln X \\sim N(\\theta, \\omega^2)$",
+          "reveal": "$$x = \\mu + z\\sigma, \\qquad P(X \\le x) = \\Phi\\!\\left(\\frac{\\ln x - \\theta}{\\omega}\\right) \\quad (x > 0)$$"
+        },
+        {
+          "id": "RV1F11",
+          "type": "recall",
+          "ask": "Weibull reliability $R(t)$, hazard rate $h(t)$, and rated life $t_p$ (such as $B_{10}$)",
+          "reveal": "$$R(t) = \\exp\\!\\left[-\\left(\\frac{t}{\\eta}\\right)^\\beta\\right], \\quad h(t) = \\frac{\\beta}{\\eta}\\left(\\frac{t}{\\eta}\\right)^{\\beta-1}, \\quad t_p = \\eta\\bigl[-\\ln(1-p)\\bigr]^{1/\\beta}$$"
+        },
+        {
+          "id": "RV1F12",
+          "type": "recall",
+          "ask": "Mean and standard deviation of a difference $C = X - Y$ of independent random variables",
+          "reveal": "$$\\mu_{X-Y} = \\mu_X - \\mu_Y, \\qquad \\sigma_{X-Y}^2 = \\sigma_X^2 + \\sigma_Y^2, \\qquad \\sigma_{X-Y} = \\sqrt{\\sigma_X^2 + \\sigma_Y^2}$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "RV1P1",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "min": 1.6,
+              "max": 4.0,
+              "step": 0.2
+            },
+            "a_frac": {
+              "min": 0.15,
+              "max": 0.4,
+              "step": 0.05
+            },
+            "b_frac": {
+              "min": 0.6,
+              "max": 0.85,
+              "step": 0.05
+            }
+          },
+          "calc": {
+            "k": "6 / (L^3)",
+            "a": "a_frac * L",
+            "b": "b_frac * L",
+            "Fa": "3*(a/L)^2 - 2*(a/L)^3",
+            "Fb": "3*(b/L)^2 - 2*(b/L)^3",
+            "P_ab": "Fb - Fa",
+            "med": "L / 2"
+          },
+          "ensure": [
+            "b > a",
+            "P_ab > 0.2",
+            "P_ab < 0.95"
+          ],
+          "stem": "The radial alignment error $X$ (in mm) of a stamped bracket follows the PDF $f(x) = k\\,x({{L:1}} - x)$ for $0 \\le x \\le {{L:1}}$, and $f(x) = 0$ elsewhere.",
+          "parts": [
+            {
+              "ask": "Find the normalization constant $k$ (in $\\text{mm}^{-3}$).",
+              "hint": "Set $\\int_0^L k\\,x(L - x)\\,dx = k L^3 / 6 = 1$.",
+              "work": "$k = \\frac{6}{L^3} = \\frac{6}{({{L:1}})^3} = {{k:4}}\\text{ mm}^{-3}$",
+              "answers": [
+                {
+                  "label": "k",
+                  "value": "k",
+                  "unit": "mm^-3",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Compute $P({{a:2}} \\le X \\le {{b:2}})$.",
+              "hint": "Integrate $F(x) = k(Lx^2/2 - x^3/3) = 3(x/L)^2 - 2(x/L)^3$, then compute $F(b) - F(a)$.",
+              "work": "$F({{b:2}}) = {{Fb:5}},\\; F({{a:2}}) = {{Fa:5}} \\implies P = {{Fb:5}} - {{Fa:5}} = {{P_ab:4}}$",
+              "answers": [
+                {
+                  "label": "P",
+                  "value": "P_ab",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find the median alignment error $\\tilde{x}$ (in mm).",
+              "hint": "The PDF $k\\,x(L-x)$ is symmetric about the midpoint of $[0, L]$.",
+              "work": "$\\tilde{x} = L/2 = {{L:1}}/2 = {{med:2}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "Median",
+                  "value": "med",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "RV1P2",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "min": 1.4,
+              "max": 4.0,
+              "step": 0.2
+            },
+            "c0": {
+              "min": 300,
+              "max": 900,
+              "step": 50
+            },
+            "c1": {
+              "min": 120,
+              "max": 320,
+              "step": 20
+            }
+          },
+          "calc": {
+            "mu": "0.75 * L",
+            "EX2": "0.6 * (L^2)",
+            "var_x": "EX2 - mu^2",
+            "sig": "sqrt(var_x)",
+            "EY": "c0 + c1 * mu",
+            "SDY": "c1 * sig"
+          },
+          "ensure": [
+            "var_x > 0",
+            "SDY > 10"
+          ],
+          "stem": "Brake-pad wear depth $X$ (in mm) after 20,000 km has the PDF $f(x) = \\frac{3}{({{L:1}})^3} x^2$ for $0 \\le x \\le {{L:1}}$, and $0$ elsewhere. Refurbishment cost is $Y = {{c0}} + {{c1}}X$ (in PHP).",
+          "parts": [
+            {
+              "ask": "Find the mean wear depth $\\mu$ and standard deviation $\\sigma$ (in mm).",
+              "hint": "Compute $E[X] = \\frac{3}{4}L$ and $E[X^2] = \\frac{3}{5}L^2$, then $\\sigma = \\sqrt{E[X^2] - \\mu^2}$.",
+              "work": "$\\mu = 0.75({{L:1}}) = {{mu:3}}\\text{ mm}$; $E[X^2] = 0.6({{L:1}})^2 = {{EX2:4}}$; $\\sigma = \\sqrt{{{EX2:4}} - ({{mu:3}})^2} = {{sig:4}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "mu",
+                  "value": "mu",
+                  "unit": "mm",
+                  "dp": 3
+                },
+                {
+                  "label": "sigma",
+                  "value": "sig",
+                  "unit": "mm",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find the expected refurbishment cost $E[Y]$ and its standard deviation $\\text{SD}(Y)$ (in PHP).",
+              "hint": "Use $E[c_0 + c_1 X] = c_0 + c_1 \\mu$ and $\\text{SD}(c_0 + c_1 X) = |c_1|\\sigma$.",
+              "work": "$E[Y] = {{c0}} + {{c1}}({{mu:3}}) = {{EY:2}}\\text{ PHP}$; $\\text{SD}(Y) = {{c1}}({{sig:4}}) = {{SDY:2}}\\text{ PHP}$",
+              "answers": [
+                {
+                  "label": "E[Y]",
+                  "value": "EY",
+                  "unit": "PHP",
+                  "dp": 2
+                },
+                {
+                  "label": "SD(Y)",
+                  "value": "SDY",
+                  "unit": "PHP",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "RV1P3",
+          "type": "numeric",
+          "vars": {
+            "N": {
+              "min": 30,
+              "max": 80,
+              "step": 5
+            },
+            "K": {
+              "min": 4,
+              "max": 12,
+              "step": 1
+            }
+          },
+          "calc": {
+            "G": "N - K",
+            "C_N_5": "N*(N-1)*(N-2)*(N-3)*(N-4)/120",
+            "C_G_5": "G*(G-1)*(G-2)*(G-3)*(G-4)/120",
+            "C_G_4": "G*(G-1)*(G-2)*(G-3)/24",
+            "P0": "C_G_5 / C_N_5",
+            "P1": "K * C_G_4 / C_N_5",
+            "P_acc": "P0 + P1",
+            "mu": "5 * K / N",
+            "var_x": "5 * (K / N) * (1 - K / N) * (N - 5) / (N - 1)"
+          },
+          "ensure": [
+            "G >= 15",
+            "P_acc > 0.10",
+            "P_acc < 0.99"
+          ],
+          "stem": "A shipment of $N = {{N}}$ hydraulic valves contains $K = {{K}}$ defective units. An inspector draws $n = 5$ valves without replacement and accepts the lot if at most 1 defective valve is found ($X \\le 1$).",
+          "parts": [
+            {
+              "ask": "Find the lot acceptance probability $P(X \\le 1)$.",
+              "hint": "Use the Hypergeometric PMF: $P(X \\le 1) = P(X=0) + P(X=1)$.",
+              "work": "$P(0) = \\frac{\\binom{{{G}}}{5}}{\\binom{{{N}}}{5}} = {{P0:4}}$, $P(1) = \\frac{\\binom{{{K}}}{1}\\binom{{{G}}}{4}}{\\binom{{{N}}}{5}} = {{P1:4}} \\implies P(X \\le 1) = {{P_acc:4}}$",
+              "answers": [
+                {
+                  "label": "P(X<=1)",
+                  "value": "P_acc",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Compute the mean $\\mu$ and variance $\\sigma^2$ of the number of defectives $X$ in the sample.",
+              "hint": "$\\mu = n(K/N)$ and $\\sigma^2 = n(K/N)(1 - K/N)\\frac{N-n}{N-1}$.",
+              "work": "$\\mu = 5({{K}}/{{N}}) = {{mu:3}}$, $\\sigma^2 = {{mu:3}}(1 - {{K}}/{{N}})\\frac{{{N}}-5}{{{N}}-1} = {{var_x:4}}$",
+              "answers": [
+                {
+                  "label": "mu",
+                  "value": "mu",
+                  "unit": "valves",
+                  "dp": 3
+                },
+                {
+                  "label": "sigma^2",
+                  "value": "var_x",
+                  "unit": "valves^2",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "RV1P4",
+          "type": "numeric",
+          "vars": {
+            "p": {
+              "min": 0.4,
+              "max": 0.88,
+              "step": 0.04
+            },
+            "x": {
+              "pick": [
+                4,
+                5,
+                6,
+                7,
+                8
+              ]
+            }
+          },
+          "calc": {
+            "q": "1 - p",
+            "comb": "(x - 1) * (x - 2) / 2",
+            "P_x": "comb * (p^3) * (q^(x - 3))",
+            "mu": "3 / p",
+            "var_x": "3 * q / (p^2)"
+          },
+          "ensure": [
+            "P_x > 0.005",
+            "P_x < 0.60"
+          ],
+          "stem": "Each weld on a pressure pipe passes ultrasonic inspection independently with probability $p = {{p:2}}$.",
+          "parts": [
+            {
+              "ask": "Find the probability that the 3rd passing weld occurs on weld number {{x}}.",
+              "hint": "Negative Binomial with $r = 3$: $P(X = x) = \\binom{x-1}{2} p^3 (1-p)^{x-3}$.",
+              "work": "$P(X = {{x}}) = \\binom{{{x}}-1}{2}({{p:2}})^3({{q:2}})^{{{x}}-3} = ({{comb}})({{p:2}})^3({{q:2}})^{{{x}}-3} = {{P_x:4}}$",
+              "answers": [
+                {
+                  "label": "P(X=x)",
+                  "value": "P_x",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find the expected number of welds $\\mu$ and variance $\\sigma^2$ needed to obtain 3 passing welds.",
+              "hint": "Under the total-trials convention, $\\mu = r/p$ and $\\sigma^2 = rq/p^2$.",
+              "work": "$\\mu = 3/{{p:2}} = {{mu:3}}\\text{ welds}$; $\\sigma^2 = 3({{q:2}})/({{p:2}})^2 = {{var_x:4}}\\text{ welds}^2$",
+              "answers": [
+                {
+                  "label": "mu",
+                  "value": "mu",
+                  "unit": "welds",
+                  "dp": 3
+                },
+                {
+                  "label": "sigma^2",
+                  "value": "var_x",
+                  "unit": "welds^2",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "RV1P5",
+          "type": "numeric",
+          "vars": {
+            "lam": {
+              "min": 0.2,
+              "max": 0.8,
+              "step": 0.05
+            },
+            "t": {
+              "min": 3.0,
+              "max": 8.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "mu": "lam * t",
+            "P0": "exp(-mu)",
+            "P1": "mu * exp(-mu)",
+            "P2": "(mu^2) * exp(-mu) / 2",
+            "P_le2": "P0 + P1 + P2",
+            "P_ge3": "1 - P_le2"
+          },
+          "ensure": [
+            "mu >= 0.8",
+            "mu <= 5.0"
+          ],
+          "stem": "Radiographic inspection of a boiler seam shows an average of $\\lambda = {{lam:2}}\\text{ flaws/m}$. You inspect a seam of length $t = {{t:1}}\\text{ m}$.",
+          "parts": [
+            {
+              "ask": "Compute $P(X = 0)$ and $P(X \\le 2)$ for the number of flaws $X$ on this seam.",
+              "hint": "Rescale $\\mu = \\lambda t$ first, then sum $P(X=x) = \\mu^x e^{-\\mu}/x!$ for $x = 0, 1, 2$.",
+              "work": "$\\mu = ({{lam:2}})({{t:1}}) = {{mu:3}}$; $P(0) = e^{-{{mu:3}}} = {{P0:4}}$; $P(X \\le 2) = {{P0:4}} + {{P1:4}} + {{P2:4}} = {{P_le2:4}}$",
+              "answers": [
+                {
+                  "label": "P(X=0)",
+                  "value": "P0",
+                  "unit": "",
+                  "dp": 4
+                },
+                {
+                  "label": "P(X<=2)",
+                  "value": "P_le2",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find the probability of observing at least 3 flaws, $P(X \\ge 3)$.",
+              "hint": "Use the complement rule: $P(X \\ge 3) = 1 - P(X \\le 2)$.",
+              "work": "$P(X \\ge 3) = 1 - {{P_le2:4}} = {{P_ge3:4}}$",
+              "answers": [
+                {
+                  "label": "P(X>=3)",
+                  "value": "P_ge3",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "RV1P6",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "min": 450,
+              "max": 600,
+              "step": 10
+            },
+            "sig": {
+              "min": 2.0,
+              "max": 8.0,
+              "step": 0.5
+            },
+            "dx": {
+              "pick": [
+                -4,
+                -2,
+                0,
+                2,
+                4,
+                8,
+                12
+              ]
+            }
+          },
+          "calc": {
+            "mu": "L + 1.96 * sig",
+            "x_chk": "L + dx",
+            "Z_chk": "(x_chk - mu) / sig"
+          },
+          "ensure": [
+            "abs(Z_chk) > 0.1"
+          ],
+          "stem": "A lubricant filling machine dispenses normally distributed volume with standard deviation $\\sigma = {{sig:1}}\\text{ mL}$. You must set the mean $\\mu$ so that only $2.5\\%$ of bottles contain less than ${{L}}\\text{ mL}$ (use $z = -1.96$).",
+          "parts": [
+            {
+              "ask": "Find the required mean volume setting $\\mu$ (in mL).",
+              "hint": "Solve $(L - \\mu)/\\sigma = -1.96$ for $\\mu$.",
+              "work": "$\\mu = {{L}} + (1.96)({{sig:1}}) = {{mu:2}}\\text{ mL}$",
+              "answers": [
+                {
+                  "label": "mu",
+                  "value": "mu",
+                  "unit": "mL",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "With the machine set at that mean $\\mu$, compute the standard normal score $Z$ of a bottle measured at ${{x_chk:1}}\\text{ mL}$ (include the sign).",
+              "hint": "$Z = (x - \\mu)/\\sigma$.",
+              "work": "$Z = ({{x_chk:1}} - {{mu:2}})/{{sig:1}} = {{Z_chk:3}}$",
+              "answers": [
+                {
+                  "label": "Z",
+                  "value": "Z_chk",
+                  "unit": "",
+                  "dp": 3,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "RV1P7",
+          "type": "numeric",
+          "vars": {
+            "beta": {
+              "pick": [
+                1.2,
+                1.5,
+                1.8,
+                2.0,
+                2.5
+              ]
+            },
+            "eta": {
+              "min": 6000,
+              "max": 18000,
+              "step": 1000
+            },
+            "t_frac": {
+              "pick": [
+                0.25,
+                0.3,
+                0.4,
+                0.5,
+                0.6
+              ]
+            }
+          },
+          "calc": {
+            "t": "eta * t_frac",
+            "R_t": "exp(-(t / eta)^beta)",
+            "B10": "eta * (-ln(0.90))^(1 / beta)",
+            "B50": "eta * (-ln(0.50))^(1 / beta)"
+          },
+          "ensure": [
+            "R_t > 0.30",
+            "R_t < 0.96",
+            "B10 > 500"
+          ],
+          "stem": "A rolling-element bearing's fatigue life follows a Weibull distribution with shape parameter $\\beta = {{beta:1}}$ and characteristic life $\\eta = {{eta}}\\text{ h}$.",
+          "parts": [
+            {
+              "ask": "Compute the bearing's reliability $R(t)$ at $t = {{t:0}}\\text{ h}$.",
+              "hint": "$R(t) = \\exp[-(t/\\eta)^\\beta]$.",
+              "work": "$R({{t:0}}) = \\exp\\bigl[-({{t:0}}/{{eta}})^{{{beta:1}}}\\bigr] = {{R_t:4}}$",
+              "answers": [
+                {
+                  "label": "R(t)",
+                  "value": "R_t",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Compute the $B_{10}$ life ($90\\%$ reliability) and median life $B_{50}$ ($50\\%$ reliability) in hours.",
+              "hint": "Use $t_p = \\eta[-\\ln(1 - p)]^{1/\\beta}$ with $1 - p = 0.90$ for $B_{10}$ and $0.50$ for $B_{50}$.",
+              "work": "$B_{10} = {{eta}}[-\\ln(0.90)]^{1/{{beta:1}}} = {{B10:1}}\\text{ h}$; $B_{50} = {{eta}}[-\\ln(0.50)]^{1/{{beta:1}}} = {{B50:1}}\\text{ h}$",
+              "answers": [
+                {
+                  "label": "B10",
+                  "value": "B10",
+                  "unit": "h",
+                  "dp": 1
+                },
+                {
+                  "label": "B50",
+                  "value": "B50",
+                  "unit": "h",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "RV1P8",
+          "type": "numeric",
+          "vars": {
+            "mu_S": {
+              "min": 40.0,
+              "max": 60.0,
+              "step": 5.0
+            },
+            "gap": {
+              "min": 0.03,
+              "max": 0.08,
+              "step": 0.005
+            },
+            "sig_B": {
+              "min": 0.012,
+              "max": 0.028,
+              "step": 0.004
+            },
+            "sig_S": {
+              "min": 0.01,
+              "max": 0.025,
+              "step": 0.005
+            }
+          },
+          "calc": {
+            "mu_B": "mu_S + gap",
+            "mu_C": "mu_B - mu_S",
+            "sig_C": "sqrt(sig_B^2 + sig_S^2)",
+            "Z_int": "(0 - mu_C) / sig_C"
+          },
+          "ensure": [
+            "Z_int < -0.5",
+            "Z_int > -5.0"
+          ],
+          "stem": "A machined housing bore has diameter $D_B \\sim N({{mu_B:3}}\\text{ mm}, {{sig_B:3}}^2\\text{ mm}^2)$ and an independent mating shaft has diameter $D_S \\sim N({{mu_S:2}}\\text{ mm}, {{sig_S:3}}^2\\text{ mm}^2)$. Diametral clearance is $C = D_B - D_S$.",
+          "parts": [
+            {
+              "ask": "Find the mean clearance $\\mu_C$ and standard deviation $\\sigma_C$ (in mm).",
+              "hint": "For $C = D_B - D_S$, subtract means but add variances: $\\sigma_C = \\sqrt{\\sigma_B^2 + \\sigma_S^2}$.",
+              "work": "$\\mu_C = {{mu_B:3}} - {{mu_S:2}} = {{mu_C:3}}\\text{ mm}$; $\\sigma_C = \\sqrt{({{sig_B:3}})^2 + ({{sig_S:3}})^2} = {{sig_C:4}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "mu_C",
+                  "value": "mu_C",
+                  "unit": "mm",
+                  "dp": 3
+                },
+                {
+                  "label": "sigma_C",
+                  "value": "sig_C",
+                  "unit": "mm",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Compute the standard normal $Z$-score corresponding to zero clearance ($C = 0$, the interference threshold).",
+              "hint": "$Z = (0 - \\mu_C)/\\sigma_C$.",
+              "work": "$Z = (0 - {{mu_C:3}})/{{sig_C:4}} = {{Z_int:3}}$",
+              "answers": [
+                {
+                  "label": "Z",
+                  "value": "Z_int",
+                  "unit": "",
+                  "dp": 3,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "RV1T1",
+          "type": "recall",
+          "ask": "Random variable ($X$) and its support",
+          "reveal": "A real-valued function $X: S \\to \\mathbb{R}$ assigning a unique real number to each sample-space outcome; its support is the set of possible values it can take (countable for discrete, interval for continuous)."
+        },
+        {
+          "id": "RV1T2",
+          "type": "recall",
+          "ask": "Probability mass function (PMF) vs. probability density function (PDF)",
+          "reveal": "A PMF $p(x) = P(X=x)$ gives direct point probabilities for discrete variables ($\\sum p(x)=1$); a PDF $f(x)$ gives probability per unit width in $(\\text{units of } X)^{-1}$ so probability is the integral over an interval."
+        },
+        {
+          "id": "RV1T3",
+          "type": "recall",
+          "ask": "Cumulative distribution function (CDF) $F(x)$",
+          "reveal": "$F(x) = P(X \\le x)$, non-decreasing from $0$ to $1$; it is a right-continuous step function for discrete variables and a smooth integral with $f(x) = F'(x)$ for continuous variables."
+        },
+        {
+          "id": "RV1T4",
+          "type": "recall",
+          "ask": "Quantile ($x_p$) and median ($\\tilde{x}$)",
+          "reveal": "The $p$-th quantile $x_p$ satisfies $F(x_p) = p$; setting $p = 0.50$ gives the median $\\tilde{x}$ that splits the distribution into two equal $50\\%$ halves."
+        },
+        {
+          "id": "RV1T5",
+          "type": "recall",
+          "ask": "Moment generating function (MGF)",
+          "reveal": "$M_X(t) = E[e^{tX}]$; its $k$-th derivative at $t=0$ gives $E[X^k]$, it uniquely identifies a distribution, and MGFs of independent random variables multiply when summed."
+        },
+        {
+          "id": "RV1T6",
+          "type": "recall",
+          "ask": "Finite population correction (FPC) factor",
+          "reveal": "The factor $\\frac{N-n}{N-1} < 1$ in the Hypergeometric variance that captures the reduced spread of without-replacement sampling compared with Binomial sampling."
+        },
+        {
+          "id": "RV1T7",
+          "type": "recall",
+          "ask": "Memoryless property",
+          "reveal": "Past survival does not change future failure odds: $P(X > s + t \\mid X > s) = P(X > t)$. It is unique to the Geometric (discrete) and Exponential (continuous) distributions."
+        },
+        {
+          "id": "RV1T8",
+          "type": "recall",
+          "ask": "Continuity correction ($\\pm 0.5$)",
+          "reveal": "The half-unit shift applied when approximating a discrete Binomial or Poisson probability with a continuous Normal integral so each integer bar $k$ spans $[k - 0.5, k + 0.5]$."
+        },
+        {
+          "id": "RV1T9",
+          "type": "recall",
+          "ask": "Lognormal distribution",
+          "reveal": "A strictly positive, right-skewed continuous distribution where $W = \\ln X \\sim N(\\theta, \\omega^2)$, typical of multiplicative effects like fatigue crack growth or corrosion pit depth."
+        },
+        {
+          "id": "RV1T10",
+          "type": "recall",
+          "ask": "Reliability function $R(t)$ and hazard rate $h(t)$",
+          "reveal": "$R(t) = P(T > t) = 1 - F(t)$ is survival probability past time $t$; $h(t) = f(t)/R(t)$ is the instantaneous conditional failure rate given survival up to $t$."
+        },
+        {
+          "id": "RV1T11",
+          "type": "recall",
+          "ask": "Weibull characteristic life ($\\eta$) and $B_{10}$ life",
+          "reveal": "Characteristic life $\\eta$ is the scale where $R(\\eta) = e^{-1} \\approx 36.8\\%$ ($63.2\\%$ failed) for any $\\beta$; $B_{10}$ life is the operating time where $10\\%$ have failed ($90\\%$ reliability)."
+        },
+        {
+          "id": "RV1T12",
+          "type": "recall",
+          "ask": "Joint, marginal, and conditional continuous PDFs",
+          "reveal": "$f(x,y)$ gives 2D probability volume; integrating out one variable yields the marginal $f_X(x)$ or $f_Y(y)$; dividing gives the conditional density $f_{Y \\mid X}(y \\mid x) = f(x,y)/f_X(x)$."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "RV1C1",
+          "type": "recall",
+          "ask": "Can a valid continuous PDF $f(x)$ take values greater than $1$? Why?",
+          "reveal": "Yes. $f(x)$ is a probability density (probability per unit width), not a probability; it is valid as long as $f(x) \\ge 0$ everywhere and $\\int_{-\\infty}^{\\infty} f(x)\\,dx = 1$ (for example, $f(x)=4$ on $[0, 0.25]$)."
+        },
+        {
+          "id": "RV1C2",
+          "type": "recall",
+          "ask": "Why do endpoint inequalities matter for discrete CDFs but not for continuous CDFs?",
+          "reveal": "For continuous variables $P(X = c) = 0$, so strict and inclusive inequalities give the same area $F(b) - F(a)$; for discrete variables point masses $p(a)$ can be nonzero, so $P(a \\le X \\le b) = F(b) - F(a) + p(a)$."
+        },
+        {
+          "id": "RV1C3",
+          "type": "recall",
+          "ask": "When should you use Chebyshev's theorem instead of the Empirical Rule ($68\\%$ to $95\\%$ to $99.7\\%$)?",
+          "reveal": "Use Chebyshev's theorem when the distribution shape is unknown or skewed; it is distribution-free and conservative (at least $75\\%$ within $\\mu \\pm 2\\sigma$), whereas the Empirical Rule applies only to bell-shaped Normal curves."
+        },
+        {
+          "id": "RV1C4",
+          "type": "recall",
+          "ask": "When can the Binomial approximate the Hypergeometric, and when can the Poisson approximate the Binomial?",
+          "reveal": "Binomial approximates Hypergeometric when sampling is small relative to the lot ($n \\le 0.05 N$); Poisson approximates Binomial when $n \\ge 20$ and $p \\le 0.05$ (or $n \\ge 100$ and $np \\le 10$)."
+        },
+        {
+          "id": "RV1C5",
+          "type": "recall",
+          "ask": "How do you decide whether to add or subtract $0.5$ in a Normal continuity correction?",
+          "reveal": "Ask whether integer $k$ is included or excluded: expand the interval outward by $0.5$ to include bar $k$ ($P(X \\le k) \\to k + 0.5$, $P(X \\ge k) \\to k - 0.5$) and shrink inward by $0.5$ to exclude it."
+        },
+        {
+          "id": "RV1C6",
+          "type": "recall",
+          "ask": "Does an Exponentially distributed component have a $50\\%$ chance of surviving past its MTBF?",
+          "reveal": "No. Because the Exponential PDF is right-skewed, $P(T > \\text{MTBF}) = e^{-1} = 36.8\\%$, while the median life ($50\\%$ survival) is $\\tilde{t} = (\\ln 2)\\,\\text{MTBF} \\approx 0.693\\,\\text{MTBF}$."
+        },
+        {
+          "id": "RV1C7",
+          "type": "recall",
+          "ask": "How does the Erlang-$r$ waiting time connect to the Poisson distribution?",
+          "reveal": "The waiting time $T_r$ until the $r$-th Poisson arrival exceeds $t$ if and only if fewer than $r$ arrivals occur in $[0, t]$, giving $P(T_r > t) = P(N(t) \\le r - 1) = \\sum_{k=0}^{r-1} (\\lambda t)^k e^{-\\lambda t}/k!$."
+        },
+        {
+          "id": "RV1C8",
+          "type": "recall",
+          "ask": "How does the Weibull shape parameter $\\beta$ map to the three regimes of the bathtub curve?",
+          "reveal": "$\\beta < 1$ gives a decreasing hazard rate (infant mortality), $\\beta = 1$ gives a constant hazard rate (random failures, identical to Exponential), and $\\beta > 1$ gives an increasing hazard rate (wear-out fatigue)."
+        },
+        {
+          "id": "RV1C9",
+          "type": "recall",
+          "ask": "If $f(x, y) = c\\,x\\,y$ factors into a function of $x$ times a function of $y$ on the triangle $0 \\le y \\le x \\le 2$, are $X$ and $Y$ independent?",
+          "reveal": "No. Independence requires both a separable density formula and a rectangular support; on a triangular domain, the value of $X$ restricts the allowed range of $Y$, so they are dependent."
+        },
+        {
+          "id": "RV1C10",
+          "type": "recall",
+          "ask": "Why do variances add for a clearance difference $C = D_B - D_S$, and why is root-sum-square strictly smaller than worst-case stack-up?",
+          "reveal": "Because $(-1)^2 = +1$, $\\text{Var}(D_B - D_S) = \\sigma_B^2 + \\sigma_S^2$ for independent parts; combining standard deviations by RSS ($\\sqrt{\\sigma_B^2 + \\sigma_S^2}$) is strictly smaller than linear worst-case $\\sigma_B + \\sigma_S$ because extremes rarely occur simultaneously."
+        }
+      ]
+    }
+  ]
+}

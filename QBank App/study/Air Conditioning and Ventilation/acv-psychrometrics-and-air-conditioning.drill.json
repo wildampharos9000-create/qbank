@@ -1,0 +1,862 @@
+{
+  "id": "acv-psychrometrics-and-air-conditioning",
+  "title": "Psychrometrics and Air Conditioning Processes",
+  "lesson": "Psychrometrics and Air Conditioning Processes",
+  "subject": "Air Conditioning and Ventilation",
+  "reviewer": "Psychrometrics and Air Conditioning Processes - Reviewer",
+  "solvingGuide": "## Spot it\n- Moist air properties: humidity ratio, relative humidity, dew point, partial pressure, enthalpy.\n- Room load and mixing: sensible heat factor (SHF), recirculated air, outside ventilation air, bypass factor (ADP).\n- Cooling towers and dryers: range, approach, tower efficiency, make-up water, wet-basis vs. dry-basis moisture.\n\n## 3-Minute Steps\n1. **Properties:** Get $P_{sat}$ at $t_{db}$, compute $P_v = \\mathrm{RH}\\,P_{sat}$, then $w = 0.622\\,P_v/(P_t - P_v)$ and $h = 1.0\\,t + w\\,h_g$.\n2. **Room + Outside Air:** Find $m_s$ from $Q_s = m_s c_p (t_2 - t_1)$, find supply $h_1$ from $Q_T = m_s(h_2 - h_1)$, mix streams for $h_4 = (m_o h_3 + m_r h_2)/m_s$, then $Q = m_s(h_4 - h_1)$ and $Q_v = m_o(h_3 - h_1)$.\n3. **Coil Bypass:** $\\mathrm{BF} = (t_2 - t_{ADP})/(t_1 - t_{ADP})$; for $n$ identical rows, $\\mathrm{BF}_n = \\mathrm{BF}_1^n$.\n4. **Cooling Tower:** Get $t_{wb1}$, use $e = (t_3 - t_4)/(t_3 - t_{wb1})$, equate $m_a(h_2 - h_1) = m_w c_p (t_3 - t_4)$ ($c_p = 4.187$), then make-up $m_5 = m_a(w_2 - w_1)$.\n5. **Dryer:** Keep bone-dry solid mass constant between feed and product, find moisture removed, then $m_a = \\text{moisture}/(w_3 - w_2)$.\n\n## Traps\n- Always use the exact barometric pressure given (100, 101, 101.2, or 101.325 kPa).\n- 1 TR = 3.516 kW (do not round to 3.5).\n- Watch the outside-air base: 20% of supply air ($m_o = 0.20\\,m_s$) vs. 25% of recirculated air ($m_o = 0.25\\,m_r$).\n- Cooling tower approach is always to the entering-air wet bulb ($t_4 - t_{wb1}$), never dry bulb.\n- Dryer moisture content is wet basis (over gross weight); regain is dry basis (over bone-dry solid).\n\n## Sanity check\n- Room $w$ is 0.005 to 0.025 kg/kg; SHF and BF lie between 0 and 1.\n- Mixed-air enthalpy lies between the two stream enthalpies, closer to the heavier stream.\n- Cooling tower $t_4 > t_{wb1}$, and make-up water is typically 1% to 3% of circulating water flow.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "PSY1F1",
+          "type": "recall",
+          "ask": "Dalton's law of partial pressures for moist air",
+          "reveal": "$$P_t = P_a + P_v$$ where $P_t$ is total barometric pressure, $P_a$ is partial pressure of dry air, and $P_v$ is partial pressure of water vapor (all in kPa)."
+        },
+        {
+          "id": "PSY1F2",
+          "type": "recall",
+          "ask": "Humidity ratio $w$ in terms of vapor pressure $P_v$ and total pressure $P_t$",
+          "reveal": "$$w = 0.622\\,\\frac{P_v}{P_t - P_v}$$ in kg vapor per kg dry air (0.622 is the molecular mass ratio $18/29$)."
+        },
+        {
+          "id": "PSY1F3",
+          "type": "recall",
+          "ask": "Vapor partial pressure $P_v$ solved from humidity ratio $w$ and total pressure $P_t$",
+          "reveal": "$$P_v = \\frac{P_t\\,w}{0.622 + w}$$ in the same pressure units as $P_t$ (kPa)."
+        },
+        {
+          "id": "PSY1F4",
+          "type": "recall",
+          "ask": "Relative humidity $\\mathrm{RH}$ and degree of saturation $\\mu$",
+          "reveal": "$$\\mathrm{RH} = \\frac{P_v}{P_{sat}} \\qquad \\mu = \\frac{w}{w_{sat}}$$ where $P_{sat}$ and $w_{sat}$ are evaluated at the dry-bulb temperature $t_{db}$."
+        },
+        {
+          "id": "PSY1F5",
+          "type": "recall",
+          "ask": "Specific volume $v$ of moist air per kg of dry air",
+          "reveal": "$$v = \\frac{R_a T}{P_a} = \\frac{R_a T}{P_t - P_v}$$ with $R_a = 0.287\\text{ kJ/(kg}\\cdot\\text{K)}$, $T$ in K, and pressures in kPa (gives $\\text{m}^3/\\text{kg dry air}$)."
+        },
+        {
+          "id": "PSY1F6",
+          "type": "recall",
+          "ask": "Specific enthalpy $h$ of moist air (board exam convention and ASHRAE form)",
+          "reveal": "Board convention: $$h = 1.0\\,t + w\\,h_g$$ ASHRAE form: $$h = 1.006\\,t + w(2501 + 1.86\\,t)$$ in kJ/kg dry air, with $t$ in $^{\\circ}\\text{C}$ and $h_g$ at $t_{db}$."
+        },
+        {
+          "id": "PSY1F7",
+          "type": "recall",
+          "ask": "Room sensible heat $Q_s$, latent heat $Q_L$, total heat $Q_T$, and Sensible Heat Factor ($\\mathrm{SHF}$)",
+          "reveal": "$$Q_s = m_s c_p (t_2 - t_1), \\quad Q_L = m_s (w_2 - w_1) h_v, \\quad Q_T = Q_s + Q_L = m_s(h_2 - h_1), \\quad \\mathrm{SHF} = \\frac{Q_s}{Q_s + Q_L}$$ with $h_v \\approx 2442\\text{ kJ/kg}$ and $c_p \\approx 1.0$ to $1.0062\\text{ kJ/(kg}\\cdot\\text{K)}$."
+        },
+        {
+          "id": "PSY1F8",
+          "type": "recall",
+          "ask": "Adiabatic mixing balances for two moist-air streams (1 and 2) forming stream 3",
+          "reveal": "$$m_1 + m_2 = m_3, \\qquad m_1 h_1 + m_2 h_2 = m_3 h_3, \\qquad m_1 w_1 + m_2 w_2 = m_3 w_3$$ plus the close dry-bulb approximation $m_1 t_1 + m_2 t_2 \\approx m_3 t_3$."
+        },
+        {
+          "id": "PSY1F9",
+          "type": "recall",
+          "ask": "Air-conditioning coil capacity, moisture removed, ventilation load $Q_v$, and ton of refrigeration",
+          "reveal": "$$Q = m_s(h_4 - h_1), \\quad \\dot{m}_w = m_s(w_4 - w_1), \\quad Q_v = m_o(h_3 - h_1), \\quad 1\\text{ TR} = 3.516\\text{ kW}$$ (12,000 Btu/h at 1 Btu = 1.055 kJ)."
+        },
+        {
+          "id": "PSY1F10",
+          "type": "recall",
+          "ask": "Coil bypass factor ($\\mathrm{BF}$), contact factor, and $n$-row bypass factor",
+          "reveal": "$$\\mathrm{BF} = \\frac{t_2 - t_{ADP}}{t_1 - t_{ADP}}, \\qquad \\text{Contact factor} = 1 - \\mathrm{BF}, \\qquad \\mathrm{BF}_n = (\\mathrm{BF}_1)^n$$ where $t_1$ is on-coil, $t_2$ is off-coil, and $t_{ADP}$ is apparatus dew point (mean coil temperature)."
+        },
+        {
+          "id": "PSY1F11",
+          "type": "recall",
+          "ask": "Cooling tower range, approach, and efficiency $e$",
+          "reveal": "$$\\text{Range} = t_3 - t_4, \\qquad \\text{Approach} = t_4 - t_{wb1}, \\qquad e = \\frac{t_3 - t_4}{t_3 - t_{wb1}} = \\frac{\\text{Range}}{\\text{Range} + \\text{Approach}}$$ where $t_3$ is hot water in, $t_4$ is cold water out, and $t_{wb1}$ is entering-air wet bulb."
+        },
+        {
+          "id": "PSY1F12",
+          "type": "recall",
+          "ask": "Cooling tower heat balance, make-up water balance, and dryer moisture balance",
+          "reveal": "Tower heat: $$m_a(h_2 - h_1) = m_w c_p (t_3 - t_4)$$ ($c_p = 4.187\\text{ kJ/(kg}\\cdot\\text{K)}$). Tower make-up: $$m_5 = m_a(w_2 - w_1)$$ Dryer moisture removed: $$m_4 - m_5 = m_a(w_3 - w_2)$$ with bone-dry solid mass conserved."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "PSY1P1",
+          "type": "numeric",
+          "vars": {
+            "t": {
+              "min": 24,
+              "max": 38,
+              "step": 1
+            },
+            "RH": {
+              "min": 45,
+              "max": 85,
+              "step": 5
+            },
+            "P": {
+              "pick": [
+                100,
+                101,
+                101.2,
+                101.325,
+                102
+              ]
+            }
+          },
+          "calc": {
+            "Psat": "round(0.61121*exp((18.678 - t/234.5)*(t/(257.14 + t))), 3)",
+            "hg": "round(2501.3 + 1.82*t, 1)",
+            "Pv": "(RH/100)*Psat",
+            "w": "0.622*Pv/(P - Pv)",
+            "h": "1.0*t + w*hg"
+          },
+          "ensure": [
+            "Pv > 0.5",
+            "P - Pv > 85",
+            "w > 0.005",
+            "w < 0.05"
+          ],
+          "stem": "Moist air is at {{t}} °C dry-bulb and {{RH}}% relative humidity at a barometric pressure of {{P}} kPa. At {{t}} °C, the saturation pressure is $P_{sat} = {{Psat:3}}$ kPa and saturated-vapor enthalpy is $h_g = {{hg:1}}$ kJ/kg. Use the board convention $h = 1.0\\,t + w\\,h_g$.",
+          "parts": [
+            {
+              "ask": "Find the vapor partial pressure $P_v$ in kPa and the humidity ratio $w$ in kg vapor/kg dry air.",
+              "hint": "$P_v = \\mathrm{RH}\\,P_{sat}$ and $w = 0.622\\,P_v/(P - P_v)$.",
+              "work": "$P_v = ({{RH}}/100)({{Psat:3}}) = {{Pv:3}}\\text{ kPa}$; $w = 0.622({{Pv:3}})/({{P}} - {{Pv:3}}) = {{w:4}}\\text{ kg/kg}$.",
+              "answers": [
+                {
+                  "label": "Pv",
+                  "value": "Pv",
+                  "unit": "kPa",
+                  "dp": 3
+                },
+                {
+                  "label": "w",
+                  "value": "w",
+                  "unit": "kg/kg",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find the specific enthalpy $h$ of the moist air in kJ/kg dry air.",
+              "hint": "$h = 1.0\\,t + w\\,h_g$.",
+              "work": "$h = {{t}} + ({{w:4}})({{hg:1}}) = {{h:2}}\\text{ kJ/kg}$.",
+              "answers": [
+                {
+                  "label": "h",
+                  "value": "h",
+                  "unit": "kJ/kg",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PSY1P2",
+          "type": "numeric",
+          "vars": {
+            "t2": {
+              "min": 23,
+              "max": 28,
+              "step": 1
+            },
+            "t1": {
+              "min": 12,
+              "max": 17,
+              "step": 1
+            },
+            "Vdot": {
+              "min": 3.0,
+              "max": 10.0,
+              "step": 0.5
+            },
+            "P": {
+              "pick": [
+                100,
+                101,
+                101.325
+              ]
+            },
+            "QL": {
+              "min": 15,
+              "max": 60,
+              "step": 3
+            }
+          },
+          "calc": {
+            "T1": "t1 + 273",
+            "m": "P*Vdot/(0.287*T1)",
+            "Qs": "m*1.005*(t2 - t1)",
+            "SHF": "100*Qs/(Qs + QL)"
+          },
+          "ensure": [
+            "t2 - t1 >= 7",
+            "Qs > 25",
+            "SHF > 40",
+            "SHF < 92"
+          ],
+          "stem": "A room is maintained at {{t2}} °C db. Supply air enters at {{Vdot:1}} $\\text{m}^3/\\text{s}$ and {{t1}} °C db at a barometric pressure of {{P}} kPa. The room also has a latent heat load of {{QL}} kW. Take $R_a = 0.287$ kJ/(kg·K), $T = t + 273$, and $c_p = 1.005$ kJ/(kg·K).",
+          "parts": [
+            {
+              "ask": "Find the sensible heat absorbed $Q_s$ in kW.",
+              "hint": "Find mass flow $m = P\\dot{V}/(R_a T_1)$, then $Q_s = m c_p (t_2 - t_1)$.",
+              "work": "$m = ({{P}})({{Vdot:1}})/(0.287 \\times {{T1}}) = {{m:3}}\\text{ kg/s}$; $Q_s = ({{m:3}})(1.005)({{t2}} - {{t1}}) = {{Qs:2}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "Qs",
+                  "value": "Qs",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the Sensible Heat Factor (SHF) in percent.",
+              "hint": "$\\mathrm{SHF} = Q_s/(Q_s + Q_L) \\times 100\\%$.",
+              "work": "$\\mathrm{SHF} = 100 \\times {{Qs:2}}/({{Qs:2}} + {{QL}}) = {{SHF:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "SHF",
+                  "value": "SHF",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PSY1P3",
+          "type": "numeric",
+          "vars": {
+            "mr": {
+              "min": 6,
+              "max": 16,
+              "step": 1
+            },
+            "mo": {
+              "min": 1.5,
+              "max": 5.0,
+              "step": 0.5
+            },
+            "tr": {
+              "min": 22,
+              "max": 26,
+              "step": 1
+            },
+            "to": {
+              "min": 31,
+              "max": 37,
+              "step": 1
+            },
+            "hr": {
+              "min": 48,
+              "max": 56,
+              "step": 1
+            },
+            "ho": {
+              "min": 80,
+              "max": 96,
+              "step": 2
+            },
+            "hs": {
+              "min": 36,
+              "max": 44,
+              "step": 1
+            }
+          },
+          "calc": {
+            "ms": "mr + mo",
+            "tmix": "(mr*tr + mo*to)/ms",
+            "hmix": "(mr*hr + mo*ho)/ms",
+            "Q": "ms*(hmix - hs)"
+          },
+          "ensure": [
+            "mr > mo",
+            "hmix - hs > 10"
+          ],
+          "stem": "In an air-handling unit, {{mr}} kg/s of recirculated air at {{tr}} °C db ($h_r = {{hr}}$ kJ/kg) mixes adiabatically with {{mo:1}} kg/s of outside air at {{to}} °C db ($h_o = {{ho}}$ kJ/kg) before entering the cooling coil. Conditioned air leaves the coil at $h_s = {{hs}}$ kJ/kg.",
+          "parts": [
+            {
+              "ask": "Find the mixed-air dry-bulb temperature $t_{mix}$ in °C and mixed enthalpy $h_{mix}$ in kJ/kg.",
+              "hint": "Use mass-weighted averages: $t_{mix} = (m_r t_r + m_o t_o)/m_s$ and $h_{mix} = (m_r h_r + m_o h_o)/m_s$.",
+              "work": "$m_s = {{mr}} + {{mo:1}} = {{ms:1}}\\text{ kg/s}$; $t_{mix} = ({{mr}} \\times {{tr}} + {{mo:1}} \\times {{to}})/{{ms:1}} = {{tmix:2}}\\text{ }^\\circ\\text{C}$; $h_{mix} = ({{mr}} \\times {{hr}} + {{mo:1}} \\times {{ho}})/{{ms:1}} = {{hmix:2}}\\text{ kJ/kg}$.",
+              "answers": [
+                {
+                  "label": "tmix",
+                  "value": "tmix",
+                  "unit": "°C",
+                  "dp": 2
+                },
+                {
+                  "label": "hmix",
+                  "value": "hmix",
+                  "unit": "kJ/kg",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the required conditioner cooling capacity $Q$ in kW.",
+              "hint": "$Q = m_s(h_{mix} - h_s)$.",
+              "work": "$Q = ({{ms:1}})({{hmix:2}} - {{hs}}) = {{Q:2}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "Q",
+                  "value": "Q",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PSY1P4",
+          "type": "numeric",
+          "vars": {
+            "t2": {
+              "min": 24,
+              "max": 27,
+              "step": 1
+            },
+            "t1": {
+              "min": 13,
+              "max": 16,
+              "step": 1
+            },
+            "Qs": {
+              "min": 90,
+              "max": 180,
+              "step": 10
+            },
+            "QL": {
+              "min": 30,
+              "max": 65,
+              "step": 5
+            },
+            "oaPct": {
+              "pick": [
+                15,
+                20,
+                25,
+                30
+              ]
+            },
+            "h2": {
+              "min": 50,
+              "max": 56,
+              "step": 1
+            },
+            "h3": {
+              "min": 80,
+              "max": 92,
+              "step": 2
+            }
+          },
+          "calc": {
+            "ms": "Qs/(1.0*(t2 - t1))",
+            "QT": "Qs + QL",
+            "h1": "h2 - QT/ms",
+            "mo": "(oaPct/100)*ms",
+            "mr": "ms - mo",
+            "h4": "(mo*h3 + mr*h2)/ms",
+            "Q_kW": "ms*(h4 - h1)",
+            "Q_TR": "Q_kW/3.516",
+            "Qv": "mo*(h3 - h1)"
+          },
+          "ensure": [
+            "t2 - t1 >= 9",
+            "h1 > 30",
+            "h1 < 44",
+            "Q_TR > 35",
+            "Q_TR < 150"
+          ],
+          "stem": "An assembly hall is held at {{t2}} °C db ($h_2 = {{h2}}$ kJ/kg) and supplied with air at {{t1}} °C db. The room has a sensible load of {{Qs}} kW and a latent load of {{QL}} kW. Outside air at $h_3 = {{h3}}$ kJ/kg makes up {{oaPct}}% by mass of the total supply air, with the balance recirculated from the room. Use $c_p = 1.0$ kJ/(kg·K) and $1\\text{ TR} = 3.516\\text{ kW}$.",
+          "parts": [
+            {
+              "ask": "Find the supply air mass flow $m_s$ in kg/s and the supply enthalpy $h_1$ in kJ/kg.",
+              "hint": "Find $m_s = Q_s/[1.0(t_2 - t_1)]$, then $h_1 = h_2 - (Q_s + Q_L)/m_s$.",
+              "work": "$m_s = {{Qs}}/({{t2}} - {{t1}}) = {{ms:3}}\\text{ kg/s}$; $h_1 = {{h2}} - {{QT}}/{{ms:3}} = {{h1:2}}\\text{ kJ/kg}$.",
+              "answers": [
+                {
+                  "label": "ms",
+                  "value": "ms",
+                  "unit": "kg/s",
+                  "dp": 3
+                },
+                {
+                  "label": "h1",
+                  "value": "h1",
+                  "unit": "kJ/kg",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the refrigeration capacity in TR and the ventilation load $Q_v$ in kW.",
+              "hint": "$h_4 = (m_o h_3 + m_r h_2)/m_s$, $Q = m_s(h_4 - h_1)/3.516$, and $Q_v = m_o(h_3 - h_1)$.",
+              "work": "$m_o = ({{oaPct}}/100)({{ms:3}}) = {{mo:3}}\\text{ kg/s}$; $h_4 = {{h4:2}}\\text{ kJ/kg}$; $Q = ({{ms:3}})({{h4:2}} - {{h1:2}})/3.516 = {{Q_TR:2}}\\text{ TR}$; $Q_v = ({{mo:3}})({{h3}} - {{h1:2}}) = {{Qv:2}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "Q",
+                  "value": "Q_TR",
+                  "unit": "TR",
+                  "dp": 2
+                },
+                {
+                  "label": "Qv",
+                  "value": "Qv",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PSY1P5",
+          "type": "numeric",
+          "vars": {
+            "t1": {
+              "min": 28,
+              "max": 36,
+              "step": 1
+            },
+            "t2": {
+              "min": 15,
+              "max": 23,
+              "step": 1
+            },
+            "tadp": {
+              "min": 8,
+              "max": 13,
+              "step": 1
+            },
+            "n": {
+              "pick": [
+                2,
+                3,
+                4,
+                5,
+                6
+              ]
+            }
+          },
+          "calc": {
+            "BF1": "(t2 - tadp)/(t1 - tadp)",
+            "CF1": "1 - BF1",
+            "BFn": "BF1^n"
+          },
+          "ensure": [
+            "t2 - tadp >= 3",
+            "t1 - t2 >= 5",
+            "BF1 > 0.15",
+            "BF1 < 0.75"
+          ],
+          "stem": "Air enters a single-row cooling coil at {{t1}} °C db and leaves at {{t2}} °C db. The apparatus dew point (mean coil surface temperature) is {{tadp}} °C.",
+          "parts": [
+            {
+              "ask": "Find the single-row bypass factor $\\mathrm{BF}_1$ and contact factor $\\mathrm{CF}_1$.",
+              "hint": "$\\mathrm{BF}_1 = (t_2 - t_{ADP})/(t_1 - t_{ADP})$ and $\\mathrm{CF}_1 = 1 - \\mathrm{BF}_1$.",
+              "work": "$\\mathrm{BF}_1 = ({{t2}} - {{tadp}})/({{t1}} - {{tadp}}) = {{BF1:3}}$; $\\mathrm{CF}_1 = 1 - {{BF1:3}} = {{CF1:3}}$.",
+              "answers": [
+                {
+                  "label": "BF1",
+                  "value": "BF1",
+                  "unit": "",
+                  "dp": 3
+                },
+                {
+                  "label": "CF1",
+                  "value": "CF1",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "If {{n}} identical rows are placed in series, find the overall bypass factor $\\mathrm{BF}_n$.",
+              "hint": "$\\mathrm{BF}_n = (\\mathrm{BF}_1)^n$.",
+              "work": "$\\mathrm{BF}_n = ({{BF1:3}})^{{n}} = {{BFn:4}}$.",
+              "answers": [
+                {
+                  "label": "BFn",
+                  "value": "BFn",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PSY1P6",
+          "type": "numeric",
+          "vars": {
+            "t3": {
+              "min": 44,
+              "max": 58,
+              "step": 1
+            },
+            "twb": {
+              "min": 22,
+              "max": 28,
+              "step": 1
+            },
+            "eff": {
+              "min": 55,
+              "max": 75,
+              "step": 5
+            },
+            "Qrej": {
+              "min": 450,
+              "max": 1200,
+              "step": 50
+            }
+          },
+          "calc": {
+            "rng": "(eff/100)*(t3 - twb)",
+            "t4": "t3 - rng",
+            "app": "t4 - twb",
+            "mw": "Qrej/(4.187*rng)"
+          },
+          "ensure": [
+            "t3 - twb >= 18",
+            "app >= 4",
+            "mw > 5",
+            "mw < 40"
+          ],
+          "stem": "A cooling tower with {{eff}}% efficiency cools hot condenser water entering at {{t3}} °C when the entering-air wet-bulb temperature is {{twb}} °C. The condenser rejects {{Qrej}} kW to the circulating water ($c_p = 4.187$ kJ/(kg·K)).",
+          "parts": [
+            {
+              "ask": "Find the cold water leaving temperature $t_4$ in °C and the approach in °C.",
+              "hint": "$\\text{Range} = e(t_3 - t_{wb1})$, $t_4 = t_3 - \\text{Range}$, and $\\text{Approach} = t_4 - t_{wb1}$.",
+              "work": "$\\text{Range} = ({{eff}}/100)({{t3}} - {{twb}}) = {{rng:2}}\\text{ }^\\circ\\text{C}$; $t_4 = {{t3}} - {{rng:2}} = {{t4:2}}\\text{ }^\\circ\\text{C}$; $\\text{Approach} = {{t4:2}} - {{twb}} = {{app:2}}\\text{ }^\\circ\\text{C}$.",
+              "answers": [
+                {
+                  "label": "t4",
+                  "value": "t4",
+                  "unit": "°C",
+                  "dp": 2
+                },
+                {
+                  "label": "Approach",
+                  "value": "app",
+                  "unit": "°C",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the required circulating water mass flow rate $m_w$ in kg/s.",
+              "hint": "$Q = m_w c_p (t_3 - t_4)$ with $c_p = 4.187$ kJ/(kg·K).",
+              "work": "$m_w = {{Qrej}}/(4.187 \\times {{rng:2}}) = {{mw:2}}\\text{ kg/s}$.",
+              "answers": [
+                {
+                  "label": "mw",
+                  "value": "mw",
+                  "unit": "kg/s",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PSY1P7",
+          "type": "numeric",
+          "vars": {
+            "mw": {
+              "min": 120000,
+              "max": 320000,
+              "step": 20000
+            },
+            "t3": {
+              "min": 34,
+              "max": 44,
+              "step": 1
+            },
+            "t4": {
+              "min": 18,
+              "max": 26,
+              "step": 1
+            },
+            "h1": {
+              "min": 22,
+              "max": 36,
+              "step": 2
+            },
+            "h2": {
+              "min": 78,
+              "max": 98,
+              "step": 2
+            },
+            "w1": {
+              "min": 0.003,
+              "max": 0.008,
+              "step": 0.001
+            },
+            "w2": {
+              "min": 0.02,
+              "max": 0.03,
+              "step": 0.002
+            }
+          },
+          "calc": {
+            "ma": "mw*4.187*(t3 - t4)/(h2 - h1)",
+            "m5": "ma*(w2 - w1)",
+            "pct": "100*m5/mw"
+          },
+          "ensure": [
+            "t3 - t4 >= 10",
+            "t3 - t4 <= 20",
+            "h2 - h1 >= 45",
+            "w2 - w1 >= 0.014",
+            "pct >= 1.0",
+            "pct <= 3.5"
+          ],
+          "stem": "A cooling tower cools {{mw}} kg/h of water from {{t3}} °C to {{t4}} °C ($c_p = 4.187$ kJ/(kg·K)). Air enters at $h_1 = {{h1}}$ kJ/kg, $w_1 = {{w1:4}}$ kg/kg and leaves at $h_2 = {{h2}}$ kJ/kg, $w_2 = {{w2:4}}$ kg/kg.",
+          "parts": [
+            {
+              "ask": "Find the required dry-air mass flow rate $m_a$ in kg/h.",
+              "hint": "Equate water heat lost and air heat gained: $m_w c_p (t_3 - t_4) = m_a(h_2 - h_1)$.",
+              "work": "$m_a = ({{mw}})(4.187)({{t3}} - {{t4}})/({{h2}} - {{h1}}) = {{ma:1}}\\text{ kg/h}$.",
+              "answers": [
+                {
+                  "label": "ma",
+                  "value": "ma",
+                  "unit": "kg/h",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the make-up water flow $m_5$ in kg/h and the percent of water flow lost as make-up.",
+              "hint": "$m_5 = m_a(w_2 - w_1)$ and $\\%\\text{ make-up} = 100\\,m_5/m_w$.",
+              "work": "$m_5 = ({{ma:1}})({{w2:4}} - {{w1:4}}) = {{m5:1}}\\text{ kg/h}$; $\\%\\text{ make-up} = 100({{m5:1}})/{{mw}} = {{pct:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "m5",
+                  "value": "m5",
+                  "unit": "kg/h",
+                  "dp": 1
+                },
+                {
+                  "label": "Make-up",
+                  "value": "pct",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PSY1P8",
+          "type": "numeric",
+          "vars": {
+            "mfeed": {
+              "min": 600,
+              "max": 2000,
+              "step": 100
+            },
+            "mc1": {
+              "min": 40,
+              "max": 70,
+              "step": 5
+            },
+            "mc2": {
+              "min": 4,
+              "max": 12,
+              "step": 2
+            },
+            "w2": {
+              "min": 0.01,
+              "max": 0.02,
+              "step": 0.002
+            },
+            "w3": {
+              "min": 0.06,
+              "max": 0.14,
+              "step": 0.01
+            }
+          },
+          "calc": {
+            "solidFrac": "(100 - mc1)/100",
+            "prodPerFeed": "solidFrac/((100 - mc2)/100)",
+            "wPerFeed": "1 - prodPerFeed",
+            "wPerFinal": "wPerFeed/prodPerFeed",
+            "mwater": "mfeed*wPerFeed",
+            "ma": "mwater/(w3 - w2)"
+          },
+          "ensure": [
+            "mc1 - mc2 >= 30",
+            "w3 - w2 >= 0.04"
+          ],
+          "stem": "Wet copra enters a dryer at {{mfeed}} kg/h with {{mc1}}% moisture content (wet basis) and leaves with {{mc2}}% moisture content (wet basis). Drying air enters the chamber at $w_2 = {{w2:3}}$ kg/kg and exhausts at $w_3 = {{w3:3}}$ kg/kg.",
+          "parts": [
+            {
+              "ask": "Find the water removed per kg of original wet feed and per kg of final dried product.",
+              "hint": "Keep dry solid constant: per 1 kg feed, final product $x = (1 - \\mathrm{mc}_1)/(1 - \\mathrm{mc}_2)$, water removed $= 1 - x$, and per kg final $= (1 - x)/x$.",
+              "work": "Dry solid per kg feed $= {{solidFrac:2}}$ kg; final product $x = {{solidFrac:2}}/(1 - {{mc2}}/100) = {{prodPerFeed:3}}$ kg; water per kg original $= 1 - {{prodPerFeed:3}} = {{wPerFeed:3}}$ kg/kg; water per kg final $= {{wPerFeed:3}}/{{prodPerFeed:3}} = {{wPerFinal:3}}$ kg/kg.",
+              "answers": [
+                {
+                  "label": "Per original",
+                  "value": "wPerFeed",
+                  "unit": "kg/kg",
+                  "dp": 3
+                },
+                {
+                  "label": "Per final",
+                  "value": "wPerFinal",
+                  "unit": "kg/kg",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the required dry-air mass flow rate $m_a$ in kg/h.",
+              "hint": "Total moisture removed is $m_f \\times (1 - x)$, then $m_a = m_w/(w_3 - w_2)$.",
+              "work": "$m_w = ({{mfeed}})({{wPerFeed:3}}) = {{mwater:1}}\\text{ kg/h}$; $m_a = {{mwater:1}}/({{w3:3}} - {{w2:3}}) = {{ma:1}}\\text{ kg/h}$.",
+              "answers": [
+                {
+                  "label": "ma",
+                  "value": "ma",
+                  "unit": "kg/h",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "PSY1T1",
+          "type": "recall",
+          "ask": "Moist air, saturated air, and unsaturated air",
+          "reveal": "Moist air is a binary mixture of dry air and water vapor. Saturated air holds saturated vapor so any temperature drop condenses moisture; unsaturated air holds superheated vapor."
+        },
+        {
+          "id": "PSY1T2",
+          "type": "recall",
+          "ask": "Humidity ratio ($w$)",
+          "reveal": "The mass of water vapor per unit mass of dry air in a moist-air mixture (kg vapor/kg dry air)."
+        },
+        {
+          "id": "PSY1T3",
+          "type": "recall",
+          "ask": "Relative humidity ($\\mathrm{RH}$)",
+          "reveal": "The ratio of the actual partial pressure of water vapor $P_v$ to the saturation pressure $P_{sat}$ at the same dry-bulb temperature."
+        },
+        {
+          "id": "PSY1T4",
+          "type": "recall",
+          "ask": "Dew-point temperature ($t_{dp}$)",
+          "reveal": "The saturation temperature corresponding to the actual vapor partial pressure $P_v$, where moisture begins to condense upon constant-pressure cooling."
+        },
+        {
+          "id": "PSY1T5",
+          "type": "recall",
+          "ask": "Wet-bulb depression",
+          "reveal": "The difference between dry-bulb and wet-bulb temperatures ($t_{db} - t_{wb}$). It drops to zero at saturation, where $t_{db} = t_{wb} = t_{dp}$."
+        },
+        {
+          "id": "PSY1T6",
+          "type": "recall",
+          "ask": "Sensible Heat Factor ($\\mathrm{SHF}$) and room ratio line",
+          "reveal": "$\\mathrm{SHF}$ is the ratio of sensible heat load to total heat load, $Q_s/(Q_s + Q_L)$. A fixed room $\\mathrm{SHF}$ sets the slope of the room ratio line on the psychrometric chart, on which the supply state must lie."
+        },
+        {
+          "id": "PSY1T7",
+          "type": "recall",
+          "ask": "Apparatus Dew Point ($\\mathrm{ADP}$) and Bypass Factor ($\\mathrm{BF}$)",
+          "reveal": "ADP is the idealized uniform surface temperature (mean coil temperature) of a cooling coil on the saturation line; BF is the fraction of air passing through the coil untouched."
+        },
+        {
+          "id": "PSY1T8",
+          "type": "recall",
+          "ask": "Cooling tower Range and Approach",
+          "reveal": "Range is the water temperature drop across the tower ($t_3 - t_4$). Approach is how close the leaving cold water gets to the entering-air wet bulb ($t_4 - t_{wb1}$), always positive in practice."
+        },
+        {
+          "id": "PSY1T9",
+          "type": "recall",
+          "ask": "Cooling tower make-up water",
+          "reveal": "The fresh water added to replace water evaporated into the airstream ($m_5 = m_3 - m_4 = m_a(w_2 - w_1)$), typically 1% to 3% of the circulating water flow."
+        },
+        {
+          "id": "PSY1T10",
+          "type": "recall",
+          "ask": "Bone-dry weight, Regain, and Moisture content (in dryers)",
+          "reveal": "Bone-dry weight is the constant solid mass after complete drying. Regain is moisture over bone-dry weight (dry basis, can exceed 100%); moisture content is moisture over gross weight (wet basis, always below 100%)."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "PSY1C1",
+          "type": "recall",
+          "ask": "Why does relative humidity rise during sensible cooling even though humidity ratio $w$ does not change?",
+          "reveal": "Vapor partial pressure $P_v$ stays fixed because $w$ is constant, while saturation pressure $P_{sat}$ falls as dry-bulb temperature drops, so $\\mathrm{RH} = P_v/P_{sat}$ rises until it hits 100% at the dew point."
+        },
+        {
+          "id": "PSY1C2",
+          "type": "recall",
+          "ask": "On a psychrometric chart, which direction does each process move: sensible heating, cooling and dehumidifying, evaporative cooling (cooling and humidifying), and chemical dehumidification (heating and dehumidifying)?",
+          "reveal": "Sensible heating moves right (constant $w$); cooling and dehumidifying moves down and left; evaporative cooling moves up and left (near constant wet bulb); chemical dehumidification moves down and right."
+        },
+        {
+          "id": "PSY1C3",
+          "type": "recall",
+          "ask": "In an adiabatic mixing plenum, which balances are exact and why is the dry-bulb temperature balance only approximate?",
+          "reveal": "Dry-air mass, energy ($h$), and moisture ($w$) balances are exact. The dry-bulb temperature average is approximate because the specific heat $c_p$ of moist air varies slightly with humidity ratio $w$."
+        },
+        {
+          "id": "PSY1C4",
+          "type": "recall",
+          "ask": "How does a high SHF (near 1) compare to a low SHF in real buildings?",
+          "reveal": "A high SHF indicates a mostly dry sensible cooling job such as an office, whereas a low SHF indicates a large latent moisture load such as a theater or kitchen."
+        },
+        {
+          "id": "PSY1C5",
+          "type": "recall",
+          "ask": "What is the trap between '20% of extracted/supply air is outside air' and 'outside air is 25% of recirculated air'?",
+          "reveal": "They use different mass bases: 20% of supply air means $m_o = 0.20\\,m_s$, whereas 25% of recirculated air means $m_o = 0.25\\,m_r$, so $m_s = m_o + 4 m_o = 5 m_o$ (also 20% of supply)."
+        },
+        {
+          "id": "PSY1C6",
+          "type": "recall",
+          "ask": "How does adding identical rows to a cooling coil change its bypass factor, and how do commercial and residential BF values compare?",
+          "reveal": "Each row multiplies the bypass fraction, so $n$ rows give $\\mathrm{BF}_n = (\\mathrm{BF}_1)^n$, lowering BF and improving coil contact. Large commercial coils run about 10% BF, while residential units run about 35%."
+        },
+        {
+          "id": "PSY1C7",
+          "type": "recall",
+          "ask": "Why can a cooling tower cool water below the entering air's dry-bulb temperature, but never below its wet-bulb temperature?",
+          "reveal": "Evaporative cooling drives the water temperature toward the entering air's wet-bulb temperature, not the dry bulb. Because approach ($t_4 - t_{wb1}$) is always positive in practice, tower efficiency stays below 100%."
+        },
+        {
+          "id": "PSY1C8",
+          "type": "recall",
+          "ask": "In dryer calculations, why is water removed per kg of final dried product larger than water removed per kg of original wet feed?",
+          "reveal": "The final dried product weighs less than the original wet feed (only the bone-dry solid plus small residual moisture remains), so dividing the same removed water mass by the smaller final product mass gives a larger ratio."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1010 @@
+{
+  "id": "melem-gears-and-gear-trains",
+  "title": "Gears and Gear Trains",
+  "lesson": "Gears and Gear Trains",
+  "subject": "Machine Elements",
+  "reviewer": "Gears and Gear Trains - Reviewer",
+  "solvingGuide": "## Spot it\n- Spur geometry: tooth count $N$, module $m$ or diametral pitch $P_d$, pitch/outside/root diameters, circular or base pitch, center distance $C$, or simple speed ratio.\n- Contact and center-distance shift: path of approach/recess, length of action, arc of contact, contact ratio $m_c$, or new operating pressure angle $\\phi'$ after changing $C$.\n- Interference: minimum pinion teeth against a rack or gear ratio $m_G$, largest mating gear $N_{g,\\max}$, or no-interference check.\n- Helical, bevel, and worm kinematics: normal vs. transverse pitch/angle, bevel pitch angles $\\gamma, \\Gamma$ and cone distance $A_0$, worm lead angle $\\lambda$, ratio $N_g/N_t$, efficiency, and self-locking.\n- Gear trains: idler, compound, reverted ($m_{12}(N_1+N_2)=m_{34}(N_3+N_4)$), epicyclic/planetary (tabular or Willis), and automotive differential.\n\n## 3-Minute Steps\n1. Spur geometry: $d = mN = N/P_d$, $p = \\pi m = \\pi/P_d$, $m = 25.4/P_d$ mm, $C = (d_1+d_2)/2$ (external) or $(d_g-d_p)/2$ (internal). Full depth $20^\\circ$: $a = m$, $b = 1.25m$, $c = 0.25m$.\n2. Contact ratio and shift: $r_b = r\\cos\\phi$, $r_a = r + a$, $\\overline{AB} = \\sqrt{r_{a1}^2-r_{b1}^2} + \\sqrt{r_{a2}^2-r_{b2}^2} - C\\sin\\phi$, $m_c = \\overline{AB}/(\\pi m\\cos\\phi)$. Shift: $\\cos\\phi' = (r_{b1}+r_{b2})/C'$, $B \\approx 2\\Delta C\\tan\\phi$.\n3. Interference: rack $N_{\\min} = 2k/\\sin^2\\phi$ ($18$ at $20^\\circ$, $32$ at $14.5^\\circ$ full depth). Ratio $m_G$: use the ratio formula or $r_{a2}^2 \\le r_{b2}^2 + C^2\\sin^2\\phi$.\n4. Helical, bevel, worm: helical $P_t = P_n\\cos\\psi$, $\\tan\\phi_t = \\tan\\phi_n/\\cos\\psi$; bevel $\\tan\\gamma = \\sin\\Sigma/(N_2/N_1+\\cos\\Sigma)$, $\\Gamma = \\Sigma - \\gamma$; worm $L = N_t p_x$, $\\tan\\lambda = L/(\\pi d_w)$, $d_g = N_g p_x/\\pi$, $e = \\tan\\lambda(\\cos\\phi_n - f\\tan\\lambda)/(\\cos\\phi_n\\tan\\lambda + f)$.\n5. Trains and differential: $e = (-1)^k \\prod N_{\\text{driver}}/\\prod N_{\\text{driven}}$ ($k$ external meshes). Planetary: $(n_L - n_a)/(n_F - n_a) = e_{\\text{arm locked}}$ with $N_R = N_S + 2N_P$. Differential: $n_L + n_R = 2n_c$.\n\n## Traps\n- A bare \"pitch of 3\" in English problems is diametral pitch $P_d = 3$ teeth/in, so circular pitch is $\\pi/3$ in ($26.60$ mm).\n- Halve base diameters before summing in $\\cos\\phi' = (r_{b1}+r_{b2})/C'$.\n- Contact ratio divides by base pitch $p_b = p\\cos\\phi$, not circular pitch $p$. Reviewers require $m_c \\ge 1.4$.\n- Helical cutters are specified in the normal plane ($P_n, m_n, \\phi_n$), while pitch diameters use the transverse pitch ($P_t = P_n\\cos\\psi$).\n- Worm velocity ratio is $N_g/N_t$, never $d_g/d_w$. Internal meshes do not reverse rotation, and idler teeth cancel out of $e$.\n- In a planetary train, set the fixed gear's total speed to zero, and add $n_a$ to the planet's relative speed to get its absolute speed.\n\n## Sanity check\n- Standard $20^\\circ$ spur pair ($m=5$ mm, $18/30$ teeth): $C = 120$ mm, $m_c = 1.59$ (typical $1.4$ to $1.8$).\n- Increasing $C$ raises $\\phi'$ and backlash, lowers $m_c$, and leaves velocity ratio unchanged.\n- In a differential, if one wheel stops ($n_1 = 0$), the free wheel spins at $2n_c$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "GGTF1",
+          "type": "recall",
+          "ask": "Velocity ratio of a mating gear pair and center distance $C$ for external vs. internal gears",
+          "reveal": "$$\\frac{\\omega_1}{\\omega_2} = \\frac{n_1}{n_2} = \\frac{N_2}{N_1} = \\frac{r_2}{r_1} = \\frac{r_{b2}}{r_{b1}}$$ External pair: $C = r_1 + r_2 = \\frac{d_1 + d_2}{2}$. Internal pair: $C = r_g - r_p = \\frac{d_g - d_p}{2}$."
+        },
+        {
+          "id": "GGTF2",
+          "type": "recall",
+          "ask": "Module $m$, diametral pitch $P_d$, circular pitch $p$, base pitch $p_b$, and conversion between $m$ and $P_d$",
+          "reveal": "$$m = \\frac{d}{N}\\text{ (mm)}, \\quad P_d = \\frac{N}{d}\\text{ (teeth/in)}, \\quad p = \\pi m = \\frac{\\pi}{P_d}, \\quad m = \\frac{25.4}{P_d}\\text{ mm}$$ Base pitch along the line of action: $p_b = p\\cos\\phi = \\pi m\\cos\\phi$."
+        },
+        {
+          "id": "GGTF3",
+          "type": "recall",
+          "ask": "Involute profile equations: radius $r$ at pressure angle $\\phi$, base radius $r_b$, string length $\\overline{TY}$, and involute function $\\operatorname{inv}\\phi$",
+          "reveal": "$$r_b = r\\cos\\phi, \\qquad r = \\frac{r_b}{\\cos\\phi}, \\qquad \\overline{TY} = r_b\\tan\\phi, \\qquad \\operatorname{inv}\\phi = \\tan\\phi - \\phi$$ where $\\phi$ in $\\operatorname{inv}\\phi$ is in radians."
+        },
+        {
+          "id": "GGTF4",
+          "type": "recall",
+          "ask": "Standard $20^\\circ$ full-depth tooth proportions ($a$, $b$, $c$, whole depth, $d_a$, $d_f$) and backlash $B$ from a center-distance shift $\\Delta C$",
+          "reveal": "$$a = 1.00m, \\quad b = 1.25m, \\quad c = b - a = 0.25m, \\quad \\text{whole depth} = 2.25m$$ Outside diameter $d_a = d + 2a = m(N+2)$, root diameter $d_f = d - 2b$, and backlash $B \\approx 2\\Delta C\\tan\\phi$."
+        },
+        {
+          "id": "GGTF5",
+          "type": "recall",
+          "ask": "Path of approach $\\overline{AP}$, path of recess $\\overline{PB}$, length of action $\\overline{AB}$, arc of contact, and contact ratio $m_c$",
+          "reveal": "$$\\overline{AP} = \\sqrt{r_{a2}^2 - r_{b2}^2} - r_{b2}\\tan\\phi, \\qquad \\overline{PB} = \\sqrt{r_{a1}^2 - r_{b1}^2} - r_{b1}\\tan\\phi$$ $$\\overline{AB} = \\sqrt{r_{a1}^2 - r_{b1}^2} + \\sqrt{r_{a2}^2 - r_{b2}^2} - C\\sin\\phi, \\qquad \\text{arc} = \\frac{\\overline{AB}}{\\cos\\phi}, \\qquad m_c = \\frac{\\overline{AB}}{\\pi m\\cos\\phi}$$"
+        },
+        {
+          "id": "GGTF6",
+          "type": "recall",
+          "ask": "Operating pressure angle $\\phi'$ when an involute gear pair is mounted at a modified center distance $C'$",
+          "reveal": "$$\\cos\\phi' = \\frac{r_{b1} + r_{b2}}{C'} = \\frac{C\\cos\\phi}{C'}$$ The base circles are fixed after cutting, so the velocity ratio remains unchanged."
+        },
+        {
+          "id": "GGTF7",
+          "type": "recall",
+          "ask": "Minimum pinion teeth against a rack $N_{\\min}$, against a gear of ratio $m_G$, largest mating gear $N_{g,\\max}$, and the no-interference condition",
+          "reveal": "$$N_{\\min} = \\frac{2k}{\\sin^2\\phi}, \\qquad N_{p,\\min} = \\frac{2k}{(1+2m_G)\\sin^2\\phi}\\left[m_G + \\sqrt{m_G^2 + (1+2m_G)\\sin^2\\phi}\\right]$$ $$N_{g,\\max} = \\frac{N_p^2\\sin^2\\phi - 4k^2}{4k - 2N_p\\sin^2\\phi}, \\qquad r_{a2}^2 \\le r_{b2}^2 + C^2\\sin^2\\phi$$ with $k = a/m$ ($1$ full depth, $0.8$ stub)."
+        },
+        {
+          "id": "GGTF8",
+          "type": "recall",
+          "ask": "Helical gear pitch, pressure angle, diameter, formative teeth, and face contact ratio relations (helix angle $\\psi$)",
+          "reveal": "$$p_n = p_t\\cos\\psi, \\quad P_t = P_n\\cos\\psi, \\quad m_t = \\frac{m_n}{\\cos\\psi}, \\quad \\tan\\phi_t = \\frac{\\tan\\phi_n}{\\cos\\psi}$$ $$d = \\frac{N}{P_n\\cos\\psi}, \\quad p_x = \\frac{p_t}{\\tan\\psi}, \\quad N' = \\frac{N}{\\cos^3\\psi}, \\quad m_F = \\frac{F}{p_x} = \\frac{F\\sin\\psi}{\\pi m_n}$$"
+        },
+        {
+          "id": "GGTF9",
+          "type": "recall",
+          "ask": "Bevel gear pitch angles $\\gamma$ and $\\Gamma$ (general shaft angle $\\Sigma$ and $90^\\circ$), cone distance $A_0$, face/root angles, and formative teeth $N'$",
+          "reveal": "$$\\tan\\gamma = \\frac{\\sin\\Sigma}{N_2/N_1 + \\cos\\Sigma}, \\quad \\Gamma = \\Sigma - \\gamma \\quad (\\text{at } 90^\\circ:\\ \\tan\\gamma = \\frac{N_1}{N_2})$$ $$A_0 = \\frac{d_1}{2\\sin\\gamma} = \\frac{d_2}{2\\sin\\Gamma}, \\quad \\gamma_o = \\gamma + \\arctan\\frac{a}{A_0}, \\quad \\gamma_R = \\gamma - \\arctan\\frac{b}{A_0}, \\quad N' = \\frac{N}{\\cos\\gamma}$$"
+        },
+        {
+          "id": "GGTF10",
+          "type": "recall",
+          "ask": "Worm gear lead $L$, lead angle $\\lambda$, gear diameter $d_g$, velocity ratio, efficiency $e$, and self-locking limit",
+          "reveal": "$$L = N_t p_x, \\quad \\tan\\lambda = \\frac{L}{\\pi d_w}, \\quad d_g = \\frac{N_g p_x}{\\pi}, \\quad \\frac{n_w}{n_g} = \\frac{N_g}{N_t}$$ $$e = \\frac{\\tan\\lambda(\\cos\\phi_n - f\\tan\\lambda)}{\\cos\\phi_n\\tan\\lambda + f}, \\qquad \\text{self-locking if } \\tan\\lambda \\le \\frac{f}{\\cos\\phi_n}$$"
+        },
+        {
+          "id": "GGTF11",
+          "type": "recall",
+          "ask": "Fixed-axis gear train value $e$ and the coaxial condition for a two-stage reverted gear train",
+          "reveal": "$$e = \\frac{\\omega_{\\text{out}}}{\\omega_{\\text{in}}} = \\frac{n_{\\text{out}}}{n_{\\text{in}}} = (-1)^k \\frac{\\prod N_{\\text{driver}}}{\\prod N_{\\text{driven}}}$$ where $k$ is the number of external meshes. Reverted condition: $m_{12}(N_1 + N_2) = m_{34}(N_3 + N_4)$ (equal modules: $N_1 + N_2 = N_3 + N_4$)."
+        },
+        {
+          "id": "GGTF12",
+          "type": "recall",
+          "ask": "Willis epicyclic equation, planetary coaxial and assembly conditions, and automotive differential wheel-speed equations",
+          "reveal": "$$\\frac{n_L - n_a}{n_F - n_a} = e_{\\text{arm locked}}, \\qquad N_R = N_S + 2N_P, \\qquad \\frac{N_S + N_R}{k} \\in \\mathbb{Z}$$ Differential: $n_L + n_R = 2n_c$, and in a turn of radius $R$ and track $T$: $n_o = n_c(1 + T/(2R))$, $n_i = n_c(1 - T/(2R))$."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "GGTP1",
+          "type": "numeric",
+          "vars": {
+            "m": {
+              "pick": [
+                2,
+                2.5,
+                3,
+                3.5,
+                4,
+                4.5,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                12
+              ]
+            },
+            "N1": {
+              "min": 18,
+              "max": 28,
+              "step": 2
+            },
+            "N2": {
+              "min": 30,
+              "max": 56,
+              "step": 2
+            }
+          },
+          "calc": {
+            "phi": "20",
+            "d1": "m*N1",
+            "d2": "m*N2",
+            "C": "(d1 + d2)/2",
+            "p": "pi*m",
+            "pb": "p*cosd(phi)",
+            "da1": "d1 + 2*m",
+            "df2": "d2 - 2.5*m",
+            "Pd": "25.4/m"
+          },
+          "ensure": [
+            "N2 > N1 + 4"
+          ],
+          "stem": "A standard $20^\\circ$ full-depth external spur gear pair has module $m = {{m}}$ mm, pinion teeth $N_1 = {{N1}}$, and gear teeth $N_2 = {{N2}}$ ($a = m$, $b = 1.25m$).",
+          "parts": [
+            {
+              "ask": "Find the standard center distance $C$ (mm) and the base pitch $p_b$ (mm).",
+              "hint": "$d = mN$, $C = (d_1 + d_2)/2$, and $p_b = \\pi m \\cos\\phi$.",
+              "work": "$d_1 = ({{m}})({{N1}}) = {{d1:1}}\\text{ mm}$, $d_2 = ({{m}})({{N2}}) = {{d2:1}}\\text{ mm}$, $C = ({{d1:1}} + {{d2:1}})/2 = {{C:2}}\\text{ mm}$; $p_b = \\pi({{m}})\\cos 20^\\circ = {{pb:3}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "C",
+                  "value": "C",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "p_b",
+                  "value": "pb",
+                  "unit": "mm",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the pinion outside diameter $d_{a1}$ (mm) and the gear root diameter $d_{f2}$ (mm).",
+              "hint": "$d_a = d + 2a = d + 2m$ and $d_f = d - 2b = d - 2.5m$.",
+              "work": "$d_{a1} = {{d1:1}} + 2({{m}}) = {{da1:2}}\\text{ mm}$; $d_{f2} = {{d2:1}} - 2.5({{m}}) = {{df2:2}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "d_{a1}",
+                  "value": "da1",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "d_{f2}",
+                  "value": "df2",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the equivalent diametral pitch $P_d$ (teeth/in).",
+              "hint": "$P_d = 25.4/m$.",
+              "work": "$P_d = 25.4/{{m}} = {{Pd:3}}\\text{ teeth/in}$",
+              "answers": [
+                {
+                  "label": "P_d",
+                  "value": "Pd",
+                  "unit": "teeth/in",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "GGTP2",
+          "type": "numeric",
+          "vars": {
+            "m": {
+              "pick": [
+                3,
+                4,
+                5,
+                6,
+                8
+              ]
+            },
+            "N1": {
+              "min": 18,
+              "max": 30,
+              "step": 1
+            },
+            "N2": {
+              "min": 26,
+              "max": 54,
+              "step": 2
+            }
+          },
+          "calc": {
+            "phi": "20",
+            "r1": "m*N1/2",
+            "r2": "m*N2/2",
+            "rb1": "r1*cosd(phi)",
+            "rb2": "r2*cosd(phi)",
+            "ra1": "r1 + m",
+            "ra2": "r2 + m",
+            "C": "r1 + r2",
+            "AP": "sqrt(ra2^2 - rb2^2) - rb2*tand(phi)",
+            "PB": "sqrt(ra1^2 - rb1^2) - rb1*tand(phi)",
+            "AB": "AP + PB",
+            "arc": "AB/cosd(phi)",
+            "pb": "pi*m*cosd(phi)",
+            "mc": "AB/pb"
+          },
+          "ensure": [
+            "N2 > N1 + 2",
+            "AP > 0",
+            "PB > 0",
+            "mc > 1.4"
+          ],
+          "stem": "A standard $20^\\circ$ full-depth spur pinion ($N_1 = {{N1}}$ teeth, driver) meshes with a gear ($N_2 = {{N2}}$ teeth) at module $m = {{m}}$ mm ($a = m$).",
+          "parts": [
+            {
+              "ask": "Find the path of approach $\\overline{AP}$ (mm) and the path of recess $\\overline{PB}$ (mm).",
+              "hint": "$\\overline{AP} = \\sqrt{r_{a2}^2 - r_{b2}^2} - r_{b2}\\tan\\phi$ and $\\overline{PB} = \\sqrt{r_{a1}^2 - r_{b1}^2} - r_{b1}\\tan\\phi$.",
+              "work": "$r_{b1} = {{rb1:3}}$, $r_{b2} = {{rb2:3}}$, $r_{a1} = {{ra1:2}}$, $r_{a2} = {{ra2:2}}$ mm; $\\overline{AP} = {{AP:3}}\\text{ mm}$, $\\overline{PB} = {{PB:3}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "AP",
+                  "value": "AP",
+                  "unit": "mm",
+                  "dp": 3
+                },
+                {
+                  "label": "PB",
+                  "value": "PB",
+                  "unit": "mm",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the total length of action $\\overline{AB}$ (mm) and the arc of contact (mm).",
+              "hint": "$\\overline{AB} = \\overline{AP} + \\overline{PB}$ and $\\text{arc} = \\overline{AB}/\\cos\\phi$.",
+              "work": "$\\overline{AB} = {{AP:3}} + {{PB:3}} = {{AB:3}}\\text{ mm}$; $\\text{arc} = {{AB:3}}/\\cos 20^\\circ = {{arc:3}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "AB",
+                  "value": "AB",
+                  "unit": "mm",
+                  "dp": 3
+                },
+                {
+                  "label": "arc",
+                  "value": "arc",
+                  "unit": "mm",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the contact ratio $m_c$.",
+              "hint": "$m_c = \\overline{AB}/p_b = \\overline{AB}/(\\pi m \\cos\\phi)$.",
+              "work": "$p_b = \\pi({{m}})\\cos 20^\\circ = {{pb:3}}\\text{ mm}$; $m_c = {{AB:3}}/{{pb:3}} = {{mc:3}}$",
+              "answers": [
+                {
+                  "label": "m_c",
+                  "value": "mc",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "GGTP3",
+          "type": "numeric",
+          "vars": {
+            "db1": {
+              "min": 140,
+              "max": 260,
+              "step": 10
+            },
+            "db2": {
+              "min": 320,
+              "max": 560,
+              "step": 20
+            },
+            "dC": {
+              "min": 2.0,
+              "max": 8.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "phi": "20",
+            "rb1": "db1/2",
+            "rb2": "db2/2",
+            "C": "(rb1 + rb2)/cosd(phi)",
+            "Cp": "C + dC",
+            "phip": "acos((rb1 + rb2)/Cp)*180/pi",
+            "B": "2*dC*tand(phi)"
+          },
+          "ensure": [
+            "db2 > db1 + 60",
+            "(rb1 + rb2)/Cp < 0.98",
+            "phip > 20.4",
+            "phip < 32"
+          ],
+          "stem": "Two $20^\\circ$ involute spur gears have base-circle diameters $d_{b1} = {{db1}}$ mm and $d_{b2} = {{db2}}$ mm. During assembly, the center distance is increased by $\\Delta C = {{dC:1}}$ mm above the standard center distance.",
+          "parts": [
+            {
+              "ask": "Find the standard center distance $C$ (mm) and the new operating pressure angle $\\phi'$ (degrees).",
+              "hint": "Halve the base diameters first: $C = (r_{b1} + r_{b2})/\\cos\\phi$, $C' = C + \\Delta C$, and $\\cos\\phi' = (r_{b1} + r_{b2})/C'$.",
+              "work": "$r_{b1}+r_{b2} = {{rb1:1}} + {{rb2:1}} = {{C:2}}\\cos 20^\\circ$ mm; $C = {{C:2}}\\text{ mm}$, $C' = {{Cp:2}}\\text{ mm}$; $\\phi' = \\arccos(({{rb1:1}}+{{rb2:1}})/{{Cp:2}}) = {{phip:2}}^\\circ$",
+              "answers": [
+                {
+                  "label": "C",
+                  "value": "C",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "phi'",
+                  "value": "phip",
+                  "unit": "deg",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Estimate the backlash $B$ (mm) introduced by the center-distance increase.",
+              "hint": "$B \\approx 2\\Delta C\\tan\\phi$.",
+              "work": "$B \\approx 2({{dC:1}})\\tan 20^\\circ = {{B:3}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "B",
+                  "value": "B",
+                  "unit": "mm",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "GGTP4",
+          "type": "numeric",
+          "vars": {
+            "m": {
+              "pick": [
+                4,
+                5,
+                6,
+                8
+              ]
+            },
+            "N1": {
+              "min": 16,
+              "max": 24,
+              "step": 1
+            },
+            "N2": {
+              "min": 30,
+              "max": 66,
+              "step": 2
+            },
+            "phi": {
+              "pick": [
+                14.5,
+                20
+              ]
+            }
+          },
+          "calc": {
+            "k": "1",
+            "mG": "N2/N1",
+            "s2": "sind(phi)^2",
+            "Npmin": "(2*k/((1 + 2*mG)*s2))*(mG + sqrt(mG^2 + (1 + 2*mG)*s2))",
+            "r1": "m*N1/2",
+            "r2": "m*N2/2",
+            "C": "r1 + r2",
+            "rb2": "r2*cosd(phi)",
+            "ra2max": "sqrt(rb2^2 + (C*sind(phi))^2)",
+            "ra2": "r2 + m"
+          },
+          "ensure": [
+            "N2 >= N1 + 10",
+            "mG >= 1.5",
+            "mG <= 4.5"
+          ],
+          "stem": "A full-depth ($k = 1$) external spur gear pair with pressure angle $\\phi = {{phi:1}}^\\circ$ and module $m = {{m}}$ mm has $N_1 = {{N1}}$ pinion teeth and $N_2 = {{N2}}$ gear teeth.",
+          "parts": [
+            {
+              "ask": "Find the theoretical minimum number of pinion teeth $N_{p,\\min}$ to avoid interference at this gear ratio $m_G = N_2/N_1$.",
+              "hint": "$N_{p,\\min} = \\frac{2k}{(1+2m_G)\\sin^2\\phi}\\left[m_G + \\sqrt{m_G^2 + (1+2m_G)\\sin^2\\phi}\\right]$.",
+              "work": "$m_G = {{N2}}/{{N1}} = {{mG:3}}$, $\\sin^2({{phi:1}}^\\circ) = {{s2:5}}$; $N_{p,\\min} = {{Npmin:2}}$ teeth",
+              "answers": [
+                {
+                  "label": "N_{p,min}",
+                  "value": "Npmin",
+                  "unit": "teeth",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the maximum interference-free gear addendum radius $r_{a2,\\max}$ (mm) and compare it with the standard gear addendum radius $r_{a2}$ (mm).",
+              "hint": "$r_{a2,\\max} = \\sqrt{r_{b2}^2 + (C\\sin\\phi)^2}$ and $r_{a2} = r_2 + m$.",
+              "work": "$C = {{C:1}}\\text{ mm}$, $r_{b2} = {{rb2:3}}\\text{ mm}$; $r_{a2,\\max} = \\sqrt{{{rb2:3}}^2 + ({{C:1}}\\sin {{phi:1}}^\\circ)^2} = {{ra2max:2}}\\text{ mm}$ vs. $r_{a2} = {{ra2:2}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "r_{a2,max}",
+                  "value": "ra2max",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "r_{a2}",
+                  "value": "ra2",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "GGTP5",
+          "type": "numeric",
+          "vars": {
+            "N1": {
+              "min": 16,
+              "max": 26,
+              "step": 1
+            },
+            "N2": {
+              "min": 44,
+              "max": 72,
+              "step": 2
+            },
+            "psi": {
+              "pick": [
+                15,
+                18,
+                20,
+                22,
+                25,
+                28
+              ]
+            },
+            "phin": {
+              "pick": [
+                14.5,
+                20
+              ]
+            },
+            "Pn": {
+              "pick": [
+                6,
+                8,
+                10,
+                12
+              ]
+            },
+            "hp": {
+              "min": 20,
+              "max": 80,
+              "step": 5
+            },
+            "n1": {
+              "pick": [
+                1150,
+                1450,
+                1750,
+                1800
+              ]
+            }
+          },
+          "calc": {
+            "Pt": "Pn*cosd(psi)",
+            "d1": "N1/Pt",
+            "d2": "N2/Pt",
+            "C": "(d1 + d2)/2",
+            "phit": "atan(tand(phin)/cosd(psi))*180/pi",
+            "v": "pi*d1*n1/12",
+            "Wt": "33000*hp/v",
+            "Wr": "Wt*tand(phit)",
+            "Wa": "Wt*tand(psi)"
+          },
+          "ensure": [
+            "N2 > 1.8*N1",
+            "C > 2.0",
+            "C < 15.0"
+          ],
+          "stem": "A parallel helical pinion ($N_1 = {{N1}}$ teeth) drives a gear ($N_2 = {{N2}}$ teeth) with helix angle $\\psi = {{psi}}^\\circ$, normal pressure angle $\\phi_n = {{phin:1}}^\\circ$, and normal diametral pitch $P_{dn} = {{Pn}}$ teeth/in. The pinion transmits {{hp}} hp at {{n1}} rpm.",
+          "parts": [
+            {
+              "ask": "Find the center distance $C$ (in) and the transverse pressure angle $\\phi_t$ (degrees).",
+              "hint": "$P_t = P_n\\cos\\psi$, $C = (N_1 + N_2)/(2P_t)$, and $\\tan\\phi_t = \\tan\\phi_n/\\cos\\psi$.",
+              "work": "$P_t = {{Pn}}\\cos {{psi}}^\\circ = {{Pt:4}}$, $C = ({{N1}}+{{N2}})/(2\\cdot {{Pt:4}}) = {{C:3}}\\text{ in}$; $\\phi_t = \\arctan(\\tan {{phin:1}}^\\circ / \\cos {{psi}}^\\circ) = {{phit:2}}^\\circ$",
+              "answers": [
+                {
+                  "label": "C",
+                  "value": "C",
+                  "unit": "in",
+                  "dp": 3
+                },
+                {
+                  "label": "phi_t",
+                  "value": "phit",
+                  "unit": "deg",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the tangential load $W_t$ (lb) and the separating (radial) force $W_r$ (lb).",
+              "hint": "$v = \\pi d_1 n_1 / 12$ fpm, $W_t = 33000\\,\\text{hp}/v$, and $W_r = W_t\\tan\\phi_t$.",
+              "work": "$d_1 = {{d1:4}}\\text{ in}$, $v = {{v:2}}\\text{ fpm}$; $W_t = 33000({{hp}})/{{v:2}} = {{Wt:1}}\\text{ lb}$; $W_r = {{Wt:1}}\\tan {{phit:2}}^\\circ = {{Wr:1}}\\text{ lb}$",
+              "answers": [
+                {
+                  "label": "W_t",
+                  "value": "Wt",
+                  "unit": "lb",
+                  "dp": 1
+                },
+                {
+                  "label": "W_r",
+                  "value": "Wr",
+                  "unit": "lb",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the axial thrust force $W_a$ (lb).",
+              "hint": "$W_a = W_t\\tan\\psi$.",
+              "work": "$W_a = {{Wt:1}}\\tan {{psi}}^\\circ = {{Wa:1}}\\text{ lb}$",
+              "answers": [
+                {
+                  "label": "W_a",
+                  "value": "Wa",
+                  "unit": "lb",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "GGTP6",
+          "type": "numeric",
+          "vars": {
+            "N1": {
+              "min": 14,
+              "max": 26,
+              "step": 2
+            },
+            "N2": {
+              "min": 34,
+              "max": 60,
+              "step": 2
+            },
+            "Pd": {
+              "pick": [
+                4,
+                5,
+                6,
+                8
+              ]
+            },
+            "Sigma": {
+              "pick": [
+                60,
+                75,
+                90,
+                105
+              ]
+            }
+          },
+          "calc": {
+            "gamma": "atan(sind(Sigma)/(N2/N1 + cosd(Sigma)))*180/pi",
+            "Gamma": "Sigma - gamma",
+            "d2": "N2/Pd",
+            "A0": "d2/(2*sind(Gamma))",
+            "a": "1/Pd",
+            "b": "1.25/Pd",
+            "da": "atan(a/A0)*180/pi",
+            "df": "atan(b/A0)*180/pi",
+            "gamma_o": "gamma + da",
+            "gamma_R": "gamma - df"
+          },
+          "ensure": [
+            "N2 >= 1.5*N1",
+            "gamma > 10",
+            "gamma < 42",
+            "gamma_R > 5"
+          ],
+          "stem": "A full-depth straight bevel pinion ($N_1 = {{N1}}$ teeth, $P_d = {{Pd}}$ teeth/in, $a = 1/P_d$, $b = 1.25/P_d$) drives a gear ($N_2 = {{N2}}$ teeth) on intersecting shafts at a shaft angle $\\Sigma = {{Sigma}}^\\circ$.",
+          "parts": [
+            {
+              "ask": "Find the pinion pitch angle $\\gamma$ (degrees) and gear pitch angle $\\Gamma$ (degrees).",
+              "hint": "$\\tan\\gamma = \\sin\\Sigma/(N_2/N_1 + \\cos\\Sigma)$ and $\\Gamma = \\Sigma - \\gamma$.",
+              "work": "$\\gamma = \\arctan(\\sin {{Sigma}}^\\circ / ({{N2}}/{{N1}} + \\cos {{Sigma}}^\\circ)) = {{gamma:2}}^\\circ$; $\\Gamma = {{Sigma}}^\\circ - {{gamma:2}}^\\circ = {{Gamma:2}}^\\circ$",
+              "answers": [
+                {
+                  "label": "gamma",
+                  "value": "gamma",
+                  "unit": "deg",
+                  "dp": 2
+                },
+                {
+                  "label": "Gamma",
+                  "value": "Gamma",
+                  "unit": "deg",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the pitch cone distance $A_0$ (in).",
+              "hint": "$d_2 = N_2/P_d$ and $A_0 = d_2/(2\\sin\\Gamma)$.",
+              "work": "$d_2 = {{N2}}/{{Pd}} = {{d2:3}}\\text{ in}$; $A_0 = {{d2:3}}/(2\\sin {{Gamma:2}}^\\circ) = {{A0:3}}\\text{ in}$",
+              "answers": [
+                {
+                  "label": "A_0",
+                  "value": "A0",
+                  "unit": "in",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the pinion face angle $\\gamma_o$ (degrees) and pinion root angle $\\gamma_R$ (degrees).",
+              "hint": "$\\delta_a = \\arctan(a/A_0)$, $\\delta_f = \\arctan(b/A_0)$, $\\gamma_o = \\gamma + \\delta_a$, and $\\gamma_R = \\gamma - \\delta_f$.",
+              "work": "$\\delta_a = {{da:2}}^\\circ$, $\\delta_f = {{df:2}}^\\circ$; $\\gamma_o = {{gamma:2}}^\\circ + {{da:2}}^\\circ = {{gamma_o:2}}^\\circ$, $\\gamma_R = {{gamma:2}}^\\circ - {{df:2}}^\\circ = {{gamma_R:2}}^\\circ$",
+              "answers": [
+                {
+                  "label": "gamma_o",
+                  "value": "gamma_o",
+                  "unit": "deg",
+                  "dp": 2
+                },
+                {
+                  "label": "gamma_R",
+                  "value": "gamma_R",
+                  "unit": "deg",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "GGTP7",
+          "type": "numeric",
+          "vars": {
+            "Nt": {
+              "pick": [
+                1,
+                2,
+                3
+              ]
+            },
+            "Ng": {
+              "min": 36,
+              "max": 60,
+              "step": 4
+            },
+            "px": {
+              "pick": [
+                15,
+                20,
+                25,
+                30
+              ]
+            },
+            "dw": {
+              "min": 70,
+              "max": 120,
+              "step": 10
+            },
+            "phin": {
+              "pick": [
+                14.5,
+                20
+              ]
+            },
+            "f": {
+              "min": 0.04,
+              "max": 0.1,
+              "step": 0.005
+            },
+            "Pkw": {
+              "min": 1.5,
+              "max": 6.0,
+              "step": 0.25
+            },
+            "nw": {
+              "pick": [
+                650,
+                900,
+                1150,
+                1450,
+                1750
+              ]
+            }
+          },
+          "calc": {
+            "dg": "Ng*px/pi",
+            "C": "(dw + dg)/2",
+            "L": "Nt*px",
+            "lam": "atan(L/(pi*dw))*180/pi",
+            "vw": "pi*(dw/1000)*nw/60",
+            "Wwt": "Pkw*1000/vw",
+            "Wgt": "Wwt*(cosd(phin)*cosd(lam) - f*sind(lam))/(cosd(phin)*sind(lam) + f*cosd(lam))",
+            "eff_pct": "100*tand(lam)*(cosd(phin) - f*tand(lam))/(cosd(phin)*tand(lam) + f)"
+          },
+          "ensure": [
+            "lam > 3.0",
+            "lam < 30.0",
+            "eff_pct > 30.0",
+            "eff_pct < 95.0"
+          ],
+          "stem": "A {{Nt}}-thread worm (pitch diameter $d_w = {{dw}}$ mm, axial pitch $p_x = {{px}}$ mm, normal pressure angle $\\phi_n = {{phin:1}}^\\circ$, friction coefficient $f = {{f:3}}$) transmits {{Pkw:2}} kW at {{nw}} rpm to a {{Ng}}-tooth worm gear.",
+          "parts": [
+            {
+              "ask": "Find the center distance $C$ (mm) and the worm lead angle $\\lambda$ (degrees).",
+              "hint": "$d_g = N_g p_x/\\pi$, $C = (d_w + d_g)/2$, $L = N_t p_x$, and $\\tan\\lambda = L/(\\pi d_w)$.",
+              "work": "$d_g = ({{Ng}})({{px}})/\\pi = {{dg:2}}\\text{ mm}$, $C = ({{dw}} + {{dg:2}})/2 = {{C:2}}\\text{ mm}$; $L = {{L}}\\text{ mm}$, $\\lambda = \\arctan({{L}}/(\\pi\\cdot {{dw}})) = {{lam:2}}^\\circ$",
+              "answers": [
+                {
+                  "label": "C",
+                  "value": "C",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "lambda",
+                  "value": "lam",
+                  "unit": "deg",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the worm tangential load $W_{wt}$ (N) and the gear tangential load $W_{gt}$ (N).",
+              "hint": "$v_w = \\pi d_w n_w / 60$ (with $d_w$ in m), $W_{wt} = P/v_w$, and $W_{gt} = W_{wt}\\frac{\\cos\\phi_n\\cos\\lambda - f\\sin\\lambda}{\\cos\\phi_n\\sin\\lambda + f\\cos\\lambda}$.",
+              "work": "$v_w = {{vw:3}}\\text{ m/s}$, $W_{wt} = {{Wwt:1}}\\text{ N}$; $W_{gt} = {{Wgt:1}}\\text{ N}$",
+              "answers": [
+                {
+                  "label": "W_{wt}",
+                  "value": "Wwt",
+                  "unit": "N",
+                  "dp": 1
+                },
+                {
+                  "label": "W_{gt}",
+                  "value": "Wgt",
+                  "unit": "N",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the worm drive efficiency $e$ (%).",
+              "hint": "$e = \\frac{\\tan\\lambda(\\cos\\phi_n - f\\tan\\lambda)}{\\cos\\phi_n\\tan\\lambda + f} \\times 100\\%$.",
+              "work": "$e = {{eff_pct:2}}\\%$",
+              "answers": [
+                {
+                  "label": "e",
+                  "value": "eff_pct",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "GGTP8",
+          "type": "numeric",
+          "vars": {
+            "NS": {
+              "min": 18,
+              "max": 36,
+              "step": 2
+            },
+            "NP": {
+              "min": 14,
+              "max": 26,
+              "step": 2
+            },
+            "nS": {
+              "min": 600,
+              "max": 1800,
+              "step": 50
+            }
+          },
+          "calc": {
+            "NR": "NS + 2*NP",
+            "VR": "(NS + NR)/NS",
+            "na": "nS*NS/(NS + NR)",
+            "nP": "na + (nS - na)*(-NS/NP)"
+          },
+          "ensure": [
+            "nP < 0",
+            "VR > 2.0"
+          ],
+          "stem": "In a simple planetary gear train (all equal modules), the sun gear has $N_S = {{NS}}$ teeth, each planet gear has $N_P = {{NP}}$ teeth, and the internal ring gear is held stationary. The sun gear is driven at $n_S = +{{nS}}$ rpm (counterclockwise positive).",
+          "parts": [
+            {
+              "ask": "Find the required ring gear tooth count $N_R$ and the overall speed reduction ratio $n_S/n_a$.",
+              "hint": "Coaxial condition $N_R = N_S + 2N_P$; with ring fixed, $n_a/n_S = N_S/(N_S + N_R)$.",
+              "work": "$N_R = {{NS}} + 2({{NP}}) = {{NR}}$ teeth; $n_S/n_a = ({{NS}} + {{NR}})/{{NS}} = {{VR:3}}$",
+              "answers": [
+                {
+                  "label": "N_R",
+                  "value": "NR",
+                  "unit": "teeth",
+                  "dp": 0
+                },
+                {
+                  "label": "n_S/n_a",
+                  "value": "VR",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the arm (carrier) speed $n_a$ (rpm).",
+              "hint": "$n_a = n_S \\frac{N_S}{N_S + N_R}$.",
+              "work": "$n_a = ({{nS}})\\frac{{{NS}}}{{{NS}} + {{NR}}} = {{na:2}}\\text{ rpm}$",
+              "answers": [
+                {
+                  "label": "n_a",
+                  "value": "na",
+                  "unit": "rpm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the absolute planet gear speed $n_P$ (rpm, signed; negative means opposite to the sun).",
+              "hint": "$\\frac{n_P - n_a}{n_S - n_a} = -\\frac{N_S}{N_P}$, so $n_P = n_a - (n_S - n_a)\\frac{N_S}{N_P}$.",
+              "work": "$n_P = {{na:2}} + ({{nS}} - {{na:2}})(-\\frac{{{NS}}}{{{NP}}}) = {{nP:2}}\\text{ rpm}$",
+              "answers": [
+                {
+                  "label": "n_P",
+                  "value": "nP",
+                  "unit": "rpm",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "GGTT1",
+          "type": "recall",
+          "ask": "Pitch circle and pitch point ($P$)",
+          "reveal": "The pitch circle is the imaginary circle on a gear corresponding to the contact surface of an equivalent rolling friction wheel without slip. The pitch point $P$ is the tangency of the two pitch circles where the common normal crosses the line of centers (the instantaneous center of relative motion)."
+        },
+        {
+          "id": "GGTT2",
+          "type": "recall",
+          "ask": "Fundamental law of gearing and conjugate action",
+          "reveal": "For a constant angular velocity ratio, the common normal at every point of tooth contact must pass through a fixed pitch point $P$ on the line of centers. Tooth profiles that obey this law produce conjugate action (smooth transmission with no speed fluctuation)."
+        },
+        {
+          "id": "GGTT3",
+          "type": "recall",
+          "ask": "Involute profile and base circle",
+          "reveal": "An involute is the curve traced by a point on a taut string unwrapped from a base cylinder; the base circle (radius $r_b$) is that cylinder's cross-section. The involute exists only outside the base circle."
+        },
+        {
+          "id": "GGTT4",
+          "type": "recall",
+          "ask": "Line of action (pressure line) and pressure angle ($\\phi$)",
+          "reveal": "The line of action is the common internal tangent to the two base circles along which all contact points travel. The pressure angle $\\phi$ is the angle between the line of action and the common tangent to the pitch circles (standards: $14.5^\\circ$, $20^\\circ$, $25^\\circ$)."
+        },
+        {
+          "id": "GGTT5",
+          "type": "recall",
+          "ask": "Module ($m$), diametral pitch ($P_d$), circular pitch ($p$), and base pitch ($p_b$)",
+          "reveal": "Module $m = d/N$ (mm/tooth, SI) and diametral pitch $P_d = N/d$ (teeth/in, English) measure tooth size. Circular pitch $p$ is the arc spacing between adjacent teeth on the pitch circle, while base pitch $p_b = p\\cos\\phi$ is the spacing measured along the line of action."
+        },
+        {
+          "id": "GGTT6",
+          "type": "recall",
+          "ask": "Addendum ($a$), dedendum ($b$), clearance ($c$), whole depth, and working depth",
+          "reveal": "Addendum $a$ is the radial height from the pitch circle to the tooth tip; dedendum $b$ is the radial depth from the pitch circle to the root. Clearance is $c = b - a$, whole depth is $a + b$, and working depth is $2a$."
+        },
+        {
+          "id": "GGTT7",
+          "type": "recall",
+          "ask": "Backlash ($B$) and hunting tooth",
+          "reveal": "Backlash is the excess of tooth space width over mating tooth thickness on the pitch circle, preventing jamming and allowing for lubrication and thermal expansion. A hunting tooth arrangement uses coprime tooth counts so every tooth meets every mating tooth and wear equalizes."
+        },
+        {
+          "id": "GGTT8",
+          "type": "recall",
+          "ask": "Path of contact, arc of contact, and contact ratio ($m_c$)",
+          "reveal": "The path of contact $\\overline{AB}$ is the straight segment along the line of action from first to last contact (approach $\\overline{AP}$ plus recess $\\overline{PB}$); the arc of contact is the corresponding pitch-circle arc ($\\overline{AB}/\\cos\\phi$). Contact ratio $m_c = \\overline{AB}/p_b$ is the average number of tooth pairs in contact."
+        },
+        {
+          "id": "GGTT9",
+          "type": "recall",
+          "ask": "Interference and undercutting",
+          "reveal": "Interference occurs when the tip of one gear extends beyond the mating gear's tangent point on the line of action and digs into the non-involute flank below the base circle. Undercutting is the removal of that interfering root material by a generating cutter, which weakens the tooth root."
+        },
+        {
+          "id": "GGTT10",
+          "type": "recall",
+          "ask": "Formative (virtual) number of teeth ($N'$) and Tredgold's approximation",
+          "reveal": "The formative number of teeth is the tooth count of an equivalent spur gear having the same tooth profile curvature: $N' = N/\\cos^3\\psi$ for helical gears and $N' = N/\\cos\\gamma$ for bevel gears (Tredgold's back-cone approximation)."
+        },
+        {
+          "id": "GGTT11",
+          "type": "recall",
+          "ask": "Simple, compound, reverted, and epicyclic (planetary) gear trains",
+          "reveal": "A simple train has one gear per shaft; a compound train has two or more gears fixed on an intermediate shaft; a reverted train is a compound train with coaxial input and output shafts; an epicyclic (planetary) train has planet gears orbiting on a rotating arm (carrier)."
+        },
+        {
+          "id": "GGTT12",
+          "type": "recall",
+          "ask": "Automotive differential (carrier, spider pinions, side gears, and final drive)",
+          "reveal": "A bevel-gear epicyclic train in which the carrier (cage) holds spider pinions meshing with two equal side gears on the left and right axles, allowing the outer wheel to turn faster in a corner. The final drive ratio is ring-gear teeth divided by drive-pinion teeth."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "GGTC1",
+          "type": "recall",
+          "ask": "Why does the involute profile satisfy the fundamental law of gearing at every instant of contact?",
+          "reveal": "The normal to an involute at any point is tangent to its base circle, so the common normal of two mating involutes is always the fixed common internal tangent of the two base circles. That fixed straight line crosses the line of centers at one fixed pitch point $P$."
+        },
+        {
+          "id": "GGTC2",
+          "type": "recall",
+          "ask": "When two involute gears are mounted slightly farther apart than the standard center distance ($C' > C$), what stays the same and what changes?",
+          "reveal": "The velocity ratio stays exactly the same because it depends only on the fixed base-circle radii ($r_{b2}/r_{b1}$). However, the operating pressure angle rises ($\\cos\\phi' = C\\cos\\phi/C'$), backlash increases ($B \\approx 2\\Delta C\\tan\\phi$), bearing loads rise, and the contact ratio falls."
+        },
+        {
+          "id": "GGTC3",
+          "type": "recall",
+          "ask": "What is the exact geometric condition for two involute gears to mesh properly, and what are three ways to prevent interference on a small pinion?",
+          "reveal": "Two involute gears must have equal base pitches ($p_b = p\\cos\\phi$, i.e., the same module or $P_d$ and pressure angle). Interference on a small pinion can be avoided by increasing the pressure angle (e.g., $20^\\circ$ or $25^\\circ$), shortening the addendum (stub teeth), or applying a positive profile shift."
+        },
+        {
+          "id": "GGTC4",
+          "type": "recall",
+          "ask": "How do parallel helical gears and crossed helical gears differ in helix hand, contact geometry, and velocity ratio?",
+          "reveal": "Parallel helical gears require equal helix angles and opposite hands, giving gradual line contact and high capacity. Crossed helical gears on skew shafts typically have the same hand with $\\Sigma = \\psi_1 + \\psi_2$ and point contact (low capacity), yet their velocity ratio is still $N_2/N_1$ (not $d_2/d_1$)."
+        },
+        {
+          "id": "GGTC5",
+          "type": "recall",
+          "ask": "Why do herringbone gears use double opposite-hand helices, and how do miter, spiral bevel, Zerol, and hypoid gears differ?",
+          "reveal": "Herringbone gears cancel axial thrust internally ($W_t\\tan\\psi$ balances out). Miter gears are equal bevel gears at $90^\\circ$ ($45^\\circ$ each); spiral bevel gears have curved oblique teeth for smooth high-speed running; Zerol gears have curved teeth with zero spiral angle; hypoid gears have an offset (skew) pinion axis."
+        },
+        {
+          "id": "GGTC6",
+          "type": "recall",
+          "ask": "Why does a worm drive's velocity ratio follow $N_g/N_t$ rather than $d_g/d_w$, and what is the efficiency trade-off of a self-locking worm?",
+          "reveal": "One full turn of the worm advances the gear by $N_t$ teeth regardless of the worm pitch diameter $d_w$, so the ratio is strictly $N_g/N_t$. A self-locking worm ($\\tan\\lambda \\le f/\\cos\\phi_n$) prevents back-driving in hoists, but its small lead angle caps efficiency near $50\\%$."
+        },
+        {
+          "id": "GGTC7",
+          "type": "recall",
+          "ask": "How do an idler gear and an internal mesh affect the magnitude and direction of a fixed-axis gear train value $e$?",
+          "reveal": "An idler gear's tooth count appears in both numerator and denominator, so it leaves $|e|$ unchanged and only reverses direction or bridges center distance. Each external mesh flips the sign by $(-1)$, whereas an internal mesh keeps the same rotational sense."
+        },
+        {
+          "id": "GGTC8",
+          "type": "recall",
+          "ask": "In an ordinary open automotive differential, how is torque divided, and what happens if one drive wheel is held stationary (or spins on ice)?",
+          "reveal": "An open differential divides torque equally ($T_c/2$ to each axle), so a wheel on ice limits traction on both sides. Since $n_L + n_R = 2n_c$, if one wheel is stationary ($n_1 = 0$), the free wheel spins at twice the carrier speed ($2n_c$)."
+        }
+      ]
+    }
+  ]
+}

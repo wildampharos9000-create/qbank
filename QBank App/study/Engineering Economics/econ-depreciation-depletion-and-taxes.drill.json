@@ -1,0 +1,937 @@
+{
+  "id": "econ-depreciation-depletion-and-taxes",
+  "title": "Depreciation, Depletion and Taxes",
+  "lesson": "Depreciation, Depletion and Taxes",
+  "subject": "Engineering Economics",
+  "reviewer": "Depreciation, Depletion and Taxes - Reviewer",
+  "solvingGuide": "## Spot it\nLook for first cost (purchase plus freight and installation), salvage or scrap value, useful life or MACRS property class, depreciation method (SL, SF, DB/Matheson, DDB, SYD, service output, working hours, MACRS), natural resource reserves (depletion), or income tax rate, tax shield, recapture, capital gain, and after-tax cash flow (ATCF).\n\n## 3-Minute Steps\n1. Assemble basis $C_0 = \\text{purchase} + \\text{freight} + \\text{installation}$ and salvage $C_L$ (if given as a percentage, apply it to $C_0$).\n2. Match the method: SL uses $d = (C_0 - C_L)/L$; SF uses $(A/F,i,L)$ for deposit and $(F/A,i,n)$ for $D_n$; Matheson DB uses $k = 1 - (C_L/C_0)^{1/L}$; DDB uses $k = 2/L$ with salvage only as a floor; SYD uses reversed digit $(L - n + 1)$ over $L(L+1)/2$; MACRS ignores salvage and uses tabulated class rates over $N+1$ tax years.\n3. For depletion, compute cost depletion as $(\\text{basis}/\\text{reserve}) \\times \\text{output}$; if a percentage rate is given, cap it at $50\\%$ of taxable income before depletion and deduct the larger.\n4. For after-tax problems, work in order: $\\text{BTCF} = GI - E$, $TI = \\text{BTCF} - D$, $\\text{Tax} = t \\cdot TI$, $\\text{ATCF} = \\text{BTCF} - \\text{Tax}$. At disposal, compare $SP$ against $BV$ and $C_0$.\n\n## Traps\n- Straight-line and sinking-fund depreciation rate is $d/C_0$, not $1/L$, unless stated as a fraction of the depreciable amount.\n- Matheson DB cannot be used with zero salvage ($k$ would become 1); DDB ignores salvage in $k = 2/L$ and uses it only as a floor.\n- In DB and DDB, year-$n$ charge uses exponent $n-1$, while book value $C_n$ uses exponent $n$.\n- MACRS always ignores salvage value and spans $N+1$ tax years due to the half-year convention.\n- Depreciation is non-cash; first cost is not deducted as an operating expense; sale between $BV$ and $C_0$ is depreciation recapture (ordinary tax), not capital gain.\n\n## Sanity check\n- Early book values satisfy $\\text{SF} > \\text{SL} > \\text{SYD} > \\text{DB} > \\text{DDB}$; total depreciation equals $C_0 - C_L$ for all methods except MACRS (which recovers $C_0$).\n- Accelerated schedules give a higher present worth of depreciation tax shield than straight line, and after-tax ROR lies between $(1-t)\\times\\text{ROR}_{\\text{before}}$ and $\\text{ROR}_{\\text{before}}$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "DDTF1",
+          "type": "recall",
+          "ask": "Book value $C_n$ and annual depreciation charge $d_n$ in terms of accumulated depreciation $D_n$",
+          "reveal": "$$C_n = C_0 - D_n \\qquad d_n = D_n - D_{n-1} = C_{n-1} - C_n$$ where $C_0$ is first cost (including freight and installation) and $D_n$ is accumulated depreciation after $n$ years."
+        },
+        {
+          "id": "DDTF2",
+          "type": "recall",
+          "ask": "Straight-line (SL) annual charge $d$, accumulated depreciation $D_n$, book value $C_n$, and rate on first cost",
+          "reveal": "$$d = \\frac{C_0 - C_L}{L} \\qquad D_n = n d \\qquad C_n = C_0 - n d \\qquad \\text{rate} = \\frac{d}{C_0}$$"
+        },
+        {
+          "id": "DDTF3",
+          "type": "recall",
+          "ask": "Sinking-fund (SF) annual deposit $d$, accumulated depreciation $D_n$, and year-$n$ charge $d_n$",
+          "reveal": "$$d = (C_0 - C_L)\\frac{i}{(1+i)^L - 1} \\qquad D_n = d\\frac{(1+i)^n - 1}{i} \\qquad d_n = d(1+i)^{n-1}$$"
+        },
+        {
+          "id": "DDTF4",
+          "type": "recall",
+          "ask": "Declining-balance (Matheson) rate $k$ from salvage value, year-$n$ charge $d_n$, and book value $C_n$",
+          "reveal": "$$k = 1 - \\left(\\frac{C_L}{C_0}\\right)^{1/L} \\qquad d_n = k C_0 (1 - k)^{n-1} \\qquad C_n = C_0 (1 - k)^n = C_0 \\left(\\frac{C_L}{C_0}\\right)^{n/L}$$ requires $C_L > 0$."
+        },
+        {
+          "id": "DDTF5",
+          "type": "recall",
+          "ask": "Double-declining-balance (DDB) rate $k$, year-$n$ charge $d_n$, book value $C_n$, and switch-to-SL test",
+          "reveal": "$$k = \\frac{2}{L} \\qquad d_n = \\frac{2 C_0}{L}\\left(1 - \\frac{2}{L}\\right)^{n-1} \\qquad C_n = C_0\\left(1 - \\frac{2}{L}\\right)^n$$ Switch to straight line when $\\frac{C_{n-1} - C_L}{L - n + 1} \\ge \\frac{2}{L} C_{n-1}$, subject to $C_n \\ge C_L$."
+        },
+        {
+          "id": "DDTF6",
+          "type": "recall",
+          "ask": "Sum-of-the-years'-digits (SYD) digit sum $s$, year-$n$ charge $d_n$, and accumulated depreciation $D_n$",
+          "reveal": "$$s = \\frac{L(L+1)}{2} \\qquad d_n = \\frac{L - n + 1}{s}(C_0 - C_L) \\qquad D_n = \\frac{n(2L - n + 1)}{L(L+1)}(C_0 - C_L)$$"
+        },
+        {
+          "id": "DDTF7",
+          "type": "recall",
+          "ask": "Service-output and working-hours depreciation charges $d_n$",
+          "reveal": "$$d_n = \\frac{Q_n}{T}(C_0 - C_L) \\quad \\text{(units of output)} \\qquad d_n = \\frac{H_n}{H}(C_0 - C_L) \\quad \\text{(working hours)}$$ where $Q_n$ ($H_n$) is the year-$n$ output (hours) and $T$ ($H$) is the expected lifetime total."
+        },
+        {
+          "id": "DDTF8",
+          "type": "recall",
+          "ask": "MACRS depreciation charge $d_j$ and book value $C_j$ (plus 5-year class half-year rates)",
+          "reveal": "$$d_j = r_j C_0 \\qquad C_j = C_0\\left(1 - \\sum_{m=1}^{j} r_m\\right)$$ Salvage value is ignored. The 5-year class rates (%) over 6 tax years are $20,\\ 32,\\ 19.2,\\ 11.52,\\ 11.52,\\ 5.76$."
+        },
+        {
+          "id": "DDTF9",
+          "type": "recall",
+          "ask": "Cost depletion and percentage depletion formulas",
+          "reveal": "$$\\text{Cost depletion} = \\frac{\\text{basis}}{\\text{estimated recoverable units}} \\times \\text{units produced}$$ $$\\text{Percentage depletion} = \\min\\left(\\text{rate} \\cdot GI,\\ 0.50\\,TI_{\\text{before depletion}}\\right)$$ Deduct the larger of cost and allowed percentage depletion."
+        },
+        {
+          "id": "DDTF10",
+          "type": "recall",
+          "ask": "Before-tax cash flow (BTCF), taxable income (TI), tax, and after-tax cash flow (ATCF)",
+          "reveal": "$$\\text{BTCF} = GI - E \\qquad TI = GI - E - D \\qquad \\text{Tax} = t(TI)$$ $$\\text{ATCF} = \\text{BTCF} - \\text{Tax} = (1 - t)\\,\\text{BTCF} + t D$$"
+        },
+        {
+          "id": "DDTF11",
+          "type": "recall",
+          "ask": "Annual depreciation tax shield and its present worth for straight-line depreciation over $L$ years (zero salvage)",
+          "reveal": "$$\\text{Tax shield}_j = t\\,d_j \\qquad PW_{\\text{shield, SL}} = t\\frac{C_0}{L}(P/A, i, L) = t\\frac{C_0}{L}\\frac{1 - (1+i)^{-L}}{i}$$"
+        },
+        {
+          "id": "DDTF12",
+          "type": "recall",
+          "ask": "Effective combined income tax rate $t_e$ (when lower-level tax $t_s$ is deductible from higher-level tax $t_f$) and disposal tax effect",
+          "reveal": "$$t_e = t_s + (1 - t_s) t_f$$ On disposal at $SP$: tax effect is $t(SP - BV)$ when $SP \\le C_0$ (negative for a loss), and $t(C_0 - BV) + t_g(SP - C_0)$ when $SP > C_0$."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "DDTP1",
+          "type": "numeric",
+          "vars": {
+            "P_buy": {
+              "min": 400000,
+              "max": 900000,
+              "step": 20000
+            },
+            "inst": {
+              "min": 40000,
+              "max": 120000,
+              "step": 10000
+            },
+            "s_pct": {
+              "pick": [
+                8,
+                10,
+                12,
+                15
+              ]
+            },
+            "L": {
+              "pick": [
+                8,
+                10,
+                12,
+                15
+              ]
+            },
+            "n": {
+              "min": 4,
+              "max": 7,
+              "step": 1
+            },
+            "loss_target": {
+              "min": 20000,
+              "max": 90000,
+              "step": 10000
+            }
+          },
+          "calc": {
+            "C0": "P_buy + inst",
+            "CL": "C0 * s_pct / 100",
+            "d": "(C0 - CL) / L",
+            "rate_pct": "(d / C0) * 100",
+            "Dn": "n * d",
+            "Cn": "C0 - Dn",
+            "SP": "round(Cn - loss_target, 0)",
+            "loss": "Cn - SP"
+          },
+          "ensure": [
+            "n < L",
+            "SP > CL",
+            "loss >= 15000"
+          ],
+          "stem": "An industrial pump has a purchase price of P{{P_buy:0}}, plus P{{inst:0}} for freight and installation. Its useful life is {{L}} years and its salvage value is {{s_pct}}% of the first cost. Depreciation is by the straight-line method.",
+          "parts": [
+            {
+              "ask": "Find the annual depreciation charge $d$ (in P) and the depreciation rate on first cost (in %).",
+              "hint": "Include freight and installation in $C_0$, then use $d = (C_0 - C_L)/L$ and $\\text{rate} = d/C_0$.",
+              "work": "$C_0 = {{P_buy:0}} + {{inst:0}} = \\text{P}{{C0:0}}$; $C_L = ({{s_pct}}/100)({{C0:0}}) = \\text{P}{{CL:2}}$. $d = ({{C0:0}} - {{CL:2}})/{{L}} = \\text{P}{{d:2}}$; rate $= {{d:2}}/{{C0:0}} = {{rate_pct:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "d",
+                  "value": "d",
+                  "unit": "P/yr",
+                  "dp": 2
+                },
+                {
+                  "label": "Rate",
+                  "value": "rate_pct",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the book value $C_n$ after {{n}} years and the loss if the pump is sold at that time for P{{SP:0}}.",
+              "hint": "$C_n = C_0 - n d$, and $\\text{Loss} = C_n - SP$.",
+              "work": "$D_{ {{n}} } = {{n}}({{d:2}}) = \\text{P}{{Dn:2}}$; $C_{ {{n}} } = {{C0:0}} - {{Dn:2}} = \\text{P}{{Cn:2}}$; $\\text{Loss} = {{Cn:2}} - {{SP:0}} = \\text{P}{{loss:2}}$.",
+              "answers": [
+                {
+                  "label": "C_n",
+                  "value": "Cn",
+                  "unit": "P",
+                  "dp": 2
+                },
+                {
+                  "label": "Loss",
+                  "value": "loss",
+                  "unit": "P",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DDTP2",
+          "type": "numeric",
+          "vars": {
+            "C0": {
+              "min": 200000,
+              "max": 600000,
+              "step": 25000
+            },
+            "s_pct": {
+              "pick": [
+                8,
+                10,
+                12,
+                15
+              ]
+            },
+            "L": {
+              "pick": [
+                8,
+                10,
+                12,
+                15
+              ]
+            },
+            "i_pct": {
+              "pick": [
+                6,
+                8,
+                10,
+                12
+              ]
+            },
+            "n": {
+              "min": 4,
+              "max": 7,
+              "step": 1
+            }
+          },
+          "calc": {
+            "CL": "C0 * s_pct / 100",
+            "i": "i_pct / 100",
+            "af": "i / ((1 + i)^L - 1)",
+            "d": "(C0 - CL) * af",
+            "dn": "d * (1 + i)^(n - 1)",
+            "fa": "((1 + i)^n - 1) / i",
+            "Dn": "d * fa",
+            "Cn": "C0 - Dn"
+          },
+          "ensure": [
+            "n < L",
+            "Cn > CL"
+          ],
+          "stem": "A machine costs P{{C0:0}}, has a useful life of {{L}} years, and has a salvage value of {{s_pct}}% of first cost. Money earns {{i_pct}}% per year under the sinking-fund depreciation method.",
+          "parts": [
+            {
+              "ask": "Find the uniform annual sinking-fund deposit $d$ and the depreciation charge $d_n$ in year {{n}} (both in P).",
+              "hint": "Use $d = (C_0 - C_L)(A/F,i,L)$ and $d_n = d(1+i)^{n-1}$.",
+              "work": "$C_L = \\text{P}{{CL:2}}$, $(A/F,{{i_pct}}\\%,{{L}}) = {{af:6}}$, so $d = ({{C0:0}} - {{CL:2}})({{af:6}}) = \\text{P}{{d:2}}$. Year-{{n}} charge: $d_{ {{n}} } = {{d:2}}(1+{{i:2}})^{ {{n}}-1} = \\text{P}{{dn:2}}$.",
+              "answers": [
+                {
+                  "label": "d",
+                  "value": "d",
+                  "unit": "P/yr",
+                  "dp": 2
+                },
+                {
+                  "label": "d_n",
+                  "value": "dn",
+                  "unit": "P",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the accumulated depreciation $D_n$ and the no-gain, no-loss selling price $C_n$ after {{n}} years (in P).",
+              "hint": "$D_n = d(F/A,i,n)$ and $SP = C_n = C_0 - D_n$.",
+              "work": "$(F/A,{{i_pct}}\\%,{{n}}) = {{fa:6}}$, so $D_{ {{n}} } = {{d:2}}({{fa:6}}) = \\text{P}{{Dn:2}}$ and $C_{ {{n}} } = {{C0:0}} - {{Dn:2}} = \\text{P}{{Cn:2}}$.",
+              "answers": [
+                {
+                  "label": "D_n",
+                  "value": "Dn",
+                  "unit": "P",
+                  "dp": 2
+                },
+                {
+                  "label": "C_n",
+                  "value": "Cn",
+                  "unit": "P",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DDTP3",
+          "type": "numeric",
+          "vars": {
+            "C0": {
+              "min": 240000,
+              "max": 600000,
+              "step": 30000
+            },
+            "s_pct": {
+              "pick": [
+                8,
+                10,
+                12,
+                15,
+                20
+              ]
+            },
+            "L": {
+              "pick": [
+                6,
+                8,
+                9,
+                10,
+                12
+              ]
+            },
+            "n": {
+              "min": 3,
+              "max": 5,
+              "step": 1
+            }
+          },
+          "calc": {
+            "CL": "C0 * s_pct / 100",
+            "k": "1 - (CL / C0)^(1 / L)",
+            "k_pct": "k * 100",
+            "dn": "k * C0 * (1 - k)^(n - 1)",
+            "Cn": "C0 * (1 - k)^n",
+            "Dn": "C0 - Cn"
+          },
+          "ensure": [
+            "n < L",
+            "k > 0.05",
+            "Cn > CL"
+          ],
+          "stem": "A manufacturing machine costs P{{C0:0}}, has a useful life of {{L}} years, and has a salvage value of {{s_pct}}% of first cost. Depreciate it using the declining-balance (Matheson) method.",
+          "parts": [
+            {
+              "ask": "Find the constant depreciation rate $k$ (in %).",
+              "hint": "$k = 1 - (C_L / C_0)^{1/L}$.",
+              "work": "$C_L = \\text{P}{{CL:2}}$, so $k = 1 - ({{CL:2}}/{{C0:0}})^{1/{{L}} } = {{k:6}} = {{k_pct:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "k",
+                  "value": "k_pct",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the depreciation charge $d_n$ in year {{n}} and the book value $C_n$ after {{n}} years (in P).",
+              "hint": "Use exponent $n-1$ for $d_n = k C_0 (1-k)^{n-1}$ and exponent $n$ for $C_n = C_0 (1-k)^n$.",
+              "work": "$d_{ {{n}} } = ({{k:6}})({{C0:0}})(1 - {{k:6}})^{ {{n}}-1} = \\text{P}{{dn:2}}$; $C_{ {{n}} } = {{C0:0}}(1 - {{k:6}})^{ {{n}} } = \\text{P}{{Cn:2}}$.",
+              "answers": [
+                {
+                  "label": "d_n",
+                  "value": "dn",
+                  "unit": "P",
+                  "dp": 2
+                },
+                {
+                  "label": "C_n",
+                  "value": "Cn",
+                  "unit": "P",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DDTP4",
+          "type": "numeric",
+          "vars": {
+            "C0": {
+              "min": 300000,
+              "max": 800000,
+              "step": 50000
+            },
+            "s_pct": {
+              "pick": [
+                5,
+                10,
+                12,
+                15
+              ]
+            },
+            "L": {
+              "pick": [
+                8,
+                10,
+                12
+              ]
+            },
+            "n": {
+              "min": 3,
+              "max": 5,
+              "step": 1
+            }
+          },
+          "calc": {
+            "CL": "C0 * s_pct / 100",
+            "k_ddb": "2 / L",
+            "d_ddb": "k_ddb * C0 * (1 - k_ddb)^(n - 1)",
+            "C_ddb": "C0 * (1 - k_ddb)^n",
+            "s": "L * (L + 1) / 2",
+            "d_syd": "(L - n + 1) / s * (C0 - CL)",
+            "D_syd": "n * (2 * L - n + 1) / (L * (L + 1)) * (C0 - CL)",
+            "C_syd": "C0 - D_syd"
+          },
+          "ensure": [
+            "n < L",
+            "C_ddb > CL",
+            "C_syd > CL"
+          ],
+          "stem": "A compressor unit costs P{{C0:0}}, has a useful life of {{L}} years, and has a salvage value of {{s_pct}}% of first cost. Compare double-declining-balance (DDB) and sum-of-the-years'-digits (SYD) at year {{n}}.",
+          "parts": [
+            {
+              "ask": "Under DDB (without switching), find the year-{{n}} charge $d_n$ and book value $C_n$ (in P).",
+              "hint": "DDB uses $k = 2/L$ directly on $C_0$, ignoring salvage in the rate.",
+              "work": "$k = 2/{{L}} = {{k_ddb:4}}$; $d_{ {{n}} } = ({{k_ddb:4}})({{C0:0}})(1 - {{k_ddb:4}})^{ {{n}}-1} = \\text{P}{{d_ddb:2}}$; $C_{ {{n}} } = {{C0:0}}(1 - {{k_ddb:4}})^{ {{n}} } = \\text{P}{{C_ddb:2}}$.",
+              "answers": [
+                {
+                  "label": "d_n (DDB)",
+                  "value": "d_ddb",
+                  "unit": "P",
+                  "dp": 2
+                },
+                {
+                  "label": "C_n (DDB)",
+                  "value": "C_ddb",
+                  "unit": "P",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Under SYD, find the year-{{n}} charge $d_n$ and book value $C_n$ after {{n}} years (in P).",
+              "hint": "Digit sum $s = L(L+1)/2$, reversed digit is $L - n + 1$, and $D_n = \\frac{n(2L-n+1)}{L(L+1)}(C_0 - C_L)$.",
+              "work": "$s = {{s:0}}$, $C_0 - C_L = \\text{P}{{C0:0}} - \\text{P}{{CL:2}}$; $d_{ {{n}} } = \\frac{ {{L}}-{{n}}+1}{ {{s:0}} }({{C0:0}} - {{CL:2}}) = \\text{P}{{d_syd:2}}$; $D_{ {{n}} } = \\text{P}{{D_syd:2}}$, so $C_{ {{n}} } = \\text{P}{{C_syd:2}}$.",
+              "answers": [
+                {
+                  "label": "d_n (SYD)",
+                  "value": "d_syd",
+                  "unit": "P",
+                  "dp": 2
+                },
+                {
+                  "label": "C_n (SYD)",
+                  "value": "C_syd",
+                  "unit": "P",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DDTP5",
+          "type": "numeric",
+          "vars": {
+            "C0": {
+              "min": 1800000,
+              "max": 4200000,
+              "step": 200000
+            },
+            "CL": {
+              "min": 100000,
+              "max": 300000,
+              "step": 50000
+            },
+            "T_k": {
+              "pick": [
+                400,
+                500,
+                600,
+                800,
+                1000
+              ]
+            },
+            "Q_k": {
+              "min": 50,
+              "max": 140,
+              "step": 10
+            }
+          },
+          "calc": {
+            "T_tot": "T_k * 1000",
+            "Q1": "Q_k * 1000",
+            "unit_rate": "(C0 - CL) / T_tot",
+            "d1": "unit_rate * Q1",
+            "C1": "C0 - d1"
+          },
+          "ensure": [
+            "Q_k < T_k",
+            "C1 > CL"
+          ],
+          "stem": "An aggregate mixing plant costs P{{C0:0}}, has a scrap value of P{{CL:0}}, and is expected to process {{T_tot:0}} $\\text{m}^3$ over its service life. During its first year, it processes {{Q1:0}} $\\text{m}^3$.",
+          "parts": [
+            {
+              "ask": "Find the depreciation per cubic meter (in P/$\\text{m}^3$).",
+              "hint": "Unit rate $= (C_0 - C_L)/T$.",
+              "work": "$\\text{Rate} = ({{C0:0}} - {{CL:0}})/{{T_tot:0}} = \\text{P}{{unit_rate:2}}/\\text{m}^3$.",
+              "answers": [
+                {
+                  "label": "Unit rate",
+                  "value": "unit_rate",
+                  "unit": "P/m^3",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the first-year depreciation charge $d_1$ and the book value $C_1$ at the end of year 1 (in P).",
+              "hint": "$d_1 = (\\text{unit rate}) Q_1$ and $C_1 = C_0 - d_1$.",
+              "work": "$d_1 = {{unit_rate:2}}({{Q1:0}}) = \\text{P}{{d1:2}}$; $C_1 = {{C0:0}} - {{d1:2}} = \\text{P}{{C1:2}}$.",
+              "answers": [
+                {
+                  "label": "d_1",
+                  "value": "d1",
+                  "unit": "P",
+                  "dp": 2
+                },
+                {
+                  "label": "C_1",
+                  "value": "C1",
+                  "unit": "P",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DDTP6",
+          "type": "numeric",
+          "vars": {
+            "C0": {
+              "min": 400000,
+              "max": 1500000,
+              "step": 50000
+            },
+            "CL_est": {
+              "pick": [
+                40000,
+                60000,
+                80000,
+                100000
+              ]
+            },
+            "L_sl": {
+              "pick": [
+                10,
+                15,
+                20
+              ]
+            },
+            "t_pct": {
+              "pick": [
+                25,
+                30,
+                35
+              ]
+            },
+            "i_pct": {
+              "pick": [
+                8,
+                10,
+                12
+              ]
+            }
+          },
+          "calc": {
+            "d2_macrs": "0.32 * C0",
+            "C3_macrs": "C0 * (1 - 0.20 - 0.32 - 0.192)",
+            "t": "t_pct / 100",
+            "i": "i_pct / 100",
+            "d_sl": "C0 / L_sl",
+            "shield_sl": "t * d_sl",
+            "pa": "(1 - (1 + i)^(-L_sl)) / i",
+            "PW_shield": "shield_sl * pa"
+          },
+          "ensure": [
+            "CL_est < C0 * 0.3"
+          ],
+          "stem": "A firm buys equipment for P{{C0:0}} with an estimated market salvage value of P{{CL_est:0}}. Under 5-year-class MACRS, the half-year rates are 20%, 32%, 19.2%, 11.52%, 11.52%, and 5.76%.",
+          "parts": [
+            {
+              "ask": "Under 5-year-class MACRS, find the year-2 depreciation charge $d_2$ and the book value $C_3$ after year 3 (in P).",
+              "hint": "MACRS ignores salvage value: $d_2 = 0.32 C_0$ and $C_3 = C_0(1 - 0.20 - 0.32 - 0.192)$.",
+              "work": "$d_2 = 0.32({{C0:0}}) = \\text{P}{{d2_macrs:2}}$; $C_3 = {{C0:0}}(1 - 0.712) = {{C0:0}}(0.288) = \\text{P}{{C3_macrs:2}}$.",
+              "answers": [
+                {
+                  "label": "d_2 (MACRS)",
+                  "value": "d2_macrs",
+                  "unit": "P",
+                  "dp": 2
+                },
+                {
+                  "label": "C_3 (MACRS)",
+                  "value": "C3_macrs",
+                  "unit": "P",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "If instead the equipment is depreciated by straight line over {{L_sl}} years to zero salvage, with a {{t_pct}}% tax rate and {{i_pct}}% interest rate, find the present worth of the depreciation tax shield (in P).",
+              "hint": "$PW_{\\text{shield} } = t (C_0 / L)(P/A, i, L)$.",
+              "work": "$d = {{C0:0}}/{{L_sl}} = \\text{P}{{d_sl:2}}$; annual shield $= ({{t:2}})({{d_sl:2}}) = \\text{P}{{shield_sl:2}}$; $(P/A,{{i_pct}}\\%,{{L_sl}}) = {{pa:6}}$, so $PW = \\text{P}{{PW_shield:2}}$.",
+              "answers": [
+                {
+                  "label": "PW_shield",
+                  "value": "PW_shield",
+                  "unit": "P",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DDTP7",
+          "type": "numeric",
+          "vars": {
+            "B_M": {
+              "min": 30,
+              "max": 75,
+              "step": 5
+            },
+            "R_M": {
+              "pick": [
+                2,
+                2.5,
+                3,
+                4,
+                5
+              ]
+            },
+            "p": {
+              "min": 100,
+              "max": 180,
+              "step": 10
+            },
+            "Q_k": {
+              "min": 180,
+              "max": 360,
+              "step": 20
+            },
+            "r_pct": {
+              "pick": [
+                10,
+                15
+              ]
+            },
+            "TI_M": {
+              "min": 4,
+              "max": 12,
+              "step": 1
+            }
+          },
+          "calc": {
+            "B": "B_M * 1000000",
+            "R_res": "R_M * 1000000",
+            "Q": "Q_k * 1000",
+            "unit_dep": "B / R_res",
+            "cost_dep": "unit_dep * Q",
+            "GI": "p * Q",
+            "pct_raw": "(r_pct / 100) * GI",
+            "pct_cap": "0.50 * TI_M * 1000000",
+            "pct_dep": "min(pct_raw, pct_cap)",
+            "deduct": "max(cost_dep, pct_dep)"
+          },
+          "ensure": [
+            "cost_dep > 500000",
+            "pct_dep > 500000"
+          ],
+          "stem": "A quarry has an acquisition and development basis of P{{B_M:0}} million and an estimated recoverable reserve of {{R_M}} million tonnes. In one year, {{Q:0}} tonnes are extracted and sold at P{{p:0}} per tonne. The percentage-depletion rate is {{r_pct}}% and taxable income before depletion is P{{TI_M:0}} million.",
+          "parts": [
+            {
+              "ask": "Find the cost depletion charge for the year (in P).",
+              "hint": "Cost depletion $= (\\text{basis}/\\text{reserve}) \\times \\text{output}$.",
+              "work": "Unit rate $= {{B:0}}/{{R_res:0}} = \\text{P}{{unit_dep:2}}/\\text{tonne}$; cost depletion $= {{unit_dep:2}}({{Q:0}}) = \\text{P}{{cost_dep:2}}$.",
+              "answers": [
+                {
+                  "label": "Cost depletion",
+                  "value": "cost_dep",
+                  "unit": "P",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the allowed percentage depletion (after the 50% taxable-income cap) and the final depletion deduction taken (in P).",
+              "hint": "Compare $r \\cdot GI$ with $0.50 \\cdot TI$, take the smaller for percentage depletion, then deduct the larger of cost and percentage depletion.",
+              "work": "$GI = {{p:0}}({{Q:0}}) = \\text{P}{{GI:0}}$; ${{r_pct}}\\%(GI) = \\text{P}{{pct_raw:2}}$ vs cap $0.50({{TI_M:0}}\\times 10^6) = \\text{P}{{pct_cap:2}}$, giving percentage depletion $\\text{P}{{pct_dep:2}}$. Final deduction $= \\max(\\text{P}{{cost_dep:2}},\\ \\text{P}{{pct_dep:2}}) = \\text{P}{{deduct:2}}$.",
+              "answers": [
+                {
+                  "label": "Allowed pct depletion",
+                  "value": "pct_dep",
+                  "unit": "P",
+                  "dp": 2
+                },
+                {
+                  "label": "Final deduction",
+                  "value": "deduct",
+                  "unit": "P",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DDTP8",
+          "type": "numeric",
+          "vars": {
+            "GI": {
+              "min": 500000,
+              "max": 850000,
+              "step": 50000
+            },
+            "E": {
+              "min": 150000,
+              "max": 300000,
+              "step": 25000
+            },
+            "D": {
+              "min": 200000,
+              "max": 520000,
+              "step": 40000
+            },
+            "t_pct": {
+              "pick": [
+                25,
+                30,
+                35
+              ]
+            },
+            "C0": {
+              "min": 600000,
+              "max": 1200000,
+              "step": 100000
+            },
+            "L": {
+              "pick": [
+                8,
+                10
+              ]
+            },
+            "n": {
+              "pick": [
+                5,
+                6
+              ]
+            },
+            "SP": {
+              "min": 200000,
+              "max": 600000,
+              "step": 50000
+            }
+          },
+          "calc": {
+            "t": "t_pct / 100",
+            "BTCF": "GI - E",
+            "TI": "BTCF - D",
+            "Tax": "t * TI",
+            "ATCF": "BTCF - Tax",
+            "BV": "C0 * (1 - n / L)",
+            "tax_sale": "t * (SP - BV)",
+            "ATCF_sale": "SP - tax_sale"
+          },
+          "ensure": [
+            "BTCF > 150000",
+            "ATCF > 100000",
+            "SP <= C0",
+            "abs(SP - BV) >= 20000"
+          ],
+          "stem": "A firm operates at a {{t_pct}}% ordinary income tax rate (any negative taxable income creates an immediate tax saving).",
+          "parts": [
+            {
+              "ask": "In one operating year, a machine generates gross income of P{{GI:0}}, cash operating expenses of P{{E:0}}, and a depreciation charge of P{{D:0}}. Find the taxable income $TI$ and after-tax cash flow $\\text{ATCF}$ (in P; use a minus sign if negative).",
+              "hint": "$\\text{BTCF} = GI - E$, $TI = \\text{BTCF} - D$, $\\text{Tax} = t \\cdot TI$, and $\\text{ATCF} = \\text{BTCF} - \\text{Tax}$.",
+              "work": "$\\text{BTCF} = {{GI:0}} - {{E:0}} = \\text{P}{{BTCF:0}}$; $TI = {{BTCF:0}} - {{D:0}} = \\text{P}{{TI:0}}$; $\\text{Tax} = ({{t:2}})({{TI:0}}) = \\text{P}{{Tax:2}}$; $\\text{ATCF} = {{BTCF:0}} - ({{Tax:2}}) = \\text{P}{{ATCF:2}}$.",
+              "answers": [
+                {
+                  "label": "TI",
+                  "value": "TI",
+                  "unit": "P",
+                  "dp": 2,
+                  "neg": true
+                },
+                {
+                  "label": "ATCF",
+                  "value": "ATCF",
+                  "unit": "P",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Separately, a machine costing P{{C0:0}} is depreciated by straight line over {{L}} years to zero salvage and sold after {{n}} years for P{{SP:0}}. Find the tax on disposal (negative for a tax saving) and the after-tax sale proceeds (in P).",
+              "hint": "Find $BV = C_0(1 - n/L)$. Since $SP \\le C_0$, disposal tax is $t(SP - BV)$ and after-tax proceeds are $SP - t(SP - BV)$.",
+              "work": "$BV = {{C0:0}}(1 - {{n}}/{{L}}) = \\text{P}{{BV:2}}$; disposal tax $= ({{t:2}})({{SP:0}} - {{BV:2}}) = \\text{P}{{tax_sale:2}}$; after-tax proceeds $= {{SP:0}} - ({{tax_sale:2}}) = \\text{P}{{ATCF_sale:2}}$.",
+              "answers": [
+                {
+                  "label": "Disposal tax",
+                  "value": "tax_sale",
+                  "unit": "P",
+                  "dp": 2,
+                  "neg": true
+                },
+                {
+                  "label": "After-tax proceeds",
+                  "value": "ATCF_sale",
+                  "unit": "P",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "DDTT1",
+          "type": "recall",
+          "ask": "First cost (original cost or basis, $C_0$)",
+          "reveal": "Everything paid to put an asset into service: the purchase price plus freight, installation, taxes, and other charges needed to make it ready for use."
+        },
+        {
+          "id": "DDTT2",
+          "type": "recall",
+          "ask": "Salvage value (scrap value, $C_L$)",
+          "reveal": "The estimated amount an asset will bring when retired at the end of its useful life, net of removal costs."
+        },
+        {
+          "id": "DDTT3",
+          "type": "recall",
+          "ask": "Book value ($C_n$) vs. market value",
+          "reveal": "Book value is the accounting figure $C_0 - D_n$ produced by a chosen depreciation formula; market value is what a buyer will actually pay today. They agree only by accident."
+        },
+        {
+          "id": "DDTT4",
+          "type": "recall",
+          "ask": "Physical depreciation vs. functional depreciation (obsolescence)",
+          "reveal": "Physical depreciation is loss of service ability from wear, corrosion, and age; functional depreciation (obsolescence) is loss of value because demand changes or a superior machine exists."
+        },
+        {
+          "id": "DDTT5",
+          "type": "recall",
+          "ask": "Depreciation recovery",
+          "reveal": "The present worth of all depreciation charges over the economic life of an asset. Front-loaded methods yield higher depreciation recovery."
+        },
+        {
+          "id": "DDTT6",
+          "type": "recall",
+          "ask": "MACRS half-year convention",
+          "reveal": "A tax rule treating every asset as placed in service at the midpoint of its first tax year, taking half a year of depreciation in year 1 and the remaining half year in year $N+1$."
+        },
+        {
+          "id": "DDTT7",
+          "type": "recall",
+          "ask": "Cost depletion",
+          "reveal": "Natural-resource exhaustion allowance calculated by spreading the property basis over estimated recoverable units and multiplying by units extracted in the year; cumulative deductions stop at the basis."
+        },
+        {
+          "id": "DDTT8",
+          "type": "recall",
+          "ask": "Percentage depletion",
+          "reveal": "A US tax rule allowing a fixed percentage of gross income from a natural resource (capped at $50\\%$ of taxable income before depletion), which ignores basis and can exceed original cost."
+        },
+        {
+          "id": "DDTT9",
+          "type": "recall",
+          "ask": "Depreciation tax shield",
+          "reveal": "The annual reduction in income tax caused by deducting non-cash depreciation, equal to $t\\,d_j$ in year $j$."
+        },
+        {
+          "id": "DDTT10",
+          "type": "recall",
+          "ask": "Depreciation recapture vs. capital gain",
+          "reveal": "When a depreciable asset is sold for $SP > BV$, the portion up to original cost ($\\min(SP, C_0) - BV$) is depreciation recapture taxed as ordinary income; only the excess above original cost ($SP - C_0$, when $SP > C_0$) is a capital gain."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "DDTC1",
+          "type": "recall",
+          "ask": "Does recording depreciation represent a cash outflow, and why does it still affect after-tax cash flow?",
+          "reveal": "No cash leaves the firm when depreciation is recorded; it is a non-cash bookkeeping charge. It affects after-tax cash flow only because it is deducted from taxable income, reducing taxes paid by $t\\,d_j$."
+        },
+        {
+          "id": "DDTC2",
+          "type": "recall",
+          "ask": "Why can the Matheson declining-balance method never be used with a zero salvage value?",
+          "reveal": "In $k = 1 - (C_L/C_0)^{1/L}$, setting $C_L = 0$ gives $k = 1$, which writes off the entire first cost in year 1. Geometric decay approaches zero asymptotically, so a positive salvage value is required to fix $k$."
+        },
+        {
+          "id": "DDTC3",
+          "type": "recall",
+          "ask": "How does double declining balance (DDB) treat salvage value compared to Matheson declining balance?",
+          "reveal": "DDB fixes the rate at $k = 2/L$ without using salvage value in the formula, applying salvage only as a book-value floor (and optionally switching to straight line). Matheson computes $k$ directly from $C_L$."
+        },
+        {
+          "id": "DDTC4",
+          "type": "recall",
+          "ask": "How do early book values rank across sinking fund, straight line, SYD, Matheson DB, and DDB for the same asset?",
+          "reveal": "In early years, book values rank $\\text{SF} > \\text{SL} > \\text{SYD} > \\text{DB} > \\text{DDB}$. Sinking fund is the only method whose book value stays above straight line and whose depreciation recovery PW is below straight line."
+        },
+        {
+          "id": "DDTC5",
+          "type": "recall",
+          "ask": "Why does an accelerated depreciation schedule (such as MACRS or DDB) give a higher after-tax PW than straight line even when total depreciation is identical?",
+          "reveal": "Because of the time value of money: larger early depreciation charges create larger early tax shields, deferring tax payments to later years and increasing the present worth of tax savings."
+        },
+        {
+          "id": "DDTC6",
+          "type": "recall",
+          "ask": "In MACRS, what happens to an asset's stated salvage value and how many tax years does a 5-year property class span?",
+          "reveal": "MACRS ignores salvage value completely and recovers $100\\%$ of the basis. Because of the half-year convention, a 5-year class spans $N+1 = 6$ tax years."
+        },
+        {
+          "id": "DDTC7",
+          "type": "recall",
+          "ask": "Why is the after-tax rate of return higher than $(1 - t)$ times the before-tax rate of return?",
+          "reveal": "Because the depreciation tax shield returns part of the initial investment through reduced taxes over the asset's life; multiplying by $(1 - t)$ would be exact only if there were no depreciation deduction."
+        },
+        {
+          "id": "DDTC8",
+          "type": "recall",
+          "ask": "When a firm replaces an aging machine under inflation, what target amount must a replacement sinking fund accumulate?",
+          "reveal": "It must accumulate the future purchase price of the new machine minus the salvage value of the old machine (using the fund's interest rate $i$ in $(A/F,i,n)$, not the inflation rate $f$)."
+        }
+      ]
+    }
+  ]
+}

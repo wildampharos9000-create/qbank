@@ -1,0 +1,896 @@
+{
+  "id": "mfg-sheet-metal-forming-processes",
+  "title": "Sheet Metal Forming Processes",
+  "lesson": "Sheet Metal Forming Processes",
+  "subject": "Manufacturing and Industrial Processes",
+  "reviewer": "Sheet Metal Forming Processes - Reviewer",
+  "solvingGuide": "## Spot it\n- Shearing/punching force, hole count per stroke, mild-steel tonnage ($80 d t$), flywheel power, energy-limited plate size, die clearance, bend allowance/springback/bending force, or deep drawing ($D_b$, $DR$, $F_{\\max}$, $F_h$).\n\n## 3-Minute Steps\n1. **Punching force:** Find sheared perimeter $L$ ($\\pi d$ round, $4s$ square, $2(a+b)$ rectangle, $w$ straight), then compute $F = \\tau_{\\text{ult}} L t$. Ignore any decoy $FS$. If only $TS$ is given, use $\\tau_{\\text{ult}} \\approx 0.7\\,TS$.\n2. **Mild-steel shop rule:** When $d$ and $t$ are in inches, the answer is in short tons, and no $\\tau_{\\text{ult}}$ is given, use $F_{\\text{tons}} = 80 N d t$.\n3. **Holes per stroke:** Convert $F_{\\text{press}}$ to lb or N, find single-hole force $F_1$ (no $FS$), and truncate down: $n_{\\max} = \\lfloor F_{\\text{press}}/F_1 \\rfloor$.\n4. **Energy and power:** Convert $t$ to meters, compute $E = \\frac{1}{2} F t = \\frac{1}{2} \\tau_{\\text{ult}} L t^2$ (J), and find power $P = E n / 60$ (W, or kW if $E$ is in kJ).\n5. **Clearance, bending, deep drawing:** Set $c = a t$ (blanking: die $= D_b$, punch $= D_b - 2c$; piercing: punch $= D_h$, die $= D_h + 2c$). For bending, check $R < 2t$ ($K_{ba}=0.33$) vs. $R \\ge 2t$ ($K_{ba}=0.50$), then compute $BA$ and $F_b$. For deep drawing, find $D_b = \\sqrt{D_p^2 + 4 D_p h}$, check $DR \\le 2.0$ and $t/D_b \\ge 1\\%$, then find $F_{\\max}$ and $F_h$.\n\n## Traps\n- Never divide or multiply punching force by a decoy factor of safety ($FS$).\n- Use perimeter area $\\pi d t$, never circle area $\\frac{\\pi}{4} d^2$.\n- Always truncate hole count down (never round $9.79$ up to $10$).\n- Never use $80 d t$ when $\\tau_{\\text{ult}}$ is explicitly given.\n- Convert $t$ to meters in $E = \\frac{1}{2} F t$, and apply diametral clearance $2c$ (not $c$) to the right tool.\n\n## Sanity check\n- $F_1 \\cdot n_{\\max} \\le F_{\\text{press}}$ strictly.\n- For $90^\\circ$ bends, $BA$ is slightly larger than $\\frac{\\pi}{2} R$; V-bending needs $4\\times$ edge-bending force ($1.33$ vs. $0.33$).\n- Feasible single-stage cup drawing has $1.0 < DR \\le 2.0$, $r \\le 50\\%$, $t/D_b \\ge 1\\%$, and $F_h$ roughly one-third to one-half of $F_{\\max}$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "SMF1",
+          "type": "recall",
+          "ask": "Radial die clearance $c$ and diametral clearance in sheet-metal shearing",
+          "reveal": "$$c = a \\cdot t$$ with total diametral clearance $2c$, where $t$ is sheet thickness (mm or in) and $a$ is the clearance allowance ($0.045$ soft aluminum, $0.060$ cold-rolled steel/brass/soft stainless, $0.075$ hard stainless)."
+        },
+        {
+          "id": "SMF2",
+          "type": "recall",
+          "ask": "Punch and die diameter sizing rules for blanking (target $D_b$) versus piercing (target $D_h$)",
+          "reveal": "**Blanking (slug kept):** $$D_{\\text{die}} = D_b, \\qquad D_{\\text{punch}} = D_b - 2c$$ **Piercing (hole kept):** $$D_{\\text{punch}} = D_h, \\qquad D_{\\text{die}} = D_h + 2c$$"
+        },
+        {
+          "id": "SMF3",
+          "type": "recall",
+          "ask": "Shearing (cutting) force $F$ for perimeter $L$, plus the fallback estimate from tensile strength $TS$",
+          "reveal": "$$F = S \\cdot t \\cdot L = \\tau_{\\text{ult}} \\cdot t \\cdot L$$ where $L = \\pi d$ (round), $4s$ (square), $2(a+b)$ (rectangle), or $w$ (straight shear). When only $TS$ is given, use $S \\approx 0.7\\,TS$."
+        },
+        {
+          "id": "SMF4",
+          "type": "recall",
+          "ask": "Cleveland Steel Tool shop rule for mild-steel round-hole punching force in short tons (when no $\\tau_{\\text{ult}}$ is given)",
+          "reveal": "$$F_{\\text{tons}} = 80 \\cdot d \\cdot t$$ with $d$ and $t$ in inches and $F_{\\text{tons}}$ in short tons ($2,000\\text{ lb}$); implies $\\tau_{\\text{ult}} = 160,000/\\pi \\approx 50.93\\text{ ksi}$."
+        },
+        {
+          "id": "SMF5",
+          "type": "recall",
+          "ask": "Maximum number of identical holes $n_{\\max}$ punched in one press stroke",
+          "reveal": "$$n_{\\max} = \\left\\lfloor \\frac{F_{\\text{press}}}{F_1} \\right\\rfloor$$ Always truncate down to a whole integer, and exclude any decoy factor of safety from $F_1$."
+        },
+        {
+          "id": "SMF6",
+          "type": "recall",
+          "ask": "Punching energy per cut $E$ (board triangular model and textbook penetration model) and average press power $P$",
+          "reveal": "$$E = \\frac{1}{2} F_{\\max} t = \\frac{1}{2} \\tau_{\\text{ult}} L t^2 \\quad (\\text{textbook: } E = c_p F_{\\max} t)$$ $$P = \\frac{E \\cdot n}{60}$$ with $t$ in m for $E$ in J, $n$ in holes/min, and $P$ in W (or kW when $E$ is in kJ)."
+        },
+        {
+          "id": "SMF7",
+          "type": "recall",
+          "ask": "Bend allowance $BA$ and the threshold for selecting neutral-axis shift factor $K_{ba}$",
+          "reveal": "$$BA = 2\\pi \\frac{A}{360}(R + K_{ba} t)$$ where $A$ is bend angle in degrees, $R$ is inside bend radius, $K_{ba} = 0.33$ when $R < 2t$, and $K_{ba} = 0.50$ when $R \\ge 2t$."
+        },
+        {
+          "id": "SMF8",
+          "type": "recall",
+          "ask": "Cubic springback radius ratio $R_i/R_f$ (Kalpakjian & Schmid) and Groover springback ratio $SB$",
+          "reveal": "$$\\frac{R_i}{R_f} = 4\\left(\\frac{R_i Y}{E t}\\right)^3 - 3\\left(\\frac{R_i Y}{E t}\\right) + 1, \\qquad SB = \\frac{\\alpha'_b - \\alpha_b}{\\alpha_b}$$"
+        },
+        {
+          "id": "SMF9",
+          "type": "recall",
+          "ask": "Maximum bending force $F_b$ and die factor $K_{bf}$ values for V-bending, edge bending, and U-bending",
+          "reveal": "$$F_b = K_{bf} \\frac{TS \\cdot w \\cdot t^2}{D}$$ where $w$ is bend width, $D$ is die opening span, $K_{bf} = 1.33$ (V-bending), $K_{bf} = 0.33$ (edge/wiping bending), and $K_{bf} = 0.67$ (U-bending)."
+        },
+        {
+          "id": "SMF10",
+          "type": "recall",
+          "ask": "Cylindrical cup blank diameter $D_b$, Drawing Ratio $DR$, Reduction $r$, and single-stage feasibility limits",
+          "reveal": "$$D_b = \\sqrt{D_p^2 + 4 D_p h}, \\qquad DR = \\frac{D_b}{D_p} \\le 2.0, \\qquad r = 1 - \\frac{1}{DR} \\le 0.50, \\qquad \\frac{t}{D_b} \\ge 0.01$$"
+        },
+        {
+          "id": "SMF11",
+          "type": "recall",
+          "ask": "Maximum deep-drawing punch force $F_{\\max}$ and blank-holder force $F_h$",
+          "reveal": "$$F_{\\max} = \\pi D_p t (TS)\\left(\\frac{D_b}{D_p} - 0.7\\right)$$ $$F_h = 0.015\\,Y \\pi \\left[D_b^2 - (D_p + 2.2 t + 2 R_d)^2\\right]$$"
+        },
+        {
+          "id": "SMF12",
+          "type": "recall",
+          "ask": "Sine law for final wall thickness $t_f$ in shear spinning (power spinning)",
+          "reveal": "$$t_f = t_0 \\sin \\alpha$$ where $t_0$ is initial blank thickness and $\\alpha$ is the cone half-angle measured from the spindle axis."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "SMP1",
+          "type": "numeric",
+          "vars": {
+            "Db": {
+              "min": 42,
+              "max": 80,
+              "step": 2
+            },
+            "Dh": {
+              "min": 16,
+              "max": 34,
+              "step": 2
+            },
+            "t": {
+              "min": 1.5,
+              "max": 4.5,
+              "step": 0.5
+            },
+            "a": {
+              "pick": [
+                0.045,
+                0.06,
+                0.075
+              ]
+            }
+          },
+          "calc": {
+            "c": "a * t",
+            "two_c": "2 * c",
+            "D_blank_punch": "Db - two_c",
+            "D_pierce_die": "Dh + two_c"
+          },
+          "ensure": [
+            "Db - Dh >= 16",
+            "D_blank_punch > Dh + 10"
+          ],
+          "stem": "A flat washer of outside diameter $D_b = {{Db:1}}\\text{ mm}$ and inside hole diameter $D_h = {{Dh:1}}\\text{ mm}$ is stamped from ${{t:1}}\\text{ mm}$ thick sheet with clearance allowance $a = {{a:3}}$.",
+          "parts": [
+            {
+              "ask": "Find the radial die clearance $c$ in mm.",
+              "hint": "$c = a \\cdot t$",
+              "work": "$c = ({{a:3}})({{t:1}}\\text{ mm}) = {{c:3}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "c",
+                  "value": "c",
+                  "unit": "mm",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the blanking punch diameter in mm (blanking die $= D_b$).",
+              "hint": "For blanking, the die gets $D_b$ and the punch gets $D_b - 2c$.",
+              "work": "$D_{\\text{punch, blank}} = {{Db:1}} - 2({{c:3}}) = {{D_blank_punch:3}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "D_punch",
+                  "value": "D_blank_punch",
+                  "unit": "mm",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the piercing die diameter in mm (piercing punch $= D_h$).",
+              "hint": "For piercing, the punch gets $D_h$ and the die gets $D_h + 2c$.",
+              "work": "$D_{\\text{die, pierce}} = {{Dh:1}} + 2({{c:3}}) = {{D_pierce_die:3}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "D_die",
+                  "value": "D_pierce_die",
+                  "unit": "mm",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SMP2",
+          "type": "numeric",
+          "vars": {
+            "d": {
+              "min": 1.0,
+              "max": 3.0,
+              "step": 0.25
+            },
+            "t": {
+              "pick": [
+                0.25,
+                0.375,
+                0.5,
+                0.625,
+                0.75
+              ]
+            },
+            "tau_MPa": {
+              "min": 180,
+              "max": 360,
+              "step": 20
+            },
+            "FS": {
+              "pick": [
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          },
+          "calc": {
+            "tau_psi": "tau_MPa * 145.0377",
+            "F_lb": "tau_psi * pi * d * t",
+            "F_tons": "F_lb / 2000"
+          },
+          "ensure": [
+            "F_lb > 15000",
+            "F_lb < 400000"
+          ],
+          "stem": "A ${{d:2}}\\text{ in}$ diameter hole is punched through a ${{t:3}}\\text{ in}$ thick plate whose ultimate shearing stress is $\\tau_{\\text{ult}} = {{tau_MPa}}\\text{ MPa}$. A factor of safety of ${{FS}}$ is stated in the problem (use $1\\text{ MPa} = 145.0377\\text{ psi}$).",
+          "parts": [
+            {
+              "ask": "Find the punching force required in lb.",
+              "hint": "Convert $\\tau_{\\text{ult}}$ to psi and compute $F = \\tau_{\\text{ult}} \\pi d t$. Exclude the decoy $FS$.",
+              "work": "$\\tau_{\\text{ult}} = ({{tau_MPa}})(145.0377) = {{tau_psi:2}}\\text{ psi}$; $F = ({{tau_psi:2}})(\\pi)({{d:2}})({{t:3}}) = {{F_lb:0}}\\text{ lb}$",
+              "answers": [
+                {
+                  "label": "F",
+                  "value": "F_lb",
+                  "unit": "lb",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Express the required punching force in short tons ($1\\text{ ton} = 2,000\\text{ lb}$).",
+              "hint": "Divide force in lb by $2,000$.",
+              "work": "$F_{\\text{tons}} = {{F_lb:0}} / 2,000 = {{F_tons:2}}\\text{ tons}$",
+              "answers": [
+                {
+                  "label": "F_tons",
+                  "value": "F_tons",
+                  "unit": "tons",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SMP3",
+          "type": "numeric",
+          "vars": {
+            "N": {
+              "min": 2,
+              "max": 8,
+              "step": 1
+            },
+            "d": {
+              "min": 1.0,
+              "max": 3.5,
+              "step": 0.25
+            },
+            "t": {
+              "pick": [
+                0.25,
+                0.375,
+                0.5,
+                0.625,
+                0.75
+              ]
+            }
+          },
+          "calc": {
+            "F1_tons": "80 * d * t",
+            "F_total_tons": "N * F1_tons"
+          },
+          "ensure": [
+            "F1_tons >= 20",
+            "F_total_tons <= 1200"
+          ],
+          "stem": "Using the Cleveland Steel Tool shop rule (no shear stress specified), a press punches ${{N}}$ identical holes of ${{d:2}}\\text{ in}$ diameter simultaneously through a ${{t:3}}\\text{ in}$ thick mild steel plate in one stroke.",
+          "parts": [
+            {
+              "ask": "Find the press force required per hole in short tons.",
+              "hint": "$F_1 = 80 d t$ with $d$ and $t$ in inches.",
+              "work": "$F_1 = 80({{d:2}})({{t:3}}) = {{F1_tons:2}}\\text{ tons/hole}$",
+              "answers": [
+                {
+                  "label": "F_1",
+                  "value": "F1_tons",
+                  "unit": "tons",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the total press tonnage required for all ${{N}}$ holes in one stroke.",
+              "hint": "$F_{\\text{total}} = N \\cdot F_1$",
+              "work": "$F_{\\text{total}} = ({{N}})({{F1_tons:2}}) = {{F_total_tons:2}}\\text{ tons}$",
+              "answers": [
+                {
+                  "label": "F_total",
+                  "value": "F_total_tons",
+                  "unit": "tons",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SMP4",
+          "type": "numeric",
+          "vars": {
+            "F_press_tons": {
+              "pick": [
+                40,
+                50,
+                60,
+                75,
+                80,
+                100
+              ]
+            },
+            "d": {
+              "pick": [
+                0.5,
+                0.625,
+                0.75,
+                0.875,
+                1.0
+              ]
+            },
+            "t": {
+              "pick": [
+                0.125,
+                0.1875,
+                0.25,
+                0.3125
+              ]
+            },
+            "tau_ksi": {
+              "min": 44,
+              "max": 62,
+              "step": 2
+            },
+            "FS": {
+              "pick": [
+                2,
+                3,
+                4
+              ]
+            }
+          },
+          "calc": {
+            "F_press_lb": "F_press_tons * 2000",
+            "F1_lb": "tau_ksi * 1000 * pi * d * t",
+            "n_raw": "F_press_lb / F1_lb",
+            "n_max": "round(n_raw - 0.5, 0)"
+          },
+          "ensure": [
+            "n_max >= 2",
+            "n_max <= 25",
+            "n_raw - n_max > 0.05",
+            "n_raw - n_max < 0.95"
+          ],
+          "stem": "A ${{F_press_tons}}\\text{ ton}$ press punches ${{d:3}}\\text{ in}$ diameter holes in one motion through a ${{t:4}}\\text{ in}$ thick steel plate with ultimate shear stress $\\tau_{\\text{ult}} = {{tau_ksi}}\\text{ ksi}$. A factor of safety of ${{FS}}$ is also mentioned ($1\\text{ ton} = 2,000\\text{ lb}$).",
+          "parts": [
+            {
+              "ask": "Find the punching force required for one hole in lb (ignoring $FS$).",
+              "hint": "$F_1 = \\tau_{\\text{ult}} \\pi d t$ with $\\tau_{\\text{ult}}$ in psi.",
+              "work": "$F_1 = ({{tau_ksi}},000)(\\pi)({{d:3}})({{t:4}}) = {{F1_lb:2}}\\text{ lb}$",
+              "answers": [
+                {
+                  "label": "F_1",
+                  "value": "F1_lb",
+                  "unit": "lb",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the maximum number of whole holes that can be punched in one stroke.",
+              "hint": "Compute $F_{\\text{press}}/F_1$ and truncate down to an integer.",
+              "work": "$n_{\\text{raw}} = {{F_press_lb:0}} / {{F1_lb:2}} = {{n_raw:3}} \\implies n_{\\max} = {{n_max:0}}\\text{ holes}$",
+              "answers": [
+                {
+                  "label": "n_max",
+                  "value": "n_max",
+                  "unit": "holes",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SMP5",
+          "type": "numeric",
+          "vars": {
+            "n_rate": {
+              "min": 8,
+              "max": 24,
+              "step": 2
+            },
+            "d": {
+              "min": 20,
+              "max": 45,
+              "step": 5
+            },
+            "t": {
+              "min": 15,
+              "max": 30,
+              "step": 5
+            },
+            "tau": {
+              "min": 300,
+              "max": 460,
+              "step": 20
+            }
+          },
+          "calc": {
+            "F_kN": "tau * pi * d * t / 1000",
+            "E_kJ": "0.5 * F_kN * (t / 1000)",
+            "P_kW": "E_kJ * n_rate / 60"
+          },
+          "ensure": [
+            "F_kN > 150",
+            "P_kW > 0.5",
+            "P_kW < 40"
+          ],
+          "stem": "A flywheel press punches ${{n_rate}}\\text{ holes/min}$ of ${{d}}\\text{ mm}$ diameter from a ${{t}}\\text{ mm}$ thick steel plate with ultimate shear stress $\\tau_{\\text{ult}} = {{tau}}\\text{ MPa}$.",
+          "parts": [
+            {
+              "ask": "Find the punching force per hole in kN.",
+              "hint": "$F = \\tau_{\\text{ult}} \\pi d t$ (in N when $\\tau_{\\text{ult}}$ is in MPa and $d, t$ are in mm).",
+              "work": "$F = ({{tau}})(\\pi)({{d}})({{t}}) / 1000 = {{F_kN:2}}\\text{ kN}$",
+              "answers": [
+                {
+                  "label": "F",
+                  "value": "F_kN",
+                  "unit": "kN",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the punching energy per hole in kJ using the board triangular model ($E = \\frac{1}{2} F t$).",
+              "hint": "Convert $t$ to meters before multiplying by $F$ in kN.",
+              "work": "$E = 0.5({{F_kN:2}}\\text{ kN})({{t}}/1000\\text{ m}) = {{E_kJ:2}}\\text{ kJ}$",
+              "answers": [
+                {
+                  "label": "E",
+                  "value": "E_kJ",
+                  "unit": "kJ",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the average flywheel power required in kW.",
+              "hint": "$P = E \\cdot n / 60$",
+              "work": "$P = ({{E_kJ:2}})({{n_rate}}) / 60 = {{P_kW:2}}\\text{ kW}$",
+              "answers": [
+                {
+                  "label": "P",
+                  "value": "P_kW",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SMP6",
+          "type": "numeric",
+          "vars": {
+            "E_sq": {
+              "min": 5,
+              "max": 15,
+              "step": 1
+            },
+            "t_sq": {
+              "pick": [
+                18,
+                20,
+                22,
+                25,
+                28,
+                30
+              ]
+            },
+            "E_rd": {
+              "min": 4,
+              "max": 14,
+              "step": 1
+            },
+            "d_rd": {
+              "pick": [
+                20,
+                25,
+                30,
+                35,
+                40
+              ]
+            },
+            "tau": {
+              "min": 340,
+              "max": 460,
+              "step": 20
+            }
+          },
+          "calc": {
+            "s_mm": "(E_sq * 1000) / (2 * (tau * 1000000) * (t_sq / 1000)^2) * 1000",
+            "t_max_mm": "sqrt((2 * E_rd * 1000) / ((tau * 1000000) * pi * (d_rd / 1000))) * 1000"
+          },
+          "ensure": [
+            "s_mm >= 8",
+            "s_mm <= 60",
+            "t_max_mm >= 10",
+            "t_max_mm <= 45"
+          ],
+          "stem": "A steel plate has ultimate shear stress $\\tau_{\\text{ult}} = {{tau}}\\text{ MPa}$. Using the board energy model $E = \\frac{1}{2} \\tau_{\\text{ult}} L t^2$, evaluate two energy-limited punching jobs.",
+          "parts": [
+            {
+              "ask": "Find the maximum side $s$ (in mm) of a square hole punched in a ${{t_sq}}\\text{ mm}$ thick plate when ${{E_sq}}\\text{ kJ}$ of energy is available.",
+              "hint": "For a square hole $L = 4s$, so $E = 2 \\tau_{\\text{ult}} s t^2$ and $s = E / (2 \\tau_{\\text{ult}} t^2)$.",
+              "work": "$s = {{E_sq}},000 / [2({{tau}} \\times 10^6)({{t_sq}}/1000)^2] \\times 1000 = {{s_mm:2}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "s",
+                  "value": "s_mm",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the maximum plate thickness $t$ (in mm) for punching a ${{d_rd}}\\text{ mm}$ round hole with ${{E_rd}}\\text{ kJ}$ of kinetic energy.",
+              "hint": "For a round hole $L = \\pi d$, so $t = \\sqrt{2 E / (\\tau_{\\text{ult}} \\pi d)}$.",
+              "work": "$t = \\sqrt{2({{E_rd}},000) / [({{tau}} \\times 10^6)(\\pi)({{d_rd}}/1000)]} \\times 1000 = {{t_max_mm:2}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "t",
+                  "value": "t_max_mm",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SMP7",
+          "type": "numeric",
+          "vars": {
+            "w": {
+              "min": 150,
+              "max": 350,
+              "step": 25
+            },
+            "t": {
+              "pick": [
+                2.0,
+                2.5,
+                3.0,
+                3.2,
+                4.0
+              ]
+            },
+            "Ri": {
+              "min": 3.0,
+              "max": 6.0,
+              "step": 0.6
+            },
+            "A": {
+              "pick": [
+                60,
+                75,
+                90,
+                105,
+                120
+              ]
+            },
+            "L1": {
+              "min": 25,
+              "max": 50,
+              "step": 5
+            },
+            "L2": {
+              "min": 40,
+              "max": 70,
+              "step": 5
+            },
+            "D": {
+              "pick": [
+                20,
+                25,
+                30,
+                35
+              ]
+            },
+            "TS": {
+              "min": 360,
+              "max": 520,
+              "step": 20
+            },
+            "Y": {
+              "min": 240,
+              "max": 360,
+              "step": 20
+            }
+          },
+          "calc": {
+            "Kba": "0.33",
+            "BA": "2 * pi * (A / 360) * (Ri + Kba * t)",
+            "L_blank": "L1 + L2 + BA",
+            "Fb_kN": "1.33 * TS * w * t^2 / D / 1000",
+            "u": "Ri * Y / (207000 * t)",
+            "ratio": "4 * u^3 - 3 * u + 1",
+            "Rf": "Ri / ratio"
+          },
+          "ensure": [
+            "Ri < 1.95 * t",
+            "Ri >= 1.0 * t",
+            "Y <= TS - 80",
+            "D >= 6 * t",
+            "Fb_kN > 10",
+            "Fb_kN < 300"
+          ],
+          "stem": "A steel bracket of width $w = {{w}}\\text{ mm}$ and thickness $t = {{t:1}}\\text{ mm}$ is bent $A = {{A}}^\\circ$ in a V-die of opening $D = {{D}}\\text{ mm}$ using punch radius $R_i = {{Ri:1}}\\text{ mm}$. Two straight legs of ${{L1}}\\text{ mm}$ and ${{L2}}\\text{ mm}$ extend from the bend tangent lines. Properties: $TS = {{TS}}\\text{ MPa}$, $Y = {{Y}}\\text{ MPa}$, $E = 207\\text{ GPa}$.",
+          "parts": [
+            {
+              "ask": "Find the bend allowance $BA$ and required flat blank length $L_{\\text{blank}}$ in mm.",
+              "hint": "Check $R_i / t < 2$ ($K_{ba} = 0.33$), then compute $BA = 2\\pi(A/360)(R_i + K_{ba} t)$ and $L_{\\text{blank}} = L_1 + L_2 + BA$.",
+              "work": "$R_i/t < 2 \\implies K_{ba} = 0.33$; $BA = 2\\pi({{A}}/360)[{{Ri:1}} + 0.33({{t:1}})] = {{BA:2}}\\text{ mm}$; $L_{\\text{blank}} = {{L1}} + {{L2}} + {{BA:2}} = {{L_blank:2}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "BA",
+                  "value": "BA",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "L_blank",
+                  "value": "L_blank",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the V-bending force $F_b$ in kN ($K_{bf} = 1.33$).",
+              "hint": "$F_b = K_{bf} (TS \\cdot w \\cdot t^2) / D$",
+              "work": "$F_b = 1.33({{TS}})({{w}})({{t:1}})^2 / {{D}} / 1000 = {{Fb_kN:2}}\\text{ kN}$",
+              "answers": [
+                {
+                  "label": "F_b",
+                  "value": "Fb_kN",
+                  "unit": "kN",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the unloaded inner bend radius $R_f$ in mm due to springback.",
+              "hint": "Compute $u = R_i Y / (E t)$, then $R_i / R_f = 4 u^3 - 3 u + 1$.",
+              "work": "$u = ({{Ri:1}})({{Y}})/[(207,000)({{t:1}})] = {{u:6}}$; $R_i/R_f = {{ratio:5}}$; $R_f = {{Ri:1}}/{{ratio:5}} = {{Rf:3}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "R_f",
+                  "value": "Rf",
+                  "unit": "mm",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SMP8",
+          "type": "numeric",
+          "vars": {
+            "Dp": {
+              "min": 60,
+              "max": 100,
+              "step": 5
+            },
+            "h": {
+              "min": 30,
+              "max": 55,
+              "step": 5
+            },
+            "t": {
+              "pick": [
+                1.5,
+                2.0,
+                2.5,
+                3.0
+              ]
+            },
+            "Rd": {
+              "pick": [
+                5.0,
+                6.0,
+                8.0
+              ]
+            },
+            "Y": {
+              "min": 150,
+              "max": 230,
+              "step": 20
+            },
+            "TS": {
+              "min": 320,
+              "max": 440,
+              "step": 20
+            }
+          },
+          "calc": {
+            "Db": "sqrt(Dp^2 + 4 * Dp * h)",
+            "DR": "Db / Dp",
+            "Fmax_kN": "pi * Dp * t * TS * (DR - 0.7) / 1000",
+            "D_eff": "Dp + 2.2 * t + 2 * Rd",
+            "Fh_kN": "0.015 * Y * pi * (Db^2 - D_eff^2) / 1000"
+          },
+          "ensure": [
+            "DR <= 1.98",
+            "DR >= 1.45",
+            "t / Db >= 0.01",
+            "Db > D_eff + 10",
+            "Y <= TS - 100"
+          ],
+          "stem": "A cylindrical cup of inside diameter $D_p = {{Dp}}\\text{ mm}$ and height $h = {{h}}\\text{ mm}$ is deep drawn from annealed steel sheet of thickness $t = {{t:1}}\\text{ mm}$ ($Y = {{Y}}\\text{ MPa}$, $TS = {{TS}}\\text{ MPa}$) with die corner radius $R_d = {{Rd:1}}\\text{ mm}$.",
+          "parts": [
+            {
+              "ask": "Find the starting blank diameter $D_b$ (mm) and Drawing Ratio $DR$.",
+              "hint": "$D_b = \\sqrt{D_p^2 + 4 D_p h}$ and $DR = D_b / D_p$.",
+              "work": "$D_b = \\sqrt{ {{Dp}}^2 + 4({{Dp}})({{h}})} = {{Db:2}}\\text{ mm}$; $DR = {{Db:2}}/{{Dp}} = {{DR:3}}$",
+              "answers": [
+                {
+                  "label": "D_b",
+                  "value": "Db",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "DR",
+                  "value": "DR",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the maximum drawing force $F_{\\max}$ in kN.",
+              "hint": "$F_{\\max} = \\pi D_p t (TS)(DR - 0.7)$",
+              "work": "$F_{\\max} = \\pi({{Dp}})({{t:1}})({{TS}})({{DR:3}} - 0.7) / 1000 = {{Fmax_kN:2}}\\text{ kN}$",
+              "answers": [
+                {
+                  "label": "F_max",
+                  "value": "Fmax_kN",
+                  "unit": "kN",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the blank-holder force $F_h$ in kN.",
+              "hint": "$F_h = 0.015 Y \\pi [D_b^2 - (D_p + 2.2 t + 2 R_d)^2]$",
+              "work": "$D_p + 2.2 t + 2 R_d = {{D_eff:2}}\\text{ mm}$; $F_h = 0.015({{Y}})(\\pi)[{{Db:2}}^2 - {{D_eff:2}}^2] / 1000 = {{Fh_kN:2}}\\text{ kN}$",
+              "answers": [
+                {
+                  "label": "F_h",
+                  "value": "Fh_kN",
+                  "unit": "kN",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "SMT1",
+          "type": "recall",
+          "ask": "Sheet vs. plate vs. foil thickness limits",
+          "reveal": "**Foil** is thinner than about $0.15\\text{ mm}$ ($0.006\\text{ in}$); **sheet** runs from roughly $0.4\\text{ mm}$ ($\\frac{1}{64}\\text{ in}$) up to $6\\text{ mm}$ ($\\frac{1}{4}\\text{ in}$); **plate** is thicker than $6\\text{ mm}$ ($\\frac{1}{4}\\text{ in}$)."
+        },
+        {
+          "id": "SMT2",
+          "type": "recall",
+          "ask": "Compound die vs. combination die vs. progressive die",
+          "reveal": "A **compound die** performs two or more cutting operations at one station in one stroke (best concentricity, e.g., washers). A **combination die** combines a cutting and a non-cutting (forming) operation at one station. A **progressive die** has multiple stations along a feeding strip aligned by pilots, producing one finished part per stroke at high volume."
+        },
+        {
+          "id": "SMT3",
+          "type": "recall",
+          "ask": "Blanking vs. piercing (punching)",
+          "reveal": "**Blanking** cuts a closed contour where the cut-out piece (the blank) is kept and the surrounding sheet is scrap. **Piercing** cuts a closed contour where the surrounding sheet with the hole is kept and the pushed-out slug is scrap."
+        },
+        {
+          "id": "SMT4",
+          "type": "recall",
+          "ask": "Parting vs. cutoff vs. slitting",
+          "reveal": "**Parting** separates a sheet into two or more pieces by removing a scrap bridge between them. **Cutoff** separates a part along a single open line with zero scrap between consecutive parts. **Slitting** makes long straight cuts with rotary circular blades to divide wide coil into narrower strips."
+        },
+        {
+          "id": "SMT5",
+          "type": "recall",
+          "ask": "Lancing vs. notching vs. shaving",
+          "reveal": "**Lancing** partially cuts a sheet and bends the tab out of plane without detaching it (such as cooling louvers). **Notching** removes material from the edge of a strip. **Shaving** is a secondary finishing cut with tight clearance (removing about $10\\%$ of $t$) to smooth an already-sheared edge."
+        },
+        {
+          "id": "SMT6",
+          "type": "recall",
+          "ask": "Fine blanking",
+          "reveal": "A precision shearing process that uses a V-shaped impingement ring, a counter-pressure pad, and very tight die clearance ($\\approx 1\\%$ of $t$) to produce a fully burnished, square cut edge in a single press stroke."
+        },
+        {
+          "id": "SMT7",
+          "type": "recall",
+          "ask": "Die land and angular clearance",
+          "reveal": "The **die land** is the short straight vertical wall at the top of a die opening that maintains cut size during regrinding, followed below by **angular clearance** (a $0.25^\\circ$ to $1.5^\\circ$ draft taper per side) so cut slugs or blanks drop freely without jamming."
+        },
+        {
+          "id": "SMT8",
+          "type": "recall",
+          "ask": "Hemming vs. seaming vs. curling",
+          "reveal": "**Hemming** folds a sheet edge $180^\\circ$ onto itself to stiffen it and hide sharp burrs. **Seaming** interlocks two folded edges to join ductwork or containers. **Curling** rolls a sheet edge into a hollow rounded bead."
+        },
+        {
+          "id": "SMT9",
+          "type": "recall",
+          "ask": "Ironing vs. embossing vs. coining",
+          "reveal": "**Ironing** pulls a drawn cup through a tight clearance ($c < t$) to thin and equalize the wall while lengthening the cup. **Embossing** creates shallow raised ribs or lettering at nearly constant thickness. **Coining** squeezes metal in a closed die to produce sharp surface relief with intentional local thickness variation."
+        },
+        {
+          "id": "SMT10",
+          "type": "recall",
+          "ask": "Stretcher strains (Luders bands) and how they are prevented",
+          "reveal": "Worm-like surface markings on formed low-carbon steel caused by sharp yield-point elongation; prevented by giving the annealed sheet a light cold **temper pass (skin pass)** of $0.5\\%$ to $1.5\\%$ thickness reduction before forming."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "SMC1",
+          "type": "recall",
+          "ask": "Why is a stated Factor of Safety ($FS$) excluded when calculating punching force?",
+          "reveal": "Punching intentionally fractures the sheet through its full shear area, so the metal resists at its actual ultimate shear strength $\\tau_{\\text{ult}}$ rather than an allowable working stress. Dividing by $FS$ underpredicts press force; multiplying by $FS$ applies only to sizing the punch shank structurally."
+        },
+        {
+          "id": "SMC2",
+          "type": "recall",
+          "ask": "What happens to the sheared edge and punch force when die clearance $c$ is too small versus too large?",
+          "reveal": "When $c$ is **too small**, cracks from punch and die miss each other, causing secondary shear (double burnish) and higher punch force. When $c$ is **too large**, the metal bends into the gap, creating heavy rollover and large sharp burrs."
+        },
+        {
+          "id": "SMC3",
+          "type": "recall",
+          "ask": "If plate thickness $t$ doubles while hole diameter $d$ and $\\tau_{\\text{ult}}$ stay constant, how do punching force and punching energy change?",
+          "reveal": "Punching force ($F = \\tau_{\\text{ult}} \\pi d t$) scales linearly with $t$, so it **doubles** ($2\\times$). Punching energy ($E = \\frac{1}{2}\\tau_{\\text{ult}} \\pi d t^2$) scales with $t^2$, so it **quadruples** ($4\\times$)."
+        },
+        {
+          "id": "SMC4",
+          "type": "recall",
+          "ask": "How does grinding a bevel (shear angle) on a punch face affect peak punching force versus total work energy?",
+          "reveal": "A beveled punch shears gradually along the perimeter instead of all at once, significantly lowering **peak press force** $F_{\\max}$, while **total shearing energy** stays nearly unchanged because the punch must travel a longer stroke."
+        },
+        {
+          "id": "SMC5",
+          "type": "recall",
+          "ask": "What increases springback in sheet bending, and what are three shop methods to compensate for it?",
+          "reveal": "Springback increases with higher yield-to-modulus ratio ($Y/E$, such as spring steel, stainless, or titanium) and larger bend-radius-to-thickness ratio ($R_i/t$). Shops compensate by **overbending**, **bottoming/coining** the bend radius, or **stretch bending**."
+        },
+        {
+          "id": "SMC6",
+          "type": "recall",
+          "ask": "What is the blank-holder force ($F_h$) trade-off in deep drawing, and how does deep-drawing clearance compare to shearing clearance?",
+          "reveal": "Too low an $F_h$ lets hoop compression buckle (wrinkle) the flange, whereas too high an $F_h$ adds flange friction and tears the cup wall. Deep drawing uses a wide clearance $c \\approx 1.1 t$ ($110\\%$ of $t$) to avoid pinching the wall, compared with $4.5\\%$ to $7.5\\%$ of $t$ in shearing."
+        },
+        {
+          "id": "SMC7",
+          "type": "recall",
+          "ask": "Distinguish the primary causes of flange wrinkling, wall tearing, and earing in deep drawing",
+          "reveal": "**Flange wrinkling** comes from hoop compression with insufficient $F_h$ or $t/D_b < 1\\%$. **Wall tearing** comes from excessive axial wall tension ($DR > \\text{LDR}$, excessive $F_h$, sharp $R_d/R_p$, or poor lubrication). **Earing** (wavy rim peaks) is caused by **planar anisotropy ($\\Delta R$)** in rolled sheet."
+        },
+        {
+          "id": "SMC8",
+          "type": "recall",
+          "ask": "Contrast conventional spinning vs. shear spinning, and state the key material requirement for electromagnetic forming",
+          "reveal": "**Conventional spinning** forms axisymmetric parts over multiple passes while keeping wall thickness nearly constant ($t_f \\approx t_0$); **shear spinning** intentionally thins the wall in one pass per the sine law ($t_f = t_0 \\sin\\alpha$). **Electromagnetic forming** relies on Lorentz forces from induced eddy currents, so the workpiece must have **high electrical conductivity** (such as aluminum or copper)."
+        }
+      ]
+    }
+  ]
+}

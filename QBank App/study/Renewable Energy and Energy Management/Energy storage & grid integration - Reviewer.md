@@ -3,6 +3,7 @@ type: reviewer
 area: "Power and Industrial Plant Engineering"
 subject: "Renewable Energy and Energy Management"
 topic: "Energy storage & grid integration"
+drill: re-energy-storage-and-grid-integration
 board-subject: PIPE
 tags:
   - renewable-energy-and-energy-management

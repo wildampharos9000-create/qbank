@@ -3,6 +3,7 @@ type: reviewer
 area: "Machine Design, Materials and Shop Practice"
 subject: Machine Shop Theory
 topic: "Tolerances, fits & standards"
+drill: mshop-tolerances-fits-and-standards
 board-subject: MD
 tags:
   - machine-shop-theory

@@ -2,12 +2,11 @@
 type: drill-set
 generated: drill_to_md
 drill: md2-welded-joints
-area: Machine Design, Materials and Shop Practice
+area: Machine Design, Materials and Shop Practice (MDSP)
 subject: Machine Design 2
 semester: 4th Year - 2nd Semester
 topic: "Khurmi Ch. 10 Welded Joints"
 companion: "[[Welded Joints]]"
-board-subject: MD
 tags:
   - drill
 ---

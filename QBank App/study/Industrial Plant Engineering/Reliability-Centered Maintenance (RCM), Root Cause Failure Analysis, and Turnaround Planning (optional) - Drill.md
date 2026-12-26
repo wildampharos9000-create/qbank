@@ -2,7 +2,9 @@
 type: drill-set
 generated: drill_to_md
 drill: ipe-rcm-rcfa-turnaround
+area: Power and Industrial Plant Engineering (PIPE)
 subject: Industrial Plant Engineering
+semester: 4th Year - 2nd Semester
 topic: "PIPE Optional: RCM, RCFA, and Turnaround Planning"
 companion: "[[Reliability-Centered Maintenance (RCM), Root Cause Failure Analysis, and Turnaround Planning (optional)]]"
 tags:

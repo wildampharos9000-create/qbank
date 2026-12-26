@@ -1,0 +1,964 @@
+{
+  "id": "acv-thermal-comfort-indoor-air-quality",
+  "title": "Thermal Comfort, Indoor Air Quality, and Cooling-Heating Load Estimation",
+  "lesson": "Thermal Comfort, Indoor Air Quality, and Cooling-Heating Load Estimation",
+  "subject": "Air Conditioning and Ventilation",
+  "reviewer": "Thermal Comfort, Indoor Air Quality, and Cooling-Heating Load Estimation - Reviewer",
+  "solvingGuide": "## Spot it\n- Comfort units (`met`, `clo`), PSME comfort targets, or window AC unit count.\n- ASHRAE 62.1 outdoor airflow ($R_p, R_a$), indoor $\\text{CO}_2$ ppm, or PSME ventilation/exhaust clearances.\n- Wall/roof CLTD/ETD, sol-air temperature, glass SHGF/SC/CLF, lighting ballast, motor upgrade, or blower-door ACH.\n- RSH/RLH with outdoor air and coil bypass factor BF to find ERSH, ESHF, GTH (TR), and supply airflow ($\\text{cmm}_d$).\n- Winter peak heating load (envelope + slab perimeter $F_2 P$ + infiltration), degree-day fuel, or SEER electricity.\n\n## 3-Minute Steps\n1. **Comfort & IAQ:** Convert $1\\text{ clo} = 0.155\\text{ m}^2\\cdot\\text{K/W}$ and $1\\text{ met} = 58.2\\text{ W/m}^2$. For ASHRAE 62.1, compute $V_{bz} = R_p P_z + R_a A_z$, then $C_s = C_o + N \\times 10^6 / V_o$.\n2. **Envelope & Internal:** Use $t_{om} = t_o - \\text{DR}/2$ for $\\text{CLTD}_{\\text{corr}}$, add solar + conductive glass gain, apply ballast factor $F_{sa}$ to fluorescent lamps, and compute motor upgrade savings as $P_{\\text{shaft}}(1/\\eta_1 - 1/\\eta_2)$.\n3. **Coil & Supply Air:** Split OA load by BF into ERSH and ERLH, get $\\text{ESHF} = \\text{ERSH}/(\\text{ERSH}+\\text{ERLH})$, size coil from $\\text{GTH}/3.517$ (TR), and size supply air from $\\text{ERSH}$ or $\\text{RSH}$ (never GTH).\n4. **Winter & Annual Energy:** Sum steady $U A \\Delta t + F_2 P \\Delta t + \\dot{m}_{\\text{inf}} c_p \\Delta t$ with zero solar or internal credit. Multiply degree-days by $24\\text{ h/day}$ for seasonal fuel; divide $\\text{Btu/h}$ by SEER for electrical watts.\n\n## Traps\n- Using peak $t_o$ instead of mean daily temperature $t_{om} = t_o - \\text{DR}/2$ in CLTD correction.\n- Sizing supply airflow from GTH instead of RSH or ERSH.\n- Computing motor upgrade savings as $P_{\\text{shaft}}(\\eta_2 - \\eta_1)$ instead of $P_{\\text{shaft}}(1/\\eta_1 - 1/\\eta_2)$.\n- Forgetting the $24\\text{ h/day}$ factor in degree-day fuel or using floor area $A$ instead of exposed perimeter $P$ for slab-on-grade heat loss.\n- Confusing draw-through fan heat (adds to RSH) with blow-through fan heat (adds only to GTH).\n\n## Sanity check\n- Seated adult total heat is $105$ to $120\\text{ W}$; PSME air movement is $4.6$ to $7.6\\text{ m/min}$ ($0.076$ to $0.127\\text{ m/s}$).\n- Office comfort cooling is typically $150$ to $300\\text{ W/m}^2$ ($1\\text{ TR}$ per $12$ to $25\\text{ m}^2$); SEER-13 corresponds to $\\text{COP} \\approx 3.8$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "TCF1",
+          "type": "recall",
+          "ask": "Metabolic unit ($1\\text{ met}$) and clothing insulation unit ($1\\text{ clo}$) conversions in SI and IP",
+          "reveal": "$$1\\text{ met} = 58.2\\text{ W/m}^2 = 18.4\\text{ Btu/(h}\\cdot\\text{ft}^2\\text{)}$$ (about $105\\text{ W}$ for a $1.8\\text{ m}^2$ adult) and $$1\\text{ clo} = 0.155\\text{ m}^2\\cdot\\text{K/W} = 0.880\\ {}^\\circ\\text{F}\\cdot\\text{ft}^2\\cdot\\text{h/Btu}$$."
+        },
+        {
+          "id": "TCF2",
+          "type": "recall",
+          "ask": "Fanger's Predicted Percentage of Dissatisfied (PPD) equation from PMV and the ASHRAE 55 acceptable comfort bounds",
+          "reveal": "$$\\text{PPD} = 100 - 95\\exp\\left(-0.03353\\,\\text{PMV}^4 - 0.2179\\,\\text{PMV}^2\\right)$$ Acceptable comfort zone: $-0.5 \\le \\text{PMV} \\le +0.5$ ($\\text{PPD} \\le 10\\%$), with a $5\\%$ dissatisfaction floor at $\\text{PMV} = 0$ and $W \\le 0.012\\text{ kg/kg}$."
+        },
+        {
+          "id": "TCF3",
+          "type": "recall",
+          "ask": "ASHRAE Standard 62.1 breathing-zone outdoor airflow ($V_{bz}$) and zone outdoor airflow ($V_{oz}$)",
+          "reveal": "$$V_{bz} = R_p P_z + R_a A_z \\qquad V_{oz} = \\frac{V_{bz}}{E_z}$$ where $R_p$ is outdoor air per person, $P_z$ is zone population, $R_a$ is outdoor air per unit floor area, $A_z$ is net occupiable area, and $E_z$ is zone air distribution effectiveness."
+        },
+        {
+          "id": "TCF4",
+          "type": "recall",
+          "ask": "Steady-state indoor $\\text{CO}_2$ mass balance ($C_s$) and volume-percent to ppm conversion",
+          "reveal": "$$C_s = C_o + \\frac{N \\times 10^6}{V_o}$$ with $C_s, C_o$ in ppm and $N, V_o$ in consistent flow units (e.g., L/s, with $N_p \\approx 0.0052\\text{ L/s}$ per sedentary adult). Conversion: $1\\%\\text{ by volume} = 10{,}000\\text{ ppm}$."
+        },
+        {
+          "id": "TCF5",
+          "type": "recall",
+          "ask": "Industrial dilution ventilation rate ($Q_{\\text{dil}}$) using TLV and the additive mixture rule",
+          "reveal": "$$Q_{\\text{dil}} = \\frac{K \\cdot G_{\\text{vap}} \\times 10^6}{\\text{TLV}}$$ where $K$ is the mixing safety factor ($3$ to $10$) and $G_{\\text{vap}}$ is the vapor volumetric generation rate. For additive contaminants: $\\sum (C_i / \\text{TLV}_i) \\le 1.0$."
+        },
+        {
+          "id": "TCF6",
+          "type": "recall",
+          "ask": "Sol-air temperature ($t_e$) for sunlit exterior surfaces",
+          "reveal": "$$t_e = t_o + \\frac{\\alpha I_t}{h_o} - \\frac{\\varepsilon \\Delta R}{h_o}$$ where $\\varepsilon \\Delta R / h_o = 0\\ ^\\circ\\text{C}$ for vertical walls and about $3.9\\ ^\\circ\\text{C}$ ($7\\ ^\\circ\\text{F}$) for horizontal roofs facing the open sky."
+        },
+        {
+          "id": "TCF7",
+          "type": "recall",
+          "ask": "Opaque wall/roof cooling load using corrected CLTD in SI ($^\\circ\\text{C}$) and IP ($^\\circ\\text{F}$)",
+          "reveal": "$$Q_{\\text{opaque}} = U A \\cdot \\text{CLTD}_{\\text{corr}}$$ with $$\\text{CLTD}_{\\text{corr}} = \\text{CLTD}_{\\text{table}} + (25.5 - t_i) + (t_{om} - 29.4)\\quad(\\text{SI, }^\\circ\\text{C})$$ (replace $25.5, 29.4$ with $78, 85$ for IP $^\\circ\\text{F}$), where $t_{om} = t_o - \\text{DR}/2$."
+        },
+        {
+          "id": "TCF8",
+          "type": "recall",
+          "ask": "Total fenestration cooling load ($Q_{\\text{glass}}$) and relation between SHGC and Shading Coefficient (SC)",
+          "reveal": "$$Q_{\\text{glass}} = A(\\text{SHGF} \\cdot \\text{SC} \\cdot \\text{CLF}) + U A(t_o - t_i)$$ with $\\text{SHGC} \\approx 0.87\\,\\text{SC}$ and $\\tau + \\rho + \\alpha = 1$."
+        },
+        {
+          "id": "TCF9",
+          "type": "recall",
+          "ask": "Fluorescent lighting sensible heat gain and electric motor efficiency-upgrade heat-gain reduction inside a conditioned space",
+          "reveal": "$$Q_{\\text{lights}} = W_{\\text{lamp}} F_{ul} F_{sa} \\text{CLF}$$ ($F_{sa} = 1.20$ to $1.25$ for magnetic fluorescent ballasts) and $$\\Delta Q_m = P_{\\text{shaft}}\\left(\\frac{1}{\\eta_1} - \\frac{1}{\\eta_2}\\right)$$ when motor and driven load stay inside the space."
+        },
+        {
+          "id": "TCF10",
+          "type": "recall",
+          "ask": "Outdoor air or infiltration sensible ($Q_s$) and latent ($Q_L$) cooling load equations in SI and IP",
+          "reveal": "SI: $$Q_s = 1.21\\,\\dot{V}_{\\text{m}^3/\\text{s}}\\Delta t = 0.0204\\,\\text{cmm}\\,\\Delta t\\text{ kW}, \\qquad Q_L = 3000\\,\\dot{V}_{\\text{m}^3/\\text{s}}\\Delta W = 50\\,\\text{cmm}\\,\\Delta W\\text{ kW}$$ IP: $Q_s = 1.08\\,\\text{cfm}\\,\\Delta t$ and $Q_L = 4840\\,\\text{cfm}\\,\\Delta W$ in Btu/h ($\\Delta W$ in lb/lb)."
+        },
+        {
+          "id": "TCF11",
+          "type": "recall",
+          "ask": "Effective Room Loads (ERSH, ERLH), ESHF, and dehumidified supply airflow ($\\text{cmm}_d$)",
+          "reveal": "$$\\text{ERSH} = \\text{RSH} + (\\text{OASH})(\\text{BF}), \\qquad \\text{ERLH} = \\text{RLH} + (\\text{OALH})(\\text{BF}), \\qquad \\text{ESHF} = \\frac{\\text{ERSH}}{\\text{ERSH} + \\text{ERLH}}$$ $$\\text{cmm}_d = \\frac{\\text{ERSH}_{\\text{W}}}{20.4\\,(t_i - t_{\\text{ADP}})(1 - \\text{BF})} = \\frac{\\text{RSH}_{\\text{W}}}{20.4\\,(t_i - t_s)}$$"
+        },
+        {
+          "id": "TCF12",
+          "type": "recall",
+          "ask": "Winter peak heating load with slab-on-grade edge loss, Modified Degree-Day seasonal fuel energy, and EER/COP/SEER bridge",
+          "reveal": "$$Q_{\\text{heat}} = \\sum U A(t_i - t_o) + F_2 P(t_i - t_o) + \\dot{m}_{\\text{inf}} c_p(t_i - t_o)$$ $$E_{\\text{fuel}} = \\frac{Q_d}{\\Delta t_d} \\cdot \\frac{24 \\cdot \\text{HDD} \\cdot C_D}{\\eta_f}$$ Efficiency bridge: $\\text{EER} = 3.412\\,\\text{COP}$, $\\text{kW/TR} = 12/\\text{EER}$, and $P_{\\text{W}} = Q_{\\text{Btu/h}}/\\text{SEER}$."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "TCP1",
+          "type": "numeric",
+          "vars": {
+            "Icl": {
+              "min": 0.35,
+              "max": 1.0,
+              "step": 0.05
+            },
+            "met": {
+              "min": 0.9,
+              "max": 2.0,
+              "step": 0.1
+            },
+            "N_occ": {
+              "min": 25,
+              "max": 60,
+              "step": 5
+            },
+            "q_occ": {
+              "pick": [
+                115,
+                130,
+                140
+              ]
+            },
+            "N_lamp": {
+              "min": 8,
+              "max": 20,
+              "step": 2
+            },
+            "W_lamp": {
+              "pick": [
+                32,
+                36,
+                40
+              ]
+            },
+            "F_sa": {
+              "pick": [
+                1.2,
+                1.25
+              ]
+            },
+            "Q_env": {
+              "min": 2.0,
+              "max": 5.5,
+              "step": 0.25
+            }
+          },
+          "calc": {
+            "R_cl": "Icl * 0.155",
+            "M_watts": "met * 58.2 * 1.8",
+            "Q_occ_kW": "N_occ * q_occ / 1000",
+            "Q_lights_kW": "N_lamp * W_lamp * F_sa / 1000",
+            "Q_total_kW": "Q_occ_kW + Q_lights_kW + Q_env"
+          },
+          "ensure": [
+            "R_cl > 0.04",
+            "M_watts > 90",
+            "Q_total_kW > 4.0"
+          ],
+          "stem": "(a) An office worker wears clothing rated at {{Icl:2}} clo and works at {{met:1}} met (standard adult skin area $A_D = 1.8\\text{ m}^2$, $1\\text{ clo} = 0.155\\text{ m}^2\\cdot\\text{K/W}$, $1\\text{ met} = 58.2\\text{ W/m}^2$). (b) A classroom holds {{N_occ}} students (total heat {{q_occ}} W/person), {{N_lamp}} fluorescent tubes rated at {{W_lamp}} W each with magnetic ballasts ($F_{sa} = {{F_sa:2}}$), and an envelope heat gain of {{Q_env:2}} kW.",
+          "parts": [
+            {
+              "ask": "Find the clothing thermal resistance $R_{cl}$ in $\\text{m}^2\\cdot\\text{K/W}$ and the total metabolic heat rate $M$ in W.",
+              "hint": "$R_{cl} = 0.155\\,I_{cl}$ and $M = (\\text{met})(58.2)(A_D)$.",
+              "work": "$R_{cl} = ({{Icl:2}})(0.155) = {{R_cl:4}}\\text{ m}^2\\cdot\\text{K/W}$; $M = ({{met:1}})(58.2)(1.8) = {{M_watts:1}}\\text{ W}$.",
+              "answers": [
+                {
+                  "label": "R_cl",
+                  "value": "R_cl",
+                  "unit": "m^2*K/W",
+                  "dp": 4
+                },
+                {
+                  "label": "M",
+                  "value": "M_watts",
+                  "unit": "W",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the total classroom cooling load $Q_{\\text{total}}$ in kW.",
+              "hint": "Sum occupant heat, lamp wattage times ballast factor, and envelope gain in kW.",
+              "work": "$Q_{\\text{occ}} = ({{N_occ}})({{q_occ}})/1000 = {{Q_occ_kW:2}}\\text{ kW}$, $Q_{\\text{lights}} = ({{N_lamp}})({{W_lamp}})({{F_sa:2}})/1000 = {{Q_lights_kW:2}}\\text{ kW}$, $Q_{\\text{total}} = {{Q_occ_kW:2}} + {{Q_lights_kW:2}} + {{Q_env:2}} = {{Q_total_kW:2}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "Q_total",
+                  "value": "Q_total_kW",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TCP2",
+          "type": "numeric",
+          "vars": {
+            "Pz": {
+              "min": 40,
+              "max": 150,
+              "step": 10
+            },
+            "Az_ft2": {
+              "min": 1000,
+              "max": 3600,
+              "step": 200
+            },
+            "Rp": {
+              "pick": [
+                5.0,
+                7.5
+              ]
+            },
+            "Ra": {
+              "pick": [
+                0.06,
+                0.12,
+                0.18
+              ]
+            },
+            "Co": {
+              "pick": [
+                380,
+                400,
+                420
+              ]
+            }
+          },
+          "calc": {
+            "Vbz_cfm": "Rp * Pz + Ra * Az_ft2",
+            "Vbz_Ls": "Vbz_cfm * 0.47195",
+            "N_co2": "Pz * 0.0052",
+            "Cs_ppm": "Co + (N_co2 * 1000000) / Vbz_Ls",
+            "Az_m2": "Az_ft2 * 0.092903",
+            "A_ext_min": "0.04 * Az_m2"
+          },
+          "ensure": [
+            "Vbz_cfm > 200",
+            "Cs_ppm > 700",
+            "Cs_ppm < 3500"
+          ],
+          "stem": "A single-zone AC unit serves a {{Az_ft2}} $\\text{ft}^2$ ({{Az_m2:2}} $\\text{m}^2$) meeting space designed for {{Pz}} occupants ($E_z = 1.0$). ASHRAE 62.1 specifies $R_p = {{Rp:1}}\\text{ cfm/person}$ and $R_a = {{Ra:2}}\\text{ cfm/ft}^2$. Each seated occupant generates $N_p = 0.0052\\text{ L/s}$ of $\\text{CO}_2$, and outdoor air is at {{Co}} ppm ($1\\text{ cfm} = 0.47195\\text{ L/s}$).",
+          "parts": [
+            {
+              "ask": "Determine the required breathing-zone outdoor airflow $V_{bz}$ in cfm and in L/s.",
+              "hint": "$V_{bz} = R_p P_z + R_a A_z$, then multiply cfm by $0.47195$ to get L/s.",
+              "work": "$V_{bz} = ({{Rp:1}})({{Pz}}) + ({{Ra:2}})({{Az_ft2}}) = {{Vbz_cfm:1}}\\text{ cfm} = ({{Vbz_cfm:1}})(0.47195) = {{Vbz_Ls:1}}\\text{ L/s}$.",
+              "answers": [
+                {
+                  "label": "V_bz (cfm)",
+                  "value": "Vbz_cfm",
+                  "unit": "cfm",
+                  "dp": 1
+                },
+                {
+                  "label": "V_bz (L/s)",
+                  "value": "Vbz_Ls",
+                  "unit": "L/s",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the steady-state indoor $\\text{CO}_2$ concentration $C_s$ in ppm.",
+              "hint": "$C_s = C_o + (P_z N_p \\times 10^6)/V_{bz,\\text{L/s}}$.",
+              "work": "$N = ({{Pz}})(0.0052) = {{N_co2:3}}\\text{ L/s}$; $C_s = {{Co}} + ({{N_co2:3}} \\times 10^6)/({{Vbz_Ls:1}}) = {{Cs_ppm:0}}\\text{ ppm}$.",
+              "answers": [
+                {
+                  "label": "C_s",
+                  "value": "Cs_ppm",
+                  "unit": "ppm",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "If the room were naturally ventilated through an exterior wall, find the minimum PSME Code openable wall area in $\\text{m}^2$.",
+              "hint": "PSME Code requires exterior natural-ventilation openings of at least $4\\%$ of net floor area.",
+              "work": "$A_{\\text{ext,min}} = 0.04({{Az_m2:2}}) = {{A_ext_min:2}}\\text{ m}^2$.",
+              "answers": [
+                {
+                  "label": "A_ext,min",
+                  "value": "A_ext_min",
+                  "unit": "m^2",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TCP3",
+          "type": "numeric",
+          "vars": {
+            "to": {
+              "min": 32.0,
+              "max": 39.0,
+              "step": 0.5
+            },
+            "ti": {
+              "min": 22.0,
+              "max": 26.0,
+              "step": 0.5
+            },
+            "DR": {
+              "min": 7.0,
+              "max": 12.0,
+              "step": 0.5
+            },
+            "alpha": {
+              "min": 0.45,
+              "max": 0.9,
+              "step": 0.05
+            },
+            "It": {
+              "min": 450,
+              "max": 750,
+              "step": 25
+            },
+            "ho": {
+              "pick": [
+                22.7,
+                23.0
+              ]
+            },
+            "U_wall": {
+              "min": 1.8,
+              "max": 3.4,
+              "step": 0.1
+            },
+            "A_wall": {
+              "min": 30.0,
+              "max": 70.0,
+              "step": 2.0
+            },
+            "CLTD_base": {
+              "min": 10.0,
+              "max": 20.0,
+              "step": 1.0
+            },
+            "A_glass": {
+              "min": 10.0,
+              "max": 24.0,
+              "step": 1.0
+            },
+            "U_glass": {
+              "min": 2.8,
+              "max": 5.6,
+              "step": 0.2
+            },
+            "SHGF": {
+              "min": 520,
+              "max": 760,
+              "step": 20
+            },
+            "SC": {
+              "min": 0.45,
+              "max": 0.85,
+              "step": 0.05
+            },
+            "CLF": {
+              "min": 0.7,
+              "max": 0.9,
+              "step": 0.02
+            }
+          },
+          "calc": {
+            "te": "to + alpha * It / ho",
+            "tom": "to - DR / 2",
+            "CLTD_corr": "CLTD_base + (25.5 - ti) + (tom - 29.4)",
+            "Q_wall_kW": "U_wall * A_wall * CLTD_corr / 1000",
+            "Q_solar_W": "A_glass * SHGF * SC * CLF",
+            "Q_cond_W": "U_glass * A_glass * (to - ti)",
+            "Q_glass_kW": "(Q_solar_W + Q_cond_W) / 1000"
+          },
+          "ensure": [
+            "to > ti + 5",
+            "CLTD_corr > 5",
+            "Q_wall_kW > 0.5"
+          ],
+          "stem": "An office ($t_i = {{ti:1}}\\ ^\\circ\\text{C}$, $t_o = {{to:1}}\\ ^\\circ\\text{C}$, daily range $\\text{DR} = {{DR:1}}\\ ^\\circ\\text{C}$) has a vertical west wall ($A_{\\text{wall}} = {{A_wall:1}}\\text{ m}^2$, $U_{\\text{wall}} = {{U_wall:2}}\\text{ W/(m}^2\\cdot\\text{K)}$, $\\alpha = {{alpha:2}}$, $h_o = {{ho:1}}\\text{ W/(m}^2\\cdot\\text{K)}$) receiving $I_t = {{It}}\\text{ W/m}^2$ with base $\\text{CLTD} = {{CLTD_base:1}}\\ ^\\circ\\text{C}$. The wall also holds ${{A_glass:1}}\\text{ m}^2$ of glazing ($U_g = {{U_glass:1}}\\text{ W/(m}^2\\cdot\\text{K)}$, $\\text{SHGF} = {{SHGF}}\\text{ W/m}^2$, $\\text{SC} = {{SC:2}}$, $\\text{CLF} = {{CLF:2}}$).",
+          "parts": [
+            {
+              "ask": "Find the west-wall sol-air temperature $t_e$ in $^\\circ\\text{C}$ (vertical wall sky correction is zero).",
+              "hint": "$t_e = t_o + \\alpha I_t / h_o$.",
+              "work": "$t_e = {{to:1}} + ({{alpha:2}})({{It}})/({{ho:1}}) = {{te:2}}\\ ^\\circ\\text{C}$.",
+              "answers": [
+                {
+                  "label": "t_e",
+                  "value": "te",
+                  "unit": "degC",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the corrected $\\text{CLTD}_{\\text{corr}}$ in $^\\circ\\text{C}$ and the wall cooling load $Q_{\\text{wall}}$ in kW.",
+              "hint": "Compute $t_{om} = t_o - \\text{DR}/2$, then $\\text{CLTD}_{\\text{corr}} = \\text{CLTD} + (25.5 - t_i) + (t_{om} - 29.4)$.",
+              "work": "$t_{om} = {{to:1}} - {{DR:1}}/2 = {{tom:2}}\\ ^\\circ\\text{C}$; $\\text{CLTD}_{\\text{corr}} = {{CLTD_base:1}} + (25.5 - {{ti:1}}) + ({{tom:2}} - 29.4) = {{CLTD_corr:2}}\\ ^\\circ\\text{C}$; $Q_{\\text{wall}} = ({{U_wall:2}})({{A_wall:1}})({{CLTD_corr:2}})/1000 = {{Q_wall_kW:3}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "CLTD_corr",
+                  "value": "CLTD_corr",
+                  "unit": "degC",
+                  "dp": 2
+                },
+                {
+                  "label": "Q_wall",
+                  "value": "Q_wall_kW",
+                  "unit": "kW",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the total west-window cooling load $Q_{\\text{glass}}$ (solar plus conductive) in kW.",
+              "hint": "$Q_{\\text{glass}} = A_g(\\text{SHGF}\\cdot\\text{SC}\\cdot\\text{CLF}) + U_g A_g(t_o - t_i)$.",
+              "work": "$Q_{\\text{solar}} = ({{A_glass:1}})({{SHGF}})({{SC:2}})({{CLF:2}}) = {{Q_solar_W:0}}\\text{ W}$; $Q_{\\text{cond}} = ({{U_glass:1}})({{A_glass:1}})({{to:1}} - {{ti:1}}) = {{Q_cond_W:0}}\\text{ W}$; $Q_{\\text{glass}} = ({{Q_solar_W:0}} + {{Q_cond_W:0}})/1000 = {{Q_glass_kW:3}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "Q_glass",
+                  "value": "Q_glass_kW",
+                  "unit": "kW",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TCP4",
+          "type": "numeric",
+          "vars": {
+            "P_hp": {
+              "min": 25,
+              "max": 125,
+              "step": 5
+            },
+            "eta1": {
+              "min": 0.85,
+              "max": 0.92,
+              "step": 0.01
+            },
+            "eta2": {
+              "min": 0.93,
+              "max": 0.97,
+              "step": 0.005
+            },
+            "C_flow": {
+              "min": 70,
+              "max": 160,
+              "step": 5
+            },
+            "dP": {
+              "min": 3.0,
+              "max": 10.0,
+              "step": 0.2
+            },
+            "L_ft": {
+              "min": 30,
+              "max": 60,
+              "step": 5
+            },
+            "W_ft": {
+              "min": 30,
+              "max": 60,
+              "step": 5
+            },
+            "H_ft": {
+              "pick": [
+                8,
+                9,
+                10,
+                12
+              ]
+            }
+          },
+          "calc": {
+            "P_shaft": "P_hp * 0.7457",
+            "dQ_m": "P_shaft * (1 / eta1 - 1 / eta2)",
+            "Q_inf": "C_flow * (dP ^ 0.65)",
+            "V_room": "L_ft * W_ft * H_ft",
+            "ACH": "60 * Q_inf / V_room"
+          },
+          "ensure": [
+            "eta2 > eta1 + 0.02",
+            "dQ_m > 0.4",
+            "ACH > 0.3",
+            "ACH < 5.0"
+          ],
+          "stem": "(a) Inside a conditioned plant room, a {{P_hp}} hp electric motor operating at full load with efficiency $\\eta_1 = {{eta1:3}}$ is replaced by a high-efficiency {{P_hp}} hp motor with $\\eta_2 = {{eta2:3}}$ (both motor and driven machine stay inside the space; $1\\text{ hp} = 0.7457\\text{ kW}$). (b) A single-room building ({{L_ft}} ft by {{W_ft}} ft by {{H_ft}} ft high) has a blower-door curve $Q = C(\\Delta P)^{0.65}$ with $C = {{C_flow}}\\text{ cfm/Pa}^{0.65}$ at a driving pressure $\\Delta P = {{dP:1}}\\text{ Pa}$.",
+          "parts": [
+            {
+              "ask": "Calculate the reduction in space sensible heat gain $\\Delta Q_m$ in kW.",
+              "hint": "Electrical input is $P_{\\text{shaft}}/\\eta$, so $\\Delta Q_m = P_{\\text{shaft}}(1/\\eta_1 - 1/\\eta_2)$.",
+              "work": "$P_{\\text{shaft}} = ({{P_hp}})(0.7457) = {{P_shaft:2}}\\text{ kW}$; $\\Delta Q_m = ({{P_shaft:2}})(1/{{eta1:3}} - 1/{{eta2:3}}) = {{dQ_m:2}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "dQ_m",
+                  "value": "dQ_m",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the infiltration rate $Q_{\\text{inf}}$ in cfm and the air changes per hour (ACH) in $\\text{h}^{-1}$.",
+              "hint": "$Q_{\\text{inf}} = C(\\Delta P)^{0.65}$ and $\\text{ACH} = 60\\,Q_{\\text{inf}}/V_{\\text{room}}$.",
+              "work": "$Q_{\\text{inf}} = ({{C_flow}})({{dP:1}})^{0.65} = {{Q_inf:1}}\\text{ cfm}$; $V_{\\text{room}} = {{V_room:0}}\\text{ ft}^3$; $\\text{ACH} = 60({{Q_inf:1}})/{{V_room:0}} = {{ACH:2}}\\text{ h}^{-1}$.",
+              "answers": [
+                {
+                  "label": "Q_inf",
+                  "value": "Q_inf",
+                  "unit": "cfm",
+                  "dp": 1
+                },
+                {
+                  "label": "ACH",
+                  "value": "ACH",
+                  "unit": "1/h",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TCP5",
+          "type": "numeric",
+          "vars": {
+            "RSH_kW": {
+              "min": 50,
+              "max": 140,
+              "step": 5
+            },
+            "RLH_kW": {
+              "min": 8,
+              "max": 26,
+              "step": 1
+            },
+            "V_oa_cmm": {
+              "min": 15,
+              "max": 45,
+              "step": 1
+            },
+            "to": {
+              "min": 35,
+              "max": 44,
+              "step": 1
+            },
+            "ti": {
+              "min": 23.0,
+              "max": 26.0,
+              "step": 0.5
+            },
+            "Wo": {
+              "min": 0.014,
+              "max": 0.022,
+              "step": 0.001
+            },
+            "Wi": {
+              "min": 0.009,
+              "max": 0.011,
+              "step": 0.0005
+            },
+            "BF": {
+              "min": 0.1,
+              "max": 0.25,
+              "step": 0.01
+            },
+            "t_adp": {
+              "min": 10.0,
+              "max": 14.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "OASH": "0.0204 * V_oa_cmm * (to - ti)",
+            "OALH": "50 * V_oa_cmm * (Wo - Wi)",
+            "ERSH": "RSH_kW + OASH * BF",
+            "ERLH": "RLH_kW + OALH * BF",
+            "ESHF": "ERSH / (ERSH + ERLH)",
+            "GTH_kW": "RSH_kW + RLH_kW + OASH + OALH",
+            "TR": "GTH_kW / 3.517",
+            "cmm_d": "(ERSH * 1000) / (20.4 * (ti - t_adp) * (1 - BF))"
+          },
+          "ensure": [
+            "to > ti + 6",
+            "Wo > Wi + 0.003",
+            "ti > t_adp + 8",
+            "ESHF > 0.65",
+            "ESHF < 0.96"
+          ],
+          "stem": "An office cooling-load estimate gives $\\text{RSH} = {{RSH_kW:1}}\\text{ kW}$ and $\\text{RLH} = {{RLH_kW:1}}\\text{ kW}$ (already including safety and supply-side factors). Outdoor ventilation air is {{V_oa_cmm}} cmm at $t_o = {{to}}\\ ^\\circ\\text{C}$ and $W_o = {{Wo:3}}\\text{ kg/kg}$; room design is $t_i = {{ti:1}}\\ ^\\circ\\text{C}$ and $W_i = {{Wi:4}}\\text{ kg/kg}$. The cooling coil has bypass factor $\\text{BF} = {{BF:2}}$ and apparatus dew point $t_{\\text{ADP}} = {{t_adp:1}}\\ ^\\circ\\text{C}$. Use Arora constants ($0.0204\\text{ kW/(cmm}\\cdot\\text{K)}$ sensible, $50\\text{ kW/cmm}$ latent) and $1\\text{ TR} = 3.517\\text{ kW}$.",
+          "parts": [
+            {
+              "ask": "Find the Effective Room Sensible Heat (ERSH) in kW and the Effective Sensible Heat Factor (ESHF).",
+              "hint": "Compute $\\text{OASH}$ and $\\text{OALH}$, add the bypassed fraction $\\text{BF}$ to RSH and RLH, then take $\\text{ERSH}/(\\text{ERSH}+\\text{ERLH})$.",
+              "work": "$\\text{OASH} = 0.0204({{V_oa_cmm}})({{to}} - {{ti:1}}) = {{OASH:2}}\\text{ kW}$; $\\text{OALH} = 50({{V_oa_cmm}})({{Wo:3}} - {{Wi:4}}) = {{OALH:2}}\\text{ kW}$; $\\text{ERSH} = {{RSH_kW:1}} + ({{OASH:2}})({{BF:2}}) = {{ERSH:2}}\\text{ kW}$; $\\text{ERLH} = {{RLH_kW:1}} + ({{OALH:2}})({{BF:2}}) = {{ERLH:2}}\\text{ kW}$; $\\text{ESHF} = {{ERSH:2}}/({{ERSH:2}} + {{ERLH:2}}) = {{ESHF:3}}$.",
+              "answers": [
+                {
+                  "label": "ERSH",
+                  "value": "ERSH",
+                  "unit": "kW",
+                  "dp": 2
+                },
+                {
+                  "label": "ESHF",
+                  "value": "ESHF",
+                  "unit": "-",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the cooling coil refrigeration capacity in TR.",
+              "hint": "$\\text{GTH} = \\text{RSH} + \\text{RLH} + \\text{OASH} + \\text{OALH}$, then divide by $3.517\\text{ kW/TR}$.",
+              "work": "$\\text{GTH} = {{RSH_kW:1}} + {{RLH_kW:1}} + {{OASH:2}} + {{OALH:2}} = {{GTH_kW:2}}\\text{ kW}$; $\\text{TR} = {{GTH_kW:2}}/3.517 = {{TR:1}}\\text{ TR}$.",
+              "answers": [
+                {
+                  "label": "Capacity",
+                  "value": "TR",
+                  "unit": "TR",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the required dehumidified supply airflow $\\text{cmm}_d$ in $\\text{m}^3/\\text{min}$ (cmm).",
+              "hint": "$\\text{cmm}_d = \\text{ERSH}_{\\text{W}} / [20.4(t_i - t_{\\text{ADP}})(1 - \\text{BF})]$.",
+              "work": "$\\text{cmm}_d = ({{ERSH:2}} \\times 1000) / [20.4({{ti:1}} - {{t_adp:1}})(1 - {{BF:2}})] = {{cmm_d:1}}\\text{ cmm}$.",
+              "answers": [
+                {
+                  "label": "cmm_d",
+                  "value": "cmm_d",
+                  "unit": "cmm",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TCP6",
+          "type": "numeric",
+          "vars": {
+            "ti": {
+              "min": 19,
+              "max": 23,
+              "step": 1
+            },
+            "to": {
+              "min": -12,
+              "max": 4,
+              "step": 1
+            },
+            "A_w": {
+              "min": 90,
+              "max": 180,
+              "step": 10
+            },
+            "U_w": {
+              "min": 0.35,
+              "max": 0.65,
+              "step": 0.05
+            },
+            "A_g": {
+              "min": 20,
+              "max": 45,
+              "step": 5
+            },
+            "U_g": {
+              "min": 1.8,
+              "max": 3.0,
+              "step": 0.2
+            },
+            "A_r": {
+              "min": 110,
+              "max": 220,
+              "step": 10
+            },
+            "U_r": {
+              "min": 0.25,
+              "max": 0.45,
+              "step": 0.05
+            },
+            "P_slab": {
+              "min": 40,
+              "max": 70,
+              "step": 2
+            },
+            "F2": {
+              "min": 0.8,
+              "max": 1.35,
+              "step": 0.05
+            },
+            "V_room": {
+              "min": 350,
+              "max": 700,
+              "step": 25
+            },
+            "ACH": {
+              "min": 0.4,
+              "max": 0.9,
+              "step": 0.05
+            }
+          },
+          "calc": {
+            "dt": "ti - to",
+            "Q_trans": "(U_w * A_w + U_g * A_g + U_r * A_r) * dt",
+            "Q_slab": "F2 * P_slab * dt",
+            "V_inf": "ACH * V_room / 3600",
+            "Q_inf": "1.20 * 1006 * V_inf * dt",
+            "Q_heat_kW": "(Q_trans + Q_slab + Q_inf) / 1000"
+          },
+          "ensure": [
+            "dt >= 15",
+            "Q_heat_kW > 3.0"
+          ],
+          "stem": "A single-story office (volume $V = {{V_room}}\\text{ m}^3$) is heated to $t_i = {{ti}}\\ ^\\circ\\text{C}$ when outdoor design temperature is $t_o = {{to}}\\ ^\\circ\\text{C}$. Envelope data: net walls ${{A_w}}\\text{ m}^2$ ($U = {{U_w:2}}\\text{ W/(m}^2\\cdot\\text{K)}$), windows ${{A_g}}\\text{ m}^2$ ($U = {{U_g:2}}\\text{ W/(m}^2\\cdot\\text{K)}$), roof ${{A_r}}\\text{ m}^2$ ($U = {{U_r:2}}\\text{ W/(m}^2\\cdot\\text{K)}$), slab-on-grade exposed perimeter $P = {{P_slab}}\\text{ m}$ ($F_2 = {{F2:2}}\\text{ W/(m}\\cdot\\text{K)}$), and infiltration ${{ACH:2}}\\text{ ACH}$. Take $\\rho_a = 1.20\\text{ kg/m}^3$ and $c_p = 1006\\text{ J/(kg}\\cdot\\text{K)}$ with zero solar or internal gain credit.",
+          "parts": [
+            {
+              "ask": "Find the slab-on-grade floor edge heat loss $Q_{\\text{slab}}$ in W.",
+              "hint": "$Q_{\\text{slab}} = F_2 P (t_i - t_o)$.",
+              "work": "$\\Delta t = {{ti}} - ({{to}}) = {{dt}}\\text{ K}$; $Q_{\\text{slab}} = ({{F2:2}})({{P_slab}})({{dt}}) = {{Q_slab:1}}\\text{ W}$.",
+              "answers": [
+                {
+                  "label": "Q_slab",
+                  "value": "Q_slab",
+                  "unit": "W",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the total peak winter heating load $Q_{\\text{heat}}$ in kW.",
+              "hint": "Sum steady wall/glass/roof transmission, slab edge loss, and infiltration sensible loss.",
+              "work": "$Q_{\\text{trans}} = {{Q_trans:1}}\\text{ W}$; $\\dot{V}_{\\text{inf}} = ({{ACH:2}})({{V_room}})/3600 = {{V_inf:4}}\\text{ m}^3/\\text{s}$; $Q_{\\text{inf}} = 1.20(1006)({{V_inf:4}})({{dt}}) = {{Q_inf:1}}\\text{ W}$; $Q_{\\text{heat}} = ({{Q_trans:1}} + {{Q_slab:1}} + {{Q_inf:1}})/1000 = {{Q_heat_kW:2}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "Q_heat",
+                  "value": "Q_heat_kW",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TCP7",
+          "type": "numeric",
+          "vars": {
+            "Qd_btuh": {
+              "min": 120000,
+              "max": 300000,
+              "step": 20000
+            },
+            "dt_d": {
+              "min": 55,
+              "max": 80,
+              "step": 5
+            },
+            "HDD": {
+              "min": 3000,
+              "max": 6500,
+              "step": 250
+            },
+            "CD": {
+              "pick": [
+                0.7,
+                0.75,
+                0.77,
+                0.8
+              ]
+            },
+            "eta_f": {
+              "min": 0.78,
+              "max": 0.92,
+              "step": 0.02
+            },
+            "HV_oil": {
+              "pick": [
+                138000,
+                140000,
+                142000
+              ]
+            },
+            "Q_ac_btuh": {
+              "min": 6000,
+              "max": 18000,
+              "step": 1000
+            },
+            "SEER": {
+              "min": 11,
+              "max": 18,
+              "step": 1
+            },
+            "hrs_day": {
+              "min": 6,
+              "max": 12,
+              "step": 1
+            },
+            "days_yr": {
+              "min": 100,
+              "max": 200,
+              "step": 10
+            }
+          },
+          "calc": {
+            "E_fuel": "(Qd_btuh / dt_d) * (24 * HDD * CD / eta_f)",
+            "V_oil": "E_fuel / HV_oil",
+            "P_elec_kW": "(Q_ac_btuh / SEER) / 1000",
+            "E_annual": "P_elec_kW * hrs_day * days_yr"
+          },
+          "ensure": [
+            "V_oil > 500",
+            "E_annual > 200"
+          ],
+          "stem": "(a) A building has a design heating load of {{Qd_btuh}} Btu/h at $\\Delta t_d = {{dt_d}}\\ ^\\circ\\text{F}$ in a city with $\\text{HDD} = {{HDD}}\\ {}^\\circ\\text{F}\\cdot\\text{days}$ per season. Take $C_D = {{CD:2}}$, furnace efficiency $\\eta_f = {{eta_f:2}}$, and fuel oil heating value ${{HV_oil}}\\text{ Btu/gal}$. (b) A window AC unit rated at $\\text{SEER} = {{SEER}}\\text{ Btu/Wh}$ handles a {{Q_ac_btuh}} Btu/h cooling load for {{hrs_day}} h/day over {{days_yr}} days/yr.",
+          "parts": [
+            {
+              "ask": "Estimate the seasonal heating fuel oil volume $V_{\\text{oil}}$ in gallons.",
+              "hint": "$E_{\\text{fuel}} = (Q_d / \\Delta t_d)(24 \\cdot \\text{HDD} \\cdot C_D / \\eta_f)$, then divide by the fuel heating value.",
+              "work": "$E_{\\text{fuel}} = ({{Qd_btuh}}/{{dt_d}})(24 \\times {{HDD}} \\times {{CD:2}} / {{eta_f:2}}) = {{E_fuel:0}}\\text{ Btu}$; $V_{\\text{oil}} = {{E_fuel:0}}/{{HV_oil}} = {{V_oil:1}}\\text{ gal}$.",
+              "answers": [
+                {
+                  "label": "V_oil",
+                  "value": "V_oil",
+                  "unit": "gal",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the AC unit's annual electricity consumption $E_{\\text{annual}}$ in kWh/yr.",
+              "hint": "$P_{\\text{elec,kW}} = (Q_{\\text{Btu/h}}/\\text{SEER})/1000$, then multiply by annual operating hours.",
+              "work": "$P_{\\text{elec}} = ({{Q_ac_btuh}}/{{SEER}})/1000 = {{P_elec_kW:4}}\\text{ kW}$; $E_{\\text{annual}} = ({{P_elec_kW:4}})({{hrs_day}})({{days_yr}}) = {{E_annual:1}}\\text{ kWh/yr}$.",
+              "answers": [
+                {
+                  "label": "E_annual",
+                  "value": "E_annual",
+                  "unit": "kWh/yr",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "TCT1",
+          "type": "recall",
+          "ask": "Comfort air conditioning",
+          "reveal": "The simultaneous control of air temperature, humidity, cleanliness (purity), and air movement (distribution) inside an enclosed space to satisfy human physiological comfort."
+        },
+        {
+          "id": "TCT2",
+          "type": "recall",
+          "ask": "Effective Temperature ($\\text{ET}$) vs. New Effective Temperature ($\\text{ET}^*$)",
+          "reveal": "$\\text{ET}$ is the temperature of still, saturated ($100\\%$ RH) air producing the same warmth sensation as the actual room; $\\text{ET}^*$ is the dry-bulb temperature of a uniform $50\\%$ RH enclosure producing the same total skin heat loss."
+        },
+        {
+          "id": "TCT3",
+          "type": "recall",
+          "ask": "Metabolic unit (`met`) and clothing unit (`clo`)",
+          "reveal": "One `met` ($58.2\\text{ W/m}^2$) is the metabolic heat rate per skin area of a seated adult at rest; one `clo` ($0.155\\text{ m}^2\\cdot\\text{K/W}$) is the thermal resistance of clothing equivalent to a typical business suit."
+        },
+        {
+          "id": "TCT4",
+          "type": "recall",
+          "ask": "Predicted Mean Vote (PMV) and Predicted Percentage of Dissatisfied (PPD)",
+          "reveal": "PMV predicts the average thermal sensation vote of a large group on a 7-point scale from $-3$ (cold) through $0$ (neutral) to $+3$ (hot); PPD predicts the percentage of people thermally dissatisfied, with a minimum floor of $5\\%$ even at $\\text{PMV} = 0$."
+        },
+        {
+          "id": "TCT5",
+          "type": "recall",
+          "ask": "Acceptable Indoor Air Quality (ASHRAE 62.1) and Sensory Index",
+          "reveal": "Acceptable IAQ is air with no known contaminants at harmful concentrations and with which $80\\%$ or more of exposed occupants do not express dissatisfaction; the sensory index is a 9-point subjective scale for rating perceived air purity and odor."
+        },
+        {
+          "id": "TCT6",
+          "type": "recall",
+          "ask": "Space heat gain vs. space cooling load",
+          "reveal": "Space heat gain is the instantaneous rate heat enters or is released in a space; space cooling load is the rate heat must be removed from room air to hold design temperature, equal to convective gain plus delayed release of stored radiative gain."
+        },
+        {
+          "id": "TCT7",
+          "type": "recall",
+          "ask": "Sol-air temperature ($t_e$)",
+          "reveal": "The hypothetical outdoor air temperature that, with no radiation exchange, would drive the same heat entry into an exterior surface as the actual combination of incident solar radiation, long-wave sky radiation, and convection."
+        },
+        {
+          "id": "TCT8",
+          "type": "recall",
+          "ask": "Cooling Load Temperature Difference (CLTD / ETD) and Cooling Load Factor (CLF)",
+          "reveal": "CLTD (or ETD) is a tabulated equivalent temperature difference combining periodic sol-air waves, wall thermal lag, and damping into $Q = U A \\cdot \\text{CLTD}_{\\text{corr}}$; CLF is the fraction ($0 < \\text{CLF} \\le 1$) of instantaneous radiative gain appearing as room cooling load at a given hour."
+        },
+        {
+          "id": "TCT9",
+          "type": "recall",
+          "ask": "Thermal bridge",
+          "reveal": "A localized envelope element (such as an uninsulated steel beam, concrete column, or window mullion) with much higher thermal conductivity than the surrounding insulated assembly, creating a parallel low-resistance heat path and condensation risk."
+        },
+        {
+          "id": "TCT10",
+          "type": "recall",
+          "ask": "Fenestration and Shading Coefficient (SC)",
+          "reveal": "Fenestration is any glazed building-envelope aperture including glass, framing, mullions, and shading devices; SC is the ratio of solar heat gain through the actual glazing/shading assembly to that through 3 mm clear single reference glass."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "TCC1",
+          "type": "recall",
+          "ask": "Why can two rooms at the exact same $25\\ ^\\circ\\text{C}$ dry-bulb temperature produce very different thermal comfort votes?",
+          "reveal": "Comfort depends on six variables, not dry-bulb temperature alone: four environmental (dry-bulb temperature, mean radiant temperature, relative humidity, air velocity) and two personal (metabolic rate and clothing insulation)."
+        },
+        {
+          "id": "TCC2",
+          "type": "recall",
+          "ask": "What are the PSME Code indoor comfort targets (temperature, RH, air movement), and where should warm air be supplied in heating mode to minimize stratification?",
+          "reveal": "PSME Code targets $20$ to $24\\ ^\\circ\\text{C}$ effective temperature (also cited $20$ to $23.3\\ ^\\circ\\text{C}$), $50\\%$ to $60\\%$ RH, and $4.6$ to $7.6\\text{ m/min}$ ($4570$ to $7620\\text{ mm/min}$) air movement. Because warm air rises and cold air settles, supply warm air near the floor."
+        },
+        {
+          "id": "TCC3",
+          "type": "recall",
+          "ask": "Why is the afternoon space cooling load usually smaller than the instantaneous space heat gain, and does latent heat gain have the same lag?",
+          "reveal": "Radiative gains pass through room air and are stored in floor slabs, walls, and furniture before convecting into room air 1 to 3 hours later (causing time lag and peak damping). Latent heat gains have zero thermal-storage lag because water vapor mixes directly with room air."
+        },
+        {
+          "id": "TCC4",
+          "type": "recall",
+          "ask": "If a supply fan is moved from a draw-through position (downstream of the cooling coil) to a blow-through position (upstream of the coil), how do RSH and GTH change?",
+          "reveal": "Room Sensible Heat (RSH) decreases by the fan heat amount because fan heat no longer warms cold supply air after the coil. Grand Total Heat (GTH) on the cooling coil stays unchanged because the coil still removes the fan energy."
+        },
+        {
+          "id": "TCC5",
+          "type": "recall",
+          "ask": "Why is the Effective Sensible Heat Factor (ESHF) typically lower than the Room Sensible Heat Factor (RSHF) in tropical summer air conditioning?",
+          "reveal": "Humid tropical outdoor air carries a higher latent-to-sensible ratio than the room. When a fraction BF of outdoor air bypasses the coil untouched, it adds proportionally more latent load ($\\text{OALH}\\cdot\\text{BF}$) than sensible load ($\\text{OASH}\\cdot\\text{BF}$) to the effective room load, pulling ESHF below RSHF."
+        },
+        {
+          "id": "TCC6",
+          "type": "recall",
+          "ask": "Why must dehumidified supply airflow be sized from RSH (with $t_i - t_s$) or ERSH (with $(1-\\text{BF})(t_i - t_{\\text{ADP}})$) instead of from Grand Total Heat (GTH)?",
+          "reveal": "Supply air entering the room absorbs only the room load (RSH). The fraction $(1 - \\text{BF})$ of outdoor ventilation air cooled directly by the coil never enters the room as a room sensible load, even though it is part of GTH."
+        },
+        {
+          "id": "TCC7",
+          "type": "recall",
+          "ask": "In winter heating load calculations, why does concrete slab-on-grade heat loss scale with exposed perimeter $P$ ($Q = F_2 P \\Delta t$) instead of floor area $A$?",
+          "reveal": "Deep soil beneath the center of the slab warms up and forms a long, high-resistance path to cold outdoor air, so almost all heat escapes along short curved paths near the exposed foundation edge."
+        },
+        {
+          "id": "TCC8",
+          "type": "recall",
+          "ask": "Why are solar radiation and occupant/lighting internal heat gains omitted when calculating peak winter heating load?",
+          "reveal": "Worst-case winter heating demand occurs just before sunrise on cold, clear nights when sunlight is zero and the building is often unoccupied, so omitting credits ensures the heating plant can maintain design temperature and warm up the empty space."
+        }
+      ]
+    }
+  ]
+}

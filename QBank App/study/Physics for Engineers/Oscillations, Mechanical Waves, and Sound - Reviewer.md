@@ -3,6 +3,7 @@ type: reviewer
 area: "Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)"
 subject: Physics for Engineers
 topic: "Waves, sound, optics & modern physics"
+drill: phys-oscillations-mechanical-waves-and
 board-subject: MESL
 tags:
   - physics-for-engineers

@@ -3,6 +3,7 @@ type: reviewer
 area: Power and Industrial Plant Engineering
 subject: Combustion Engineering
 topic: "Fuels & their properties"
+drill: comb-fuels-and-their-properties
 board-subject: PIPE
 tags:
   - combustion-engineering

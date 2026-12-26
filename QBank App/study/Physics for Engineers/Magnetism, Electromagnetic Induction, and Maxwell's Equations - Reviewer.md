@@ -3,6 +3,7 @@ type: reviewer
 area: "Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)"
 subject: Physics for Engineers
 topic: "Magnetism, electromagnetism & EM waves"
+drill: phys-magnetism-electromagnetic-induction
 board-subject: MESL
 tags:
   - physics-for-engineers

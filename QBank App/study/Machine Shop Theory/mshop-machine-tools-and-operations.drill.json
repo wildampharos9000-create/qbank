@@ -1,0 +1,1063 @@
+{
+  "id": "mshop-machine-tools-and-operations",
+  "title": "Machine tools & operations",
+  "lesson": "Machine tools & operations",
+  "subject": "Machine Shop Theory",
+  "reviewer": "Machine tools & operations - Reviewer",
+  "solvingGuide": "## Spot it\n- Cutting speed, rpm, turning, drilling, or tapping time: given diameter $D$, cutting speed $V$ (m/min or fpm), feed $f$, and length $L$ (or plate thickness and TPI).\n- Taylor tool life: given two speed-life pairs $(V_1, T_1)$ and $(V_2, T_2)$ asking for $n$, $C$, or a new speed/life.\n- Milling, power, and indexing: given cutter diameter $D$, teeth $n_t$, feed per tooth $f_t$, depth $d$, width $W$, specific energy $u$, or 40:1 dividing head divisions/angle.\n- Taper offset and shaper/planer time: given total bar length $L$, taper length $l$, diameters $D, d$; or shaper stroke length $L_s$, width $W$, cross-feed $f$, and quick-return ratio.\n\n## 3-Minute Steps\n1. **Speed and time:** Compute $N = 1000V/(\\pi D)$ (SI) or $N = 12V/(\\pi D)$ (US). Turning uses $t_m = L/(fN)$; through-hole drilling ($118^\\circ$) adds $A = D/[2\\tan 59^\\circ] \\approx 0.30D$ so $t_m = (L+A)/(fN)$; tapping uses $p = 25.4/\\text{TPI}$ and $t_{\\text{tap}} = L/(pN)$.\n2. **Taylor tool life:** Solve $n = \\ln(V_2/V_1)/\\ln(T_1/T_2)$, then $C = V_1 T_1^n$, then $V_3 = C/T_3^n$ or $T_4 = (C/V_4)^{1/n}$.\n3. **Milling and power:** Find $f_m = f_t n_t N$, slab approach $A = \\sqrt{d(D-d)}$ (face $A = D/2$), $t_m = (L+A+O)/f_m$, $\\text{MRR} = W d f_m$ (or $1000 V f d$ for turning), $P_c = u(\\text{MRR}/60)/1000$ (kW), and $P_m = P_c/\\eta_m$.\n4. **Indexing, taper, and shaper:** Dividing head (40:1) uses $T = 40/N_{\\text{div}}$ or $T = \\theta/9^\\circ$; tailstock offset uses $S = L(D-d)/(2l)$; shaper uses $t_{\\text{stroke}} = L_s/V_c + L_s/V_r$ and $t_m = (W/f) t_{\\text{stroke}}$.\n\n## Traps\n- Forgetting the $1000$ factor in SI or $12$ in US rpm, or dividing $\\text{mm}^3/\\text{min}$ by $60$ before multiplying by $u$ ($\\text{J/mm}^3$).\n- Dropping cone approach $A \\approx 0.30D$ on through-hole drilling, or confusing depth of cut $(D_1 - D_2)/2$ with diameter reduction.\n- Using tapered length $l$ instead of total bar length $L$ in tailstock set-over $S = L(D-d)/(2l)$.\n- Swapping $T_1/T_2$ in Taylor's $n$ (giving negative $n$) or inverting the 3:2 shaper ratio ($V_r > V_c$).\n- Using feed per tooth $f_t$ instead of table feed $f_m = f_t n_t N$ in milling time.\n\n## Sanity check\n- Taylor exponent $n$ lies in $0.08$ to $0.60$; higher cutting speed always shortens tool life.\n- A 20 mm drill at 30 m/min runs near 477 rpm; larger diameter means lower rpm at fixed $V$.\n- On a 40:1 dividing head, 40 divisions = 1 turn and 3 holes on a 27-hole circle = $1^\\circ$.\n- In a 3:2 shaper quick-return cycle, return time is $2/3$ of cutting time ($V_r = 1.5 V_c$).",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "MTOF1",
+          "type": "recall",
+          "ask": "Orthogonal cutting wedge angle relation, lead angle from SCEA, and chip thickness ratio $r$",
+          "reveal": "$$\\alpha + \\beta + \\gamma = 90^\\circ, \\qquad \\text{Lead} = 90^\\circ - \\text{SCEA}, \\qquad r = \\frac{t_0}{t_c} < 1$$ where $\\alpha$ is clearance, $\\beta$ is lip (wedge), $\\gamma$ is rake, $t_0$ is uncut chip thickness, and $t_c$ is deformed chip thickness."
+        },
+        {
+          "id": "MTOF2",
+          "type": "recall",
+          "ask": "Taylor's tool-life equation, formula for exponent $n$ from two test points, and typical $n$ ranges",
+          "reveal": "$$V T^n = C, \\qquad n = \\frac{\\ln(V_2 / V_1)}{\\ln(T_1 / T_2)}$$ with $V$ in m/min, $T$ in min, and typical $n$: HSS $0.08$ to $0.15$, cemented carbide $0.20$ to $0.30$, ceramics $0.40$ to $0.60$."
+        },
+        {
+          "id": "MTOF3",
+          "type": "recall",
+          "ask": "Cutting speed $V$ and spindle speed $N$ in both SI and US customary units",
+          "reveal": "$$N = \\frac{1000 V}{\\pi D} \\quad (\\text{SI: } V\\text{ in m/min, } D\\text{ in mm}), \\qquad N = \\frac{12 V}{\\pi D} \\approx \\frac{4 V}{D} \\quad (\\text{US: } V\\text{ in fpm, } D\\text{ in in.})$$"
+        },
+        {
+          "id": "MTOF4",
+          "type": "recall",
+          "ask": "Shop turning material removal rate ($\\text{MRR}$), net cutting power ($P_c$), tangential force ($F_c$), and motor power ($P_m$)",
+          "reveal": "$$\\text{MRR} \\approx 1000 V f d \\ (\\text{mm}^3/\\text{min}), \\qquad P_c = u \\cdot \\text{MRR}_s = F_c \\frac{V}{60} \\ (\\text{W}), \\qquad P_m = \\frac{P_c}{\\eta_m}$$ where $\\text{MRR}_s = \\text{MRR}/60$ ($\\text{mm}^3/\\text{s}$), $u$ is specific cutting energy ($\\text{J/mm}^3$), and $1\\text{ hp} = 0.7457\\text{ kW}$."
+        },
+        {
+          "id": "MTOF5",
+          "type": "recall",
+          "ask": "Lathe turning/boring machining time $t_m$ and solid-bar facing time at constant rpm",
+          "reveal": "$$t_m = \\frac{L}{f N} \\quad (\\text{turning/boring}), \\qquad t_{m,\\text{face}} = \\frac{D}{2 f N} \\quad (\\text{facing solid bar})$$ with radial depth of cut $d = (D_1 - D_2)/2$."
+        },
+        {
+          "id": "MTOF6",
+          "type": "recall",
+          "ask": "Taper per unit length, taper half-angle $\\alpha$, and tailstock set-over $S$",
+          "reveal": "$$\\text{Taper} = \\frac{D - d}{l}, \\qquad \\tan\\alpha = \\frac{D - d}{2l}, \\qquad S = \\frac{L(D - d)}{2l} = L\\sin\\alpha$$ where $L$ is the total bar length between centers and $l$ is the tapered length."
+        },
+        {
+          "id": "MTOF7",
+          "type": "recall",
+          "ask": "Through-hole twist drill cone approach allowance $A$ (general and $118^\\circ$ rule) and drilling time $t_m$",
+          "reveal": "$$A = \\frac{D}{2\\tan(\\theta/2)} \\approx 0.30 D \\ (\\text{for } \\theta = 118^\\circ), \\qquad t_m = \\frac{L + A}{f N}$$ where $L$ is the plate thickness."
+        },
+        {
+          "id": "MTOF8",
+          "type": "recall",
+          "ask": "Tapping machining time $t_{\\text{tap}}$ and approximate 75% thread tap drill size ($\\text{TDS}$)",
+          "reveal": "$$t_{\\text{tap}} = \\frac{L}{p N} \\quad (p = 25.4/\\text{TPI in mm}), \\qquad \\text{TDS}_{\\text{metric}} \\approx D - p, \\qquad \\text{TDS}_{\\text{US}} \\approx D - \\frac{1}{\\text{TPI}}$$"
+        },
+        {
+          "id": "MTOF9",
+          "type": "recall",
+          "ask": "Milling table feed rate $f_m$ and approach distance $A$ for slab milling and centered face milling",
+          "reveal": "$$f_m = f_t n_t N, \\qquad A_{\\text{slab}} = \\sqrt{d(D - d)}, \\qquad A_{\\text{face,full}} = \\frac{D}{2}, \\qquad A_{\\text{face,min}} = \\frac{1}{2}\\left(D - \\sqrt{D^2 - W^2}\\right)$$"
+        },
+        {
+          "id": "MTOF10",
+          "type": "recall",
+          "ask": "Milling machining time $t_m$, milling $\\text{MRR}$, and net cutting power $P_c$",
+          "reveal": "$$t_m = \\frac{L + A + O}{f_m}, \\qquad \\text{MRR} = W d f_m \\ (\\text{mm}^3/\\text{min}), \\qquad P_c = u \\left(\\frac{\\text{MRR}}{60}\\right) \\ (\\text{W})$$"
+        },
+        {
+          "id": "MTOF11",
+          "type": "recall",
+          "ask": "Simple indexing and angular indexing crank turns $T$ on a standard 40:1 Brown & Sharpe dividing head",
+          "reveal": "$$T = \\frac{40}{N_{\\text{div}}} \\quad (\\text{simple}), \\qquad T = \\frac{\\theta^\\circ}{9^\\circ} = \\frac{\\theta'}{540'} \\quad (\\text{angular})$$ since 1 full crank turn rotates the spindle by $360^\\circ/40 = 9^\\circ$."
+        },
+        {
+          "id": "MTOF12",
+          "type": "recall",
+          "ask": "Shaper or planer time per double stroke $t_{\\text{stroke}}$ and machining time per pass $t_m$",
+          "reveal": "$$t_{\\text{stroke}} = \\frac{L_s}{V_c} + \\frac{L_s}{V_r} = \\frac{L_s}{V_c}\\left(1 + \\frac{V_c}{V_r}\\right), \\qquad t_m = \\left(\\frac{W}{f}\\right) t_{\\text{stroke}}$$ with $L_s$ in m, $V_c, V_r$ in m/min, $W$ in mm, and cross-feed $f$ in mm/stroke."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "MTOP1",
+          "type": "numeric",
+          "vars": {
+            "alpha": {
+              "min": 5,
+              "max": 10,
+              "step": 1
+            },
+            "beta": {
+              "min": 68,
+              "max": 78,
+              "step": 1
+            },
+            "V1": {
+              "min": 25,
+              "max": 45,
+              "step": 5
+            },
+            "T1": {
+              "pick": [
+                60,
+                75,
+                80,
+                90,
+                100,
+                120
+              ]
+            },
+            "V2": {
+              "min": 55,
+              "max": 90,
+              "step": 5
+            },
+            "T2": {
+              "pick": [
+                5,
+                6,
+                8,
+                10,
+                12
+              ]
+            },
+            "T3": {
+              "pick": [
+                3,
+                4,
+                5,
+                15,
+                20
+              ]
+            },
+            "V4": {
+              "min": 35,
+              "max": 65,
+              "step": 5
+            }
+          },
+          "calc": {
+            "gamma": "90 - alpha - beta",
+            "n": "ln(V2 / V1) / ln(T1 / T2)",
+            "C": "V1 * T1^n",
+            "V3": "C / (T3^n)",
+            "T4": "(C / V4)^(1 / n)"
+          },
+          "ensure": [
+            "gamma >= 4",
+            "V2 > V1 + 10",
+            "T1 > T2 * 3",
+            "n >= 0.12",
+            "n <= 0.45",
+            "V4 > V1",
+            "V4 < V2",
+            "T4 >= 2",
+            "T4 <= 150"
+          ],
+          "stem": "(a) A single-point cutting tool has a clearance angle $\\alpha = {{alpha}}^\\circ$ and a lip (wedge) angle $\\beta = {{beta}}^\\circ$. (b) In a turning test, a tool lasts $T_1 = {{T1}}\\text{ min}$ at $V_1 = {{V1}}\\text{ m/min}$ and $T_2 = {{T2}}\\text{ min}$ at $V_2 = {{V2}}\\text{ m/min}$.",
+          "parts": [
+            {
+              "ask": "Find the rake angle $\\gamma$ in degrees.",
+              "hint": "$\\alpha + \\beta + \\gamma = 90^\\circ$",
+              "work": "$\\gamma = 90^\\circ - {{alpha}}^\\circ - {{beta}}^\\circ = {{gamma:0}}^\\circ$",
+              "answers": [
+                {
+                  "label": "gamma",
+                  "value": "gamma",
+                  "unit": "deg",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the Taylor exponent $n$ and the Taylor constant $C$ (in m/min).",
+              "hint": "$n = \\ln(V_2/V_1)/\\ln(T_1/T_2)$ and $C = V_1 T_1^n$",
+              "work": "$n = \\ln({{V2}}/{{V1}})/\\ln({{T1}}/{{T2}}) = {{n:4}}$, $C = {{V1}}({{T1}})^{ {{n:4}} } = {{C:2}}\\text{ m/min}$",
+              "answers": [
+                {
+                  "label": "n",
+                  "value": "n",
+                  "unit": "",
+                  "dp": 4
+                },
+                {
+                  "label": "C",
+                  "value": "C",
+                  "unit": "m/min",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the cutting speed $V_3$ (m/min) for a ${{T3}}\\text{-min}$ tool life, and the expected tool life $T_4$ (min) at ${{V4}}\\text{ m/min}$.",
+              "hint": "$V_3 = C/T_3^n$ and $T_4 = (C/V_4)^{1/n}$",
+              "work": "$V_3 = {{C:2}}/{{T3}}^{ {{n:4}} } = {{V3:2}}\\text{ m/min}$; $T_4 = ({{C:2}}/{{V4}})^{1/{{n:4}}} = {{T4:2}}\\text{ min}$",
+              "answers": [
+                {
+                  "label": "V3",
+                  "value": "V3",
+                  "unit": "m/min",
+                  "dp": 2
+                },
+                {
+                  "label": "T4",
+                  "value": "T4",
+                  "unit": "min",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MTOP2",
+          "type": "numeric",
+          "vars": {
+            "D": {
+              "min": 50,
+              "max": 120,
+              "step": 10
+            },
+            "V": {
+              "min": 30,
+              "max": 70,
+              "step": 5
+            },
+            "f": {
+              "pick": [
+                0.15,
+                0.2,
+                0.25,
+                0.3,
+                0.35
+              ]
+            },
+            "d": {
+              "pick": [
+                2.0,
+                2.5,
+                3.0,
+                3.5,
+                4.0
+              ]
+            },
+            "u": {
+              "pick": [
+                1.8,
+                2.0,
+                2.2,
+                2.4,
+                2.6,
+                2.8
+              ]
+            },
+            "eta": {
+              "pick": [
+                75,
+                78,
+                80,
+                82,
+                85
+              ]
+            },
+            "Dus": {
+              "pick": [
+                4,
+                5,
+                6,
+                8,
+                10
+              ]
+            },
+            "Vus": {
+              "pick": [
+                50,
+                60,
+                70,
+                80,
+                90,
+                100
+              ]
+            }
+          },
+          "calc": {
+            "N": "1000 * V / (pi * D)",
+            "MRR": "1000 * V * f * d",
+            "Pc": "u * (MRR / 60) / 1000",
+            "Fc": "(Pc * 1000) / (V / 60)",
+            "Pm": "Pc / (eta / 100)",
+            "Pm_hp": "Pm / 0.7457",
+            "Nus": "12 * Vus / (pi * Dus)"
+          },
+          "ensure": [
+            "N >= 80",
+            "N <= 500",
+            "Pm >= 0.4",
+            "Pm <= 12"
+          ],
+          "stem": "(a) A mild steel bar of diameter $D = {{D}}\\text{ mm}$ is turned at cutting speed $V = {{V}}\\text{ m/min}$, feed $f = {{f:2}}\\text{ mm/rev}$, and depth of cut $d = {{d:1}}\\text{ mm}$. Specific cutting energy is $u = {{u:1}}\\text{ J/mm}^3$ and drive efficiency is $\\eta_m = {{eta}}\\%$. (Use the standard shop approximation $\\text{MRR} = 1000 V f d$ and $1\\text{ hp} = 0.7457\\text{ kW}$.) (b) In a US shop check, a ${{Dus}}\\text{-in.}$ cast-iron cylinder is turned at $V = {{Vus}}\\text{ fpm}$.",
+          "parts": [
+            {
+              "ask": "Compute the SI spindle speed $N$ (rpm) and material removal rate $\\text{MRR}$ ($\\text{mm}^3/\\text{min}$).",
+              "hint": "$N = 1000V/(\\pi D)$ and $\\text{MRR} = 1000Vfd$",
+              "work": "$N = 1000({{V}})/(\\pi \\cdot {{D}}) = {{N:2}}\\text{ rpm}$; $\\text{MRR} = 1000({{V}})({{f:2}})({{d:1}}) = {{MRR:0}}\\text{ mm}^3/\\text{min}$",
+              "answers": [
+                {
+                  "label": "N",
+                  "value": "N",
+                  "unit": "rpm",
+                  "dp": 2
+                },
+                {
+                  "label": "MRR",
+                  "value": "MRR",
+                  "unit": "mm^3/min",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Compute net cutting power $P_c$ (kW), tangential force $F_c$ (N), and required motor power $P_m$ (kW and hp).",
+              "hint": "$P_c = u(\\text{MRR}/60)/1000$, $F_c = 1000 P_c/(V/60)$, $P_m = P_c/\\eta_m$",
+              "work": "$P_c = {{u:1}}({{MRR:0}}/60)/1000 = {{Pc:3}}\\text{ kW}$; $F_c = {{Fc:1}}\\text{ N}$; $P_m = {{Pc:3}}/({{eta}}/100) = {{Pm:3}}\\text{ kW} = {{Pm_hp:2}}\\text{ hp}$",
+              "answers": [
+                {
+                  "label": "Pc",
+                  "value": "Pc",
+                  "unit": "kW",
+                  "dp": 3
+                },
+                {
+                  "label": "Fc",
+                  "value": "Fc",
+                  "unit": "N",
+                  "dp": 1
+                },
+                {
+                  "label": "Pm",
+                  "value": "Pm",
+                  "unit": "kW",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Compute the motor power in hp and the exact US spindle speed $N_{\\text{US}}$ (rpm) for the cast-iron cylinder.",
+              "hint": "$P_{m,\\text{hp}} = P_m/0.7457$ and $N_{\\text{US}} = 12V/(\\pi D)$",
+              "work": "$P_{m,\\text{hp}} = {{Pm:3}}/0.7457 = {{Pm_hp:2}}\\text{ hp}$; $N_{\\text{US}} = 12({{Vus}})/(\\pi \\cdot {{Dus}}) = {{Nus:2}}\\text{ rpm}$",
+              "answers": [
+                {
+                  "label": "Pm_hp",
+                  "value": "Pm_hp",
+                  "unit": "hp",
+                  "dp": 2
+                },
+                {
+                  "label": "N_US",
+                  "value": "Nus",
+                  "unit": "rpm",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MTOP3",
+          "type": "numeric",
+          "vars": {
+            "Ds": {
+              "min": 30,
+              "max": 80,
+              "step": 5
+            },
+            "Ls": {
+              "min": 80,
+              "max": 220,
+              "step": 20
+            },
+            "V": {
+              "min": 24,
+              "max": 60,
+              "step": 6
+            },
+            "f": {
+              "pick": [
+                0.2,
+                0.25,
+                0.3,
+                0.35,
+                0.4,
+                0.5
+              ]
+            },
+            "L": {
+              "min": 240,
+              "max": 420,
+              "step": 20
+            },
+            "lt": {
+              "min": 100,
+              "max": 180,
+              "step": 20
+            },
+            "D": {
+              "min": 42,
+              "max": 64,
+              "step": 2
+            },
+            "d": {
+              "min": 28,
+              "max": 48,
+              "step": 2
+            }
+          },
+          "calc": {
+            "N": "1000 * V / (pi * Ds)",
+            "tm_s": "60 * Ls / (f * N)",
+            "T": "(D - d) / lt",
+            "S": "L * (D - d) / (2 * lt)",
+            "alpha": "atan((D - d) / (2 * lt)) * 180 / pi"
+          },
+          "ensure": [
+            "L > lt + 60",
+            "D > d + 4",
+            "D - d <= 20",
+            "alpha >= 1.0",
+            "alpha <= 7.5",
+            "tm_s >= 15",
+            "tm_s <= 300"
+          ],
+          "stem": "(a) A brass shaft of diameter ${{Ds}}\\text{ mm}$ and length ${{Ls}}\\text{ mm}$ is turned in one pass at cutting speed $V = {{V}}\\text{ m/min}$ and feed $f = {{f:2}}\\text{ mm/rev}$ (neglect approach). (b) A steel bar of total length $L = {{L}}\\text{ mm}$ held between centers requires an external taper of length $l = {{lt}}\\text{ mm}$ with large diameter $D = {{D}}\\text{ mm}$ and small diameter $d = {{d}}\\text{ mm}$.",
+          "parts": [
+            {
+              "ask": "Find the spindle speed $N$ (rpm) and turning machining time $t_m$ (in seconds).",
+              "hint": "$N = 1000V/(\\pi D_s)$ and $t_m = 60 L_s/(f N)$",
+              "work": "$N = 1000({{V}})/(\\pi \\cdot {{Ds}}) = {{N:2}}\\text{ rpm}$; $t_m = 60({{Ls}})/({{f:2}} \\cdot {{N:2}}) = {{tm_s:2}}\\text{ s}$",
+              "answers": [
+                {
+                  "label": "N",
+                  "value": "N",
+                  "unit": "rpm",
+                  "dp": 2
+                },
+                {
+                  "label": "tm",
+                  "value": "tm_s",
+                  "unit": "s",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the taper per unit length (mm/mm), tailstock offset $S$ (mm), and taper half-angle $\\alpha$ (deg).",
+              "hint": "$\\text{Taper} = (D-d)/l$, $S = L(D-d)/(2l)$, $\\tan\\alpha = (D-d)/(2l)$",
+              "work": "$\\text{Taper} = ({{D}}-{{d}})/{{lt}} = {{T:3}}\\text{ mm/mm}$; $S = {{L}}({{D}}-{{d}})/(2 \\cdot {{lt}}) = {{S:2}}\\text{ mm}$; $\\alpha = \\arctan({{T:3}}/2) = {{alpha:2}}^\\circ$",
+              "answers": [
+                {
+                  "label": "Taper",
+                  "value": "T",
+                  "unit": "mm/mm",
+                  "dp": 3
+                },
+                {
+                  "label": "S",
+                  "value": "S",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "alpha",
+                  "value": "alpha",
+                  "unit": "deg",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MTOP4",
+          "type": "numeric",
+          "vars": {
+            "D": {
+              "min": 10,
+              "max": 28,
+              "step": 1
+            },
+            "L": {
+              "min": 18,
+              "max": 45,
+              "step": 3
+            },
+            "V": {
+              "min": 20,
+              "max": 40,
+              "step": 2
+            },
+            "f": {
+              "pick": [
+                0.12,
+                0.15,
+                0.18,
+                0.2,
+                0.25
+              ]
+            },
+            "Ltap": {
+              "min": 45,
+              "max": 110,
+              "step": 5
+            },
+            "TPI": {
+              "pick": [
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                16,
+                18,
+                20
+              ]
+            },
+            "Ntap": {
+              "min": 40,
+              "max": 100,
+              "step": 10
+            }
+          },
+          "calc": {
+            "N": "1000 * V / (pi * D)",
+            "A": "D / (2 * tand(59))",
+            "tm_s": "60 * (L + A) / (f * N)",
+            "p": "25.4 / TPI",
+            "ttap_s": "60 * Ltap / (p * Ntap)"
+          },
+          "ensure": [
+            "tm_s >= 8",
+            "tm_s <= 120",
+            "ttap_s >= 8",
+            "ttap_s <= 120"
+          ],
+          "stem": "(a) A through-hole of diameter $D = {{D}}\\text{ mm}$ is drilled in a steel plate $L = {{L}}\\text{ mm}$ thick using a standard $118^\\circ$ twist drill at $V = {{V}}\\text{ m/min}$ and $f = {{f:2}}\\text{ mm/rev}$. (b) A ${{Ltap}}\\text{ mm}$ deep hole is tapped using a tap with ${{TPI}}\\text{ TPI}$ turning at $N_{\\text{tap}} = {{Ntap}}\\text{ rpm}$.",
+          "parts": [
+            {
+              "ask": "Compute the drill spindle speed $N$ (rpm), cone approach $A$ (mm), and through-hole drilling time $t_m$ (s).",
+              "hint": "$N = 1000V/(\\pi D)$, $A = D/(2\\tan 59^\\circ)$, $t_m = 60(L+A)/(fN)$",
+              "work": "$N = 1000({{V}})/(\\pi \\cdot {{D}}) = {{N:2}}\\text{ rpm}$; $A = {{D}}/(2\\tan 59^\\circ) = {{A:2}}\\text{ mm}$; $t_m = 60({{L}}+{{A:2}})/({{f:2}} \\cdot {{N:2}}) = {{tm_s:2}}\\text{ s}$",
+              "answers": [
+                {
+                  "label": "N",
+                  "value": "N",
+                  "unit": "rpm",
+                  "dp": 2
+                },
+                {
+                  "label": "A",
+                  "value": "A",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "tm",
+                  "value": "tm_s",
+                  "unit": "s",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Compute the tap pitch $p$ (mm/rev) and forward tapping time $t_{\\text{tap}}$ (s).",
+              "hint": "$p = 25.4/\\text{TPI}$ and $t_{\\text{tap}} = 60 L_{\\text{tap}}/(p N_{\\text{tap}})$",
+              "work": "$p = 25.4/{{TPI}} = {{p:3}}\\text{ mm/rev}$; $t_{\\text{tap}} = 60({{Ltap}})/({{p:3}} \\cdot {{Ntap}}) = {{ttap_s:2}}\\text{ s}$",
+              "answers": [
+                {
+                  "label": "p",
+                  "value": "p",
+                  "unit": "mm/rev",
+                  "dp": 3
+                },
+                {
+                  "label": "t_tap",
+                  "value": "ttap_s",
+                  "unit": "s",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MTOP5",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "min": 300,
+              "max": 600,
+              "step": 50
+            },
+            "W": {
+              "min": 60,
+              "max": 120,
+              "step": 10
+            },
+            "d": {
+              "pick": [
+                3,
+                4,
+                5,
+                6
+              ]
+            },
+            "D": {
+              "pick": [
+                80,
+                100,
+                120,
+                150
+              ]
+            },
+            "nt": {
+              "pick": [
+                8,
+                10,
+                12,
+                14
+              ]
+            },
+            "V": {
+              "min": 24,
+              "max": 45,
+              "step": 3
+            },
+            "ft": {
+              "pick": [
+                0.1,
+                0.12,
+                0.15,
+                0.18,
+                0.2
+              ]
+            },
+            "u": {
+              "pick": [
+                2.2,
+                2.4,
+                2.6,
+                2.8,
+                3.0
+              ]
+            },
+            "eta": {
+              "pick": [
+                75,
+                80,
+                82,
+                85
+              ]
+            }
+          },
+          "calc": {
+            "N": "1000 * V / (pi * D)",
+            "fm": "ft * nt * N",
+            "A": "sqrt(d * (D - d))",
+            "tm": "(L + A) / fm",
+            "Pc": "u * (W * d * fm / 60) / 1000",
+            "Pm": "Pc / (eta / 100)"
+          },
+          "ensure": [
+            "tm >= 1.0",
+            "tm <= 15.0",
+            "Pm >= 0.8",
+            "Pm <= 12.0"
+          ],
+          "stem": "A mild steel block ${{L}}\\text{ mm}$ long and ${{W}}\\text{ mm}$ wide is slab-milled in one pass at depth $d = {{d}}\\text{ mm}$ using a ${{D}}\\text{ mm}$ diameter plain milling cutter with ${{nt}}$ teeth. Cutting speed is $V = {{V}}\\text{ m/min}$, feed per tooth is $f_t = {{ft:2}}\\text{ mm/tooth}$, specific cutting energy is $u = {{u:1}}\\text{ J/mm}^3$, and machine efficiency is $\\eta_m = {{eta}}\\%$ (neglect overtravel).",
+          "parts": [
+            {
+              "ask": "Compute cutter spindle speed $N$ (rpm), table feed rate $f_m$ (mm/min), and approach distance $A$ (mm).",
+              "hint": "$N = 1000V/(\\pi D)$, $f_m = f_t n_t N$, $A = \\sqrt{d(D-d)}$",
+              "work": "$N = 1000({{V}})/(\\pi \\cdot {{D}}) = {{N:2}}\\text{ rpm}$; $f_m = {{ft:2}}({{nt}})({{N:2}}) = {{fm:2}}\\text{ mm/min}$; $A = \\sqrt{{{d}}({{D}}-{{d}})} = {{A:2}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "N",
+                  "value": "N",
+                  "unit": "rpm",
+                  "dp": 2
+                },
+                {
+                  "label": "fm",
+                  "value": "fm",
+                  "unit": "mm/min",
+                  "dp": 2
+                },
+                {
+                  "label": "A",
+                  "value": "A",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Compute machining time $t_m$ (min), net cutting power $P_c$ (kW), and motor power $P_m$ (kW).",
+              "hint": "$t_m = (L+A)/f_m$, $P_c = u(W d f_m/60)/1000$, $P_m = P_c/\\eta_m$",
+              "work": "$t_m = ({{L}}+{{A:2}})/{{fm:2}} = {{tm:2}}\\text{ min}$; $P_c = {{Pc:3}}\\text{ kW}$; $P_m = {{Pc:3}}/({{eta}}/100) = {{Pm:3}}\\text{ kW}$",
+              "answers": [
+                {
+                  "label": "tm",
+                  "value": "tm",
+                  "unit": "min",
+                  "dp": 2
+                },
+                {
+                  "label": "Pc",
+                  "value": "Pc",
+                  "unit": "kW",
+                  "dp": 3
+                },
+                {
+                  "label": "Pm",
+                  "value": "Pm",
+                  "unit": "kW",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MTOP6",
+          "type": "numeric",
+          "vars": {
+            "Ndiv": {
+              "pick": [
+                12,
+                14,
+                15,
+                16,
+                18,
+                22,
+                24,
+                26,
+                28,
+                30,
+                32,
+                34,
+                36,
+                42,
+                44,
+                45,
+                48,
+                50,
+                54,
+                60
+              ]
+            },
+            "deg": {
+              "min": 14,
+              "max": 68,
+              "step": 2
+            },
+            "mins": {
+              "pick": [
+                15,
+                20,
+                30,
+                40,
+                45
+              ]
+            }
+          },
+          "calc": {
+            "T1": "40 / Ndiv",
+            "T2": "(deg + mins / 60) / 9"
+          },
+          "ensure": [
+            "T1 > 0.5",
+            "T2 > 1.5"
+          ],
+          "stem": "A workpiece is mounted on a standard $40:1$ Brown & Sharpe dividing head.",
+          "parts": [
+            {
+              "ask": "Find the required index crank turns $T_1$ per division for ${{Ndiv}}$ equal gear teeth.",
+              "hint": "$T_1 = 40 / N_{\\text{div}}$",
+              "work": "$T_1 = 40 / {{Ndiv}} = {{T1:3}}\\text{ turns}$",
+              "answers": [
+                {
+                  "label": "T1",
+                  "value": "T1",
+                  "unit": "turns",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the required index crank turns $T_2$ for an angular spacing of ${{deg}}^\\circ\\ {{mins}}'$.",
+              "hint": "One full crank turn equals $9^\\circ$, so $T_2 = (\\text{deg} + \\text{min}/60)/9$",
+              "work": "$T_2 = ({{deg}} + {{mins}}/60)/9 = {{T2:3}}\\text{ turns}$",
+              "answers": [
+                {
+                  "label": "T2",
+                  "value": "T2",
+                  "unit": "turns",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MTOP7",
+          "type": "numeric",
+          "vars": {
+            "Lw": {
+              "min": 180,
+              "max": 350,
+              "step": 10
+            },
+            "W": {
+              "min": 120,
+              "max": 260,
+              "step": 20
+            },
+            "Lao": {
+              "pick": [
+                40,
+                50,
+                60
+              ]
+            },
+            "Vc": {
+              "min": 12,
+              "max": 24,
+              "step": 3
+            },
+            "kr": {
+              "pick": [
+                1.4,
+                1.5,
+                1.6,
+                1.8,
+                2.0
+              ]
+            },
+            "f": {
+              "pick": [
+                0.4,
+                0.5,
+                0.6,
+                0.75,
+                0.8
+              ]
+            },
+            "np": {
+              "pick": [
+                2,
+                3
+              ]
+            }
+          },
+          "calc": {
+            "Ls": "(Lw + Lao) / 1000",
+            "Vr": "kr * Vc",
+            "tstroke": "Ls / Vc + Ls / Vr",
+            "Ns": "1 / tstroke",
+            "nstrokes": "W / f",
+            "t1": "nstrokes * tstroke",
+            "ttot": "np * t1"
+          },
+          "ensure": [
+            "Ns >= 15",
+            "Ns <= 70",
+            "t1 >= 3",
+            "t1 <= 30"
+          ],
+          "stem": "A cast-iron block ${{Lw}}\\text{ mm}$ long and ${{W}}\\text{ mm}$ wide is machined on a horizontal shaper. Approach plus overtravel totals ${{Lao}}\\text{ mm}$, cutting speed is $V_c = {{Vc}}\\text{ m/min}$, return speed is $V_r = {{kr:1}}\\,V_c$, and cross-feed is $f = {{f:2}}\\text{ mm/stroke}$.",
+          "parts": [
+            {
+              "ask": "Calculate the stroke rate $N_s$ (strokes/min) and number of strokes per pass.",
+              "hint": "$L_s = (L_w + L_{ao})/1000$, $t_{\\text{stroke}} = L_s/V_c + L_s/V_r$, $N_s = 1/t_{\\text{stroke}}$, $n_{\\text{strokes}} = W/f$",
+              "work": "$L_s = {{Ls:3}}\\text{ m}$, $V_r = {{Vr:1}}\\text{ m/min}$, $t_{\\text{stroke}} = {{tstroke:5}}\\text{ min/stroke}$, $N_s = {{Ns:1}}\\text{ strokes/min}$, $n_{\\text{strokes}} = {{W}}/{{f:2}} = {{nstrokes:0}}$",
+              "answers": [
+                {
+                  "label": "Ns",
+                  "value": "Ns",
+                  "unit": "strokes/min",
+                  "dp": 1
+                },
+                {
+                  "label": "n_strokes",
+                  "value": "nstrokes",
+                  "unit": "strokes",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Calculate the machining time for one pass $t_1$ (min) and total machining time for ${{np}}$ passes (min).",
+              "hint": "$t_1 = (W/f) t_{\\text{stroke}}$ and $t_{\\text{tot}} = n_p t_1$",
+              "work": "$t_1 = {{nstrokes:0}}({{tstroke:5}}) = {{t1:2}}\\text{ min}$; $t_{\\text{tot}} = {{np}}({{t1:2}}) = {{ttot:2}}\\text{ min}$",
+              "answers": [
+                {
+                  "label": "t1",
+                  "value": "t1",
+                  "unit": "min",
+                  "dp": 2
+                },
+                {
+                  "label": "t_tot",
+                  "value": "ttot",
+                  "unit": "min",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "MTOT1",
+          "type": "recall",
+          "ask": "ASA seven-element single-point tool signature (in exact order)",
+          "reveal": "Back rake (BR), side rake (SR), end relief (ER), side relief (SRf), end cutting edge angle (ECEA), side cutting edge angle (SCEA), and nose radius ($R$)."
+        },
+        {
+          "id": "MTOT2",
+          "type": "recall",
+          "ask": "Red hardness (hot hardness) and classic T1 HSS (18-4-1) composition",
+          "reveal": "Red hardness is a cutting tool's ability to retain hardness at elevated cutting temperatures without losing temper. Classic T1 HSS (18-4-1) contains 18% tungsten, 4% chromium, and 1% vanadium (hardness around 62 to 65 HRC)."
+        },
+        {
+          "id": "MTOT3",
+          "type": "recall",
+          "ask": "Continuous chip, discontinuous chip, and built-up edge (BUE)",
+          "reveal": "Continuous chips form on ductile metals at high speed and positive rake (best finish). Discontinuous chips fracture on brittle metals like cast iron. BUE occurs on ductile steel at low-to-medium speed when work-hardened metal pressure-welds to the tip and breaks off onto the surface, causing rough finish."
+        },
+        {
+          "id": "MTOT4",
+          "type": "recall",
+          "ask": "3-jaw universal chuck, 4-jaw independent chuck, and lathe mandrel",
+          "reveal": "A 3-jaw universal chuck self-centers round or hex stock via a scroll plate. A 4-jaw independent chuck adjusts each jaw separately for square, irregular, or eccentric work with highest accuracy. A lathe mandrel is a slightly tapered hardened shaft pressed into a finished bore to turn an OD concentric with the bore."
+        },
+        {
+          "id": "MTOT5",
+          "type": "recall",
+          "ask": "Knurling on a lathe",
+          "reveal": "Pressing hardened patterned rollers into rotating work to raise a diamond or straight grip pattern. It is a cold-forming plastic displacement process (not chip removal) that slightly increases the shaft diameter."
+        },
+        {
+          "id": "MTOT6",
+          "type": "recall",
+          "ask": "Boring, reaming, counterboring, countersinking, and spotfacing",
+          "reveal": "Boring enlarges a hole and corrects axis position; reaming sizes and smooths to IT6 to IT7 without fixing position; counterboring cuts a flat-bottomed recess for socket-head screws; countersinking cuts a conical seat ($82^\\circ$ US, $90^\\circ$ metric); spotfacing squares a flat bearing boss on a rough casting."
+        },
+        {
+          "id": "MTOT7",
+          "type": "recall",
+          "ask": "Taper tap, plug tap, and bottoming tap",
+          "reveal": "A taper tap (8 to 10 chamfered threads) starts threads easily; a plug tap (3 to 5 chamfered threads) cuts general through or deep holes; a bottoming tap (1 to 1.5 chamfered threads) finishes threads to the bottom of a blind hole."
+        },
+        {
+          "id": "MTOT8",
+          "type": "recall",
+          "ask": "Straddle milling, gang milling, and up vs. down milling",
+          "reveal": "Straddle milling uses two side cutters on one arbor to machine opposite parallel faces simultaneously; gang milling mounts two or more different cutters on one arbor for a stepped profile. Up milling feeds against cutter rotation (lifts work); down (climb) milling feeds with rotation (pushes work down)."
+        },
+        {
+          "id": "MTOT9",
+          "type": "recall",
+          "ask": "Shaper, planer, slotter, and broach",
+          "reveal": "A shaper reciprocates the tool horizontally; a planer reciprocates the workpiece table under a stationary tool; a slotter reciprocates the tool vertically for internal keyways; a broach pulls or pushes progressively taller teeth in a single linear stroke to finish keyways or profiles."
+        },
+        {
+          "id": "MTOT10",
+          "type": "recall",
+          "ask": "Grinding wheel glazing, loading, dressing, and truing",
+          "reveal": "Glazing is shiny dulling of abrasive grains (wheel too hard); loading is clogging of wheel pores with soft metal chips. Dressing cleans and resharpens the wheel face; truing restores exact concentricity and geometric profile."
+        },
+        {
+          "id": "MTOT11",
+          "type": "recall",
+          "ask": "Jig vs. fixture and the 3-2-1 locating principle",
+          "reveal": "A jig holds/locates the workpiece and guides the cutting tool (via drill bushings); a fixture only holds and locates the workpiece. The 3-2-1 principle uses 3 primary base pins, 2 secondary side pins, and 1 tertiary end pin to constrain all 6 degrees of freedom without over-constraining."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "MTOC1",
+          "type": "recall",
+          "ask": "Why do cemented carbides and ceramics use negative rake angles, and why is PCD diamond never used on ferrous steels?",
+          "reveal": "Carbides and ceramics are strong in compression but brittle in tension; negative rake puts the cutting edge in compression and thickens the wedge $\\beta$ to prevent chipping. PCD diamond is never used on ferrous steels because carbon diffuses chemically into hot iron (graphitization); use CBN for hardened steels."
+        },
+        {
+          "id": "MTOC2",
+          "type": "recall",
+          "ask": "What cutting fluid is standard for general steel machining, aluminum, and gray cast iron?",
+          "reveal": "General steel uses soluble oil emulsion (1 part oil to 10 to 20 parts water, 1:20 standard). Aluminum uses kerosene or light mineral oil to prevent chip welding. Gray cast iron is machined dry (or with compressed air) because graphite flakes lubricate and wet dust forms an abrasive paste."
+        },
+        {
+          "id": "MTOC3",
+          "type": "recall",
+          "ask": "Why must a lathe facing tool be set dead on center height, and which length goes in the tailstock set-over formula?",
+          "reveal": "Setting a facing tool above or below center leaves an uncut nub at the center because the edge never crosses the spindle axis. Tailstock set-over $S = L(D-d)/(2l)$ always uses the total bar length $L$ between centers, not just the tapered length $l$."
+        },
+        {
+          "id": "MTOC4",
+          "type": "recall",
+          "ask": "What is the standard twist drill point angle (and lip angle), and what defect happens when the two lips have unequal lengths?",
+          "reveal": "The standard point angle is $118^\\circ$ ($59^\\circ$ per lip) for mild steel and cast iron. Unequal lip lengths shift the chisel point off axis so the longer lip sweeps a larger radius and cuts an oversize hole."
+        },
+        {
+          "id": "MTOC5",
+          "type": "recall",
+          "ask": "Why must you never reverse a reamer during withdrawal, and where are form-relieved milling cutters resharpened?",
+          "reveal": "Reversing a reamer wedges chips under the cutting edges, dulling the flutes and scratching the finished bore. Form-relieved milling cutters are always resharpened on the front face of the teeth so their contour stays unchanged."
+        },
+        {
+          "id": "MTOC6",
+          "type": "recall",
+          "ask": "Why is down (climb) milling avoided on older manual milling machines without a backlash eliminator?",
+          "reveal": "In down milling, cutter rotation pulls the workpiece in the feed direction; any leadscrew backlash lets the table lurch suddenly into the teeth, causing heavy gouging and tooth fracture."
+        },
+        {
+          "id": "MTOC7",
+          "type": "recall",
+          "ask": "What is the golden rule of grinding wheel grade selection and abrasive choice (`A` vs. `C`)?",
+          "reveal": "Use a hard-grade wheel for soft materials and a soft-grade wheel for hard materials so dulled grains break away and self-sharpen. Choose `A` (aluminum oxide) for high-tensile steels and `C` (silicon carbide) for low-tensile cast iron, non-ferrous metals, and carbides."
+        },
+        {
+          "id": "MTOC8",
+          "type": "recall",
+          "ask": "How do honing, lapping, polishing, and buffing differ in abrasive medium and dimensional control?",
+          "reveal": "Honing uses bonded abrasive sticks on an expanding mandrel to true internal bores with cross-hatch oil grooves. Lapping uses loose abrasive slurry on a soft lap for ultra-flat surfaces and tight size ($< 0.025\\text{ mm}$). Polishing (glued abrasive wheel) and buffing (fine compound on cloth wheel) improve luster with minimal or zero dimensional control."
+        },
+        {
+          "id": "MTOC9",
+          "type": "recall",
+          "ask": "Which gear-cutting process cuts internal gears and shoulder-adjacent gears, and what do CNC codes `G00`, `G01`, `G02`/`G03`, `G90`/`G91`, `M03`/`M05`, `M08`/`M09`, and `M30` command?",
+          "reveal": "Gear shaping (Fellows method) cuts internal and shoulder-adjacent gears (hobbing cannot). `G00` rapid positioning, `G01` linear cutting, `G02`/`G03` CW/CCW arc, `G90`/`G91` absolute/incremental coordinates, `M03`/`M05` spindle CW/stop, `M08`/`M09` coolant on/off, `M30` program end and rewind."
+        }
+      ]
+    }
+  ]
+}

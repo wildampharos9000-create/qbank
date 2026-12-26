@@ -3,6 +3,7 @@ type: reviewer
 area: Power and Industrial Plant Engineering
 subject: Thermodynamics 1
 topic: "Ideal gases & processes"
+drill: thermo1-thermodynamic-properties-and
 board-subject: PIPE
 tags:
   - thermodynamics-1

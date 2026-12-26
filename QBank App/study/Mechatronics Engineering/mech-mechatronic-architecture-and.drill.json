@@ -1,0 +1,1214 @@
+{
+  "id": "mech-mechatronic-architecture-and",
+  "title": "Mechatronic architecture & interfacing",
+  "lesson": "Mechatronic architecture & interfacing",
+  "subject": "Mechatronics Engineering",
+  "reviewer": "Mechatronic architecture & interfacing - Reviewer",
+  "solvingGuide": "## Spot it\n- **Signal chain & ADC/PWM:** given $n$-bit ADC $V_{\\text{ref}}$, non-inverting gain $G = 1 + R_f/R_1$, ADC count, or PWM duty cycle $D$ on $V_{\\text{supply}}$.\n- **Stiffness, bandwidth & ZOH:** given torsional stiffness $K_t$ and inertia $J_{\\text{eq}}$ (or two-mass $J_m, J_L$), asking for $f_n$, $f_{\\text{ar}}$, $f_r$, $f_{\\text{bw}}$, $f_s$, or ZOH lag.\n- **Gearbox reflection:** given $J_L, J_m, J_g, N, \\eta, T_L, \\alpha_L$, asking for $J_{\\text{ref}}$, $R_J$, $N_{\\text{opt}}$, or peak motor torque $T_m$.\n- **Linear drives:** given screw lead $l$ (or belt pulley teeth $z_p$ and pitch $p_b$), steps/rev or encoder PPR, mass $m$, acceleration $a$, and force $F$.\n- **Electrical & real-time:** given $R_{\\text{out}}, R_{\\text{in}}$ loading, optocoupler LED $V_{\\text{GPIO}}, V_f, I_f$, solenoid $V_{\\text{bus}}, R_{\\text{coil}}$, or periodic tasks $(C_i, T_i)$ for Rate-Monotonic CPU utilization.\n\n## 3-Minute Steps\n1. **Signal chain & bandwidth:** $\\Delta V_{\\text{ADC}} = V_{\\text{ref}}/2^n$, $V_{\\text{avg}} = D V_{\\text{supply}}$; $f_n = \\frac{1}{2\\pi}\\sqrt{K_t/J_{\\text{eq}}}$, $f_{\\text{bw}} \\le f_n/5$, $f_s \\ge 10 f_{\\text{bw}}$ to $20 f_{\\text{bw}}$, $\\Delta\\phi_{\\text{ZOH}} = -180^\\circ(f_{\\text{bw}}/f_s)$.\n2. **Gearbox reflection:** $J_{\\text{ref}} = J_L/N^2$, $N_{\\text{opt}} = \\sqrt{J_L/J_m}$, $\\alpha_m = N\\alpha_L$, and $T_m = (J_m + J_g + J_{\\text{ref}})\\alpha_m + T_L/(\\eta N)$.\n3. **Screws, belts & compliance:** $\\Delta x = L_{\\text{rev}}/(N \\cdot N_{\\text{steps}})$ with $L_{\\text{rev}} = l$ or $z_p p_b = 2\\pi r_p$; screw $J_{\\text{ref,lin}} = m(l/2\\pi)^2/N^2$, $T_s = F_a l/(2\\pi\\eta_s)$, $T_{\\text{back}} = F_g l\\eta_{\\text{back}}/(2\\pi)$; belt $J_{\\text{ref,lin}} = m r_p^2/N^2$, $T_m = F_a r_p/(\\eta N)$; two-mass $f_{\\text{ar}} = \\frac{1}{2\\pi}\\sqrt{K_t/J_L}$, $f_r = f_{\\text{ar}}\\sqrt{1 + J_L/J_m}$, $\\Delta\\theta = T/K_t$.\n4. **Electrical & RTOS:** $V_{\\text{meas}} = V_s R_{\\text{in}}/(R_{\\text{out}} + R_{\\text{in}})$, $R_{\\text{LED}} = (V_{\\text{GPIO}} - V_f)/I_f$, $I_{\\text{coil}} = V_{\\text{bus}}/R_{\\text{coil}}$; $U = \\sum(C_i/T_i) \\le U_{\\text{RM}}(n) = n(2^{1/n} - 1)$.\n\n## Traps\n- Never divide reflected inertia by $N$ instead of $N^2$, and never forget $\\alpha_m = N\\alpha_L$.\n- Never double-count carriage acceleration torque on a screw drive (include $ma$ inside $F_a$ OR use $J_{\\text{ref,lin}}\\alpha_m$, not both).\n- Use efficiency $\\eta$ in the denominator for forward driving and in the numerator for back-driving ($T_{\\text{back}} = F_g l \\eta / 2\\pi$).\n- Never use Nyquist ($2 f_{\\text{bw}}$) as a control sampling rate, and never forget $4\\times$ quadrature decoding ($N_{\\text{counts}} = 4 \\times \\text{PPR}$).\n- Never confuse maximum voltage transfer ($R_{\\text{in}} \\gg R_{\\text{out}}$) with maximum power transfer ($R_{\\text{in}} = R_{\\text{out}}$), and convert all $C_i, T_i$ to the same time unit before summing $U$.\n\n## Sanity check\n- For reduction ($N > 1$), $J_{\\text{ref}} \\ll J_L$ and $\\alpha_m > \\alpha_L$; for two-mass drives, $f_r > f_{\\text{ar}}$ always.\n- Resistive loading error is always negative ($V_{\\text{meas}} < V_s$) and approaches $0\\%$ as $R_{\\text{in}}/R_{\\text{out}} \\ge 100$.\n- RM bounds: $U_{\\text{RM}}(2) = 82.8\\%$, $U_{\\text{RM}}(3) = 78.0\\%$, $U_{\\text{RM}}(\\infty) \\to 69.3\\%$; $U > 100\\%$ is strictly unschedulable.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "MAF1",
+          "type": "recall",
+          "ask": "Unipolar $n$-bit ADC voltage step $\\Delta V_{\\text{ADC}}$, max mid-tread quantization error, and PWM average voltage $V_{\\text{avg}}$",
+          "reveal": "$$\\Delta V_{\\text{ADC}} = \\frac{V_{\\text{ref}}}{2^n}, \\qquad e_{q,\\max} = \\pm \\frac{1}{2}\\,\\text{LSB} = \\pm \\frac{V_{\\text{ref}}}{2^{n+1}}, \\qquad V_{\\text{avg}} = D\\,V_{\\text{supply}}$$ with $D = t_{\\text{on}}/T_{\\text{PWM}} \\in [0, 1]$ and $V_{\\text{ref}}, V_{\\text{supply}}$ in V."
+        },
+        {
+          "id": "MAF2",
+          "type": "recall",
+          "ask": "Undamped torsional natural frequency ($\\omega_n, f_n$) and conservative position-loop bandwidth ceiling $f_{\\text{bw}}$",
+          "reveal": "$$\\omega_n = \\sqrt{\\frac{K_t}{J_{\\text{eq}}}}, \\qquad f_n = \\frac{1}{2\\pi}\\sqrt{\\frac{K_t}{J_{\\text{eq}}}}, \\qquad f_{\\text{bw}} \\le \\frac{f_n}{5}\\text{ (up to }\\frac{f_n}{3}\\text{)}$$ with $K_t$ in $\\text{N}\\cdot\\text{m/rad}$, $J_{\\text{eq}}$ in $\\text{kg}\\cdot\\text{m}^2$, and $f_n, f_{\\text{bw}}$ in Hz."
+        },
+        {
+          "id": "MAF3",
+          "type": "recall",
+          "ask": "Practical digital control sampling frequency rule $f_s$ and zero-order hold (ZOH) phase lag $\\Delta\\phi_{\\text{ZOH}}$",
+          "reveal": "$$f_s \\ge 10\\,f_{\\text{bw}}\\text{ to }20\\,f_{\\text{bw}}, \\qquad \\Delta\\phi_{\\text{ZOH}} = -\\frac{1}{2}\\omega_{\\text{bw}} T_s\\text{ (rad)} = -180^\\circ\\left(\\frac{f_{\\text{bw}}}{f_s}\\right)$$ where $T_s = 1/f_s$."
+        },
+        {
+          "id": "MAF4",
+          "type": "recall",
+          "ask": "Reflected rotational inertia $J_{\\text{ref}}$, damping $b_{\\text{ref}}$, stiffness $K_{\\text{ref}}$, and load torque $T_{\\text{ref}}$ across gear ratio $N$ and efficiency $\\eta$",
+          "reveal": "$$J_{\\text{ref}} = \\frac{J_L}{N^2}, \\qquad b_{\\text{ref}} = \\frac{b_L}{N^2}, \\qquad K_{\\text{ref}} = \\frac{K_L}{N^2}, \\qquad T_{\\text{ref}} = \\frac{T_L}{\\eta N}$$ where $N = \\omega_m/\\omega_L = z_2/z_1 > 1$ for speed reduction and $\\eta \\in (0, 1]$."
+        },
+        {
+          "id": "MAF5",
+          "type": "recall",
+          "ask": "Geared motor-shaft equation of motion $T_m$, optimal pure-inertia gear ratio $N_{\\text{opt}}$, and inertia mismatch ratio $R_J$",
+          "reveal": "$$T_m = \\left(J_m + J_g + \\frac{J_L}{N^2}\\right)\\alpha_m + \\left(b_m + \\frac{b_L}{N^2}\\right)\\omega_m + \\frac{T_L}{\\eta N}, \\qquad N_{\\text{opt}} = \\sqrt{\\frac{J_L}{J_m}}, \\qquad R_J = \\frac{J_{\\text{ref}}}{J_m}$$ with $\\alpha_m = N\\alpha_L$."
+        },
+        {
+          "id": "MAF6",
+          "type": "recall",
+          "ask": "Lead-screw / ball-screw reflected linear inertia $J_{\\text{ref,lin}}$, forward driving torque $T_{\\text{screw}}$, and static back-driving torque $T_{\\text{back}}$",
+          "reveal": "$$J_{\\text{ref,lin}} = \\frac{m}{N^2}\\left(\\frac{l}{2\\pi}\\right)^2, \\qquad T_{\\text{screw}} = \\frac{F_a\\,l}{2\\pi\\,\\eta_s}, \\qquad T_{\\text{back}} = \\frac{F_g\\,l\\,\\eta_{\\text{back}}}{2\\pi}$$ with lead $l = n_{\\text{starts}} p$ in m/rev, $m$ in kg, and $F_a, F_g$ in N."
+        },
+        {
+          "id": "MAF7",
+          "type": "recall",
+          "ask": "Toothed timing-belt and rack-and-pinion pitch circumference $C$, reflected linear inertia $J_{\\text{ref,lin}}$, and required motor torque $T_m$",
+          "reveal": "$$C = 2\\pi r_p = z_p p_b, \\qquad J_{\\text{ref,lin}} = \\frac{m\\,r_p^2}{N^2}, \\qquad T_m = \\frac{F_a\\,r_p}{\\eta N}$$ with pitch radius $r_p$ in m, carriage mass $m$ in kg, and net linear force $F_a$ in N."
+        },
+        {
+          "id": "MAF8",
+          "type": "recall",
+          "ask": "Linear positioning resolution $\\Delta x$ for a screw drive and for a timing-belt or rack-and-pinion drive",
+          "reveal": "$$\\Delta x_{\\text{screw}} = \\frac{l}{N \\cdot N_{\\text{steps}}}, \\qquad \\Delta x_{\\text{belt/rack}} = \\frac{2\\pi r_p}{N \\cdot N_{\\text{steps}}} = \\frac{z_p p_b}{N \\cdot N_{\\text{steps}}}$$ where $N_{\\text{steps}}$ is steps or $4\\times$ quadrature counts per motor revolution."
+        },
+        {
+          "id": "MAF9",
+          "type": "recall",
+          "ask": "Two-mass compliant drive anti-resonance frequency $f_{\\text{ar}}$, resonance frequency $f_r$, and elastic shaft windup $\\Delta\\theta_{\\text{windup}}$",
+          "reveal": "$$f_{\\text{ar}} = \\frac{1}{2\\pi}\\sqrt{\\frac{K_t}{J_L}}, \\qquad f_r = \\frac{1}{2\\pi}\\sqrt{K_t\\left(\\frac{1}{J_m} + \\frac{1}{J_L}\\right)} = f_{\\text{ar}}\\sqrt{1 + \\frac{J_L}{J_m}}, \\qquad \\Delta\\theta_{\\text{windup}} = \\frac{T}{K_t} = \\frac{T L}{G J_p}$$"
+        },
+        {
+          "id": "MAF10",
+          "type": "recall",
+          "ask": "Stribeck nonlinear friction model $F_f(v)$ for nonzero velocity $v$",
+          "reveal": "$$F_f(v) = \\operatorname{sgn}(v)\\left[F_c + (F_s - F_c)\\,e^{-(v/v_s)^2}\\right] + b\\,v$$ with stiction $F_s$, Coulomb friction $F_c$, Stribeck velocity $v_s$, and viscous coefficient $b$."
+        },
+        {
+          "id": "MAF11",
+          "type": "recall",
+          "ask": "Resistive loading voltage $V_{\\text{meas}}$, loading error, optocoupler LED resistor $R_{\\text{LED}}$, and inductive flyback voltage $v_L$",
+          "reveal": "$$V_{\\text{meas}} = V_s\\left(\\frac{R_{\\text{in}}}{R_{\\text{out}} + R_{\\text{in}}}\\right), \\qquad \\text{Error (\\%)} = -\\frac{R_{\\text{out}}}{R_{\\text{out}} + R_{\\text{in}}}\\times 100\\%, \\qquad R_{\\text{LED}} = \\frac{V_{\\text{GPIO}} - V_f}{I_f}, \\qquad v_L = L\\frac{di}{dt}$$"
+        },
+        {
+          "id": "MAF12",
+          "type": "recall",
+          "ask": "Total CPU utilization $U$ and Liu-Layland Rate-Monotonic (RM) sufficient schedulability bound $U_{\\text{RM}}(n)$",
+          "reveal": "$$U = \\sum_{i=1}^{n} \\frac{C_i}{T_i} \\le U_{\\text{RM}}(n) = n\\left(2^{1/n} - 1\\right)$$ with $C_i$ (WCET) and $T_i$ (period) in the same time unit ($U_{\\text{RM}}(2) = 0.828$, $U_{\\text{RM}}(3) = 0.780$, $U_{\\text{RM}}(\\infty) \\to \\ln 2 \\approx 0.693$)."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "MAP1",
+          "type": "numeric",
+          "vars": {
+            "stroke": {
+              "min": 60,
+              "max": 200,
+              "step": 10
+            },
+            "R1": {
+              "pick": [
+                10,
+                15,
+                20
+              ]
+            },
+            "Rf": {
+              "pick": [
+                10,
+                15,
+                20,
+                30
+              ]
+            },
+            "n_bits": {
+              "pick": [
+                10,
+                12,
+                14,
+                16
+              ]
+            },
+            "Vref": {
+              "pick": [
+                2.5,
+                3.0,
+                3.3,
+                4.096,
+                5.0
+              ]
+            },
+            "frac": {
+              "min": 0.2,
+              "max": 0.8,
+              "step": 0.05
+            },
+            "D_pct": {
+              "min": 25.0,
+              "max": 85.0,
+              "step": 2.5
+            },
+            "Vsup": {
+              "pick": [
+                12,
+                24,
+                36,
+                48
+              ]
+            }
+          },
+          "calc": {
+            "G": "1 + Rf/R1",
+            "Vsens_max": "Vref/G",
+            "levels": "2^n_bits",
+            "count": "round(frac*levels, 0)",
+            "dV_mV": "(Vref/levels)*1000",
+            "dx_um": "(stroke/levels)*1000",
+            "Vadc": "count*(Vref/levels)",
+            "Vsens": "Vadc/G",
+            "x_mm": "(count/levels)*stroke",
+            "Vavg": "(D_pct/100)*Vsup"
+          },
+          "ensure": [
+            "G >= 1.5",
+            "G <= 4.0",
+            "count > 50",
+            "count < levels - 50"
+          ],
+          "stem": "A motorized linear stage with a {{stroke}} mm stroke uses a linear potentiometer outputting 0 V at $x = 0$ and {{Vsens_max:3}} V at full stroke. A non-inverting op-amp ($R_1 = {{R1}}\\text{ k}\\Omega$, $R_f = {{Rf}}\\text{ k}\\Omega$) scales the signal to match a {{n_bits}}-bit unipolar ADC with $V_{\\text{ref}} = {{Vref:1}}\\text{ V}$. The controller drives a {{Vsup}} V DC motor through an H-bridge at PWM duty cycle $D = {{D_pct:1}}\\%$.",
+          "parts": [
+            {
+              "ask": "Find the ADC voltage resolution (mV/LSB) and equivalent linear position resolution ($\\mu\\text{m/LSB}$).",
+              "hint": "$\\Delta V_{\\text{ADC}} = V_{\\text{ref}}/2^n$ and $\\Delta x_{\\text{ADC}} = x_{\\max}/2^n$.",
+              "work": "$2^{ {{n_bits}} } = {{levels:0}}$; $\\Delta V_{\\text{ADC}} = {{Vref:1}}/{{levels:0}} = {{dV_mV:3}}\\text{ mV/LSB}$; $\\Delta x_{\\text{ADC}} = ({{stroke}}\\text{ mm})/{{levels:0}} = {{dx_um:2}}\\ \\mu\\text{m/LSB}$.",
+              "answers": [
+                {
+                  "label": "dV_ADC",
+                  "value": "dV_mV",
+                  "unit": "mV/LSB",
+                  "dp": 3
+                },
+                {
+                  "label": "dx_ADC",
+                  "value": "dx_um",
+                  "unit": "um/LSB",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "When the ADC reads count {{count:0}}, find the stage position $x$ (mm) and raw sensor voltage $V_{\\text{sens}}$ (V).",
+              "hint": "$x = (\\text{count}/2^n)\\,x_{\\max}$ and $V_{\\text{sens}} = V_{\\text{ADC}}/G$ with $G = 1 + R_f/R_1$.",
+              "work": "$G = 1 + {{Rf}}/{{R1}} = {{G:3}}$; $x = ({{count:0}}/{{levels:0}})({{stroke}}) = {{x_mm:2}}\\text{ mm}$; $V_{\\text{ADC}} = ({{count:0}}/{{levels:0}})({{Vref:1}}) = {{Vadc:4}}\\text{ V}$; $V_{\\text{sens}} = {{Vadc:4}}/{{G:3}} = {{Vsens:4}}\\text{ V}$.",
+              "answers": [
+                {
+                  "label": "x",
+                  "value": "x_mm",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "V_sens",
+                  "value": "Vsens",
+                  "unit": "V",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find the average PWM motor voltage $V_{\\text{avg}}$ (V).",
+              "hint": "$V_{\\text{avg}} = D\\,V_{\\text{supply}}$.",
+              "work": "$V_{\\text{avg}} = ({{D_pct:1}}/100)({{Vsup}}) = {{Vavg:2}}\\text{ V}$.",
+              "answers": [
+                {
+                  "label": "V_avg",
+                  "value": "Vavg",
+                  "unit": "V",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MAP2",
+          "type": "numeric",
+          "vars": {
+            "Jeq": {
+              "min": 0.001,
+              "max": 0.006,
+              "step": 0.0005
+            },
+            "Kt": {
+              "min": 180,
+              "max": 600,
+              "step": 20
+            },
+            "fs1": {
+              "pick": [
+                200,
+                250,
+                300,
+                400,
+                500
+              ]
+            },
+            "fs2": {
+              "pick": [
+                80,
+                100,
+                120,
+                150
+              ]
+            }
+          },
+          "calc": {
+            "wn": "sqrt(Kt/Jeq)",
+            "fn": "wn/(2*pi)",
+            "fbw": "fn/5",
+            "fs_min": "10*fbw",
+            "fs_rec": "20*fbw",
+            "phi1": "-180*(fbw/fs1)",
+            "phi2": "-180*(fbw/fs2)"
+          },
+          "ensure": [
+            "fn > 30",
+            "fn < 120",
+            "fs1 > 12*fbw",
+            "fs2 > 3*fbw",
+            "fs1 > fs2 + 50"
+          ],
+          "stem": "A servo axis has an equivalent rotational inertia $J_{\\text{eq}} = {{Jeq:4}}\\text{ kg}\\cdot\\text{m}^2$ and overall drive-train torsional stiffness $K_t = {{Kt}}\\text{ N}\\cdot\\text{m/rad}$.",
+          "parts": [
+            {
+              "ask": "Find the undamped torsional natural frequency $f_n$ (Hz) and the conservative maximum position-loop bandwidth $f_{\\text{bw,max}}$ (Hz) using the $f_n/5$ rule.",
+              "hint": "$f_n = \\frac{1}{2\\pi}\\sqrt{K_t/J_{\\text{eq}}}$ and $f_{\\text{bw,max}} = f_n/5$.",
+              "work": "$\\omega_n = \\sqrt{ {{Kt}}/{{Jeq:4}} } = {{wn:2}}\\text{ rad/s}$; $f_n = {{wn:2}}/(2\\pi) = {{fn:2}}\\text{ Hz}$; $f_{\\text{bw,max}} = {{fn:2}}/5 = {{fbw:2}}\\text{ Hz}$.",
+              "answers": [
+                {
+                  "label": "f_n",
+                  "value": "fn",
+                  "unit": "Hz",
+                  "dp": 2
+                },
+                {
+                  "label": "f_bw,max",
+                  "value": "fbw",
+                  "unit": "Hz",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the recommended digital sampling rate bounds at $10\\times$ ($f_{s,\\min}$) and $20\\times$ ($f_{s,\\text{rec}}$) in Hz.",
+              "hint": "$f_{s,\\min} = 10\\,f_{\\text{bw,max}}$ and $f_{s,\\text{rec}} = 20\\,f_{\\text{bw,max}}$.",
+              "work": "$f_{s,\\min} = 10({{fbw:2}}) = {{fs_min:1}}\\text{ Hz}$; $f_{s,\\text{rec}} = 20({{fbw:2}}) = {{fs_rec:1}}\\text{ Hz}$.",
+              "answers": [
+                {
+                  "label": "f_s,min",
+                  "value": "fs_min",
+                  "unit": "Hz",
+                  "dp": 1
+                },
+                {
+                  "label": "f_s,rec",
+                  "value": "fs_rec",
+                  "unit": "Hz",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Compute the zero-order hold (ZOH) phase lag $\\Delta\\phi_{\\text{ZOH}}$ (deg, include minus sign) at $f_{\\text{bw,max}}$ for $f_s = {{fs1}}\\text{ Hz}$ and for $f_s = {{fs2}}\\text{ Hz}$.",
+              "hint": "$\\Delta\\phi_{\\text{ZOH}} = -180^\\circ(f_{\\text{bw}}/f_s)$.",
+              "work": "At {{fs1}} Hz: $\\Delta\\phi = -180({{fbw:2}}/{{fs1}}) = {{phi1:2}}^\\circ$; at {{fs2}} Hz: $\\Delta\\phi = -180({{fbw:2}}/{{fs2}}) = {{phi2:2}}^\\circ$.",
+              "answers": [
+                {
+                  "label": "dphi_1",
+                  "value": "phi1",
+                  "unit": "deg",
+                  "dp": 2,
+                  "neg": true
+                },
+                {
+                  "label": "dphi_2",
+                  "value": "phi2",
+                  "unit": "deg",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MAP3",
+          "type": "numeric",
+          "vars": {
+            "JL": {
+              "min": 0.04,
+              "max": 0.16,
+              "step": 0.01
+            },
+            "Jm": {
+              "pick": [
+                0.0004,
+                0.0005,
+                0.0006,
+                0.0008
+              ]
+            },
+            "Jg": {
+              "pick": [
+                8e-05,
+                0.0001,
+                0.00015
+              ]
+            },
+            "N": {
+              "pick": [
+                5,
+                8,
+                10,
+                12,
+                15
+              ]
+            },
+            "eta_pct": {
+              "pick": [
+                85,
+                88,
+                90,
+                92,
+                95
+              ]
+            },
+            "TL": {
+              "min": 10,
+              "max": 30,
+              "step": 2
+            },
+            "alphaL": {
+              "min": 6,
+              "max": 20,
+              "step": 2
+            }
+          },
+          "calc": {
+            "eta": "eta_pct/100",
+            "Jref": "JL/(N^2)",
+            "Jtot": "Jm + Jg + Jref",
+            "RJ": "Jref/Jm",
+            "Nopt": "sqrt(JL/Jm)",
+            "alpham": "N*alphaL",
+            "Taccel": "Jtot*alpham",
+            "Tload_ref": "TL/(eta*N)",
+            "Tm": "Taccel + Tload_ref"
+          },
+          "ensure": [
+            "RJ >= 0.4",
+            "RJ <= 8.0",
+            "Tm > 0.5",
+            "Tm < 10.0"
+          ],
+          "stem": "A rotary indexing table ($J_L = {{JL:3}}\\text{ kg}\\cdot\\text{m}^2$) faces a constant drag torque $T_L = {{TL}}\\text{ N}\\cdot\\text{m}$ and must accelerate at $\\alpha_L = {{alphaL}}\\text{ rad/s}^2$. It is driven by a servomotor ($J_m = {{Jm:4}}\\text{ kg}\\cdot\\text{m}^2$) through a ${{N}}:1$ planetary gearhead ($\\eta = {{eta_pct}}\\%$, input-referred inertia $J_g = {{Jg:5}}\\text{ kg}\\cdot\\text{m}^2$). Neglect viscous damping.",
+          "parts": [
+            {
+              "ask": "Find the reflected load inertia $J_{\\text{ref}}$ and total motor-shaft inertia $J_{\\text{tot}}$ in $\\text{kg}\\cdot\\text{m}^2$.",
+              "hint": "$J_{\\text{ref}} = J_L/N^2$ and $J_{\\text{tot}} = J_m + J_g + J_{\\text{ref}}$.",
+              "work": "$J_{\\text{ref}} = {{JL:3}}/{{N}}^2 = {{Jref:5}}\\text{ kg}\\cdot\\text{m}^2$; $J_{\\text{tot}} = {{Jm:4}} + {{Jg:5}} + {{Jref:5}} = {{Jtot:5}}\\text{ kg}\\cdot\\text{m}^2$.",
+              "answers": [
+                {
+                  "label": "J_ref",
+                  "value": "Jref",
+                  "unit": "kg*m^2",
+                  "dp": 5
+                },
+                {
+                  "label": "J_tot",
+                  "value": "Jtot",
+                  "unit": "kg*m^2",
+                  "dp": 5
+                }
+              ]
+            },
+            {
+              "ask": "Find the inertia mismatch ratio $R_J = J_{\\text{ref}}/J_m$ and the theoretical pure-inertia optimal gear ratio $N_{\\text{opt}}$.",
+              "hint": "$R_J = J_{\\text{ref}}/J_m$ and $N_{\\text{opt}} = \\sqrt{J_L/J_m}$.",
+              "work": "$R_J = {{Jref:5}}/{{Jm:4}} = {{RJ:2}}$; $N_{\\text{opt}} = \\sqrt{ {{JL:3}}/{{Jm:4}} } = {{Nopt:2}}$.",
+              "answers": [
+                {
+                  "label": "R_J",
+                  "value": "RJ",
+                  "unit": "",
+                  "dp": 2
+                },
+                {
+                  "label": "N_opt",
+                  "value": "Nopt",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the required peak motor torque $T_m$ ($\\text{N}\\cdot\\text{m}$).",
+              "hint": "$\\alpha_m = N\\alpha_L$ and $T_m = J_{\\text{tot}}\\alpha_m + T_L/(\\eta N)$.",
+              "work": "$\\alpha_m = ({{N}})({{alphaL}}) = {{alpham:1}}\\text{ rad/s}^2$; $T_{\\text{accel}} = ({{Jtot:5}})({{alpham:1}}) = {{Taccel:4}}\\text{ N}\\cdot\\text{m}$; $T_{\\text{load,ref}} = {{TL}}/({{eta:2}}\\times{{N}}) = {{Tload_ref:3}}\\text{ N}\\cdot\\text{m}$; $T_m = {{Tm:3}}\\text{ N}\\cdot\\text{m}$.",
+              "answers": [
+                {
+                  "label": "T_m",
+                  "value": "Tm",
+                  "unit": "N*m",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MAP4",
+          "type": "numeric",
+          "vars": {
+            "l_mm": {
+              "pick": [
+                4,
+                5,
+                6,
+                8,
+                10,
+                12
+              ]
+            },
+            "eta_pct": {
+              "pick": [
+                85,
+                88,
+                90,
+                92
+              ]
+            },
+            "Js": {
+              "pick": [
+                8e-05,
+                0.0001,
+                0.00012,
+                0.00015
+              ]
+            },
+            "Jm": {
+              "pick": [
+                0.0002,
+                0.00025,
+                0.0003,
+                0.0004
+              ]
+            },
+            "Nsteps": {
+              "pick": [
+                200,
+                400,
+                800,
+                1600
+              ]
+            },
+            "m": {
+              "min": 20,
+              "max": 60,
+              "step": 5
+            },
+            "a": {
+              "min": 1.0,
+              "max": 3.5,
+              "step": 0.5
+            },
+            "Fext": {
+              "min": 80,
+              "max": 250,
+              "step": 10
+            }
+          },
+          "calc": {
+            "l_m": "l_mm/1000",
+            "eta": "eta_pct/100",
+            "dx_um": "(l_mm/Nsteps)*1000",
+            "Jref_e5": "m*((l_m/(2*pi))^2)*100000",
+            "alpham": "(2*pi/l_m)*a",
+            "Fstatic": "m*9.81 + Fext",
+            "Tstatic": "Fstatic*l_m/(2*pi*eta)",
+            "Tlin": "m*a*l_m/(2*pi*eta)",
+            "Trot": "(Jm + Js)*alpham",
+            "Tm_peak": "Tstatic + Tlin + Trot",
+            "Tback": "m*9.81*l_m*eta/(2*pi)"
+          },
+          "ensure": [
+            "dx_um >= 2.0",
+            "dx_um <= 50.0",
+            "Tm_peak > 0.5",
+            "Tm_peak < 6.0"
+          ],
+          "stem": "A direct-coupled ($N = 1$) vertical CNC Z-axis uses a ball screw with lead $l = {{l_mm}}\\text{ mm}$, efficiency $\\eta_s = \\eta_{\\text{back}} = {{eta_pct}}\\%$, and screw inertia $J_s = {{Js:5}}\\text{ kg}\\cdot\\text{m}^2$. The stepper motor ($J_m = {{Jm:5}}\\text{ kg}\\cdot\\text{m}^2$) runs at {{Nsteps}} steps/rev. The moving head ($m = {{m}}\\text{ kg}$) accelerates upward at $a = {{a:1}}\\text{ m/s}^2$ against a downward process force $F_{\\text{ext}} = {{Fext}}\\text{ N}$. Use $g = 9.81\\text{ m/s}^2$ and neglect guideway friction.",
+          "parts": [
+            {
+              "ask": "Find the linear positioning resolution $\\Delta x$ ($\\mu\\text{m/step}$) and the reflected linear mass inertia $J_{\\text{ref,lin}}$ in $10^{-5}\\text{ kg}\\cdot\\text{m}^2$.",
+              "hint": "$\\Delta x = l/N_{\\text{steps}}$ and $J_{\\text{ref,lin}} = m(l/2\\pi)^2$.",
+              "work": "$\\Delta x = {{l_mm}}\\text{ mm}/{{Nsteps}} = {{dx_um:2}}\\ \\mu\\text{m/step}$; $J_{\\text{ref,lin}} = ({{m}})({{l_m:4}}/(2\\pi))^2 = {{Jref_e5:2}} \\times 10^{-5}\\text{ kg}\\cdot\\text{m}^2$.",
+              "answers": [
+                {
+                  "label": "dx",
+                  "value": "dx_um",
+                  "unit": "um/step",
+                  "dp": 2
+                },
+                {
+                  "label": "J_ref,lin",
+                  "value": "Jref_e5",
+                  "unit": "10^-5 kg*m^2",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the peak motor torque $T_{m,\\text{peak}}$ ($\\text{N}\\cdot\\text{m}$) for upward acceleration (route $ma$ through $\\eta_s$; do not double-count).",
+              "hint": "$\\alpha_m = (2\\pi/l)a$, $T_{m,\\text{peak}} = (mg + F_{\\text{ext}} + ma)\\,l/(2\\pi\\eta_s) + (J_m + J_s)\\alpha_m$.",
+              "work": "$\\alpha_m = (2\\pi/{{l_m:4}})({{a:1}}) = {{alpham:1}}\\text{ rad/s}^2$; $T_{\\text{static}} = {{Tstatic:4}}$, $T_{\\text{lin,accel}} = {{Tlin:4}}$, $T_{\\text{rot,accel}} = {{Trot:4}}$; $T_{m,\\text{peak}} = {{Tm_peak:3}}\\text{ N}\\cdot\\text{m}$.",
+              "answers": [
+                {
+                  "label": "T_m,peak",
+                  "value": "Tm_peak",
+                  "unit": "N*m",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the minimum static holding brake torque $T_{\\text{back}}$ ($\\text{N}\\cdot\\text{m}$) required to prevent back-driving on power loss.",
+              "hint": "$T_{\\text{back}} = (mg)\\,l\\,\\eta_{\\text{back}}/(2\\pi)$.",
+              "work": "$T_{\\text{back}} = ({{m}}\\times 9.81)({{l_m:4}})({{eta:2}})/(2\\pi) = {{Tback:3}}\\text{ N}\\cdot\\text{m}$.",
+              "answers": [
+                {
+                  "label": "T_back",
+                  "value": "Tback",
+                  "unit": "N*m",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MAP5",
+          "type": "numeric",
+          "vars": {
+            "m": {
+              "min": 6,
+              "max": 24,
+              "step": 2
+            },
+            "zp": {
+              "pick": [
+                18,
+                20,
+                24,
+                28,
+                32
+              ]
+            },
+            "pb": {
+              "pick": [
+                3,
+                5,
+                8
+              ]
+            },
+            "N": {
+              "pick": [
+                3,
+                4,
+                5,
+                6,
+                8
+              ]
+            },
+            "eta_pct": {
+              "pick": [
+                88,
+                90,
+                92,
+                95
+              ]
+            },
+            "PPR": {
+              "pick": [
+                250,
+                500,
+                1000
+              ]
+            },
+            "Ff": {
+              "min": 15,
+              "max": 45,
+              "step": 5
+            },
+            "a": {
+              "min": 2.0,
+              "max": 6.0,
+              "step": 0.5
+            },
+            "v": {
+              "min": 0.6,
+              "max": 1.8,
+              "step": 0.2
+            }
+          },
+          "calc": {
+            "C_mm": "zp*pb",
+            "C_m": "C_mm/1000",
+            "rp_mm": "C_mm/(2*pi)",
+            "rp_m": "C_m/(2*pi)",
+            "Ncounts": "4*PPR",
+            "dx_um": "(C_mm/(N*Ncounts))*1000",
+            "Jpulley": "m*(rp_m^2)",
+            "Jref_e4": "(Jpulley/(N^2))*10000",
+            "wp": "v/rp_m",
+            "wm": "N*wp",
+            "nm_rpm": "wm*60/(2*pi)",
+            "Fbelt": "m*a + Ff",
+            "Tpulley": "Fbelt*rp_m",
+            "Tm": "Tpulley/((eta_pct/100)*N)"
+          },
+          "ensure": [
+            "rp_mm >= 10",
+            "rp_mm <= 45",
+            "nm_rpm >= 800",
+            "nm_rpm <= 5500",
+            "Tm > 0.1",
+            "Tm < 3.0"
+          ],
+          "stem": "A horizontal packaging gantry drives a {{m}} kg carriage with a toothed timing belt on a {{zp}}-tooth pulley ($p_b = {{pb}}\\text{ mm}$) through a ${{N}}:1$ gearbox ($\\eta = {{eta_pct}}\\%$). The motor shaft carries a {{PPR}} PPR quadrature encoder ($4\\times$ decoding). Guide friction is $F_f = {{Ff}}\\text{ N}$, peak acceleration is $a = {{a:1}}\\text{ m/s}^2$, and cruise speed is $v = {{v:1}}\\text{ m/s}$. Neglect pulley and motor rotor inertia.",
+          "parts": [
+            {
+              "ask": "Find the pulley pitch radius $r_p$ (mm) and linear resolution $\\Delta x$ ($\\mu\\text{m/count}$).",
+              "hint": "$C = z_p p_b$, $r_p = C/(2\\pi)$, and $\\Delta x = C/(N \\cdot 4\\,\\text{PPR})$.",
+              "work": "$C = ({{zp}})({{pb}}) = {{C_mm:1}}\\text{ mm}$; $r_p = {{C_mm:1}}/(2\\pi) = {{rp_mm:2}}\\text{ mm}$; $N_{\\text{counts}} = 4({{PPR}}) = {{Ncounts:0}}$; $\\Delta x = {{C_mm:1}}/({{N}}\\times{{Ncounts:0}}) = {{dx_um:2}}\\ \\mu\\text{m/count}$.",
+              "answers": [
+                {
+                  "label": "r_p",
+                  "value": "rp_mm",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "dx",
+                  "value": "dx_um",
+                  "unit": "um/count",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the reflected carriage inertia at the motor shaft $J_{\\text{ref,motor}}$ in $10^{-4}\\text{ kg}\\cdot\\text{m}^2$ and the motor speed $n_m$ (rpm) at cruise.",
+              "hint": "$J_{\\text{ref,motor}} = m r_p^2 / N^2$ and $n_m = (N v / r_p) \\cdot 60/(2\\pi)$.",
+              "work": "$J_{\\text{ref,motor}} = ({{m}})({{rp_m:5}})^2/{{N}}^2 = {{Jref_e4:3}} \\times 10^{-4}\\text{ kg}\\cdot\\text{m}^2$; $\\omega_m = {{N}}({{v:1}}/{{rp_m:5}}) = {{wm:2}}\\text{ rad/s} \\implies n_m = {{nm_rpm:1}}\\text{ rpm}$.",
+              "answers": [
+                {
+                  "label": "J_ref,motor",
+                  "value": "Jref_e4",
+                  "unit": "10^-4 kg*m^2",
+                  "dp": 3
+                },
+                {
+                  "label": "n_m",
+                  "value": "nm_rpm",
+                  "unit": "rpm",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the required motor torque $T_m$ ($\\text{N}\\cdot\\text{m}$) during peak acceleration.",
+              "hint": "$F_{\\text{belt}} = ma + F_f$ and $T_m = F_{\\text{belt}} r_p / (\\eta N)$.",
+              "work": "$F_{\\text{belt}} = ({{m}})({{a:1}}) + {{Ff}} = {{Fbelt:1}}\\text{ N}$; $T_{\\text{pulley}} = ({{Fbelt:1}})({{rp_m:5}}) = {{Tpulley:3}}\\text{ N}\\cdot\\text{m}$; $T_m = {{Tpulley:3}}/({{eta_pct}}/100 \\times {{N}}) = {{Tm:3}}\\text{ N}\\cdot\\text{m}$.",
+              "answers": [
+                {
+                  "label": "T_m",
+                  "value": "Tm",
+                  "unit": "N*m",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MAP6",
+          "type": "numeric",
+          "vars": {
+            "Jm": {
+              "pick": [
+                0.0008,
+                0.001,
+                0.0012,
+                0.0015,
+                0.002
+              ]
+            },
+            "JL": {
+              "min": 0.003,
+              "max": 0.009,
+              "step": 0.0006
+            },
+            "Kt": {
+              "min": 200,
+              "max": 520,
+              "step": 20
+            },
+            "T_peak": {
+              "min": 4.0,
+              "max": 14.0,
+              "step": 1.0
+            },
+            "bl_arcmin": {
+              "pick": [
+                3,
+                4,
+                5,
+                6,
+                8,
+                10,
+                12
+              ]
+            },
+            "l_mm": {
+              "pick": [
+                5,
+                8,
+                10,
+                12,
+                16
+              ]
+            }
+          },
+          "calc": {
+            "war": "sqrt(Kt/JL)",
+            "far": "war/(2*pi)",
+            "wr": "sqrt(Kt*(1/Jm + 1/JL))",
+            "fr": "wr/(2*pi)",
+            "dth_rad": "T_peak/Kt",
+            "dth_deg": "dth_rad*180/pi",
+            "beta_deg": "bl_arcmin/60",
+            "dx_bl_um": "(beta_deg/360)*l_mm*1000"
+          },
+          "ensure": [
+            "JL > 2*Jm",
+            "far > 20",
+            "fr < 200"
+          ],
+          "stem": "A direct-drive servo axis ($N = 1$) connects a motor ($J_m = {{Jm:4}}\\text{ kg}\\cdot\\text{m}^2$) to a load ($J_L = {{JL:4}}\\text{ kg}\\cdot\\text{m}^2$) through a flexible coupling of combined torsional stiffness $K_t = {{Kt}}\\text{ N}\\cdot\\text{m/rad}$. Peak shaft torque is $T = {{T_peak:1}}\\text{ N}\\cdot\\text{m}$. Separately, a planetary gearhead rated at {{bl_arcmin}} arcmin output backlash drives a {{l_mm}} mm-lead ball screw.",
+          "parts": [
+            {
+              "ask": "Find the two-mass anti-resonance frequency $f_{\\text{ar}}$ (Hz) and resonance frequency $f_r$ (Hz).",
+              "hint": "$f_{\\text{ar}} = \\frac{1}{2\\pi}\\sqrt{K_t/J_L}$ and $f_r = \\frac{1}{2\\pi}\\sqrt{K_t(1/J_m + 1/J_L)}$.",
+              "work": "$\\omega_{\\text{ar}} = \\sqrt{ {{Kt}}/{{JL:4}} } = {{war:2}}\\text{ rad/s} \\implies f_{\\text{ar}} = {{far:2}}\\text{ Hz}$; $\\omega_r = \\sqrt{ {{Kt}}(1/{{Jm:4}} + 1/{{JL:4}}) } = {{wr:2}}\\text{ rad/s} \\implies f_r = {{fr:2}}\\text{ Hz}$.",
+              "answers": [
+                {
+                  "label": "f_ar",
+                  "value": "far",
+                  "unit": "Hz",
+                  "dp": 2
+                },
+                {
+                  "label": "f_r",
+                  "value": "fr",
+                  "unit": "Hz",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the elastic shaft windup angle $\\Delta\\theta_{\\text{windup}}$ (deg) under peak torque $T = {{T_peak:1}}\\text{ N}\\cdot\\text{m}$.",
+              "hint": "$\\Delta\\theta = (T/K_t)\\cdot(180^\\circ/\\pi)$.",
+              "work": "$\\Delta\\theta = ({{T_peak:1}}/{{Kt}}) = {{dth_rad:4}}\\text{ rad} = {{dth_deg:3}}^\\circ$.",
+              "answers": [
+                {
+                  "label": "dtheta_windup",
+                  "value": "dth_deg",
+                  "unit": "deg",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the linear lost motion $\\Delta x_{\\text{backlash}}$ ($\\mu\\text{m}$) at the table on each direction reversal.",
+              "hint": "$\\beta = \\text{arcmin}/60$ (deg) and $\\Delta x_{\\text{backlash}} = (\\beta/360^\\circ)\\,l$.",
+              "work": "$\\beta = {{bl_arcmin}}/60 = {{beta_deg:4}}^\\circ$; $\\Delta x_{\\text{backlash}} = ({{beta_deg:4}}/360)({{l_mm}}\\text{ mm}) = {{dx_bl_um:2}}\\ \\mu\\text{m}$.",
+              "answers": [
+                {
+                  "label": "dx_backlash",
+                  "value": "dx_bl_um",
+                  "unit": "um",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MAP7",
+          "type": "numeric",
+          "vars": {
+            "Vs": {
+              "min": 2.0,
+              "max": 5.0,
+              "step": 0.5
+            },
+            "Rout_k": {
+              "pick": [
+                5,
+                8,
+                10,
+                12,
+                15,
+                20
+              ]
+            },
+            "Rin_k": {
+              "pick": [
+                40,
+                50,
+                60,
+                80,
+                100
+              ]
+            },
+            "Vgpio": {
+              "pick": [
+                3.3,
+                5.0
+              ]
+            },
+            "Vf": {
+              "pick": [
+                1.1,
+                1.2,
+                1.3,
+                1.4
+              ]
+            },
+            "If_mA": {
+              "pick": [
+                8,
+                10,
+                12,
+                15
+              ]
+            },
+            "Vbus": {
+              "pick": [
+                12,
+                24,
+                36,
+                48
+              ]
+            },
+            "Rcoil": {
+              "pick": [
+                12,
+                16,
+                20,
+                24,
+                30,
+                32
+              ]
+            }
+          },
+          "calc": {
+            "Vmeas": "Vs*(Rin_k/(Rout_k + Rin_k))",
+            "err_pct": "((Vmeas - Vs)/Vs)*100",
+            "Rled": "(Vgpio - Vf)/(If_mA/1000)",
+            "Icoil": "Vbus/Rcoil",
+            "Pcoil": "Vbus*Icoil"
+          },
+          "ensure": [
+            "Rin_k >= 3*Rout_k",
+            "Icoil >= 0.4",
+            "Icoil <= 3.5",
+            "Pcoil <= 120"
+          ],
+          "stem": "(a) A sensor amplifier with $V_s = {{Vs:2}}\\text{ V}$ and $R_{\\text{out}} = {{Rout_k}}\\text{ k}\\Omega$ connects directly to an ADC input with $R_{\\text{in}} = {{Rin_k}}\\text{ k}\\Omega$. (b) A ${{Vgpio:1}}\\text{ V}$ MCU GPIO drives an optocoupler IR LED ($V_f = {{Vf:1}}\\text{ V}$) at $I_f = {{If_mA}}\\text{ mA}$. (c) On the isolated ${{Vbus}}\\text{ V}$ side, a low-side MOSFET switches a solenoid coil of resistance $R_{\\text{coil}} = {{Rcoil}}\\ \\Omega$.",
+          "parts": [
+            {
+              "ask": "Find the direct measured ADC voltage $V_{\\text{meas}}$ (V) and percentage loading error (\\%, include minus sign).",
+              "hint": "$V_{\\text{meas}} = V_s R_{\\text{in}}/(R_{\\text{out}} + R_{\\text{in}})$ and $\\text{Error} = ((V_{\\text{meas}} - V_s)/V_s)\\times 100\\%$.",
+              "work": "$V_{\\text{meas}} = ({{Vs:2}})({{Rin_k}}/({{Rout_k}} + {{Rin_k}})) = {{Vmeas:3}}\\text{ V}$; $\\text{Error} = (({{Vmeas:3}} - {{Vs:2}})/{{Vs:2}})\\times 100\\% = {{err_pct:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "V_meas",
+                  "value": "Vmeas",
+                  "unit": "V",
+                  "dp": 3
+                },
+                {
+                  "label": "Loading_err",
+                  "value": "err_pct",
+                  "unit": "%",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the required optocoupler LED current-limiting resistor $R_{\\text{LED}}$ ($\\Omega$).",
+              "hint": "$R_{\\text{LED}} = (V_{\\text{GPIO}} - V_f)/I_f$ with $I_f$ in amperes.",
+              "work": "$R_{\\text{LED}} = ({{Vgpio:1}} - {{Vf:1}})/({{If_mA}}/1000) = {{Rled:1}}\\ \\Omega$.",
+              "answers": [
+                {
+                  "label": "R_LED",
+                  "value": "Rled",
+                  "unit": "Ohm",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the steady-state solenoid coil current $I_{\\text{coil}}$ (A) and steady-state coil power $P_{\\text{coil}}$ (W).",
+              "hint": "$I_{\\text{coil}} = V_{\\text{bus}}/R_{\\text{coil}}$ and $P_{\\text{coil}} = V_{\\text{bus}} I_{\\text{coil}}$.",
+              "work": "$I_{\\text{coil}} = {{Vbus}}/{{Rcoil}} = {{Icoil:2}}\\text{ A}$; $P_{\\text{coil}} = ({{Vbus}})({{Icoil:2}}) = {{Pcoil:1}}\\text{ W}$.",
+              "answers": [
+                {
+                  "label": "I_coil",
+                  "value": "Icoil",
+                  "unit": "A",
+                  "dp": 2
+                },
+                {
+                  "label": "P_coil",
+                  "value": "Pcoil",
+                  "unit": "W",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MAP8",
+          "type": "numeric",
+          "vars": {
+            "f1_kHz": {
+              "pick": [
+                5,
+                8,
+                10,
+                12
+              ]
+            },
+            "C1_us": {
+              "min": 20,
+              "max": 45,
+              "step": 5
+            },
+            "f2_kHz": {
+              "pick": [
+                0.5,
+                1.0,
+                2.0
+              ]
+            },
+            "C2_us": {
+              "min": 150,
+              "max": 350,
+              "step": 25
+            },
+            "f3_Hz": {
+              "pick": [
+                50,
+                100,
+                200
+              ]
+            },
+            "C3_ms": {
+              "min": 0.6,
+              "max": 2.0,
+              "step": 0.2
+            }
+          },
+          "calc": {
+            "T1_us": "1000/f1_kHz",
+            "T2_us": "1000/f2_kHz",
+            "T3_ms": "1000/f3_Hz",
+            "U1_pct": "(C1_us/T1_us)*100",
+            "U2_pct": "(C2_us/T2_us)*100",
+            "U3_pct": "(C3_ms/T3_ms)*100",
+            "U_pct": "U1_pct + U2_pct + U3_pct",
+            "Urm_pct": "3*(2^(1/3) - 1)*100",
+            "margin_pct": "Urm_pct - U_pct",
+            "idle_pct": "100 - U_pct"
+          },
+          "ensure": [
+            "U1_pct < 50",
+            "U2_pct < 45",
+            "U3_pct < 30",
+            "U_pct > 35",
+            "U_pct < 92"
+          ],
+          "stem": "An embedded motion controller runs three periodic tasks on a single MCU under preemptive Rate-Monotonic scheduling: Task 1 (current loop) at $f_1 = {{f1_kHz}}\\text{ kHz}$ with WCET $C_1 = {{C1_us}}\\ \\mu\\text{s}$; Task 2 (position/velocity PID) at $f_2 = {{f2_kHz:1}}\\text{ kHz}$ with $C_2 = {{C2_us}}\\ \\mu\\text{s}$; and Task 3 (HMI telemetry) at $f_3 = {{f3_Hz}}\\text{ Hz}$ with $C_3 = {{C3_ms:1}}\\text{ ms}$.",
+          "parts": [
+            {
+              "ask": "Find the total CPU utilization $U$ (\\%) and remaining idle CPU capacity (\\%).",
+              "hint": "Convert each $C_i$ and $T_i = 1/f_i$ to the same time unit and sum $U = \\sum (C_i/T_i)$.",
+              "work": "$U_1 = {{C1_us}}/{{T1_us:1}} = {{U1_pct:2}}\\%$, $U_2 = {{C2_us}}/{{T2_us:1}} = {{U2_pct:2}}\\%$, $U_3 = {{C3_ms:1}}/{{T3_ms:1}} = {{U3_pct:2}}\\%$; $U = {{U_pct:2}}\\%$, idle $= 100 - {{U_pct:2}} = {{idle_pct:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "U",
+                  "value": "U_pct",
+                  "unit": "%",
+                  "dp": 2
+                },
+                {
+                  "label": "Idle",
+                  "value": "idle_pct",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the margin relative to the 3-task Liu-Layland Rate-Monotonic bound, $U_{\\text{RM}}(3) - U$ (\\%, negative if $U$ exceeds $U_{\\text{RM}}(3)$).",
+              "hint": "$U_{\\text{RM}}(3) = 3(2^{1/3} - 1) \\times 100\\% = 77.98\\%$.",
+              "work": "$U_{\\text{RM}}(3) = 3(2^{1/3} - 1) \\times 100\\% = {{Urm_pct:2}}\\%$; $\\text{Margin} = {{Urm_pct:2}} - {{U_pct:2}} = {{margin_pct:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "RM_margin",
+                  "value": "margin_pct",
+                  "unit": "%",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "MAT1",
+          "type": "recall",
+          "ask": "Mechatronic system and V-model co-design",
+          "reveal": "A unified engineering system where mechanical structures, sensors, signal conditioning, power drives, actuators, and embedded software are co-designed concurrently along a V-model (top-down system specification on the left leg; bottom-up component and hardware-in-the-loop verification on the right leg)."
+        },
+        {
+          "id": "MAT2",
+          "type": "recall",
+          "ask": "Canonical 8-stage closed-loop mechatronic signal chain",
+          "reveal": "1. Sensor/transducer, 2. Signal conditioning, 3. ADC or hardware counter, 4. Digital controller (MCU/DSP/PLC), 5. DAC or PWM generator, 6. Power drive (amplifier/H-bridge), 7. Actuator, and 8. Mechanical transmission and load feeding back to Stage 1."
+        },
+        {
+          "id": "MAT3",
+          "type": "recall",
+          "ask": "Open-loop vs. closed-loop control and feedforward",
+          "reveal": "Open-loop sends predetermined commands with no feedback and cannot reject disturbances; closed-loop measures actual output to correct $e[k] = r[k] - y[k]$. Feedforward supplies expected acceleration torque immediately while feedback trims residual error."
+        },
+        {
+          "id": "MAT4",
+          "type": "recall",
+          "ask": "Reflected inertia ($J_{\\text{ref}}$) and inertia mismatch ratio ($R_J$)",
+          "reveal": "Reflected inertia $J_{\\text{ref}} = J_L/N^2$ is the effective downstream load inertia felt at the motor shaft through ratio $N$. The mismatch ratio $R_J = J_{\\text{ref}}/J_m$ targets $\\le 3:1$ to $5:1$ for high-dynamic servos (up to roughly $10:1$ for general industrial drives)."
+        },
+        {
+          "id": "MAT5",
+          "type": "recall",
+          "ask": "Screw pitch ($p$) vs. screw lead ($l$)",
+          "reveal": "Pitch $p$ is the axial distance between adjacent thread crests, whereas lead $l$ is the axial distance the nut advances in one full screw revolution ($l = n_{\\text{starts}}\\,p$, so $l = p$ only on single-start screws)."
+        },
+        {
+          "id": "MAT6",
+          "type": "recall",
+          "ask": "Self-locking vs. back-driving screws",
+          "reveal": "A screw self-locks when lead angle $\\lambda < \\phi_f$ (efficiency $\\eta_s < 50\\%$). Sliding Acme screws ($20\\%$ to $45\\%$) usually self-lock; rolling ball screws ($85\\%$ to $95\\%$) always back-drive and require a power-off holding brake on vertical axes."
+        },
+        {
+          "id": "MAT7",
+          "type": "recall",
+          "ask": "Backlash (lost motion) and limit-cycle hunting",
+          "reveal": "Backlash is the clearance deadband $2b$ (quoted in arcminutes, $1\\text{ arcmin} = 1/60^\\circ$) traversed on reversal before the opposite flank engages. Limit-cycle hunting is sustained oscillation when a load-side encoder with integral control winds up across the deadband and repeatedly slams and overshoots."
+        },
+        {
+          "id": "MAT8",
+          "type": "recall",
+          "ask": "Two-mass anti-resonance ($f_{\\text{ar}}$) vs. resonance ($f_r$)",
+          "reveal": "Anti-resonance $f_{\\text{ar}}$ is the frequency where load oscillation cancels motor motion (a sharp notch in motor-velocity response); resonance $f_r > f_{\\text{ar}}$ is the frequency where motor and load oscillate $180^\\circ$ out of phase across the compliant shaft."
+        },
+        {
+          "id": "MAT9",
+          "type": "recall",
+          "ask": "Stribeck friction and stick-slip motion",
+          "reveal": "Stribeck friction is the low-speed dip from static stiction $F_s$ down to kinetic Coulomb friction $F_c$ as lubricant films form, creating negative damping ($dF_f/dv < 0$) that causes jerky stick-slip lurching at slow feed rates."
+        },
+        {
+          "id": "MAT10",
+          "type": "recall",
+          "ask": "Sinking (NPN) vs. sourcing (PNP) industrial digital I/O",
+          "reveal": "A sourcing (PNP) sensor switches $+24\\text{ V}$ into a sinking PLC input, whereas a sinking (NPN) sensor switches $0\\text{ V}$ GND to pull current out of a sourcing PLC input. Sourcing devices must always pair with sinking inputs."
+        },
+        {
+          "id": "MAT11",
+          "type": "recall",
+          "ask": "Galvanic isolation (optocoupler) and star grounding",
+          "reveal": "Galvanic isolation uses an optical barrier (IR LED and phototransistor) with no copper path to break ground loops and block $2.5$ to $5\\text{ kV}$ transients. Star grounding routes clean logic ground and dirty power ground separately to a single common tie point at the supply."
+        },
+        {
+          "id": "MAT12",
+          "type": "recall",
+          "ask": "Hard vs. soft real-time tasks, jitter, watchdog timer (WDT), and Safe Torque Off (STO)",
+          "reveal": "Missing a hard real-time deadline (current loop) causes instability or damage, whereas missing a soft deadline (HMI) only lags the display. Jitter is cycle-to-cycle timing variation; a WDT resets a hung CPU; STO cuts motor power in hardware independently of software."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "MAC1",
+          "type": "recall",
+          "ask": "Why must closed-loop position bandwidth stay well below the lowest mechanical natural frequency ($f_{\\text{bw}} \\le f_n/5$)?",
+          "reveal": "Near $f_n$, structural compliance introduces a sharp $180^\\circ$ phase lag between motor and load, turning negative feedback into positive feedback and causing violent oscillation that software tuning alone cannot fix without notch filtering."
+        },
+        {
+          "id": "MAC2",
+          "type": "recall",
+          "ask": "Why is sampling at the Nyquist rate ($2 f_{\\text{bw}}$) unacceptable for a closed-loop digital controller?",
+          "reveal": "Nyquist prevents aliasing for signal logging, but a zero-order hold (ZOH) adds $T_s/2$ transport delay, producing $-90^\\circ$ of phase lag at $f_s = 2 f_{\\text{bw}}$ and destroying phase margin. Control loops require $f_s \\ge 10 f_{\\text{bw}}$ to $20 f_{\\text{bw}}$ ($-18^\\circ$ to $-9^\\circ$ ZOH lag)."
+        },
+        {
+          "id": "MAC3",
+          "type": "recall",
+          "ask": "Why does reflected inertia scale as $1/N^2$ while reflected load torque scales as $1/(\\eta N)$, and what happens at $N = N_{\\text{opt}}$?",
+          "reveal": "Kinetic energy scales with speed squared ($\\frac{1}{2}J_L(\\omega_m/N)^2$), giving $1/N^2$, while power balance ($\\eta T_{\\text{ref}}\\omega_m = T_L\\omega_L$) scales linearly with $1/(\\eta N)$. At $N_{\\text{opt}} = \\sqrt{J_L/J_m}$, $J_{\\text{ref}} = J_m$ ($1:1$ match) and half the motor torque accelerates the rotor while half accelerates the load."
+        },
+        {
+          "id": "MAC4",
+          "type": "recall",
+          "ask": "Why do vertical ball-screw axes require a spring-applied power-off holding brake, and why does $\\eta$ move to the numerator in $T_{\\text{back}}$?",
+          "reveal": "Ball screws have $85\\%$ to $95\\%$ efficiency (well above the $50\\%$ self-locking threshold), so gravity back-drives them when power is lost. In back-driving, thread friction resists motion instead of opposing motor drive, so $T_{\\text{back}} = F_g l \\eta_{\\text{back}}/(2\\pi)$."
+        },
+        {
+          "id": "MAC5",
+          "type": "recall",
+          "ask": "How does encoder placement (motor-side vs. load-side) affect a geared axis with mechanical backlash?",
+          "reveal": "A motor-side encoder (semi-closed loop) stays stable because backlash sits outside the loop, but the workpiece suffers full lost motion on every reversal. A load-side encoder (full closed loop) sees the deadband and can trigger limit-cycle hunting under integral action."
+        },
+        {
+          "id": "MAC6",
+          "type": "recall",
+          "ask": "Why should an analog sensor interface satisfy $R_{\\text{in}} \\gg R_{\\text{out}}$ instead of the maximum power transfer condition $R_{\\text{in}} = R_{\\text{out}}$?",
+          "reveal": "Setting $R_{\\text{in}} = R_{\\text{out}}$ drops half the sensor voltage ($-50\\%$ loading error). Instrumentation interfaces maximize voltage transfer: $R_{\\text{in}} \\ge 99 R_{\\text{out}}$ keeps error below $1\\%$, and an op-amp voltage follower ($R_{\\text{in}} > 10\\text{ M}\\Omega$) eliminates loading."
+        },
+        {
+          "id": "MAC7",
+          "type": "recall",
+          "ask": "Why are both an anti-parallel flyback diode and a hardwired E-stop mandatory on industrial actuator circuits?",
+          "reveal": "Interrupting an inductive coil without a flyback diode creates a huge $L\\,di/dt$ spike that destroys the MOSFET via avalanche breakdown (the diode clamps it to $V_{\\text{bus}} + 0.7\\text{ V}$). A software-only E-stop fails if the CPU hangs, violating ISO 13849 / IEC 62061."
+        },
+        {
+          "id": "MAC8",
+          "type": "recall",
+          "ask": "Under Rate-Monotonic scheduling, what does it mean when $U_{\\text{RM}}(n) < U \\le 1.0$ versus $U > 1.0$?",
+          "reveal": "Because the Liu-Layland bound $U_{\\text{RM}}(n) = n(2^{1/n} - 1)$ is sufficient but not necessary, a task set with $U_{\\text{RM}}(n) < U \\le 1.0$ may still be schedulable and requires exact response-time analysis; $U > 1.0$ is strictly unschedulable on a single CPU."
+        }
+      ]
+    }
+  ]
+}

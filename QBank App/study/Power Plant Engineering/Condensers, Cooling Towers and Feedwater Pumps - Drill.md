@@ -2,7 +2,9 @@
 type: drill-set
 generated: drill_to_md
 drill: ppe-condensers-cooling-towers-bfp
+area: Power and Industrial Plant Engineering (PIPE)
 subject: Power Plant Design with Renewable Energy
+semester: 4th Year - 1st Semester
 topic: "Condensers, Cooling Towers and Feedwater Pumps"
 companion: "[[Condensers, Cooling Towers and Feedwater Pumps]]"
 tags:

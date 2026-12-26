@@ -1,0 +1,827 @@
+{
+  "id": "mat-engineering-materials-and-corrosion",
+  "title": "Engineering Materials and Corrosion",
+  "lesson": "Engineering Materials and Corrosion",
+  "subject": "Materials Science and Engineering",
+  "reviewer": "Engineering Materials and Corrosion - Reviewer",
+  "solvingGuide": "## Spot it\n- AISI/SAE steel codes (4140, 1095, 52100), carbon equivalent (CE), plate weight, or HB-to-UTS.\n- Polymer molecular weight ($\\bar{M}_n$, $\\bar{M}_w$, PDI, DP) or percent crystallinity from densities.\n- Fiber composite longitudinal/transverse modulus, load sharing ($F_f/F_m$), or critical fiber length ($l_c$).\n- Galvanic cell potential, Nernst equation, corrosion penetration rate (CPR in mm/yr or mpy), Pilling-Bedworth ratio (PBR), or sacrificial anode life.\n\n## 3-Minute Steps\n1. Decode AISI/SAE codes: last two digits `ZZ` give $0.ZZ\\text{ wt\\% C}$ (three digits in 52100 = $1.00\\%\\text{ C}$); first two digits give the alloy family.\n2. For steel plate weight, convert all dimensions to inches, multiply by $0.2836\\text{ lb/in}^3$ (or $0.45359\\text{ kg/lb}$ for kg). For UTS from Brinell hardness, use $0.50\\,\\text{HB}$ (ksi) or $3.45\\,\\text{HB}$ (MPa).\n3. For composites, compute $V_m = 1 - V_f$; use linear rule of mixtures for longitudinal (isostrain) and reciprocal rule for transverse (isostress).\n4. For corrosion, compute $E^\\circ_{\\text{cell}} = E^\\circ_{\\text{cathode}} - E^\\circ_{\\text{anode}}$, check $W$ in mg for CPR ($K = 87.6$ for mm/yr with $\\text{cm}^2$, $K = 534$ for mpy with $\\text{in}^2$), and use Faraday's law $Q = (m/M)nF$ for anode life.\n\n## Traps\n- Plate thickness is often in inches while width and length are in feet; convert feet to inches ($\\times 12$) first.\n- Always use volume fractions ($V_f$, $V_m$) in the composite rule of mixtures, never weight fractions directly.\n- Weight loss $W$ in the CPR formula must be in mg (not grams), and time $t$ in hours.\n- Manganese bronze (~60Cu-39Zn-1Mn) is actually a brass, not a tin bronze.\n- In anodizing, the workpiece is the anode; in electroplating and cathodic protection, the workpiece is the cathode.\n\n## Sanity check\n- Polymer averages always satisfy $\\bar{M}_w \\ge \\bar{M}_n$ ($\\text{PDI} \\ge 1$), and $\\rho_a < \\rho_s < \\rho_c$.\n- Composite moduli always satisfy $E_m < E_{ct} < E_{cl} < E_f$.\n- $1\\text{ mm/yr} = 39.37\\text{ mpy}$; protective oxide films have $1 \\le \\text{PBR} \\le 2$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "EMCF1",
+          "type": "recall",
+          "ask": "IIW Carbon Equivalent ($\\text{CE}_{\\text{IIW}}$) for wrought steel weldability",
+          "reveal": "$$\\text{CE}_{\\text{IIW}} = \\%\\text{C} + \\frac{\\%\\text{Mn}}{6} + \\frac{\\%\\text{Cr} + \\%\\text{Mo} + \\%\\text{V}}{5} + \\frac{\\%\\text{Ni} + \\%\\text{Cu}}{15}$$ Good weldability without preheat requires $\\text{CE}_{\\text{IIW}} \\le 0.40\\%$; above $0.60\\%$ risks cold cracking."
+        },
+        {
+          "id": "EMCF2",
+          "type": "recall",
+          "ask": "Cast-iron carbon equivalent ($\\text{CE}_{\\text{cast}}$) and eutectic carbon shift",
+          "reveal": "$$\\text{CE}_{\\text{cast}} = \\%\\text{C} + \\frac{\\%\\text{Si} + \\%\\text{P}}{3}$$ Eutectic composition occurs at $\\text{CE}_{\\text{cast}} = 4.30\\%$, so $C_{\\text{eutectic}} = 4.30 - (\\%\\text{Si} + \\%\\text{P})/3$."
+        },
+        {
+          "id": "EMCF3",
+          "type": "recall",
+          "ask": "Empirical steel ultimate tensile strength (UTS) from Brinell hardness (HB) in ksi and MPa, plus standard steel density",
+          "reveal": "$$\\text{UTS}\\,(\\text{ksi}) \\approx 0.50\\,\\text{HB} \\qquad \\text{UTS}\\,(\\text{MPa}) \\approx 3.45\\,\\text{HB}$$ Standard steel density: $\\rho_{\\text{steel}} = 0.2836\\text{ lb/in}^3 \\approx 490\\text{ lb/ft}^3 = 7850\\text{ kg/m}^3$."
+        },
+        {
+          "id": "EMCF4",
+          "type": "recall",
+          "ask": "Binary alloy density from weight fractions ($w_1, w_2$) and pure densities ($\\rho_1, \\rho_2$)",
+          "reveal": "$$\\rho_{\\text{alloy}} = \\frac{1}{\\dfrac{w_1}{\\rho_1} + \\dfrac{w_2}{\\rho_2}}$$ where $w_1 + w_2 = 1$ are mass fractions."
+        },
+        {
+          "id": "EMCF5",
+          "type": "recall",
+          "ask": "Polymer number-average molecular weight ($\\bar{M}_n$) and degree of polymerization ($\\text{DP}_n$)",
+          "reveal": "$$\\bar{M}_n = \\sum x_i M_i \\qquad \\text{DP}_n = \\frac{\\bar{M}_n}{m}$$ where $x_i$ is number fraction, $M_i$ is chain molecular weight (g/mol), and $m$ is repeat-unit (mer) molecular weight (g/mol)."
+        },
+        {
+          "id": "EMCF6",
+          "type": "recall",
+          "ask": "Polymer weight-average molecular weight ($\\bar{M}_w$) and polydispersity index (PDI)",
+          "reveal": "$$\\bar{M}_w = \\sum w_i M_i = \\frac{\\sum x_i M_i^2}{\\sum x_i M_i} \\qquad \\text{PDI} = \\frac{\\bar{M}_w}{\\bar{M}_n} \\ge 1$$ with weight fraction $w_i = x_i M_i / \\bar{M}_n$."
+        },
+        {
+          "id": "EMCF7",
+          "type": "recall",
+          "ask": "Percent crystallinity by weight of a semicrystalline polymer from densities $\\rho_s$, $\\rho_c$, and $\\rho_a$",
+          "reveal": "$$\\text{\\% crystallinity} = \\frac{\\rho_c(\\rho_s - \\rho_a)}{\\rho_s(\\rho_c - \\rho_a)} \\times 100$$ where $\\rho_s$ is sample density, $\\rho_c$ is pure crystalline density, and $\\rho_a$ is pure amorphous density."
+        },
+        {
+          "id": "EMCF8",
+          "type": "recall",
+          "ask": "Composite longitudinal modulus ($E_{cl}$), transverse modulus ($E_{ct}$), and fiber-to-matrix load ratio ($F_f / F_m$)",
+          "reveal": "$$E_{cl} = E_m V_m + E_f V_f \\qquad \\frac{1}{E_{ct}} = \\frac{V_m}{E_m} + \\frac{V_f}{E_f} \\qquad \\frac{F_f}{F_m} = \\frac{E_f V_f}{E_m V_m}$$ where $V_m + V_f = 1$ are volume fractions."
+        },
+        {
+          "id": "EMCF9",
+          "type": "recall",
+          "ask": "Critical fiber length ($l_c$) for discontinuous fiber composites and modified modulus ($E_{cd}$)",
+          "reveal": "$$l_c = \\frac{\\sigma_f^* d}{2\\tau_c} \\qquad E_{cd} = K E_f V_f + E_m V_m$$ where $\\sigma_f^*$ is fiber tensile strength, $d$ is fiber diameter, $\\tau_c$ is fiber-matrix bond (or matrix shear yield) strength, and $K$ is the efficiency factor ($0.2$ for 3D random, $0.375$ for 2D planar random)."
+        },
+        {
+          "id": "EMCF10",
+          "type": "recall",
+          "ask": "Standard cell potential ($E^\\circ_{\\text{cell}}$), standard Gibbs energy ($\\Delta G^\\circ$), and Nernst equation at $25^\\circ\\text{C}$",
+          "reveal": "$$E^\\circ_{\\text{cell}} = E^\\circ_{\\text{cathode}} - E^\\circ_{\\text{anode}} \\qquad \\Delta G^\\circ = -n F E^\\circ_{\\text{cell}}$$ $$E_{\\text{cell}} = E^\\circ_{\\text{cell}} - \\frac{0.05916}{n} \\log_{10}\\left(\\frac{[\\text{anode}]^a}{[\\text{cathode}]^c}\\right)$$ with $F = 96{,}485\\text{ C/mol}$."
+        },
+        {
+          "id": "EMCF11",
+          "type": "recall",
+          "ask": "Corrosion penetration rate (CPR) formula with constants for mm/yr and mpy",
+          "reveal": "$$\\text{CPR} = \\frac{K W}{\\rho A t}$$ where $W$ is weight loss in mg, $\\rho$ is density in $\\text{g/cm}^3$, $t$ is time in hours, $K = 87.6$ for mm/yr ($A$ in $\\text{cm}^2$), and $K = 534$ for mpy ($A$ in $\\text{in}^2$)."
+        },
+        {
+          "id": "EMCF12",
+          "type": "recall",
+          "ask": "Pilling-Bedworth ratio (PBR) and sacrificial anode charge capacity ($Q$) and service life ($t$)",
+          "reveal": "$$\\text{PBR} = \\frac{M_{\\text{ox}} \\rho_m}{n M_m \\rho_{\\text{ox}}} \\qquad Q = \\frac{m}{M} n F \\qquad t = \\frac{\\eta Q}{I}$$ where $n$ in PBR is metal atoms per oxide formula unit, and in Faraday's law is electrons transferred per mole of metal."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "EMCP1",
+          "type": "numeric",
+          "vars": {
+            "pC": {
+              "min": 0.2,
+              "max": 0.55,
+              "step": 0.05
+            },
+            "pMn": {
+              "min": 0.45,
+              "max": 1.35,
+              "step": 0.1
+            },
+            "pCr": {
+              "min": 0.55,
+              "max": 1.45,
+              "step": 0.1
+            },
+            "pMo": {
+              "min": 0.15,
+              "max": 0.45,
+              "step": 0.05
+            },
+            "pSi": {
+              "min": 1.2,
+              "max": 2.8,
+              "step": 0.2
+            },
+            "pP": {
+              "min": 0.1,
+              "max": 0.4,
+              "step": 0.05
+            }
+          },
+          "calc": {
+            "ceIIW": "pC + pMn/6 + (pCr + pMo)/5",
+            "cEut": "4.30 - (pSi + pP)/3"
+          },
+          "ensure": [
+            "ceIIW > 0.3",
+            "ceIIW < 1.3",
+            "cEut > 3.0",
+            "cEut < 4.2"
+          ],
+          "stem": "A low-alloy steel contains {{pC:2}}% C, {{pMn:2}}% Mn, {{pCr:2}}% Cr, and {{pMo:2}}% Mo (negligible V, Ni, Cu). Separately, a gray cast iron melt contains {{pSi:2}}% Si and {{pP:2}}% P.",
+          "parts": [
+            {
+              "ask": "Compute the IIW carbon equivalent ($\\text{CE}_{\\text{IIW}}$) of the alloy steel in %.",
+              "hint": "$\\text{CE}_{\\text{IIW}} = \\%\\text{C} + \\%\\text{Mn}/6 + (\\%\\text{Cr} + \\%\\text{Mo} + \\%\\text{V})/5 + (\\%\\text{Ni} + \\%\\text{Cu})/15$",
+              "work": "$\\text{CE}_{\\text{IIW}} = {{pC:2}} + \\frac{{{pMn:2}}}{6} + \\frac{{{pCr:2}} + {{pMo:2}}}{5} = {{ceIIW:3}}\\%$",
+              "answers": [
+                {
+                  "label": "CE_IIW",
+                  "value": "ceIIW",
+                  "unit": "%",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the carbon content $C_{\\text{eutectic}}$ (wt %) that makes the cast iron melt exactly eutectic ($\\text{CE}_{\\text{cast}} = 4.30\\%$).",
+              "hint": "$\\text{CE}_{\\text{cast}} = \\%\\text{C} + (\\%\\text{Si} + \\%\\text{P})/3 = 4.30\\%$",
+              "work": "$C_{\\text{eutectic}} = 4.30 - \\frac{{{pSi:2}} + {{pP:2}}}{3} = {{cEut:3}}\\%$",
+              "answers": [
+                {
+                  "label": "C_eutectic",
+                  "value": "cEut",
+                  "unit": "%",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EMCP2",
+          "type": "numeric",
+          "vars": {
+            "t": {
+              "pick": [
+                0.1875,
+                0.25,
+                0.375,
+                0.5,
+                0.625,
+                0.75
+              ]
+            },
+            "Wft": {
+              "min": 3,
+              "max": 8,
+              "step": 1
+            },
+            "Lft": {
+              "min": 8,
+              "max": 20,
+              "step": 2
+            },
+            "HB": {
+              "min": 180,
+              "max": 360,
+              "step": 10
+            }
+          },
+          "calc": {
+            "rho": "0.2836",
+            "V": "t * (Wft * 12) * (Lft * 12)",
+            "Wlb": "V * rho",
+            "mkg": "Wlb * 0.45359",
+            "utsMPa": "3.45 * HB"
+          },
+          "ensure": [
+            "Wlb > 50",
+            "Wlb < 10000"
+          ],
+          "stem": "A structural steel plate measures {{t:4}} in thick by {{Wft}} ft wide by {{Lft}} ft long (use $\\rho_{\\text{steel}} = 0.2836\\text{ lb/in}^3$ and $1\\text{ lb} = 0.45359\\text{ kg}$). A separate steel shaft has Brinell hardness $\\text{HB} = {{HB}}$.",
+          "parts": [
+            {
+              "ask": "Find the plate weight in lb and its mass in kg.",
+              "hint": "Convert width and length from feet to inches ($\\times 12$) before multiplying by thickness and $0.2836\\text{ lb/in}^3$.",
+              "work": "$V = ({{t:4}})({{Wft}} \\times 12)({{Lft}} \\times 12) = {{V:1}}\\text{ in}^3$; $W = ({{V:1}})(0.2836) = {{Wlb:1}}\\text{ lb}$; $m = ({{Wlb:1}})(0.45359) = {{mkg:1}}\\text{ kg}$",
+              "answers": [
+                {
+                  "label": "Weight",
+                  "value": "Wlb",
+                  "unit": "lb",
+                  "dp": 1
+                },
+                {
+                  "label": "Mass",
+                  "value": "mkg",
+                  "unit": "kg",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Estimate the ultimate tensile strength (UTS) of the shaft in MPa.",
+              "hint": "$\\text{UTS}\\,(\\text{MPa}) \\approx 3.45 \\times \\text{HB}$",
+              "work": "$\\text{UTS} \\approx 3.45({{HB}}) = {{utsMPa:0}}\\text{ MPa}$",
+              "answers": [
+                {
+                  "label": "UTS",
+                  "value": "utsMPa",
+                  "unit": "MPa",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EMCP3",
+          "type": "numeric",
+          "vars": {
+            "wZn": {
+              "min": 10,
+              "max": 40,
+              "step": 2
+            }
+          },
+          "calc": {
+            "wCu": "100 - wZn",
+            "rhoCu": "8.96",
+            "rhoZn": "7.13",
+            "ACu": "63.55",
+            "AZn": "65.38",
+            "rhoAlloy": "1 / ((wCu/100)/rhoCu + (wZn/100)/rhoZn)",
+            "nCu": "wCu / ACu",
+            "nZn": "wZn / AZn",
+            "atZn": "100 * nZn / (nCu + nZn)"
+          },
+          "ensure": [
+            "rhoAlloy > 7.13",
+            "rhoAlloy < 8.96"
+          ],
+          "stem": "A copper-zinc brass alloy contains {{wCu}} wt% Cu ($\\rho_{\\text{Cu}} = 8.96\\text{ g/cm}^3$, $A_{\\text{Cu}} = 63.55\\text{ g/mol}$) and {{wZn}} wt% Zn ($\\rho_{\\text{Zn}} = 7.13\\text{ g/cm}^3$, $A_{\\text{Zn}} = 65.38\\text{ g/mol}$).",
+          "parts": [
+            {
+              "ask": "Estimate the alloy density in $\\text{g/cm}^3$ using the rule of mixtures.",
+              "hint": "$\\rho_{\\text{alloy}} = 1 / (w_{\\text{Cu}}/\\rho_{\\text{Cu}} + w_{\\text{Zn}}/\\rho_{\\text{Zn}})$",
+              "work": "$\\rho_{\\text{alloy}} = \\frac{1}{({{wCu}}/100)/8.96 + ({{wZn}}/100)/7.13} = {{rhoAlloy:2}}\\text{ g/cm}^3$",
+              "answers": [
+                {
+                  "label": "rho_alloy",
+                  "value": "rhoAlloy",
+                  "unit": "g/cm^3",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Calculate the atomic percent of zinc ($\\text{at\\% Zn}$).",
+              "hint": "Use a 100 g basis: $n_{\\text{Cu}} = w_{\\text{Cu}}/A_{\\text{Cu}}$, $n_{\\text{Zn}} = w_{\\text{Zn}}/A_{\\text{Zn}}$, then $\\text{at\\% Zn} = 100\\,n_{\\text{Zn}}/(n_{\\text{Cu}} + n_{\\text{Zn}})$.",
+              "work": "$n_{\\text{Cu}} = {{wCu}}/63.55 = {{nCu:4}}\\text{ mol}$, $n_{\\text{Zn}} = {{wZn}}/65.38 = {{nZn:4}}\\text{ mol}$, $\\text{at\\% Zn} = \\frac{{{nZn:4}}}{{{nCu:4}} + {{nZn:4}}} \\times 100 = {{atZn:2}}\\%$",
+              "answers": [
+                {
+                  "label": "at% Zn",
+                  "value": "atZn",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EMCP4",
+          "type": "numeric",
+          "vars": {
+            "rhoS": {
+              "min": 0.905,
+              "max": 0.98,
+              "step": 0.005
+            },
+            "Mnk": {
+              "min": 120,
+              "max": 350,
+              "step": 10
+            }
+          },
+          "calc": {
+            "rhoC": "1.000",
+            "rhoA": "0.870",
+            "pctCryst": "100 * rhoC * (rhoS - rhoA) / (rhoS * (rhoC - rhoA))",
+            "Mn": "Mnk * 1000",
+            "mPE": "28.054",
+            "DPn": "Mn / mPE"
+          },
+          "ensure": [
+            "pctCryst > 10",
+            "pctCryst < 95"
+          ],
+          "stem": "A polyethylene ($\\text{C}_2\\text{H}_4$, mer weight $m = 28.054\\text{ g/mol}$) specimen has measured density $\\rho_s = {{rhoS:3}}\\text{ g/cm}^3$ and number-average molecular weight $\\bar{M}_n = {{Mnk}}\\times 10^3\\text{ g/mol}$. For polyethylene, $\\rho_c = 1.000\\text{ g/cm}^3$ and $\\rho_a = 0.870\\text{ g/cm}^3$.",
+          "parts": [
+            {
+              "ask": "Compute the percent crystallinity by weight.",
+              "hint": "$\\%\\text{ cryst} = 100\\,\\rho_c(\\rho_s - \\rho_a)/[\\rho_s(\\rho_c - \\rho_a)]$",
+              "work": "$\\%\\text{ cryst} = \\frac{1.000({{rhoS:3}} - 0.870)}{{{rhoS:3}}(1.000 - 0.870)} \\times 100 = {{pctCryst:1}}\\%$",
+              "answers": [
+                {
+                  "label": "% Crystallinity",
+                  "value": "pctCryst",
+                  "unit": "%",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the number-average degree of polymerization ($\\text{DP}_n$).",
+              "hint": "$\\text{DP}_n = \\bar{M}_n / m$",
+              "work": "$\\text{DP}_n = \\frac{{{Mn:0}}}{28.054} = {{DPn:0}}$",
+              "answers": [
+                {
+                  "label": "DP_n",
+                  "value": "DPn",
+                  "unit": "mers",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EMCP5",
+          "type": "numeric",
+          "vars": {
+            "Vf": {
+              "min": 0.2,
+              "max": 0.6,
+              "step": 0.05
+            },
+            "Ef": {
+              "pick": [
+                69,
+                72,
+                130,
+                230
+              ]
+            },
+            "Em": {
+              "pick": [
+                2.8,
+                3.2,
+                3.4,
+                3.8
+              ]
+            },
+            "sigf": {
+              "min": 1600,
+              "max": 3000,
+              "step": 200
+            },
+            "d": {
+              "pick": [
+                0.008,
+                0.01,
+                0.012,
+                0.015
+              ]
+            },
+            "tauc": {
+              "min": 16,
+              "max": 30,
+              "step": 2
+            }
+          },
+          "calc": {
+            "Vm": "1 - Vf",
+            "Ecl": "Em * Vm + Ef * Vf",
+            "Ect": "1 / (Vm / Em + Vf / Ef)",
+            "loadRatio": "(Ef * Vf) / (Em * Vm)",
+            "lc": "(sigf * d) / (2 * tauc)"
+          },
+          "ensure": [
+            "Ect > Em",
+            "Ecl > Ect",
+            "lc > 0.1"
+          ],
+          "stem": "A continuous aligned fiber-reinforced epoxy composite has fiber volume fraction $V_f = {{Vf:2}}$, fiber modulus $E_f = {{Ef}}\\text{ GPa}$, and matrix modulus $E_m = {{Em:1}}\\text{ GPa}$. For discontinuous reinforcement using the same fibers, $\\sigma_f^* = {{sigf}}\\text{ MPa}$, fiber diameter $d = {{d:3}}\\text{ mm}$, and interfacial shear strength $\\tau_c = {{tauc}}\\text{ MPa}$.",
+          "parts": [
+            {
+              "ask": "Compute the longitudinal modulus $E_{cl}$ and transverse modulus $E_{ct}$ in GPa.",
+              "hint": "$E_{cl} = E_m V_m + E_f V_f$ and $E_{ct} = (V_m/E_m + V_f/E_f)^{-1}$ with $V_m = 1 - V_f$.",
+              "work": "$V_m = {{Vm:2}}$; $E_{cl} = ({{Em:1}})({{Vm:2}}) + ({{Ef}})({{Vf:2}}) = {{Ecl:2}}\\text{ GPa}$; $E_{ct} = \\left(\\frac{{{Vm:2}}}{{{Em:1}}} + \\frac{{{Vf:2}}}{{{Ef}}}\\right)^{-1} = {{Ect:2}}\\text{ GPa}$",
+              "answers": [
+                {
+                  "label": "E_cl",
+                  "value": "Ecl",
+                  "unit": "GPa",
+                  "dp": 2
+                },
+                {
+                  "label": "E_ct",
+                  "value": "Ect",
+                  "unit": "GPa",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Compute the fiber-to-matrix load ratio $F_f / F_m$ under longitudinal loading.",
+              "hint": "$F_f / F_m = (E_f V_f) / (E_m V_m)$",
+              "work": "$\\frac{F_f}{F_m} = \\frac{({{Ef}})({{Vf:2}})}{({{Em:1}})({{Vm:2}})} = {{loadRatio:2}}$",
+              "answers": [
+                {
+                  "label": "F_f / F_m",
+                  "value": "loadRatio",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the critical fiber length $l_c$ in mm.",
+              "hint": "$l_c = \\sigma_f^* d / (2\\tau_c)$",
+              "work": "$l_c = \\frac{({{sigf}})({{d:3}})}{2({{tauc}})} = {{lc:2}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "l_c",
+                  "value": "lc",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EMCP6",
+          "type": "numeric",
+          "vars": {
+            "Ec": {
+              "min": 0.1,
+              "max": 0.75,
+              "step": 0.05
+            },
+            "Ea": {
+              "min": -1.15,
+              "max": -0.25,
+              "step": 0.05
+            },
+            "cAn": {
+              "pick": [
+                0.05,
+                0.1,
+                0.2,
+                0.5,
+                1.0
+              ]
+            },
+            "cCat": {
+              "pick": [
+                0.0005,
+                0.001,
+                0.002,
+                0.005,
+                0.01,
+                0.05
+              ]
+            }
+          },
+          "calc": {
+            "n": "2",
+            "F": "96485",
+            "E0": "Ec - Ea",
+            "dG0": "-n * F * E0 / 1000",
+            "logQ": "ln(cAn / cCat) / ln(10)",
+            "Ecell": "E0 - (0.05916 / n) * logQ"
+          },
+          "ensure": [
+            "E0 > 0.3",
+            "Ecell > 0.2",
+            "abs((cAn) - (cCat)) > 1e-9"
+          ],
+          "stem": "A two-electron ($n = 2$) galvanic cell operates at $25^\\circ\\text{C}$ with standard reduction potentials $E^\\circ_{\\text{cathode}} = {{Ec:2}}\\text{ V}$ and $E^\\circ_{\\text{anode}} = {{Ea:2}}\\text{ V}$ (use $F = 96{,}485\\text{ C/mol}$). The ion concentrations are $[\\text{anode ion}] = {{cAn:2}}\\text{ M}$ and $[\\text{cathode ion}] = {{cCat:4}}\\text{ M}$.",
+          "parts": [
+            {
+              "ask": "Find the standard cell potential $E^\\circ_{\\text{cell}}$ in V and the standard Gibbs free energy change $\\Delta G^\\circ$ in kJ/mol.",
+              "hint": "$E^\\circ_{\\text{cell}} = E^\\circ_{\\text{cathode}} - E^\\circ_{\\text{anode}}$ and $\\Delta G^\\circ = -n F E^\\circ_{\\text{cell}}$ (divide by 1000 for kJ/mol).",
+              "work": "$E^\\circ_{\\text{cell}} = {{Ec:2}} - ({{Ea:2}}) = {{E0:3}}\\text{ V}$; $\\Delta G^\\circ = -(2)(96{,}485)({{E0:3}})/1000 = {{dG0:1}}\\text{ kJ/mol}$",
+              "answers": [
+                {
+                  "label": "E0_cell",
+                  "value": "E0",
+                  "unit": "V",
+                  "dp": 3
+                },
+                {
+                  "label": "Delta G0",
+                  "value": "dG0",
+                  "unit": "kJ/mol",
+                  "dp": 1,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Compute the non-standard cell potential $E_{\\text{cell}}$ in V using the Nernst equation.",
+              "hint": "$E_{\\text{cell}} = E^\\circ_{\\text{cell}} - (0.05916/n)\\log_{10}([\\text{anode}]/[\\text{cathode}])$",
+              "work": "$E_{\\text{cell}} = {{E0:3}} - \\frac{0.05916}{2}\\log_{10}\\left(\\frac{{{cAn:2}}}{{{cCat:4}}}\\right) = {{Ecell:3}}\\text{ V}$",
+              "answers": [
+                {
+                  "label": "E_cell",
+                  "value": "Ecell",
+                  "unit": "V",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EMCP7",
+          "type": "numeric",
+          "vars": {
+            "A": {
+              "min": 60,
+              "max": 200,
+              "step": 10
+            },
+            "W": {
+              "min": 1000,
+              "max": 5000,
+              "step": 250
+            },
+            "t": {
+              "min": 500,
+              "max": 2500,
+              "step": 100
+            }
+          },
+          "calc": {
+            "rho": "7.87",
+            "M": "55.85",
+            "n": "2",
+            "F": "96485",
+            "cprMM": "87.6 * W / (rho * A * t)",
+            "Ain2": "A / 6.4516",
+            "cprMPY": "534 * W / (rho * Ain2 * t)",
+            "mflux": "(cprMM * 0.001 * 7870) / 31536000",
+            "icorr": "mflux * n * F / (M * 0.001)"
+          },
+          "ensure": [
+            "cprMM > 0.05",
+            "cprMM < 2.5"
+          ],
+          "stem": "A mild steel plate ($\\rho = 7.87\\text{ g/cm}^3$, $M = 55.85\\text{ g/mol}$, $n = 2$) with exposed area $A = {{A}}\\text{ cm}^2$ loses $W = {{W}}\\text{ mg}$ of mass over $t = {{t}}\\text{ h}$ of uniform corrosion (use $1\\text{ in}^2 = 6.4516\\text{ cm}^2$, $1\\text{ yr} = 3.1536\\times 10^7\\text{ s}$, $F = 96{,}485\\text{ C/mol}$).",
+          "parts": [
+            {
+              "ask": "Find the corrosion penetration rate (CPR) in mm/yr and in mpy.",
+              "hint": "$\\text{CPR} = KW/(\\rho A t)$ with $K = 87.6$ ($A$ in $\\text{cm}^2$) for mm/yr and $K = 534$ ($A$ in $\\text{in}^2$) for mpy.",
+              "work": "$\\text{CPR}_{\\text{mm/yr}} = \\frac{87.6({{W}})}{(7.87)({{A}})({{t}})} = {{cprMM:3}}\\text{ mm/yr}$; $A_{\\text{in}^2} = {{A}}/6.4516 = {{Ain2:2}}\\text{ in}^2$; $\\text{CPR}_{\\text{mpy}} = \\frac{534({{W}})}{(7.87)({{Ain2:2}})({{t}})} = {{cprMPY:2}}\\text{ mpy}$",
+              "answers": [
+                {
+                  "label": "CPR (mm/yr)",
+                  "value": "cprMM",
+                  "unit": "mm/yr",
+                  "dp": 3
+                },
+                {
+                  "label": "CPR (mpy)",
+                  "value": "cprMPY",
+                  "unit": "mpy",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Calculate the equivalent anodic corrosion current density $i$ in $\\text{A/m}^2$.",
+              "hint": "Convert CPR (mm/yr) to mass flux $\\dot{m}''$ in $\\text{kg/(m}^2\\cdot\\text{s)}$, then $i = \\dot{m}'' n F / M$ (with $M$ in kg/mol).",
+              "work": "$\\dot{m}'' = \\frac{({{cprMM:3}}\\times 10^{-3})(7870)}{3.1536\\times 10^7}$; $i = \\frac{\\dot{m}''(2)(96{,}485)}{55.85\\times 10^{-3}} = {{icorr:3}}\\text{ A/m}^2$",
+              "answers": [
+                {
+                  "label": "i",
+                  "value": "icorr",
+                  "unit": "A/m^2",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EMCP8",
+          "type": "numeric",
+          "vars": {
+            "m": {
+              "min": 6,
+              "max": 24,
+              "step": 1
+            },
+            "I": {
+              "min": 0.15,
+              "max": 0.5,
+              "step": 0.05
+            },
+            "etaPct": {
+              "min": 75,
+              "max": 95,
+              "step": 5
+            }
+          },
+          "calc": {
+            "MZn": "65.38",
+            "n": "2",
+            "F": "96485",
+            "Q": "(m * 1000 / MZn) * n * F",
+            "QMC": "Q / 1000000",
+            "t100": "Q / (I * 31536000)",
+            "tEff": "(etaPct / 100) * t100"
+          },
+          "ensure": [
+            "tEff > 1.0",
+            "tEff < 25.0"
+          ],
+          "stem": "A buried steel pipeline is protected by a {{m}} kg sacrificial zinc anode ($M_{\\text{Zn}} = 65.38\\text{ g/mol}$, $n = 2$) supplying a steady protective current of $I = {{I:2}}\\text{ A}$ at {{etaPct}}% anode efficiency (use $F = 96{,}485\\text{ C/mol}$ and $1\\text{ yr} = 3.1536\\times 10^7\\text{ s}$).",
+          "parts": [
+            {
+              "ask": "Find the total theoretical charge capacity $Q$ in megacoulombs (MC, i.e., $10^6\\text{ C}$).",
+              "hint": "$Q = (m/M)nF$ with $m$ in grams.",
+              "work": "$Q = \\frac{{{m}}\\times 1000}{65.38}(2)(96{,}485) = {{QMC:2}}\\times 10^6\\text{ C} = {{QMC:2}}\\text{ MC}$",
+              "answers": [
+                {
+                  "label": "Q",
+                  "value": "QMC",
+                  "unit": "MC",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Compute the service life in years at 100% efficiency and at {{etaPct}}% efficiency.",
+              "hint": "$t_{100\\%} = Q / (I \\times 3.1536\\times 10^7)$ and $t_{\\eta} = \\eta\\,t_{100\\%}$.",
+              "work": "$t_{100\\%} = \\frac{{{QMC:2}}\\times 10^6}{({{I:2}})(3.1536\\times 10^7)} = {{t100:2}}\\text{ yr}$; $t_{\\eta} = ({{etaPct}}/100)({{t100:2}}) = {{tEff:2}}\\text{ yr}$",
+              "answers": [
+                {
+                  "label": "t_100%",
+                  "value": "t100",
+                  "unit": "yr",
+                  "dp": 2
+                },
+                {
+                  "label": "t_actual",
+                  "value": "tEff",
+                  "unit": "yr",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "EMCT1",
+          "type": "recall",
+          "ask": "Pig iron, cast iron, and wrought iron: primary furnace and carbon content",
+          "reveal": "Pig iron (~3.5 to 4.5% C) comes from a blast furnace; cast iron (2.0 to 4.0% C, 1 to 3% Si) is remelted in a cupola or induction furnace; wrought iron (<0.08 to 0.10% C with 1 to 3% silicate slag fibers) is refined in a puddling furnace."
+        },
+        {
+          "id": "EMCT2",
+          "type": "recall",
+          "ask": "Killed steel versus rimmed steel",
+          "reveal": "Killed steel is strongly deoxidized with silicon or aluminum so no CO gas evolves and ingots solidify without blowholes. Rimmed steel is incompletely deoxidized so CO evolution leaves a clean, low-carbon outer skin for deep drawing."
+        },
+        {
+          "id": "EMCT3",
+          "type": "recall",
+          "ask": "AISI/SAE steel code `XYZZ` and suffixes `H`, `L`, and `B`",
+          "reveal": "`X` gives the principal alloy family, `Y` the approximate percent of the main alloying element, and `ZZ` nominal carbon in points (0.ZZ wt% C). Suffix `H` denotes a guaranteed hardenability band, `L` denotes lead for machinability, and `B` denotes boron for hardenability."
+        },
+        {
+          "id": "EMCT4",
+          "type": "recall",
+          "ask": "Carbon form across the five cast iron families (gray, ductile, white, malleable, CGI)",
+          "reveal": "Gray iron has graphite flakes; ductile (nodular) iron has graphite spheres (Mg/Ce inoculated); white iron has cementite ($\\text{Fe}_3\\text{C}$) with no free graphite; malleable iron has temper-carbon rosettes (annealed white iron); CGI has worm-like graphite."
+        },
+        {
+          "id": "EMCT5",
+          "type": "recall",
+          "ask": "Aluminum wrought alloy series (`1xxx` through `7xxx`) and temper codes `O`, `H`, `T4`, `T6`",
+          "reveal": "`1xxx` pure Al, `2xxx` Cu, `3xxx` Mn, `4xxx` Si, `5xxx` Mg, `6xxx` Mg+Si, `7xxx` Zn (heat-treatable: `2xxx`, `6xxx`, `7xxx`). Tempers: `O` annealed, `H` strain-hardened, `T4` solution treated + naturally aged, `T6` solution treated + artificially aged."
+        },
+        {
+          "id": "EMCT6",
+          "type": "recall",
+          "ask": "Brass versus bronze (plus Muntz metal, Admiralty metal, and manganese bronze)",
+          "reveal": "Brasses are Cu-Zn alloys and bronzes are Cu-Sn (or Cu-Al, Cu-Si, Cu-Be) alloys. Muntz metal is 60Cu-40Zn, Admiralty metal is 71Cu-28Zn-1Sn, and manganese bronze (~60Cu-39Zn-1Mn) is actually a high-strength brass."
+        },
+        {
+          "id": "EMCT7",
+          "type": "recall",
+          "ask": "Network modifiers in glass and glass transition temperature ($T_g$)",
+          "reveal": "Network modifiers (such as $\\text{Na}_2\\text{O}$ soda and $\\text{CaO}$ lime) break $\\text{Si-O-Si}$ bridges in silica glass to lower melting and working temperatures. $T_g$ is the temperature where an amorphous solid transitions between rigid glassy behavior and viscous/rubbery flow (marked by a slope change in specific volume)."
+        },
+        {
+          "id": "EMCT8",
+          "type": "recall",
+          "ask": "Addition (chain-growth) versus condensation (step-growth) polymerization",
+          "reveal": "Addition polymerization opens carbon-carbon double bonds via initiation, propagation, and termination with no byproduct (PE, PP, PVC, PS, PTFE). Condensation polymerization reacts two monomers stepwise and eliminates a small byproduct such as $\\text{H}_2\\text{O}$ or $\\text{HCl}$ (nylon, polyester, phenolics, epoxies)."
+        },
+        {
+          "id": "EMCT9",
+          "type": "recall",
+          "ask": "Thermoplastics, thermosets, elastomers, plasticizers, and vulcanization",
+          "reveal": "Thermoplastics (linear/branched) soften reversibly on heating; thermosets (3D covalent network) cure irreversibly and char rather than melt; elastomers (lightly cross-linked above $T_g$) sustain >200% elastic strain. Plasticizers lower $T_g$ to soften stiff polymers like PVC; vulcanization cross-links rubber with 1 to 5% sulfur."
+        },
+        {
+          "id": "EMCT10",
+          "type": "recall",
+          "ask": "Cermets, whiskers, laminates, and sandwich panels",
+          "reveal": "Cermets sinter hard ceramic particles (WC or TiC) in a ductile metal binder (Co). Whiskers are single-crystal filaments with near-theoretical strength. Laminates stack fiber plies at alternating angles to reduce anisotropy; sandwich panels bond thin stiff face sheets to a thick lightweight honeycomb or foam core."
+        },
+        {
+          "id": "EMCT11",
+          "type": "recall",
+          "ask": "Weld decay (sensitization) and selective leaching (dealloying)",
+          "reveal": "Weld decay is intergranular corrosion in the HAZ of austenitic stainless steel heated between 500 and $850^\\circ\\text{C}$, where $\\text{Cr}_{23}\\text{C}_6$ precipitates deplete grain-boundary Cr below ~12%. Selective leaching preferentially dissolves one element, such as dezincification of brass or graphitic corrosion of gray cast iron."
+        },
+        {
+          "id": "EMCT12",
+          "type": "recall",
+          "ask": "Galvanizing, sherardizing, parkerizing, and anodizing",
+          "reveal": "Galvanizing coats steel with zinc (hot-dip or electroplating); sherardizing diffuses zinc into steel by tumbling in zinc dust; parkerizing applies a protective phosphate coating on steel; anodizing makes an Al or Mg part the anode in an acid bath to thicken its protective oxide film."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "EMCC1",
+          "type": "recall",
+          "ask": "Why does gray cast iron have much lower tensile strength than ductile cast iron of nearly the same composition, yet excel in vibration damping?",
+          "reveal": "Gray iron contains sharp-tipped graphite flakes that act as internal stress concentrators under tension, causing brittle fracture at low tensile stress, while those same flakes absorb vibrational energy and carry compression well. Mg or Ce inoculation turns flakes into spheres in ductile iron, removing sharp crack tips."
+        },
+        {
+          "id": "EMCC2",
+          "type": "recall",
+          "ask": "Why does sulfur cause hot shortness in steel, and how does manganese counteract it?",
+          "reveal": "Uncombined sulfur forms low-melting iron sulfide (FeS) films at grain boundaries that melt during hot working and cause cracking (hot shortness). Manganese preferentially binds sulfur as high-melting MnS inclusions, eliminating grain-boundary melting."
+        },
+        {
+          "id": "EMCC3",
+          "type": "recall",
+          "ask": "Why is austenitic stainless steel (304/316) non-magnetic and non-heat-treatable, and how is weld decay prevented?",
+          "reveal": "Nickel (8 to 20%) stabilizes FCC austenite down to room temperature, which is non-magnetic and cannot transform to martensite on quenching (only martensitic and PH stainless steels heat-treat). Prevent weld decay with low-carbon grades (304L/316L, $\\le 0.03\\%\\text{ C}$), Ti/Nb-stabilized grades (321/347), or solution annealing and quenching."
+        },
+        {
+          "id": "EMCC4",
+          "type": "recall",
+          "ask": "How does thermal tempering make soda-lime glass 3 to 4 times stronger in bending without changing its composition?",
+          "reveal": "Heating above $T_g$ and air-quenching both faces freezes the surfaces first while the hot interior later cools and contracts, locking the surfaces into residual compression balanced by interior tension. Applied bending tension must overcome this surface compression before surface flaws can open."
+        },
+        {
+          "id": "EMCC5",
+          "type": "recall",
+          "ask": "Why is HDPE denser and stiffer than LDPE at the same $\\bar{M}_n$, and why is $\\bar{M}_w \\ge \\bar{M}_n$ always true?",
+          "reveal": "HDPE has linear chains that pack tightly into high percent crystallinity, whereas LDPE has side branches that push chains apart and lower crystallinity and density. $\\bar{M}_w$ weights each chain size by its mass fraction ($w_i \\propto x_i M_i$), giving heavier chains greater weight than $\\bar{M}_n$, so $\\text{PDI} = \\bar{M}_w/\\bar{M}_n \\ge 1$."
+        },
+        {
+          "id": "EMCC6",
+          "type": "recall",
+          "ask": "For a continuous fiber composite, why is transverse modulus $E_{ct}$ barely higher than the matrix modulus $E_m$, whereas longitudinal modulus $E_{cl}$ is dominated by the fibers?",
+          "reveal": "Under transverse loading (isostress), load passes in series through matrix and fibers, so the compliant matrix governs total strain and keeps $E_{ct}$ close to $E_m$. Under longitudinal loading (isostrain), fibers and matrix stretch equally, so the much stiffer fibers carry most of the load ($F_f/F_m = E_f V_f / (E_m V_m)$)."
+        },
+        {
+          "id": "EMCC7",
+          "type": "recall",
+          "ask": "Why must you use the seawater galvanic series rather than the standard EMF series when pairing commercial alloys like 304 stainless steel?",
+          "reveal": "The standard EMF series ranks pure metals in 1 M solutions of their own ions at $25^\\circ\\text{C}$ and ignores passivation. The galvanic series ranks real alloys in a real electrolyte (seawater), showing passive 304/316 near the noble end while active (film-damaged or crevice-starved) stainless drops beside carbon steel."
+        },
+        {
+          "id": "EMCC8",
+          "type": "recall",
+          "ask": "What do the three Pilling-Bedworth ratio (PBR) regimes ($< 1$, $1$ to $2$, and $> 2$) predict about a high-temperature oxide scale?",
+          "reveal": "$\\text{PBR} < 1$ (e.g., MgO at 0.81) means the oxide occupies less volume than consumed metal, leaving a porous, cracked, non-protective film. $1 \\le \\text{PBR} \\le 2$ (e.g., $\\text{Al}_2\\text{O}_3$ at 1.29) produces mild compression that keeps the scale adherent and protective. $\\text{PBR} > 2$ builds excessive compressive stress that causes buckling and spalling."
+        },
+        {
+          "id": "EMCC9",
+          "type": "recall",
+          "ask": "By the galvanic area-ratio effect, why should fasteners always be more noble than the structural plates they join in seawater?",
+          "reveal": "Total anodic and cathodic currents are equal ($i_a A_a = i_c A_c$), so anodic current density scales as $i_a = i_c (A_c / A_a)$. If small fasteners are anodic to a large plate ($A_c/A_a \\gg 1$), corrosion concentrates intensely on the fasteners and causes rapid failure; noble fasteners spread mild anodic attack thinly over the large plate."
+        },
+        {
+          "id": "EMCC10",
+          "type": "recall",
+          "ask": "What electrical role (anode or cathode) does the metal workpiece play in anodizing, electroplating, and cathodic protection?",
+          "reveal": "In anodizing, the workpiece is the anode in an acid bath so controlled oxidation thickens its protective oxide layer. In both electroplating and cathodic protection (sacrificial anode or impressed current), the workpiece is forced to act as the cathode so it is protected from oxidation."
+        }
+      ]
+    }
+  ]
+}

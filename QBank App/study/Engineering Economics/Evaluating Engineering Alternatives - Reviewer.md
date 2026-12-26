@@ -3,6 +3,7 @@ type: reviewer
 area: Mathematics, Engineering Economics and Basic Engineering Sciences
 subject: Engineering Economics
 topic: "Engineering economy: costs & decisions"
+drill: econ-evaluating-engineering-alternatives
 lesson: "Evaluating Engineering Alternatives"
 board-subject: MESL
 tags:

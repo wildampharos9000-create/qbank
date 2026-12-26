@@ -3,6 +3,7 @@ type: reviewer
 area: "Mathematics, Engineering Economics and Basic Engineering Sciences"
 subject: Calculus 1
 topic: "Partial differentiation"
+drill: calc1-partial-differentiation
 board-subject: MESL
 tags:
   - calculus-1

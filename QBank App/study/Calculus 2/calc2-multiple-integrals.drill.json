@@ -1,0 +1,705 @@
+{
+  "id": "calc2-multiple-integrals",
+  "title": "Multiple Integrals",
+  "lesson": "Multiple Integrals",
+  "subject": "Calculus 2",
+  "reviewer": "Multiple Integrals - Reviewer",
+  "solvingGuide": "## Spot it\n- Constant-limit double or triple integrals (check if the integrand factors as $g(x)h(y)$ or $g(x)h(y)k(z)$).\n- Variable inner limits ($0 \\le x \\le y$) or non-elementary inner antiderivatives ($e^{y^2}$, $\\sin(x^2)$, $\\frac{\\sin x}{x}$) requiring order reversal.\n- Circular domains, $x^2 + y^2$, or polar curves ($r = a\\cos n\\theta$, $r = a(\\sin\\theta + \\cos\\theta)$, $r^2 = a^2\\cos\\theta$).\n- Slanted parallelogram or hyperbolic boundaries ($u = xy$, $v = y/x$) calling for a Jacobian change of variables.\n- 3D solids with cylinders/paraboloids (cylindrical) or spheres/cones (spherical), plus lamina centroids, moments of inertia, and surface area of $z = f(x, y)$.\n\n## 3-Minute Steps\n1. Sketch the 2D region $D$ (or 3D $xy$-shadow) and mark boundary intersections.\n2. Pick coordinates to match symmetry: Cartesian ($dy\\,dx$ or $dx\\,dy$), polar ($dA = r\\,dr\\,d\\theta$), cylindrical ($dV = r\\,dz\\,dr\\,d\\theta$), or spherical ($dV = \\rho^2\\sin\\phi\\,d\\rho\\,d\\phi\\,d\\theta$).\n3. Factor separable products over constant limits; otherwise integrate strictly inside-out, keeping outer limits constant.\n4. For custom $(u, v)$ substitutions, compute $\\left|\\frac{\\partial(x,y)}{\\partial(u,v)}\\right| = \\left|\\frac{\\partial(u,v)}{\\partial(x,y)}\\right|^{-1}$ and integrate over the $uv$-rectangle.\n5. For physical applications, insert the right integrand: $\\delta$ for mass, $x\\delta$ or $y\\delta$ for first moments, $y^2\\delta$ or $x^2\\delta$ (2D) / $(y^2+z^2)\\delta$ (3D) for inertia, and $\\sqrt{1 + f_x^2 + f_y^2}$ for surface area.\n\n## Traps\n- Swapping limits mechanically without reslicing $D$ (outer limits must always be constants).\n- Dropping $r$ in polar/cylindrical $dA, dV$ or dropping $\\sin\\phi$ in spherical $dV$.\n- Integrating period-$\\pi$ polar curves ($r = a\\cos\\theta$, $r = a(\\sin\\theta + \\cos\\theta)$, odd-petal roses) over $[0, 2\\pi]$ and doubling the area.\n- Using $\\frac{\\partial(u,v)}{\\partial(x,y)}$ directly instead of its reciprocal, or forgetting absolute value bars.\n- Swapping $x$ and $y$ in $M_x, M_y$ or $I_x, I_y$, or using $y^2$ instead of $y^2 + z^2$ for 3D $I_x$.\n- Omitting the $1$ inside $\\sqrt{1 + f_x^2 + f_y^2}$ for surface area.\n\n## Sanity check\n- Positive integrand over a real domain must give a positive answer; for constant limits, verify $f_{\\min}\\cdot\\text{Area} \\le I \\le f_{\\max}\\cdot\\text{Area}$.\n- Centroids must lie inside the convex hull of $D$; 4-petal rose area $r = a\\cos 2\\theta$ is always half its enclosing disk ($\\frac{1}{2}\\pi a^2$).\n- Check dimensions: $r\\,dr\\,d\\theta$ has units of $L^2$; $r\\,dz\\,dr\\,d\\theta$ and $\\rho^2\\sin\\phi\\,d\\rho\\,d\\phi\\,d\\theta$ both have units of $L^3$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "MIF1",
+          "type": "recall",
+          "ask": "Fubini's Theorem for a continuous function $f(x, y)$ on a rectangle $R = [a, b] \\times [c, d]$",
+          "reveal": "$$\\iint_R f(x, y)\\,dA = \\int_a^b \\int_c^d f(x, y)\\,dy\\,dx = \\int_c^d \\int_a^b f(x, y)\\,dx\\,dy$$"
+        },
+        {
+          "id": "MIF2",
+          "type": "recall",
+          "ask": "Separable product shortcut for a double integral over constant limits $R = [a, b] \\times [c, d]$",
+          "reveal": "$$\\int_a^b \\int_c^d g(x)h(y)\\,dy\\,dx = \\left(\\int_a^b g(x)\\,dx\\right)\\left(\\int_c^d h(y)\\,dy\\right)$$"
+        },
+        {
+          "id": "MIF3",
+          "type": "recall",
+          "ask": "Iterated double integral setups for Type I ($dy\\,dx$) and Type II ($dx\\,dy$) plane regions",
+          "reveal": "Type I: $$\\int_a^b \\int_{g_1(x)}^{g_2(x)} f(x, y)\\,dy\\,dx$$ and Type II: $$\\int_c^d \\int_{h_1(y)}^{h_2(y)} f(x, y)\\,dx\\,dy$$"
+        },
+        {
+          "id": "MIF4",
+          "type": "recall",
+          "ask": "Double integral in polar coordinates and the polar area formula for $r = r(\\theta)$ on $[\\alpha, \\beta]$",
+          "reveal": "$$\\iint_R f(x, y)\\,dA = \\int_\\alpha^\\beta \\int_{r_1(\\theta)}^{r_2(\\theta)} f(r\\cos\\theta, r\\sin\\theta)\\,r\\,dr\\,d\\theta$$ and $$A = \\frac{1}{2}\\int_\\alpha^\\beta \\bigl[r(\\theta)\\bigr]^2\\,d\\theta$$"
+        },
+        {
+          "id": "MIF5",
+          "type": "recall",
+          "ask": "2D Change of Variables formula and the Jacobian determinant $\\frac{\\partial(x, y)}{\\partial(u, v)}$ (including its inverse shortcut)",
+          "reveal": "$$\\iint_R f(x, y)\\,dx\\,dy = \\iint_S f\\bigl(x(u, v), y(u, v)\\bigr)\\left|\\frac{\\partial(x, y)}{\\partial(u, v)}\\right|du\\,dv$$ where $$\\frac{\\partial(x, y)}{\\partial(u, v)} = \\frac{\\partial x}{\\partial u}\\frac{\\partial y}{\\partial v} - \\frac{\\partial x}{\\partial v}\\frac{\\partial y}{\\partial u} = \\left[\\frac{\\partial(u, v)}{\\partial(x, y)}\\right]^{-1}$$"
+        },
+        {
+          "id": "MIF6",
+          "type": "recall",
+          "ask": "Cylindrical coordinate equations and differential volume element $dV$",
+          "reveal": "$x = r\\cos\\theta$, $y = r\\sin\\theta$, $z = z$ ($r^2 = x^2 + y^2$), with $$dV = r\\,dz\\,dr\\,d\\theta$$"
+        },
+        {
+          "id": "MIF7",
+          "type": "recall",
+          "ask": "Spherical coordinate equations (math convention $(\\rho, \\phi, \\theta)$) and differential volume element $dV$",
+          "reveal": "$x = \\rho\\sin\\phi\\cos\\theta$, $y = \\rho\\sin\\phi\\sin\\theta$, $z = \\rho\\cos\\phi$ ($x^2 + y^2 + z^2 = \\rho^2$, $0 \\le \\phi \\le \\pi$, $0 \\le \\theta < 2\\pi$), with $$dV = \\rho^2\\sin\\phi\\,d\\rho\\,d\\phi\\,d\\theta$$"
+        },
+        {
+          "id": "MIF8",
+          "type": "recall",
+          "ask": "Volume of a solid between $z = f_{\\text{bot}}(x, y)$ and $z = f_{\\text{top}}(x, y)$ over a 2D shadow $D$",
+          "reveal": "$$V = \\iint_D \\bigl[f_{\\text{top}}(x, y) - f_{\\text{bot}}(x, y)\\bigr]\\,dA = \\iiint_E dV$$"
+        },
+        {
+          "id": "MIF9",
+          "type": "recall",
+          "ask": "Mass $M$, first moments $M_y, M_x$, and center of mass $(\\bar{x}, \\bar{y})$ of a 2D lamina with density $\\delta(x, y)$",
+          "reveal": "$$M = \\iint_D \\delta\\,dA, \\quad M_y = \\iint_D x\\delta\\,dA, \\quad M_x = \\iint_D y\\delta\\,dA, \\quad (\\bar{x}, \\bar{y}) = \\left(\\frac{M_y}{M},\\; \\frac{M_x}{M}\\right)$$ (set $\\delta = 1$ for geometric centroid)."
+        },
+        {
+          "id": "MIF10",
+          "type": "recall",
+          "ask": "2D moments of inertia $I_x, I_y, I_0$ and radius of gyration $k_x$ for a lamina with density $\\delta(x, y)$",
+          "reveal": "$$I_x = \\iint_D y^2\\delta\\,dA, \\quad I_y = \\iint_D x^2\\delta\\,dA, \\quad I_0 = I_x + I_y = \\iint_D (x^2 + y^2)\\delta\\,dA, \\quad k_x = \\sqrt{\\frac{I_x}{M}}$$"
+        },
+        {
+          "id": "MIF11",
+          "type": "recall",
+          "ask": "3D moments of inertia $I_x, I_y, I_z$ for a solid $E$ with volume density $\\delta(x, y, z)$",
+          "reveal": "$$I_x = \\iiint_E (y^2 + z^2)\\delta\\,dV, \\quad I_y = \\iiint_E (x^2 + z^2)\\delta\\,dV, \\quad I_z = \\iiint_E (x^2 + y^2)\\delta\\,dV$$"
+        },
+        {
+          "id": "MIF12",
+          "type": "recall",
+          "ask": "Surface area $S$ of a smooth graph $z = f(x, y)$ over a closed bounded region $D$",
+          "reveal": "$$S = \\iint_D \\sqrt{1 + \\left(\\frac{\\partial z}{\\partial x}\\right)^2 + \\left(\\frac{\\partial z}{\\partial y}\\right)^2}\\,dA$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "MIP1",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "pick": [
+                2,
+                3,
+                4,
+                5
+              ]
+            },
+            "b": {
+              "pick": [
+                2,
+                3,
+                4
+              ]
+            },
+            "c": {
+              "min": 2,
+              "max": 6,
+              "step": 1
+            },
+            "k": {
+              "min": 1,
+              "max": 4,
+              "step": 1
+            }
+          },
+          "calc": {
+            "inner_c": "c*b",
+            "inner_k": "k*b^2/2",
+            "term1": "c*b*a^2/2",
+            "term2": "k*b^2*a^3/6",
+            "ans": "term1 + term2"
+          },
+          "ensure": [
+            "ans > 10",
+            "ans < 5000"
+          ],
+          "stem": "Evaluate the rectangular iterated double integral $\\displaystyle \\int_0^{ {{a}} } \\int_0^{ {{b}} } ({{c}}x + {{k}}x^2 y)\\,dy\\,dx$.",
+          "parts": [
+            {
+              "ask": "Find the exact numerical value of the double integral.",
+              "hint": "Integrate with respect to $y$ first while holding $x$ constant, then integrate the resulting polynomial in $x$ from $0$ to ${{a}}$.",
+              "work": "Inner $y$-integral: $\\int_0^{ {{b}} } ({{c}}x + {{k}}x^2 y)\\,dy = {{inner_c:2}}x + {{inner_k:2}}x^2$. Outer $x$-integral: $\\left[\\frac{ {{inner_c:2}} }{2}x^2 + \\frac{ {{inner_k:2}} }{3}x^3\\right]_0^{ {{a}} } = {{term1:3}} + {{term2:3}} = {{ans:3}}$.",
+              "answers": [
+                {
+                  "label": "I",
+                  "value": "ans",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MIP2",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "pick": [
+                1,
+                1.2,
+                1.5,
+                1.8,
+                2
+              ]
+            },
+            "b": {
+              "pick": [
+                0.5,
+                0.75,
+                1,
+                1.25,
+                1.5
+              ]
+            },
+            "k": {
+              "min": 1,
+              "max": 6,
+              "step": 1
+            }
+          },
+          "calc": {
+            "ba2": "b*a^2",
+            "ans": "k*(exp(ba2) - 1)/(2*b)"
+          },
+          "ensure": [
+            "ba2 <= 4.5",
+            "ans > 0.2"
+          ],
+          "stem": "Consider the iterated integral $\\displaystyle \\int_0^{ {{a}} } \\int_x^{ {{a}} } {{k}}e^{ {{b}}y^2}\\,dy\\,dx$, whose inner antiderivative has no elementary closed form.",
+          "parts": [
+            {
+              "ask": "Reverse the order of integration and evaluate the integral.",
+              "hint": "The triangle $0 \\le x \\le y \\le {{a}}$ becomes $\\int_0^{ {{a}} } \\int_0^y {{k}}e^{ {{b}}y^2}\\,dx\\,dy$; then substitute $u = {{b}}y^2$.",
+              "work": "Reversing to $dx\\,dy$ gives $\\int_0^{ {{a}} } {{k}}y e^{ {{b}}y^2}\\,dy = \\frac{ {{k}} }{2({{b}})}(e^{ {{ba2:3}} } - 1) = {{ans:4}}$.",
+              "answers": [
+                {
+                  "label": "I",
+                  "value": "ans",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MIP3",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "min": 3,
+              "max": 15,
+              "step": 1
+            },
+            "R": {
+              "min": 1.5,
+              "max": 7.5,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "A_rose": "0.5*pi*a^2",
+            "I_polar": "pi*R^3/6"
+          },
+          "ensure": [
+            "A_rose > 10",
+            "I_polar > 1"
+          ],
+          "stem": "Use polar coordinates ($dA = r\\,dr\\,d\\theta$) to evaluate two standard board-format problems: (1) the total area enclosed by the four-leaved rose $r = {{a}}\\cos(2\\theta)$, and (2) the Cartesian integral $\\displaystyle \\int_0^{ {{R}} } \\int_0^{\\sqrt{ {{R}}^2 - x^2} } \\sqrt{x^2 + y^2}\\,dy\\,dx$.",
+          "parts": [
+            {
+              "ask": "Find the total area enclosed by $r = {{a}}\\cos(2\\theta)$ in sq. units.",
+              "hint": "An even-$n$ rose $r = a\\cos 2\\theta$ has $4$ petals ($8$ half-petals on $[0, \\pi/4]$), giving $A = \\frac{1}{2}\\pi a^2$.",
+              "work": "$A = 8\\int_0^{\\pi/4} \\int_0^{ {{a}}\\cos 2\\theta} r\\,dr\\,d\\theta = \\frac{1}{2}\\pi({{a}})^2 = {{A_rose:3}}\\text{ sq. units}$.",
+              "answers": [
+                {
+                  "label": "A",
+                  "value": "A_rose",
+                  "unit": "sq. units",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Evaluate $\\displaystyle \\int_0^{ {{R}} } \\int_0^{\\sqrt{ {{R}}^2 - x^2} } \\sqrt{x^2 + y^2}\\,dy\\,dx$ by converting to polar coordinates.",
+              "hint": "The region is the first-quadrant quarter-disk $0 \\le r \\le {{R}}$, $0 \\le \\theta \\le \\pi/2$, and $\\sqrt{x^2 + y^2}\\,dA = r^2\\,dr\\,d\\theta$.",
+              "work": "$I = \\int_0^{\\pi/2} \\int_0^{ {{R}} } r^2\\,dr\\,d\\theta = \\frac{\\pi}{2}\\cdot\\frac{ {{R}}^3}{3} = {{I_polar:4}}$.",
+              "answers": [
+                {
+                  "label": "I",
+                  "value": "I_polar",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MIP4",
+          "type": "numeric",
+          "vars": {
+            "u1": {
+              "pick": [
+                1,
+                2,
+                3
+              ]
+            },
+            "u2": {
+              "pick": [
+                4,
+                5,
+                6,
+                8
+              ]
+            },
+            "v1": {
+              "pick": [
+                1,
+                2
+              ]
+            },
+            "v2": {
+              "pick": [
+                3,
+                4,
+                5,
+                6
+              ]
+            }
+          },
+          "calc": {
+            "u_part": "(u2^2 - u1^2)/4",
+            "v_ratio": "v2/v1",
+            "ans": "u_part*ln(v_ratio)"
+          },
+          "ensure": [
+            "u2 > u1",
+            "v2 > v1",
+            "ans > 0.5"
+          ],
+          "stem": "Let $R$ be the first-quadrant region bounded by the hyperbolas $xy = {{u1}}$ and $xy = {{u2}}$ and the rays $y = {{v1}}x$ and $y = {{v2}}x$.",
+          "parts": [
+            {
+              "ask": "Use the change of variables $u = xy$ and $v = y/x$ to evaluate $\\displaystyle \\iint_R xy\\,dA$.",
+              "hint": "Compute $\\frac{\\partial(u, v)}{\\partial(x, y)} = 2v$, take the reciprocal $|J| = \\frac{1}{2v}$, and integrate $\\int_{ {{v1}} }^{ {{v2}} } \\int_{ {{u1}} }^{ {{u2}} } \\frac{u}{2v}\\,du\\,dv$.",
+              "work": "$\\iint_R xy\\,dA = \\frac{1}{2}\\left[\\frac{u^2}{2}\\right]_{ {{u1}} }^{ {{u2}} } \\bigl[\\ln v\\bigr]_{ {{v1}} }^{ {{v2}} } = {{u_part:3}}\\ln({{v_ratio:3}}) = {{ans:4}}$.",
+              "answers": [
+                {
+                  "label": "I",
+                  "value": "ans",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MIP5",
+          "type": "numeric",
+          "vars": {
+            "y1": {
+              "pick": [
+                -3,
+                -2,
+                -1,
+                0
+              ]
+            },
+            "y2": {
+              "pick": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            "x2": {
+              "pick": [
+                1,
+                2,
+                3
+              ]
+            },
+            "z2": {
+              "pick": [
+                2,
+                3,
+                4
+              ]
+            },
+            "ca": {
+              "pick": [
+                1,
+                2,
+                3
+              ]
+            },
+            "cb": {
+              "pick": [
+                1,
+                2,
+                3
+              ]
+            },
+            "cc": {
+              "pick": [
+                1,
+                2
+              ]
+            },
+            "d": {
+              "pick": [
+                6,
+                12,
+                18
+              ]
+            }
+          },
+          "calc": {
+            "I_box": "((y2^2 - y1^2)/2)*(z2^3/3)*(x2^2/2)",
+            "V_tet": "d^3/(6*ca*cb*cc)"
+          },
+          "ensure": [
+            "abs(I_box) >= 0.5",
+            "V_tet >= 1"
+          ],
+          "stem": "Solve two rectangular triple-integral problems: (1) evaluate $\\displaystyle \\int_{ {{y1}} }^{ {{y2}} } \\int_0^{ {{z2}} } \\int_0^{ {{x2}} } xyz^2\\,dx\\,dz\\,dy$, and (2) find the volume of the first-octant tetrahedron bounded by ${{ca}}x + {{cb}}y + {{cc}}z = {{d}}$ and the three coordinate planes.",
+          "parts": [
+            {
+              "ask": "Evaluate the box triple integral (watch the sign from the $y$-limits).",
+              "hint": "Factor the separable product over the constant limits: $\\left(\\int_{ {{y1}} }^{ {{y2}} } y\\,dy\\right)\\left(\\int_0^{ {{z2}} } z^2\\,dz\\right)\\left(\\int_0^{ {{x2}} } x\\,dx\\right)$.",
+              "work": "$I = \\left(\\frac{ {{y2}}^2 - ({{y1}})^2}{2}\\right)\\left(\\frac{ {{z2}}^3}{3}\\right)\\left(\\frac{ {{x2}}^2}{2}\\right) = {{I_box:3}}$.",
+              "answers": [
+                {
+                  "label": "I",
+                  "value": "I_box",
+                  "unit": "",
+                  "dp": 3,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the volume of the first-octant tetrahedron in cu. units.",
+              "hint": "Integrate $z$ from $0$ to $({{d}} - {{ca}}x - {{cb}}y)/{{cc}}$ over the $xy$-triangle, which simplifies to $V = \\frac{1}{6}(\\text{x-int})(\\text{y-int})(\\text{z-int}) = \\frac{d^3}{6abc}$.",
+              "work": "$V = \\frac{ {{d}}^3}{6({{ca}})({{cb}})({{cc}})} = {{V_tet:3}}\\text{ cu. units}$.",
+              "answers": [
+                {
+                  "label": "V",
+                  "value": "V_tet",
+                  "unit": "cu. units",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MIP6",
+          "type": "numeric",
+          "vars": {
+            "k": {
+              "pick": [
+                0.5,
+                1,
+                1.5,
+                2
+              ]
+            },
+            "h": {
+              "min": 3,
+              "max": 10,
+              "step": 1
+            },
+            "a": {
+              "min": 2,
+              "max": 8,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "V_cyl": "pi*h^2/(2*k)",
+            "V_sph": "(pi*a^3/3)*(2 - sqrt(2))"
+          },
+          "ensure": [
+            "V_cyl > 5",
+            "V_sph > 5"
+          ],
+          "stem": "Compute two 3D solid volumes using cylindrical and spherical coordinates: (1) the solid bounded below by the paraboloid $z = {{k}}(x^2 + y^2)$ and above by the plane $z = {{h}}$, and (2) the solid inside the sphere $x^2 + y^2 + z^2 = {{a}}^2$ and above the cone $z = \\sqrt{x^2 + y^2}$.",
+          "parts": [
+            {
+              "ask": "Find the volume inside the paraboloid below $z = {{h}}$ in cu. units (cylindrical coordinates).",
+              "hint": "Set $r_{\\max}^2 = {{h}}/{{k}}$ and evaluate $V = \\int_0^{2\\pi} \\int_0^{\\sqrt{ {{h}}/{{k}} } } \\int_{ {{k}}r^2}^{ {{h}} } r\\,dz\\,dr\\,d\\theta = \\frac{\\pi h^2}{2k}$.",
+              "work": "$V_{\\text{cyl}} = 2\\pi \\int_0^{\\sqrt{ {{h}}/{{k}} } } r({{h}} - {{k}}r^2)\\,dr = \\frac{\\pi({{h}})^2}{2({{k}})} = {{V_cyl:3}}\\text{ cu. units}$.",
+              "answers": [
+                {
+                  "label": "V_cyl",
+                  "value": "V_cyl",
+                  "unit": "cu. units",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the volume inside the sphere of radius ${{a}}$ and above the cone $z = \\sqrt{x^2 + y^2}$ in cu. units (spherical coordinates).",
+              "hint": "The cone is $\\phi = \\pi/4$, so $V = \\int_0^{2\\pi} \\int_0^{\\pi/4} \\int_0^{ {{a}} } \\rho^2\\sin\\phi\\,d\\rho\\,d\\phi\\,d\\theta = \\frac{\\pi a^3}{3}(2 - \\sqrt{2})$.",
+              "work": "$V_{\\text{sph}} = (2\\pi)\\left(1 - \\frac{\\sqrt{2}}{2}\\right)\\left(\\frac{ {{a}}^3}{3}\\right) = {{V_sph:3}}\\text{ cu. units}$.",
+              "answers": [
+                {
+                  "label": "V_sph",
+                  "value": "V_sph",
+                  "unit": "cu. units",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MIP7",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "min": 1.5,
+              "max": 7.5,
+              "step": 0.5
+            },
+            "c": {
+              "pick": [
+                0.5,
+                1,
+                1.5,
+                2
+              ]
+            }
+          },
+          "calc": {
+            "h": "c*a^2",
+            "A": "(2/3)*a*h",
+            "xbar": "(3/8)*a",
+            "ybar": "(2/5)*h",
+            "Ix": "(16/105)*a*h^3"
+          },
+          "ensure": [
+            "h <= 120",
+            "Ix > 1"
+          ],
+          "stem": "Consider the first-quadrant plane region $D$ bounded by the parabola $y = {{h:2}} - {{c}}x^2$, the $x$-axis, and the $y$-axis (so $0 \\le x \\le {{a:1}}$).",
+          "parts": [
+            {
+              "ask": "Find the geometric centroid coordinates $(\\bar{x}, \\bar{y})$ using double integrals ($\\delta = 1$).",
+              "hint": "Evaluate $A = \\int_0^{ {{a:1}} } ({{h:2}} - {{c}}x^2)\\,dx = \\frac{2}{3}ah$, $M_y = \\iint x\\,dA = \\frac{1}{4}a^2 h$, and $M_x = \\iint y\\,dA = \\frac{4}{15}ah^2$.",
+              "work": "$A = \\frac{2}{3}({{a:1}})({{h:2}}) = {{A:3}}$, $\\bar{x} = \\frac{3}{8}({{a:1}}) = {{xbar:3}}$, and $\\bar{y} = \\frac{2}{5}({{h:2}}) = {{ybar:3}}$.",
+              "answers": [
+                {
+                  "label": "x_bar",
+                  "value": "xbar",
+                  "unit": "",
+                  "dp": 3
+                },
+                {
+                  "label": "y_bar",
+                  "value": "ybar",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the area moment of inertia $I_x = \\iint_D y^2\\,dA$ about the $x$-axis.",
+              "hint": "Integrate $\\int_0^{ {{a:1}} } \\int_0^{ {{h:2}} - {{c}}x^2} y^2\\,dy\\,dx = \\frac{1}{3}\\int_0^{ {{a:1}} } ({{h:2}} - {{c}}x^2)^3\\,dx = \\frac{16}{105}ah^3$.",
+              "work": "$I_x = \\frac{16}{105}({{a:1}})({{h:2}})^3 = {{Ix:3}}$.",
+              "answers": [
+                {
+                  "label": "I_x",
+                  "value": "Ix",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MIP8",
+          "type": "numeric",
+          "vars": {
+            "k": {
+              "pick": [
+                0.5,
+                1,
+                1.5,
+                2
+              ]
+            },
+            "h": {
+              "min": 2,
+              "max": 9,
+              "step": 1
+            }
+          },
+          "calc": {
+            "u_top": "1 + 4*k*h",
+            "S": "(pi/(6*k^2))*(u_top^(1.5) - 1)"
+          },
+          "ensure": [
+            "S > 2",
+            "S < 2000"
+          ],
+          "stem": "Find the surface area of the portion of the circular paraboloid $z = {{k}}(x^2 + y^2)$ that lies below the horizontal plane $z = {{h}}$.",
+          "parts": [
+            {
+              "ask": "Calculate the surface area $S$ in sq. units.",
+              "hint": "Here $f_x = 2kx$, $f_y = 2ky$, so $\\sqrt{1 + f_x^2 + f_y^2} = \\sqrt{1 + 4k^2 r^2}$. Integrate in polar coordinates over $0 \\le r \\le \\sqrt{ {{h}}/{{k}} }$, $0 \\le \\theta \\le 2\\pi$.",
+              "work": "Let $u = 1 + 4k^2 r^2$ ($u$ runs from $1$ to $1 + 4({{k}})({{h}}) = {{u_top:2}}$): $S = \\frac{\\pi}{6({{k}})^2}\\bigl({{u_top:2}}^{3/2} - 1\\bigr) = {{S:3}}\\text{ sq. units}$.",
+              "answers": [
+                {
+                  "label": "S",
+                  "value": "S",
+                  "unit": "sq. units",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "MIT1",
+          "type": "recall",
+          "ask": "Double integral ($\\iint_R f(x, y)\\,dA$)",
+          "reveal": "The limit of the double Riemann sum over a bounded region $R$ as the subrectangle mesh shrinks to zero; it equals the signed volume between $z = f(x, y)$ and the $xy$-plane."
+        },
+        {
+          "id": "MIT2",
+          "type": "recall",
+          "ask": "Iterated integration",
+          "reveal": "Evaluating a multiple integral one variable at a time from the inside out while holding all outer variables constant, reversing partial differentiation."
+        },
+        {
+          "id": "MIT3",
+          "type": "recall",
+          "ask": "Fubini's Theorem",
+          "reveal": "For a continuous function $f(x, y)$ on a closed rectangle $[a, b] \\times [c, d]$, both orders of iterated integration ($dy\\,dx$ and $dx\\,dy$) produce the exact same value."
+        },
+        {
+          "id": "MIT4",
+          "type": "recall",
+          "ask": "Type I (vertically simple) region",
+          "reveal": "A 2D region bounded between a bottom curve $y = g_1(x)$ and a top curve $y = g_2(x)$ over a constant interval $a \\le x \\le b$, integrated in $dy\\,dx$ order."
+        },
+        {
+          "id": "MIT5",
+          "type": "recall",
+          "ask": "Type II (horizontally simple) region",
+          "reveal": "A 2D region bounded between a left curve $x = h_1(y)$ and a right curve $x = h_2(y)$ over a constant interval $c \\le y \\le d$, integrated in $dx\\,dy$ order."
+        },
+        {
+          "id": "MIT6",
+          "type": "recall",
+          "ask": "Reversing the order of integration",
+          "reveal": "Swapping $dy\\,dx$ and $dx\\,dy$ by sketching the region $D$ and reslicing it perpendicularly, used when the inner antiderivative has no elementary closed form."
+        },
+        {
+          "id": "MIT7",
+          "type": "recall",
+          "ask": "Jacobian determinant ($\\frac{\\partial(x, y)}{\\partial(u, v)}$)",
+          "reveal": "The determinant of first partial derivatives of a coordinate transformation, whose absolute value measures local area (2D) or volume (3D) magnification."
+        },
+        {
+          "id": "MIT8",
+          "type": "recall",
+          "ask": "Cylindrical coordinates $(r, \\theta, z)$",
+          "reveal": "3D coordinates extending 2D polar coordinates $(r, \\theta)$ straight along the $z$-axis ($dV = r\\,dz\\,dr\\,d\\theta$), suited to cylinders, paraboloids, and cones about the $z$-axis."
+        },
+        {
+          "id": "MIT9",
+          "type": "recall",
+          "ask": "Spherical coordinates $(\\rho, \\phi, \\theta)$ (math convention)",
+          "reveal": "3D coordinates locating a point by distance $\\rho \\ge 0$ from the origin, colatitude $\\phi \\in [0, \\pi]$ downward from the $+z$-axis, and azimuth $\\theta \\in [0, 2\\pi)$ from the $+x$-axis."
+        },
+        {
+          "id": "MIT10",
+          "type": "recall",
+          "ask": "Lamina and radius of gyration ($k$)",
+          "reveal": "A lamina is a thin flat plate occupying $D$ with surface mass density $\\delta(x, y)$; its radius of gyration $k_x = \\sqrt{I_x / M}$ is the equivalent distance from the axis producing the same moment of inertia."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "MIC1",
+          "type": "recall",
+          "ask": "Why is it always wrong to reverse $\\int_0^1 \\int_x^1 f(x, y)\\,dy\\,dx$ by mechanically swapping the limits to $\\int_x^1 \\int_0^1 f(x, y)\\,dx\\,dy$?",
+          "reveal": "Outer limits of a definite multiple integral must always be constants; leaving $x$ in the outer limits makes the final answer depend on $x$ instead of a number. You must sketch $D$ and reslice it ($0 \\le y \\le 1$, $0 \\le x \\le y$)."
+        },
+        {
+          "id": "MIC2",
+          "type": "recall",
+          "ask": "Why does the polar area element $dA = r\\,dr\\,d\\theta$ require the extra factor of $r$?",
+          "reveal": "A polar subrectangle has radial thickness $dr$ and arc width $r\\,d\\theta$ (since $d\\theta$ is dimensionless radians, not length); multiplying gives area $dA = r\\,dr\\,d\\theta$, which is also the Jacobian $\\left|\\frac{\\partial(x,y)}{\\partial(r,\\theta)}\\right| = r$."
+        },
+        {
+          "id": "MIC3",
+          "type": "recall",
+          "ask": "Why does integrating $r = 2(\\sin\\theta + \\cos\\theta)$ over $[0, 2\\pi]$ double the true area, whereas $r = 8\\cos 2\\theta$ needs a full $2\\pi$ span?",
+          "reveal": "A circle through the pole like $r = 2(\\sin\\theta + \\cos\\theta)$ completes one full traversal in a period of $\\pi$ (so $[0, 2\\pi]$ traces it twice). By contrast, an even-$n$ rose $r = a\\cos(2\\theta)$ has $2n = 4$ petals traced once over $2\\pi$."
+        },
+        {
+          "id": "MIC4",
+          "type": "recall",
+          "ask": "What is the geometric difference between $r^2 = 16\\cos\\theta$ and the lemniscate $r^2 = 2a^2\\cos 2\\theta$ when setting polar area limits?",
+          "reveal": "For $r^2 = 16\\cos\\theta$, $\\cos\\theta \\ge 0$ holds only on $[-\\pi/2, \\pi/2]$, forming a single loop. For $r^2 = 2a^2\\cos 2\\theta$, $\\cos 2\\theta \\ge 0$ holds on two opposite intervals, forming two symmetric loops."
+        },
+        {
+          "id": "MIC5",
+          "type": "recall",
+          "ask": "If you compute $\\frac{\\partial(u, v)}{\\partial(x, y)} = -3$ for a substitution $u(x, y), v(x, y)$, what factor multiplies $du\\,dv$ inside the transformed integral?",
+          "reveal": "You must take both the reciprocal and the absolute value: $\\left|\\frac{\\partial(x, y)}{\\partial(u, v)}\\right| = \\left|-\\frac{1}{3}\\right| = \\frac{1}{3}$, because area scaling is always positive."
+        },
+        {
+          "id": "MIC6",
+          "type": "recall",
+          "ask": "Why is a circular cylinder $x^2 + y^2 \\le R^2$, $0 \\le z \\le H$ much faster to integrate in cylindrical coordinates than in spherical coordinates?",
+          "reveal": "In cylindrical coordinates all three limits are constants ($0 \\le \\theta \\le 2\\pi$, $0 \\le r \\le R$, $0 \\le z \\le H$). In spherical coordinates the upper $\\rho$-limit switches from $\\rho = H\\sec\\phi$ on the flat top to $\\rho = R\\csc\\phi$ on the side wall, forcing a split at $\\phi = \\arctan(R/H)$."
+        },
+        {
+          "id": "MIC7",
+          "type": "recall",
+          "ask": "Why does 3D moment of inertia about the $x$-axis use $(y^2 + z^2)\\delta\\,dV$ instead of $y^2\\delta\\,dV$?",
+          "reveal": "In 3D space, the perpendicular distance from a point $(x, y, z)$ to the $x$-axis is $\\sqrt{y^2 + z^2}$, so its square is $y^2 + z^2$. A 2D lamina in the $xy$-plane reduces to $y^2$ only because $z = 0$ everywhere on the plate."
+        },
+        {
+          "id": "MIC8",
+          "type": "recall",
+          "ask": "How does the math convention $(\\rho, \\phi, \\theta)$ differ from the physics/ISO convention $(r, \\theta, \\phi)$ in spherical integrals, and how do you avoid mixing them up?",
+          "reveal": "Math uses $\\phi \\in [0, \\pi]$ from the $+z$-axis and $\\theta \\in [0, 2\\pi)$ in the $xy$-plane, while physics/ISO swaps $\\theta$ and $\\phi$. Always check which angle spans $[0, \\pi]$: that colatitude angle is the one inside $\\sin(\\cdot)$ in $dV$."
+        }
+      ]
+    }
+  ]
+}

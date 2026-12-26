@@ -2,7 +2,9 @@
 type: drill-set
 generated: drill_to_md
 drill: gearbox-system-layout
+area: Machine Design, Materials and Shop Practice (MDSP)
 subject: Machine Design 2
+semester: 4th Year - 2nd Semester
 topic: "Gearbox System Layout, Housing Stiffness, Thermal Rating, and Seal Selection (optional)"
 tags:
   - drill

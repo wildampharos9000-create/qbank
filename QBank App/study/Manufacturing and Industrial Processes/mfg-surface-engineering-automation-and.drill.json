@@ -1,0 +1,836 @@
+{
+  "id": "mfg-surface-engineering-automation-and",
+  "title": "Surface Engineering, Automation, and Quality Systems",
+  "lesson": "Surface Engineering, Automation, and Quality Systems",
+  "subject": "Manufacturing and Industrial Processes",
+  "reviewer": "Surface Engineering, Automation, and Quality Systems - Reviewer",
+  "solvingGuide": "## Spot it\n- **Electroplating:** metal ($M, n, \\rho$), current $I$, time $t$, cathode efficiency $\\eta_c$, and plated area $A$.\n- **Robotics positioning:** axis travel $L_r$, encoder bits $B$, and mechanical scatter $\\sigma_{\\text{mech}}$.\n- **SPC charts:** subgroup $\\bar{\\bar{X}}, \\bar{R}$ with $A_2, D_3, D_4$ ($\\bar{X}$/$R$), defectives $d_i/n$ ($p$-chart), or defects per unit $c_i$ ($c$-chart).\n- **Capability and Kanban:** $USL, LSL, \\mu, \\sigma$ (or $\\bar{R}/d_2$) for $C_p/C_{pk}$; demand $D$, lead time $L$, tote size $C$, safety factor $\\alpha$ for $N_{\\text{kan}}$.\n\n## 3-Minute Steps\n1. **Faraday plating:** compute $A$ in $\\text{cm}^2$ ($1\\ \\text{dm}^2 = 100\\ \\text{cm}^2$), convert $t$ to seconds, find $m = \\eta_c I t M / (n \\cdot 96{,}485)$, then $\\delta = (m/(\\rho A)) \\times 10^4\\ \\mu\\text{m}$.\n2. **Robot positioning:** $CR_1 = L_r/(2^B - 1)$, $\\text{Accuracy} = 0.5 CR_1 + 3\\sigma_{\\text{mech}}$, $\\text{Repeatability} = \\pm 3\\sigma_{\\text{mech}}$.\n3. **Control limits:** check $R$-chart first ($D_3\\bar{R}$, $D_4\\bar{R}$), then $\\bar{X}$-chart ($\\bar{\\bar{X}} \\pm A_2\\bar{R}$); for $p$/$c$ charts use $3\\sigma$ limits and clamp negative $LCL$ to $0$.\n4. **Capability and Kanban:** $\\hat{\\sigma} = \\bar{R}/d_2$, $C_p = (USL-LSL)/(6\\hat{\\sigma})$, $C_{pk} = \\min((USL-\\mu)/(3\\hat{\\sigma}), (\\mu-LSL)/(3\\hat{\\sigma}))$; $N_{\\text{kan}} = \\lceil D L (1+\\alpha)/C \\rceil$ and $WIP_{\\text{avg}} = \\lambda L$.\n\n## Traps\n- Leaving plating time $t$ in minutes instead of seconds, or omitting valence $n$ and cathode efficiency $\\eta_c$.\n- Reversing polarity: electroplating workpiece is cathode (-), anodizing aluminum workpiece is anode (+).\n- Swapping robot accuracy and repeatability, or forgetting the $0.5$ factor on $CR_1$.\n- Checking $\\bar{X}$ before $R$, plotting $USL/LSL$ on an $\\bar{X}$ chart, or dividing $C_{pk}$ by $6\\sigma$ instead of $3\\sigma$.\n- Rounding $N_{\\text{kan}}$ down instead of up, or mixing daily demand $D$ with hourly lead time $L$.\n\n## Sanity check\n- Industrial electroplates are typically $5$ to $150\\ \\mu\\text{m}$; robot repeatability ($3\\sigma_{\\text{mech}}$) is always tighter than accuracy.\n- Always $C_{pk} \\le C_p$; Six Sigma $3.4\\ \\text{DPMO}$ assumes a $\\pm 1.5\\sigma$ long-term mean shift ($4.5\\sigma$ margin).",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "SEF1",
+          "type": "recall",
+          "ask": "Faraday's law for electroplated metal mass $m$ including cathode current efficiency $\\eta_c$",
+          "reveal": "$$m = \\frac{\\eta_c\\, I\\, t\\, M}{n\\, F} = \\eta_c\\, Z\\, I\\, t$$ with $I$ in $\\text{A}$, $t$ in $\\text{s}$, $M$ in $\\text{g/mol}$, valence $n$, and $F = 96{,}485\\ \\text{C/mol}$."
+        },
+        {
+          "id": "SEF2",
+          "type": "recall",
+          "ask": "Average electroplated coating thickness $\\delta$ from deposited mass $m$ (or current density $J$)",
+          "reveal": "$$\\delta = \\frac{m}{\\rho\\, A} = \\frac{\\eta_c\\, J\\, t\\, M}{\\rho\\, n\\, F}$$ with $\\rho$ in $\\text{g/cm}^3$, $A$ in $\\text{cm}^2$, $\\delta$ in $\\text{cm}$ ($1\\ \\text{cm} = 10^4\\ \\mu\\text{m}$)."
+        },
+        {
+          "id": "SEF3",
+          "type": "recall",
+          "ask": "Plating current density $J$ and unit conversion from $\\text{cm}^2$ to $\\text{dm}^2$",
+          "reveal": "$$J = \\frac{I}{A}$$ where $1\\ \\text{dm}^2 = 100\\ \\text{cm}^2$ so $J$ is commonly reported in $\\text{A/dm}^2$."
+        },
+        {
+          "id": "SEF4",
+          "type": "recall",
+          "ask": "Robot linear-axis control resolution $CR_1$ for travel range $L_r$ and $B$-bit encoder",
+          "reveal": "$$CR_1 = \\frac{L_r}{2^B - 1} \\approx \\frac{L_r}{2^B}$$ in $\\text{mm}$, with $2^B$ addressable points and $2^B - 1$ intervals."
+        },
+        {
+          "id": "SEF5",
+          "type": "recall",
+          "ask": "Robot spatial accuracy and repeatability in terms of control resolution $CR_1$ and mechanical scatter $\\sigma_{\\text{mech}}$",
+          "reveal": "$$\\text{Accuracy} = \\frac{1}{2} CR_1 + 3\\sigma_{\\text{mech}}, \\qquad \\text{Repeatability} = \\pm 3\\sigma_{\\text{mech}}$$ so repeatability is always smaller (tighter) than accuracy."
+        },
+        {
+          "id": "SEF6",
+          "type": "recall",
+          "ask": "Shewhart $R$-chart control limits ($UCL_R$, $CL_R$, $LCL_R$)",
+          "reveal": "$$UCL_R = D_4 \\bar{R}, \\qquad CL_R = \\bar{R}, \\qquad LCL_R = D_3 \\bar{R}$$ where $D_3 = 0$ for subgroup size $n \\le 6$."
+        },
+        {
+          "id": "SEF7",
+          "type": "recall",
+          "ask": "Shewhart $\\bar{X}$-chart control limits ($UCL_{\\bar{X}}$, $CL_{\\bar{X}}$, $LCL_{\\bar{X}}$) and estimated process standard deviation $\\hat{\\sigma}$",
+          "reveal": "$$UCL_{\\bar{X}} = \\bar{\\bar{X}} + A_2 \\bar{R}, \\qquad CL_{\\bar{X}} = \\bar{\\bar{X}}, \\qquad LCL_{\\bar{X}} = \\bar{\\bar{X}} - A_2 \\bar{R}, \\qquad \\hat{\\sigma} = \\frac{\\bar{R}}{d_2}$$"
+        },
+        {
+          "id": "SEF8",
+          "type": "recall",
+          "ask": "Attributes $p$-chart control limits for fraction nonconforming (sample size $n$)",
+          "reveal": "$$\\bar{p} = \\frac{\\sum d_i}{\\sum n_i}, \\qquad UCL_p = \\bar{p} + 3\\sqrt{\\frac{\\bar{p}(1 - \\bar{p})}{n}}, \\qquad LCL_p = \\max\\!\\left(0,\\ \\bar{p} - 3\\sqrt{\\frac{\\bar{p}(1 - \\bar{p})}{n}}\\right)$$"
+        },
+        {
+          "id": "SEF9",
+          "type": "recall",
+          "ask": "Attributes $c$-chart control limits for defect count per constant inspection unit",
+          "reveal": "$$\\bar{c} = \\frac{1}{k}\\sum_{i=1}^{k} c_i, \\qquad UCL_c = \\bar{c} + 3\\sqrt{\\bar{c}}, \\qquad LCL_c = \\max\\!\\left(0,\\ \\bar{c} - 3\\sqrt{\\bar{c}}\\right)$$"
+        },
+        {
+          "id": "SEF10",
+          "type": "recall",
+          "ask": "Potential process capability index $C_p$ and centered capability index $C_{pk}$",
+          "reveal": "$$C_p = \\frac{USL - LSL}{6\\sigma}, \\qquad C_{pk} = \\min\\!\\left(\\frac{USL - \\mu}{3\\sigma},\\ \\frac{\\mu - LSL}{3\\sigma}\\right)$$ with $C_{pk} \\le C_p$ always."
+        },
+        {
+          "id": "SEF11",
+          "type": "recall",
+          "ask": "Required number of Kanban containers $N_{\\text{kan}}$ and maximum authorized Kanban inventory $WIP_{\\max}$",
+          "reveal": "$$N_{\\text{kan}} = \\left\\lceil \\frac{D\\, L\\, (1 + \\alpha)}{C} \\right\\rceil, \\qquad WIP_{\\max} = N_{\\text{kan}}\\, C$$ with $D$ and $L$ in matching time units and rounded up."
+        },
+        {
+          "id": "SEF12",
+          "type": "recall",
+          "ask": "Little's Law for average steady-state work-in-process ($WIP_{\\text{avg}}$)",
+          "reveal": "$$WIP_{\\text{avg}} = \\lambda\\, L$$ where $\\lambda$ is steady-state throughput rate (e.g., $\\text{units/h}$) and $L$ is manufacturing lead time (e.g., $\\text{h}$)."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "SEP1",
+          "type": "numeric",
+          "vars": {
+            "D": {
+              "min": 18,
+              "max": 36,
+              "step": 2
+            },
+            "L": {
+              "min": 60,
+              "max": 120,
+              "step": 10
+            },
+            "I": {
+              "min": 8.0,
+              "max": 20.0,
+              "step": 1.0
+            },
+            "tmin": {
+              "min": 20,
+              "max": 55,
+              "step": 5
+            },
+            "etapct": {
+              "pick": [
+                90,
+                92,
+                94,
+                95,
+                96,
+                98
+              ]
+            }
+          },
+          "calc": {
+            "M": "58.69",
+            "n": "2",
+            "rho": "8.90",
+            "F": "96485",
+            "Acm2": "pi*(D/10)*(L/10)",
+            "Adm2": "Acm2/100",
+            "J": "I/Adm2",
+            "tsec": "tmin*60",
+            "eta": "etapct/100",
+            "m": "eta*I*tsec*M/(n*F)",
+            "delta_um": "(m/(rho*Acm2))*10000"
+          },
+          "ensure": [
+            "J >= 5",
+            "J <= 45",
+            "delta_um >= 25",
+            "delta_um <= 300"
+          ],
+          "stem": "A cylindrical steel pin of diameter $D = {{D}}$ mm and length $L = {{L}}$ mm (with both flat ends masked so plating occurs only on the lateral cylindrical surface) is electroplated with nickel ($M = 58.69\\ \\text{g/mol}$, valence $n = 2$, density $\\rho = 8.90\\ \\text{g/cm}^3$) at steady current $I = {{I:1}}$ A for $t = {{tmin}}$ min. The cathode current efficiency is $\\eta_c = {{etapct}}\\%$. Use $F = 96{,}485\\ \\text{C/mol}$.",
+          "parts": [
+            {
+              "ask": "Find the plated lateral surface area $A$ in $\\text{cm}^2$ and the current density $J$ in $\\text{A/dm}^2$.",
+              "hint": "$A = \\pi D L$ (in $\\text{cm}^2$), $1\\ \\text{dm}^2 = 100\\ \\text{cm}^2$, and $J = I/A_{\\text{dm}^2}$.",
+              "work": "$A = \\pi({{D}}/10)({{L}}/10) = {{Acm2:2}}\\ \\text{cm}^2 = {{Adm2:4}}\\ \\text{dm}^2$; $J = {{I:1}}/{{Adm2:4}} = {{J:2}}\\ \\text{A/dm}^2$.",
+              "answers": [
+                {
+                  "label": "A",
+                  "value": "Acm2",
+                  "unit": "cm^2",
+                  "dp": 2
+                },
+                {
+                  "label": "J",
+                  "value": "J",
+                  "unit": "A/dm^2",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the deposited nickel mass $m$ in $\\text{g}$ via Faraday's law.",
+              "hint": "Convert time to seconds ($t = 60 t_{\\text{min}}$), then $m = \\eta_c I t M / (n F)$.",
+              "work": "$t = {{tmin}} \\times 60 = {{tsec}}\\ \\text{s}$; $m = ({{eta:2}})({{I:1}})({{tsec}})(58.69)/(2 \\times 96{,}485) = {{m:2}}\\ \\text{g}$.",
+              "answers": [
+                {
+                  "label": "m",
+                  "value": "m",
+                  "unit": "g",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the average nickel coating thickness $\\delta$ in $\\mu\\text{m}$.",
+              "hint": "$\\delta_{\\text{cm}} = m/(\\rho A)$, then multiply by $10^4$ to convert $\\text{cm}$ to $\\mu\\text{m}$.",
+              "work": "$\\delta = [{{m:3}} / (8.90 \\times {{Acm2:2}})] \\times 10^4 = {{delta_um:1}}\\ \\mu\\text{m}$.",
+              "answers": [
+                {
+                  "label": "delta",
+                  "value": "delta_um",
+                  "unit": "um",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SEP2",
+          "type": "numeric",
+          "vars": {
+            "Lr": {
+              "min": 600,
+              "max": 1800,
+              "step": 100
+            },
+            "B": {
+              "pick": [
+                10,
+                11,
+                12,
+                13,
+                14
+              ]
+            },
+            "sig": {
+              "min": 0.02,
+              "max": 0.08,
+              "step": 0.005
+            }
+          },
+          "calc": {
+            "intervals": "2^B - 1",
+            "CR1": "Lr/intervals",
+            "acc": "0.5*CR1 + 3*sig",
+            "rep": "3*sig"
+          },
+          "ensure": [
+            "CR1 >= 0.03",
+            "CR1 <= 2.0",
+            "rep < acc"
+          ],
+          "stem": "A linear prismatic axis of an industrial assembly robot has a total travel range $L_r = {{Lr}}$ mm driven by a servomotor with a ${{B}}$-bit digital position encoder ($B = {{B}}$). Mechanical lead-screw backlash and structural compliance introduce random positioning scatter with standard deviation $\\sigma_{\\text{mech}} = {{sig:3}}$ mm.",
+          "parts": [
+            {
+              "ask": "Compute the control resolution $CR_1$ in mm using $2^B - 1$ intervals.",
+              "hint": "$CR_1 = L_r / (2^B - 1)$.",
+              "work": "$2^{ {{B}} } - 1 = {{intervals:0}}$; $CR_1 = {{Lr}} / {{intervals:0}} = {{CR1:4}}\\ \\text{mm}$.",
+              "answers": [
+                {
+                  "label": "CR1",
+                  "value": "CR1",
+                  "unit": "mm",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Compute the spatial accuracy and the repeatability magnitude ($3\\sigma_{\\text{mech}}$) in mm.",
+              "hint": "$\\text{Accuracy} = 0.5 CR_1 + 3\\sigma_{\\text{mech}}$ and $\\text{Repeatability} = \\pm 3\\sigma_{\\text{mech}}$.",
+              "work": "$\\text{Accuracy} = 0.5({{CR1:4}}) + 3({{sig:3}}) = {{acc:4}}\\ \\text{mm}$; $\\text{Repeatability magnitude} = 3({{sig:3}}) = {{rep:4}}\\ \\text{mm}$.",
+              "answers": [
+                {
+                  "label": "Accuracy",
+                  "value": "acc",
+                  "unit": "mm",
+                  "dp": 3
+                },
+                {
+                  "label": "Repeatability (3sigma)",
+                  "value": "rep",
+                  "unit": "mm",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SEP3",
+          "type": "numeric",
+          "vars": {
+            "Xbarbar": {
+              "min": 20.0,
+              "max": 50.0,
+              "step": 2.5
+            },
+            "offset": {
+              "min": 0.001,
+              "max": 0.005,
+              "step": 0.0004
+            },
+            "Rbar": {
+              "min": 0.012,
+              "max": 0.036,
+              "step": 0.0012
+            }
+          },
+          "calc": {
+            "Xgrand": "Xbarbar + offset",
+            "A2": "0.577",
+            "D3": "0",
+            "D4": "2.114",
+            "UCL_R": "D4*Rbar",
+            "LCL_R": "D3*Rbar",
+            "UCL_X": "Xgrand + A2*Rbar",
+            "LCL_X": "Xgrand - A2*Rbar"
+          },
+          "ensure": [
+            "LCL_X > 0",
+            "UCL_R > Rbar"
+          ],
+          "stem": "A CNC turning center machines steel shafts sampled in rational subgroups of size $n = 5$ ($A_2 = 0.577$, $D_3 = 0$, $D_4 = 2.114$). Preliminary Phase I data give a grand average $\\bar{\\bar{X}} = {{Xgrand:4}}$ mm and an average subgroup range $\\bar{R} = {{Rbar:4}}$ mm.",
+          "parts": [
+            {
+              "ask": "Compute the upper control limit $UCL_R$ of the $R$ chart in mm.",
+              "hint": "$UCL_R = D_4 \\bar{R}$ (and $LCL_R = D_3 \\bar{R} = 0$ for $n = 5$).",
+              "work": "$UCL_R = (2.114)({{Rbar:4}}) = {{UCL_R:4}}\\ \\text{mm}$.",
+              "answers": [
+                {
+                  "label": "UCL_R",
+                  "value": "UCL_R",
+                  "unit": "mm",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Compute the upper and lower control limits ($UCL_{\\bar{X}}$ and $LCL_{\\bar{X}}$) of the $\\bar{X}$ chart in mm.",
+              "hint": "$UCL_{\\bar{X}} = \\bar{\\bar{X}} + A_2 \\bar{R}$ and $LCL_{\\bar{X}} = \\bar{\\bar{X}} - A_2 \\bar{R}$.",
+              "work": "$UCL_{\\bar{X}} = {{Xgrand:4}} + (0.577)({{Rbar:4}}) = {{UCL_X:4}}\\ \\text{mm}$; $LCL_{\\bar{X}} = {{Xgrand:4}} - (0.577)({{Rbar:4}}) = {{LCL_X:4}}\\ \\text{mm}$.",
+              "answers": [
+                {
+                  "label": "UCL_Xbar",
+                  "value": "UCL_X",
+                  "unit": "mm",
+                  "dp": 4
+                },
+                {
+                  "label": "LCL_Xbar",
+                  "value": "LCL_X",
+                  "unit": "mm",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SEP4",
+          "type": "numeric",
+          "vars": {
+            "nom": {
+              "pick": [
+                20.0,
+                25.0,
+                30.0,
+                40.0,
+                50.0
+              ]
+            },
+            "tol": {
+              "min": 0.025,
+              "max": 0.05,
+              "step": 0.005
+            },
+            "Rbar": {
+              "min": 0.012,
+              "max": 0.024,
+              "step": 0.0012
+            },
+            "base_shift": {
+              "min": 0.001,
+              "max": 0.005,
+              "step": 0.001
+            },
+            "wear_shift": {
+              "min": 0.008,
+              "max": 0.018,
+              "step": 0.002
+            }
+          },
+          "calc": {
+            "d2": "2.326",
+            "USL": "nom + tol",
+            "LSL": "nom - tol",
+            "mu0": "nom + base_shift",
+            "mu1": "nom + wear_shift",
+            "sig": "Rbar/d2",
+            "Cp": "(USL - LSL)/(6*sig)",
+            "Cpk_base": "min((USL - mu0)/(3*sig), (mu0 - LSL)/(3*sig))",
+            "Cpk_shift": "min((USL - mu1)/(3*sig), (mu1 - LSL)/(3*sig))"
+          },
+          "ensure": [
+            "wear_shift > base_shift + 0.003",
+            "mu1 < USL - 0.005",
+            "Cp >= 0.90",
+            "Cp <= 3.00",
+            "Cpk_shift > 0.25",
+            "Cpk_shift < Cpk_base"
+          ],
+          "stem": "An in-control CNC shaft turning process ($n = 5$, $d_2 = 2.326$) has average range $\\bar{R} = {{Rbar:4}}$ mm and baseline mean $\\bar{\\bar{X}} = {{mu0:4}}$ mm against an engineering tolerance of ${{nom:3}} \\pm {{tol:3}}$ mm ($LSL = {{LSL:3}}$ mm, $USL = {{USL:3}}$ mm). Later, insert wear shifts the mean to $\\mu_{\\text{shift}} = {{mu1:3}}$ mm while $\\hat{\\sigma}$ stays unchanged.",
+          "parts": [
+            {
+              "ask": "Estimate the individual part standard deviation $\\hat{\\sigma}$ in mm.",
+              "hint": "$\\hat{\\sigma} = \\bar{R} / d_2$.",
+              "work": "$\\hat{\\sigma} = {{Rbar:4}} / 2.326 = {{sig:5}}\\ \\text{mm}$.",
+              "answers": [
+                {
+                  "label": "sigma_hat",
+                  "value": "sig",
+                  "unit": "mm",
+                  "dp": 5
+                }
+              ]
+            },
+            {
+              "ask": "Compute the potential capability $C_p$ and baseline centered capability $C_{pk,\\text{base}}$.",
+              "hint": "$C_p = (USL - LSL)/(6\\hat{\\sigma})$ and $C_{pk} = \\min((USL - \\mu)/(3\\hat{\\sigma}), (\\mu - LSL)/(3\\hat{\\sigma}))$.",
+              "work": "$C_p = ({{USL:3}} - {{LSL:3}})/(6 \\times {{sig:5}}) = {{Cp:3}}$; $C_{pk,\\text{base}} = \\min(({{USL:3}} - {{mu0:4}})/(3 \\times {{sig:5}}), ({{mu0:4}} - {{LSL:3}})/(3 \\times {{sig:5}})) = {{Cpk_base:3}}$.",
+              "answers": [
+                {
+                  "label": "Cp",
+                  "value": "Cp",
+                  "unit": "",
+                  "dp": 2
+                },
+                {
+                  "label": "Cpk_base",
+                  "value": "Cpk_base",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Compute the shifted capability $C_{pk,\\text{shift}}$ after tool wear moves the mean to $\\mu_{\\text{shift}} = {{mu1:3}}$ mm.",
+              "hint": "Use the same $\\hat{\\sigma}$ with $\\mu_{\\text{shift}}$ in the $3\\hat{\\sigma}$ formula.",
+              "work": "$C_{pk,\\text{shift}} = \\min(({{USL:3}} - {{mu1:3}})/(3 \\times {{sig:5}}), ({{mu1:3}} - {{LSL:3}})/(3 \\times {{sig:5}})) = {{Cpk_shift:3}}$.",
+              "answers": [
+                {
+                  "label": "Cpk_shift",
+                  "value": "Cpk_shift",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SEP5",
+          "type": "numeric",
+          "vars": {
+            "D": {
+              "min": 160,
+              "max": 560,
+              "step": 40
+            },
+            "C": {
+              "pick": [
+                10,
+                15,
+                20,
+                25,
+                30
+              ]
+            },
+            "L1": {
+              "min": 0.45,
+              "max": 0.8,
+              "step": 0.05
+            },
+            "L2": {
+              "min": 0.15,
+              "max": 0.35,
+              "step": 0.05
+            },
+            "a1": {
+              "pick": [
+                0.1,
+                0.15,
+                0.2
+              ]
+            },
+            "a2": {
+              "pick": [
+                0.05,
+                0.1
+              ]
+            }
+          },
+          "calc": {
+            "lam": "D/8",
+            "L1h": "L1*8",
+            "L2h": "L2*8",
+            "N1_raw": "D*L1*(1 + a1)/C",
+            "N2_raw": "D*L2*(1 + a2)/C",
+            "N1": "round(N1_raw + 0.499999, 0)",
+            "N2": "round(N2_raw + 0.499999, 0)",
+            "WIPmax1": "N1*C",
+            "WIPmax2": "N2*C",
+            "WIPavg1": "lam*L1h",
+            "WIPavg2": "lam*L2h"
+          },
+          "ensure": [
+            "L1 > L2 + 0.15",
+            "abs(N1_raw - round(N1_raw, 0)) > 0.02",
+            "abs(N2_raw - round(N2_raw, 0)) > 0.02",
+            "N1 > N2 + 1"
+          ],
+          "stem": "A final-assembly line consumes stamped brackets at a steady demand rate $D = {{D}}$ units/day over an $8$-h shift ($\\lambda = {{lam:1}}$ units/h), using returnable totes of capacity $C = {{C}}$ units. Before SMED, replenishment lead time is $L_1 = {{L1:2}}$ day (${{L1h:1}}$ h) with safety factor $\\alpha_1 = {{a1:2}}$. After SMED, lead time drops to $L_2 = {{L2:2}}$ day (${{L2h:1}}$ h) with safety factor $\\alpha_2 = {{a2:2}}$.",
+          "parts": [
+            {
+              "ask": "Find the required number of Kanban containers before ($N_{\\text{kan},1}$) and after ($N_{\\text{kan},2}$) SMED (round each up to the next integer).",
+              "hint": "$N_{\\text{kan}} = \\lceil D L (1 + \\alpha) / C \\rceil$.",
+              "work": "Before: $\\lceil ({{D}})({{L1:2}})(1 + {{a1:2}}) / {{C}} \\rceil = \\lceil {{N1_raw:3}} \\rceil = {{N1:0}}$ containers; After: $\\lceil ({{D}})({{L2:2}})(1 + {{a2:2}}) / {{C}} \\rceil = \\lceil {{N2_raw:3}} \\rceil = {{N2:0}}$ containers.",
+              "answers": [
+                {
+                  "label": "N_kan,1",
+                  "value": "N1",
+                  "unit": "containers",
+                  "dp": 0
+                },
+                {
+                  "label": "N_kan,2",
+                  "value": "N2",
+                  "unit": "containers",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Find the maximum authorized Kanban inventory ($WIP_{\\max}$) before and after SMED in units.",
+              "hint": "$WIP_{\\max} = N_{\\text{kan}} C$.",
+              "work": "$WIP_{\\max,1} = {{N1:0}} \\times {{C}} = {{WIPmax1:0}}$ units; $WIP_{\\max,2} = {{N2:0}} \\times {{C}} = {{WIPmax2:0}}$ units.",
+              "answers": [
+                {
+                  "label": "WIP_max,1",
+                  "value": "WIPmax1",
+                  "unit": "units",
+                  "dp": 0
+                },
+                {
+                  "label": "WIP_max,2",
+                  "value": "WIPmax2",
+                  "unit": "units",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Find the average steady-state WIP via Little's Law before and after SMED in units.",
+              "hint": "$WIP_{\\text{avg}} = \\lambda L$ (with $\\lambda$ in units/h and $L$ in h).",
+              "work": "$WIP_{\\text{avg},1} = ({{lam:1}})({{L1h:1}}) = {{WIPavg1:1}}$ units; $WIP_{\\text{avg},2} = ({{lam:1}})({{L2h:1}}) = {{WIPavg2:1}}$ units.",
+              "answers": [
+                {
+                  "label": "WIP_avg,1",
+                  "value": "WIPavg1",
+                  "unit": "units",
+                  "dp": 1
+                },
+                {
+                  "label": "WIP_avg,2",
+                  "value": "WIPavg2",
+                  "unit": "units",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SEP6",
+          "type": "numeric",
+          "vars": {
+            "k": {
+              "pick": [
+                20,
+                25,
+                30
+              ]
+            },
+            "n": {
+              "pick": [
+                100,
+                150,
+                200,
+                250
+              ]
+            },
+            "dtot": {
+              "min": 80,
+              "max": 360,
+              "step": 10
+            }
+          },
+          "calc": {
+            "pbar": "dtot/(k*n)",
+            "sd": "sqrt(pbar*(1 - pbar)/n)",
+            "UCL_p": "pbar + 3*sd",
+            "LCL_p": "max(0, pbar - 3*sd)"
+          },
+          "ensure": [
+            "pbar >= 0.02",
+            "pbar <= 0.15",
+            "UCL_p < 0.35"
+          ],
+          "stem": "An inspection station checks $k = {{k}}$ consecutive production lots of size $n = {{n}}$ parts each using go/no-go gages and finds a total of $\\sum d_i = {{dtot}}$ nonconforming parts across all lots.",
+          "parts": [
+            {
+              "ask": "Compute the centerline fraction nonconforming $\\bar{p}$ (as a decimal).",
+              "hint": "$\\bar{p} = \\sum d_i / (k n)$.",
+              "work": "$\\bar{p} = {{dtot}} / ({{k}} \\times {{n}}) = {{pbar:4}}$.",
+              "answers": [
+                {
+                  "label": "p_bar",
+                  "value": "pbar",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Compute the $3\\sigma$ control limits $UCL_p$ and $LCL_p$ for the $p$ chart (clamp any negative $LCL_p$ to $0$).",
+              "hint": "$UCL_p, LCL_p = \\bar{p} \\pm 3\\sqrt{\\bar{p}(1 - \\bar{p})/n}$, with $LCL_p = \\max(0, \\dots)$.",
+              "work": "$\\sigma_p = \\sqrt{{{pbar:4}}(1 - {{pbar:4}})/{{n}}} = {{sd:5}}$; $UCL_p = {{pbar:4}} + 3({{sd:5}}) = {{UCL_p:4}}$; $LCL_p = \\max(0, {{pbar:4}} - 3({{sd:5}})) = {{LCL_p:4}}$.",
+              "answers": [
+                {
+                  "label": "UCL_p",
+                  "value": "UCL_p",
+                  "unit": "",
+                  "dp": 4
+                },
+                {
+                  "label": "LCL_p",
+                  "value": "LCL_p",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SEP7",
+          "type": "numeric",
+          "vars": {
+            "k": {
+              "pick": [
+                20,
+                25,
+                30
+              ]
+            },
+            "ctot": {
+              "min": 140,
+              "max": 450,
+              "step": 10
+            }
+          },
+          "calc": {
+            "cbar": "ctot/k",
+            "UCL_c": "cbar + 3*sqrt(cbar)",
+            "LCL_c": "max(0, cbar - 3*sqrt(cbar))"
+          },
+          "ensure": [
+            "cbar >= 5.0",
+            "cbar <= 22.0"
+          ],
+          "stem": "A powder-coating line inspects $k = {{k}}$ identical appliance panels and records a total of $\\sum c_i = {{ctot}}$ surface blemishes (pinholes, orange peel, and dust specks).",
+          "parts": [
+            {
+              "ask": "Compute the average defect count per panel $\\bar{c}$.",
+              "hint": "$\\bar{c} = \\sum c_i / k$.",
+              "work": "$\\bar{c} = {{ctot}} / {{k}} = {{cbar:2}}$ defects/panel.",
+              "answers": [
+                {
+                  "label": "c_bar",
+                  "value": "cbar",
+                  "unit": "defects/unit",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Compute the $3\\sigma$ control limits $UCL_c$ and $LCL_c$ for the $c$ chart (clamp any negative $LCL_c$ to $0$).",
+              "hint": "$UCL_c, LCL_c = \\bar{c} \\pm 3\\sqrt{\\bar{c}}$, with $LCL_c = \\max(0, \\dots)$.",
+              "work": "$UCL_c = {{cbar:2}} + 3\\sqrt{{{cbar:2}}} = {{UCL_c:2}}$; $LCL_c = \\max(0, {{cbar:2}} - 3\\sqrt{{{cbar:2}}}) = {{LCL_c:2}}$.",
+              "answers": [
+                {
+                  "label": "UCL_c",
+                  "value": "UCL_c",
+                  "unit": "defects/unit",
+                  "dp": 2
+                },
+                {
+                  "label": "LCL_c",
+                  "value": "LCL_c",
+                  "unit": "defects/unit",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "SET1",
+          "type": "recall",
+          "ask": "Almen strip intensity and coverage",
+          "reveal": "Almen intensity measures shot-peening kinetic energy via the arc height of a bowed spring-steel strip (Type N, A, or C); coverage is the percentage of target area indented at least once ($100\\%$ or $200\\%$)."
+        },
+        {
+          "id": "SET2",
+          "type": "recall",
+          "ask": "Throwing power (in electroplating)",
+          "reveal": "The ability of an electroplating bath to deposit a uniform coating thickness inside deep recesses and blind holes rather than concentrating only on sharp external corners."
+        },
+        {
+          "id": "SET3",
+          "type": "recall",
+          "ask": "Electroless (autocatalytic) plating",
+          "reveal": "Chemical reduction of metal ions onto a catalyzed surface using a dissolved reducing agent (such as sodium hypophosphite for $\\text{Ni-P}$) with no external DC power supply, giving uniform thickness inside deep bores and on sensitized non-conductors."
+        },
+        {
+          "id": "SET4",
+          "type": "recall",
+          "ask": "Anodizing of aluminum",
+          "reveal": "An electrolytic conversion process where the aluminum workpiece is the anode (+) in an acid bath (commonly $\\text{H}_2\\text{SO}_4$), growing a hard, porous $\\text{Al}_2\\text{O}_3$ layer that is dyed and hydrothermally sealed."
+        },
+        {
+          "id": "SET5",
+          "type": "recall",
+          "ask": "HVOF (High-Velocity Oxy-Fuel) thermal spraying",
+          "reveal": "A thermal-spray variant using a supersonic combustion jet ($> 1{,}000\\ \\text{m/s}$) to propel particles like $\\text{WC-Co}$ into ultra-dense ($< 1\\%$ porosity), compressive wear coatings."
+        },
+        {
+          "id": "SET6",
+          "type": "recall",
+          "ask": "SCARA robot",
+          "reveal": "Selective Compliance Assembly Robot Arm (`RRP` geometry): two parallel vertical-axis rotary joints providing horizontal compliance plus a stiff vertical $Z$-axis quill for fast vertical peg-in-hole assembly."
+        },
+        {
+          "id": "SET7",
+          "type": "recall",
+          "ask": "Group Technology (GT) and Production Flow Analysis (PFA)",
+          "reveal": "GT groups parts with similar design or manufacturing attributes into part families for dedicated U-shaped cells; PFA clusters a binary machine-part incidence matrix into block-diagonal cells and flags exceptional operations."
+        },
+        {
+          "id": "SET8",
+          "type": "recall",
+          "ask": "Flexible Manufacturing System (FMS) vs. CIM",
+          "reveal": "An FMS links CNC stations and automated material handling (AGVs/AS/RS) under a supervisory computer for mixed-model mid-volume production; CIM integrates CAD, CAPP, CAM/FMS, and MRP/ERP around a shared digital product database."
+        },
+        {
+          "id": "SET9",
+          "type": "recall",
+          "ask": "Digital Twin (Industry 4.0)",
+          "reveal": "A real-time physics-and-data virtual replica of a machine or production line fed by IIoT sensors to predict maintenance needs and simulate bottlenecks, thermal drift, or tool wear."
+        },
+        {
+          "id": "SET10",
+          "type": "recall",
+          "ask": "Common (chance) causes vs. assignable (special) causes of variation",
+          "reveal": "Common causes are inherent random fluctuations natural to a stable in-control machine; assignable causes are large identifiable disturbances (worn tool, loose fixture, wrong material lot) that shift the mean or widen scatter."
+        },
+        {
+          "id": "SET11",
+          "type": "recall",
+          "ask": "Jidoka (autonomation) and Poka-Yoke",
+          "reveal": "Jidoka is building machines that automatically detect defects and stop the line immediately; Poka-Yoke is low-cost physical mistake-proofing (asymmetric pins, sensors, torque counters) that prevents human errors at the source."
+        },
+        {
+          "id": "SET12",
+          "type": "recall",
+          "ask": "SMED (Single-Minute Exchange of Die) and 5S",
+          "reveal": "SMED cuts changeover time under $10\\ \\text{min}$ by separating internal from external setup, converting internal tasks to external, and streamlining clamping; 5S organizes the workplace via Sort, Set in order, Shine, Standardize, and Sustain."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "SEC1",
+          "type": "recall",
+          "ask": "Why does shot peening raise fatigue strength while grit blasting with angular alumina can hurt fatigue life?",
+          "reveal": "Shot peening uses smooth spherical media to induce deep compressive residual stress ($\\sigma_{\\text{res}} < 0$) that offsets applied tensile stress; angular grit cuts sharp micro-notches ($K_t$) that initiate fatigue cracks."
+        },
+        {
+          "id": "SEC2",
+          "type": "recall",
+          "ask": "Why must high-strength steels ($\\text{UTS} > 1{,}000\\ \\text{MPa}$) be baked promptly after acid pickling or electroplating?",
+          "reveal": "Atomic hydrogen diffuses into the steel lattice during pickling or cathodic plating and causes delayed brittle fracture (hydrogen embrittlement); baking at $190$ to $210\\ {}^\\circ\\text{C}$ for $2$ to $24\\ \\text{h}$ drives out the dissolved hydrogen."
+        },
+        {
+          "id": "SEC3",
+          "type": "recall",
+          "ask": "How does workpiece polarity differ between electroplating and aluminum anodizing?",
+          "reveal": "In electroplating, the workpiece is the cathode (-) so metal cations reduce onto it; in anodizing, the aluminum workpiece is the anode (+) so oxygen converts its surface into porous $\\text{Al}_2\\text{O}_3$."
+        },
+        {
+          "id": "SEC4",
+          "type": "recall",
+          "ask": "Why is a high-speed steel (HSS) twist drill coated with $\\text{TiN}$ by PVD rather than conventional thermal CVD?",
+          "reveal": "Thermal CVD runs at $800$ to $1{,}100\\ {}^\\circ\\text{C}$, above the HSS tempering range ($\\sim 540$ to $560\\ {}^\\circ\\text{C}$), softening the drill; PVD runs at $200$ to $500\\ {}^\\circ\\text{C}$, preserving hardness and sharp edges."
+        },
+        {
+          "id": "SEC5",
+          "type": "recall",
+          "ask": "How does hot-dip galvanizing keep protecting steel even when the zinc layer is scratched down to bare metal?",
+          "reveal": "Because zinc is anodic to iron in the galvanic series, it provides both barrier shielding and sacrificial cathodic protection, corroding preferentially instead of the exposed steel."
+        },
+        {
+          "id": "SEC6",
+          "type": "recall",
+          "ask": "What is the deciding operational difference between programmable automation and flexible automation?",
+          "reveal": "Programmable automation (stand-alone CNC/robots) requires physical changeover downtime between batches, whereas flexible automation (FMS) switches part programs and tooling automatically with near-zero lost changeover time."
+        },
+        {
+          "id": "SEC7",
+          "type": "recall",
+          "ask": "Why is an industrial robot's repeatability always tighter than its spatial accuracy?",
+          "reveal": "Repeatability ($\\pm 3\\sigma_{\\text{mech}}$) measures random scatter returning to a taught point, whereas accuracy ($\\frac{1}{2}CR_1 + 3\\sigma_{\\text{mech}}$) also includes quantization offset and systematic kinematic calibration errors."
+        },
+        {
+          "id": "SEC8",
+          "type": "recall",
+          "ask": "Why must you check the $R$ chart before interpreting the $\\bar{X}$ chart, and why should you never plot $USL/LSL$ on an $\\bar{X}$ chart?",
+          "reveal": "The $\\bar{X}$ limits depend on $\\bar{R}$, so an unstable $R$ chart invalidates them; also, $USL/LSL$ govern individual parts (spread $\\sigma$) while an $\\bar{X}$ chart plots subgroup averages (spread $\\sigma/\\sqrt{n}$)."
+        },
+        {
+          "id": "SEC9",
+          "type": "recall",
+          "ask": "Why does a Six Sigma process ($C_p = 2.00$) correspond to $3.4\\ \\text{DPMO}$ rather than $0.002\\ \\text{ppm}$?",
+          "reveal": "Motorola's empirical long-term model allows the process mean to drift by $\\pm 1.5\\sigma$, leaving a $4.5\\sigma$ one-sided margin ($C_{pk,\\text{long-term}} = 1.50$) whose normal tail probability is $3.4 \\times 10^{-6}$."
+        },
+        {
+          "id": "SEC10",
+          "type": "recall",
+          "ask": "In the Toyota Production System (TIMWOOD), which of the seven wastes is considered the worst and why?",
+          "reveal": "Overproduction (making parts earlier or in larger batches than downstream demand) is considered the worst because it directly triggers excess inventory, extra transportation, waiting, and hidden defects."
+        }
+      ]
+    }
+  ]
+}

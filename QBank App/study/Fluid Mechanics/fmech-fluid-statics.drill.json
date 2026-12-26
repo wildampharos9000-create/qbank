@@ -1,0 +1,718 @@
+{
+  "id": "fmech-fluid-statics",
+  "title": "Fluid Statics",
+  "lesson": "Fluid Statics",
+  "subject": "Fluid Mechanics",
+  "reviewer": "Fluid Statics - Reviewer",
+  "solvingGuide": "## Spot it\n- Pressure at depth, layered liquids, barometer/vacuum readings, or mixed units (kPa, psi, mm Hg, kg/cm^2, furlongs).\n- Manometers (piezometer, open U-tube, differential, inclined).\n- Hydrostatic force and center of pressure on plane gates, walls, dams, or curved arcs/domes.\n- Buoyancy (floating draft, apparent weight, two-liquid float, balloon lift) and floating stability (metacentric height GM).\n- Trapped air under water (diving bell, rising bubble) or rigid-body fluid motion (accelerating tank, rotating cylinder).\n\n## 3-Minute Steps\n1. Convert all lengths and pressures to one consistent system first (m and kPa, with $\\gamma_w = 9.81\\text{ kN/m}^3$, $p_{\\text{atm}} = 101.325\\text{ kPa}$).\n2. For pressure and manometers, walk from a known end: down adds $\\gamma h$, up subtracts $\\gamma h$, using vertical heights only.\n3. For plane surfaces, compute $F = \\gamma \\bar{h} A$ and $y_p = \\bar{y} + \\bar{I}/(A\\bar{y})$ along the slope; take moments about the hinge with the arm from hinge to CP.\n4. For curved surfaces, resolve into $F_H$ on the vertical projection and $F_V = \\gamma V_{\\text{above}}$ (real or imaginary up to the free surface).\n5. For buoyancy and stability, set $F_B = \\gamma_f V_{\\text{disp}} = W$, then check $\\overline{GM} = KB + I_{wl}/V_{\\text{disp}} - KG > 0$.\n6. For rigid-body motion, use $\\tan\\theta = a_x/(g+a_z)$ for translation and $z = \\omega^2 R^2/(2g)$ (wall $+z/2$, axis $-z/2$) for forced-vortex rotation.\n\n## Traps\n- Using gauge pressure in Boyle's law (always use absolute pressure for gases; use gauge for open-tank gates where atmosphere cancels).\n- Using slant length instead of vertical height in manometers, layers, or centroid depth $\\bar{h}$.\n- Taking $\\bar{I}$ about the surface line or base instead of the horizontal centroidal axis, or taking the gate moment arm to the centroid instead of the CP.\n- Forgetting to convert rpm to rad/s ($\\omega = 2\\pi N/60$) or forgetting that the rotating free surface rises only $z/2$ above the rest level at the wall.\n\n## Sanity check\n- Fresh water adds about $9.81\\text{ kPa}$ per metre of depth (about $1\\text{ atm}$ per $10.33\\text{ m}$); $760\\text{ mm Hg} = 101.325\\text{ kPa}$.\n- Center of pressure always lies below the centroid ($y_p > \\bar{y}$), approaching it at great depth.\n- A floating body has submerged fraction $\\text{SG}_b/\\text{SG}_f \\le 1$, and a wide, shallow-draft hull is more stable than a tall, narrow one.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "FS1F1",
+          "type": "recall",
+          "ask": "Hydraulic press force multiplication and stroke relation (for pistons of diameters $D_1$ and $D_2$ at the same level)",
+          "reveal": "$$F_2 = F_1 \\frac{A_2}{A_1} = F_1 \\left(\\frac{D_2}{D_1}\\right)^2, \\qquad s_2 = s_1 \\frac{A_1}{A_2} = s_1 \\left(\\frac{D_1}{D_2}\\right)^2$$ Work is conserved ($F_1 s_1 = F_2 s_2$) when friction is neglected."
+        },
+        {
+          "id": "FS1F2",
+          "type": "recall",
+          "ask": "Hydrostatic pressure equation and gauge pressure under layered immiscible liquids",
+          "reveal": "$$\\frac{dp}{dz} = -\\gamma, \\qquad p = p_0 + \\gamma_w \\sum_i \\text{SG}_i h_i$$ with $\\gamma_w = 9.81\\text{ kN/m}^3$ and each $h_i$ the vertical thickness of layer $i$."
+        },
+        {
+          "id": "FS1F3",
+          "type": "recall",
+          "ask": "Absolute pressure in terms of atmospheric pressure, gauge pressure, and vacuum pressure",
+          "reveal": "$$p_{\\text{abs}} = p_{\\text{atm}} + p_{\\text{gauge}} = p_{\\text{atm}} - p_{\\text{vac}}$$ Standard atmosphere is $101.325\\text{ kPa} = 760\\text{ mm Hg} = 14.696\\text{ psi} = 10.33\\text{ m H}_2\\text{O}$."
+        },
+        {
+          "id": "FS1F4",
+          "type": "recall",
+          "ask": "Isothermal atmosphere pressure-altitude relation",
+          "reveal": "$$p = p_0 \\exp\\left(-\\frac{g(z - z_0)}{RT}\\right) \\iff z - z_0 = \\frac{RT}{g} \\ln\\left(\\frac{p_0}{p}\\right)$$ with $T$ in K and $R = 287\\text{ J/(kg}\\cdot\\text{K)}$ for air."
+        },
+        {
+          "id": "FS1F5",
+          "type": "recall",
+          "ask": "Inclined-tube manometer pressure difference (including reservoir-to-tube area ratio $a/A$)",
+          "reveal": "$$\\Delta p = \\gamma_m L \\left(\\sin\\theta + \\frac{a}{A}\\right)$$ where $L$ is the meniscus travel along the tube inclined at $\\theta$ to the horizontal. For $A \\gg a$, $\\Delta p = \\gamma_m L \\sin\\theta$."
+        },
+        {
+          "id": "FS1F6",
+          "type": "recall",
+          "ask": "Resultant hydrostatic force on a submerged plane surface of area $A$",
+          "reveal": "$$F = \\gamma \\bar{h} A = p_c A$$ where $\\bar{h}$ is the vertical depth of the area's centroid below the free surface and $p_c$ is the gauge pressure at the centroid."
+        },
+        {
+          "id": "FS1F7",
+          "type": "recall",
+          "ask": "Center of pressure $y_p$ along an inclined plane surface (and vertical depth $h_p$)",
+          "reveal": "$$y_p = \\bar{y} + \\frac{\\bar{I}}{A\\bar{y}}, \\qquad h_p = \\bar{h} + \\frac{\\bar{I}\\sin^2\\theta}{A\\bar{h}}$$ where $\\bar{y} = \\bar{h}/\\sin\\theta$ is measured along the plane from the free-surface line and $\\bar{I}$ is the centroidal second moment of area."
+        },
+        {
+          "id": "FS1F8",
+          "type": "recall",
+          "ask": "Hydrostatic force and overturning moment per unit width on a vertical-faced dam retaining water of depth $H$",
+          "reveal": "$$F = \\frac{1}{2}\\gamma H^2 \\text{ (acting at } H/3 \\text{ above the base)}, \\qquad M = \\frac{\\gamma H^3}{6}$$ Units are $\\text{kN/m}$ for $F$ and $\\text{kN}\\cdot\\text{m/m}$ for $M$."
+        },
+        {
+          "id": "FS1F9",
+          "type": "recall",
+          "ask": "Horizontal, vertical, and resultant hydrostatic force on a curved surface",
+          "reveal": "$$F_H = \\gamma \\bar{h}_{\\text{proj}} A_{\\text{proj}}, \\qquad F_V = \\gamma V_{\\text{above}}, \\qquad F = \\sqrt{F_H^2 + F_V^2}, \\qquad \\tan\\alpha = \\frac{F_V}{F_H}$$ $V_{\\text{above}}$ is the liquid volume (real or imaginary) between the curved surface and the free surface."
+        },
+        {
+          "id": "FS1F10",
+          "type": "recall",
+          "ask": "Archimedes' buoyant force, apparent weight, and submerged fraction of a floating body",
+          "reveal": "$$F_B = \\gamma_f V_{\\text{disp}}, \\qquad W_{\\text{app}} = W - F_B, \\qquad \\frac{V_{\\text{disp}}}{V} = \\frac{\\text{SG}_b}{\\text{SG}_f} \\text{ (floating)}$$"
+        },
+        {
+          "id": "FS1F11",
+          "type": "recall",
+          "ask": "Metacentric height $\\overline{GM}$, metacentric radius $\\overline{BM}$, and small-angle righting moment $M_R$",
+          "reveal": "$$\\overline{BM} = \\frac{I_{wl}}{V_{\\text{disp}}}, \\qquad \\overline{GM} = KB + \\overline{BM} - KG, \\qquad M_R = W \\overline{GM} \\sin\\theta$$ For a rectangular barge of beam $b$ and draft $d$, $\\overline{BM} = b^2/(12d)$; for an upright cylinder of diameter $D$, $\\overline{BM} = D^2/(16d)$."
+        },
+        {
+          "id": "FS1F12",
+          "type": "recall",
+          "ask": "Free-surface tilt under linear acceleration $(a_x, a_z)$ and forced-vortex paraboloid rise in an open cylinder",
+          "reveal": "$$\\tan\\theta = \\frac{a_x}{g + a_z}, \\qquad z = \\frac{\\omega^2 R^2}{2g}, \\qquad h_{\\text{wall}} = h_0 + \\frac{z}{2}, \\qquad h_{\\text{axis}} = h_0 - \\frac{z}{2}$$ with $\\omega = 2\\pi N/60$ for $N$ in rpm."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "FS1P1",
+          "type": "numeric",
+          "vars": {
+            "h_w": {
+              "min": 1.5,
+              "max": 5.0,
+              "step": 0.25
+            },
+            "h_oil": {
+              "min": 1.0,
+              "max": 4.0,
+              "step": 0.2
+            },
+            "sg_oil": {
+              "pick": [
+                0.75,
+                0.78,
+                0.8,
+                0.82,
+                0.85,
+                0.88,
+                0.9
+              ]
+            }
+          },
+          "calc": {
+            "gw": "9.81",
+            "patm": "101.325",
+            "p_g": "gw * (sg_oil * h_oil + h_w)",
+            "p_abs": "p_g + patm"
+          },
+          "ensure": [
+            "p_g > 15",
+            "p_g < 120"
+          ],
+          "stem": "An open tank holds {{h_w:2}} m of water ($\\gamma_w = 9.81\\text{ kN/m}^3$) covered by {{h_oil:1}} m of oil with specific gravity {{sg_oil:2}}. Take $p_{\\text{atm}} = 101.325\\text{ kPa}$.",
+          "parts": [
+            {
+              "ask": "Find the gauge pressure at the bottom of the tank in kPa.",
+              "hint": "$p_{\\text{gauge}} = \\gamma_w (\\text{SG}_{\\text{oil}} h_{\\text{oil}} + h_w)$",
+              "work": "$p_{\\text{gauge}} = 9.81[({{sg_oil:2}})({{h_oil:1}}) + (1.00)({{h_w:2}})] = {{p_g:2}}\\text{ kPa}$",
+              "answers": [
+                {
+                  "label": "p_gauge",
+                  "value": "p_g",
+                  "unit": "kPa",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the absolute pressure at the bottom of the tank in kPa.",
+              "hint": "$p_{\\text{abs}} = p_{\\text{gauge}} + p_{\\text{atm}}$",
+              "work": "$p_{\\text{abs}} = {{p_g:2}} + 101.325 = {{p_abs:2}}\\text{ kPa}$",
+              "answers": [
+                {
+                  "label": "p_abs",
+                  "value": "p_abs",
+                  "unit": "kPa",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FS1P2",
+          "type": "numeric",
+          "vars": {
+            "sg_oil": {
+              "pick": [
+                0.8,
+                0.82,
+                0.84,
+                0.86,
+                0.88,
+                0.9
+              ]
+            },
+            "h_A": {
+              "min": 0.25,
+              "max": 0.65,
+              "step": 0.05
+            },
+            "h_m": {
+              "min": 0.15,
+              "max": 0.45,
+              "step": 0.02
+            },
+            "h_B": {
+              "min": 0.2,
+              "max": 0.55,
+              "step": 0.05
+            }
+          },
+          "calc": {
+            "gw": "9.81",
+            "sg_m": "13.6",
+            "dp": "gw * (sg_m * h_m + sg_oil * h_B - h_A)"
+          },
+          "ensure": [
+            "dp > 10",
+            "dp < 80"
+          ],
+          "stem": "Pipe A carries water and pipe B carries oil (SG = {{sg_oil:2}}). A mercury (SG = 13.6) differential manometer connects them: the left mercury interface is {{h_A:2}} m below A's centre, the right mercury interface is {{h_m:2}} m higher than the left interface, and pipe B's centre is {{h_B:2}} m above the right mercury interface.",
+          "parts": [
+            {
+              "ask": "Find the pressure difference $p_A - p_B$ in kPa.",
+              "hint": "Walk from A to B: $p_A + \\gamma_w h_A - \\gamma_m h_m - \\gamma_{\\text{oil}} h_B = p_B$.",
+              "work": "$p_A - p_B = 9.81[13.6({{h_m:2}}) + {{sg_oil:2}}({{h_B:2}}) - {{h_A:2}}] = {{dp:2}}\\text{ kPa}$",
+              "answers": [
+                {
+                  "label": "p_A - p_B",
+                  "value": "dp",
+                  "unit": "kPa",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FS1P3",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "min": 1.2,
+              "max": 2.6,
+              "step": 0.2
+            },
+            "b": {
+              "min": 0.8,
+              "max": 2.0,
+              "step": 0.2
+            },
+            "theta": {
+              "pick": [
+                30,
+                40,
+                45,
+                50,
+                60,
+                70
+              ]
+            },
+            "d_top": {
+              "min": 1.2,
+              "max": 3.6,
+              "step": 0.3
+            }
+          },
+          "calc": {
+            "gw": "9.81",
+            "A": "b * L",
+            "hbar": "d_top + (L / 2) * sind(theta)",
+            "F": "gw * hbar * A",
+            "ybar": "hbar / sind(theta)",
+            "Ibar": "b * L^3 / 12",
+            "e": "Ibar / (A * ybar)",
+            "yp": "ybar + e",
+            "y_bot": "d_top / sind(theta) + L",
+            "arm": "y_bot - yp",
+            "P": "F * arm / L"
+          },
+          "ensure": [
+            "F > 15",
+            "F < 250",
+            "arm > 0.3"
+          ],
+          "stem": "A rectangular gate {{L:1}} m long (down the slope) and {{b:1}} m wide is inclined at {{theta}} deg to the horizontal under fresh water ($\\gamma = 9.81\\text{ kN/m}^3$). Its top edge is {{d_top:1}} m vertically below the free surface, and it is hinged along its bottom edge.",
+          "parts": [
+            {
+              "ask": "Find the resultant hydrostatic force $F$ on the gate in kN.",
+              "hint": "$\\bar{h} = d_{\\text{top}} + (L/2)\\sin\\theta$, then $F = \\gamma \\bar{h} A$.",
+              "work": "$\\bar{h} = {{d_top:1}} + ({{L:1}}/2)\\sin({{theta}}^\\circ) = {{hbar:3}}\\text{ m}$; $F = 9.81({{hbar:3}})({{A:2}}) = {{F:2}}\\text{ kN}$",
+              "answers": [
+                {
+                  "label": "F",
+                  "value": "F",
+                  "unit": "kN",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the normal force $P$ at the top edge needed to open the gate, in kN.",
+              "hint": "Find $y_p = \\bar{y} + \\bar{I}/(A\\bar{y})$ along the slope, get the arm $y_{\\text{bot}} - y_p$ from the bottom hinge, and take moments: $P L = F (y_{\\text{bot}} - y_p)$.",
+              "work": "$\\bar{y} = {{ybar:3}}\\text{ m}$, $e = {{e:4}}\\text{ m}$, $y_p = {{yp:3}}\\text{ m}$, $\\text{arm} = {{arm:3}}\\text{ m}$; $P = ({{F:2}})({{arm:3}})/({{L:1}}) = {{P:2}}\\text{ kN}$",
+              "answers": [
+                {
+                  "label": "P",
+                  "value": "P",
+                  "unit": "kN",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FS1P4",
+          "type": "numeric",
+          "vars": {
+            "R": {
+              "min": 1.0,
+              "max": 3.5,
+              "step": 0.25
+            },
+            "b": {
+              "min": 1.5,
+              "max": 5.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "gw": "9.81",
+            "FH": "gw * (R / 2) * (R * b)",
+            "FV": "gw * (pi * R^2 * b / 4)",
+            "F": "sqrt(FH^2 + FV^2)"
+          },
+          "ensure": [
+            "F > 15",
+            "F < 700"
+          ],
+          "stem": "A quarter-circle curved gate of radius {{R:2}} m and width {{b:1}} m holds fresh water ($\\gamma = 9.81\\text{ kN/m}^3$) whose free surface is level with the top edge of the gate, with water resting above the curved face.",
+          "parts": [
+            {
+              "ask": "Find the horizontal and vertical force components $F_H$ and $F_V$ in kN.",
+              "hint": "$F_H = \\gamma (R/2)(Rb)$ on the vertical projection; $F_V = \\gamma (\\frac{1}{4}\\pi R^2 b)$.",
+              "work": "$F_H = 9.81({{R:2}}/2)({{R:2}})({{b:1}}) = {{FH:2}}\\text{ kN}$; $F_V = 9.81(\\frac{\\pi}{4} {{R:2}}^2 {{b:1}}) = {{FV:2}}\\text{ kN}$",
+              "answers": [
+                {
+                  "label": "F_H",
+                  "value": "FH",
+                  "unit": "kN",
+                  "dp": 2
+                },
+                {
+                  "label": "F_V",
+                  "value": "FV",
+                  "unit": "kN",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the magnitude of the resultant hydrostatic force $F$ in kN.",
+              "hint": "$F = \\sqrt{F_H^2 + F_V^2}$",
+              "work": "$F = \\sqrt{{{FH:2}}^2 + {{FV:2}}^2} = {{F:2}}\\text{ kN}$",
+              "answers": [
+                {
+                  "label": "F",
+                  "value": "F",
+                  "unit": "kN",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FS1P5",
+          "type": "numeric",
+          "vars": {
+            "W_air": {
+              "min": 65,
+              "max": 160,
+              "step": 5
+            },
+            "W_w": {
+              "min": 18,
+              "max": 60,
+              "step": 2
+            }
+          },
+          "calc": {
+            "FB": "W_air - W_w",
+            "V_L": "FB / 9.81",
+            "SG": "W_air / FB"
+          },
+          "ensure": [
+            "FB >= 12",
+            "SG >= 1.3",
+            "SG <= 9.5"
+          ],
+          "stem": "A solid metal part weighs {{W_air}} N in air and {{W_w}} N when fully submerged and suspended in fresh water ($\\gamma_w = 9.81\\text{ kN/m}^3$).",
+          "parts": [
+            {
+              "ask": "Find the volume of the part in litres (L).",
+              "hint": "$F_B = W_{\\text{air}} - W_{\\text{water}}$ and $V = F_B / \\gamma_w$ (note $1\\text{ m}^3 = 1000\\text{ L}$, so $V\\text{ [L]} = F_B\\text{ [N]} / 9.81$).",
+              "work": "$F_B = {{W_air}} - {{W_w}} = {{FB}}\\text{ N}$; $V = {{FB}}/9.81 = {{V_L:2}}\\text{ L}$",
+              "answers": [
+                {
+                  "label": "V",
+                  "value": "V_L",
+                  "unit": "L",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the specific gravity (SG) of the part.",
+              "hint": "$\\text{SG} = W_{\\text{air}} / F_B$",
+              "work": "$\\text{SG} = {{W_air}} / {{FB}} = {{SG:2}}$",
+              "answers": [
+                {
+                  "label": "SG",
+                  "value": "SG",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FS1P6",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "min": 1.5,
+              "max": 3.5,
+              "step": 0.25
+            },
+            "d": {
+              "min": 6.0,
+              "max": 18.0,
+              "step": 1.0
+            }
+          },
+          "calc": {
+            "gw": "9.81",
+            "patm": "101.325",
+            "B": "patm + gw * (d + L)",
+            "C": "gw * d * L",
+            "x": "(B - sqrt(B^2 - 4 * gw * C)) / (2 * gw)",
+            "p_air": "patm + gw * (d - x)"
+          },
+          "ensure": [
+            "x > 0.3",
+            "x < L - 0.2"
+          ],
+          "stem": "An open-bottomed cylindrical diving bell {{L:2}} m high is lowered, mouth down, until its rim is {{d:1}} m below the free surface of fresh water ($\\gamma = 9.81\\text{ kN/m}^3$). The trapped air starts at $p_{\\text{atm}} = 101.325\\text{ kPa}$ and compresses isothermally.",
+          "parts": [
+            {
+              "ask": "Find the height $x$ (in m) by which water rises inside the bell.",
+              "hint": "Combine $p = p_{\\text{atm}} + \\gamma(d - x)$ with Boyle's law $p(L - x) = p_{\\text{atm}} L$ and solve the quadratic for $x < L$.",
+              "work": "$9.81 x^2 - {{B:3}} x + {{C:2}} = 0 \\implies x = {{x:3}}\\text{ m}$",
+              "answers": [
+                {
+                  "label": "x",
+                  "value": "x",
+                  "unit": "m",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the final absolute pressure of the trapped air in kPa.",
+              "hint": "$p = p_{\\text{atm}} + \\gamma(d - x)$",
+              "work": "$p = 101.325 + 9.81({{d:1}} - {{x:3}}) = {{p_air:2}}\\text{ kPa}$",
+              "answers": [
+                {
+                  "label": "p",
+                  "value": "p_air",
+                  "unit": "kPa",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FS1P7",
+          "type": "numeric",
+          "vars": {
+            "D": {
+              "min": 0.6,
+              "max": 1.6,
+              "step": 0.1
+            },
+            "H": {
+              "min": 0.5,
+              "max": 1.5,
+              "step": 0.1
+            },
+            "SG": {
+              "pick": [
+                0.45,
+                0.5,
+                0.55,
+                0.6,
+                0.65,
+                0.7,
+                0.75,
+                0.8
+              ]
+            }
+          },
+          "calc": {
+            "d": "SG * H",
+            "KB": "d / 2",
+            "KG": "H / 2",
+            "BM": "D^2 / (16 * d)",
+            "GM": "KB + BM - KG"
+          },
+          "ensure": [
+            "abs(GM) > 0.015"
+          ],
+          "stem": "A homogeneous solid circular cylinder of diameter {{D:1}} m, length {{H:1}} m, and specific gravity {{SG:2}} floats upright in fresh water with its axis vertical.",
+          "parts": [
+            {
+              "ask": "Find the submerged draft $d$ (in m) and the metacentric radius $\\overline{BM}$ (in m).",
+              "hint": "$d = \\text{SG} \\cdot H$ and $\\overline{BM} = I_{wl}/V_{\\text{disp}} = D^2/(16d)$.",
+              "work": "$d = ({{SG:2}})({{H:1}}) = {{d:3}}\\text{ m}$; $\\overline{BM} = {{D:1}}^2 / [16({{d:3}})] = {{BM:4}}\\text{ m}$",
+              "answers": [
+                {
+                  "label": "d",
+                  "value": "d",
+                  "unit": "m",
+                  "dp": 3
+                },
+                {
+                  "label": "BM",
+                  "value": "BM",
+                  "unit": "m",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find the metacentric height $\\overline{GM}$ in m (negative means unstable).",
+              "hint": "$\\overline{GM} = KB + \\overline{BM} - KG$, with $KB = d/2$ and $KG = H/2$.",
+              "work": "$\\overline{GM} = {{KB:3}} + {{BM:4}} - {{KG:3}} = {{GM:3}}\\text{ m}$",
+              "answers": [
+                {
+                  "label": "GM",
+                  "value": "GM",
+                  "unit": "m",
+                  "dp": 3,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FS1P8",
+          "type": "numeric",
+          "vars": {
+            "D": {
+              "min": 0.4,
+              "max": 1.0,
+              "step": 0.05
+            },
+            "h0": {
+              "min": 0.4,
+              "max": 0.9,
+              "step": 0.05
+            },
+            "fb": {
+              "min": 0.15,
+              "max": 0.45,
+              "step": 0.05
+            }
+          },
+          "calc": {
+            "g": "9.81",
+            "R": "D / 2",
+            "H": "h0 + fb",
+            "z": "2 * fb",
+            "omega": "sqrt(2 * g * z) / R",
+            "N": "omega * 60 / (2 * pi)"
+          },
+          "ensure": [
+            "fb <= h0 - 0.05"
+          ],
+          "stem": "An open vertical cylinder of diameter {{D:2}} m and height {{H:2}} m contains water to a rest depth of {{h0:2}} m. It is spun about its vertical axis until the water just reaches the top rim.",
+          "parts": [
+            {
+              "ask": "Find the required angular velocity $\\omega$ in rad/s.",
+              "hint": "The wall rises by $z/2 = H - h_0$, so total paraboloid depth is $z = 2(H - h_0) = \\omega^2 R^2 / (2g)$.",
+              "work": "$z = 2({{H:2}} - {{h0:2}}) = {{z:2}}\\text{ m}$; $\\omega = \\sqrt{2(9.81)({{z:2}})} / ({{R:3}}) = {{omega:2}}\\text{ rad/s}$",
+              "answers": [
+                {
+                  "label": "omega",
+                  "value": "omega",
+                  "unit": "rad/s",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the rotational speed $N$ in rpm.",
+              "hint": "$N = 60\\omega / (2\\pi)$",
+              "work": "$N = 60({{omega:2}}) / (2\\pi) = {{N:1}}\\text{ rpm}$",
+              "answers": [
+                {
+                  "label": "N",
+                  "value": "N",
+                  "unit": "rpm",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "FS1T1",
+          "type": "recall",
+          "ask": "Pascal's law",
+          "reveal": "At any point in a fluid at rest, the pressure is the same in all directions; a pressure applied to a confined static fluid is transmitted undiminished to every point in the fluid and to the container walls."
+        },
+        {
+          "id": "FS1T2",
+          "type": "recall",
+          "ask": "Hydrostatic paradox",
+          "reveal": "The fact that hydrostatic pressure and force on a flat horizontal base depend only on liquid depth, specific weight, and base area ($p = \\gamma h$, $F = \\gamma h A$), regardless of the vessel's shape or total liquid weight."
+        },
+        {
+          "id": "FS1T3",
+          "type": "recall",
+          "ask": "Pressure head",
+          "reveal": "The height $h = p/\\gamma$ of a static column of a given liquid that would produce the pressure $p$."
+        },
+        {
+          "id": "FS1T4",
+          "type": "recall",
+          "ask": "Gauge pressure vs. vacuum pressure",
+          "reveal": "Gauge pressure is measured relative to local atmospheric pressure (positive above it); vacuum pressure is the amount by which a pressure lies below local atmospheric pressure ($p_{\\text{abs}} = p_{\\text{atm}} - p_{\\text{vac}}$)."
+        },
+        {
+          "id": "FS1T5",
+          "type": "recall",
+          "ask": "Piezometer",
+          "reveal": "An open vertical tube connected to a liquid container or pipe that measures moderate positive gauge pressure directly as a liquid column height $h = p/\\gamma$ (unsuitable for gases or high pressures)."
+        },
+        {
+          "id": "FS1T6",
+          "type": "recall",
+          "ask": "Center of pressure (CP)",
+          "reveal": "The point on a submerged surface through which the resultant hydrostatic pressure force acts; on a vertical or inclined plane surface it always lies below the centroid."
+        },
+        {
+          "id": "FS1T7",
+          "type": "recall",
+          "ask": "Pressure prism",
+          "reveal": "The 3D geometric solid formed by plotting hydrostatic pressure normal to a submerged plane surface; its volume equals the resultant force and its centroid locates the center of pressure."
+        },
+        {
+          "id": "FS1T8",
+          "type": "recall",
+          "ask": "Center of buoyancy (B)",
+          "reveal": "The centroid of the displaced fluid volume, through which the upward buoyant force acts."
+        },
+        {
+          "id": "FS1T9",
+          "type": "recall",
+          "ask": "Metacenter (M) and metacentric height ($\\overline{GM}$)",
+          "reveal": "The metacenter M is the intersection of the vertical line through the shifted center of buoyancy with the body's symmetry axis for a small heel; $\\overline{GM}$ is the distance from the center of gravity G to M (positive for stability)."
+        },
+        {
+          "id": "FS1T10",
+          "type": "recall",
+          "ask": "Forced vortex",
+          "reveal": "Rigid-body rotation of a fluid at constant angular velocity $\\omega$ ($v = \\omega r$) with zero shear stress, producing a paraboloid of revolution as its free surface."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "FS1C1",
+          "type": "recall",
+          "ask": "Why can a fluid at rest not carry any shear stress, and what does this imply about the force on a submerged surface?",
+          "reveal": "Any shear stress causes a fluid to deform continuously, contradicting rest. Therefore, pressure is purely normal and compressive, so the hydrostatic force on any surface element acts perpendicular to that surface."
+        },
+        {
+          "id": "FS1C2",
+          "type": "recall",
+          "ask": "Why does the center of pressure lie below the centroid on a vertical or inclined plane plate, and what happens to the eccentricity $e = \\bar{I}/(A\\bar{y})$ as the plate is submerged deeper?",
+          "reveal": "Pressure increases linearly with depth, weighting the lower portion of the area more heavily than the upper portion. As $\\bar{y}$ increases, $e = \\bar{I}/(A\\bar{y})$ shrinks toward zero, so the CP moves closer to the centroid."
+        },
+        {
+          "id": "FS1C3",
+          "type": "recall",
+          "ask": "If the water depth behind a vertical-faced dam doubles from $H$ to $2H$, by what factors do the hydrostatic force and the overturning moment about the base increase?",
+          "reveal": "Force $F = \\frac{1}{2}\\gamma H^2$ scales as $H^2$ (factor of 4), while overturning moment $M = \\gamma H^3/6$ scales as $H^3$ (factor of 8)."
+        },
+        {
+          "id": "FS1C4",
+          "type": "recall",
+          "ask": "How do you determine the vertical hydrostatic force $F_V$ on a curved surface when the liquid lies underneath the surface rather than above it?",
+          "reveal": "$F_V$ equals the weight of the imaginary column of liquid extending from the curved surface up to the free surface (or its horizontal extension), and it acts upward through the centroid of that imaginary volume."
+        },
+        {
+          "id": "FS1C5",
+          "type": "recall",
+          "ask": "When a ship sails from seawater (SG 1.025) into fresh water (SG 1.00), how do its buoyant force and draft change?",
+          "reveal": "The buoyant force stays unchanged because it still equals the ship's weight ($F_B = W$). Because fresh water is less dense, the ship must displace a larger volume and therefore sinks deeper (larger draft)."
+        },
+        {
+          "id": "FS1C6",
+          "type": "recall",
+          "ask": "Compare the stability criteria for a fully submerged body and a floating body in terms of G, B, and M.",
+          "reveal": "A fully submerged body has a fixed displaced volume so B cannot shift; it is stable only if G lies below B. A floating body can be stable even with G above B as long as the metacenter M lies above G ($\\overline{GM} > 0$)."
+        },
+        {
+          "id": "FS1C7",
+          "type": "recall",
+          "ask": "A sealed bottle completely full of water contains one small air bubble and accelerates forward. Which way does the bubble move relative to the bottle, and why?",
+          "reveal": "Forward. From $\\nabla p = \\rho(\\vec{g} - \\vec{a})$, pressure increases toward the rear of the bottle, so the less dense air bubble is pushed toward the lower-pressure front."
+        },
+        {
+          "id": "FS1C8",
+          "type": "recall",
+          "ask": "Why do we use gauge pressure for hydrostatic forces on open-tank gates, but absolute pressure for trapped-air (diving bell) problems?",
+          "reveal": "On an open-tank gate, atmospheric pressure acts on both sides and cancels out, leaving gauge pressure. In trapped-air problems, Boyle's law ($pV = \\text{const}$) is an ideal-gas relation that holds only with absolute pressure."
+        }
+      ]
+    }
+  ]
+}

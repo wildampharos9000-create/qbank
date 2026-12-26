@@ -1,0 +1,863 @@
+{
+  "id": "mfg-powder-metallurgy-polymer-and",
+  "title": "Powder Metallurgy, Polymer, and Composite Processing",
+  "lesson": "Powder Metallurgy, Polymer, and Composite Processing",
+  "subject": "Manufacturing and Industrial Processes",
+  "reviewer": "Powder Metallurgy, Polymer, and Composite Processing - Reviewer",
+  "solvingGuide": "## Spot it\n- PM compaction: apparent density, green density, compression ratio, fill depth, punch area, or linear sintering shrinkage.\n- Extrusion: barrel diameter $D$, channel depth $H_c$, helix angle $\\theta$, rpm $N$, melt viscosity $\\eta$, die $d_d, L_d$.\n- Injection molding: number of cavities, projected area, cavity pressure, runner percentage, clamping tonnage, or mold shrinkage $S$.\n- Composites: fiber/matrix masses and densities, measured density $\\rho_c$, void fraction $V_v$, Rule of Mixtures ($E_L, E_T$), or mandrel winding angle $\\alpha$.\n\n## 3-Minute Steps\n1. **PM:** $CR = \\rho_g/\\rho_a$, $H_0 = CR \\cdot H_{f,g}$; scale sintered dimensions up to green via $L_g = L_s/(1-s)$; $F_c = p_c A_p$ using green punch area.\n2. **Extrusion:** Convert $N$ to rev/s ($N/60$) and lengths to meters; compute $Q_d$, $K_s$, $K_d$; solve $p_{\\text{op}} = Q_d/(K_s+K_d)$ and $Q_{\\text{op}} = K_d p_{\\text{op}}$.\n3. **Injection:** $A_{\\text{proj}} = n_{\\text{cav}} A_{\\text{part}}(1+f_{\\text{runner}})$; $F_{\\text{clamp}} = SF \\cdot p_{\\text{cav}} A_{\\text{proj}}$; divide N by $9806.65$ for metric tonnes; $L_{\\text{mold}} = L_{\\text{part}}/(1-S)$.\n4. **Composites:** Find $W_f, W_m$, then $1/\\rho_{ct} = W_f/\\rho_f + W_m/\\rho_m$, $V_f = W_f(\\rho_c/\\rho_f)$, $V_v = 1 - V_f - V_m$, and $E_L = E_f V_f + E_m V_m$.\n5. **Filament winding:** $v_{\\text{circ}} = \\pi D N / 60$ and $\\tan\\alpha = v_{\\text{circ}} / v_{\\text{carr}}$ with $\\alpha$ measured from the mandrel axis.\n\n## Traps\n- Leaving extruder $N$ in rpm instead of rev/s inflates $Q_d$ by $60\\times$.\n- Using 3D surface area instead of projected area (with runners) for injection clamping force.\n- Plugging weight fraction $W_f$ into Rule of Mixtures instead of volume fraction $V_f$.\n- Higher mesh number means finer powder ($325$ mesh is finer than $100$ mesh).\n\n## Sanity check\n- PM $CR$ is usually $2.0$ to $3.0$; volumetric shrinkage is close to $3s$.\n- Extruder $Q_{\\text{op}}$ is strictly between $0$ and $Q_d$ (typically $50\\%$ to $85\\%$ of $Q_d$).\n- Composite $\\rho_c \\le \\rho_{ct}$ (so $V_v \\ge 0$); optimum pressure-vessel winding angle is $54.7^\\circ$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "PM1F1",
+          "type": "recall",
+          "ask": "Clear sieve opening $S$ in terms of mesh number $M$ and wire diameter $t_w$",
+          "reveal": "$$S = \\frac{1}{M} - t_w$$ with $M$ in $\\text{in}^{-1}$ and $S, t_w$ in inches. Higher mesh number means finer particles."
+        },
+        {
+          "id": "PM1F2",
+          "type": "recall",
+          "ask": "Hausner ratio ($HR$) and Carr compressibility index ($CI$) from apparent density $\\rho_a$ and tap density $\\rho_{\\text{tap}}$",
+          "reveal": "$$HR = \\frac{\\rho_{\\text{tap}}}{\\rho_a}, \\qquad CI = \\left(1 - \\frac{\\rho_a}{\\rho_{\\text{tap}}}\\right)\\times 100\\%$$ Free-flowing powders have $HR < 1.25$."
+        },
+        {
+          "id": "PM1F3",
+          "type": "recall",
+          "ask": "PM die compaction compression ratio ($CR$) and compaction force ($F_c$)",
+          "reveal": "$$CR = \\frac{H_0}{H_f} = \\frac{\\rho_g}{\\rho_a}, \\qquad F_c = p_c A_p$$ where $H_0$ is loose fill depth, $H_f$ is green height, $p_c$ is compaction pressure (MPa), and $A_p$ is green projected punch area ($\\text{mm}^2$)."
+        },
+        {
+          "id": "PM1F4",
+          "type": "recall",
+          "ask": "Isotropic PM sintering linear and volumetric shrinkage relations ($L_s, V_s$) for linear shrinkage $s$",
+          "reveal": "$$L_s = L_g(1 - s), \\qquad V_s = V_g(1 - s)^3 \\approx V_g(1 - 3s)$$ Conventional PM has $s = 1\\%$ to $4\\%$; MIM has $s = 15\\%$ to $20\\%$."
+        },
+        {
+          "id": "PM1F5",
+          "type": "recall",
+          "ask": "Power-law shear stress ($\\tau$) and apparent viscosity ($\\eta_a$) for a shear-thinning polymer melt",
+          "reveal": "$$\\tau = K \\dot{\\gamma}^n, \\qquad \\eta_a = K \\dot{\\gamma}^{n - 1} \\qquad (0 < n < 1)$$ where $K$ is the consistency index ($\\text{Pa}\\cdot\\text{s}^n$) and $\\dot{\\gamma}$ is shear rate ($\\text{s}^{-1}$)."
+        },
+        {
+          "id": "PM1F6",
+          "type": "recall",
+          "ask": "Single-screw extruder drag flow ($Q_d$) in the metering zone",
+          "reveal": "$$Q_d = \\frac{1}{2}\\pi^2 D^2 N H_c \\sin\\theta \\cos\\theta$$ with $D, H_c$ in m, $N$ in rev/s, and $\\theta$ as the flight helix angle."
+        },
+        {
+          "id": "PM1F7",
+          "type": "recall",
+          "ask": "Extruder screw back-flow conductance ($K_s$) and circular capillary die conductance ($K_d$)",
+          "reveal": "$$K_s = \\frac{\\pi D H_c^3 \\sin^2\\theta}{12 \\eta L_m}, \\qquad K_d = \\frac{\\pi d_d^4}{128 \\eta L_d}$$ both in $\\text{m}^3/(\\text{s}\\cdot\\text{Pa})$ with lengths in m and viscosity $\\eta$ in $\\text{Pa}\\cdot\\text{s}$."
+        },
+        {
+          "id": "PM1F8",
+          "type": "recall",
+          "ask": "Single-screw extruder operating head pressure ($p_{\\text{op}}$) and net volumetric throughput ($Q_{\\text{op}}$)",
+          "reveal": "$$p_{\\text{op}} = \\frac{Q_d}{K_s + K_d}, \\qquad Q_{\\text{op}} = K_d p_{\\text{op}} = \\frac{Q_d K_d}{K_s + K_d}$$"
+        },
+        {
+          "id": "PM1F9",
+          "type": "recall",
+          "ask": "Injection molding clamping force ($F_{\\text{clamp}}$) and mold cavity dimension ($L_{\\text{mold}}$) for shrinkage $S$",
+          "reveal": "$$F_{\\text{clamp}} = SF \\cdot p_{\\text{cav}} A_{\\text{proj}}, \\qquad L_{\\text{mold}} = \\frac{L_{\\text{part}}}{1 - S}$$ where $A_{\\text{proj}}$ is total projected area of cavities plus runners and sprue."
+        },
+        {
+          "id": "PM1F10",
+          "type": "recall",
+          "ask": "Theoretical void-free composite density ($\\rho_{ct}$) from fiber and matrix weight fractions ($W_f, W_m$)",
+          "reveal": "$$\\frac{1}{\\rho_{ct}} = \\frac{W_f}{\\rho_f} + \\frac{W_m}{\\rho_m}$$ with $W_f + W_m = 1$ and densities in $\\text{g/cm}^3$."
+        },
+        {
+          "id": "PM1F11",
+          "type": "recall",
+          "ask": "Composite fiber volume fraction ($V_f$), void fraction ($V_v$), and longitudinal/transverse Rule of Mixtures ($E_L, E_T$)",
+          "reveal": "$$V_f = W_f \\frac{\\rho_c}{\\rho_f}, \\qquad V_v = 1 - (V_f + V_m) = \\frac{\\rho_{ct} - \\rho_c}{\\rho_{ct}}, \\qquad E_L = E_f V_f + E_m V_m, \\qquad \\frac{1}{E_T} = \\frac{V_f}{E_f} + \\frac{V_m}{E_m}$$"
+        },
+        {
+          "id": "PM1F12",
+          "type": "recall",
+          "ask": "Filament winding helical angle ($\\alpha$, from mandrel axis) in terms of mandrel diameter $D$, rpm $N$, and carriage speed $v_{\\text{carr}}$",
+          "reveal": "$$\\tan\\alpha = \\frac{v_{\\text{circ}}}{v_{\\text{carr}}} = \\frac{\\pi D N}{60 \\, v_{\\text{carr}}}$$ Optimum $2:1$ pressure-vessel angle is $\\alpha = \\arctan(\\sqrt{2}) = 54.74^\\circ$."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "PM1P1",
+          "type": "numeric",
+          "vars": {
+            "m": {
+              "min": 80,
+              "max": 180,
+              "step": 5
+            },
+            "Va": {
+              "min": 28.0,
+              "max": 60.0,
+              "step": 0.5
+            },
+            "frac_tap": {
+              "min": 0.74,
+              "max": 0.88,
+              "step": 0.01
+            },
+            "rho_true": {
+              "pick": [
+                7.87,
+                8.4,
+                8.96
+              ]
+            }
+          },
+          "calc": {
+            "Vtap": "round(Va * frac_tap, 1)",
+            "rho_a": "m / Va",
+            "rel_rho_a": "(rho_a / rho_true) * 100",
+            "rho_tap": "m / Vtap",
+            "HR": "rho_tap / rho_a",
+            "CI": "(1 - rho_a / rho_tap) * 100"
+          },
+          "ensure": [
+            "rho_a >= 1.8",
+            "rho_a <= 4.5",
+            "rel_rho_a >= 20",
+            "rel_rho_a <= 55",
+            "HR >= 1.12",
+            "HR <= 1.38"
+          ],
+          "stem": "A {{m}} g sample of atomized metal powder ($\\rho_{\\text{true}} = {{rho_true:2}}\\text{ g/cm}^3$) fills a graduated cylinder to {{Va:1}} $\\text{cm}^3$ when poured loosely. After standardized tapping, the powder bed settles to {{Vtap:1}} $\\text{cm}^3$.",
+          "parts": [
+            {
+              "ask": "Find the apparent density $\\rho_a$ (in $\\text{g/cm}^3$) and the percent of theoretical density.",
+              "hint": "$\\rho_a = m/V_a$ and $\\text{Rel. }\\rho_a = (\\rho_a/\\rho_{\\text{true}})\\times 100\\%$.",
+              "work": "$\\rho_a = {{m}}/{{Va:1}} = {{rho_a:3}}\\text{ g/cm}^3$; $\\text{Rel. }\\rho_a = ({{rho_a:3}}/{{rho_true:2}})\\times 100\\% = {{rel_rho_a:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "rho_a",
+                  "value": "rho_a",
+                  "unit": "g/cm^3",
+                  "dp": 2
+                },
+                {
+                  "label": "Rel. density",
+                  "value": "rel_rho_a",
+                  "unit": "%",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the tap density $\\rho_{\\text{tap}}$ (in $\\text{g/cm}^3$), Hausner ratio $HR$, and Carr compressibility index $CI$ (in %).",
+              "hint": "$\\rho_{\\text{tap}} = m/V_{\\text{tap}}$, $HR = \\rho_{\\text{tap}}/\\rho_a$, and $CI = (1 - \\rho_a/\\rho_{\\text{tap}})\\times 100\\%$.",
+              "work": "$\\rho_{\\text{tap}} = {{m}}/{{Vtap:1}} = {{rho_tap:3}}\\text{ g/cm}^3$; $HR = {{rho_tap:3}}/{{rho_a:3}} = {{HR:3}}$; $CI = (1 - {{rho_a:3}}/{{rho_tap:3}})\\times 100\\% = {{CI:1}}\\%$.",
+              "answers": [
+                {
+                  "label": "rho_tap",
+                  "value": "rho_tap",
+                  "unit": "g/cm^3",
+                  "dp": 2
+                },
+                {
+                  "label": "HR",
+                  "value": "HR",
+                  "unit": "",
+                  "dp": 3
+                },
+                {
+                  "label": "CI",
+                  "value": "CI",
+                  "unit": "%",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PM1P2",
+          "type": "numeric",
+          "vars": {
+            "Dos": {
+              "min": 32,
+              "max": 56,
+              "step": 2
+            },
+            "Dis": {
+              "min": 14,
+              "max": 28,
+              "step": 2
+            },
+            "Hfs": {
+              "min": 18,
+              "max": 34,
+              "step": 2
+            },
+            "rho_a": {
+              "min": 2.4,
+              "max": 3.2,
+              "step": 0.05
+            },
+            "rho_g": {
+              "min": 6.1,
+              "max": 6.8,
+              "step": 0.05
+            },
+            "pc": {
+              "min": 420,
+              "max": 680,
+              "step": 10
+            },
+            "s_pct": {
+              "min": 1.5,
+              "max": 3.5,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "s": "s_pct / 100",
+            "Dog": "Dos / (1 - s)",
+            "Dig": "Dis / (1 - s)",
+            "Hfg": "Hfs / (1 - s)",
+            "CR": "rho_g / rho_a",
+            "H0": "CR * Hfg",
+            "rho_s": "rho_g / ((1 - s)^3)",
+            "Ap": "(pi / 4) * (Dog^2 - Dig^2)",
+            "Fc_kN": "(pc * Ap) / 1000"
+          },
+          "ensure": [
+            "Dos - Dis >= 12",
+            "CR >= 1.9",
+            "CR <= 3.1",
+            "rho_s <= 7.80"
+          ],
+          "stem": "A sintered iron bushing has finished dimensions $D_{o,s} = {{Dos}}\\text{ mm}$, $D_{i,s} = {{Dis}}\\text{ mm}$, and height $H_{f,s} = {{Hfs}}\\text{ mm}$. Iron powder with apparent density $\\rho_a = {{rho_a:2}}\\text{ g/cm}^3$ is compacted at $p_c = {{pc}}\\text{ MPa}$ to green density $\\rho_g = {{rho_g:2}}\\text{ g/cm}^3$. Isotropic linear sintering shrinkage is $s = {{s_pct:1}}\\%$ (neglect lubricant weight loss).",
+          "parts": [
+            {
+              "ask": "Find the required loose powder fill depth $H_0$ in mm.",
+              "hint": "Scale $H_{f,g} = H_{f,s}/(1 - s)$, then $CR = \\rho_g/\\rho_a$ and $H_0 = CR \\cdot H_{f,g}$.",
+              "work": "$H_{f,g} = {{Hfs}}/(1 - {{s:3}}) = {{Hfg:2}}\\text{ mm}$; $CR = {{rho_g:2}}/{{rho_a:2}} = {{CR:3}}$; $H_0 = ({{CR:3}})({{Hfg:2}}) = {{H0:2}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "H_0",
+                  "value": "H0",
+                  "unit": "mm",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the final sintered density $\\rho_s$ in $\\text{g/cm}^3$ and required press compaction force $F_c$ in kN.",
+              "hint": "$\\rho_s = \\rho_g/(1 - s)^3$; $A_p = (\\pi/4)(D_{o,g}^2 - D_{i,g}^2)$ using green diameters, and $F_c = p_c A_p / 1000$ in kN.",
+              "work": "$\\rho_s = {{rho_g:2}}/(1 - {{s:3}})^3 = {{rho_s:2}}\\text{ g/cm}^3$; $D_{o,g} = {{Dog:2}}\\text{ mm}$, $D_{i,g} = {{Dig:2}}\\text{ mm}$, $A_p = {{Ap:1}}\\text{ mm}^2$; $F_c = ({{pc}})({{Ap:1}})/1000 = {{Fc_kN:1}}\\text{ kN}$.",
+              "answers": [
+                {
+                  "label": "rho_s",
+                  "value": "rho_s",
+                  "unit": "g/cm^3",
+                  "dp": 2
+                },
+                {
+                  "label": "F_c",
+                  "value": "Fc_kN",
+                  "unit": "kN",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PM1P3",
+          "type": "numeric",
+          "vars": {
+            "D_mm": {
+              "pick": [
+                50,
+                60,
+                65,
+                75,
+                80
+              ]
+            },
+            "N_rpm": {
+              "min": 50,
+              "max": 110,
+              "step": 5
+            },
+            "Hc_mm": {
+              "min": 3.2,
+              "max": 5.2,
+              "step": 0.2
+            },
+            "theta": {
+              "pick": [
+                16.5,
+                17.7,
+                18.0,
+                20.0
+              ]
+            },
+            "Lm_mm": {
+              "min": 360,
+              "max": 540,
+              "step": 30
+            },
+            "eta": {
+              "min": 140,
+              "max": 260,
+              "step": 20
+            },
+            "dd_mm": {
+              "min": 5.0,
+              "max": 8.0,
+              "step": 0.5
+            },
+            "Ld_mm": {
+              "min": 24,
+              "max": 42,
+              "step": 3
+            },
+            "rho_m": {
+              "pick": [
+                900,
+                920,
+                950
+              ]
+            }
+          },
+          "calc": {
+            "D": "D_mm / 1000",
+            "Hc": "Hc_mm / 1000",
+            "Lm": "Lm_mm / 1000",
+            "dd": "dd_mm / 1000",
+            "Ld": "Ld_mm / 1000",
+            "N_rps": "N_rpm / 60",
+            "Qd": "0.5 * (pi^2) * (D^2) * N_rps * Hc * sind(theta) * cosd(theta)",
+            "Qd_cm3s": "Qd * 1000000",
+            "Ks": "(pi * D * (Hc^3) * (sind(theta)^2)) / (12 * eta * Lm)",
+            "Kd": "(pi * (dd^4)) / (128 * eta * Ld)",
+            "p_op_Pa": "Qd / (Ks + Kd)",
+            "p_op_MPa": "p_op_Pa / 1000000",
+            "Q_op": "Kd * p_op_Pa",
+            "Q_op_cm3s": "Q_op * 1000000",
+            "mdot_kgh": "Q_op * rho_m * 3600"
+          },
+          "ensure": [
+            "p_op_MPa >= 1.5",
+            "p_op_MPa <= 25.0",
+            "Q_op_cm3s / Qd_cm3s >= 0.35",
+            "Q_op_cm3s / Qd_cm3s <= 0.92"
+          ],
+          "stem": "A single-screw extruder of barrel diameter $D = {{D_mm}}\\text{ mm}$ runs at $N = {{N_rpm}}\\text{ rpm}$. Its metering zone has channel depth $H_c = {{Hc_mm:1}}\\text{ mm}$, helix angle $\\theta = {{theta:1}}^\\circ$, and length $L_m = {{Lm_mm}}\\text{ mm}$. It pumps polymer melt ($\\eta = {{eta}}\\text{ Pa}\\cdot\\text{s}$, $\\rho_m = {{rho_m}}\\text{ kg/m}^3$) through a circular die of diameter $d_d = {{dd_mm:1}}\\text{ mm}$ and land length $L_d = {{Ld_mm}}\\text{ mm}$.",
+          "parts": [
+            {
+              "ask": "Find the drag flow $Q_d$ in $\\text{cm}^3/\\text{s}$.",
+              "hint": "Convert $N$ to rev/s ($N/60$) and lengths to m: $Q_d = \\frac{1}{2}\\pi^2 D^2 N H_c \\sin\\theta\\cos\\theta$.",
+              "work": "$N = {{N_rpm}}/60 = {{N_rps:4}}\\text{ rev/s}$; $Q_d = 0.5\\pi^2({{D:3}})^2({{N_rps:4}})({{Hc:4}})\\sin({{theta:1}}^\\circ)\\cos({{theta:1}}^\\circ) = {{Qd_cm3s:2}}\\text{ cm}^3/\\text{s}$.",
+              "answers": [
+                {
+                  "label": "Q_d",
+                  "value": "Qd_cm3s",
+                  "unit": "cm^3/s",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the operating head pressure $p_{\\text{op}}$ (in MPa), volumetric throughput $Q_{\\text{op}}$ (in $\\text{cm}^3/\\text{s}$), and mass flow rate $\\dot{m}$ (in kg/h).",
+              "hint": "$K_s = \\frac{\\pi D H_c^3 \\sin^2\\theta}{12\\eta L_m}$, $K_d = \\frac{\\pi d_d^4}{128\\eta L_d}$, $p_{\\text{op}} = Q_d/(K_s+K_d)$, $Q_{\\text{op}} = K_d p_{\\text{op}}$.",
+              "work": "$p_{\\text{op}} = Q_d/(K_s + K_d) = {{p_op_MPa:2}}\\text{ MPa}$; $Q_{\\text{op}} = K_d p_{\\text{op}} = {{Q_op_cm3s:2}}\\text{ cm}^3/\\text{s}$; $\\dot{m} = Q_{\\text{op}}\\rho_m(3600) = {{mdot_kgh:1}}\\text{ kg/h}$.",
+              "answers": [
+                {
+                  "label": "p_op",
+                  "value": "p_op_MPa",
+                  "unit": "MPa",
+                  "dp": 2
+                },
+                {
+                  "label": "Q_op",
+                  "value": "Q_op_cm3s",
+                  "unit": "cm^3/s",
+                  "dp": 2
+                },
+                {
+                  "label": "mdot",
+                  "value": "mdot_kgh",
+                  "unit": "kg/h",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PM1P4",
+          "type": "numeric",
+          "vars": {
+            "ncav": {
+              "pick": [
+                2,
+                4,
+                6,
+                8
+              ]
+            },
+            "L": {
+              "min": 60,
+              "max": 110,
+              "step": 5
+            },
+            "W": {
+              "min": 35,
+              "max": 65,
+              "step": 5
+            },
+            "t": {
+              "min": 2.0,
+              "max": 4.0,
+              "step": 0.5
+            },
+            "pcav": {
+              "min": 30,
+              "max": 55,
+              "step": 2
+            },
+            "frun_pct": {
+              "min": 10,
+              "max": 20,
+              "step": 5
+            },
+            "fvol_pct": {
+              "min": 12,
+              "max": 22,
+              "step": 2
+            },
+            "SF": {
+              "pick": [
+                1.15,
+                1.2,
+                1.25
+              ]
+            },
+            "S_pct": {
+              "min": 0.4,
+              "max": 1.8,
+              "step": 0.2
+            }
+          },
+          "calc": {
+            "A_parts": "ncav * L * W",
+            "A_proj": "A_parts * (1 + frun_pct / 100)",
+            "F_clamp_kN": "(SF * pcav * A_proj) / 1000",
+            "F_tonnes": "(F_clamp_kN * 1000) / 9806.65",
+            "V_parts": "ncav * L * W * t / 1000",
+            "V_shot": "V_parts * (1 + fvol_pct / 100)",
+            "S": "S_pct / 100",
+            "L_mold": "L / (1 - S)"
+          },
+          "ensure": [
+            "F_tonnes >= 30",
+            "F_tonnes <= 350"
+          ],
+          "stem": "A {{ncav}}-cavity two-plate injection mold produces rectangular polymer brackets, each ${{L}}\\text{ mm} \\times {{W}}\\text{ mm} \\times {{t:1}}\\text{ mm}$ thick. Average cavity pressure is $p_{\\text{cav}} = {{pcav}}\\text{ MPa}$. Runners and sprue add {{frun_pct}}% to the parts' projected area and {{fvol_pct}}% to their solid volume. Use clamping safety factor $SF = {{SF:2}}$ and linear mold shrinkage $S = {{S_pct:1}}\\%$.",
+          "parts": [
+            {
+              "ask": "Find the required clamping force in kN and in metric tonnes ($1\\text{ tonne} = 9806.65\\text{ N}$).",
+              "hint": "$A_{\\text{proj}} = n_{\\text{cav}} L W (1 + f_{\\text{runner}})$ and $F_{\\text{clamp}} = SF \\cdot p_{\\text{cav}} A_{\\text{proj}}$.",
+              "work": "$A_{\\text{proj}} = ({{ncav}})({{L}})({{W}})(1 + {{frun_pct}}/100) = {{A_proj:0}}\\text{ mm}^2$; $F_{\\text{clamp}} = ({{SF:2}})({{pcav}})({{A_proj:0}})/1000 = {{F_clamp_kN:1}}\\text{ kN} = {{F_tonnes:1}}\\text{ metric tonnes}$.",
+              "answers": [
+                {
+                  "label": "F_clamp",
+                  "value": "F_clamp_kN",
+                  "unit": "kN",
+                  "dp": 1
+                },
+                {
+                  "label": "Tonnage",
+                  "value": "F_tonnes",
+                  "unit": "tonnes",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the total shot volume $V_{\\text{shot}}$ (in $\\text{cm}^3$) and the mold cavity length $L_{\\text{mold}}$ along the ${{L}}\\text{ mm}$ side (in mm).",
+              "hint": "$V_{\\text{shot}} = n_{\\text{cav}} V_{\\text{part}}(1 + f_{\\text{vol}})$ and $L_{\\text{mold}} = L/(1 - S)$.",
+              "work": "$V_{\\text{parts}} = {{V_parts:2}}\\text{ cm}^3$, $V_{\\text{shot}} = {{V_parts:2}}(1 + {{fvol_pct}}/100) = {{V_shot:2}}\\text{ cm}^3$; $L_{\\text{mold}} = {{L}}/(1 - {{S:4}}) = {{L_mold:3}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "V_shot",
+                  "value": "V_shot",
+                  "unit": "cm^3",
+                  "dp": 2
+                },
+                {
+                  "label": "L_mold",
+                  "value": "L_mold",
+                  "unit": "mm",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PM1P5",
+          "type": "numeric",
+          "vars": {
+            "V_part": {
+              "min": 55,
+              "max": 160,
+              "step": 5
+            },
+            "rho": {
+              "min": 1.28,
+              "max": 1.6,
+              "step": 0.02
+            },
+            "flash_pct": {
+              "min": 5,
+              "max": 10,
+              "step": 1
+            },
+            "Ap": {
+              "min": 10000,
+              "max": 28000,
+              "step": 1000
+            },
+            "pm": {
+              "min": 16,
+              "max": 40,
+              "step": 2
+            }
+          },
+          "calc": {
+            "m_part": "rho * V_part",
+            "m_charge": "m_part * (1 + flash_pct / 100)",
+            "F_press_kN": "(pm * Ap) / 1000"
+          },
+          "ensure": [
+            "m_charge >= 70",
+            "F_press_kN >= 150"
+          ],
+          "stem": "A thermoset phenolic housing has a finished solid volume $V_{\\text{part}} = {{V_part}}\\text{ cm}^3$ and cured density $\\rho = {{rho:2}}\\text{ g/cm}^3$. It is compression molded in a semi-positive flash mold requiring a {{flash_pct}}% flash allowance by mass, with a total projected cavity-plus-land area $A_p = {{Ap}}\\text{ mm}^2$ and molding pressure $p_m = {{pm}}\\text{ MPa}$.",
+          "parts": [
+            {
+              "ask": "Find the required preform charge mass $m_{\\text{charge}}$ (in g) and press clamping force $F_{\\text{press}}$ (in kN).",
+              "hint": "$m_{\\text{charge}} = \\rho V_{\\text{part}}(1 + f_{\\text{flash}})$ and $F_{\\text{press}} = p_m A_p / 1000$ in kN.",
+              "work": "$m_{\\text{part}} = ({{rho:2}})({{V_part}}) = {{m_part:2}}\\text{ g}$; $m_{\\text{charge}} = {{m_part:2}}(1 + {{flash_pct}}/100) = {{m_charge:1}}\\text{ g}$; $F_{\\text{press}} = ({{pm}})({{Ap}})/1000 = {{F_press_kN:1}}\\text{ kN}$.",
+              "answers": [
+                {
+                  "label": "m_charge",
+                  "value": "m_charge",
+                  "unit": "g",
+                  "dp": 1
+                },
+                {
+                  "label": "F_press",
+                  "value": "F_press_kN",
+                  "unit": "kN",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PM1P6",
+          "type": "numeric",
+          "vars": {
+            "mf": {
+              "min": 480,
+              "max": 680,
+              "step": 20
+            },
+            "mm": {
+              "min": 320,
+              "max": 520,
+              "step": 20
+            },
+            "rho_f": {
+              "pick": [
+                1.75,
+                1.78,
+                1.8,
+                2.55
+              ]
+            },
+            "rho_m": {
+              "pick": [
+                1.15,
+                1.2,
+                1.25
+              ]
+            },
+            "void_target": {
+              "min": 0.008,
+              "max": 0.036,
+              "step": 0.004
+            },
+            "Ef": {
+              "pick": [
+                72,
+                230,
+                240
+              ]
+            },
+            "Em": {
+              "pick": [
+                3.2,
+                3.5,
+                4.0
+              ]
+            }
+          },
+          "calc": {
+            "mc": "mf + mm",
+            "Wf": "mf / mc",
+            "Wm": "mm / mc",
+            "rho_ct": "1 / (Wf / rho_f + Wm / rho_m)",
+            "rho_c": "round(rho_ct * (1 - void_target), 3)",
+            "Vf": "Wf * (rho_c / rho_f)",
+            "Vm": "Wm * (rho_c / rho_m)",
+            "Vf_pct": "Vf * 100",
+            "Vv_pct": "(1 - Vf - Vm) * 100",
+            "EL": "Ef * Vf + Em * Vm",
+            "ET": "1 / (Vf / Ef + Vm / Em)"
+          },
+          "ensure": [
+            "Wf >= 0.45",
+            "Wf <= 0.72",
+            "Vv_pct >= 0.5",
+            "Vv_pct <= 4.5",
+            "max(min(rho_f < 2.0, Ef >= 200), min(rho_f > 2.0, Ef < 100)) > 0"
+          ],
+          "stem": "A continuous-fiber polymer-matrix composite is made from $m_f = {{mf}}\\text{ g}$ of fiber ($\\rho_f = {{rho_f:2}}\\text{ g/cm}^3$, $E_f = {{Ef}}\\text{ GPa}$) and $m_m = {{mm}}\\text{ g}$ of resin ($\\rho_m = {{rho_m:2}}\\text{ g/cm}^3$, $E_m = {{Em:1}}\\text{ GPa}$). Archimedes testing measures the cured composite density as $\\rho_c = {{rho_c:3}}\\text{ g/cm}^3$.",
+          "parts": [
+            {
+              "ask": "Find the theoretical void-free density $\\rho_{ct}$ (in $\\text{g/cm}^3$), fiber volume fraction $V_f$ (in %), and void content $V_v$ (in %).",
+              "hint": "$1/\\rho_{ct} = W_f/\\rho_f + W_m/\\rho_m$, $V_f = W_f(\\rho_c/\\rho_f)$, and $V_v = 1 - V_f - V_m$.",
+              "work": "$W_f = {{Wf:3}}$, $W_m = {{Wm:3}}$; $\\rho_{ct} = 1/({{Wf:3}}/{{rho_f:2}} + {{Wm:3}}/{{rho_m:2}}) = {{rho_ct:3}}\\text{ g/cm}^3$; $V_f = {{Wf:3}}({{rho_c:3}}/{{rho_f:2}}) = {{Vf_pct:2}}\\%$; $V_v = (1 - {{Vf:4}} - {{Vm:4}})\\times 100\\% = {{Vv_pct:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "rho_ct",
+                  "value": "rho_ct",
+                  "unit": "g/cm^3",
+                  "dp": 3
+                },
+                {
+                  "label": "V_f",
+                  "value": "Vf_pct",
+                  "unit": "%",
+                  "dp": 2
+                },
+                {
+                  "label": "V_v",
+                  "value": "Vv_pct",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the longitudinal elastic modulus $E_L$ and transverse modulus $E_T$ (both in GPa) using the Rule of Mixtures.",
+              "hint": "$E_L = E_f V_f + E_m V_m$ and $1/E_T = V_f/E_f + V_m/E_m$.",
+              "work": "$E_L = ({{Ef}})({{Vf:4}}) + ({{Em:1}})({{Vm:4}}) = {{EL:1}}\\text{ GPa}$; $E_T = 1/({{Vf:4}}/{{Ef}} + {{Vm:4}}/{{Em:1}}) = {{ET:2}}\\text{ GPa}$.",
+              "answers": [
+                {
+                  "label": "E_L",
+                  "value": "EL",
+                  "unit": "GPa",
+                  "dp": 1
+                },
+                {
+                  "label": "E_T",
+                  "value": "ET",
+                  "unit": "GPa",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PM1P7",
+          "type": "numeric",
+          "vars": {
+            "D": {
+              "min": 180,
+              "max": 420,
+              "step": 20
+            },
+            "N": {
+              "min": 30,
+              "max": 75,
+              "step": 5
+            },
+            "alpha": {
+              "pick": [
+                45.0,
+                50.0,
+                54.7,
+                60.0,
+                65.0
+              ]
+            }
+          },
+          "calc": {
+            "v_circ": "(pi * D * N) / 60",
+            "v_carr": "v_circ / tand(alpha)"
+          },
+          "ensure": [
+            "v_carr >= 150",
+            "v_carr <= 1400"
+          ],
+          "stem": "Carbon tow is filament wound onto a cylindrical pressure-vessel mandrel of diameter $D = {{D}}\\text{ mm}$ rotating at $N = {{N}}\\text{ rpm}$ at a helical winding angle $\\alpha = {{alpha:1}}^\\circ$ measured from the longitudinal mandrel axis.",
+          "parts": [
+            {
+              "ask": "Find the mandrel circumferential surface speed $v_{\\text{circ}}$ and the required carriage traverse speed $v_{\\text{carr}}$ (both in mm/s).",
+              "hint": "$v_{\\text{circ}} = \\pi D N / 60$ and $\\tan\\alpha = v_{\\text{circ}} / v_{\\text{carr}}$.",
+              "work": "$v_{\\text{circ}} = \\pi({{D}})({{N}})/60 = {{v_circ:2}}\\text{ mm/s}$; $v_{\\text{carr}} = {{v_circ:2}}/\\tan({{alpha:1}}^\\circ) = {{v_carr:1}}\\text{ mm/s}$.",
+              "answers": [
+                {
+                  "label": "v_circ",
+                  "value": "v_circ",
+                  "unit": "mm/s",
+                  "dp": 2
+                },
+                {
+                  "label": "v_carr",
+                  "value": "v_carr",
+                  "unit": "mm/s",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "PM1T1",
+          "type": "recall",
+          "ask": "Melt atomization (water vs. gas atomization)",
+          "reveal": "Shattering a molten metal stream into fine droplets with high-pressure jets (over $80\\%$ of commercial metal powders). Water atomization yields irregular, angular particles with high green strength; gas atomization yields smooth spherical particles with high tap density and flowability."
+        },
+        {
+          "id": "PM1T2",
+          "type": "recall",
+          "ask": "Green compact and green strength",
+          "reveal": "A pressed, unsintered powder metallurgy part held together only by mechanical interlocking and cold welding of asperities. Green strength is its handling strength before sintering."
+        },
+        {
+          "id": "PM1T3",
+          "type": "recall",
+          "ask": "Solid-state sintering",
+          "reveal": "Heating a green compact to $0.7$ to $0.9\\,T_m$ (in Kelvin) in a protective atmosphere without melting the bulk metal, so solid-state diffusion grows necks between particles and reduces total surface free energy."
+        },
+        {
+          "id": "PM1T4",
+          "type": "recall",
+          "ask": "Impregnation vs. infiltration (PM secondary operations)",
+          "reveal": "Impregnation forces a non-metallic fluid (oil, grease, or polymer resin) into interconnected pores (for self-lubricating bearings or sealing). Infiltration draws a lower-melting molten metal (such as copper into an iron skeleton) into pores by capillary action to eliminate porosity."
+        },
+        {
+          "id": "PM1T5",
+          "type": "recall",
+          "ask": "Metal Injection Molding (MIM)",
+          "reveal": "Compounding very fine spherical metal powder ($5$ to $20\\ \\mu\\text{m}$) with $35$ to $45\\text{ vol}\\%$ polymer/wax binder, injection molding an oversized shape, debinding, and sintering to $95\\%$ to $99\\%$ density with $15\\%$ to $20\\%$ linear shrinkage."
+        },
+        {
+          "id": "PM1T6",
+          "type": "recall",
+          "ask": "Die swell (Barus effect)",
+          "reveal": "Expansion of an extruded polymer stream ($D_e/D_d > 1$) upon exiting the die, caused by viscoelastic elastic recovery of polymer chains stretched inside the die capillary."
+        },
+        {
+          "id": "PM1T7",
+          "type": "recall",
+          "ask": "Parison vs. preform (blow molding)",
+          "reveal": "A parison is a molten hollow tube extruded directly into a split mold in extrusion blow molding (EBM). A preform is an injection-molded test-tube-like blank with finished neck threads reheated and blown in injection or stretch blow molding (IBM/ISBM)."
+        },
+        {
+          "id": "PM1T8",
+          "type": "recall",
+          "ask": "Reaction Injection Molding (RIM)",
+          "reveal": "Metering two low-viscosity liquid reactants (typically polyol and isocyanate to form polyurethane) through a high-pressure impingement mixing head into a low-pressure mold ($<1\\text{ MPa}$) where they polymerize and cross-link in situ."
+        },
+        {
+          "id": "PM1T9",
+          "type": "recall",
+          "ask": "Vacuum-Assisted Resin Transfer Molding (VARTM)",
+          "reveal": "A closed-mold composite infusion process using one rigid lower tool and a flexible upper vacuum bag so atmospheric pressure ($1\\text{ atm}$) draws low-viscosity resin through a dry fiber preform, achieving $V_f \\approx 55\\%$ to $65\\%$ on huge parts like wind turbine blades."
+        },
+        {
+          "id": "PM1T10",
+          "type": "recall",
+          "ask": "Pultrusion and B-stage prepreg",
+          "reveal": "Pultrusion pulls continuous resin-wetted fibers under tension through a heated steel curing die to form constant cross-sections ($V_f \\approx 60\\%$ to $75\\%$). A prepreg is fiber fabric or tape pre-impregnated with partially cured, tacky B-stage epoxy resin stored frozen until lay-up."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "PM1C1",
+          "type": "recall",
+          "ask": "How does sieve mesh number relate to particle size, and what does $-100/+325$ mesh mean?",
+          "reveal": "Higher mesh number means finer particles ($100\\text{ mesh} \\approx 149\\ \\mu\\text{m}$ vs. $325\\text{ mesh} \\approx 44\\ \\mu\\text{m}$). The notation $-100/+325$ mesh means particles fine enough to pass through a $100$-mesh sieve but retained on a $325$-mesh sieve."
+        },
+        {
+          "id": "PM1C2",
+          "type": "recall",
+          "ask": "Where is the lowest green density located in single-action vs. double-action die compaction, and why?",
+          "reveal": "Die-wall friction causes axial pressure to drop away from a moving punch. Single-action pressing has lowest density at the bottom corner (limiting $H_f/D \\le 1.5$ to $2.0$); double-action pressing compresses from both ends and shifts the minimum-density neutral zone to mid-height ($z = H_f/2$)."
+        },
+        {
+          "id": "PM1C3",
+          "type": "recall",
+          "ask": "Compare Cold Isostatic Pressing (CIP) and Hot Isostatic Pressing (HIP).",
+          "reveal": "CIP seals powder in a flexible elastomeric mold under room-temperature hydraulic pressure ($400$ to $1000\\text{ MPa}$) to eliminate die-wall friction and form uniform green preforms prior to sintering. HIP applies high inert-gas pressure ($100$ to $300\\text{ MPa}$) and high temperature simultaneously to reach $100\\%$ theoretical density."
+        },
+        {
+          "id": "PM1C4",
+          "type": "recall",
+          "ask": "Name the three stages of a continuous sintering furnace and the risk of rushing Stage 1.",
+          "reveal": "The three stages are (1) Burnoff/purge ($300$ to $600\\ ^\\circ\\text{C}$) to volatilize lubricants and binders, (2) High-temperature hold ($0.7$ to $0.9\\,T_m$) in a controlled atmosphere for diffusion bonding, and (3) Controlled cooling under protective gas. Heating too fast in Stage 1 traps vaporizing lubricant and causes blistering or cracking."
+        },
+        {
+          "id": "PM1C5",
+          "type": "recall",
+          "ask": "Contrast the thermal behavior of thermoplastics and thermosets, and name two ways to reduce polymer die swell.",
+          "reveal": "Thermoplastics have linear or branched chains that soften above $T_g$ or $T_m$ and can be remelted repeatedly, whereas thermosets form irreversible covalent cross-links and char on reheating. Die swell is reduced by lengthening the die land $L_d$ (allowing elastic relaxation) or lowering shear rate / raising melt temperature."
+        },
+        {
+          "id": "PM1C6",
+          "type": "recall",
+          "ask": "Diagnose flash, short shot, and sink marks in injection molding with one primary fix for each.",
+          "reveal": "Flash is a parting-line fin caused by cavity force exceeding clamping force (raise clamp tonnage or lower pressure). Short shot is an incomplete fill (raise shot size, melt temp, or injection pressure). Sink marks are depressions over thick sections from under-packing after gate freeze-off (raise hold pressure/time or keep walls uniform)."
+        },
+        {
+          "id": "PM1C7",
+          "type": "recall",
+          "ask": "How does rotational molding form hollow plastic tanks without centrifugal force, and why is transfer molding preferred over compression molding for metal inserts?",
+          "reveal": "Rotational molding turns a heated mold slowly ($4$ to $20\\text{ rpm}$) about two perpendicular axes so gravity tumbles powder onto the hot wall with zero internal pressure. Transfer molding closes the mold before injecting melted thermoset from a transfer pot, preventing delicate metal pins or inserts from being swept out of position."
+        },
+        {
+          "id": "PM1C8",
+          "type": "recall",
+          "ask": "Why does prepreg autoclave curing combine vacuum inside the bag with external gas pressure ($0.5$ to $0.8\\text{ MPa}$), and what happens to composite strength when voids increase?",
+          "reveal": "Vacuum alone supplies at most $1\\text{ atm}$ and cannot stop trapped moisture or volatiles from expanding into bubbles at cure temperature; external autoclave pressure compresses bubbles to keep $V_v < 1\\%$. Every $1\\%$ rise in void content cuts interlaminar shear and compressive strength by roughly $5\\%$ to $10\\%$."
+        }
+      ]
+    }
+  ]
+}

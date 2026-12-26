@@ -3,6 +3,7 @@ type: reviewer
 area: "Machine Design, Materials and Shop Practice"
 subject: Workshop Theory and Practice
 topic: "Hand tools & bench work"
+drill: wshop-workshop-joining-sheet-metal
 lesson: "Workshop Joining, Sheet-Metal Benchwork, Blacksmithing, and Patternmaking"
 board-subject: MD
 tags:

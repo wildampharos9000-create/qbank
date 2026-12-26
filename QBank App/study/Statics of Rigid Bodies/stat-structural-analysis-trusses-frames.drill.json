@@ -1,0 +1,794 @@
+{
+  "id": "stat-structural-analysis-trusses-frames",
+  "title": "Structural Analysis (Trusses, Frames, and Machines)",
+  "lesson": "Structural Analysis (Trusses, Frames, and Machines)",
+  "subject": "Statics of Rigid Bodies",
+  "reviewer": "Structural Analysis (Trusses, Frames, and Machines) - Reviewer",
+  "solvingGuide": "## Spot it\n- Pin-jointed truss asking for determinacy, zero-force bars, or axial forces in all bars (Method of Joints) or 1 to 3 interior bars (Method of Sections).\n- 3D space truss with node coordinates $(x, y, z)$ and ball-and-socket joints.\n- Frame, machine, pulley hoist, or compound beam with an internal hinge and at least one multi-force member.\n\n## 3-Minute Steps\n1. Check determinacy ($m + r = 2j$ in 2D, $m + r = 3j$ in 3D) and cross out zero-force bars by Rules 1 and 2 (repeat scans as bars drop out).\n2. For Method of Joints, solve global reactions if no joint has $\\le 2$ unknowns, then start at a pin with $\\le 2$ unknowns; use a tilted $x'$-$y'$ axis if both unknown bars are inclined.\n3. For Method of Sections, cut $\\le 3$ unknown bars, isolate the simpler side, and sum moments about the intersection of two unknowns (even on the discarded side or outside the truss for non-parallel chords).\n4. For frames and compound beams, tag every two-force member first, dismember at internal pins starting on the piece with $\\le 3$ unknowns, and reverse $B_x, B_y$ on the mating piece.\n5. For frictionless pulley hoists, trace one constant tension $P$ per continuous cable and cut around the movable load block ($n P = W = mg$).\n\n## Traps\n- Drawing tension pushing toward a pin instead of pulling away from it.\n- Declaring a 2-bar joint zero-force when an external load or support reaction acts there.\n- Using a reaction from the discarded half of a sectioned truss in $\\sum M_O = 0$.\n- Treating a bar with an intermediate load or couple as a two-force member, or forgetting to invert $B_x, B_y$ across an internal pin.\n- Assuming $m + r = 2j$ guarantees stability when supports are parallel/concurrent or a rectangular panel lacks a diagonal.\n\n## Sanity check\n- On a simply supported truss under downward gravity loads, top chords are normally in compression and bottom chords are normally in tension.\n- Re-assembled frame/beam reactions satisfy global $\\sum F_x = 0$, $\\sum F_y = 0$, and $\\sum M = 0$.\n- In a single-rope hoist lifting $W$, pull satisfies $P = W / n_{\\text{segments}} \\le W$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "SAF1",
+          "type": "recall",
+          "ask": "Static determinacy conditions for a planar (2D) truss and a space (3D) truss in terms of members $m$, support reactions $r$, and joints $j$",
+          "reveal": "Planar (2D): $$m + r = 2j$$ Space (3D): $$m + r = 3j$$ If $m + r < 2j$ (or $3j$), the truss is unstable; if $m + r > 2j$ (or $3j$), it is statically indeterminate."
+        },
+        {
+          "id": "SAF2",
+          "type": "recall",
+          "ask": "Member-to-joint relation for a minimal rigid simple truss in 2D ($r = 3$) and in 3D ($r = 6$)",
+          "reveal": "2D simple truss (built from a base triangle by adding 2 bars and 1 joint): $$m = 2j - 3$$ 3D simple space truss (built from a base tetrahedron by adding 3 bars and 1 joint): $$m = 3j - 6$$"
+        },
+        {
+          "id": "SAF3",
+          "type": "recall",
+          "ask": "Equilibrium equations for the 2D Method of Joints and maximum number of unknown forces at a starting joint",
+          "reveal": "$$\\sum F_x = 0, \\qquad \\sum F_y = 0$$ Each pin is a coplanar concurrent force system, so start at a joint with at least one known force and at most $2$ unknown forces."
+        },
+        {
+          "id": "SAF4",
+          "type": "recall",
+          "ask": "Tilted-axis shortcut when two unknown bars at a 2D joint are both inclined",
+          "reveal": "Orient a local $x'$ axis along one unknown bar and write $$\\sum F_{y'} = 0$$ perpendicular to it to isolate the second unknown in one equation without simultaneous algebra."
+        },
+        {
+          "id": "SAF5",
+          "type": "recall",
+          "ask": "Equilibrium equations for the 2D Method of Sections and the cut-member rule",
+          "reveal": "$$\\sum F_x = 0, \\qquad \\sum F_y = 0, \\qquad \\sum M_O = 0$$ Cut at most $3$ unknown members (unless $3$ of $4$ cut members intersect at a single moment center $O$, which still isolates the fourth member)."
+        },
+        {
+          "id": "SAF6",
+          "type": "recall",
+          "ask": "Zero-Force Rule 1 (two-member joint in a 2D truss)",
+          "reveal": "If only $2$ non-collinear members meet at a joint and no external force or support reaction acts at that joint, both members carry zero axial force ($F_1 = F_2 = 0$)."
+        },
+        {
+          "id": "SAF7",
+          "type": "recall",
+          "ask": "Zero-Force Rule 2 (three-member joint with a collinear pair in a 2D truss)",
+          "reveal": "If $3$ members meet at a joint with $2$ collinear and no external force or support reaction has a component along the third bar, then $F_3 = 0$ and the two collinear bars carry equal axial force ($F_1 = F_2$)."
+        },
+        {
+          "id": "SAF8",
+          "type": "recall",
+          "ask": "Position unit-vector formula for a 3D space truss member force $\\mathbf{F}_{AB}$ from joint $A$ to joint $B$",
+          "reveal": "$$\\mathbf{F}_{AB} = F_{AB}\\,\\frac{\\mathbf{r}_{AB}}{r_{AB}} = F_{AB}\\left(\\frac{x_B - x_A}{r_{AB}}\\,\\mathbf{i} + \\frac{y_B - y_A}{r_{AB}}\\,\\mathbf{j} + \\frac{z_B - z_A}{r_{AB}}\\,\\mathbf{k}\\right)$$ where $r_{AB} = \\sqrt{(x_B - x_A)^2 + (y_B - y_A)^2 + (z_B - z_A)^2}$."
+        },
+        {
+          "id": "SAF9",
+          "type": "recall",
+          "ask": "Equilibrium equations for 3D space trusses by Method of Joints and Method of Sections",
+          "reveal": "3D Method of Joints (ball-and-socket pin, $\\le 3$ unknowns): $$\\sum F_x = 0, \\quad \\sum F_y = 0, \\quad \\sum F_z = 0$$ 3D Method of Sections (cut segment, $6$ scalar equations): $$\\sum \\mathbf{F} = \\mathbf{0}, \\qquad \\sum \\mathbf{M} = \\mathbf{0}$$"
+        },
+        {
+          "id": "SAF10",
+          "type": "recall",
+          "ask": "3D Zero-Force inspection rule for a space truss joint",
+          "reveal": "If all members meeting at an unloaded, unsupported 3D joint lie in a single plane except one out-of-plane member, summing forces perpendicular to that plane forces the out-of-plane member to carry zero force ($F_{\\text{out}} = 0$)."
+        },
+        {
+          "id": "SAF11",
+          "type": "recall",
+          "ask": "Ideal frictionless pulley hoist relation, ideal mechanical advantage (IMA), and SI weight-from-mass conversion",
+          "reveal": "$$P = \\frac{W}{n_{\\text{segments}}}, \\qquad \\text{IMA} = \\frac{W}{P} = n_{\\text{segments}}, \\qquad W = m g$$ with $g = 9.81\\text{ m/s}^2$, $m$ in $\\text{kg}$, and $W, P$ in $\\text{N}$."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "SAP1",
+          "type": "numeric",
+          "vars": {
+            "P": {
+              "min": 200,
+              "max": 1200,
+              "step": 50
+            },
+            "theta": {
+              "pick": [
+                30,
+                35,
+                40,
+                45,
+                50,
+                55,
+                60
+              ]
+            }
+          },
+          "calc": {
+            "F_BC": "P / sind(theta)",
+            "F_BA": "F_BC * cosd(theta)",
+            "F_CA": "P"
+          },
+          "ensure": [
+            "F_BC > 100",
+            "F_BA > 100"
+          ],
+          "stem": "A right-triangle planar truss $ABC$ has vertical member $AB$, horizontal bottom member $AC$, a pin at $A$, and a rocker at $C$. Inclined chord $BC$ makes an angle $\\theta = {{theta}}^\\circ$ with the vertical member $AB$. A horizontal load $P = {{P}}\\text{ N}$ pushes to the right at top joint $B$.",
+          "parts": [
+            {
+              "ask": "Using Method of Joints at $B$, find the compressive force $F_{BC}$ in $\\text{N}$.",
+              "hint": "$\\sum F_x = 0$ at joint $B$: $P - F_{BC}\\sin\\theta = 0$.",
+              "work": "$F_{BC} = \\frac{P}{\\sin\\theta} = \\frac{{{P}}}{\\sin {{theta}}^\\circ} = {{F_BC:1}}\\text{ N (C)}$",
+              "answers": [
+                {
+                  "label": "F_BC (C)",
+                  "value": "F_BC",
+                  "unit": "N",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the tensile forces $F_{BA}$ (from joint $B$) and $F_{CA}$ (from joint $C$) in $\\text{N}$.",
+              "hint": "At joint $B$, $\\sum F_y = 0 \\implies F_{BA} = F_{BC}\\cos\\theta$. At joint $C$, $\\sum F_x = 0 \\implies F_{CA} = F_{BC}\\sin\\theta = P$.",
+              "work": "$F_{BA} = ({{F_BC:1}})\\cos {{theta}}^\\circ = {{F_BA:1}}\\text{ N (T)}$; $F_{CA} = ({{F_BC:1}})\\sin {{theta}}^\\circ = {{F_CA:1}}\\text{ N (T)}$",
+              "answers": [
+                {
+                  "label": "F_BA (T)",
+                  "value": "F_BA",
+                  "unit": "N",
+                  "dp": 1
+                },
+                {
+                  "label": "F_CA (T)",
+                  "value": "F_CA",
+                  "unit": "N",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SAP2",
+          "type": "numeric",
+          "vars": {
+            "PB": {
+              "min": 200,
+              "max": 900,
+              "step": 50
+            },
+            "PD": {
+              "min": 200,
+              "max": 1000,
+              "step": 50
+            }
+          },
+          "calc": {
+            "Ay": "(3*PB + 4*PD) / 6",
+            "F_AB": "5 * Ay / 4",
+            "F_AD": "3 * F_AB / 5",
+            "F_DB": "5 * (PD - F_AD) / 3"
+          },
+          "ensure": [
+            "Ay > 100",
+            "abs(F_DB) > 25"
+          ],
+          "stem": "A four-joint planar truss has a roller at $A(0,0)$, top joint $B(3,4)\\text{ m}$ carrying a downward load $P_B = {{PB}}\\text{ N}$, a pin at $C(6,4)\\text{ m}$, and joint $D(6,0)$ carrying a rightward horizontal load $P_D = {{PD}}\\text{ N}$. Diagonals $AB$ and $BD$ both follow a $3$-$4$-$5$ slope triangle.",
+          "parts": [
+            {
+              "ask": "Find the upward roller reaction $A_y$ and the compressive force $F_{AB}$ in $\\text{N}$.",
+              "hint": "Sum moments about pin $C(6,4)$ on the whole truss to get $A_y$, then use $\\sum F_y = 0$ at joint $A$ with the $3$-$4$-$5$ slope.",
+              "work": "$A_y = \\frac{3({{PB}}) + 4({{PD}})}{6} = {{Ay:1}}\\text{ N}$; $F_{AB} = \\frac{5}{4}A_y = \\frac{5}{4}({{Ay:1}}) = {{F_AB:1}}\\text{ N (C)}$",
+              "answers": [
+                {
+                  "label": "A_y",
+                  "value": "Ay",
+                  "unit": "N",
+                  "dp": 1
+                },
+                {
+                  "label": "F_AB (C)",
+                  "value": "F_AB",
+                  "unit": "N",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the tensile force $F_{AD}$ and the signed axial force $F_{DB}$ (positive for tension, negative for compression) in $\\text{N}$.",
+              "hint": "At joint $A$, $F_{AD} = \\frac{3}{5}F_{AB}$. At joint $D$, assuming $F_{DB}$ pulls up-left in tension: $\\sum F_x = 0 \\implies -F_{AD} - \\frac{3}{5}F_{DB} + P_D = 0$.",
+              "work": "$F_{AD} = \\frac{3}{5}({{F_AB:1}}) = {{F_AD:1}}\\text{ N (T)}$; $F_{DB} = \\frac{5}{3}({{PD}} - {{F_AD:1}}) = {{F_DB:1}}\\text{ N}$",
+              "answers": [
+                {
+                  "label": "F_AD (T)",
+                  "value": "F_AD",
+                  "unit": "N",
+                  "dp": 1
+                },
+                {
+                  "label": "F_DB (signed, +T/-C)",
+                  "value": "F_DB",
+                  "unit": "N",
+                  "dp": 1,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SAP3",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "pick": [
+                3,
+                4,
+                5,
+                6
+              ]
+            },
+            "h": {
+              "pick": [
+                3,
+                4
+              ]
+            },
+            "PC": {
+              "min": 600,
+              "max": 2400,
+              "step": 100
+            },
+            "PE": {
+              "min": 200,
+              "max": 900,
+              "step": 50
+            }
+          },
+          "calc": {
+            "xC": "2 * a",
+            "xD": "3 * a",
+            "Ldiag": "sqrt(a^2 + h^2)",
+            "Dy": "(PC*2*a + PE*h) / (3*a)",
+            "Ay": "PC - Dy",
+            "F_BC": "(Ay*a + PE*h) / h",
+            "F_GE": "(Ay*2*a) / h",
+            "F_GC": "Ay * Ldiag / h"
+          },
+          "ensure": [
+            "Ay > 50",
+            "F_GC > 50"
+          ],
+          "stem": "A three-panel parallel-chord truss has a pin at $A(0,0)$, bottom joints $B({{a}},0)$ and $C({{xC}}, 0)$ (carrying downward load $P_C = {{PC}}\\text{ N}$), a roller at $D({{xD}}, 0)$, and top joints $G({{a}},{{h}})$ and $E({{xC}}, {{h}})$ (carrying rightward load $P_E = {{PE}}\\text{ N}$), with all coordinates in meters. A vertical section cuts members $GE$, diagonal $GC$, and $BC$.",
+          "parts": [
+            {
+              "ask": "Using the left segment and Method of Sections, find $F_{BC}$ (tension) and $F_{GE}$ (compression) in $\\text{N}$.",
+              "hint": "Find $D_y$ from global $\\sum M_A = 0$, $A_y = P_C - D_y$, and $A_x = P_E$ (left). Then take $\\sum M_G = 0$ for $F_{BC}$ and $\\sum M_C = 0$ for $F_{GE}$.",
+              "work": "$D_y = {{Dy:1}}\\text{ N}$, $A_y = {{Ay:1}}\\text{ N}$; $F_{BC} = \\frac{({{Ay:1}})({{a}}) + ({{PE}})({{h}})}{{{h}}} = {{F_BC:1}}\\text{ N (T)}$; $F_{GE} = \\frac{({{Ay:1}})(2\\cdot {{a}})}{{{h}}} = {{F_GE:1}}\\text{ N (C)}$",
+              "answers": [
+                {
+                  "label": "F_BC (T)",
+                  "value": "F_BC",
+                  "unit": "N",
+                  "dp": 1
+                },
+                {
+                  "label": "F_GE (C)",
+                  "value": "F_GE",
+                  "unit": "N",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the tensile force in diagonal $GC$ in $\\text{N}$.",
+              "hint": "Because $GE$ and $BC$ are horizontal, $\\sum F_y = 0$ on the left segment gives $A_y - F_{GC}(h / \\sqrt{a^2 + h^2}) = 0$.",
+              "work": "$L_{GC} = \\sqrt{{{a}}^2 + {{h}}^2} = {{Ldiag:3}}\\text{ m}$; $F_{GC} = ({{Ay:1}})\\frac{{{Ldiag:3}}}{{{h}}} = {{F_GC:1}}\\text{ N (T)}$",
+              "answers": [
+                {
+                  "label": "F_GC (T)",
+                  "value": "F_GC",
+                  "unit": "N",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SAP4",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "pick": [
+                3,
+                4,
+                5,
+                6
+              ]
+            },
+            "PC": {
+              "min": 2.0,
+              "max": 12.0,
+              "step": 0.5
+            },
+            "PD": {
+              "min": 2.0,
+              "max": 10.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "xG": "2 * a",
+            "xF": "3 * a",
+            "h1": "a",
+            "h2": "1.5 * a",
+            "Ey": "(PC*2*a + PD*3*a) / (4*a)",
+            "F_CF": "(PD*2*a - Ey*a) / (3*a*sind(45))"
+          },
+          "ensure": [
+            "abs(F_CF) > 0.2"
+          ],
+          "stem": "A four-bay roof truss has horizontal bottom chord $A$-$B$-$C$-$D$-$E$ with four equal bays of length $a = {{a}}\\text{ m}$ (pin at $A$, roller at $E$) and top joints $H({{a}}, {{h1:1}})$, $G(2a, {{h2:1}})$, and $F(3a, {{h1:1}})$ in meters. Downward loads $P_C = {{PC:1}}\\text{ kN}$ and $P_D = {{PD:1}}\\text{ kN}$ act at $C$ and $D$. Cut through non-parallel chords $GF$, $CD$, and $45^\\circ$ diagonal $CF$.",
+          "parts": [
+            {
+              "ask": "Find the upward right support reaction $E_y$ in $\\text{kN}$.",
+              "hint": "Take global $\\sum M_A = 0$: $-P_C(2a) - P_D(3a) + E_y(4a) = 0$.",
+              "work": "$E_y = \\frac{({{PC:1}})(2) + ({{PD:1}})(3)}{4} = {{Ey:3}}\\text{ kN}$",
+              "answers": [
+                {
+                  "label": "E_y",
+                  "value": "Ey",
+                  "unit": "kN",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Extending chords $GF$ and $CD$ to their external intersection $O$ (distance $a$ right of $E$) and sliding $F_{CF}$ to joint $C$, find the signed axial force $F_{CF}$ in $\\text{kN}$ (positive for compression, negative for tension).",
+              "hint": "With $O$ at $a$ right of $E$ ($2a$ right of $D$, $3a$ right of $C$), $\\sum M_O = 0$ on the right segment gives $-F_{CF}\\sin 45^\\circ(3a) + P_D(2a) - E_y(a) = 0$.",
+              "work": "$F_{CF} = \\frac{2({{PD:1}}) - {{Ey:3}}}{3\\sin 45^\\circ} = {{F_CF:3}}\\text{ kN}$",
+              "answers": [
+                {
+                  "label": "F_CF (signed, +C/-T)",
+                  "value": "F_CF",
+                  "unit": "kN",
+                  "dp": 3,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SAP5",
+          "type": "numeric",
+          "vars": {
+            "theta": {
+              "pick": [
+                25,
+                30,
+                35,
+                40,
+                45
+              ]
+            },
+            "PA": {
+              "min": 500,
+              "max": 2000,
+              "step": 250
+            },
+            "PF": {
+              "min": 1500,
+              "max": 5000,
+              "step": 250
+            },
+            "PE": {
+              "min": 500,
+              "max": 2000,
+              "step": 250
+            },
+            "PD": {
+              "min": 500,
+              "max": 2000,
+              "step": 250
+            }
+          },
+          "calc": {
+            "Ay": "PA + 0.75*PF + 0.5*PE + 0.25*PD",
+            "F_ED": "(Ay - PA - 0.5*PF) / sind(theta)",
+            "F_EB": "2*F_ED*sind(theta) - PE"
+          },
+          "ensure": [
+            "F_ED > 500",
+            "F_EB > 200"
+          ],
+          "stem": "A symmetric pitched roof truss has rafters $A$-$F$-$E$ and $E$-$D$-$C$ inclined at $\\theta = {{theta}}^\\circ$ to the horizontal bottom chord $A$-$B$-$C$ ($AB = BC = 4\\text{ m}$). Downward vertical loads act at $A$ ($P_A = {{PA}}\\text{ N}$), mid-rafter $F$ at $x = 2\\text{ m}$ ($P_F = {{PF}}\\text{ N}$), apex $E$ ($P_E = {{PE}}\\text{ N}$), and mid-rafter $D$ at $x = 6\\text{ m}$ ($P_D = {{PD}}\\text{ N}$). Global equilibrium gives left support reaction $A_y = {{Ay:1}}\\text{ N}$.",
+          "parts": [
+            {
+              "ask": "Take a 4-member section cut across $ED$, $EB$, $FB$, and $AB$ and sum moments about $B$ on the left half to find the compressive rafter force $F_{ED}$ in $\\text{N}$.",
+              "hint": "Members $EB$, $FB$, and $AB$ all pass through $B$. Slide $F_{ED}$ to $C$ ($4\\text{ m}$ right of $B$) so only $F_{ED}\\sin\\theta$ creates a moment about $B$.",
+              "work": "$F_{ED} = \\frac{A_y - P_A - 0.5 P_F}{\\sin\\theta} = \\frac{{{Ay:1}} - {{PA}} - 0.5({{PF}})}{\\sin {{theta}}^\\circ} = {{F_ED:1}}\\text{ N (C)}$",
+              "answers": [
+                {
+                  "label": "F_ED (C)",
+                  "value": "F_ED",
+                  "unit": "N",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Isolate apex joint $E$ to find the tensile force in vertical hanger $EB$ in $\\text{N}$.",
+              "hint": "By horizontal symmetry at $E$, $F_{EF} = F_{ED}$, so $\\sum F_y = 0 \\implies F_{EB} = 2 F_{ED}\\sin\\theta - P_E$.",
+              "work": "$F_{EB} = 2({{F_ED:1}})\\sin {{theta}}^\\circ - {{PE}} = {{F_EB:1}}\\text{ N (T)}$",
+              "answers": [
+                {
+                  "label": "F_EB (T)",
+                  "value": "F_EB",
+                  "unit": "N",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SAP6",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "pick": [
+                2,
+                3,
+                4
+              ]
+            },
+            "H": {
+              "pick": [
+                2,
+                3,
+                4
+              ]
+            },
+            "PA": {
+              "min": 2.0,
+              "max": 10.0,
+              "step": 0.5
+            },
+            "PB": {
+              "min": 1.0,
+              "max": 8.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "rCB": "sqrt(L^2 + H^2)",
+            "F_AB": "PA",
+            "F_CB": "PA * rCB / L",
+            "F_BD": "PA * H / L - PB"
+          },
+          "ensure": [
+            "abs(F_BD) > 0.2"
+          ],
+          "stem": "A 3D space truss has joints at $C(0,0,0)$, $D(0,{{L}},0)$, $E({{L}},{{L}},0)$, $A(0,0,{{H}})$, and $B(0,{{L}},{{H}})$ in meters. Joint $A$ carries a horizontal load $\\mathbf{P}_A = -{{PA:1}}\\,\\mathbf{j}\\text{ kN}$ and joint $B$ carries a downward vertical load $\\mathbf{P}_B = -{{PB:1}}\\,\\mathbf{k}\\text{ kN}$. Members at $A$ are $AB$, $AC$, and $AE$; members at $B$ are $AB$, $BE$, $CB$, and $BD$.",
+          "parts": [
+            {
+              "ask": "Analyze joint $A$ then joint $B$ to find $F_{AB}$ (tension) and $F_{CB}$ (compression) in $\\text{kN}$.",
+              "hint": "At joint $A$, $\\sum F_x = 0 \\implies F_{AE} = 0$, so $F_{AB} = P_A$. At joint $B$, $\\sum F_x = 0 \\implies F_{BE} = 0$, and $\\sum F_y = 0 \\implies F_{CB}(L / \\sqrt{L^2 + H^2}) = F_{AB}$.",
+              "work": "$F_{AB} = {{F_AB:2}}\\text{ kN (T)}$; $r_{CB} = \\sqrt{{{L}}^2 + {{H}}^2} = {{rCB:3}}\\text{ m}$; $F_{CB} = ({{PA:1}})\\frac{{{rCB:3}}}{{{L}}} = {{F_CB:2}}\\text{ kN (C)}$",
+              "answers": [
+                {
+                  "label": "F_AB (T)",
+                  "value": "F_AB",
+                  "unit": "kN",
+                  "dp": 2
+                },
+                {
+                  "label": "F_CB (C)",
+                  "value": "F_CB",
+                  "unit": "kN",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "From $\\sum F_z = 0$ at joint $B$, find the signed axial force $F_{BD}$ in $\\text{kN}$ (positive for tension, negative for compression).",
+              "hint": "At joint $B$, $-P_B - F_{BD} + F_{CB}(H / r_{CB}) = 0 \\implies F_{BD} = P_A(H/L) - P_B$.",
+              "work": "$F_{BD} = ({{PA:1}})\\frac{{{H}}}{{{L}}} - {{PB:1}} = {{F_BD:2}}\\text{ kN}$",
+              "answers": [
+                {
+                  "label": "F_BD (signed, +T/-C)",
+                  "value": "F_BD",
+                  "unit": "kN",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SAP7",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "pick": [
+                3,
+                4,
+                5,
+                6
+              ]
+            },
+            "d": {
+              "min": 1.0,
+              "max": 4.0,
+              "step": 0.5
+            },
+            "theta": {
+              "pick": [
+                30,
+                35,
+                45,
+                50,
+                60
+              ]
+            },
+            "P": {
+              "min": 800,
+              "max": 4000,
+              "step": 100
+            }
+          },
+          "calc": {
+            "F_AB": "(P * d) / (L * sind(theta))",
+            "Cx": "F_AB * cosd(theta)",
+            "Cy": "P - F_AB * sind(theta)"
+          },
+          "ensure": [
+            "d < L - 0.4",
+            "Cy > 100"
+          ],
+          "stem": "Frame $ABC$ consists of an unloaded pin-ended strut $AB$ inclined at $\\theta = {{theta}}^\\circ$ above the horizontal, supporting the left end $B$ of a horizontal beam $BC$ of length $L = {{L}}\\text{ m}$ pinned to a wall at $C$. Beam $BC$ carries a downward vertical load $P = {{P}}\\text{ N}$ at distance $d = {{d:1}}\\text{ m}$ from wall pin $C$.",
+          "parts": [
+            {
+              "ask": "Recognizing $AB$ as a two-force member, find the compressive strut force $F_{AB}$ in $\\text{N}$.",
+              "hint": "Sum moments about wall pin $C$ on beam $BC$: $P d - (F_{AB}\\sin\\theta) L = 0$.",
+              "work": "$F_{AB} = \\frac{({{P}})({{d:1}})}{({{L}})\\sin {{theta}}^\\circ} = {{F_AB:1}}\\text{ N}$",
+              "answers": [
+                {
+                  "label": "F_AB (C)",
+                  "value": "F_AB",
+                  "unit": "N",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the horizontal reaction $C_x$ (leftward) and vertical reaction $C_y$ (upward) exerted by pin $C$ on beam $BC$, in $\\text{N}$.",
+              "hint": "On beam $BC$: $\\sum F_x = 0 \\implies C_x = F_{AB}\\cos\\theta$; $\\sum F_y = 0 \\implies C_y = P - F_{AB}\\sin\\theta$.",
+              "work": "$C_x = ({{F_AB:1}})\\cos {{theta}}^\\circ = {{Cx:1}}\\text{ N}$; $C_y = {{P}} - ({{F_AB:1}})\\sin {{theta}}^\\circ = {{Cy:1}}\\text{ N}$",
+              "answers": [
+                {
+                  "label": "C_x",
+                  "value": "Cx",
+                  "unit": "N",
+                  "dp": 1
+                },
+                {
+                  "label": "C_y",
+                  "value": "Cy",
+                  "unit": "N",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SAP8",
+          "type": "numeric",
+          "vars": {
+            "L1": {
+              "pick": [
+                3,
+                4,
+                5,
+                6
+              ]
+            },
+            "L2": {
+              "pick": [
+                2,
+                3,
+                4
+              ]
+            },
+            "d": {
+              "min": 1.0,
+              "max": 4.0,
+              "step": 0.5
+            },
+            "P": {
+              "min": 6,
+              "max": 30,
+              "step": 2
+            },
+            "w": {
+              "min": 2,
+              "max": 10,
+              "step": 1
+            }
+          },
+          "calc": {
+            "Cy": "w * L2 / 2",
+            "By": "w * L2 / 2",
+            "Ax": "3 * P / 5",
+            "Ay": "4 * P / 5 + By",
+            "MA": "(4 * P / 5) * d + By * L1"
+          },
+          "ensure": [
+            "d <= L1 - 0.5"
+          ],
+          "stem": "Compound beam $ABC$ is fixed to a wall at $A$, connected by an internal hinge at $B$ ($AB = {{L1}}\\text{ m}$), and supported on a roller at $C$ ($BC = {{L2}}\\text{ m}$). Segment $AB$ carries a load $P = {{P}}\\text{ kN}$ at $d = {{d:1}}\\text{ m}$ from $A$ directed down and left along a $3$-horizontal to $4$-vertical ($3$-$4$-$5$) slope. Segment $BC$ carries a downward uniform distributed load $w = {{w}}\\text{ kN/m}$ over its full length.",
+          "parts": [
+            {
+              "ask": "Dismember at internal hinge $B$ and solve segment $BC$ first to find the upward roller reaction $C_y$ in $\\text{kN}$.",
+              "hint": "UDL resultant on $BC$ is $w L_2$ acting at $L_2/2$ from $B$. Sum moments about $B$ on $BC$.",
+              "work": "$C_y = \\frac{w L_2}{2} = \\frac{({{w}})({{L2}})}{2} = {{Cy:2}}\\text{ kN}$ (and $B_y = {{By:2}}\\text{ kN}$ upward on $BC$, downward on $AB$)",
+              "answers": [
+                {
+                  "label": "C_y",
+                  "value": "Cy",
+                  "unit": "kN",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Transfer $B_y$ downward onto segment $AB$ and find the wall support reactions $A_x$ (right), $A_y$ (up), and $M_A$ (CCW) at $A$.",
+              "hint": "On $AB$: $A_x = \\frac{3}{5}P$, $A_y = \\frac{4}{5}P + B_y$, and $M_A = (\\frac{4}{5}P)d + B_y L_1$.",
+              "work": "$A_x = \\frac{3}{5}({{P}}) = {{Ax:2}}\\text{ kN}$; $A_y = \\frac{4}{5}({{P}}) + {{By:2}} = {{Ay:2}}\\text{ kN}$; $M_A = \\frac{4}{5}({{P}})({{d:1}}) + ({{By:2}})({{L1}}) = {{MA:2}}\\text{ kN}\\cdot\\text{m}$",
+              "answers": [
+                {
+                  "label": "A_x",
+                  "value": "Ax",
+                  "unit": "kN",
+                  "dp": 2
+                },
+                {
+                  "label": "A_y",
+                  "value": "Ay",
+                  "unit": "kN",
+                  "dp": 2
+                },
+                {
+                  "label": "M_A (CCW)",
+                  "value": "MA",
+                  "unit": "kN*m",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "SAT1",
+          "type": "recall",
+          "ask": "Truss and planar truss",
+          "reveal": "A truss is a rigid framework of slender straight members joined at their ends. A planar truss lies in a single plane and carries coplanar loads transferred via purlins (roofs) or stringers and floor beams (bridges)."
+        },
+        {
+          "id": "SAT2",
+          "type": "recall",
+          "ask": "Two-force member",
+          "reveal": "A straight or curved member loaded only at two pin-connected end points with no intermediate forces or couples; its internal force acts strictly along the line joining those two pins."
+        },
+        {
+          "id": "SAT3",
+          "type": "recall",
+          "ask": "Tension ($T$) vs. compression ($C$) on a joint free-body diagram",
+          "reveal": "Tension ($T$) elongates a bar and pulls away from the joint pin; compression ($C$) shortens a bar and pushes toward the joint pin."
+        },
+        {
+          "id": "SAT4",
+          "type": "recall",
+          "ask": "Simple truss (2D and 3D)",
+          "reveal": "A rigid truss built from a base triangle (2D) by adding 2 bars and 1 joint at a time ($m = 2j - 3$), or from a base tetrahedron (3D) by adding 3 bars and 1 joint at a time ($m = 3j - 6$)."
+        },
+        {
+          "id": "SAT5",
+          "type": "recall",
+          "ask": "Compound truss",
+          "reveal": "Two or more rigid simple trusses connected either by three non-parallel, non-concurrent links or by a common pin plus one non-concurrent link."
+        },
+        {
+          "id": "SAT6",
+          "type": "recall",
+          "ask": "Zero-force member",
+          "reveal": "A truss bar carrying zero axial force under the given loading case, retained in the structure to brace compression chords against buckling and to carry secondary, erection, or reversed wind loads."
+        },
+        {
+          "id": "SAT7",
+          "type": "recall",
+          "ask": "Method of Joints",
+          "reveal": "A truss-analysis procedure that isolates one pin at a time as a concurrent force system ($\\sum F_x = 0, \\sum F_y = 0$), starting at a joint with at most 2 unknowns and transferring solved forces to adjacent pins."
+        },
+        {
+          "id": "SAT8",
+          "type": "recall",
+          "ask": "Method of Sections",
+          "reveal": "A truss-analysis procedure that passes an imaginary cut completely through a truss (crossing at most 3 unknown bars) and applies planar rigid-body equilibrium ($\\sum F_x = 0, \\sum F_y = 0, \\sum M_O = 0$) to an isolated segment."
+        },
+        {
+          "id": "SAT9",
+          "type": "recall",
+          "ask": "Space truss and ball-and-socket joint",
+          "reveal": "A 3D pin-jointed framework of spatial two-force members whose joints are modeled as smooth ball-and-socket connections that transmit force components in $x, y, z$ without resisting moments."
+        },
+        {
+          "id": "SAT10",
+          "type": "recall",
+          "ask": "Multi-force member, frame, and machine",
+          "reveal": "A multi-force member carries three or more forces (or forces plus a couple), so its pin reactions do not act along the bar axis. A frame is a stationary structure with at least one multi-force member; a machine has moving parts that transmit and alter forces."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "SAC1",
+          "type": "recall",
+          "ask": "Why do compression members in real steel and timber trusses need thicker cross-sections than tension members carrying the same force magnitude?",
+          "reveal": "Compressive bars are governed by buckling (column instability), whereas tension members stretch stably up to material yield or fracture."
+        },
+        {
+          "id": "SAC2",
+          "type": "recall",
+          "ask": "Why is a long-span bridge or roof truss supported on a pin at one end and a roller or rocker at the opposite end?",
+          "reveal": "The roller or rocker permits horizontal thermal expansion and elastic deformation without inducing extra horizontal support reactions."
+        },
+        {
+          "id": "SAC3",
+          "type": "recall",
+          "ask": "What two design idealizations turn every truss bar into a two-force member, and how is member self-weight handled if it is not neglected?",
+          "reveal": "1) All external loads act only at the joints (if self-weight is included, half the weight of each bar is placed vertically at each end pin). 2) Joints act as smooth frictionless pins, valid whenever all meeting member centerlines are concurrent."
+        },
+        {
+          "id": "SAC4",
+          "type": "recall",
+          "ask": "Why is satisfying $m + r = 2j$ necessary for static determinacy of a planar truss, yet not sufficient to guarantee stability?",
+          "reveal": "A truss with $m + r = 2j$ is still unstable if its external support reactions are all parallel or concurrent, or if an internal rectangular panel lacks a diagonal brace."
+        },
+        {
+          "id": "SAC5",
+          "type": "recall",
+          "ask": "How can a Method of Sections cut cross four unknown members and still isolate one member force in a single equation?",
+          "reveal": "If three of the four cut members intersect at a single point, summing moments about that intersection eliminates all three and solves the fourth member directly."
+        },
+        {
+          "id": "SAC6",
+          "type": "recall",
+          "ask": "In Method of Sections, may you sum moments about a joint on the discarded half of the truss (or outside the truss), and what rule must you obey?",
+          "reveal": "Yes, as long as you include only the external forces and cut member forces acting on the kept segment."
+        },
+        {
+          "id": "SAC7",
+          "type": "recall",
+          "ask": "What happens to a pin-ended frame member if even a single intermediate load, member weight, or couple is applied between its two end pins?",
+          "reveal": "It ceases to be a two-force member and becomes a multi-force member; its pin reactions no longer act along the line joining the two pins and must be drawn as rectangular components ($B_x, B_y$)."
+        },
+        {
+          "id": "SAC8",
+          "type": "recall",
+          "ask": "Why can a pulley hoist lifting a crate at constant speed be analyzed with static equilibrium, and which rope segments enter $\\sum F_y = 0$ for the load block?",
+          "reveal": "Constant speed means zero acceleration ($\\mathbf{a} = \\mathbf{0}$), so $\\sum \\mathbf{F} = \\mathbf{0}$ holds. Only the vertical rope segments attached directly to the movable load block lift it; a free pulling end coming off a fixed upper sheave does not."
+        }
+      ]
+    }
+  ]
+}

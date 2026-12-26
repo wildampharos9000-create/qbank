@@ -1,0 +1,715 @@
+{
+  "id": "melaw-philippine-mechanical-code",
+  "title": "Philippine Mechanical Code Technical Rules and Environmental Statutes (RA 8749, RA 9275, RA 9003)",
+  "lesson": "Philippine Mechanical Code Technical Rules and Environmental Statutes (RA 8749, RA 9275, RA 9003)",
+  "subject": "ME Laws, Ethics, Codes and Standards",
+  "reviewer": "Philippine Mechanical Code Technical Rules and Environmental Statutes (RA 8749, RA 9275, RA 9003) - Reviewer",
+  "solvingGuide": "## Spot it\n- PMEC clearances and guarding: workroom ceiling, flywheel/belt/chain/screw conveyor guard height, open guard bottom, remote lubricator, rooftop setbacks, guyed stack angle, elevator wire-rope FS, sprocket hubs, crane signals.\n- Boiler rules: steam pressure or MAWP in kg/cm^2g, kPag, or psig; power vs. heating boiler; hydrotest pressure; accumulation limit.\n- RA 8749 air: stack gas in mg/acm with Ts, Ps, Bws, and O2%; NESSSAP limits; PAB daily fines.\n- RA 9275 water: cooling blowdown river mixing (dT <= 3 C); STP BOD5 removal and daily kg/day load; DAO 2016-08 vs. DAO 2021-19.\n- RA 9003 / RA 6969 waste: 25% diversion rate, oily rags (Mixture rule), treatment ash/sludge (Derived-From rule), ECC/CNC.\n\n## 3-Minute Steps\n1. Anchor indoor PMEC heights in mm: ceiling >= 3000 mm, guard zone <= 2100 mm, remote lubricator >= 300 mm, open guard bottom <= 100 mm. Rooftop triad: 30 in service, 6 ft setback, 42 in guardrail.\n2. For boilers, compare gage pressure to 1.055 kg/cm^2g (15 psig / 103.5 kPag): above it is a power boiler. Multiply MAWP by 1.5 (PMEC / DOLE Rule 1160 / ASME Sec. I) or 1.3 only if modern ASME VIII-1 is specified; max accumulation is 1.06 * MAWP.\n3. For RA 8749 stack gas, convert Ts to kelvin (ts + 273.15), multiply by [1/(1-Bws)] * (101.325/Ps) * (Ts/298.15), then apply (20.9 - O2_ref)/(20.9 - O2_meas).\n4. For RA 9275, compute T_mix = (Qr*Tr + Qe*Te)/(Qr + Qe) and check dT <= 3.0 C; daily mass load is C(mg/L) * Q(m^3/day) / 1000 in kg/day.\n5. For RA 9003 diversion, remove all RA 6969 hazardous streams (including oily rags via Mixture rule) before dividing diverted mass by total solid waste.\n\n## Traps\n- Permit layout scale: modern PMEC uses not less than 1:100, while legacy PSME 1993 items key 1:200.\n- Never multiply operating pressure by 1.5 when MAWP is given; hydrotest always uses MAWP.\n- Never use degrees C in stack normalization T_s/T_n; DAO 2000-81 Ncm is dry gas at 25 C (298.15 K) and 101.325 kPa, not 0 C.\n- DAO 2021-19 amended only 6 parameters (Ammonia, Boron, Copper, Fecal Coliform, Phosphate, Sulfate); BOD5, COD, TSS, O&G, pH, and Temperature stay on DAO 2016-08.\n- Daily PAB fine caps: PHP 10k to 100k/day under RA 8749 vs. PHP 10k to 200k/day under RA 9275.\n\n## Sanity check\n- Dry-normal stack concentration C_dry,N is always larger than raw hot wet C_wet,act.\n- T_mix must lie strictly between Tr and Te, closer to the larger flow rate.\n- Statute chronology: RA 6969 (1990) < RA 8495 (1998) < RA 8749 (1999) < RA 9003 (2000) < RA 9275 (2004).",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "PMC1F1",
+          "type": "recall",
+          "ask": "ANSI B29.1 / PMEC standard measuring load $F_m$ for single-strand roller chain (with pitch $p$ in inches)",
+          "reveal": "$$F_m = \\max(18\\text{ lb},\\; 125\\,p^2\\text{ lb})$$ with a minimum floor of $18\\text{ lb}$ ($\\approx 8.2\\text{ kg}$) and $p$ in inches."
+        },
+        {
+          "id": "PMC1F2",
+          "type": "recall",
+          "ask": "ANSI B29.1 / PMEC minimum ultimate tensile strength ($\\text{UTS}_{\\text{single}}$) of standard single-strand roller chain",
+          "reveal": "$$\\text{UTS}_{\\text{single}} = 12{,}500\\,p^2\\text{ lb}$$ where $p$ is the roller-chain pitch in inches."
+        },
+        {
+          "id": "PMC1F3",
+          "type": "recall",
+          "ask": "Maximum allowable overlength $\\Delta L_{\\max}$ for a new roller chain of nominal length $L$ (in meters) under PMEC",
+          "reveal": "$$\\Delta L_{\\max} = (0.99\\text{ mm/m})\\,L$$ (equivalent to $\\frac{1}{84}\\text{ in/ft}$, or about $0.1\\%$)."
+        },
+        {
+          "id": "PMC1F4",
+          "type": "recall",
+          "ask": "Guyed steel stack anchor radius $r$ and straight-line guy-wire length $L$ for attachment height $h$ and angle $\\theta$ from vertical",
+          "reveal": "$$r = h\\tan\\theta, \\qquad L = \\frac{h}{\\cos\\theta}$$ with the PMEC typical guy-wire angle $\\theta = 45^\\circ$ (range $45^\\circ$ to $60^\\circ$)."
+        },
+        {
+          "id": "PMC1F5",
+          "type": "recall",
+          "ask": "PMEC / DOLE Rule 1160 hydrostatic test pressure and maximum safety-valve accumulation pressure for a power boiler",
+          "reveal": "$$P_{\\text{test, PMEC}} = 1.5 \\times \\text{MAWP}, \\qquad P_{\\text{accum, max}} = 1.06 \\times \\text{MAWP}$$ (6% max rise above MAWP at full fire). Modern ASME Section VIII Div. 1 unfired vessels use $1.3 \\times \\text{MAWP} \\times (S_{\\text{test}}/S_{\\text{design}})$."
+        },
+        {
+          "id": "PMC1F6",
+          "type": "recall",
+          "ask": "DAO 2000-81 conversion from wet actual stack concentration $C_{\\text{wet,act}}$ (mg/acm) to dry normal concentration $C_{\\text{dry,N}}$ (mg/Ncm)",
+          "reveal": "$$C_{\\text{dry,N}} = C_{\\text{wet,act}}\\left(\\frac{1}{1 - B_{ws}}\\right)\\left(\\frac{P_n}{P_s}\\right)\\left(\\frac{T_s}{T_n}\\right)$$ with $T_n = 298.15\\text{ K}$ ($25^\\circ\\text{C}$), $P_n = 101.325\\text{ kPa}$, $T_s$ in K, $P_s$ in kPa abs, and $B_{ws}$ as water-vapor volume fraction."
+        },
+        {
+          "id": "PMC1F7",
+          "type": "recall",
+          "ask": "Reference oxygen correction formula $C_{\\text{ref}}$ for dry-normal flue gas concentration (to defeat excess-air dilution)",
+          "reveal": "$$C_{\\text{ref}} = C_{\\text{dry,N}}\\left(\\frac{20.9 - \\text{O}_{2,\\text{ref}}}{20.9 - \\text{O}_{2,\\text{meas}}}\\right)$$ with $\\text{O}_2$ percentages on a dry volume basis (typically $\\text{O}_{2,\\text{ref}} = 7\\%$ for solid/liquid fuels)."
+        },
+        {
+          "id": "PMC1F8",
+          "type": "recall",
+          "ask": "Thermal plume mixed river temperature $T_{\\text{mix}}$ and maximum allowable discharge temperature $T_{e,\\max}$ under DAO 2016-08",
+          "reveal": "$$T_{\\text{mix}} = \\frac{Q_r T_r + Q_e T_e}{Q_r + Q_e}, \\qquad T_{e,\\max} = T_r + \\Delta T_{\\max}\\left(\\frac{Q_r + Q_e}{Q_e}\\right)$$ with DAO 2016-08 ceiling $\\Delta T = T_{\\text{mix}} - T_r \\le 3.0^\\circ\\text{C}$."
+        },
+        {
+          "id": "PMC1F9",
+          "type": "recall",
+          "ask": "STP $\\text{BOD}_5$ removal efficiency $\\eta_{\\text{BOD}}$ and daily pollutant mass load $\\dot{m}_{\\text{BOD}}$ (in kg/day)",
+          "reveal": "$$\\eta_{\\text{BOD}} = \\frac{\\text{BOD}_{\\text{in}} - \\text{BOD}_{\\text{out}}}{\\text{BOD}_{\\text{in}}} \\times 100\\%, \\qquad \\dot{m}_{\\text{BOD}} = \\frac{C_{\\text{BOD}}\\,Q_{\\text{day}}}{1000}$$ where $C_{\\text{BOD}}$ is in mg/L ($= \\text{g/m}^3$) and $Q_{\\text{day}}$ is in $\\text{m}^3/\\text{day}$."
+        },
+        {
+          "id": "PMC1F10",
+          "type": "recall",
+          "ask": "RA 9003 solid-waste diversion rate ($\\text{DR}$) formula and statutory minimum target",
+          "reveal": "$$\\text{DR} = \\frac{m_{\\text{composted}} + m_{\\text{recycled}} + m_{\\text{reused}}}{m_{\\text{SW,total}}} \\times 100\\% \\ge 25\\%$$ (RA 9003 Sec. 20), excluding all RA 6969 hazardous wastes from both numerator and denominator."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "PMC1P1",
+          "type": "numeric",
+          "vars": {
+            "p": {
+              "pick": [
+                0.375,
+                0.5,
+                0.625,
+                0.75,
+                1.0,
+                1.25,
+                1.5,
+                1.75,
+                2.0,
+                2.25,
+                2.5,
+                3.0
+              ]
+            },
+            "L": {
+              "min": 1.5,
+              "max": 6.0,
+              "step": 0.25
+            }
+          },
+          "calc": {
+            "Fm_lb": "max(18, 125 * p^2)",
+            "Fm_kg": "Fm_lb * 0.453592",
+            "UTS_lb": "12500 * p^2",
+            "dL_max": "0.99 * L"
+          },
+          "ensure": [
+            "Fm_lb >= 18",
+            "dL_max > 0"
+          ],
+          "stem": "A newly delivered {{L:2}} m length of standard single-strand ANSI roller chain with pitch $p = {{p:3}}$ in is inspected on the bench under PMEC / ANSI B29.1 rules.",
+          "parts": [
+            {
+              "ask": "Find the standard measuring load $F_m$ in lb and in kg.",
+              "hint": "$F_m = \\max(18,\\; 125 p^2)\\text{ lb}$, then multiply by $0.453592\\text{ kg/lb}$.",
+              "work": "$F_m = \\max(18,\\; 125({{p:3}})^2) = {{Fm_lb:2}}\\text{ lb}$; $F_{m,\\text{kg}} = ({{Fm_lb:2}})(0.453592) = {{Fm_kg:2}}\\text{ kg}$.",
+              "answers": [
+                {
+                  "label": "Fm (lb)",
+                  "value": "Fm_lb",
+                  "unit": "lb",
+                  "dp": 2
+                },
+                {
+                  "label": "Fm (kg)",
+                  "value": "Fm_kg",
+                  "unit": "kg",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the minimum ultimate tensile strength ($\\text{UTS}$) in lb and the maximum allowable overlength $\\Delta L_{\\max}$ in mm.",
+              "hint": "$\\text{UTS} = 12{,}500 p^2\\text{ lb}$ and $\\Delta L_{\\max} = 0.99 L\\text{ mm}$.",
+              "work": "$\\text{UTS} = 12{,}500({{p:3}})^2 = {{UTS_lb:1}}\\text{ lb}$; $\\Delta L_{\\max} = (0.99)({{L:2}}) = {{dL_max:3}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "UTS",
+                  "value": "UTS_lb",
+                  "unit": "lb",
+                  "dp": 1
+                },
+                {
+                  "label": "dL_max",
+                  "value": "dL_max",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PMC1P2",
+          "type": "numeric",
+          "vars": {
+            "MAWP": {
+              "min": 0.6,
+              "max": 3.0,
+              "step": 0.1
+            }
+          },
+          "calc": {
+            "MAWP_kPa": "MAWP * 1000",
+            "MAWP_kgcm2": "MAWP_kPa / 98.0665",
+            "P_test_PMEC": "1.5 * MAWP",
+            "P_test_ASME8": "1.3 * MAWP",
+            "P_accum": "1.06 * MAWP"
+          },
+          "ensure": [
+            "MAWP_kgcm2 > 1.055"
+          ],
+          "stem": "A newly fabricated fire-tube steam boiler has a stamped Maximum Allowable Working Pressure ($\\text{MAWP}$) of {{MAWP:2}} MPag (well above the $1.055\\text{ kg/cm}^2\\text{g}$ power-boiler threshold).",
+          "parts": [
+            {
+              "ask": "Convert the MAWP to $\\text{kg/cm}^2\\text{g}$ (using $1\\text{ kg/cm}^2 = 98.0665\\text{ kPa}$).",
+              "hint": "$\\text{MAWP}_{\\text{kg/cm}^2} = (\\text{MAWP} \\times 1000)/98.0665$.",
+              "work": "$\\text{MAWP}_{\\text{kg/cm}^2} = {{MAWP_kPa:0}} / 98.0665 = {{MAWP_kgcm2:2}}\\text{ kg/cm}^2\\text{g}$.",
+              "answers": [
+                {
+                  "label": "MAWP",
+                  "value": "MAWP_kgcm2",
+                  "unit": "kg/cm^2g",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the governing PMEC / DOLE Rule 1160 hydrostatic test pressure and the modern ASME Section VIII Div. 1 comparison test pressure (at ambient stress ratio $1.0$), both in MPag.",
+              "hint": "PMEC / DOLE Rule 1160 uses $1.5 \\times \\text{MAWP}$; modern ASME VIII-1 uses $1.3 \\times \\text{MAWP}$.",
+              "work": "$P_{\\text{test, PMEC}} = 1.5({{MAWP:2}}) = {{P_test_PMEC:2}}\\text{ MPag}$; $P_{\\text{test, ASME VIII-1}} = 1.3({{MAWP:2}}) = {{P_test_ASME8:2}}\\text{ MPag}$.",
+              "answers": [
+                {
+                  "label": "P_test (PMEC)",
+                  "value": "P_test_PMEC",
+                  "unit": "MPag",
+                  "dp": 2
+                },
+                {
+                  "label": "P_test (ASME VIII-1)",
+                  "value": "P_test_ASME8",
+                  "unit": "MPag",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the maximum permitted boiler pressure during full-fire safety-valve accumulation ($6\\%$ limit) in MPag.",
+              "hint": "$P_{\\text{accum, max}} = 1.06 \\times \\text{MAWP}$.",
+              "work": "$P_{\\text{accum, max}} = 1.06({{MAWP:2}}) = {{P_accum:3}}\\text{ MPag}$.",
+              "answers": [
+                {
+                  "label": "P_accum,max",
+                  "value": "P_accum",
+                  "unit": "MPag",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PMC1P3",
+          "type": "numeric",
+          "vars": {
+            "C_wet": {
+              "min": 60,
+              "max": 140,
+              "step": 5
+            },
+            "ts": {
+              "min": 140,
+              "max": 240,
+              "step": 10
+            },
+            "Ps": {
+              "min": 99.0,
+              "max": 101.5,
+              "step": 0.5
+            },
+            "Bws_pct": {
+              "min": 5.0,
+              "max": 12.0,
+              "step": 1.0
+            },
+            "O2_meas": {
+              "min": 7.5,
+              "max": 12.5,
+              "step": 0.5
+            },
+            "days": {
+              "min": 5,
+              "max": 30,
+              "step": 1
+            }
+          },
+          "calc": {
+            "Ts": "ts + 273.15",
+            "Tn": "298.15",
+            "Pn": "101.325",
+            "Bws": "Bws_pct / 100",
+            "K_dryN": "(1 / (1 - Bws)) * (Pn / Ps) * (Ts / Tn)",
+            "C_dryN": "C_wet * K_dryN",
+            "K_O2": "(20.9 - 7.0) / (20.9 - O2_meas)",
+            "C_ref": "C_dryN * K_O2",
+            "Fine_min": "10000 * days",
+            "Fine_max": "100000 * days"
+          },
+          "ensure": [
+            "O2_meas < 18",
+            "C_ref > 50"
+          ],
+          "stem": "Stack sampling on a new oil-fired industrial boiler measures particulate matter $C_{\\text{wet,act}} = {{C_wet}}$ mg/acm at $t_s = {{ts}}^\\circ\\text{C}$, $P_s = {{Ps:1}}$ kPa abs, moisture $B_{ws} = {{Bws_pct:1}}\\%$ by volume, and dry flue oxygen $\\text{O}_{2,\\text{meas}} = {{O2_meas:1}}\\%$. Assume an exceedance persists for {{days}} days.",
+          "parts": [
+            {
+              "ask": "Convert the measured particulate concentration to dry normal conditions ($25^\\circ\\text{C}$, $101.325\\text{ kPa}$) in mg/Ncm.",
+              "hint": "$C_{\\text{dry,N}} = C_{\\text{wet,act}} [1/(1-B_{ws})](101.325/P_s)[(t_s+273.15)/298.15]$.",
+              "work": "$T_s = {{Ts:2}}\\text{ K}$, $K_{\\text{dry,N}} = {{K_dryN:4}}$, so $C_{\\text{dry,N}} = ({{C_wet}})({{K_dryN:4}}) = {{C_dryN:1}}\\text{ mg/Ncm}$.",
+              "answers": [
+                {
+                  "label": "C_dry,N",
+                  "value": "C_dryN",
+                  "unit": "mg/Ncm",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Correct $C_{\\text{dry,N}}$ to a $7.0\\%\\text{ O}_2$ reference basis in mg/Ncm.",
+              "hint": "$C_{\\text{ref}} = C_{\\text{dry,N}}(20.9 - 7.0)/(20.9 - \\text{O}_{2,\\text{meas}})$.",
+              "work": "$K_{\\text{O}_2} = 13.9 / (20.9 - {{O2_meas:1}}) = {{K_O2:4}}$, so $C_{\\text{ref}} = ({{C_dryN:1}})({{K_O2:4}}) = {{C_ref:1}}\\text{ mg/Ncm}$.",
+              "answers": [
+                {
+                  "label": "C_ref (7% O2)",
+                  "value": "C_ref",
+                  "unit": "mg/Ncm",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Compute the minimum and maximum statutory PAB administrative fines (in PHP) for {{days}} days of violation under RA 8749 Section 45.",
+              "hint": "RA 8749 Sec. 45 imposes PHP 10,000 to PHP 100,000 per day of violation.",
+              "work": "$\\text{Fine}_{\\min} = 10{,}000({{days}}) = {{Fine_min:0}}\\text{ PHP}$; $\\text{Fine}_{\\max} = 100{,}000({{days}}) = {{Fine_max:0}}\\text{ PHP}$.",
+              "answers": [
+                {
+                  "label": "Min Fine",
+                  "value": "Fine_min",
+                  "unit": "PHP",
+                  "dp": 0
+                },
+                {
+                  "label": "Max Fine",
+                  "value": "Fine_max",
+                  "unit": "PHP",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PMC1P4",
+          "type": "numeric",
+          "vars": {
+            "Qr": {
+              "min": 0.8,
+              "max": 2.4,
+              "step": 0.1
+            },
+            "Tr": {
+              "min": 25.0,
+              "max": 30.0,
+              "step": 0.5
+            },
+            "Qe": {
+              "min": 0.08,
+              "max": 0.3,
+              "step": 0.02
+            },
+            "Te": {
+              "min": 38.0,
+              "max": 52.0,
+              "step": 1.0
+            }
+          },
+          "calc": {
+            "Tmix": "(Qr * Tr + Qe * Te) / (Qr + Qe)",
+            "dT": "Tmix - Tr",
+            "Te_max": "Tr + 3.0 * (Qr + Qe) / Qe"
+          },
+          "ensure": [
+            "Te > Tr + 6",
+            "dT > 0.3",
+            "dT < 5.0",
+            "Te_max < 95"
+          ],
+          "stem": "A manufacturing plant discharges cooling-tower blowdown at $Q_e = {{Qe:2}}\\text{ m}^3/\\text{s}$ and $T_e = {{Te:1}}^\\circ\\text{C}$ into a Class C river flowing at $Q_r = {{Qr:2}}\\text{ m}^3/\\text{s}$ and $T_r = {{Tr:1}}^\\circ\\text{C}$. Assume complete mixing and constant $\\rho$ and $c_p$.",
+          "parts": [
+            {
+              "ask": "Find the mixed downstream river temperature $T_{\\text{mix}}$ and the temperature rise $\\Delta T$ in $^\\circ\\text{C}$.",
+              "hint": "$T_{\\text{mix}} = (Q_r T_r + Q_e T_e)/(Q_r + Q_e)$ and $\\Delta T = T_{\\text{mix}} - T_r$.",
+              "work": "$T_{\\text{mix}} = [({{Qr:2}})({{Tr:1}}) + ({{Qe:2}})({{Te:1}})] / ({{Qr:2}} + {{Qe:2}}) = {{Tmix:2}}^\\circ\\text{C}$; $\\Delta T = {{Tmix:2}} - {{Tr:1}} = {{dT:2}}^\\circ\\text{C}$.",
+              "answers": [
+                {
+                  "label": "T_mix",
+                  "value": "Tmix",
+                  "unit": "deg C",
+                  "dp": 2
+                },
+                {
+                  "label": "dT",
+                  "value": "dT",
+                  "unit": "deg C",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the maximum allowable blowdown temperature $T_{e,\\max}$ (in $^\\circ\\text{C}$) that just meets the DAO 2016-08 thermal rise ceiling ($\\Delta T_{\\max} = 3.0^\\circ\\text{C}$).",
+              "hint": "$T_{e,\\max} = T_r + 3.0(Q_r + Q_e)/Q_e$.",
+              "work": "$T_{e,\\max} = {{Tr:1}} + 3.0({{Qr:2}} + {{Qe:2}})/({{Qe:2}}) = {{Te_max:1}}^\\circ\\text{C}$.",
+              "answers": [
+                {
+                  "label": "T_e,max",
+                  "value": "Te_max",
+                  "unit": "deg C",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PMC1P5",
+          "type": "numeric",
+          "vars": {
+            "Qday": {
+              "min": 80,
+              "max": 400,
+              "step": 20
+            },
+            "BODin": {
+              "min": 250,
+              "max": 650,
+              "step": 10
+            }
+          },
+          "calc": {
+            "eta_C": "(BODin - 50) / BODin * 100",
+            "eta_B": "(BODin - 30) / BODin * 100",
+            "m_BOD_C": "50 * Qday / 1000"
+          },
+          "ensure": [
+            "BODin > 100",
+            "eta_C > 50"
+          ],
+          "stem": "A plant Sewage Treatment Plant (STP) receives $Q_{\\text{day}} = {{Qday}}\\text{ m}^3/\\text{day}$ of raw wastewater with influent $\\text{BOD}_{\\text{in}} = {{BODin}}$ mg/L.",
+          "parts": [
+            {
+              "ask": "Compute the minimum $\\text{BOD}_5$ removal efficiency (in %) required to meet DAO 2016-08 Class C ($50\\text{ mg/L}$) and Class B ($30\\text{ mg/L}$) effluent limits.",
+              "hint": "$\\eta = (\\text{BOD}_{\\text{in}} - \\text{BOD}_{\\text{out}})/\\text{BOD}_{\\text{in}} \\times 100\\%$.",
+              "work": "$\\eta_{\\text{Class C}} = ({{BODin}} - 50)/{{BODin}} \\times 100 = {{eta_C:2}}\\%$; $\\eta_{\\text{Class B}} = ({{BODin}} - 30)/{{BODin}} \\times 100 = {{eta_B:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "eta (Class C)",
+                  "value": "eta_C",
+                  "unit": "%",
+                  "dp": 2
+                },
+                {
+                  "label": "eta (Class B)",
+                  "value": "eta_B",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the daily $\\text{BOD}_5$ mass load discharged (in kg/day) when operating exactly at the Class C ceiling ($50\\text{ mg/L}$).",
+              "hint": "$\\dot{m}_{\\text{BOD}} = C_{\\text{BOD}} Q_{\\text{day}} / 1000$ since $1\\text{ mg/L} = 1\\text{ g/m}^3$.",
+              "work": "$\\dot{m}_{\\text{BOD}} = (50)({{Qday}})/1000 = {{m_BOD_C:2}}\\text{ kg/day}$.",
+              "answers": [
+                {
+                  "label": "m_dot_BOD",
+                  "value": "m_BOD_C",
+                  "unit": "kg/day",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PMC1P6",
+          "type": "numeric",
+          "vars": {
+            "m_bio": {
+              "min": 800,
+              "max": 2200,
+              "step": 100
+            },
+            "fc": {
+              "min": 65,
+              "max": 90,
+              "step": 5
+            },
+            "m_rec": {
+              "min": 1200,
+              "max": 3000,
+              "step": 100
+            },
+            "fr": {
+              "min": 70,
+              "max": 95,
+              "step": 5
+            },
+            "m_res": {
+              "min": 1800,
+              "max": 4000,
+              "step": 100
+            },
+            "m_oil": {
+              "min": 200,
+              "max": 600,
+              "step": 25
+            },
+            "m_rags": {
+              "min": 80,
+              "max": 260,
+              "step": 10
+            }
+          },
+          "calc": {
+            "m_haz": "m_oil + m_rags",
+            "m_sw": "m_bio + m_rec + m_res",
+            "m_div": "(fc / 100) * m_bio + (fr / 100) * m_rec",
+            "DR": "m_div / m_sw * 100"
+          },
+          "ensure": [
+            "DR > 25",
+            "DR < 90"
+          ],
+          "stem": "A mechanical fabrication plant logs monthly waste streams: biodegradable waste ${{m_bio}}$ kg/mo ({{fc}}% composted), recyclables ${{m_rec}}$ kg/mo ({{fr}}% recycled), non-recyclable residuals ${{m_res}}$ kg/mo, used lube oil (I101) ${{m_oil}}$ kg/mo, and cotton shop rags soaked with used lube oil ${{m_rags}}$ kg/mo.",
+          "parts": [
+            {
+              "ask": "Applying the RA 6969 Mixture Rule, find the total monthly hazardous waste mass in kg/mo.",
+              "hint": "Rags soaked with listed used oil become hazardous waste in their entirety.",
+              "work": "$m_{\\text{haz}} = {{m_oil}} + {{m_rags}} = {{m_haz:0}}\\text{ kg/mo}$.",
+              "answers": [
+                {
+                  "label": "m_haz",
+                  "value": "m_haz",
+                  "unit": "kg/mo",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Compute the total RA 9003 solid waste mass (kg/mo) and the solid-waste diversion rate (%).",
+              "hint": "Exclude RA 6969 hazardous waste from $m_{\\text{SW,total}}$; $\\text{DR} = m_{\\text{diverted}} / m_{\\text{SW,total}} \\times 100\\%$.",
+              "work": "$m_{\\text{SW,total}} = {{m_bio}} + {{m_rec}} + {{m_res}} = {{m_sw:0}}\\text{ kg/mo}$; $m_{\\text{div}} = {{m_div:1}}\\text{ kg/mo}$; $\\text{DR} = ({{m_div:1}}/{{m_sw:0}})\\times 100 = {{DR:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "m_SW,total",
+                  "value": "m_sw",
+                  "unit": "kg/mo",
+                  "dp": 0
+                },
+                {
+                  "label": "Diversion Rate",
+                  "value": "DR",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PMC1P7",
+          "type": "numeric",
+          "vars": {
+            "h": {
+              "min": 10,
+              "max": 32,
+              "step": 1
+            },
+            "theta": {
+              "pick": [
+                45,
+                48,
+                50,
+                52,
+                55,
+                58,
+                60
+              ]
+            }
+          },
+          "calc": {
+            "r": "h * tand(theta)",
+            "L": "h / cosd(theta)"
+          },
+          "ensure": [
+            "r > 5",
+            "L > h"
+          ],
+          "stem": "A guyed steel boiler stack has its guy wires attached at height $h = {{h}}$ m above the ground, set at an angle $\\theta = {{theta}}^\\circ$ from the vertical stack (within the PMEC $45^\\circ$ to $60^\\circ$ range).",
+          "parts": [
+            {
+              "ask": "Find the horizontal distance $r$ from the stack base to each concrete anchor block and the straight-line length $L$ of each guy wire (in meters).",
+              "hint": "$r = h\\tan\\theta$ and $L = h / \\cos\\theta$.",
+              "work": "$r = ({{h}})\\tan({{theta}}^\\circ) = {{r:2}}\\text{ m}$; $L = ({{h}})/\\cos({{theta}}^\\circ) = {{L:2}}\\text{ m}$.",
+              "answers": [
+                {
+                  "label": "Anchor radius r",
+                  "value": "r",
+                  "unit": "m",
+                  "dp": 2
+                },
+                {
+                  "label": "Wire length L",
+                  "value": "L",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "PMC1T1",
+          "type": "recall",
+          "ask": "Referral code (PD 1096)",
+          "reveal": "A specialized technical code (such as the PMEC / PSME Code) formally referenced by the National Building Code of the Philippines so compliance is legally required for Building Permits and Certificates of Occupancy."
+        },
+        {
+          "id": "PMC1T2",
+          "type": "recall",
+          "ask": "Point of operation vs. Danger zone (PMEC)",
+          "reveal": "Point of operation is where mechanical work (cutting, punching, shearing, forming) is performed on the stock; danger zone is the broader area near it where personnel or non-workpiece materials can contact moving parts."
+        },
+        {
+          "id": "PMC1T3",
+          "type": "recall",
+          "ask": "Tail rod (PMEC machine definition)",
+          "reveal": "The extension of a piston rod passing through a stuffing box into the outside area of an engine, compressor, or pump cylinder."
+        },
+        {
+          "id": "PMC1T4",
+          "type": "recall",
+          "ask": "Sprocket Types A, B, and C (PMEC / ANSI)",
+          "reveal": "Type A has no hub (flat plate); Type B has one hub (on one side); Type C has two hubs (one on each side)."
+        },
+        {
+          "id": "PMC1T5",
+          "type": "recall",
+          "ask": "Elevator bumper vs. buffer (PMEC)",
+          "reveal": "Both stop a descending car or counterweight past its lowest travel limit: a bumper is a solid rubber or spring stop for low-speed elevators ($\\le 50\\text{ fpm}$), while a buffer (oil or spring) absorbs and dissipates kinetic energy smoothly on higher-speed cars ($> 50\\text{ fpm}$)."
+        },
+        {
+          "id": "PMC1T6",
+          "type": "recall",
+          "ask": "Power boiler vs. Low-pressure heating boiler (PMEC / DOLE Rule 1160)",
+          "reveal": "A power boiler generates steam or vapor above $1.055\\text{ kg/cm}^2\\text{g}$ ($15\\text{ psig}$ / $103.5\\text{ kPag}$); a heating boiler operates at steam $\\le 1.055\\text{ kg/cm}^2\\text{g}$ or hot water $\\le 11.2\\text{ kg/cm}^2\\text{g}$ and $\\le 121^\\circ\\text{C}$."
+        },
+        {
+          "id": "PMC1T7",
+          "type": "recall",
+          "ask": "Normal cubic meter (Ncm) under DAO 2000-81",
+          "reveal": "One cubic meter of dry flue gas referenced to standard Philippine environmental conditions: $T_n = 25^\\circ\\text{C}$ ($298.15\\text{ K}$) and $P_n = 101.325\\text{ kPa}$ ($1\\text{ atm}$)."
+        },
+        {
+          "id": "PMC1T8",
+          "type": "recall",
+          "ask": "Strong wastewater under DAO 2016-08 Table 10",
+          "reveal": "Industrial wastewater with raw influent $\\text{BOD}_5 \\ge 3000\\text{ mg/L}$ discharging to Class C, D, SC, or SD waters, which receives tiered $\\text{BOD}_5$ effluent ceilings while non-BOD parameters remain under Table 9."
+        },
+        {
+          "id": "PMC1T9",
+          "type": "recall",
+          "ask": "Mixture rule vs. Derived-From rule (RA 6969)",
+          "reveal": "Mixture rule: ordinary solid waste mixed with a listed hazardous waste becomes hazardous waste in its entirety. Derived-From rule: any residue from treating, storing, or disposing of a listed hazardous waste (such as ash or sludge) remains hazardous waste unless formally delisted."
+        },
+        {
+          "id": "PMC1T10",
+          "type": "recall",
+          "ask": "Vitrification vs. Bioventing",
+          "reveal": "Vitrification melts hazardous incinerator ash at high temperature into an inert glass-like matrix to lock heavy metals against leaching; bioventing is an in-situ remediation method that forces or draws air through undisturbed subsurface soil to oxygenate native microbes."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "PMC1C1",
+          "type": "recall",
+          "ask": "State the four key PMEC indoor workshop and machine-guarding dimensions (in mm) and the three rooftop equipment clearances.",
+          "reveal": "Indoor: ceiling height $\\ge 3000\\text{ mm}$, mandatory guarding height $\\le 2100\\text{ mm}$, remote lubricator standoff $\\ge 300\\text{ mm}$, open guard bottom exemption $\\le 100\\text{ mm}$. Rooftop: $30\\text{ in}$ service clearance, $6\\text{ ft}$ drop-edge setback, or $42\\text{ in}$ guardrail if setback $< 6\\text{ ft}$."
+        },
+        {
+          "id": "PMC1C2",
+          "type": "recall",
+          "ask": "What are the PMEC permit drawing rules for floor layout scale, sheet aspect ratio, heavy machinery units, and line weights?",
+          "reveal": "Floor layout scale not less than $1:100$ (legacy PSME 1993 items test $1:200$), ISO 216 width-to-length ratio $1:\\sqrt{2}$, heavy machinery dimensioned exclusively in mm, and equipment drawn in heavy lines over light/suppressed building walls."
+        },
+        {
+          "id": "PMC1C3",
+          "type": "recall",
+          "ask": "What minimum wire-rope factor of safety does PMEC require for a $1500\\text{ fpm}$ passenger elevator, and what are the standard crane hand signals for Stop (one-hand) and Hoist (two-hand)?",
+          "reveal": "Minimum wire-rope FS at $1500\\text{ fpm}$ is $11.9$. One-hand Stop: arm extended horizontally, palm down, held rigidly. Two-hand Hoist: both arms held horizontally at sides, fully extended, moved upward and returned."
+        },
+        {
+          "id": "PMC1C4",
+          "type": "recall",
+          "ask": "Why does diluting stack gas with ambient air fail both legally and mathematically under RA 8749 / DAO 2000-81?",
+          "reveal": "DAO 2000-81 Rule XXV prohibits diluting or concealing emissions without reducing total pollutant mass, and correcting dry-normal concentration to a reference $\\text{O}_2$ level via $(20.9 - \\text{O}_{2,\\text{ref}})/(20.9 - \\text{O}_{2,\\text{meas}})$ mathematically cancels the dilution."
+        },
+        {
+          "id": "PMC1C5",
+          "type": "recall",
+          "ask": "State the DAO 2000-81 NESSSAP limits (mg/Ncm) for a new oil/coal boiler (PM, $\\text{SO}_2$, $\\text{NO}_x$, CO) and what RA 8749 Section 20 prohibits and exempts.",
+          "reveal": "New boiler limits: $\\text{PM} \\le 150$, $\\text{SO}_2 \\le 700$, $\\text{NO}_x \\le 1000$, $\\text{CO} \\le 500\\text{ mg/Ncm}$. Section 20 bans incineration of municipal, bio-medical, and hazardous wastes emitting poisonous/toxic fumes, while exempting traditional small-scale community/agricultural burning and crematoria."
+        },
+        {
+          "id": "PMC1C6",
+          "type": "recall",
+          "ask": "Which six effluent parameters were amended by DAO 2021-19, and what are the DAO 2016-08 Class C limits for $\\text{BOD}_5$, COD, TSS, Oil & Grease, pH, and temperature rise?",
+          "reveal": "DAO 2021-19 amended Ammonia ($\\text{NH}_3\\text{-N}$), Boron, Copper, Fecal Coliform ($400\\text{ MPN/100 mL}$ for Class C), Phosphate, and Sulfate. Class C under DAO 2016-08: $\\text{BOD}_5 \\le 50$, $\\text{COD} \\le 100$, $\\text{TSS} \\le 100$, O&G $\\le 5\\text{ mg/L}$, pH $6.0$ to $9.5$, and $\\Delta T \\le 3^\\circ\\text{C}$."
+        },
+        {
+          "id": "PMC1C7",
+          "type": "recall",
+          "ask": "Compare the daily PAB administrative fines under RA 8749 Section 45 and RA 9275 Section 28, and state the discharge rule for Class AA / SA waters.",
+          "reveal": "RA 8749 Sec. 45 imposes PHP 10,000 to 100,000/day; RA 9275 Sec. 28 imposes PHP 10,000 to 200,000/day (and PHP 500,000 to 3,000,000/day plus 6 to 10 years imprisonment for gross violations). Class AA freshwater and Class SA marine waters allow No Discharge Allowed (NDA)."
+        },
+        {
+          "id": "PMC1C8",
+          "type": "recall",
+          "ask": "List the four mandatory RA 9003 waste streams (Sec. 21), the open-dump phase-out timeline (Sec. 37), and how PD 1586, RA 6969, and DAO 2014-02 fit into plant permitting.",
+          "reveal": "RA 9003 Sec. 21 requires segregation into compostable, recyclable, non-recyclable (residual), and special waste; Sec. 37 banned open dumps (3 years to convert to controlled dumps, 5 years to close all controlled dumps in favor of Sanitary Landfills). PD 1586 requires pre-construction ECC/CNC; RA 6969 requires HWG ID/PTT/Manifest for hazardous waste; DAO 2014-02 requires an accredited PCO filing quarterly SMRs."
+        }
+      ]
+    }
+  ]
+}

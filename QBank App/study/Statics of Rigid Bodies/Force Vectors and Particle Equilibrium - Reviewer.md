@@ -3,6 +3,7 @@ type: reviewer
 area: "Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)"
 subject: Statics of Rigid Bodies
 topic: "Statics: force systems & equilibrium"
+drill: stat-force-vectors-and-particle
 board-subject: MESL
 tags:
   - statics-of-rigid-bodies

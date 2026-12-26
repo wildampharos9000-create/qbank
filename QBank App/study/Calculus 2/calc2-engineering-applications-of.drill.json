@@ -1,0 +1,690 @@
+{
+  "id": "calc2-engineering-applications-of",
+  "title": "Engineering Applications of Integration - Work, Fluid Force, Moments, and Pappus-Guldinus",
+  "lesson": "Engineering Applications of Integration - Work, Fluid Force, Moments, and Pappus-Guldinus",
+  "subject": "Calculus 2",
+  "reviewer": "Engineering Applications of Integration - Work, Fluid Force, Moments, and Pappus-Guldinus - Reviewer",
+  "solvingGuide": "## Spot it\n- Pumping tanks (cylinder, cone, hemisphere), springs with natural length $L_0$, hoisting cables, or leaking loads.\n- Vertical or inclined submerged gates asking for hydrostatic force $F$ or center of pressure $s_{\\text{cp}}$.\n- Centroids, variable-density rods, Pappus-Guldinus volumes/areas about shifted or oblique lines, or $I_x$, $I_y$, $k$.\n\n## 3-Minute Steps\n1. **Pumping:** Use $W = \\gamma V_{\\text{liq}}\\bar{d}$ for cylinders, full/partial inverted cones, and full hemispheres; integrate horizontal slices directly for partial hemispheres.\n2. **Springs & cables:** Subtract $L_0$ first for springs ($W = \\frac{1}{2}k(x_2^2 - x_1^2)$). Track remaining hanging length $L(x)$ for cables.\n3. **Hydrostatic force:** Compute $F = \\gamma\\bar{h}A$ with $\\bar{h}$ measured vertically down from the free surface, then $s_{\\text{cp}} = \\bar{s} + \\bar{I}_x/(\\bar{s}A)$.\n4. **Pappus-Guldinus:** Confirm the axis does not cross the interior, find $\\bar{r} = |A\\bar{x}+B\\bar{y}+C|/\\sqrt{A^2+B^2}$, and multiply $V = 2\\pi\\bar{r}A$ or $S = 2\\pi\\bar{r}L$.\n5. **Moments of inertia:** Pick a parallel strip ($dI = \\text{arm}^2\\,dA$) or perpendicular axis-touching strip ($dI = \\frac{1}{3}\\text{length}^3\\,du$), then $I = \\bar{I} + Ad^2$ and $k = \\sqrt{I/A}$.\n\n## Traps\n- Plugging total spring lengths into $W = \\frac{1}{2}k(x_2^2 - x_1^2)$ or using $(x_2 - x_1)^2$.\n- Forgetting to add above-rim discharge height to $\\bar{d}$, or mixing $\\text{in}$ and $\\text{ft}$ ($1\\text{ ft}\\cdot\\text{lb} = 12\\text{ in}\\cdot\\text{lb}$).\n- Confusing first $d$ m with last $d$ m of cable, or multiplying $\\text{kg}\\cdot\\text{m}$ board problems by $9.81$.\n- Dropping quadrant signs in Pappus distance $\\bar{r}$, or applying $dI_x = y_c^2\\,dA$ to a vertical strip instead of $\\frac{1}{3}y^3\\,dx$.\n- Missing the factor of 2 on a full symmetric parabola when the $x$-axis is not listed as a boundary.\n\n## Sanity check\n- Pumping work lies strictly between $(\\gamma V_{\\text{liq}})(\\text{min lift})$ and $(\\gamma V_{\\text{liq}})(\\text{max lift})$.\n- Submerged plates satisfy $h_{\\min} < \\bar{h} < h_{\\text{cp}} < h_{\\max}$.\n- Radius of gyration $k$ is always strictly smaller than the maximum coordinate distance from the inertia axis.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "EAI1F1",
+          "type": "recall",
+          "ask": "Work done by a variable force $F(x)$ on $[a, b]$ and by a Hooke's Law spring stretched from deformation $x_1$ to $x_2$",
+          "reveal": "$$W = \\int_a^b F(x)\\,dx, \\qquad W_{\\text{spring}} = \\int_{x_1}^{x_2} kx\\,dx = \\frac{1}{2}k(x_2^2 - x_1^2)$$ where $x = L - L_0$ is measured from natural length $L_0$."
+        },
+        {
+          "id": "EAI1F2",
+          "type": "recall",
+          "ask": "Work to pump a liquid of specific weight $\\gamma$ from elevation $a$ to $b$ up to outlet $y_{\\text{out}}$ (slice integral and centroidal shortcut)",
+          "reveal": "$$W = \\gamma\\int_a^b A(y)(y_{\\text{out}} - y)\\,dy = \\gamma V_{\\text{liq}}\\bar{d}, \\qquad \\bar{d} = y_{\\text{out}} - \\bar{y}$$ with $\\gamma_w = 9.81\\text{ kN/m}^3$ or $62.4\\text{ lb/ft}^3$."
+        },
+        {
+          "id": "EAI1F3",
+          "type": "recall",
+          "ask": "Closed-form rim-discharge pumping work for a full cylinder ($r, h$), full inverted cone ($r, h$), and full hemisphere ($r$)",
+          "reveal": "Cylinder: $W = \\frac{1}{2}\\pi\\gamma r^2 h^2$; inverted cone: $W = \\frac{1}{12}\\pi\\gamma r^2 h^2$; full hemisphere: $W = \\frac{1}{4}\\pi\\gamma r^4$."
+        },
+        {
+          "id": "EAI1F4",
+          "type": "recall",
+          "ask": "Work to hoist a heavy cable (linear weight $w$, remaining hanging length $L(x)$, end load $P$) and a leaking load $w(y)$ over height $H$",
+          "reveal": "$$W_{\\text{cable}} = \\int_{x_1}^{x_2}[P + wL(x)]\\,dx, \\qquad W_{\\text{leak}} = \\int_0^H w(y)\\,dy$$"
+        },
+        {
+          "id": "EAI1F5",
+          "type": "recall",
+          "ask": "Hydrostatic force on a submerged plane surface (centroid shortcut and inclined-plate strip integral at angle $\\theta$)",
+          "reveal": "$$F = \\gamma\\bar{h}A = \\gamma\\sin\\theta\\int_{s_1}^{s_2} s\\,w(s)\\,ds$$ where $\\bar{h}$ is the vertical centroid depth below the free surface."
+        },
+        {
+          "id": "EAI1F6",
+          "type": "recall",
+          "ask": "Center of pressure on an inclined submerged plane gate ($s_{\\text{cp}}$) and on a vertical gate ($h_{\\text{cp}}$)",
+          "reveal": "$$s_{\\text{cp}} = \\bar{s} + \\frac{\\bar{I}_x}{\\bar{s}A}, \\qquad h_{\\text{cp}} = \\bar{h} + \\frac{\\bar{I}_x}{\\bar{h}A}$$ where $\\bar{I}_x$ is the centroidal moment of inertia ($bh^3/12$ for a rectangle)."
+        },
+        {
+          "id": "EAI1F7",
+          "type": "recall",
+          "ask": "First moments ($M_y, M_x$) and centroid coordinates ($\\bar{x}, \\bar{y}$) of a plane lamina using vertical strips from $y_L$ to $y_U$",
+          "reveal": "$$M_y = \\int_a^b x(y_U - y_L)\\,dx, \\quad M_x = \\frac{1}{2}\\int_a^b (y_U^2 - y_L^2)\\,dx, \\quad \\bar{x} = \\frac{M_y}{A}, \\quad \\bar{y} = \\frac{M_x}{A}$$"
+        },
+        {
+          "id": "EAI1F8",
+          "type": "recall",
+          "ask": "Centroid distance from the flat diameter for a semicircular plate (area), a quarter-circle plate, and a semicircular wire arc of radius $r$",
+          "reveal": "Semicircle area: $\\bar{y} = \\frac{4r}{3\\pi}$; quarter-circle area (Q1): $\\bar{x} = \\bar{y} = \\frac{4r}{3\\pi}$; semicircular wire arc: $\\bar{y} = \\frac{2r}{\\pi}$."
+        },
+        {
+          "id": "EAI1F9",
+          "type": "recall",
+          "ask": "Total mass $M$ and center of mass $x_{\\text{cm}}$ of a one-dimensional rod on $[a, b]$ with variable linear mass density $\\lambda(x)$",
+          "reveal": "$$M = \\int_a^b \\lambda(x)\\,dx, \\qquad x_{\\text{cm}} = \\frac{1}{M}\\int_a^b x\\,\\lambda(x)\\,dx$$"
+        },
+        {
+          "id": "EAI1F10",
+          "type": "recall",
+          "ask": "First and Second Propositions of Pappus-Guldinus (full turn) and perpendicular distance $\\bar{r}$ to an oblique line $Ax + By + C = 0$",
+          "reveal": "$$S = 2\\pi\\bar{r}L, \\qquad V = 2\\pi\\bar{r}A, \\qquad \\bar{r} = \\frac{|A\\bar{x} + B\\bar{y} + C|}{\\sqrt{A^2 + B^2}}$$"
+        },
+        {
+          "id": "EAI1F11",
+          "type": "recall",
+          "ask": "Single-strip differential rules for $I_x$ and $I_y$ using a vertical strip ($dx$, from $y_L$ to $y_U$) and a horizontal strip ($dy$, from $x_L$ to $x_R$)",
+          "reveal": "Vertical strip: $dI_x = \\frac{1}{3}(y_U^3 - y_L^3)\\,dx$ and $dI_y = x^2(y_U - y_L)\\,dx$. Horizontal strip: $dI_x = y^2(x_R - x_L)\\,dy$ and $dI_y = \\frac{1}{3}(x_R^3 - x_L^3)\\,dy$."
+        },
+        {
+          "id": "EAI1F12",
+          "type": "recall",
+          "ask": "Parallel-Axis Theorem (Steiner's Theorem), polar moment of inertia $J_O$, and radius of gyration $k$",
+          "reveal": "$$I = \\bar{I} + Ad^2, \\qquad J_O = I_x + I_y, \\qquad k = \\sqrt{\\frac{I}{A}}$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "EAI1P1",
+          "type": "numeric",
+          "vars": {
+            "H": {
+              "pick": [
+                12,
+                15,
+                18,
+                20,
+                24
+              ]
+            },
+            "D": {
+              "pick": [
+                8,
+                10,
+                12,
+                14,
+                16
+              ]
+            },
+            "frac": {
+              "pick": [
+                0.6,
+                0.7,
+                0.75,
+                0.8,
+                0.9
+              ]
+            },
+            "above": {
+              "pick": [
+                4,
+                6,
+                8,
+                10,
+                12
+              ]
+            }
+          },
+          "calc": {
+            "R": "D/2",
+            "hw": "frac*H",
+            "rw": "(R/H)*hw",
+            "V": "(1/3)*pi*rw^2*hw",
+            "ybar": "0.75*hw",
+            "yout": "H + above",
+            "dbar": "yout - ybar",
+            "W": "9.81*V*dbar"
+          },
+          "ensure": [
+            "hw > 5",
+            "W > 1000"
+          ],
+          "stem": "An inverted right circular conical cistern is {{H}} m deep and {{D}} m in diameter at the top. Water fills the cistern to a depth of {{hw:2}} m ($\\gamma_w = 9.81\\text{ kN/m}^3$) and is pumped to a discharge point {{above}} m above the top rim.",
+          "parts": [
+            {
+              "ask": "Find the volume of water $V$ in the cistern in $\\text{m}^3$.",
+              "hint": "By similar triangles, $r_w = (R/H)h_w$ and $V = \\frac{1}{3}\\pi r_w^2 h_w$.",
+              "work": "$R = {{D}}/2 = {{R:1}}\\text{ m}$, $r_w = ({{R:1}}/{{H}})({{hw:2}}) = {{rw:3}}\\text{ m}$, $V = \\frac{1}{3}\\pi({{rw:3}})^2({{hw:2}}) = {{V:2}}\\text{ m}^3$.",
+              "answers": [
+                {
+                  "label": "V",
+                  "value": "V",
+                  "unit": "m^3",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the work $W$ required to pump out all the water in $\\text{kJ}$.",
+              "hint": "Use $W = \\gamma_w V \\bar{d}$ with $\\bar{y} = \\frac{3}{4}h_w$ from the vertex and $y_{\\text{out}} = H + {{above}}$.",
+              "work": "$\\bar{y} = 0.75({{hw:2}}) = {{ybar:2}}\\text{ m}$, $\\bar{d} = {{yout}} - {{ybar:2}} = {{dbar:2}}\\text{ m}$, $W = 9.81({{V:2}})({{dbar:2}}) = {{W:2}}\\text{ kJ}$.",
+              "answers": [
+                {
+                  "label": "W",
+                  "value": "W",
+                  "unit": "kJ",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EAI1P2",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "pick": [
+                40,
+                50,
+                60,
+                70,
+                80
+              ]
+            },
+            "w": {
+              "min": 2.0,
+              "max": 6.0,
+              "step": 0.5
+            },
+            "P": {
+              "pick": [
+                300,
+                400,
+                500,
+                600,
+                750
+              ]
+            },
+            "d": {
+              "pick": [
+                10,
+                15,
+                20,
+                25,
+                30
+              ]
+            }
+          },
+          "calc": {
+            "Wfirst": "P*d + w*(L*d - 0.5*d^2)",
+            "Wall": "P*L + 0.5*w*L^2"
+          },
+          "ensure": [
+            "d < L",
+            "Wfirst > 0"
+          ],
+          "stem": "A vertical hoisting cable of length {{L}} m weighs {{w:1}} kg/m and carries a {{P}} kg end load. Keep answers in gravitational units ($\\text{kg}\\cdot\\text{m}$).",
+          "parts": [
+            {
+              "ask": "Find the work done in winding up the first {{d}} m of cable.",
+              "hint": "Integrate $W = \\int_0^d [P + w(L - x)]\\,dx$.",
+              "work": "$W = \\int_0^{{{d}}} [{{P}} + {{w:1}}({{L}} - x)]\\,dx = {{P}}({{d}}) + {{w:1}}({{L}}\\cdot{{d}} - 0.5({{d}})^2) = {{Wfirst:1}}\\text{ kg}\\cdot\\text{m}$.",
+              "answers": [
+                {
+                  "label": "W_first",
+                  "value": "Wfirst",
+                  "unit": "kg*m",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the total work done in winding up the entire {{L}} m cable and end load.",
+              "hint": "Use $W = PL + (wL)(L/2)$.",
+              "work": "$W_{\\text{all}} = ({{P}})({{L}}) + 0.5({{w:1}})({{L}})^2 = {{Wall:1}}\\text{ kg}\\cdot\\text{m}$.",
+              "answers": [
+                {
+                  "label": "W_all",
+                  "value": "Wall",
+                  "unit": "kg*m",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EAI1P3",
+          "type": "numeric",
+          "vars": {
+            "L0": {
+              "pick": [
+                8,
+                10,
+                12,
+                14,
+                16
+              ]
+            },
+            "F0": {
+              "pick": [
+                12,
+                15,
+                18,
+                20,
+                24,
+                30
+              ]
+            },
+            "dx0": {
+              "pick": [
+                1.5,
+                2,
+                2.5,
+                3,
+                4
+              ]
+            },
+            "x1": {
+              "pick": [
+                1,
+                2,
+                3
+              ]
+            },
+            "add": {
+              "pick": [
+                2,
+                3,
+                4,
+                5,
+                6
+              ]
+            }
+          },
+          "calc": {
+            "k": "F0/dx0",
+            "L1": "L0 + x1",
+            "x2": "x1 + add",
+            "L2": "L0 + x2",
+            "Win": "0.5*k*(x2^2 - x1^2)",
+            "Wft": "Win/12"
+          },
+          "ensure": [
+            "Wft > 1"
+          ],
+          "stem": "A helical spring of natural length {{L0}} in requires a {{F0}} lb force to stretch {{dx0:1}} in beyond its natural length.",
+          "parts": [
+            {
+              "ask": "Find the work in $\\text{ft}\\cdot\\text{lb}$ required to stretch the spring from a total length of {{L1}} in to {{L2}} in.",
+              "hint": "Find $k = F_0/\\Delta x_0$, subtract $L_0$ to get $x_1$ and $x_2$, compute $W = \\frac{1}{2}k(x_2^2 - x_1^2)$ in $\\text{in}\\cdot\\text{lb}$, then divide by 12.",
+              "work": "$k = {{F0}}/{{dx0:1}} = {{k:2}}\\text{ lb/in}$; $x_1 = {{L1}} - {{L0}} = {{x1}}\\text{ in}$, $x_2 = {{L2}} - {{L0}} = {{x2}}\\text{ in}$; $W = \\frac{1}{2}({{k:2}})({{x2}}^2 - {{x1}}^2) = {{Win:2}}\\text{ in}\\cdot\\text{lb} = {{Wft:2}}\\text{ ft}\\cdot\\text{lb}$.",
+              "answers": [
+                {
+                  "label": "W",
+                  "value": "Wft",
+                  "unit": "ft*lb",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EAI1P4",
+          "type": "numeric",
+          "vars": {
+            "b": {
+              "min": 1.5,
+              "max": 5.0,
+              "step": 0.5
+            },
+            "h": {
+              "min": 1.5,
+              "max": 4.0,
+              "step": 0.5
+            },
+            "dtop": {
+              "min": 0.5,
+              "max": 4.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "A": "b*h",
+            "hbar": "dtop + h/2",
+            "F": "9.81*hbar*A",
+            "Ibar": "b*h^3/12",
+            "hcp": "hbar + Ibar/(hbar*A)"
+          },
+          "ensure": [
+            "hcp > hbar"
+          ],
+          "stem": "A rectangular plate of horizontal width {{b:1}} m and vertical height {{h:1}} m is submerged vertically in water ($\\gamma_w = 9.81\\text{ kN/m}^3$) with its top horizontal edge {{dtop:1}} m below the free surface.",
+          "parts": [
+            {
+              "ask": "Find the total hydrostatic force $F$ on one side of the plate in $\\text{kN}$.",
+              "hint": "Use $F = \\gamma_w \\bar{h} A$ with $\\bar{h} = d_{\\text{top}} + h/2$.",
+              "work": "$A = ({{b:1}})({{h:1}}) = {{A:2}}\\text{ m}^2$, $\\bar{h} = {{dtop:1}} + {{h:1}}/2 = {{hbar:2}}\\text{ m}$, $F = 9.81({{hbar:2}})({{A:2}}) = {{F:2}}\\text{ kN}$.",
+              "answers": [
+                {
+                  "label": "F",
+                  "value": "F",
+                  "unit": "kN",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the vertical depth of the center of pressure $h_{\\text{cp}}$ below the water surface in $\\text{m}$.",
+              "hint": "Use $h_{\\text{cp}} = \\bar{h} + \\bar{I}_x/(\\bar{h}A)$ with $\\bar{I}_x = bh^3/12$.",
+              "work": "$\\bar{I}_x = ({{b:1}})({{h:1}})^3/12 = {{Ibar:3}}\\text{ m}^4$, $h_{\\text{cp}} = {{hbar:2}} + {{Ibar:3}}/[({{hbar:2}})({{A:2}})] = {{hcp:3}}\\text{ m}$.",
+              "answers": [
+                {
+                  "label": "h_cp",
+                  "value": "hcp",
+                  "unit": "m",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EAI1P5",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "pick": [
+                1.0,
+                1.5,
+                2.0,
+                2.5,
+                3.0
+              ]
+            },
+            "a": {
+              "min": 1.5,
+              "max": 5.0,
+              "step": 0.5
+            },
+            "b": {
+              "min": 1.0,
+              "max": 6.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "M": "a*L + 0.5*b*L^2",
+            "Mx": "0.5*a*L^2 + (1/3)*b*L^3",
+            "xcm": "Mx/M"
+          },
+          "ensure": [
+            "xcm > 0.5*L",
+            "xcm < L"
+          ],
+          "stem": "A thin rod of length {{L:1}} m lies along $0 \\le x \\le {{L:1}}\\text{ m}$ with variable linear mass density $\\lambda(x) = {{a:1}} + {{b:1}}x\\text{ kg/m}$.",
+          "parts": [
+            {
+              "ask": "Find the total mass $M$ of the rod in $\\text{kg}$.",
+              "hint": "Integrate $M = \\int_0^L (a + bx)\\,dx$.",
+              "work": "$M = {{a:1}}({{L:1}}) + 0.5({{b:1}})({{L:1}})^2 = {{M:2}}\\text{ kg}$.",
+              "answers": [
+                {
+                  "label": "M",
+                  "value": "M",
+                  "unit": "kg",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the center of mass coordinate $x_{\\text{cm}}$ in $\\text{m}$.",
+              "hint": "Divide $\\int_0^L x(a + bx)\\,dx$ by $M$.",
+              "work": "$\\int_0^{{{L:1}}} x({{a:1}} + {{b:1}}x)\\,dx = {{Mx:3}}\\text{ kg}\\cdot\\text{m}$, $x_{\\text{cm}} = {{Mx:3}}/{{M:2}} = {{xcm:3}}\\text{ m}$.",
+              "answers": [
+                {
+                  "label": "x_cm",
+                  "value": "xcm",
+                  "unit": "m",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EAI1P6",
+          "type": "numeric",
+          "vars": {
+            "r": {
+              "min": 3,
+              "max": 14,
+              "step": 1
+            },
+            "c": {
+              "pick": [
+                6,
+                8,
+                10,
+                12,
+                15
+              ]
+            }
+          },
+          "calc": {
+            "r2": "r^2",
+            "A": "0.25*pi*r^2",
+            "xbar": "-4*r/(3*pi)",
+            "ybar": "4*r/(3*pi)",
+            "rbar": "c + ybar",
+            "V": "2*pi*rbar*A"
+          },
+          "ensure": [
+            "V > 100"
+          ],
+          "stem": "The second-quadrant quarter-circle region of $x^2 + y^2 = {{r2}}$ (radius $r = {{r}}$) is revolved completely about the horizontal line $y + {{c}} = 0$.",
+          "parts": [
+            {
+              "ask": "Find the signed centroid abscissa $\\bar{x}$ of this second-quadrant quarter-circle.",
+              "hint": "In Quadrant 2, $\\bar{x} = -\\frac{4r}{3\\pi}$ and $\\bar{y} = +\\frac{4r}{3\\pi}$.",
+              "work": "$\\bar{x} = -\\frac{4({{r}})}{3\\pi} = {{xbar:3}}$.",
+              "answers": [
+                {
+                  "label": "x_bar",
+                  "value": "xbar",
+                  "unit": "units",
+                  "dp": 3,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the volume $V$ generated by revolving the region about $y = -{{c}}$ using Pappus's Second Proposition.",
+              "hint": "Distance from centroid to $y = -{{c}}$ is $\\bar{r} = \\bar{y} - (-{{c}}) = {{c}} + \\frac{4r}{3\\pi}$, and $V = 2\\pi\\bar{r}A$.",
+              "work": "$A = \\frac{1}{4}\\pi({{r}})^2 = {{A:3}}$, $\\bar{r} = {{c}} + {{ybar:3}} = {{rbar:3}}$, $V = 2\\pi({{rbar:3}})({{A:3}}) = {{V:2}}\\text{ cu. units}$.",
+              "answers": [
+                {
+                  "label": "V",
+                  "value": "V",
+                  "unit": "cu. units",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EAI1P7",
+          "type": "numeric",
+          "vars": {
+            "C": {
+              "pick": [
+                2,
+                4,
+                6,
+                8,
+                10,
+                12
+              ]
+            },
+            "B": {
+              "min": 2.0,
+              "max": 7.5,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "A": "B^3/(3*C)",
+            "Iy": "B^5/(5*C)",
+            "ky": "sqrt(Iy/A)"
+          },
+          "ensure": [
+            "B^2/C >= 0.5",
+            "ky < B"
+          ],
+          "stem": "Consider the first-quadrant area bounded by the parabola $x^2 = {{C}}y$, the vertical line $x = {{B:1}}$, and the $x$-axis.",
+          "parts": [
+            {
+              "ask": "Find the area moment of inertia $I_y$ about the $y$-axis.",
+              "hint": "Use vertical strips parallel to the $y$-axis: $I_y = \\int_0^B x^2(x^2/C)\\,dx = B^5/(5C)$.",
+              "work": "$I_y = \\frac{1}{{{C}}}\\int_0^{{{B:1}}} x^4\\,dx = \\frac{{{B:1}}^5}{5({{C}})} = {{Iy:2}}$.",
+              "answers": [
+                {
+                  "label": "I_y",
+                  "value": "Iy",
+                  "unit": "units^4",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the radius of gyration $k_y$ with respect to the $y$-axis.",
+              "hint": "Compute $A = B^3/(3C)$ and $k_y = \\sqrt{I_y/A}$.",
+              "work": "$A = \\frac{{{B:1}}^3}{3({{C}})} = {{A:3}}$, $k_y = \\sqrt{{{Iy:2}}/{{A:3}}} = {{ky:3}}$.",
+              "answers": [
+                {
+                  "label": "k_y",
+                  "value": "ky",
+                  "unit": "units",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "EAI1T1",
+          "type": "recall",
+          "ask": "Mechanical work ($W$) by a variable force",
+          "reveal": "The definite integral of a continuous one-dimensional force along its displacement path, $W = \\int_a^b F(x)\\,dx$, measured in $\\text{J}$ ($\\text{N}\\cdot\\text{m}$) or $\\text{ft}\\cdot\\text{lb}$."
+        },
+        {
+          "id": "EAI1T2",
+          "type": "recall",
+          "ask": "Hooke's Law",
+          "reveal": "The linear restoring force relation $F(x) = kx$ for an elastic spring, where $k$ is stiffness and $x = L - L_0$ is deformation from natural unstretched length $L_0$."
+        },
+        {
+          "id": "EAI1T3",
+          "type": "recall",
+          "ask": "Specific weight ($\\gamma$)",
+          "reveal": "Weight per unit volume, $\\gamma = \\rho g$. Standard water values are $9.81\\text{ kN/m}^3$ ($9810\\text{ N/m}^3$) in SI and $62.4\\text{ lb/ft}^3$ in US customary units."
+        },
+        {
+          "id": "EAI1T4",
+          "type": "recall",
+          "ask": "Centroidal work principle (for pumping liquids)",
+          "reveal": "The exact work to pump any stationary liquid body to a discharge elevation equals its total weight ($\\gamma V_{\\text{liq}}$) multiplied by the vertical lift $\\bar{d} = y_{\\text{out}} - \\bar{y}$ of its centroid."
+        },
+        {
+          "id": "EAI1T5",
+          "type": "recall",
+          "ask": "Pascal's law (hydrostatic pressure distribution)",
+          "reveal": "In a static incompressible liquid, gauge pressure acts equally in all directions and increases linearly with vertical depth below the free surface: $p = \\gamma h$."
+        },
+        {
+          "id": "EAI1T6",
+          "type": "recall",
+          "ask": "Center of pressure ($s_{\\text{cp}}$ or $h_{\\text{cp}}$)",
+          "reveal": "The point on a submerged plane surface through which the resultant hydrostatic force acts; it always lies deeper than the geometric centroid."
+        },
+        {
+          "id": "EAI1T7",
+          "type": "recall",
+          "ask": "Varignon's theorem (for centroids)",
+          "reveal": "The moment of the total area (or weight) concentrated at the centroid equals the sum of the moments of all its differential elements about the same axis."
+        },
+        {
+          "id": "EAI1T8",
+          "type": "recall",
+          "ask": "Centroid vs. center of mass",
+          "reveal": "They coincide when density is uniform; when density varies with position, the center of mass shifts toward the heavier region."
+        },
+        {
+          "id": "EAI1T9",
+          "type": "recall",
+          "ask": "Theorems of Pappus-Guldinus",
+          "reveal": "First Proposition gives the surface area of a revolved non-crossing curve ($S = 2\\pi\\bar{r}L$); Second Proposition gives the volume of a revolved non-crossing plane area ($V = 2\\pi\\bar{r}A$)."
+        },
+        {
+          "id": "EAI1T10",
+          "type": "recall",
+          "ask": "Second moment of area ($I_x, I_y$) and radius of gyration ($k$)",
+          "reveal": "Second moment of area weights each area element by distance squared from an axis (measuring bending stiffness); radius of gyration $k = \\sqrt{I/A}$ is the single distance where concentrating the entire area gives the same $I$."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "EAI1C1",
+          "type": "recall",
+          "ask": "Why does $W = \\gamma V_{\\text{liq}}\\bar{d}$ work directly for a partially filled inverted cone, whereas a partially filled hemisphere needs slice integration?",
+          "reveal": "Water in a partially filled inverted cone forms a smaller geometrically similar cone with exact centroid $\\bar{y} = \\frac{3}{4}h_w$ from the vertex. A partially filled hemisphere forms a spherical cap whose centroid is not $\\frac{3}{8}h$ (and textbook radical approximations fail for $h < r$), so integrating $\\pi\\gamma\\int_0^h (2ry - y^2)(y_{\\text{out}} - y)\\,dy$ is required."
+        },
+        {
+          "id": "EAI1C2",
+          "type": "recall",
+          "ask": "Why does the center of pressure always lie deeper than the centroid, and what happens to the offset $h_{\\text{cp}} - \\bar{h}$ as a gate is submerged deeper?",
+          "reveal": "Because pressure increases with depth, the lower half of the gate carries more force, making $\\bar{I}_x/(\\bar{h}A) > 0$. As $\\bar{h}$ grows large, $\\bar{I}_x/(\\bar{h}A) \\to 0$ and the center of pressure approaches the centroid."
+        },
+        {
+          "id": "EAI1C3",
+          "type": "recall",
+          "ask": "For a uniform hanging cable with no end load, how many times more work does winding the first half take compared to winding the last half?",
+          "reveal": "Three times as much. For length $L$, the first half averages $\\frac{3}{4}L$ hanging while the last half averages $\\frac{1}{4}L$ hanging, giving a 3:1 work ratio."
+        },
+        {
+          "id": "EAI1C4",
+          "type": "recall",
+          "ask": "Why is the centroid of a semicircular wire arc ($\\bar{y} = 2r/\\pi$) higher from the diameter than that of a solid semicircular plate ($\\bar{y} = 4r/(3\\pi)$)?",
+          "reveal": "All of the wire arc's length sits on the outer rim at radius $r$, pulling the balance point higher, whereas a solid semicircular plate packs area near the flat diameter $y = 0$."
+        },
+        {
+          "id": "EAI1C5",
+          "type": "recall",
+          "ask": "Can Pappus-Guldinus be applied when the axis of revolution cuts through the interior of a region? What if it only touches the boundary?",
+          "reveal": "No if it cuts through the interior, because opposite sides sweep overlapping space twice. Touching along a boundary edge or tangent line is allowed because all points stay on one side of the axis."
+        },
+        {
+          "id": "EAI1C6",
+          "type": "recall",
+          "ask": "Why is $dI_x = y_c^2\\,dA$ wrong for a vertical strip resting on the $x$-axis, and what is the correct differential?",
+          "reveal": "Using $y_c^2\\,dA = \\frac{1}{4}y^3\\,dx$ drops the strip's own centroidal inertia $\\frac{1}{12}y^3\\,dx$, underestimating $I_x$ by $25\\%$. By the Parallel-Axis Theorem, the correct differential is $dI_x = \\frac{1}{3}y^3\\,dx$."
+        },
+        {
+          "id": "EAI1C7",
+          "type": "recall",
+          "ask": "How does omitting the $x$-axis as a boundary change $I_x$ for the region bounded by $y^2 = 4x$ and $x = 1$?",
+          "reveal": "It doubles $I_x$ (from $16/15$ to $32/15$), because omitting the $x$-axis includes both the first- and fourth-quadrant halves, and $(-y)^2 = y^2$ contributes positively and equally."
+        },
+        {
+          "id": "EAI1C8",
+          "type": "recall",
+          "ask": "Why must a computed radius of gyration $k_y = 4.35$ be wrong for any plane region confined to $0 \\le x \\le 4$?",
+          "reveal": "Radius of gyration $k_y = \\sqrt{\\frac{1}{A}\\int x^2\\,dA}$ is the root-mean-square distance from the $y$-axis, so it must lie strictly inside $[0, 4]$."
+        }
+      ]
+    }
+  ]
+}

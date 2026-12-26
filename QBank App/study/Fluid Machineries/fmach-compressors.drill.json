@@ -1,0 +1,977 @@
+{
+  "id": "fmach-compressors",
+  "title": "Compressors",
+  "lesson": "Compressors",
+  "subject": "Fluid Machineries",
+  "reviewer": "Compressors - Reviewer",
+  "solvingGuide": "## Spot it\n- Bore, stroke, rpm, percent clearance, and suction/discharge pressures -> displacement, volumetric efficiency, intake capacity, and FAD.\n- Suction volume or mass flow, two pressures, and exponent $n$ (or isentropic/isothermal, or measured $T_2$) -> single-stage power and efficiencies.\n- \"Distance moved before discharge valve opens\" or clearance percent -> length-ratio stroke position $L_2 = L_1(p_1/p_2)^{1/n}$.\n- Two-stage, three-stage, intercooler pressure, or intercooler heat -> equal stage ratios $r_s = (p_f/p_1)^{1/s}$, $p_x = \\sqrt{p_1 p_2}$, and $Q = \\dot{m}c_p(T_x - T_1)$.\n- Tip speed, blade angle, Wiesner slip, axial 50% reaction, corrected flow/speed, or screw $V_i$ -> dynamic or rotary stage equations.\n\n## 3-Minute Steps\n1. **Absolute states first:** Convert gauge pressures to absolute ($p_{\\text{abs}} = p_g + p_{\\text{atm}}$) and temperatures to kelvin ($T = T_{^\\circ\\text{C}} + 273.15$ or $+273$ per problem). Use air $R = 0.287\\text{ kJ/(kg}\\cdot\\text{K)}$, $k = 1.4$, $c_p = 1.005\\text{ kJ/(kg}\\cdot\\text{K)}$ ($1.0$ in Capote intercooler items).\n2. **Reciprocating capacity:** $V_D = \\frac{\\pi}{4}D^2 L N$ (times 2 if double-acting), $\\eta_v = 1 + c - c(p_2/p_1)^{1/n}$, $\\dot{V}_1' = \\eta_v V_D$, and FAD $\\dot{V}_F = \\dot{V}_1'(p_1/p_F)(T_F/T_1)$.\n3. **Single-stage work:** $W = \\frac{n}{n-1}p_1\\dot{V}_1'[r^{(n-1)/n} - 1]$ (kW for kPa and $\\text{m}^3/\\text{s}$), with $n = k$ for isentropic and $W = p_1\\dot{V}_1'\\ln r$ for isothermal. If $T_2$ is given, $(n-1)/n = \\ln(T_2/T_1)/\\ln r$.\n4. **Multistage & intercooling:** $r_s = (p_f/p_1)^{1/s}$, $W_{\\min} = \\frac{s n}{n-1}p_1\\dot{V}_1'[r_s^{(n-1)/n} - 1]$, $T_x = T_1 r_s^{(n-1)/n}$, and $Q = \\dot{m}c_p(T_x - T_1)$ per intercooler.\n5. **Dynamic & screw stages:** Centrifugal $C_{\\theta 2} = \\sigma U_2 - C_{r2}\\tan\\beta_2'$, $w = U_2 C_{\\theta 2}/1000$; axial $\\Delta T_0 = \\lambda U C_a(\\tan\\beta_1 - \\tan\\beta_2)/c_p$; stage ratio $[1 + \\eta_s \\Delta T_0/T_{01}]^{k/(k-1)}$. Screw $r_i = V_i^k$, $W = W_{\\text{int}} + (\\dot{V}_1/V_i)(p_d - p_{\\text{int}})$.\n\n## Traps\n- Always use absolute pressures in $r = p_2/p_1$ and $p_x = \\sqrt{p_1 p_2}$; convert back to gauge only at the end.\n- Use intake capacity $\\dot{V}_1' = \\eta_v V_D$ in the power formula, never the full piston displacement $V_D$.\n- Clearance does not change work per kilogram delivered; it reduces intake mass and therefore total power at fixed displacement.\n- Do not forget the stage multiplier $s$ in $W_{\\min} = \\frac{s n}{n-1}p_1\\dot{V}_1'[r_s^{(n-1)/n}-1]$.\n- Check which numerator (isothermal or isentropic) and denominator (indicated, shaft, or motor input) an efficiency quotes.\n- Centrifugal blade angles are measured from the radial direction; axial blade angles are measured from the axial direction.\n\n## Sanity check\n- Isothermal work $<$ polytropic work $<$ isentropic work; air at $r = 4$ and $300\\text{ K}$ needs about $146\\text{ kJ/kg}$ isentropic.\n- $\\eta_v$ is normally $0.80$ to $0.95$ for $r = 3$ to $6$ and $c = 3\\%$ to $8\\%$; discharge valve opens around $60\\%$ to $80\\%$ of stroke.\n- Typical stage pressure ratios: centrifugal $1.5$ to $3.0$, axial $1.1$ to $1.4$; axial reaction is $50\\%$ (symmetrical stage).",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "CMPF1",
+          "type": "recall",
+          "ask": "Reversible steady-flow compression power $W$ for polytropic, isentropic, and isothermal paths (with $r = p_2/p_1$)",
+          "reveal": "Polytropic: $$W_{\\text{poly}} = \\frac{n\\,p_1\\dot{V}_1}{n-1}\\left[r^{(n-1)/n} - 1\\right]$$ Isentropic: same with $n = k$. Isothermal: $$W_{\\text{iso}} = p_1\\dot{V}_1\\ln r = \\dot{m}RT_1\\ln r$$ With $p_1$ in kPa and intake volume flow $\\dot{V}_1$ in $\\text{m}^3/\\text{s}$, $W$ is in kW."
+        },
+        {
+          "id": "CMPF2",
+          "type": "recall",
+          "ask": "Polytropic discharge temperature $T_2$, exponent relation from measured temperatures, and heat removed $q_{\\text{out}}$ per unit mass",
+          "reveal": "$$T_2 = T_1\\,r^{(n-1)/n}, \\qquad \\frac{n-1}{n} = \\frac{\\ln(T_2/T_1)}{\\ln r}, \\qquad q_{\\text{out}} = c_v\\frac{k-n}{n-1}(T_2 - T_1) = w\\frac{k-n}{n(k-1)}$$"
+        },
+        {
+          "id": "CMPF3",
+          "type": "recall",
+          "ask": "Isothermal efficiency $\\eta_{\\text{iso}}$, adiabatic (isentropic) efficiency $\\eta_s$, and polytropic (small-stage) efficiency $\\eta_p$",
+          "reveal": "$$\\eta_{\\text{iso}} = \\frac{W_{\\text{iso}}}{W_{\\text{actual}}}, \\qquad \\eta_s = \\frac{W_{\\text{isen}}}{W_{\\text{actual}}} = \\frac{T_{2s}-T_1}{T_2-T_1}, \\qquad \\eta_p = \\frac{(k-1)/k}{(n-1)/n}$$ Link: $$\\eta_s = \\frac{r^{(k-1)/k}-1}{r^{(k-1)/(k\\eta_p)}-1}$$"
+        },
+        {
+          "id": "CMPF4",
+          "type": "recall",
+          "ask": "Piston displacement $V_D$ (single-acting and double-acting) and mean piston speed $v_p$",
+          "reveal": "Single-acting: $$V_D = \\frac{\\pi}{4}D^2 L N$$ Double-acting (rod neglected): multiply by $2$ (with rod diameter $d$, return face area is $\\frac{\\pi}{4}(D^2 - d^2)$). Mean piston speed: $$v_p = 2LN$$"
+        },
+        {
+          "id": "CMPF5",
+          "type": "recall",
+          "ask": "Clearance $c$, clearance volumetric efficiency $\\eta_v$, and theoretical maximum single-stage pressure ratio $r_{\\max}$",
+          "reveal": "$$c = \\frac{V_c}{V_D}, \\qquad \\eta_v = 1 + c - c\\left(\\frac{p_2}{p_1}\\right)^{1/n}, \\qquad r_{\\max} = \\left(\\frac{1+c}{c}\\right)^n$$ where $\\eta_v = 0$ at $r = r_{\\max}$."
+        },
+        {
+          "id": "CMPF6",
+          "type": "recall",
+          "ask": "Intake capacity $\\dot{V}_1'$, free air delivered (FAD) $\\dot{V}_F$, and mean effective pressure $p_m$",
+          "reveal": "$$\\dot{V}_1' = \\eta_v V_D, \\qquad \\dot{V}_F = \\dot{V}_1'\\frac{p_1 T_F}{p_F T_1}, \\qquad p_m = \\frac{W}{\\dot{V}_D}$$ with absolute pressures and temperatures ($W$ in kW and $\\dot{V}_D$ in $\\text{m}^3/\\text{s}$ give $p_m$ in kPa)."
+        },
+        {
+          "id": "CMPF7",
+          "type": "recall",
+          "ask": "Optimum intermediate pressures for two-stage, three-stage, and $s$-stage compression with perfect intercooling",
+          "reveal": "Two stages: $$p_x = \\sqrt{p_1 p_2}$$ Three stages: $$p_x = \\sqrt[3]{p_1^2 p_f}, \\qquad p_y = \\sqrt[3]{p_1 p_f^2}$$ General $s$ stages: equal stage pressure ratio $$r_s = \\left(\\frac{p_f}{p_1}\\right)^{1/s}$$ using absolute pressures."
+        },
+        {
+          "id": "CMPF8",
+          "type": "recall",
+          "ask": "Minimum total power for $s$-stage compression, intercooler heat $Q$, and optimum $p_x$ with imperfect intercooling ($T_b = \\phi T_1$)",
+          "reveal": "$$W_{\\min} = \\frac{s\\,n\\,p_1\\dot{V}_1}{n-1}\\left[r_s^{(n-1)/n} - 1\\right], \\qquad Q = \\dot{m}c_p(T_x - T_1) \\text{ per intercooler}$$ Imperfect intercooling (two stages): $$p_x = \\sqrt{p_1 p_2}\\,\\left(\\frac{T_b}{T_1}\\right)^{1/(2a)}, \\quad a = \\frac{n-1}{n}$$"
+        },
+        {
+          "id": "CMPF9",
+          "type": "recall",
+          "ask": "Euler compressor work $w$, centrifugal exit tangential velocity $C_{\\theta 2}$ with slip, and Wiesner slip factor $\\sigma$",
+          "reveal": "$$w = U_2 C_{\\theta 2} - U_1 C_{\\theta 1}$$ With axial entry ($C_{\\theta 1} = 0$): $$C_{\\theta 2} = \\sigma U_2 - C_{r2}\\tan\\beta_2', \\qquad \\sigma = 1 - \\frac{\\sqrt{\\cos\\beta_2'}}{Z^{0.7}}$$ where $\\beta_2'$ is measured from the radial direction and $Z$ is the blade count."
+        },
+        {
+          "id": "CMPF10",
+          "type": "recall",
+          "ask": "Stage total-pressure ratio $p_{03}/p_{01}$ of a dynamic (centrifugal or axial) compressor stage",
+          "reveal": "$$\\frac{p_{03}}{p_{01}} = \\left[1 + \\frac{\\eta_s\\,w}{c_p T_{01}}\\right]^{k/(k-1)} = \\left[1 + \\frac{\\eta_s\\,\\Delta T_0}{T_{01}}\\right]^{k/(k-1)}$$"
+        },
+        {
+          "id": "CMPF11",
+          "type": "recall",
+          "ask": "Axial compressor stage temperature rise $\\Delta T_0$ and degree of reaction $R$ (constant axial velocity $C_a$)",
+          "reveal": "$$\\Delta T_0 = \\frac{\\lambda U C_a(\\tan\\beta_1 - \\tan\\beta_2)}{c_p}, \\qquad R = \\frac{h_2 - h_1}{h_3 - h_1} = \\frac{C_a}{2U}(\\tan\\beta_1 + \\tan\\beta_2)$$ where $\\lambda$ is the work-done factor and $\\beta_1, \\beta_2$ are measured from the axial direction."
+        },
+        {
+          "id": "CMPF12",
+          "type": "recall",
+          "ask": "Corrected mass flow $\\dot{m}_{\\text{corr}}$, corrected speed $N_{\\text{corr}}$, and constant-speed surge margin $SM$",
+          "reveal": "$$\\dot{m}_{\\text{corr}} = \\frac{\\dot{m}\\sqrt{\\theta}}{\\delta}, \\qquad N_{\\text{corr}} = \\frac{N}{\\sqrt{\\theta}}, \\qquad SM = \\frac{\\dot{m}_{\\text{op}} - \\dot{m}_{\\text{surge}}}{\\dot{m}_{\\text{op}}}$$ with $\\theta = T_{01}/288.15\\text{ K}$ and $\\delta = p_{01}/101.325\\text{ kPa}$."
+        },
+        {
+          "id": "CMPF13",
+          "type": "recall",
+          "ask": "Built-in pressure ratio $r_i$ and actual adiabatic power $W$ of a screw compressor with built-in volume ratio $V_i$",
+          "reveal": "$$r_i = V_i^{\\,k}, \\qquad p_{\\text{int}} = p_1 r_i, \\qquad W = W_{\\text{int}} + \\frac{\\dot{V}_1}{V_i}(p_d - p_{\\text{int}})$$ where $W_{\\text{int}}$ is the isentropic power from $p_1$ to $p_{\\text{int}}$."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "CMPP1",
+          "type": "numeric",
+          "vars": {
+            "p1": {
+              "pick": [
+                95,
+                100,
+                101.325,
+                105,
+                110
+              ]
+            },
+            "r": {
+              "min": 3.5,
+              "max": 8.5,
+              "step": 0.5
+            },
+            "T1": {
+              "min": 285,
+              "max": 320,
+              "step": 5
+            },
+            "eta_s": {
+              "min": 0.74,
+              "max": 0.88,
+              "step": 0.02
+            }
+          },
+          "calc": {
+            "k": "1.4",
+            "cp": "1.005",
+            "p2": "p1*r",
+            "T2s": "T1*(r^((k-1)/k))",
+            "ws": "cp*(T2s-T1)",
+            "w": "ws/eta_s",
+            "T2": "T1+w/cp",
+            "a": "ln(T2/T1)/ln(r)",
+            "n": "1/(1-a)",
+            "eta_p": "((k-1)/k)/a"
+          },
+          "ensure": [
+            "T2 > T1 + 80",
+            "n > 1.41",
+            "n < 1.80",
+            "eta_p > eta_s",
+            "eta_p < 0.96"
+          ],
+          "stem": "Air at {{p1}} kPa and {{T1}} K is compressed to {{p2:1}} kPa (pressure ratio $r = {{r:1}}$) in a dynamic compressor with adiabatic efficiency $\\eta_s = {{eta_s:2}}$. Take $c_p = 1.005$ kJ/(kg$\\cdot$K) and $k = 1.4$.",
+          "parts": [
+            {
+              "ask": "Find the actual work input per kilogram $w$ (in kJ/kg) and actual discharge temperature $T_2$ (in K).",
+              "hint": "$T_{2s} = T_1 r^{(k-1)/k}$, $w_s = c_p(T_{2s}-T_1)$, $w = w_s/\\eta_s$, and $T_2 = T_1 + w/c_p$.",
+              "work": "$T_{2s} = {{T1}}({{r:1}})^{0.4/1.4} = {{T2s:2}}\\text{ K}$, $w_s = 1.005({{T2s:2}} - {{T1}}) = {{ws:2}}\\text{ kJ/kg}$, $w = {{ws:2}}/{{eta_s:2}} = {{w:2}}\\text{ kJ/kg}$, $T_2 = {{T1}} + {{w:2}}/1.005 = {{T2:2}}\\text{ K}$.",
+              "answers": [
+                {
+                  "label": "w",
+                  "value": "w",
+                  "unit": "kJ/kg",
+                  "dp": 2
+                },
+                {
+                  "label": "T_2",
+                  "value": "T2",
+                  "unit": "K",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the equivalent polytropic exponent $n$ and polytropic efficiency $\\eta_p$.",
+              "hint": "$(n-1)/n = \\ln(T_2/T_1)/\\ln r$, then $n = 1/(1 - a)$ and $\\eta_p = [(k-1)/k]/a$.",
+              "work": "$a = \\frac{\\ln({{T2:2}}/{{T1}})}{\\ln({{r:1}})} = {{a:4}}$, $n = \\frac{1}{1 - {{a:4}}} = {{n:3}}$, $\\eta_p = \\frac{0.2857}{{{a:4}}} = {{eta_p:3}}$.",
+              "answers": [
+                {
+                  "label": "n",
+                  "value": "n",
+                  "unit": "",
+                  "dp": 3
+                },
+                {
+                  "label": "eta_p",
+                  "value": "eta_p",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CMPP2",
+          "type": "numeric",
+          "vars": {
+            "D_mm": {
+              "min": 250,
+              "max": 400,
+              "step": 15
+            },
+            "L_mm": {
+              "min": 260,
+              "max": 420,
+              "step": 20
+            },
+            "N_rpm": {
+              "min": 140,
+              "max": 340,
+              "step": 20
+            },
+            "p1": {
+              "min": 94,
+              "max": 101,
+              "step": 1
+            },
+            "T1_C": {
+              "min": 22,
+              "max": 36,
+              "step": 2
+            },
+            "p2": {
+              "min": 320,
+              "max": 600,
+              "step": 20
+            },
+            "c_pct": {
+              "min": 4,
+              "max": 8,
+              "step": 1
+            },
+            "n": {
+              "pick": [
+                1.25,
+                1.3,
+                1.32,
+                1.35,
+                1.4
+              ]
+            },
+            "pF": {
+              "pick": [
+                100,
+                101.325
+              ]
+            },
+            "TF_C": {
+              "pick": [
+                15,
+                20,
+                21.1
+              ]
+            }
+          },
+          "calc": {
+            "D": "D_mm/1000",
+            "L": "L_mm/1000",
+            "VD": "(pi/4)*(D^2)*L*(N_rpm/60)",
+            "c": "c_pct/100",
+            "eta_v": "1+c-c*((p2/p1)^(1/n))",
+            "V1p": "eta_v*VD",
+            "T1": "T1_C+273.15",
+            "TF": "TF_C+273.15",
+            "VF": "V1p*(p1/pF)*(TF/T1)"
+          },
+          "ensure": [
+            "eta_v > 0.72",
+            "eta_v < 0.95",
+            "VF > 0.03",
+            "VF < 0.35"
+          ],
+          "stem": "A single-acting reciprocating compressor running at {{N_rpm}} rpm has a bore of {{D_mm}} mm, stroke of {{L_mm}} mm, and {{c_pct}}% clearance. It takes in air at {{p1}} kPa and {{T1_C}} $^\\circ$C and discharges at {{p2}} kPa with $pV^{{{n}}} = C$ for both compression and re-expansion. Surrounding free air is at {{pF}} kPa and {{TF_C}} $^\\circ$C.",
+          "parts": [
+            {
+              "ask": "Find the piston displacement rate $V_D$ (in $\\text{m}^3/\\text{s}$) and clearance volumetric efficiency $\\eta_v$ (as a decimal).",
+              "hint": "$V_D = \\frac{\\pi}{4}D^2 L(N/60)$ and $\\eta_v = 1 + c - c(p_2/p_1)^{1/n}$.",
+              "work": "$V_D = \\frac{\\pi}{4}({{D:3}})^2({{L:3}})({{N_rpm}}/60) = {{VD:5}}\\text{ m}^3/\\text{s}$; $\\eta_v = 1 + {{c:2}} - {{c:2}}({{p2}}/{{p1}})^{1/{{n}}} = {{eta_v:4}}$.",
+              "answers": [
+                {
+                  "label": "V_D",
+                  "value": "VD",
+                  "unit": "m^3/s",
+                  "dp": 4
+                },
+                {
+                  "label": "eta_v",
+                  "value": "eta_v",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find the free air capacity $\\dot{V}_F$ in $\\text{m}^3/\\text{s}$.",
+              "hint": "$\\dot{V}_1' = \\eta_v V_D$ and $\\dot{V}_F = \\dot{V}_1'(p_1/p_F)(T_F/T_1)$ with temperatures in kelvin.",
+              "work": "$\\dot{V}_1' = ({{eta_v:4}})({{VD:5}}) = {{V1p:5}}\\text{ m}^3/\\text{s}$; $\\dot{V}_F = {{V1p:5}}({{p1}}/{{pF}})({{TF:2}}/{{T1:2}}) = {{VF:4}}\\text{ m}^3/\\text{s}$.",
+              "answers": [
+                {
+                  "label": "V_F",
+                  "value": "VF",
+                  "unit": "m^3/s",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CMPP3",
+          "type": "numeric",
+          "vars": {
+            "L_mm": {
+              "min": 180,
+              "max": 380,
+              "step": 20
+            },
+            "c_pct": {
+              "min": 4,
+              "max": 10,
+              "step": 1
+            },
+            "p1": {
+              "min": 0.94,
+              "max": 1.04,
+              "step": 0.02
+            },
+            "p2": {
+              "min": 3.0,
+              "max": 6.8,
+              "step": 0.2
+            },
+            "n": {
+              "pick": [
+                1.25,
+                1.3,
+                1.35,
+                1.4
+              ]
+            }
+          },
+          "calc": {
+            "c": "c_pct/100",
+            "L1": "L_mm*(1+c)",
+            "L2": "L1*((p1/p2)^(1/n))",
+            "s": "L1-L2",
+            "s_pct": "100*s/L_mm"
+          },
+          "ensure": [
+            "s_pct > 55",
+            "s_pct < 88"
+          ],
+          "stem": "A reciprocating compressor has a piston stroke of {{L_mm}} mm and a clearance volume equal to {{c_pct}}% of the stroke volume. Compression starts at {{p1:2}} bar and delivery occurs at {{p2:1}} bar along $pV^{{{n}}} = C$.",
+          "parts": [
+            {
+              "ask": "Find the distance $s$ (in mm) the piston moves from the start of compression before the discharge valve opens, and express it as a percentage of the stroke.",
+              "hint": "Work in cylinder lengths: $L_1 = L(1+c)$, $L_2 = L_1(p_1/p_2)^{1/n}$, $s = L_1 - L_2$, and $\\%\\text{stroke} = 100s/L$.",
+              "work": "$L_1 = {{L_mm}}(1 + {{c:2}}) = {{L1:2}}\\text{ mm}$, $L_2 = {{L1:2}}({{p1:2}}/{{p2:1}})^{1/{{n}}} = {{L2:2}}\\text{ mm}$, $s = {{L1:2}} - {{L2:2}} = {{s:2}}\\text{ mm}$, $s/L = {{s_pct:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "s",
+                  "value": "s",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "s/L",
+                  "value": "s_pct",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CMPP4",
+          "type": "numeric",
+          "vars": {
+            "V1_Ls": {
+              "min": 30,
+              "max": 90,
+              "step": 5
+            },
+            "p1_atm": {
+              "pick": [
+                0.98,
+                1.0,
+                1.02
+              ]
+            },
+            "r": {
+              "min": 4.0,
+              "max": 7.5,
+              "step": 0.5
+            },
+            "c_pct": {
+              "min": 4,
+              "max": 8,
+              "step": 1
+            },
+            "eta_o_pct": {
+              "min": 60,
+              "max": 76,
+              "step": 2
+            },
+            "N_rpm": {
+              "min": 160,
+              "max": 320,
+              "step": 20
+            }
+          },
+          "calc": {
+            "p1": "p1_atm*101.325",
+            "V1": "V1_Ls/1000",
+            "k": "1.4",
+            "Ws": "(k/(k-1))*p1*V1*((r^((k-1)/k))-1)",
+            "Wshaft": "Ws/(eta_o_pct/100)",
+            "c": "c_pct/100",
+            "eta_v": "1+c-c*(r^(1/k))",
+            "VD": "V1/eta_v",
+            "Vstroke_L": "1000*VD*60/(2*N_rpm)"
+          },
+          "ensure": [
+            "eta_v > 0.78",
+            "eta_v < 0.94",
+            "Wshaft > 8",
+            "Wshaft < 60"
+          ],
+          "stem": "A double-acting reciprocating compressor compresses {{V1_Ls}} L/s of dry air (at intake) from {{p1_atm:2}} atm through a pressure ratio of {{r:1}} ($k = 1.4$). The clearance is {{c_pct}}%, the overall efficiency (isentropic power over shaft power) is {{eta_o_pct}}%, and the shaft runs at {{N_rpm}} rpm.",
+          "parts": [
+            {
+              "ask": "Find the isentropic power $W_s$ and actual shaft power $W_{\\text{shaft}}$ in kW.",
+              "hint": "$W_s = \\frac{k}{k-1}p_1\\dot{V}_1[r^{(k-1)/k}-1]$ with $p_1 = p_{1,\\text{atm}}(101.325)\\text{ kPa}$, then $W_{\\text{shaft}} = W_s/\\eta_o$.",
+              "work": "$W_s = \\frac{1.4}{0.4}({{p1:3}})({{V1:3}})[{{r:1}}^{0.2857}-1] = {{Ws:2}}\\text{ kW}$; $W_{\\text{shaft}} = {{Ws:2}}/({{eta_o_pct}}/100) = {{Wshaft:2}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "W_s",
+                  "value": "Ws",
+                  "unit": "kW",
+                  "dp": 2
+                },
+                {
+                  "label": "W_shaft",
+                  "value": "Wshaft",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the displacement volume per working stroke $V_{\\text{stroke}}$ in liters.",
+              "hint": "$\\eta_v = 1 + c - c\\,r^{1/k}$, $\\dot{V}_D = \\dot{V}_1/\\eta_v$, and there are $2N$ working strokes per minute.",
+              "work": "$\\eta_v = {{eta_v:4}}$, $\\dot{V}_D = {{V1:3}}/{{eta_v:4}} = {{VD:4}}\\text{ m}^3/\\text{s}$, $V_{\\text{stroke}} = \\frac{1000({{VD:4}})(60)}{2({{N_rpm}})} = {{Vstroke_L:2}}\\text{ L}$.",
+              "answers": [
+                {
+                  "label": "V_stroke",
+                  "value": "Vstroke_L",
+                  "unit": "L",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CMPP5",
+          "type": "numeric",
+          "vars": {
+            "V1": {
+              "min": 0.14,
+              "max": 0.44,
+              "step": 0.03
+            },
+            "p1": {
+              "pick": [
+                95,
+                100,
+                101.325,
+                105
+              ]
+            },
+            "T1": {
+              "min": 290,
+              "max": 315,
+              "step": 5
+            },
+            "p_f": {
+              "min": 900,
+              "max": 2400,
+              "step": 100
+            },
+            "n": {
+              "pick": [
+                1.25,
+                1.3,
+                1.32,
+                1.35
+              ]
+            },
+            "dT_imp": {
+              "min": 10,
+              "max": 25,
+              "step": 5
+            }
+          },
+          "calc": {
+            "R": "0.287",
+            "cp": "1.005",
+            "mdot": "p1*V1/(R*T1)",
+            "a": "(n-1)/n",
+            "rs": "(p_f/p1)^(1/3)",
+            "px": "p1*rs",
+            "py": "p1*(rs^2)",
+            "W3": "3*(n/(n-1))*p1*V1*((rs^a)-1)",
+            "Tx": "T1*(rs^a)",
+            "Q_ic": "2*mdot*cp*(Tx-T1)",
+            "Tb": "T1+dT_imp",
+            "W3_imp": "(n/(n-1))*mdot*R*(T1+2*Tb)*((rs^a)-1)",
+            "dW_imp": "W3_imp-W3"
+          },
+          "ensure": [
+            "rs > 2.0",
+            "rs < 3.1",
+            "W3 > 30",
+            "W3 < 200"
+          ],
+          "stem": "A three-stage compressor draws {{V1:2}} $\\text{m}^3/\\text{s}$ of air at {{p1}} kPa and {{T1}} K and delivers at {{p_f}} kPa with $n = {{n}}$ in all stages ($R = 0.287$ kJ/(kg$\\cdot$K), $c_p = 1.005$ kJ/(kg$\\cdot$K)). Stages are set for equal pressure ratios.",
+          "parts": [
+            {
+              "ask": "Find the two optimum interstage pressures $p_x$ and $p_y$ in kPa.",
+              "hint": "$r_s = (p_f/p_1)^{1/3}$, $p_x = p_1 r_s$, and $p_y = p_1 r_s^2$.",
+              "work": "$r_s = ({{p_f}}/{{p1}})^{1/3} = {{rs:4}}$, $p_x = {{p1}}({{rs:4}}) = {{px:1}}\\text{ kPa}$, $p_y = {{p1}}({{rs:4}})^2 = {{py:1}}\\text{ kPa}$.",
+              "answers": [
+                {
+                  "label": "p_x",
+                  "value": "px",
+                  "unit": "kPa",
+                  "dp": 1
+                },
+                {
+                  "label": "p_y",
+                  "value": "py",
+                  "unit": "kPa",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "With perfect intercooling to {{T1}} K, find the minimum total power $W_3$ and total intercooler heat rejected $Q_{\\text{ic}}$ (both intercoolers) in kW.",
+              "hint": "$W_3 = \\frac{3n}{n-1}p_1\\dot{V}_1[r_s^{(n-1)/n}-1]$, $T_x = T_1 r_s^{(n-1)/n}$, and $Q_{\\text{ic}} = 2\\dot{m}c_p(T_x - T_1)$.",
+              "work": "$\\dot{m} = {{mdot:4}}\\text{ kg/s}$, $W_3 = {{W3:2}}\\text{ kW}$, $T_x = {{Tx:1}}\\text{ K}$, $Q_{\\text{ic}} = 2({{mdot:4}})(1.005)({{Tx:1}} - {{T1}}) = {{Q_ic:2}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "W_3",
+                  "value": "W3",
+                  "unit": "kW",
+                  "dp": 2
+                },
+                {
+                  "label": "Q_ic",
+                  "value": "Q_ic",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "If imperfect intercooling leaves air entering stages 2 and 3 at {{Tb}} K (instead of {{T1}} K), find the extra power $\\Delta W$ required in kW.",
+              "hint": "$W_{3,\\text{imp}} = \\frac{n}{n-1}\\dot{m}R(T_1 + 2T_b)[r_s^{(n-1)/n}-1]$ and $\\Delta W = W_{3,\\text{imp}} - W_3$.",
+              "work": "$W_{3,\\text{imp}} = {{W3_imp:2}}\\text{ kW}$, so $\\Delta W = {{W3_imp:2}} - {{W3:2}} = {{dW_imp:2}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "Delta W",
+                  "value": "dW_imp",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CMPP6",
+          "type": "numeric",
+          "vars": {
+            "Z": {
+              "min": 14,
+              "max": 26,
+              "step": 2
+            },
+            "beta2_deg": {
+              "min": 15,
+              "max": 40,
+              "step": 5
+            },
+            "U2": {
+              "min": 300,
+              "max": 450,
+              "step": 15
+            },
+            "Cr2": {
+              "min": 75,
+              "max": 125,
+              "step": 10
+            },
+            "T01": {
+              "min": 285,
+              "max": 315,
+              "step": 5
+            },
+            "eta_s": {
+              "min": 0.76,
+              "max": 0.86,
+              "step": 0.02
+            }
+          },
+          "calc": {
+            "cp": "1.005",
+            "k": "1.4",
+            "sigma": "1-sqrt(cosd(beta2_deg))/(Z^0.7)",
+            "Ctheta2": "sigma*U2-Cr2*tand(beta2_deg)",
+            "w": "U2*Ctheta2/1000",
+            "T03": "T01+w/cp",
+            "rp": "(1+eta_s*w/(cp*T01))^(k/(k-1))"
+          },
+          "ensure": [
+            "Ctheta2 > 180",
+            "rp > 1.7",
+            "rp < 3.6"
+          ],
+          "stem": "A centrifugal compressor impeller with {{Z}} backward-curved blades ($\\beta_2' = {{beta2_deg}}^\\circ$ from the radial direction) runs at tip speed $U_2 = {{U2}}$ m/s with exit radial velocity $C_{r2} = {{Cr2}}$ m/s and axial entry. Inlet total temperature is $T_{01} = {{T01}}$ K, stage isentropic efficiency is $\\eta_s = {{eta_s:2}}$, $c_p = 1.005$ kJ/(kg$\\cdot$K), and $k = 1.4$. Use the Wiesner slip factor.",
+          "parts": [
+            {
+              "ask": "Find the Wiesner slip factor $\\sigma$ and specific work input $w$ in kJ/kg.",
+              "hint": "$\\sigma = 1 - \\sqrt{\\cos\\beta_2'}/Z^{0.7}$, $C_{\\theta 2} = \\sigma U_2 - C_{r2}\\tan\\beta_2'$, and $w = U_2 C_{\\theta 2}/1000$.",
+              "work": "$\\sigma = 1 - \\sqrt{\\cos {{beta2_deg}}^\\circ}/{{Z}}^{0.7} = {{sigma:3}}$, $C_{\\theta 2} = {{sigma:3}}({{U2}}) - {{Cr2}}\\tan {{beta2_deg}}^\\circ = {{Ctheta2:1}}\\text{ m/s}$, $w = {{U2}}({{Ctheta2:1}})/1000 = {{w:2}}\\text{ kJ/kg}$.",
+              "answers": [
+                {
+                  "label": "sigma",
+                  "value": "sigma",
+                  "unit": "",
+                  "dp": 3
+                },
+                {
+                  "label": "w",
+                  "value": "w",
+                  "unit": "kJ/kg",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the exit total temperature $T_{03}$ (in K) and stage total-pressure ratio $p_{03}/p_{01}$.",
+              "hint": "$T_{03} = T_{01} + w/c_p$ and $p_{03}/p_{01} = [1 + \\eta_s w/(c_p T_{01})]^{k/(k-1)}$.",
+              "work": "$T_{03} = {{T01}} + {{w:2}}/1.005 = {{T03:1}}\\text{ K}$; $p_{03}/p_{01} = [1 + {{eta_s:2}}({{w:2}})/(1.005\\times {{T01}})]^{3.5} = {{rp:2}}$.",
+              "answers": [
+                {
+                  "label": "T_03",
+                  "value": "T03",
+                  "unit": "K",
+                  "dp": 1
+                },
+                {
+                  "label": "p_03/p_01",
+                  "value": "rp",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CMPP7",
+          "type": "numeric",
+          "vars": {
+            "U": {
+              "min": 210,
+              "max": 290,
+              "step": 10
+            },
+            "Ca": {
+              "min": 120,
+              "max": 170,
+              "step": 10
+            },
+            "beta1_deg": {
+              "min": 44,
+              "max": 56,
+              "step": 2
+            },
+            "lam": {
+              "min": 0.84,
+              "max": 0.94,
+              "step": 0.02
+            },
+            "eta_s": {
+              "min": 0.84,
+              "max": 0.9,
+              "step": 0.02
+            },
+            "T01": {
+              "min": 285,
+              "max": 315,
+              "step": 5
+            }
+          },
+          "calc": {
+            "cp": "1.005",
+            "k": "1.4",
+            "tan_b1": "tand(beta1_deg)",
+            "tan_b2": "(U/Ca)-tan_b1",
+            "beta2_deg": "atan(tan_b2)*180/pi",
+            "dT0": "lam*U*Ca*(tan_b1-tan_b2)/(cp*1000)",
+            "r_stage": "(1+eta_s*dT0/T01)^(k/(k-1))"
+          },
+          "ensure": [
+            "tan_b2 > 0.18",
+            "tan_b1 > tan_b2 + 0.25",
+            "dT0 > 12",
+            "dT0 < 45",
+            "r_stage > 1.12",
+            "r_stage < 1.46"
+          ],
+          "stem": "An axial compressor stage has 50% reaction, mean blade speed $U = {{U}}$ m/s, constant axial velocity $C_a = {{Ca}}$ m/s, and rotor inlet relative angle $\\beta_1 = {{beta1_deg}}^\\circ$ (from axial). The work-done factor is $\\lambda = {{lam:2}}$, stage efficiency is $\\eta_s = {{eta_s:2}}$, inlet total temperature is $T_{01} = {{T01}}$ K, $c_p = 1.005$ kJ/(kg$\\cdot$K), and $k = 1.4$.",
+          "parts": [
+            {
+              "ask": "Find the rotor exit relative angle $\\beta_2$ in degrees.",
+              "hint": "For $R = 0.5$, $\\frac{C_a}{2U}(\\tan\\beta_1 + \\tan\\beta_2) = 0.5 \\Rightarrow \\tan\\beta_2 = U/C_a - \\tan\\beta_1$.",
+              "work": "$\\tan\\beta_2 = {{U}}/{{Ca}} - \\tan {{beta1_deg}}^\\circ = {{tan_b2:4}}$, so $\\beta_2 = {{beta2_deg:1}}^\\circ$.",
+              "answers": [
+                {
+                  "label": "beta_2",
+                  "value": "beta2_deg",
+                  "unit": "deg",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the stage stagnation temperature rise $\\Delta T_0$ (in K) and stage total-pressure ratio $r_{\\text{stage}}$.",
+              "hint": "$\\Delta T_0 = \\lambda U C_a(\\tan\\beta_1 - \\tan\\beta_2)/(1000 c_p)$ and $r_{\\text{stage}} = [1 + \\eta_s \\Delta T_0/T_{01}]^{k/(k-1)}$.",
+              "work": "$\\Delta T_0 = {{lam:2}}({{U}})({{Ca}})({{tan_b1:4}} - {{tan_b2:4}})/1005 = {{dT0:1}}\\text{ K}$; $r_{\\text{stage}} = [1 + {{eta_s:2}}({{dT0:1}})/{{T01}}]^{3.5} = {{r_stage:3}}$.",
+              "answers": [
+                {
+                  "label": "Delta T_0",
+                  "value": "dT0",
+                  "unit": "K",
+                  "dp": 1
+                },
+                {
+                  "label": "r_stage",
+                  "value": "r_stage",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CMPP8",
+          "type": "numeric",
+          "vars": {
+            "Vi": {
+              "min": 2.6,
+              "max": 5.4,
+              "step": 0.2
+            },
+            "mdot": {
+              "min": 0.3,
+              "max": 0.8,
+              "step": 0.05
+            },
+            "p1": {
+              "pick": [
+                95,
+                100,
+                101.325,
+                105
+              ]
+            },
+            "T1": {
+              "min": 290,
+              "max": 310,
+              "step": 5
+            },
+            "pd": {
+              "min": 300,
+              "max": 1000,
+              "step": 50
+            }
+          },
+          "calc": {
+            "R": "0.287",
+            "k": "1.4",
+            "V1": "mdot*R*T1/p1",
+            "ri": "Vi^k",
+            "p_int": "p1*ri",
+            "W_int": "(k/(k-1))*p1*V1*((ri^((k-1)/k))-1)",
+            "W_cv": "(V1/Vi)*(pd-p_int)",
+            "W_tot": "W_int+W_cv"
+          },
+          "ensure": [
+            "abs(pd - p_int) > 40",
+            "W_tot > 25",
+            "W_tot < 280"
+          ],
+          "stem": "A screw compressor with built-in volume ratio $V_i = {{Vi:1}}$ takes {{mdot:2}} kg/s of air at {{p1}} kPa and {{T1}} K ($R = 0.287$ kJ/(kg$\\cdot$K), $k = 1.4$) and discharges into a receiver at $p_d = {{pd}}$ kPa.",
+          "parts": [
+            {
+              "ask": "Find the built-in pressure ratio $r_i$ and internal port-opening pressure $p_{\\text{int}}$ in kPa.",
+              "hint": "$r_i = V_i^k$ and $p_{\\text{int}} = p_1 r_i$.",
+              "work": "$r_i = {{Vi:1}}^{1.4} = {{ri:2}}$, $p_{\\text{int}} = {{p1}}({{ri:2}}) = {{p_int:1}}\\text{ kPa}$.",
+              "answers": [
+                {
+                  "label": "r_i",
+                  "value": "ri",
+                  "unit": "",
+                  "dp": 2
+                },
+                {
+                  "label": "p_int",
+                  "value": "p_int",
+                  "unit": "kPa",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the constant-volume port-opening power term $W_{\\text{cv}}$ (negative if over-compressed, positive if under-compressed) and total adiabatic power $W$ in kW.",
+              "hint": "$\\dot{V}_1 = \\dot{m}RT_1/p_1$, $W_{\\text{int}} = \\frac{k}{k-1}p_1\\dot{V}_1[r_i^{(k-1)/k}-1]$, $W_{\\text{cv}} = (\\dot{V}_1/V_i)(p_d - p_{\\text{int}})$, and $W = W_{\\text{int}} + W_{\\text{cv}}$.",
+              "work": "$\\dot{V}_1 = {{V1:4}}\\text{ m}^3/\\text{s}$, $W_{\\text{int}} = {{W_int:2}}\\text{ kW}$, $W_{\\text{cv}} = ({{V1:4}}/{{Vi:1}})({{pd}} - {{p_int:1}}) = {{W_cv:2}}\\text{ kW}$, $W = {{W_tot:2}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "W_cv",
+                  "value": "W_cv",
+                  "unit": "kW",
+                  "dp": 2,
+                  "neg": true
+                },
+                {
+                  "label": "W",
+                  "value": "W_tot",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "CMPT1",
+          "type": "recall",
+          "ask": "Positive-displacement compressor vs. dynamic compressor",
+          "reveal": "A positive-displacement machine traps a fixed volume of gas and compresses it mechanically (nearly constant volume flow, pressure floats with the system). A dynamic machine accelerates gas continuously and diffuses its kinetic energy into pressure (nearly constant pressure, flow floats with the system)."
+        },
+        {
+          "id": "CMPT2",
+          "type": "recall",
+          "ask": "Clearance ($c$) and clearance volumetric efficiency ($\\eta_v$)",
+          "reveal": "Clearance is the ratio of clearance volume to piston displacement ($c = V_c/V_D$). Clearance volumetric efficiency is the ratio of actual intake volume per stroke to piston displacement ($\\eta_v = (V_1 - V_4)/V_D$), reduced because trapped clearance gas must re-expand to suction pressure before the intake valve opens."
+        },
+        {
+          "id": "CMPT3",
+          "type": "recall",
+          "ask": "Free Air Delivered (FAD) vs. intake capacity",
+          "reveal": "Intake capacity ($\\dot{V}_1'$) is the actual volume flow measured at cylinder suction pressure and temperature. Free Air Delivered (FAD) restates that same mass flow at surrounding atmospheric (or specified standard) conditions."
+        },
+        {
+          "id": "CMPT4",
+          "type": "recall",
+          "ask": "Mean effective pressure ($p_m$) of a compressor",
+          "reveal": "The constant hypothetical pressure that, acting over the piston displacement rate $\\dot{V}_D$, produces the same indicated compression power ($p_m = W/\\dot{V}_D$)."
+        },
+        {
+          "id": "CMPT5",
+          "type": "recall",
+          "ask": "Intercooler vs. aftercooler",
+          "reveal": "An intercooler cools gas at nearly constant pressure between compression stages to reduce work, lower discharge temperatures, and raise volumetric efficiency. An aftercooler follows the final stage to cool the delivered air and condense out moisture."
+        },
+        {
+          "id": "CMPT6",
+          "type": "recall",
+          "ask": "Polytropic (small-stage) efficiency ($\\eta_p$) and reheat factor in compression",
+          "reveal": "Polytropic efficiency is the constant efficiency of an infinitesimal compression step, independent of overall pressure ratio. Because friction heat in early stages raises the gas temperature and specific volume for later stages (the reheat effect), overall adiabatic efficiency $\\eta_s$ is always lower than $\\eta_p$."
+        },
+        {
+          "id": "CMPT7",
+          "type": "recall",
+          "ask": "Slip and slip factor ($\\sigma$) in a centrifugal compressor",
+          "reveal": "Slip is the backward deflection of the impeller exit stream caused by a relative eddy inside each blade passage, making actual tangential velocity $C_{\\theta 2}$ less than the ideal blade-angle value $C_{\\theta 2}'$. The slip factor is $\\sigma = C_{\\theta 2}/C_{\\theta 2}'$ (typically $0.85$ to $0.95$)."
+        },
+        {
+          "id": "CMPT8",
+          "type": "recall",
+          "ask": "Degree of reaction ($R$) and work-done factor ($\\lambda$) in an axial compressor",
+          "reveal": "Degree of reaction is the fraction of the stage static enthalpy (pressure) rise occurring in the rotor ($R = 0.5$ gives symmetrical triangles and equal rotor/stator diffusion). The work-done factor $\\lambda$ (about $0.85$ to $0.95$) accounts for annulus-wall boundary-layer growth that reduces actual stage work."
+        },
+        {
+          "id": "CMPT9",
+          "type": "recall",
+          "ask": "Rotating stall",
+          "reveal": "A local flow separation on a few blade passages that travels around the compressor annulus at a fraction of rotor speed. The machine still delivers net forward flow, but at reduced pressure ratio and with severe blade vibration."
+        },
+        {
+          "id": "CMPT10",
+          "type": "recall",
+          "ask": "Surge and the surge line",
+          "reveal": "Surge is a violent, system-wide, low-frequency oscillation with periodic flow reversal that occurs when the operating point crosses left of the characteristic peak. The surge line marks the low-flow stability boundary on a compressor map."
+        },
+        {
+          "id": "CMPT11",
+          "type": "recall",
+          "ask": "Choke (stonewall) and built-in volume ratio ($V_i$)",
+          "reveal": "Choke (stonewall) is the high-flow limit of a dynamic compressor where sonic velocity is reached at a blade throat or inducer, making the speed line vertical. Built-in volume ratio ($V_i$) is the fixed geometric ratio of suction pocket volume to discharge-port volume in a screw compressor."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "CMPC1",
+          "type": "recall",
+          "ask": "Physically, why is isothermal compression work the smallest and isentropic work the largest for a given pressure ratio?",
+          "reveal": "Reversible steady-flow work is $w = \\int v\\,dp$. A hotter gas has a larger specific volume $v$ at every pressure, so keeping the gas coolest (isothermal) minimizes $v$ and work, whereas zero heat removal (isentropic) maximizes temperature, $v$, and work."
+        },
+        {
+          "id": "CMPC2",
+          "type": "recall",
+          "ask": "How does increasing clearance affect the work per kilogram of gas delivered versus the total power of a fixed-size reciprocating compressor?",
+          "reveal": "Clearance does not change the work per kilogram delivered, because trapped clearance gas returns its compression work during re-expansion. At fixed piston displacement, however, larger clearance lowers $\\eta_v$ and mass flow, which reduces total power."
+        },
+        {
+          "id": "CMPC3",
+          "type": "recall",
+          "ask": "What three practical limits cap a single reciprocating compressor stage at a pressure ratio of roughly 4 to 6?",
+          "reveal": "High discharge temperature (which degrades cylinder lubricating oil above about $150$ to $200\\ ^\\circ\\text{C}$), falling volumetric efficiency as clearance gas re-expands across more of the stroke, and high mechanical loads ($p_2 A$) on pistons, rings, and valves."
+        },
+        {
+          "id": "CMPC4",
+          "type": "recall",
+          "ask": "Why does intercooling save compressor work, and what happens to Brayton-cycle thermal efficiency if intercooling is added without a regenerator?",
+          "reveal": "Cooling the gas between stages reduces its specific volume entering the next stage, shrinking $\\int v\\,dp$. In a Brayton cycle without a regenerator, thermal efficiency still drops because cooler air leaving the compressor requires more heat input to reach the turbine inlet temperature."
+        },
+        {
+          "id": "CMPC5",
+          "type": "recall",
+          "ask": "Why is slip in a centrifugal impeller considered a kinematic effect rather than an energy loss, and how does increasing blade count $Z$ affect it?",
+          "reveal": "Slip reduces the tangential velocity $C_{\\theta 2}$ and therefore lowers the work the impeller can put into the gas at a given speed, but the shaft energy actually supplied is still transferred to the gas (friction is separate). Adding more blades guides the flow more tightly, shrinks the relative eddy, and pushes $\\sigma$ closer to $1$."
+        },
+        {
+          "id": "CMPC6",
+          "type": "recall",
+          "ask": "Why does an axial compressor require far more stages than a centrifugal compressor for the same overall pressure ratio?",
+          "reveal": "An axial stage relies purely on diffusing flow through blade rows, where boundary-layer separation limits diffusion (de Haller ratio $W_2/W_1 \\approx 0.72$) to stage ratios of $1.1$ to $1.4$. A centrifugal stage adds centrifugal radius-change work $(U_2^2 - U_1^2)/2$ and achieves $1.5$ to $3.0$ per stage."
+        },
+        {
+          "id": "CMPC7",
+          "type": "recall",
+          "ask": "What is the graphical stability condition on a compressor characteristic, and what immediate action stops surge?",
+          "reveal": "Operation is stable when the compressor curve slope $dp/dQ$ is less than the system curve slope (always true on the falling branch right of the peak). To stop surge, open the anti-surge recycle or blow-off valve (or open the throttle) to increase flow and move right of the surge line."
+        },
+        {
+          "id": "CMPC8",
+          "type": "recall",
+          "ask": "On a cold day ($\\theta < 1$), how does a dynamic compressor running at fixed actual rpm behave on its performance map?",
+          "reveal": "Because $N_{\\text{corr}} = N/\\sqrt{\\theta}$, a colder inlet raises the corrected speed: the compressor behaves as if it were spinning faster, increasing both its pressure ratio and its choke mass flow."
+        },
+        {
+          "id": "CMPC9",
+          "type": "recall",
+          "ask": "How does a Roots lobe blower differ from a screw compressor in how it compresses gas, and what happens if a screw compressor runs below its built-in pressure ratio?",
+          "reveal": "A Roots blower has no internal volume reduction and relies on irreversible back-flow from the discharge line, so efficiency drops sharply with pressure ratio. A screw compressor compresses internally to $r_i = V_i^k$; running at $p_d < p_1 r_i$ causes over-compression and wasted expansion work."
+        }
+      ]
+    }
+  ]
+}

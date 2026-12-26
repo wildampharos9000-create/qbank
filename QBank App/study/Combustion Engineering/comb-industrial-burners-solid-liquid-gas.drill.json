@@ -1,0 +1,925 @@
+{
+  "id": "comb-industrial-burners-solid-liquid-gas",
+  "title": "Industrial Burners, Solid-Liquid-Gas Firing Systems, and Flue-Gas Emission Control",
+  "lesson": "Industrial Burners, Solid-Liquid-Gas Firing Systems, and Flue-Gas Emission Control",
+  "subject": "Combustion Engineering",
+  "reviewer": "Industrial Burners, Solid-Liquid-Gas Firing Systems, and Flue-Gas Emission Control - Reviewer",
+  "solvingGuide": "## Spot it\n- **Burner rating and oil preheat:** Steam rate $\\dot{m}_s$, enthalpies $(h_s, h_f)$, boiler efficiency $\\eta_b$, oil HHV, turndown load %, or oil preheat $\\Delta T$ and $h_{fg}$.\n- **Gas orifice sizing:** Burner heat input, fuel LHV, manifold gauge pressure $\\Delta P$, gas temperature, $C_d$, port count $N$, and excess air %.\n- **Stoker firing:** Coal rate, HHV, grate area $A_g$, furnace volume $V_f$, coal ash fraction $a$, and refuse unburned carbon $c_r$.\n- **Pulverizer mills:** Net plant MW, overall efficiency $\\eta_o$, coal HHV, mill nameplate capacity, HGI derating factor, $(A/F)_a$, and PA %.\n- **ESP sizing:** Actual flue-gas flow $Q$ ($\\text{m}^3/\\text{s}$), inlet/limit dust loading ($\\text{mg/Ncm}$), migration velocity $w$, and tripped electrical fields.\n- **Wet FGD:** Coal flow, sulfur %, oxidation fraction, flue gas per kg coal ($\\text{Ncm/kg}$), FGD efficiency, $\\text{Ca/S}$ molar ratio, and limestone purity.\n\n## 3-Minute Steps\n1. **Burner & oil preheat:** $\\dot{Q}_{\\text{out}} = \\dot{m}_s(h_s - h_f)$ (in kg/s), $\\dot{Q}_{\\text{in}} = \\dot{Q}_{\\text{out}}/\\eta_b$, $\\dot{m}_f = \\dot{Q}_{\\text{in}}/\\text{HHV}$, $\\text{TDR} = \\dot{Q}_{\\max}/\\dot{Q}_{\\min}$, and $\\dot{m}_{\\text{steam}} = \\dot{m}_f c_p \\Delta T / (\\eta_{\\text{pre}} h_{fg})$.\n2. **Gas orifice:** Find $\\dot{m}_g = \\dot{Q}/\\text{LHV}$ and $\\rho_{\\text{up}} = P_{\\text{up}}/(R_g T)$, then $A_{\\text{orif}} = \\dot{m}_g / (C_d \\sqrt{2\\rho_{\\text{up}}\\Delta P})$ with $\\Delta P$ in Pa.\n3. **Stoker grate:** $\\text{GHRR} = \\dot{Q}_f/A_g$, $\\text{FVHRR} = \\dot{Q}_f/V_f$, $m_{\\text{refuse}} = a/(1 - c_r)$, $m_c = c_r m_{\\text{refuse}}$, and $e_{\\text{grate}} = 1 - m_c Q_c / \\text{HHV}$.\n4. **Pulverizer & air split:** $\\dot{m}_f = P_{\\text{net}}/(\\eta_o \\cdot \\text{HHV})$, $C_{\\text{derated}} = C_{\\text{nom}} F_{\\text{HGI}}$, round up for running mills, then split $\\dot{m}_{\\text{air}} = (A/F)_a \\dot{m}_f$ into PA and SA.\n5. **ESP (Deutsch-Anderson):** $\\eta = 1 - C_{\\text{out}}/C_{\\text{in}}$, $\\text{SCA} = -\\ln(1 - \\eta)/w$, $A = \\text{SCA}\\cdot Q$; after a field trip (fraction $f$ left), $C'_{\\text{out}} = C_{\\text{in}}\\exp(-w\\cdot f\\cdot\\text{SCA})$.\n6. **Wet FGD:** $\\dot{m}_{\\text{SO}_2,\\text{in}} = f_{\\text{ox}} \\dot{m}_S (64/32)$, $C_{\\text{in}} = \\dot{m}_{\\text{SO}_2,\\text{in}}\\times 10^6 / \\dot{V}_g$, $\\dot{n}_{\\text{rem}} = \\eta_{\\text{FGD}}\\dot{m}_{\\text{SO}_2,\\text{in}}/64$, raw limestone $= \\dot{n}_{\\text{rem}}(\\text{Ca/S})(100)/\\text{purity}$, dry gypsum $= \\dot{n}_{\\text{rem}}(172)$.\n\n## Traps\n- Never multiply $\\dot{Q}_{\\text{out}}$ by $\\eta_b$; divide by $\\eta_b$ because fuel input is larger than steam output.\n- In grate loss, never set $m_c = c_r \\cdot a$; $c_r$ is a fraction of total refuse, so $m_{\\text{refuse}} = a/(1 - c_r)$.\n- In ESP sizing, use actual $\\text{m}^3/\\text{s}$ at ESP temperature for $A = \\text{SCA}\\cdot Q$, not $\\text{Ncm/s}$.\n- Use dihydrate gypsum molar mass $172\\text{ kg/kmol}$ ($\\text{CaSO}_4\\cdot 2\\text{H}_2\\text{O}$), not anhydrous $136$.\n\n## Sanity check\n- Oil preheater steam is typically $0.3\\%$ to $1.0\\%$ of main boiler steam.\n- Stoker grate efficiency sits near $94\\%$ to $98\\%$; PA-to-coal mass ratio is $1.5$ to $2.5\\text{ kg/kg}$.\n- Utility ESP SCA is $40$ to $100\\text{ m}^2/(\\text{m}^3/\\text{s})$; dry gypsum mass is roughly $1.5\\times$ raw limestone mass.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "IBF1",
+          "type": "recall",
+          "ask": "Burner thermal input and full-load fuel mass flow rate from boiler heat output and thermal efficiency",
+          "reveal": "$$\\dot{Q}_{\\text{in}} = \\frac{\\dot{Q}_{\\text{out}}}{\\eta_b} = \\dot{m}_f \\cdot \\text{HHV}, \\qquad \\dot{m}_f = \\frac{\\dot{Q}_{\\text{in}}}{\\text{HHV}}$$ with $\\dot{Q}_{\\text{in}}$ in $\\text{kW}$, $\\dot{m}_f$ in $\\text{kg/s}$, and $\\text{HHV}$ in $\\text{kJ/kg}$."
+        },
+        {
+          "id": "IBF2",
+          "type": "recall",
+          "ask": "Burner turndown ratio ($\\text{TDR}$)",
+          "reveal": "$$\\text{TDR} = \\frac{\\dot{Q}_{\\max}}{\\dot{Q}_{\\min}} = \\frac{\\dot{m}_{f,\\max}}{\\dot{m}_{f,\\min}}$$ (dimensionless ratio, e.g., $4:1$ or $10:1$)."
+        },
+        {
+          "id": "IBF3",
+          "type": "recall",
+          "ask": "Heating steam mass flow rate required by a heavy fuel-oil preheater",
+          "reveal": "$$\\dot{m}_{\\text{steam,pre}} = \\frac{\\dot{m}_f c_p (T_2 - T_1)}{\\eta_{\\text{pre}} h_{fg}}$$ with $\\dot{m}_f$ in $\\text{kg/s}$, $c_p$ in $\\text{kJ/(kg}\\cdot\\text{K)}$, $T$ in $^\\circ\\text{C}$ or $\\text{K}$, and $h_{fg}$ in $\\text{kJ/kg}$."
+        },
+        {
+          "id": "IBF4",
+          "type": "recall",
+          "ask": "Subsonic gas burner orifice mass flow rate ($\\Delta P / P_{\\text{up}} < 0.2$)",
+          "reveal": "$$\\dot{m}_g = C_d A_{\\text{orif}} \\sqrt{2 \\rho_{\\text{up}} \\Delta P}$$ with $A_{\\text{orif}}$ in $\\text{m}^2$, $\\rho_{\\text{up}}$ in $\\text{kg/m}^3$, and $\\Delta P$ in $\\text{Pa}$."
+        },
+        {
+          "id": "IBF5",
+          "type": "recall",
+          "ask": "Wobbe Index ($W_I$) for fuel-gas interchangeability",
+          "reveal": "$$W_I = \\frac{\\text{HHV}_v}{\\sqrt{\\text{SG}}}$$ in $\\text{MJ/m}^3$, where $\\text{HHV}_v$ is volumetric higher heating value and $\\text{SG}$ is gas specific gravity relative to air."
+        },
+        {
+          "id": "IBF6",
+          "type": "recall",
+          "ask": "Grate heat release rate ($\\text{GHRR}$) and furnace volumetric heat release rate ($\\text{FVHRR}$)",
+          "reveal": "$$\\text{GHRR} = \\frac{\\dot{m}_f \\cdot \\text{HHV}}{A_g} \\ (\\text{kW/m}^2), \\qquad \\text{FVHRR} = \\frac{\\dot{m}_f \\cdot \\text{HHV}}{V_f} \\ (\\text{kW/m}^3)$$"
+        },
+        {
+          "id": "IBF7",
+          "type": "recall",
+          "ask": "Unburned carbon in stoker refuse per kg of coal fired (from coal ash fraction $a$ and refuse carbon fraction $c_r$)",
+          "reveal": "$$m_{\\text{refuse}} = \\frac{a}{1 - c_r}, \\qquad m_c = c_r \\cdot m_{\\text{refuse}} = c_r \\frac{a}{1 - c_r}$$ in $\\text{kg C/kg coal}$."
+        },
+        {
+          "id": "IBF8",
+          "type": "recall",
+          "ask": "Stoker grate efficiency ($e_{\\text{grate}}$)",
+          "reveal": "$$e_{\\text{grate}} = 1 - \\frac{m_c Q_c}{\\text{HHV}}$$ where $m_c$ is unburned carbon per kg coal and $Q_c \\approx 32{,}780\\text{ kJ/kg}$ (or $33{,}820\\text{ kJ/kg}$)."
+        },
+        {
+          "id": "IBF9",
+          "type": "recall",
+          "ask": "Boiler and furnace efficiency ($e_{bf}$) accounting for unburned combustible in ash",
+          "reveal": "$$e_{bf} = \\frac{\\dot{m}_s (h_s - h_f)}{\\dot{m}_f \\text{HHV} - \\dot{m}_{\\text{ash}} Q_{\\text{ash}}}$$"
+        },
+        {
+          "id": "IBF10",
+          "type": "recall",
+          "ask": "Deutsch-Anderson equation and Specific Collection Area ($\\text{SCA}$) for an electrostatic precipitator",
+          "reveal": "$$\\eta = 1 - \\exp\\!\\left(-\\frac{w A}{Q}\\right) = 1 - \\exp(-w \\cdot \\text{SCA}), \\qquad \\text{SCA} = \\frac{A}{Q} = -\\frac{\\ln(1 - \\eta)}{w}$$ with $w$ in $\\text{m/s}$, $A$ in $\\text{m}^2$, and actual gas flow $Q$ in $\\text{m}^3/\\text{s}$."
+        },
+        {
+          "id": "IBF11",
+          "type": "recall",
+          "ask": "Wet limestone FGD raw limestone mass feed rate from molar $\\text{SO}_2$ removed",
+          "reveal": "$$\\dot{m}_{\\text{ls}} = \\dot{n}_{\\text{SO}_2,\\text{rem}} \\left(\\frac{\\text{Ca}}{\\text{S}}\\right) \\frac{100}{\\text{purity}}$$ in $\\text{kg/s}$, where $\\dot{n}_{\\text{SO}_2,\\text{rem}} = \\eta_{\\text{FGD}} \\dot{m}_{\\text{SO}_2,\\text{in}} / 64$ in $\\text{kmol/s}$."
+        },
+        {
+          "id": "IBF12",
+          "type": "recall",
+          "ask": "Wet limestone FGD dry gypsum ($\\text{CaSO}_4\\cdot 2\\text{H}_2\\text{O}$) production rate",
+          "reveal": "$$\\dot{m}_{\\text{gyp}} = \\dot{n}_{\\text{SO}_2,\\text{rem}} (172)$$ in $\\text{kg/s}$, using $1\\text{ kmol}$ of dihydrate gypsum ($172\\text{ kg/kmol}$) per $1\\text{ kmol}$ of $\\text{SO}_2$ removed."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "IBP1",
+          "type": "numeric",
+          "vars": {
+            "ms_h": {
+              "min": 8000,
+              "max": 20000,
+              "step": 1000
+            },
+            "hg": {
+              "pick": [
+                2769.1,
+                2778.1,
+                2784.8,
+                2792.2,
+                2799.5
+              ]
+            },
+            "hf": {
+              "pick": [
+                334.91,
+                376.92,
+                419.04,
+                461.3
+              ]
+            },
+            "etab": {
+              "min": 80,
+              "max": 88,
+              "step": 1
+            },
+            "HHV": {
+              "min": 41500,
+              "max": 43500,
+              "step": 500
+            },
+            "cp": {
+              "pick": [
+                1.95,
+                2.0,
+                2.05,
+                2.1,
+                2.15
+              ]
+            },
+            "min_pct": {
+              "min": 12,
+              "max": 32,
+              "step": 1
+            },
+            "T1": {
+              "min": 35,
+              "max": 55,
+              "step": 5
+            },
+            "T2": {
+              "min": 105,
+              "max": 125,
+              "step": 5
+            },
+            "hfg": {
+              "pick": [
+                2048.0,
+                2082.6,
+                2108.5,
+                2144.3
+              ]
+            },
+            "etapre": {
+              "pick": [
+                90,
+                92,
+                95,
+                96
+              ]
+            }
+          },
+          "calc": {
+            "ms": "ms_h / 3600",
+            "Q_out": "ms * (hg - hf)",
+            "Q_in": "Q_out / (etab / 100)",
+            "Q_in_MW": "Q_in / 1000",
+            "mf_max": "Q_in / HHV",
+            "mf_max_h": "mf_max * 3600",
+            "Q_min_MW": "(min_pct / 100) * Q_in_MW",
+            "TDR": "100 / min_pct",
+            "Q_pre": "mf_max * cp * (T2 - T1)",
+            "m_steam": "Q_pre / ((etapre / 100) * hfg)",
+            "m_steam_h": "m_steam * 3600"
+          },
+          "ensure": [
+            "T2 - T1 >= 55",
+            "Q_in_MW > 4",
+            "Q_in_MW < 25",
+            "m_steam_h > 20",
+            "m_steam_h < 180"
+          ],
+          "stem": "A packaged water-tube industrial boiler produces {{ms_h}} kg/h of dry saturated steam ($h_g = {{hg:1}}\\text{ kJ/kg}$) from feedwater with $h_f = {{hf:2}}\\text{ kJ/kg}$ at a boiler thermal efficiency of {{etab}}%. It fires Grade 6 fuel oil (Bunker C) with $\\text{HHV} = {{HHV}}\\text{ kJ/kg}$ and $c_p = {{cp:2}}\\text{ kJ/(kg}\\cdot\\text{K)}$. The burner modulates stably down to {{min_pct}}% of full load. Before atomization, the oil is preheated from {{T1}} °C to {{T2}} °C in a steam-coil heater using dry saturated steam ($h_{fg} = {{hfg:1}}\\text{ kJ/kg}$) at {{etapre}}% heater efficiency.",
+          "parts": [
+            {
+              "ask": "Find the full-load burner thermal input in MW and the full-load fuel mass flow rate in kg/h.",
+              "hint": "Convert steam rate to kg/s, compute $\\dot{Q}_{\\text{out}} = \\dot{m}_s(h_g - h_f)$, divide by $\\eta_b$ for $\\dot{Q}_{\\text{in}}$, then divide by HHV.",
+              "work": "$\\dot{m}_s = {{ms_h}}/3600 = {{ms:4}}\\text{ kg/s}$; $\\dot{Q}_{\\text{out}} = {{ms:4}}({{hg:1}} - {{hf:2}}) = {{Q_out:2}}\\text{ kW}$; $\\dot{Q}_{\\text{in}} = {{Q_out:2}}/({{etab}}/100) = {{Q_in:2}}\\text{ kW} = {{Q_in_MW:3}}\\text{ MW}$; $\\dot{m}_{f,\\max} = ({{Q_in:2}}/{{HHV}})\\times 3600 = {{mf_max_h:1}}\\text{ kg/h}$.",
+              "answers": [
+                {
+                  "label": "Q_in",
+                  "value": "Q_in_MW",
+                  "unit": "MW",
+                  "dp": 3
+                },
+                {
+                  "label": "m_f,max",
+                  "value": "mf_max_h",
+                  "unit": "kg/h",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the minimum firing rate in MW and the required turndown ratio (TDR).",
+              "hint": "$\\dot{Q}_{\\min} = (\\text{min load fraction})\\dot{Q}_{\\text{in}}$ and $\\text{TDR} = \\dot{Q}_{\\text{in}}/\\dot{Q}_{\\min}$.",
+              "work": "$\\dot{Q}_{\\min} = ({{min_pct}}/100)({{Q_in_MW:3}}) = {{Q_min_MW:3}}\\text{ MW}$; $\\text{TDR} = 100/{{min_pct}} = {{TDR:2}}$.",
+              "answers": [
+                {
+                  "label": "Q_min",
+                  "value": "Q_min_MW",
+                  "unit": "MW",
+                  "dp": 3
+                },
+                {
+                  "label": "TDR",
+                  "value": "TDR",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the heating steam mass flow rate required by the oil preheater at full load in kg/h.",
+              "hint": "$\\dot{m}_{\\text{steam}} = \\dot{m}_{f,\\max} c_p (T_2 - T_1) / (\\eta_{\\text{pre}} h_{fg})$.",
+              "work": "$\\dot{Q}_{\\text{pre}} = {{mf_max:5}}({{cp:2}})({{T2}} - {{T1}}) = {{Q_pre:2}}\\text{ kW}$; $\\dot{m}_{\\text{steam}} = [{{Q_pre:2}} / (({{etapre}}/100)({{hfg:1}}))]\\times 3600 = {{m_steam_h:1}}\\text{ kg/h}$.",
+              "answers": [
+                {
+                  "label": "m_steam",
+                  "value": "m_steam_h",
+                  "unit": "kg/h",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "IBP2",
+          "type": "numeric",
+          "vars": {
+            "Q_in": {
+              "min": 1500,
+              "max": 4500,
+              "step": 250
+            },
+            "Tg": {
+              "min": 20,
+              "max": 35,
+              "step": 5
+            },
+            "dP": {
+              "min": 10,
+              "max": 22,
+              "step": 1
+            },
+            "Cd": {
+              "pick": [
+                0.7,
+                0.74,
+                0.76,
+                0.78,
+                0.8,
+                0.82
+              ]
+            },
+            "N": {
+              "pick": [
+                6,
+                8,
+                10,
+                12
+              ]
+            },
+            "ea": {
+              "min": 5,
+              "max": 15,
+              "step": 1
+            }
+          },
+          "calc": {
+            "LHV": "50020",
+            "Patm": "101.325",
+            "Rg": "8.3145 / 16.04",
+            "Ra": "0.287",
+            "mg": "Q_in / LHV",
+            "Pup": "Patm + dP",
+            "Tk": "Tg + 273.15",
+            "rho_g": "Pup / (Rg * Tk)",
+            "A_orif": "mg / (Cd * sqrt(2 * rho_g * dP * 1000))",
+            "A_mm2": "A_orif * 1000000",
+            "A1_mm2": "A_mm2 / N",
+            "d1_mm": "sqrt(4 * A1_mm2 / pi)",
+            "AFt": "2 * (32 + 3.76 * 28.013) / 16.04",
+            "AFa": "(1 + ea / 100) * AFt",
+            "m_air": "AFa * mg",
+            "rho_a": "Patm / (Ra * Tk)",
+            "V_air_s": "m_air / rho_a",
+            "V_air_h": "V_air_s * 3600"
+          },
+          "ensure": [
+            "dP / Pup < 0.2",
+            "d1_mm > 4",
+            "d1_mm < 20",
+            "V_air_h > 1000"
+          ],
+          "stem": "A nozzle-mix industrial gas burner fires pure methane ($\\text{CH}_4$, $M = 16.04\\text{ kg/kmol}$, $\\text{LHV} = 50{,}020\\text{ kJ/kg}$) at a thermal input of {{Q_in}} kW based on LHV. Gas enters the burner manifold at {{Tg}} °C and gauge pressure {{dP}} kPa above a furnace at atmospheric pressure ($101.325\\text{ kPa}$). The gas spud ring has discharge coefficient $C_d = {{Cd:2}}$ and {{N}} identical circular ports. Combustion air is supplied at {{Tg}} °C and $101.325\\text{ kPa}$ ($R_{\\text{air}} = 0.287\\text{ kJ/(kg}\\cdot\\text{K)}$) with {{ea}}% excess air.",
+          "parts": [
+            {
+              "ask": "Find the fuel gas mass flow rate in kg/s.",
+              "hint": "$\\dot{m}_g = \\dot{Q}_{\\text{in}} / \\text{LHV}$.",
+              "work": "$\\dot{m}_g = {{Q_in}} / 50020 = {{mg:4}}\\text{ kg/s}$.",
+              "answers": [
+                {
+                  "label": "m_g",
+                  "value": "mg",
+                  "unit": "kg/s",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find the total orifice area in $\\text{mm}^2$ and the diameter of each circular port in mm.",
+              "hint": "Find $\\rho_{\\text{up}} = (101.325 + \\Delta P)/(R_g T)$, then $A_{\\text{orif}} = \\dot{m}_g / (C_d\\sqrt{2\\rho_{\\text{up}}\\Delta P})$ with $\\Delta P$ in Pa.",
+              "work": "$R_g = 8.3145/16.04 = {{Rg:5}}\\text{ kJ/(kg}\\cdot\\text{K)}$; $\\rho_{\\text{up}} = {{Pup:3}}/({{Rg:5}} \\times {{Tk:2}}) = {{rho_g:4}}\\text{ kg/m}^3$; $A_{\\text{orif}} = {{mg:4}}/({{Cd:2}}\\sqrt{2({{rho_g:4}})({{dP}}\\times 1000)}) = {{A_mm2:1}}\\text{ mm}^2$; $d_1 = \\sqrt{4({{A1_mm2:2}})/\\pi} = {{d1_mm:2}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "A_orif",
+                  "value": "A_mm2",
+                  "unit": "mm^2",
+                  "dp": 1
+                },
+                {
+                  "label": "d_1",
+                  "value": "d1_mm",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the actual combustion air volumetric flow rate in $\\text{m}^3/\\text{h}$.",
+              "hint": "For $\\text{CH}_4$, $(A/F)_t = 17.117\\text{ kg/kg}$; multiply by $(1 + \\text{EA})\\dot{m}_g$ and divide by $\\rho_{\\text{air}}$.",
+              "work": "$(A/F)_a = (1 + {{ea}}/100)(17.117) = {{AFa:3}}$; $\\dot{m}_{\\text{air}} = {{AFa:3}}({{mg:4}}) = {{m_air:4}}\\text{ kg/s}$; $\\rho_{\\text{air}} = 101.325/(0.287 \\times {{Tk:2}}) = {{rho_a:4}}\\text{ kg/m}^3$; $\\dot{V}_{\\text{air}} = ({{m_air:4}}/{{rho_a:4}})\\times 3600 = {{V_air_h:0}}\\text{ m}^3/\\text{h}$.",
+              "answers": [
+                {
+                  "label": "V_air",
+                  "value": "V_air_h",
+                  "unit": "m^3/h",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "IBP3",
+          "type": "numeric",
+          "vars": {
+            "mf_h": {
+              "min": 1200,
+              "max": 3200,
+              "step": 200
+            },
+            "HHV": {
+              "min": 24000,
+              "max": 30000,
+              "step": 500
+            },
+            "a_pct": {
+              "min": 8,
+              "max": 18,
+              "step": 1
+            },
+            "Ag": {
+              "min": 8.0,
+              "max": 18.0,
+              "step": 1.0
+            },
+            "Vf": {
+              "min": 45.0,
+              "max": 110.0,
+              "step": 5.0
+            },
+            "cr_pct": {
+              "min": 10,
+              "max": 24,
+              "step": 1
+            }
+          },
+          "calc": {
+            "Qc": "32780",
+            "mf": "mf_h / 3600",
+            "Qf": "mf * HHV",
+            "GHRR_MW": "(Qf / Ag) / 1000",
+            "FVHRR": "Qf / Vf",
+            "m_ref": "(a_pct / 100) / (1 - cr_pct / 100)",
+            "mc": "(cr_pct / 100) * m_ref",
+            "egrate_pct": "(1 - (mc * Qc) / HHV) * 100"
+          },
+          "ensure": [
+            "GHRR_MW >= 0.6",
+            "GHRR_MW <= 2.5",
+            "FVHRR >= 120",
+            "FVHRR <= 400",
+            "egrate_pct >= 90",
+            "egrate_pct <= 99"
+          ],
+          "stem": "A spreader-stoker industrial boiler burns {{mf_h}} kg/h of bituminous coal ($\\text{HHV} = {{HHV}}\\text{ kJ/kg}$, ash content {{a_pct}}% by mass) on a traveling grate with projected area $A_g = {{Ag:1}}\\text{ m}^2$ inside a furnace of volume $V_f = {{Vf:1}}\\text{ m}^3$. Dry ash-pit refuse sampled from the grate contains {{cr_pct}}% unburned carbon by mass (take $Q_c = 32{,}780\\text{ kJ/kg}$).",
+          "parts": [
+            {
+              "ask": "Calculate the grate heat release rate ($\\text{GHRR}$) in $\\text{MW/m}^2$ and the furnace volumetric heat release rate ($\\text{FVHRR}$) in $\\text{kW/m}^3$.",
+              "hint": "Compute $\\dot{Q}_f = \\dot{m}_f \\cdot \\text{HHV}$ in kW, then divide by $A_g$ (and by 1000 for MW) and by $V_f$.",
+              "work": "$\\dot{m}_f = {{mf_h}}/3600 = {{mf:4}}\\text{ kg/s}$; $\\dot{Q}_f = {{mf:4}}({{HHV}}) = {{Qf:1}}\\text{ kW}$; $\\text{GHRR} = {{Qf:1}}/({{Ag:1}}\\times 1000) = {{GHRR_MW:3}}\\text{ MW/m}^2$; $\\text{FVHRR} = {{Qf:1}}/{{Vf:1}} = {{FVHRR:1}}\\text{ kW/m}^3$.",
+              "answers": [
+                {
+                  "label": "GHRR",
+                  "value": "GHRR_MW",
+                  "unit": "MW/m^2",
+                  "dp": 3
+                },
+                {
+                  "label": "FVHRR",
+                  "value": "FVHRR",
+                  "unit": "kW/m^3",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the mass of unburned carbon in the refuse per kg of coal fired.",
+              "hint": "Use an ash balance: $m_{\\text{refuse}} = a/(1 - c_r)$, then $m_c = c_r m_{\\text{refuse}}$.",
+              "work": "$m_{\\text{refuse}} = ({{a_pct}}/100)/(1 - {{cr_pct}}/100) = {{m_ref:5}}\\text{ kg/kg coal}$; $m_c = ({{cr_pct}}/100)({{m_ref:5}}) = {{mc:5}}\\text{ kg C/kg coal}$.",
+              "answers": [
+                {
+                  "label": "m_c",
+                  "value": "mc",
+                  "unit": "kg C/kg coal",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Calculate the grate efficiency in percent.",
+              "hint": "$e_{\\text{grate}} = (1 - m_c Q_c / \\text{HHV}) \\times 100\\%$.",
+              "work": "$e_{\\text{grate}} = [1 - ({{mc:5}} \\times 32780)/{{HHV}}]\\times 100 = {{egrate_pct:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "e_grate",
+                  "value": "egrate_pct",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "IBP4",
+          "type": "numeric",
+          "vars": {
+            "P_MW": {
+              "min": 100,
+              "max": 300,
+              "step": 25
+            },
+            "eta_o": {
+              "min": 33,
+              "max": 40,
+              "step": 1
+            },
+            "HHV": {
+              "min": 20000,
+              "max": 26000,
+              "step": 1000
+            },
+            "AFa": {
+              "min": 8.4,
+              "max": 11.2,
+              "step": 0.4
+            },
+            "C_nom": {
+              "pick": [
+                20,
+                25,
+                30,
+                35,
+                40
+              ]
+            },
+            "F_hgi": {
+              "pick": [
+                0.85,
+                0.88,
+                0.9,
+                0.92,
+                0.95
+              ]
+            },
+            "pa_pct": {
+              "min": 20,
+              "max": 25,
+              "step": 1
+            }
+          },
+          "calc": {
+            "Qf": "(P_MW * 1000) / (eta_o / 100)",
+            "mf_s": "Qf / HHV",
+            "mf_th": "mf_s * 3.6",
+            "C_der": "C_nom * F_hgi",
+            "m_air_tot": "AFa * mf_s",
+            "m_PA": "(pa_pct / 100) * m_air_tot",
+            "PA_ratio": "m_PA / mf_s",
+            "m_SA": "m_air_tot - m_PA"
+          },
+          "ensure": [
+            "mf_th > 35",
+            "mf_th < 180",
+            "PA_ratio >= 1.5",
+            "PA_ratio <= 2.9"
+          ],
+          "stem": "A {{P_MW}} MW pulverized-coal power unit operates at an overall plant thermal efficiency of {{eta_o}}% burning coal with $\\text{HHV} = {{HHV}}\\text{ kJ/kg}$ and actual air-fuel ratio $(A/F)_a = {{AFa:1}}\\text{ kg air/kg coal}$. Each medium-speed bowl mill is rated at {{C_nom}} t/h at standard $\\text{HGI} = 50$, but the plant's harder coal imposes a capacity derating factor of {{F_hgi:2}}. Primary air accounts for {{pa_pct}}% of total combustion air.",
+          "parts": [
+            {
+              "ask": "Determine the full-load coal firing rate in t/h and the derated capacity per mill in t/h.",
+              "hint": "$\\dot{m}_f = P_{\\text{net}}/(\\eta_o \\cdot \\text{HHV})$ in kg/s (multiply by $3.6$ for t/h); $C_{\\text{derated}} = C_{\\text{nom}} F_{\\text{HGI}}$.",
+              "work": "$\\dot{Q}_f = ({{P_MW}}\\times 1000)/({{eta_o}}/100) = {{Qf:0}}\\text{ kW}$; $\\dot{m}_f = {{Qf:0}}/{{HHV}} = {{mf_s:3}}\\text{ kg/s} = {{mf_th:2}}\\text{ t/h}$; $C_{\\text{derated}} = {{C_nom}}({{F_hgi:2}}) = {{C_der:2}}\\text{ t/h}$.",
+              "answers": [
+                {
+                  "label": "m_f",
+                  "value": "mf_th",
+                  "unit": "t/h",
+                  "dp": 2
+                },
+                {
+                  "label": "C_derated",
+                  "value": "C_der",
+                  "unit": "t/h",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the total combustion air flow rate and primary air flow rate in kg/s.",
+              "hint": "$\\dot{m}_{\\text{air,tot}} = (A/F)_a \\dot{m}_f$ and $\\dot{m}_{\\text{PA}} = (\\text{PA fraction})\\dot{m}_{\\text{air,tot}}$.",
+              "work": "$\\dot{m}_{\\text{air,tot}} = {{AFa:1}}({{mf_s:3}}) = {{m_air_tot:2}}\\text{ kg/s}$; $\\dot{m}_{\\text{PA}} = ({{pa_pct}}/100)({{m_air_tot:2}}) = {{m_PA:2}}\\text{ kg/s}$.",
+              "answers": [
+                {
+                  "label": "m_air,tot",
+                  "value": "m_air_tot",
+                  "unit": "kg/s",
+                  "dp": 2
+                },
+                {
+                  "label": "m_PA",
+                  "value": "m_PA",
+                  "unit": "kg/s",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the primary-air-to-coal mass ratio (kg PA/kg coal) and the secondary air flow rate in kg/s.",
+              "hint": "$\\dot{m}_{\\text{PA}}/\\dot{m}_f$ and $\\dot{m}_{\\text{SA}} = \\dot{m}_{\\text{air,tot}} - \\dot{m}_{\\text{PA}}$.",
+              "work": "$\\dot{m}_{\\text{PA}}/\\dot{m}_f = {{m_PA:2}}/{{mf_s:3}} = {{PA_ratio:2}}\\text{ kg PA/kg coal}$; $\\dot{m}_{\\text{SA}} = {{m_air_tot:2}} - {{m_PA:2}} = {{m_SA:2}}\\text{ kg/s}$.",
+              "answers": [
+                {
+                  "label": "PA/coal",
+                  "value": "PA_ratio",
+                  "unit": "kg/kg",
+                  "dp": 2
+                },
+                {
+                  "label": "m_SA",
+                  "value": "m_SA",
+                  "unit": "kg/s",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "IBP5",
+          "type": "numeric",
+          "vars": {
+            "Q": {
+              "min": 80,
+              "max": 200,
+              "step": 10
+            },
+            "Cin": {
+              "min": 12000,
+              "max": 24000,
+              "step": 1000
+            },
+            "Clim": {
+              "pick": [
+                100,
+                120,
+                150,
+                200
+              ]
+            },
+            "w": {
+              "min": 0.065,
+              "max": 0.105,
+              "step": 0.005
+            },
+            "Nf": {
+              "pick": [
+                3,
+                4,
+                5
+              ]
+            }
+          },
+          "calc": {
+            "eta_req": "1 - Clim / Cin",
+            "eta_pct": "eta_req * 100",
+            "SCA": "-ln(1 - eta_req) / w",
+            "A_req": "SCA * Q",
+            "f_rem": "(Nf - 1) / Nf",
+            "SCA_trip": "f_rem * SCA",
+            "eta_trip": "1 - exp(-w * SCA_trip)",
+            "Cout_trip": "(1 - eta_trip) * Cin"
+          },
+          "ensure": [
+            "eta_pct >= 98.0",
+            "eta_pct <= 99.6",
+            "SCA >= 35",
+            "SCA <= 105"
+          ],
+          "stem": "A coal-fired boiler discharges {{Q}} $\\text{m}^3/\\text{s}$ of actual flue gas at $140\\ ^\\circ\\text{C}$ into a {{Nf}}-field electrostatic precipitator (ESP) with equal electrical fields. Inlet fly-ash loading is {{Cin}} mg/Ncm, and the required outlet limit is {{Clim}} mg/Ncm. Take the effective particle migration velocity as $w = {{w:3}}\\text{ m/s}$.",
+          "parts": [
+            {
+              "ask": "Find the required ESP collection efficiency in percent.",
+              "hint": "$\\eta_{\\text{req}} = (1 - C_{\\text{out}}/C_{\\text{in}}) \\times 100\\%$.",
+              "work": "$\\eta_{\\text{req}} = (1 - {{Clim}}/{{Cin}}) \\times 100 = {{eta_pct:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "eta_req",
+                  "value": "eta_pct",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the required Specific Collection Area (SCA) in $\\text{m}^2/(\\text{m}^3/\\text{s})$ and total collector plate area $A$ in $\\text{m}^2$.",
+              "hint": "$\\text{SCA} = -\\ln(1 - \\eta_{\\text{req}})/w$ and $A = \\text{SCA} \\cdot Q$.",
+              "work": "$\\text{SCA} = -\\ln({{Clim}}/{{Cin}})/{{w:3}} = {{SCA:2}}\\text{ m}^2/(\\text{m}^3/\\text{s})$; $A = {{SCA:2}}({{Q}}) = {{A_req:0}}\\text{ m}^2$.",
+              "answers": [
+                {
+                  "label": "SCA",
+                  "value": "SCA",
+                  "unit": "m^2/(m^3/s)",
+                  "dp": 2
+                },
+                {
+                  "label": "A",
+                  "value": "A_req",
+                  "unit": "m^2",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Find the outlet particulate concentration in mg/Ncm if one of the {{Nf}} equal electrical fields trips offline.",
+              "hint": "Active SCA drops by $(N_f - 1)/N_f$; compute $\\eta' = 1 - \\exp(-w \\cdot \\text{SCA}')$ and $C'_{\\text{out}} = (1 - \\eta')C_{\\text{in}}$.",
+              "work": "$\\text{SCA}' = ({{Nf}} - 1)/{{Nf}} \\times {{SCA:2}} = {{SCA_trip:2}}$; $C'_{\\text{out}} = {{Cin}}\\exp(-{{w:3}} \\times {{SCA_trip:2}}) = {{Cout_trip:1}}\\text{ mg/Ncm}$.",
+              "answers": [
+                {
+                  "label": "C_out'",
+                  "value": "Cout_trip",
+                  "unit": "mg/Ncm",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "IBP6",
+          "type": "numeric",
+          "vars": {
+            "mf": {
+              "min": 12.0,
+              "max": 30.0,
+              "step": 2.0
+            },
+            "s_pct": {
+              "min": 1.0,
+              "max": 3.0,
+              "step": 0.2
+            },
+            "fox": {
+              "pick": [
+                0.9,
+                0.92,
+                0.95,
+                0.98
+              ]
+            },
+            "vg": {
+              "min": 8.5,
+              "max": 11.0,
+              "step": 0.5
+            },
+            "eta_fgd": {
+              "min": 88,
+              "max": 96,
+              "step": 1
+            },
+            "CaS": {
+              "pick": [
+                1.02,
+                1.05,
+                1.08,
+                1.1
+              ]
+            },
+            "pur_pct": {
+              "pick": [
+                88,
+                90,
+                92,
+                94,
+                95
+              ]
+            }
+          },
+          "calc": {
+            "mS": "(s_pct / 100) * mf",
+            "mSO2_in": "fox * mS * (64 / 32)",
+            "Vg": "mf * vg",
+            "Cin": "(mSO2_in * 1000000) / Vg",
+            "Cout": "(1 - eta_fgd / 100) * Cin",
+            "n_rem": "((eta_fgd / 100) * mSO2_in) / 64",
+            "m_pure": "CaS * n_rem * 100",
+            "m_ls_s": "m_pure / (pur_pct / 100)",
+            "m_ls_th": "m_ls_s * 3.6",
+            "m_gyp_s": "n_rem * 172",
+            "m_gyp_th": "m_gyp_s * 3.6"
+          },
+          "ensure": [
+            "Cin >= 1500",
+            "Cout <= 700",
+            "m_ls_th >= 1.0",
+            "m_gyp_th >= 1.5"
+          ],
+          "stem": "A new coal-fired steam generator burns {{mf:1}} kg/s of coal containing {{s_pct:1}}% sulfur by mass (fraction {{fox:2}} of fuel sulfur converts to $\\text{SO}_2$) and produces {{vg:1}} Ncm of dry flue gas per kg of coal. A wet limestone FGD unit removes {{eta_fgd}}% of the $\\text{SO}_2$ at a molar ratio $\\text{Ca/S} = {{CaS:2}}$ per mole of $\\text{SO}_2$ removed using limestone of {{pur_pct}}% $\\text{CaCO}_3$ purity. Molar masses: $\\text{S} = 32$, $\\text{SO}_2 = 64$, $\\text{CaCO}_3 = 100$, $\\text{CaSO}_4\\cdot 2\\text{H}_2\\text{O} = 172\\text{ kg/kmol}$.",
+          "parts": [
+            {
+              "ask": "Determine the uncontrolled inlet and FGD-outlet $\\text{SO}_2$ concentrations in mg/Ncm.",
+              "hint": "$\\dot{m}_{\\text{SO}_2,\\text{in}} = f_{\\text{ox}}\\dot{m}_S(64/32)$, $C_{\\text{in}} = \\dot{m}_{\\text{SO}_2,\\text{in}}\\times 10^6/\\dot{V}_g$, and $C_{\\text{out}} = (1 - \\eta_{\\text{FGD}})C_{\\text{in}}$.",
+              "work": "$\\dot{m}_{\\text{SO}_2,\\text{in}} = {{fox:2}}({{mS:4}})(2) = {{mSO2_in:4}}\\text{ kg/s}$; $\\dot{V}_g = {{mf:1}}({{vg:1}}) = {{Vg:1}}\\text{ Ncm/s}$; $C_{\\text{in}} = {{Cin:0}}\\text{ mg/Ncm}$; $C_{\\text{out}} = (1 - {{eta_fgd}}/100)({{Cin:0}}) = {{Cout:1}}\\text{ mg/Ncm}$.",
+              "answers": [
+                {
+                  "label": "C_in",
+                  "value": "Cin",
+                  "unit": "mg/Ncm",
+                  "dp": 0
+                },
+                {
+                  "label": "C_out",
+                  "value": "Cout",
+                  "unit": "mg/Ncm",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the required raw limestone feed rate in t/h.",
+              "hint": "$\\dot{n}_{\\text{SO}_2,\\text{rem}} = \\eta_{\\text{FGD}}\\dot{m}_{\\text{SO}_2,\\text{in}}/64$; multiply by $(\\text{Ca/S})(100)/\\text{purity}$ and convert kg/s to t/h ($\\times 3.6$).",
+              "work": "$\\dot{n}_{\\text{rem}} = ({{eta_fgd}}/100)({{mSO2_in:4}})/64 = {{n_rem:6}}\\text{ kmol/s}$; $\\dot{m}_{\\text{ls}} = [{{CaS:2}}({{n_rem:6}})(100)/({{pur_pct}}/100)]\\times 3.6 = {{m_ls_th:2}}\\text{ t/h}$.",
+              "answers": [
+                {
+                  "label": "m_limestone",
+                  "value": "m_ls_th",
+                  "unit": "t/h",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the dry gypsum ($\\text{CaSO}_4\\cdot 2\\text{H}_2\\text{O}$) production rate in t/h.",
+              "hint": "$1\\text{ kmol}$ of dry gypsum ($172\\text{ kg/kmol}$) forms per $1\\text{ kmol}$ of $\\text{SO}_2$ removed.",
+              "work": "$\\dot{m}_{\\text{gyp}} = {{n_rem:6}}(172)(3.6) = {{m_gyp_th:2}}\\text{ t/h}$.",
+              "answers": [
+                {
+                  "label": "m_gypsum",
+                  "value": "m_gyp_th",
+                  "unit": "t/h",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "IBT1",
+          "type": "recall",
+          "ask": "Internal recirculation zone (flame stabilization)",
+          "reveal": "A low-pressure core formed by swirling air registers, a bluff-body diffuser, and a diverging refractory quarl that pulls hot combustion gas back toward the nozzle to continuously ignite incoming fuel and air."
+        },
+        {
+          "id": "IBT2",
+          "type": "recall",
+          "ask": "Fuel-oil atomization (target droplet size and viscosity window)",
+          "reveal": "Breaking liquid fuel oil into fine $50$ to $150\\ \\mu\\text{m}$ droplets so it vaporizes rapidly; requires an oil viscosity of about $15$ to $30\\text{ cSt}$ ($75$ to $150\\text{ SSU}$) at the burner tip."
+        },
+        {
+          "id": "IBT3",
+          "type": "recall",
+          "ask": "Return-flow (spill-back) pressure-jet atomizer vs. twin-fluid atomizer",
+          "reveal": "A return-flow pressure-jet returns excess oil from the swirl chamber to keep spray pressure high at low load (~$6:1$ turndown), whereas a twin-fluid atomizer shears oil with $0.5$ to $1.0\\text{ MPa}$ steam ($0.5\\%$ to $1.5\\%$ of boiler steam) or air for $8:1$ to $10:1$ turndown."
+        },
+        {
+          "id": "IBT4",
+          "type": "recall",
+          "ask": "Premix vs. nozzle-mix (diffusion) gas burner",
+          "reveal": "A premix burner blends gas and air upstream of the ports (compact flame, $5\\%$ to $10\\%$ excess air, flashback hazard), whereas a nozzle-mix burner mixes them at the quarl (no flashback, $\\ge 10:1$ turndown, accepts preheated air)."
+        },
+        {
+          "id": "IBT5",
+          "type": "recall",
+          "ask": "Flashback vs. lift-off / blow-off",
+          "reveal": "Flashback occurs when port velocity drops below flame speed and the flame travels back into a premix manifold; lift-off and blow-off occur when jet velocity exceeds flame speed and detaches or extinguishes the flame."
+        },
+        {
+          "id": "IBT6",
+          "type": "recall",
+          "ask": "Underfire air vs. overfire air in mechanical stokers",
+          "reveal": "Underfire air flows upward through the grate bars to cool the metal and oxidize the solid char bed, while high-velocity overfire air enters above the bed to mix and burn rising volatiles and CO."
+        },
+        {
+          "id": "IBT7",
+          "type": "recall",
+          "ask": "Hardgrove Grindability Index (HGI)",
+          "reveal": "A standard index (base $50$) measuring how easily coal grinds in a pulverizer; higher HGI means softer coal, while lower HGI means harder coal that derates mill throughput below nameplate."
+        },
+        {
+          "id": "IBT8",
+          "type": "recall",
+          "ask": "Corner (tangential) pulverized-coal firing",
+          "reveal": "Multi-level coal and air nozzles in all four furnace corners aim tangent to an imaginary central circle, forming a single rotating fireball with tilting nozzles that help regulate superheater and reheater steam temperatures."
+        },
+        {
+          "id": "IBT9",
+          "type": "recall",
+          "ask": "Cross-limiting (lead-lag) combustion control",
+          "reveal": "A load-control safeguard that increases air flow before fuel on ramp-up and cuts fuel flow before air on ramp-down so the furnace never goes fuel-rich during transients."
+        },
+        {
+          "id": "IBT10",
+          "type": "recall",
+          "ask": "Burner Management System (BMS) and Master Fuel Trip (MFT)",
+          "reveal": "An NFPA 85 safety interlock system that enforces pre-purge ($\\ge 25\\%$ airflow, $\\ge 4$ volume changes), UV/IR flame proving, and a $5$ to $10\\text{ s}$ ignition trial, and triggers an immediate MFT shutting all fuel valves on flame failure or unsafe draft/pressure."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "IBC1",
+          "type": "recall",
+          "ask": "Why does a simplex pressure-jet oil burner have a much narrower turndown (~3:1) than a steam-atomizing burner (8:1 to 10:1)?",
+          "reveal": "In a simplex pressure-jet, flow varies with $\\sqrt{\\Delta P}$, so cutting flow to one-third drops oil pressure to one-ninth and ruins droplet breakup. A steam-atomizing burner gets breakup energy from high-velocity steam rather than oil pressure alone, preserving fine spray down to low load."
+        },
+        {
+          "id": "IBC2",
+          "type": "recall",
+          "ask": "Which component is NOT part of a typical pulverized-coal burner, and what maintenance class is cleaning a rotary-cup oil burner?",
+          "reveal": "An **atomizer** is NOT part of a coal burner (it belongs only to oil burners; a coal burner uses air registers, coal-air nozzle, and ignitor). Cleaning the spinning cup on a rotary-cup burner is **preventive maintenance**."
+        },
+        {
+          "id": "IBC3",
+          "type": "recall",
+          "ask": "Which fuel oil grades (1 to 6) require preheating, and what are the pumping and atomizing temperature windows for Grade 6 (Bunker C)?",
+          "reveal": "Grades 1, 2, and 4 generally need no preheating; Grade 5 needs moderate preheating; Grade 6 (Bunker C) needs $40$ to $60\\ ^\\circ\\text{C}$ for pumping and $100$ to $130\\ ^\\circ\\text{C}$ for atomization (reaching $15$ to $30\\text{ cSt}$)."
+        },
+        {
+          "id": "IBC4",
+          "type": "recall",
+          "ask": "What are the typical operating excess-air and flue-gas $\\text{O}_2$ bands for gas, oil, pulverized coal, and stokers, plus the board-exam dry $\\text{CO}_2$ benchmark?",
+          "reveal": "Gas: $5\\%$ to $10\\%$ EA ($1\\%$ to $2\\%$ $\\text{O}_2$); oil: $10\\%$ to $15\\%$ EA ($2\\%$ to $3\\%$ $\\text{O}_2$); PC: $15\\%$ to $25\\%$ EA ($3\\%$ to $4.5\\%$ $\\text{O}_2$); stoker: $25\\%$ to $40\\%$ EA ($5\\%$ to $7\\%$ $\\text{O}_2$). The board benchmark for an efficiently fired boiler is about $12\\%$ dry $\\text{CO}_2$."
+        },
+        {
+          "id": "IBC5",
+          "type": "recall",
+          "ask": "Why does a circulating fluidized-bed (CFB) boiler inherently emit far less thermal $\\text{NO}_x$ and $\\text{SO}_2$ than a cyclone furnace?",
+          "reveal": "A CFB runs at a uniform $800$ to $900\\ ^\\circ\\text{C}$ (far below the $1{,}500\\ ^\\circ\\text{C}$ thermal $\\text{NO}_x$ threshold, whereas cyclones exceed $1{,}650\\ ^\\circ\\text{C}$) and feeds limestone ($\\text{CaCO}_3$) directly into the bed to capture $85\\%$ to $95\\%$ of $\\text{SO}_2$ in situ as solid $\\text{CaSO}_4$."
+        },
+        {
+          "id": "IBC6",
+          "type": "recall",
+          "ask": "Compare SCR and SNCR temperature windows and removal efficiencies, and state what happens if SNCR operates too cold or too hot.",
+          "reveal": "SCR uses a $\\text{V}_2\\text{O}_5/\\text{TiO}_2$ catalyst at $300$ to $400\\ ^\\circ\\text{C}$ for $80\\%$ to $90\\%+$ removal; SNCR uses no catalyst at $850$ to $1{,}100\\ ^\\circ\\text{C}$ for $30\\%$ to $60\\%$ removal. Below $850\\ ^\\circ\\text{C}$ SNCR causes **ammonia slip**; above $1{,}100\\ ^\\circ\\text{C}$ ammonia oxidizes to form additional $\\text{NO}$."
+        },
+        {
+          "id": "IBC7",
+          "type": "recall",
+          "ask": "Under the Deutsch-Anderson equation, what happens to ESP outlet dust concentration if collector plate area $A$ is doubled at fixed $Q$ and $w$?",
+          "reveal": "Outlet dust drops far more than half: penetration $P = 1 - \\eta = e^{-wA/Q}$ is **squared** ($P_{\\text{new}} = P_{\\text{old}}^2$). For example, $90\\%$ efficiency ($P = 0.10$) becomes $99\\%$ ($P = 0.01$), cutting outlet dust tenfold."
+        },
+        {
+          "id": "IBC8",
+          "type": "recall",
+          "ask": "State the headline Philippine RA 8749 Section 19 emission limits for new urban/industrial steam generators and the course low-dust coal-plant flue-gas train order.",
+          "reveal": "RA 8749 new-source limits: PM $= 150\\text{ mg/Ncm}$ (urban/industrial; $200$ other), $\\text{SO}_2 = 700\\text{ mg/Ncm}$ ($1{,}500$ existing), $\\text{NO}_x = 1{,}000\\text{ mg/Ncm}$ (coal) or $500\\text{ mg/Ncm}$ (oil; $1{,}500$ existing), CO $= 500\\text{ mg/Ncm}$. Course low-dust train: Boiler/Economizer $\\to$ ESP $\\to$ SCR $\\to$ Air Preheater $\\to$ GGH (cool) $\\to$ Wet FGD $\\to$ GGH (reheat) $\\to$ ID Fan/Stack."
+        }
+      ]
+    }
+  ]
+}

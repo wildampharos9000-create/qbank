@@ -2,7 +2,9 @@
 type: drill-set
 generated: drill_to_md
 drill: ipe-steam-distribution
+area: Power and Industrial Plant Engineering (PIPE)
 subject: Industrial Plant Engineering
+semester: 4th Year - 2nd Semester
 topic: "Industrial Steam Distribution, Steam Traps, Flash Recovery, and Condensate Return"
 companion: "[[Industrial Steam Distribution, Steam Traps, Flash Recovery, and Condensate Return]]"
 tags:

@@ -1,0 +1,668 @@
+{
+  "id": "stat-centroids-center-of-gravity-and",
+  "title": "Centroids, Center of Gravity, and Moments of Inertia",
+  "lesson": "Centroids, Center of Gravity, and Moments of Inertia",
+  "subject": "Statics of Rigid Bodies",
+  "reviewer": "Centroids, Center of Gravity, and Moments of Inertia - Reviewer",
+  "solvingGuide": "## Spot it\n- Composite area or volume with holes: asks for $\\bar{x}$, $\\bar{y}$, or $\\bar{z}$ from a named edge.\n- Revolved curve or plane area through $360^\\circ$ (or $\\theta$ rad): Pappus and Guldinus surface area or volume.\n- Submerged flat or curved wall with fluid $\\rho$ or $\\gamma$: hydrostatic force $F_R$ and center of pressure $P$.\n- Cross-section ($\\text{mm}^4$ or $\\text{in.}^4$) asking for $I_x$, $I_y$, $k$, $I_{xy}$, or $I_{\\max}/I_{\\min}$: area moment of inertia and Mohr's Circle.\n- Rigid body with mass or weight ($\\text{kg}\\cdot\\text{m}^2$ or $\\text{slug}\\cdot\\text{ft}^2$): mass moment of inertia $I_m$.\n\n## 3-Minute Steps\n1. Place the origin at the named reference edge and split composite shapes into standard parts plus negative holes.\n2. For Pappus and Guldinus, confirm the axis does not cut the region, find $\\bar{r}$, and use $\\theta$ in radians ($S = \\theta\\bar{r}L$, $V = \\theta\\bar{r}A$).\n3. For flat submerged plates, compute $F_R = \\gamma\\bar{z}A$ using vertical depth $\\bar{z}$, and find $h$ from the deeper edge with the trapezoidal centroid formula; for curved walls, split into $F_h$ and $F_v$.\n4. For composite area inertia, find $\\bar{y}$ first if the target axis is centroidal, then sum $I = \\sum(\\bar{I}_i + A_i d_i^2)$ and $I_{xy} = \\sum(\\bar{I}_{x'y',i} + A_i d_{x,i} d_{y,i})$ with signed offsets.\n5. For mass inertia in English units, convert weight to slugs ($m = W/32.2$) before applying $I = I_G + m d^2$.\n\n## Traps\n- Applying $I = I_1 + A d^2$ between two non-centroidal axes instead of starting from $\\bar{I}$.\n- Confusing area inertia ($\\text{in.}^4$) with mass inertia ($\\text{slug}\\cdot\\text{ft}^2$); a circular rod's bending inertia $\\pi d^4/64$ ignores its length.\n- Measuring a triangle centroid from the apex ($2h/3$) or a semicircle centroid from the crown instead of $h/3$ from the base and $4r/(3\\pi)$ from the flat diameter.\n- Dropping minus signs on hole areas or on $d_x, d_y$ in $I_{xy}$.\n- Using degrees instead of radians in Pappus-Guldinus or circular-sector formulas, or mixing $\\text{kgf}$ and $\\text{kN}$ in $\\gamma_w$.\n\n## Sanity check\n- Composite centroid stays inside the outer envelope and shifts away from cutouts.\n- Center of pressure depth $\\bar{z}_P$ is always strictly greater than centroid depth $\\bar{z}$ on any non-horizontal submerged plate.\n- $I_{\\max} + I_{\\min} = I_x + I_y$, and centroidal $\\bar{I}$ (or $I_G$) is always smaller than $I$ about any off-center parallel axis.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "CGMIF1",
+          "type": "recall",
+          "ask": "General composite-body centroid equations for $\\bar{x}$, $\\bar{y}$, and $\\bar{z}$",
+          "reveal": "$$\\bar{x} = \\frac{\\sum \\tilde{x}_i M_i}{\\sum M_i}, \\qquad \\bar{y} = \\frac{\\sum \\tilde{y}_i M_i}{\\sum M_i}, \\qquad \\bar{z} = \\frac{\\sum \\tilde{z}_i M_i}{\\sum M_i}$$ where $M_i$ is weight $W_i$, mass $m_i$, volume $V_i$, area $A_i$, or length $L_i$ (cutouts enter as negative)."
+        },
+        {
+          "id": "CGMIF2",
+          "type": "recall",
+          "ask": "Area and centroid location of a semicircle (radius $r$) from its flat base diameter",
+          "reveal": "$$A = \\frac{1}{2}\\pi r^2, \\qquad \\bar{y} = \\frac{4r}{3\\pi}$$ measured perpendicular from the flat diameter."
+        },
+        {
+          "id": "CGMIF3",
+          "type": "recall",
+          "ask": "Area and centroid of a circular sector (radius $r$, half-angle $\\theta$ in rad) from its center",
+          "reveal": "$$A = r^2 \\theta, \\qquad \\bar{x} = \\frac{2r\\sin\\theta}{3\\theta}$$ along the axis of symmetry, with $\\theta$ in radians."
+        },
+        {
+          "id": "CGMIF4",
+          "type": "recall",
+          "ask": "Areas and centroids from the vertex for Parabola Type 1 (spandrel) and Type 2 (half-segment)",
+          "reveal": "Type 1 (spandrel, below $y = kx^2$): $A = \\frac{1}{3}bh$, $\\bar{x} = \\frac{3}{4}b$, $\\bar{y} = \\frac{3}{10}h$. Type 2 (half-segment, above curve): $A = \\frac{2}{3}bh$, $\\bar{x} = \\frac{3}{8}b$, $\\bar{y} = \\frac{3}{5}h$."
+        },
+        {
+          "id": "CGMIF5",
+          "type": "recall",
+          "ask": "First and Second Theorems of Pappus and Guldinus (revolution through $\\theta$ rad about a non-intersecting axis)",
+          "reveal": "Surface area: $$A = \\theta\\bar{r}L = \\theta\\sum \\bar{r}_i L_i$$ Volume: $$V = \\theta\\bar{r}A = \\theta\\sum \\bar{r}_i A_i$$ with $\\theta$ in radians ($2\\pi$ for a full turn) and $\\bar{r}$ the perpendicular distance to the axis."
+        },
+        {
+          "id": "CGMIF6",
+          "type": "recall",
+          "ask": "Resultant hydrostatic force $F_R$ on a flat submerged plate and trapezoidal center of pressure $h$ from the deeper edge",
+          "reveal": "$$F_R = \\gamma \\bar{z} A, \\qquad h = \\frac{1}{3}\\left(\\frac{2w_1 + w_2}{w_1 + w_2}\\right)L$$ where $\\bar{z}$ is the vertical centroid depth, $w_1$ is the shallower load intensity, $w_2$ is the deeper load intensity, and $L$ is the plate length."
+        },
+        {
+          "id": "CGMIF7",
+          "type": "recall",
+          "ask": "Parallel-Axis Theorem (Steiner's Theorem) for $I_x$, $I_y$, $J_O$, and $I_{xy}$",
+          "reveal": "$$I_x = \\bar{I}_{x'} + A d_y^2, \\qquad I_y = \\bar{I}_{y'} + A d_x^2, \\qquad J_O = \\bar{J}_C + A d^2, \\qquad I_{xy} = \\bar{I}_{x'y'} + A d_x d_y$$ Always transfer from a centroidal axis, preserving the signs of $d_x$ and $d_y$ in $I_{xy}$."
+        },
+        {
+          "id": "CGMIF8",
+          "type": "recall",
+          "ask": "Radius of gyration $k_x$ for an area and diametral/polar $k$ shortcuts for an annular wheel ($D_o, D_i$)",
+          "reveal": "$$k_x = \\sqrt{\\frac{I_x}{A}}$$ For an annular wheel: $$k_x = \\sqrt{\\frac{D_o^2 + D_i^2}{16}}, \\qquad k_O = \\sqrt{\\frac{D_o^2 + D_i^2}{8}}$$"
+        },
+        {
+          "id": "CGMIF9",
+          "type": "recall",
+          "ask": "Centroidal and base area moments of inertia for a rectangle ($b \\times h$), triangle ($b \\times h$), and circle ($d$)",
+          "reveal": "Rectangle: $\\bar{I}_{x'} = \\frac{bh^3}{12}$, $I_{x,\\text{base}} = \\frac{bh^3}{3}$. Triangle: $\\bar{I}_{x'} = \\frac{bh^3}{36}$, $I_{x,\\text{base}} = \\frac{bh^3}{12}$. Circle: $\\bar{I}_x = \\frac{\\pi d^4}{64}$, $\\bar{J}_C = \\frac{\\pi d^4}{32}$."
+        },
+        {
+          "id": "CGMIF10",
+          "type": "recall",
+          "ask": "Principal moments of inertia ($I_{\\max}, I_{\\min}$) and principal-axis angle ($\\theta_p$)",
+          "reveal": "$$I_{\\max,\\min} = \\frac{I_x + I_y}{2} \\pm \\sqrt{\\left(\\frac{I_x - I_y}{2}\\right)^2 + I_{xy}^2}, \\qquad \\tan 2\\theta_p = \\frac{-I_{xy}}{(I_x - I_y)/2}$$"
+        },
+        {
+          "id": "CGMIF11",
+          "type": "recall",
+          "ask": "Mass moment of inertia Parallel-Axis Theorem and mass radius of gyration",
+          "reveal": "$$I = I_G + m d^2, \\qquad I = m k^2 \\implies k = \\sqrt{\\frac{I}{m}}$$ Units: $\\text{kg}\\cdot\\text{m}^2$ in SI or $\\text{slug}\\cdot\\text{ft}^2$ in English ($m = W/g$)."
+        },
+        {
+          "id": "CGMIF12",
+          "type": "recall",
+          "ask": "Standard mass moments of inertia for a slender rod (center and end), solid cylinder, thin hoop, solid sphere, and right cone",
+          "reveal": "Slender rod: $\\frac{1}{12}mL^2$ (center), $\\frac{1}{3}mL^2$ (end). Solid cylinder: $\\frac{1}{2}mR^2$. Thin hoop: $mR^2$. Solid sphere: $\\frac{2}{5}mR^2$. Right cone: $\\frac{3}{10}mR^2$."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "CGMIP1",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "min": 2.5,
+              "max": 6.0,
+              "step": 0.5
+            },
+            "w": {
+              "min": 0.5,
+              "max": 2.0,
+              "step": 0.5
+            },
+            "h": {
+              "min": 1.0,
+              "max": 3.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "A1": "0.5*a*a",
+            "x1": "a/3",
+            "y1": "a/3",
+            "A2": "a*a",
+            "x2": "-a/2",
+            "y2": "a/2",
+            "A3": "-w*h",
+            "x3": "-a + w/2",
+            "y3": "a - h/2",
+            "Atot": "A1 + A2 + A3",
+            "sumxA": "A1*x1 + A2*x2 + A3*x3",
+            "sumyA": "A1*y1 + A2*y2 + A3*y3",
+            "xbar": "sumxA/Atot",
+            "ybar": "sumyA/Atot"
+          },
+          "ensure": [
+            "w <= a - 1",
+            "h <= a - 0.5",
+            "Atot > 2"
+          ],
+          "stem": "A composite plate consists of a right triangle with vertices at $(0,0)$, $({{a:1}}, 0)$, and $(0, {{a:1}})$ ft, a square spanning $x \\in [-{{a:1}}, 0]$ ft and $y \\in [0, {{a:1}}]$ ft, minus a rectangular cutout of width {{w:1}} ft and height {{h:1}} ft removed from the upper-left corner of the square ($x \\in [-{{a:1}}, -{{a:1}}+{{w:1}}]$, $y \\in [{{a:1}}-{{h:1}}, {{a:1}}]$).",
+          "parts": [
+            {
+              "ask": "Find the $x$-coordinate $\\bar{x}$ of the composite centroid in ft (include sign).",
+              "hint": "$\\bar{x} = \\dfrac{\\sum \\tilde{x}_i A_i}{\\sum A_i}$ with negative cutout area $A_3 = -wh$ and $\\tilde{x}_3 = -a + w/2$.",
+              "work": "$A_1 = {{A1:2}}$, $\\tilde{x}_1 = {{x1:3}}$; $A_2 = {{A2:2}}$, $\\tilde{x}_2 = {{x2:3}}$; $A_3 = {{A3:2}}$, $\\tilde{x}_3 = {{x3:3}}$. $\\bar{x} = \\dfrac{ {{sumxA:3}} }{ {{Atot:2}} } = {{xbar:3}}\\text{ ft}$.",
+              "answers": [
+                {
+                  "label": "x_bar",
+                  "value": "xbar",
+                  "unit": "ft",
+                  "dp": 3,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the $y$-coordinate $\\bar{y}$ of the composite centroid in ft.",
+              "hint": "$\\bar{y} = \\dfrac{\\sum \\tilde{y}_i A_i}{\\sum A_i}$ with $\\tilde{y}_1 = a/3$, $\\tilde{y}_2 = a/2$, and $\\tilde{y}_3 = a - h/2$.",
+              "work": "$\\sum \\tilde{y}_i A_i = {{sumyA:3}}\\text{ ft}^3$, $\\sum A_i = {{Atot:2}}\\text{ ft}^2$, so $\\bar{y} = \\dfrac{ {{sumyA:3}} }{ {{Atot:2}} } = {{ybar:2}}\\text{ ft}$.",
+              "answers": [
+                {
+                  "label": "y_bar",
+                  "value": "ybar",
+                  "unit": "ft",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CGMIP2",
+          "type": "numeric",
+          "vars": {
+            "ri": {
+              "min": 1.5,
+              "max": 4.5,
+              "step": 0.5
+            },
+            "w": {
+              "min": 1.0,
+              "max": 2.5,
+              "step": 0.5
+            },
+            "h1": {
+              "min": 1.5,
+              "max": 4.0,
+              "step": 0.5
+            },
+            "dh": {
+              "min": 0.5,
+              "max": 2.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "ro": "ri + w",
+            "rm": "ri + w/2",
+            "h2": "h1 + dh",
+            "Ltop": "sqrt(w^2 + dh^2)",
+            "sumrL": "ri*h1 + rm*Ltop + ro*h2 + rm*w",
+            "Asurf": "2*pi*sumrL",
+            "Arect": "w*h1",
+            "Atri": "0.5*w*dh",
+            "rtri": "ri + (2/3)*w",
+            "sumrA": "rm*Arect + rtri*Atri",
+            "Vol": "2*pi*sumrA"
+          },
+          "ensure": [
+            "Asurf > 20",
+            "Vol > 5"
+          ],
+          "stem": "A closed trapezoidal cross-section spans $r \\in [{{ri:1}}, {{ro:1}}]$ in. with a flat bottom at $z = 0$, an inner vertical wall of height {{h1:1}} in. at $r = {{ri:1}}$ in., an outer vertical wall of height {{h2:1}} in. at $r = {{ro:1}}$ in., and a straight slanted top connecting the two wall tops. The profile is revolved $360^\\circ$ about the $z$-axis.",
+          "parts": [
+            {
+              "ask": "Find the total surface area of revolution $A$ in $\\text{in.}^2$.",
+              "hint": "Use the First Theorem of Pappus and Guldinus: $A = 2\\pi \\sum \\bar{r}_i L_i$ over all four perimeter segments.",
+              "work": "$L_{\\text{top}} = \\sqrt{ {{w:1}}^2 + {{dh:1}}^2} = {{Ltop:3}}\\text{ in.}$; $\\sum \\bar{r}_i L_i = ({{ri:1}})({{h1:1}}) + ({{rm:2}})({{Ltop:3}}) + ({{ro:1}})({{h2:1}}) + ({{rm:2}})({{w:1}}) = {{sumrL:3}}\\text{ in.}^2$; $A = 2\\pi({{sumrL:3}}) = {{Asurf:1}}\\text{ in.}^2$.",
+              "answers": [
+                {
+                  "label": "A",
+                  "value": "Asurf",
+                  "unit": "in^2",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the volume of revolution $V$ in $\\text{in.}^3$.",
+              "hint": "Split the section into a $w \\times h_1$ rectangle and a top right triangle, then apply $V = 2\\pi \\sum \\bar{r}_i A_i$.",
+              "work": "$A_{\\text{rect}} = {{Arect:2}}$ at $\\bar{r} = {{rm:2}}$; $A_{\\text{tri}} = {{Atri:2}}$ at $\\bar{r} = {{rtri:3}}$. $V = 2\\pi({{sumrA:3}}) = {{Vol:1}}\\text{ in.}^3$.",
+              "answers": [
+                {
+                  "label": "V",
+                  "value": "Vol",
+                  "unit": "in^3",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CGMIP3",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "min": 2.0,
+              "max": 5.0,
+              "step": 0.5
+            },
+            "b": {
+              "min": 1.0,
+              "max": 3.0,
+              "step": 0.5
+            },
+            "z1": {
+              "min": 1.0,
+              "max": 4.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "gam": "9.81",
+            "z2": "z1 + L",
+            "zbar": "z1 + L/2",
+            "w1": "gam*z1*b",
+            "w2": "gam*z2*b",
+            "FR": "0.5*L*(w1 + w2)",
+            "hB": "(L/3)*(2*w1 + w2)/(w1 + w2)"
+          },
+          "ensure": [
+            "FR > 10",
+            "hB > 0"
+          ],
+          "stem": "A vertical rectangular submerged gate $AB$ of height $L = {{L:1}}$ m and width $b = {{b:1}}$ m holds back fresh water ($\\gamma_w = 9.81\\text{ kN/m}^3$). Its top edge $A$ sits {{z1:1}} m below the free water surface and its bottom edge $B$ sits {{z2:1}} m below the surface.",
+          "parts": [
+            {
+              "ask": "Find the resultant hydrostatic force $F_R$ on the gate in kN.",
+              "hint": "$F_R = \\gamma_w \\bar{z} A = \\frac{1}{2}(w_1 + w_2)L$ where $\\bar{z} = z_1 + L/2$.",
+              "work": "$w_1 = (9.81)({{z1:1}})({{b:1}}) = {{w1:2}}\\text{ kN/m}$, $w_2 = (9.81)({{z2:1}})({{b:1}}) = {{w2:2}}\\text{ kN/m}$; $F_R = \\frac{1}{2}({{L:1}})({{w1:2}} + {{w2:2}}) = {{FR:1}}\\text{ kN}$.",
+              "answers": [
+                {
+                  "label": "F_R",
+                  "value": "FR",
+                  "unit": "kN",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the height $h$ of the center of pressure measured upward from bottom edge $B$ in m.",
+              "hint": "Trapezoidal centroid from the deeper edge: $h = \\dfrac{L}{3}\\left(\\dfrac{2w_1 + w_2}{w_1 + w_2}\\right)$.",
+              "work": "$h = \\dfrac{ {{L:1}} }{3}\\left(\\dfrac{2({{w1:2}}) + {{w2:2}} }{ {{w1:2}} + {{w2:2}} }\\right) = {{hB:2}}\\text{ m}$ above $B$.",
+              "answers": [
+                {
+                  "label": "h",
+                  "value": "hB",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CGMIP4",
+          "type": "numeric",
+          "vars": {
+            "b": {
+              "min": 80,
+              "max": 160,
+              "step": 10
+            },
+            "h": {
+              "min": 120,
+              "max": 220,
+              "step": 10
+            },
+            "r": {
+              "min": 15,
+              "max": 40,
+              "step": 5
+            }
+          },
+          "calc": {
+            "Ix_rect": "b*(h^3)/3",
+            "Ix_hole": "pi*(r^4)/4 + pi*(r^2)*((h/2)^2)",
+            "Ix_mm4": "Ix_rect - Ix_hole",
+            "Ix_e6": "Ix_mm4/1000000",
+            "Anet": "b*h - pi*(r^2)",
+            "kx": "sqrt(Ix_mm4/Anet)"
+          },
+          "ensure": [
+            "2*r <= b - 20",
+            "2*r <= h - 40",
+            "Ix_e6 > 10"
+          ],
+          "stem": "A rectangular plate of width $b = {{b}}$ mm and height $h = {{h}}$ mm rests with its bottom edge on the $x$-axis ($y \\in [0, {{h}}]$ mm). A circular hole of radius $r = {{r}}$ mm is centered at mid-height ($y = h/2$).",
+          "parts": [
+            {
+              "ask": "Find the net area moment of inertia $I_x$ about the base $x$-axis in $10^6\\text{ mm}^4$.",
+              "hint": "$I_x = \\dfrac{bh^3}{3} - \\left(\\dfrac{\\pi r^4}{4} + \\pi r^2 (h/2)^2\\right)$.",
+              "work": "$I_{x,\\text{rect}} = \\dfrac{({{b}})({{h}})^3}{3}$, $I_{x,\\text{hole}} = \\dfrac{\\pi({{r}})^4}{4} + \\pi({{r}})^2({{h}}/2)^2$; subtracting gives $I_x = {{Ix_e6:2}}\\times 10^6\\text{ mm}^4$.",
+              "answers": [
+                {
+                  "label": "I_x",
+                  "value": "Ix_e6",
+                  "unit": "10^6 mm^4",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the radius of gyration $k_x$ about the base $x$-axis in mm.",
+              "hint": "$k_x = \\sqrt{I_x / A_{\\text{net}} }$ where $A_{\\text{net}} = bh - \\pi r^2$.",
+              "work": "$A_{\\text{net}} = ({{b}})({{h}}) - \\pi({{r}})^2 = {{Anet:1}}\\text{ mm}^2$; $k_x = \\sqrt{\\dfrac{ {{Ix_e6:2}}\\times 10^6}{ {{Anet:1}} }} = {{kx:1}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "k_x",
+                  "value": "kx",
+                  "unit": "mm",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CGMIP5",
+          "type": "numeric",
+          "vars": {
+            "Do": {
+              "min": 0.8,
+              "max": 2.0,
+              "step": 0.1
+            },
+            "Di": {
+              "min": 0.4,
+              "max": 1.5,
+              "step": 0.05
+            }
+          },
+          "calc": {
+            "kx": "sqrt((Do^2 + Di^2)/16)",
+            "kO": "sqrt((Do^2 + Di^2)/8)"
+          },
+          "ensure": [
+            "Di <= Do - 0.15",
+            "Di >= 0.4*Do"
+          ],
+          "stem": "A flat annular wheel (neglecting arms and hub) has an outside diameter $D_o = {{Do:2}}$ m and an inside diameter $D_i = {{Di:2}}$ m.",
+          "parts": [
+            {
+              "ask": "Find its diametral radius of gyration $k_x$ in m.",
+              "hint": "$I_x = \\frac{\\pi}{64}(D_o^4 - D_i^4)$ and $A = \\frac{\\pi}{4}(D_o^2 - D_i^2)$ simplify to $k_x = \\sqrt{\\dfrac{D_o^2 + D_i^2}{16}}$.",
+              "work": "$k_x = \\sqrt{\\dfrac{ {{Do:2}}^2 + {{Di:2}}^2}{16}} = {{kx:4}}\\text{ m}$.",
+              "answers": [
+                {
+                  "label": "k_x",
+                  "value": "kx",
+                  "unit": "m",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find its polar radius of gyration $k_O$ about the central axis perpendicular to the wheel in m.",
+              "hint": "$J_O = I_x + I_y = 2I_x$, so $k_O = \\sqrt{\\dfrac{D_o^2 + D_i^2}{8}}$.",
+              "work": "$k_O = \\sqrt{\\dfrac{ {{Do:2}}^2 + {{Di:2}}^2}{8}} = {{kO:4}}\\text{ m}$.",
+              "answers": [
+                {
+                  "label": "k_O",
+                  "value": "kO",
+                  "unit": "m",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CGMIP6",
+          "type": "numeric",
+          "vars": {
+            "Lw": {
+              "min": 400,
+              "max": 700,
+              "step": 50
+            },
+            "hf": {
+              "min": 200,
+              "max": 400,
+              "step": 50
+            },
+            "t": {
+              "pick": [
+                50,
+                80,
+                100,
+                120
+              ]
+            }
+          },
+          "calc": {
+            "dx": "(Lw - t)/2",
+            "dy": "(hf + t)/2",
+            "Af": "t*hf",
+            "Ix": "(2*(t*(hf^3)/12 + Af*(dy^2)) + Lw*(t^3)/12)/1000000000",
+            "Iy": "(2*(hf*(t^3)/12 + Af*(dx^2)) + t*(Lw^3)/12)/1000000000",
+            "Ixy": "(-2*Af*dx*dy)/1000000000",
+            "avg": "(Ix + Iy)/2",
+            "R": "sqrt(((Ix - Iy)/2)^2 + Ixy^2)",
+            "Imax": "avg + R",
+            "Imin": "avg - R"
+          },
+          "ensure": [
+            "Lw >= 3*t",
+            "hf >= 1.5*t",
+            "Imin > 0.05"
+          ],
+          "stem": "A symmetric Z-section has a horizontal web of width {{Lw}} mm and thickness {{t}} mm centered at the origin, plus two vertical flanges of thickness {{t}} mm and height {{hf}} mm: one at the top left with centroid $(-{{dx:1}}, +{{dy:1}})$ mm and one at the bottom right with centroid $(+{{dx:1}}, -{{dy:1}})$ mm.",
+          "parts": [
+            {
+              "ask": "Find the centroidal product of inertia $I_{xy}$ in $10^9\\text{ mm}^4$ (include sign).",
+              "hint": "Each rectangle has $\\bar{I}_{x'y'} = 0$, so $I_{xy} = \\sum A_i d_{x,i} d_{y,i}$ with signed $d_x, d_y$.",
+              "work": "Web gives $0$; each flange has $A_f = {{Af}}\\text{ mm}^2$ and $d_x d_y = -({{dx:1}})({{dy:1}})$. $I_{xy} = 2({{Af}})(-{{dx:1}})({{dy:1}}) = {{Ixy:2}}\\times 10^9\\text{ mm}^4$.",
+              "answers": [
+                {
+                  "label": "I_xy",
+                  "value": "Ixy",
+                  "unit": "10^9 mm^4",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the maximum and minimum principal moments of inertia $I_{\\max}$ and $I_{\\min}$ in $10^9\\text{ mm}^4$.",
+              "hint": "Compute $I_x$ and $I_y$ by Parallel-Axis Theorem, then $I_{\\max,\\min} = \\dfrac{I_x + I_y}{2} \\pm \\sqrt{\\left(\\dfrac{I_x - I_y}{2}\\right)^2 + I_{xy}^2}$.",
+              "work": "$I_x = {{Ix:2}}\\times 10^9$, $I_y = {{Iy:2}}\\times 10^9$, $a = {{avg:2}}\\times 10^9$, $R = {{R:3}}\\times 10^9$; $I_{\\max} = {{Imax:2}}\\times 10^9\\text{ mm}^4$, $I_{\\min} = {{Imin:3}}\\times 10^9\\text{ mm}^4$.",
+              "answers": [
+                {
+                  "label": "I_max",
+                  "value": "Imax",
+                  "unit": "10^9 mm^4",
+                  "dp": 2
+                },
+                {
+                  "label": "I_min",
+                  "value": "Imin",
+                  "unit": "10^9 mm^4",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CGMIP7",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "min": 1.5,
+              "max": 4.5,
+              "step": 0.5
+            },
+            "W": {
+              "min": 6,
+              "max": 24,
+              "step": 2
+            }
+          },
+          "calc": {
+            "g": "32.2",
+            "m": "W/g",
+            "I_OA": "(1/3)*m*(L^2)",
+            "I_BC": "(1/12)*m*(L^2) + m*(L^2)",
+            "IO": "I_OA + I_BC",
+            "ybar": "0.75*L",
+            "IG": "IO - 2*m*(ybar^2)"
+          },
+          "ensure": [
+            "IO > 0.5",
+            "IG > 0.1"
+          ],
+          "stem": "A pendulum consists of two identical uniform slender rods $OA$ and $BC$, each of length $L = {{L:1}}$ ft and weight $W = {{W}}$ lb, joined in an inverted T (rod $OA$ vertical from pin $O$ down to midpoint $A$ of horizontal rod $BC$). Take $g = 32.2\\text{ ft/s}^2$.",
+          "parts": [
+            {
+              "ask": "Find the mass moment of inertia $I_O$ of the pendulum about pin $O$ in $\\text{slug}\\cdot\\text{ft}^2$.",
+              "hint": "Convert $m = W/32.2$; sum $I_{OA,O} = \\frac{1}{3}mL^2$ and $I_{BC,O} = \\frac{1}{12}mL^2 + mL^2$.",
+              "work": "$m = {{W}}/32.2 = {{m:4}}\\text{ slug}$; $I_{OA,O} = {{I_OA:4}}$, $I_{BC,O} = {{I_BC:4}}$; $I_O = {{IO:2}}\\text{ slug}\\cdot\\text{ft}^2$.",
+              "answers": [
+                {
+                  "label": "I_O",
+                  "value": "IO",
+                  "unit": "slug*ft^2",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the mass moment of inertia $I_G$ about the pendulum's composite mass center $G$ in $\\text{slug}\\cdot\\text{ft}^2$.",
+              "hint": "Locate $\\bar{y} = (0.5L + L)/2 = 0.75L$ below $O$, then reverse-transfer $I_G = I_O - (2m)\\bar{y}^2$.",
+              "work": "$\\bar{y} = {{ybar:2}}\\text{ ft}$; $I_G = {{IO:4}} - 2({{m:4}})({{ybar:2}})^2 = {{IG:3}}\\text{ slug}\\cdot\\text{ft}^2$.",
+              "answers": [
+                {
+                  "label": "I_G",
+                  "value": "IG",
+                  "unit": "slug*ft^2",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "CGMIT1",
+          "type": "recall",
+          "ask": "Center of gravity ($G$)",
+          "reveal": "The single fixed point through which the resultant gravitational weight of a rigid body acts for any orientation in a uniform gravity field."
+        },
+        {
+          "id": "CGMIT2",
+          "type": "recall",
+          "ask": "Center of mass ($C_m$)",
+          "reveal": "The mass-weighted average position of a body ($\\bar{x} = \\int \\tilde{x}\\,dm / \\int dm$); it coincides with $G$ whenever gravitational acceleration $g$ is uniform."
+        },
+        {
+          "id": "CGMIT3",
+          "type": "recall",
+          "ask": "Centroid ($C$, or barycenter)",
+          "reveal": "The purely geometric center of a line, area, or volume. It coincides with $G$ and $C_m$ only for a homogeneous material (constant density $\\rho$) and can sit in open space outside the material."
+        },
+        {
+          "id": "CGMIT4",
+          "type": "recall",
+          "ask": "Theorems of Pappus and Guldinus",
+          "reveal": "Two geometric theorems giving surface area ($A = \\theta\\bar{r}L$) and volume ($V = \\theta\\bar{r}A$) generated by revolving a plane curve or area through angle $\\theta$ (rad) about a non-intersecting coplanar axis."
+        },
+        {
+          "id": "CGMIT5",
+          "type": "recall",
+          "ask": "Center of pressure ($P$)",
+          "reveal": "The point on a submerged plate where the resultant hydrostatic force acts, found by projecting the centroid of the fluid pressure volume onto the plate."
+        },
+        {
+          "id": "CGMIT6",
+          "type": "recall",
+          "ask": "Area moment of inertia ($I_x, I_y$)",
+          "reveal": "The second moment of area ($\\int y^2\\,dA$ or $\\int x^2\\,dA$, units $\\text{mm}^4$ or $\\text{in.}^4$), always positive, measuring a cross-section's geometric resistance to bending."
+        },
+        {
+          "id": "CGMIT7",
+          "type": "recall",
+          "ask": "Polar moment of inertia ($J_O$)",
+          "reveal": "The second moment of area about an axis perpendicular to the plane ($J_O = \\int r^2\\,dA = I_x + I_y$), governing torsional stiffness of circular shafts."
+        },
+        {
+          "id": "CGMIT8",
+          "type": "recall",
+          "ask": "Radius of gyration ($k$)",
+          "reveal": "The distance from a reference axis at which the entire area or mass could be concentrated as a thin strip without changing the moment of inertia ($k = \\sqrt{I/A}$ or $\\sqrt{I/m}$)."
+        },
+        {
+          "id": "CGMIT9",
+          "type": "recall",
+          "ask": "Product of inertia ($I_{xy}$)",
+          "reveal": "The mixed second moment $\\int xy\\,dA$ measuring cross-sectional asymmetry across the $x$ and $y$ axes. It can be positive, negative, or zero, and equals zero if either axis is an axis of symmetry."
+        },
+        {
+          "id": "CGMIT10",
+          "type": "recall",
+          "ask": "Principal axes and mass moment of inertia ($I_m$)",
+          "reveal": "Principal axes are the orthogonal centroidal axes where $I_{xy} = 0$ and $I$ reaches $I_{\\max}$ and $I_{\\min}$. Mass moment of inertia ($I_m = \\int r^2\\,dm$) measures a rigid body's resistance to angular acceleration about an axis."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "CGMIC1",
+          "type": "recall",
+          "ask": "When do the center of gravity $G$, center of mass $C_m$, and geometric centroid $C$ all coincide at the exact same point?",
+          "reveal": "$G$ and $C_m$ coincide whenever gravity $g$ is uniform across the body; all three coincide with the geometric centroid $C$ only when the material is also homogeneous (constant density $\\rho$)."
+        },
+        {
+          "id": "CGMIC2",
+          "type": "recall",
+          "ask": "Why is it wrong to transfer a triangle's inertia from its base ($I_b = \\frac{1}{12}bh^3$) directly to its apex via $I_{\\text{apex}} = I_b + Ah^2$?",
+          "reveal": "The Parallel-Axis Theorem ($I = \\bar{I} + Ad^2$) applies only starting from a centroidal axis, never between two non-centroidal axes. Recover $\\bar{I} = \\frac{1}{36}bh^3$ first, then add $A(2h/3)^2$ to get $\\frac{1}{4}bh^3$."
+        },
+        {
+          "id": "CGMIC3",
+          "type": "recall",
+          "ask": "Why does the center of pressure $P$ on a vertical submerged gate always sit below the gate's centroid $C'$, and when do they coincide?",
+          "reveal": "Hydrostatic pressure $p = \\gamma z$ increases linearly with depth, putting heavier load on the lower half and pulling the pressure-volume centroid downward. $P$ and $C'$ coincide only on a horizontal plate where pressure is uniform."
+        },
+        {
+          "id": "CGMIC4",
+          "type": "recall",
+          "ask": "Why does Pappus and Guldinus fail if the axis of revolution cuts through the interior of the generating area?",
+          "reveal": "Opposite sides of the area sweep overlapping volumes (or surfaces) on opposite sides of the axis, so $\\theta\\bar{r}A$ no longer equals the true generated volume. The axis may touch an edge or vertex, but must not cross the interior."
+        },
+        {
+          "id": "CGMIC5",
+          "type": "recall",
+          "ask": "A board problem gives a steel rod's diameter ($0.25$ in.) and length ($14$ in.) and asks for its moment of inertia in $\\text{in.}^4$. Why is the length unused?",
+          "reveal": "The unit $\\text{in.}^4$ identifies an area moment of inertia for bending of the circular cross-section ($I = \\pi d^4/64$), not a mass moment of inertia ($\\text{slug}\\cdot\\text{ft}^2$), so the axial length is extraneous."
+        },
+        {
+          "id": "CGMIC6",
+          "type": "recall",
+          "ask": "For a right triangle with legs $b$ and $h$ in the first quadrant and its right angle at the origin $(0,0)$, is its centroidal product of inertia $\\bar{I}_{x'y'}$ positive, negative, or zero?",
+          "reveal": "Negative ($\\bar{I}_{x'y'} = -\\frac{b^2 h^2}{72}$), because relative to its centroidal axes $x', y'$, more of the triangle's area lies in the second and fourth quadrants ($x'y' < 0$) than in the first and third."
+        },
+        {
+          "id": "CGMIC7",
+          "type": "recall",
+          "ask": "On Mohr's Circle for moments of inertia, why is $I_{uv} = 0$ at $I_{\\max}$ and $I_{\\min}$, and how does the circle angle map to the physical cross-section?",
+          "reveal": "$I_{\\max}$ and $I_{\\min}$ lie where the circle crosses the horizontal $I$-axis (where vertical coordinate $I_{xy} = 0$). Any rotation angle $2\\theta_p$ on Mohr's Circle corresponds to half that angle ($\\theta_p$) in the exact same rotational sense (CCW or CW) on the physical section."
+        },
+        {
+          "id": "CGMIC8",
+          "type": "recall",
+          "ask": "A solid disk and a thin hoop have equal mass $m$ and radius $R$. Which has the larger radius of gyration about its central axis, and by what factor?",
+          "reveal": "The thin hoop has $I = mR^2 \\implies k = R$, while the solid disk has $I = \\frac{1}{2}mR^2 \\implies k = R/\\sqrt{2} \\approx 0.707R$. The hoop's radius of gyration is larger by a factor of $\\sqrt{2}$."
+        }
+      ]
+    }
+  ]
+}

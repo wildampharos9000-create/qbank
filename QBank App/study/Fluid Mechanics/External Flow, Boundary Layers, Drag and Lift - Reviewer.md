@@ -3,6 +3,7 @@ type: reviewer
 area: "Power and Industrial Plant Engineering"
 subject: Fluid Mechanics
 topic: "Fluid flow & energy equations"
+drill: fmech-external-flow-boundary-layers-drag
 board-subject: PIPE
 tags:
   - fluid-mechanics

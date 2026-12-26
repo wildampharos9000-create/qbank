@@ -3,6 +3,7 @@ type: reviewer
 area: "Machine Design, Materials and Shop Practice"
 subject: Machine Shop Theory
 topic: "Machine tools & operations"
+drill: mshop-metal-cutting-mechanics-tool
 board-subject: MD
 tags:
   - machine-shop-theory

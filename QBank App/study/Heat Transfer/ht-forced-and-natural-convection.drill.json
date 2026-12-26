@@ -1,0 +1,865 @@
+{
+  "id": "ht-forced-and-natural-convection",
+  "title": "Forced and Natural Convection Correlations",
+  "lesson": "Forced and Natural Convection Correlations",
+  "subject": "Heat Transfer",
+  "reviewer": "Forced and Natural Convection Correlations - Reviewer",
+  "solvingGuide": "## Spot it\nLook for a solid surface exchanging heat with a moving fluid (fan, pump, wind, pipe, or duct) or a quiescent fluid driven by buoyancy (hot pipe, heated plate, or window cavity), where the convection coefficient $h$ must be found from correlations rather than given directly.\n\n## 3-Minute Steps\n1. **Identify mode and geometry:** Velocity, pump, or fan given means forced convection (check $Gr_L/Re_L^2$ only if air velocity is very low, under $1\\text{ m/s}$). Still air or liquid means natural convection (check if emissivity $\\varepsilon$ is given for parallel radiation). Separate external flow (plate, cylinder, sphere) from internal flow (pipe or duct).\n2. **Pick reference temperature:** Use film temperature $T_f = (T_s + T_\\infty)/2$ for external forced and natural convection (exception: Whitaker sphere uses $T_\\infty$, with $\\mu_s$ at $T_s$). Use bulk mean $T_b = (T_i + T_e)/2$ for internal flow. For ideal gases, scale $\\nu = \\nu_{1\\text{ atm}} / P_{\\text{atm}}$ at non-standard pressure and use $\\beta = 1/T_f$ with $T_f$ in Kelvin.\n3. **Compute $Re$ or $Ra$ with the exact $L_c$:** Flat plate $L_c = L$ ($Re_{cr} = 5 \\times 10^5$); cylinder or sphere $L_c = D$; pipe or duct $L_c = D_h = 4A_c/p$ (laminar $Re_D \\le 2300$, turbulent $Re_D \\ge 10{,}000$); horizontal natural-convection plate $L_c = A_s/p$.\n4. **Compute $Nu$, then $h = Nu\\,k_f/L_c$:** Always divide by the exact same $L_c$ used inside $Re$ or $Ra$, and always use the fluid conductivity $k_f$.\n5. **Find $\\dot{Q}$ or $T_e$:** External uses $\\dot{Q} = h A_s (T_s - T_\\infty)$. Internal $q''_s = \\text{const}$ uses $\\dot{Q} = \\dot{m} c_p (T_e - T_i) = q''_s A_s$ and $T_s(x) = T_m(x) + q''_s/h$. Internal $T_s = \\text{const}$ uses $\\dot{Q} = h A_s \\Delta T_{\\ln}$ and $T_e = T_s - (T_s - T_i)\\exp(-h A_s / \\dot{m} c_p)$.\n\n## Traps\n- Plugging $^\\circ\\text{C}$ instead of Kelvin into $\\beta = 1/T_f$ for ideal gases in natural convection.\n- Swapping $k_f$ (fluid) and $k_s$ (solid) in $Nu = h L_c / k_f$.\n- Flipping the Dittus-Boelter exponent: $n = 0.4$ is for heating the fluid ($T_s > T_b$) and $n = 0.3$ is for cooling the fluid ($T_s < T_b$).\n- Using arithmetic $\\Delta T_{\\text{avg}}$ instead of $\\Delta T_{\\ln}$ on an isothermal tube when $\\Delta T_i / \\Delta T_e > 1.5$.\n- Omitting the $-871$ laminar-front term on a mixed flat plate ($5 \\times 10^5 < Re_L \\le 10^7$), or using side length $a$ instead of $L_c = A_s/p = a/4$ on a horizontal natural-convection plate.\n- Ignoring parallel radiation ($h_{\\text{rad}} \\approx 4\\text{ to }6\\text{ W/(m}^2\\cdot\\text{K)}$) when emissivity $\\varepsilon$ is given in still room air.\n\n## Sanity check\n- Free gases $h$: $2\\text{ to }25\\text{ W/(m}^2\\cdot\\text{K)}$; forced gases: $25\\text{ to }250$; forced liquids: $50\\text{ to }20{,}000\\text{ W/(m}^2\\cdot\\text{K)}$.\n- $Nu$ must exceed $1$ ($Nu = 1$ is pure conduction); for spheres in stagnant fluid, $Nu \\to 2$.\n- For horizontal plates in natural convection, hot-up $h$ is roughly twice hot-down $h$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "FNCF1",
+          "type": "recall",
+          "ask": "Newton's law of cooling and the wall-conduction definition of the convection coefficient $h$",
+          "reveal": "$$\\dot{Q}_{\\text{conv}} = h A_s (T_s - T_\\infty), \\qquad h = \\frac{-k_f \\left.(\\partial T/\\partial y)\\right|_{y=0}}{T_s - T_\\infty}$$ with $h$ in $\\text{W/(m}^2\\cdot\\text{K)}$, $k_f$ the fluid thermal conductivity, and $A_s$ the wetted surface area ($\\text{m}^2$)."
+        },
+        {
+          "id": "FNCF2",
+          "type": "recall",
+          "ask": "Nusselt, Reynolds (general and circular-pipe mass-flow form), and Prandtl numbers",
+          "reveal": "$$Nu = \\frac{h L_c}{k_f}, \\qquad Re = \\frac{\\rho V L_c}{\\mu} = \\frac{V L_c}{\\nu} = \\frac{4\\dot{m}}{\\pi D \\mu}, \\qquad Pr = \\frac{\\nu}{\\alpha} = \\frac{\\mu c_p}{k_f}$$"
+        },
+        {
+          "id": "FNCF3",
+          "type": "recall",
+          "ask": "Grashof number, Rayleigh number, and ideal-gas volume expansion coefficient $\\beta$",
+          "reveal": "$$Gr_L = \\frac{g \\beta |T_s - T_\\infty| L_c^3}{\\nu^2}, \\qquad Ra_L = Gr_L Pr, \\qquad \\beta_{\\text{ideal gas}} = \\frac{1}{T_f}$$ where $T_f = (T_s + T_\\infty)/2$ must be in Kelvin."
+        },
+        {
+          "id": "FNCF4",
+          "type": "recall",
+          "ask": "Chilton-Colburn (modified Reynolds) analogy for flat plates and internal pipes ($0.6 < Pr < 60$)",
+          "reveal": "$$j_H = St \\cdot Pr^{2/3} = \\frac{C_f}{2} = \\frac{f}{8}, \\qquad St = \\frac{Nu}{Re \\cdot Pr}$$ where $f = 4 C_f$ is the Darcy friction factor."
+        },
+        {
+          "id": "FNCF5",
+          "type": "recall",
+          "ask": "Average Nusselt correlations for an isothermal flat plate ($T_s = \\text{const}$) in laminar, fully turbulent, and mixed flow ($Re_{cr} = 5 \\times 10^5$)",
+          "reveal": "Laminar ($Re_L \\le 5 \\times 10^5$): $Nu_L = 0.664 Re_L^{1/2} Pr^{1/3}$. Fully turbulent: $Nu_L = 0.037 Re_L^{4/5} Pr^{1/3}$. Mixed ($5 \\times 10^5 < Re_L \\le 10^7$): $$Nu_L = \\left(0.037 Re_L^{4/5} - 871\\right) Pr^{1/3}$$ with properties at $T_f$."
+        },
+        {
+          "id": "FNCF6",
+          "type": "recall",
+          "ask": "Altitude pressure correction for the kinematic viscosity $\\nu$ of an ideal gas",
+          "reveal": "$$\\nu(P) = \\frac{\\nu_{1\\text{ atm}}}{P\\text{ (in atm)}}$$ because dynamic viscosity $\\mu$ is nearly independent of pressure while density $\\rho \\propto P$."
+        },
+        {
+          "id": "FNCF7",
+          "type": "recall",
+          "ask": "Churchill-Bernstein all-range correlation for a circular cylinder in crossflow ($Re_D Pr > 0.2$)",
+          "reveal": "$$Nu_D = 0.3 + \\frac{0.62 Re_D^{1/2} Pr^{1/3}}{\\left[1 + (0.4/Pr)^{2/3}\\right]^{1/4}} \\left[1 + \\left(\\frac{Re_D}{282{,}000}\\right)^{5/8}\\right]^{4/5}$$ with all properties evaluated at film temperature $T_f$."
+        },
+        {
+          "id": "FNCF8",
+          "type": "recall",
+          "ask": "Whitaker correlation for a sphere in crossflow and its property temperature rule",
+          "reveal": "$$Nu_D = 2 + \\left(0.4 Re_D^{1/2} + 0.06 Re_D^{2/3}\\right) Pr^{0.4} \\left(\\frac{\\mu_\\infty}{\\mu_s}\\right)^{1/4}$$ Evaluate all properties ($k, \\nu, Pr, \\mu_\\infty$) at freestream $T_\\infty$, except $\\mu_s$ at surface $T_s$."
+        },
+        {
+          "id": "FNCF9",
+          "type": "recall",
+          "ask": "Internal pipe energy balance, isothermal-wall exit temperature $T_e$, and LMTD heat transfer equation",
+          "reveal": "$$\\dot{Q} = \\dot{m} c_p (T_e - T_i) = h A_s \\Delta T_{\\ln}, \\qquad T_e = T_s - (T_s - T_i) \\exp\\!\\left(-\\frac{h A_s}{\\dot{m} c_p}\\right)$$ where $\\Delta T_{\\ln} = (\\Delta T_i - \\Delta T_e)/\\ln(\\Delta T_i / \\Delta T_e)$."
+        },
+        {
+          "id": "FNCF10",
+          "type": "recall",
+          "ask": "Fully developed laminar circular-tube Nusselt constants and Hausen developing-flow correlation ($T_s = \\text{const}$)",
+          "reveal": "Fully developed: $Nu_D = 3.66$ ($T_s = \\text{const}$) and $Nu_D = 4.36$ ($q''_s = \\text{const}$). Developing laminar (Hausen): $$Nu_D = 3.66 + \\frac{0.065\\,Gz}{1 + 0.04\\,Gz^{2/3}}, \\qquad Gz = \\frac{D}{L} Re_D Pr$$"
+        },
+        {
+          "id": "FNCF11",
+          "type": "recall",
+          "ask": "Turbulent internal-flow correlations: Dittus-Boelter, Sieder-Tate, and Gnielinski (with Petukhov $f$)",
+          "reveal": "Dittus-Boelter: $Nu_D = 0.023 Re_D^{0.8} Pr^n$ ($n = 0.4$ heating, $0.3$ cooling). Sieder-Tate: $Nu_D = 0.027 Re_D^{0.8} Pr^{1/3} (\\mu_b/\\mu_s)^{0.14}$. Gnielinski: $$Nu_D = \\frac{(f/8)(Re_D - 1000) Pr}{1 + 12.7(f/8)^{1/2}(Pr^{2/3} - 1)}, \\quad f = (0.790\\ln Re_D - 1.64)^{-2}$$"
+        },
+        {
+          "id": "FNCF12",
+          "type": "recall",
+          "ask": "Natural convection correlations for horizontal plates ($L_c = A_s/p$), horizontal cylinders (Churchill-Chu), and the mixed-convection criterion",
+          "reveal": "Horizontal hot-up: $Nu = 0.54 Ra_L^{1/4}$ (lam) or $0.15 Ra_L^{1/3}$ (turb); hot-down: $0.27 Ra_L^{1/4}$. Horizontal cylinder: $$Nu_D = \\left\\{0.60 + \\frac{0.387 Ra_D^{1/6}}{\\left[1 + (0.559/Pr)^{9/16}\\right]^{8/27}}\\right\\}^2$$ Mixed regime: $0.1 \\le Gr_L / Re_L^2 \\le 10$."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "FNCP1",
+          "type": "numeric",
+          "vars": {
+            "V": {
+              "min": 1.2,
+              "max": 3.6,
+              "step": 0.2
+            },
+            "L": {
+              "min": 3.0,
+              "max": 7.0,
+              "step": 0.5
+            },
+            "dT": {
+              "pick": [
+                20,
+                24,
+                30,
+                36,
+                40,
+                44,
+                50,
+                56
+              ]
+            }
+          },
+          "calc": {
+            "Ts": "40 - dT / 2",
+            "Tinf": "40 + dT / 2",
+            "rho": "876",
+            "k": "0.1444",
+            "nu": "0.0002485",
+            "Pr": "2962",
+            "ReL": "V * L / nu",
+            "Cf": "1.328 / sqrt(ReL)",
+            "FDw": "Cf * L * rho * V^2 / 2",
+            "NuL": "0.664 * sqrt(ReL) * Pr^(1/3)",
+            "h": "NuL * k / L",
+            "QwkW": "h * L * dT / 1000"
+          },
+          "ensure": [
+            "ReL <= 500000",
+            "ReL >= 10000"
+          ],
+          "stem": "Engine oil at $T_\\infty = {{Tinf:0}}^\\circ\\text{C}$ flows at $V = {{V:1}}\\text{ m/s}$ over an isothermal flat plate of length $L = {{L:1}}\\text{ m}$ maintained at $T_s = {{Ts:0}}^\\circ\\text{C}$. At the film temperature $T_f = 40^\\circ\\text{C}$, oil properties are $\\rho = 876\\text{ kg/m}^3$, $k = 0.1444\\text{ W/(m}\\cdot\\text{K)}$, $\\nu = 2.485 \\times 10^{-4}\\text{ m}^2/\\text{s}$, and $Pr = 2962$.",
+          "parts": [
+            {
+              "ask": "Find the plate Reynolds number $Re_L$ and the drag force per unit width $F_D/w$ in $\\text{N/m}$.",
+              "hint": "$Re_L = VL/\\nu$; since $Re_L \\le 5 \\times 10^5$, use $C_f = 1.328 / Re_L^{1/2}$ and $F_D/w = C_f L (\\rho V^2 / 2)$.",
+              "work": "$Re_L = ({{V:1}})({{L:1}})/(2.485 \\times 10^{-4}) = {{ReL:0}}$, $C_f = 1.328/\\sqrt{{{ReL:0}}} = {{Cf:5}}$, $F_D/w = ({{Cf:5}})({{L:1}})(876)({{V:1}})^2 / 2 = {{FDw:1}}\\text{ N/m}$",
+              "answers": [
+                {
+                  "label": "Re_L",
+                  "value": "ReL",
+                  "unit": "",
+                  "dp": 0
+                },
+                {
+                  "label": "F_D/w",
+                  "value": "FDw",
+                  "unit": "N/m",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the average convection coefficient $h$ in $\\text{W/(m}^2\\cdot\\text{K)}$ and the heat transfer rate per unit width $\\dot{Q}/w$ in $\\text{kW/m}$.",
+              "hint": "$Nu_L = 0.664 Re_L^{1/2} Pr^{1/3}$, $h = Nu_L k / L$, and $\\dot{Q}/w = h L (T_\\infty - T_s)$.",
+              "work": "$Nu_L = 0.664({{ReL:0}})^{1/2}(2962)^{1/3} = {{NuL:1}}$, $h = ({{NuL:1}})(0.1444)/{{L:1}} = {{h:2}}\\text{ W/(m}^2\\cdot\\text{K)}$, $\\dot{Q}/w = ({{h:2}})({{L:1}})({{dT:0}})/1000 = {{QwkW:2}}\\text{ kW/m}$",
+              "answers": [
+                {
+                  "label": "h",
+                  "value": "h",
+                  "unit": "W/(m^2*K)",
+                  "dp": 2
+                },
+                {
+                  "label": "Q/w",
+                  "value": "QwkW",
+                  "unit": "kW/m",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FNCP2",
+          "type": "numeric",
+          "vars": {
+            "PkPa": {
+              "min": 74.0,
+              "max": 98.0,
+              "step": 1.0
+            },
+            "V": {
+              "min": 6.0,
+              "max": 12.0,
+              "step": 1.0
+            },
+            "L": {
+              "min": 4.0,
+              "max": 8.0,
+              "step": 0.5
+            },
+            "w": {
+              "pick": [
+                1.2,
+                1.5,
+                1.8,
+                2.0
+              ]
+            },
+            "dT": {
+              "pick": [
+                80,
+                100,
+                120,
+                140
+              ]
+            }
+          },
+          "calc": {
+            "Ts": "80 + dT / 2",
+            "Tinf": "80 - dT / 2",
+            "Patm": "PkPa / 101.325",
+            "nu1": "0.00002097",
+            "nu": "nu1 / Patm",
+            "nu_e5": "nu * 100000",
+            "k": "0.02953",
+            "Pr": "0.7154",
+            "ReL": "V * L / nu",
+            "NuL": "(0.037 * ReL^0.8 - 871) * Pr^(1/3)",
+            "h": "NuL * k / L",
+            "As": "w * L",
+            "QkW": "h * As * dT / 1000"
+          },
+          "ensure": [
+            "ReL > 650000",
+            "ReL <= 10000000"
+          ],
+          "stem": "At a high-altitude site where $P_{\\text{atm}} = {{PkPa:1}}\\text{ kPa}$, air at $T_\\infty = {{Tinf:0}}^\\circ\\text{C}$ blows at $V = {{V:1}}\\text{ m/s}$ parallel to the $L = {{L:1}}\\text{ m}$ length of a ${{w:1}}\\text{ m} \\times {{L:1}}\\text{ m}$ hot plate at $T_s = {{Ts:0}}^\\circ\\text{C}$. At $T_f = 80^\\circ\\text{C}$ and $1\\text{ atm}$, air properties are $k = 0.02953\\text{ W/(m}\\cdot\\text{K)}$, $Pr = 0.7154$, and $\\nu_{1\\text{ atm}} = 2.097 \\times 10^{-5}\\text{ m}^2/\\text{s}$.",
+          "parts": [
+            {
+              "ask": "Find the altitude-corrected kinematic viscosity $\\nu$ (in $10^{-5}\\text{ m}^2/\\text{s}$) and the Reynolds number $Re_L$ (in $10^6$).",
+              "hint": "$P_{\\text{atm}} = P_{\\text{kPa}} / 101.325$, $\\nu = \\nu_{1\\text{ atm}} / P_{\\text{atm}}$, and $Re_L = VL/\\nu$.",
+              "work": "$P = {{PkPa:1}}/101.325 = {{Patm:4}}\\text{ atm}$, $\\nu = 2.097 \\times 10^{-5}/{{Patm:4}} = {{nu_e5:3}} \\times 10^{-5}\\text{ m}^2/\\text{s}$, $Re_L = ({{V:1}})({{L:1}})/\\nu = {{ReL:0}}$",
+              "answers": [
+                {
+                  "label": "nu",
+                  "value": "nu_e5",
+                  "unit": "x10^-5 m^2/s",
+                  "dp": 3
+                },
+                {
+                  "label": "Re_L",
+                  "value": "ReL / 1000000",
+                  "unit": "x10^6",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Using the mixed laminar-turbulent flat-plate correlation, find $h$ in $\\text{W/(m}^2\\cdot\\text{K)}$ and total heat transfer rate $\\dot{Q}$ in $\\text{kW}$.",
+              "hint": "$Nu_L = (0.037 Re_L^{0.8} - 871) Pr^{1/3}$, $h = Nu_L k / L$, and $\\dot{Q} = h (w L)(T_s - T_\\infty)$.",
+              "work": "$Nu_L = [0.037({{ReL:0}})^{0.8} - 871](0.7154)^{1/3} = {{NuL:1}}$, $h = ({{NuL:1}})(0.02953)/{{L:1}} = {{h:2}}\\text{ W/(m}^2\\cdot\\text{K)}$, $\\dot{Q} = ({{h:2}})({{As:2}})({{dT:0}})/1000 = {{QkW:2}}\\text{ kW}$",
+              "answers": [
+                {
+                  "label": "h",
+                  "value": "h",
+                  "unit": "W/(m^2*K)",
+                  "dp": 2
+                },
+                {
+                  "label": "Q",
+                  "value": "QkW",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FNCP3",
+          "type": "numeric",
+          "vars": {
+            "Dcm": {
+              "pick": [
+                6,
+                8,
+                10,
+                12,
+                14,
+                16
+              ]
+            },
+            "V": {
+              "min": 4.0,
+              "max": 12.0,
+              "step": 1.0
+            },
+            "dT": {
+              "pick": [
+                60,
+                80,
+                100,
+                120
+              ]
+            }
+          },
+          "calc": {
+            "D": "Dcm / 100",
+            "Ts": "60 + dT / 2",
+            "Tinf": "60 - dT / 2",
+            "k": "0.02808",
+            "nu": "0.00001896",
+            "Pr": "0.7202",
+            "ReD": "V * D / nu",
+            "NuD": "0.3 + (0.62 * sqrt(ReD) * Pr^(1/3)) / (1 + (0.4 / Pr)^(2/3))^(1/4) * (1 + (ReD / 282000)^(5/8))^(4/5)",
+            "h": "NuD * k / D",
+            "QL": "h * pi * D * dT"
+          },
+          "ensure": [
+            "ReD * Pr > 0.2",
+            "ReD >= 10000"
+          ],
+          "stem": "A long bare steam pipe of outer diameter $D = {{Dcm:0}}\\text{ cm}$ and surface temperature $T_s = {{Ts:0}}^\\circ\\text{C}$ is exposed to a crosswind at $T_\\infty = {{Tinf:0}}^\\circ\\text{C}$ blowing at $V = {{V:1}}\\text{ m/s}$. At the film temperature $T_f = 60^\\circ\\text{C}$ and $1\\text{ atm}$, air properties are $k = 0.02808\\text{ W/(m}\\cdot\\text{K)}$, $\\nu = 1.896 \\times 10^{-5}\\text{ m}^2/\\text{s}$, and $Pr = 0.7202$.",
+          "parts": [
+            {
+              "ask": "Find the Reynolds number $Re_D$ and the Churchill-Bernstein Nusselt number $Nu_D$.",
+              "hint": "$Re_D = VD/\\nu$, then plug into $Nu_D = 0.3 + \\frac{0.62 Re_D^{1/2} Pr^{1/3}}{[1+(0.4/Pr)^{2/3}]^{1/4}}[1+(Re_D/282{,}000)^{5/8}]^{4/5}$.",
+              "work": "$Re_D = ({{V:1}})({{D:2}})/(1.896 \\times 10^{-5}) = {{ReD:0}}$, $Nu_D = {{NuD:1}}$",
+              "answers": [
+                {
+                  "label": "Re_D",
+                  "value": "ReD",
+                  "unit": "",
+                  "dp": 0
+                },
+                {
+                  "label": "Nu_D",
+                  "value": "NuD",
+                  "unit": "",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the convection coefficient $h$ in $\\text{W/(m}^2\\cdot\\text{K)}$ and the heat loss per meter of pipe $\\dot{Q}/L$ in $\\text{W/m}$.",
+              "hint": "$h = Nu_D k / D$ and $\\dot{Q}/L = h (\\pi D)(T_s - T_\\infty)$.",
+              "work": "$h = ({{NuD:1}})(0.02808)/{{D:2}} = {{h:2}}\\text{ W/(m}^2\\cdot\\text{K)}$, $\\dot{Q}/L = ({{h:2}})(\\pi \\cdot {{D:2}})({{dT:0}}) = {{QL:0}}\\text{ W/m}$",
+              "answers": [
+                {
+                  "label": "h",
+                  "value": "h",
+                  "unit": "W/(m^2*K)",
+                  "dp": 2
+                },
+                {
+                  "label": "Q/L",
+                  "value": "QL",
+                  "unit": "W/m",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FNCP4",
+          "type": "numeric",
+          "vars": {
+            "Dcm": {
+              "pick": [
+                2.0,
+                2.5,
+                3.0,
+                3.5,
+                4.0
+              ]
+            },
+            "mdot": {
+              "min": 0.2,
+              "max": 0.6,
+              "step": 0.05
+            },
+            "Ti": {
+              "pick": [
+                15,
+                20,
+                25
+              ]
+            },
+            "Te": {
+              "pick": [
+                85,
+                95,
+                105,
+                115
+              ]
+            },
+            "Ts": {
+              "pick": [
+                120,
+                125,
+                130
+              ]
+            },
+            "h": {
+              "pick": [
+                600,
+                700,
+                800,
+                900,
+                1000
+              ]
+            }
+          },
+          "calc": {
+            "D": "Dcm / 100",
+            "cp": "4187",
+            "QkW": "mdot * cp * (Te - Ti) / 1000",
+            "dTi": "Ts - Ti",
+            "dTe": "Ts - Te",
+            "dTlm": "(dTi - dTe) / ln(dTi / dTe)",
+            "As": "(QkW * 1000) / (h * dTlm)",
+            "L": "As / (pi * D)"
+          },
+          "ensure": [
+            "dTe >= 4",
+            "dTi / dTe > 1.8",
+            "L >= 10",
+            "L <= 200"
+          ],
+          "stem": "Water ($c_p = 4{,}187\\text{ J/(kg}\\cdot\\text{K)}$) enters a $D = {{Dcm:1}}\\text{ cm}$ ID copper tube at $T_i = {{Ti:0}}^\\circ\\text{C}$ with a mass flow rate of $\\dot{m} = {{mdot:2}}\\text{ kg/s}$ and is heated to $T_e = {{Te:0}}^\\circ\\text{C}$ by condensing steam that keeps the tube wall isothermal at $T_s = {{Ts:0}}^\\circ\\text{C}$. Take the average internal convection coefficient as $h = {{h:0}}\\text{ W/(m}^2\\cdot\\text{K)}$.",
+          "parts": [
+            {
+              "ask": "Find the required heat transfer rate $\\dot{Q}$ in $\\text{kW}$ and the logarithmic mean temperature difference $\\Delta T_{\\ln}$ in $^\\circ\\text{C}$.",
+              "hint": "$\\dot{Q} = \\dot{m} c_p (T_e - T_i)$ and $\\Delta T_{\\ln} = (\\Delta T_i - \\Delta T_e)/\\ln(\\Delta T_i / \\Delta T_e)$.",
+              "work": "$\\dot{Q} = ({{mdot:2}})(4187)({{Te:0}} - {{Ti:0}})/1000 = {{QkW:2}}\\text{ kW}$, $\\Delta T_i = {{dTi:0}}^\\circ\\text{C}$, $\\Delta T_e = {{dTe:0}}^\\circ\\text{C}$, $\\Delta T_{\\ln} = ({{dTi:0}} - {{dTe:0}})/\\ln({{dTi:0}}/{{dTe:0}}) = {{dTlm:2}}^\\circ\\text{C}$",
+              "answers": [
+                {
+                  "label": "Q",
+                  "value": "QkW",
+                  "unit": "kW",
+                  "dp": 2
+                },
+                {
+                  "label": "dT_ln",
+                  "value": "dTlm",
+                  "unit": "deg C",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the required tube length $L$ in $\\text{m}$.",
+              "hint": "$A_s = \\dot{Q} / (h \\Delta T_{\\ln})$ and $L = A_s / (\\pi D)$.",
+              "work": "$A_s = ({{QkW:2}} \\times 10^3)/[({{h:0}})({{dTlm:2}})] = {{As:3}}\\text{ m}^2$, $L = {{As:3}}/(\\pi \\cdot {{D:3}}) = {{L:1}}\\text{ m}$",
+              "answers": [
+                {
+                  "label": "L",
+                  "value": "L",
+                  "unit": "m",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FNCP5",
+          "type": "numeric",
+          "vars": {
+            "VLpm": {
+              "min": 10,
+              "max": 24,
+              "step": 2
+            },
+            "Dcm": {
+              "pick": [
+                2.5,
+                3.0,
+                3.5,
+                4.0
+              ]
+            },
+            "L": {
+              "min": 4.0,
+              "max": 8.0,
+              "step": 1.0
+            },
+            "dT": {
+              "pick": [
+                30,
+                40,
+                50,
+                60
+              ]
+            }
+          },
+          "calc": {
+            "D": "Dcm / 100",
+            "Ti": "40 - dT / 2",
+            "Te": "40 + dT / 2",
+            "rho": "992.1",
+            "cp": "4179",
+            "k": "0.631",
+            "nu": "0.000000658",
+            "Pr": "4.32",
+            "Vdot": "VLpm / 60000",
+            "mdot": "rho * Vdot",
+            "QkW": "mdot * cp * dT / 1000",
+            "As": "pi * D * L",
+            "qflux_kW": "QkW / As",
+            "Vavg": "Vdot / (pi * D^2 / 4)",
+            "ReD": "Vavg * D / nu",
+            "NuD": "0.023 * ReD^0.8 * Pr^0.4",
+            "h": "NuD * k / D",
+            "Tsexit": "Te + (qflux_kW * 1000) / h"
+          },
+          "ensure": [
+            "ReD >= 10000",
+            "L / D >= 10",
+            "Tsexit < 180"
+          ],
+          "stem": "Water flows at $\\dot{V} = {{VLpm:0}}\\text{ L/min}$ through a smooth $D = {{Dcm:1}}\\text{ cm}$ ID, $L = {{L:1}}\\text{ m}$ long tube with uniform electric heating ($q''_s = \\text{const}$), entering at $T_i = {{Ti:0}}^\\circ\\text{C}$ and leaving at $T_e = {{Te:0}}^\\circ\\text{C}$. At the bulk mean temperature $T_b = 40^\\circ\\text{C}$, water properties are $\\rho = 992.1\\text{ kg/m}^3$, $c_p = 4{,}179\\text{ J/(kg}\\cdot\\text{K)}$, $k = 0.631\\text{ W/(m}\\cdot\\text{K)}$, $\\nu = 0.658 \\times 10^{-6}\\text{ m}^2/\\text{s}$, and $Pr = 4.32$.",
+          "parts": [
+            {
+              "ask": "Find the required heater power $\\dot{Q}$ in $\\text{kW}$ and the surface heat flux $q''_s$ in $\\text{kW/m}^2$.",
+              "hint": "$\\dot{m} = \\rho \\dot{V}$, $\\dot{Q} = \\dot{m} c_p (T_e - T_i)$, and $q''_s = \\dot{Q} / (\\pi D L)$.",
+              "work": "$\\dot{m} = (992.1)({{VLpm:0}}/60000) = {{mdot:4}}\\text{ kg/s}$, $\\dot{Q} = ({{mdot:4}})(4179)({{dT:0}})/1000 = {{QkW:2}}\\text{ kW}$, $A_s = \\pi({{D:3}})({{L:1}}) = {{As:4}}\\text{ m}^2$, $q''_s = {{QkW:2}}/{{As:4}} = {{qflux_kW:2}}\\text{ kW/m}^2$",
+              "answers": [
+                {
+                  "label": "Q",
+                  "value": "QkW",
+                  "unit": "kW",
+                  "dp": 2
+                },
+                {
+                  "label": "q''_s",
+                  "value": "qflux_kW",
+                  "unit": "kW/m^2",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Using Dittus-Boelter for heating ($n = 0.4$), find the convection coefficient $h$ in $\\text{W/(m}^2\\cdot\\text{K)}$ and the inner wall temperature at the exit $T_{s,\\text{exit}}$ in $^\\circ\\text{C}$.",
+              "hint": "$Re_D = V_{\\text{avg}} D / \\nu$, $Nu_D = 0.023 Re_D^{0.8} Pr^{0.4}$, $h = Nu_D k / D$, and $T_{s,\\text{exit}} = T_e + q''_s / h$.",
+              "work": "$Re_D = {{ReD:0}}$, $Nu_D = 0.023({{ReD:0}})^{0.8}(4.32)^{0.4} = {{NuD:1}}$, $h = ({{NuD:1}})(0.631)/{{D:3}} = {{h:0}}\\text{ W/(m}^2\\cdot\\text{K)}$, $T_{s,\\text{exit}} = {{Te:0}} + ({{qflux_kW:2}} \\times 10^3)/{{h:0}} = {{Tsexit:1}}^\\circ\\text{C}$",
+              "answers": [
+                {
+                  "label": "h",
+                  "value": "h",
+                  "unit": "W/(m^2*K)",
+                  "dp": 0
+                },
+                {
+                  "label": "T_{s,exit}",
+                  "value": "Tsexit",
+                  "unit": "deg C",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FNCP6",
+          "type": "numeric",
+          "vars": {
+            "mdot": {
+              "min": 0.03,
+              "max": 0.12,
+              "step": 0.01
+            },
+            "Dcm": {
+              "min": 1.4,
+              "max": 3.2,
+              "step": 0.1
+            },
+            "L": {
+              "min": 2.0,
+              "max": 6.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "D": "Dcm / 100",
+            "k": "0.1444",
+            "mu": "0.2177",
+            "Pr": "2962",
+            "ReD": "4 * mdot / (pi * D * mu)",
+            "Gz": "(D / L) * ReD * Pr",
+            "hfd": "3.66 * k / D",
+            "NuDev": "3.66 + (0.065 * Gz) / (1 + 0.04 * Gz^(2/3))",
+            "hdev": "NuDev * k / D"
+          },
+          "ensure": [
+            "ReD < 2000",
+            "Gz > 25"
+          ],
+          "stem": "Engine oil at bulk temperature $T_b = 40^\\circ\\text{C}$ ($k = 0.1444\\text{ W/(m}\\cdot\\text{K)}$, $\\mu = 0.2177\\text{ kg/(m}\\cdot\\text{s)}$, $Pr = 2962$) flows at $\\dot{m} = {{mdot:2}}\\text{ kg/s}$ through a $D = {{Dcm:1}}\\text{ cm}$ ID, $L = {{L:1}}\\text{ m}$ long circular tube held at constant wall temperature ($T_s = \\text{const}$).",
+          "parts": [
+            {
+              "ask": "Find the pipe Reynolds number $Re_D$ and the Graetz number $Gz$.",
+              "hint": "$Re_D = 4\\dot{m}/(\\pi D \\mu)$ and $Gz = (D/L) Re_D Pr$.",
+              "work": "$Re_D = 4({{mdot:2}})/[\\pi({{D:3}})(0.2177)] = {{ReD:2}}$, $Gz = ({{D:3}}/{{L:1}})({{ReD:2}})(2962) = {{Gz:1}}$",
+              "answers": [
+                {
+                  "label": "Re_D",
+                  "value": "ReD",
+                  "unit": "",
+                  "dp": 2
+                },
+                {
+                  "label": "Gz",
+                  "value": "Gz",
+                  "unit": "",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the fully developed laminar coefficient $h_{\\text{fd}}$ and the Hausen developing-flow coefficient $h_{\\text{dev}}$, both in $\\text{W/(m}^2\\cdot\\text{K)}$.",
+              "hint": "$h_{\\text{fd}} = 3.66 k / D$ and $Nu_{\\text{dev}} = 3.66 + \\frac{0.065 Gz}{1 + 0.04 Gz^{2/3}}$.",
+              "work": "$h_{\\text{fd}} = 3.66(0.1444)/{{D:3}} = {{hfd:1}}\\text{ W/(m}^2\\cdot\\text{K)}$, $Nu_{\\text{dev}} = 3.66 + 0.065({{Gz:1}})/[1 + 0.04({{Gz:1}})^{2/3}] = {{NuDev:2}}$, $h_{\\text{dev}} = ({{NuDev:2}})(0.1444)/{{D:3}} = {{hdev:1}}\\text{ W/(m}^2\\cdot\\text{K)}$",
+              "answers": [
+                {
+                  "label": "h_fd",
+                  "value": "hfd",
+                  "unit": "W/(m^2*K)",
+                  "dp": 1
+                },
+                {
+                  "label": "h_dev",
+                  "value": "hdev",
+                  "unit": "W/(m^2*K)",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FNCP7",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "min": 4.0,
+              "max": 10.0,
+              "step": 1.0
+            },
+            "Dcm": {
+              "pick": [
+                6,
+                8,
+                10,
+                12,
+                14
+              ]
+            },
+            "eps": {
+              "pick": [
+                0.7,
+                0.75,
+                0.8,
+                0.85,
+                0.9
+              ]
+            },
+            "dT": {
+              "pick": [
+                30,
+                40,
+                50,
+                60
+              ]
+            }
+          },
+          "calc": {
+            "D": "Dcm / 100",
+            "TsC": "45 + dT / 2",
+            "TinfC": "45 - dT / 2",
+            "TsK": "TsC + 273.15",
+            "TinfK": "TinfC + 273.15",
+            "beta": "1 / 318.15",
+            "k": "0.02699",
+            "nu": "0.00001749",
+            "Pr": "0.7241",
+            "RaD": "9.81 * beta * dT * D^3 / (nu^2) * Pr",
+            "RaD_e6": "RaD / 1000000",
+            "NuD": "(0.60 + (0.387 * RaD^(1/6)) / (1 + (0.559 / Pr)^(9/16))^(8/27))^2",
+            "h": "NuD * k / D",
+            "As": "pi * D * L",
+            "Qnat": "h * As * dT",
+            "sigma": "0.0000000567",
+            "Qrad": "eps * sigma * As * (TsK^4 - TinfK^4)",
+            "Qtot": "Qnat + Qrad"
+          },
+          "ensure": [
+            "RaD > 10000",
+            "RaD <= 1000000000000"
+          ],
+          "stem": "A horizontal hot-water pipe of length $L = {{L:1}}\\text{ m}$, outer diameter $D = {{Dcm:0}}\\text{ cm}$, surface temperature $T_s = {{TsC:0}}^\\circ\\text{C}$, and emissivity $\\varepsilon = {{eps:2}}$ sits in a large room whose air and walls are at $T_\\infty = {{TinfC:0}}^\\circ\\text{C}$. At the film temperature $T_f = 45^\\circ\\text{C} = 318.15\\text{ K}$, air properties are $k = 0.02699\\text{ W/(m}\\cdot\\text{K)}$, $\\nu = 1.749 \\times 10^{-5}\\text{ m}^2/\\text{s}$, and $Pr = 0.7241$ (use $g = 9.81\\text{ m/s}^2$, $\\sigma = 5.67 \\times 10^{-8}\\text{ W/(m}^2\\cdot\\text{K}^4)$).",
+          "parts": [
+            {
+              "ask": "Find the Rayleigh number $Ra_D$ (in $10^6$) and the Churchill-Chu natural convection coefficient $h$ in $\\text{W/(m}^2\\cdot\\text{K)}$.",
+              "hint": "$\\beta = 1/318.15\\text{ K}^{-1}$, $Ra_D = [g \\beta (T_s - T_\\infty) D^3 / \\nu^2] Pr$, and $Nu_D = \\{0.60 + 0.387 Ra_D^{1/6} / [1 + (0.559/Pr)^{9/16}]^{8/27}\\}^2$.",
+              "work": "$Ra_D = {{RaD_e6:3}} \\times 10^6$, $Nu_D = {{NuD:2}}$, $h = ({{NuD:2}})(0.02699)/{{D:2}} = {{h:2}}\\text{ W/(m}^2\\cdot\\text{K)}$",
+              "answers": [
+                {
+                  "label": "Ra_D",
+                  "value": "RaD_e6",
+                  "unit": "x10^6",
+                  "dp": 3
+                },
+                {
+                  "label": "h",
+                  "value": "h",
+                  "unit": "W/(m^2*K)",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the natural convection heat loss $\\dot{Q}_{\\text{nat}}$, the radiation heat loss $\\dot{Q}_{\\text{rad}}$, and the total heat loss $\\dot{Q}_{\\text{total}}$, all in $\\text{W}$.",
+              "hint": "$A_s = \\pi D L$, $\\dot{Q}_{\\text{nat}} = h A_s (T_s - T_\\infty)$, $\\dot{Q}_{\\text{rad}} = \\varepsilon \\sigma A_s (T_{s,\\text{K}}^4 - T_{\\infty,\\text{K}}^4)$, and $\\dot{Q}_{\\text{total}} = \\dot{Q}_{\\text{nat}} + \\dot{Q}_{\\text{rad}}$.",
+              "work": "$A_s = {{As:3}}\\text{ m}^2$, $\\dot{Q}_{\\text{nat}} = {{Qnat:1}}\\text{ W}$, $\\dot{Q}_{\\text{rad}} = {{Qrad:1}}\\text{ W}$, $\\dot{Q}_{\\text{total}} = {{Qtot:1}}\\text{ W}$",
+              "answers": [
+                {
+                  "label": "Q_nat",
+                  "value": "Qnat",
+                  "unit": "W",
+                  "dp": 1
+                },
+                {
+                  "label": "Q_rad",
+                  "value": "Qrad",
+                  "unit": "W",
+                  "dp": 1
+                },
+                {
+                  "label": "Q_total",
+                  "value": "Qtot",
+                  "unit": "W",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "FNCT1",
+          "type": "recall",
+          "ask": "Convection",
+          "reveal": "Heat transfer between a solid surface and an adjacent moving liquid or gas, combining molecular conduction across the stationary wall layer with bulk fluid advection."
+        },
+        {
+          "id": "FNCT2",
+          "type": "recall",
+          "ask": "No-slip condition (in convection heat transfer)",
+          "reveal": "The fluid layer directly touching a solid wall has zero velocity relative to the wall, so heat must cross the wall-fluid interface strictly by pure conduction ($q''_s = -k_f \\partial T/\\partial y|_{y=0}$)."
+        },
+        {
+          "id": "FNCT3",
+          "type": "recall",
+          "ask": "Convection heat transfer coefficient ($h$)",
+          "reveal": "Ratio of wall heat flux to surface-to-fluid temperature difference ($\\text{W/(m}^2\\cdot\\text{K)}$); it is not a fluid property, because it depends on geometry, roughness, flow regime, and fluid properties."
+        },
+        {
+          "id": "FNCT4",
+          "type": "recall",
+          "ask": "Nusselt number ($Nu$) vs. Biot number ($Bi$)",
+          "reveal": "$Nu = h L_c / k_f$ uses the fluid thermal conductivity and compares convection to pure conduction across a fluid layer ($Nu = 1$ is pure conduction); $Bi = h L_c / k_s$ uses the solid thermal conductivity to compare internal conduction resistance to external convection resistance."
+        },
+        {
+          "id": "FNCT5",
+          "type": "recall",
+          "ask": "Prandtl number ($Pr$)",
+          "reveal": "Dimensionless fluid property $Pr = \\nu / \\alpha = \\mu c_p / k_f$ measuring momentum diffusivity divided by thermal diffusivity, linking velocity and thermal boundary-layer thicknesses ($\\delta / \\delta_t \\approx Pr^{1/3}$)."
+        },
+        {
+          "id": "FNCT6",
+          "type": "recall",
+          "ask": "Film temperature ($T_f$) vs. bulk mean temperature ($T_b$)",
+          "reveal": "$T_f = (T_s + T_\\infty)/2$ is the reference temperature for external forced and natural convection properties; $T_b = (T_i + T_e)/2$ is the reference temperature for internal pipe and duct flow."
+        },
+        {
+          "id": "FNCT7",
+          "type": "recall",
+          "ask": "Hydrodynamic ($L_h$) and thermal ($L_t$) entry lengths",
+          "reveal": "Distance from a pipe inlet until the velocity and dimensionless temperature profiles stop changing and $h_x$ settles to its constant fully developed value $h_{\\text{fd}}$ ($L_{h,\\text{turb}} \\approx L_{t,\\text{turb}} \\approx 10D$; $L_{t,\\text{lam}} \\approx 0.05 Re_D Pr D$)."
+        },
+        {
+          "id": "FNCT8",
+          "type": "recall",
+          "ask": "Boussinesq approximation",
+          "reveal": "Natural-convection simplification that treats fluid density as constant everywhere except in the gravitational buoyancy term, where $\\rho_\\infty - \\rho = \\rho \\beta (T - T_\\infty)$."
+        },
+        {
+          "id": "FNCT9",
+          "type": "recall",
+          "ask": "Volume expansion coefficient ($\\beta$)",
+          "reveal": "Fluid property $\\beta = -(1/\\rho)(\\partial \\rho / \\partial T)_P$ in $\\text{K}^{-1}$ measuring relative density change per degree of temperature rise; for an ideal gas, $\\beta = 1/T$ with $T$ in Kelvin."
+        },
+        {
+          "id": "FNCT10",
+          "type": "recall",
+          "ask": "Richardson number ($\\text{Ri} = Gr_L / Re_L^2$)",
+          "reveal": "Ratio of buoyancy forces to inertial forces that classifies forced ($< 0.1$), mixed ($0.1\\text{ to }10$), and natural ($> 10$) convection regimes."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "FNCC1",
+          "type": "recall",
+          "ask": "If fluid viscosity increases while flow speed and geometry stay fixed, how does the convection coefficient $h$ change?",
+          "reveal": "$h$ decreases. Higher viscosity lowers $Re$ (and lowers $Gr \\propto 1/\\nu^2$ even more strongly), reducing $Nu$ and thickening the boundary layer."
+        },
+        {
+          "id": "FNCC2",
+          "type": "recall",
+          "ask": "Rank liquid sodium ($Pr \\approx 0.005$), air ($Pr \\approx 0.71$), and engine oil ($Pr \\approx 3000$) from largest to smallest thermal-to-velocity boundary-layer ratio ($\\delta_t / \\delta$).",
+          "reveal": "Liquid sodium ($\\delta_t \\gg \\delta$) $>$ air ($\\delta_t \\approx \\delta$) $>$ engine oil ($\\delta_t \\ll \\delta$), because $\\delta_t / \\delta \\approx Pr^{-1/3}$."
+        },
+        {
+          "id": "FNCC3",
+          "type": "recall",
+          "ask": "In laminar flow over an isothermal flat plate of length $L$, how does the average convection coefficient $h_{\\text{avg}}$ compare to the local value $h_L$ at the trailing edge?",
+          "reveal": "$h_{\\text{avg}} = 2 h_L$, because $h_x \\propto x^{-1/2}$ and integrating from $0$ to $L$ doubles the trailing-edge value."
+        },
+        {
+          "id": "FNCC4",
+          "type": "recall",
+          "ask": "Hot water at $90^\\circ\\text{C}$ flows turbulently inside a chilled condenser tube whose inner wall is at $30^\\circ\\text{C}$. Which Prandtl exponent $n$ applies in Dittus-Boelter, and why?",
+          "reveal": "Use $n = 0.3$, because the fluid inside the tube is being cooled ($T_s < T_b$). Use $n = 0.4$ only when the fluid is being heated ($T_s > T_b$)."
+        },
+        {
+          "id": "FNCC5",
+          "type": "recall",
+          "ask": "In fully developed laminar flow inside an isothermal circular tube, what happens to $h$ if the tube diameter $D$ is cut in half?",
+          "reveal": "$h$ doubles. Because $Nu_D = 3.66$ is constant regardless of $Re_D$, $h = 3.66 k_f / D \\propto 1/D$."
+        },
+        {
+          "id": "FNCC6",
+          "type": "recall",
+          "ask": "Why does a heated horizontal plate facing upward lose roughly twice as much heat by natural convection as the same plate facing downward?",
+          "reveal": "On a hot-up plate, buoyant warm plumes rise freely off the surface while cool air sweeps in from the edges; on a hot-down plate, the plate blocks rising warm fluid so it must creep horizontally to the edges before escaping."
+        },
+        {
+          "id": "FNCC7",
+          "type": "recall",
+          "ask": "Why is the turbulent natural convection coefficient $h$ independent of the characteristic length $L_c$?",
+          "reveal": "In turbulent natural convection, $Nu = C Ra_L^{1/3}$ where $Ra_L \\propto L_c^3$, so $Nu \\propto L_c$. Dividing by $L_c$ in $h = Nu\\,k_f / L_c$ cancels $L_c$ completely."
+        },
+        {
+          "id": "FNCC8",
+          "type": "recall",
+          "ask": "Why does widening the air gap of a vertical double-pane window stop reducing heat loss beyond roughly $1.5\\text{ cm}$, and why must radiation be checked in still-air natural convection?",
+          "reveal": "Widening the gap raises $Ra_L \\propto L^3$ and triggers cellular convection rolls inside the cavity that raise $k_{\\text{eff}} = k\\,Nu$. In still room air, $h_{\\text{rad}} \\approx 4\\text{ to }6\\text{ W/(m}^2\\cdot\\text{K)}$ is comparable to $h_{\\text{nat}}$, so omitting radiation can cut total heat loss in half."
+        }
+      ]
+    }
+  ]
+}

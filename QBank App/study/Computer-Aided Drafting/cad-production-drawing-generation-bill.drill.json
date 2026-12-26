@@ -1,0 +1,840 @@
+{
+  "id": "cad-production-drawing-generation-bill",
+  "title": "Production Drawing Generation, Bill of Materials (BOM), and PDM Revision Control",
+  "lesson": "Production Drawing Generation, Bill of Materials (BOM), and PDM Revision Control",
+  "subject": "Computer-Aided Drafting",
+  "reviewer": "Production Drawing Generation, Bill of Materials (BOM), and PDM Revision Control - Reviewer",
+  "solvingGuide": "## Spot it\n- Sheet sizing & broken views: ISO sheet size (A4 to A0), filing margins (20 mm left, 10 mm top/right/bottom), break length $L_{\\text{rem}}$, break gap $g_{\\text{break}}$, or enlarged Detail scale.\n- Configuration mass: same CAD volume $V$ assigned different material densities $\\rho$ via `$PRPSHEET:\"Mass\"` plus shared internal parts.\n- Multi-level BOM & scrap: indented subassembly quantities, shared fasteners across multiple branches, batch size $N$, and scrap rate $s$.\n- PDM & ECO control: `Where Used` file counts (models plus `.slddrw` drawings), Form-Fit-Function (FFF) test, ASME Y14.35 next revision letter, rework vs. scrap economics, or neutral release file counts.\n\n## 3-Minute Steps\n1. Sheet & broken view: $W_{\\text{usable}} = W_{\\text{sheet}} - 20 - 10$, $H_{\\text{usable}} = H_{\\text{sheet}} - 10 - 10$; $L_{\\text{drawn}} = (L - L_{\\text{rem}})S + g_{\\text{break}}$; add inter-view gap and end view width to check against $W_{\\text{usable}}$.\n2. Config mass: $m_h = \\rho V$, add shared internal parts $m_{\\text{int}}$ to get $m_{\\text{total}}$, then $\\Delta m = m_1 - m_2$ and $\\%\\text{ reduction} = (\\Delta m / m_1) \\times 100\\%$.\n3. BOM explosion: multiply each child by its parent subassembly count, sum shared part numbers across every branch for $Q_{\\text{unit}}$, multiply by $N$ for $Q_{\\text{net}}$, then $Q_{\\text{order}} = \\lceil Q_{\\text{net}} / (1 - s) \\rceil$.\n4. Revision & ECO: test two-way Form-Fit-Function (preserved: bump Rev; broken: new P/N at Rev A); skip forbidden ASME Y14.35 letters `I, O, Q, S, X, Z`; compare $C_{\\text{rework}} = C_{\\text{setup}} + N c_{\\text{rw}}$ against $C_{\\text{scrap}} = N(c_{\\text{new}} - c_{\\text{salvage}})$.\n\n## Traps\n- Dividing by $(1 - s)$ is not the same as multiplying by $(1 + s)$; always use $Q_{\\text{order}} = \\lceil Q_{\\text{net}} / (1 - s) \\rceil$.\n- A broken view shortens paper length $L_{\\text{drawn}}$, but its associative CAD dimension always displays the true full-scale length $L$.\n- In `Where Used` impact counts, count both the 3D model (`.sldprt`/`.sldasm`) and its controlled drawing (`.slddrw`).\n- Never forget to subtract scrap salvage value $c_{\\text{salvage}}$ from $c_{\\text{new}}$ in Scrap & Replace comparisons.\n- COTS hardware generates zero native CAD drawings and zero STEP/DXF files in a standard release package.\n\n## Sanity check\n- $Q_{\\text{order}} \\ge Q_{\\text{net}}$ always, and $Q_{\\text{order}}(1 - s) \\ge Q_{\\text{net}}$.\n- Break-even variable rework cost $c_{\\text{rw,max}}$ must always be lower than net replacement cost $(c_{\\text{new}} - c_{\\text{salvage}})$.\n- In a standard release package, `PDF/A` count equals the total controlled native drawing count.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "CAD6F1",
+          "type": "recall",
+          "ask": "Usable drawing width $W_{\\text{usable}}$ and height $H_{\\text{usable}}$ inside standard ISO 5457 filing margins",
+          "reveal": "$$W_{\\text{usable}} = W_{\\text{sheet}} - m_{\\text{left}} - m_{\\text{right}} = W_{\\text{sheet}} - 20 - 10$$ $$H_{\\text{usable}} = H_{\\text{sheet}} - m_{\\text{top}} - m_{\\text{bottom}} = H_{\\text{sheet}} - 10 - 10$$ (all dimensions in mm; $20\\text{ mm}$ left filing margin, $10\\text{ mm}$ top, right, and bottom)."
+        },
+        {
+          "id": "CAD6F2",
+          "type": "recall",
+          "ask": "Drawn paper length $L_{\\text{drawn}}$ of a broken view with true length $L$, removed uniform mid-span $L_{\\text{rem}}$, scale factor $S$, and paper break gap $g_{\\text{break}}$",
+          "reveal": "$$L_{\\text{drawn}} = (L - L_{\\text{rem}})\\cdot S + g_{\\text{break}}$$ The associative overall dimension on the drawing still displays the true full-scale length $L$."
+        },
+        {
+          "id": "CAD6F3",
+          "type": "recall",
+          "ask": "Drawn paper size of a local feature inside an enlarged Detail View at scale factor $S$ (e.g., $2:1 \\implies S = 2$)",
+          "reveal": "$$d_{\\text{drawn}} = d_{\\text{true}}\\cdot S$$ The view label must explicitly state its scale (for example, `DETAIL A, SCALE 2:1`)."
+        },
+        {
+          "id": "CAD6F4",
+          "type": "recall",
+          "ask": "Configuration-specific part mass (`$PRPSHEET:\"Mass\"`) from CAD solid volume $V$ and material density $\\rho$, plus percent mass reduction",
+          "reveal": "$$m = \\rho V, \\qquad \\%\\text{ reduction} = \\frac{m_1 - m_2}{m_1} \\times 100\\%$$ with $\\rho$ in $\\text{kg/m}^3$, $V$ in $\\text{m}^3$, and $m$ in kg."
+        },
+        {
+          "id": "CAD6F5",
+          "type": "recall",
+          "ask": "Multi-level BOM per-unit rollup $Q_{\\text{unit},i}$ and net batch demand $Q_{\\text{net},i}$ for $N$ finished assemblies",
+          "reveal": "$$Q_{\\text{unit},i} = \\sum_k \\left(\\text{Parent Multiplier}_k \\times q_{i,k}\\right), \\qquad Q_{\\text{net},i} = N\\cdot Q_{\\text{unit},i}$$ summing across every tree branch where part $i$ appears."
+        },
+        {
+          "id": "CAD6F6",
+          "type": "recall",
+          "ask": "Scrap-adjusted gross order quantity $Q_{\\text{order},i}$ for net demand $Q_{\\text{net},i}$ and scrap fraction $s_i$ ($0 \\le s_i < 1$)",
+          "reveal": "$$Q_{\\text{order},i} = \\left\\lceil \\frac{Q_{\\text{net},i}}{1 - s_i} \\right\\rceil$$ Always divide by the good yield fraction $(1 - s_i)$ and round up to whole discrete units."
+        },
+        {
+          "id": "CAD6F7",
+          "type": "recall",
+          "ask": "Total ECO Rework cost $C_{\\text{rework}}$ vs. Scrap & Replace cost $C_{\\text{scrap}}$ for $N_{\\text{stock}}$ in-stock units",
+          "reveal": "$$C_{\\text{rework}} = C_{\\text{setup}} + N_{\\text{stock}}\\cdot c_{\\text{rw}}, \\qquad C_{\\text{scrap}} = N_{\\text{stock}}\\cdot (c_{\\text{new}} - c_{\\text{salvage}})$$ where $c_{\\text{rw}}$ includes both variable rework labor and inspection per unit."
+        },
+        {
+          "id": "CAD6F8",
+          "type": "recall",
+          "ask": "Break-even maximum allowable variable rework cost per unit $c_{\\text{rw,max}}$ for ECO inventory disposition",
+          "reveal": "$$c_{\\text{rw,max}} = (c_{\\text{new}} - c_{\\text{salvage}}) - \\frac{C_{\\text{setup}}}{N_{\\text{stock}}}$$ Rework is economical whenever $c_{\\text{rw}} < c_{\\text{rw,max}}$."
+        },
+        {
+          "id": "CAD6F9",
+          "type": "recall",
+          "ask": "Six forbidden revision letters under ASME Y14.35 and total count of valid single-letter revisions",
+          "reveal": "Excluded: **`I, O, Q, S, X, Z`** (lookalikes for `1, 0, 0, 5, x, 2`), leaving **20 valid single-letter revisions** (`A` through `Y` minus those six, then `AA, AB, ...`)."
+        },
+        {
+          "id": "CAD6F10",
+          "type": "recall",
+          "ask": "Standard ISO 216 sheet dimensions (A4 to A0) and maximum ISO 7200 title block width",
+          "reveal": "A4: $210 \\times 297\\text{ mm}$, A3: $420 \\times 297\\text{ mm}$, A2: $594 \\times 420\\text{ mm}$, A1: $841 \\times 594\\text{ mm}$, A0: $1189 \\times 841\\text{ mm}$ ($\\sqrt{2}:1$ aspect ratio). ISO 7200 caps title block width at **$180\\text{ mm}$**."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "CAD6P1",
+          "type": "numeric",
+          "vars": {
+            "W_sheet": {
+              "pick": [
+                420,
+                594
+              ]
+            },
+            "L": {
+              "min": 720,
+              "max": 1200,
+              "step": 40
+            },
+            "L_rem": {
+              "min": 240,
+              "max": 520,
+              "step": 20
+            },
+            "g_break": {
+              "pick": [
+                8,
+                10,
+                12,
+                15
+              ]
+            },
+            "D_max": {
+              "min": 120,
+              "max": 200,
+              "step": 10
+            },
+            "g_view": {
+              "pick": [
+                25,
+                30,
+                35,
+                40
+              ]
+            },
+            "w_grv": {
+              "min": 1.6,
+              "max": 3.2,
+              "step": 0.05
+            },
+            "d_grv": {
+              "min": 1.2,
+              "max": 2.4,
+              "step": 0.1
+            },
+            "S_det": {
+              "pick": [
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          },
+          "calc": {
+            "S": "0.5",
+            "W_usable": "W_sheet - 20 - 10",
+            "L_drawn": "(L - L_rem)*S + g_break",
+            "D_drawn": "D_max*S",
+            "W_total": "L_drawn + g_view + D_drawn",
+            "W_spare": "W_usable - W_total",
+            "w_det": "w_grv*S_det",
+            "d_det": "d_grv*S_det"
+          },
+          "ensure": [
+            "L - L_rem >= 300",
+            "L*S > W_usable",
+            "W_spare >= 10",
+            "W_spare <= 180"
+          ],
+          "stem": "A stepped pump shaft has true overall length $L = {{L}}$ mm and maximum flange diameter $D_{\\max} = {{D_max}}$ mm. It is documented on an ISO sheet of width $W_{\\text{sheet}} = {{W_sheet}}$ mm with standard ISO filing margins ($20$ mm left, $10$ mm right). A $1:2$ ($S = 0.5$) broken Front View removes $L_{\\text{rem}} = {{L_rem}}$ mm of uniform mid-span with a ${{g_break}}$ mm paper break gap, placed next to a projected Right End View with a ${{g_view}}$ mm inter-view gap. A retaining-ring groove measures ${{w_grv:2}}$ mm wide by ${{d_grv:2}}$ mm deep and is shown in Detail View A at ${{S_det}}:1$ scale.",
+          "parts": [
+            {
+              "ask": "Find the broken Front View drawn length $L_{\\text{drawn}}$ and the spare horizontal width $W_{\\text{spare}}$ remaining inside the usable border (in mm).",
+              "hint": "$W_{\\text{usable}} = W_{\\text{sheet}} - 30$, $L_{\\text{drawn}} = (L - L_{\\text{rem}})S + g_{\\text{break}}$, and $W_{\\text{spare}} = W_{\\text{usable}} - (L_{\\text{drawn}} + g_{\\text{view}} + D_{\\max}S)$.",
+              "work": "$W_{\\text{usable}} = {{W_sheet}} - 20 - 10 = {{W_usable:1}}\\text{ mm}$. $L_{\\text{drawn}} = ({{L}} - {{L_rem}})(0.5) + {{g_break}} = {{L_drawn:1}}\\text{ mm}$. $D_{\\text{drawn}} = {{D_max}}(0.5) = {{D_drawn:1}}\\text{ mm}$. $W_{\\text{total}} = {{L_drawn:1}} + {{g_view}} + {{D_drawn:1}} = {{W_total:1}}\\text{ mm}$, leaving $W_{\\text{spare}} = {{W_usable:1}} - {{W_total:1}} = {{W_spare:1}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "L_drawn",
+                  "value": "L_drawn",
+                  "unit": "mm",
+                  "dp": 1
+                },
+                {
+                  "label": "W_spare",
+                  "value": "W_spare",
+                  "unit": "mm",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the drawn groove width $w_{\\text{det}}$ and depth $d_{\\text{det}}$ inside Detail View A (in mm).",
+              "hint": "Multiply true feature dimensions by the Detail View scale factor ${{S_det}}$.",
+              "work": "$w_{\\text{det}} = ({{w_grv:2}})({{S_det}}) = {{w_det:2}}\\text{ mm}$, $d_{\\text{det}} = ({{d_grv:2}})({{S_det}}) = {{d_det:2}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "w_det",
+                  "value": "w_det",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "d_det",
+                  "value": "d_det",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CAD6P2",
+          "type": "numeric",
+          "vars": {
+            "V_cm3": {
+              "min": 2000,
+              "max": 5000,
+              "step": 250
+            },
+            "rho_1": {
+              "pick": [
+                7200,
+                7850,
+                7100
+              ]
+            },
+            "rho_2": {
+              "pick": [
+                2700,
+                2780,
+                2680
+              ]
+            },
+            "m_shaft": {
+              "min": 3.2,
+              "max": 6.8,
+              "step": 0.4
+            },
+            "m_imp": {
+              "min": 1.85,
+              "max": 3.65,
+              "step": 0.2
+            },
+            "m_brg": {
+              "min": 0.3,
+              "max": 0.6,
+              "step": 0.06
+            },
+            "m_seal": {
+              "min": 0.25,
+              "max": 0.55,
+              "step": 0.05
+            },
+            "n_bolts": {
+              "pick": [
+                6,
+                8,
+                10,
+                12
+              ]
+            },
+            "m_bolt": {
+              "pick": [
+                0.035,
+                0.045,
+                0.055
+              ]
+            }
+          },
+          "calc": {
+            "V": "V_cm3 / 1000000",
+            "m_h1": "rho_1 * V",
+            "m_h2": "rho_2 * V",
+            "m_int": "m_shaft + m_imp + 2*m_brg + m_seal + n_bolts*m_bolt",
+            "m_tot1": "m_h1 + m_int",
+            "m_tot2": "m_h2 + m_int",
+            "dm": "m_tot1 - m_tot2",
+            "pct_red": "(dm / m_tot1) * 100"
+          },
+          "ensure": [
+            "m_tot1 > m_tot2",
+            "pct_red > 15",
+            "pct_red < 65"
+          ],
+          "stem": "A pump assembly has two CAD configurations controlled by `$PRPSHEET` properties sharing a cast housing of solid volume $V = {{V_cm3}}\\text{ cm}^3$. Configuration `-01` uses cast iron ($\\rho_1 = {{rho_1}}\\text{ kg/m}^3$) and Configuration `-02` uses aluminum ($\\rho_2 = {{rho_2}}\\text{ kg/m}^3$). Both share identical internals: shaft (${{m_shaft:2}}$ kg), impeller (${{m_imp:2}}$ kg), $2$ bearings (${{m_brg:2}}$ kg each), mechanical seal (${{m_seal:2}}$ kg), and ${{n_bolts}}$ casing bolts (${{m_bolt:3}}$ kg each).",
+          "parts": [
+            {
+              "ask": "Compute the total title-block assembly mass for Configuration `-01` ($m_{\\text{tot},1}$) and Configuration `-02` ($m_{\\text{tot},2}$) in kg.",
+              "hint": "Convert $V$ to $\\text{m}^3$ (divide $\\text{cm}^3$ by $10^6$), compute $m_h = \\rho V$ for each material, and add the shared internal mass $m_{\\text{int}}$.",
+              "work": "$m_{h,1} = {{rho_1}}({{V_cm3}} \\times 10^{-6}) = {{m_h1:3}}\\text{ kg}$; $m_{h,2} = {{rho_2}}({{V_cm3}} \\times 10^{-6}) = {{m_h2:3}}\\text{ kg}$. Shared internals: $m_{\\text{int}} = {{m_shaft:2}} + {{m_imp:2}} + 2({{m_brg:2}}) + {{m_seal:2}} + {{n_bolts}}({{m_bolt:3}}) = {{m_int:3}}\\text{ kg}$. Totals: $m_{\\text{tot},1} = {{m_tot1:3}}\\text{ kg}$, $m_{\\text{tot},2} = {{m_tot2:3}}\\text{ kg}$.",
+              "answers": [
+                {
+                  "label": "m_tot,1",
+                  "value": "m_tot1",
+                  "unit": "kg",
+                  "dp": 3
+                },
+                {
+                  "label": "m_tot,2",
+                  "value": "m_tot2",
+                  "unit": "kg",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the mass reduction $\\Delta m$ (kg) and percent reduction achieved by switching from `-01` to `-02`.",
+              "hint": "$\\Delta m = m_{\\text{tot},1} - m_{\\text{tot},2}$ and $\\%\\text{ reduction} = (\\Delta m / m_{\\text{tot},1}) \\times 100\\%$.",
+              "work": "$\\Delta m = {{m_tot1:3}} - {{m_tot2:3}} = {{dm:3}}\\text{ kg}$; $\\%\\text{ reduction} = ({{dm:3}} / {{m_tot1:3}}) \\times 100\\% = {{pct_red:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "dm",
+                  "value": "dm",
+                  "unit": "kg",
+                  "dp": 3
+                },
+                {
+                  "label": "Reduction",
+                  "value": "pct_red",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CAD6P3",
+          "type": "numeric",
+          "vars": {
+            "N": {
+              "min": 15,
+              "max": 45,
+              "step": 5
+            },
+            "n_ped": {
+              "pick": [
+                2,
+                3
+              ]
+            },
+            "q_f_ped": {
+              "pick": [
+                4,
+                6
+              ]
+            },
+            "q_f_grd": {
+              "pick": [
+                4,
+                6,
+                8
+              ]
+            },
+            "q_f_top": {
+              "pick": [
+                4,
+                6,
+                8
+              ]
+            },
+            "s_c": {
+              "pick": [
+                0.04,
+                0.05,
+                0.06,
+                0.08
+              ]
+            },
+            "s_g": {
+              "pick": [
+                0.02,
+                0.04,
+                0.05
+              ]
+            },
+            "s_f": {
+              "pick": [
+                0.02,
+                0.03,
+                0.04
+              ]
+            },
+            "c_base": {
+              "pick": [
+                85,
+                95,
+                110
+              ]
+            },
+            "c_cast": {
+              "pick": [
+                32,
+                38,
+                44
+              ]
+            },
+            "c_brg": {
+              "pick": [
+                12.5,
+                14.5,
+                16.0
+              ]
+            },
+            "c_grd": {
+              "pick": [
+                18,
+                22,
+                26
+              ]
+            },
+            "c_screw": {
+              "pick": [
+                0.35,
+                0.4,
+                0.5
+              ]
+            }
+          },
+          "calc": {
+            "Q_f_unit": "n_ped*q_f_ped + 1*q_f_grd + q_f_top",
+            "C_unit": "c_base + n_ped*c_cast + n_ped*c_brg + c_grd + Q_f_unit*c_screw",
+            "Q_c_net": "N * n_ped",
+            "Q_c_raw": "Q_c_net / (1 - s_c)",
+            "Q_c_ord": "round(Q_c_raw + 0.499999, 0)",
+            "Q_g_raw": "N / (1 - s_g)",
+            "Q_g_ord": "round(Q_g_raw + 0.499999, 0)",
+            "Q_f_net": "N * Q_f_unit",
+            "Q_f_raw": "Q_f_net / (1 - s_f)",
+            "Q_f_ord": "round(Q_f_raw + 0.499999, 0)",
+            "C_net_batch": "N * C_unit",
+            "C_ord_batch": "N*c_base + Q_c_ord*c_cast + N*n_ped*c_brg + Q_g_ord*c_grd + Q_f_ord*c_screw",
+            "s_c_pct": "s_c * 100",
+            "s_g_pct": "s_g * 100",
+            "s_f_pct": "s_f * 100"
+          },
+          "ensure": [
+            "Q_c_ord >= Q_c_net",
+            "Q_g_ord >= N",
+            "Q_f_ord >= Q_f_net",
+            "Q_c_ord*(1 - s_c) >= Q_c_net - 0.0001",
+            "Q_g_ord*(1 - s_g) >= N - 0.0001",
+            "Q_f_ord*(1 - s_f) >= Q_f_net - 0.0001"
+          ],
+          "stem": "A batch of $N = {{N}}$ Pump Skids (`P-1000`) is scheduled. One skid's indented BOM contains: `1x` Baseplate (USD {{c_base:2}}, $0\\%$ scrap), `{{n_ped}}x` Bearing Pedestal Subassemblies (each with `1x` Casting at USD {{c_cast:2}} and ${{s_c_pct:0}}\\%$ scrap, `1x` Bearing at USD {{c_brg:2}} and $0\\%$ scrap, and `{{q_f_ped}}x` `F-901` Screws), `1x` Coupling Guard Subassembly (with `1x` Guard Plate at USD {{c_grd:2}} and ${{s_g_pct:0}}\\%$ scrap plus `{{q_f_grd}}x` `F-901` Screws), and `{{q_f_top}}x` top-level `F-901` Screws. Each `F-901` screw costs USD {{c_screw:2}} with ${{s_f_pct:0}}\\%$ scrap.",
+          "parts": [
+            {
+              "ask": "Find the rolled-up `F-901` screw count per skid ($Q_{f,\\text{unit}}$) and the net unit BOM cost per skid ($C_{\\text{unit}}$ in USD).",
+              "hint": "Sum `F-901` across all 3 branches (multiplying by `{{n_ped}}` pedestals), then sum all leaf part costs per skid.",
+              "work": "$Q_{f,\\text{unit}} = ({{n_ped}})({{q_f_ped}}) + 1({{q_f_grd}}) + {{q_f_top}} = {{Q_f_unit}}$ screws/skid. $C_{\\text{unit}} = {{c_base:2}} + {{n_ped}}({{c_cast:2}}) + {{n_ped}}({{c_brg:2}}) + {{c_grd:2}} + {{Q_f_unit}}({{c_screw:2}}) = \\text{USD } {{C_unit:2}}$.",
+              "answers": [
+                {
+                  "label": "Q_f,unit",
+                  "value": "Q_f_unit",
+                  "unit": "screws/skid",
+                  "dp": 0
+                },
+                {
+                  "label": "C_unit",
+                  "value": "C_unit",
+                  "unit": "USD",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "For $N = {{N}}$ skids, find the scrap-adjusted gross order quantities for Castings ($Q_{c,\\text{ord}}$) and `F-901` Screws ($Q_{f,\\text{ord}}$), plus the total scrap-adjusted batch cost ($C_{\\text{ord}}$ in USD).",
+              "hint": "Use $Q_{\\text{order}} = \\lceil Q_{\\text{net}} / (1 - s) \\rceil$ for Castings, Guard Plates, and Screws, then sum all batch part costs.",
+              "work": "Castings: $Q_{c,\\text{ord}} = \\lceil {{Q_c_net}} / (1 - {{s_c:2}}) \\rceil = {{Q_c_ord}}$. Guard plates: $Q_{g,\\text{ord}} = \\lceil {{N}} / (1 - {{s_g:2}}) \\rceil = {{Q_g_ord}}$. Screws: $Q_{f,\\text{ord}} = \\lceil {{Q_f_net}} / (1 - {{s_f:2}}) \\rceil = {{Q_f_ord}}$. Total batch cost: $C_{\\text{ord}} = {{N}}({{c_base:2}}) + {{Q_c_ord}}({{c_cast:2}}) + {{Q_c_net}}({{c_brg:2}}) + {{Q_g_ord}}({{c_grd:2}}) + {{Q_f_ord}}({{c_screw:2}}) = \\text{USD } {{C_ord_batch:2}}$.",
+              "answers": [
+                {
+                  "label": "Q_c,ord",
+                  "value": "Q_c_ord",
+                  "unit": "castings",
+                  "dp": 0
+                },
+                {
+                  "label": "Q_f,ord",
+                  "value": "Q_f_ord",
+                  "unit": "screws",
+                  "dp": 0
+                },
+                {
+                  "label": "C_ord",
+                  "value": "C_ord_batch",
+                  "unit": "USD",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CAD6P4",
+          "type": "numeric",
+          "vars": {
+            "n_sub_aff": {
+              "min": 1,
+              "max": 6,
+              "step": 1
+            },
+            "n_top_aff": {
+              "min": 2,
+              "max": 12,
+              "step": 1
+            },
+            "n_sub_iso": {
+              "min": 1,
+              "max": 6,
+              "step": 1
+            },
+            "n_top_iso": {
+              "min": 1,
+              "max": 10,
+              "step": 1
+            },
+            "v_cur": {
+              "min": 8,
+              "max": 24,
+              "step": 2
+            }
+          },
+          "calc": {
+            "F_newB": "2",
+            "F_parB": "2 * (n_sub_aff + n_top_aff)",
+            "F_totB": "F_newB + F_parB",
+            "F_isoB": "2 * (1 + n_sub_iso + n_top_iso)",
+            "F_all": "2 * (1 + n_sub_aff + n_top_aff + n_sub_iso + n_top_iso)"
+          },
+          "ensure": [
+            "n_top_aff >= n_sub_aff",
+            "n_top_iso >= n_sub_iso"
+          ],
+          "stem": "In a PDM vault, a shared flange (`100240-Flange.sldprt`, version `v{{v_cur}}`, plus its linked `.slddrw` drawing) appears in `Where Used` across two product branches. Branch 1 (adopting a new bolt circle diameter that breaks Fit) has ${{n_sub_aff}}$ affected subassembly(ies) feeding ${{n_top_aff}}$ top-level machine(s). Branch 2 (staying on the legacy flange) has ${{n_sub_iso}}$ subassembly(ies) feeding ${{n_top_iso}}$ top-level machine(s). Every part and assembly has its own controlled `.slddrw` drawing.",
+          "parts": [
+            {
+              "ask": "Because Fit is broken, a new Part Number (model + drawing at `Rev A`) is issued for Branch 1. Find the number of affected parent assembly and drawing files revised ($F_{\\text{par},B}$) and the total vault files created or revised ($F_{\\text{tot},B}$).",
+              "hint": "Each affected parent subassembly and top-level machine has 2 files (`.sldasm` + `.slddrw`). Add 2 new files for the new Part Number.",
+              "work": "Affected parent assemblies $= {{n_sub_aff}} + {{n_top_aff}}$; each has a model and drawing, so $F_{\\text{par},B} = 2({{n_sub_aff}} + {{n_top_aff}}) = {{F_parB}}$ files. Adding the $2$ new P/N files gives $F_{\\text{tot},B} = 2 + {{F_parB}} = {{F_totB}}$ files created/revised.",
+              "answers": [
+                {
+                  "label": "F_par,B",
+                  "value": "F_parB",
+                  "unit": "files",
+                  "dp": 0
+                },
+                {
+                  "label": "F_tot,B",
+                  "value": "F_totB",
+                  "unit": "files",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Find how many legacy Branch 2 + original flange files remain safely untouched ($F_{\\text{iso},B}$) and the total controlled files in the entire `Where Used` tree before the change ($F_{\\text{all}}$).",
+              "hint": "Count 2 files (model + drawing) for the original flange and every assembly in Branch 2 for $F_{\\text{iso},B}$, and across both branches for $F_{\\text{all}}$.",
+              "work": "Untouched legacy files: $F_{\\text{iso},B} = 2(1 + {{n_sub_iso}} + {{n_top_iso}}) = {{F_isoB}}$ files. Total pre-change tree: $F_{\\text{all}} = 2(1 + {{n_sub_aff}} + {{n_top_aff}} + {{n_sub_iso}} + {{n_top_iso}}) = {{F_all}}$ files.",
+              "answers": [
+                {
+                  "label": "F_iso,B",
+                  "value": "F_isoB",
+                  "unit": "files",
+                  "dp": 0
+                },
+                {
+                  "label": "F_all",
+                  "value": "F_all",
+                  "unit": "files",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CAD6P5",
+          "type": "numeric",
+          "vars": {
+            "N_stock": {
+              "min": 40,
+              "max": 160,
+              "step": 10
+            },
+            "c_new": {
+              "min": 90,
+              "max": 220,
+              "step": 10
+            },
+            "c_salv": {
+              "min": 6,
+              "max": 24,
+              "step": 2
+            },
+            "C_setup": {
+              "min": 240,
+              "max": 840,
+              "step": 60
+            },
+            "c_mach": {
+              "min": 12.5,
+              "max": 36.5,
+              "step": 2.0
+            },
+            "c_qa": {
+              "min": 2.0,
+              "max": 8.0,
+              "step": 1.0
+            }
+          },
+          "calc": {
+            "c_rw": "c_mach + c_qa",
+            "C_rework": "C_setup + N_stock * c_rw",
+            "C_scrap": "N_stock * (c_new - c_salv)",
+            "savings": "C_scrap - C_rework",
+            "c_rw_max": "(c_new - c_salv) - (C_setup / N_stock)"
+          },
+          "ensure": [
+            "C_scrap > C_rework + 200",
+            "c_rw_max > c_rw + 5"
+          ],
+          "stem": "An approved ECO affects $N_{\\text{stock}} = {{N_stock}}$ machined pump housings in warehouse inventory. Each new replacement housing costs USD {{c_new:2}}, and scrapped castings recover USD {{c_salv:2}} each in foundry salvage value. Reworking the stock in-house requires a CNC fixture setup cost of USD {{C_setup:2}}, machining labor of USD {{c_mach:2}}/unit, and QA inspection of USD {{c_qa:2}}/unit.",
+          "parts": [
+            {
+              "ask": "Compute the total Rework cost ($C_{\\text{rework}}$) and the total Scrap & Replace cost ($C_{\\text{scrap}}$) in USD.",
+              "hint": "$C_{\\text{rework}} = C_{\\text{setup}} + N_{\\text{stock}}(c_{\\text{mach}} + c_{\\text{qa}})$ and $C_{\\text{scrap}} = N_{\\text{stock}}(c_{\\text{new}} - c_{\\text{salvage}})$.",
+              "work": "$c_{\\text{rw}} = {{c_mach:2}} + {{c_qa:2}} = \\text{USD } {{c_rw:2}}/\\text{unit}$. $C_{\\text{rework}} = {{C_setup:2}} + {{N_stock}}({{c_rw:2}}) = \\text{USD } {{C_rework:2}}$. $C_{\\text{scrap}} = {{N_stock}}({{c_new:2}} - {{c_salv:2}}) = \\text{USD } {{C_scrap:2}}$.",
+              "answers": [
+                {
+                  "label": "C_rework",
+                  "value": "C_rework",
+                  "unit": "USD",
+                  "dp": 2
+                },
+                {
+                  "label": "C_scrap",
+                  "value": "C_scrap",
+                  "unit": "USD",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the total savings achieved by reworking ($\\Delta C$, in USD) and the break-even maximum variable rework cost per unit ($c_{\\text{rw,max}}$, in USD/unit).",
+              "hint": "$\\Delta C = C_{\\text{scrap}} - C_{\\text{rework}}$ and $c_{\\text{rw,max}} = (c_{\\text{new}} - c_{\\text{salvage}}) - C_{\\text{setup}}/N_{\\text{stock}}$.",
+              "work": "$\\Delta C = {{C_scrap:2}} - {{C_rework:2}} = \\text{USD } {{savings:2}}$. $c_{\\text{rw,max}} = ({{c_new:2}} - {{c_salv:2}}) - ({{C_setup:2}}/{{N_stock}}) = \\text{USD } {{c_rw_max:2}}/\\text{unit}$.",
+              "answers": [
+                {
+                  "label": "Savings",
+                  "value": "savings",
+                  "unit": "USD",
+                  "dp": 2
+                },
+                {
+                  "label": "c_rw,max",
+                  "value": "c_rw_max",
+                  "unit": "USD/unit",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CAD6P6",
+          "type": "numeric",
+          "vars": {
+            "n_weld": {
+              "min": 1,
+              "max": 4,
+              "step": 1
+            },
+            "n_plates": {
+              "min": 2,
+              "max": 12,
+              "step": 1
+            },
+            "n_cnc": {
+              "min": 2,
+              "max": 12,
+              "step": 1
+            },
+            "n_cots": {
+              "min": 2,
+              "max": 10,
+              "step": 1
+            }
+          },
+          "calc": {
+            "N_drw": "1 + n_weld + n_cnc",
+            "N_pdf": "N_drw",
+            "N_step": "n_cnc + 1",
+            "N_dxf": "n_plates",
+            "N_bom": "1",
+            "N_neutral": "N_pdf + N_step + N_dxf + N_bom"
+          },
+          "ensure": [
+            "n_plates >= n_weld"
+          ],
+          "stem": "A gear pump assembly is ready for `Rev A` release in PDM. Its BOM contains: $1$ Top-Level Assembly, ${{n_weld}}$ multi-sheet welded subassembly(ies) fabricated from a total of ${{n_plates}}$ laser-cut steel plates (all plates are detailed on continuation sheets of their weldment drawing(s)), ${{n_cnc}}$ custom CNC-machined parts (each with its own detail drawing), and ${{n_cots}}$ COTS hardware lines (purchased by catalog number with no in-house drawings). PDM release rules auto-generate: $1$ `PDF/A` per controlled native drawing, $1$ `STEP AP242` per custom CNC part plus $1$ for the top-level assembly, $1$ `DXF 1:1` per laser-cut plate, and $1$ top-level `CSV` EBOM.",
+          "parts": [
+            {
+              "ask": "Count the total number of controlled native CAD drawings ($N_{\\text{drawings}}$) and the total number of auto-generated neutral release files ($N_{\\text{neutral}}$).",
+              "hint": "COTS items have 0 native drawings and 0 STEP/DXF files. Sum `PDF/A` + `STEP AP242` + `DXF 1:1` + `CSV` EBOM.",
+              "work": "Controlled native drawings: $N_{\\text{drawings}} = 1 + {{n_weld}} + {{n_cnc}} = {{N_drw}}$. Neutral files: `PDF/A` $= {{N_pdf}}$, `STEP AP242` $= {{n_cnc}} + 1 = {{N_step}}$, `DXF 1:1` $= {{N_dxf}}$, `CSV` EBOM $= 1$. Total $N_{\\text{neutral}} = {{N_pdf}} + {{N_step}} + {{N_dxf}} + 1 = {{N_neutral}}$.",
+              "answers": [
+                {
+                  "label": "N_drawings",
+                  "value": "N_drw",
+                  "unit": "drawings",
+                  "dp": 0
+                },
+                {
+                  "label": "N_neutral",
+                  "value": "N_neutral",
+                  "unit": "files",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "CAD6T1",
+          "type": "recall",
+          "ask": "Drawing Template (`.drwdot` / `.dwt`) vs. Sheet Format (`.slddrt`)",
+          "reveal": "A **Drawing Template** stores document properties (standard, units, precision, fonts, projection angle) read once at file creation; a **Sheet Format** stores paper graphics (border, zones, title block, linked notes) and can be swapped at any time."
+        },
+        {
+          "id": "CAD6T2",
+          "type": "recall",
+          "ask": "Driving Dimensions (Model Items) vs. Driven Dimensions (Reference)",
+          "reveal": "**Driving dimensions** are imported from 3D sketches/features and modify the 3D solid when edited on the drawing; **driven dimensions** follow the 3D geometry associatively without altering the model."
+        },
+        {
+          "id": "CAD6T3",
+          "type": "recall",
+          "ask": "File-level (`$PRP`) vs. Configuration-specific (`$PRPSHEET`) custom properties",
+          "reveal": "`$PRP` properties apply to the entire file (`DrawnBy`, `Project`), whereas `$PRPSHEET` properties are bound to a specific model configuration (`PartNo`, `Material`, `Finish`, `Mass`) so switching variants updates the title block and BOM automatically."
+        },
+        {
+          "id": "CAD6T4",
+          "type": "recall",
+          "ask": "Interface Control Drawing (ICD) vs. Altered Item Drawing vs. Source Control Drawing (SCD) under ASME Y14.24",
+          "reveal": "**ICD** defines only physical/fluid/electrical mating boundaries between subsystems; **Altered Item** documents in-house modification to a COTS part; **SCD** sets performance and qualification specs restricted to approved vendors."
+        },
+        {
+          "id": "CAD6T5",
+          "type": "recall",
+          "ask": "Continuation Title Block and Coordinate Hole Table",
+          "reveal": "A **Continuation Title Block** on Sheets 2 to $N$ carries only Drawing Number, Revision, Sheet Number, Scale, and Size to prevent conflicting tolerance blocks. A **Coordinate Hole Table** (`TAG | X | Y | SIZE`) references a `(0, 0)` datum for CNC machining."
+        },
+        {
+          "id": "CAD6T6",
+          "type": "recall",
+          "ask": "`AR` (As Required) and `REF` (Reference) parts list quantity codes (ASME Y14.34 / ISO 7573)",
+          "reveal": "`AR` marks bulk consumables without a discrete piece count (threadlocker, grease, paint, weld wire); `REF` marks components shown only for spatial or mating context that must not be purchased by the BOM."
+        },
+        {
+          "id": "CAD6T7",
+          "type": "recall",
+          "ask": "Phantom Subassembly (`Promote`) vs. `Hide` in CAD BOM display",
+          "reveal": "**Promote (Phantom)** dissolves a CAD-convenience subassembly row and pushes its child parts up into the parent BOM; **Hide** lists only the subassembly row and conceals internal parts (used for purchased sealed modules)."
+        },
+        {
+          "id": "CAD6T8",
+          "type": "recall",
+          "ask": "EBOM vs. MBOM vs. SBOM",
+          "reveal": "**EBOM** (CAD/PDM) groups parts by product function; **MBOM** (ERP) regroups by build sequence/work centers and adds raw stock, consumables (`AR`), and scrap; **SBOM** groups field-replaceable wear kits and service intervals."
+        },
+        {
+          "id": "CAD6T9",
+          "type": "recall",
+          "ask": "Three-tier PDM vault architecture",
+          "reveal": "1. **SQL Metadata Database** (properties, `Contains`/`Where Used` links, locks, revisions); 2. **Archive Server** (immutable compressed binary versions); 3. **Local Workstation Cache** (working copy for fast CAD graphics)."
+        },
+        {
+          "id": "CAD6T10",
+          "type": "recall",
+          "ask": "`Contains` vs. `Where Used` and `Copy Tree` in PDM",
+          "reveal": "`Contains` lists all downward child components inside a file; `Where Used` lists all upward parent assemblies and drawings referencing a part; `Copy Tree` clones an assembly hierarchy with new filenames and re-pointed references."
+        },
+        {
+          "id": "CAD6T11",
+          "type": "recall",
+          "ask": "Version (`v1, v2...`) vs. Revision (`Rev A, B...`)",
+          "reveal": "A **Version** is an internal save-history counter incremented on every Check-In during active design; a **Revision** is an approved, immutable release milestone stamped when a document enters the `Released` state."
+        },
+        {
+          "id": "CAD6T12",
+          "type": "recall",
+          "ask": "ECR vs. ECO vs. ECN",
+          "reveal": "**ECR** (Engineering Change Request) proposes a change for CCB review; **ECO** (Engineering Change Order) is the approved execution directive with effectivity and stock disposition; **ECN** (Engineering Change Notice) broadcasts the completed release."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "CAD6C1",
+          "type": "recall",
+          "ask": "Why does separating the Drawing Template from the Sheet Format prevent drafting errors during layout changes?",
+          "reveal": "It allows a drafter to swap paper sizes (for example, ISO A3 to A2) or reload an updated company title block without resetting drafting standards, unit precision, arrow styles, or projection angle stored in the template."
+        },
+        {
+          "id": "CAD6C2",
+          "type": "recall",
+          "ask": "How does an Alternate Position View represent motion states, and what happens to the dimension text on a Broken View?",
+          "reveal": "An **Alternate Position View** overlays the second motion state in **phantom lines** (long dash, two short dashes) to show stroke envelope. On a **Broken View**, the associative CAD dimension always shows the true full-scale 3D length, never the shortened paper length."
+        },
+        {
+          "id": "CAD6C3",
+          "type": "recall",
+          "ask": "Why should a drafter never manually override a quantity cell in a CAD BOM table?",
+          "reveal": "Manual overrides break parametric associativity. If extra fasteners or parts are later added to the 3D assembly, the overridden BOM cell stays frozen at the old count, causing purchasing shortages and shop-floor line stoppages."
+        },
+        {
+          "id": "CAD6C4",
+          "type": "recall",
+          "ask": "Why is non-intelligent (sequential) part numbering preferred over intelligent (significant) numbering in modern PLM/ERP systems?",
+          "reveal": "Intelligent numbers encode attributes (material, size, category) in the digits and become misleading or run out of digits when designs evolve; sequential numbers stay stable forever while searchable PDM metadata stores all attributes."
+        },
+        {
+          "id": "CAD6C5",
+          "type": "recall",
+          "ask": "What happens if an engineer renames a CAD part in Windows File Explorer instead of inside the PDM vault?",
+          "reveal": "Renaming in Windows bypasses the PDM SQL database, breaking external references so every parent assembly and drawing pointing to the old filename opens with missing-file errors and blank views."
+        },
+        {
+          "id": "CAD6C6",
+          "type": "recall",
+          "ask": "State the Form-Fit-Function (FFF) decision rule for issuing a revision bump vs. a new part number.",
+          "reveal": "If the modified part is **two-way interchangeable** with the old part across Form (envelope/mass), Fit (mating geometry), and Function (performance/safety), keep the Part Number and bump the Revision. If any of the three is broken, assign a **new Part Number at Rev A** so incompatible parts never mix in the same warehouse bin."
+        },
+        {
+          "id": "CAD6C7",
+          "type": "recall",
+          "ask": "A drawing is at `Rev N` under ASME Y14.35 and undergoes an FFF-preserving ECO. What is the next legal revision letter, and why?",
+          "reveal": "**`Rev P`**, because ASME Y14.35 strictly excludes `O` (along with `I, Q, S, X, Z`) to prevent shop-floor misreading of `O` as zero (`0`)."
+        },
+        {
+          "id": "CAD6C8",
+          "type": "recall",
+          "ask": "Why do automated PDM release pipelines stamp `UNCONTROLLED WHEN PRINTED` on `PDF/A` prints and strip borders/dimensions from `DXF 1:1` flat patterns?",
+          "reveal": "The `PDF/A` footer warns machinists to verify the live PDM revision so outdated paper prints are not built; stripping borders and text from `DXF 1:1` flat patterns prevents laser or waterjet nesting software from cutting title blocks as part geometry."
+        }
+      ]
+    }
+  ]
+}

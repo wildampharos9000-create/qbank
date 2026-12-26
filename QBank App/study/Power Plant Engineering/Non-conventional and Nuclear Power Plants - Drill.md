@@ -2,7 +2,9 @@
 type: drill-set
 generated: drill_to_md
 drill: ppe-nonconventional-nuclear
+area: Power and Industrial Plant Engineering (PIPE)
 subject: Power Plant Design with Renewable Energy
+semester: 4th Year - 1st Semester
 topic: "Non-conventional and Nuclear Power Plants (Agulan L9.0, Capote & Mandawe Ch. 13-14)"
 companion: "[[Non-conventional and Nuclear Power Plants]]"
 tags:

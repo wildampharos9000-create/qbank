@@ -3,6 +3,7 @@ type: reviewer
 area: Mathematics, Engineering Economics and Basic Engineering Sciences
 subject: Engineering Economics
 topic: "Annuities, depreciation & valuation"
+drill: econ-financial-accounting-and-capital
 board-subject: MESL
 tags:
   - engineering-economics

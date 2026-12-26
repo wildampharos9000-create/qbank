@@ -1,0 +1,708 @@
+{
+  "id": "cad-specialized-cad-and-gdandt",
+  "title": "Specialized CAD & GD&T",
+  "lesson": "Specialized CAD & GD&T",
+  "subject": "Computer-Aided Drafting",
+  "reviewer": "Specialized CAD & GD&T - Reviewer",
+  "solvingGuide": "## Spot it\n- Sheet metal: thickness $T$, inside radius $R$, K-factor $K$, bend sweep angle $\\theta$, and outside leg lengths $L_i$.\n- Surfacing: cubic Bezier control points $\\mathbf{P}_0$ to $\\mathbf{P}_3$ at parameter $u$, or Zebra Stripes continuity ($G^0$ to $G^3$).\n- GD&T: CMM offsets $(\\Delta x, \\Delta y)$, bolt/hole MMC sizes, Feature Control Frames with `(M)` on tolerance or datum, or `(P)` projected zone.\n- Data exchange: $N$ CAD systems (direct vs. neutral translators), or STL bore radius $R$ with chordal error limit $e_{\\max}$.\n\n## 3-Minute Steps\n1. Sheet metal: find $R_n = R + KT$, $BA = (\\pi/180)\\theta R_n$, $OSSB = (R+T)\\tan(\\theta/2)$, and $BD = 2\\,OSSB - BA$; then $L_{\\text{flat}} = \\sum L_i - \\sum BD_j$.\n2. Cubic Bezier at $u = 0.5$: apply Bernstein weights $(0.125, 0.375, 0.375, 0.125)$; starting tangent is $\\mathbf{P}'(0) = 3(\\mathbf{P}_1 - \\mathbf{P}_0)$.\n3. GD&T: CMM true position is $t_{\\text{actual}} = 2\\sqrt{\\Delta x^2 + \\Delta y^2}$; floating fastener uses $T = H_{\\text{MMC}} - F_{\\text{MMC}}$; fixed fastener splits $T_1 + T_2 = H_{\\text{MMC}} - F_{\\text{MMC}}$; bore MMB datum shift is $\\text{AME} - (B_{\\text{MMC}} - t_{\\text{geom}})$.\n4. Data exchange: direct $= N(N-1)$, neutral $= 2N$; STL facets use $\\phi_{\\max} = 2\\arccos(1 - e_{\\max}/R)$ and $n_{\\min} = \\lceil 360^{\\circ}/\\phi_{\\max} \\rceil$.\n\n## Traps\n- Never add $BA$ to outside leg lengths (always subtract $BD$ from outside dimensions, or add $BA$ only to straight flat legs).\n- Always plug the bend sweep angle $\\theta = 180^{\\circ} - \\text{included angle}$, not the included V-angle.\n- Always multiply CMM radial error $r$ by 2 before comparing against a $\\varnothing$ True Position zone.\n- Never add MMB datum shift to an individual hole's bonus tolerance; datum shift moves the entire pattern rigidly.\n- Use radius $R$ (not diameter $D$) in STL chordal error $e = R(1 - \\cos(\\phi/2))$ and always round $n_{\\min}$ up.\n\n## Sanity check\n- $L_{\\text{flat}}$ is always shorter than $\\sum L_i$ and longer than the sum of inside straight legs.\n- Every Bezier point lies inside its control polygon convex hull, and Bernstein weights sum to $1.0$.\n- Equal-split fixed fastener tolerance per part is always half of the floating fastener tolerance.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "CAD7F1",
+          "type": "recall",
+          "ask": "Sheet metal K-factor ($K$) in terms of neutral-axis distance $t$ from the inside bend face and sheet thickness $T$",
+          "reveal": "$$K = \\frac{t}{T}$$ Dimensionless (typically $0.30$ to $0.50$; shifts inward from $0.50$ during plastic press-brake bending)."
+        },
+        {
+          "id": "CAD7F2",
+          "type": "recall",
+          "ask": "Neutral bend radius $R_n$ and Bend Allowance ($BA$) for bend sweep angle $\\theta$ (in degrees)",
+          "reveal": "$$R_n = R + KT, \\qquad BA = \\frac{\\pi}{180}\\,\\theta\\,(R + KT)$$ with $R$ and $T$ in mm (or in) and $\\theta$ as the sweep angle in degrees."
+        },
+        {
+          "id": "CAD7F3",
+          "type": "recall",
+          "ask": "Outside Setback ($OSSB$) for a general bend sweep angle $\\theta$ and its simplified form for a $90^{\\circ}$ bend",
+          "reveal": "$$OSSB = (R + T)\\tan\\!\\left(\\frac{\\theta}{2}\\right)$$ For $\\theta = 90^{\\circ}$, $\\tan(45^{\\circ}) = 1$, so $OSSB = R + T$."
+        },
+        {
+          "id": "CAD7F4",
+          "type": "recall",
+          "ask": "Bend Deduction ($BD$) and developed flat blank length $L_{\\text{flat}}$ for a multi-bend sheet metal part",
+          "reveal": "$$BD = 2\\,OSSB - BA, \\qquad L_{\\text{flat}} = \\sum_{i=1}^{m+1} L_i - \\sum_{j=1}^{m} BD_j$$ Equivalently, $L_{\\text{flat}} = \\sum L_{\\text{flat, straight}} + \\sum BA_j$."
+        },
+        {
+          "id": "CAD7F5",
+          "type": "recall",
+          "ask": "Cubic Bezier curve equation $\\mathbf{P}(u)$ for $u \\in [0, 1]$ and starting tangent vector $\\mathbf{P}'(0)$",
+          "reveal": "$$\\mathbf{P}(u) = (1-u)^3\\mathbf{P}_0 + 3u(1-u)^2\\mathbf{P}_1 + 3u^2(1-u)\\mathbf{P}_2 + u^3\\mathbf{P}_3$$ Starting tangent: $\\mathbf{P}'(0) = 3(\\mathbf{P}_1 - \\mathbf{P}_0)$ (at $u = 0.5$, weights are $0.125, 0.375, 0.375, 0.125$)."
+        },
+        {
+          "id": "CAD7F6",
+          "type": "recall",
+          "ask": "NURBS curve equation $\\mathbf{P}(u)$ with B-spline basis functions $N_{i,p}(u)$ and rational weights $w_i > 0$",
+          "reveal": "$$\\mathbf{P}(u) = \\frac{\\sum_{i=0}^{n} N_{i,p}(u)\\,w_i\\,\\mathbf{P}_i}{\\sum_{i=0}^{n} N_{i,p}(u)\\,w_i}$$ Setting all $w_i = 1$ reduces NURBS to a non-rational B-spline."
+        },
+        {
+          "id": "CAD7F7",
+          "type": "recall",
+          "ask": "Maximum Material Boundary (MMB) and Datum Shift for an internal datum bore referenced at `(M)`",
+          "reveal": "$$\\text{MMB} = B_{\\text{MMC}} - t_{\\text{geom}}, \\qquad \\text{Datum Shift} = \\text{AME} - \\text{MMB}$$ where $\\text{AME}$ is the actual mating envelope of the bore. (For an external shaft, $\\text{MMB} = B_{\\text{MMC}} + t_{\\text{geom}}$ and $\\text{Shift} = \\text{MMB} - \\text{AME}$.)"
+        },
+        {
+          "id": "CAD7F8",
+          "type": "recall",
+          "ask": "Area ratio of a circumscribed circular True Position zone ($D = \\sqrt{2}\\,s$) to an $s \\times s$ square coordinate zone",
+          "reveal": "$$\\frac{A_{\\text{circle}}}{A_{\\text{square}}} = \\frac{\\frac{\\pi}{4}(\\sqrt{2}\\,s)^2}{s^2} = \\frac{\\pi}{2} \\approx 1.5708$$ This gives a $+57.1\\%$ larger acceptable tolerance zone with zero loss of assembly fit."
+        },
+        {
+          "id": "CAD7F9",
+          "type": "recall",
+          "ask": "Actual diametral True Position error $t_{\\text{actual}}$ from CMM Cartesian offsets $(\\Delta x, \\Delta y)$",
+          "reveal": "$$t_{\\text{actual}} = 2\\sqrt{(\\Delta x)^2 + (\\Delta y)^2}$$ The hole passes if and only if $t_{\\text{actual}} \\le t_{\\text{MMC}} + t_{\\text{bonus}}$ (when `(M)` is specified)."
+        },
+        {
+          "id": "CAD7F10",
+          "type": "recall",
+          "ask": "Floating fastener formula (clearance holes in both mating parts) for positional tolerance $T$ at MMC",
+          "reveal": "$$T = H_{\\text{MMC}} - F_{\\text{MMC}}$$ Applied to each mating part at `(M)`, where $H_{\\text{MMC}}$ is the smallest clearance hole and $F_{\\text{MMC}}$ is the largest fastener diameter."
+        },
+        {
+          "id": "CAD7F11",
+          "type": "recall",
+          "ask": "Fixed fastener formula (clearance hole mating with a tapped hole or press-fit stud)",
+          "reveal": "$$T_1 + T_2 = H_{\\text{MMC}} - F_{\\text{MMC}}$$ Equal 50/50 split gives $T_1 = T_2 = (H_{\\text{MMC}} - F_{\\text{MMC}})/2$; shop practice often uses 60% tapped / 40% clearance."
+        },
+        {
+          "id": "CAD7F12",
+          "type": "recall",
+          "ask": "Direct vs. neutral translator counts across $N$ CAD systems, and STL chordal tessellation error (sagitta) $e$",
+          "reveal": "$$\\text{Direct} = N(N-1), \\quad \\text{Neutral} = 2N; \\qquad e = R\\!\\left(1 - \\cos\\frac{\\phi}{2}\\right) \\approx \\frac{R\\phi^2}{8}$$ with $\\phi_{\\max} = 2\\arccos(1 - e_{\\max}/R)$ and $n_{\\min} = \\lceil 360^{\\circ}/\\phi_{\\max\\text{ (deg)}} \\rceil$."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "CAD7P1",
+          "type": "numeric",
+          "vars": {
+            "T": {
+              "pick": [
+                1.5,
+                2.0,
+                2.5,
+                3.0
+              ]
+            },
+            "R": {
+              "pick": [
+                2.0,
+                3.0,
+                4.0,
+                5.0
+              ]
+            },
+            "K": {
+              "min": 0.34,
+              "max": 0.46,
+              "step": 0.02
+            },
+            "L1": {
+              "min": 30,
+              "max": 60,
+              "step": 5
+            },
+            "Lw": {
+              "min": 80,
+              "max": 140,
+              "step": 10
+            },
+            "L2": {
+              "min": 30,
+              "max": 60,
+              "step": 5
+            }
+          },
+          "calc": {
+            "Rn": "R + K*T",
+            "BA": "(pi/180)*90*Rn",
+            "OSSB": "(R + T)*tand(90/2)",
+            "BD": "2*OSSB - BA",
+            "Lflat": "L1 + Lw + L2 - 2*BD"
+          },
+          "ensure": [
+            "R >= 0.8*T",
+            "BD > 0",
+            "L1 > 2*OSSB",
+            "L2 > 2*OSSB",
+            "Lw > 3*OSSB"
+          ],
+          "stem": "A sheet-metal U-channel bracket is formed from $T = {{T:1}}$ mm mild steel with two $90^{\\circ}$ bends, each having inside bend radius $R = {{R:1}}$ mm and K-factor $K = {{K:2}}$. The finished outside dimensions (measured to the outside mold lines) are left flange $L_1 = {{L1:1}}$ mm, bottom web $L_w = {{Lw:1}}$ mm, and right flange $L_2 = {{L2:1}}$ mm.",
+          "parts": [
+            {
+              "ask": "Find the Bend Allowance ($BA$) and Bend Deduction ($BD$) for one $90^{\\circ}$ bend, in mm.",
+              "hint": "$R_n = R + KT$, $BA = (\\pi/180)(90)R_n$, $OSSB = R + T$, and $BD = 2\\,OSSB - BA$.",
+              "work": "$R_n = {{R:1}} + ({{K:2}})({{T:1}}) = {{Rn:3}}\\text{ mm}$; $BA = \\frac{\\pi}{180}(90)({{Rn:3}}) = {{BA:2}}\\text{ mm}$; $OSSB = {{R:1}} + {{T:1}} = {{OSSB:2}}\\text{ mm}$; $BD = 2({{OSSB:2}}) - {{BA:2}} = {{BD:2}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "BA",
+                  "value": "BA",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "BD",
+                  "value": "BD",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Compute the developed flat blank length $L_{\\text{flat}}$ in mm.",
+              "hint": "$L_{\\text{flat}} = L_1 + L_w + L_2 - 2\\,BD$.",
+              "work": "$L_{\\text{flat}} = {{L1:1}} + {{Lw:1}} + {{L2:1}} - 2({{BD:3}}) = {{Lflat:2}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "L_flat",
+                  "value": "Lflat",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CAD7P2",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "min": 60,
+              "max": 160,
+              "step": 5
+            },
+            "x1": {
+              "min": 12,
+              "max": 36,
+              "step": 2
+            },
+            "h": {
+              "min": 20,
+              "max": 64,
+              "step": 4
+            }
+          },
+          "calc": {
+            "x2": "L - x1",
+            "xm": "0.125*0 + 0.375*x1 + 0.375*x2 + 0.125*L",
+            "ym": "0.125*0 + 0.375*h + 0.375*h + 0.125*0",
+            "xp0": "3*x1",
+            "yp0": "3*h",
+            "slope0": "yp0/xp0",
+            "theta0": "atan(slope0)*180/pi"
+          },
+          "ensure": [
+            "2*x1 < L - 10",
+            "theta0 > 20",
+            "theta0 < 82"
+          ],
+          "stem": "A symmetric aerodynamic fairing profile in the $xy$-plane is defined by a cubic Bezier curve ($n = 3$) with control points $\\mathbf{P}_0 = (0, 0)$ mm, $\\mathbf{P}_1 = ({{x1}}, {{h}})$ mm, $\\mathbf{P}_2 = ({{x2}}, {{h}})$ mm, and $\\mathbf{P}_3 = ({{L}}, 0)$ mm.",
+          "parts": [
+            {
+              "ask": "Evaluate the midpoint coordinates $x(0.5)$ and $y(0.5)$ at $u = 0.5$, in mm.",
+              "hint": "At $u = 0.5$, the cubic Bernstein weights are $(0.125, 0.375, 0.375, 0.125)$.",
+              "work": "$x(0.5) = 0.375({{x1}}) + 0.375({{x2}}) + 0.125({{L}}) = {{xm:2}}\\text{ mm}$; $y(0.5) = 0.375({{h}}) + 0.375({{h}}) = {{ym:2}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "x(0.5)",
+                  "value": "xm",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "y(0.5)",
+                  "value": "ym",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the starting slope $dy/dx$ at $u = 0$ and the starting tangent angle $\\theta_0$ in degrees.",
+              "hint": "$\\mathbf{P}'(0) = 3(\\mathbf{P}_1 - \\mathbf{P}_0)$, so $dy/dx|_{u=0} = y_1/x_1$ and $\\theta_0 = \\arctan(dy/dx)$.",
+              "work": "$\\mathbf{P}'(0) = ({{xp0:1}}, {{yp0:1}})\\text{ mm}$; $dy/dx = {{yp0:1}}/{{xp0:1}} = {{slope0:3}}$; $\\theta_0 = \\arctan({{slope0:3}}) = {{theta0:2}}^{\\circ}$.",
+              "answers": [
+                {
+                  "label": "dy/dx",
+                  "value": "slope0",
+                  "unit": "",
+                  "dp": 3
+                },
+                {
+                  "label": "theta_0",
+                  "value": "theta0",
+                  "unit": "deg",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CAD7P3",
+          "type": "numeric",
+          "vars": {
+            "Bmmc": {
+              "min": 16,
+              "max": 36,
+              "step": 2
+            },
+            "tperp": {
+              "pick": [
+                0.02,
+                0.03,
+                0.04,
+                0.05,
+                0.06
+              ]
+            },
+            "dB": {
+              "min": 0.03,
+              "max": 0.12,
+              "step": 0.01
+            },
+            "Hmmc": {
+              "pick": [
+                6.4,
+                8.2,
+                10.2,
+                12.2
+              ]
+            },
+            "tmmc": {
+              "min": 0.1,
+              "max": 0.24,
+              "step": 0.02
+            },
+            "dH": {
+              "min": 0.01,
+              "max": 0.12,
+              "step": 0.01
+            }
+          },
+          "calc": {
+            "Bame": "Bmmc + dB",
+            "MMB": "Bmmc - tperp",
+            "shift": "Bame - MMB",
+            "Hact": "Hmmc + dH",
+            "tbonus": "Hact - Hmmc",
+            "ttotal": "tmmc + tbonus"
+          },
+          "ensure": [
+            "shift > 0.04",
+            "ttotal > 0.12"
+          ],
+          "stem": "A flange coupling rests on Primary Datum `A` and locates on a central pilot bore (Secondary Datum `B`) with $B_{\\text{MMC}} = {{Bmmc:2}}$ mm ($+0.14/-0.00$) and perpendicularity $\\varnothing {{tperp:2}}$ `(M)` to `A`. Four bolt holes with $H_{\\text{MMC}} = {{Hmmc:2}}$ mm ($+0.12/-0.00$) carry `Position | Ø{{tmmc:2}} (M) | A | B (M)`. On a finished part, pilot bore `B` has an actual mating envelope of ${{Bame:2}}$ mm, and one bolt hole measures ${{Hact:2}}$ mm.",
+          "parts": [
+            {
+              "ask": "Compute Datum `B`'s Maximum Material Boundary ($\\text{MMB}_B$) and the available pattern-wide datum shift, in mm.",
+              "hint": "For an internal bore, $\\text{MMB}_B = B_{\\text{MMC}} - t_{\\perp}$ and $\\text{Shift} = \\text{AME}_B - \\text{MMB}_B$.",
+              "work": "$\\text{MMB}_B = {{Bmmc:2}} - {{tperp:2}} = {{MMB:2}}\\text{ mm}$; $\\text{Datum Shift} = {{Bame:2}} - {{MMB:2}} = {{shift:2}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "MMB_B",
+                  "value": "MMB",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "Datum Shift",
+                  "value": "shift",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Compute the individual bonus tolerance and total allowable positional tolerance for the ${{Hact:2}}$ mm bolt hole, in mm.",
+              "hint": "$t_{\\text{bonus}} = H_{\\text{actual}} - H_{\\text{MMC}}$ and $t_{\\text{total}} = t_{\\text{MMC}} + t_{\\text{bonus}}$. Do not add datum shift here.",
+              "work": "$t_{\\text{bonus}} = {{Hact:2}} - {{Hmmc:2}} = {{tbonus:2}}\\text{ mm}$; $t_{\\text{total}} = {{tmmc:2}} + {{tbonus:2}} = {{ttotal:2}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "t_bonus",
+                  "value": "tbonus",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "t_total",
+                  "value": "ttotal",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CAD7P4",
+          "type": "numeric",
+          "vars": {
+            "Hmmc": {
+              "pick": [
+                8.0,
+                10.0,
+                12.0,
+                14.0
+              ]
+            },
+            "tmmc": {
+              "min": 0.1,
+              "max": 0.22,
+              "step": 0.02
+            },
+            "dH": {
+              "min": 0.01,
+              "max": 0.12,
+              "step": 0.01
+            },
+            "dx": {
+              "min": 0.02,
+              "max": 0.09,
+              "step": 0.01
+            },
+            "dy_abs": {
+              "min": 0.02,
+              "max": 0.08,
+              "step": 0.01
+            }
+          },
+          "calc": {
+            "Hact": "Hmmc + dH",
+            "r": "sqrt(dx^2 + dy_abs^2)",
+            "tact": "2*r",
+            "tbonus": "Hact - Hmmc",
+            "tallow": "tmmc + tbonus"
+          },
+          "ensure": [
+            "r > 0.025",
+            "tact > 0.05"
+          ],
+          "stem": "A mounting plate hole sized $\\varnothing {{Hmmc:2}}$ mm ($+0.12/-0.00$) is controlled by `Position | Ø{{tmmc:2}} (M) | A | B | C`. A CMM measures the finished hole at actual diameter ${{Hact:2}}$ mm with center offsets $\\Delta x = +{{dx:2}}$ mm and $\\Delta y = -{{dy_abs:2}}$ mm from its basic true position.",
+          "parts": [
+            {
+              "ask": "Calculate the radial offset $r$ and the actual diametral True Position error $t_{\\text{actual}}$, in mm.",
+              "hint": "$r = \\sqrt{(\\Delta x)^2 + (\\Delta y)^2}$ and $t_{\\text{actual}} = 2r$.",
+              "work": "$r = \\sqrt{({{dx:2}})^2 + (-{{dy_abs:2}})^2} = {{r:4}}\\text{ mm}$; $t_{\\text{actual}} = 2({{r:4}}) = {{tact:3}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "r",
+                  "value": "r",
+                  "unit": "mm",
+                  "dp": 4
+                },
+                {
+                  "label": "t_actual",
+                  "value": "tact",
+                  "unit": "mm",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the total allowable positional tolerance $t_{\\text{allowable}}$ with MMC bonus, in mm.",
+              "hint": "$t_{\\text{allowable}} = t_{\\text{MMC}} + (H_{\\text{actual}} - H_{\\text{MMC}})$.",
+              "work": "$t_{\\text{bonus}} = {{Hact:2}} - {{Hmmc:2}} = {{tbonus:3}}\\text{ mm}$; $t_{\\text{allowable}} = {{tmmc:2}} + {{tbonus:3}} = {{tallow:3}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "t_allowable",
+                  "value": "tallow",
+                  "unit": "mm",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CAD7P5",
+          "type": "numeric",
+          "vars": {
+            "Fmmc": {
+              "pick": [
+                6.0,
+                8.0,
+                10.0,
+                12.0,
+                16.0
+              ]
+            },
+            "clr": {
+              "min": 0.6,
+              "max": 1.4,
+              "step": 0.1
+            },
+            "Hlow": {
+              "pick": [
+                0.05,
+                0.1,
+                0.15
+              ]
+            }
+          },
+          "calc": {
+            "Hnom": "Fmmc + clr",
+            "Hmmc": "Hnom - Hlow",
+            "Tfloat": "Hmmc - Fmmc",
+            "Teq": "Tfloat/2",
+            "Ttap": "0.60*Tfloat",
+            "Tclr": "0.40*Tfloat"
+          },
+          "ensure": [
+            "Tfloat >= 0.40",
+            "Tfloat <= 1.40"
+          ],
+          "stem": "Two steel plates are bolted together with metric hex bolts having maximum major shank diameter $F_{\\text{MMC}} = {{Fmmc:2}}$ mm. Clearance holes are drilled to $\\varnothing {{Hnom:2}}$ mm ($+0.20/-{{Hlow:2}}$).",
+          "parts": [
+            {
+              "ask": "If both plates use clearance holes (floating fastener), find the maximum positional tolerance $T_{\\text{float}}$ at MMC on each plate, in mm.",
+              "hint": "First find $H_{\\text{MMC}} = H_{\\text{nom}} - \\text{lower tol}$, then $T_{\\text{float}} = H_{\\text{MMC}} - F_{\\text{MMC}}$.",
+              "work": "$H_{\\text{MMC}} = {{Hnom:2}} - {{Hlow:2}} = {{Hmmc:2}}\\text{ mm}$; $T_{\\text{float}} = {{Hmmc:2}} - {{Fmmc:2}} = {{Tfloat:2}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "T_float",
+                  "value": "Tfloat",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "If the bottom plate is tapped (fixed fastener), find the equal 50/50 split tolerance $T_{\\text{eq}}$ per plate and the tapped-hole tolerance $T_{\\text{tapped}}$ under a 60/40 split, in mm.",
+              "hint": "$T_1 + T_2 = H_{\\text{MMC}} - F_{\\text{MMC}}$, with $T_{\\text{eq}} = T_{\\text{float}}/2$ and $T_{\\text{tapped}} = 0.60\\,T_{\\text{float}}$.",
+              "work": "$T_{\\text{eq}} = {{Tfloat:2}}/2 = {{Teq:3}}\\text{ mm}$; $T_{\\text{tapped}} = 0.60({{Tfloat:2}}) = {{Ttap:3}}\\text{ mm}$ (leaving $T_{\\text{clearance}} = {{Tclr:3}}\\text{ mm}$).",
+              "answers": [
+                {
+                  "label": "T_eq",
+                  "value": "Teq",
+                  "unit": "mm",
+                  "dp": 3
+                },
+                {
+                  "label": "T_tapped",
+                  "value": "Ttap",
+                  "unit": "mm",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CAD7P6",
+          "type": "numeric",
+          "vars": {
+            "N": {
+              "min": 4,
+              "max": 16,
+              "step": 1
+            },
+            "D": {
+              "min": 20,
+              "max": 120,
+              "step": 5
+            },
+            "emax": {
+              "pick": [
+                0.01,
+                0.015,
+                0.02,
+                0.025,
+                0.03,
+                0.04,
+                0.05
+              ]
+            }
+          },
+          "calc": {
+            "Ndir": "N*(N - 1)",
+            "Nneu": "2*N",
+            "R": "D/2",
+            "phimax": "2*acos(1 - emax/R)*180/pi",
+            "n_exact": "360/phimax",
+            "nmin": "round(n_exact + 0.499999, 0)"
+          },
+          "ensure": [
+            "emax/R < 0.01",
+            "nmin >= 18",
+            "nmin <= 260"
+          ],
+          "stem": "A manufacturing group operates $N = {{N}}$ distinct CAD, CAM, and FEA packages that exchange 3D models. Separately, a bearing housing with a $\\varnothing {{D:1}}$ mm bore is exported to STL with a maximum allowable chordal error $e_{\\max} = {{emax:3}}$ mm.",
+          "parts": [
+            {
+              "ask": "Find the number of direct pairwise translators ($N_{\\text{direct}}$) and single-neutral-format translators ($N_{\\text{neutral}}$) needed for the ${{N}}$ software packages.",
+              "hint": "Direct pairwise $= N(N-1)$; neutral format $= 2N$.",
+              "work": "$N_{\\text{direct}} = {{N}}({{N}} - 1) = {{Ndir}}$; $N_{\\text{neutral}} = 2({{N}}) = {{Nneu}}$.",
+              "answers": [
+                {
+                  "label": "N_direct",
+                  "value": "Ndir",
+                  "unit": "translators",
+                  "dp": 0
+                },
+                {
+                  "label": "N_neutral",
+                  "value": "Nneu",
+                  "unit": "translators",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "For the STL bore ($R = {{R:1}}$ mm), compute the maximum central angle $\\phi_{\\max}$ (in degrees) and minimum circumferential facet count $n_{\\min}$ (rounded up to a whole number).",
+              "hint": "$\\phi_{\\max} = 2\\arccos(1 - e_{\\max}/R)$ and $n_{\\min} = \\lceil 360^{\\circ}/\\phi_{\\max} \\rceil$.",
+              "work": "$\\phi_{\\max} = 2\\arccos(1 - {{emax:3}}/{{R:1}}) = {{phimax:2}}^{\\circ}$; $n_{\\min} = \\lceil 360^{\\circ}/{{phimax:2}}^{\\circ} \\rceil = {{nmin}}$ facets.",
+              "answers": [
+                {
+                  "label": "phi_max",
+                  "value": "phimax",
+                  "unit": "deg",
+                  "dp": 2
+                },
+                {
+                  "label": "n_min",
+                  "value": "nmin",
+                  "unit": "facets",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "CAD7T1",
+          "type": "recall",
+          "ask": "K-factor ($K$) and neutral axis shift in press-brake bending",
+          "reveal": "Dimensionless ratio $K = t/T$ locating the zero-strain neutral axis from the inside bend face; plastic bending shifts it inward below $0.50T$ ($0.33$ to $0.40$ soft aluminum, $0.38$ to $0.44$ mild steel, $0.42$ to $0.46$ stainless)."
+        },
+        {
+          "id": "CAD7T2",
+          "type": "recall",
+          "ask": "Hem, Jog, Bend Relief, and Springback in sheet metal fabrication",
+          "reveal": "A **Hem** folds an edge $180^{\\circ}$ to stiffen lips and remove sharp edges; a **Jog** makes two opposing bends for a step offset; **Bend Relief** slots partial bends ($\\text{width} \\ge T$, $\\text{depth} \\ge R + T$) to prevent tearing; **Springback** is $1^{\\circ}$ to $5^{\\circ}$ elastic opening compensated by over-bending or coining."
+        },
+        {
+          "id": "CAD7T3",
+          "type": "recall",
+          "ask": "NURBS (Non-Uniform Rational B-Spline)",
+          "reveal": "A piecewise rational parametric curve/surface defined by control points, scalar weights $w_i > 0$, degree $p$, and a non-uniform knot vector; it represents both exact analytic conics (circles, ellipses) and freeform splines in one math kernel."
+        },
+        {
+          "id": "CAD7T4",
+          "type": "recall",
+          "ask": "Geometric Continuity levels $G^0$, $G^1$, $G^2$, and $G^3$",
+          "reveal": "$G^0$: shared boundary contact (sharp crease). $G^1$: collinear unit tangents (circular fillets, reflection kink). $G^2$: equal curvature $\\kappa = 1/\\rho$ (smooth reflections, Class-A panels). $G^3$: matching rate of change of curvature $d\\kappa/ds$."
+        },
+        {
+          "id": "CAD7T5",
+          "type": "recall",
+          "ask": "Knit Surface, Thicken, Curvature Combs, and Draft Analysis",
+          "reveal": "**Knit** stitches trimmed surface patches into a watertight quilt (or solid); **Thicken** offsets a quilt by uniform wall thickness $t$; **Curvature Combs** plot spikes proportional to $\\kappa = 1/\\rho$; **Draft Analysis** color-codes faces by angle to a mold pull direction."
+        },
+        {
+          "id": "CAD7T6",
+          "type": "recall",
+          "ask": "Weldment Cut List vs. Assembly BOM",
+          "reveal": "A **Weldment Cut List** tabulates individual structural-steel bodies (profile description, cut length, saw miter angles) inside a single multibody weldment part, whereas an **Assembly BOM** lists separate part files in an assembly."
+        },
+        {
+          "id": "CAD7T7",
+          "type": "recall",
+          "ask": "Model-Based Definition (MBD) and Semantic PMI (ASME Y14.41)",
+          "reveal": "**MBD** makes the annotated 3D CAD solid the legal master authority instead of a 2D print; **Semantic PMI** embeds machine-readable tolerances and datums linked to B-Rep faces inside STEP AP242 for direct CMM and CAM parsing."
+        },
+        {
+          "id": "CAD7T8",
+          "type": "recall",
+          "ask": "3-2-1 Datum Reference Frame (DRF) and Datum Targets",
+          "reveal": "A **3-2-1 DRF** locks all 6 DOF in precedence order: Primary `A` (3 points: $T_z, R_x, R_y$), Secondary `B` (2 points: $T_y, R_z$), Tertiary `C` (1 point: $T_x$). **Datum Targets** (point `X`, line, hatched area) define repeatable fixture contacts on rough castings or forgings."
+        },
+        {
+          "id": "CAD7T9",
+          "type": "recall",
+          "ask": "RMB, MMB, LMB, and Datum Shift",
+          "reveal": "**RMB** (default) uses an expanding simulator with zero shift. **MMB `(M)`** uses a fixed virtual-condition gauge whose clearance with the actual datum feature gives **Datum Shift**, moving the entire pattern rigidly. **LMB `(L)`** preserves minimum wall thickness."
+        },
+        {
+          "id": "CAD7T10",
+          "type": "recall",
+          "ask": "Projected Tolerance Zone `(P)`, Composite Position, and Unequally Disposed Profile `(U)`",
+          "reveal": "**`(P)`** extends a tapped hole's tolerance cylinder above the surface by cover thickness $h$ to prevent tilted-stud binding. **Composite Position** stacks loose pattern location (PLTZF) over tight hole-to-hole control (FRTZF). **`(U)`** states how much of profile band $t$ lies outside material (e.g., `0.6 (U) 0.2` = $0.2$ out, $0.4$ in)."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "CAD7C1",
+          "type": "recall",
+          "ask": "What happens to the calculated sheet metal blank length if a designer mistakenly enters $K = 0.50$ instead of $K = 0.33$?",
+          "reveal": "Entering $K = 0.50$ overestimates $R_n = R + KT$, which overestimates Bend Allowance ($BA$), underestimates Bend Deduction ($BD$), and makes the cut flat blank (and finished bent part) too long."
+        },
+        {
+          "id": "CAD7C2",
+          "type": "recall",
+          "ask": "How does editing one interior control point differ between a Bezier curve and a B-spline/NURBS curve, and why can NURBS represent exact circles?",
+          "reveal": "A **Bezier curve** has global control (moving one point shifts the whole curve and raises degree with point count), whereas a **B-spline/NURBS** has local control at fixed low degree. NURBS adds rational weights $w_i$ in a polynomial fraction, enabling exact conics and circles."
+        },
+        {
+          "id": "CAD7C3",
+          "type": "recall",
+          "ask": "On a Zebra Stripes surface plot, reflection bands meet without offset at a seam but bend sharply in a V-shape. What continuity level is present?",
+          "reveal": "**$G^1$ (Tangent) continuity.** Continuous contact without offset rules out $G^0$ (normals match), while the sharp kink shows a discontinuous jump in curvature across the seam (failing $G^2$)."
+        },
+        {
+          "id": "CAD7C4",
+          "type": "recall",
+          "ask": "Under AWS A2.4, translate a fillet weld symbol placed above the reference line with `8` on the left, `40-120` on the right, and a darkened flag at the bend.",
+          "reveal": "Place an intermittent $8$ mm fillet weld on the **other side** of the joint (above the line), using $40$ mm weld lengths spaced $120$ mm center-to-center, welded **in the field** (on-site)."
+        },
+        {
+          "id": "CAD7C5",
+          "type": "recall",
+          "ask": "Why can MMB datum shift from `B (M)` never rescue two bolt holes that were drilled too close to each other?",
+          "reveal": "**Datum shift** translates or rotates the entire pattern together as a single rigid group relative to Datum `B`; it never changes the relative hole-to-hole spacing inside the pattern (only individual hole bonus tolerance relaxes individual holes)."
+        },
+        {
+          "id": "CAD7C6",
+          "type": "recall",
+          "ask": "Why must CMM Cartesian deviations $(\\Delta x, \\Delta y)$ be multiplied by 2 before comparing to a True Position callout?",
+          "reveal": "The radial error $r = \\sqrt{\\Delta x^2 + \\Delta y^2}$ is a radius, whereas the GD&T positional tolerance zone $\\varnothing t$ is specified as a **diameter**, so $t_{\\text{actual}} = 2r$."
+        },
+        {
+          "id": "CAD7C7",
+          "type": "recall",
+          "ask": "State three concrete differences between ASME Y14.5-2018 and ISO 8015 / ISO 1101.",
+          "reveal": "1. ASME defaults to **Rule #1 (Envelope)** unless `(I)` is added; ISO defaults to **Independency** unless `(E)` is added. 2. ASME Y14.5-2018 removed Concentricity and Symmetry (12 symbols); ISO retains them. 3. ASME uses `(U)` (amount outside material) for unequal profile; ISO uses `UZ` (signed zone-center offset)."
+        },
+        {
+          "id": "CAD7C8",
+          "type": "recall",
+          "ask": "Why should you export STEP AP242 (not IGES or STL) for 5-axis CNC machining, and what two pitfalls affect STL for 3D-printed bores?",
+          "reveal": "**STEP AP242** preserves watertight B-Rep NURBS solids plus semantic PMI, whereas **IGES** drops solid topology (causing surface gaps) and **STL** replaces curves with faceted triangles. STL also stores **no unit header** and inscribed facets shrink circular bores radially by $e = R(1 - \\cos(\\phi/2))$ (up to $2e$ on diameter)."
+        }
+      ]
+    }
+  ]
+}

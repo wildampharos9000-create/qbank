@@ -1,0 +1,833 @@
+{
+  "id": "def-columns-and-struts",
+  "title": "Columns and Struts",
+  "lesson": "Columns and Struts",
+  "subject": "Mechanics of Deformable Bodies",
+  "reviewer": "Columns and Struts - Reviewer",
+  "solvingGuide": "## Spot it\n- **Euler**: 'slender column', 'crippling/buckling load', given $E$ and end conditions.\n- **Rankine / J.B. Johnson**: 'Rankine', 'J.B. Johnson', 'parabolic formula', or $L/k < \\sqrt{2\\pi^2 E/\\sigma_y}$ (typically $< 110$ to $140$ for steel).\n- **Secant formula**: 'eccentricity $e$', 'eccentricity ratio $ec/k^2$', or 'secant formula'.\n\n## 3-Minute Steps\n1. Find effective length $L = K l$ (hinged $1$, fixed $0.5$, fixed-hinged $0.707$ or $0.7$, fixed-free $2$).\n2. Compute least moment of inertia $I_{\\min}$ and least radius of gyration $k = \\sqrt{I_{\\min}/A}$ (solid circle $d/4$; rectangle $I_{\\min} = \\frac{1}{12} h b^3$ for $b < h$).\n3. Apply Euler $W_{cr} = \\pi^2 E I / L^2$, Rankine $\\sigma_c A / [1 + a(L/k)^2]$, Johnson $A\\sigma_y[1 - \\sigma_y(L/k)^2/(4\\pi^2 E)]$, or Secant $\\sigma_{\\max} = \\frac{W}{A}[1 + \\frac{e y_c}{k^2}\\sec(\\frac{L}{2k}\\sqrt{\\frac{W}{EA}})]$.\n4. Divide $W_{cr}$ by design factor $N$ for safe load (for Secant, put $W = N F$ inside $\\sec(\\cdot)$).\n\n## Traps\n- Calculator left in degrees instead of **radians** inside $\\sec(\\cdot)$.\n- Using $I_{\\max}$ instead of $I_{\\min}$, or forgetting $L = l/2$ for fixed ends.\n- Double-counting $C$ in Euler or Johnson after replacing $l$ with $L = Kl$.\n- Mixing cm or m with MPa (stick to N and mm, or kN and mm with $E$ in GPa).\n\n## Sanity check\n- Euler: confirm $\\sigma_{cr} = W_{cr}/A < \\sigma_y$.\n- Rankine / Johnson: confirm $W_{cr} < \\sigma_c A$ (or $\\sigma_y A$).\n- Secant: confirm $\\sigma_{\\max} > W/A$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "CS1F1",
+          "type": "recall",
+          "ask": "Euler's crippling (buckling) load $W_{cr}$ in terms of end-fixity coefficient $C$, effective length $L$, and slenderness ratio $L/k$",
+          "reveal": "$$W_{cr} = \\frac{C\\pi^2 E I}{l^2} = \\frac{\\pi^2 E I}{L^2} = \\frac{\\pi^2 E A}{(L/k)^2}$$ where $I$ and $k$ are taken about the weakest buckling axis."
+        },
+        {
+          "id": "CS1F2",
+          "type": "recall",
+          "ask": "Euler crippling stress $\\sigma_{cr}$ as a function of slenderness ratio $L/k$",
+          "reveal": "$$\\sigma_{cr} = \\frac{W_{cr}}{A} = \\frac{\\pi^2 E}{(L/k)^2}$$"
+        },
+        {
+          "id": "CS1F3",
+          "type": "recall",
+          "ask": "End-fixity coefficient $C$ and equivalent length $L$ for all four standard column end conditions",
+          "reveal": "Both hinged: $C = 1$, $L = l$. Both fixed: $C = 4$, $L = l/2$. One fixed, one hinged: $C = 2$, $L = l/\\sqrt{2} \\approx 0.707\\,l$ (US/Faires $K = 0.7$). One fixed, one free: $C = 0.25$, $L = 2\\,l$."
+        },
+        {
+          "id": "CS1F4",
+          "type": "recall",
+          "ask": "Radius of gyration $k$ (general formula, solid circular section of diameter $d$, and hollow circular section of diameters $D$ and $d$)",
+          "reveal": "General: $$k = \\sqrt{\\frac{I}{A}}$$ Solid circle: $$k = \\frac{d}{4}$$ Hollow circle: $$k = \\frac{1}{4}\\sqrt{D^2 + d^2}$$"
+        },
+        {
+          "id": "CS1F5",
+          "type": "recall",
+          "ask": "Transition slenderness ratio $(L/k)_{\\text{trans}}$ between J.B. Johnson's parabolic formula and Euler's formula",
+          "reveal": "$$\\left(\\frac{L}{k}\\right)_{\\text{trans}} = \\sqrt{\\frac{2\\pi^2 E}{\\sigma_y}}$$ Euler applies when $L/k$ exceeds this value (Khurmi's mild-steel crushing limit gives $L/k \\ge 80$)."
+        },
+        {
+          "id": "CS1F6",
+          "type": "recall",
+          "ask": "Rankine-Gordon crippling load formula and the definition of Rankine's constant $a$",
+          "reveal": "$$W_{cr} = \\frac{\\sigma_c A}{1 + a(L/k)^2}$$ with $$a = \\frac{\\sigma_c}{\\pi^2 E}$$ (mild steel: $\\sigma_c = 320\\text{ MPa},\\; a = 1/7500$; cast iron: $\\sigma_c = 550\\text{ MPa},\\; a = 1/1600$)."
+        },
+        {
+          "id": "CS1F7",
+          "type": "recall",
+          "ask": "J.B. Johnson parabolic formula for short and intermediate ductile columns (using effective length $L$)",
+          "reveal": "$$W_{cr} = A\\sigma_y\\left[1 - \\frac{\\sigma_y (L/k)^2}{4\\pi^2 E}\\right]$$ Do not include $C$ in the denominator once $L = Kl$ is used."
+        },
+        {
+          "id": "CS1F8",
+          "type": "recall",
+          "ask": "J.B. Johnson straight-line formula for short and intermediate columns",
+          "reveal": "$$W_{cr} = A\\sigma_y\\left[1 - \\frac{2}{3\\pi}\\sqrt{\\frac{\\sigma_y}{3 C E}}\\left(\\frac{L}{k}\\right)\\right]$$"
+        },
+        {
+          "id": "CS1F9",
+          "type": "recall",
+          "ask": "Secant formula for maximum compressive stress $\\sigma_{\\max}$ and maximum bending moment $M_{\\max}$ in a hinged eccentrically loaded column",
+          "reveal": "$$M_{\\max} = W e \\sec\\left(\\frac{L}{2}\\sqrt{\\frac{W}{E I}}\\right)$$ $$\\sigma_{\\max} = \\frac{W}{A}\\left[1 + \\frac{e y_c}{k^2}\\sec\\left(\\frac{L}{2k}\\sqrt{\\frac{W}{E A}}\\right)\\right]$$ with the angle inside $\\sec(\\cdot)$ in radians."
+        },
+        {
+          "id": "CS1F10",
+          "type": "recall",
+          "ask": "Short-column eccentric compressive stress and the kern limit $e_{\\max}$ (no tension) for a hollow circular section",
+          "reveal": "Short column: $$\\sigma_{\\max} = \\frac{W}{A} + \\frac{W e y_c}{I}$$ Hollow circular kern limit: $$e_{\\max} = \\frac{D^2 + d^2}{8 D}$$"
+        },
+        {
+          "id": "CS1F11",
+          "type": "recall",
+          "ask": "Piston rod axial load $W$ and short-rod ($l/k < 40$) diameter formula from cylinder diameter $D$ and steam pressure $p$",
+          "reveal": "Axial load: $$W = \\frac{\\pi}{4} D^2 p$$ Short piston rod diameter: $$d = D\\sqrt{\\frac{p}{\\sigma_t}}$$"
+        },
+        {
+          "id": "CS1F12",
+          "type": "recall",
+          "ask": "Equal buckling strength condition for a connecting rod and the standard forged I-section ($4t \\times 5t$) properties",
+          "reveal": "Equal buckling strength: $$I_{xx} = 4 I_{yy}$$ Standard I-section ($B = 4t$, $H = 5t$): $$A = 11\\,t^2,\\quad I_{xx} = \\frac{419}{12}t^4,\\quad I_{yy} = \\frac{131}{12}t^4,\\quad \\frac{I_{xx}}{I_{yy}} = 3.20$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "CS1P1",
+          "type": "numeric",
+          "vars": {
+            "bf": {
+              "pick": [
+                120,
+                140,
+                150,
+                160,
+                180
+              ]
+            },
+            "H": {
+              "pick": [
+                100,
+                120,
+                140,
+                150
+              ]
+            },
+            "t": {
+              "pick": [
+                14,
+                16,
+                18,
+                20,
+                22
+              ]
+            },
+            "lm": {
+              "min": 3.0,
+              "max": 5.0,
+              "step": 0.5
+            },
+            "E": {
+              "pick": [
+                200,
+                205,
+                210
+              ]
+            }
+          },
+          "calc": {
+            "hw": "H - t",
+            "a1": "bf*t",
+            "a2": "hw*t",
+            "A": "a1 + a2",
+            "ybar": "(a1*(t/2) + a2*(t + hw/2))/A",
+            "Ixx": "bf*t^3/12 + a1*(ybar - t/2)^2 + t*hw^3/12 + a2*(t + hw/2 - ybar)^2",
+            "Iyy": "t*bf^3/12 + hw*t^3/12",
+            "Imin": "min(Ixx, Iyy)",
+            "Imin_e6": "Imin/1000000",
+            "L": "lm*1000",
+            "Wcr": "pi^2*E*Imin/(L^2)"
+          },
+          "ensure": [
+            "hw >= 60",
+            "Wcr > 100",
+            "Wcr < 3000"
+          ],
+          "stem": "A T-section strut has flange width {{bf}} mm, overall depth {{H}} mm, and uniform thickness {{t}} mm. It is {{lm:1}} m long, hinged at both ends, with $E = {{E}}\\text{ GPa}$ ($\\text{kN/mm}^2$).",
+          "parts": [
+            {
+              "ask": "Find the governing (least) moment of inertia $I_{\\min}$ in $10^6\\text{ mm}^4$.",
+              "hint": "Compute $\\bar{y}$ from the top of the flange, find both $I_{XX}$ and $I_{YY}$, and take the smaller value.",
+              "work": "$\\bar{y} = {{ybar:2}}\\text{ mm}$, $I_{XX} = {{Ixx:0}}\\text{ mm}^4$, $I_{YY} = {{Iyy:0}}\\text{ mm}^4$, so $I_{\\min} = {{Imin_e6:2}} \\times 10^6\\text{ mm}^4$.",
+              "answers": [
+                {
+                  "label": "I_min",
+                  "value": "Imin_e6",
+                  "unit": "x 10^6 mm^4",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find Euler's crippling load $W_{cr}$ in kN.",
+              "hint": "Both ends hinged gives $L = l = {{L:0}}\\text{ mm}$; use $W_{cr} = \\pi^2 E I_{\\min} / L^2$.",
+              "work": "$W_{cr} = \\frac{\\pi^2({{E}})({{Imin:0}})}{({{L:0}})^2} = {{Wcr:1}}\\text{ kN}$.",
+              "answers": [
+                {
+                  "label": "W_cr",
+                  "value": "Wcr",
+                  "unit": "kN",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CS1P2",
+          "type": "numeric",
+          "vars": {
+            "H": {
+              "pick": [
+                300,
+                350,
+                400,
+                450
+              ]
+            },
+            "B": {
+              "pick": [
+                150,
+                180,
+                200,
+                220
+              ]
+            },
+            "t": {
+              "pick": [
+                8,
+                10,
+                12,
+                14
+              ]
+            },
+            "lm": {
+              "min": 4.5,
+              "max": 7.5,
+              "step": 0.5
+            },
+            "E": {
+              "pick": [
+                200,
+                205,
+                210
+              ]
+            },
+            "N": {
+              "pick": [
+                2.5,
+                3.0,
+                3.5,
+                4.0
+              ]
+            }
+          },
+          "calc": {
+            "Ixx": "(B*H^3 - (B - t)*(H - 2*t)^3)/12",
+            "Iyy": "2*(t*B^3/12) + (H - 2*t)*t^3/12",
+            "Imin": "min(Ixx, Iyy)",
+            "Imin_e6": "Imin/1000000",
+            "L": "lm*1000/2",
+            "Wcr": "pi^2*E*Imin/(L^2)",
+            "Wsafe": "Wcr/N"
+          },
+          "ensure": [
+            "Iyy < Ixx",
+            "Wcr > 500",
+            "Wcr < 12000"
+          ],
+          "stem": "A symmetric I-section column of depth {{H}} mm, flange width {{B}} mm, and uniform flange and web thickness {{t}} mm is {{lm:1}} m long with both ends fixed ($E = {{E}}\\text{ GPa}$, design factor $N = {{N:1}}$).",
+          "parts": [
+            {
+              "ask": "Find the least moment of inertia $I_{YY}$ in $10^6\\text{ mm}^4$.",
+              "hint": "$I_{YY} = 2\\left(\\frac{t B^3}{12}\\right) + \\frac{(H - 2t) t^3}{12}$.",
+              "work": "$I_{YY} = 2\\left(\\frac{({{t}})({{B}})^3}{12}\\right) + \\frac{({{H}} - 2\\cdot{{t}})({{t}})^3}{12} = {{Imin_e6:3}} \\times 10^6\\text{ mm}^4$.",
+              "answers": [
+                {
+                  "label": "I_YY",
+                  "value": "Imin_e6",
+                  "unit": "x 10^6 mm^4",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find Euler's crippling load $W_{cr}$ and safe load $W_{\\text{safe}}$ in kN.",
+              "hint": "Both ends fixed gives $L = l/2 = {{L:0}}\\text{ mm}$. Then $W_{cr} = \\pi^2 E I_{YY}/L^2$ and $W_{\\text{safe}} = W_{cr}/N$.",
+              "work": "$W_{cr} = \\frac{\\pi^2({{E}})({{Imin:0}})}{({{L:0}})^2} = {{Wcr:1}}\\text{ kN}$; $W_{\\text{safe}} = \\frac{ {{Wcr:1}} }{ {{N:1}} } = {{Wsafe:1}}\\text{ kN}$.",
+              "answers": [
+                {
+                  "label": "W_cr",
+                  "value": "Wcr",
+                  "unit": "kN",
+                  "dp": 1
+                },
+                {
+                  "label": "W_safe",
+                  "value": "Wsafe",
+                  "unit": "kN",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CS1P3",
+          "type": "numeric",
+          "vars": {
+            "D": {
+              "pick": [
+                1000,
+                1200,
+                1400,
+                1500,
+                1600
+              ]
+            },
+            "p": {
+              "pick": [
+                0.15,
+                0.2,
+                0.25,
+                0.3,
+                0.35
+              ]
+            },
+            "l": {
+              "pick": [
+                2400,
+                2800,
+                3000,
+                3200,
+                3600
+              ]
+            },
+            "FS": {
+              "pick": [
+                6,
+                7,
+                8,
+                9
+              ]
+            },
+            "E": {
+              "pick": [
+                200,
+                205,
+                210
+              ]
+            }
+          },
+          "calc": {
+            "sc": "320",
+            "ainv": "7500",
+            "W": "pi/4*D^2*p",
+            "Wcr": "FS*W",
+            "Wcr_kN": "Wcr/1000",
+            "L": "l/2",
+            "dE": "(64*Wcr*L^2/(pi^3*E*1000))^0.25",
+            "Bc": "4*Wcr/(pi*sc)",
+            "Cc": "64*Wcr*L^2/(pi*sc*ainv)",
+            "dR": "sqrt((Bc + sqrt(Bc^2 + 4*Cc))/2)"
+          },
+          "ensure": [
+            "dE > 40",
+            "dR > dE",
+            "dR < 250"
+          ],
+          "stem": "A steam-engine cylinder of diameter {{D}} mm operates at a maximum pressure difference of {{p:2}} MPa. Its solid mild-steel piston rod is {{l}} mm long with both ends treated as fixed ($E = {{E}}\\text{ GPa}$, $\\sigma_c = 320\\text{ MPa}$, Rankine $a = 1/7500$, $\\text{F.S.} = {{FS}}$).",
+          "parts": [
+            {
+              "ask": "Find the design crippling load $W_{cr}$ in kN.",
+              "hint": "$W = \\frac{\\pi}{4} D^2 p$ and $W_{cr} = \\text{F.S.} \\times W$.",
+              "work": "$W = \\frac{\\pi}{4}({{D}})^2({{p:2}}) = {{W:0}}\\text{ N}$; $W_{cr} = {{FS}}({{W:0}}) = {{Wcr_kN:1}}\\text{ kN}$.",
+              "answers": [
+                {
+                  "label": "W_cr",
+                  "value": "Wcr_kN",
+                  "unit": "kN",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the required rod diameter by Euler's formula ($d_E$) and by Rankine's formula ($d_R$) in mm.",
+              "hint": "With $L = l/2 = {{L:0}}\\text{ mm}$ and $I = \\frac{\\pi}{64}d^4$, solve $W_{cr} = \\frac{\\pi^2 E I}{L^2}$ for $d_E$, and solve $d^4 - \\frac{4 W_{cr}}{\\pi\\sigma_c}d^2 - \\frac{64 W_{cr} L^2}{\\pi\\sigma_c (1/a)} = 0$ for $d_R$.",
+              "work": "Euler: $d_E = {{dE:1}}\\text{ mm}$. Rankine: $d^4 - {{Bc:1}}d^2 - {{Cc:0}} = 0 \\implies d_R = {{dR:1}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "d_E",
+                  "value": "dE",
+                  "unit": "mm",
+                  "dp": 1
+                },
+                {
+                  "label": "d_R",
+                  "value": "dR",
+                  "unit": "mm",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CS1P4",
+          "type": "numeric",
+          "vars": {
+            "l": {
+              "min": 240,
+              "max": 420,
+              "step": 20
+            },
+            "W": {
+              "min": 1000,
+              "max": 2600,
+              "step": 200
+            },
+            "FS": {
+              "pick": [
+                2.0,
+                2.5,
+                3.0,
+                3.5
+              ]
+            },
+            "rod": {
+              "pick": [
+                1.2,
+                1.25,
+                1.3,
+                1.35
+              ]
+            },
+            "E": {
+              "pick": [
+                200,
+                205,
+                210
+              ]
+            }
+          },
+          "calc": {
+            "Wcr": "FS*W",
+            "Icoef": "(pi/64)*(rod^4 - 1)",
+            "d": "(Wcr*l^2/(pi^2*E*1000*Icoef))^0.25",
+            "D": "rod*d"
+          },
+          "ensure": [
+            "d > 4",
+            "D < 25"
+          ],
+          "stem": "A hollow steel valve push rod of length {{l}} mm has outer diameter $D = {{rod:2}}\\,d$ and seats on spherical bearings (both ends hinged). It carries an axial load of {{W}} N with $\\text{F.S.} = {{FS:1}}$ and $E = {{E}}\\text{ GPa}$.",
+          "parts": [
+            {
+              "ask": "Find the required inner diameter $d$ and outer diameter $D$ in mm using Euler's formula.",
+              "hint": "With $L = l$, $W_{cr} = \\text{F.S.}\\times W$, and $I = \\frac{\\pi}{64}[({{rod:2}})^4 - 1]d^4$, solve $W_{cr} = \\pi^2 E I / L^2$ for $d$.",
+              "work": "$W_{cr} = {{Wcr:0}}\\text{ N}$, $I = {{Icoef:4}}\\,d^4$; $d = {{d:2}}\\text{ mm}$ and $D = {{rod:2}}({{d:2}}) = {{D:2}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "d",
+                  "value": "d",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "D",
+                  "value": "D",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CS1P5",
+          "type": "numeric",
+          "vars": {
+            "d": {
+              "min": 36,
+              "max": 64,
+              "step": 4
+            },
+            "l": {
+              "min": 700,
+              "max": 1300,
+              "step": 50
+            },
+            "sy": {
+              "pick": [
+                250,
+                280,
+                300,
+                340,
+                360
+              ]
+            },
+            "E": {
+              "pick": [
+                200,
+                207,
+                210
+              ]
+            },
+            "N": {
+              "pick": [
+                2.0,
+                2.5,
+                3.0,
+                3.5
+              ]
+            }
+          },
+          "calc": {
+            "k": "d/4",
+            "SR": "l/k",
+            "SR_trans": "sqrt(2*pi^2*E*1000/sy)",
+            "A": "pi/4*d^2",
+            "Wcr": "A*sy*(1 - sy*SR^2/(4*pi^2*E*1000))/1000",
+            "Wsafe": "Wcr/N"
+          },
+          "ensure": [
+            "SR > 45",
+            "SR < SR_trans - 8",
+            "Wcr > 50"
+          ],
+          "stem": "A solid circular ductile steel column of diameter {{d}} mm and length {{l}} mm is hinged at both ends ($\\sigma_y = {{sy}}\\text{ MPa}$, $E = {{E}}\\text{ GPa}$, design factor $N = {{N:1}}$).",
+          "parts": [
+            {
+              "ask": "Find the slenderness ratio $L/k$ and the Johnson-Euler transition slenderness ratio $(L/k)_{\\text{trans}}$.",
+              "hint": "For a solid circle $k = d/4$, $L = l$, and $(L/k)_{\\text{trans}} = \\sqrt{2\\pi^2 E / \\sigma_y}$.",
+              "work": "$k = {{k:2}}\\text{ mm}$, $L/k = {{l}}/{{k:2}} = {{SR:1}}$, and $(L/k)_{\\text{trans}} = \\sqrt{\\frac{2\\pi^2({{E}}\\times 10^3)}{ {{sy}} }} = {{SR_trans:1}}$. Since $L/k < (L/k)_{\\text{trans}}$, Johnson's parabolic formula governs.",
+              "answers": [
+                {
+                  "label": "L/k",
+                  "value": "SR",
+                  "unit": "",
+                  "dp": 1
+                },
+                {
+                  "label": "(L/k)_trans",
+                  "value": "SR_trans",
+                  "unit": "",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the critical load $W_{cr}$ and safe load $W_{\\text{safe}}$ in kN using J.B. Johnson's parabolic formula.",
+              "hint": "$W_{cr} = A\\sigma_y\\left[1 - \\frac{\\sigma_y(L/k)^2}{4\\pi^2 E}\\right]$ and $W_{\\text{safe}} = W_{cr}/N$.",
+              "work": "$A = {{A:1}}\\text{ mm}^2$; $W_{cr} = {{Wcr:1}}\\text{ kN}$; $W_{\\text{safe}} = {{Wcr:1}}/{{N:1}} = {{Wsafe:1}}\\text{ kN}$.",
+              "answers": [
+                {
+                  "label": "W_cr",
+                  "value": "Wcr",
+                  "unit": "kN",
+                  "dp": 1
+                },
+                {
+                  "label": "W_safe",
+                  "value": "Wsafe",
+                  "unit": "kN",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CS1P6",
+          "type": "numeric",
+          "vars": {
+            "d": {
+              "pick": [
+                60,
+                70,
+                80,
+                90,
+                100
+              ]
+            },
+            "l": {
+              "min": 1600,
+              "max": 2800,
+              "step": 200
+            },
+            "WkN": {
+              "min": 40,
+              "max": 180,
+              "step": 10
+            },
+            "e": {
+              "min": 4,
+              "max": 14,
+              "step": 2
+            },
+            "E": {
+              "pick": [
+                200,
+                207,
+                210
+              ]
+            }
+          },
+          "calc": {
+            "A": "pi/4*d^2",
+            "k": "d/4",
+            "yc": "d/2",
+            "W": "WkN*1000",
+            "theta": "(l/(2*k))*sqrt(W/(E*1000*A))",
+            "ec_ratio": "e*yc/(k^2)",
+            "smax": "(W/A)*(1 + ec_ratio/cos(theta))"
+          },
+          "ensure": [
+            "theta > 0.25",
+            "theta < 1.30",
+            "smax > 25",
+            "smax < 420"
+          ],
+          "stem": "A solid circular steel column of diameter {{d}} mm and length {{l}} mm is hinged at both ends ($E = {{E}}\\text{ GPa}$). It carries an axial compressive load of {{WkN}} kN applied at an eccentricity $e = {{e}}\\text{ mm}$ from the centroidal axis.",
+          "parts": [
+            {
+              "ask": "Find the secant angle argument $\\theta = \\frac{L}{2k}\\sqrt{\\frac{W}{EA}}$ in radians.",
+              "hint": "Use $k = d/4$, $A = \\frac{\\pi}{4}d^2$, $W$ in N, and $E$ in MPa ($E\\times 10^3$). Keep $\\theta$ in radians.",
+              "work": "$A = {{A:1}}\\text{ mm}^2$, $k = {{k:2}}\\text{ mm}$; $\\theta = \\frac{ {{l}} }{2({{k:2}})}\\sqrt{\\frac{ {{W:0}} }{({{E}}\\times 10^3)({{A:1}})}} = {{theta:4}}\\text{ rad}$.",
+              "answers": [
+                {
+                  "label": "theta",
+                  "value": "theta",
+                  "unit": "rad",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find the maximum compressive stress $\\sigma_{\\max}$ in MPa using the secant formula.",
+              "hint": "$\\sigma_{\\max} = \\frac{W}{A}\\left[1 + \\frac{e y_c}{k^2}\\sec(\\theta)\\right]$ with $y_c = d/2$ and $\\sec(\\theta) = 1/\\cos(\\theta)$ in radians.",
+              "work": "$\\frac{e y_c}{k^2} = {{ec_ratio:3}}$; $\\sigma_{\\max} = \\frac{ {{W:0}} }{ {{A:1}} }\\left[1 + {{ec_ratio:3}}\\sec({{theta:4}})\\right] = {{smax:1}}\\text{ MPa}$.",
+              "answers": [
+                {
+                  "label": "sigma_max",
+                  "value": "smax",
+                  "unit": "MPa",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CS1P7",
+          "type": "numeric",
+          "vars": {
+            "l": {
+              "min": 280,
+              "max": 380,
+              "step": 15
+            },
+            "D": {
+              "pick": [
+                90,
+                100,
+                110,
+                120,
+                130
+              ]
+            },
+            "p": {
+              "pick": [
+                2.0,
+                2.5,
+                3.0,
+                3.5,
+                4.0
+              ]
+            },
+            "FS": {
+              "pick": [
+                5,
+                6,
+                7
+              ]
+            }
+          },
+          "calc": {
+            "sc": "320",
+            "ainv": "7500",
+            "FL": "pi/4*D^2*p",
+            "Wcr": "FS*FL",
+            "Wcr_kN": "Wcr/1000",
+            "kxx2c": "(419/12)/11",
+            "Bc": "Wcr/(11*sc)",
+            "Cc": "Wcr*l^2/(11*sc*ainv*kxx2c)",
+            "t": "sqrt((Bc + sqrt(Bc^2 + 4*Cc))/2)",
+            "H": "5*t"
+          },
+          "ensure": [
+            "t > 4.0",
+            "t < 15.0"
+          ],
+          "stem": "A petrol-engine forged I-section connecting rod ($B = 4t$, $H = 5t$, $A = 11t^2$, $I_{xx} = \\frac{419}{12}t^4$) has length {{l}} mm and serves a {{D}} mm diameter piston with maximum gas pressure {{p:1}} MPa. Size the section for buckling in the plane of motion (hinged ends, $L = l$) using Rankine's formula ($\\sigma_c = 320\\text{ MPa}$, $a = 1/7500$, $\\text{F.S.} = {{FS}}$).",
+          "parts": [
+            {
+              "ask": "Find the design buckling load $W_{cr}$ in kN.",
+              "hint": "$F_L = \\frac{\\pi}{4} D^2 p$ and $W_{cr} = \\text{F.S.} \\times F_L$.",
+              "work": "$F_L = \\frac{\\pi}{4}({{D}})^2({{p:1}}) = {{FL:0}}\\text{ N}$; $W_{cr} = {{FS}}({{FL:0}}) = {{Wcr_kN:2}}\\text{ kN}$.",
+              "answers": [
+                {
+                  "label": "W_cr",
+                  "value": "Wcr_kN",
+                  "unit": "kN",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the required web/flange thickness $t$ and overall section height $H = 5t$ in mm.",
+              "hint": "$k_{xx}^2 = \\frac{419/12}{11}t^2 = 3.174\\,t^2$. Substitute into Rankine's formula to obtain a quadratic in $t^2$.",
+              "work": "$t^4 - {{Bc:2}}t^2 - {{Cc:1}} = 0 \\implies t = {{t:2}}\\text{ mm}$, $H = 5t = {{H:2}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "t",
+                  "value": "t",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "H",
+                  "value": "H",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "CS1T1",
+          "type": "recall",
+          "ask": "Strut vs. column",
+          "reveal": "A strut is any machine or structural member under axial compression (horizontal, inclined, or vertical). A vertical strut is called a column, pillar, or stanchion."
+        },
+        {
+          "id": "CS1T2",
+          "type": "recall",
+          "ask": "Crushing failure vs. buckling (elastic instability)",
+          "reveal": "Short, stocky members ($l/d < 8$) fail by crushing when direct compressive stress reaches $\\sigma_c$. Long, slender members ($l/d > 30$) fail by lateral deflection (buckling) at a load below the crushing load."
+        },
+        {
+          "id": "CS1T3",
+          "type": "recall",
+          "ask": "Crippling (critical or buckling) load $W_{cr}$",
+          "reveal": "The axial compressive load at which a slender column just begins to deflect laterally and lose elastic stability."
+        },
+        {
+          "id": "CS1T4",
+          "type": "recall",
+          "ask": "End-fixity coefficient $C$",
+          "reveal": "A dimensionless factor in Euler's formula that accounts for end restraint: $1$ (both hinged), $4$ (both fixed), $2$ (one fixed, one hinged), and $0.25$ (one fixed, one free)."
+        },
+        {
+          "id": "CS1T5",
+          "type": "recall",
+          "ask": "Equivalent (effective) length $L$ (or $L_e = K l$)",
+          "reveal": "The length of an equivalent both-ends-hinged column that has the same crippling load as the actual column ($L = l/\\sqrt{C} = K l$)."
+        },
+        {
+          "id": "CS1T6",
+          "type": "recall",
+          "ask": "Slenderness ratio $L/k$",
+          "reveal": "The ratio of a column's equivalent length $L$ to its least radius of gyration $k$. Higher slenderness ratio means greater tendency to buckle."
+        },
+        {
+          "id": "CS1T7",
+          "type": "recall",
+          "ask": "Least radius of gyration $k_{\\min}$",
+          "reveal": "The radius of gyration $k_{\\min} = \\sqrt{I_{\\min}/A}$ about the principal axis with the smallest moment of inertia, which governs the buckling plane when end conditions are identical."
+        },
+        {
+          "id": "CS1T8",
+          "type": "recall",
+          "ask": "Rankine's constant $a$",
+          "reveal": "The material constant $a = \\sigma_c / (\\pi^2 E)$ in the Rankine-Gordon denominator $1 + a(L/k)^2$ that blends crushing and Euler buckling."
+        },
+        {
+          "id": "CS1T9",
+          "type": "recall",
+          "ask": "Eccentricity ratio $e y_c / k^2$",
+          "reveal": "A dimensionless measure of load offset in the secant formula, where $e$ is load eccentricity, $y_c$ is distance from the centroidal axis to the extreme compression fiber, and $k$ is radius of gyration."
+        },
+        {
+          "id": "CS1T10",
+          "type": "recall",
+          "ask": "Kern limit $e_{\\max}$",
+          "reveal": "The maximum eccentricity at which an axial compressive load can act on a short column without producing tensile stress on the opposite face ($e_{\\max} = (D^2 + d^2)/(8D)$ for a hollow circle)."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "CS1C1",
+          "type": "recall",
+          "ask": "About which axis does an axially loaded column buckle?",
+          "reveal": "Always about the axis of least moment of inertia $I_{\\min}$ (least radius of gyration $k_{\\min}$), unless end restraints differ between the two planes (as in a connecting rod)."
+        },
+        {
+          "id": "CS1C2",
+          "type": "recall",
+          "ask": "Why is Euler's formula unsafe for short columns, and what is Khurmi's mild-steel slenderness limit?",
+          "reveal": "Euler's formula neglects direct compressive stress $W/A$, so at small $L/k$ its predicted $\\sigma_{cr}$ exceeds the material's crushing or yield strength. For mild steel ($\\sigma_c = 330\\text{ MPa}$, $E = 210\\text{ GPa}$), Khurmi sets the limit at $L/k \\ge 80$."
+        },
+        {
+          "id": "CS1C3",
+          "type": "recall",
+          "ask": "In board MCQs, what slenderness ratio defines a short column, and which formulas apply to cast-iron columns vs. both short and long columns?",
+          "reveal": "A column with $L/k < 32$ is classified as a short column. The straight-line formula is applied to cast-iron columns, while the Rankine-Gordon formula applies to both short and long columns."
+        },
+        {
+          "id": "CS1C4",
+          "type": "recall",
+          "ask": "Why are hollow sections preferred over solid sections for eccentrically loaded struts?",
+          "reveal": "For the same cross-sectional area, a hollow section places material farther from the neutral axis, giving a larger moment of inertia $I$ and radius of gyration $k$ to resist bending and buckling."
+        },
+        {
+          "id": "CS1C5",
+          "type": "recall",
+          "ask": "Why must you omit the end-fixity coefficient $C$ from the denominator of J.B. Johnson's parabolic formula when using effective length $L_e = Kl$?",
+          "reveal": "Because the end condition is already built into $L_e = Kl = l/\\sqrt{C}$. Keeping $C$ in the denominator would double-count the end restraint."
+        },
+        {
+          "id": "CS1C6",
+          "type": "recall",
+          "ask": "Why can you not simply divide the yield load by $N$ outside the secant formula when sizing an eccentric column?",
+          "reveal": "The secant formula is nonlinear in $W$ because $W$ appears inside $\\sec\\left(\\frac{L}{2k}\\sqrt{\\frac{W}{EA}}\\right)$. You must substitute $W = N F_{\\text{allow}}$ directly inside the secant term when setting $\\sigma_{\\max} = \\sigma_y$."
+        },
+        {
+          "id": "CS1C7",
+          "type": "recall",
+          "ask": "What are the end conditions of a connecting rod in its two buckling planes, and why is $I_{xx}/I_{yy}$ kept around $3.2$ (between $3$ and $3.5$)?",
+          "reveal": "It is hinged in the plane of motion (about X-X, $L = l$) and fixed perpendicular to it (about Y-Y, $L = l/2$). Equal buckling strength requires $I_{xx} = 4 I_{yy}$, so keeping $I_{xx}/I_{yy} \\approx 3.2 < 4$ ensures buckling governs about X-X and the Y-Y plane is automatically safe."
+        },
+        {
+          "id": "CS1C8",
+          "type": "recall",
+          "ask": "How do Khurmi and US/Faires conventions differ for a one-end-fixed, one-end-hinged column?",
+          "reveal": "Khurmi uses $C = 2$, giving $L = l/\\sqrt{2} \\approx 0.707\\,l$. US/Faires structural codes use $K = 0.7$ (theoretical) or $K = 0.8$ (recommended design value)."
+        }
+      ]
+    }
+  ]
+}

@@ -2,7 +2,9 @@
 type: drill-set
 generated: drill_to_md
 drill: ipe-pipe-stress-and-flexibility
+area: Power and Industrial Plant Engineering (PIPE)
 subject: Industrial Plant Engineering
+semester: 4th Year - 2nd Semester
 topic: "Pipe Stress Analysis, Thermal Expansion Loops, and ASME B31.1-B31.3 Flexibility (optional)"
 companion: "[[Pipe Stress Analysis, Thermal Expansion Loops, and ASME B31.1-B31.3 Flexibility (optional)]]"
 tags:

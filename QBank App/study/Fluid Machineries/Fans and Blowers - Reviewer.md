@@ -3,6 +3,7 @@ type: reviewer
 area: Power and Industrial Plant Engineering
 subject: Fluid Machineries
 topic: "Fans & blowers"
+drill: fmach-fans-and-blowers
 board-subject: PIPE
 tags:
   - fluid-machineries

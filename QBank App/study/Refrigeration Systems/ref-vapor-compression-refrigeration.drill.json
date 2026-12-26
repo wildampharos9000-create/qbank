@@ -1,0 +1,959 @@
+{
+  "id": "ref-vapor-compression-refrigeration",
+  "title": "Vapor Compression Refrigeration",
+  "lesson": "Vapor Compression Refrigeration",
+  "subject": "Refrigeration Systems",
+  "reviewer": "Vapor Compression Refrigeration - Reviewer",
+  "solvingGuide": "## Spot it\n- **Standard cycle:** enthalpy at condenser entrance ($h_2$), condenser exit ($h_3 = h_4$), compressor suction ($h_1$), COP, TR, power per ton, or flash-gas quality.\n- **Water side:** chilled water or condenser cooling water flow (L/s or gpm), temperature rise/drop ($^\\circ\\text{C}$ or $^\\circ\\text{F}$), or condenser approach.\n- **Reversed Carnot:** minimum and maximum temperatures, refrigerator vs. heat pump COP, or entropy change $\\Delta s$.\n- **Compressor sizing:** bore, stroke, rpm, cylinders, single vs. double-acting, clearance $c$, volumetric efficiency $e_v$, or speed change at constant capacity.\n- **Ice plant / cold storage:** short tons of ice per day, three-stage freezing load, and loss allowance.\n\n## 3-Minute Steps\n1. **Standard cycle:** Label $h_1$ (evaporator exit), $h_2$ (condenser entrance), and $h_3 = h_4$ (condenser exit). Compute $\\text{RE} = h_1 - h_4$, $m = Q_A/\\text{RE}$ with $1\\text{ TR} = 3.516\\text{ kW}$, $W_c = m(h_2 - h_1)$, $Q_R = Q_A + W_c$, and $\\text{COP} = \\text{RE}/(h_2 - h_1)$.\n2. **Water side:** Convert gpm to kg/s via $\\text{gpm} \\times 3.785 / 60$ (1 L water = 1 kg), then apply $Q = m_w(4.187)\\Delta t$ and $\\text{TR} = Q/3.516$.\n3. **Carnot:** Convert temperatures to K (add 273), use $\\text{COP}_R = T_L/(T_H - T_L)$ and $\\text{COP}_{\\text{HP}} = \\text{COP}_R + 1$, or $Q_H = T_H\\Delta s$ and $W = (T_H - T_L)\\Delta s$.\n4. **Compressor:** Compute $V_1' = m v_1$, $e_v = 1 + c - c(v_1/v_2)$, $V_D = V_1'/e_v$, and $V_D = (\\pi/4)D^2 L N n$ (multiply by 2 if double-acting).\n5. **Ice/product load:** Sum $q = c_1(t_1 - t_f) + L + c_2(t_f - t_2)$, multiply by mass rate (short ton = 907 kg; divide daily load by 86,400 s), apply loss factor $(1 + f_{\\text{loss}})$, then divide by $3.516$ for TR.\n\n## Traps\n- Condenser entrance is $h_2$ (compressor discharge), while compressor entrance is $h_1$ (evaporator exit).\n- A temperature difference $\\Delta t$ in $^\\circ\\text{F}$ converts to $^\\circ\\text{C}$ by multiplying by $5/9$ only (never subtract 32).\n- Watch rpm vs. rps in $V_D = (\\pi/4)D^2 L N n$: using $N$ in rpm gives $\\text{m}^3/\\text{min}$, so match $V_1'$ in $\\text{m}^3/\\text{min}$.\n- Short ton of ice is 907 kg (2000 lb), not 1000 kg; convert kcal to kJ by multiplying by $4.187$.\n- Subcooling leaves compressor work per kg unchanged; superheating increases compressor work per kg.\n\n## Sanity check\n- Heat rejected $Q_R$ must always exceed cooling capacity $Q_A$; typical simple-cycle COP is 3 to 6 (always below Carnot COP).\n- Typical volumetric efficiency sits between 60% and 95%; if clearance is omitted, ALCO assumes 5%.\n- In a freezing load, the latent heat of fusion ($335\\text{ kJ/kg}$ for water) is always the largest term.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "VCR1F1",
+          "type": "recall",
+          "ask": "Standard vapor-compression refrigerating effect (RE), capacity $Q_A$, and tonnage (TR)",
+          "reveal": "$$\\text{RE} = h_1 - h_4, \\qquad Q_A = m(h_1 - h_4), \\qquad \\text{TR} = \\frac{Q_A}{3.516}$$ with $m$ in $\\text{kg/s}$, $h$ in $\\text{kJ/kg}$, $Q_A$ in $\\text{kW}$, and $1\\text{ TR} = 3.516\\text{ kW} = 12{,}000\\text{ Btu/h} = 211\\text{ kJ/min}$."
+        },
+        {
+          "id": "VCR1F2",
+          "type": "recall",
+          "ask": "Compressor work $W_c$, condenser heat rejected $Q_R$, and Coefficient of Performance (COP) for the simple cycle",
+          "reveal": "$$W_c = m(h_2 - h_1), \\qquad Q_R = m(h_2 - h_3) = Q_A + W_c, \\qquad \\text{COP} = \\frac{Q_A}{W_c} = \\frac{h_1 - h_4}{h_2 - h_1}$$"
+        },
+        {
+          "id": "VCR1F3",
+          "type": "recall",
+          "ask": "Throttling relation across the expansion valve and flash-gas quality $x$ after expansion",
+          "reveal": "$$h_4 = h_3 = h_f + x h_{fg} \\implies x = \\frac{h_3 - h_f}{h_{fg}}$$ where $h_f$ and $h_{fg}$ are evaluated at the evaporator pressure."
+        },
+        {
+          "id": "VCR1F4",
+          "type": "recall",
+          "ask": "Power per ton of refrigeration, power per kW of cooling, and mass flow per ton",
+          "reveal": "$$\\frac{W_c}{\\text{TR}} = \\frac{3.516}{\\text{COP}}\\text{ kW/TR}, \\qquad P_{\\text{kW}} = \\frac{1}{\\text{COP}}\\text{ kW/kW}, \\qquad m' = \\frac{211}{h_1 - h_4}\\text{ kg/(min}\\cdot\\text{TR)}$$"
+        },
+        {
+          "id": "VCR1F5",
+          "type": "recall",
+          "ask": "Water-side heat balance for chilled water or condenser cooling water and $^\\circ\\text{F}$ to $^\\circ\\text{C}$ temperature-difference conversion",
+          "reveal": "$$Q = m_w c_p \\Delta t, \\qquad \\Delta t\\,(^\\circ\\text{C}) = \\frac{5}{9}\\Delta t\\,(^\\circ\\text{F})$$ with $c_p = 4.187\\text{ kJ/(kg}\\cdot\\text{K)}$, $1\\text{ L water} = 1\\text{ kg}$, and $1\\text{ gal} = 3.785\\text{ L}$."
+        },
+        {
+          "id": "VCR1F6",
+          "type": "recall",
+          "ask": "Reversed Carnot COP for a refrigerator and for a heat pump",
+          "reveal": "$$\\text{COP}_R = \\frac{Q_L}{W} = \\frac{T_L}{T_H - T_L}, \\qquad \\text{COP}_{\\text{HP}} = \\frac{Q_H}{W} = \\frac{T_H}{T_H - T_L} = \\text{COP}_R + 1$$ with $T_L$ and $T_H$ in absolute temperature (K)."
+        },
+        {
+          "id": "VCR1F7",
+          "type": "recall",
+          "ask": "Entropy form of heat absorbed, heat rejected, and work for a reversed Carnot cycle",
+          "reveal": "$$Q_L = T_L(s_1 - s_4), \\qquad Q_H = T_H(s_1 - s_4), \\qquad W = (T_H - T_L)(s_1 - s_4)$$"
+        },
+        {
+          "id": "VCR1F8",
+          "type": "recall",
+          "ask": "Piston displacement $V_D$ and suction volume flow rate $V_1'$ of a reciprocating compressor",
+          "reveal": "$$V_D = \\frac{\\pi D^2}{4} L N n \\quad (\\times 2\\text{ if double-acting}), \\qquad V_1' = m v_1$$ with bore $D$ and stroke $L$ in m, speed $N$ in rpm (giving $V_D$ in $\\text{m}^3/\\text{min}$), and $n$ cylinders."
+        },
+        {
+          "id": "VCR1F9",
+          "type": "recall",
+          "ask": "Actual volumetric efficiency $e_{va}$ and clearance volumetric efficiency $e_{vc}$ (pressure-ratio and specific-volume forms)",
+          "reveal": "$$e_{va} = \\frac{V_1'}{V_D}, \\qquad e_{vc} = 1 + c - c\\left(\\frac{P_2}{P_1}\\right)^{1/k} = 1 + c - c\\frac{v_1}{v_2}$$ where $c = V_{\\text{clearance}}/V_D$ is the clearance factor."
+        },
+        {
+          "id": "VCR1F10",
+          "type": "recall",
+          "ask": "Speed scaling relation for a reciprocating compressor at constant cooling capacity and constant suction state/volumetric efficiency",
+          "reveal": "$$\\frac{m}{N} = \\frac{m'}{N'} \\implies N' = N \\frac{m'}{m} = N \\frac{h_1 - h_4}{h_1 - h_{4'}}$$ Higher condensing pressure lowers RE, raising mass flow $m'$ and required speed $N'$."
+        },
+        {
+          "id": "VCR1F11",
+          "type": "recall",
+          "ask": "Subcooled cycle COP and superheated cycle COP (with useful cooling)",
+          "reveal": "$$\\text{COP}_{\\text{sub}} = \\frac{h_1 - h_{4'}}{h_2 - h_1}, \\qquad \\text{COP}_{\\text{sup, useful}} = \\frac{h_{1'} - h_4}{h_{2'} - h_{1'}}$$ If superheating gives no useful cooling, $\\text{RE} = h_1 - h_4$ remains unchanged."
+        },
+        {
+          "id": "VCR1F12",
+          "type": "recall",
+          "ask": "Three-stage product freezing load $Q$ from initial temperature $t_1$ above freezing to final temperature $t_2$ below freezing point $t_f$",
+          "reveal": "$$Q = m\\left[c_1(t_1 - t_f) + L + c_2(t_f - t_2)\\right]$$ For water/ice: $c_1 = 4.187\\text{ kJ/(kg}\\cdot\\text{K)}$, $L = 335\\text{ kJ/kg}$ ($144\\text{ Btu/lb}$), and $c_{\\text{ice}} = 2.09\\text{ kJ/(kg}\\cdot\\text{K)}$."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "VCR1P1",
+          "type": "numeric",
+          "vars": {
+            "TR": {
+              "min": 15,
+              "max": 120,
+              "step": 5
+            },
+            "h1": {
+              "min": 1410,
+              "max": 1470,
+              "step": 5
+            },
+            "dWc": {
+              "min": 185,
+              "max": 265,
+              "step": 5
+            },
+            "h3": {
+              "min": 295,
+              "max": 385,
+              "step": 5
+            },
+            "hf4": {
+              "min": 95,
+              "max": 165,
+              "step": 5
+            }
+          },
+          "calc": {
+            "h2": "h1 + dWc",
+            "RE": "h1 - h3",
+            "COP": "RE / (h2 - h1)",
+            "QA": "TR * 3.516",
+            "m": "QA / RE",
+            "Wc": "m * (h2 - h1)",
+            "QR": "QA + Wc",
+            "x4_pct": "100 * (h3 - hf4) / (h1 - hf4)"
+          },
+          "ensure": [
+            "RE > 900",
+            "COP > 3.5",
+            "COP < 6.8",
+            "x4_pct > 8",
+            "x4_pct < 30"
+          ],
+          "stem": "A {{TR}} TR simple vapor-compression ammonia plant operates with compressor suction enthalpy $h_1 = {{h1}}\\text{ kJ/kg}$ (saturated vapor), condenser entrance enthalpy $h_2 = {{h2}}\\text{ kJ/kg}$, and condenser exit enthalpy $h_3 = {{h3}}\\text{ kJ/kg}$. At the evaporator pressure, saturated liquid enthalpy is $h_f = {{hf4}}\\text{ kJ/kg}$.",
+          "parts": [
+            {
+              "ask": "Find the cycle COP and the flash-gas quality $x_4$ after the expansion valve (in %).",
+              "hint": "$\\text{COP} = (h_1 - h_3)/(h_2 - h_1)$ and $x_4 = (h_3 - h_f)/(h_1 - h_f)$.",
+              "work": "$\\text{RE} = {{h1}} - {{h3}} = {{RE:1}}\\text{ kJ/kg}$, $\\text{COP} = {{RE:1}}/({{h2}} - {{h1}}) = {{COP:3}}$. $x_4 = ({{h3}} - {{hf4}})/({{h1}} - {{hf4}}) \\times 100 = {{x4_pct:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "COP",
+                  "value": "COP",
+                  "unit": "",
+                  "dp": 2
+                },
+                {
+                  "label": "x_4",
+                  "value": "x4_pct",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the refrigerant mass flow rate $m$ (kg/s), compressor work $W_c$ (kW), and heat rejected $Q_R$ (kW).",
+              "hint": "$Q_A = \\text{TR}(3.516)$, $m = Q_A/(h_1 - h_3)$, $W_c = m(h_2 - h_1)$, and $Q_R = Q_A + W_c$.",
+              "work": "$Q_A = {{TR}}(3.516) = {{QA:2}}\\text{ kW}$, $m = {{QA:2}}/{{RE:1}} = {{m:4}}\\text{ kg/s}$, $W_c = {{m:4}}({{h2}} - {{h1}}) = {{Wc:2}}\\text{ kW}$, $Q_R = {{QA:2}} + {{Wc:2}} = {{QR:2}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "m",
+                  "value": "m",
+                  "unit": "kg/s",
+                  "dp": 4
+                },
+                {
+                  "label": "W_c",
+                  "value": "Wc",
+                  "unit": "kW",
+                  "dp": 2
+                },
+                {
+                  "label": "Q_R",
+                  "value": "QR",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "VCR1P2",
+          "type": "numeric",
+          "vars": {
+            "TR": {
+              "min": 40,
+              "max": 150,
+              "step": 10
+            },
+            "COP": {
+              "min": 3.8,
+              "max": 5.6,
+              "step": 0.2
+            },
+            "p_in_ton": {
+              "min": 0.85,
+              "max": 1.35,
+              "step": 0.05
+            }
+          },
+          "calc": {
+            "QA": "TR * 3.516",
+            "W_ref": "QA / COP",
+            "W_hp": "W_ref / 0.746",
+            "P_in": "p_in_ton * TR",
+            "eta_c": "100 * W_ref / P_in",
+            "QR": "QA + W_ref"
+          },
+          "ensure": [
+            "eta_c >= 58",
+            "eta_c <= 92"
+          ],
+          "stem": "A {{TR}} TR refrigeration system has a refrigerant-side COP of {{COP:1}} and an actual compressor power input of {{p_in_ton:2}} kW per ton of refrigeration.",
+          "parts": [
+            {
+              "ask": "Find the work done on the refrigerant in kW and in hp ($1\\text{ hp} = 0.746\\text{ kW}$).",
+              "hint": "$W_{\\text{ref}} = \\text{TR}(3.516)/\\text{COP}$ and $\\text{hp} = \\text{kW}/0.746$.",
+              "work": "$Q_A = {{TR}}(3.516) = {{QA:2}}\\text{ kW}$, $W_{\\text{ref}} = {{QA:2}}/{{COP:1}} = {{W_ref:2}}\\text{ kW} = {{W_ref:2}}/0.746 = {{W_hp:2}}\\text{ hp}$.",
+              "answers": [
+                {
+                  "label": "W_ref",
+                  "value": "W_ref",
+                  "unit": "kW",
+                  "dp": 2
+                },
+                {
+                  "label": "W_ref (hp)",
+                  "value": "W_hp",
+                  "unit": "hp",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the compressor efficiency $\\eta_c$ (%) and the heat rejected by the condenser $Q_R$ (kW).",
+              "hint": "$\\eta_c = W_{\\text{ref}} / P_{\\text{in}}$ and $Q_R = Q_A + W_{\\text{ref}}$.",
+              "work": "$P_{\\text{in}} = {{p_in_ton:2}}({{TR}}) = {{P_in:2}}\\text{ kW}$, $\\eta_c = ({{W_ref:2}}/{{P_in:2}})\\times 100 = {{eta_c:2}}\\%$, $Q_R = {{QA:2}} + {{W_ref:2}} = {{QR:2}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "eta_c",
+                  "value": "eta_c",
+                  "unit": "%",
+                  "dp": 2
+                },
+                {
+                  "label": "Q_R",
+                  "value": "QR",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "VCR1P3",
+          "type": "numeric",
+          "vars": {
+            "gpm": {
+              "min": 60,
+              "max": 180,
+              "step": 10
+            },
+            "t_in": {
+              "min": 16,
+              "max": 26,
+              "step": 1
+            },
+            "t_out": {
+              "min": 3,
+              "max": 9,
+              "step": 1
+            },
+            "COP": {
+              "min": 3.5,
+              "max": 5.5,
+              "step": 0.25
+            },
+            "V_cw": {
+              "min": 5,
+              "max": 16,
+              "step": 1
+            },
+            "t_cw1": {
+              "min": 22,
+              "max": 30,
+              "step": 1
+            }
+          },
+          "calc": {
+            "m_w": "gpm * 3.785 / 60",
+            "QA": "m_w * 4.187 * (t_in - t_out)",
+            "TR": "QA / 3.516",
+            "QR": "QA * (1 + 1 / COP)",
+            "dt_cw": "QR / (V_cw * 4.187)",
+            "t_cw2": "t_cw1 + dt_cw"
+          },
+          "ensure": [
+            "t_in - t_out >= 8",
+            "dt_cw >= 4",
+            "dt_cw <= 18"
+          ],
+          "stem": "A water chiller cools {{gpm}} gal/min of water ($1\\text{ gal} = 3.785\\text{ L}$, $c_p = 4.187\\text{ kJ/(kg}\\cdot\\text{K)}$) from {{t_in}} $^\\circ\\text{C}$ to {{t_out}} $^\\circ\\text{C}$. The refrigeration cycle has a COP of {{COP:2}}, and its water-cooled condenser uses {{V_cw}} L/s of cooling water entering at {{t_cw1}} $^\\circ\\text{C}$.",
+          "parts": [
+            {
+              "ask": "Find the cooling capacity $Q_A$ in kW and in TR.",
+              "hint": "Convert gpm to kg/s using $\\text{gpm} \\times 3.785/60$, then $Q_A = m_w c_p (t_{\\text{in}} - t_{\\text{out}})$.",
+              "work": "$m_w = {{gpm}}(3.785)/60 = {{m_w:3}}\\text{ kg/s}$, $Q_A = {{m_w:3}}(4.187)({{t_in}} - {{t_out}}) = {{QA:2}}\\text{ kW}$, $\\text{TR} = {{QA:2}}/3.516 = {{TR:2}}\\text{ TR}$.",
+              "answers": [
+                {
+                  "label": "Q_A",
+                  "value": "QA",
+                  "unit": "kW",
+                  "dp": 2
+                },
+                {
+                  "label": "TR",
+                  "value": "TR",
+                  "unit": "TR",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the condenser heat rejected $Q_R$ (kW) and the cooling-water outlet temperature $t_{\\text{cw,out}}$ ($^\\circ\\text{C}$).",
+              "hint": "$Q_R = Q_A(1 + 1/\\text{COP})$ and $t_{\\text{cw,out}} = t_{\\text{cw,in}} + Q_R/(m_{cw} c_p)$.",
+              "work": "$Q_R = {{QA:2}}(1 + 1/{{COP:2}}) = {{QR:2}}\\text{ kW}$, $t_{\\text{cw,out}} = {{t_cw1}} + {{QR:2}}/({{V_cw}} \\times 4.187) = {{t_cw2:2}}\\ ^\\circ\\text{C}$.",
+              "answers": [
+                {
+                  "label": "Q_R",
+                  "value": "QR",
+                  "unit": "kW",
+                  "dp": 2
+                },
+                {
+                  "label": "t_cw,out",
+                  "value": "t_cw2",
+                  "unit": "degC",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "VCR1P4",
+          "type": "numeric",
+          "vars": {
+            "P_hp": {
+              "min": 20,
+              "max": 80,
+              "step": 5
+            },
+            "t_L": {
+              "min": -20,
+              "max": 5,
+              "step": 1
+            },
+            "t_H": {
+              "min": 30,
+              "max": 55,
+              "step": 1
+            }
+          },
+          "calc": {
+            "T_L": "t_L + 273",
+            "T_H": "t_H + 273",
+            "COP_R": "T_L / (T_H - T_L)",
+            "COP_HP": "COP_R + 1",
+            "W_kW": "P_hp * 0.746",
+            "QA": "COP_R * W_kW",
+            "TR": "QA / 3.516",
+            "QH": "QA + W_kW"
+          },
+          "ensure": [
+            "T_H - T_L >= 28",
+            "T_H - T_L <= 70"
+          ],
+          "stem": "A reversed Carnot refrigeration plant is driven by {{P_hp}} hp ($1\\text{ hp} = 0.746\\text{ kW}$) and operates between {{t_L}} $^\\circ\\text{C}$ and {{t_H}} $^\\circ\\text{C}$ (use $T = t + 273$).",
+          "parts": [
+            {
+              "ask": "Find the Carnot refrigerator COP ($\\text{COP}_R$) and heat pump COP ($\\text{COP}_{\\text{HP}}$).",
+              "hint": "$\\text{COP}_R = T_L/(T_H - T_L)$ and $\\text{COP}_{\\text{HP}} = \\text{COP}_R + 1$.",
+              "work": "$T_L = {{t_L}} + 273 = {{T_L}}\\text{ K}$, $T_H = {{t_H}} + 273 = {{T_H}}\\text{ K}$. $\\text{COP}_R = {{T_L}}/({{T_H}} - {{T_L}}) = {{COP_R:3}}$, $\\text{COP}_{\\text{HP}} = {{COP_R:3}} + 1 = {{COP_HP:3}}$.",
+              "answers": [
+                {
+                  "label": "COP_R",
+                  "value": "COP_R",
+                  "unit": "",
+                  "dp": 3
+                },
+                {
+                  "label": "COP_HP",
+                  "value": "COP_HP",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the refrigerating capacity in TR and the condenser heat rejection $Q_H$ in kW.",
+              "hint": "$W = \\text{hp}(0.746)$, $Q_A = \\text{COP}_R \\cdot W$, $\\text{TR} = Q_A/3.516$, and $Q_H = Q_A + W$.",
+              "work": "$W = {{P_hp}}(0.746) = {{W_kW:2}}\\text{ kW}$, $Q_A = {{COP_R:3}}({{W_kW:2}}) = {{QA:2}}\\text{ kW}$, $\\text{TR} = {{QA:2}}/3.516 = {{TR:2}}\\text{ TR}$, $Q_H = {{QA:2}} + {{W_kW:2}} = {{QH:2}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "TR",
+                  "value": "TR",
+                  "unit": "TR",
+                  "dp": 2
+                },
+                {
+                  "label": "Q_H",
+                  "value": "QH",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "VCR1P5",
+          "type": "numeric",
+          "vars": {
+            "n": {
+              "pick": [
+                2,
+                4,
+                6,
+                8
+              ]
+            },
+            "N": {
+              "pick": [
+                600,
+                900,
+                1200,
+                1500
+              ]
+            },
+            "m_h": {
+              "min": 400,
+              "max": 1100,
+              "step": 50
+            },
+            "v1": {
+              "min": 0.35,
+              "max": 0.6,
+              "step": 0.02
+            },
+            "vr": {
+              "min": 2.6,
+              "max": 4.2,
+              "step": 0.2
+            },
+            "ev_pct": {
+              "min": 70,
+              "max": 90,
+              "step": 2
+            }
+          },
+          "calc": {
+            "v2": "round(v1 / vr, 4)",
+            "ev": "ev_pct / 100",
+            "c_pct": "100 * (1 - ev) / (v1 / v2 - 1)",
+            "V1_min": "(m_h / 60) * v1",
+            "VD_min": "V1_min / ev",
+            "D_m": "(VD_min / ((pi / 4) * N * n))^(1/3)",
+            "D_mm": "D_m * 1000"
+          },
+          "ensure": [
+            "c_pct >= 2.0",
+            "c_pct <= 14.0",
+            "D_mm >= 60",
+            "D_mm <= 220"
+          ],
+          "stem": "A single-acting, {{n}}-cylinder ammonia compressor with bore equal to stroke ($L = D$) runs at {{N}} rpm and handles {{m_h}} kg/h of vapor. Suction specific volume is $v_1 = {{v1:2}}\\text{ m}^3/\\text{kg}$, discharge specific volume is $v_2 = {{v2:4}}\\text{ m}^3/\\text{kg}$, and the clearance volumetric efficiency is {{ev_pct}}%.",
+          "parts": [
+            {
+              "ask": "Find the percent clearance $c$ (%).",
+              "hint": "Solve $e_v = 1 + c - c(v_1/v_2)$ for $c$.",
+              "work": "$c = (1 - {{ev:2}})/({{v1:2}}/{{v2:4}} - 1) \\times 100 = {{c_pct:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "c",
+                  "value": "c_pct",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the piston displacement $V_D$ ($\\text{m}^3/\\text{min}$) and the cylinder bore $D$ (mm).",
+              "hint": "$V_1' = (m_h/60)v_1$, $V_D = V_1'/e_v$, and $V_D = (\\pi/4)D^3 N n$.",
+              "work": "$V_1' = ({{m_h}}/60)({{v1:2}}) = {{V1_min:3}}\\text{ m}^3/\\text{min}$, $V_D = {{V1_min:3}}/{{ev:2}} = {{VD_min:3}}\\text{ m}^3/\\text{min}$, $D = [{{VD_min:3}}/((\\pi/4)({{N}})({{n}}))]^{1/3} = {{D_m:4}}\\text{ m} = {{D_mm:1}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "V_D",
+                  "value": "VD_min",
+                  "unit": "m^3/min",
+                  "dp": 3
+                },
+                {
+                  "label": "D",
+                  "value": "D_mm",
+                  "unit": "mm",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "VCR1P6",
+          "type": "numeric",
+          "vars": {
+            "QA": {
+              "min": 25,
+              "max": 90,
+              "step": 5
+            },
+            "N1": {
+              "pick": [
+                450,
+                500,
+                600,
+                720,
+                900
+              ]
+            },
+            "h1": {
+              "min": 184,
+              "max": 196,
+              "step": 2
+            },
+            "hf1": {
+              "min": 78,
+              "max": 92,
+              "step": 2
+            },
+            "dhf": {
+              "min": 3,
+              "max": 14,
+              "step": 1
+            }
+          },
+          "calc": {
+            "hf2": "hf1 + dhf",
+            "RE1": "h1 - hf1",
+            "RE2": "h1 - hf2",
+            "m1": "QA / RE1",
+            "m2": "QA / RE2",
+            "N2": "N1 * (m2 / m1)"
+          },
+          "ensure": [
+            "RE2 > 75",
+            "N2 > N1 + 10"
+          ],
+          "stem": "A reciprocating compressor delivers {{QA}} kW of refrigeration at {{N1}} rpm with suction vapor enthalpy $h_1 = {{h1}}\\text{ kJ/kg}$ and condenser saturated-liquid enthalpy $h_{f1} = {{hf1}}\\text{ kJ/kg}$. When the condensing pressure rises, the condenser exit enthalpy increases to $h_{f2} = {{hf2}}\\text{ kJ/kg}$ while the suction state and volumetric efficiency stay unchanged.",
+          "parts": [
+            {
+              "ask": "Find the initial refrigerant mass flow $m_1$ and the new mass flow $m_2$ (kg/s) needed for the same capacity.",
+              "hint": "$m = Q_A / (h_1 - h_f)$ for each condensing pressure.",
+              "work": "$m_1 = {{QA}}/({{h1}} - {{hf1}}) = {{m1:4}}\\text{ kg/s}$, $m_2 = {{QA}}/({{h1}} - {{hf2}}) = {{m2:4}}\\text{ kg/s}$.",
+              "answers": [
+                {
+                  "label": "m_1",
+                  "value": "m1",
+                  "unit": "kg/s",
+                  "dp": 4
+                },
+                {
+                  "label": "m_2",
+                  "value": "m2",
+                  "unit": "kg/s",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find the required new compressor speed $N_2$ (rpm).",
+              "hint": "At constant suction state and $e_v$, $m/N = m'/N'$.",
+              "work": "$N_2 = {{N1}}({{m2:4}}/{{m1:4}}) = {{N2:1}}\\text{ rpm}$.",
+              "answers": [
+                {
+                  "label": "N_2",
+                  "value": "N2",
+                  "unit": "rpm",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "VCR1P7",
+          "type": "numeric",
+          "vars": {
+            "QA": {
+              "min": 50,
+              "max": 140,
+              "step": 5
+            },
+            "N": {
+              "pick": [
+                900,
+                1000,
+                1200,
+                1450
+              ]
+            },
+            "r": {
+              "pick": [
+                0.8,
+                0.85,
+                0.9,
+                1.0
+              ]
+            },
+            "c_pct": {
+              "pick": [
+                4,
+                5,
+                6
+              ]
+            },
+            "h1": {
+              "min": 1455,
+              "max": 1495,
+              "step": 5
+            },
+            "dWc": {
+              "min": 215,
+              "max": 275,
+              "step": 5
+            },
+            "h3": {
+              "min": 330,
+              "max": 385,
+              "step": 5
+            },
+            "v1": {
+              "min": 0.36,
+              "max": 0.48,
+              "step": 0.02
+            },
+            "v2": {
+              "min": 0.1,
+              "max": 0.14,
+              "step": 0.01
+            }
+          },
+          "calc": {
+            "h2": "h1 + dWc",
+            "c": "c_pct / 100",
+            "m": "QA / (h1 - h3)",
+            "V1_min": "m * v1 * 60",
+            "ev": "1 + c - c * (v1 / v2)",
+            "ev_pct": "100 * ev",
+            "VD_min": "V1_min / ev",
+            "D_m": "(VD_min * r / ((pi / 4) * N * 2))^(1/3)",
+            "D_mm": "D_m * 1000",
+            "L_mm": "D_mm / r",
+            "Wc": "m * (h2 - h1)",
+            "COP": "QA / Wc"
+          },
+          "ensure": [
+            "ev_pct >= 75",
+            "ev_pct <= 93",
+            "D_mm >= 65",
+            "D_mm <= 165"
+          ],
+          "stem": "A twin-cylinder ($n = 2$), single-acting ammonia compressor with bore-to-stroke ratio $D/L = {{r:2}}$ and {{c_pct}}% clearance runs at {{N}} rpm to meet a {{QA}} kW cooling load. With subcooling and superheating, the cycle properties are $h_1 = {{h1}}\\text{ kJ/kg}$, $h_2 = {{h2}}\\text{ kJ/kg}$, $h_3 = h_4 = {{h3}}\\text{ kJ/kg}$, $v_1 = {{v1:2}}\\text{ m}^3/\\text{kg}$, and $v_2 = {{v2:2}}\\text{ m}^3/\\text{kg}$.",
+          "parts": [
+            {
+              "ask": "Find the clearance volumetric efficiency $e_v$ (%) and piston displacement $V_D$ ($\\text{m}^3/\\text{min}$).",
+              "hint": "$m = Q_A/(h_1 - h_3)$, $V_1' = 60 m v_1$, $e_v = 1 + c - c(v_1/v_2)$, and $V_D = V_1'/e_v$.",
+              "work": "$m = {{QA}}/({{h1}} - {{h3}}) = {{m:4}}\\text{ kg/s}$, $V_1' = {{m:4}}({{v1:2}})(60) = {{V1_min:3}}\\text{ m}^3/\\text{min}$, $e_v = 1 + {{c:2}} - {{c:2}}({{v1:2}}/{{v2:2}}) = {{ev:4}}$ (${{ev_pct:2}}\\%$), $V_D = {{V1_min:3}}/{{ev:4}} = {{VD_min:3}}\\text{ m}^3/\\text{min}$.",
+              "answers": [
+                {
+                  "label": "e_v",
+                  "value": "ev_pct",
+                  "unit": "%",
+                  "dp": 2
+                },
+                {
+                  "label": "V_D",
+                  "value": "VD_min",
+                  "unit": "m^3/min",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the bore $D$ and stroke $L$ in mm.",
+              "hint": "Substitute $L = D/r$ into $V_D = (\\pi/4)D^2 L N n$.",
+              "work": "$D = [{{VD_min:3}}({{r:2}})/((\\pi/4)({{N}})(2))]^{1/3} = {{D_m:4}}\\text{ m} = {{D_mm:1}}\\text{ mm}$, $L = {{D_mm:1}}/{{r:2}} = {{L_mm:1}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "D",
+                  "value": "D_mm",
+                  "unit": "mm",
+                  "dp": 1
+                },
+                {
+                  "label": "L",
+                  "value": "L_mm",
+                  "unit": "mm",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the compressor power $W_c$ (kW) and cycle COP.",
+              "hint": "$W_c = m(h_2 - h_1)$ and $\\text{COP} = Q_A / W_c$.",
+              "work": "$W_c = {{m:4}}({{h2}} - {{h1}}) = {{Wc:2}}\\text{ kW}$, $\\text{COP} = {{QA}}/{{Wc:2}} = {{COP:2}}$.",
+              "answers": [
+                {
+                  "label": "W_c",
+                  "value": "Wc",
+                  "unit": "kW",
+                  "dp": 2
+                },
+                {
+                  "label": "COP",
+                  "value": "COP",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "VCR1P8",
+          "type": "numeric",
+          "vars": {
+            "tons_ice": {
+              "min": 8,
+              "max": 30,
+              "step": 2
+            },
+            "t_w": {
+              "min": 20,
+              "max": 32,
+              "step": 1
+            },
+            "t_ice_mag": {
+              "min": 8,
+              "max": 18,
+              "step": 1
+            },
+            "loss_pct": {
+              "pick": [
+                10,
+                12,
+                15,
+                18,
+                20
+              ]
+            },
+            "h1": {
+              "min": 1425,
+              "max": 1455,
+              "step": 5
+            },
+            "dWc": {
+              "min": 260,
+              "max": 320,
+              "step": 5
+            },
+            "h3": {
+              "min": 345,
+              "max": 385,
+              "step": 5
+            }
+          },
+          "calc": {
+            "t_ice": "-t_ice_mag",
+            "h2": "h1 + dWc",
+            "m_ice": "tons_ice * 907 / 86400",
+            "q_ice": "4.187 * t_w + 335 + 2.09 * t_ice_mag",
+            "Q_prod": "m_ice * q_ice",
+            "QA": "Q_prod * (1 + loss_pct / 100)",
+            "TR": "QA / 3.516",
+            "m_ref": "QA / (h1 - h3)",
+            "Wc": "m_ref * (h2 - h1)"
+          },
+          "ensure": [
+            "TR > 10",
+            "Wc > 5"
+          ],
+          "stem": "An ammonia ice plant makes {{tons_ice}} short tons of ice per 24-hour day (1 short ton = 907 kg) at {{t_ice}} $^\\circ\\text{C}$ from water at {{t_w}} $^\\circ\\text{C}$, with {{loss_pct}}% miscellaneous losses. Use $c_w = 4.187\\text{ kJ/(kg}\\cdot\\text{K)}$, $L = 335\\text{ kJ/kg}$, and $c_{\\text{ice}} = 2.09\\text{ kJ/(kg}\\cdot\\text{K)}$. The ammonia cycle has $h_1 = {{h1}}\\text{ kJ/kg}$, $h_2 = {{h2}}\\text{ kJ/kg}$, and $h_3 = h_4 = {{h3}}\\text{ kJ/kg}$.",
+          "parts": [
+            {
+              "ask": "Find the heat removed per kg of ice $q$ (kJ/kg) and the required plant capacity in TR.",
+              "hint": "$q = c_w(t_w - 0) + L + c_{\\text{ice}}(0 - t_{\\text{ice}})$, then scale by $m_{\\text{ice}}$ and $(1 + \\text{loss})$.",
+              "work": "$q = 4.187({{t_w}}) + 335 + 2.09({{t_ice_mag}}) = {{q_ice:2}}\\text{ kJ/kg}$. $m_{\\text{ice}} = {{tons_ice}}(907)/86400 = {{m_ice:4}}\\text{ kg/s}$. $Q_A = {{m_ice:4}}({{q_ice:2}})(1 + {{loss_pct}}/100) = {{QA:2}}\\text{ kW}$, $\\text{TR} = {{QA:2}}/3.516 = {{TR:2}}\\text{ TR}$.",
+              "answers": [
+                {
+                  "label": "q",
+                  "value": "q_ice",
+                  "unit": "kJ/kg",
+                  "dp": 2
+                },
+                {
+                  "label": "TR",
+                  "value": "TR",
+                  "unit": "TR",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the ammonia mass flow rate $m_{\\text{ref}}$ (kg/s) and compressor power $W_c$ (kW).",
+              "hint": "$m_{\\text{ref}} = Q_A / (h_1 - h_3)$ and $W_c = m_{\\text{ref}}(h_2 - h_1)$.",
+              "work": "$m_{\\text{ref}} = {{QA:2}}/({{h1}} - {{h3}}) = {{m_ref:4}}\\text{ kg/s}$, $W_c = {{m_ref:4}}({{h2}} - {{h1}}) = {{Wc:2}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "m_ref",
+                  "value": "m_ref",
+                  "unit": "kg/s",
+                  "dp": 4
+                },
+                {
+                  "label": "W_c",
+                  "value": "Wc",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "VCR1T1",
+          "type": "recall",
+          "ask": "Refrigeration",
+          "reveal": "The process of removing heat from a space or substance to keep it below the surrounding temperature."
+        },
+        {
+          "id": "VCR1T2",
+          "type": "recall",
+          "ask": "Compressor (and its three main types)",
+          "reveal": "The heart of the vapor-compression system that raises low-pressure vapor from the evaporator to condenser pressure. Reciprocating and rotary compressors are positive-displacement machines, while centrifugal compressors act by centrifugal force."
+        },
+        {
+          "id": "VCR1T3",
+          "type": "recall",
+          "ask": "Condenser",
+          "reveal": "A heat exchanger that receives superheated discharge vapor from the compressor, removes its superheat, and liquefies it by rejecting heat to air or water."
+        },
+        {
+          "id": "VCR1T4",
+          "type": "recall",
+          "ask": "Expansion valve",
+          "reveal": "The throttling device that drops liquid refrigerant pressure from condenser pressure to evaporator pressure at constant enthalpy ($h_4 = h_3$) and meters flow into the evaporator."
+        },
+        {
+          "id": "VCR1T5",
+          "type": "recall",
+          "ask": "Evaporator",
+          "reveal": "A heat exchanger in which the cold boiling refrigerant absorbs heat from the air, water, brine, or product being cooled."
+        },
+        {
+          "id": "VCR1T6",
+          "type": "recall",
+          "ask": "Ton of refrigeration (TR)",
+          "reveal": "The rate of heat removal needed to freeze 1 short ton (2000 lb or 907 kg) of water at $0\\ ^\\circ\\text{C}$ in 24 hours: $3.516\\text{ kW} = 12{,}000\\text{ Btu/h} = 211\\text{ kJ/min}$."
+        },
+        {
+          "id": "VCR1T7",
+          "type": "recall",
+          "ask": "Quality after expansion ($x$)",
+          "reveal": "The mass fraction of liquid refrigerant that flashes into vapor during constant-enthalpy throttling through the expansion valve, $x = (h_3 - h_f)/h_{fg}$."
+        },
+        {
+          "id": "VCR1T8",
+          "type": "recall",
+          "ask": "Condenser approach",
+          "reveal": "The temperature difference between the condensing refrigerant temperature and the leaving cooling-water temperature ($t_{\\text{cond}} = t_{\\text{out}} + \\text{approach}$)."
+        },
+        {
+          "id": "VCR1T9",
+          "type": "recall",
+          "ask": "Subcooling",
+          "reveal": "Cooling liquid refrigerant below its saturation temperature before the expansion valve; it increases refrigerating effect and COP while reducing liquid-line flashing."
+        },
+        {
+          "id": "VCR1T10",
+          "type": "recall",
+          "ask": "Clearance factor ($c$)",
+          "reveal": "The ratio of cylinder clearance volume to piston displacement ($c = V_{\\text{clearance}}/V_D$), which causes re-expansion of trapped high-pressure vapor and lowers volumetric efficiency."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "VCR1C1",
+          "type": "recall",
+          "ask": "Name the four processes of the standard (simple) vapor-compression cycle in order from state 1 to state 4.",
+          "reveal": "1 to 2: reversible adiabatic (isentropic) compression from saturated vapor to condenser pressure; 2 to 3: constant-pressure desuperheating and condensation to saturated liquid; 3 to 4: irreversible constant-enthalpy throttling; 4 to 1: constant-pressure evaporation to saturated vapor."
+        },
+        {
+          "id": "VCR1C2",
+          "type": "recall",
+          "ask": "Why is $h_4 = h_3$ across the expansion valve, and is this process reversible?",
+          "reveal": "The expansion valve is an adiabatic throttle with zero shaft work and negligible kinetic-energy change, so enthalpy stays constant ($h_4 = h_3$). It is irreversible ($s_4 > s_3$)."
+        },
+        {
+          "id": "VCR1C3",
+          "type": "recall",
+          "ask": "For the same temperature limits $T_L$ and $T_H$, why is the reversed Carnot heat pump COP always 1 greater than the refrigerator COP?",
+          "reveal": "By the First Law, $Q_H = Q_L + W$. Dividing both sides by $W$ gives $\\text{COP}_{\\text{HP}} = Q_H/W = Q_L/W + 1 = \\text{COP}_R + 1$."
+        },
+        {
+          "id": "VCR1C4",
+          "type": "recall",
+          "ask": "How does liquid subcooling affect refrigerating effect, compressor work per kg, and COP?",
+          "reveal": "Subcooling lowers $h_3 = h_4$, which raises refrigerating effect ($h_1 - h_{4'}$). Because compressor suction state 1 is unchanged, work per kg ($h_2 - h_1$) stays the same, so COP increases."
+        },
+        {
+          "id": "VCR1C5",
+          "type": "recall",
+          "ask": "Contrast suction-vapor superheating with useful cooling against superheating without useful cooling.",
+          "reveal": "With useful cooling (inside the refrigerated space), RE rises, but compressor work per kg and suction specific volume also rise, reducing capacity per unit displacement. Without useful cooling (picked up in the suction line outside the space), RE does not increase at all, so both capacity and COP drop."
+        },
+        {
+          "id": "VCR1C6",
+          "type": "recall",
+          "ask": "If condenser pressure rises while cooling capacity, suction state, and volumetric efficiency stay fixed, must the compressor speed up or slow down?",
+          "reveal": "It must speed up. Higher condensing pressure raises $h_3 = h_4$, lowering refrigerating effect ($h_1 - h_4$), so more refrigerant mass flow is needed for the same capacity."
+        },
+        {
+          "id": "VCR1C7",
+          "type": "recall",
+          "ask": "Why does 1 ton of refrigeration equal $3.516\\text{ kW}$, and what mass does '20 tons of ice per day' represent on Philippine ME board problems?",
+          "reveal": "Freezing 1 short ton ($2000\\text{ lb} = 907\\text{ kg}$) of water at $0\\ ^\\circ\\text{C}$ ($L = 144\\text{ Btu/lb}$) in 24 hours takes $12{,}000\\text{ Btu/h} = 3.516\\text{ kW}$. Thus 20 tons of ice per day means $20 \\times 907 = 18{,}140\\text{ kg/day}$."
+        },
+        {
+          "id": "VCR1C8",
+          "type": "recall",
+          "ask": "How do you convert a condenser or evaporator temperature difference of $18\\ ^\\circ\\text{F}$ into $^\\circ\\text{C}$?",
+          "reveal": "Multiply by $5/9$ only, with no 32 offset: $18 \\times (5/9) = 10\\ ^\\circ\\text{C}$."
+        }
+      ]
+    }
+  ]
+}

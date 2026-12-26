@@ -1,0 +1,1040 @@
+{
+  "id": "thermo2-vapor-and-combined-power-cycles",
+  "title": "Vapor and Combined Power Cycles",
+  "lesson": "Vapor and Combined Power Cycles",
+  "subject": "Thermodynamics 2",
+  "reviewer": "Vapor and Combined Power Cycles - Reviewer",
+  "solvingGuide": "## Spot it\n- Simple Rankine: boiler pressure $P_1$ and temperature $T_1$, condenser pressure $P_2$, optionally $\\eta_T$ and $\\eta_P$.\n- Reheat: partial HP expansion to $P_2$, constant-pressure reheat to $T_3$, LP expansion to $P_{\\text{cond}}$.\n- Regenerative: bleed or extraction fraction $m$ or $y$, open feedwater heater (OFWH) or closed feedwater heater (CFWH, cascaded backward or pumped forward).\n- Cogeneration / Combined cycle: back-pressure turbine, process steam $\\dot{Q}_p$, utilization factor $\\varepsilon_u$, or gas turbine exhausting into an HRSG.\n\n## 3-Minute Steps\n1. Fix states in order: turbine inlet from $(P, T)$; condenser and OFWH exits as saturated liquid ($h_f, v_f$); pump exits via $w_{P,s} = v_{\\text{in}}(P_{\\text{out}} - P_{\\text{in}})$ (kPa times $\\text{m}^3/\\text{kg}$ gives kJ/kg) and $h_{\\text{out}} = h_{\\text{in}} + w_P$.\n2. Fix turbine exits using $s = \\text{const}$: always compare $s$ against $s_g$ at the exit pressure first. If $s \\le s_g$, find $x = (s - s_f)/s_{fg}$ and $h = h_f + x h_{fg}$; if $s > s_g$, interpolate on $s$ in the superheated table. Apply $e_t$ and $e_p$ when given.\n3. For regenerative cycles, solve heater energy balances from the highest-pressure heater down, weight every turbine, pump, reheat, and condenser term by its actual mass fraction, and verify $Q_A - Q_R = W_T - W_P$.\n4. For combined cycles, balance the HRSG ($\\dot{m}_g c_p (T_{g,\\text{in}} - T_{\\text{stack}}) = \\dot{m}_s (h_{\\text{steam}} - h_{\\text{feed}})$) to get $\\dot{m}_s$, then compute $\\eta_{CC} = (\\dot{W}_G + \\dot{W}_S)/\\dot{Q}_{\\text{in},G}$.\n\n## Traps\n- Applying $x = (s - s_f)/s_{fg}$ when $s > s_g$ (superheated exit).\n- Omitting reheater heat $(h_3 - h_2)$ from $Q_{\\text{total}}$ when computing efficiency.\n- Misplacing mass fractions: extraction before the reheater leaves $(1 - m)$ in the reheater; extraction after leaves $1$.\n- Inverting isentropic efficiency: turbine is actual over ideal ($W_{T,a} = e_t W_{T,s}$), pump is ideal over actual ($W_{P,a} = W_{P,s}/e_p$).\n- Dropping the cascaded-drain term in a backward CFWH or skipping the mixing junction in a pumped-forward CFWH.\n- Using the wrong $T_H$ in $\\eta_C = 1 - T_L/T_H$: always use the highest cycle temperature (in K), which may be the reheat exit.\n\n## Sanity check\n- Rankine pump work is about $1\\%$ to $2\\%$ of turbine work ($BWR \\approx 0.01$ to $0.02$).\n- Simple Rankine efficiency is typically $28\\%$ to $42\\%$; each extraction fraction $y_k$ is typically $0.05$ to $0.25$.\n- First-law closure must hold on every cycle: $Q_A - Q_R = W_T - W_P$.\n- Combined-cycle efficiency must exceed both $\\eta_G$ and $\\eta_S$, typically $45\\%$ to $60\\%$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "VPC1F1",
+          "type": "recall",
+          "ask": "Quality $x$ from entropy (or enthalpy) and mixture property $\\phi$ inside the vapor dome",
+          "reveal": "$$x = \\frac{s - s_f}{s_{fg}} = \\frac{h - h_f}{h_{fg}}, \\qquad \\phi = \\phi_f + x\\phi_{fg}$$ Applies only in the wet region ($s_f \\le s \\le s_g$); always check $s$ against $s_g$ first."
+        },
+        {
+          "id": "VPC1F2",
+          "type": "recall",
+          "ask": "Linear interpolation factor $f$ and interpolated property $\\psi$ between bracketing table rows",
+          "reveal": "$$f = \\frac{\\phi - \\phi_1}{\\phi_2 - \\phi_1}, \\qquad \\psi = \\psi_1 + f(\\psi_2 - \\psi_1)$$ Form $f$ on the given property $\\phi$ and apply the same $f$ to every other column."
+        },
+        {
+          "id": "VPC1F3",
+          "type": "recall",
+          "ask": "Incompressible liquid isentropic pump work $w_{P,s}$ and pump exit enthalpy $h_{\\text{out}}$",
+          "reveal": "$$w_{P,s} \\approx v_{\\text{in}}(P_{\\text{out}} - P_{\\text{in}}), \\qquad h_{\\text{out}} = h_{\\text{in}} + w_P$$ With $v_{\\text{in}}$ in $\\text{m}^3/\\text{kg}$ and $P$ in kPa, $w_P$ is directly in kJ/kg."
+        },
+        {
+          "id": "VPC1F4",
+          "type": "recall",
+          "ask": "Simple ideal Rankine cycle (states 1 to 4): $Q_A$, $Q_R$, $W_T$, $W_{\\text{net}}$, and $e_{th}$",
+          "reveal": "$$Q_A = h_1 - h_4, \\quad Q_R = h_2 - h_3, \\quad W_T = h_1 - h_2, \\quad W_{\\text{net}} = W_T - W_P = Q_A - Q_R, \\quad e_{th} = \\frac{W_{\\text{net}}}{Q_A}$$ First-law check: $W_T - W_P$ must equal $Q_A - Q_R$."
+        },
+        {
+          "id": "VPC1F5",
+          "type": "recall",
+          "ask": "Actual turbine work $W_{T,a}$, actual exhaust enthalpy $h_{2a}$, actual pump work $W_{P,a}$, and actual pump exit $h_{4a}$",
+          "reveal": "$$W_{T,a} = e_t(h_1 - h_{2s}), \\quad h_{2a} = h_1 - W_{T,a}, \\quad W_{P,a} = \\frac{W_{P,s}}{e_p}, \\quad h_{4a} = h_3 + W_{P,a}$$ Turbine efficiency multiplies ideal work; pump efficiency divides ideal work."
+        },
+        {
+          "id": "VPC1F6",
+          "type": "recall",
+          "ask": "Back work ratio ($BWR$), work ratio ($WR$), steam rate ($SR$), and heat rate ($HR$)",
+          "reveal": "$$BWR = \\frac{W_P}{W_T}, \\quad WR = \\frac{W_{\\text{net}}}{W_T} = 1 - BWR, \\quad SR = \\frac{3600}{W_{\\text{net}}}\\text{ (kg/kWh)}, \\quad HR = \\frac{3600}{e_{th}}\\text{ (kJ/kWh)}$$ In US units: $SR = 2545/W_{\\text{net}}$ (lbm/(hp$\\cdot$h)) and $HR = 3412/e_{th}$ (Btu/kWh)."
+        },
+        {
+          "id": "VPC1F7",
+          "type": "recall",
+          "ask": "Rankine engine thermal efficiency ($e_e$), Carnot efficiency ($\\eta_C$), and second-law efficiency ($\\eta_{II}$)",
+          "reveal": "$$e_e = \\frac{W_T}{h_1 - h_{f2}}, \\qquad \\eta_C = 1 - \\frac{T_L}{T_H}, \\qquad \\eta_{II} = \\frac{e_{th}}{\\eta_C}$$ Use absolute temperatures (K) with $T_H$ equal to the highest temperature in the cycle and $T_L$ equal to condenser $T_{\\text{sat}}$."
+        },
+        {
+          "id": "VPC1F8",
+          "type": "recall",
+          "ask": "Ideal reheat cycle (1 HP in, 2 HP out, 3 reheat out, 4 LP out, 5 cond. out, 6 pump out): $W_T$, $Q_{\\text{total}}$, and $Q_R$",
+          "reveal": "$$W_T = (h_1 - h_2) + (h_3 - h_4), \\quad Q_{\\text{total}} = (h_1 - h_6) + (h_3 - h_2), \\quad Q_R = h_4 - h_5$$ Cycle efficiency divides $W_{\\text{net}} = W_T - W_P$ by $Q_{\\text{total}}$ (boiler plus reheater)."
+        },
+        {
+          "id": "VPC1F9",
+          "type": "recall",
+          "ask": "Open feedwater heater (OFWH) extraction mass fraction $y$ for a heater discharging flow $G$ (and for $G = 1$)",
+          "reveal": "$$y = \\frac{G(h_{\\text{out}} - h_{\\text{liq,in}})}{h_{\\text{bled}} - h_{\\text{liq,in}}}, \\qquad \\text{for } G = 1:\\ y = \\frac{h_{\\text{out}} - h_{\\text{liq,in}}}{h_{\\text{bled}} - h_{\\text{liq,in}}}$$ Derived from the steady-flow energy balance $y h_{\\text{bled}} + (G - y) h_{\\text{liq,in}} = G h_{\\text{out}}$."
+        },
+        {
+          "id": "VPC1F10",
+          "type": "recall",
+          "ask": "Two closed feedwater heaters with drains cascaded backward: $y_1$, $y_2$, and the steam-trap relation",
+          "reveal": "$$y_1 = \\frac{h_8 - h_7}{h_2 - h_{11}}, \\qquad y_2 = \\frac{(h_7 - h_6) - y_1(h_{11} - h_9)}{h_3 - h_9}, \\qquad h_{12} = h_{11}$$ Solve $y_1$ first; the subtracted term $y_1(h_{11} - h_9)$ accounts for heat supplied by the cascaded HP drain."
+        },
+        {
+          "id": "VPC1F11",
+          "type": "recall",
+          "ask": "Two closed feedwater heaters with drains pumped forward: $y_1$, $y_2$, and the HP mixing junction",
+          "reveal": "$$y_1 = \\frac{h_9 - h_8}{(h_2 - h_{11}) + (h_9 - h_8)}, \\quad y_2 = \\frac{(1 - y_1)(h_7 - h_6)}{(h_3 - h_{13}) + (h_7 - h_6)}, \\quad h_{10} = (1 - y_1)h_9 + y_1 h_{12}$$ The boiler inlet is the mixed state $h_{10}$, not $h_9$."
+        },
+        {
+          "id": "VPC1F12",
+          "type": "recall",
+          "ask": "Cogeneration utilization factor $\\varepsilon_u$, HRSG energy balance, and combined-cycle efficiency upper bound $\\eta_{CC}$",
+          "reveal": "$$\\varepsilon_u = \\frac{W_{\\text{net}} + Q_p}{Q_{\\text{in}}}, \\quad \\dot{m}_g c_p(T_{g,\\text{in}} - T_{\\text{stack}}) = \\dot{m}_s(h_{\\text{steam}} - h_{\\text{feed}}), \\quad \\eta_{CC} = \\eta_G + \\eta_S - \\eta_G \\eta_S$$ Actual combined-cycle efficiency is $\\eta_{CC} = (\\dot{W}_G + \\dot{W}_S)/\\dot{Q}_{\\text{in},G}$."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "VPC1P1",
+          "type": "numeric",
+          "vars": {
+            "P1": {
+              "min": 6.0,
+              "max": 15.0,
+              "step": 0.5
+            },
+            "T1": {
+              "min": 500,
+              "max": 620,
+              "step": 10
+            },
+            "h1": {
+              "min": 3380,
+              "max": 3660,
+              "step": 5
+            },
+            "s1": {
+              "min": 6.55,
+              "max": 7.05,
+              "step": 0.01
+            }
+          },
+          "calc": {
+            "P2": "200",
+            "Tsat2": "120.21",
+            "vf2": "0.001061",
+            "hf2": "504.68",
+            "hfg2": "2201.56",
+            "sf2": "1.5301",
+            "sfg2": "5.5968",
+            "x2": "(s1 - sf2) / sfg2",
+            "h2": "hf2 + x2 * hfg2",
+            "WP": "vf2 * (P1 * 1000 - P2)",
+            "h4": "hf2 + WP",
+            "WT": "h1 - h2",
+            "Wnet": "WT - WP",
+            "QA": "h1 - h4",
+            "ec_pct": "100 * Wnet / QA",
+            "ee_pct": "100 * WT / (h1 - hf2)",
+            "etaC": "1 - (Tsat2 + 273.15) / (T1 + 273.15)",
+            "eta2_pct": "ec_pct / etaC"
+          },
+          "ensure": [
+            "x2 > 0.85",
+            "x2 < 0.99",
+            "WT > 700",
+            "WT < 1200",
+            "ec_pct > 25",
+            "ec_pct < 42",
+            "eta2_pct > 45",
+            "eta2_pct < 80"
+          ],
+          "stem": "In an ideal simple Rankine cycle, steam enters the turbine at {{P1:1}} MPa and {{T1}} °C with $h_1 = {{h1:1}}\\text{ kJ/kg}$ and $s_1 = {{s1:4}}\\text{ kJ/(kg}\\cdot\\text{K)}$, and exhausts to a condenser at $P_2 = 0.2\\text{ MPa}$ ($T_{\\text{sat}} = 120.21\\ ^\\circ\\text{C}$, $v_f = 0.001061\\text{ m}^3/\\text{kg}$, $h_f = 504.68\\text{ kJ/kg}$, $h_{fg} = 2201.56\\text{ kJ/kg}$, $s_f = 1.5301\\text{ kJ/(kg}\\cdot\\text{K)}$, $s_{fg} = 5.5968\\text{ kJ/(kg}\\cdot\\text{K)}$).",
+          "parts": [
+            {
+              "ask": "Find the turbine exhaust quality $x_2$ and exhaust enthalpy $h_2$ (kJ/kg).",
+              "hint": "$x_2 = (s_1 - s_f)/s_{fg}$ and $h_2 = h_f + x_2 h_{fg}$",
+              "work": "$x_2 = ({{s1:4}} - 1.5301)/5.5968 = {{x2:4}}$, $h_2 = 504.68 + ({{x2:4}})(2201.56) = {{h2:1}}\\text{ kJ/kg}$",
+              "answers": [
+                {
+                  "label": "x_2",
+                  "value": "x2",
+                  "unit": "",
+                  "dp": 4
+                },
+                {
+                  "label": "h_2",
+                  "value": "h2",
+                  "unit": "kJ/kg",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the pump work $W_P$, turbine work $W_T$, and net work $W_{\\text{net}}$ (all in kJ/kg).",
+              "hint": "$W_P = v_f(P_1 - P_2)$, $W_T = h_1 - h_2$, $W_{\\text{net}} = W_T - W_P$",
+              "work": "$W_P = 0.001061({{P1:1}}\\times 1000 - 200) = {{WP:2}}\\text{ kJ/kg}$, $W_T = {{h1:1}} - {{h2:1}} = {{WT:1}}\\text{ kJ/kg}$, $W_{\\text{net}} = {{WT:1}} - {{WP:2}} = {{Wnet:1}}\\text{ kJ/kg}$",
+              "answers": [
+                {
+                  "label": "W_P",
+                  "value": "WP",
+                  "unit": "kJ/kg",
+                  "dp": 2
+                },
+                {
+                  "label": "W_T",
+                  "value": "WT",
+                  "unit": "kJ/kg",
+                  "dp": 1
+                },
+                {
+                  "label": "W_{net}",
+                  "value": "Wnet",
+                  "unit": "kJ/kg",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the cycle thermal efficiency $e_c$, Rankine engine efficiency $e_e$, and second-law efficiency $\\eta_{II}$ (all in %).",
+              "hint": "$e_c = W_{\\text{net}}/(h_1 - h_4)$, $e_e = W_T/(h_1 - h_{f2})$, $\\eta_{II} = e_c / (1 - T_L/T_H)$",
+              "work": "$h_4 = 504.68 + {{WP:2}} = {{h4:2}}\\text{ kJ/kg}$, $Q_A = {{h1:1}} - {{h4:2}} = {{QA:1}}\\text{ kJ/kg}$, $e_c = {{ec_pct:2}}\\%$, $e_e = {{ee_pct:2}}\\%$, $\\eta_{II} = {{eta2_pct:2}}\\%$",
+              "answers": [
+                {
+                  "label": "e_c",
+                  "value": "ec_pct",
+                  "unit": "%",
+                  "dp": 2
+                },
+                {
+                  "label": "e_e",
+                  "value": "ee_pct",
+                  "unit": "%",
+                  "dp": 2
+                },
+                {
+                  "label": "\\eta_{II}",
+                  "value": "eta2_pct",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "VPC1P2",
+          "type": "numeric",
+          "vars": {
+            "h1": {
+              "min": 3350,
+              "max": 3650,
+              "step": 10
+            },
+            "h2s": {
+              "min": 2450,
+              "max": 2700,
+              "step": 10
+            },
+            "h3": {
+              "pick": [
+                191.81,
+                251.4,
+                340.54,
+                417.5,
+                504.68
+              ]
+            },
+            "WPs": {
+              "min": 6.0,
+              "max": 16.0,
+              "step": 0.4
+            },
+            "et": {
+              "min": 0.78,
+              "max": 0.9,
+              "step": 0.01
+            },
+            "ep": {
+              "min": 0.72,
+              "max": 0.88,
+              "step": 0.02
+            }
+          },
+          "calc": {
+            "WTa": "et * (h1 - h2s)",
+            "h2a": "h1 - WTa",
+            "WPa": "WPs / ep",
+            "h4a": "h3 + WPa",
+            "QA": "h1 - h4a",
+            "Wnet": "WTa - WPa",
+            "eth_pct": "100 * Wnet / QA",
+            "HR": "3600 / (Wnet / QA)"
+          },
+          "ensure": [
+            "WTa > 600",
+            "WTa < 1150",
+            "eth_pct > 20",
+            "eth_pct < 42"
+          ],
+          "stem": "An actual Rankine cycle has turbine inlet enthalpy $h_1 = {{h1:1}}\\text{ kJ/kg}$, isentropic turbine exit enthalpy $h_{2s} = {{h2s:1}}\\text{ kJ/kg}$, condenser saturated-liquid exit $h_3 = {{h3:2}}\\text{ kJ/kg}$, and isentropic pump work $W_{P,s} = {{WPs:2}}\\text{ kJ/kg}$. The turbine isentropic efficiency is $e_t = {{et:2}}$ and the pump isentropic efficiency is $e_p = {{ep:2}}$.",
+          "parts": [
+            {
+              "ask": "Find the actual turbine work $W_{T,a}$ and actual exhaust enthalpy $h_{2a}$ (in kJ/kg).",
+              "hint": "$W_{T,a} = e_t(h_1 - h_{2s})$ and $h_{2a} = h_1 - W_{T,a}$",
+              "work": "$W_{T,a} = ({{et:2}})({{h1:1}} - {{h2s:1}}) = {{WTa:1}}\\text{ kJ/kg}$, $h_{2a} = {{h1:1}} - {{WTa:1}} = {{h2a:1}}\\text{ kJ/kg}$",
+              "answers": [
+                {
+                  "label": "W_{T,a}",
+                  "value": "WTa",
+                  "unit": "kJ/kg",
+                  "dp": 1
+                },
+                {
+                  "label": "h_{2a}",
+                  "value": "h2a",
+                  "unit": "kJ/kg",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the actual pump work $W_{P,a}$ and actual net cycle work $W_{\\text{net}}$ (in kJ/kg).",
+              "hint": "$W_{P,a} = W_{P,s}/e_p$ and $W_{\\text{net}} = W_{T,a} - W_{P,a}$",
+              "work": "$W_{P,a} = {{WPs:2}}/{{ep:2}} = {{WPa:2}}\\text{ kJ/kg}$, $W_{\\text{net}} = {{WTa:1}} - {{WPa:2}} = {{Wnet:1}}\\text{ kJ/kg}$",
+              "answers": [
+                {
+                  "label": "W_{P,a}",
+                  "value": "WPa",
+                  "unit": "kJ/kg",
+                  "dp": 2
+                },
+                {
+                  "label": "W_{net}",
+                  "value": "Wnet",
+                  "unit": "kJ/kg",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the actual cycle thermal efficiency $e_{th}$ (%) and heat rate $HR$ (kJ/kWh).",
+              "hint": "$h_{4a} = h_3 + W_{P,a}$, $Q_A = h_1 - h_{4a}$, $e_{th} = W_{\\text{net}}/Q_A$, $HR = 3600/e_{th}$",
+              "work": "$h_{4a} = {{h3:2}} + {{WPa:2}} = {{h4a:2}}\\text{ kJ/kg}$, $Q_A = {{QA:1}}\\text{ kJ/kg}$, $e_{th} = {{eth_pct:2}}\\%$, $HR = {{HR:0}}\\text{ kJ/kWh}$",
+              "answers": [
+                {
+                  "label": "e_{th}",
+                  "value": "eth_pct",
+                  "unit": "%",
+                  "dp": 2
+                },
+                {
+                  "label": "HR",
+                  "value": "HR",
+                  "unit": "kJ/kWh",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "VPC1P3",
+          "type": "numeric",
+          "vars": {
+            "P1": {
+              "min": 5.0,
+              "max": 12.0,
+              "step": 0.5
+            },
+            "h1": {
+              "min": 3250,
+              "max": 3550,
+              "step": 10
+            },
+            "h2": {
+              "min": 2720,
+              "max": 2920,
+              "step": 10
+            },
+            "h3": {
+              "min": 3320,
+              "max": 3560,
+              "step": 10
+            },
+            "s3": {
+              "min": 7.25,
+              "max": 7.85,
+              "step": 0.02
+            }
+          },
+          "calc": {
+            "P5": "20",
+            "v5": "0.001017",
+            "h5": "251.40",
+            "hfg5": "2357.55",
+            "sf5": "0.8320",
+            "sfg5": "7.0753",
+            "x4": "(s3 - sf5) / sfg5",
+            "h4": "h5 + x4 * hfg5",
+            "WP": "v5 * (P1 * 1000 - P5)",
+            "h6": "h5 + WP",
+            "Qtot": "(h1 - h6) + (h3 - h2)",
+            "WT": "(h1 - h2) + (h3 - h4)",
+            "Wnet": "WT - WP",
+            "ec_pct": "100 * Wnet / Qtot",
+            "SR": "3600 / Wnet"
+          },
+          "ensure": [
+            "h1 - h2 > 380",
+            "h3 - h2 > 450",
+            "x4 > 0.88",
+            "x4 < 0.995",
+            "WT > 1100",
+            "ec_pct > 33",
+            "ec_pct < 45"
+          ],
+          "stem": "In an ideal reheat Rankine cycle, steam leaves the boiler at $P_1 = {{P1:1}}\\text{ MPa}$ with $h_1 = {{h1:1}}\\text{ kJ/kg}$, expands in the HP turbine to $h_2 = {{h2:1}}\\text{ kJ/kg}$, and is reheated at constant pressure to $h_3 = {{h3:1}}\\text{ kJ/kg}$, $s_3 = {{s3:4}}\\text{ kJ/(kg}\\cdot\\text{K)}$. The LP turbine expands isentropically to a $20\\text{ kPa}$ condenser ($v_f = 0.001017\\text{ m}^3/\\text{kg}$, $h_f = 251.40\\text{ kJ/kg}$, $h_{fg} = 2357.55\\text{ kJ/kg}$, $s_f = 0.8320\\text{ kJ/(kg}\\cdot\\text{K)}$, $s_{fg} = 7.0753\\text{ kJ/(kg}\\cdot\\text{K)}$).",
+          "parts": [
+            {
+              "ask": "Find the LP turbine exhaust quality $x_4$ and enthalpy $h_4$ (kJ/kg).",
+              "hint": "$x_4 = (s_3 - s_f)/s_{fg}$ and $h_4 = h_f + x_4 h_{fg}$",
+              "work": "$x_4 = ({{s3:4}} - 0.8320)/7.0753 = {{x4:4}}$, $h_4 = 251.40 + ({{x4:4}})(2357.55) = {{h4:1}}\\text{ kJ/kg}$",
+              "answers": [
+                {
+                  "label": "x_4",
+                  "value": "x4",
+                  "unit": "",
+                  "dp": 4
+                },
+                {
+                  "label": "h_4",
+                  "value": "h4",
+                  "unit": "kJ/kg",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the total heat added $Q_{\\text{total}}$ and total turbine work $W_T$ (in kJ/kg).",
+              "hint": "$W_P = v_5(P_1 - P_5)$, $h_6 = h_5 + W_P$, $Q_{\\text{total}} = (h_1 - h_6) + (h_3 - h_2)$, $W_T = (h_1 - h_2) + (h_3 - h_4)$",
+              "work": "$W_P = {{WP:2}}\\text{ kJ/kg}$, $h_6 = {{h6:2}}\\text{ kJ/kg}$, $Q_{\\text{total}} = ({{h1:1}} - {{h6:2}}) + ({{h3:1}} - {{h2:1}}) = {{Qtot:1}}\\text{ kJ/kg}$, $W_T = {{WT:1}}\\text{ kJ/kg}$",
+              "answers": [
+                {
+                  "label": "Q_{total}",
+                  "value": "Qtot",
+                  "unit": "kJ/kg",
+                  "dp": 1
+                },
+                {
+                  "label": "W_T",
+                  "value": "WT",
+                  "unit": "kJ/kg",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the net cycle work $W_{\\text{net}}$ (kJ/kg), cycle thermal efficiency $e_c$ (%), and ideal steam rate $SR$ (kg/kWh).",
+              "hint": "$W_{\\text{net}} = W_T - W_P$, $e_c = W_{\\text{net}}/Q_{\\text{total}}$, $SR = 3600/W_{\\text{net}}$",
+              "work": "$W_{\\text{net}} = {{WT:1}} - {{WP:2}} = {{Wnet:1}}\\text{ kJ/kg}$, $e_c = {{ec_pct:2}}\\%$, $SR = 3600/{{Wnet:1}} = {{SR:3}}\\text{ kg/kWh}$",
+              "answers": [
+                {
+                  "label": "W_{net}",
+                  "value": "Wnet",
+                  "unit": "kJ/kg",
+                  "dp": 1
+                },
+                {
+                  "label": "e_c",
+                  "value": "ec_pct",
+                  "unit": "%",
+                  "dp": 2
+                },
+                {
+                  "label": "SR",
+                  "value": "SR",
+                  "unit": "kg/kWh",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "VPC1P4",
+          "type": "numeric",
+          "vars": {
+            "P1": {
+              "min": 10.0,
+              "max": 18.0,
+              "step": 1.0
+            },
+            "h1": {
+              "min": 3450,
+              "max": 3650,
+              "step": 10
+            },
+            "h2": {
+              "min": 2780,
+              "max": 2980,
+              "step": 10
+            },
+            "h3": {
+              "min": 2050,
+              "max": 2250,
+              "step": 10
+            }
+          },
+          "calc": {
+            "P2": "1200",
+            "P4": "10",
+            "h4": "191.81",
+            "v4": "0.001010",
+            "h6": "798.50",
+            "v6": "0.001139",
+            "WP1": "v4 * (P2 - P4)",
+            "h5": "h4 + WP1",
+            "WP2": "v6 * (P1 * 1000 - P2)",
+            "h7": "h6 + WP2",
+            "m": "(h6 - h5) / (h2 - h5)",
+            "WT": "(h1 - h2) + (1 - m) * (h2 - h3)",
+            "WP": "(1 - m) * WP1 + WP2",
+            "Wnet": "WT - WP",
+            "QA": "h1 - h7",
+            "et_pct": "100 * Wnet / QA",
+            "WR": "Wnet / WT"
+          },
+          "ensure": [
+            "h1 - h2 > 500",
+            "h2 - h3 > 600",
+            "m > 0.18",
+            "m < 0.28",
+            "et_pct > 40",
+            "et_pct < 52"
+          ],
+          "stem": "An ideal regenerative Rankine cycle with one open feedwater heater operates at boiler pressure $P_1 = {{P1:1}}\\text{ MPa}$, bleed pressure $P_2 = 1.2\\text{ MPa}$, and condenser pressure $P_4 = 10\\text{ kPa}$. Steam enters the turbine at $h_1 = {{h1:1}}\\text{ kJ/kg}$, is bled at $h_2 = {{h2:1}}\\text{ kJ/kg}$, and exhausts to the condenser at $h_3 = {{h3:1}}\\text{ kJ/kg}$. Saturated-liquid properties: at $10\\text{ kPa}$, $h_4 = 191.81\\text{ kJ/kg}$, $v_4 = 0.001010\\text{ m}^3/\\text{kg}$; at $1.2\\text{ MPa}$, $h_6 = 798.50\\text{ kJ/kg}$, $v_6 = 0.001139\\text{ m}^3/\\text{kg}$.",
+          "parts": [
+            {
+              "ask": "Find the bled steam mass fraction $m$ (kg per kg of throttle steam).",
+              "hint": "$W_{P1} = v_4(P_2 - P_4)$, $h_5 = h_4 + W_{P1}$, and $m = (h_6 - h_5)/(h_2 - h_5)$",
+              "work": "$W_{P1} = {{WP1:2}}\\text{ kJ/kg}$, $h_5 = {{h5:2}}\\text{ kJ/kg}$, $m = (798.50 - {{h5:2}})/({{h2:1}} - {{h5:2}}) = {{m:4}}$",
+              "answers": [
+                {
+                  "label": "m",
+                  "value": "m",
+                  "unit": "kg/kg",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find the turbine work $W_T$ and total pump work $W_P$ (in kJ/kg of throttle steam).",
+              "hint": "$W_T = (h_1 - h_2) + (1 - m)(h_2 - h_3)$ and $W_P = (1 - m)W_{P1} + W_{P2}$",
+              "work": "$W_T = ({{h1:1}} - {{h2:1}}) + (1 - {{m:4}})({{h2:1}} - {{h3:1}}) = {{WT:1}}\\text{ kJ/kg}$, $W_{P2} = {{WP2:2}}\\text{ kJ/kg}$, $W_P = {{WP:2}}\\text{ kJ/kg}$",
+              "answers": [
+                {
+                  "label": "W_T",
+                  "value": "WT",
+                  "unit": "kJ/kg",
+                  "dp": 1
+                },
+                {
+                  "label": "W_P",
+                  "value": "WP",
+                  "unit": "kJ/kg",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the boiler heat added $Q_A$ (kJ/kg), cycle thermal efficiency $e_t$ (%), and work ratio $WR$.",
+              "hint": "$h_7 = h_6 + W_{P2}$, $Q_A = h_1 - h_7$, $W_{\\text{net}} = W_T - W_P$, $e_t = W_{\\text{net}}/Q_A$, $WR = W_{\\text{net}}/W_T$",
+              "work": "$h_7 = {{h7:2}}\\text{ kJ/kg}$, $Q_A = {{QA:1}}\\text{ kJ/kg}$, $W_{\\text{net}} = {{Wnet:1}}\\text{ kJ/kg}$, $e_t = {{et_pct:2}}\\%$, $WR = {{WR:4}}$",
+              "answers": [
+                {
+                  "label": "Q_A",
+                  "value": "QA",
+                  "unit": "kJ/kg",
+                  "dp": 1
+                },
+                {
+                  "label": "e_t",
+                  "value": "et_pct",
+                  "unit": "%",
+                  "dp": 2
+                },
+                {
+                  "label": "WR",
+                  "value": "WR",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "VPC1P5",
+          "type": "numeric",
+          "vars": {
+            "P1": {
+              "min": 4.0,
+              "max": 9.0,
+              "step": 0.5
+            },
+            "h1": {
+              "min": 3050,
+              "max": 3350,
+              "step": 10
+            },
+            "h2": {
+              "min": 2740,
+              "max": 2840,
+              "step": 10
+            },
+            "h3": {
+              "min": 3080,
+              "max": 3320,
+              "step": 10
+            },
+            "h4": {
+              "min": 2700,
+              "max": 2840,
+              "step": 10
+            },
+            "h5": {
+              "min": 2260,
+              "max": 2420,
+              "step": 10
+            }
+          },
+          "calc": {
+            "P4": "270.26",
+            "P6": "16",
+            "h6": "231.03",
+            "v6": "0.0010146",
+            "h8": "546.39",
+            "v8": "0.001070",
+            "WP1": "v6 * (P4 - P6)",
+            "h7": "h6 + WP1",
+            "WP2": "v8 * (P1 * 1000 - P4)",
+            "h9": "h8 + WP2",
+            "m1": "(h8 - h7) / (h4 - h7)",
+            "WT": "(h1 - h2) + (h3 - h4) + (1 - m1) * (h4 - h5)",
+            "WP": "(1 - m1) * WP1 + WP2",
+            "Wnet": "WT - WP",
+            "Qtot": "(h1 - h9) + (h3 - h2)",
+            "ec_pct": "100 * Wnet / Qtot",
+            "SR": "3600 / Wnet"
+          },
+          "ensure": [
+            "h1 - h2 > 250",
+            "h3 - h2 > 260",
+            "h3 - h4 > 280",
+            "h4 - h5 > 320",
+            "m1 > 0.10",
+            "m1 < 0.16",
+            "ec_pct > 32",
+            "ec_pct < 44"
+          ],
+          "stem": "In an ideal reheat-regenerative cycle with one open feedwater heater after the reheater, steam enters the HP turbine at $P_1 = {{P1:1}}\\text{ MPa}$ with $h_1 = {{h1:1}}\\text{ kJ/kg}$, expands to $h_2 = {{h2:1}}\\text{ kJ/kg}$, and is reheated to $h_3 = {{h3:1}}\\text{ kJ/kg}$. After expanding in the LP turbine to $P_4 = 270.26\\text{ kPa}$ ($h_4 = {{h4:1}}\\text{ kJ/kg}$), fraction $m_1$ is extracted to the open heater; the rest expands to $P_6 = 16\\text{ kPa}$ ($h_5 = {{h5:1}}\\text{ kJ/kg}$). Saturated liquid at $16\\text{ kPa}$: $h_6 = 231.03\\text{ kJ/kg}$, $v_6 = 0.0010146\\text{ m}^3/\\text{kg}$; at $270.26\\text{ kPa}$: $h_8 = 546.39\\text{ kJ/kg}$, $v_8 = 0.001070\\text{ m}^3/\\text{kg}$.",
+          "parts": [
+            {
+              "ask": "Find the extraction mass fraction $m_1$ (kg per kg of throttle steam).",
+              "hint": "$h_7 = h_6 + v_6(P_4 - P_6)$ and $m_1 = (h_8 - h_7)/(h_4 - h_7)$",
+              "work": "$W_{P1} = {{WP1:2}}\\text{ kJ/kg}$, $h_7 = {{h7:2}}\\text{ kJ/kg}$, $m_1 = (546.39 - {{h7:2}})/({{h4:1}} - {{h7:2}}) = {{m1:4}}$",
+              "answers": [
+                {
+                  "label": "m_1",
+                  "value": "m1",
+                  "unit": "kg/kg",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find the net cycle work $W_{\\text{net}}$ and total heat added $Q_{\\text{total}}$ (in kJ/kg).",
+              "hint": "Full flow passes through the reheater: $W_T = (h_1 - h_2) + (h_3 - h_4) + (1 - m_1)(h_4 - h_5)$ and $Q_{\\text{total}} = (h_1 - h_9) + (h_3 - h_2)$",
+              "work": "$W_T = {{WT:1}}\\text{ kJ/kg}$, $W_P = {{WP:2}}\\text{ kJ/kg}$, $W_{\\text{net}} = {{Wnet:1}}\\text{ kJ/kg}$, $Q_{\\text{total}} = {{Qtot:1}}\\text{ kJ/kg}$",
+              "answers": [
+                {
+                  "label": "W_{net}",
+                  "value": "Wnet",
+                  "unit": "kJ/kg",
+                  "dp": 1
+                },
+                {
+                  "label": "Q_{total}",
+                  "value": "Qtot",
+                  "unit": "kJ/kg",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the cycle thermal efficiency $e_c$ (%) and ideal steam rate $SR$ (kg/kWh).",
+              "hint": "$e_c = W_{\\text{net}}/Q_{\\text{total}}$ and $SR = 3600/W_{\\text{net}}$",
+              "work": "$e_c = 100({{Wnet:1}}/{{Qtot:1}}) = {{ec_pct:2}}\\%$, $SR = 3600/{{Wnet:1}} = {{SR:3}}\\text{ kg/kWh}$",
+              "answers": [
+                {
+                  "label": "e_c",
+                  "value": "ec_pct",
+                  "unit": "%",
+                  "dp": 2
+                },
+                {
+                  "label": "SR",
+                  "value": "SR",
+                  "unit": "kg/kWh",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "VPC1P6",
+          "type": "numeric",
+          "vars": {
+            "h1": {
+              "min": 3400,
+              "max": 3620,
+              "step": 10
+            },
+            "h2": {
+              "min": 2920,
+              "max": 3120,
+              "step": 10
+            },
+            "h3": {
+              "min": 2580,
+              "max": 2780,
+              "step": 10
+            },
+            "h4": {
+              "min": 2080,
+              "max": 2240,
+              "step": 10
+            },
+            "h7": {
+              "min": 520,
+              "max": 640,
+              "step": 10
+            },
+            "h8": {
+              "min": 820,
+              "max": 960,
+              "step": 10
+            }
+          },
+          "calc": {
+            "h5": "191.81",
+            "WP": "10.09",
+            "h6": "h5 + WP",
+            "h9": "h7 - 12",
+            "h11": "h8 - 12",
+            "y1": "(h8 - h7) / (h2 - h11)",
+            "y2": "((h7 - h6) - y1 * (h11 - h9)) / (h3 - h9)",
+            "WT": "(h1 - h2) + (1 - y1) * (h2 - h3) + (1 - y1 - y2) * (h3 - h4)",
+            "Wnet": "WT - WP",
+            "QA": "h1 - h8",
+            "eth_pct": "100 * Wnet / QA"
+          },
+          "ensure": [
+            "h1 - h2 > 380",
+            "h2 - h3 > 250",
+            "h3 - h4 > 400",
+            "h8 - h7 > 220",
+            "y1 > 0.08",
+            "y1 < 0.22",
+            "y2 > 0.06",
+            "y2 < 0.20",
+            "y1 + y2 < 0.40",
+            "eth_pct > 38",
+            "eth_pct < 52"
+          ],
+          "stem": "A regenerative Rankine cycle uses two closed feedwater heaters with drains cascaded backward through steam traps to the condenser. Per kg of throttle steam: turbine states are $h_1 = {{h1:1}}$, $h_2 = {{h2:1}}$ (HP bleed, $y_1$), $h_3 = {{h3:1}}$ (LP bleed, $y_2$), and $h_4 = {{h4:1}}\\text{ kJ/kg}$ (exhaust). Condenser exit is $h_5 = 191.81\\text{ kJ/kg}$, single main feed pump work is $W_P = 10.09\\text{ kJ/kg}$ ($h_6 = {{h6:2}}\\text{ kJ/kg}$). Feedwater leaves the LP heater at $h_7 = {{h7:1}}\\text{ kJ/kg}$ and the HP heater at $h_8 = {{h8:1}}\\text{ kJ/kg}$; shell drains leave as saturated liquid at $h_9 = {{h9:1}}\\text{ kJ/kg}$ (LP) and $h_{11} = {{h11:1}}\\text{ kJ/kg}$ (HP, throttled at $h_{12} = h_{11}$).",
+          "parts": [
+            {
+              "ask": "Find the HP extraction fraction $y_1$ and LP extraction fraction $y_2$ (in kg/kg).",
+              "hint": "$y_1 = (h_8 - h_7)/(h_2 - h_{11})$ and $y_2 = [(h_7 - h_6) - y_1(h_{11} - h_9)]/(h_3 - h_9)$",
+              "work": "$y_1 = ({{h8:1}} - {{h7:1}})/({{h2:1}} - {{h11:1}}) = {{y1:4}}$, $y_2 = [({{h7:1}} - {{h6:2}}) - {{y1:4}}({{h11:1}} - {{h9:1}})]/({{h3:1}} - {{h9:1}}) = {{y2:4}}$",
+              "answers": [
+                {
+                  "label": "y_1",
+                  "value": "y1",
+                  "unit": "kg/kg",
+                  "dp": 4
+                },
+                {
+                  "label": "y_2",
+                  "value": "y2",
+                  "unit": "kg/kg",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find the turbine work $W_T$ and net cycle work $W_{\\text{net}}$ (in kJ/kg).",
+              "hint": "$W_T = (h_1 - h_2) + (1 - y_1)(h_2 - h_3) + (1 - y_1 - y_2)(h_3 - h_4)$ and $W_{\\text{net}} = W_T - W_P$",
+              "work": "$W_T = {{WT:1}}\\text{ kJ/kg}$, $W_{\\text{net}} = {{WT:1}} - 10.09 = {{Wnet:1}}\\text{ kJ/kg}$",
+              "answers": [
+                {
+                  "label": "W_T",
+                  "value": "WT",
+                  "unit": "kJ/kg",
+                  "dp": 1
+                },
+                {
+                  "label": "W_{net}",
+                  "value": "Wnet",
+                  "unit": "kJ/kg",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the cycle thermal efficiency $e_{th}$ (%).",
+              "hint": "$Q_A = h_1 - h_8$ and $e_{th} = W_{\\text{net}}/Q_A$",
+              "work": "$Q_A = {{h1:1}} - {{h8:1}} = {{QA:1}}\\text{ kJ/kg}$, $e_{th} = 100({{Wnet:1}}/{{QA:1}}) = {{eth_pct:2}}\\%$",
+              "answers": [
+                {
+                  "label": "e_{th}",
+                  "value": "eth_pct",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "VPC1P7",
+          "type": "numeric",
+          "vars": {
+            "WG": {
+              "min": 20,
+              "max": 50,
+              "step": 2
+            },
+            "etaG": {
+              "min": 0.28,
+              "max": 0.38,
+              "step": 0.01
+            },
+            "mg": {
+              "min": 70,
+              "max": 140,
+              "step": 5
+            },
+            "Tgin": {
+              "min": 480,
+              "max": 580,
+              "step": 10
+            },
+            "Tstack": {
+              "min": 120,
+              "max": 170,
+              "step": 5
+            }
+          },
+          "calc": {
+            "cp": "1.005",
+            "Ps": "8000",
+            "Pcond": "10",
+            "h1": "3273.2",
+            "s1": "6.5577",
+            "hf": "191.81",
+            "hfg": "2392.07",
+            "sf": "0.6492",
+            "sfg": "7.4997",
+            "vf": "0.001010",
+            "WP": "vf * (Ps - Pcond)",
+            "hfeed": "hf + WP",
+            "Qhrsg": "mg * cp * (Tgin - Tstack)",
+            "ms": "Qhrsg / (h1 - hfeed)",
+            "x2": "(s1 - sf) / sfg",
+            "h2": "hf + x2 * hfg",
+            "Wnet_s": "(h1 - h2) - WP",
+            "WS_MW": "ms * Wnet_s / 1000",
+            "Qin_MW": "WG / etaG",
+            "etaCC_pct": "100 * (WG + WS_MW) / Qin_MW"
+          },
+          "ensure": [
+            "Tgin - Tstack > 320",
+            "ms > 6",
+            "ms < 25",
+            "etaCC_pct > 40",
+            "etaCC_pct < 62",
+            "etaCC_pct > 100 * etaG + 8"
+          ],
+          "stem": "A combined gas-vapor power plant has a gas turbine delivering $\\dot{W}_G = {{WG}}\\text{ MW}$ net at thermal efficiency $\\eta_G = {{etaG:2}}$. Its exhaust gas ($\\dot{m}_g = {{mg}}\\text{ kg/s}$, $c_p = 1.005\\text{ kJ/(kg}\\cdot\\text{K)}$) enters the HRSG at {{Tgin}} °C and leaves the stack at {{Tstack}} °C. The HRSG generates steam at $8\\text{ MPa}$, $450\\ ^\\circ\\text{C}$ ($h_1 = 3273.2\\text{ kJ/kg}$, $s_1 = 6.5577\\text{ kJ/(kg}\\cdot\\text{K)}$) for an ideal Rankine bottoming cycle exhausting to $10\\text{ kPa}$ ($h_f = 191.81\\text{ kJ/kg}$, $h_{fg} = 2392.07\\text{ kJ/kg}$, $s_f = 0.6492\\text{ kJ/(kg}\\cdot\\text{K)}$, $s_{fg} = 7.4997\\text{ kJ/(kg}\\cdot\\text{K)}$, $v_f = 0.001010\\text{ m}^3/\\text{kg}$).",
+          "parts": [
+            {
+              "ask": "Find the steam mass flow rate $\\dot{m}_s$ (kg/s) generated in the HRSG.",
+              "hint": "$h_{\\text{feed}} = h_f + v_f(P_s - P_{\\text{cond}})$ and $\\dot{m}_s = \\dot{m}_g c_p (T_{g,\\text{in}} - T_{\\text{stack}})/(h_1 - h_{\\text{feed}})$",
+              "work": "$W_P = {{WP:2}}\\text{ kJ/kg}$, $h_{\\text{feed}} = {{hfeed:2}}\\text{ kJ/kg}$, $\\dot{Q}_{\\text{HRSG}} = {{Qhrsg:0}}\\text{ kW}$, $\\dot{m}_s = {{Qhrsg:0}}/(3273.2 - {{hfeed:2}}) = {{ms:2}}\\text{ kg/s}$",
+              "answers": [
+                {
+                  "label": "\\dot{m}_s",
+                  "value": "ms",
+                  "unit": "kg/s",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the steam-turbine net power $\\dot{W}_S$ (MW).",
+              "hint": "Find $x_2$, $h_2$, and $w_{\\text{net},s} = (h_1 - h_2) - W_P$, then $\\dot{W}_S = \\dot{m}_s w_{\\text{net},s}/1000$",
+              "work": "$x_2 = {{x2:4}}$, $h_2 = {{h2:1}}\\text{ kJ/kg}$, $w_{\\text{net},s} = {{Wnet_s:1}}\\text{ kJ/kg}$, $\\dot{W}_S = ({{ms:2}})({{Wnet_s:1}})/1000 = {{WS_MW:2}}\\text{ MW}$",
+              "answers": [
+                {
+                  "label": "\\dot{W}_S",
+                  "value": "WS_MW",
+                  "unit": "MW",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the overall combined-cycle thermal efficiency $\\eta_{CC}$ (%).",
+              "hint": "$\\dot{Q}_{\\text{in},G} = \\dot{W}_G / \\eta_G$ and $\\eta_{CC} = (\\dot{W}_G + \\dot{W}_S)/\\dot{Q}_{\\text{in},G}$",
+              "work": "$\\dot{Q}_{\\text{in},G} = {{WG}}/{{etaG:2}} = {{Qin_MW:2}}\\text{ MW}$, $\\eta_{CC} = 100({{WG}} + {{WS_MW:2}})/{{Qin_MW:2}} = {{etaCC_pct:2}}\\%$",
+              "answers": [
+                {
+                  "label": "\\eta_{CC}",
+                  "value": "etaCC_pct",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "VPC1T1",
+          "type": "recall",
+          "ask": "Two independent properties rule",
+          "reveal": "A pure substance in a single phase has two degrees of freedom, so fixing any two independent intensive properties determines all others. Inside the vapor dome, $P$ and $T$ are not independent, so the second property must be $x$, $v$, $u$, $h$, or $s$."
+        },
+        {
+          "id": "VPC1T2",
+          "type": "recall",
+          "ask": "Ideal Rankine cycle",
+          "reveal": "The standard ideal vapor power cycle of four steady-flow processes: isentropic turbine expansion (1 to 2), constant-pressure condensation to saturated liquid (2 to 3), isentropic liquid pumping (3 to 4), and constant-pressure boiler heat addition (4 to 1)."
+        },
+        {
+          "id": "VPC1T3",
+          "type": "recall",
+          "ask": "Back work ratio ($BWR$) and work ratio ($WR$)",
+          "reveal": "$BWR = W_P/W_T$ is the fraction of turbine work consumed by the feed pump (typically $1\\%$ to $2\\%$ in Rankine cycles). $WR = W_{\\text{net}}/W_T = 1 - BWR$ is the fraction delivered as net output."
+        },
+        {
+          "id": "VPC1T4",
+          "type": "recall",
+          "ask": "Steam rate ($SR$) and heat rate ($HR$)",
+          "reveal": "Steam rate is the mass of steam required per kWh of net work ($3600/W_{\\text{net}}$ kg/kWh). Heat rate is the heat input required per kWh of net output ($3600/e_{th}$ kJ/kWh); lower is better for both."
+        },
+        {
+          "id": "VPC1T5",
+          "type": "recall",
+          "ask": "Rankine engine efficiency ($e_e$) vs. prime-mover engine efficiency",
+          "reveal": "In ideal-cycle problems, Rankine engine efficiency is $W_T/(h_1 - h_{f2})$, charging the turbine alone with pump work omitted. In prime-mover testing, engine efficiency instead means actual work divided by isentropic work."
+        },
+        {
+          "id": "VPC1T6",
+          "type": "recall",
+          "ask": "Supercritical Rankine cycle",
+          "reveal": "A Rankine cycle operating above water's critical pressure ($22.06\\text{ MPa}$). There is no boiling plateau or steam drum, so the boiler is a once-through unit with a higher average heat-addition temperature."
+        },
+        {
+          "id": "VPC1T7",
+          "type": "recall",
+          "ask": "Reheat cycle",
+          "reveal": "A vapor cycle in which steam is withdrawn after partial HP turbine expansion, re-superheated at constant pressure in a reheater, and returned to an LP turbine to keep exhaust moisture below $10\\%$ to $12\\%$."
+        },
+        {
+          "id": "VPC1T8",
+          "type": "recall",
+          "ask": "Regenerative cycle",
+          "reveal": "A vapor cycle that extracts (bleeds) steam from intermediate turbine stages to preheat feedwater before it enters the boiler, raising the average heat-addition temperature and thermal efficiency."
+        },
+        {
+          "id": "VPC1T9",
+          "type": "recall",
+          "ask": "Open feedwater heater (OFWH) and deaerator",
+          "reveal": "A direct-contact mixing chamber where bled steam and subcooled feedwater mix at one pressure and ideally leave as saturated liquid. In real plants, the deaerator is an OFWH that also strips dissolved oxygen and $\\text{CO}_2$."
+        },
+        {
+          "id": "VPC1T10",
+          "type": "recall",
+          "ask": "Closed feedwater heater (CFWH), steam trap, and terminal temperature difference (TTD)",
+          "reveal": "A shell-and-tube exchanger keeping bled steam and high-pressure feedwater separate. Drains are either pumped forward or throttled backward through an isenthalpic steam trap ($h_{\\text{in}} = h_{\\text{out}}$); real CFWHs leave feedwater at $T_{\\text{sat,shell}} - \\text{TTD}$."
+        },
+        {
+          "id": "VPC1T11",
+          "type": "recall",
+          "ask": "Binary vapor cycle, cogeneration, and combined gas-vapor cycle",
+          "reveal": "A binary vapor cycle couples two Rankine fluids (such as mercury over steam) for high-temperature heat addition at moderate pressure; cogeneration produces power and process heat from one fuel source; a combined cycle uses Brayton exhaust in an HRSG to drive a Rankine bottoming cycle."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "VPC1C1",
+          "type": "recall",
+          "ask": "State the three practical reasons the Carnot vapor cycle is not used in steam power plants.",
+          "reveal": "(1) Wet two-phase compression is impractical and causes pump damage; (2) saturated-vapor turbine inlet leads to excessive exhaust moisture that erodes blades; (3) water's critical temperature ($374\\ ^\\circ\\text{C}$) caps isothermal boiling far below metallurgical limits."
+        },
+        {
+          "id": "VPC1C2",
+          "type": "recall",
+          "ask": "Why is the Rankine back work ratio about $1\\%$ while a gas turbine's is $40\\%$ to $60\\%$?",
+          "reveal": "Because reversible steady-flow work is $\\int v\\,dP$, and liquid water has a specific volume roughly a thousandth that of steam or gas. Condensing to liquid before pumping makes pressurization very cheap."
+        },
+        {
+          "id": "VPC1C3",
+          "type": "recall",
+          "ask": "How do lowering condenser pressure, raising boiler pressure, and raising superheat temperature affect thermal efficiency and exhaust quality?",
+          "reveal": "All three raise thermal efficiency, but lowering condenser pressure and raising boiler pressure both make the exhaust wetter. Superheating is the only lever that both raises efficiency and dries the exhaust (limited to about $600$ to $620\\ ^\\circ\\text{C}$ by metallurgy)."
+        },
+        {
+          "id": "VPC1C4",
+          "type": "recall",
+          "ask": "What are the primary and secondary purposes of reheat, and when can reheat actually lower thermal efficiency?",
+          "reveal": "Primary: dry the turbine exhaust (keep moisture under $10\\%$ to $12\\%$ to prevent blade erosion). Secondary: raise net work and usually efficiency. If the reheat pressure is chosen too low, reheat adds heat at a lower average temperature and can reduce efficiency."
+        },
+        {
+          "id": "VPC1C5",
+          "type": "recall",
+          "ask": "Regeneration lowers net work per kilogram of boiler steam, yet it raises thermal efficiency. Why is there no contradiction?",
+          "reveal": "Bled steam does less turbine work, but the boiler no longer has to supply the low-temperature feedwater heating, so heat input $Q_A$ drops proportionally more than $W_{\\text{net}}$, raising $W_{\\text{net}}/Q_A$."
+        },
+        {
+          "id": "VPC1C6",
+          "type": "recall",
+          "ask": "Why do $n$ open feedwater heaters always require $n + 1$ pumps?",
+          "reveal": "An open heater mixes streams directly, so both streams and its saturated-liquid exit sit at one intermediate bleed pressure. A separate pump is needed after the condenser and after every open heater to reach the next higher pressure."
+        },
+        {
+          "id": "VPC1C7",
+          "type": "recall",
+          "ask": "In a reheat-regenerative cycle, what mass-fraction coefficient multiplies the reheater heat term when extraction $m$ is taken before vs. after the reheater?",
+          "reveal": "Before (or at) the reheater: $(1 - m)$, because the bled steam never enters the reheater (Cases 1, 2, and 4). After the reheater: $1$, because the full flow passes through the reheater before any steam is bled (Case 3)."
+        },
+        {
+          "id": "VPC1C8",
+          "type": "recall",
+          "ask": "Between cascading closed-heater drains backward and pumping them forward, which gives higher thermal efficiency and why do plants still cascade most heaters?",
+          "reveal": "Pumping forward is better thermodynamically because it avoids throttling losses and keeps drain enthalpy out of the condenser. Plants still cascade most drains backward because small drip pumps handling near-saturated liquid are prone to cavitation and maintenance issues."
+        },
+        {
+          "id": "VPC1C9",
+          "type": "recall",
+          "ask": "What does a computed turbine-exit quality $x > 1$ mean, and how does real turbine irreversibility affect exhaust quality?",
+          "reveal": "$x > 1$ means $s > s_g$, so the exhaust is superheated and must be interpolated on $s$ in the superheated table. Turbine irreversibility raises exit enthalpy, leaving a real turbine exhaust drier than an ideal expansion (though with less work)."
+        }
+      ]
+    }
+  ]
+}

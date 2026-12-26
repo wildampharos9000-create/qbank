@@ -3,6 +3,7 @@ type: reviewer
 area: "Machine Design, Materials and Shop Practice"
 subject: Machine Shop Theory
 topic: "Measuring tools & metrology"
+drill: mshop-measuring-tools-and-metrology
 board-subject: MD
 tags:
   - machine-shop-theory

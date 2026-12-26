@@ -1,0 +1,723 @@
+{
+  "id": "gmath-conic-sections-and-general-second",
+  "title": "Conic Sections and General Second-Degree Curves",
+  "lesson": "Conic Sections and General Second-Degree Curves",
+  "subject": "General Mathematics",
+  "reviewer": "Conic Sections and General Second-Degree Curves - Reviewer",
+  "solvingGuide": "## Spot it\n- General equation $Ax^2 + Bxy + Cy^2 + Dx + Ey + F = 0$ asking for conic type, degeneracy, point-circle constant, or rotation angle.\n- Circle with an exterior point asking for $d_{\\min}$, $d_{\\max}$, or tangent length $L_t$.\n- Parabolic arch bridge, suspension cable, headlight reflector, focal chord, or area bounded by the latus rectum.\n- Elliptical satellite orbit (apogee/perigee) or shifted hyperbola asking for vertices, foci, asymptotes, latus rectum, or directrix distance.\n\n## 3-Minute Steps\n1. Classify first with $B^2 - 4AC$ ($< 0$ circle/ellipse, $= 0$ parabola, $> 0$ hyperbola); check the completed-square RHS $M$ or $3 \\times 3$ determinant $\\Delta$ for degeneracy.\n2. For circles, divide by $A$ so $x^2 + y^2$ has coefficient $1$, find $C(-D/2, -E/2)$ and $r$, then compute $d$, $d \\pm r$, and $L_t = \\sqrt{d^2 - r^2}$.\n3. For parabolic arches/cables, place the symmetry axis on the $y$-axis and apply $\\frac{y - y_0}{H - y_0} = (\\frac{x}{L/2})^2$; for reflectors, use $x = \\frac{D^2}{16a}$.\n4. For orbits, add $R_E$ to both altitudes ($r = R_E + h$) before finding $e = \\frac{r_{\\max} - r_{\\min}}{r_{\\max} + r_{\\min}}$. For hyperbolas, normalize RHS to $+1$, read $a^2$ under the positive term, and shift from center $(h, k)$ along the transverse axis.\n5. For rotated conics $Ax^2 + Bxy + Cy^2 + F = 0$, find $\\cot 2\\theta = \\frac{A - C}{B}$ and solve $\\lambda^2 - (A + C)\\lambda + (AC - B^2/4) = 0$ for $(A', C')$, assigning $A' > C'$ if $B > 0$.\n\n## Traps\n- Missing $y^2$ with $B \\neq 0$ gives $B^2 - 4AC = B^2 > 0$, which is a hyperbola, not a parabola.\n- Never plug $(x_1, y_1)$ into $L_t = \\sqrt{x_1^2 + y_1^2 + Dx_1 + Ey_1 + F}$ before dividing out $A \\neq 1$.\n- Isolate the squared variable with coefficient $1$ before reading the parabola latus rectum ($y = 4px^2 \\implies \\text{LR} = \\frac{1}{4p}$).\n- Use half the span ($L/2$) and half the diameter ($D/2$) as $x$ in arch and reflector problems.\n- Add Earth's radius $R_E$ to surface altitudes, keep the sign of $\\cos 2\\theta$ when $\\cot 2\\theta < 0$, and check the sign of $M$ before assigning hyperbola orientation.\n\n## Sanity check\n- Exterior circle point: $d_{\\min} < L_t < d < d_{\\max}$.\n- Ellipse: $0 < e < 1$ and $d > a > c$. Hyperbola: $e > 1$ and $c > a > d$.\n- Rotation invariants: $A' + C' = A + C$ and $-4A'C' = B^2 - 4AC$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "CS1F1",
+          "type": "recall",
+          "ask": "Eccentricity $e$ of a conic cut from a cone of half-vertex angle $\\alpha$ by a plane at angle $\\beta$ to the cone axis",
+          "reveal": "$$e = \\frac{\\cos\\beta}{\\cos\\alpha}$$ Circle: $\\beta = 90^\\circ$ ($e = 0$); ellipse: $\\alpha < \\beta < 90^\\circ$ ($0 < e < 1$); parabola: $\\beta = \\alpha$ ($e = 1$); hyperbola: $0 \\le \\beta < \\alpha$ ($e > 1$)."
+        },
+        {
+          "id": "CS1F2",
+          "type": "recall",
+          "ask": "Polar equation of a conic with focus at the pole and directrix at distance $p$, plus its latus rectum length",
+          "reveal": "$$r = \\frac{ep}{1 \\pm e\\cos\\theta} \\quad \\text{(vertical directrix)} \\qquad \\text{or} \\qquad r = \\frac{ep}{1 \\pm e\\sin\\theta} \\quad \\text{(horizontal directrix)}$$ Full latus rectum length: $\\text{LR} = 2ep$."
+        },
+        {
+          "id": "CS1F3",
+          "type": "recall",
+          "ask": "Quadratic discriminant $I_2$ of $Ax^2 + Bxy + Cy^2 + Dx + Ey + F = 0$ and its conic classification",
+          "reveal": "$$I_2 = B^2 - 4AC$$ Non-degenerate cases: $I_2 < 0$ is an ellipse (or circle if $A = C$ and $B = 0$), $I_2 = 0$ is a parabola, and $I_2 > 0$ is a hyperbola."
+        },
+        {
+          "id": "CS1F4",
+          "type": "recall",
+          "ask": "Symmetric $3 \\times 3$ degeneracy determinant $\\Delta$ for $Ax^2 + Bxy + Cy^2 + Dx + Ey + F = 0$",
+          "reveal": "$$\\Delta = \\begin{vmatrix} A & B/2 & D/2 \\\\ B/2 & C & E/2 \\\\ D/2 & E/2 & F \\end{vmatrix}$$ $\\Delta = 0$ indicates a degenerate conic (point or lines); $\\Delta \\neq 0$ indicates a non-degenerate conic (or empty real locus)."
+        },
+        {
+          "id": "CS1F5",
+          "type": "recall",
+          "ask": "Shortest distance, farthest distance, and tangent segment length $L_t$ from an exterior point $P_1(x_1, y_1)$ to a circle of radius $r$ and center distance $d$",
+          "reveal": "$$d_{\\min} = d - r, \\qquad d_{\\max} = d + r, \\qquad L_t = \\sqrt{d^2 - r^2} = \\sqrt{x_1^2 + y_1^2 + Dx_1 + Ey_1 + F}$$ The general-form substitution requires the circle to be normalized to $A = C = 1$."
+        },
+        {
+          "id": "CS1F6",
+          "type": "recall",
+          "ask": "Orthogonality condition for two circles with radii $r_1, r_2$ and center separation $d$ (plus normalized general-form condition)",
+          "reveal": "$$d^2 = r_1^2 + r_2^2 \\qquad \\text{or} \\qquad D_1 D_2 + E_1 E_2 = 2(F_1 + F_2)$$"
+        },
+        {
+          "id": "CS1F7",
+          "type": "recall",
+          "ask": "Harmonic mean of the two segments $r_1$ and $r_2$ of a focal chord of a parabola with focal distance $a$",
+          "reveal": "$$\\text{HM} = \\frac{2r_1 r_2}{r_1 + r_2} = 2a = \\frac{\\text{LR}}{2}$$ Equivalently, $\\frac{1}{r_1} + \\frac{1}{r_2} = \\frac{1}{a}$."
+        },
+        {
+          "id": "CS1F8",
+          "type": "recall",
+          "ask": "Area of a parabolic segment (base $b$, height $h$) and area enclosed by a parabola and its latus rectum",
+          "reveal": "$$A_{\\text{parabolic segment}} = \\frac{2}{3}bh, \\qquad A_{\\text{LR}} = \\frac{2}{3}(4a)(a) = \\frac{8}{3}a^2$$"
+        },
+        {
+          "id": "CS1F9",
+          "type": "recall",
+          "ask": "Parabolic arch/cable height scaling ratio and parabolic headlight reflector depth $x$ (rim diameter $D$, focal distance $a$)",
+          "reveal": "$$\\frac{y - y_0}{H - y_0} = \\left(\\frac{x}{L/2}\\right)^2, \\qquad x_{\\text{depth}} = \\frac{D^2}{16a}$$"
+        },
+        {
+          "id": "CS1F10",
+          "type": "recall",
+          "ask": "Orbital eccentricity $e$ from apogee and perigee distances ($r_{\\max}, r_{\\min}$) and total distance between the two directrices of an ellipse or hyperbola",
+          "reveal": "$$e = \\frac{r_{\\max} - r_{\\min}}{r_{\\max} + r_{\\min}} \\quad (r = R_E + h), \\qquad 2d = \\frac{2a}{e} = \\frac{2a^2}{c}$$"
+        },
+        {
+          "id": "CS1F11",
+          "type": "recall",
+          "ask": "Eccentricity relation between two conjugate hyperbolas ($e_1, e_2$) and eccentricity of an equilateral hyperbola",
+          "reveal": "$$\\frac{1}{e_1^2} + \\frac{1}{e_2^2} = 1, \\qquad e_{\\text{equilateral}} = \\sqrt{2} \\approx 1.414$$"
+        },
+        {
+          "id": "CS1F12",
+          "type": "recall",
+          "ask": "Rotation angle $\\theta$ to eliminate the $xy$-term and the three rotation-invariant relations for $(A', C')$",
+          "reveal": "$$\\cot 2\\theta = \\frac{A - C}{B} \\quad (\\theta = 45^\\circ \\text{ if } A = C)$$ $$A' + C' = A + C, \\qquad A'C' = AC - \\frac{B^2}{4}, \\qquad A' - C' = \\frac{B}{\\sin 2\\theta}$$"
+        },
+        {
+          "id": "CS1F13",
+          "type": "recall",
+          "ask": "Slope-based tangent line equations ($y = mx + b_0$) for standard origin-centered circle, parabola $y^2 = 4ax$, ellipse, and hyperbola",
+          "reveal": "Circle: $y = mx \\pm r\\sqrt{1 + m^2}$; Parabola $y^2 = 4ax$: $y = mx + \\frac{a}{m}$; Ellipse: $y = mx \\pm \\sqrt{a^2 m^2 + b^2}$; Hyperbola: $y = mx \\pm \\sqrt{a^2 m^2 - b^2}$."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "CS1P1",
+          "type": "numeric",
+          "vars": {
+            "N": {
+              "min": 4,
+              "max": 18,
+              "step": 2
+            },
+            "D0": {
+              "min": 2,
+              "max": 6,
+              "step": 1
+            },
+            "E0": {
+              "min": 1,
+              "max": 4,
+              "step": 1
+            }
+          },
+          "calc": {
+            "e": "E0 / D0",
+            "ep": "N / D0",
+            "p": "ep / e",
+            "a": "ep / (1 - e^2)",
+            "b": "ep / sqrt(1 - e^2)"
+          },
+          "ensure": [
+            "E0 < D0",
+            "e >= 0.2",
+            "e <= 0.85"
+          ],
+          "stem": "A conic section has the polar equation $r = \\dfrac{ {{N}} }{ {{D0}} + {{E0}}\\cos\\theta}$ with focus at the pole.",
+          "parts": [
+            {
+              "ask": "Normalize the denominator to find the eccentricity $e$ and focus-to-directrix distance $p$.",
+              "hint": "Divide numerator and denominator by {{D0}} to match $r = \\frac{ep}{1 + e\\cos\\theta}$.",
+              "work": "$e = \\frac{ {{E0}} }{ {{D0}} } = {{e:3}}$, $ep = \\frac{ {{N}} }{ {{D0}} } = {{ep:3}}$, so $p = \\frac{ep}{e} = \\frac{ {{ep:3}} }{ {{e:3}} } = {{p:3}}\\text{ units}$.",
+              "answers": [
+                {
+                  "label": "e",
+                  "value": "e",
+                  "unit": "",
+                  "dp": 3
+                },
+                {
+                  "label": "p",
+                  "value": "p",
+                  "unit": "units",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the semi-major axis $a$ and semi-minor axis $b$ of the ellipse.",
+              "hint": "Use $a = \\frac{ep}{1 - e^2}$ and $b = \\frac{ep}{\\sqrt{1 - e^2}}$.",
+              "work": "$a = \\frac{ {{ep:3}} }{1 - ({{e:3}})^2} = {{a:3}}\\text{ units}$, $b = \\frac{ {{ep:3}} }{\\sqrt{1 - ({{e:3}})^2}} = {{b:3}}\\text{ units}$.",
+              "answers": [
+                {
+                  "label": "a",
+                  "value": "a",
+                  "unit": "units",
+                  "dp": 3
+                },
+                {
+                  "label": "b",
+                  "value": "b",
+                  "unit": "units",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CS1P2",
+          "type": "numeric",
+          "vars": {
+            "habs": {
+              "min": 2,
+              "max": 6,
+              "step": 1
+            },
+            "k": {
+              "min": 4,
+              "max": 10,
+              "step": 1
+            },
+            "r": {
+              "min": 3,
+              "max": 8,
+              "step": 1
+            },
+            "x1": {
+              "min": 8,
+              "max": 16,
+              "step": 1
+            },
+            "y1": {
+              "min": 1,
+              "max": 5,
+              "step": 1
+            }
+          },
+          "calc": {
+            "h": "-habs",
+            "D": "2 * habs",
+            "Eabs": "2 * k",
+            "F": "h^2 + k^2 - r^2",
+            "d": "sqrt((x1 - h)^2 + (y1 - k)^2)",
+            "dmin": "d - r",
+            "dmax": "d + r",
+            "Lt": "sqrt(d^2 - r^2)"
+          },
+          "ensure": [
+            "F > 0",
+            "d > r + 2"
+          ],
+          "stem": "Consider the circle $x^2 + y^2 + {{D}}x - {{Eabs}}y + {{F}} = 0$ and the exterior point $P_1({{x1}}, {{y1}})$.",
+          "parts": [
+            {
+              "ask": "Find the shortest distance $d_{\\min}$ and farthest distance $d_{\\max}$ from $P_1$ to the circle.",
+              "hint": "Complete the square for $C(-D/2, -E/2)$ and $r = \\sqrt{h^2 + k^2 - F}$, then compute $d \\pm r$.",
+              "work": "$C({{h}}, {{k}})$, $r = {{r}}$, $d = \\sqrt{({{x1}} - ({{h}}))^2 + ({{y1}} - {{k}})^2} = {{d:3}}$. Thus $d_{\\min} = {{d:3}} - {{r}} = {{dmin:3}}$ and $d_{\\max} = {{d:3}} + {{r}} = {{dmax:3}}$.",
+              "answers": [
+                {
+                  "label": "d_min",
+                  "value": "dmin",
+                  "unit": "units",
+                  "dp": 3
+                },
+                {
+                  "label": "d_max",
+                  "value": "dmax",
+                  "unit": "units",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the length of the tangent segment $L_t$ from $P_1$ to the circle.",
+              "hint": "Use $L_t = \\sqrt{d^2 - r^2} = \\sqrt{x_1^2 + y_1^2 + Dx_1 + Ey_1 + F}$.",
+              "work": "$L_t = \\sqrt{({{d:3}})^2 - {{r}}^2} = {{Lt:3}}\\text{ units}$.",
+              "answers": [
+                {
+                  "label": "L_t",
+                  "value": "Lt",
+                  "unit": "units",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CS1P3",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "min": 20,
+              "max": 36,
+              "step": 2
+            },
+            "H": {
+              "min": 14,
+              "max": 26,
+              "step": 2
+            },
+            "W": {
+              "min": 10,
+              "max": 20,
+              "step": 2
+            },
+            "ht": {
+              "min": 6,
+              "max": 12,
+              "step": 1
+            }
+          },
+          "calc": {
+            "halfL": "L / 2",
+            "halfW": "W / 2",
+            "y_edge": "H * (1 - (halfW / halfL)^2)",
+            "clr": "y_edge - ht"
+          },
+          "ensure": [
+            "W <= L - 4",
+            "clr >= 0.4",
+            "clr <= 10"
+          ],
+          "stem": "A truck hauling a cylindrical tank of diameter {{W}} m (sides vertical, top {{ht}} m above ground) passes centered under a parabolic arch bridge with a {{L}} m base span and {{H}} m maximum height.",
+          "parts": [
+            {
+              "ask": "Find the arch height $y$ directly above the outer edge of the tank ($x = {{halfW:1}}\\text{ m}$).",
+              "hint": "Use $y = H\\left(1 - \\left(\\frac{x}{L/2}\\right)^2\\right)$ with $x = W/2$.",
+              "work": "$y = {{H}}\\left(1 - \\left(\\frac{ {{halfW:1}} }{ {{halfL:1}} }\\right)^2\\right) = {{y_edge:3}}\\text{ m}$.",
+              "answers": [
+                {
+                  "label": "y",
+                  "value": "y_edge",
+                  "unit": "m",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the smallest vertical clearance above the top of the tank.",
+              "hint": "Subtract the tank top height from the arch height at $x = W/2$.",
+              "work": "$\\text{Clearance} = {{y_edge:3}} - {{ht}} = {{clr:3}}\\text{ m}$.",
+              "answers": [
+                {
+                  "label": "Clearance",
+                  "value": "clr",
+                  "unit": "m",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CS1P4",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "min": 200,
+              "max": 440,
+              "step": 20
+            },
+            "H": {
+              "min": 50,
+              "max": 100,
+              "step": 5
+            },
+            "y0": {
+              "min": 10,
+              "max": 25,
+              "step": 5
+            },
+            "x": {
+              "min": 30,
+              "max": 120,
+              "step": 10
+            }
+          },
+          "calc": {
+            "halfL": "L / 2",
+            "rise": "H - y0",
+            "y": "y0 + rise * (x / halfL)^2",
+            "a": "halfL^2 / (4 * rise)"
+          },
+          "ensure": [
+            "rise >= 20",
+            "x < halfL - 10"
+          ],
+          "stem": "A {{L}} ft suspension bridge has towers {{H}} ft high and a parabolic cable that sits {{y0}} ft above the roadbed at mid-span.",
+          "parts": [
+            {
+              "ask": "Find the cable height $y$ above the roadbed at {{x}} ft from the center.",
+              "hint": "Use $\\frac{y - y_0}{H - y_0} = \\left(\\frac{x}{L/2}\\right)^2$.",
+              "work": "$y = {{y0}} + ({{H}} - {{y0}})\\left(\\frac{ {{x}} }{ {{halfL:1}} }\\right)^2 = {{y:2}}\\text{ ft}$.",
+              "answers": [
+                {
+                  "label": "y",
+                  "value": "y",
+                  "unit": "ft",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the focal distance $a$ of the parabola $x^2 = 4a(y - y_0)$.",
+              "hint": "Substitute $(L/2, H)$ into $x^2 = 4a(y - y_0)$ and solve for $a$.",
+              "work": "$a = \\frac{({{halfL:1}})^2}{4({{H}} - {{y0}})} = {{a:2}}\\text{ ft}$.",
+              "answers": [
+                {
+                  "label": "a",
+                  "value": "a",
+                  "unit": "ft",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CS1P5",
+          "type": "numeric",
+          "vars": {
+            "ha": {
+              "min": 1600,
+              "max": 4200,
+              "step": 50
+            },
+            "hp": {
+              "min": 210,
+              "max": 910,
+              "step": 50
+            }
+          },
+          "calc": {
+            "RE": "4000",
+            "rmax": "RE + ha",
+            "rmin": "RE + hp",
+            "a": "(rmax + rmin) / 2",
+            "c": "(rmax - rmin) / 2",
+            "e": "c / a",
+            "d2": "2 * a / e"
+          },
+          "ensure": [
+            "ha > hp + 500",
+            "e >= 0.08",
+            "e <= 0.45"
+          ],
+          "stem": "An Earth satellite has an apogee altitude of {{ha}} miles and a perigee altitude of {{hp}} miles above Earth's surface. Take Earth's radius as $R_E = 4{,}000\\text{ miles}$.",
+          "parts": [
+            {
+              "ask": "Find the orbital semi-major axis $a$ and eccentricity $e$.",
+              "hint": "Add $R_E$ to both altitudes first: $r_{\\max} = R_E + h_a$ and $r_{\\min} = R_E + h_p$.",
+              "work": "$r_{\\max} = {{rmax}}$, $r_{\\min} = {{rmin}}$, $a = \\frac{ {{rmax}} + {{rmin}} }{2} = {{a:1}}\\text{ mi}$, $c = {{c:1}}\\text{ mi}$, $e = \\frac{ {{c:1}} }{ {{a:1}} } = {{e:3}}$.",
+              "answers": [
+                {
+                  "label": "a",
+                  "value": "a",
+                  "unit": "miles",
+                  "dp": 1
+                },
+                {
+                  "label": "e",
+                  "value": "e",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the total distance $2d$ between the two directrices of the elliptical orbit.",
+              "hint": "Use $2d = \\frac{2a}{e} = \\frac{2a^2}{c}$.",
+              "work": "$2d = \\frac{2({{a:1}})}{ {{e:4}} } = {{d2:1}}\\text{ miles}$.",
+              "answers": [
+                {
+                  "label": "2d",
+                  "value": "d2",
+                  "unit": "miles",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CS1P6",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "min": 2,
+              "max": 6,
+              "step": 1
+            },
+            "b": {
+              "min": 3,
+              "max": 8,
+              "step": 1
+            },
+            "h": {
+              "min": 1,
+              "max": 5,
+              "step": 1
+            },
+            "kabs": {
+              "min": 1,
+              "max": 5,
+              "step": 1
+            }
+          },
+          "calc": {
+            "k": "-kabs",
+            "Ay": "b^2",
+            "Ax": "a^2",
+            "M": "a^2 * b^2",
+            "c": "sqrt(a^2 + b^2)",
+            "e": "c / a",
+            "LR": "2 * b^2 / a",
+            "d": "a / e",
+            "y_low": "k - d"
+          },
+          "ensure": [
+            "abs((a) - (b)) > 1e-9"
+          ],
+          "stem": "A vertical hyperbola has the completed-square equation ${{Ay}}(y + {{kabs}})^2 - {{Ax}}(x - {{h}})^2 = {{M}}$.",
+          "parts": [
+            {
+              "ask": "Find the eccentricity $e$ and the length of the latus rectum $\\text{LR}$.",
+              "hint": "Divide by {{M}} so the RHS is $+1$, read $a$ under the positive $(y + {{kabs}})^2$ term, then compute $c = \\sqrt{a^2 + b^2}$, $e = c/a$, and $\\text{LR} = 2b^2/a$.",
+              "work": "$a = {{a}}$, $b = {{b}}$, $c = \\sqrt{ {{a}}^2 + {{b}}^2} = {{c:3}}$, $e = \\frac{ {{c:3}} }{ {{a}} } = {{e:3}}$, $\\text{LR} = \\frac{2({{b}}^2)}{ {{a}} } = {{LR:3}}\\text{ units}$.",
+              "answers": [
+                {
+                  "label": "e",
+                  "value": "e",
+                  "unit": "",
+                  "dp": 3
+                },
+                {
+                  "label": "LR",
+                  "value": "LR",
+                  "unit": "units",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the $y$-coordinate of the lower directrix $y_{\\text{lower}}$.",
+              "hint": "Center is at $y = k = {{k}}$ and directrix offset is $d = a/e$, so $y_{\\text{lower}} = k - d$.",
+              "work": "$d = \\frac{ {{a}} }{ {{e:4}} } = {{d:3}}$, so $y_{\\text{lower}} = {{k}} - {{d:3}} = {{y_low:3}}$.",
+              "answers": [
+                {
+                  "label": "y_lower",
+                  "value": "y_low",
+                  "unit": "",
+                  "dp": 3,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CS1P7",
+          "type": "numeric",
+          "vars": {
+            "A": {
+              "min": 6,
+              "max": 16,
+              "step": 1
+            },
+            "C": {
+              "min": 1,
+              "max": 10,
+              "step": 1
+            },
+            "B": {
+              "min": 12,
+              "max": 30,
+              "step": 2
+            },
+            "M0": {
+              "pick": [
+                12,
+                16,
+                20,
+                24,
+                30,
+                36
+              ]
+            }
+          },
+          "calc": {
+            "I1": "A + C",
+            "PAC": "A * C - B^2 / 4",
+            "disc": "sqrt(I1^2 - 4 * PAC)",
+            "Ap": "(I1 + disc) / 2",
+            "Cp": "(I1 - disc) / 2",
+            "theta": "0.5 * atan(B / (A - C)) * 180 / pi",
+            "a_semi": "sqrt(M0 / Ap)"
+          },
+          "ensure": [
+            "A > C",
+            "B^2 - 4 * A * C > 16",
+            "Cp < -0.5"
+          ],
+          "stem": "A centered rotated hyperbola has the equation ${{A}}x^2 + {{B}}xy + {{C}}y^2 = {{M0}}$.",
+          "parts": [
+            {
+              "ask": "Find the acute counterclockwise rotation angle $\\theta$ (in degrees) that eliminates the $xy$-term.",
+              "hint": "Use $\\tan 2\\theta = \\frac{B}{A - C}$ since $A > C$ and $B > 0$.",
+              "work": "$\\tan 2\\theta = \\frac{ {{B}} }{ {{A}} - {{C}} }$, so $\\theta = \\frac{1}{2}\\arctan\\left(\\frac{ {{B}} }{ {{A}} - {{C}} }\\right) = {{theta:2}}^\\circ$.",
+              "answers": [
+                {
+                  "label": "theta",
+                  "value": "theta",
+                  "unit": "deg",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Using rotation invariants, find the principal coefficients $A'$ and $C'$ (with $A' > C'$ since $B > 0$).",
+              "hint": "Solve $\\lambda^2 - (A + C)\\lambda + (AC - B^2/4) = 0$.",
+              "work": "$A' + C' = {{I1}}$, $A'C' = {{PAC:2}}$, giving $A' = {{Ap:2}}$ and $C' = {{Cp:2}}$.",
+              "answers": [
+                {
+                  "label": "A'",
+                  "value": "Ap",
+                  "unit": "",
+                  "dp": 2
+                },
+                {
+                  "label": "C'",
+                  "value": "Cp",
+                  "unit": "",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "CS1T1",
+          "type": "recall",
+          "ask": "Eccentricity ($e$) of a conic section",
+          "reveal": "The constant dimensionless ratio $PF / PD$ of a moving point's distance from the focus $F$ to its perpendicular distance from the directrix $D$."
+        },
+        {
+          "id": "CS1T2",
+          "type": "recall",
+          "ask": "Degenerate conic",
+          "reveal": "A locus formed when the cutting plane passes through the apex of the double cone (a single point, two intersecting lines, two parallel lines, or one repeated line), algebraically signaled by $\\Delta = 0$."
+        },
+        {
+          "id": "CS1T3",
+          "type": "recall",
+          "ask": "Power of a point $P_1(x_1, y_1)$ with respect to a circle",
+          "reveal": "The value $x_1^2 + y_1^2 + Dx_1 + Ey_1 + F$ (with $A = C = 1$), equal to $d^2 - r^2$; it is positive outside the circle, zero on the circle, and negative inside."
+        },
+        {
+          "id": "CS1T4",
+          "type": "recall",
+          "ask": "Radical axis of two circles",
+          "reveal": "The straight line $(D_1 - D_2)x + (E_1 - E_2)y + (F_1 - F_2) = 0$ formed by subtracting two normalized circle equations; every point on it has equal tangent lengths to both circles, and it is perpendicular to the line of centers."
+        },
+        {
+          "id": "CS1T5",
+          "type": "recall",
+          "ask": "Orthogonal circles",
+          "reveal": "Two circles that intersect at $90^\\circ$, meaning their radii at each intersection point are perpendicular and $d^2 = r_1^2 + r_2^2$."
+        },
+        {
+          "id": "CS1T6",
+          "type": "recall",
+          "ask": "Focal chord of a parabola",
+          "reveal": "Any line segment passing through the focus with both endpoints on the parabola; the harmonic mean of its two focal segments equals the semi-latus rectum $2a$."
+        },
+        {
+          "id": "CS1T7",
+          "type": "recall",
+          "ask": "Apogee and perigee (orbital mechanics)",
+          "reveal": "The farthest distance ($r_{\\max} = a + c$) and closest distance ($r_{\\min} = a - c$) of an orbiting satellite measured from Earth's center (located at one focus of the ellipse)."
+        },
+        {
+          "id": "CS1T8",
+          "type": "recall",
+          "ask": "Conjugate hyperbolas",
+          "reveal": "A pair of hyperbolas in which the transverse axis of one is the conjugate axis of the other; they share the same center, central rectangle, and asymptotes."
+        },
+        {
+          "id": "CS1T9",
+          "type": "recall",
+          "ask": "Equilateral (rectangular) hyperbola",
+          "reveal": "A hyperbola with equal semi-axes ($a = b$), perpendicular asymptotes (slopes $\\pm 1$), and fixed eccentricity $e = \\sqrt{2}$."
+        },
+        {
+          "id": "CS1T10",
+          "type": "recall",
+          "ask": "Rotation invariants ($I_1$ and $I_2$)",
+          "reveal": "The trace $I_1 = A + C$ and discriminant $I_2 = B^2 - 4AC$ of the quadratic part of a second-degree curve, which remain strictly unchanged under any rotation of coordinate axes."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "CS1C1",
+          "type": "recall",
+          "ask": "Why is $x^2 - 4xy + 3y + 5 = 0$ a hyperbola even though the $y^2$-term is missing?",
+          "reveal": "With $B \\neq 0$ and $C = 0$, the discriminant is $B^2 - 4AC = (-4)^2 - 0 = 16 > 0$. As long as the equation does not factor into two lines ($\\Delta \\neq 0$), it is automatically a hyperbola, never a parabola."
+        },
+        {
+          "id": "CS1C2",
+          "type": "recall",
+          "ask": "What happens if you plug $(x_1, y_1)$ directly into $\\sqrt{Ax^2 + Ay^2 + Dx + Ey + F}$ for tangent length without dividing by $A$ first?",
+          "reveal": "Leaving $A \\neq 1$ scales the radicand by $A$ and inflates the computed tangent length $L_t$ by a factor of $\\sqrt{A}$. Always normalize $A = C = 1$ first."
+        },
+        {
+          "id": "CS1C3",
+          "type": "recall",
+          "ask": "Why is the latus rectum of $y = 4px^2$ NOT equal to $4p$?",
+          "reveal": "Standard form requires coefficient $1$ on the squared variable: $x^2 = \\frac{1}{4p}y$. Comparing with $x^2 = 4ay$ gives $\\text{LR} = \\frac{1}{|4p|}$, not $4p$."
+        },
+        {
+          "id": "CS1C4",
+          "type": "recall",
+          "ask": "Why does a suspension bridge cable hang in a parabola while a free-hanging transmission line hangs in a catenary?",
+          "reveal": "A suspension bridge cable carries a uniform load per horizontal unit length (the flat bridge deck), which produces a parabola. A cable carrying only its own uniform weight per unit arc length hangs in a catenary."
+        },
+        {
+          "id": "CS1C5",
+          "type": "recall",
+          "ask": "Why must Earth's radius $R_E$ be added to apogee and perigee altitudes, and why is $e \\ge 1$ impossible for an elliptical orbit?",
+          "reveal": "Kepler's first law places Earth's center (not its surface) at one focus, so $r = R_E + h$. Every ellipse has $c < a$, which forces $0 < e < 1$; any $e \\ge 1$ indicates a parabola or hyperbola."
+        },
+        {
+          "id": "CS1C6",
+          "type": "recall",
+          "ask": "In a hyperbola, how does the sign of the completed-square RHS $M$ affect orientation, and how do asymptote slopes differ between horizontal and vertical hyperbolas?",
+          "reveal": "If $M < 0$, dividing by $M$ flips the signs of both squared terms, switching which variable is positive and therefore flipping the transverse axis. Horizontal transverse axes have asymptote slopes $\\pm b/a$, whereas vertical transverse axes have slopes $\\pm a/b$."
+        },
+        {
+          "id": "CS1C7",
+          "type": "recall",
+          "ask": "Why does $4x^2 - 256 = 0$ satisfy $B^2 - 4AC = 0$ yet fail to be a parabola?",
+          "reveal": "Its $3 \\times 3$ degeneracy determinant is $\\Delta = 0$ (and $y$ is absent completely), so it factors into two parallel vertical lines $x = 8$ and $x = -8$, which is a degenerate parabola."
+        },
+        {
+          "id": "CS1C8",
+          "type": "recall",
+          "ask": "After solving $\\lambda^2 - (A + C)\\lambda + (AC - B^2/4) = 0$ for the rotated coefficients, how do you know which root is $A'$ and which is $C'$?",
+          "reveal": "Use $A' - C' = B / \\sin 2\\theta$. Since $0^\\circ < \\theta < 90^\\circ$ guarantees $\\sin 2\\theta > 0$, $A' - C'$ has the exact same sign as $B$: assign $A' > C'$ if $B > 0$ and $A' < C'$ if $B < 0$."
+        }
+      ]
+    }
+  ]
+}

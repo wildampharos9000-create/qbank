@@ -1,0 +1,1037 @@
+{
+  "id": "mech-pneumatic-and-hydraulic-fluid-power",
+  "title": "Pneumatic and Hydraulic Fluid Power Circuits and Electro-Pneumatic Actuation",
+  "lesson": "Pneumatic and Hydraulic Fluid Power Circuits and Electro-Pneumatic Actuation",
+  "subject": "Mechatronics Engineering",
+  "reviewer": "Pneumatic and Hydraulic Fluid Power Circuits and Electro-Pneumatic Actuation - Reviewer",
+  "solvingGuide": "## Spot it\nLook for positive-displacement pump flow, torque, efficiencies, and oil heat load; hydraulic pressure-control valves or meter-in/meter-out/bleed-off cylinder circuits (including rod-side intensification); regenerative cylinder speed/force and gas-charged nitrogen accumulator sizing; hydraulic tube sizing, laminar Darcy-Weisbach drop, and valve $K_v$/$C_v$ loss; air receiver volume and ISO 6358 choked sonic flow; 24 V DC solenoid coil flyback decay and PSU sizing; or cascade group partitioning and cycle throughput.\n\n## 3-Minute Steps\n1. **Pumps & heat:** $Q_{\\text{th}} = V_{d,\\text{cc}} N / 1000$ (L/min), $P_{\\text{hyd}} = P_{\\text{bar}} Q_{\\text{act}} / 600$ (kW), $\\eta_o = \\eta_v \\eta_m$, $P_{\\text{shaft}} = P_{\\text{hyd}} / \\eta_o$, and $\\dot{Q}_{\\text{heat}} = P_{\\text{shaft}} - P_{\\text{useful}}$.\n2. **Cylinders & circuits:** Compute $A_{\\text{cap}} = \\frac{\\pi}{4}D_p^2$, $A_{\\text{rod,bar}} = \\frac{\\pi}{4}d_r^2$, $A_{\\text{rod}} = A_{\\text{cap}} - A_{\\text{rod,bar}}$. Meter-out zero-load spike is $P_{\\text{rod,max}} = P_{\\text{relief}}(A_{\\text{cap}}/A_{\\text{rod}})$. Regenerative mode uses $A_{\\text{rod,bar}}$ for both speed and force.\n3. **Accumulators & lines:** Convert all gas pressures to absolute ($P_{\\text{abs}} = P_{\\text{gauge}} + 1.013\\text{ bar}$). Size tubing from $D = \\sqrt{4Q/(\\pi V_{\\max})}$, check $Re = VD/\\nu < 2300$ for $f = 64/Re$, and sum $\\Delta P_f + \\Delta P_{\\text{minor}} + SG(Q_{\\text{m}^3\\text{/h}}/K_v)^2$.\n4. **Pneumatics, solenoids & cascade:** Receiver $V_r = t(Q_{\\text{demand}} - Q_{\\text{comp}})P_{\\text{atm}}/(P_{\\max}-P_{\\min})$; choked air if $P_{2,\\text{abs}}/P_{1,\\text{abs}} \\le 0.5283$ gives $Q_{\\text{FAD}} = C P_{1,\\text{abs}}$. Solenoid decay is $t_{\\text{off}} = (L/R)\\ln(1 + V_{\\text{DC}}/V_{\\text{clamp}})$. Split cascade groups before any cylinder letter repeats ($n - 1$ reversing valves).\n\n## Traps\n- Never use gauge pressure in accumulator gas laws or ISO 6358 pressure ratios; add $1.013\\text{ bar}$ first.\n- Never swap pump and motor efficiency ratios (for a pump, $Q_{\\text{act}} < Q_{\\text{th}}$ and $T_{\\text{act}} > T_{\\text{th}}$).\n- Never use meter-in on an overrunning vertical load; use meter-out or a counterbalance valve.\n- Never plug L/min directly into $K_v$ (requires $\\text{m}^3\\text{/h}$ and bar) or $C_v$ (requires US gpm and psi).\n- Never put two moves of the same cylinder (such as $B+$ and $B-$) inside one cascade group.\n\n## Sanity check\n- Pump $P_{\\text{shaft}} > P_{\\text{hyd}}$; adiabatic accumulator $V_0$ is always larger than isothermal $V_0$ for the same $\\Delta V$.\n- Regenerative speed is faster than normal extension and equals retraction speed when $A_{\\text{cap}} = 2 A_{\\text{rod}}$ ($D_p = \\sqrt{2}\\,d_r$).\n- Choked pneumatic flow depends only on upstream absolute pressure $P_{1,\\text{abs}}$, never on $P_2$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "FPF1",
+          "type": "recall",
+          "ask": "Theoretical flow rate $Q_{\\text{th}}$, volumetric efficiency $\\eta_v$, mechanical efficiency $\\eta_m$, and overall efficiency $\\eta_o$ of a positive-displacement hydraulic pump",
+          "reveal": "$$Q_{\\text{th}} = V_d \\frac{N}{60} = \\frac{V_{d,\\text{cc}} N}{1000}\\text{ L/min}, \\qquad \\eta_v = \\frac{Q_{\\text{act}}}{Q_{\\text{th}}}, \\qquad T_{\\text{th}} = \\frac{P V_d}{2\\pi}, \\qquad \\eta_m = \\frac{T_{\\text{th}}}{T_{\\text{act}}}, \\qquad \\eta_o = \\eta_v \\eta_m = \\frac{P_{\\text{hyd}}}{P_{\\text{shaft}}}$$"
+        },
+        {
+          "id": "FPF2",
+          "type": "recall",
+          "ask": "Hydraulic output power $P_{\\text{hyd}}$ (in SI and practical bar-L/min units) and steady-state oil heat load $\\dot{Q}_{\\text{heat}}$",
+          "reveal": "$$P_{\\text{hyd}} = P Q_{\\text{act}} = \\frac{P_{\\text{bar}} Q_{\\text{L/min}}}{600}\\text{ kW}, \\qquad \\dot{Q}_{\\text{heat}} = P_{\\text{shaft}} - P_{\\text{useful}}$$ Reservoir volume is typically sized at $V_{\\text{res}} = 3\\text{ to }5 \\times Q_{\\text{pump}}$ (in L/min)."
+        },
+        {
+          "id": "FPF3",
+          "type": "recall",
+          "ask": "Meter-out rod-end pressure $P_{\\text{rod}}$ under load $F_{\\text{load}}$ and peak zero-load intensified pressure $P_{\\text{rod,max}}$",
+          "reveal": "$$P_{\\text{rod}} = \\frac{P_{\\text{relief}} A_{\\text{cap}} - F_{\\text{load}}}{A_{\\text{rod}}}, \\qquad P_{\\text{rod,max}} = P_{\\text{relief}} \\left(\\frac{A_{\\text{cap}}}{A_{\\text{rod}}}\\right)$$ With a $2:1$ area ratio, zero-load rod-side pressure doubles $P_{\\text{relief}}$."
+        },
+        {
+          "id": "FPF4",
+          "type": "recall",
+          "ask": "Regenerative (differential) cylinder extension force $F_{\\text{ext,reg}}$, extension speed $v_{\\text{ext,reg}}$, and the equal-speed condition ($v_{\\text{ext,reg}} = v_{\\text{ret}}$)",
+          "reveal": "$$F_{\\text{ext,reg}} = P A_{\\text{rod,bar}}, \\qquad v_{\\text{ext,reg}} = \\frac{Q_p}{A_{\\text{rod,bar}}}$$ where $A_{\\text{rod,bar}} = \\frac{\\pi}{4} d_r^2$. Equal extension and retraction speed occurs when $A_{\\text{cap}} = 2 A_{\\text{rod}}$, or $D_p = \\sqrt{2}\\,d_r \\approx 1.414\\,d_r$."
+        },
+        {
+          "id": "FPF5",
+          "type": "recall",
+          "ask": "Gas-charged hydraulic accumulator volume $V_0$ for (a) slow isothermal charge and discharge ($n = 1.0$) and (b) slow isothermal charge ($P_0 \\to P_3$) followed by rapid adiabatic discharge ($P_3 \\to P_2$, $n = 1.4$)",
+          "reveal": "$$V_{0,\\text{iso}} = \\frac{\\Delta V}{(P_0/P_2) - (P_0/P_3)}, \\qquad V_{0,\\text{ad}} = \\frac{\\Delta V}{(P_0/P_3)\\left[(P_3/P_2)^{1/n} - 1\\right]}$$ All pressures $P_0, P_2, P_3$ must be **absolute**, with precharge $P_0 = 0.85\\text{ to }0.90\\,P_2$."
+        },
+        {
+          "id": "FPF6",
+          "type": "recall",
+          "ask": "Minimum hydraulic tube inside diameter $D_{\\min}$, Darcy-Weisbach friction drop $\\Delta P_f$, and minor fitting drop $\\Delta P_{\\text{minor}}$",
+          "reveal": "$$D_{\\min} = \\sqrt{\\frac{4Q}{\\pi V_{\\max}}}, \\qquad \\Delta P_f = f\\left(\\frac{L}{D}\\right)\\frac{\\rho V^2}{2}, \\qquad \\Delta P_{\\text{minor}} = \\left(\\sum K\\right)\\frac{\\rho V^2}{2}$$ For laminar oil flow ($Re = VD/\\nu < 2300$), $f = 64/Re$ and $\\Delta P_f \\propto 1/D^4$."
+        },
+        {
+          "id": "FPF7",
+          "type": "recall",
+          "ask": "Hydraulic valve metric flow factor $K_v$, US flow coefficient $C_v$, and conversion between them",
+          "reveal": "$$Q_{\\text{m}^3\\text{/h}} = K_v\\sqrt{\\frac{\\Delta P_{\\text{bar}}}{SG}} \\implies \\Delta P_{\\text{bar}} = SG\\left(\\frac{Q_{\\text{m}^3\\text{/h}}}{K_v}\\right)^2, \\qquad Q_{\\text{gpm}} = C_v\\sqrt{\\frac{\\Delta P_{\\text{psi}}}{SG}}, \\qquad K_v = 0.865\\,C_v \\ (C_v = 1.156\\,K_v)$$"
+        },
+        {
+          "id": "FPF8",
+          "type": "recall",
+          "ask": "Pneumatic air receiver tank volume $V_r$ to handle a demand surge $Q_{\\text{demand}} > Q_{\\text{comp}}$ over duration $t$",
+          "reveal": "$$V_r = \\frac{t\\,(Q_{\\text{demand}} - Q_{\\text{comp}})\\,P_{\\text{atm}}}{P_{\\max} - P_{\\min}}$$ with $Q_{\\text{demand}}$ and $Q_{\\text{comp}}$ in free-air delivery (FAD) units and $P_{\\text{atm}} = 1.013\\text{ bar abs}$."
+        },
+        {
+          "id": "FPF9",
+          "type": "recall",
+          "ask": "Critical pressure ratio for choked sonic flow of ideal air ($k = 1.4$) and ISO 6358 choked vs. subsonic flow equations",
+          "reveal": "$$\\left(\\frac{P_{2,\\text{abs}}}{P_{1,\\text{abs}}}\\right)_{\\text{crit}} = \\left(\\frac{2}{k+1}\\right)^{\\frac{k}{k-1}} = 0.5283$$ Choked ($P_{2,\\text{abs}}/P_{1,\\text{abs}} \\le b$): $Q_{\\text{FAD}} = C P_{1,\\text{abs}}$. Subsonic ($> b$): $Q_{\\text{FAD}} = C P_{1,\\text{abs}}\\sqrt{1 - \\left(\\frac{P_{2,\\text{abs}}/P_{1,\\text{abs}} - b}{1 - b}\\right)^2}$."
+        },
+        {
+          "id": "FPF10",
+          "type": "recall",
+          "ask": "DC solenoid steady-state current $I_{\\text{ss}}$, power dissipation $P_{\\text{coil}}$, stored magnetic energy $E_{\\text{mag}}$, and inductive flyback current decay time $t_{\\text{off}}$",
+          "reveal": "$$I_{\\text{ss}} = \\frac{V_{\\text{DC}}}{R}, \\qquad P_{\\text{coil}} = V_{\\text{DC}} I_{\\text{ss}}, \\qquad E_{\\text{mag}} = \\frac{1}{2} L I_{\\text{ss}}^2, \\qquad t_{\\text{off}} = \\frac{L}{R}\\ln\\!\\left(1 + \\frac{V_{\\text{DC}}}{V_{\\text{clamp}}}\\right)$$ with $V_{\\text{clamp}} = V_f$ (diode only) or $V_f + V_Z$ (diode + Zener)."
+        },
+        {
+          "id": "FPF11",
+          "type": "recall",
+          "ask": "Pure pneumatic cascade reversing valve count for $n$ groups, plus total cycle time $t_{\\text{cyc}}$ and hourly throughput $\\dot{N}_{\\text{parts/h}}$",
+          "reveal": "$$N_{\\text{rev}} = n - 1, \\qquad t_{\\text{cyc}} = \\sum_i \\frac{L_i}{v_i} + \\sum t_{\\text{dwell}} + N_{\\text{sw}} t_{\\text{sw}}, \\qquad \\dot{N}_{\\text{parts/h}} = \\frac{3600}{t_{\\text{cyc}}}$$ with $t_{\\text{cyc}}$ in seconds per part."
+        },
+        {
+          "id": "FPF12",
+          "type": "recall",
+          "ask": "Counterbalance valve standard pressure setting rule for a hanging vertical load $W$ supported on rod-end area $A_{\\text{rod}}$",
+          "reveal": "$$P_{\\text{CB}} = 1.3 \\left(\\frac{W}{A_{\\text{rod}}}\\right)$$ The $30\\%$ margin holds the load statically without drifting, while an external pilot line from the cap port assists opening during controlled lowering."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "FPP1",
+          "type": "numeric",
+          "vars": {
+            "Vd_cc": {
+              "min": 25,
+              "max": 75,
+              "step": 5
+            },
+            "N": {
+              "pick": [
+                1150,
+                1200,
+                1450,
+                1500,
+                1750,
+                1800
+              ]
+            },
+            "P_bar": {
+              "min": 120,
+              "max": 240,
+              "step": 10
+            },
+            "ev_r": {
+              "min": 0.87,
+              "max": 0.95,
+              "step": 0.01
+            },
+            "em_r": {
+              "min": 0.85,
+              "max": 0.93,
+              "step": 0.01
+            },
+            "uf": {
+              "min": 0.7,
+              "max": 0.88,
+              "step": 0.02
+            }
+          },
+          "calc": {
+            "Q_th": "Vd_cc*N/1000",
+            "Q_act": "round(Q_th*ev_r, 1)",
+            "T_th": "P_bar*Vd_cc/(20*pi)",
+            "T_act": "round(T_th/em_r, 0)",
+            "eta_v": "100*Q_act/Q_th",
+            "eta_m": "100*T_th/T_act",
+            "eta_o": "eta_v*eta_m/100",
+            "P_hyd": "P_bar*Q_act/600",
+            "P_shaft": "P_hyd/(eta_o/100)",
+            "P_useful": "round(P_hyd*uf, 1)",
+            "Q_heat": "P_shaft - P_useful"
+          },
+          "ensure": [
+            "Q_act < Q_th",
+            "T_act > T_th",
+            "eta_v < 98",
+            "eta_m < 98",
+            "Q_heat > 1.5"
+          ],
+          "stem": "An axial-piston hydraulic pump has geometric displacement $V_d = {{Vd_cc}}\\text{ cm}^3\\text{/rev}$ and runs at $N = {{N}}\\text{ rpm}$. At discharge pressure $P = {{P_bar}}\\text{ bar}$, it delivers $Q_{\\text{act}} = {{Q_act:1}}\\text{ L/min}$ with input shaft torque $T_{\\text{act}} = {{T_act}}\\text{ N}\\cdot\\text{m}$. The machine actuators perform $P_{\\text{useful}} = {{P_useful:1}}\\text{ kW}$ of average useful work.",
+          "parts": [
+            {
+              "ask": "Find the volumetric efficiency $\\eta_v$, mechanical efficiency $\\eta_m$, and overall efficiency $\\eta_o$ in percent.",
+              "hint": "$Q_{\\text{th}} = V_{d,\\text{cc}} N / 1000$, $T_{\\text{th}} = P_{\\text{bar}} V_{d,\\text{cc}} / (20\\pi)$, $\\eta_o = \\eta_v \\eta_m$.",
+              "work": "$Q_{\\text{th}} = ({{Vd_cc}})({{N}})/1000 = {{Q_th:2}}\\text{ L/min}$, $\\eta_v = {{Q_act:1}}/{{Q_th:2}} = {{eta_v:2}}\\%$; $T_{\\text{th}} = ({{P_bar}})({{Vd_cc}})/(20\\pi) = {{T_th:2}}\\text{ N}\\cdot\\text{m}$, $\\eta_m = {{T_th:2}}/{{T_act}} = {{eta_m:2}}\\%$; $\\eta_o = {{eta_o:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "eta_v",
+                  "value": "eta_v",
+                  "unit": "%",
+                  "dp": 2
+                },
+                {
+                  "label": "eta_m",
+                  "value": "eta_m",
+                  "unit": "%",
+                  "dp": 2
+                },
+                {
+                  "label": "eta_o",
+                  "value": "eta_o",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the hydraulic output power $P_{\\text{hyd}}$ and input shaft power $P_{\\text{shaft}}$ in kW.",
+              "hint": "$P_{\\text{hyd}} = P_{\\text{bar}} Q_{\\text{act}} / 600$ and $P_{\\text{shaft}} = P_{\\text{hyd}} / \\eta_o$.",
+              "work": "$P_{\\text{hyd}} = ({{P_bar}})({{Q_act:1}})/600 = {{P_hyd:2}}\\text{ kW}$; $P_{\\text{shaft}} = {{P_hyd:2}} / ({{eta_o:2}}/100) = {{P_shaft:2}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "P_hyd",
+                  "value": "P_hyd",
+                  "unit": "kW",
+                  "dp": 2
+                },
+                {
+                  "label": "P_shaft",
+                  "value": "P_shaft",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the steady-state heat load $\\dot{Q}_{\\text{heat}}$ entering the oil in kW.",
+              "hint": "$\\dot{Q}_{\\text{heat}} = P_{\\text{shaft}} - P_{\\text{useful}}$.",
+              "work": "$\\dot{Q}_{\\text{heat}} = {{P_shaft:2}} - {{P_useful:1}} = {{Q_heat:2}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "Q_heat",
+                  "value": "Q_heat",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FPP2",
+          "type": "numeric",
+          "vars": {
+            "Dp": {
+              "pick": [
+                80,
+                100,
+                125,
+                140
+              ]
+            },
+            "dr": {
+              "pick": [
+                45,
+                50,
+                56,
+                60,
+                70,
+                80
+              ]
+            },
+            "v_mm": {
+              "min": 25,
+              "max": 60,
+              "step": 5
+            },
+            "F_kN": {
+              "min": 25,
+              "max": 75,
+              "step": 5
+            },
+            "P_rel": {
+              "min": 10,
+              "max": 18,
+              "step": 1
+            },
+            "Q_pump": {
+              "min": 25,
+              "max": 70,
+              "step": 5
+            }
+          },
+          "calc": {
+            "A_cap": "pi*(Dp/1000)^2/4",
+            "A_rod": "pi*((Dp/1000)^2 - (dr/1000)^2)/4",
+            "Q_cap": "A_cap*(v_mm/1000)*60000",
+            "Q_excess": "Q_pump - Q_cap",
+            "P_rod_loaded": "(P_rel*1000000*A_cap - F_kN*1000)/(A_rod*1000000)",
+            "P_rod_max": "P_rel*(A_cap/A_rod)",
+            "P_useful": "F_kN*(v_mm/1000)",
+            "P_in_MO": "P_rel*10*Q_pump/600",
+            "eta_MO": "100*P_useful/P_in_MO",
+            "P_cap_BO": "(F_kN*1000)/(A_cap*1000000)",
+            "P_in_BO": "P_cap_BO*10*Q_pump/600",
+            "eta_BO": "100*P_useful/P_in_BO"
+          },
+          "ensure": [
+            "dr >= 0.45*Dp",
+            "dr <= 0.72*Dp",
+            "Q_excess >= 4",
+            "P_cap_BO <= 0.80*P_rel",
+            "P_rod_loaded >= 1.5"
+          ],
+          "stem": "A double-acting hydraulic cylinder with bore $D_p = {{Dp}}\\text{ mm}$ and rod diameter $d_r = {{dr}}\\text{ mm}$ extends at $v = {{v_mm}}\\text{ mm/s}$ against a resistive load $F_{\\text{load}} = {{F_kN}}\\text{ kN}$. A fixed-displacement pump delivers $Q_{\\text{pump}} = {{Q_pump}}\\text{ L/min}$ with its relief valve set at $P_{\\text{relief}} = {{P_rel}}\\text{ MPa}$. Neglect seal friction and line losses.",
+          "parts": [
+            {
+              "ask": "Find the required cap-end flow $Q_{\\text{cap}}$ and excess flow $Q_{\\text{excess}}$ in L/min.",
+              "hint": "$A_{\\text{cap}} = \\frac{\\pi}{4} D_p^2$, $Q_{\\text{cap}} = A_{\\text{cap}} v$, and $Q_{\\text{excess}} = Q_{\\text{pump}} - Q_{\\text{cap}}$.",
+              "work": "$Q_{\\text{cap}} = A_{\\text{cap}} v = {{Q_cap:2}}\\text{ L/min}$; $Q_{\\text{excess}} = {{Q_pump}} - {{Q_cap:2}} = {{Q_excess:2}}\\text{ L/min}$.",
+              "answers": [
+                {
+                  "label": "Q_cap",
+                  "value": "Q_cap",
+                  "unit": "L/min",
+                  "dp": 2
+                },
+                {
+                  "label": "Q_excess",
+                  "value": "Q_excess",
+                  "unit": "L/min",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "For a meter-out circuit, find the loaded rod-end pressure $P_{\\text{rod,loaded}}$ and peak zero-load intensified pressure $P_{\\text{rod,max}}$ in MPa.",
+              "hint": "$P_{\\text{rod}} = (P_{\\text{relief}} A_{\\text{cap}} - F_{\\text{load}})/A_{\\text{rod}}$ and $P_{\\text{rod,max}} = P_{\\text{relief}}(A_{\\text{cap}}/A_{\\text{rod}})$.",
+              "work": "$P_{\\text{rod,loaded}} = {{P_rod_loaded:2}}\\text{ MPa}$; at $F_{\\text{load}} = 0$, $P_{\\text{rod,max}} = {{P_rel}}(A_{\\text{cap}}/A_{\\text{rod}}) = {{P_rod_max:2}}\\text{ MPa}$.",
+              "answers": [
+                {
+                  "label": "P_rod_loaded",
+                  "value": "P_rod_loaded",
+                  "unit": "MPa",
+                  "dp": 2
+                },
+                {
+                  "label": "P_rod_max",
+                  "value": "P_rod_max",
+                  "unit": "MPa",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the circuit efficiency for meter-out ($\\eta_{\\text{MO}}$) versus bleed-off ($\\eta_{\\text{BO}}$) speed control in percent.",
+              "hint": "$P_{\\text{useful}} = F_{\\text{load}} v$; meter-out runs at $P_{\\text{relief}}$, while bleed-off runs at $P_{\\text{cap,BO}} = F_{\\text{load}}/A_{\\text{cap}}$.",
+              "work": "$P_{\\text{useful}} = {{P_useful:2}}\\text{ kW}$; $P_{\\text{in,MO}} = {{P_in_MO:2}}\\text{ kW} \\implies \\eta_{\\text{MO}} = {{eta_MO:1}}\\%$; $P_{\\text{in,BO}} = {{P_in_BO:2}}\\text{ kW} \\implies \\eta_{\\text{BO}} = {{eta_BO:1}}\\%$.",
+              "answers": [
+                {
+                  "label": "eta_MO",
+                  "value": "eta_MO",
+                  "unit": "%",
+                  "dp": 1
+                },
+                {
+                  "label": "eta_BO",
+                  "value": "eta_BO",
+                  "unit": "%",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FPP3",
+          "type": "numeric",
+          "vars": {
+            "Dp": {
+              "pick": [
+                63,
+                80,
+                100,
+                125
+              ]
+            },
+            "dr": {
+              "pick": [
+                45,
+                50,
+                56,
+                63,
+                70,
+                80
+              ]
+            },
+            "Qp": {
+              "min": 16,
+              "max": 40,
+              "step": 2
+            },
+            "P_MPa": {
+              "min": 8,
+              "max": 16,
+              "step": 1
+            },
+            "dV": {
+              "min": 2.0,
+              "max": 8.0,
+              "step": 0.5
+            },
+            "P2": {
+              "min": 100,
+              "max": 160,
+              "step": 10
+            },
+            "P3": {
+              "min": 180,
+              "max": 260,
+              "step": 10
+            },
+            "pre_frac": {
+              "pick": [
+                0.85,
+                0.88,
+                0.9
+              ]
+            }
+          },
+          "calc": {
+            "A_cap": "pi*(Dp/1000)^2/4",
+            "A_bar": "pi*(dr/1000)^2/4",
+            "Qp_m3s": "Qp/60000",
+            "v_reg": "1000*Qp_m3s/A_bar",
+            "F_reg": "P_MPa*1000*A_bar",
+            "Q_cap_reg": "A_cap*(v_reg/1000)*60000",
+            "P0": "round(pre_frac*P2, 1)",
+            "V0_iso": "dV/((P0/P2) - (P0/P3))",
+            "V0_ad": "dV/((P0/P3)*((P3/P2)^(1/1.4) - 1))"
+          },
+          "ensure": [
+            "dr >= 0.55*Dp",
+            "dr <= 0.75*Dp",
+            "P3 - P2 >= 40"
+          ],
+          "stem": "Part A: A double-acting cylinder ($D_p = {{Dp}}\\text{ mm}$, $d_r = {{dr}}\\text{ mm}$) runs in a regenerative extension circuit supplied by $Q_p = {{Qp}}\\text{ L/min}$ at $P = {{P_MPa}}\\text{ MPa}$. Part B: A dry-nitrogen bladder accumulator must deliver $\\Delta V = {{dV:1}}\\text{ L}$ of usable oil between $P_3 = {{P3}}\\text{ bar abs}$ and $P_2 = {{P2}}\\text{ bar abs}$ with precharge $P_0 = {{P0:1}}\\text{ bar abs}$.",
+          "parts": [
+            {
+              "ask": "For the regenerative circuit, find extension speed $v_{\\text{ext,reg}}$ (mm/s), net force $F_{\\text{ext,reg}}$ (kN), and total cap-end flow $Q_{\\text{cap,reg}}$ (L/min).",
+              "hint": "Use rod cross-sectional area $A_{\\text{rod,bar}} = \\frac{\\pi}{4} d_r^2$: $v_{\\text{ext,reg}} = Q_p / A_{\\text{rod,bar}}$, $F_{\\text{ext,reg}} = P A_{\\text{rod,bar}}$, and $Q_{\\text{cap,reg}} = A_{\\text{cap}} v_{\\text{ext,reg}}$.",
+              "work": "$v_{\\text{ext,reg}} = {{v_reg:1}}\\text{ mm/s}$, $F_{\\text{ext,reg}} = {{F_reg:2}}\\text{ kN}$, $Q_{\\text{cap,reg}} = {{Q_cap_reg:2}}\\text{ L/min}$.",
+              "answers": [
+                {
+                  "label": "v_ext_reg",
+                  "value": "v_reg",
+                  "unit": "mm/s",
+                  "dp": 1
+                },
+                {
+                  "label": "F_ext_reg",
+                  "value": "F_reg",
+                  "unit": "kN",
+                  "dp": 2
+                },
+                {
+                  "label": "Q_cap_reg",
+                  "value": "Q_cap_reg",
+                  "unit": "L/min",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the required nominal accumulator volume $V_0$ (in L) for (i) slow isothermal discharge ($n = 1.0$) and (ii) slow isothermal charge followed by rapid adiabatic discharge ($n = 1.4$).",
+              "hint": "$V_{0,\\text{iso}} = \\Delta V / (P_0/P_2 - P_0/P_3)$ and $V_{0,\\text{ad}} = \\Delta V / [(P_0/P_3)((P_3/P_2)^{1/1.4} - 1)]$.",
+              "work": "$V_{0,\\text{iso}} = {{dV:1}} / ({{P0:1}}/{{P2}} - {{P0:1}}/{{P3}}) = {{V0_iso:2}}\\text{ L}$; $V_{0,\\text{ad}} = {{V0_ad:2}}\\text{ L}$.",
+              "answers": [
+                {
+                  "label": "V0_iso",
+                  "value": "V0_iso",
+                  "unit": "L",
+                  "dp": 2
+                },
+                {
+                  "label": "V0_ad",
+                  "value": "V0_ad",
+                  "unit": "L",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FPP4",
+          "type": "numeric",
+          "vars": {
+            "Q_lpm": {
+              "min": 24,
+              "max": 60,
+              "step": 3
+            },
+            "SG": {
+              "pick": [
+                0.85,
+                0.86,
+                0.87,
+                0.88
+              ]
+            },
+            "nu_cSt": {
+              "pick": [
+                32,
+                46,
+                68
+              ]
+            },
+            "L_m": {
+              "min": 6,
+              "max": 18,
+              "step": 2
+            },
+            "D_mm": {
+              "pick": [
+                12,
+                14,
+                16,
+                18,
+                20
+              ]
+            },
+            "sumK": {
+              "min": 3.2,
+              "max": 8.0,
+              "step": 0.4
+            },
+            "Kv": {
+              "min": 2.0,
+              "max": 5.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "Q_m3s": "Q_lpm/60000",
+            "Q_m3h": "Q_lpm*0.06",
+            "rho": "SG*1000",
+            "nu": "nu_cSt*0.000001",
+            "D_m": "D_mm/1000",
+            "V": "Q_m3s/(pi*D_m^2/4)",
+            "Re": "V*D_m/nu",
+            "f": "64/Re",
+            "q_dyn": "rho*V^2/2",
+            "dP_f": "f*(L_m/D_m)*q_dyn/100000",
+            "dP_minor": "sumK*q_dyn/100000",
+            "dP_valve": "SG*(Q_m3h/Kv)^2",
+            "dP_tot": "dP_f + dP_minor + dP_valve",
+            "P_loss": "dP_tot*100000*Q_m3s"
+          },
+          "ensure": [
+            "V >= 2.0",
+            "V <= 6.0",
+            "Re < 2100",
+            "Re > 300"
+          ],
+          "stem": "A hydraulic power pack pumps $Q = {{Q_lpm}}\\text{ L/min}$ of mineral oil ($SG = {{SG:2}}$, kinematic viscosity $\\nu = {{nu_cSt}}\\text{ cSt}$) through a $L = {{L_m}}\\text{ m}$ steel pressure tube of inside diameter $D = {{D_mm}}\\text{ mm}$. The line has fittings with total minor-loss coefficient $\\sum K = {{sumK:1}}$ and a 4/3 directional control valve rated at $K_v = {{Kv:1}}\\text{ m}^3\\text{/h}$.",
+          "parts": [
+            {
+              "ask": "Find the oil velocity $V$ (m/s) and Reynolds number $Re$ (confirming laminar flow $Re < 2300$).",
+              "hint": "$V = Q / (\\frac{\\pi}{4} D^2)$ and $Re = VD/\\nu$ with $\\nu$ in $\\text{m}^2\\text{/s}$ ($1\\text{ cSt} = 10^{-6}\\text{ m}^2\\text{/s}$).",
+              "work": "$V = {{V:2}}\\text{ m/s}$, $Re = {{Re:0}} < 2300$ (laminar, $f = 64/Re = {{f:4}}$).",
+              "answers": [
+                {
+                  "label": "V",
+                  "value": "V",
+                  "unit": "m/s",
+                  "dp": 2
+                },
+                {
+                  "label": "Re",
+                  "value": "Re",
+                  "unit": "",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Find the straight-tube friction drop $\\Delta P_f$, minor fitting drop $\\Delta P_{\\text{minor}}$, and valve drop $\\Delta P_{\\text{valve}}$ in bar.",
+              "hint": "$\\Delta P_f = f(L/D)(\\rho V^2/2)$, $\\Delta P_{\\text{minor}} = (\\sum K)(\\rho V^2/2)$, and $\\Delta P_{\\text{valve}} = SG(Q_{\\text{m}^3\\text{/h}}/K_v)^2$.",
+              "work": "$\\Delta P_f = {{dP_f:2}}\\text{ bar}$, $\\Delta P_{\\text{minor}} = {{dP_minor:2}}\\text{ bar}$, $\\Delta P_{\\text{valve}} = {{dP_valve:2}}\\text{ bar}$.",
+              "answers": [
+                {
+                  "label": "dP_f",
+                  "value": "dP_f",
+                  "unit": "bar",
+                  "dp": 2
+                },
+                {
+                  "label": "dP_minor",
+                  "value": "dP_minor",
+                  "unit": "bar",
+                  "dp": 2
+                },
+                {
+                  "label": "dP_valve",
+                  "value": "dP_valve",
+                  "unit": "bar",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the total pressure drop $\\Delta P_{\\text{total}}$ (bar) and wasted hydraulic power $P_{\\text{loss}}$ (W).",
+              "hint": "$\\Delta P_{\\text{total}} = \\Delta P_f + \\Delta P_{\\text{minor}} + \\Delta P_{\\text{valve}}$ and $P_{\\text{loss}} = \\Delta P_{\\text{total}} Q$.",
+              "work": "$\\Delta P_{\\text{total}} = {{dP_tot:2}}\\text{ bar}$; $P_{\\text{loss}} = ({{dP_tot:2}} \\times 10^5)({{Q_m3s:6}}) = {{P_loss:1}}\\text{ W}$.",
+              "answers": [
+                {
+                  "label": "dP_total",
+                  "value": "dP_tot",
+                  "unit": "bar",
+                  "dp": 2
+                },
+                {
+                  "label": "P_loss",
+                  "value": "P_loss",
+                  "unit": "W",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FPP5",
+          "type": "numeric",
+          "vars": {
+            "Q_comp": {
+              "min": 200,
+              "max": 500,
+              "step": 25
+            },
+            "Q_dem": {
+              "min": 400,
+              "max": 900,
+              "step": 25
+            },
+            "t_min": {
+              "min": 1.0,
+              "max": 4.0,
+              "step": 0.5
+            },
+            "P_max": {
+              "min": 7.5,
+              "max": 9.5,
+              "step": 0.5
+            },
+            "P_min": {
+              "min": 5.5,
+              "max": 7.0,
+              "step": 0.5
+            },
+            "C_val": {
+              "min": 1.0,
+              "max": 3.0,
+              "step": 0.2
+            },
+            "P1_g": {
+              "min": 5.0,
+              "max": 8.0,
+              "step": 0.5
+            },
+            "P2_g": {
+              "min": 0.5,
+              "max": 2.5,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "Patm": "1.013",
+            "Vr": "t_min*(Q_dem - Q_comp)*Patm/(P_max - P_min)",
+            "P1_abs": "P1_g + Patm",
+            "P2_abs": "P2_g + Patm",
+            "pr_ratio": "P2_abs/P1_abs",
+            "Q_fad_ls": "C_val*P1_abs",
+            "Q_fad_lpm": "Q_fad_ls*60"
+          },
+          "ensure": [
+            "Q_dem - Q_comp >= 100",
+            "P_max - P_min >= 1.0",
+            "pr_ratio <= 0.50"
+          ],
+          "stem": "A plant compressor supplies $Q_{\\text{comp}} = {{Q_comp}}\\text{ L/min}$ (FAD). During a $t = {{t_min:1}}\\text{ min}$ surge, demand rises to $Q_{\\text{demand}} = {{Q_dem}}\\text{ L/min}$ (FAD) while receiver pressure may drop from $P_{\\max} = {{P_max:1}}\\text{ bar}$ gauge to $P_{\\min} = {{P_min:1}}\\text{ bar}$ gauge ($P_{\\text{atm}} = 1.013\\text{ bar}$). Downstream, a 5/2 valve with ISO 6358 sonic conductance $C = {{C_val:1}}\\text{ L/(s}\\cdot\\text{bar)}$ operates at $P_1 = {{P1_g:1}}\\text{ bar}$ gauge inlet and $P_2 = {{P2_g:1}}\\text{ bar}$ gauge outlet.",
+          "parts": [
+            {
+              "ask": "Find the minimum required air receiver volume $V_r$ in liters.",
+              "hint": "$V_r = t(Q_{\\text{demand}} - Q_{\\text{comp}})P_{\\text{atm}} / (P_{\\max} - P_{\\min})$.",
+              "work": "$V_r = ({{t_min:1}})({{Q_dem}} - {{Q_comp}})(1.013) / ({{P_max:1}} - {{P_min:1}}) = {{Vr:1}}\\text{ L}$.",
+              "answers": [
+                {
+                  "label": "V_r",
+                  "value": "Vr",
+                  "unit": "L",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the absolute pressure ratio $P_{2,\\text{abs}}/P_{1,\\text{abs}}$ (confirming choked flow $\\le 0.5283$).",
+              "hint": "Add $1.013\\text{ bar}$ to both gauge pressures before dividing.",
+              "work": "$P_{1,\\text{abs}} = {{P1_abs:3}}\\text{ bar}$, $P_{2,\\text{abs}} = {{P2_abs:3}}\\text{ bar}$, ratio $= {{pr_ratio:4}} \\le 0.5283$ (choked).",
+              "answers": [
+                {
+                  "label": "P2/P1",
+                  "value": "pr_ratio",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find the choked free-air flow rate $Q_{\\text{FAD}}$ through the valve in L/s and L/min.",
+              "hint": "For choked flow, $Q_{\\text{FAD}} = C P_{1,\\text{abs}}$.",
+              "work": "$Q_{\\text{FAD}} = ({{C_val:1}})({{P1_abs:3}}) = {{Q_fad_ls:2}}\\text{ L/s} = {{Q_fad_lpm:1}}\\text{ L/min}$.",
+              "answers": [
+                {
+                  "label": "Q_FAD (L/s)",
+                  "value": "Q_fad_ls",
+                  "unit": "L/s",
+                  "dp": 2
+                },
+                {
+                  "label": "Q_FAD (L/min)",
+                  "value": "Q_fad_lpm",
+                  "unit": "L/min",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FPP6",
+          "type": "numeric",
+          "vars": {
+            "R": {
+              "min": 80,
+              "max": 200,
+              "step": 10
+            },
+            "L_mH": {
+              "min": 300,
+              "max": 900,
+              "step": 50
+            },
+            "V_Z": {
+              "pick": [
+                18,
+                24,
+                30,
+                36
+              ]
+            },
+            "N_sim": {
+              "min": 4,
+              "max": 10,
+              "step": 1
+            },
+            "margin": {
+              "pick": [
+                20,
+                25
+              ]
+            }
+          },
+          "calc": {
+            "V_dc": "24.0",
+            "V_f": "0.7",
+            "L": "L_mH/1000",
+            "I_ss": "V_dc/R",
+            "P_coil": "V_dc*I_ss",
+            "E_mag_mJ": "0.5*L*I_ss^2*1000",
+            "tau_ms": "1000*L/R",
+            "t_off_diode": "tau_ms*ln(1 + V_dc/V_f)",
+            "t_off_zener": "tau_ms*ln(1 + V_dc/(V_f + V_Z))",
+            "I_psu": "(1 + margin/100)*N_sim*I_ss",
+            "P_psu": "(1 + margin/100)*N_sim*P_coil"
+          },
+          "ensure": [
+            "I_ss > 0.05",
+            "t_off_diode > t_off_zener"
+          ],
+          "stem": "A $24.0\\text{ V DC}$ pneumatic manifold uses 5/2 solenoid coils each having resistance $R = {{R}}\\ \\Omega$ and inductance $L = {{L_mH}}\\text{ mH}$. At most {{N_sim}} coils are energized simultaneously, and the power supply requires a {{margin}}% design margin.",
+          "parts": [
+            {
+              "ask": "Find the steady-state coil current $I_{\\text{ss}}$ (A), coil power $P_{\\text{coil}}$ (W), and stored magnetic energy $E_{\\text{mag}}$ (mJ).",
+              "hint": "$I_{\\text{ss}} = V_{\\text{DC}}/R$, $P_{\\text{coil}} = V_{\\text{DC}} I_{\\text{ss}}$, $E_{\\text{mag}} = \\frac{1}{2} L I_{\\text{ss}}^2$.",
+              "work": "$I_{\\text{ss}} = 24.0/{{R}} = {{I_ss:3}}\\text{ A}$, $P_{\\text{coil}} = {{P_coil:2}}\\text{ W}$, $E_{\\text{mag}} = {{E_mag_mJ:2}}\\text{ mJ}$.",
+              "answers": [
+                {
+                  "label": "I_ss",
+                  "value": "I_ss",
+                  "unit": "A",
+                  "dp": 3
+                },
+                {
+                  "label": "P_coil",
+                  "value": "P_coil",
+                  "unit": "W",
+                  "dp": 2
+                },
+                {
+                  "label": "E_mag",
+                  "value": "E_mag_mJ",
+                  "unit": "mJ",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the exact current decay time $t_{\\text{off}}$ (ms) using (i) a bare freewheeling diode ($V_f = 0.7\\text{ V}$) and (ii) a diode plus ${{V_Z}}\\text{ V}$ Zener ($V_{\\text{clamp}} = {{V_Z}} + 0.7\\text{ V}$).",
+              "hint": "$t_{\\text{off}} = (L/R)\\ln(1 + V_{\\text{DC}}/V_{\\text{clamp}})$.",
+              "work": "$\\tau = {{tau_ms:2}}\\text{ ms}$; $t_{\\text{off,diode}} = {{t_off_diode:2}}\\text{ ms}$; $t_{\\text{off,Zener}} = {{t_off_zener:2}}\\text{ ms}$.",
+              "answers": [
+                {
+                  "label": "t_off_diode",
+                  "value": "t_off_diode",
+                  "unit": "ms",
+                  "dp": 2
+                },
+                {
+                  "label": "t_off_Zener",
+                  "value": "t_off_zener",
+                  "unit": "ms",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the minimum $24\\text{ V}$ power supply current $I_{\\text{PSU}}$ (A) and power $P_{\\text{PSU}}$ (W) including the {{margin}}% margin.",
+              "hint": "Multiply {{N_sim}} simultaneous coils by $(1 + {{margin}}/100)$.",
+              "work": "$I_{\\text{PSU}} = (1 + {{margin}}/100)({{N_sim}})({{I_ss:3}}) = {{I_psu:2}}\\text{ A}$; $P_{\\text{PSU}} = {{P_psu:1}}\\text{ W}$.",
+              "answers": [
+                {
+                  "label": "I_PSU",
+                  "value": "I_psu",
+                  "unit": "A",
+                  "dp": 2
+                },
+                {
+                  "label": "P_PSU",
+                  "value": "P_psu",
+                  "unit": "W",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FPP7",
+          "type": "numeric",
+          "vars": {
+            "LA": {
+              "min": 80,
+              "max": 180,
+              "step": 10
+            },
+            "vA_ext": {
+              "min": 160,
+              "max": 300,
+              "step": 20
+            },
+            "vA_ret": {
+              "min": 220,
+              "max": 360,
+              "step": 20
+            },
+            "LB": {
+              "min": 50,
+              "max": 120,
+              "step": 10
+            },
+            "vB_ext": {
+              "min": 120,
+              "max": 240,
+              "step": 20
+            },
+            "vB_ret": {
+              "min": 200,
+              "max": 360,
+              "step": 20
+            },
+            "t_dwell": {
+              "min": 0.2,
+              "max": 0.8,
+              "step": 0.1
+            },
+            "t_sw": {
+              "pick": [
+                0.04,
+                0.05,
+                0.06,
+                0.08
+              ]
+            }
+          },
+          "calc": {
+            "t_A_ext": "LA/vA_ext",
+            "t_A_ret": "LA/vA_ret",
+            "t_B_ext": "LB/vB_ext",
+            "t_B_ret": "LB/vB_ret",
+            "t_sw_tot": "5*t_sw",
+            "t_cyc": "t_A_ext + t_A_ret + t_B_ext + t_B_ret + t_dwell + t_sw_tot",
+            "rate_min": "60/t_cyc",
+            "rate_hr": "3600/t_cyc"
+          },
+          "ensure": [
+            "vA_ret >= vA_ext",
+            "vB_ret >= vB_ext"
+          ],
+          "stem": "An automated clamp-and-punch station executes $A+ B+ (\\text{dwell } {{t_dwell:2}}\\text{ s}) B- A-$. Cylinder A has stroke $L_A = {{LA}}\\text{ mm}$ ($v_{A+} = {{vA_ext}}\\text{ mm/s}$, $v_{A-} = {{vA_ret}}\\text{ mm/s}$). Cylinder B has stroke $L_B = {{LB}}\\text{ mm}$ ($v_{B+} = {{vB_ext}}\\text{ mm/s}$, $v_{B-} = {{vB_ret}}\\text{ mm/s}$). Each of the 5 state transitions adds $t_{\\text{sw}} = {{t_sw:2}}\\text{ s}$ of switching delay.",
+          "parts": [
+            {
+              "ask": "Find the total cycle time $t_{\\text{cyc}}$ in seconds.",
+              "hint": "$t_{\\text{cyc}} = L_A/v_{A+} + L_A/v_{A-} + L_B/v_{B+} + L_B/v_{B-} + t_{\\text{dwell}} + 5 t_{\\text{sw}}$.",
+              "work": "$t_{\\text{cyc}} = {{t_A_ext:2}} + {{t_A_ret:2}} + {{t_B_ext:2}} + {{t_B_ret:2}} + {{t_dwell:2}} + {{t_sw_tot:2}} = {{t_cyc:2}}\\text{ s}$.",
+              "answers": [
+                {
+                  "label": "t_cyc",
+                  "value": "t_cyc",
+                  "unit": "s",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the theoretical production throughput in parts/min and parts/h.",
+              "hint": "$\\dot{N}_{\\text{parts/min}} = 60 / t_{\\text{cyc}}$ and $\\dot{N}_{\\text{parts/h}} = 3600 / t_{\\text{cyc}}$.",
+              "work": "$\\dot{N}_{\\text{parts/min}} = 60 / {{t_cyc:2}} = {{rate_min:2}}\\text{ parts/min}$; $\\dot{N}_{\\text{parts/h}} = 3600 / {{t_cyc:2}} = {{rate_hr:1}}\\text{ parts/h}$.",
+              "answers": [
+                {
+                  "label": "parts/min",
+                  "value": "rate_min",
+                  "unit": "parts/min",
+                  "dp": 2
+                },
+                {
+                  "label": "parts/h",
+                  "value": "rate_hr",
+                  "unit": "parts/h",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "FPT1",
+          "type": "recall",
+          "ask": "Hydraulic power unit (HPU)",
+          "reveal": "The self-contained prime-mover and conditioning assembly (vented baffled reservoir, coarse suction strainer, motor-driven positive-displacement pump, safety relief valve, oil cooler, and fine return filter) that supplies pressurized oil and keeps oil within $45\\text{ to }60\\ ^\\circ\\text{C}$."
+        },
+        {
+          "id": "FPT2",
+          "type": "recall",
+          "ask": "Pressure override (in a relief valve)",
+          "reveal": "The pressure rise above cracking pressure required for a relief valve to pass full pump flow ($15\\text{ to }30\\%$ in a direct-acting poppet valve, versus $3\\text{ to }5\\%$ in a pilot-operated compound relief valve)."
+        },
+        {
+          "id": "FPT3",
+          "type": "recall",
+          "ask": "Meter-in, meter-out, and bleed-off flow control",
+          "reveal": "Meter-in throttles oil entering the cylinder (resistive loads only); meter-out throttles oil leaving the cylinder (holds overrunning loads, risks rod-side intensification); bleed-off diverts excess flow to tank at load pressure (highest efficiency, no overrunning load control)."
+        },
+        {
+          "id": "FPT4",
+          "type": "recall",
+          "ask": "Regenerative (differential) hydraulic circuit",
+          "reveal": "A circuit that connects both cap-end and rod-end ports to supply pressure $P$ during extension so rod oil recirculates to the cap end, trading force for speed so both depend on the rod cross-sectional area $A_{\\text{rod,bar}}$."
+        },
+        {
+          "id": "FPT5",
+          "type": "recall",
+          "ask": "Gas-charged hydraulic accumulator",
+          "reveal": "A steel pressure vessel storing pressurized oil against dry nitrogen ($\\text{N}_2$) precharged to $P_0 = 0.85\\text{ to }0.90\\,P_{\\min}$ (abs) to supply flow bursts, damp hydraulic shock, or make up leakage."
+        },
+        {
+          "id": "FPT6",
+          "type": "recall",
+          "ask": "FRL service unit",
+          "reveal": "Point-of-use compressed-air preparation installed in strict order: Filter ($5\\text{ to }40\\ \\mu\\text{m}$), relieving Regulator (holds constant working pressure, typically $6\\text{ bar}$), and optional Lubricator (omitted on pre-lubricated cylinders)."
+        },
+        {
+          "id": "FPT7",
+          "type": "recall",
+          "ask": "Shuttle valve (OR) and dual-pressure valve (AND)",
+          "reveal": "A shuttle valve passes air to its output when either of two inputs is pressurized (pneumatic OR gate); a dual-pressure valve outputs air only when both inputs are pressurized simultaneously (pneumatic AND gate, used in two-hand safety controls)."
+        },
+        {
+          "id": "FPT8",
+          "type": "recall",
+          "ask": "Quick-exhaust valve (QEV)",
+          "reveal": "An auxiliary valve mounted directly on a cylinder port that vents exhausting air straight to atmosphere through a wide local silencer when the 5/2 valve shifts, bypassing tubing and valve restrictions to increase cylinder speed."
+        },
+        {
+          "id": "FPT9",
+          "type": "recall",
+          "ask": "Monostable vs. bistable 5/2 solenoid valve",
+          "reveal": "A monostable valve (1 coil + return spring) requires continuous power to stay shifted and returns home on power loss; a bistable valve (2 coils, detented) shifts on a momentary pulse ($> 30\\text{ ms}$) and freezes in its last state on power loss."
+        },
+        {
+          "id": "FPT10",
+          "type": "recall",
+          "ask": "Trapped signal and cascade method",
+          "reveal": "A trapped signal occurs when a held limit switch opposes a new pilot command on a bistable valve and stalls the spool; the cascade method splits the sequence into groups with no repeated cylinder letter per group so opposing lines lose power at group boundaries."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "FPC1",
+          "type": "recall",
+          "ask": "Why does a hydraulic pump suction line use only a coarse strainer ($100\\text{ to }150\\ \\mu\\text{m}$) and low fluid velocity ($0.6\\text{ to }1.2\\text{ m/s}$) instead of a fine micron filter?",
+          "reveal": "A fine suction filter or high intake velocity creates excessive vacuum drop below the oil vapor pressure, triggering pump cavitation (dissolved air and oil vapor bubbles imploding against gears or pistons). Fine filtration ($5\\text{ to }25\\ \\mu\\text{m}$) belongs on the return or pressure line."
+        },
+        {
+          "id": "FPC2",
+          "type": "recall",
+          "ask": "Which hydraulic pressure-control valve is normally open, and why do both pressure-reducing and sequence valves require an external drain to tank?",
+          "reveal": "Only the pressure-reducing valve is normally open (relief, unloading, sequence, and counterbalance valves are normally closed). Sequence and pressure-reducing valves have pressurized outlet ports during operation, so an internal drain would add outlet back-pressure to the spring and lock the valve shut."
+        },
+        {
+          "id": "FPC3",
+          "type": "recall",
+          "ask": "Why must a lowering vertical hydraulic load use meter-out (or a counterbalance valve) rather than meter-in, and what hazard must you check in meter-out?",
+          "reveal": "A lowering load is an overrunning (aiding) load that pulls the piston faster than pump flow and cavitates the cap end if only inlet oil is throttled. Meter-out traps rod-side back-pressure to cushion the load, but you must check rod-side pressure intensification $P_{\\text{rod,max}} = P_{\\text{relief}}(A_{\\text{cap}}/A_{\\text{rod}})$ against seal and hose ratings."
+        },
+        {
+          "id": "FPC4",
+          "type": "recall",
+          "ask": "Why must hydraulic accumulators be precharged with dry nitrogen ($\\text{N}_2$) rather than compressed air or oxygen, and why is an adiabatic accumulator shell larger than an isothermal one?",
+          "reveal": "Compressed air or oxygen mixed with mineral hydraulic oil under high pressure causes a violent diesel-ignition explosion, so inert dry nitrogen is mandatory. Rapid adiabatic expansion cools the gas so pressure drops faster, requiring a larger shell $V_0$ to deliver the same usable oil volume $\\Delta V$."
+        },
+        {
+          "id": "FPC5",
+          "type": "recall",
+          "ask": "What happens to straight-tube friction pressure drop $\\Delta P_f$ in laminar hydraulic oil flow ($Re < 2300$) if the tube inside diameter is cut in half at constant flow rate?",
+          "reveal": "It increases by a factor of $16$. In Hagen-Poiseuille laminar flow, $\\Delta P_f = \\frac{128 \\mu L Q}{\\pi D^4} \\propto D^{-4}$, so halving $D$ multiplies $\\Delta P_f$ by $2^4 = 16$."
+        },
+        {
+          "id": "FPC6",
+          "type": "recall",
+          "ask": "In ISO 6358 pneumatic flow, what physically happens once $P_{2,\\text{abs}}/P_{1,\\text{abs}} \\le b$, and why does lowering $P_2$ further not increase flow?",
+          "reveal": "Air velocity in the valve throat reaches the local speed of sound (Mach 1, choked flow). Pressure disturbances downstream can no longer propagate upstream past the sonic throat, so mass and free-air flow rate depend only on upstream absolute pressure $P_{1,\\text{abs}}$."
+        },
+        {
+          "id": "FPC7",
+          "type": "recall",
+          "ask": "Why does adding a $24\\text{ V}$ Zener diode in series with a solenoid's freewheeling diode cut valve drop-out lag by roughly $5\\times$, and why are E-stops wired normally closed (NC)?",
+          "reveal": "A bare diode clamps turn-off voltage to $0.7\\text{ V}$, causing slow $RL$ current decay; adding a $24\\text{ V}$ Zener raises $V_{\\text{clamp}}$ to $24.7\\text{ V}$ and drains magnetic energy much faster while staying safe for PLC transistors. Wiring E-stops NC ensures a broken wire or loose terminal drops the input to $0\\text{ V}$ and triggers a fail-safe stop."
+        },
+        {
+          "id": "FPC8",
+          "type": "recall",
+          "ask": "Partition the pneumatic sequence $A+ B+ C+ C- B- A-$ into cascade groups, state how many pneumatic reversing valves are required, and explain how a PLC step-flag (SFC) avoids trapped signals.",
+          "reveal": "Splitting before $C$ repeats gives 2 groups: Group I = $\\{A+, B+, C+\\}$ and Group II = $\\{C-, B-, A-\\}$, needing $n - 1 = 1$ bistable 5/2 reversing valve. A PLC step-flag (SFC) assigns one mutually exclusive memory bit per step so only one step can energize its solenoid at a time."
+        }
+      ]
+    }
+  ]
+}

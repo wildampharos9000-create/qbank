@@ -1,0 +1,1038 @@
+{
+  "id": "fmach-pump-cavitation-npsh-system-head",
+  "title": "Pump Cavitation, NPSH, System Head Curves, and Series-Parallel Operation",
+  "lesson": "Pump Cavitation, NPSH, System Head Curves, and Series-Parallel Operation",
+  "subject": "Fluid Machineries",
+  "reviewer": "Pump Cavitation, NPSH, System Head Curves, and Series-Parallel Operation - Reviewer",
+  "solvingGuide": "## Spot it\n- Suction gauge, supply tank, deaerator, altitude, or hot water -> $\\text{NPSH}_A$ and cavitation check.\n- Speed change, impeller trim, Thoma $\\sigma$, or double-suction eye -> $\\text{NPSH}_R$ scaling and suction specific speed $S$.\n- Pump curve $H_p = A - BQ^2$ with pipe $L, D, f, \\sum K_L$, throttling/VFD, or series/parallel pumps -> system curve intersection.\n\n## 3-Minute Steps\n1. **Tank $\\text{NPSH}_A$:** Use $\\text{NPSH}_A = (P_0 - P_v)/\\gamma + z_s - h_{f,s}$ ($+$ flooded, $-$ lift; cross out $(P_0 - P_v)/\\gamma = 0$ for saturated vessels; never add $V_s^2/(2g)$).\n2. **Flange $\\text{NPSH}_A$:** Convert vacuum to negative gauge, add $P_{\\text{atm}}$ and $+\\gamma \\Delta z_g$ (gauge above centerline), subtract $P_v$, divide by $\\gamma$, then add $V_s^2/(2g)$.\n3. **Scaling & $S$:** Scale $\\text{NPSH}_R \\propto N^2 D^2$. In $S = N\\sqrt{Q_{\\text{eye}}}/\\text{NPSH}_R^{3/4}$, use $Q_{\\text{eye}} = Q/2$ for double-suction.\n4. **Operating point:** Equate $A - BQ^2 = H_{\\text{static,tot}} + K_{\\text{sys}}Q^2$ to get $Q_{\\text{op}} = \\sqrt{(A - H_{\\text{static,tot}})/(B + K_{\\text{sys}})}$.\n5. **VFD with static head:** Evaluate $H_{\\text{sys}}(Q_2)$, then solve $r = \\sqrt{(H_{\\text{sys}}(Q_2) + BQ_2^2)/A}$ and $P_b = \\gamma Q_2 H_{\\text{sys}}(Q_2)/\\eta$.\n6. **Series vs. parallel:** Series adds $A$ and $B$ (check $Q \\le \\min Q_{\\max}$); parallel for $n$ identical pumps keeps $A$ and divides $B$ by $n^2$ (for dissimilar, check $H_{\\text{alone}} < H_{0,2}$).\n\n## Traps\n- Adding $V_s^2/(2g)$ to the tank $\\text{NPSH}_A$ equation or dropping it from the flange equation.\n- Using $P_2 = P_1(Q_2/Q_1)^3$ when $H_{\\text{static}} > 0$, or using $H_{\\text{sys}}$ instead of $H_p$ for throttled brake power.\n- Dividing $B$ by $n$ instead of $n^2$ for $n$ identical pumps in parallel, or forgetting $Q_{\\text{eye}} = Q/2$ for double-suction.\n\n## Sanity check\n- Cold sea-level water ideal lift is about $10.1\\text{ m}$ ($20^\\circ\\text{C}$), dropping to $5.7\\text{ m}$ at $80^\\circ\\text{C}$ and $0\\text{ m}$ at $100^\\circ\\text{C}$.\n- Safe plant operation requires $\\text{NPSH}_A > \\text{NPSH}_R$ (margin $1.1$ to $1.3$ or $0.6$ to $1.5\\text{ m}$).\n- Parallel pumps never double flow on a rising system curve; single-pump trip shifts the survivor right to higher flow.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "PC1F1",
+          "type": "recall",
+          "ask": "$\\text{NPSH}_A$ from a suction-flange pressure gauge (with gauge datum correction $\\Delta z_g$ above pump centerline)",
+          "reveal": "$$\\text{NPSH}_A = \\frac{P_{s,\\text{abs}} - P_v}{\\gamma} + \\frac{V_s^2}{2g}, \\qquad P_{s,\\text{abs}}(\\text{CL}) = P_{\\text{atm}} + P_{s,\\text{gauge}} + \\gamma \\Delta z_g$$ with vacuum gauge readings entered as negative $P_{s,\\text{gauge}}$."
+        },
+        {
+          "id": "PC1F2",
+          "type": "recall",
+          "ask": "$\\text{NPSH}_A$ from supply-tank conditions (source-tank design equation)",
+          "reveal": "$$\\text{NPSH}_A = \\frac{P_0 - P_v}{\\gamma} + z_s - h_{f,s}$$ where $z_s > 0$ for flooded suction, $z_s < 0$ for suction lift, and $V_s^2/(2g)$ is not added."
+        },
+        {
+          "id": "PC1F3",
+          "type": "recall",
+          "ask": "$\\text{NPSH}_A$ for a saturated closed vessel (deaerator or condenser hotwell) and for a reciprocating pump",
+          "reveal": "Saturated vessel ($P_0 = P_v$): $$\\text{NPSH}_A = z_s - h_{f,s}$$ Reciprocating pump: $$\\text{NPSH}_A = \\frac{P_0 - P_v}{\\gamma} + z_s - h_{f,s} - h_{a,s}$$ where $h_{a,s}$ is the suction acceleration head."
+        },
+        {
+          "id": "PC1F4",
+          "type": "recall",
+          "ask": "Theoretical (ideal) maximum suction lift from an open tank",
+          "reveal": "$$z_{\\text{lift, max, ideal}} = \\frac{P_{\\text{atm}} - P_v}{\\gamma}$$ assuming zero suction friction loss and zero $\\text{NPSH}_R$."
+        },
+        {
+          "id": "PC1F5",
+          "type": "recall",
+          "ask": "Similarity scaling of $\\text{NPSH}_R$ with pump speed $N$ and impeller diameter $D$",
+          "reveal": "$$\\frac{\\text{NPSH}_{R2}}{\\text{NPSH}_{R1}} = \\left(\\frac{N_2}{N_1}\\right)^2 \\left(\\frac{D_2}{D_1}\\right)^2$$ at homologous operating points."
+        },
+        {
+          "id": "PC1F6",
+          "type": "recall",
+          "ask": "Thoma cavitation number ($\\sigma$) and critical Thoma number ($\\sigma_c$)",
+          "reveal": "$$\\sigma = \\frac{\\text{NPSH}_A}{H}, \\qquad \\sigma_c = \\frac{\\text{NPSH}_R}{H}$$ Safe cavitation-free operation requires $\\sigma > \\sigma_c$."
+        },
+        {
+          "id": "PC1F7",
+          "type": "recall",
+          "ask": "Suction specific speed ($S$ or $N_{ss}$) and the eye-flow rule for double-suction impellers",
+          "reveal": "$$S = \\frac{N \\sqrt{Q_{\\text{eye}}}}{\\text{NPSH}_R^{3/4}}$$ In US units ($N$ in rpm, $Q_{\\text{eye}}$ in gpm per eye, $\\text{NPSH}_R$ in ft), $Q_{\\text{eye}} = Q$ for single-suction and $Q_{\\text{eye}} = Q/2$ for double-suction."
+        },
+        {
+          "id": "PC1F8",
+          "type": "recall",
+          "ask": "System head curve $H_{\\text{sys}}(Q)$ including elevation, tank pressure difference, and friction coefficient $K_{\\text{sys}}$",
+          "reveal": "$$H_{\\text{sys}}(Q) = (z_2 - z_1) + \\frac{P_2 - P_1}{\\gamma} + K_{\\text{sys}} Q^2, \\qquad K_{\\text{sys}} = \\left(f\\frac{L}{D} + \\sum K_L\\right)\\frac{8}{\\pi^2 g D^4}$$"
+        },
+        {
+          "id": "PC1F9",
+          "type": "recall",
+          "ask": "Operating flow rate $Q_{\\text{op}}$ from quadratic pump curve $H_p = A - BQ^2$ and system curve $H_{\\text{sys}} = H_{\\text{static,tot}} + K_{\\text{sys}} Q^2$",
+          "reveal": "$$Q_{\\text{op}} = \\sqrt{\\frac{A - H_{\\text{static,tot}}}{B + K_{\\text{sys}}}}$$ obtained by setting $H_p(Q_{\\text{op}}) = H_{\\text{sys}}(Q_{\\text{op}})$."
+        },
+        {
+          "id": "PC1F10",
+          "type": "recall",
+          "ask": "VFD speed ratio $r = N_2/N_1$ to deliver target flow $Q_2$ on a system with nonzero static head (for $H_p = A - BQ^2$ at $N_1$)",
+          "reveal": "$$H_{p,\\text{VFD}}(Q) = r^2 A - B Q^2 \\implies r = \\frac{N_2}{N_1} = \\sqrt{\\frac{H_{\\text{sys}}(Q_2) + B Q_2^2}{A}}$$"
+        },
+        {
+          "id": "PC1F11",
+          "type": "recall",
+          "ask": "Combined head-flow relation for pumps in series (general and $n$ identical pumps with $H_1 = A - BQ^2$)",
+          "reveal": "$$Q_{\\text{series}} = Q_1 = Q_2, \\qquad H_{\\text{series}}(Q) = H_1(Q) + H_2(Q)$$ For $n$ identical pumps: $H_{\\text{series}}(Q) = n(A - B Q^2)$."
+        },
+        {
+          "id": "PC1F12",
+          "type": "recall",
+          "ask": "Combined head-flow relation for pumps in parallel (general and $n$ identical pumps with $H_1 = A - BQ^2$)",
+          "reveal": "$$H_{\\text{parallel}} = H_1 = H_2, \\qquad Q_{\\text{parallel}}(H) = Q_1(H) + Q_2(H)$$ For $n$ identical pumps: $$H_{\\text{parallel}}(Q_{\\text{tot}}) = A - \\frac{B}{n^2} Q_{\\text{tot}}^2$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "PC1P1",
+          "type": "numeric",
+          "vars": {
+            "Q": {
+              "min": 0.03,
+              "max": 0.07,
+              "step": 0.005
+            },
+            "Dmm": {
+              "pick": [
+                125,
+                150,
+                175,
+                200
+              ]
+            },
+            "Pvac": {
+              "min": 18,
+              "max": 36,
+              "step": 2
+            },
+            "dzg": {
+              "min": 0.2,
+              "max": 0.6,
+              "step": 0.1
+            },
+            "tempIdx": {
+              "pick": [
+                0,
+                1,
+                2
+              ]
+            },
+            "NPSHR": {
+              "min": 3.2,
+              "max": 5.2,
+              "step": 0.2
+            }
+          },
+          "calc": {
+            "Patm": "101.325",
+            "g": "9.81",
+            "T": "20 + 30*tempIdx",
+            "rho": "998.2 - 10.2*tempIdx - 3.0*tempIdx*(tempIdx - 1)",
+            "Pv": "2.339 + 10.013*tempIdx + 12.5255*tempIdx*(tempIdx - 1)",
+            "gamma": "rho*g/1000",
+            "Ds": "Dmm/1000",
+            "As": "pi*Ds^2/4",
+            "Vs": "Q/As",
+            "hv": "Vs^2/(2*g)",
+            "Ps_abs": "Patm - Pvac + gamma*dzg",
+            "NPSHA": "(Ps_abs - Pv)/gamma + hv",
+            "margin": "NPSHA - NPSHR"
+          },
+          "ensure": [
+            "Vs > 0.8",
+            "Vs < 4.5",
+            "NPSHA > 1.0",
+            "Ps_abs > Pv + 5"
+          ],
+          "stem": "A centrifugal pump delivers $Q = {{Q:3}}\\text{ m}^3/\\text{s}$ of water at ${{T:0}}^\\circ\\text{C}$ ($\\rho = {{rho:1}}\\text{ kg/m}^3$, $P_v = {{Pv:3}}\\text{ kPa}$) through a ${{Dmm}}\\text{ mm}$ ID suction pipe at sea level ($P_{\\text{atm}} = 101.325\\text{ kPa}$). A water-filled vacuum gauge mounted ${{dzg:1}}\\text{ m}$ above the pump centerline reads ${{Pvac}}\\text{ kPa}$ vacuum. The manufacturer specifies $\\text{NPSH}_R = {{NPSHR:1}}\\text{ m}$.",
+          "parts": [
+            {
+              "ask": "Find the absolute static pressure at the pump centerline $P_{s,\\text{abs}}(\\text{CL})$ in kPa.",
+              "hint": "$P_{s,\\text{abs}}(\\text{CL}) = P_{\\text{atm}} - P_{\\text{vac}} + \\gamma \\Delta z_g$ with $\\gamma = \\rho g / 1000$.",
+              "work": "$\\gamma = ({{rho:1}})(9.81)/1000 = {{gamma:4}}\\text{ kN/m}^3$. $P_{s,\\text{abs}}(\\text{CL}) = 101.325 - {{Pvac}} + ({{gamma:4}})({{dzg:1}}) = {{Ps_abs:2}}\\text{ kPa}$.",
+              "answers": [
+                {
+                  "label": "P_s,abs(CL)",
+                  "value": "Ps_abs",
+                  "unit": "kPa",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find $\\text{NPSH}_A$ in m and the cavitation margin ($\\text{NPSH}_A - \\text{NPSH}_R$) in m (enter a negative value if cavitating).",
+              "hint": "$\\text{NPSH}_A = (P_{s,\\text{abs}} - P_v)/\\gamma + V_s^2/(2g)$, where $V_s = Q / (\\pi D_s^2/4)$.",
+              "work": "$V_s = {{Q:3}} / (\\pi ({{Ds:3}})^2/4) = {{Vs:3}}\\text{ m/s}$, $V_s^2/(2g) = {{hv:3}}\\text{ m}$. $\\text{NPSH}_A = ({{Ps_abs:2}} - {{Pv:3}})/{{gamma:4}} + {{hv:3}} = {{NPSHA:2}}\\text{ m}$. Margin $= {{NPSHA:2}} - {{NPSHR:1}} = {{margin:2}}\\text{ m}$.",
+              "answers": [
+                {
+                  "label": "NPSH_A",
+                  "value": "NPSHA",
+                  "unit": "m",
+                  "dp": 2
+                },
+                {
+                  "label": "Margin",
+                  "value": "margin",
+                  "unit": "m",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PC1P2",
+          "type": "numeric",
+          "vars": {
+            "hfs": {
+              "min": 0.8,
+              "max": 2.2,
+              "step": 0.05
+            },
+            "NPSHR": {
+              "min": 3.5,
+              "max": 7.5,
+              "step": 0.25
+            },
+            "mAdd": {
+              "pick": [
+                1.0,
+                1.2,
+                1.5,
+                1.8
+              ]
+            },
+            "mRat": {
+              "pick": [
+                1.2,
+                1.25,
+                1.3,
+                1.35
+              ]
+            }
+          },
+          "calc": {
+            "reqAdd": "NPSHR + mAdd",
+            "reqRat": "mRat*NPSHR",
+            "NPSHA_req": "max(reqAdd, reqRat)",
+            "zs_min": "NPSHA_req + hfs"
+          },
+          "ensure": [
+            "zs_min > 5.0",
+            "zs_min < 15.0"
+          ],
+          "stem": "A boiler feed pump draws saturated water from a deaerator storage tank. Suction piping friction and minor losses total $h_{f,s} = {{hfs:2}}\\text{ m}$ at rated flow, and the pump requires $\\text{NPSH}_R = {{NPSHR:2}}\\text{ m}$. Plant standards require $\\text{NPSH}_A$ to satisfy both an additive margin of ${{mAdd:2}}\\text{ m}$ and a margin ratio of ${{mRat:2}}$.",
+          "parts": [
+            {
+              "ask": "Find the governing required $\\text{NPSH}_{A,\\text{req}}$ in m.",
+              "hint": "Compute both $\\text{NPSH}_R + m_{\\text{add}}$ and $m_{\\text{rat}}\\,\\text{NPSH}_R$, then take the larger value.",
+              "work": "Additive: ${{NPSHR:2}} + {{mAdd:2}} = {{reqAdd:2}}\\text{ m}$. Ratio: $({{mRat:2}})({{NPSHR:2}}) = {{reqRat:2}}\\text{ m}$. Governing $\\text{NPSH}_{A,\\text{req}} = {{NPSHA_req:2}}\\text{ m}$.",
+              "answers": [
+                {
+                  "label": "NPSH_A,req",
+                  "value": "NPSHA_req",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the minimum required deaerator elevation $z_{s,\\min}$ above the pump centerline in m.",
+              "hint": "For a saturated vessel, $P_0 = P_v$, so $\\text{NPSH}_A = z_s - h_{f,s}$.",
+              "work": "$z_{s,\\min} = \\text{NPSH}_{A,\\text{req}} + h_{f,s} = {{NPSHA_req:2}} + {{hfs:2}} = {{zs_min:2}}\\text{ m}$.",
+              "answers": [
+                {
+                  "label": "z_s,min",
+                  "value": "zs_min",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PC1P3",
+          "type": "numeric",
+          "vars": {
+            "N1": {
+              "pick": [
+                1450,
+                1750,
+                1780
+              ]
+            },
+            "N2": {
+              "pick": [
+                1750,
+                2100,
+                2200,
+                2400
+              ]
+            },
+            "Q1": {
+              "min": 800,
+              "max": 1800,
+              "step": 100
+            },
+            "H1": {
+              "min": 120,
+              "max": 240,
+              "step": 10
+            },
+            "NPSHR1": {
+              "min": 12.0,
+              "max": 24.0,
+              "step": 1.0
+            },
+            "Sdes": {
+              "pick": [
+                8500,
+                9000,
+                9500,
+                10000
+              ]
+            }
+          },
+          "calc": {
+            "r": "N2/N1",
+            "sigc": "NPSHR1/H1",
+            "S1": "N1*sqrt(Q1)/(NPSHR1^0.75)",
+            "Q2": "r*Q1",
+            "NPSHR2_ft": "(r^2)*NPSHR1",
+            "NPSHR2_m": "NPSHR2_ft*0.3048",
+            "Qeye": "Q2/2",
+            "NPSHR_ds_ft": "(N2*sqrt(Qeye)/Sdes)^(4/3)"
+          },
+          "ensure": [
+            "r > 1.08",
+            "r < 1.50",
+            "S1 > 5000",
+            "S1 < 12000",
+            "NPSHR_ds_ft > 4.0",
+            "NPSHR_ds_ft < 30.0"
+          ],
+          "stem": "A single-suction centrifugal pump runs at $N_1 = {{N1}}\\text{ rpm}$, delivering $Q_1 = {{Q1}}\\text{ gpm}$ against $H_1 = {{H1}}\\text{ ft}$ with $\\text{NPSH}_{R1} = {{NPSHR1:1}}\\text{ ft}$. It is sped up to $N_2 = {{N2}}\\text{ rpm}$ at a homologous operating point.",
+          "parts": [
+            {
+              "ask": "Find the critical Thoma cavitation number $\\sigma_c$ and the initial US suction specific speed $S$.",
+              "hint": "$\\sigma_c = \\text{NPSH}_{R1}/H_1$ and $S = N_1\\sqrt{Q_1}/\\text{NPSH}_{R1}^{3/4}$.",
+              "work": "$\\sigma_c = {{NPSHR1:1}}/{{H1}} = {{sigc:4}}$. $S = {{N1}}\\sqrt{{{Q1}}}/({{NPSHR1:1}})^{0.75} = {{S1:0}}$.",
+              "answers": [
+                {
+                  "label": "sigma_c",
+                  "value": "sigc",
+                  "unit": "",
+                  "dp": 4
+                },
+                {
+                  "label": "S",
+                  "value": "S1",
+                  "unit": "US",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Find the new $\\text{NPSH}_{R2}$ at ${{N2}}\\text{ rpm}$ in ft.",
+              "hint": "$\\text{NPSH}_{R2} = (N_2/N_1)^2\\,\\text{NPSH}_{R1}$.",
+              "work": "$r = {{N2}}/{{N1}} = {{r:4}}$, $\\text{NPSH}_{R2} = ({{r:4}})^2({{NPSHR1:1}}) = {{NPSHR2_ft:2}}\\text{ ft}$.",
+              "answers": [
+                {
+                  "label": "NPSH_R2",
+                  "value": "NPSHR2_ft",
+                  "unit": "ft",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "If replaced by a double-suction pump at $N_2 = {{N2}}\\text{ rpm}$ and $Q_2 = {{Q2:1}}\\text{ gpm}$ with a design limit of $S = {{Sdes}}$ (US), find the required double-suction $\\text{NPSH}_{R,\\text{ds}}$ in ft.",
+              "hint": "Use $Q_{\\text{eye}} = Q_2/2$ and solve $\\text{NPSH}_R = (N_2\\sqrt{Q_{\\text{eye}}}/S)^{4/3}$.",
+              "work": "$Q_{\\text{eye}} = {{Q2:1}}/2 = {{Qeye:1}}\\text{ gpm}$. $\\text{NPSH}_{R,\\text{ds}} = ({{N2}}\\sqrt{{{Qeye:1}}}/{{Sdes}})^{4/3} = {{NPSHR_ds_ft:2}}\\text{ ft}$.",
+              "answers": [
+                {
+                  "label": "NPSH_R,ds",
+                  "value": "NPSHR_ds_ft",
+                  "unit": "ft",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PC1P4",
+          "type": "numeric",
+          "vars": {
+            "Patm": {
+              "min": 80.0,
+              "max": 101.0,
+              "step": 1.5
+            },
+            "Pv": {
+              "pick": [
+                2.339,
+                3.169,
+                4.247,
+                7.385
+              ]
+            },
+            "hfs": {
+              "min": 0.7,
+              "max": 1.8,
+              "step": 0.1
+            },
+            "NPSHR": {
+              "min": 3.5,
+              "max": 8.5,
+              "step": 0.5
+            },
+            "mSafe": {
+              "pick": [
+                0.6,
+                0.8,
+                1.0,
+                1.2
+              ]
+            }
+          },
+          "calc": {
+            "gamma": "9.78",
+            "h_atm_net": "(Patm - Pv)/gamma",
+            "NPSHA_req": "NPSHR + mSafe",
+            "zs_min": "NPSHA_req - h_atm_net + hfs"
+          },
+          "ensure": [
+            "h_atm_net > 6.5",
+            "zs_min > -6.0",
+            "zs_min < 5.0"
+          ],
+          "stem": "A pump draws warm water ($P_v = {{Pv:3}}\\text{ kPa}$, $\\gamma = 9.78\\text{ kN/m}^3$) from an open tank at a site where barometric pressure is $P_{\\text{atm}} = {{Patm:1}}\\text{ kPa}$. Suction piping losses are $h_{f,s} = {{hfs:2}}\\text{ m}$, pump $\\text{NPSH}_R = {{NPSHR:2}}\\text{ m}$, and a safety margin of ${{mSafe:2}}\\text{ m}$ is required.",
+          "parts": [
+            {
+              "ask": "Find the available barometric head above vapor pressure $(P_{\\text{atm}} - P_v)/\\gamma$ in m.",
+              "hint": "Divide $(P_{\\text{atm}} - P_v)$ in kPa by $\\gamma$ in $\\text{kN/m}^3$.",
+              "work": "$(P_{\\text{atm}} - P_v)/\\gamma = ({{Patm:1}} - {{Pv:3}})/9.78 = {{h_atm_net:3}}\\text{ m}$.",
+              "answers": [
+                {
+                  "label": "(P_atm - P_v)/gamma",
+                  "value": "h_atm_net",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the minimum required static suction head $z_{s,\\min}$ in m (negative means suction lift is allowed; positive means flooded suction is required).",
+              "hint": "From $\\text{NPSH}_{A,\\text{req}} = (P_{\\text{atm}} - P_v)/\\gamma + z_{s,\\min} - h_{f,s}$, solve for $z_{s,\\min}$.",
+              "work": "$\\text{NPSH}_{A,\\text{req}} = {{NPSHR:2}} + {{mSafe:2}} = {{NPSHA_req:2}}\\text{ m}$. $z_{s,\\min} = {{NPSHA_req:2}} - {{h_atm_net:3}} + {{hfs:2}} = {{zs_min:2}}\\text{ m}$.",
+              "answers": [
+                {
+                  "label": "z_s,min",
+                  "value": "zs_min",
+                  "unit": "m",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PC1P5",
+          "type": "numeric",
+          "vars": {
+            "z2": {
+              "min": 12.0,
+              "max": 24.0,
+              "step": 2.0
+            },
+            "P2": {
+              "min": 40.0,
+              "max": 120.0,
+              "step": 10.0
+            },
+            "L": {
+              "min": 140,
+              "max": 300,
+              "step": 20
+            },
+            "Dmm": {
+              "pick": [
+                125,
+                150,
+                175,
+                200
+              ]
+            },
+            "f": {
+              "pick": [
+                0.018,
+                0.02,
+                0.022,
+                0.024
+              ]
+            },
+            "KL": {
+              "min": 4.0,
+              "max": 9.0,
+              "step": 0.5
+            },
+            "A": {
+              "min": 46.0,
+              "max": 64.0,
+              "step": 2.0
+            },
+            "B": {
+              "min": 2500,
+              "max": 5000,
+              "step": 250
+            },
+            "eta": {
+              "min": 0.72,
+              "max": 0.84,
+              "step": 0.02
+            }
+          },
+          "calc": {
+            "gamma": "9.792",
+            "g": "9.81",
+            "D": "Dmm/1000",
+            "Hstat": "z2 + P2/gamma",
+            "Rtot": "f*L/D + KL",
+            "Ksys": "Rtot*8/(pi^2*g*D^4)",
+            "Qop": "sqrt((A - Hstat)/(B + Ksys))",
+            "Qop_Ls": "Qop*1000",
+            "Hop": "A - B*Qop^2",
+            "Pw": "gamma*Qop*Hop",
+            "Pb": "Pw/eta",
+            "etaPct": "eta*100"
+          },
+          "ensure": [
+            "A - Hstat > 12.0",
+            "Qop_Ls > 20.0",
+            "Qop_Ls < 120.0",
+            "Hop > Hstat + 2.0"
+          ],
+          "stem": "A centrifugal pump transfers $20^\\circ\\text{C}$ water ($\\gamma = 9.792\\text{ kN/m}^3$) from an open sump ($z_1 = 0$, $P_1 = 0$ gauge) to a pressurized tank ($z_2 = {{z2:1}}\\text{ m}$, $P_2 = {{P2:1}}\\text{ kPa}$ gauge) through $L = {{L}}\\text{ m}$ of $D = {{Dmm}}\\text{ mm}$ pipe ($f = {{f:3}}$, $\\sum K_L = {{KL:1}}$). The pump curve is $H_p = {{A:1}} - {{B}}\\,Q^2$ ($H_p$ in m, $Q$ in $\\text{m}^3/\\text{s}$) with $\\eta_p = {{etaPct:0}}\\%$.",
+          "parts": [
+            {
+              "ask": "Find the total static head $H_{\\text{static,tot}}$ in m and the system coefficient $K_{\\text{sys}}$ in $\\text{s}^2/\\text{m}^5$.",
+              "hint": "$H_{\\text{static,tot}} = z_2 + P_2/\\gamma$ and $K_{\\text{sys}} = (fL/D + \\sum K_L)\\cdot 8/(\\pi^2 g D^4)$.",
+              "work": "$H_{\\text{static,tot}} = {{z2:1}} + {{P2:1}}/9.792 = {{Hstat:2}}\\text{ m}$. $fL/D + \\sum K_L = {{Rtot:3}}$, so $K_{\\text{sys}} = {{Ksys:1}}\\text{ s}^2/\\text{m}^5$.",
+              "answers": [
+                {
+                  "label": "H_static,tot",
+                  "value": "Hstat",
+                  "unit": "m",
+                  "dp": 2
+                },
+                {
+                  "label": "K_sys",
+                  "value": "Ksys",
+                  "unit": "s^2/m^5",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the operating flow rate $Q_{\\text{op}}$ in L/s and operating head $H_{\\text{op}}$ in m.",
+              "hint": "$Q_{\\text{op}} = \\sqrt{(A - H_{\\text{static,tot}})/(B + K_{\\text{sys}})}$ in $\\text{m}^3/\\text{s}$; multiply by $1000$ for L/s.",
+              "work": "$Q_{\\text{op}} = \\sqrt{({{A:1}} - {{Hstat:2}})/({{B}} + {{Ksys:1}})} = {{Qop:5}}\\text{ m}^3/\\text{s} = {{Qop_Ls:2}}\\text{ L/s}$. $H_{\\text{op}} = {{A:1}} - {{B}}({{Qop:5}})^2 = {{Hop:2}}\\text{ m}$.",
+              "answers": [
+                {
+                  "label": "Q_op",
+                  "value": "Qop_Ls",
+                  "unit": "L/s",
+                  "dp": 2
+                },
+                {
+                  "label": "H_op",
+                  "value": "Hop",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the pump brake power $P_b$ in kW.",
+              "hint": "$P_b = \\gamma Q_{\\text{op}} H_{\\text{op}} / \\eta_p$ using $Q_{\\text{op}}$ in $\\text{m}^3/\\text{s}$.",
+              "work": "$P_w = (9.792)({{Qop:5}})({{Hop:2}}) = {{Pw:2}}\\text{ kW}$, $P_b = {{Pw:2}}/{{eta:2}} = {{Pb:2}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "P_b",
+                  "value": "Pb",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PC1P6",
+          "type": "numeric",
+          "vars": {
+            "N1": {
+              "pick": [
+                1450,
+                1750,
+                1800
+              ]
+            },
+            "A": {
+              "min": 40.0,
+              "max": 60.0,
+              "step": 2.5
+            },
+            "B": {
+              "min": 0.003,
+              "max": 0.007,
+              "step": 0.001
+            },
+            "Hst": {
+              "min": 8.0,
+              "max": 18.0,
+              "step": 2.0
+            },
+            "K": {
+              "min": 0.006,
+              "max": 0.014,
+              "step": 0.002
+            },
+            "fQ": {
+              "pick": [
+                0.7,
+                0.75,
+                0.8
+              ]
+            },
+            "etaT": {
+              "min": 0.7,
+              "max": 0.78,
+              "step": 0.02
+            },
+            "etaV": {
+              "min": 0.74,
+              "max": 0.82,
+              "step": 0.02
+            }
+          },
+          "calc": {
+            "gamma": "9.81",
+            "Q1": "sqrt((A - Hst)/(B + K))",
+            "H1": "A - B*Q1^2",
+            "Q2": "fQ*Q1",
+            "Hsys2": "Hst + K*Q2^2",
+            "Hp2": "A - B*Q2^2",
+            "dHvalve": "Hp2 - Hsys2",
+            "Pb_throt": "gamma*(Q2/1000)*Hp2/etaT",
+            "r": "sqrt((Hsys2 + B*Q2^2)/A)",
+            "N2": "r*N1",
+            "Pb_vfd": "gamma*(Q2/1000)*Hsys2/etaV",
+            "fQpct": "fQ*100",
+            "etaTpct": "etaT*100",
+            "etaVpct": "etaV*100"
+          },
+          "ensure": [
+            "A - Hst > 18.0",
+            "Q1 > 30.0",
+            "Q1 < 90.0",
+            "dHvalve > 4.0",
+            "etaV >= etaT"
+          ],
+          "stem": "A cold-water pump ($\\gamma = 9.81\\text{ kN/m}^3$) runs at $N_1 = {{N1}}\\text{ rpm}$ with $H_p = {{A:1}} - {{B:3}}\\,Q^2$ ($H$ in m, $Q$ in L/s) on a system $H_{\\text{sys}} = {{Hst:1}} + {{K:3}}\\,Q^2$. Flow is reduced to ${{fQpct:0}}\\%$ of full-speed flow ($Q_2 = {{fQ:2}}\\,Q_1$). Throttled efficiency is ${{etaTpct:0}}\\%$ and VFD efficiency is ${{etaVpct:0}}\\%$.",
+          "parts": [
+            {
+              "ask": "Find the full-speed operating flow $Q_1$ in L/s and the target flow $Q_2$ in L/s.",
+              "hint": "Equate $H_p = H_{\\text{sys}}$ for $Q_1$, then multiply by ${{fQ:2}}$.",
+              "work": "$Q_1 = \\sqrt{({{A:1}} - {{Hst:1}})/({{B:3}} + {{K:3}})} = {{Q1:2}}\\text{ L/s}$, $Q_2 = ({{fQ:2}})({{Q1:2}}) = {{Q2:2}}\\text{ L/s}$.",
+              "answers": [
+                {
+                  "label": "Q_1",
+                  "value": "Q1",
+                  "unit": "L/s",
+                  "dp": 2
+                },
+                {
+                  "label": "Q_2",
+                  "value": "Q2",
+                  "unit": "L/s",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "For discharge throttling, find the valve head loss $\\Delta H_{\\text{valve}}$ in m and throttled brake power $P_{b,\\text{throt}}$ in kW.",
+              "hint": "$\\Delta H_{\\text{valve}} = H_p(Q_2) - H_{\\text{sys}}(Q_2)$, and use $H_p(Q_2)$ in $P_{b,\\text{throt}}$.",
+              "work": "$H_p(Q_2) = {{Hp2:2}}\\text{ m}$, $H_{\\text{sys}}(Q_2) = {{Hsys2:2}}\\text{ m}$, $\\Delta H_{\\text{valve}} = {{dHvalve:2}}\\text{ m}$. $P_{b,\\text{throt}} = (9.81)({{Q2:2}}/1000)({{Hp2:2}})/{{etaT:2}} = {{Pb_throt:2}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "Delta H_valve",
+                  "value": "dHvalve",
+                  "unit": "m",
+                  "dp": 2
+                },
+                {
+                  "label": "P_b,throt",
+                  "value": "Pb_throt",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "For VFD control, find the required pump speed $N_2$ in rpm and VFD brake power $P_{b,\\text{VFD}}$ in kW.",
+              "hint": "$r = \\sqrt{(H_{\\text{sys}}(Q_2) + B Q_2^2)/A}$, $N_2 = r N_1$, and $P_{b,\\text{VFD}} = \\gamma Q_2 H_{\\text{sys}}(Q_2)/\\eta_{\\text{VFD}}$.",
+              "work": "$r = \\sqrt{({{Hsys2:2}} + {{B:3}}({{Q2:2}})^2)/{{A:1}}} = {{r:4}}$, $N_2 = {{N2:0}}\\text{ rpm}$. $P_{b,\\text{VFD}} = (9.81)({{Q2:2}}/1000)({{Hsys2:2}})/{{etaV:2}} = {{Pb_vfd:2}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "N_2",
+                  "value": "N2",
+                  "unit": "rpm",
+                  "dp": 0
+                },
+                {
+                  "label": "P_b,VFD",
+                  "value": "Pb_vfd",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PC1P7",
+          "type": "numeric",
+          "vars": {
+            "A1": {
+              "min": 36.0,
+              "max": 48.0,
+              "step": 2.0
+            },
+            "B1": {
+              "min": 0.008,
+              "max": 0.014,
+              "step": 0.002
+            },
+            "A2": {
+              "min": 26.0,
+              "max": 36.0,
+              "step": 2.0
+            },
+            "B2": {
+              "min": 0.006,
+              "max": 0.012,
+              "step": 0.002
+            },
+            "Hst": {
+              "min": 18.0,
+              "max": 30.0,
+              "step": 2.0
+            },
+            "K": {
+              "min": 0.01,
+              "max": 0.02,
+              "step": 0.002
+            },
+            "eta1": {
+              "pick": [
+                0.76,
+                0.78,
+                0.8
+              ]
+            },
+            "eta2": {
+              "pick": [
+                0.72,
+                0.75,
+                0.78
+              ]
+            }
+          },
+          "calc": {
+            "gamma": "9.81",
+            "Qmax1": "sqrt(A1/B1)",
+            "Qmax2": "sqrt(A2/B2)",
+            "Qlim": "min(Qmax1, Qmax2)",
+            "As": "A1 + A2",
+            "Bs": "B1 + B2",
+            "Qs": "sqrt((As - Hst)/(Bs + K))",
+            "Hs": "As - Bs*Qs^2",
+            "HA": "A1 - B1*Qs^2",
+            "HB": "A2 - B2*Qs^2",
+            "PbA": "gamma*(Qs/1000)*HA/eta1",
+            "PbB": "gamma*(Qs/1000)*HB/eta2",
+            "Pb_tot": "PbA + PbB",
+            "eta1pct": "eta1*100",
+            "eta2pct": "eta2*100"
+          },
+          "ensure": [
+            "As - Hst > 25.0",
+            "Qs < Qlim - 8.0",
+            "HA > 8.0",
+            "HB > 6.0"
+          ],
+          "stem": "Two dissimilar pumps operate in series pumping cold water ($\\gamma = 9.81\\text{ kN/m}^3$) against a steep system $H_{\\text{sys}} = {{Hst:1}} + {{K:3}}\\,Q^2$ ($H$ in m, $Q$ in L/s): Pump A has $H_A = {{A1:1}} - {{B1:3}}\\,Q^2$ ($\\eta_A = {{eta1pct:0}}\\%$), and Pump B has $H_B = {{A2:1}} - {{B2:3}}\\,Q^2$ ($\\eta_B = {{eta2pct:0}}\\%$).",
+          "parts": [
+            {
+              "ask": "Find the maximum valid series flow limit $Q_{\\lim}$ in L/s and the combined series operating flow $Q_s$ in L/s.",
+              "hint": "$Q_{\\lim} = \\min(\\sqrt{A_1/B_1}, \\sqrt{A_2/B_2})$. Add heads vertically: $H_{\\text{series}} = (A_1 + A_2) - (B_1 + B_2)Q^2$.",
+              "work": "$Q_{\\max,A} = {{Qmax1:2}}$, $Q_{\\max,B} = {{Qmax2:2}}$, so $Q_{\\lim} = {{Qlim:2}}\\text{ L/s}$. $Q_s = \\sqrt{({{As:1}} - {{Hst:1}})/({{Bs:3}} + {{K:3}})} = {{Qs:2}}\\text{ L/s}$.",
+              "answers": [
+                {
+                  "label": "Q_lim",
+                  "value": "Qlim",
+                  "unit": "L/s",
+                  "dp": 2
+                },
+                {
+                  "label": "Q_s",
+                  "value": "Qs",
+                  "unit": "L/s",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the combined series head $H_s$ in m and total brake power $P_{b,\\text{tot}}$ in kW.",
+              "hint": "Compute $H_A(Q_s)$ and $H_B(Q_s)$ separately, then sum $P_{b,A} + P_{b,B}$.",
+              "work": "$H_A = {{HA:2}}\\text{ m}$, $H_B = {{HB:2}}\\text{ m}$, $H_s = {{Hs:2}}\\text{ m}$. $P_{b,A} = {{PbA:2}}\\text{ kW}$, $P_{b,B} = {{PbB:2}}\\text{ kW}$, $P_{b,\\text{tot}} = {{Pb_tot:2}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "H_s",
+                  "value": "Hs",
+                  "unit": "m",
+                  "dp": 2
+                },
+                {
+                  "label": "P_b,tot",
+                  "value": "Pb_tot",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PC1P8",
+          "type": "numeric",
+          "vars": {
+            "A": {
+              "min": 42.0,
+              "max": 60.0,
+              "step": 2.0
+            },
+            "B": {
+              "min": 0.012,
+              "max": 0.028,
+              "step": 0.002
+            },
+            "Hst": {
+              "min": 10.0,
+              "max": 22.0,
+              "step": 2.0
+            },
+            "K": {
+              "min": 0.004,
+              "max": 0.016,
+              "step": 0.002
+            }
+          },
+          "calc": {
+            "Bpar": "B/4",
+            "Qtot": "sqrt((A - Hst)/(Bpar + K))",
+            "Qeach": "Qtot/2",
+            "Hop2": "A - Bpar*Qtot^2",
+            "Qalone": "sqrt((A - Hst)/(B + K))",
+            "runoutPct": "(Qalone - Qeach)/Qeach*100"
+          },
+          "ensure": [
+            "A - Hst > 16.0",
+            "Qtot > 25.0",
+            "Qtot < 140.0",
+            "runoutPct > 5.0"
+          ],
+          "stem": "Two identical centrifugal pumps, each with characteristic curve $H_1 = {{A:1}} - {{B:3}}\\,Q^2$ ($H$ in m, $Q$ in L/s), operate in parallel against a system curve $H_{\\text{sys}} = {{Hst:1}} + {{K:3}}\\,Q^2$.",
+          "parts": [
+            {
+              "ask": "Find the combined two-pump total flow $Q_{\\text{tot}}$ in L/s and header operating head $H_{\\text{op},2}$ in m.",
+              "hint": "For 2 identical pumps in parallel, $H_{\\text{par}} = A - (B/4)Q_{\\text{tot}}^2$.",
+              "work": "$B/4 = {{Bpar:4}}$. $Q_{\\text{tot}} = \\sqrt{({{A:1}} - {{Hst:1}})/({{Bpar:4}} + {{K:3}})} = {{Qtot:2}}\\text{ L/s}$ (${{Qeach:2}}\\text{ L/s}$ per pump). $H_{\\text{op},2} = {{A:1}} - {{Bpar:4}}({{Qtot:2}})^2 = {{Hop2:2}}\\text{ m}$.",
+              "answers": [
+                {
+                  "label": "Q_tot",
+                  "value": "Qtot",
+                  "unit": "L/s",
+                  "dp": 2
+                },
+                {
+                  "label": "H_op,2",
+                  "value": "Hop2",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "If one pump trips off, find the surviving pump's flow $Q_{1,\\text{alone}}$ in L/s and its percentage runout jump above its two-pump flow.",
+              "hint": "Solve $A - B Q_{1,\\text{alone}}^2 = H_{\\text{static}} + K Q_{1,\\text{alone}}^2$, then compare with $Q_{\\text{tot}}/2$.",
+              "work": "$Q_{1,\\text{alone}} = \\sqrt{({{A:1}} - {{Hst:1}})/({{B:3}} + {{K:3}})} = {{Qalone:2}}\\text{ L/s}$. Runout jump $= ({{Qalone:2}} - {{Qeach:2}})/{{Qeach:2}} \\times 100\\% = {{runoutPct:1}}\\%$.",
+              "answers": [
+                {
+                  "label": "Q_1,alone",
+                  "value": "Qalone",
+                  "unit": "L/s",
+                  "dp": 2
+                },
+                {
+                  "label": "Runout jump",
+                  "value": "runoutPct",
+                  "unit": "%",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "PC1T1",
+          "type": "recall",
+          "ask": "Cavitation",
+          "reveal": "Formation of vapor cavities in the low-pressure suction zone (impeller eye) when local absolute pressure drops to or below the liquid's vapor pressure $P_v$, followed by violent bubble collapse in higher-pressure zones, causing gravel-like noise, head drop, vibration, and metal pitting."
+        },
+        {
+          "id": "PC1T2",
+          "type": "recall",
+          "ask": "3% head-drop criterion ($\\text{NPSH}_R$ or $\\text{NPSH}_{3\\%}$)",
+          "reveal": "The Hydraulic Institute and ISO 9906 test standard at constant speed $N$ and flow $Q$ where suction head is reduced until total dynamic head drops 3% below the non-cavitating baseline $H_0$."
+        },
+        {
+          "id": "PC1T3",
+          "type": "recall",
+          "ask": "Incipient cavitation ($\\text{NPSH}_i$)",
+          "reveal": "The higher suction head at which the very first vapor bubbles begin forming inside the impeller eye, before any measurable 3% head drop occurs."
+        },
+        {
+          "id": "PC1T4",
+          "type": "recall",
+          "ask": "$\\text{NPSH}_A$ vs. $\\text{NPSH}_R$",
+          "reveal": "$\\text{NPSH}_A$ (Available) is a property of the installation (tank pressure, elevation, fluid temperature, suction piping losses); $\\text{NPSH}_R$ (Required) is a property of the pump impeller and rises roughly as $Q^2$."
+        },
+        {
+          "id": "PC1T5",
+          "type": "recall",
+          "ask": "Thoma cavitation number ($\\sigma$)",
+          "reveal": "Dimensionless ratio $\\sigma = \\text{NPSH}_A/H$ comparing available suction head to total dynamic head; safe operation requires $\\sigma > \\sigma_c = \\text{NPSH}_R/H$."
+        },
+        {
+          "id": "PC1T6",
+          "type": "recall",
+          "ask": "Suction specific speed ($S$ or $N_{ss}$)",
+          "reveal": "Impeller-eye cavitation index $S = N\\sqrt{Q_{\\text{eye}}}/\\text{NPSH}_R^{3/4}$; commercial pumps typically run $8{,}000$ to $11{,}000$ in US units (rpm, gpm per eye, ft), with values above $11{,}000$ risking part-load suction recirculation."
+        },
+        {
+          "id": "PC1T7",
+          "type": "recall",
+          "ask": "System head curve ($H_{\\text{sys}}$)",
+          "reveal": "The piping network's head demand versus flow rate, equal to total static head (elevation plus tank pressure difference) plus parabolic friction and minor losses ($K_{\\text{sys}} Q^2$)."
+        },
+        {
+          "id": "PC1T8",
+          "type": "recall",
+          "ask": "Operating point (duty point)",
+          "reveal": "The unique intersection of the pump curve $H_p(Q)$ and system head curve $H_{\\text{sys}}(Q)$ where head supplied equals head demanded."
+        },
+        {
+          "id": "PC1T9",
+          "type": "recall",
+          "ask": "Preferred Operating Region (POR)",
+          "reveal": "The Hydraulic Institute recommended continuous operating band of 70% to 120% of Best Efficiency Point (BEP) flow, avoiding low-flow recirculation on the left and runout or cavitation on the right."
+        },
+        {
+          "id": "PC1T10",
+          "type": "recall",
+          "ask": "Single-pump runout",
+          "reveal": "When one pump in a parallel set trips off, header pressure drops and the surviving pump slides right along its $H$--$Q$ curve to a higher flow rate than it carried during multi-pump operation, risking cavitation and motor overload."
+        },
+        {
+          "id": "PC1T11",
+          "type": "recall",
+          "ask": "Dead-heading",
+          "reveal": "Operating a centrifugal pump at zero flow against a closed valve or against a higher header pressure from a stronger parallel pump (when $H_{\\text{op}} \\ge H_{0,2}$), causing trapped casing liquid to overheat and flash."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "PC1C1",
+          "type": "recall",
+          "ask": "Why does throttling a suction valve trigger cavitation, whereas throttling a discharge valve often stops it?",
+          "reveal": "Throttling a suction valve adds a large minor loss directly to $h_{f,s}$, dropping $\\text{NPSH}_A$ immediately. Throttling a discharge valve leaves $h_{f,s}$ untouched and moves the operating point left to lower flow $Q$, which lowers $\\text{NPSH}_R$ and reduces suction-pipe friction."
+        },
+        {
+          "id": "PC1C2",
+          "type": "recall",
+          "ask": "Why does velocity head $V_s^2/(2g)$ appear in the suction-flange $\\text{NPSH}_A$ equation but vanish in the source-tank equation?",
+          "reveal": "The tank equation starts at the quiet liquid surface ($V_0 \\approx 0$), whose total head already accounts for the static pressure converted into kinetic energy as liquid accelerates into the suction pipe."
+        },
+        {
+          "id": "PC1C3",
+          "type": "recall",
+          "ask": "A deaerator holds saturated water at $400\\text{ kPa}$. Does raising its steam pressure to $600\\text{ kPa}$ (still saturated) increase $\\text{NPSH}_A$?",
+          "reveal": "No. Because the water stays saturated, $P_v$ rises to match $P_0 = 600\\text{ kPa}$, so $(P_0 - P_v)/\\gamma$ stays zero and $\\text{NPSH}_A = z_s - h_{f,s}$ is unchanged."
+        },
+        {
+          "id": "PC1C4",
+          "type": "recall",
+          "ask": "How do hot water and high site altitude affect maximum suction lift?",
+          "reveal": "Hot water raises vapor head $P_v/\\gamma$ sharply (from $0.24\\text{ m}$ at $20^\\circ\\text{C}$ to $4.97\\text{ m}$ at $80^\\circ\\text{C}$ and $10.79\\text{ m}$ at $100^\\circ\\text{C}$), while every $1000\\text{ m}$ of altitude strips about $1.0$ to $1.2\\text{ m}$ of atmospheric head, both reducing available suction lift."
+        },
+        {
+          "id": "PC1C5",
+          "type": "recall",
+          "ask": "How does switching from a single-suction to a double-suction impeller affect $\\text{NPSH}_R$ at the same speed $N$, total flow $Q$, and suction specific speed $S$?",
+          "reveal": "Each eye carries half the flow ($Q_{\\text{eye}} = Q/2$), which reduces $\\text{NPSH}_R$ by a factor of $(1/2)^{2/3} = 0.630$ (a 37% reduction)."
+        },
+        {
+          "id": "PC1C6",
+          "type": "recall",
+          "ask": "How does pipe aging (scale buildup and corrosion) shift the system head curve and operating point over time?",
+          "reveal": "Scale raises wall roughness and shrinks effective diameter $D$, increasing $K_{\\text{sys}}$. The system curve swings steeper and shifts the operating point left (lower flow, higher head)."
+        },
+        {
+          "id": "PC1C7",
+          "type": "recall",
+          "ask": "Why does the affinity cube law $P_2 = P_1(Q_2/Q_1)^3$ underestimate VFD shaft power when static head $H_{\\text{static}} > 0$?",
+          "reveal": "With nonzero static head, the system curve does not pass through the origin, so the pump must still develop head above $H_{\\text{static}}$ to move liquid. Speed cannot drop as far as $Q_2/Q_1$, yielding smaller power savings than $r^3$."
+        },
+        {
+          "id": "PC1C8",
+          "type": "recall",
+          "ask": "Which pump arrangement (series or parallel) fits a steep friction-dominated system vs. a flat static-dominated system, and which pump goes upstream in series?",
+          "reveal": "Series fits steep, friction-dominated systems (adds head); parallel fits flat, static-dominated systems (adds flow). In series, the pump with the lower $\\text{NPSH}_R$ goes upstream, and the downstream casing must be rated for the full combined discharge pressure."
+        },
+        {
+          "id": "PC1C9",
+          "type": "recall",
+          "ask": "Why must parallel pump motors and $\\text{NPSH}_R$ be checked at single-pump operation, and what happens if dissimilar parallel pumps are throttled above the weaker pump's shutoff head?",
+          "reveal": "If one pump trips, header pressure drops and the surviving pump runs out to higher flow (higher $\\text{NPSH}_R$ and brake power). If header head exceeds the weaker pump's shutoff head $H_{0,2}$, its check valve closes and it dead-heads at zero flow, overheating trapped water."
+        }
+      ]
+    }
+  ]
+}

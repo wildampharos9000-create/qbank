@@ -1,0 +1,754 @@
+{
+  "id": "bosh-fire-protection-and-industrial",
+  "title": "Fire protection & industrial safety",
+  "lesson": "Fire protection & industrial safety",
+  "subject": "Basic Occupational Safety and Health",
+  "reviewer": "Fire protection & industrial safety - Reviewer",
+  "solvingGuide": "## Spot it\n- Fire class (A to K), extinguishing mechanism (cooling, smothering, starvation, chain inhibition), or agent compatibility (foam for oil, wet chemical for Class K, clean agent for occupied electronics).\n- Code numbers: 175 psi sprinkler cap, 15 m business height, 46 m open-plan exit travel, 8-storey dry-vs.-wet standpipe split, 6-month vs. 12-month inspection intervals, 1,500 mm extinguisher height.\n- PME Code workroom dimensions (3,000 mm ceiling, $12\\text{ m}^3/\\text{person}$ or $424\\text{ ft}^3/\\text{person}$, 1,000 mm railings, 2,100 mm guarding, 300 mm lubrication clearance).\n- Factor of safety ($FS$) in cantilever bending with $K_t$, solid shaft torsion, or set-screw holding force.\n\n## 3-Minute Steps\n1. Match fire class and agent: A = ordinary solids, B = flammable liquids and gases (including LPG; foam is best for oil), C = energized electrical, D = combustible metals, K = cooking oils (wet chemical).\n2. For fire flow and pressure checks: compute $Q = d_{\\text{min}} A$, $V = Q t$, $\\Delta P_{\\text{static}} = \\gamma_w H$, and $P_{\\text{base}} = P_{\\text{top}} + \\Delta P_{\\text{static}} + \\Delta P_f$; flag PRVs or pressure zoning if $P_{\\text{base}} > 175\\text{ psi}$.\n3. For workroom occupancy: verify ceiling height $\\ge 3,000\\text{ mm}$, compute $V = LWH$, and divide by $12\\text{ m}^3/\\text{person}$ (round down to whole persons).\n4. For mechanical safety margins: bending $\\sigma_{\\max} = K_t(M/Z)$ with $Z = b^3/6$ and $FS = S_y/\\sigma_{\\max}$; torsion $\\tau = 16T/(\\pi d^3)$ and $FS = S_{su}/\\tau$; set screw $T = 63,000 P_{\\text{hp}}/N_{\\text{rpm}}$ (or $F_{\\text{rod}} e$), $F_t = T/(d/2)$, and $F_h = FS \\cdot F_t$.\n\n## Traps\n- LPG and flammable gases belong to Class B, never Class D (combustible metals).\n- $\\text{CO}_2$ fixed systems are prohibited in normally occupied spaces; specify NFPA 2001 clean agents instead.\n- Dry-chemical systems and high-pressure $\\text{CO}_2$ cylinder weighing run every 6 months; full $\\text{CO}_2$ system operational tests run every 12 months.\n- Manual wet standpipes stay filled to prevent delay, yet still require a BFP pumper at the FDC.\n- Always divide torque by shaft radius $r = d/2$ (not diameter $d$) when computing set-screw tangential force $F_t$.\n\n## Sanity check\n- Safe mechanical designs give $FS > 1.0$, and required holding force $F_h$ must exceed $F_t$.\n- Buildings taller than 8 storeys always require wet standpipes; $12\\text{ m}^3 \\times 35.3147 \\approx 424\\text{ ft}^3$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "FPF1",
+          "type": "recall",
+          "ask": "Minimum water-solution discharge flow rate $Q$ for a special-hazard sprinkler area",
+          "reveal": "$$Q = d_{\\text{min}} A$$ with $d_{\\text{min}}$ in $\\text{gpm/ft}^2$, $A$ in $\\text{ft}^2$, and $Q$ in $\\text{gpm}$ (convert via $1\\text{ US gal} = 3.78541\\text{ L}$)."
+        },
+        {
+          "id": "FPF2",
+          "type": "recall",
+          "ask": "Fire water reserve volume $V$ for a required discharge duration $t$",
+          "reveal": "$$V = Q \\cdot t$$ with $Q$ in $\\text{gpm}$ (or $\\text{m}^3/\\text{min}$) and $t$ in $\\text{min}$ ($1\\text{ US gal} = 0.00378541\\text{ m}^3$)."
+        },
+        {
+          "id": "FPF3",
+          "type": "recall",
+          "ask": "Static hydrostatic pressure rise $\\Delta P_{\\text{static}}$ across a standpipe or sprinkler elevation rise $H$",
+          "reveal": "$$\\Delta P_{\\text{static}} = \\gamma_w H$$ with $\\gamma_w = 9.81\\text{ kN/m}^3$, $H$ in $\\text{m}$, and $\\Delta P_{\\text{static}}$ in $\\text{kPa}$ (convert via $1\\text{ psi} = 6.89476\\text{ kPa}$)."
+        },
+        {
+          "id": "FPF4",
+          "type": "recall",
+          "ask": "Ground-floor fire pump base discharge pressure $P_{\\text{base}}$ and the maximum sprinkler-head pressure cap",
+          "reveal": "$$P_{\\text{base}} = P_{\\text{top}} + \\Delta P_{\\text{static}} + \\Delta P_f$$ Sprinkler heads must never be subjected to more than $175\\text{ psi}$ ($1,207\\text{ kPa}$), requiring vertical pressure zones or listed PRVs if exceeded."
+        },
+        {
+          "id": "FPF5",
+          "type": "recall",
+          "ask": "Maximum workroom occupancy $N_{\\max}$ under the Philippine Mechanical Engineering Code",
+          "reveal": "$$N_{\\max} = \\left\\lfloor \\frac{V_{\\text{room}}}{12\\text{ m}^3} \\right\\rfloor = \\left\\lfloor \\frac{V_{\\text{room, ft}^3}}{424\\text{ ft}^3} \\right\\rfloor$$ with $V_{\\text{room}} = LWH$ and minimum ceiling height $H \\ge 3,000\\text{ mm}$ ($3.0\\text{ m}$)."
+        },
+        {
+          "id": "FPF6",
+          "type": "recall",
+          "ask": "Factor of safety $FS$ in ductile bending with a stress concentration factor $K_t$",
+          "reveal": "$$FS = \\frac{S_y}{\\sigma_{\\max}} = \\frac{S_y}{K_t \\sigma_{\\text{nom}}}, \\quad \\sigma_{\\text{nom}} = \\frac{M}{Z}$$ with $S_y$ and $\\sigma$ in $\\text{MPa}$ (or $\\text{psi}$), $M$ in $\\text{N}\\cdot\\text{m}$, and $Z$ in $\\text{m}^3$."
+        },
+        {
+          "id": "FPF7",
+          "type": "recall",
+          "ask": "Cantilever end-load bending moment $M$ and section modulus $Z$ of a square bar of side $b$",
+          "reveal": "$$M = FL = mgL, \\quad Z = \\frac{b^3}{6}$$ with $g = 9.81\\text{ m/s}^2$, $L$ and $b$ in $\\text{m}$, $M$ in $\\text{N}\\cdot\\text{m}$, and $Z$ in $\\text{m}^3$."
+        },
+        {
+          "id": "FPF8",
+          "type": "recall",
+          "ask": "Factor of safety $FS$ and maximum torsional shear stress $\\tau$ for a solid circular shaft in pure torsion",
+          "reveal": "$$\\tau = \\frac{16T}{\\pi d^3}, \\quad FS = \\frac{S_{su}}{\\tau}$$ with $T$ in $\\text{in.}\\cdot\\text{lb}$ (or $\\text{N}\\cdot\\text{m}$), $d$ in $\\text{in.}$ (or $\\text{m}$), and $S_{su}, \\tau$ in $\\text{psi}$ (or $\\text{Pa}$)."
+        },
+        {
+          "id": "FPF9",
+          "type": "recall",
+          "ask": "Shaft torque $T$ (in $\\text{in.}\\cdot\\text{lb}$) from transmitted horsepower $P_{\\text{hp}}$ and rotational speed $N_{\\text{rpm}}$",
+          "reveal": "$$T = \\frac{63,025\\,P_{\\text{hp}}}{N_{\\text{rpm}}} \\approx \\frac{63,000\\,P_{\\text{hp}}}{N_{\\text{rpm}}}$$ (the standard board approximation $63,000$ gives clean integer torque values)."
+        },
+        {
+          "id": "FPF10",
+          "type": "recall",
+          "ask": "Required set-screw holding force $F_h$ with factor of safety $FS$ on a shaft of diameter $d$",
+          "reveal": "$$F_h = FS \\cdot F_t = FS \\cdot \\frac{T}{r} = FS \\cdot \\frac{2T}{d}$$ where $r = d/2$ is the shaft radius and $F_t$ is the tangential force at the shaft surface."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "FPP1",
+          "type": "numeric",
+          "vars": {
+            "A": {
+              "min": 2000,
+              "max": 12000,
+              "step": 500
+            },
+            "t": {
+              "pick": [
+                30,
+                45,
+                60
+              ]
+            }
+          },
+          "calc": {
+            "d_min": "0.16",
+            "Q_gpm": "d_min * A",
+            "Q_lpm": "Q_gpm * 3.78541",
+            "V_gal": "Q_gpm * t",
+            "V_m3": "V_gal * 0.00378541"
+          },
+          "ensure": [
+            "Q_gpm > 100",
+            "V_m3 > 20"
+          ],
+          "stem": "A ${{A}}\\text{ ft}^2$ aircraft servicing bay is protected by an overhead closed-head foam-water sprinkler system with a minimum discharge rate of $0.16\\text{ gpm/ft}^2$. Take $1\\text{ US gal} = 3.78541\\text{ L} = 0.00378541\\text{ m}^3$.",
+          "parts": [
+            {
+              "ask": "Find the minimum required water-solution flow rate in $\\text{gpm}$ and in $\\text{L/min}$.",
+              "hint": "$Q = d_{\\text{min}} A$ and $Q_{\\text{SI}} = Q \\times 3.78541$.",
+              "work": "$Q = (0.16)({{A}}) = {{Q_gpm:1}}\\text{ gpm}$; $Q_{\\text{SI}} = ({{Q_gpm:1}})(3.78541) = {{Q_lpm:1}}\\text{ L/min}$",
+              "answers": [
+                {
+                  "label": "Q (gpm)",
+                  "value": "Q_gpm",
+                  "unit": "gpm",
+                  "dp": 1
+                },
+                {
+                  "label": "Q (L/min)",
+                  "value": "Q_lpm",
+                  "unit": "L/min",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the total solution volume required for a {{t}}-minute discharge duration in $\\text{US gal}$ and in $\\text{m}^3$.",
+              "hint": "$V = Q \\cdot t$ and $V_{\\text{SI}} = V_{\\text{gal}} \\times 0.00378541$.",
+              "work": "$V = ({{Q_gpm:1}})({{t}}) = {{V_gal:0}}\\text{ US gal}$; $V_{\\text{SI}} = ({{V_gal:0}})(0.00378541) = {{V_m3:2}}\\text{ m}^3$",
+              "answers": [
+                {
+                  "label": "V (US gal)",
+                  "value": "V_gal",
+                  "unit": "US gal",
+                  "dp": 0
+                },
+                {
+                  "label": "V (m^3)",
+                  "value": "V_m3",
+                  "unit": "m^3",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FPP2",
+          "type": "numeric",
+          "vars": {
+            "A": {
+              "min": 500,
+              "max": 3000,
+              "step": 100
+            }
+          },
+          "calc": {
+            "d_min": "1.66",
+            "Q_gpm": "d_min * A",
+            "Q_lpm": "Q_gpm * 3.78541"
+          },
+          "ensure": [
+            "Q_gpm > 500"
+          ],
+          "stem": "A ${{A}}\\text{ ft}^2$ storage room for cellulose nitrate (pyroxylin) plastic articles is protected by an approved automatic sprinkler system requiring a minimum discharge rate of $1.66\\text{ gpm/ft}^2$. Take $1\\text{ US gal} = 3.78541\\text{ L}$.",
+          "parts": [
+            {
+              "ask": "Find the minimum required sprinkler flow rate in $\\text{gpm}$ and in $\\text{L/min}$.",
+              "hint": "$Q = d_{\\text{min}} A$ and multiply $\\text{gpm}$ by $3.78541$ to convert to $\\text{L/min}$.",
+              "work": "$Q = (1.66)({{A}}) = {{Q_gpm:1}}\\text{ gpm}$; $Q_{\\text{SI}} = ({{Q_gpm:1}})(3.78541) = {{Q_lpm:1}}\\text{ L/min}$",
+              "answers": [
+                {
+                  "label": "Q (gpm)",
+                  "value": "Q_gpm",
+                  "unit": "gpm",
+                  "dp": 1
+                },
+                {
+                  "label": "Q (L/min)",
+                  "value": "Q_lpm",
+                  "unit": "L/min",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FPP3",
+          "type": "numeric",
+          "vars": {
+            "n_storeys": {
+              "min": 10,
+              "max": 28,
+              "step": 1
+            },
+            "h_floor": {
+              "pick": [
+                3.2,
+                3.5,
+                3.8,
+                4.0
+              ]
+            },
+            "P_top": {
+              "pick": [
+                65,
+                80,
+                100
+              ]
+            },
+            "P_f": {
+              "min": 12,
+              "max": 30,
+              "step": 2
+            }
+          },
+          "calc": {
+            "H": "n_storeys * h_floor",
+            "dP_kPa": "9.81 * H",
+            "dP_psi": "dP_kPa / 6.89476",
+            "P_base": "P_top + dP_psi + P_f",
+            "excess": "P_base - 175"
+          },
+          "ensure": [
+            "P_base > 180",
+            "P_base < 350"
+          ],
+          "stem": "A {{n_storeys}}-storey business office building has a uniform floor-to-floor height of ${{h_floor:1}}\\text{ m}$. A Class I wet standpipe requires ${{P_top}}\\text{ psi}$ residual pressure at the top outlet, and pipe friction loss at design flow is ${{P_f}}\\text{ psi}$. Take $\\gamma_w = 9.81\\text{ kN/m}^3$ and $1\\text{ psi} = 6.89476\\text{ kPa}$.",
+          "parts": [
+            {
+              "ask": "Find the static hydrostatic pressure rise from the ground-floor pump to the top outlet in $\\text{psi}$.",
+              "hint": "Compute total height $H = n \\cdot h_{\\text{floor}}$, $\\Delta P_{\\text{static}} = \\gamma_w H$ in $\\text{kPa}$, then divide by $6.89476$.",
+              "work": "$H = ({{n_storeys}})({{h_floor:1}}) = {{H:1}}\\text{ m}$; $\\Delta P_{\\text{static}} = (9.81)({{H:1}}) = {{dP_kPa:2}}\\text{ kPa} = {{dP_psi:2}}\\text{ psi}$",
+              "answers": [
+                {
+                  "label": "dP_static",
+                  "value": "dP_psi",
+                  "unit": "psi",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the required ground-floor pump discharge pressure $P_{\\text{base}}$ and the amount by which it exceeds the $175\\text{ psi}$ sprinkler-head limit (both in $\\text{psi}$).",
+              "hint": "$P_{\\text{base}} = P_{\\text{top}} + \\Delta P_{\\text{static}} + \\Delta P_f$, and excess $= P_{\\text{base}} - 175$.",
+              "work": "$P_{\\text{base}} = {{P_top}} + {{dP_psi:2}} + {{P_f}} = {{P_base:2}}\\text{ psi}$; excess $= {{P_base:2}} - 175 = {{excess:2}}\\text{ psi}$",
+              "answers": [
+                {
+                  "label": "P_base",
+                  "value": "P_base",
+                  "unit": "psi",
+                  "dp": 2
+                },
+                {
+                  "label": "Excess over 175 psi",
+                  "value": "excess",
+                  "unit": "psi",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FPP4",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "pick": [
+                12,
+                15,
+                18,
+                21,
+                24,
+                27,
+                30
+              ]
+            },
+            "W": {
+              "pick": [
+                8,
+                10,
+                12,
+                14,
+                16
+              ]
+            },
+            "H": {
+              "pick": [
+                3.0,
+                3.5,
+                4.0,
+                4.5,
+                5.0
+              ]
+            }
+          },
+          "calc": {
+            "V_room": "L * W * H",
+            "N_max": "V_room / 12"
+          },
+          "ensure": [
+            "abs(N_max - round(N_max, 0)) < 0.0001",
+            "N_max >= 20",
+            "N_max <= 250"
+          ],
+          "stem": "A factory maintenance shop measures ${{L:1}}\\text{ m}$ long by ${{W:1}}\\text{ m}$ wide with a clear floor-to-ceiling height of ${{H:1}}\\text{ m}$ (meeting the $3,000\\text{ mm}$ PME Code minimum).",
+          "parts": [
+            {
+              "ask": "Find the workroom air volume in $\\text{m}^3$ and the maximum number of workers permitted under the $12\\text{ m}^3/\\text{person}$ PME Code rule.",
+              "hint": "$V_{\\text{room}} = L \\times W \\times H$ and $N_{\\max} = V_{\\text{room}} / 12$.",
+              "work": "$V_{\\text{room}} = ({{L:1}})({{W:1}})({{H:1}}) = {{V_room:1}}\\text{ m}^3$; $N_{\\max} = {{V_room:1}} / 12 = {{N_max:0}}\\text{ persons}$",
+              "answers": [
+                {
+                  "label": "V_room",
+                  "value": "V_room",
+                  "unit": "m^3",
+                  "dp": 1
+                },
+                {
+                  "label": "N_max",
+                  "value": "N_max",
+                  "unit": "persons",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FPP5",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "min": 1.0,
+              "max": 2.2,
+              "step": 0.1
+            },
+            "b_cm": {
+              "min": 7,
+              "max": 13,
+              "step": 1
+            },
+            "m": {
+              "min": 1000,
+              "max": 3500,
+              "step": 250
+            },
+            "Sy": {
+              "pick": [
+                350,
+                400,
+                450,
+                500,
+                550
+              ]
+            },
+            "Kt": {
+              "pick": [
+                1.1,
+                1.2,
+                1.3,
+                1.4,
+                1.5
+              ]
+            }
+          },
+          "calc": {
+            "F": "m * 9.81",
+            "M": "F * L",
+            "b": "b_cm / 100",
+            "Z": "(b ^ 3) / 6",
+            "sig_nom": "(M / Z) / 1000000",
+            "sig_max": "Kt * sig_nom",
+            "FS": "Sy / sig_max"
+          },
+          "ensure": [
+            "FS >= 1.15",
+            "FS <= 8.0"
+          ],
+          "stem": "A ${{L:1}}\\text{ m}$ long, ${{b_cm}}\\text{ cm} \\times {{b_cm}}\\text{ cm}$ square steel bar is held firmly at one end (cantilever) and supports a ${{m}}\\text{ kg}$ load at its free end. The steel has a yield strength $S_y = {{Sy}}\\text{ MPa}$, and the stress concentration factor at the fixed support is $K_t = {{Kt:1}}$. Take $g = 9.81\\text{ m/s}^2$.",
+          "parts": [
+            {
+              "ask": "Find the peak bending stress $\\sigma_{\\max}$ at the fixed support in $\\text{MPa}$.",
+              "hint": "$F = mg$, $M = FL$, $Z = b^3/6$ (with $b$ in $\\text{m}$), and $\\sigma_{\\max} = K_t(M/Z)$.",
+              "work": "$M = ({{m}})(9.81)({{L:1}}) = {{M:1}}\\text{ N}\\cdot\\text{m}$; $\\sigma_{\\text{nom}} = M/Z = {{sig_nom:2}}\\text{ MPa}$; $\\sigma_{\\max} = ({{Kt:1}})({{sig_nom:2}}) = {{sig_max:2}}\\text{ MPa}$",
+              "answers": [
+                {
+                  "label": "sigma_max",
+                  "value": "sig_max",
+                  "unit": "MPa",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Determine the factor of safety $FS$ used in the design.",
+              "hint": "$FS = S_y / \\sigma_{\\max}$.",
+              "work": "$FS = {{Sy}} / {{sig_max:2}} = {{FS:2}}$",
+              "answers": [
+                {
+                  "label": "FS",
+                  "value": "FS",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FPP6",
+          "type": "numeric",
+          "vars": {
+            "d": {
+              "pick": [
+                1.5,
+                1.75,
+                2.0,
+                2.25,
+                2.5,
+                2.75,
+                3.0
+              ]
+            },
+            "Ssu": {
+              "pick": [
+                40000,
+                45000,
+                50000,
+                55000,
+                60000
+              ]
+            },
+            "T": {
+              "min": 15000,
+              "max": 60000,
+              "step": 2500
+            }
+          },
+          "calc": {
+            "tau": "(16 * T) / (pi * (d ^ 3))",
+            "FS": "Ssu / tau"
+          },
+          "ensure": [
+            "FS >= 1.2",
+            "FS <= 6.5"
+          ],
+          "stem": "A ${{d:2}}\\text{ in.}$ diameter solid steel shaft has a rated shear strength basis of $S_{su} = {{Ssu}}\\text{ psi}$ and transmits a steady torque $T = {{T}}\\text{ in.}\\cdot\\text{lb}$.",
+          "parts": [
+            {
+              "ask": "Find the maximum torsional shear stress $\\tau$ in $\\text{psi}$ and the factor of safety $FS$.",
+              "hint": "$\\tau = 16T / (\\pi d^3)$ and $FS = S_{su} / \\tau$.",
+              "work": "$\\tau = 16({{T}}) / [\\pi ({{d:2}})^3] = {{tau:1}}\\text{ psi}$; $FS = {{Ssu}} / {{tau:1}} = {{FS:2}}$",
+              "answers": [
+                {
+                  "label": "tau",
+                  "value": "tau",
+                  "unit": "psi",
+                  "dp": 1
+                },
+                {
+                  "label": "FS",
+                  "value": "FS",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FPP7",
+          "type": "numeric",
+          "vars": {
+            "d": {
+              "pick": [
+                1.5,
+                2.0,
+                2.5,
+                3.0
+              ]
+            },
+            "P_hp": {
+              "min": 2,
+              "max": 12,
+              "step": 1
+            },
+            "N_rpm": {
+              "pick": [
+                120,
+                150,
+                180,
+                200,
+                250,
+                300
+              ]
+            },
+            "FS": {
+              "pick": [
+                3,
+                4,
+                5
+              ]
+            }
+          },
+          "calc": {
+            "T": "(63000 * P_hp) / N_rpm",
+            "r": "d / 2",
+            "Ft": "T / r",
+            "Fh": "FS * Ft"
+          },
+          "ensure": [
+            "Fh >= 500",
+            "Fh <= 25000"
+          ],
+          "stem": "A set screw fastens a pulley to a ${{d:1}}\\text{ in.}$ diameter shaft transmitting ${{P_hp}}\\text{ hp}$ at ${{N_rpm}}\\text{ rpm}$. Use the standard board torque relation $T = 63,000 P_{\\text{hp}} / N_{\\text{rpm}}$ and a factor of safety $FS = {{FS}}$.",
+          "parts": [
+            {
+              "ask": "Find the transmitted torque $T$ in $\\text{in.}\\cdot\\text{lb}$ and the required set-screw holding force $F_h$ in $\\text{lb}$.",
+              "hint": "$T = 63,000 P_{\\text{hp}} / N_{\\text{rpm}}$, $F_t = T / (d/2)$, and $F_h = FS \\cdot F_t$.",
+              "work": "$T = 63,000({{P_hp}}) / {{N_rpm}} = {{T:1}}\\text{ in.}\\cdot\\text{lb}$; $F_t = {{T:1}} / {{r:2}} = {{Ft:1}}\\text{ lb}$; $F_h = ({{FS}})({{Ft:1}}) = {{Fh:1}}\\text{ lb}$",
+              "answers": [
+                {
+                  "label": "T",
+                  "value": "T",
+                  "unit": "in-lb",
+                  "dp": 1
+                },
+                {
+                  "label": "F_h",
+                  "value": "Fh",
+                  "unit": "lb",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FPP8",
+          "type": "numeric",
+          "vars": {
+            "d": {
+              "pick": [
+                2.0,
+                2.5,
+                3.0,
+                3.5,
+                4.0
+              ]
+            },
+            "e": {
+              "pick": [
+                0.75,
+                1.0,
+                1.25,
+                1.5,
+                1.75
+              ]
+            },
+            "F_rod": {
+              "min": 600,
+              "max": 2000,
+              "step": 100
+            },
+            "FS": {
+              "pick": [
+                4,
+                5,
+                6
+              ]
+            }
+          },
+          "calc": {
+            "T": "F_rod * e",
+            "r": "d / 2",
+            "Ft": "T / r",
+            "Fh": "FS * Ft"
+          },
+          "ensure": [
+            "Fh >= 1000",
+            "Fh <= 25000"
+          ],
+          "stem": "An eccentric is fastened to a ${{d:1}}\\text{ in.}$ diameter shaft by a set screw. The eccentric center is ${{e:2}}\\text{ in.}$ from the shaft center when a tensile rod force of ${{F_rod}}\\text{ lb}$ acts perpendicular to the line of centers. Take $FS = {{FS}}$.",
+          "parts": [
+            {
+              "ask": "Find the tangential force $F_t$ at the shaft surface and the required set-screw holding force $F_h$ (both in $\\text{lb}$).",
+              "hint": "$T = F_{\\text{rod}} \\cdot e$, $F_t = T / (d/2)$, and $F_h = FS \\cdot F_t$.",
+              "work": "$T = ({{F_rod}})({{e:2}}) = {{T:1}}\\text{ in.}\\cdot\\text{lb}$; $F_t = {{T:1}} / {{r:2}} = {{Ft:2}}\\text{ lb}$; $F_h = ({{FS}})({{Ft:2}}) = {{Fh:1}}\\text{ lb}$",
+              "answers": [
+                {
+                  "label": "F_t",
+                  "value": "Ft",
+                  "unit": "lb",
+                  "dp": 2
+                },
+                {
+                  "label": "F_h",
+                  "value": "Fh",
+                  "unit": "lb",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "FPT1",
+          "type": "recall",
+          "ask": "Fire tetrahedron and its four extinguishing mechanisms",
+          "reveal": "The four elements of flaming combustion are fuel, oxygen, heat at ignition temperature, and an uninhibited free-radical chain reaction. Removing them corresponds to starvation (fuel), smothering (oxygen, $< 15\\%$), cooling (heat), and chemical inhibition (chain reaction)."
+        },
+        {
+          "id": "FPT2",
+          "type": "recall",
+          "ask": "Starvation (in fire protection)",
+          "reveal": "The process of separating or removing burning or combustible material from the neighborhood of the fire (such as closing a fuel-oil/LPG shutoff valve or clearing stacked pallets)."
+        },
+        {
+          "id": "FPT3",
+          "type": "recall",
+          "ask": "Fire wall",
+          "reveal": "A structural wall designed to prevent the spread of fire from one side to the other, having a fire-resistance rating of not less than $4\\text{ hours}$ and remaining standing even if framing on one side fails."
+        },
+        {
+          "id": "FPT4",
+          "type": "recall",
+          "ask": "Non-combustible material (code criterion)",
+          "reveal": "A material, commodity, or packaging that will not ignite, burn, or liberate flammable gases when heated to $745\\ ^\\circ\\text{C}$ (printed as $749\\ ^\\circ\\text{C}$ or $1,380\\ ^\\circ\\text{F}$ on older sheets) for $5\\text{ minutes}$."
+        },
+        {
+          "id": "FPT5",
+          "type": "recall",
+          "ask": "Means of egress and occupant load",
+          "reveal": "Means of egress is a continuous, unobstructed route of exit from any point in a building to a public way. Occupant load is the maximum number of persons allowed to occupy a particular building or floor area."
+        },
+        {
+          "id": "FPT6",
+          "type": "recall",
+          "ask": "Horizontal channel (warehouse fire storage)",
+          "reveal": "Any uninterrupted space in excess of $1,524\\text{ mm}$ ($5\\text{ ft}$ or $1.524\\text{ m}$) in length between horizontal layers of stored commodities."
+        },
+        {
+          "id": "FPT7",
+          "type": "recall",
+          "ask": "Clean agent (NFPA 2001)",
+          "reveal": "An electrically non-conducting, volatile, or gaseous fire extinguishant that does not leave a residue upon evaporation (replaces ozone-depleting Halon 1301 in occupied data centers and control rooms)."
+        },
+        {
+          "id": "FPT8",
+          "type": "recall",
+          "ask": "Wet-chemical extinguishing agent (NFPA 17A)",
+          "reveal": "A solution of water and potassium carbonate, potassium acetate, or both; on Class K cooking oils it triggers saponification, forming a soapy foam blanket that cools the oil and seals out oxygen."
+        },
+        {
+          "id": "FPT9",
+          "type": "recall",
+          "ask": "Retard chamber (on a wet-pipe sprinkler alarm check valve)",
+          "reveal": "A small holding tank with a restricted bottom drain on a wet-pipe alarm check valve. Brief water-main pressure surges drain harmlessly before the chamber fills, minimizing spurious (false) alarms."
+        },
+        {
+          "id": "FPT10",
+          "type": "recall",
+          "ask": "Nuisance alarm (NFPA 72) and Impairment Coordinator (NFPA 25)",
+          "reveal": "A nuisance alarm is an alarm caused by mechanical failure, malfunction, improper installation, poor maintenance, or an undetermined cause. An Impairment Coordinator is the designated person responsible for maintaining a fire protection system and managing out-of-service impairments."
+        },
+        {
+          "id": "FPT11",
+          "type": "recall",
+          "ask": "Chain guards",
+          "reveal": "Fixed-mounted or movable hood guards covering the length of run of power chains to prevent operator contact with sprockets/links and whip injury if a chain snaps."
+        },
+        {
+          "id": "FPT12",
+          "type": "recall",
+          "ask": "Downtime (in industrial plant safety and maintenance)",
+          "reveal": "Production time lost due to equipment breakdowns, waiting for tools or materials, minor accidents, and unplanned interruptions."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "FPC1",
+          "type": "recall",
+          "ask": "Classify Fire Classes A through K and explain why water is prohibited on Class B, C, and D fires.",
+          "reveal": "A = ordinary solids (wood, paper, cloth, rubber, plastics); B = flammable liquids and gases (oil, gasoline, LPG; foam is most effective for oil); C = energized electrical; D = combustible metals (Mg, Na, K, Ti); K = cooking oils/fats. Water spreads burning oil by sinking and boiling (Class B), conducts electricity to the operator (Class C), and reacts with burning metals to release explosive $\\text{H}_2$ (Class D)."
+        },
+        {
+          "id": "FPC2",
+          "type": "recall",
+          "ask": "Why are fixed $\\text{CO}_2$ extinguishing systems (NFPA 12) prohibited in normally occupied spaces, and what system should be used instead?",
+          "reveal": "Extinguishing concentrations of $\\text{CO}_2$ ($\\ge 34\\%$ by volume) displace oxygen and cause rapid asphyxiation. Specify an NFPA 2001 clean agent system, which is electrically non-conductive, residue-free, and safe for occupied spaces at design concentration."
+        },
+        {
+          "id": "FPC3",
+          "type": "recall",
+          "ask": "State the mandatory inspection/renewal intervals for dry-chemical systems, $\\text{CO}_2$ systems, high-pressure $\\text{CO}_2$ cylinders, and unused refrigeration helmet canisters.",
+          "reveal": "Dry-chemical systems: every $6\\text{ months}$; high-pressure $\\text{CO}_2$ cylinder weighing and hydrostatic-test verification: every $6\\text{ months}$; full $\\text{CO}_2$ system operational test: every $12\\text{ months}$; unused refrigeration helmet canisters: renewed at least once every $2\\text{ years}$ (discard immediately once used or unsealed)."
+        },
+        {
+          "id": "FPC4",
+          "type": "recall",
+          "ask": "Compare the four automatic sprinkler architectures (wet-pipe, dry-pipe, pre-action, deluge) and their primary applications.",
+          "reveal": "Wet-pipe holds pressurized water for fastest response (Philippine standard). Dry-pipe holds pressurized air/$\\text{N}_2$ for freezers/cold storage. Pre-action requires a separate detector to open the valve before heat opens a closed head (data centers, museums). Deluge uses open heads that all spray at once upon detection (transformers, fuel racks, aircraft hangars)."
+        },
+        {
+          "id": "FPC5",
+          "type": "recall",
+          "ask": "List the key RA 9514 / PME Code automatic sprinkler triggers and limits (head pressure, business height, open-plan exit travel, low-rise exception, extinguisher height).",
+          "reveal": "Maximum sprinkler-head pressure: $175\\text{ psi}$ ($1,207\\text{ kPa}$); business occupancy height trigger: over $15\\text{ m}$; flexible/open-plan exit travel trigger: over $46\\text{ m}$ ($150\\text{ ft}$); exterior-access guest-suite exception: up to and including $3\\text{ storeys}$; portable extinguisher mounting height: $1,500\\text{ mm}$ ($5\\text{ ft}$) to top (bottom $\\ge 100\\text{ mm}$ off floor)."
+        },
+        {
+          "id": "FPC6",
+          "type": "recall",
+          "ask": "Distinguish Standpipe Classes I, II, and III, manual dry vs. manual wet standpipes, and the 8-storey building threshold.",
+          "reveal": "Class I = $2\\frac{1}{2}\\text{ in.}$ ($65\\text{ mm}$, fire department; wet required in underground buildings); Class II = $1\\frac{1}{2}\\text{ in.}$ ($38\\text{ mm}$, occupants); Class III = both. Manual dry has no water supply; manual wet stays filled to avoid delay, yet both require a BFP pumper at the FDC. Dry standpipes stop at $8\\text{ storeys}$; buildings over $8\\text{ storeys}$ require wet standpipes."
+        },
+        {
+          "id": "FPC7",
+          "type": "recall",
+          "ask": "State the PME Code workroom dimensions, machine-guarding height envelope, and remote lubrication clearance.",
+          "reveal": "Workroom floor-to-ceiling height $\\ge 3,000\\text{ mm}$ ($3.0\\text{ m}$); workspace air volume $\\ge 12\\text{ m}^3/\\text{person}$ ($424\\text{ ft}^3/\\text{person}$); indoor standard railings $\\ge 1,000\\text{ mm}$ ($42\\text{ in.}$ on exposed building sides). Exposed flywheels, belts, pulleys, clutches, chains, and screw conveyors within $2,100\\text{ mm}$ ($7\\text{ ft}$) of the floor must be guarded; lubrication points on running machines must sit $\\ge 300\\text{ mm}$ from dangerous moving parts."
+        },
+        {
+          "id": "FPC8",
+          "type": "recall",
+          "ask": "State the key boiler room clearances, mandatory shop signage, and critical precautions when pouring molten Babbitt metal.",
+          "reveal": "Boiler rooms require at least $2$ exits, $\\ge 3\\text{ m}$ setback from non-fire-resistive walls, $\\ge 2,130\\text{ mm}$ overhead boiler-to-ceiling clearance ($\\ge 915\\text{ mm}$ above valve stems), $\\ge 455\\text{ mm}$ catwalks, and $\\ge 2$ safety valves above $46.5\\text{ m}^2$ heating surface or $910\\text{ kg/h}$. Machine/welding/foundry shops require safety notices in markers/boards; pouring Babbitt requires PPE, well-ventilated workspace, and drying/preheating the shell and ladle to prevent steam explosions."
+        },
+        {
+          "id": "FPC9",
+          "type": "recall",
+          "ask": "List the five levels of the Hierarchy of Hazard Controls and the four stages of the High Air Pollution Alert Warning System in order.",
+          "reveal": "Hierarchy of Controls (most to least reliable): 1. Elimination, 2. Substitution, 3. Engineering controls, 4. Administrative controls, 5. PPE. High Air Pollution Alert Warning System (lowest to highest severity): 1. Forecast, 2. Alert, 3. Warning, 4. Emergency."
+        },
+        {
+          "id": "FPC10",
+          "type": "recall",
+          "ask": "Recall the standard board-tested industrial factors of safety ($FS$) for light springs, set screws, soil bearing, boilers, leather belts, and cast-iron flywheels.",
+          "reveal": "Springs (light service): $1.5$; set screws (steady): $3$ (up to $6$ for shock/eccentric); machine foundation soil bearing: $4$; existing power boilers: $4.5$ minimum ($9$ for HRT lap seams $> 3,650\\text{ mm}$); reinstalled boilers: $5$ (butt/double-strap) or $6$ (lap-riveted); leather belts: $10$; cast-iron flywheels: $10$ to $13$."
+        }
+      ]
+    }
+  ]
+}

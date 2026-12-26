@@ -1,0 +1,678 @@
+{
+  "id": "calc2-techniques-of-integration",
+  "title": "Techniques of Integration",
+  "lesson": "Techniques of Integration",
+  "subject": "Calculus 2",
+  "reviewer": "Techniques of Integration - Reviewer",
+  "solvingGuide": "## Spot it\n- Product of unlike families ($x\\ln x$, $x^2 e^{3x}$, $e^x\\sin x$, $\\arctan x$): integration by parts (LIATE, tabular, or cyclic).\n- $\\sin^m(kx)\\cos^n(kx)$ on $[0, \\pi/(2k)]$: Wallis's formula with a $1/k$ prefactor.\n- $\\sqrt{a^2 - u^2}$, $\\sqrt{a^2 + u^2}$, or $\\sqrt{u^2 - a^2}$: trigonometric substitution (complete the square first if a linear $x$ term is present).\n- Rational function $P(x)/Q(x)$: check degree first, then partial fractions (Heaviside cover-up for distinct linear roots).\n- Infinite bounds, interior poles, or $\\int_0^\\infty x^n e^{-ax}\\,dx$: improper limits, $p$-test, or Gamma shortcut.\n- Tabulated $(x_i, y_i)$ values or numerical quadrature: Trapezoidal ($T_n$), Midpoint ($M_n$), or Simpson's $1/3$ and $3/8$.\n\n## 3-Minute Steps\n1. Classify the integrand: check if a direct table form or $u$-substitution works before heavy algebra.\n2. For Wallis's formula on $[0, \\pi/(2k)]$, pull out $1/k$, write double-factorial products, and multiply by $\\pi/2$ only when both $m$ and $n$ are even (including $0$).\n3. For rational integrands, run long division first whenever $\\deg P \\ge \\deg Q$, then apply cover-up to distinct linear poles.\n4. For improper integrals, scan $[a, b]$ for denominator zeros before applying FTC; split at any interior pole.\n5. For numerical quadrature, compute $h = (b - a)/n$, verify parity ($n$ even for $1/3$, $3 \\mid n$ for $3/8$), and apply the exact weight pattern.\n6. Verify definite integrals on a scientific calculator in radian mode, or check indefinite MCQ options by central difference at $x = 1.2$.\n\n## Traps\n- Treating $m = 0$ as odd in Wallis's formula ($0$ is even, so $\\int_0^{\\pi/2}\\cos^8 x\\,dx$ gets $\\alpha = \\pi/2$).\n- Forgetting $1/k$ when scaling $[0, \\pi/(2k)]$ to $[0, \\pi/2]$, or forgetting $1/a$ in $\\frac{1}{a}\\arctan(u/a)$.\n- Starting partial fractions on an improper fraction without polynomial long division.\n- Using Heaviside cover-up on intermediate powers of a repeated linear factor.\n- Integrating across an interior vertical asymptote (like $\\int_{-1}^1 x^{-2}\\,dx$), or confusing Cauchy Principal Value with convergence.\n- Confusing $n$ subintervals with $n + 1$ data points, or mixing up $h/3$ ($1/3$ rule) with $3h/8$ ($3/8$ rule).\n\n## Sanity check\n- Wallis values without external multipliers must be positive and less than $\\pi/2$.\n- A non-negative integrand can never converge to a negative number.\n- Sum of quadrature weights times prefactor must equal $(b - a)$ when $f(x) = 1$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "TI1F1",
+          "type": "recall",
+          "ask": "Integration by parts formula for indefinite integrals and for definite integrals on $[a, b]$",
+          "reveal": "$$\\int u\\,dv = uv - \\int v\\,du$$ and $$\\int_a^b u\\,dv = \\Big[uv\\Big]_a^b - \\int_a^b v\\,du$$"
+        },
+        {
+          "id": "TI1F2",
+          "type": "recall",
+          "ask": "Closed-form cyclic integrals $\\int e^{ax}\\sin(bx)\\,dx$ and $\\int e^{ax}\\cos(bx)\\,dx$",
+          "reveal": "$$\\int e^{ax}\\sin(bx)\\,dx = \\frac{e^{ax}(a\\sin bx - b\\cos bx)}{a^2 + b^2} + C$$ and $$\\int e^{ax}\\cos(bx)\\,dx = \\frac{e^{ax}(a\\cos bx + b\\sin bx)}{a^2 + b^2} + C$$"
+        },
+        {
+          "id": "TI1F3",
+          "type": "recall",
+          "ask": "Reduction formulas for $\\int \\sin^n x\\,dx$ and $\\int \\cos^n x\\,dx$ ($n \\ge 2$)",
+          "reveal": "$$\\int \\sin^n x\\,dx = -\\frac{1}{n}\\sin^{n-1}x\\cos x + \\frac{n-1}{n}\\int \\sin^{n-2}x\\,dx$$ and $$\\int \\cos^n x\\,dx = \\frac{1}{n}\\cos^{n-1}x\\sin x + \\frac{n-1}{n}\\int \\cos^{n-2}x\\,dx$$"
+        },
+        {
+          "id": "TI1F4",
+          "type": "recall",
+          "ask": "Fundamental trigonometric antiderivatives for $\\tan u$, $\\cot u$, $\\sec u$, and $\\csc u$ (with absolute-value bars)",
+          "reveal": "$\\int \\tan u\\,du = \\ln\\lvert\\sec u\\rvert + C$, $\\int \\cot u\\,du = \\ln\\lvert\\sin u\\rvert + C$, $\\int \\sec u\\,du = \\ln\\lvert\\sec u + \\tan u\\rvert + C$, and $\\int \\csc u\\,du = \\ln\\lvert\\csc u - \\cot u\\rvert + C$."
+        },
+        {
+          "id": "TI1F5",
+          "type": "recall",
+          "ask": "Wallis's formula for $\\int_0^{\\pi/2} \\sin^m u \\cos^n u\\,du$ and the rule for $\\alpha$",
+          "reveal": "$$\\int_0^{\\pi/2} \\sin^m u \\cos^n u\\,du = \\frac{[(m-1)(m-3)\\cdots][(n-1)(n-3)\\cdots]}{(m+n)(m+n-2)\\cdots}\\cdot \\alpha$$ where $\\alpha = \\frac{\\pi}{2}$ if both $m$ and $n$ are even (including $0$), and $\\alpha = 1$ otherwise."
+        },
+        {
+          "id": "TI1F6",
+          "type": "recall",
+          "ask": "The three standard trigonometric substitutions for $\\sqrt{a^2 - u^2}$, $\\sqrt{a^2 + u^2}$, and $\\sqrt{u^2 - a^2}$",
+          "reveal": "$\\sqrt{a^2 - u^2} \\to u = a\\sin\\theta$ (radical $= a\\cos\\theta$); $\\sqrt{a^2 + u^2} \\to u = a\\tan\\theta$ (radical $= a\\sec\\theta$); $\\sqrt{u^2 - a^2} \\to u = a\\sec\\theta$ (radical $= a\\tan\\theta$)."
+        },
+        {
+          "id": "TI1F7",
+          "type": "recall",
+          "ask": "Direct inverse-trigonometric integrals for $\\frac{du}{\\sqrt{a^2 - u^2}}$, $\\frac{du}{a^2 + u^2}$, and $\\frac{du}{u\\sqrt{u^2 - a^2}}$",
+          "reveal": "$\\int \\frac{du}{\\sqrt{a^2 - u^2}} = \\arcsin\\frac{u}{a} + C$, $\\int \\frac{du}{a^2 + u^2} = \\frac{1}{a}\\arctan\\frac{u}{a} + C$, and $\\int \\frac{du}{u\\sqrt{u^2 - a^2}} = \\frac{1}{a}\\operatorname{arcsec}\\frac{\\lvert u\\rvert}{a} + C$."
+        },
+        {
+          "id": "TI1F8",
+          "type": "recall",
+          "ask": "Weierstrass substitution $t = \\tan(x/2)$ expressions for $\\sin x$, $\\cos x$, and $dx$",
+          "reveal": "$$\\sin x = \\frac{2t}{1 + t^2}, \\qquad \\cos x = \\frac{1 - t^2}{1 + t^2}, \\qquad dx = \\frac{2\\,dt}{1 + t^2}$$ for $-\\pi < x < \\pi$."
+        },
+        {
+          "id": "TI1F9",
+          "type": "recall",
+          "ask": "Improper $p$-integral convergence thresholds and values on $[1, \\infty)$ and $(0, 1]$",
+          "reveal": "$\\int_1^{\\infty} \\frac{dx}{x^p} = \\frac{1}{p - 1}$ converges iff $p > 1$; $\\int_0^1 \\frac{dx}{x^p} = \\frac{1}{1 - p}$ converges iff $p < 1$. Both diverge at $p = 1$."
+        },
+        {
+          "id": "TI1F10",
+          "type": "recall",
+          "ask": "Leibniz integral rule for differentiating $\\int_{a(x)}^{b(x)} f(x, t)\\,dt$",
+          "reveal": "$$\\frac{d}{dx}\\int_{a(x)}^{b(x)} f(x, t)\\,dt = f(x, b(x))b'(x) - f(x, a(x))a'(x) + \\int_{a(x)}^{b(x)} \\frac{\\partial f}{\\partial x}(x, t)\\,dt$$"
+        },
+        {
+          "id": "TI1F11",
+          "type": "recall",
+          "ask": "Gamma function definition, recursion, half-integer anchor $\\Gamma(1/2)$, and Beta-Gamma identity",
+          "reveal": "$\\Gamma(n) = \\int_0^{\\infty} x^{n-1}e^{-x}\\,dx$ ($n > 0$), $\\Gamma(n+1) = n\\Gamma(n)$ ($= n!$ for non-negative integers), $\\Gamma(1/2) = \\sqrt{\\pi}$, and $B(m, n) = \\frac{\\Gamma(m)\\Gamma(n)}{\\Gamma(m+n)}$."
+        },
+        {
+          "id": "TI1F12",
+          "type": "recall",
+          "ask": "Composite Trapezoidal ($T_n$) and Simpson's $1/3$ ($S_n$) formulas with their theoretical error bounds",
+          "reveal": "$T_n = \\frac{h}{2}(y_0 + 2y_1 + \\cdots + 2y_{n-1} + y_n)$ with $\\lvert E_T\\rvert \\le \\frac{K_2(b-a)^3}{12n^2}$; $S_n = \\frac{h}{3}(y_0 + 4y_1 + 2y_2 + \\cdots + 4y_{n-1} + y_n)$ ($n$ even) with $\\lvert E_S\\rvert \\le \\frac{K_4(b-a)^5}{180n^4}$, where $h = \\frac{b-a}{n}$."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "TI1P1",
+          "type": "numeric",
+          "vars": {
+            "c": {
+              "min": 1,
+              "max": 6,
+              "step": 1
+            },
+            "b": {
+              "min": 2,
+              "max": 10,
+              "step": 1
+            }
+          },
+          "calc": {
+            "I_val": "c*((b^2/2)*ln(b) - (b^2 - 1)/4)"
+          },
+          "ensure": [
+            "I_val > 0.5",
+            "I_val < 1000"
+          ],
+          "stem": "Evaluate the definite integral $I = \\int_1^{ {{b}} } {{c}}\\,x\\ln x\\,dx$ using integration by parts.",
+          "parts": [
+            {
+              "ask": "Find the numerical value of $I$.",
+              "hint": "Choose $u = \\ln x$ and $dv = {{c}}x\\,dx$ by LIATE, giving $I = {{c}}\\left[\\frac{x^2}{2}\\ln x - \\frac{x^2}{4}\\right]_1^{ {{b}} }$.",
+              "work": "$I = {{c}}\\left(\\frac{ {{b}}^2}{2}\\ln({{b}}) - \\frac{ {{b}}^2 - 1}{4}\\right) = {{I_val:4}}$",
+              "answers": [
+                {
+                  "label": "I",
+                  "value": "I_val",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TI1P2",
+          "type": "numeric",
+          "vars": {
+            "c1": {
+              "min": 2,
+              "max": 12,
+              "step": 1
+            },
+            "k1": {
+              "pick": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            },
+            "c2": {
+              "min": 4,
+              "max": 24,
+              "step": 2
+            },
+            "k2": {
+              "pick": [
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          },
+          "calc": {
+            "two_k1": "2*k1",
+            "two_k2": "2*k2",
+            "I1": "(c1/k1)*(5*pi/256)",
+            "I2": "(c2/k2)*(1/60)"
+          },
+          "ensure": [
+            "I1 > 0.01",
+            "I2 > 0.01"
+          ],
+          "stem": "Use Wallis's formula with limit scaling to evaluate two definite trigonometric integrals: $I_1 = \\int_0^{\\pi/{{two_k1}}} {{c1}}\\cos^6({{k1}}x)\\sin^2({{k1}}x)\\,dx$ and $I_2 = \\int_0^{\\pi/{{two_k2}}} {{c2}}\\sin^5({{k2}}\\theta)\\cos^5({{k2}}\\theta)\\,d\\theta$.",
+          "parts": [
+            {
+              "ask": "Find $I_1$ (both exponents even).",
+              "hint": "Substitute $u = {{k1}}x$ to pull out $1/{{k1}}$, then apply Wallis with $m = 2, n = 6$ and $\\alpha = \\pi/2$: $\\frac{1\\cdot(5\\cdot 3\\cdot 1)}{8\\cdot 6\\cdot 4\\cdot 2}\\cdot\\frac{\\pi}{2} = \\frac{5\\pi}{256}$.",
+              "work": "$I_1 = \\frac{ {{c1}} }{ {{k1}} }\\cdot\\frac{5\\pi}{256} = {{I1:5}}$",
+              "answers": [
+                {
+                  "label": "I_1",
+                  "value": "I1",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find $I_2$ (odd exponents).",
+              "hint": "Substitute $u = {{k2}}\\theta$ to pull out $1/{{k2}}$, then apply Wallis with $m = 5, n = 5$ and $\\alpha = 1$: $\\frac{(4\\cdot 2)(4\\cdot 2)}{10\\cdot 8\\cdot 6\\cdot 4\\cdot 2} = \\frac{1}{60}$.",
+              "work": "$I_2 = \\frac{ {{c2}} }{ {{k2}} }\\cdot\\frac{1}{60} = {{I2:4}}$",
+              "answers": [
+                {
+                  "label": "I_2",
+                  "value": "I2",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TI1P3",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "min": 2,
+              "max": 6,
+              "step": 1
+            },
+            "p": {
+              "min": 2,
+              "max": 5,
+              "step": 1
+            },
+            "b": {
+              "min": 1,
+              "max": 8,
+              "step": 1
+            },
+            "k": {
+              "min": 2,
+              "max": 10,
+              "step": 2
+            },
+            "r": {
+              "min": 1,
+              "max": 5,
+              "step": 1
+            }
+          },
+          "calc": {
+            "a2": "a^2",
+            "denom0": "p*a^2",
+            "I1": "(k/(p*a))*atan(b/a)",
+            "I2": "r/(a^2*sqrt(a^2 - r^2))"
+          },
+          "ensure": [
+            "r < a",
+            "I1 > 0.05",
+            "I2 > 0.01"
+          ],
+          "stem": "Evaluate two definite integrals using inverse-trigonometric and trigonometric substitution forms: $I_1 = \\int_0^{ {{b}} } \\frac{ {{k}} }{ {{denom0}} + {{p}}x^2}\\,dx$ and $I_2 = \\int_0^{ {{r}} } \\frac{dx}{({{a2}} - x^2)^{3/2}}$.",
+          "parts": [
+            {
+              "ask": "Find $I_1$ (in radians for $\\arctan$).",
+              "hint": "Factor out ${{p}}$ from the denominator to get $\\frac{ {{k}} }{ {{p}} }\\int_0^{ {{b}} }\\frac{dx}{ {{a}}^2 + x^2} = \\frac{ {{k}} }{ {{p}}\\cdot{{a}}}\\arctan\\left(\\frac{x}{ {{a}} }\\right)\\Big|_0^{ {{b}} }$.",
+              "work": "$I_1 = \\frac{ {{k}} }{({{p}})({{a}})}\\arctan\\left(\\frac{ {{b}} }{ {{a}} }\\right) = {{I1:4}}$",
+              "answers": [
+                {
+                  "label": "I_1",
+                  "value": "I1",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find $I_2$ using $x = {{a}}\\sin\\theta$.",
+              "hint": "With $x = {{a}}\\sin\\theta$, $\\int \\frac{dx}{({{a}}^2 - x^2)^{3/2}} = \\frac{1}{ {{a}}^2}\\tan\\theta = \\frac{x}{ {{a}}^2\\sqrt{ {{a}}^2 - x^2}}$.",
+              "work": "$I_2 = \\frac{ {{r}} }{ {{a2}}\\sqrt{ {{a2}} - {{r}}^2}} = {{I2:4}}$",
+              "answers": [
+                {
+                  "label": "I_2",
+                  "value": "I2",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TI1P4",
+          "type": "numeric",
+          "vars": {
+            "p": {
+              "min": 1,
+              "max": 4,
+              "step": 1
+            },
+            "q": {
+              "min": 2,
+              "max": 7,
+              "step": 1
+            },
+            "x1": {
+              "min": 1,
+              "max": 3,
+              "step": 1
+            },
+            "x2": {
+              "min": 4,
+              "max": 9,
+              "step": 1
+            }
+          },
+          "calc": {
+            "A": "-p/(q - p)",
+            "B": "q/(q - p)",
+            "I_val": "A*ln((x2 + p)/(x1 + p)) + B*ln((x2 + q)/(x1 + q))"
+          },
+          "ensure": [
+            "q > p",
+            "I_val > 0.05"
+          ],
+          "stem": "Decompose $\\frac{x}{(x + {{p}})(x + {{q}})} = \\frac{A}{x + {{p}}} + \\frac{B}{x + {{q}}}$ by Heaviside cover-up and evaluate $I = \\int_{ {{x1}} }^{ {{x2}} } \\frac{x}{(x + {{p}})(x + {{q}})}\\,dx$.",
+          "parts": [
+            {
+              "ask": "Find the partial-fraction constants $A$ and $B$.",
+              "hint": "Cover $(x + {{p}})$ and evaluate at $x = -{{p}}$ for $A$; cover $(x + {{q}})$ and evaluate at $x = -{{q}}$ for $B$.",
+              "work": "$A = \\frac{-{{p}}}{ {{q}} - {{p}}} = {{A:3}}$, $B = \\frac{-{{q}}}{ {{p}} - {{q}}} = {{B:3}}$",
+              "answers": [
+                {
+                  "label": "A",
+                  "value": "A",
+                  "unit": "",
+                  "dp": 3,
+                  "neg": true
+                },
+                {
+                  "label": "B",
+                  "value": "B",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the definite integral $I$.",
+              "hint": "$I = A\\ln\\left(\\frac{ {{x2}} + {{p}}}{ {{x1}} + {{p}}}\\right) + B\\ln\\left(\\frac{ {{x2}} + {{q}}}{ {{x1}} + {{q}}}\\right)$",
+              "work": "$I = ({{A:3}})\\ln\\left(\\frac{ {{x2}} + {{p}}}{ {{x1}} + {{p}}}\\right) + ({{B:3}})\\ln\\left(\\frac{ {{x2}} + {{q}}}{ {{x1}} + {{q}}}\\right) = {{I_val:4}}$",
+              "answers": [
+                {
+                  "label": "I",
+                  "value": "I_val",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TI1P5",
+          "type": "numeric",
+          "vars": {
+            "c": {
+              "min": 2,
+              "max": 12,
+              "step": 1
+            },
+            "a": {
+              "min": 1,
+              "max": 4,
+              "step": 1
+            },
+            "p": {
+              "pick": [
+                1.5,
+                2,
+                2.5,
+                3,
+                4
+              ]
+            },
+            "k": {
+              "min": 1,
+              "max": 6,
+              "step": 1
+            },
+            "b": {
+              "min": 2,
+              "max": 12,
+              "step": 1
+            }
+          },
+          "calc": {
+            "I1": "c/((p - 1)*a^(p - 1))",
+            "I2": "2*k*sqrt(b)"
+          },
+          "ensure": [
+            "I1 > 0.01",
+            "I2 > 1"
+          ],
+          "stem": "Evaluate two convergent improper integrals: Type 1 $I_1 = \\int_{ {{a}} }^{\\infty} \\frac{ {{c}} }{x^{ {{p}} }}\\,dx$ and Type 2 $I_2 = \\int_0^{ {{b}} } \\frac{ {{k}} }{\\sqrt{ {{b}} - x}}\\,dx$.",
+          "parts": [
+            {
+              "ask": "Find $I_1$ (infinite upper limit).",
+              "hint": "Since $p = {{p}} > 1$, $\\int_{ {{a}} }^{\\infty} {{c}}x^{-{{p}}}\\,dx = \\lim_{t\\to\\infty}\\left[-\\frac{ {{c}} }{({{p}} - 1)x^{ {{p}} - 1}}\\right]_{ {{a}} }^t = \\frac{ {{c}} }{({{p}} - 1){{a}}^{ {{p}} - 1}}$.",
+              "work": "$I_1 = \\frac{ {{c}} }{({{p}} - 1)({{a}})^{ {{p}} - 1}} = {{I1:4}}$",
+              "answers": [
+                {
+                  "label": "I_1",
+                  "value": "I1",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find $I_2$ (endpoint discontinuity at $x = {{b}}^-$).",
+              "hint": "$\\int_0^{ {{b}} } {{k}}({{b}} - x)^{-1/2}\\,dx = \\lim_{t\\to {{b}}^-}\\Big[-2({{k}})\\sqrt{ {{b}} - x}\\Big]_0^t = 2({{k}})\\sqrt{ {{b}} }$.",
+              "work": "$I_2 = 2({{k}})\\sqrt{ {{b}} } = {{I2:4}}$",
+              "answers": [
+                {
+                  "label": "I_2",
+                  "value": "I2",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TI1P6",
+          "type": "numeric",
+          "vars": {
+            "c": {
+              "min": 1,
+              "max": 5,
+              "step": 1
+            },
+            "a_exp": {
+              "min": 2,
+              "max": 5,
+              "step": 1
+            },
+            "maj": {
+              "min": 5,
+              "max": 12,
+              "step": 1
+            },
+            "min_ax": {
+              "min": 2,
+              "max": 9,
+              "step": 1
+            }
+          },
+          "calc": {
+            "maj2": "maj^2",
+            "min2": "min_ax^2",
+            "I_gam": "c*24/(a_exp^5)",
+            "ecc": "sqrt(1 - min2/maj2)",
+            "P_ell": "pi*(3*(maj + min_ax) - sqrt((3*maj + min_ax)*(maj + 3*min_ax)))"
+          },
+          "ensure": [
+            "maj > min_ax",
+            "I_gam > 0.005"
+          ],
+          "stem": "Use special-function identities for two problems: (1) evaluate $I = \\int_0^{\\infty} {{c}}\\,x^4 e^{-{{a_exp}}x}\\,dx$ via the Gamma function; (2) for the ellipse $\\frac{x^2}{ {{maj2}} } + \\frac{y^2}{ {{min2}} } = 1$, find its eccentricity $k$ and perimeter $P$ using Ramanujan's approximation $P \\approx \\pi\\big[3(a + b) - \\sqrt{(3a + b)(a + 3b)}\\big]$.",
+          "parts": [
+            {
+              "ask": "Find the Gamma integral $I$.",
+              "hint": "Substitute $u = {{a_exp}}x$ to get $\\frac{ {{c}}\\,\\Gamma(5)}{ {{a_exp}}^5} = \\frac{24({{c}})}{ {{a_exp}}^5}$.",
+              "work": "$I = \\frac{ {{c}}(4!)}{ {{a_exp}}^5} = \\frac{24({{c}})}{ {{a_exp}}^5} = {{I_gam:4}}$",
+              "answers": [
+                {
+                  "label": "I",
+                  "value": "I_gam",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find the ellipse eccentricity $k$ and approximate perimeter $P$.",
+              "hint": "$a = {{maj}}, b = {{min_ax}}$, $k = \\sqrt{1 - b^2/a^2}$, and $P \\approx \\pi[3(a+b) - \\sqrt{(3a+b)(a+3b)}]$.",
+              "work": "$k = \\sqrt{1 - \\frac{ {{min2}} }{ {{maj2}} }} = {{ecc:4}}$, $P \\approx {{P_ell:3}}$",
+              "answers": [
+                {
+                  "label": "k",
+                  "value": "ecc",
+                  "unit": "",
+                  "dp": 4
+                },
+                {
+                  "label": "P",
+                  "value": "P_ell",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TI1P7",
+          "type": "numeric",
+          "vars": {
+            "b": {
+              "pick": [
+                2,
+                3,
+                4,
+                6,
+                8
+              ]
+            },
+            "c": {
+              "min": 1,
+              "max": 4,
+              "step": 1
+            }
+          },
+          "calc": {
+            "h": "b/4",
+            "y0": "1/c",
+            "y1": "1/(h + c)",
+            "y2": "1/(2*h + c)",
+            "y3": "1/(3*h + c)",
+            "y4": "1/(b + c)",
+            "T4": "(h/2)*(y0 + 2*y1 + 2*y2 + 2*y3 + y4)",
+            "S4": "(h/3)*(y0 + 4*y1 + 2*y2 + 4*y3 + y4)",
+            "K2": "2/(c^3)",
+            "ET": "K2*(b^3)/(12*16)"
+          },
+          "ensure": [
+            "T4 > 0.1",
+            "S4 > 0.1"
+          ],
+          "stem": "Approximate $I = \\int_0^{ {{b}} } \\frac{dx}{x + {{c}}}$ using $n = 4$ subintervals ($h = {{h:3}}$).",
+          "parts": [
+            {
+              "ask": "Compute the Trapezoidal approximation $T_4$ and Simpson's $1/3$ approximation $S_4$.",
+              "hint": "Evaluate $y_i = \\frac{1}{x_i + {{c}}}$ at $x_0 = 0, x_1 = h, x_2 = 2h, x_3 = 3h, x_4 = {{b}}$, then apply $T_4 = \\frac{h}{2}(y_0 + 2y_1 + 2y_2 + 2y_3 + y_4)$ and $S_4 = \\frac{h}{3}(y_0 + 4y_1 + 2y_2 + 4y_3 + y_4)$.",
+              "work": "$T_4 = \\frac{ {{h:3}} }{2}({{y0:4}} + 2({{y1:4}} + {{y2:4}} + {{y3:4}}) + {{y4:4}}) = {{T4:4}}$; $S_4 = \\frac{ {{h:3}} }{3}({{y0:4}} + 4({{y1:4}} + {{y3:4}}) + 2({{y2:4}}) + {{y4:4}}) = {{S4:4}}$",
+              "answers": [
+                {
+                  "label": "T_4",
+                  "value": "T4",
+                  "unit": "",
+                  "dp": 4
+                },
+                {
+                  "label": "S_4",
+                  "value": "S4",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Compute the theoretical Trapezoidal error bound $\\lvert E_T \\rvert$ on $[0, {{b}}]$.",
+              "hint": "$f''(x) = \\frac{2}{(x + {{c}})^3}$ is maximized at $x = 0$, so $K_2 = \\frac{2}{ {{c}}^3}$ and $\\lvert E_T \\rvert \\le \\frac{K_2({{b}} - 0)^3}{12(4)^2}$.",
+              "work": "$K_2 = {{K2:4}}$, $\\lvert E_T \\rvert \\le \\frac{({{K2:4}})({{b}}^3)}{192} = {{ET:4}}$",
+              "answers": [
+                {
+                  "label": "|E_T|",
+                  "value": "ET",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "TI1T1",
+          "type": "recall",
+          "ask": "LIATE heuristic",
+          "reveal": "Priority order for selecting $u$ in integration by parts: Logarithmic, Inverse trig/hyperbolic, Algebraic, Trigonometric, Exponential (reading left to right, provided the remaining $dv$ can be integrated in one step)."
+        },
+        {
+          "id": "TI1T2",
+          "type": "recall",
+          "ask": "Tabular integration",
+          "reveal": "A two-column shortcut for repeated integration by parts on $P(x)g(x)$: differentiate the polynomial $P(x)$ down to $0$ in column $D$, integrate $g(x)$ down in column $I$, and sum diagonal products with alternating $+, -, +, -$ signs."
+        },
+        {
+          "id": "TI1T3",
+          "type": "recall",
+          "ask": "Cyclic integration by parts",
+          "reveal": "Applying integration by parts twice when neither factor terminates (such as $e^{ax}\\sin bx$ or $\\sec^3 x$) until the original integral $I$ reappears on the right-hand side, then solving algebraically for $I$."
+        },
+        {
+          "id": "TI1T4",
+          "type": "recall",
+          "ask": "Reduction formula (recursion formula)",
+          "reveal": "An identity that expresses an integral $I_n$ depending on an integer parameter $n$ in terms of an algebraic or trigonometric term plus a lower-order integral $I_{n-1}$ or $I_{n-2}$ of the same family."
+        },
+        {
+          "id": "TI1T5",
+          "type": "recall",
+          "ask": "Weierstrass substitution",
+          "reveal": "The half-angle tangent substitution $t = \\tan(x/2)$ on $(-\\pi, \\pi)$ that converts any rational function of $\\sin x$ and $\\cos x$ into an ordinary rational function of $t$."
+        },
+        {
+          "id": "TI1T6",
+          "type": "recall",
+          "ask": "Proper vs. improper rational function",
+          "reveal": "A rational function $P(x)/Q(x)$ is proper when $\\deg P < \\deg Q$ and improper when $\\deg P \\ge \\deg Q$; improper rational functions require polynomial long division before partial-fraction decomposition."
+        },
+        {
+          "id": "TI1T7",
+          "type": "recall",
+          "ask": "Heaviside cover-up shortcut",
+          "reveal": "A fast method to find the coefficient $A_i$ over a distinct linear factor $(x - r_i)$ by covering $(x - r_i)$ in the denominator and evaluating the rest of the rational function at $x = r_i$."
+        },
+        {
+          "id": "TI1T8",
+          "type": "recall",
+          "ask": "Type 1 vs. Type 2 improper integral",
+          "reveal": "Type 1 has at least one infinite integration limit ($\\infty$ or $-\\infty$); Type 2 has an infinite discontinuity (vertical asymptote) at an endpoint or interior point of a finite interval $[a, b]$."
+        },
+        {
+          "id": "TI1T9",
+          "type": "recall",
+          "ask": "Cauchy Principal Value (PV)",
+          "reveal": "The symmetric limit $\\lim_{R\\to\\infty}\\int_{-R}^{R} f(x)\\,dx$ (or symmetric limit around a pole); it can exist as a finite number even when the underlying improper integral diverges."
+        },
+        {
+          "id": "TI1T10",
+          "type": "recall",
+          "ask": "Non-elementary integral (\"non-integrability function\")",
+          "reveal": "An integral whose antiderivative cannot be written as a finite combination of polynomials, logs, exponentials, and trig functions, such as $\\int e^{-x^2}\\,dx$, $\\int \\frac{\\sin x}{x}\\,dx$, $\\int \\sin(x^2)\\,dx$, or elliptic integrals."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "TI1C1",
+          "type": "recall",
+          "ask": "Why does LIATE place $\\ln x$ and $\\arctan x$ ahead of $x^2$, even though differentiating $x^2$ eventually reaches zero?",
+          "reveal": "You cannot set $dv = \\ln x\\,dx$ or $dv = \\arctan x\\,dx$ without already knowing their antiderivatives (which themselves require IBP). Setting them as $u$ converts them into rational derivatives ($1/x$ or $1/(1+x^2)$) that combine cleanly with $v = x^3/3$."
+        },
+        {
+          "id": "TI1C2",
+          "type": "recall",
+          "ask": "When evaluating $\\int_0^{\\pi/2} \\cos^6 x\\,dx$ with Wallis's formula, should you use $\\alpha = \\pi/2$ or $\\alpha = 1$, and why?",
+          "reveal": "Use $\\alpha = \\pi/2$. Here $m = 0$ (from $\\sin^0 x$) and $n = 6$, and $0$ is an even integer, so both $m$ and $n$ are even, giving $\\frac{5\\cdot 3\\cdot 1}{6\\cdot 4\\cdot 2}\\cdot\\frac{\\pi}{2} = \\frac{5\\pi}{32}$."
+        },
+        {
+          "id": "TI1C3",
+          "type": "recall",
+          "ask": "Why does $\\int \\frac{dx}{\\sqrt{x^2 - 9}}$ require splitting $x > 3$ and $x < -3$ under $x = 3\\sec\\theta$, whereas $\\int \\frac{dx}{\\sqrt{x^2 + 9}}$ does not?",
+          "reveal": "For $x = 3\\tan\\theta$, $\\sec\\theta > 0$ on all of $(-\\pi/2, \\pi/2)$, so $\\sqrt{x^2+9} = 3\\sec\\theta$ everywhere. For $x = 3\\sec\\theta$, $\\sqrt{x^2-9} = 3\\lvert\\tan\\theta\\rvert$, which stays non-negative only on $[0, \\pi/2)$ ($x \\ge 3$) and $[\\pi, 3\\pi/2)$ ($x \\le -3$)."
+        },
+        {
+          "id": "TI1C4",
+          "type": "recall",
+          "ask": "How many undetermined constants appear in the partial-fraction template for denominator $x(x^2 + 4)(x - 2)^3$, and which ones come directly from Heaviside cover-up?",
+          "reveal": "Six constants: $\\frac{A}{x} + \\frac{Bx+C}{x^2+4} + \\frac{D_1}{x-2} + \\frac{D_2}{(x-2)^2} + \\frac{D_3}{(x-2)^3}$. Only two ($A$ at $x = 0$ and the highest repeated-power constant $D_3$ at $x = 2$) come directly from cover-up."
+        },
+        {
+          "id": "TI1C5",
+          "type": "recall",
+          "ask": "A student writes $\\int_{-2}^2 \\frac{dx}{x^3} = 0$ because $1/x^3$ is an odd function on a symmetric interval. Does the improper integral converge to $0$?",
+          "reveal": "No. The integrand has an infinite discontinuity at $x = 0 \\in [-2, 2]$, and $\\int_0^2 x^{-3}\\,dx = +\\infty$, so the improper integral diverges. Zero is only the Cauchy Principal Value."
+        },
+        {
+          "id": "TI1C6",
+          "type": "recall",
+          "ask": "What error occurs if you start partial-fraction decomposition on an improper rational integrand ($\\deg P \\ge \\deg Q$) without polynomial long division first?",
+          "reveal": "You lose the polynomial quotient (constant and positive-power $x$ terms), leaving an inconsistent system of equations for the partial-fraction constants."
+        },
+        {
+          "id": "TI1C7",
+          "type": "recall",
+          "ask": "How does doubling the number of subintervals $n$ affect the error bound of the Trapezoidal rule ($T_n$) compared to Simpson's $1/3$ rule ($S_n$)?",
+          "reveal": "In $T_n$, $\\lvert E_T\\rvert \\propto n^{-2}$, so doubling $n$ cuts the error bound by a factor of $4$. In $S_n$, $\\lvert E_S\\rvert \\propto n^{-4}$, so doubling $n$ cuts the error bound by a factor of $16$."
+        },
+        {
+          "id": "TI1C8",
+          "type": "recall",
+          "ask": "Why must you check the interval before replacing $\\sqrt{1 - \\cos x}$ with $\\sqrt{2}\\sin(x/2)$?",
+          "reveal": "Because $\\sqrt{1 - \\cos x} = \\sqrt{2\\sin^2(x/2)} = \\sqrt{2}\\lvert\\sin(x/2)\\rvert$: it equals $+\\sqrt{2}\\sin(x/2)$ on $[0, 2\\pi]$, but flips sign to $-\\sqrt{2}\\sin(x/2)$ on $[-2\\pi, 0]$."
+        }
+      ]
+    }
+  ]
+}

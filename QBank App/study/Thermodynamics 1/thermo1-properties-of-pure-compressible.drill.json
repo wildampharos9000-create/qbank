@@ -1,0 +1,660 @@
+{
+  "id": "thermo1-properties-of-pure-compressible",
+  "title": "Properties of Pure Compressible Substances",
+  "lesson": "Properties of Pure Compressible Substances",
+  "subject": "Thermodynamics 1",
+  "reviewer": "Properties of Pure Compressible Substances - Reviewer",
+  "solvingGuide": "## Spot it\n- Given $(P, T)$ and asked for fluid phase, degrees of superheat (${}^\\circ\\text{SH}$), or degrees of subcooling (${}^\\circ\\text{SB}$ / ${}^\\circ\\text{SC}$).\n- Given $(P \\text{ or } T)$ with quality $x$, moisture $y$, phase masses $(m_f, m_g)$, or tank $(V, m)$ to find wet-mixture properties or phase volumes.\n- Off-grid superheated steam states requiring single or double linear interpolation, or compressed liquid states below $5\\text{ MPa}$.\n\n## 3-Minute Steps\n1. Convert pressure to absolute ($\\text{kPa}$ or $\\text{MPa}$); add $101.325\\text{ kPa}$ ($14.7\\text{ psia}$) to gauge pressure first.\n2. Classify the phase: compare $T$ against $T_{\\text{sat}@P}$ (or $P$ against $P_{\\text{sat}@T}$), or compare $v, u, h, s$ against $y_f$ and $y_g$.\n3. Wet mixture ($y_f \\le y \\le y_g$): convert moisture $y$ to quality $x = 1 - y$, then use $y = y_f + x y_{fg}$ or $x = (y - y_f)/y_{fg}$.\n4. Superheated vapor ($T > T_{\\text{sat}@P}$ or $y > y_g$): open Table A-6 and interpolate with $f = (\\phi - \\phi_1)/(\\phi_2 - \\phi_1)$ and $\\psi = \\psi_1 + f(\\psi_2 - \\psi_1)$.\n5. Compressed liquid ($T < T_{\\text{sat}@P}$): approximate at $T_{\\text{given}}$ ($v \\approx v_{f@T}$, $u \\approx u_{f@T}$, $h \\approx h_{f@T} + v_{f@T}(P - P_{\\text{sat}@T})$).\n\n## Traps\n- Evaluating compressed liquid properties at $P_{\\text{given}}$ instead of $T_{\\text{given}}$.\n- Confusing moisture content $y = m_f/m_t$ with quality $x = m_g/m_t$.\n- Using $y = y_f + x y_{fg}$ when $y > y_g$ (getting an unphysical $x > 1$ for superheated steam).\n- Mixing $\\text{MPa}$ with $\\text{m}^3\\text{/kg}$ in $Pv$ or $v_f(P - P_{\\text{sat}})$ without converting to $\\text{kPa}$.\n- Mixing Keenan-Keyes and Cengel/IAPWS table editions within one problem.\n\n## Sanity check\n- Higher $P$ always means higher $T_{\\text{sat}}$; ${}^\\circ\\text{SH}$ and ${}^\\circ\\text{SB}$ are always positive.\n- Every wet-mixture property sits strictly between $y_f$ and $y_g$, with $0 \\le x \\le 1$.\n- Interpolation factor $f$ must lie between $0$ and $1$; $v_f(P - P_{\\text{sat}})$ adds roughly $1\\text{ kJ/kg}$ per $\\text{MPa}$ for cold liquid water.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "PS1F1",
+          "type": "recall",
+          "ask": "Specific enthalpy $h$ and total enthalpy $H$ (with key $Pv$ unit conversions)",
+          "reveal": "$$h = u + Pv \\qquad H = U + PV$$ with $h, u$ in $\\text{kJ/kg}$, $P$ in $\\text{kPa}$, and $v$ in $\\text{m}^3\\text{/kg}$ ($1\\text{ kPa}\\cdot\\text{m}^3 = 1\\text{ kJ}$, $1\\text{ MPa}\\cdot\\text{m}^3 = 1000\\text{ kJ}$)."
+        },
+        {
+          "id": "PS1F2",
+          "type": "recall",
+          "ask": "Degrees of superheat (${}^\\circ\\text{SH}$) for a superheated vapor",
+          "reveal": "$${}^\\circ\\text{SH} = T_{\\text{actual}} - T_{\\text{sat}@P}$$ in $^\\circ\\text{C}$ (or $\\text{K}$, $^\\circ\\text{F}$, $\\text{R}$), always a positive magnitude."
+        },
+        {
+          "id": "PS1F3",
+          "type": "recall",
+          "ask": "Degrees of subcooling (${}^\\circ\\text{SC}$ or ${}^\\circ\\text{SB}$) for a subcooled liquid",
+          "reveal": "$${}^\\circ\\text{SC} = {}^\\circ\\text{SB} = T_{\\text{sat}@P} - T_{\\text{actual}}$$ in $^\\circ\\text{C}$ (or $\\text{K}$, $^\\circ\\text{F}$, $\\text{R}$), always a positive magnitude."
+        },
+        {
+          "id": "PS1F4",
+          "type": "recall",
+          "ask": "Quality (dryness fraction) $x$ and moisture content $y$ from phase masses",
+          "reveal": "$$x = \\frac{m_g}{m_t} = \\frac{m_g}{m_f + m_g}, \\qquad y = \\frac{m_f}{m_t} = 1 - x$$ defined only for saturated mixtures ($0 \\le x \\le 1$)."
+        },
+        {
+          "id": "PS1F5",
+          "type": "recall",
+          "ask": "Wet-mixture property equations for $v, u, h, s$ in terms of quality $x$",
+          "reveal": "$$y = y_f + x y_{fg} = (1 - x)y_f + x y_g$$ where $y \\in \\{v, u, h, s\\}$ and $y_{fg} = y_g - y_f$."
+        },
+        {
+          "id": "PS1F6",
+          "type": "recall",
+          "ask": "Lever rule for finding quality $x$ from a known wet-mixture property $y$",
+          "reveal": "$$x = \\frac{y - y_f}{y_{fg}} = \\frac{y - y_f}{y_g - y_f}$$ valid only when $y_f \\le y \\le y_g$ ($y \\in \\{v, u, h, s\\}$)."
+        },
+        {
+          "id": "PS1F7",
+          "type": "recall",
+          "ask": "Phase volumes $V_f$ and $V_g$ and total volume $V$ of a saturated mixture",
+          "reveal": "$$V_f = m_f v_f = (1 - x)m_t v_f, \\qquad V_g = m_g v_g = x m_t v_g, \\qquad V = V_f + V_g = m_t v$$ with $V$ in $\\text{m}^3$, $m$ in $\\text{kg}$, and $v$ in $\\text{m}^3\\text{/kg}$."
+        },
+        {
+          "id": "PS1F8",
+          "type": "recall",
+          "ask": "Constant-pressure heat transfer $q$ and complete evaporation volume change $\\Delta V$ and heat $Q$",
+          "reveal": "$$q = \\Delta h = h_2 - h_1$$ For complete constant-pressure vaporization ($x = 0$ to $x = 1$): $\\Delta V = m v_{fg}$ and $Q = m h_{fg}$."
+        },
+        {
+          "id": "PS1F9",
+          "type": "recall",
+          "ask": "Linear interpolation factor $f$ and interpolated property $\\psi$ between $(\\phi_1, \\psi_1)$ and $(\\phi_2, \\psi_2)$",
+          "reveal": "$$f = \\frac{\\phi - \\phi_1}{\\phi_2 - \\phi_1}, \\qquad \\psi = \\psi_1 + f(\\psi_2 - \\psi_1)$$ with $0 \\le f \\le 1$."
+        },
+        {
+          "id": "PS1F10",
+          "type": "recall",
+          "ask": "Compressed liquid approximation for $v, u, h$ when Table A-7 is unavailable",
+          "reveal": "$$v \\approx v_{f@T}, \\qquad u \\approx u_{f@T}, \\qquad h \\approx h_{f@T}$$ Always evaluate saturated liquid properties at the given temperature $T$, never at $P$."
+        },
+        {
+          "id": "PS1F11",
+          "type": "recall",
+          "ask": "Pressure-corrected enthalpy approximation for a compressed liquid",
+          "reveal": "$$h \\approx h_{f@T} + v_{f@T}(P - P_{\\text{sat}@T})$$ with $v_f$ in $\\text{m}^3\\text{/kg}$ and $P, P_{\\text{sat}}$ in $\\text{kPa}$ so the correction term is in $\\text{kJ/kg}$."
+        },
+        {
+          "id": "PS1F12",
+          "type": "recall",
+          "ask": "Benchmark critical point and triple point values for water (Cengel 8e / IAPWS)",
+          "reveal": "Critical point: $T_{\\text{cr}} = 373.95^\\circ\\text{C}$ ($647.10\\text{ K}$), $P_{\\text{cr}} = 22.064\\text{ MPa}$, $v_{\\text{cr}} = 0.003106\\text{ m}^3\\text{/kg}$ ($h_{fg} = 0$). Triple point: $T_{\\text{tp}} = 0.01^\\circ\\text{C}$ ($273.16\\text{ K}$), $P_{\\text{tp}} = 0.6117\\text{ kPa}$."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "PS1P1",
+          "type": "numeric",
+          "vars": {
+            "Tsh": {
+              "min": 280,
+              "max": 460,
+              "step": 5
+            },
+            "Tsb": {
+              "min": 60,
+              "max": 230,
+              "step": 5
+            }
+          },
+          "calc": {
+            "Tsat": "263.94",
+            "degSH": "Tsh - Tsat",
+            "degSB": "Tsat - Tsb"
+          },
+          "ensure": [
+            "degSH > 10",
+            "degSB > 20"
+          ],
+          "stem": "A steam boiler operates at $5\\text{ MPa}$, where the saturation temperature of water is $T_{\\text{sat}} = 263.94^\\circ\\text{C}$ (Table A-5). Superheated steam leaves the superheater at {{Tsh}} $^\\circ\\text{C}$, while subcooled feedwater enters the economizer at {{Tsb}} $^\\circ\\text{C}$ at the same pressure.",
+          "parts": [
+            {
+              "ask": "Find the degrees of superheat (${}^\\circ\\text{SH}$) of the outlet steam in $^\\circ\\text{C}$.",
+              "hint": "${}^\\circ\\text{SH} = T_{\\text{actual}} - T_{\\text{sat}@P}$",
+              "work": "${}^\\circ\\text{SH} = {{Tsh}} - 263.94 = {{degSH:2}}^\\circ\\text{C}$",
+              "answers": [
+                {
+                  "label": "deg SH",
+                  "value": "degSH",
+                  "unit": "°C",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the degrees of subcooling (${}^\\circ\\text{SB}$) of the entering feedwater in $^\\circ\\text{C}$.",
+              "hint": "${}^\\circ\\text{SB} = T_{\\text{sat}@P} - T_{\\text{actual}}$",
+              "work": "${}^\\circ\\text{SB} = 263.94 - {{Tsb}} = {{degSB:2}}^\\circ\\text{C}$",
+              "answers": [
+                {
+                  "label": "deg SB",
+                  "value": "degSB",
+                  "unit": "°C",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PS1P2",
+          "type": "numeric",
+          "vars": {
+            "h1": {
+              "min": 125,
+              "max": 355,
+              "step": 5
+            },
+            "h4": {
+              "min": 2775,
+              "max": 3175,
+              "step": 10
+            }
+          },
+          "calc": {
+            "hf": "419.06",
+            "hfg": "2256.5",
+            "hg": "2675.6",
+            "q12": "hf - h1",
+            "q34": "h4 - hg",
+            "q14": "h4 - h1",
+            "pct_lat": "100 * hfg / q14"
+          },
+          "ensure": [
+            "q12 > 50",
+            "q34 > 50",
+            "pct_lat > 50",
+            "pct_lat < 95"
+          ],
+          "stem": "Subcooled liquid water with specific enthalpy $h_1 = {{h1}}\\text{ kJ/kg}$ is heated at a constant pressure of $101.325\\text{ kPa}$ ($h_f = 419.06\\text{ kJ/kg}$, $h_{fg} = 2256.5\\text{ kJ/kg}$, $h_g = 2675.6\\text{ kJ/kg}$) until it becomes superheated steam with $h_4 = {{h4}}\\text{ kJ/kg}$.",
+          "parts": [
+            {
+              "ask": "Find the sensible heat added to the liquid ($q_{12}$) and the sensible heat added to the vapor ($q_{34}$) in $\\text{kJ/kg}$.",
+              "hint": "$q_{12} = h_f - h_1$ and $q_{34} = h_4 - h_g$",
+              "work": "$q_{12} = 419.06 - {{h1}} = {{q12:2}}\\text{ kJ/kg}$; $q_{34} = {{h4}} - 2675.6 = {{q34:2}}\\text{ kJ/kg}$",
+              "answers": [
+                {
+                  "label": "q_12",
+                  "value": "q12",
+                  "unit": "kJ/kg",
+                  "dp": 2
+                },
+                {
+                  "label": "q_34",
+                  "value": "q34",
+                  "unit": "kJ/kg",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the total heat added per kilogram ($q_{14}$) in $\\text{kJ/kg}$ and the latent heat share as a percentage of total heat.",
+              "hint": "$q_{14} = h_4 - h_1$ and $\\%\\text{ latent} = (h_{fg}/q_{14}) \\times 100\\%$",
+              "work": "$q_{14} = {{h4}} - {{h1}} = {{q14:2}}\\text{ kJ/kg}$; $\\%\\text{ latent} = (2256.5 / {{q14:2}}) \\times 100 = {{pct_lat:1}}\\%$",
+              "answers": [
+                {
+                  "label": "q_14",
+                  "value": "q14",
+                  "unit": "kJ/kg",
+                  "dp": 2
+                },
+                {
+                  "label": "latent share",
+                  "value": "pct_lat",
+                  "unit": "%",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PS1P3",
+          "type": "numeric",
+          "vars": {
+            "m_g": {
+              "min": 140,
+              "max": 980,
+              "step": 20
+            }
+          },
+          "calc": {
+            "m": "m_g / 1000",
+            "vf": "0.001043",
+            "vg": "1.6941",
+            "hfg": "2257.5",
+            "vfg": "vg - vf",
+            "dV": "m * vfg",
+            "Q": "m * hfg"
+          },
+          "ensure": [
+            "dV > 0.1",
+            "Q > 100"
+          ],
+          "stem": "A mass of {{m_g}} g of saturated liquid water is completely vaporized at a constant pressure of $100\\text{ kPa}$. From Table A-5 at $100\\text{ kPa}$: $v_f = 0.001043\\text{ m}^3\\text{/kg}$, $v_g = 1.6941\\text{ m}^3\\text{/kg}$, and $h_{fg} = 2257.5\\text{ kJ/kg}$.",
+          "parts": [
+            {
+              "ask": "Find the volume change $\\Delta V$ during complete vaporization in $\\text{m}^3$.",
+              "hint": "Convert mass to $\\text{kg}$, then $\\Delta V = m(v_g - v_f)$",
+              "work": "$m = {{m_g}}/1000 = {{m:2}}\\text{ kg}$; $v_{fg} = 1.6941 - 0.001043 = {{vfg:4}}\\text{ m}^3\\text{/kg}$; $\\Delta V = ({{m:2}})({{vfg:4}}) = {{dV:4}}\\text{ m}^3$",
+              "answers": [
+                {
+                  "label": "dV",
+                  "value": "dV",
+                  "unit": "m^3",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find the total energy transferred to the water ($Q$) in $\\text{kJ}$.",
+              "hint": "$Q = m h_{fg}$",
+              "work": "$Q = ({{m:2}})(2257.5) = {{Q:1}}\\text{ kJ}$",
+              "answers": [
+                {
+                  "label": "Q",
+                  "value": "Q",
+                  "unit": "kJ",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PS1P4",
+          "type": "numeric",
+          "vars": {
+            "mf": {
+              "min": 2.0,
+              "max": 14.0,
+              "step": 0.5
+            },
+            "mg": {
+              "min": 0.5,
+              "max": 5.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "vf": "0.001036",
+            "vg": "2.3593",
+            "mt": "mf + mg",
+            "x": "mg / mt",
+            "v": "vf + x * (vg - vf)",
+            "V": "mf * vf + mg * vg"
+          },
+          "ensure": [
+            "x > 0.04",
+            "x < 0.85",
+            "V > 0.5"
+          ],
+          "stem": "A rigid tank contains a saturated liquid-vapor mixture of water at $90^\\circ\\text{C}$ ($P_{\\text{sat}} = 70.183\\text{ kPa}$, $v_f = 0.001036\\text{ m}^3\\text{/kg}$, $v_g = 2.3593\\text{ m}^3\\text{/kg}$). Inside the tank are {{mf:1}} kg of saturated liquid and {{mg:1}} kg of saturated vapor.",
+          "parts": [
+            {
+              "ask": "Find the quality $x$ (as a decimal) and the mixture specific volume $v$ in $\\text{m}^3\\text{/kg}$.",
+              "hint": "$x = m_g/(m_f + m_g)$ and $v = v_f + x(v_g - v_f)$",
+              "work": "$m_t = {{mf:1}} + {{mg:1}} = {{mt:1}}\\text{ kg}$; $x = {{mg:1}}/{{mt:1}} = {{x:3}}$; $v = 0.001036 + ({{x:3}})(2.3593 - 0.001036) = {{v:4}}\\text{ m}^3\\text{/kg}$",
+              "answers": [
+                {
+                  "label": "x",
+                  "value": "x",
+                  "unit": "",
+                  "dp": 3
+                },
+                {
+                  "label": "v",
+                  "value": "v",
+                  "unit": "m^3/kg",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find the total volume of the tank $V$ in $\\text{m}^3$.",
+              "hint": "$V = m_f v_f + m_g v_g = m_t v$",
+              "work": "$V = ({{mf:1}})(0.001036) + ({{mg:1}})(2.3593) = {{V:3}}\\text{ m}^3$",
+              "answers": [
+                {
+                  "label": "V",
+                  "value": "V",
+                  "unit": "m^3",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PS1P5",
+          "type": "numeric",
+          "vars": {
+            "VL": {
+              "min": 40,
+              "max": 200,
+              "step": 5
+            },
+            "mt": {
+              "min": 2.0,
+              "max": 8.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "vf": "0.0007435",
+            "vg": "0.12355",
+            "hf": "31.18",
+            "hfg": "209.96",
+            "V": "VL / 1000",
+            "v": "V / mt",
+            "x": "(v - vf) / (vg - vf)",
+            "h": "hf + x * hfg",
+            "Vg": "x * mt * vg"
+          },
+          "ensure": [
+            "x > 0.06",
+            "x < 0.90",
+            "Vg > 0.005"
+          ],
+          "stem": "A {{VL}}-L rigid vessel contains {{mt:1}} kg of refrigerant-134a at $160\\text{ kPa}$. From Table A-12 at $160\\text{ kPa}$: $T_{\\text{sat}} = -15.60^\\circ\\text{C}$, $v_f = 0.0007435\\text{ m}^3\\text{/kg}$, $v_g = 0.12355\\text{ m}^3\\text{/kg}$, $h_f = 31.18\\text{ kJ/kg}$, and $h_{fg} = 209.96\\text{ kJ/kg}$.",
+          "parts": [
+            {
+              "ask": "Find the specific volume $v$ in $\\text{m}^3\\text{/kg}$ and the quality $x$ (as a decimal).",
+              "hint": "Convert liters to $\\text{m}^3$ ($V = V_L/1000$), compute $v = V/m_t$, then $x = (v - v_f)/(v_g - v_f)$",
+              "work": "$v = {{V:3}}/{{mt:1}} = {{v:4}}\\text{ m}^3\\text{/kg}$; $x = ({{v:4}} - 0.0007435)/(0.12355 - 0.0007435) = {{x:3}}$",
+              "answers": [
+                {
+                  "label": "v",
+                  "value": "v",
+                  "unit": "m^3/kg",
+                  "dp": 4
+                },
+                {
+                  "label": "x",
+                  "value": "x",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the specific enthalpy $h$ in $\\text{kJ/kg}$ and the volume occupied by the vapor phase $V_g$ in $\\text{m}^3$.",
+              "hint": "$h = h_f + x h_{fg}$ and $V_g = x m_t v_g$",
+              "work": "$h = 31.18 + ({{x:4}})(209.96) = {{h:2}}\\text{ kJ/kg}$; $V_g = ({{x:4}})({{mt:1}})(0.12355) = {{Vg:4}}\\text{ m}^3$",
+              "answers": [
+                {
+                  "label": "h",
+                  "value": "h",
+                  "unit": "kJ/kg",
+                  "dp": 2
+                },
+                {
+                  "label": "V_g",
+                  "value": "Vg",
+                  "unit": "m^3",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PS1P6",
+          "type": "numeric",
+          "vars": {
+            "h": {
+              "min": 2862,
+              "max": 2954,
+              "step": 2
+            }
+          },
+          "calc": {
+            "P": "500",
+            "T1": "200",
+            "T2": "250",
+            "h1": "2855.8",
+            "h2": "2961.0",
+            "v1": "0.42503",
+            "v2": "0.47443",
+            "f": "(h - h1) / (h2 - h1)",
+            "T": "T1 + f * (T2 - T1)",
+            "v": "v1 + f * (v2 - v1)",
+            "u": "h - P * v"
+          },
+          "ensure": [
+            "f > 0.03",
+            "f < 0.97"
+          ],
+          "stem": "Superheated steam at $P = 0.5\\text{ MPa}$ ($500\\text{ kPa}$) has specific enthalpy $h = {{h}}\\text{ kJ/kg}$. From Table A-6 at $0.5\\text{ MPa}$: at $200^\\circ\\text{C}$, $h_1 = 2855.8\\text{ kJ/kg}$ and $v_1 = 0.42503\\text{ m}^3\\text{/kg}$; at $250^\\circ\\text{C}$, $h_2 = 2961.0\\text{ kJ/kg}$ and $v_2 = 0.47443\\text{ m}^3\\text{/kg}$.",
+          "parts": [
+            {
+              "ask": "Find the linear interpolation factor $f$ and the steam temperature $T$ in $^\\circ\\text{C}$.",
+              "hint": "$f = (h - h_1)/(h_2 - h_1)$ and $T = T_1 + f(T_2 - T_1)$",
+              "work": "$f = ({{h}} - 2855.8)/(2961.0 - 2855.8) = {{f:4}}$; $T = 200 + ({{f:4}})(250 - 200) = {{T:1}}^\\circ\\text{C}$",
+              "answers": [
+                {
+                  "label": "f",
+                  "value": "f",
+                  "unit": "",
+                  "dp": 4
+                },
+                {
+                  "label": "T",
+                  "value": "T",
+                  "unit": "°C",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Using linear interpolation, find the specific volume $v$ in $\\text{m}^3\\text{/kg}$ and the specific internal energy $u = h - Pv$ in $\\text{kJ/kg}$.",
+              "hint": "$v = v_1 + f(v_2 - v_1)$, then $u = h - Pv$ with $P = 500\\text{ kPa}$",
+              "work": "$v = 0.42503 + ({{f:4}})(0.47443 - 0.42503) = {{v:4}}\\text{ m}^3\\text{/kg}$; $u = {{h}} - (500)({{v:4}}) = {{u:1}}\\text{ kJ/kg}$",
+              "answers": [
+                {
+                  "label": "v",
+                  "value": "v",
+                  "unit": "m^3/kg",
+                  "dp": 4
+                },
+                {
+                  "label": "u",
+                  "value": "u",
+                  "unit": "kJ/kg",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PS1P7",
+          "type": "numeric",
+          "vars": {
+            "P_MPa": {
+              "min": 1.5,
+              "max": 15.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "Psat": "19.947",
+            "vf": "0.001017",
+            "hf": "251.18",
+            "P_kPa": "P_MPa * 1000",
+            "dhP": "vf * (P_kPa - Psat)",
+            "h": "hf + dhP",
+            "pct_corr": "100 * dhP / hf"
+          },
+          "ensure": [
+            "dhP > 1.0",
+            "h > 252"
+          ],
+          "stem": "Compressed liquid water at $T = 60^\\circ\\text{C}$ is pumped to a pressure of $P = {{P_MPa:1}}\\text{ MPa}$. From Table A-4 at $60^\\circ\\text{C}$: $P_{\\text{sat}} = 19.947\\text{ kPa}$, $v_f = 0.001017\\text{ m}^3\\text{/kg}$, and $h_f = 251.18\\text{ kJ/kg}$.",
+          "parts": [
+            {
+              "ask": "Compute the pressure-work enthalpy correction $\\Delta h_P = v_{f@T}(P - P_{\\text{sat}@T})$ in $\\text{kJ/kg}$.",
+              "hint": "Convert $P$ from $\\text{MPa}$ to $\\text{kPa}$ ($P_{\\text{kPa}} = 1000 P_{\\text{MPa}}$) before multiplying by $v_f$",
+              "work": "$P = {{P_kPa:0}}\\text{ kPa}$; $\\Delta h_P = (0.001017)({{P_kPa:0}} - 19.947) = {{dhP:2}}\\text{ kJ/kg}$",
+              "answers": [
+                {
+                  "label": "dh_P",
+                  "value": "dhP",
+                  "unit": "kJ/kg",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Compute the pressure-corrected specific enthalpy $h$ in $\\text{kJ/kg}$ and the percentage increase over the simple $h_{f@T}$ approximation.",
+              "hint": "$h \\approx h_{f@T} + \\Delta h_P$ and $\\%\\text{ increase} = (\\Delta h_P / h_{f@T}) \\times 100\\%$",
+              "work": "$h = 251.18 + {{dhP:2}} = {{h:2}}\\text{ kJ/kg}$; $\\%\\text{ increase} = ({{dhP:2}} / 251.18) \\times 100 = {{pct_corr:2}}\\%$",
+              "answers": [
+                {
+                  "label": "h",
+                  "value": "h",
+                  "unit": "kJ/kg",
+                  "dp": 2
+                },
+                {
+                  "label": "pct increase",
+                  "value": "pct_corr",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "PS1T1",
+          "type": "recall",
+          "ask": "Pure substance",
+          "reveal": "Matter with a fixed, homogeneous chemical composition throughout, even across multiple phases (for example, $\\mathrm{H_2O}$ in liquid, ice, or steam form, or single-phase gaseous air)."
+        },
+        {
+          "id": "PS1T2",
+          "type": "recall",
+          "ask": "Working substance",
+          "reveal": "The fluid medium in a thermodynamic system from which energy can be stored, transferred, or extracted as heat and work (such as steam in a Rankine plant or R-134a in a chiller)."
+        },
+        {
+          "id": "PS1T3",
+          "type": "recall",
+          "ask": "Phase",
+          "reveal": "A quantity of matter having a distinct, uniform molecular arrangement throughout and separated from other phases by identifiable boundary surfaces (solid, liquid, gas, or distinct solid/liquid forms)."
+        },
+        {
+          "id": "PS1T4",
+          "type": "recall",
+          "ask": "Compressed (subcooled) liquid",
+          "reveal": "A liquid that is not about to vaporize: its pressure exceeds $P_{\\text{sat}@T}$ ($P > P_{\\text{sat}@T}$), or equivalently its temperature is below $T_{\\text{sat}@P}$ ($T < T_{\\text{sat}@P}$)."
+        },
+        {
+          "id": "PS1T5",
+          "type": "recall",
+          "ask": "Saturated liquid and saturated vapor",
+          "reveal": "A saturated liquid ($x = 0$) is a liquid about to vaporize at $T_{\\text{sat}@P}$ with no vapor; a saturated vapor ($x = 1$) is a dry vapor about to condense at $T_{\\text{sat}@P}$ with no liquid droplets."
+        },
+        {
+          "id": "PS1T6",
+          "type": "recall",
+          "ask": "Superheated vapor",
+          "reveal": "A vapor that is not about to condense: its temperature is higher than $T_{\\text{sat}@P}$ ($T > T_{\\text{sat}@P}$), or its pressure is lower than $P_{\\text{sat}@T}$ ($P < P_{\\text{sat}@T}$)."
+        },
+        {
+          "id": "PS1T7",
+          "type": "recall",
+          "ask": "Saturation temperature ($T_{\\text{sat}}$) and saturation pressure ($P_{\\text{sat}}$)",
+          "reveal": "The paired temperature and pressure at which a pure substance changes phase; raising pressure always increases the boiling temperature $T_{\\text{sat}}$."
+        },
+        {
+          "id": "PS1T8",
+          "type": "recall",
+          "ask": "Sensible heat vs. latent heat",
+          "reveal": "Sensible heat changes a substance's temperature without phase change; latent heat changes phase at constant temperature and pressure (fusion $h_{if}$, vaporization $h_{fg}$)."
+        },
+        {
+          "id": "PS1T9",
+          "type": "recall",
+          "ask": "Critical point and supercritical fluid",
+          "reveal": "The critical point is the peak of the vapor dome where saturated liquid and vapor states merge ($v_{fg} = h_{fg} = s_{fg} = 0$). Above $P_{\\text{cr}}$, a supercritical fluid shifts smoothly in density without a distinct boiling plateau."
+        },
+        {
+          "id": "PS1T10",
+          "type": "recall",
+          "ask": "Triple point, triple line, and sublimation",
+          "reveal": "The triple point is the unique $(T_{\\text{tp}}, P_{\\text{tp}})$ where solid, liquid, and vapor coexist in equilibrium (a point on $P$-$T$, a horizontal triple line on $P$-$v$ and $T$-$v$). Sublimation is direct solid-to-vapor transition at $P < P_{\\text{tp}}$."
+        },
+        {
+          "id": "PS1T11",
+          "type": "recall",
+          "ask": "Reference state (in thermodynamic tables)",
+          "reveal": "An arbitrary state where unmeasurable properties are set to zero (water in Cengel/IAPWS: $u_f = s_f = 0$ at $0.01^\\circ\\text{C}$; R-134a: $h_f = s_f = 0$ at $-40^\\circ\\text{C}$). Differences ($\\Delta u, \\Delta h, \\Delta s$) cancel the reference within one table set."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "PS1C1",
+          "type": "recall",
+          "ask": "Why is a mixture of liquid water and steam a pure substance, whereas a mixture of liquid air and gaseous air is not?",
+          "reveal": "Liquid water and steam are both $100\\%\\ \\mathrm{H_2O}$ with identical composition. In two-phase air, oxygen and nitrogen condense at different temperatures, so the liquid phase becomes richer in $\\mathrm{O_2}$ than the gas phase above it."
+        },
+        {
+          "id": "PS1C2",
+          "type": "recall",
+          "ask": "Can temperature and pressure alone fix the state and enthalpy of a wet steam mixture inside the vapor dome?",
+          "reveal": "No. Inside the two-phase dome, $P$ and $T$ are dependent ($T = T_{\\text{sat}}(P)$). Any enthalpy from $h_f$ to $h_g$ shares that $(P, T)$ pair, so a second independent property ($x, v, u, h$, or $s$) is required."
+        },
+        {
+          "id": "PS1C3",
+          "type": "recall",
+          "ask": "Why can a low-quality wet steam mixture (such as $x = 0.20$ at $90^\\circ\\text{C}$) have over $99\\%$ of its tank volume occupied by vapor?",
+          "reveal": "Because saturated vapor specific volume $v_g$ is orders of magnitude larger than saturated liquid specific volume $v_f$ (at $90^\\circ\\text{C}$, $v_g/v_f \\approx 2277$), so a small mass fraction of vapor fills nearly the entire vessel."
+        },
+        {
+          "id": "PS1C4",
+          "type": "recall",
+          "ask": "How does latent heat of vaporization $h_{fg}$ change as pressure rises toward $P_{\\text{cr}}$, and what happens during heating at $P > P_{\\text{cr}}$?",
+          "reveal": "As pressure increases toward $P_{\\text{cr}} = 22.064\\text{ MPa}$, $h_{fg}$ decreases steadily to $0$ at the critical point. Above $P_{\\text{cr}}$, no boiling plateau or phase boundary forms and density decreases continuously."
+        },
+        {
+          "id": "PS1C5",
+          "type": "recall",
+          "ask": "Why does solid $\\mathrm{CO_2}$ (dry ice) turn directly into gas at $1\\text{ atm}$ instead of melting into a liquid?",
+          "reveal": "The triple-point pressure of $\\mathrm{CO_2}$ is $517\\text{ kPa}$ ($5.1\\text{ atm}$). Because atmospheric pressure ($101.325\\text{ kPa}$) is below $P_{\\text{tp}}$, no stable liquid phase can exist and dry ice sublimes directly."
+        },
+        {
+          "id": "PS1C6",
+          "type": "recall",
+          "ask": "How do isobars slope on a $T$-$v$ diagram compared to isotherms on a $P$-$v$ diagram, and why does water's fusion line lean left on $P$-$T$?",
+          "reveal": "Isobars slope upward in single-phase regions on $T$-$v$ (flat across the dome), while isotherms slope downward on $P$-$v$. Water expands on freezing ($\\rho_{\\text{ice}} < \\rho_{\\text{liquid}}$), so higher pressure lowers its melting point and tilts the fusion line left."
+        },
+        {
+          "id": "PS1C7",
+          "type": "recall",
+          "ask": "Why must compressed liquid properties be approximated at $T_{\\text{given}}$ rather than $P_{\\text{given}}$ when Table A-7 is unavailable?",
+          "reveal": "Compressed liquid properties depend strongly on temperature and very weakly on pressure. Reading $h_f$ at $P_{\\text{given}}$ evaluates the liquid at the much higher $T_{\\text{sat}@P}$ and causes massive error."
+        },
+        {
+          "id": "PS1C8",
+          "type": "recall",
+          "ask": "If applying $x = (u - u_f)/u_{fg}$ at a given pressure yields $x = 1.15$, what does that indicate?",
+          "reveal": "Quality $x$ is defined only for $0 \\le x \\le 1$ inside the vapor dome. Getting $x > 1$ means $u > u_g$, so the steam is superheated vapor and must be evaluated in Table A-6."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,894 @@
+{
+  "id": "wshop-workshop-joining-sheet-metal",
+  "title": "Workshop Joining, Sheet-Metal Benchwork, Blacksmithing, and Patternmaking",
+  "lesson": "Workshop Joining, Sheet-Metal Benchwork, Blacksmithing, and Patternmaking",
+  "subject": "Workshop Theory and Practice",
+  "reviewer": "Workshop Joining, Sheet-Metal Benchwork, Blacksmithing, and Patternmaking - Reviewer",
+  "solvingGuide": "## Spot it\n- Capillary joining: `brazing`, `soldering`, `overlap length`, `shear stress`, `450 C` or `425 C`.\n- Welding and cutting: `oxyacetylene`, `lengthwise`, `cu. ft/ft`, `SMAW`, `heat input`, `E7018`.\n- Sheet metal: `bend allowance`, `K-factor`, `setback`, `bend deduction`, `wired edge`, `grooved seam`.\n- Forging and patternmaking: `upset`, `draw out`, `scale loss`, `shrinkage`, `machining allowance`, `draft`, `core box`.\n\n## 3-Minute Steps\n1. Capillary lap joints: compute $A_s = F / \\tau_{\\text{allow}}$, divide by $w$ (flat) or $\\pi D$ (tube), and check $L \\ge 3t$.\n2. Welding/cutting: convert lengthwise plate side ($1\\text{ ft} = 304.8\\text{ mm}$) for $t = L/v$; sum $(V_o + V_a)L$ for gas; convert $v$ to $\\text{mm/s}$ for $H_{\\text{net}} = \\eta V I / v$.\n3. Sheet bending: confirm $\\theta$ is the bend angle from flat ($180^\\circ - \\text{included angle}$), compute $BA$, $OSSB$, and $BD = 2\\,OSSB - BA$, then $L_{\\text{flat}} = \\sum L_i - \\sum BD_j$.\n4. Forging: set $A_1 L_1 = k_s A_2 L_2$ with $k_s = 1 + \\text{scale loss}$, then add any unforged shank length.\n5. Patternmaking: add $2m$ externally and subtract $2m$ from cored bores first, multiply by $(1 + s)$, then add external draft $2 H_{\\text{pat}} \\tan\\alpha$.\n\n## Traps\n- Soldering vs. brazing cutoff: AWS A3.0 uses $450\\ ^\\circ\\text{C}$ ($840\\ ^\\circ\\text{F}$); PSME Code 2008 cites $425\\ ^\\circ\\text{C}$ ($800\\ ^\\circ\\text{F}$).\n- Using included angle instead of bend angle $\\theta$, or adding $BD$ instead of subtracting it.\n- Adding machining allowance to a cored internal bore instead of subtracting $2m$.\n- Cutting across the width instead of the longer side when a problem specifies a lengthwise cut.\n\n## Sanity check\n- Flat blank length $L_{\\text{flat}}$ is always strictly less than the sum of outside flange lengths.\n- Upsetting consumes more bar length than the finished head height; drawing out produces a longer rod than the billet.\n- External pattern dimensions are larger than finished dimensions, while cored bore diameters start smaller before shrinkage.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "WJ1F1",
+          "type": "recall",
+          "ask": "Required overlap length $L$ for a flat capillary soldered or brazed lap joint under axial load $F$",
+          "reveal": "$$L = \\frac{F}{\\tau_{\\text{allow}}\\,w}$$ where $F$ is axial load ($\\text{N}$), $\\tau_{\\text{allow}}$ is allowable filler shear stress ($\\text{MPa}$), and $w$ is strip width ($\\text{mm}$)."
+        },
+        {
+          "id": "WJ1F2",
+          "type": "recall",
+          "ask": "Required overlap length $L$ and shop minimum rule for a brazed cylindrical tube sleeve of outer diameter $D$ and wall thickness $t$",
+          "reveal": "$$L = \\frac{F}{\\pi D\\,\\tau_{\\text{allow}}}, \\qquad L_{\\text{shop}} \\ge 3t$$ where $D$ is tube OD ($\\text{mm}$) and $t$ is wall thickness ($\\text{mm}$)."
+        },
+        {
+          "id": "WJ1F3",
+          "type": "recall",
+          "ask": "Total combined oxy-acetylene gas consumption $V_{\\text{total}}$ for a weld seam of length $L$",
+          "reveal": "$$V_{\\text{total}} = (V_o + V_a)\\,L$$ where $V_o$ and $V_a$ are oxygen and acetylene rates ($\\text{ft}^3/\\text{ft}$ or $\\text{L/m}$), with $1\\text{ ft}^3 = 0.028317\\text{ m}^3$."
+        },
+        {
+          "id": "WJ1F4",
+          "type": "recall",
+          "ask": "Oxy-fuel cutting or welding travel time $t$ for cut length $L$ at travel speed $v$",
+          "reveal": "$$t = \\frac{L}{v}$$ with consistent length and speed units (for a lengthwise plate cut, use the longer plate side; $1\\text{ ft} = 304.8\\text{ mm}$)."
+        },
+        {
+          "id": "WJ1F5",
+          "type": "recall",
+          "ask": "Net linear heat input $H_{\\text{net}}$ in Shielded Metal Arc Welding (SMAW)",
+          "reveal": "$$H_{\\text{net}} = \\frac{\\eta\\,V\\,I}{v}$$ where $\\eta$ is thermal efficiency ($0.75$ to $0.85$), $V$ is arc voltage ($\\text{V}$), $I$ is current ($\\text{A}$), and $v$ is travel speed ($\\text{mm/s}$, giving $\\text{J/mm}$)."
+        },
+        {
+          "id": "WJ1F6",
+          "type": "recall",
+          "ask": "Sheet-metal blank allowances for a grooved lock seam (finished width $W$) and a wired edge (wire diameter $d_w$)",
+          "reveal": "$$\\text{Grooved seam allowance} = 3W \\quad (1.5W \\text{ per side}), \\qquad \\text{Wired-edge allowance} \\approx 2.5\\,d_w$$"
+        },
+        {
+          "id": "WJ1F7",
+          "type": "recall",
+          "ask": "Sheet-metal bend allowance $BA$ for bend angle $\\theta$ (degrees), inside radius $R$, thickness $t$, and neutral-axis factor $K$",
+          "reveal": "$$BA = \\frac{\\pi}{180}\\,\\theta\\,(R + K\\,t)$$ where $\\theta = 180^\\circ - \\text{included angle}$ and $K = t_{\\text{NA}}/t$."
+        },
+        {
+          "id": "WJ1F8",
+          "type": "recall",
+          "ask": "Outside setback $OSSB$ and bend deduction $BD$ for a sheet-metal bend of angle $\\theta$ (degrees)",
+          "reveal": "$$OSSB = (R + t)\\tan\\!\\left(\\frac{\\theta}{2}\\right), \\qquad BD = 2\\,OSSB - BA$$ For a $90^\\circ$ bend, $\\tan(45^\\circ) = 1$, so $OSSB = R + t$."
+        },
+        {
+          "id": "WJ1F9",
+          "type": "recall",
+          "ask": "Multi-bend sheet-metal flat blank length $L_{\\text{flat}}$ from outside mold-line lengths $L_i$ and bend deductions $BD_j$",
+          "reveal": "$$L_{\\text{flat}} = \\sum_{i=1}^{n+1} L_i - \\sum_{j=1}^{n} BD_j$$ Equivalently, sum the straight flats (each minus its adjacent setbacks) plus $\\sum BA_j$."
+        },
+        {
+          "id": "WJ1F10",
+          "type": "recall",
+          "ask": "Hand-forging volume conservation relation with scale-loss factor $k_s$",
+          "reveal": "$$V_{\\text{initial}} = k_s\\,V_{\\text{final}} \\implies A_1 L_1 = k_s\\,A_2 L_2$$ where $k_s = 1 + \\text{scale loss}$ (typically $1.03$ to $1.05$, or $1.00$ when neglected)."
+        },
+        {
+          "id": "WJ1F11",
+          "type": "recall",
+          "ask": "Pattern external OD and core-box internal bore ID with machining allowance $m$ per face and linear shrinkage $s$",
+          "reveal": "$$\\text{OD}_{\\text{pat}} = (\\text{OD}_{\\text{fin}} + 2m)(1 + s), \\qquad \\text{ID}_{\\text{core}} = (\\text{ID}_{\\text{fin}} - 2m)(1 + s)$$ with $s = (\\text{mm/m})/1000$."
+        },
+        {
+          "id": "WJ1F12",
+          "type": "recall",
+          "ask": "Total external diameter increase $\\Delta\\text{OD}_{\\text{draft}}$ due to external draft angle $\\alpha$ over pattern height $H_{\\text{pat}}$",
+          "reveal": "$$\\Delta\\text{OD}_{\\text{draft}} = 2\\,H_{\\text{pat}}\\tan\\alpha$$ added radially outward toward the parting plane."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "WJ1P1",
+          "type": "numeric",
+          "vars": {
+            "D": {
+              "pick": [
+                22,
+                25,
+                28,
+                32,
+                35,
+                40
+              ]
+            },
+            "t": {
+              "pick": [
+                1.2,
+                1.5,
+                1.8,
+                2.0
+              ]
+            },
+            "F": {
+              "min": 6.0,
+              "max": 18.0,
+              "step": 0.5
+            },
+            "tau": {
+              "pick": [
+                25,
+                30,
+                35,
+                40
+              ]
+            }
+          },
+          "calc": {
+            "As": "F * 1000 / tau",
+            "L_shear": "As / (pi * D)",
+            "L_shop": "3 * t",
+            "L_gov": "max(L_shear, L_shop)"
+          },
+          "ensure": [
+            "L_shear > 1.5",
+            "L_shear < 12.0"
+          ],
+          "stem": "A {{D}} mm outer-diameter copper tube ({{t:1}} mm wall thickness) is brazed into a brass sleeve using a silver filler with an allowable shear stress of $\\tau_{\\text{allow}} = {{tau}}$ MPa. The joint carries an axial tensile load of {{F:1}} kN.",
+          "parts": [
+            {
+              "ask": "Find the minimum overlap length $L_{\\text{shear}}$ required by shear stress alone (in mm).",
+              "hint": "$A_s = F / \\tau_{\\text{allow}}$ and $L_{\\text{shear}} = A_s / (\\pi D)$.",
+              "work": "$A_s = ({{F:1}} \\times 1000)/{{tau}} = {{As:2}}\\text{ mm}^2$; $L_{\\text{shear}} = {{As:2}} / (\\pi \\times {{D}}) = {{L_shear:2}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "L_shear",
+                  "value": "L_shear",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the governing minimum overlap length $L_{\\text{gov}}$ after checking the $L \\ge 3t$ shop rule (in mm).",
+              "hint": "Compare $L_{\\text{shear}}$ with $L_{\\text{shop}} = 3t$ and take the larger value.",
+              "work": "$L_{\\text{shop}} = 3({{t:1}}) = {{L_shop:2}}\\text{ mm}$; $L_{\\text{gov}} = \\max({{L_shear:2}}, {{L_shop:2}}) = {{L_gov:2}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "L_gov",
+                  "value": "L_gov",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "WJ1P2",
+          "type": "numeric",
+          "vars": {
+            "W_ft": {
+              "pick": [
+                3,
+                4,
+                5
+              ]
+            },
+            "L_ft": {
+              "pick": [
+                6,
+                8,
+                10,
+                12
+              ]
+            },
+            "v": {
+              "min": 240,
+              "max": 420,
+              "step": 20
+            },
+            "L_seam": {
+              "min": 3.0,
+              "max": 8.0,
+              "step": 0.5
+            },
+            "Vo": {
+              "pick": [
+                8,
+                9,
+                10,
+                11
+              ]
+            },
+            "Va": {
+              "pick": [
+                6,
+                7,
+                8
+              ]
+            }
+          },
+          "calc": {
+            "L_mm": "L_ft * 304.8",
+            "t_min": "L_mm / v",
+            "V_ft3": "(Vo + Va) * L_seam",
+            "V_m3": "V_ft3 * 0.028317"
+          },
+          "ensure": [
+            "L_ft > W_ft",
+            "Vo > Va",
+            "t_min > 3.0",
+            "t_min < 20.0"
+          ],
+          "stem": "In a welding shop, a ${{W_ft}}\\text{ ft} \\times {{L_ft}}\\text{ ft}$ mild-steel plate is cut lengthwise by an oxy-acetylene torch moving at {{v}} mm/min. Separately, a {{L_seam:1}} ft weld seam uses {{Vo}} $\\text{ft}^3/\\text{ft}$ of oxygen and {{Va}} $\\text{ft}^3/\\text{ft}$ of acetylene.",
+          "parts": [
+            {
+              "ask": "Find the lengthwise cutting time $t$ in minutes.",
+              "hint": "A lengthwise cut runs along the longer side ($1\\text{ ft} = 304.8\\text{ mm}$); $t = L / v$.",
+              "work": "$L = {{L_ft}} \\times 304.8 = {{L_mm:2}}\\text{ mm}$; $t = {{L_mm:2}} / {{v}} = {{t_min:2}}\\text{ min}$.",
+              "answers": [
+                {
+                  "label": "t",
+                  "value": "t_min",
+                  "unit": "min",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the total combined gas consumption for the weld seam in $\\text{ft}^3$ and in $\\text{m}^3$.",
+              "hint": "$V_{\\text{total}} = (V_o + V_a)L$ and $1\\text{ ft}^3 = 0.028317\\text{ m}^3$.",
+              "work": "$V = ({{Vo}} + {{Va}})({{L_seam:1}}) = {{V_ft3:2}}\\text{ ft}^3$; $V_{\\text{SI}} = {{V_ft3:2}} \\times 0.028317 = {{V_m3:2}}\\text{ m}^3$.",
+              "answers": [
+                {
+                  "label": "V_ft3",
+                  "value": "V_ft3",
+                  "unit": "ft^3",
+                  "dp": 2
+                },
+                {
+                  "label": "V_m3",
+                  "value": "V_m3",
+                  "unit": "m^3",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "WJ1P3",
+          "type": "numeric",
+          "vars": {
+            "I": {
+              "min": 95,
+              "max": 185,
+              "step": 5
+            },
+            "V": {
+              "pick": [
+                22,
+                24,
+                25,
+                26,
+                28
+              ]
+            },
+            "v_min": {
+              "min": 120,
+              "max": 270,
+              "step": 15
+            },
+            "eta": {
+              "pick": [
+                0.75,
+                0.8,
+                0.85
+              ]
+            }
+          },
+          "calc": {
+            "v_sec": "v_min / 60",
+            "P_arc": "V * I",
+            "H_net": "eta * P_arc / v_sec / 1000"
+          },
+          "ensure": [
+            "H_net > 0.4",
+            "H_net < 2.8"
+          ],
+          "stem": "A single SMAW pass with an E7018 electrode runs at {{I}} A, {{V}} V, and a travel speed of {{v_min}} mm/min, with thermal efficiency $\\eta = {{eta:2}}$.",
+          "parts": [
+            {
+              "ask": "Find the total arc power $P_{\\text{arc}}$ in W.",
+              "hint": "$P_{\\text{arc}} = V I$.",
+              "work": "$P_{\\text{arc}} = ({{V}})({{I}}) = {{P_arc:0}}\\text{ W}$.",
+              "answers": [
+                {
+                  "label": "P_arc",
+                  "value": "P_arc",
+                  "unit": "W",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Compute the net linear heat input $H_{\\text{net}}$ in $\\text{kJ/mm}$.",
+              "hint": "Convert travel speed to $\\text{mm/s}$, then $H_{\\text{net}} = \\eta V I / v$ (divide $\\text{J/mm}$ by $1000$).",
+              "work": "$v = {{v_min}}/60 = {{v_sec:2}}\\text{ mm/s}$; $H_{\\text{net}} = ({{eta:2}})({{P_arc:0}}) / ({{v_sec:2}} \\times 1000) = {{H_net:3}}\\text{ kJ/mm}$.",
+              "answers": [
+                {
+                  "label": "H_net",
+                  "value": "H_net",
+                  "unit": "kJ/mm",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "WJ1P4",
+          "type": "numeric",
+          "vars": {
+            "D": {
+              "min": 110,
+              "max": 220,
+              "step": 10
+            },
+            "H": {
+              "min": 160,
+              "max": 300,
+              "step": 20
+            },
+            "W": {
+              "pick": [
+                5.0,
+                6.0,
+                8.0
+              ]
+            },
+            "dw": {
+              "pick": [
+                2.4,
+                3.0,
+                3.2,
+                4.0
+              ]
+            },
+            "fb": {
+              "pick": [
+                5.0,
+                6.0,
+                8.0
+              ]
+            }
+          },
+          "calc": {
+            "C": "pi * D",
+            "L_blank": "C + 3 * W",
+            "H_blank": "H + 2.5 * dw + fb",
+            "A_blank": "L_blank * H_blank / 1000000"
+          },
+          "ensure": [
+            "A_blank > 0.05",
+            "A_blank < 0.30"
+          ],
+          "stem": "A cylindrical galvanized-iron container has finished diameter $D = {{D}}$ mm and finished height $H = {{H}}$ mm. Its vertical joint is a grooved lock seam of finished width $W = {{W:1}}$ mm (total allowance $3W$). The top rim has a wired edge around a $d_w = {{dw:1}}$ mm wire (allowance $2.5\\,d_w$), and the bottom has a {{fb:1}} mm flange allowance.",
+          "parts": [
+            {
+              "ask": "Find the required rectangular blank length $L_{\\text{blank}}$ and height $H_{\\text{blank}}$ in mm.",
+              "hint": "$L_{\\text{blank}} = \\pi D + 3W$ and $H_{\\text{blank}} = H + 2.5\\,d_w + f_b$.",
+              "work": "$L_{\\text{blank}} = \\pi({{D}}) + 3({{W:1}}) = {{L_blank:2}}\\text{ mm}$; $H_{\\text{blank}} = {{H}} + 2.5({{dw:1}}) + {{fb:1}} = {{H_blank:2}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "L_blank",
+                  "value": "L_blank",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "H_blank",
+                  "value": "H_blank",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the total blank area $A_{\\text{blank}}$ in $\\text{m}^2$.",
+              "hint": "Multiply $L_{\\text{blank}}$ by $H_{\\text{blank}}$ and divide by $10^6$.",
+              "work": "$A_{\\text{blank}} = ({{L_blank:2}} \\times {{H_blank:2}}) / 10^6 = {{A_blank:4}}\\text{ m}^2$.",
+              "answers": [
+                {
+                  "label": "A_blank",
+                  "value": "A_blank",
+                  "unit": "m^2",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "WJ1P5",
+          "type": "numeric",
+          "vars": {
+            "t": {
+              "pick": [
+                1.21,
+                1.52,
+                1.9,
+                2.0
+              ]
+            },
+            "R": {
+              "pick": [
+                2.5,
+                3.0,
+                3.5,
+                4.0
+              ]
+            },
+            "K": {
+              "pick": [
+                0.38,
+                0.4,
+                0.42
+              ]
+            },
+            "A": {
+              "min": 35,
+              "max": 65,
+              "step": 5
+            },
+            "B": {
+              "min": 70,
+              "max": 120,
+              "step": 10
+            },
+            "C": {
+              "min": 40,
+              "max": 70,
+              "step": 5
+            },
+            "th2": {
+              "pick": [
+                45,
+                60,
+                75,
+                90
+              ]
+            }
+          },
+          "calc": {
+            "inc2": "180 - th2",
+            "R_na": "R + K * t",
+            "BA1": "(pi / 180) * 90 * R_na",
+            "OSSB1": "(R + t) * tand(45)",
+            "BD1": "2 * OSSB1 - BA1",
+            "BA2": "(pi / 180) * th2 * R_na",
+            "OSSB2": "(R + t) * tand(th2 / 2)",
+            "BD2": "2 * OSSB2 - BA2",
+            "L_flat": "A + B + C - BD1 - BD2"
+          },
+          "ensure": [
+            "BD1 > 0.5",
+            "BD2 > 0.3",
+            "L_flat > 100"
+          ],
+          "stem": "A mild-steel bracket of thickness $t = {{t:2}}$ mm has two bends of inside radius $R = {{R:1}}$ mm and $K = {{K:2}}$. Measured to the outside mold-line intersections, the left flange is $A = {{A}}$ mm (bent $\\theta_1 = 90^\\circ$), the middle web is $B = {{B}}$ mm, and the right flange is $C = {{C}}$ mm (bent $\\theta_2 = {{th2}}^\\circ$ from flat, giving a ${{inc2}}^\\circ$ included angle).",
+          "parts": [
+            {
+              "ask": "Compute the bend deduction $BD_1$ for the $90^\\circ$ bend and $BD_2$ for the ${{th2}}^\\circ$ bend (in mm).",
+              "hint": "$BA = (\\pi/180)\\theta(R + Kt)$, $OSSB = (R+t)\\tan(\\theta/2)$, and $BD = 2\\,OSSB - BA$.",
+              "work": "$BA_1 = {{BA1:3}}\\text{ mm}$, $OSSB_1 = {{OSSB1:3}}\\text{ mm}$, $BD_1 = {{BD1:3}}\\text{ mm}$; $BA_2 = {{BA2:3}}\\text{ mm}$, $OSSB_2 = {{OSSB2:3}}\\text{ mm}$, $BD_2 = {{BD2:3}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "BD_1",
+                  "value": "BD1",
+                  "unit": "mm",
+                  "dp": 3
+                },
+                {
+                  "label": "BD_2",
+                  "value": "BD2",
+                  "unit": "mm",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the required flat blank length $L_{\\text{flat}}$ in mm.",
+              "hint": "$L_{\\text{flat}} = A + B + C - BD_1 - BD_2$.",
+              "work": "$L_{\\text{flat}} = {{A}} + {{B}} + {{C}} - {{BD1:3}} - {{BD2:3}} = {{L_flat:2}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "L_flat",
+                  "value": "L_flat",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "WJ1P6",
+          "type": "numeric",
+          "vars": {
+            "d_bar": {
+              "pick": [
+                16,
+                18,
+                20,
+                22,
+                24
+              ]
+            },
+            "d_head": {
+              "pick": [
+                30,
+                32,
+                36,
+                40,
+                44
+              ]
+            },
+            "h_head": {
+              "min": 14,
+              "max": 24,
+              "step": 2
+            },
+            "L_shank": {
+              "min": 70,
+              "max": 130,
+              "step": 10
+            },
+            "loss": {
+              "pick": [
+                3,
+                4,
+                5
+              ]
+            }
+          },
+          "calc": {
+            "ks": "1 + loss / 100",
+            "L_upset": "ks * (d_head / d_bar)^2 * h_head",
+            "L_total": "L_shank + L_upset"
+          },
+          "ensure": [
+            "d_head > d_bar * 1.4",
+            "d_head < d_bar * 2.3",
+            "L_upset > 30",
+            "L_upset < 120"
+          ],
+          "stem": "A {{d_bar}} mm diameter mild-steel round bar is hot-upset at one end to form a cylindrical bolt head {{d_head}} mm in diameter and {{h_head}} mm tall, leaving an un-upset shank {{L_shank}} mm long. Allow {{loss}}% forging scale loss on the heated upset head volume.",
+          "parts": [
+            {
+              "ask": "Find the length of {{d_bar}} mm bar consumed by the upset head $L_{\\text{upset}}$ (in mm).",
+              "hint": "Use $A_{\\text{bar}} L_{\\text{upset}} = k_s A_{\\text{head}} h_{\\text{head}}$, so $L_{\\text{upset}} = k_s (d_{\\text{head}}/d_{\\text{bar}})^2 h_{\\text{head}}$.",
+              "work": "$L_{\\text{upset}} = {{ks:2}} \\times ({{d_head}}/{{d_bar}})^2 \\times {{h_head}} = {{L_upset:2}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "L_upset",
+                  "value": "L_upset",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the total starting bar length $L_{\\text{total}}$ required (in mm).",
+              "hint": "Add the un-upset shank length to $L_{\\text{upset}}$.",
+              "work": "$L_{\\text{total}} = {{L_shank}} + {{L_upset:2}} = {{L_total:2}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "L_total",
+                  "value": "L_total",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "WJ1P7",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "pick": [
+                20,
+                25,
+                30,
+                32,
+                35
+              ]
+            },
+            "L_bil": {
+              "min": 90,
+              "max": 180,
+              "step": 10
+            },
+            "d_out": {
+              "pick": [
+                12,
+                14,
+                16,
+                18,
+                20
+              ]
+            }
+          },
+          "calc": {
+            "V_bil": "a^2 * L_bil",
+            "A_out": "(pi / 4) * d_out^2",
+            "L_out": "V_bil / A_out"
+          },
+          "ensure": [
+            "d_out < a * 0.85",
+            "L_out > L_bil * 1.5",
+            "L_out < 1200"
+          ],
+          "stem": "A ${{a}}\\text{ mm} \\times {{a}}\\text{ mm}$ square mild-steel billet {{L_bil}} mm long is hand-forged (drawn out) into a {{d_out}} mm diameter round rod. Neglect forging scale loss.",
+          "parts": [
+            {
+              "ask": "Find the finished length $L_{\\text{out}}$ of the {{d_out}} mm round rod (in mm).",
+              "hint": "Equate billet volume $a^2 L_{\\text{bil}}$ to round-rod volume $(\\pi/4) d_{\\text{out}}^2 L_{\\text{out}}$.",
+              "work": "$V = {{a}}^2({{L_bil}}) = {{V_bil:0}}\\text{ mm}^3$; $A_{\\text{out}} = (\\pi/4)({{d_out}})^2 = {{A_out:2}}\\text{ mm}^2$; $L_{\\text{out}} = {{V_bil:0}} / {{A_out:2}} = {{L_out:2}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "L_out",
+                  "value": "L_out",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "WJ1P8",
+          "type": "numeric",
+          "vars": {
+            "OD_fin": {
+              "min": 120,
+              "max": 220,
+              "step": 10
+            },
+            "ID_fin": {
+              "min": 40,
+              "max": 80,
+              "step": 5
+            },
+            "H_fin": {
+              "min": 70,
+              "max": 130,
+              "step": 10
+            },
+            "m": {
+              "pick": [
+                2.0,
+                2.5,
+                3.0,
+                3.5
+              ]
+            },
+            "s_mm": {
+              "pick": [
+                10,
+                13,
+                16
+              ]
+            },
+            "alpha": {
+              "pick": [
+                1.5,
+                2.0,
+                2.5
+              ]
+            }
+          },
+          "calc": {
+            "s": "s_mm / 1000",
+            "OD_rough": "OD_fin + 2 * m",
+            "ID_rough": "ID_fin - 2 * m",
+            "H_rough": "H_fin + 2 * m",
+            "OD_pat": "OD_rough * (1 + s)",
+            "ID_core": "ID_rough * (1 + s)",
+            "H_pat": "H_rough * (1 + s)",
+            "dOD": "2 * H_pat * tand(alpha)",
+            "OD_part": "OD_pat + dOD"
+          },
+          "ensure": [
+            "OD_fin > ID_fin + 60",
+            "ID_rough > 25"
+          ],
+          "stem": "A cast pulley hub has finished machined dimensions: $\\text{OD} = {{OD_fin}}$ mm, cored bore $\\text{ID} = {{ID_fin}}$ mm, and height $H = {{H_fin}}$ mm. Machining allowance is $m = {{m:1}}$ mm per machined surface (OD, bore, top, and bottom), linear shrinkage allowance is {{s_mm}} mm/m, and external draft is ${{alpha:1}}^\\circ$ added radially outward toward the parting plane over the full pattern height.",
+          "parts": [
+            {
+              "ask": "Find the pattern base outer diameter $\\text{OD}_{\\text{pat}}$ and the core-box bore diameter $\\text{ID}_{\\text{core}}$ (in mm).",
+              "hint": "Add $2m$ externally and subtract $2m$ from the cored bore, then multiply both by $(1 + s)$.",
+              "work": "$\\text{OD}_{\\text{pat}} = ({{OD_fin}} + 2\\times{{m:1}})(1 + {{s:3}}) = {{OD_pat:2}}\\text{ mm}$; $\\text{ID}_{\\text{core}} = ({{ID_fin}} - 2\\times{{m:1}})(1 + {{s:3}}) = {{ID_core:2}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "OD_pat",
+                  "value": "OD_pat",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "ID_core",
+                  "value": "ID_core",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the pattern height $H_{\\text{pat}}$ and parting-plane outer diameter $\\text{OD}_{\\text{part}}$ including external draft (in mm).",
+              "hint": "$H_{\\text{pat}} = (H + 2m)(1 + s)$ and $\\text{OD}_{\\text{part}} = \\text{OD}_{\\text{pat}} + 2 H_{\\text{pat}} \\tan\\alpha$.",
+              "work": "$H_{\\text{pat}} = ({{H_fin}} + 2\\times{{m:1}})(1 + {{s:3}}) = {{H_pat:2}}\\text{ mm}$; $\\Delta\\text{OD} = 2({{H_pat:2}})\\tan({{alpha:1}}^\\circ) = {{dOD:2}}\\text{ mm}$; $\\text{OD}_{\\text{part}} = {{OD_pat:2}} + {{dOD:2}} = {{OD_part:2}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "H_pat",
+                  "value": "H_pat",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "OD_part",
+                  "value": "OD_part",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "WJ1T1",
+          "type": "recall",
+          "ask": "Capillary joining (soldering vs. brazing temperature boundary)",
+          "reveal": "Joining solid base metals by drawing molten non-ferrous filler into a tight gap ($0.025$ to $0.20\\text{ mm}$). Soldering uses filler melting $\\le 450\\ ^\\circ\\text{C}$ ($840\\ ^\\circ\\text{F}$) and brazing uses filler $> 450\\ ^\\circ\\text{C}$ under AWS A3.0 (PSME Code 2008 cites $425\\ ^\\circ\\text{C}$ / $800\\ ^\\circ\\text{F}$)."
+        },
+        {
+          "id": "WJ1T2",
+          "type": "recall",
+          "ask": "Sweating vs. wiping in soft soldering",
+          "reveal": "Sweating pre-tins two mating faces, clamps them together, and reheats until the films unite. Wiping pours pasty 30Sn-70Pb solder around lead pipes and shapes a tapered collar with a greased cloth pad."
+        },
+        {
+          "id": "WJ1T3",
+          "type": "recall",
+          "ask": "Braze welding (bronze welding)",
+          "reveal": "Depositing brass or bronze filler directly into an open beveled V-groove without capillary draw or melting the base metal; widely used to repair cracked gray cast-iron housings."
+        },
+        {
+          "id": "WJ1T4",
+          "type": "recall",
+          "ask": "Oxy-acetylene neutral, carburizing, and oxidizing flames",
+          "reveal": "Neutral ($1:1$ ratio) is standard for mild/stainless steel, cast iron, Cu, and Al; carburizing (excess $\\text{C}_2\\text{H}_2$, white feather) suits high-carbon steel and hardfacing; oxidizing (excess $\\text{O}_2$, pointed cone) suits brass and bronze to suppress zinc fuming."
+        },
+        {
+          "id": "WJ1T5",
+          "type": "recall",
+          "ask": "AWS SMAW electrode designation `E XX Y Z`",
+          "reveal": "`E` = arc electrode; `XX` = minimum weld tensile strength in ksi (e.g., `70` = $70\\text{ ksi}$); `Y` = welding position (`1` all positions, `2` flat/horizontal fillet); `Z` = flux coating chemistry and current type (`0` cellulose Na/DCEP, `8` low-H iron powder/AC-DCEP)."
+        },
+        {
+          "id": "WJ1T6",
+          "type": "recall",
+          "ask": "MSG/USS vs. B&S/AWG sheet-metal gauges",
+          "reveal": "Thickness numbering systems where higher gauge numbers mean thinner sheets: MSG/USS is used for ferrous sheets (mild, galvanized, stainless steel) while B&S/AWG is used for non-ferrous sheets (aluminum, copper, brass) and wire."
+        },
+        {
+          "id": "WJ1T7",
+          "type": "recall",
+          "ask": "Sheet-metal bench stakes (blowhorn, half-moon, funnel, hatchet)",
+          "reveal": "Hardened steel anvil forms in a bench plate: blowhorn forms tapered pipes, half-moon works edges and flanges on circular discs, funnel forms cones, and hatchet makes sharp bends and hems."
+        },
+        {
+          "id": "WJ1T8",
+          "type": "recall",
+          "ask": "Grooved lock seam, Pittsburgh lock seam, and double seam",
+          "reveal": "Mechanical sheet joints: grooved seam interlocks two $180^\\circ$ hooks flattened with a hand groover ($3W$ allowance); Pittsburgh lock joins rectangular HVAC duct corners; double seam folds a cylindrical body and circular bottom disc together twice."
+        },
+        {
+          "id": "WJ1T9",
+          "type": "recall",
+          "ask": "Anvil hardy hole vs. pritchel hole",
+          "reveal": "The hardy hole is the square through-hole in the anvil heel that holds bottom-tool shanks without spinning; the pritchel hole is the round through-hole that gives clearance for hot-punched slugs."
+        },
+        {
+          "id": "WJ1T10",
+          "type": "recall",
+          "ask": "Upsetting, drawing out, and swaging in hand forging",
+          "reveal": "Upsetting hammers axially to thicken and shorten heated stock (bolt heads); drawing out hammers across stock to thin and lengthen it; swaging rotates a heated round rod between grooved top and bottom swages to remove bends and true the diameter."
+        },
+        {
+          "id": "WJ1T11",
+          "type": "recall",
+          "ask": "Cope, drag, cheek, and core print in bench molding",
+          "reveal": "In a foundry flask, the cope is the top half, the drag is the bottom half, and the cheek is the middle frame of a three-part flask. Core prints are projections on a pattern that leave seats in the sand to anchor internal cores."
+        },
+        {
+          "id": "WJ1T12",
+          "type": "recall",
+          "ask": "Fettling and shakeout in foundry practice",
+          "reveal": "Shakeout knocks the cooled casting free from the sand mold; fettling cleans the rough casting by cutting off sprues, risers, and fins and removing adhering sand by chipping and grinding."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "WJ1C1",
+          "type": "recall",
+          "ask": "Why must a sheet-metal joint soldered with muriatic acid ($\\text{HCl}$) or zinc chloride flux be washed immediately, whereas a rosin-fluxed electrical joint does not?",
+          "reveal": "Muriatic acid and zinc chloride are corrosive inorganic fluxes whose residue continues reacting with atmospheric moisture and eating the metal; rosin is a non-corrosive organic flux that turns inert on cooling."
+        },
+        {
+          "id": "WJ1C2",
+          "type": "recall",
+          "ask": "Why is free acetylene capped at $15\\text{ psig}$ ($103\\text{ kPa}$), why are acetylene cylinders kept upright, and why must oxygen fittings stay oil-free?",
+          "reveal": "Free gaseous acetylene decomposes explosively above $15\\text{ psig}$; cylinders dissolve it in liquid acetone inside a porous filler so upright storage keeps acetone out of the regulator; high-pressure pure oxygen causes oil or grease to ignite explosively."
+        },
+        {
+          "id": "WJ1C3",
+          "type": "recall",
+          "ask": "Why can oxy-fuel cutting (OFC) slice carbon steel cleanly below its melting point, yet fail on stainless steel, cast iron, and aluminum?",
+          "reveal": "OFC oxidizes heated carbon steel at its kindling temperature ($815$ to $870\\ ^\\circ\\text{C}$) into low-melting $\\text{Fe}_3\\text{O}_4$ slag blown out by the oxygen jet; $\\text{Cr}_2\\text{O}_3$, graphite-rich cast-iron oxides, and $\\text{Al}_2\\text{O}_3$ melt above the base metal and block the jet."
+        },
+        {
+          "id": "WJ1C4",
+          "type": "recall",
+          "ask": "How do DCEP (reverse polarity), DCEN (straight polarity), and AC differ in SMAW bench work?",
+          "reveal": "DCEP gives deep penetration and strong arc force (`E6010`, `E7018`); DCEN gives faster burn-off with shallower penetration for thin sheet (`E6012`, `E6013`); AC eliminates magnetic arc blow on heavy corner joints."
+        },
+        {
+          "id": "WJ1C5",
+          "type": "recall",
+          "ask": "Why must a bend line be oriented perpendicular to the sheet's rolling (grain) direction, and how is springback compensated?",
+          "reveal": "Bending parallel to the rolling direction tears the outer surface along elongated inclusions; springback (elastic recovery that opens the bend angle on release) is compensated by overbending $2^\\circ$ to $5^\\circ$."
+        },
+        {
+          "id": "WJ1C6",
+          "type": "recall",
+          "ask": "Why does sheet-metal benchwork use a wooden, rawhide, or rubber mallet instead of a steel hammer, and what is a sheet-metal drawing dimensioned to?",
+          "reveal": "A soft mallet bends and closes seams without denting or stretching thin sheet; an engineering sheet-metal drawing specifies finished component dimensions, and the fabricator adds seam, hem, and bend allowances to the flat layout."
+        },
+        {
+          "id": "WJ1C7",
+          "type": "recall",
+          "ask": "Why can mild steel and wrought iron be hand-forged while cast iron cannot?",
+          "reveal": "Wrought iron and low-carbon steel form ductile austenite that deforms plastically under hammer blows, whereas cast iron's high carbon content ($> 2.1\\%$, brittle graphite flakes or cementite) makes it shatter and crumble when heated and hammered."
+        },
+        {
+          "id": "WJ1C8",
+          "type": "recall",
+          "ask": "Why must low-sulfur coke or smithy coal be used in a blacksmith's hearth, and what is the purpose of the anvil's unhardened step?",
+          "reveal": "High-sulfur fuel causes hot shortness (brittleness at forging heat); the unhardened step provides a cutting table for hot chisels so the chisel edge does not chip the hardened anvil face."
+        },
+        {
+          "id": "WJ1C9",
+          "type": "recall",
+          "ask": "Which of the five pattern allowances is negative, and why is machining allowance subtracted from cored internal bores?",
+          "reveal": "Shake (rapping) allowance is the only negative allowance (shrinking the pattern slightly to offset cavity widening when rapped loose). Machining allowance is subtracted from cored bore diameters so extra metal remains inside the hole to be bored out to finished size."
+        },
+        {
+          "id": "WJ1C10",
+          "type": "recall",
+          "ask": "What do standard pattern paint colors signify, and what is the cast-steel shrinkage handbook split?",
+          "reveal": "Red or black marks as-cast surfaces, yellow marks surfaces to be machined, black (or red-and-black stripes) marks core prints, and green marks loose pieces. For cast steel, Starrett and modern US manuals cite $1/4\\text{ in./ft}$ ($20.8\\text{ mm/m}$) while older handbooks cite $3/16\\text{ in./ft}$ ($15.6\\text{ mm/m}$)."
+        }
+      ]
+    }
+  ]
+}

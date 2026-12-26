@@ -1,0 +1,1190 @@
+{
+  "id": "mech-sensors-encoders-and-signal",
+  "title": "Sensors, encoders & signal conditioning",
+  "lesson": "Sensors, encoders & signal conditioning",
+  "subject": "Mechatronics Engineering",
+  "reviewer": "Sensors, encoders & signal conditioning - Reviewer",
+  "solvingGuide": "## Spot it\n- **Static RSS & first-order lag:** given $\\%\\,\\text{FS}$ errors (nonlinearity, hysteresis, repeatability, thermal drift per ${}^\\circ\\text{C}$) or an RTD/thermocouple with time constant $\\tau$.\n- **Encoders:** given $\\text{PPR}$, $4\\times$ quadrature mode, shaft RPM, sampling window $T_s$, timer clock $f_{\\text{clk}}$, or an $n$-bit absolute Gray word.\n- **Strain gauges & load cells:** given beam dimensions $(b, h, L)$, load $F$, modulus $E$, gauge factor $GF$, excitation $V_{\\text{ex}}$, and bridge type.\n- **Proximity & 2D vision:** given ultrasonic echo time $\\Delta t$ and air temperature $T$, inductive material factor, or camera $Z, W_s, \\text{FOV}, N_{\\text{px}}$.\n- **Signal conditioning & ADC:** given In-Amp $R_1, G, \\text{CMRR}_{\\text{dB}}$, Butterworth $f_c, f_{\\text{stop}}$, 4-20 mA loop specs, or aliasing / $n$-bit ADC $V_{\\text{ref}}$ and $\\text{SINAD}_{\\text{dB}}$.\n\n## 3-Minute Steps\n1. **Static & dynamic:** multiply each $\\%\\,\\text{FS}$ by full-scale span (and drift by $\\Delta T$), then $e_{\\text{RSS}} = \\sqrt{\\sum e_i^2}$. First-order step: $T(t) = T_0 + (T_\\infty - T_0)(1 - e^{-t/\\tau})$ and $t_p = -\\tau\\ln(1 - p)$.\n2. **Encoders:** $\\text{CPR} = 4\\,\\text{PPR}$, $\\Delta\\theta = 360^\\circ/\\text{CPR}$, $f_{\\text{ch}} = \\text{PPR}\\cdot N/60$, $f_{\\text{edge}} = 4 f_{\\text{ch}}$, $\\Delta N_M = 60/(\\text{CPR}\\cdot T_s)$. Gray-to-binary: copy MSB ($b_{n-1}=g_{n-1}$), then $b_i = b_{i+1}\\oplus g_i$.\n3. **Strain & vision:** cantilever $\\sigma = 6FL/(bh^2)$, $\\varepsilon = \\sigma/E$, $V_{\\text{out}} = (k/4)V_{\\text{ex}}\\,GF\\,\\varepsilon$ (exact quarter-bridge denominator $4 + 2\\,GF\\,\\varepsilon$). Ultrasonic $d = c\\,\\Delta t/2$ with $c = 331.3 + 0.606\\,T$; vision $f = Z W_s / \\text{FOV}$, $\\Delta x_{\\text{px}} = \\text{FOV}/N_{\\text{px}}$.\n4. **Conditioning & ADC:** In-Amp $R_G = 2R_1/(G-1)$, $V_{\\text{err,cm}} = (G/10^{\\text{CMRR}_{\\text{dB}}/20})V_{\\text{cm}}$; Butterworth $|H(f)| = 1/\\sqrt{1+(f/f_c)^{2n}}$; 4-20 mA $x = x_{\\min} + \\frac{I-4}{16}(x_{\\max}-x_{\\min})$. Aliasing $f_{\\text{alias}} = |f_{\\text{sig}} - k f_s|$; $\\Delta V = V_{\\text{ref}}/2^n$, $e_{q,\\text{rms}} = \\Delta V/\\sqrt{12}$, $\\text{ENOB} = (\\text{SINAD}_{\\text{dB}} - 1.76)/6.02$.\n\n## Traps\n- Never treat $\\%\\,\\text{FS}$ as percentage of reading, and never drop $T_0$ in $T(t)$ when $T_0 \\ne 0$.\n- Never confuse $\\text{PPR}$ with $4\\times$ $\\text{CPR}$, and never XOR adjacent Gray bits instead of previous binary bit with current Gray bit.\n- Convert microstrain ($\\mu\\varepsilon = 10^{-6}$) before computing bridge voltage, and divide by $16$ (not $20$) after subtracting $4\\text{ mA}$ in 4-20 mA scaling.\n- Never rely on a digital filter to remove aliasing; anti-aliasing must happen in analog hardware before the ADC.\n\n## Sanity check\n- $e_{\\text{RSS}}$ always lies strictly between the largest single error and $e_{\\text{wc}}$; at $t = 3\\tau$, response reaches $95\\%$.\n- Load cells typically run near $500\\text{ to }1500\\ \\mu\\varepsilon$ ($1\\text{ to }3\\text{ mV/V}$ full bridge); $250\\ \\Omega$ shunt maps $4\\text{ to }20\\text{ mA}$ to $1\\text{ to }5\\text{ V}$.\n- $f_{\\text{alias}}$ must lie in $[0, f_s/2]$, and $\\text{ENOB}$ is always strictly less than the nominal ADC bit count $n$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "SENF1",
+          "type": "recall",
+          "ask": "Static sensitivity $K$, root-sum-square (RSS) combined error $e_{\\text{RSS}}$, and worst-case error $e_{\\text{wc}}$",
+          "reveal": "$$K = \\frac{\\Delta y}{\\Delta x}, \\qquad e_{\\text{RSS}} = \\sqrt{e_1^2 + e_2^2 + \\dots + e_m^2}, \\qquad e_{\\text{wc}} = \\sum_{i=1}^{m} |e_i|$$ with all $e_i$ in the same engineering unit or $\\%\\,\\text{FS}$."
+        },
+        {
+          "id": "SENF2",
+          "type": "recall",
+          "ask": "First-order sensor step response $T(t)$ and settling time $t_p$ to reach fraction $p$ of the step",
+          "reveal": "$$T(t) = T_0 + (T_\\infty - T_0)\\left(1 - e^{-t/\\tau}\\right), \\qquad t_p = -\\tau\\ln(1 - p)$$ with time constant $\\tau$ in s and $p \\in (0, 1)$ ($63.2\\%$ at $1\\tau$, $95.0\\%$ at $3\\tau$, $99.3\\%$ at $5\\tau$)."
+        },
+        {
+          "id": "SENF3",
+          "type": "recall",
+          "ask": "Second-order sensor sinusoidal magnitude ratio $|G(j\\omega)|$ and flat passband rule for lightly damped accelerometers",
+          "reveal": "$$|G(j\\omega)| = \\frac{1}{\\sqrt{(1 - r^2)^2 + (2\\zeta r)^2}}, \\qquad r = \\frac{f}{f_n}$$ Keep lightly damped piezoelectric accelerometers at $f \\le 0.2\\,f_n$ (under $4.2\\%$ amplitude distortion); oil-damped/MEMS units near $\\zeta \\approx 0.65\\text{ to }0.70$ stay flat to roughly $0.5\\,f_n$."
+        },
+        {
+          "id": "SENF4",
+          "type": "recall",
+          "ask": "Incremental quadrature encoder ($4\\times$) counts per revolution, angular resolution $\\Delta\\theta$, channel frequency $f_{\\text{ch}}$, and edge rate $f_{\\text{edge}}$",
+          "reveal": "$$\\text{CPR} = 4\\,\\text{PPR}, \\qquad \\Delta\\theta = \\frac{360^\\circ}{\\text{CPR}}, \\qquad f_{\\text{ch}} = \\frac{\\text{PPR}\\cdot N}{60}, \\qquad f_{\\text{edge}} = 4\\,f_{\\text{ch}}$$ with shaft speed $N$ in rpm and frequencies in Hz (edges/s)."
+        },
+        {
+          "id": "SENF5",
+          "type": "recall",
+          "ask": "Encoder digital velocity estimation: M-method speed $N_M$ and quantization error $\\Delta N_M$, plus T-method relative error",
+          "reveal": "$$N_M = \\frac{60\\,M}{\\text{CPR}\\cdot T_s}, \\qquad \\Delta N_M = \\frac{60}{\\text{CPR}\\cdot T_s}, \\qquad \\text{Relative error}_T \\approx \\frac{1}{m} = \\frac{1}{f_{\\text{clk}}\\,T_{\\text{edge}}}$$ with $T_s$ in s, $f_{\\text{clk}}$ in Hz, and $T_{\\text{edge}} = 60/(\\text{CPR}\\cdot N)$ in s."
+        },
+        {
+          "id": "SENF6",
+          "type": "recall",
+          "ask": "Absolute encoder angular resolution $\\Delta\\theta$ and bitwise Binary-to-Gray and Gray-to-Binary conversion rules",
+          "reveal": "$$\\Delta\\theta = \\frac{360^\\circ}{2^n}, \\qquad g_i = b_{i+1} \\oplus b_i \\text{ (Bin to Gray)}, \\qquad b_i = b_{i+1} \\oplus g_i \\text{ (Gray to Bin)}$$ with MSB unchanged ($b_{n-1} = g_{n-1}$) and $i = n-2$ down to $0$."
+        },
+        {
+          "id": "SENF7",
+          "type": "recall",
+          "ask": "Strain-gauge factor $GF$, linearized Wheatstone bridge output $V_{\\text{out}}$, and exact quarter-bridge output $V_{\\text{out,q}}$",
+          "reveal": "$$GF = \\frac{\\Delta R / R}{\\varepsilon} = 1 + 2\\nu + \\frac{\\Delta\\rho / \\rho}{\\varepsilon}, \\qquad V_{\\text{out}} = \\frac{k}{4}\\,V_{\\text{ex}}\\,GF\\,\\varepsilon, \\qquad V_{\\text{out,q}} = \\frac{V_{\\text{ex}}\\,GF\\,\\varepsilon}{4 + 2\\,GF\\,\\varepsilon}$$ with $k = 1$ (quarter), $2$ (bending half), or $4$ (bending full), and rated output $\\text{mV/V} = 1000\\,V_{\\text{out}}/V_{\\text{ex}}$."
+        },
+        {
+          "id": "SENF8",
+          "type": "recall",
+          "ask": "Ultrasonic time-of-flight distance $d$ with dry-air sound speed $c(T)$, and 2D machine-vision pinhole focal length $f$ and pixel resolution $\\Delta x_{\\text{px}}$",
+          "reveal": "$$d = \\frac{c\\,\\Delta t}{2}, \\quad c \\approx 331.3 + 0.606\\,T\\text{ m/s}; \\qquad f = \\frac{Z\\,W_s}{\\text{FOV}}, \\quad \\Delta x_{\\text{px}} = \\frac{\\text{FOV}}{N_{\\text{px}}}$$ with $T$ in ${}^\\circ\\text{C}$, $\\Delta t$ in s, and $f, Z, W_s, \\text{FOV}$ in mm."
+        },
+        {
+          "id": "SENF9",
+          "type": "recall",
+          "ask": "Three-op-amp instrumentation amplifier gain $G$, $\\text{CMRR}_{\\text{dB}}$, and common-mode output error $V_{\\text{err,cm}}$",
+          "reveal": "$$G = \\left(1 + \\frac{2R_1}{R_G}\\right)\\frac{R_3}{R_2}, \\qquad \\text{CMRR}_{\\text{dB}} = 20\\log_{10}\\left(\\frac{A_d}{A_{\\text{cm}}}\\right), \\qquad V_{\\text{err,cm}} = \\frac{G}{\\text{CMRR}}\\,V_{\\text{cm}}$$ When $R_3 = R_2$, $R_G = 2R_1/(G - 1)$ and $\\text{CMRR} = 10^{\\text{CMRR}_{\\text{dB}}/20}$."
+        },
+        {
+          "id": "SENF10",
+          "type": "recall",
+          "ask": "$n$-th order Butterworth anti-aliasing filter magnitude $|H(f)|$, stopband roll-off, and equal-component Sallen-Key cutoff $f_c$",
+          "reveal": "$$|H(f)| = \\frac{1}{\\sqrt{1 + (f/f_c)^{2n}}}, \\qquad f_c = \\frac{1}{2\\pi R C}$$ Stopband roll-off is $-20n\\text{ dB/decade}$, and $\\frac{1}{2}\\,\\text{LSB}$ suppression at $f_{\\text{stop}} = f_s - f_{\\text{sig}}$ requires $|H(f_{\\text{stop}})| \\le 1/2^{n_{\\text{bits}} + 1}$."
+        },
+        {
+          "id": "SENF11",
+          "type": "recall",
+          "ask": "Industrial 4-20 mA current-loop linear engineering scaling and loop compliance voltage inequality",
+          "reveal": "$$x = x_{\\min} + \\frac{I - 4}{16}(x_{\\max} - x_{\\min}), \\qquad V_{\\text{supply}} \\ge V_{\\text{tx,min}} + I_{\\max}(R_{\\text{wire}} + R_{\\text{shunt}})$$ Use $I$ in mA for scaling and $I_{\\max} = 0.020\\text{ A}$ in Ohm's law."
+        },
+        {
+          "id": "SENF12",
+          "type": "recall",
+          "ask": "Aliasing frequency folding $f_{\\text{alias}}$, ADC LSB step $\\Delta V$, RMS quantization noise $e_{q,\\text{rms}}$, ideal $\\text{SQNR}_{\\text{dB}}$, $\\text{ENOB}$, and oversampling gain $\\Delta n$",
+          "reveal": "$$f_{\\text{alias}} = |f_{\\text{sig}} - k f_s|, \\quad \\Delta V = \\frac{V_{\\text{ref}}}{2^n}, \\quad e_{q,\\text{rms}} = \\frac{\\Delta V}{\\sqrt{12}}$$ $$\\text{SQNR}_{\\text{dB}} = 6.02n + 1.76, \\quad \\text{ENOB} = \\frac{\\text{SINAD}_{\\text{dB}} - 1.76}{6.02}, \\quad \\Delta n = \\frac{1}{2}\\log_2(\\text{OSR})$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "SENP1",
+          "type": "numeric",
+          "vars": {
+            "FS": {
+              "pick": [
+                5,
+                10,
+                15,
+                20,
+                25
+              ]
+            },
+            "nl": {
+              "pick": [
+                0.15,
+                0.2,
+                0.25,
+                0.3,
+                0.4
+              ]
+            },
+            "hys": {
+              "pick": [
+                0.1,
+                0.15,
+                0.2,
+                0.25
+              ]
+            },
+            "rep": {
+              "pick": [
+                0.05,
+                0.1,
+                0.15
+              ]
+            },
+            "th_drift": {
+              "pick": [
+                0.01,
+                0.015,
+                0.02,
+                0.025
+              ]
+            },
+            "Tcal": {
+              "pick": [
+                20,
+                25
+              ]
+            },
+            "Top": {
+              "min": 35,
+              "max": 65,
+              "step": 5
+            },
+            "tau": {
+              "min": 2.0,
+              "max": 8.0,
+              "step": 0.5
+            },
+            "Tinf": {
+              "min": 95,
+              "max": 165,
+              "step": 10
+            },
+            "t_eval": {
+              "min": 3.0,
+              "max": 12.0,
+              "step": 1.0
+            },
+            "p_pct": {
+              "pick": [
+                90,
+                95,
+                98,
+                99
+              ]
+            }
+          },
+          "calc": {
+            "dT": "Top - Tcal",
+            "e_nl": "(nl/100)*FS",
+            "e_hys": "(hys/100)*FS",
+            "e_rep": "(rep/100)*FS",
+            "e_th": "(th_drift/100)*FS*dT",
+            "e_rss": "sqrt(e_nl^2 + e_hys^2 + e_rep^2 + e_th^2)",
+            "e_wc": "e_nl + e_hys + e_rep + e_th",
+            "T_t": "Tcal + (Tinf - Tcal)*(1 - exp(-t_eval/tau))",
+            "t_p": "-tau*ln(1 - p_pct/100)"
+          },
+          "ensure": [
+            "dT >= 10",
+            "t_eval >= 0.5*tau",
+            "t_eval <= 3.0*tau"
+          ],
+          "stem": "A hydraulic pressure transducer rated for $0\\text{ to }{{FS:1}}\\text{ MPa}$ has datasheet errors of $\\pm {{nl:2}}\\%\\text{ FS}$ nonlinearity, $\\pm {{hys:2}}\\%\\text{ FS}$ hysteresis, $\\pm {{rep:2}}\\%\\text{ FS}$ repeatability, and $\\pm {{th_drift:3}}\\%\\text{ FS}/{}^\\circ\\text{C}$ thermal drift. It is calibrated at ${{Tcal}}\\,{}^\\circ\\text{C}$ and operates in oil at ${{Top}}\\,{}^\\circ\\text{C}$. A sheathed RTD in the same manifold has first-order time constant $\\tau = {{tau:1}}\\text{ s}$ and experiences a step from ${{Tcal}}\\,{}^\\circ\\text{C}$ to ${{Tinf}}\\,{}^\\circ\\text{C}$.",
+          "parts": [
+            {
+              "ask": "Find the combined RSS accuracy $e_{\\text{RSS}}$ and worst-case error $e_{\\text{wc}}$ in MPa.",
+              "hint": "Convert each $\\%\\text{ FS}$ to MPa (multiplying thermal drift by $\\Delta T = {{dT}}\\,{}^\\circ\\text{C}$), then use $e_{\\text{RSS}} = \\sqrt{\\sum e_i^2}$ and $e_{\\text{wc}} = \\sum |e_i|$.",
+              "work": "$e_{\\text{nl}} = {{e_nl:4}}$, $e_{\\text{hys}} = {{e_hys:4}}$, $e_{\\text{rep}} = {{e_rep:4}}$, $e_{\\text{th}} = {{e_th:4}}\\text{ MPa}$; $e_{\\text{RSS}} = {{e_rss:4}}\\text{ MPa}$, $e_{\\text{wc}} = {{e_wc:4}}\\text{ MPa}$.",
+              "answers": [
+                {
+                  "label": "e_RSS",
+                  "value": "e_rss",
+                  "unit": "MPa",
+                  "dp": 4
+                },
+                {
+                  "label": "e_wc",
+                  "value": "e_wc",
+                  "unit": "MPa",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find the indicated RTD temperature at $t = {{t_eval:1}}\\text{ s}$ and the time $t_p$ required to reach ${{p_pct}}\\%$ of the step.",
+              "hint": "$T(t) = T_0 + (T_\\infty - T_0)(1 - e^{-t/\\tau})$ and $t_p = -\\tau\\ln(1 - p)$.",
+              "work": "$T({{t_eval:1}}) = {{Tcal}} + ({{Tinf}} - {{Tcal}})(1 - e^{-{{t_eval:1}}/{{tau:1}}}) = {{T_t:2}}\\,{}^\\circ\\text{C}$; $t_p = -({{tau:1}})\\ln(1 - {{p_pct}}/100) = {{t_p:2}}\\text{ s}$.",
+              "answers": [
+                {
+                  "label": "T(t)",
+                  "value": "T_t",
+                  "unit": "degC",
+                  "dp": 2
+                },
+                {
+                  "label": "t_p",
+                  "value": "t_p",
+                  "unit": "s",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SENP2",
+          "type": "numeric",
+          "vars": {
+            "PPR": {
+              "pick": [
+                200,
+                250,
+                360,
+                400,
+                500,
+                512,
+                600,
+                1000,
+                1024,
+                1250,
+                2000,
+                2048,
+                2500,
+                4096
+              ]
+            },
+            "Nmax": {
+              "min": 1500,
+              "max": 4500,
+              "step": 300
+            },
+            "Ncreep": {
+              "min": 10,
+              "max": 35,
+              "step": 5
+            },
+            "Ts_ms": {
+              "pick": [
+                5,
+                10,
+                20,
+                25
+              ]
+            },
+            "fclk_MHz": {
+              "pick": [
+                5,
+                10,
+                20,
+                50
+              ]
+            }
+          },
+          "calc": {
+            "CPR": "4*PPR",
+            "dtheta": "360/CPR",
+            "f_ch_kHz": "(PPR*Nmax/60)/1000",
+            "f_edge_kHz": "4*f_ch_kHz",
+            "dN_M": "60/(CPR*(Ts_ms/1000))",
+            "err_M_pct": "(dN_M/Ncreep)*100",
+            "f_edge_low": "CPR*Ncreep/60",
+            "m_ticks": "(fclk_MHz*1000000)/f_edge_low",
+            "err_T_pct": "(1/m_ticks)*100"
+          },
+          "ensure": [
+            "err_M_pct >= 0.5",
+            "err_M_pct <= 50",
+            "m_ticks >= 100"
+          ],
+          "stem": "A servomotor carries a ${{PPR}}\\text{ PPR}$ incremental optical encoder decoded in $4\\times$ quadrature mode. Maximum shaft speed is ${{Nmax}}\\text{ rpm}$. At a slow creep speed of ${{Ncreep}}\\text{ rpm}$, velocity is estimated either by the M-method ($T_s = {{Ts_ms}}\\text{ ms}$) or by the T-method over one quadrature edge interval using a ${{fclk_MHz}}\\text{ MHz}$ timer clock.",
+          "parts": [
+            {
+              "ask": "Find the $4\\times$ angular resolution $\\Delta\\theta$ in deg/count and the maximum $4\\times$ edge rate $f_{\\text{edge}}$ in kHz.",
+              "hint": "$\\text{CPR} = 4\\,\\text{PPR}$, $\\Delta\\theta = 360^\\circ/\\text{CPR}$, and $f_{\\text{edge}} = 4\\,\\text{PPR}\\cdot N_{\\max}/60$.",
+              "work": "$\\text{CPR} = {{CPR}}$, $\\Delta\\theta = 360/{{CPR}} = {{dtheta:5}}^\\circ/\\text{count}$; $f_{\\text{ch}} = {{f_ch_kHz:2}}\\text{ kHz}$, $f_{\\text{edge}} = {{f_edge_kHz:2}}\\text{ kHz}$.",
+              "answers": [
+                {
+                  "label": "dtheta",
+                  "value": "dtheta",
+                  "unit": "deg/count",
+                  "dp": 5
+                },
+                {
+                  "label": "f_edge",
+                  "value": "f_edge_kHz",
+                  "unit": "kHz",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "At ${{Ncreep}}\\text{ rpm}$, find the relative quantization error of the M-method and of the T-method in percent.",
+              "hint": "$\\Delta N_M = 60/(\\text{CPR}\\cdot T_s)$, $\\text{err}_M = (\\Delta N_M/N)\\times 100\\%$; $m = f_{\\text{clk}}/f_{\\text{edge,low}}$, $\\text{err}_T \\approx (1/m)\\times 100\\%$.",
+              "work": "$\\Delta N_M = {{dN_M:4}}\\text{ rpm} \\implies \\text{err}_M = {{err_M_pct:2}}\\%$; $f_{\\text{edge,low}} = {{f_edge_low:1}}\\text{ Hz}$, $m = {{m_ticks:1}} \\implies \\text{err}_T = {{err_T_pct:4}}\\%$.",
+              "answers": [
+                {
+                  "label": "err_M",
+                  "value": "err_M_pct",
+                  "unit": "%",
+                  "dp": 2
+                },
+                {
+                  "label": "err_T",
+                  "value": "err_T_pct",
+                  "unit": "%",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SENP3",
+          "type": "numeric",
+          "vars": {
+            "nbits": {
+              "pick": [
+                10,
+                11,
+                12,
+                13,
+                14
+              ]
+            },
+            "sec_frac": {
+              "min": 0.12,
+              "max": 0.94,
+              "step": 0.02
+            },
+            "fn_kHz": {
+              "pick": [
+                10,
+                15,
+                20,
+                25,
+                30
+              ]
+            },
+            "r_ratio": {
+              "min": 0.15,
+              "max": 0.55,
+              "step": 0.05
+            },
+            "zeta": {
+              "pick": [
+                0.05,
+                0.1,
+                0.65,
+                0.7
+              ]
+            }
+          },
+          "calc": {
+            "Npos": "2^nbits",
+            "dtheta": "360/Npos",
+            "dtheta_arcmin": "dtheta*60",
+            "sec": "round(sec_frac*Npos, 0)",
+            "theta_deg": "sec*dtheta",
+            "f_meas_kHz": "r_ratio*fn_kHz",
+            "G_mag": "1/sqrt((1 - r_ratio^2)^2 + (2*zeta*r_ratio)^2)",
+            "amp_err_pct": "(G_mag - 1)*100"
+          },
+          "ensure": [
+            "sec >= 10",
+            "sec < Npos"
+          ],
+          "stem": "(a) A robotic joint uses a ${{nbits}}$-bit single-turn absolute Gray-code encoder. After Gray-to-binary conversion at power-up, the register decodes to decimal sector ${{sec}}$ (with $0^\\circ$ at sector $0$). (b) On the same robot, a vibration accelerometer with natural frequency $f_n = {{fn_kHz}}\\text{ kHz}$ and damping ratio $\\zeta = {{zeta:2}}$ measures a sinusoidal vibration at $f = {{f_meas_kHz:2}}\\text{ kHz}$.",
+          "parts": [
+            {
+              "ask": "Compute the decoded shaft angle $\\theta$ in degrees from the ${{nbits}}$-bit absolute encoder resolution and sector count.",
+              "hint": "$N_{\\text{pos}} = 2^n$, $\\Delta\\theta = 360^\\circ/2^n$ (multiply by $60$ for arcminutes), and $\\theta = \\text{sector} \\times \\Delta\\theta$.",
+              "work": "$N_{\\text{pos}} = {{Npos}}$, $\\Delta\\theta = {{dtheta:5}}^\\circ = {{dtheta_arcmin:3}}\\text{ arcmin}$; $\\theta = {{sec}} \\times {{dtheta:5}}^\\circ = {{theta_deg:3}}^\\circ$.",
+              "answers": [
+                {
+                  "label": "theta",
+                  "value": "theta_deg",
+                  "unit": "deg",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the accelerometer's dynamic magnitude ratio $|G(j\\omega)|$ and its signed percentage amplitude error $(|G|-1)\\times 100\\%$ at $f = {{f_meas_kHz:2}}\\text{ kHz}$.",
+              "hint": "$r = f/f_n = {{r_ratio:2}}$, $|G(j\\omega)| = 1/\\sqrt{(1-r^2)^2 + (2\\zeta r)^2}$.",
+              "work": "$|G| = 1/\\sqrt{(1 - {{r_ratio:2}}^2)^2 + (2\\cdot{{zeta:2}}\\cdot{{r_ratio:2}})^2} = {{G_mag:4}}$, error $= ({{G_mag:4}} - 1)\\times 100\\% = {{amp_err_pct:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "|G|",
+                  "value": "G_mag",
+                  "unit": "-",
+                  "dp": 4
+                },
+                {
+                  "label": "amp_err",
+                  "value": "amp_err_pct",
+                  "unit": "%",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SENP4",
+          "type": "numeric",
+          "vars": {
+            "E_GPa": {
+              "pick": [
+                70,
+                72,
+                110,
+                200,
+                205
+              ]
+            },
+            "b_mm": {
+              "min": 15,
+              "max": 40,
+              "step": 5
+            },
+            "h_mm": {
+              "min": 8,
+              "max": 16,
+              "step": 1
+            },
+            "L_mm": {
+              "min": 80,
+              "max": 200,
+              "step": 10
+            },
+            "F_N": {
+              "min": 100,
+              "max": 800,
+              "step": 25
+            },
+            "GF": {
+              "pick": [
+                2.0,
+                2.05,
+                2.1,
+                2.12
+              ]
+            },
+            "Vex": {
+              "pick": [
+                5,
+                10,
+                12,
+                15
+              ]
+            }
+          },
+          "calc": {
+            "sigma_MPa": "6*F_N*L_mm/(b_mm*h_mm^2)",
+            "eps_u": "(sigma_MPa/(E_GPa*1000))*1000000",
+            "eps": "eps_u/1000000",
+            "Vout_full_mV": "Vex*GF*eps*1000",
+            "rated_mVV": "Vout_full_mV/Vex",
+            "Vout_q_lin_mV": "Vout_full_mV/4",
+            "Vout_q_exact_mV": "(Vex*GF*eps/(4 + 2*GF*eps))*1000",
+            "nl_err_pct": "abs(Vout_q_exact_mV - Vout_q_lin_mV)/Vout_q_lin_mV*100"
+          },
+          "ensure": [
+            "eps_u >= 300",
+            "eps_u <= 2000",
+            "sigma_MPa <= 180"
+          ],
+          "stem": "A rectangular cantilever load cell ($E = {{E_GPa}}\\text{ GPa}$, width $b = {{b_mm}}\\text{ mm}$, thickness $h = {{h_mm}}\\text{ mm}$) carries a maximum vertical load $F_{\\max} = {{F_N}}\\text{ N}$ at distance $L = {{L_mm}}\\text{ mm}$ from a full-bridge foil strain-gauge array ($GF = {{GF:2}}$, $V_{\\text{ex}} = {{Vex:1}}\\text{ V}$, two gauges on top and two on bottom).",
+          "parts": [
+            {
+              "ask": "Find the bending stress $\\sigma$ in MPa and surface strain $\\varepsilon$ in microstrain ($\\mu\\varepsilon$).",
+              "hint": "$\\sigma = 6 F L / (b h^2)$ and $\\varepsilon = \\sigma / E$.",
+              "work": "$\\sigma = 6({{F_N}})({{L_mm}})/(({{b_mm}})({{h_mm}})^2) = {{sigma_MPa:2}}\\text{ MPa}$; $\\varepsilon = {{sigma_MPa:2}}/({{E_GPa}}\\times 10^3) = {{eps_u:1}}\\ \\mu\\varepsilon$.",
+              "answers": [
+                {
+                  "label": "sigma",
+                  "value": "sigma_MPa",
+                  "unit": "MPa",
+                  "dp": 2
+                },
+                {
+                  "label": "eps",
+                  "value": "eps_u",
+                  "unit": "u-strain",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the full-bridge output voltage $V_{\\text{out,full}}$ in mV and the load cell's rated output in mV/V.",
+              "hint": "$V_{\\text{out,full}} = V_{\\text{ex}}\\,GF\\,\\varepsilon$ and $\\text{mV/V} = V_{\\text{out,full}}/V_{\\text{ex}}$.",
+              "work": "$V_{\\text{out,full}} = ({{Vex:1}})({{GF:2}})({{eps_u:1}}\\times 10^{-6})\\times 10^3 = {{Vout_full_mV:2}}\\text{ mV}$; rated output $= {{rated_mVV:3}}\\text{ mV/V}$.",
+              "answers": [
+                {
+                  "label": "V_out,full",
+                  "value": "Vout_full_mV",
+                  "unit": "mV",
+                  "dp": 2
+                },
+                {
+                  "label": "Rated",
+                  "value": "rated_mVV",
+                  "unit": "mV/V",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "If only one active gauge were wired in a quarter-bridge at this same strain, find the exact output $V_{\\text{out,q}}$ in mV and the percentage nonlinearity error relative to the linearized output.",
+              "hint": "$V_{\\text{out,q,exact}} = V_{\\text{ex}}\\,GF\\,\\varepsilon/(4 + 2\\,GF\\,\\varepsilon)$ and $V_{\\text{out,q,lin}} = V_{\\text{out,full}}/4$.",
+              "work": "$V_{\\text{out,q,lin}} = {{Vout_q_lin_mV:4}}\\text{ mV}$, $V_{\\text{out,q,exact}} = {{Vout_q_exact_mV:4}}\\text{ mV}$, nonlinearity error $= {{nl_err_pct:3}}\\%$.",
+              "answers": [
+                {
+                  "label": "V_out,q",
+                  "value": "Vout_q_exact_mV",
+                  "unit": "mV",
+                  "dp": 4
+                },
+                {
+                  "label": "NL_err",
+                  "value": "nl_err_pct",
+                  "unit": "%",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SENP5",
+          "type": "numeric",
+          "vars": {
+            "dt_ms": {
+              "min": 2.0,
+              "max": 9.0,
+              "step": 0.2
+            },
+            "T_act": {
+              "min": 5,
+              "max": 45,
+              "step": 5
+            },
+            "T_cal": {
+              "pick": [
+                20,
+                25
+              ]
+            },
+            "FOV_mm": {
+              "min": 60,
+              "max": 240,
+              "step": 15
+            },
+            "Z_mm": {
+              "min": 250,
+              "max": 700,
+              "step": 25
+            },
+            "Ws_mm": {
+              "pick": [
+                4.8,
+                6.4,
+                7.04,
+                8.8,
+                11.26
+              ]
+            },
+            "Npx": {
+              "pick": [
+                1280,
+                1600,
+                1920,
+                2048,
+                2448
+              ]
+            },
+            "defect_mm": {
+              "pick": [
+                0.15,
+                0.2,
+                0.25,
+                0.3,
+                0.4
+              ]
+            }
+          },
+          "calc": {
+            "c_act": "331.3 + 0.606*T_act",
+            "c_cal": "331.3 + 0.606*T_cal",
+            "d_true_mm": "c_act*dt_ms/2",
+            "d_uncomp_mm": "c_cal*dt_ms/2",
+            "err_mm": "d_true_mm - d_uncomp_mm",
+            "f_mm": "Z_mm*Ws_mm/FOV_mm",
+            "dx_um": "(FOV_mm/Npx)*1000",
+            "px_defect": "defect_mm/(FOV_mm/Npx)"
+          },
+          "ensure": [
+            "abs(T_act - T_cal) >= 5",
+            "f_mm >= 6",
+            "f_mm <= 75",
+            "px_defect >= 1.5"
+          ],
+          "stem": "(a) An ultrasonic ToF sensor measures a round-trip echo time $\\Delta t = {{dt_ms:2}}\\text{ ms}$ in dry air at ${{T_act}}\\,{}^\\circ\\text{C}$, while its controller assumes a fixed ${{T_cal}}\\,{}^\\circ\\text{C}$ calibration. (b) A 2D vision station inspects brackets across a horizontal $\\text{FOV} = {{FOV_mm}}\\text{ mm}$ from working distance $Z = {{Z_mm}}\\text{ mm}$ using a camera with ${{Npx}}$ horizontal pixels and sensor width $W_s = {{Ws_mm:2}}\\text{ mm}$.",
+          "parts": [
+            {
+              "ask": "Find the true target distance $d_{\\text{true}}$ and the signed error $d_{\\text{true}} - d_{\\text{uncomp}}$ in mm.",
+              "hint": "$c(T) = 331.3 + 0.606\\,T\\text{ m/s}$ and $d = c\\,\\Delta t / 2$.",
+              "work": "$c({{T_act}}) = {{c_act:2}}\\text{ m/s}$, $c({{T_cal}}) = {{c_cal:2}}\\text{ m/s}$; $d_{\\text{true}} = {{d_true_mm:2}}\\text{ mm}$, $d_{\\text{uncomp}} = {{d_uncomp_mm:2}}\\text{ mm}$, error $= {{err_mm:2}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "d_true",
+                  "value": "d_true_mm",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "err",
+                  "value": "err_mm",
+                  "unit": "mm",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the required lens focal length $f$ in mm, spatial pixel resolution $\\Delta x_{\\text{px}}$ in $\\mu\\text{m/px}$, and the number of pixels spanning a ${{defect_mm:2}}\\text{ mm}$ crack.",
+              "hint": "$f = Z W_s / \\text{FOV}$, $\\Delta x_{\\text{px}} = \\text{FOV}/N_{\\text{px}}$, and $\\text{pixels} = d_{\\text{defect}}/\\Delta x_{\\text{px}}$.",
+              "work": "$f = ({{Z_mm}})({{Ws_mm:2}})/{{FOV_mm}} = {{f_mm:2}}\\text{ mm}$; $\\Delta x_{\\text{px}} = {{dx_um:2}}\\ \\mu\\text{m/px}$; pixels across defect $= {{px_defect:2}}$.",
+              "answers": [
+                {
+                  "label": "f",
+                  "value": "f_mm",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "dx_px",
+                  "value": "dx_um",
+                  "unit": "um/px",
+                  "dp": 2
+                },
+                {
+                  "label": "px",
+                  "value": "px_defect",
+                  "unit": "px",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SENP6",
+          "type": "numeric",
+          "vars": {
+            "Vin_mV": {
+              "min": 10,
+              "max": 40,
+              "step": 2
+            },
+            "Vout_fs": {
+              "pick": [
+                2.5,
+                3.3,
+                4.0,
+                5.0,
+                10.0
+              ]
+            },
+            "R1_kOhm": {
+              "pick": [
+                20,
+                24.7,
+                25,
+                30
+              ]
+            },
+            "CMRR_dB": {
+              "pick": [
+                80,
+                90,
+                95,
+                100,
+                105,
+                110
+              ]
+            },
+            "Vcm": {
+              "min": 2.5,
+              "max": 7.5,
+              "step": 0.5
+            },
+            "Vsup": {
+              "pick": [
+                18,
+                24,
+                28,
+                30
+              ]
+            },
+            "Vtx_min": {
+              "pick": [
+                9,
+                10,
+                11,
+                12
+              ]
+            },
+            "Rshunt": {
+              "pick": [
+                100,
+                200,
+                250
+              ]
+            },
+            "Pmax_MPa": {
+              "pick": [
+                5,
+                10,
+                16,
+                20,
+                25
+              ]
+            },
+            "I_mA": {
+              "min": 5.6,
+              "max": 19.2,
+              "step": 0.8
+            }
+          },
+          "calc": {
+            "G": "Vout_fs/(Vin_mV/1000)",
+            "RG_Ohm": "(2*R1_kOhm*1000)/(G - 1)",
+            "CMRR_lin": "10^(CMRR_dB/20)",
+            "Verr_cm_mV": "(G/CMRR_lin)*Vcm*1000",
+            "Rwire_max": "(Vsup - Vtx_min)/0.020 - Rshunt",
+            "P_MPa": "((I_mA - 4)/16)*Pmax_MPa",
+            "Vshunt": "(I_mA/1000)*Rshunt"
+          },
+          "ensure": [
+            "G >= 25",
+            "G <= 1000",
+            "Rwire_max >= 50"
+          ],
+          "stem": "(a) A load cell outputs ${{Vin_mV:1}}\\text{ mV}$ full scale riding on a ${{Vcm:1}}\\text{ V}$ common-mode voltage. A three-op-amp In-Amp ($R_1 = {{R1_kOhm:1}}\\text{ k}\\Omega$, $R_3/R_2 = 1$, $\\text{CMRR} = {{CMRR_dB}}\\text{ dB}$) amplifies full scale to ${{Vout_fs:1}}\\text{ V}$. (b) A two-wire 4-20 mA pressure transmitter ($0\\text{ to }{{Pmax_MPa:1}}\\text{ MPa}$, $V_{\\text{tx,min}} = {{Vtx_min:1}}\\text{ V}$) runs on a ${{Vsup:1}}\\text{ V}$ supply with a ${{Rshunt}}\\ \\Omega$ shunt resistor and currently reads ${{I_mA:1}}\\text{ mA}$.",
+          "parts": [
+            {
+              "ask": "Find the required In-Amp gain resistor $R_G$ in $\\Omega$ and the common-mode output error $V_{\\text{err,cm}}$ in mV.",
+              "hint": "$G = V_{\\text{out,fs}}/V_{\\text{in,fs}}$, $R_G = 2R_1/(G-1)$, and $V_{\\text{err,cm}} = (G/10^{\\text{CMRR}_{\\text{dB}}/20})V_{\\text{cm}}$.",
+              "work": "$G = {{G:1}}$, $R_G = 2({{R1_kOhm:1}}\\times 10^3)/({{G:1}} - 1) = {{RG_Ohm:2}}\\ \\Omega$; $\\text{CMRR} = {{CMRR_lin:0}}$, $V_{\\text{err,cm}} = {{Verr_cm_mV:2}}\\text{ mV}$.",
+              "answers": [
+                {
+                  "label": "R_G",
+                  "value": "RG_Ohm",
+                  "unit": "Ohm",
+                  "dp": 2
+                },
+                {
+                  "label": "V_err,cm",
+                  "value": "Verr_cm_mV",
+                  "unit": "mV",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the maximum allowable loop wire resistance $R_{\\text{wire,max}}$ at $20\\text{ mA}$ in $\\Omega$, the measured pressure $P$ in MPa, and the shunt voltage $V_{\\text{shunt}}$ in V.",
+              "hint": "$R_{\\text{wire,max}} = (V_{\\text{supply}} - V_{\\text{tx,min}})/0.020 - R_{\\text{shunt}}$, $P = \\frac{I - 4}{16}P_{\\max}$, and $V_{\\text{shunt}} = I R_{\\text{shunt}}$.",
+              "work": "$R_{\\text{wire,max}} = ({{Vsup:1}} - {{Vtx_min:1}})/0.020 - {{Rshunt}} = {{Rwire_max:1}}\\ \\Omega$; $P = {{P_MPa:2}}\\text{ MPa}$; $V_{\\text{shunt}} = {{Vshunt:2}}\\text{ V}$.",
+              "answers": [
+                {
+                  "label": "R_wire,max",
+                  "value": "Rwire_max",
+                  "unit": "Ohm",
+                  "dp": 1
+                },
+                {
+                  "label": "P",
+                  "value": "P_MPa",
+                  "unit": "MPa",
+                  "dp": 2
+                },
+                {
+                  "label": "V_shunt",
+                  "value": "Vshunt",
+                  "unit": "V",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SENP7",
+          "type": "numeric",
+          "vars": {
+            "fsig": {
+              "pick": [
+                25,
+                40,
+                50,
+                80,
+                100
+              ]
+            },
+            "fc_mult": {
+              "pick": [
+                1.5,
+                2.0,
+                2.5
+              ]
+            },
+            "fs_mult": {
+              "pick": [
+                8,
+                10,
+                12,
+                16,
+                20
+              ]
+            },
+            "nbits": {
+              "pick": [
+                10,
+                12,
+                14
+              ]
+            },
+            "C_nF": {
+              "pick": [
+                4.7,
+                10,
+                22,
+                47,
+                100
+              ]
+            }
+          },
+          "calc": {
+            "fc": "fsig*fc_mult",
+            "fs": "fc*fs_mult",
+            "fstop": "fs - fsig",
+            "n_cont": "ln(2^(2*(nbits + 1)) - 1)/(2*ln(fstop/fc))",
+            "n_int": "round(n_cont + 0.5, 0)",
+            "H_stop": "1/sqrt(1 + (fstop/fc)^(2*n_int))",
+            "att_dB": "-20*ln(H_stop)/ln(10)",
+            "H_sig": "1/sqrt(1 + (fsig/fc)^(2*n_int))",
+            "droop_pct": "(1 - H_sig)*100",
+            "R_kOhm": "(1/(2*pi*fc*(C_nF*10^(-9))))/1000"
+          },
+          "ensure": [
+            "n_cont >= 2.1",
+            "n_cont <= 7.8",
+            "abs(n_cont - round(n_cont, 0)) > 0.05",
+            "R_kOhm >= 1.0",
+            "R_kOhm <= 500"
+          ],
+          "stem": "A sensor signal with useful bandwidth $f_{\\text{sig}} = {{fsig}}\\text{ Hz}$ is sampled at $f_s = {{fs:0}}\\text{ Hz}$ by a ${{nbits}}$-bit ADC behind an $n$-th order Butterworth anti-aliasing filter with cutoff $f_c = {{fc:0}}\\text{ Hz}$. Each equal-component Sallen-Key stage uses $C = {{C_nF:1}}\\text{ nF}$.",
+          "parts": [
+            {
+              "ask": "Find the exact continuous minimum Butterworth order $n_{\\min}$ needed to attenuate full-scale noise at $f_{\\text{stop}} = f_s - f_{\\text{sig}}$ below $\\frac{1}{2}\\,\\text{LSB}$ ($1/2^{n_{\\text{bits}}+1}$), and the actual stopband attenuation in dB after rounding up to the next integer order $n$.",
+              "hint": "$n \\ge \\ln(2^{2(n_{\\text{bits}}+1)} - 1) / (2\\ln(f_{\\text{stop}}/f_c))$, then round up to an integer and evaluate $-20\\log_{10}|H(f_{\\text{stop}})|$.",
+              "work": "$f_{\\text{stop}} = {{fstop:0}}\\text{ Hz}$, $n_{\\min} = {{n_cont:2}} \\implies n = {{n_int:0}}$; $|H(f_{\\text{stop}})|$ gives ${{att_dB:2}}\\text{ dB}$ attenuation.",
+              "answers": [
+                {
+                  "label": "n_min",
+                  "value": "n_cont",
+                  "unit": "-",
+                  "dp": 2
+                },
+                {
+                  "label": "Att",
+                  "value": "att_dB",
+                  "unit": "dB",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "For that integer order $n$, find the passband amplitude droop $(1 - |H(f_{\\text{sig}})|)\\times 100\\%$ at $f_{\\text{sig}}$ and the equal-RC resistor $R$ in $\\text{k}\\Omega$.",
+              "hint": "$|H(f_{\\text{sig}})| = 1/\\sqrt{1 + (f_{\\text{sig}}/f_c)^{2n}}$ and $R = 1/(2\\pi f_c C)$.",
+              "work": "$|H({{fsig}})| = {{H_sig:5}} \\implies \\text{droop} = {{droop_pct:3}}\\%$; $R = 1/(2\\pi({{fc:0}})({{C_nF:1}}\\times 10^{-9})) = {{R_kOhm:2}}\\text{ k}\\Omega$.",
+              "answers": [
+                {
+                  "label": "Droop",
+                  "value": "droop_pct",
+                  "unit": "%",
+                  "dp": 3
+                },
+                {
+                  "label": "R",
+                  "value": "R_kOhm",
+                  "unit": "kOhm",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SENP8",
+          "type": "numeric",
+          "vars": {
+            "fvib": {
+              "min": 115,
+              "max": 385,
+              "step": 10
+            },
+            "fs": {
+              "pick": [
+                80,
+                100,
+                120,
+                150,
+                200
+              ]
+            },
+            "nbits": {
+              "pick": [
+                10,
+                12,
+                14,
+                16
+              ]
+            },
+            "Vref": {
+              "pick": [
+                3.3,
+                5.0,
+                10.0
+              ]
+            },
+            "sinad_loss": {
+              "min": 6.0,
+              "max": 16.0,
+              "step": 1.0
+            },
+            "Fmax": {
+              "pick": [
+                100,
+                200,
+                250,
+                500,
+                1000
+              ]
+            },
+            "frac_pct": {
+              "min": 20,
+              "max": 85,
+              "step": 5
+            }
+          },
+          "calc": {
+            "k_fold": "round(fvib/fs, 0)",
+            "f_alias": "abs(fvib - k_fold*fs)",
+            "Ncodes": "2^nbits",
+            "dV_uV": "(Vref/Ncodes)*1000000",
+            "eq_rms_uV": "dV_uV/sqrt(12)",
+            "SQNR_dB": "6.02*nbits + 1.76",
+            "SINAD_dB": "round(SQNR_dB - sinad_loss, 1)",
+            "ENOB": "(SINAD_dB - 1.76)/6.02",
+            "code": "round((frac_pct/100)*Ncodes, 0)",
+            "V_adc": "code*(Vref/Ncodes)",
+            "F_meas": "(V_adc/Vref)*Fmax",
+            "dF_LSB": "Fmax/Ncodes"
+          },
+          "ensure": [
+            "fvib > fs/2",
+            "f_alias >= 5",
+            "f_alias <= fs/2 - 2",
+            "ENOB >= 6"
+          ],
+          "stem": "(a) A pump bearing vibrating at $f_{\\text{vib}} = {{fvib}}\\text{ Hz}$ is sampled at $f_s = {{fs}}\\text{ Hz}$ without an anti-aliasing filter. (b) A ${{nbits}}$-bit SAR ADC ($V_{\\text{ref}} = {{Vref:1}}\\text{ V}$, $\\text{SINAD} = {{SINAD_dB:1}}\\text{ dB}$) digitizes a $0\\text{ to }{{Fmax}}\\text{ N}$ load-cell amplifier scaled to $0\\text{ to }{{Vref:1}}\\text{ V}$, and reads integer code `{{code:0}}`.",
+          "parts": [
+            {
+              "ask": "Find the aliased frequency $f_{\\text{alias}}$ displayed by the logger in Hz.",
+              "hint": "$k = \\text{round}(f_{\\text{vib}}/f_s)$, then $f_{\\text{alias}} = |f_{\\text{vib}} - k f_s|$.",
+              "work": "$k = \\text{round}({{fvib}}/{{fs}}) = {{k_fold:0}}$, so $f_{\\text{alias}} = |{{fvib}} - {{k_fold:0}}({{fs}})| = {{f_alias:1}}\\text{ Hz}$.",
+              "answers": [
+                {
+                  "label": "f_alias",
+                  "value": "f_alias",
+                  "unit": "Hz",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the ADC LSB step $\\Delta V$ in $\\mu\\text{V}$, RMS quantization noise $e_{q,\\text{rms}}$ in $\\mu\\text{V}$, and true $\\text{ENOB}$ in bits.",
+              "hint": "$\\Delta V = V_{\\text{ref}}/2^n$, $e_{q,\\text{rms}} = \\Delta V/\\sqrt{12}$, and $\\text{ENOB} = (\\text{SINAD}_{\\text{dB}} - 1.76)/6.02$.",
+              "work": "$\\Delta V = {{Vref:1}}/{{Ncodes:0}} = {{dV_uV:2}}\\ \\mu\\text{V}$, $e_{q,\\text{rms}} = {{eq_rms_uV:2}}\\ \\mu\\text{V}$, $\\text{ENOB} = ({{SINAD_dB:1}} - 1.76)/6.02 = {{ENOB:2}}\\text{ bits}$.",
+              "answers": [
+                {
+                  "label": "dV",
+                  "value": "dV_uV",
+                  "unit": "uV",
+                  "dp": 2
+                },
+                {
+                  "label": "e_q,rms",
+                  "value": "eq_rms_uV",
+                  "unit": "uV",
+                  "dp": 2
+                },
+                {
+                  "label": "ENOB",
+                  "value": "ENOB",
+                  "unit": "bits",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "For ADC code `{{code:0}}`, find the measured force $F$ in N and the force resolution $\\Delta F_{\\text{LSB}}$ in N/LSB.",
+              "hint": "$F = (\\text{code}/2^n) F_{\\max}$ and $\\Delta F_{\\text{LSB}} = F_{\\max}/2^n$.",
+              "work": "$V_{\\text{ADC}} = {{V_adc:4}}\\text{ V} \\implies F = {{F_meas:2}}\\text{ N}$; $\\Delta F_{\\text{LSB}} = {{Fmax}}/{{Ncodes:0}} = {{dF_LSB:4}}\\text{ N/LSB}$.",
+              "answers": [
+                {
+                  "label": "F",
+                  "value": "F_meas",
+                  "unit": "N",
+                  "dp": 2
+                },
+                {
+                  "label": "dF_LSB",
+                  "value": "dF_LSB",
+                  "unit": "N/LSB",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "SENT1",
+          "type": "recall",
+          "ask": "Static sensitivity ($K$)",
+          "reveal": "The slope of a sensor's steady-state input-output calibration curve ($\\Delta y / \\Delta x$); constant for linear sensors and local ($dy/dx$) for nonlinear sensors."
+        },
+        {
+          "id": "SENT2",
+          "type": "recall",
+          "ask": "Range vs. span (full scale, FS)",
+          "reveal": "Range states the minimum and maximum measurand limits (for example, $-20\\,{}^\\circ\\text{C}$ to $120\\,{}^\\circ\\text{C}$); span (full scale) is their algebraic difference ($140\\,{}^\\circ\\text{C}$)."
+        },
+        {
+          "id": "SENT3",
+          "type": "recall",
+          "ask": "Nonlinearity, hysteresis, and deadband",
+          "reveal": "Nonlinearity is the maximum deviation from a reference straight line; hysteresis is the output gap between upscale and downscale approaches to the same input; deadband is the input zone producing zero output change."
+        },
+        {
+          "id": "SENT4",
+          "type": "recall",
+          "ask": "Accuracy vs. precision (repeatability)",
+          "reveal": "Accuracy is closeness to the true physical value (limited by bias and calibration error), whereas precision (repeatability) is closeness among repeated readings under identical conditions from the same direction."
+        },
+        {
+          "id": "SENT5",
+          "type": "recall",
+          "ask": "Time constant ($\\tau$) and flat passband",
+          "reveal": "For first-order sensors, $\\tau$ is the time to reach $63.2\\%$ of a step change ($95\\%$ at $3\\tau$). For second-order sensors, the flat passband is the frequency region well below $f_n$ where magnitude distortion stays negligible."
+        },
+        {
+          "id": "SENT6",
+          "type": "recall",
+          "ask": "Incremental quadrature encoder (A, B, Z) and RS-422 differential line drivers",
+          "reveal": "Channels A and B are shifted $90^\\circ$ to give direction and $1\\times/2\\times/4\\times$ edge counting, while index Z marks home once per revolution. RS-422 sends complementary pairs ($A, \\bar{A}$) so common-mode EMI cancels over long cables."
+        },
+        {
+          "id": "SENT7",
+          "type": "recall",
+          "ask": "Absolute encoder and Gray code",
+          "reveal": "An absolute encoder outputs a unique $n$-bit word per angular sector so position survives power loss without homing. Gray code ensures adjacent sectors differ by exactly one bit to eliminate multi-bit transition glitches."
+        },
+        {
+          "id": "SENT8",
+          "type": "recall",
+          "ask": "Resolver and LVDT",
+          "reveal": "Rugged brushless AC inductive transducers: a resolver measures rotary angle via $90^\\circ$ sine/cosine stator windings read by an RDC, while an LVDT measures linear stroke via two series-opposed secondaries whose output flips $180^\\circ$ across null."
+        },
+        {
+          "id": "SENT9",
+          "type": "recall",
+          "ask": "Strain gauge, gauge factor ($GF$), and Wheatstone bridge",
+          "reveal": "A bonded conductor whose fractional resistance change per unit strain is $GF = (\\Delta R/R)/\\varepsilon$ ($\\approx 2.0$ for metal foil). Wiring gauges into a Wheatstone bridge nulls baseline resistance and enables thermal compensation."
+        },
+        {
+          "id": "SENT10",
+          "type": "recall",
+          "ask": "Industrial non-contact proximity switches (inductive, capacitive, Hall-effect, photoelectric, ultrasonic ToF)",
+          "reveal": "Inductive senses metals via eddy currents; capacitive senses any dielectric; Hall senses magnets; photoelectric uses modulated light (through-beam, retro-reflective, diffuse); ultrasonic times acoustic echoes and ignores target color or transparency."
+        },
+        {
+          "id": "SENT11",
+          "type": "recall",
+          "ask": "Instrumentation amplifier (In-Amp) and Common-Mode Rejection Ratio (CMRR)",
+          "reveal": "A three-op-amp differential stage with ultra-high input impedance ($>10^9\\ \\Omega$) and single-resistor gain $R_G$. CMRR is the ratio of differential gain to common-mode gain ($20\\log_{10}(A_d/A_{\\text{cm}})$), measuring rejection of equal noise on both inputs."
+        },
+        {
+          "id": "SENT12",
+          "type": "recall",
+          "ask": "Live-zero 4-20 mA loop, cold-junction compensation (CJC), and major ADC architectures",
+          "reveal": "A 4-20 mA loop resists wire drop and uses $<3.6\\text{ mA}$ to flag open-wire faults; CJC adds the terminal-block Seebeck voltage for thermocouples. Major ADCs: Flash (fastest, 6-8 bit), SAR (MCU control, 10-16 bit), Dual-Slope (DMMs, rejects 50/60 Hz), and Sigma-Delta (load cells/temp, 16-24 bit)."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "SENC1",
+          "type": "recall",
+          "ask": "Why does a sensor rated at $\\pm 0.5\\%\\text{ FS}$ suffer a much larger percentage-of-reading error at low load?",
+          "reveal": "A $\\%\\text{ FS}$ specification sets a fixed absolute error band across the entire span (for example, $\\pm 0.05\\text{ MPa}$ on a $10\\text{ MPa}$ sensor). Measuring at $10\\%$ of full scale ($1\\text{ MPa}$) turns that fixed band into a $\\pm 5\\%$ relative error."
+        },
+        {
+          "id": "SENC2",
+          "type": "recall",
+          "ask": "Why must a lightly damped piezoelectric accelerometer operate at $f \\le 0.2\\,f_n$, whereas an oil-damped sensor near $\\zeta = 0.70$ works up to $0.5\\,f_n$?",
+          "reveal": "With very low damping ($\\zeta \\approx 0.01\\text{ to }0.15$), the second-order magnitude response develops a sharp resonant peak near $f_n$; staying below $0.2\\,f_n$ keeps gain error under $4.2\\%$. Damping near $\\zeta \\approx 0.65\\text{ to }0.70$ suppresses the resonant peak and flattens magnitude up to about $0.5\\,f_n$."
+        },
+        {
+          "id": "SENC3",
+          "type": "recall",
+          "ask": "Why do absolute optical encoders use Gray code instead of natural binary on the code disk?",
+          "reveal": "In natural binary, transitions such as `0111` to `1000` flip multiple tracks at once; tiny mechanical skew causes gross false angle glitches. Gray code changes only one bit between adjacent sectors so any transition ambiguity stays within $\\pm 1$ sector."
+        },
+        {
+          "id": "SENC4",
+          "type": "recall",
+          "ask": "When does the M-method fail for encoder velocity estimation, and how do the T-method and M/T-method fix it?",
+          "reveal": "At low creep speeds, very few edges arrive inside a fixed window $T_s$, so a $\\pm 1$ edge quantization error creates huge relative speed error. The T-method times one edge interval with a fast clock for high low-speed precision, and the M/T-method synchronizes edge counts with exact clock duration across all speeds."
+        },
+        {
+          "id": "SENC5",
+          "type": "recall",
+          "ask": "How does a full-bridge bending load cell automatically reject both uniform temperature drift and axial tension?",
+          "reveal": "Because $V_{\\text{out}} \\approx \\frac{V_{\\text{ex}}}{4}(\\delta_1 - \\delta_2 + \\delta_3 - \\delta_4)$, any uniform thermal expansion or axial pull adds the exact same $\\delta$ to all four arms and cancels to zero, while pure bending gives $+\\varepsilon$ on opposite top arms and $-\\varepsilon$ on opposite bottom arms for $4\\times$ sensitivity."
+        },
+        {
+          "id": "SENC6",
+          "type": "recall",
+          "ask": "Why does an inductive proximity switch lose sensing range on aluminum targets, and why must ultrasonic ToF sensors measure air temperature?",
+          "reveal": "Inductive switches rely on eddy-current loss rated for mild steel ($1.0$); non-ferrous metals like aluminum have lower magnetic permeability and reduce sensing distance to roughly $0.40\\,S_n$. Ultrasonic sound speed shifts with air temperature ($c \\approx 331.3 + 0.606\\,T\\text{ m/s}$), causing about $0.17\\%/{}^\\circ\\text{C}$ distance drift if uncompensated."
+        },
+        {
+          "id": "SENC7",
+          "type": "recall",
+          "ask": "Why can a digital low-pass filter never undo aliasing after an ADC samples a signal?",
+          "reveal": "Once a frequency component above $f_s/2$ is sampled, it folds irreversibly into the baseband $[0, f_s/2]$ and becomes mathematically indistinguishable from a true low-frequency signal. An analog anti-aliasing filter must attenuate frequencies above $f_s/2$ before sampling."
+        },
+        {
+          "id": "SENC8",
+          "type": "recall",
+          "ask": "Why should an analog sensor cable shield be grounded at the controller end only, and how does ratiometric excitation eliminate bridge supply drift?",
+          "reveal": "Grounding a shield at both ends creates a ground loop between different earth potentials that injects 50/60 Hz hum directly into the cable. Powering both the Wheatstone bridge and the ADC $V_{\\text{ref}}$ from the same regulator cancels $V_{\\text{ex}}$ algebraically because $\\text{code} \\propto V_{\\text{out}}/V_{\\text{ref}} = GF\\,\\varepsilon$."
+        }
+      ]
+    }
+  ]
+}

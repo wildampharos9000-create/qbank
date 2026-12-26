@@ -1,0 +1,830 @@
+{
+  "id": "mshop-lathe-construction-turning",
+  "title": "Lathe Construction, Turning Operations, Taper Turning, and Screw Thread Cutting",
+  "lesson": "Lathe Construction, Turning Operations, Taper Turning, and Screw Thread Cutting",
+  "subject": "Machine Shop Theory",
+  "reviewer": "Lathe Construction, Turning Operations, Taper Turning, and Screw Thread Cutting - Reviewer",
+  "solvingGuide": "## Spot it\n- Turning, boring, or facing time: given $D_1, D_2$, $V$, $f$, $L$, $A$, $O$, and optional $d_{\\max}$.\n- Taper geometry or set-over: given $D$, $d$, tapered length $l$, and total bar length $L$ (or Jarno #$N$).\n- Screw thread cutting: given work TPI or metric pitch $p$, starts $k$, and lead screw TPI.\n- MRR, motor power, roughness, or center height: given $u$, $\\eta_m$, $r_n$, or vertical offset $h$.\n\n## 3-Minute Steps\n1. Compute spindle speed $N = 1000V/(\\pi D)$ (SI) or $N = 12V/(\\pi D)$ (US); for multi-pass turning, $n_p = \\lceil (D_1 - D_2)/(2 d_{\\max}) \\rceil$.\n2. Straight turning/boring time is $t_m = (L + A + O)/(fN)$; solid-bar facing travel is $D/2 + A$.\n3. Taper half-angle is $\\tan\\alpha = (D - d)/(2l)$; tailstock set-over is $S = L(D - d)/(2l)$ using total length $L$.\n4. Thread change-gear ratio is $\\text{Drivers}/\\text{Driven} = L_t / L_{\\text{ls}} = \\text{TPI}_{\\text{ls}}/\\text{TPI}_{\\text{work}}$ (inch) or $5 L_t \\text{TPI}_{\\text{ls}}/127$ (metric on inch); compound infeed at $29.5^\\circ$ is $d_{\\text{comp}} = 0.61343p / \\cos 29.5^\\circ$.\n5. Exact MRR is $\\pi D_{\\text{avg}} d_{\\text{cut}} f N / 60$ ($\\text{mm}^3/\\text{s}$), $P_c = u \\cdot \\text{MRR}$, $P_m = P_c/\\eta_m$, and $R_a \\approx f^2/(32 r_n)$.\n\n## Traps\n- Using tapered length $l$ instead of total bar length $L$ in tailstock set-over $S$.\n- Using full diameter $D$ instead of radius $D/2$ in solid-bar facing time.\n- Confusing radial depth of cut $d_{\\text{cut}} = (D_1 - D_2)/2$ with diameter reduction.\n- Inverting the change-gear TPI ratio or using pitch $p$ instead of lead $L_t = kp$ on multi-start threads.\n- Forgetting to divide $\\text{mm}^3/\\text{min}$ by $60$ before multiplying by specific cutting energy $u$ ($\\text{J/mm}^3$).\n\n## Sanity check\n- When $L > l$, tailstock offset $S$ must exceed $(D - d)/2$.\n- Cutting a finer thread (higher TPI than lead screw) always gives $\\text{Drivers}/\\text{Driven} < 1$.\n- Motor power $P_m$ is always larger than cutting power $P_c$, and exact MRR is slightly smaller than $1000 V f d_{\\text{cut}}$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "LTT1F1",
+          "type": "recall",
+          "ask": "Engine lathe swing over bed in terms of center height $H_c$",
+          "reveal": "$$\\text{Swing} = 2 H_c$$ where $H_c$ is the vertical distance from the bed ways to the spindle centerline."
+        },
+        {
+          "id": "LTT1F2",
+          "type": "recall",
+          "ask": "Radial depth of cut $d_{\\text{cut}}$ from initial diameter $D_1$ and final diameter $D_2$",
+          "reveal": "$$d_{\\text{cut}} = \\frac{D_1 - D_2}{2}$$ Radial depth of cut is always half the diameter reduction."
+        },
+        {
+          "id": "LTT1F3",
+          "type": "recall",
+          "ask": "Angular shift $\\theta$ and effective rake and clearance when a turning tool is set above center by $+h$",
+          "reveal": "$$\\theta = \\arcsin\\left(\\frac{2h}{D}\\right), \\quad \\alpha_{\\text{eff}} = \\alpha_0 + \\theta, \\quad \\gamma_{\\text{eff}} = \\gamma_0 - \\theta$$ Setting below center ($-h$) reverses the signs."
+        },
+        {
+          "id": "LTT1F4",
+          "type": "recall",
+          "ask": "Taper per unit length $T$, taper per foot ($\\text{TPF}$), and taper half-angle $\\alpha$",
+          "reveal": "$$T = \\frac{D - d}{l}, \\quad \\text{TPF} = 12\\left(\\frac{D - d}{l}\\right), \\quad \\tan\\alpha = \\frac{D - d}{2l} = \\frac{T}{2} = \\frac{\\text{TPF}}{24}$$ Included angle is $2\\alpha$."
+        },
+        {
+          "id": "LTT1F5",
+          "type": "recall",
+          "ask": "Tailstock set-over $S$ (standard small-angle formula and exact formula)",
+          "reveal": "$$S = \\frac{L(D - d)}{2l} = \\frac{L \\cdot \\text{TPF}}{24} \\quad (\\text{exact: } S = L\\sin\\alpha)$$ where $L$ is the total workpiece length between centers."
+        },
+        {
+          "id": "LTT1F6",
+          "type": "recall",
+          "ask": "Standard Jarno taper #$N$ dimensions ($D$, $d$, $l$) and taper per foot",
+          "reveal": "$$D = \\frac{N}{8}, \\quad d = \\frac{N}{10}, \\quad l = \\frac{N}{2}$$ all in inches, with $\\text{TPF} = 0.600\\text{ in/ft}$ ($1:20$) for every Jarno number."
+        },
+        {
+          "id": "LTT1F7",
+          "type": "recall",
+          "ask": "Screw thread lead $L_t$ for a $k$-start thread and helix (lead) angle $\\lambda$ at pitch diameter $D_p$",
+          "reveal": "$$L_t = k p, \\qquad \\tan\\lambda = \\frac{L_t}{\\pi D_p}$$ where $p$ is pitch and $k$ is the number of starts."
+        },
+        {
+          "id": "LTT1F8",
+          "type": "recall",
+          "ask": "ISO $60^\\circ$ external thread depth $h_{\\text{ext}}$, pitch diameter $D_p$, and compound rest infeed $d_{\\text{comp}}$ at $29.5^\\circ$",
+          "reveal": "$$h_{\\text{ext}} = 0.61343\\,p, \\quad D_p = D - 0.64952\\,p, \\quad d_{\\text{comp}} = \\frac{h_{\\text{ext}}}{\\cos 29.5^\\circ} \\approx 1.149\\,h_{\\text{ext}}$$"
+        },
+        {
+          "id": "LTT1F9",
+          "type": "recall",
+          "ask": "Lathe change-gear ratio for inch-on-inch threading and metric-on-inch threading (127-tooth gear)",
+          "reveal": "$$\\frac{\\text{Drivers}}{\\text{Driven}} = \\frac{L_t}{L_{\\text{ls}}} = \\frac{\\text{TPI}_{\\text{ls}}}{\\text{TPI}_{\\text{work}}} \\text{ (single-start inch)}, \\qquad \\frac{\\text{Drivers}}{\\text{Driven}} = \\frac{5\\,L_t\\,\\text{TPI}_{\\text{ls}}}{127} \\text{ (metric } L_t \\text{ in mm)}$$"
+        },
+        {
+          "id": "LTT1F10",
+          "type": "recall",
+          "ask": "Turning/boring time $t_m$, multi-pass count $n_p$, and solid-bar facing time $t_{\\text{face}}$ at constant rpm",
+          "reveal": "$$t_m = \\frac{L + A + O}{f N}, \\qquad n_p = \\left\\lceil \\frac{D_1 - D_2}{2 d_{\\max}} \\right\\rceil, \\qquad t_{\\text{face}} = \\frac{D/2 + A}{f N}$$"
+        },
+        {
+          "id": "LTT1F11",
+          "type": "recall",
+          "ask": "Exact vs. approximate turning MRR and cutting/motor power ($P_c$, $P_m$)",
+          "reveal": "$$\\text{MRR}_{\\text{exact}} = \\pi D_{\\text{avg}} d_{\\text{cut}} f N, \\quad \\text{MRR}_{\\text{approx}} = 1000 V f d_{\\text{cut}} \\text{ (mm}^3/\\text{min)}$$ Convert to $\\text{mm}^3/\\text{s}$ (divide by $60$), then $P_c = u \\cdot \\text{MRR}$ (W) and $P_m = P_c / \\eta_m$."
+        },
+        {
+          "id": "LTT1F12",
+          "type": "recall",
+          "ask": "Ideal peak-to-valley roughness $R_{\\max}$ and arithmetic average roughness $R_a$ in turning",
+          "reveal": "$$R_{\\max} \\approx \\frac{f^2}{8 r_n}, \\qquad R_a \\approx \\frac{f^2}{32 r_n}$$ with feed $f$ and tool nose radius $r_n$ in the same length unit."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "LTT1P1",
+          "type": "numeric",
+          "vars": {
+            "D": {
+              "min": 20,
+              "max": 35,
+              "step": 5
+            },
+            "L": {
+              "min": 260,
+              "max": 480,
+              "step": 20
+            },
+            "Fr": {
+              "min": 200,
+              "max": 500,
+              "step": 25
+            },
+            "E": {
+              "pick": [
+                200,
+                205,
+                210
+              ]
+            }
+          },
+          "calc": {
+            "slend": "L / D",
+            "I": "pi * D^4 / 64",
+            "E_mpa": "E * 1000",
+            "dcant": "Fr * L^3 / (3 * E_mpa * I)",
+            "dss": "Fr * L^3 / (48 * E_mpa * I)",
+            "drest": "dss / 8"
+          },
+          "ensure": [
+            "slend > 10",
+            "dcant > 0.05",
+            "dcant < 5.0"
+          ],
+          "stem": "A solid steel shaft ($E = {{E}}\\text{ GPa}$) of diameter $D = {{D}}\\text{ mm}$ and unsupported length $L = {{L}}\\text{ mm}$ experiences a radial turning force $F_r = {{Fr}}\\text{ N}$.",
+          "parts": [
+            {
+              "ask": "Calculate the slenderness ratio $L/D$.",
+              "hint": "Divide unsupported length $L$ by shaft diameter $D$.",
+              "work": "$L/D = {{L}} / {{D}} = {{slend:2}}$",
+              "answers": [
+                {
+                  "label": "L/D",
+                  "value": "slend",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the maximum radial deflection if held as a cantilever in a chuck ($\\delta_{\\text{cant}}$) and if mounted between centers ($\\delta_{\\text{ss}}$), both in mm.",
+              "hint": "$I = \\pi D^4 / 64$, $\\delta_{\\text{cant}} = F_r L^3 / (3EI)$, and $\\delta_{\\text{ss}} = F_r L^3 / (48EI)$.",
+              "work": "$I = \\pi({{D}})^4 / 64 = {{I:1}}\\text{ mm}^4$; $\\delta_{\\text{cant}} = ({{Fr}})({{L}})^3 / (3 \\cdot {{E_mpa}} \\cdot {{I:1}}) = {{dcant:3}}\\text{ mm}$; $\\delta_{\\text{ss}} = \\delta_{\\text{cant}} / 16 = {{dss:3}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "d_cant",
+                  "value": "dcant",
+                  "unit": "mm",
+                  "dp": 3
+                },
+                {
+                  "label": "d_ss",
+                  "value": "dss",
+                  "unit": "mm",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the maximum radial deflection $\\delta_{\\text{rest}}$ in mm when a steady rest is added at midspan (effective span $L/2$).",
+              "hint": "Halving the unsupported span divides cubic deflection by $2^3 = 8$.",
+              "work": "$\\delta_{\\text{rest}} = \\delta_{\\text{ss}} / 8 = {{dss:4}} / 8 = {{drest:4}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "d_rest",
+                  "value": "drest",
+                  "unit": "mm",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "LTT1P2",
+          "type": "numeric",
+          "vars": {
+            "D": {
+              "min": 30,
+              "max": 75,
+              "step": 5
+            },
+            "h": {
+              "min": 1.0,
+              "max": 3.0,
+              "step": 0.2
+            },
+            "alpha0": {
+              "min": 5,
+              "max": 12,
+              "step": 1
+            },
+            "gamma0": {
+              "min": 6,
+              "max": 10,
+              "step": 1
+            }
+          },
+          "calc": {
+            "ratio": "2 * h / D",
+            "theta": "asin(ratio) * 180 / pi",
+            "a_above": "alpha0 + theta",
+            "g_above": "gamma0 - theta",
+            "a_below": "alpha0 - theta"
+          },
+          "ensure": [
+            "ratio < 0.22",
+            "g_above > 0.5",
+            "a_below > 0.5"
+          ],
+          "stem": "A single-point turning tool ground with back rake $\\alpha_0 = {{alpha0}}^\\circ$ and end clearance $\\gamma_0 = {{gamma0}}^\\circ$ is mounted $h = {{h:1}}\\text{ mm}$ off center while turning a $D = {{D}}\\text{ mm}$ shaft.",
+          "parts": [
+            {
+              "ask": "Compute the angular shift $\\theta$ of the tangent plane in degrees.",
+              "hint": "$\\theta = \\arcsin(2h/D)$.",
+              "work": "$\\theta = \\arcsin(2 \\times {{h:1}} / {{D}}) = {{theta:2}}^\\circ$",
+              "answers": [
+                {
+                  "label": "theta",
+                  "value": "theta",
+                  "unit": "deg",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the effective back rake $\\alpha_{\\text{eff}}$ and effective end clearance $\\gamma_{\\text{eff}}$ in degrees when the tool is set ${{h:1}}\\text{ mm}$ above center.",
+              "hint": "Above center ($+h$) increases effective rake ($\\alpha_0 + \\theta$) and decreases effective clearance ($\\gamma_0 - \\theta$).",
+              "work": "$\\alpha_{\\text{eff}} = {{alpha0}} + {{theta:2}} = {{a_above:2}}^\\circ$; $\\gamma_{\\text{eff}} = {{gamma0}} - {{theta:2}} = {{g_above:2}}^\\circ$",
+              "answers": [
+                {
+                  "label": "alpha_eff",
+                  "value": "a_above",
+                  "unit": "deg",
+                  "dp": 2
+                },
+                {
+                  "label": "gamma_eff",
+                  "value": "g_above",
+                  "unit": "deg",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "LTT1P3",
+          "type": "numeric",
+          "vars": {
+            "D": {
+              "min": 42,
+              "max": 78,
+              "step": 2
+            },
+            "d": {
+              "min": 30,
+              "max": 64,
+              "step": 2
+            },
+            "l": {
+              "min": 100,
+              "max": 220,
+              "step": 10
+            },
+            "L": {
+              "min": 260,
+              "max": 480,
+              "step": 20
+            }
+          },
+          "calc": {
+            "T": "(D - d) / l",
+            "alpha_deg": "atan((D - d) / (2 * l)) * 180 / pi",
+            "S_std": "L * (D - d) / (2 * l)",
+            "S_exact": "L * sind(alpha_deg)"
+          },
+          "ensure": [
+            "D - d >= 6",
+            "D - d <= 18",
+            "L >= l + 60",
+            "alpha_deg <= 6"
+          ],
+          "stem": "A steel shaft of total length $L = {{L}}\\text{ mm}$ mounted between centers requires an external tapered section of length $l = {{l}}\\text{ mm}$ reducing from $D = {{D}}\\text{ mm}$ to $d = {{d}}\\text{ mm}$.",
+          "parts": [
+            {
+              "ask": "Calculate the taper half-angle $\\alpha$ in degrees.",
+              "hint": "$\\tan\\alpha = (D - d)/(2l)$.",
+              "work": "$\\alpha = \\arctan(({{D}} - {{d}}) / (2 \\times {{l}})) = {{alpha_deg:2}}^\\circ$",
+              "answers": [
+                {
+                  "label": "alpha",
+                  "value": "alpha_deg",
+                  "unit": "deg",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the required tailstock set-over using the standard shop formula ($S_{\\text{std}}$) and the exact formula ($S_{\\text{exact}} = L\\sin\\alpha$), in mm.",
+              "hint": "Use total bar length $L$ in the numerator: $S_{\\text{std}} = L(D - d)/(2l)$.",
+              "work": "$S_{\\text{std}} = {{L}}({{D}} - {{d}}) / (2 \\times {{l}}) = {{S_std:2}}\\text{ mm}$; $S_{\\text{exact}} = {{L}}\\sin({{alpha_deg:3}}^\\circ) = {{S_exact:2}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "S_std",
+                  "value": "S_std",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "S_exact",
+                  "value": "S_exact",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "LTT1P4",
+          "type": "numeric",
+          "vars": {
+            "N": {
+              "pick": [
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                14,
+                15,
+                16,
+                18,
+                20
+              ]
+            }
+          },
+          "calc": {
+            "D": "N / 8",
+            "d": "N / 10",
+            "l": "N / 2"
+          },
+          "ensure": [
+            "D > d"
+          ],
+          "stem": "A shop drawing calls for a standard **Jarno No. {{N}}** self-holding taper (constant $\\text{TPF} = 0.600\\text{ in/ft}$).",
+          "parts": [
+            {
+              "ask": "Determine the large diameter $D$, small diameter $d$, and taper length $l$ in inches.",
+              "hint": "For Jarno #$N$: $D = N/8$, $d = N/10$, and $l = N/2$ (all in inches).",
+              "work": "$D = {{N}}/8 = {{D:3}}\\text{ in}$; $d = {{N}}/10 = {{d:3}}\\text{ in}$; $l = {{N}}/2 = {{l:3}}\\text{ in}$",
+              "answers": [
+                {
+                  "label": "D",
+                  "value": "D",
+                  "unit": "in",
+                  "dp": 3
+                },
+                {
+                  "label": "d",
+                  "value": "d",
+                  "unit": "in",
+                  "dp": 3
+                },
+                {
+                  "label": "l",
+                  "value": "l",
+                  "unit": "in",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "LTT1P5",
+          "type": "numeric",
+          "vars": {
+            "D": {
+              "pick": [
+                10,
+                12,
+                14,
+                16,
+                18,
+                20,
+                22,
+                24,
+                27,
+                30,
+                33,
+                36,
+                42
+              ]
+            },
+            "p": {
+              "pick": [
+                1.0,
+                1.25,
+                1.5,
+                1.75,
+                2.0,
+                2.25,
+                2.5,
+                2.75,
+                3.0,
+                3.25,
+                3.5,
+                3.75,
+                4.0
+              ]
+            },
+            "TPI_ls": {
+              "pick": [
+                4,
+                8
+              ]
+            }
+          },
+          "calc": {
+            "h_ext": "0.61343 * p",
+            "d_comp": "h_ext / cosd(29.5)",
+            "Dp": "D - 0.64952 * p",
+            "lam": "atan(p / (pi * Dp)) * 180 / pi",
+            "driver": "5 * p * TPI_ls"
+          },
+          "ensure": [
+            "p / D >= 0.08",
+            "p / D <= 0.18",
+            "driver <= 120"
+          ],
+          "stem": "An ISO metric single-start external thread `M{{D}} x {{p:2}}` (major diameter $D = {{D}}\\text{ mm}$, pitch $p = {{p:2}}\\text{ mm}$) is cut on a lathe with a ${{TPI_ls}}\\text{ TPI}$ inch lead screw using a $127$-tooth driven transposing gear and a compound rest set to $29.5^\\circ$.",
+          "parts": [
+            {
+              "ask": "Find the external thread depth $h_{\\text{ext}}$ and required compound rest infeed reading $d_{\\text{comp}}$ in mm.",
+              "hint": "$h_{\\text{ext}} = 0.61343\\,p$ and $d_{\\text{comp}} = h_{\\text{ext}} / \\cos 29.5^\\circ$.",
+              "work": "$h_{\\text{ext}} = 0.61343({{p:2}}) = {{h_ext:3}}\\text{ mm}$; $d_{\\text{comp}} = {{h_ext:3}} / \\cos 29.5^\\circ = {{d_comp:3}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "h_ext",
+                  "value": "h_ext",
+                  "unit": "mm",
+                  "dp": 3
+                },
+                {
+                  "label": "d_comp",
+                  "value": "d_comp",
+                  "unit": "mm",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Compute the helix angle $\\lambda$ at the pitch diameter ($D_p = D - 0.64952\\,p$) in degrees.",
+              "hint": "$\\tan\\lambda = p / (\\pi D_p)$ for a single-start thread.",
+              "work": "$D_p = {{D}} - 0.64952({{p:2}}) = {{Dp:3}}\\text{ mm}$; $\\lambda = \\arctan({{p:2}} / (\\pi \\times {{Dp:3}})) = {{lam:2}}^\\circ$",
+              "answers": [
+                {
+                  "label": "lambda",
+                  "value": "lam",
+                  "unit": "deg",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Determine the required driver gear teeth paired with the $127$-tooth driven gear.",
+              "hint": "$\\text{Drivers}/\\text{Driven} = (5\\,L_t\\,\\text{TPI}_{\\text{ls}}) / 127$.",
+              "work": "$\\text{Driver} = 5({{p:2}})({{TPI_ls}}) = {{driver:0}}\\text{ teeth}$",
+              "answers": [
+                {
+                  "label": "Driver",
+                  "value": "driver",
+                  "unit": "teeth",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "LTT1P6",
+          "type": "numeric",
+          "vars": {
+            "D1": {
+              "min": 52,
+              "max": 88,
+              "step": 4
+            },
+            "dcut": {
+              "min": 2.0,
+              "max": 4.0,
+              "step": 0.5
+            },
+            "L": {
+              "min": 160,
+              "max": 320,
+              "step": 20
+            },
+            "AO": {
+              "pick": [
+                8,
+                10,
+                12
+              ]
+            },
+            "V": {
+              "min": 70,
+              "max": 130,
+              "step": 10
+            },
+            "f": {
+              "pick": [
+                0.15,
+                0.2,
+                0.25,
+                0.3
+              ]
+            },
+            "A_face": {
+              "pick": [
+                2,
+                3,
+                4
+              ]
+            }
+          },
+          "calc": {
+            "Dmid": "D1 - 2 * dcut",
+            "D2": "D1 - 4 * dcut",
+            "N1": "1000 * V / (pi * D1)",
+            "N2": "1000 * V / (pi * Dmid)",
+            "t1": "(L + AO) / (f * N1)",
+            "t2": "(L + AO) / (f * N2)",
+            "t_turn": "t1 + t2",
+            "N_face": "1000 * V / (pi * D2)",
+            "t_face_s": "((D2 / 2 + A_face) / (f * N_face)) * 60"
+          },
+          "ensure": [
+            "D2 >= 32"
+          ],
+          "stem": "A solid steel bar of initial diameter $D_1 = {{D1}}\\text{ mm}$ is turned down to $D_2 = {{D2:1}}\\text{ mm}$ in two equal radial passes ($d_{\\text{cut}} = {{dcut:1}}\\text{ mm}$ each) over length $L = {{L}}\\text{ mm}$ with combined approach and overtravel $A + O = {{AO}}\\text{ mm}$. Cutting speed is maintained at $V = {{V}}\\text{ m/min}$ at the start diameter of each pass, with feed $f = {{f:2}}\\text{ mm/rev}$.",
+          "parts": [
+            {
+              "ask": "Compute the Pass 1 spindle speed $N_1$ (rpm) and total two-pass turning time $t_{\\text{turn}}$ (min).",
+              "hint": "$N_i = 1000V/(\\pi D_i)$ with $D_{\\text{mid}} = D_1 - 2 d_{\\text{cut}}$ for Pass 2; sum $t_1 + t_2$.",
+              "work": "$N_1 = 1000({{V}})/(\\pi \\cdot {{D1}}) = {{N1:2}}\\text{ rpm}$; $N_2 = 1000({{V}})/(\\pi \\cdot {{Dmid:1}}) = {{N2:2}}\\text{ rpm}$; $t_{\\text{turn}} = {{t1:3}} + {{t2:3}} = {{t_turn:2}}\\text{ min}$",
+              "answers": [
+                {
+                  "label": "N_1",
+                  "value": "N1",
+                  "unit": "rpm",
+                  "dp": 1
+                },
+                {
+                  "label": "t_turn",
+                  "value": "t_turn",
+                  "unit": "min",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the time $t_{\\text{face}}$ in seconds to face one end of the finished ${{D2:1}}\\text{ mm}$ bar at constant rpm ($V = {{V}}\\text{ m/min}$ at OD, approach $A_{\\text{face}} = {{A_face}}\\text{ mm}$).",
+              "hint": "Radial travel for a solid bar is $D_2/2 + A_{\\text{face}}$; multiply minutes by $60$ for seconds.",
+              "work": "$N_{\\text{face}} = 1000({{V}})/(\\pi \\cdot {{D2:1}}) = {{N_face:2}}\\text{ rpm}$; $t_{\\text{face}} = 60({{D2:1}}/2 + {{A_face}})/({{f:2}} \\cdot {{N_face:2}}) = {{t_face_s:1}}\\text{ s}$",
+              "answers": [
+                {
+                  "label": "t_face",
+                  "value": "t_face_s",
+                  "unit": "s",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "LTT1P7",
+          "type": "numeric",
+          "vars": {
+            "D1": {
+              "min": 48,
+              "max": 88,
+              "step": 4
+            },
+            "dcut": {
+              "min": 1.5,
+              "max": 4.0,
+              "step": 0.5
+            },
+            "V": {
+              "min": 60,
+              "max": 140,
+              "step": 10
+            },
+            "f": {
+              "pick": [
+                0.15,
+                0.2,
+                0.25,
+                0.3,
+                0.35
+              ]
+            },
+            "u": {
+              "pick": [
+                1.8,
+                2.0,
+                2.2,
+                2.4,
+                2.6,
+                2.8
+              ]
+            },
+            "eta": {
+              "pick": [
+                0.75,
+                0.8,
+                0.85
+              ]
+            },
+            "rn": {
+              "pick": [
+                0.4,
+                0.8,
+                1.2
+              ]
+            }
+          },
+          "calc": {
+            "D2": "D1 - 2 * dcut",
+            "Davg": "(D1 + D2) / 2",
+            "N1": "1000 * V / (pi * D1)",
+            "MRR_s": "pi * Davg * dcut * f * N1 / 60",
+            "Pc": "u * MRR_s / 1000",
+            "Pm": "Pc / eta",
+            "Ra_um": "(f^2 / (32 * rn)) * 1000"
+          },
+          "ensure": [
+            "D2 >= 30",
+            "Pm >= 0.5",
+            "Pm <= 15"
+          ],
+          "stem": "A steel bar ($u = {{u:1}}\\text{ J/mm}^3$) of diameter $D_1 = {{D1}}\\text{ mm}$ is turned with radial depth of cut $d_{\\text{cut}} = {{dcut:1}}\\text{ mm}$ at cutting speed $V = {{V}}\\text{ m/min}$ (at $D_1$) and feed $f = {{f:2}}\\text{ mm/rev}$. The carbide insert has nose radius $r_n = {{rn:1}}\\text{ mm}$ and lathe drive efficiency is $\\eta_m = {{eta:2}}$.",
+          "parts": [
+            {
+              "ask": "Compute the exact material removal rate $\\text{MRR}_{\\text{exact}}$ in $\\text{mm}^3/\\text{s}$.",
+              "hint": "$D_{\\text{avg}} = D_1 - d_{\\text{cut}}$ and $\\text{MRR}_{\\text{exact}} = \\pi D_{\\text{avg}} d_{\\text{cut}} f N_1 / 60$.",
+              "work": "$N_1 = {{N1:2}}\\text{ rpm}$, $D_{\\text{avg}} = {{Davg:1}}\\text{ mm}$; $\\text{MRR} = \\pi({{Davg:1}})({{dcut:1}})({{f:2}})({{N1:2}})/60 = {{MRR_s:1}}\\text{ mm}^3/\\text{s}$",
+              "answers": [
+                {
+                  "label": "MRR",
+                  "value": "MRR_s",
+                  "unit": "mm^3/s",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the required drive motor power $P_m$ in kW.",
+              "hint": "$P_c = u \\cdot \\text{MRR} / 1000$ (kW) and $P_m = P_c / \\eta_m$.",
+              "work": "$P_c = ({{u:1}})({{MRR_s:1}})/1000 = {{Pc:2}}\\text{ kW}$; $P_m = {{Pc:2}} / {{eta:2}} = {{Pm:2}}\\text{ kW}$",
+              "answers": [
+                {
+                  "label": "P_m",
+                  "value": "Pm",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Calculate the ideal arithmetic average surface roughness $R_a$ in $\\mu\\text{m}$.",
+              "hint": "$R_a \\approx f^2 / (32 r_n)$ in mm; multiply by $1000$ to convert to $\\mu\\text{m}$.",
+              "work": "$R_a = 1000({{f:2}})^2 / (32 \\times {{rn:1}}) = {{Ra_um:2}}\\ \\mu\\text{m}$",
+              "answers": [
+                {
+                  "label": "R_a",
+                  "value": "Ra_um",
+                  "unit": "um",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "LTT1T1",
+          "type": "recall",
+          "ask": "Lathe bed and ways",
+          "reveal": "The heavy ribbed gray cast-iron frame that supports all assemblies; its precision-ground inverted-V and flat ways guide the carriage and tailstock while shedding chips."
+        },
+        {
+          "id": "LTT1T2",
+          "type": "recall",
+          "ask": "Headstock back gear",
+          "reveal": "A reduction countershaft gear train inside the headstock that disconnects direct drive to lower spindle rpm and multiply torque for heavy cuts, large diameters, or threading."
+        },
+        {
+          "id": "LTT1T3",
+          "type": "recall",
+          "ask": "Feed rod vs. lead screw",
+          "reveal": "The feed rod (keyed smooth shaft) drives routine longitudinal and cross power feeds; the lead screw (precision Acme-threaded shaft) engages via the split half-nut exclusively for thread cutting."
+        },
+        {
+          "id": "LTT1T4",
+          "type": "recall",
+          "ask": "Lathe size specification (e.g., $14 \\times 40$)",
+          "reveal": "Specified by swing over bed ($= 2H_c$, largest diameter clearing the ways) and maximum distance between centers: $14 \\times 40$ means $14\\text{ in}$ swing and $40\\text{ in}$ between centers."
+        },
+        {
+          "id": "LTT1T5",
+          "type": "recall",
+          "ask": "Turret (saddle) lathe vs. capstan (ram-type) lathe",
+          "reveal": "Both replace the tailstock with a 6-station hexagonal turret; a saddle turret rides directly on the bed ways for heavy batch work, while a capstan turret slides on a light ram atop a clamped saddle for fast bar work."
+        },
+        {
+          "id": "LTT1T6",
+          "type": "recall",
+          "ask": "3-jaw universal chuck vs. 4-jaw independent chuck",
+          "reveal": "A 3-jaw universal chuck uses a spiral scroll to self-center round or hex stock rapidly ($0.05$ to $0.10\\text{ mm}$ runout); a 4-jaw independent chuck moves each jaw separately for irregular parts, eccentric setups, or $< 0.01\\text{ mm}$ truing."
+        },
+        {
+          "id": "LTT1T7",
+          "type": "recall",
+          "ask": "Dead center, live center, half center, and pipe center",
+          "reveal": "Dead center is a stationary $60^\\circ$ point (requires lubrication); live center rotates on bearings; half center has a ground flat for facing clearance; pipe center has a wide rotating cone for hollow tubes."
+        },
+        {
+          "id": "LTT1T8",
+          "type": "recall",
+          "ask": "Lathe mandrel (definition, standard taper, and valid types)",
+          "reveal": "A hardened shaft with a slight standard taper ($\\sim 0.0005\\text{ in/in}$ or $1:2000$) pressed into a finished bore to turn the OD concentric between centers. Valid types: solid (plain), expanding, gang, and taper."
+        },
+        {
+          "id": "LTT1T9",
+          "type": "recall",
+          "ask": "Steady rest vs. follower rest",
+          "reveal": "Steady rest has 3 adjustable jaws and bolts stationary to the bed ways; follower rest has 2 jaws and bolts to the carriage saddle so it travels continuously with the cutting tool on slender shafts ($L/D > 10$)."
+        },
+        {
+          "id": "LTT1T10",
+          "type": "recall",
+          "ask": "Boring vs. reaming, and knurling",
+          "reveal": "Boring enlarges an existing hole with a single-point bar and corrects axis drift (unlike reaming, which follows the existing hole). Knurling is cold plastic forming (no chips) that raises a grip pattern and slightly increases OD."
+        },
+        {
+          "id": "LTT1T11",
+          "type": "recall",
+          "ask": "Self-holding taper vs. self-releasing (steep) taper",
+          "reveal": "Self-holding tapers (Morse, B&S, Jarno; half-angle $< 3^\\circ$) lock by friction without a drawbar; self-releasing steep tapers (ASA/NMTB/CAT at $3.5\\text{ in/ft}$ or $7:24$) use a drawbar and release immediately when unclamped."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "LTT1C1",
+          "type": "recall",
+          "ask": "Why is an engine lathe bed cast from gray cast iron rather than welded from mild steel plate?",
+          "reveal": "Gray cast iron's flake-graphite microstructure gives high vibration damping capacity, compressive strength, and wear resistance on ground ways, whereas welded mild steel rings and transmits chatter to the tool."
+        },
+        {
+          "id": "LTT1C2",
+          "type": "recall",
+          "ask": "What happens to effective rake and clearance when a turning tool is set above center ($+h$) vs. below center ($-h$)?",
+          "reveal": "Above center tilts the tangent plane by $\\theta = \\arcsin(2h/D)$, increasing effective rake ($\\alpha_0 + \\theta$) and decreasing effective clearance ($\\gamma_0 - \\theta$), risking flank rubbing. Below center decreases rake and increases clearance."
+        },
+        {
+          "id": "LTT1C3",
+          "type": "recall",
+          "ask": "Why does the tailstock set-over formula use total workpiece length $L$ instead of tapered length $l$, and what are its limits?",
+          "reveal": "Because the centers support the extreme ends of the entire bar separated by $L$, tilting the axis by $\\alpha$ requires $S = L\\sin\\alpha \\approx L(D-d)/(2l)$. It works only for shallow ($\\alpha \\lesssim 8^\\circ$) external tapers between centers."
+        },
+        {
+          "id": "LTT1C4",
+          "type": "recall",
+          "ask": "When should you choose the compound rest, taper attachment, tailstock set-over, or broad-nose form tool for taper turning?",
+          "reveal": "Compound rest: short, steep external or internal tapers (hand-fed). Taper attachment: accurate production external or internal tapers up to $10^\\circ$ to $12^\\circ$. Tailstock set-over: long shallow external tapers between centers. Form tool: very short chamfers/tapers ($< 25\\text{ mm}$)."
+        },
+        {
+          "id": "LTT1C5",
+          "type": "recall",
+          "ask": "Why is the compound rest swiveled to $29^\\circ$ to $29.5^\\circ$ when cutting a $60^\\circ$ V-thread instead of plunging radially at $0^\\circ$?",
+          "reveal": "Angled infeed at $29^\\circ$ to $29.5^\\circ$ makes the leading edge do nearly all the cutting while the trailing edge takes a light skimming shave; $0^\\circ$ radial plunge cuts on both flanks at once, causing colliding chips, high radial force, and chatter."
+        },
+        {
+          "id": "LTT1C6",
+          "type": "recall",
+          "ask": "State the thread chasing dial engagement rules for inch threads and the rule for cutting metric threads on an inch lead screw.",
+          "reveal": "On an even-TPI inch lead screw: even TPI engages on any line, odd TPI on any numbered line, and half-threads ($11\\frac{1}{2}$ TPI) on opposite numbered lines. For metric threads on an inch lead screw, never open the half-nut; retract the tool and reverse the spindle."
+        },
+        {
+          "id": "LTT1C7",
+          "type": "recall",
+          "ask": "Why does a 127-tooth transposing gear allow exact metric thread cutting on an inch lead screw?",
+          "reveal": "Because $1\\text{ in} = 25.4\\text{ mm} = 127/5\\text{ mm}$ is an exact identity, so $\\text{Drivers}/\\text{Driven} = (5\\,L_t\\,\\text{TPI}_{\\text{ls}})/127$ reproduces the exact metric lead without pitch error."
+        },
+        {
+          "id": "LTT1C8",
+          "type": "recall",
+          "ask": "Why does the shop formula $\\text{MRR}_{\\text{approx}} = 1000 V f d_{\\text{cut}}$ overestimate exact turning MRR?",
+          "reveal": "Because $V$ is evaluated at the outer diameter $D_1$, which is larger than the mean diameter $D_{\\text{avg}} = D_1 - d_{\\text{cut}}$ of the removed annulus; the overestimate fraction is $d_{\\text{cut}} / (D_1 - d_{\\text{cut}})$."
+        },
+        {
+          "id": "LTT1C9",
+          "type": "recall",
+          "ask": "Match four common turning defects to their primary root causes: unintended taper, chatter, facing center pip, and torn ductile finish.",
+          "reveal": "Unintended taper: misaligned tailstock or shaft bending. Chatter: excess overhang or loose gibs. Facing center pip: tool set off center height. Torn ductile finish: built-up edge at low speed or dull cutting edge."
+        }
+      ]
+    }
+  ]
+}

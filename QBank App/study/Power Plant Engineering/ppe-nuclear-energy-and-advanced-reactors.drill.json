@@ -1,0 +1,1026 @@
+{
+  "id": "ppe-nuclear-energy-and-advanced-reactors",
+  "title": "Nuclear energy & advanced reactors",
+  "lesson": "Nuclear energy & advanced reactors",
+  "subject": "Power Plant Engineering",
+  "reviewer": "Nuclear energy & advanced reactors - Reviewer",
+  "solvingGuide": "## Spot it\n- Fission power, $^{235}\\text{U}$ consumption, or thermal flux: given $P_e$, $\\eta_{\\text{th}}$, $V$, $\\Sigma_f$.\n- Criticality and kinetics: given six factors ($\\eta, \\varepsilon, p, f, P_{\\text{FNL}}, P_{\\text{TNL}}$) or reactivity in pcm/dollars.\n- Core thermal-hydraulics or fuel cycle: given $q'$, radii, $k_f, h_g, k_c, h_\\infty$, $q''_{\\text{CHF}}$, or assays $x_p, x_f, x_t$.\n- Post-SCRAM decay heat or fusion: given $P_0, t_0, t$, or D-T fusion thermal power.\n- Nuclear LCOE: given overnight cost, IDC, $i$, $n$, fixed/variable O&M, fuel, decommissioning, and CF.\n\n## 3-Minute Steps\n1. Always convert electric output to thermal power first: $P_{\\text{th}} = P_e / \\eta_{\\text{th}}$. Use $1.052\\text{ g/MWd}_{\\text{th}}$ fissioned and $1.230\\text{ g/MWd}_{\\text{th}}$ consumed.\n2. For kinetics, convert $\\rho = \\rho_{\\text{pcm}} \\times 10^{-5} = \\rho_{\\$} \\beta_{\\text{eff}}$, then $T = (\\beta_{\\text{eff}} - \\rho)/(\\lambda_{\\text{eff}} \\rho)$ and $t_2 = T \\ln 2$.\n3. For fuel-pin $T_{\\text{CL}}$, convert $q'$ to W/m and radii to m; sum $\\Delta T_{\\text{conv}} + \\Delta T_{\\text{clad}} + \\Delta T_{\\text{gap}} + \\Delta T_{\\text{fuel}}$ onto $T_\\infty$, then compute $q'' = q'/(2\\pi R_o)$ and $\\text{DNBR} = q''_{\\text{CHF}}/q''$.\n4. For Way-Wigner decay heat, convert BOTH $t$ and $t_0$ to seconds before evaluating $0.066[t^{-0.2} - (t+t_0)^{-0.2}]$.\n5. For LCOE, capitalize $C_{\\text{cap}} = C_{\\text{overnight}}(1 + \\text{IDC})$, compute CRF, divide fixed annual costs ($\\times 1000$) by $8760 \\cdot \\text{CF}$, and add variable charges.\n\n## Traps\n- Using $P_e$ instead of $P_{\\text{th}}$ in fission rate or fuel burnup (off by a factor of 3).\n- Confusing $1\\text{ pcm} = 10^{-5}$ with $1\\text{ ppm} = 10^{-6}$, or using $^{235}\\text{U}$ $\\beta = 0.0065$ for $^{239}\\text{Pu}$ ($\\beta = 0.0021$).\n- Putting pellet radius $R_f$ inside $\\Delta T_{\\text{fuel}} = q'/(4\\pi k_f)$ or mixing $\\text{m}^3$ and $\\text{cm}^3$ in $\\bar{\\phi} = R_{f,\\text{tot}}/(\\Sigma_f V)$.\n- Plugging hours or days into the Way-Wigner formula instead of seconds.\n\n## Sanity check\n- A $1{,}000\\text{ MW}_e$ PWR consumes $\\sim 3.7\\text{ kg/day}$ of $^{235}\\text{U}$ at $\\bar{\\phi} \\sim 10^{13}\\text{ n/(cm}^2\\cdot\\text{s)}$.\n- A $+50\\text{ pcm}$ step in $^{235}\\text{U}$ gives $T \\approx 150\\text{ s}$; PWR $T_{\\text{CL}} < 2{,}600{}^\\circ\\text{C}$ and $\\text{DNBR} \\ge 1.30$.\n- Way-Wigner $P_d/P_0$ is $\\sim 2.7\\%$ at 1 min, $\\sim 1.1\\%$ at 1 h, and $\\sim 0.5\\%$ at 24 h; Gen III+ LCOE at 90% CF is $\\sim \\$80$ to $\\$110/\\text{MWh}$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "NEAF1",
+          "type": "recall",
+          "ask": "Recoverable energy per $^{235}\\text{U}$ fission ($E_f$) and total fission rate ($R_{f,\\text{tot}}$) from core thermal power $P_{\\text{th}}$",
+          "reveal": "$$E_f \\approx 200\\text{ MeV} = 3.204 \\times 10^{-11}\\text{ J/fission}, \\qquad R_{f,\\text{tot}} = \\frac{P_{\\text{th}}}{E_f} \\approx \\left(3.121 \\times 10^{10}\\text{ \\frac{fissions}{s\\cdot W}}\\right) P_{\\text{th}}$$ with $P_{\\text{th}} = P_e / \\eta_{\\text{th}}$ in watts."
+        },
+        {
+          "id": "NEAF2",
+          "type": "recall",
+          "ask": "Mass rate of $^{235}\\text{U}$ fissioned and total $^{235}\\text{U}$ consumed (including radiative capture ratio $\\alpha$)",
+          "reveal": "$$\\dot{m}_{235,\\text{fiss}} = \\frac{R_{f,\\text{tot}}}{N_A} M_{235}, \\qquad \\dot{m}_{235,\\text{cons}} = (1 + \\alpha)\\dot{m}_{235,\\text{fiss}}$$ with $\\alpha = \\sigma_\\gamma / \\sigma_f \\approx 0.169$, giving $1.05\\text{ g/MWd}_{\\text{th}}$ fissioned and $1.23\\text{ g/MWd}_{\\text{th}}$ consumed."
+        },
+        {
+          "id": "NEAF3",
+          "type": "recall",
+          "ask": "Macroscopic cross-section ($\\Sigma$), mean free path ($\\lambda$), volumetric reaction rate ($R$), and core thermal power from neutron flux ($\\bar{\\phi}$)",
+          "reveal": "$$\\Sigma = N\\sigma = \\frac{\\rho N_A}{M}\\sigma, \\qquad \\lambda = \\frac{1}{\\Sigma}, \\qquad R = \\Sigma\\phi, \\qquad P_{\\text{th}} = E_f \\Sigma_f \\bar{\\phi} V$$ with $1\\text{ b} = 10^{-24}\\text{ cm}^2$, $\\Sigma$ in $\\text{cm}^{-1}$, $\\bar{\\phi}$ in $\\text{n/(cm}^2\\cdot\\text{s)}$, and $V$ in $\\text{cm}^3$."
+        },
+        {
+          "id": "NEAF4",
+          "type": "recall",
+          "ask": "Average logarithmic energy decrement per collision ($\\xi$) and moderating ratio ($\\text{MR}$)",
+          "reveal": "$$\\xi = 1 + \\frac{\\alpha_c \\ln \\alpha_c}{1 - \\alpha_c}, \\qquad \\alpha_c = \\left(\\frac{A - 1}{A + 1}\\right)^2, \\qquad \\text{MR} = \\frac{\\xi \\Sigma_s}{\\Sigma_a}$$ (collisions from $2\\text{ MeV}$ to $0.0253\\text{ eV}$ is approximately $18.2 / \\xi$)."
+        },
+        {
+          "id": "NEAF5",
+          "type": "recall",
+          "ask": "Four-factor ($k_\\infty$) and six-factor ($k_{\\text{eff}}$) criticality formulas",
+          "reveal": "$$k_\\infty = \\eta \\varepsilon p f, \\qquad k_{\\text{eff}} = k_\\infty P_{\\text{FNL}} P_{\\text{TNL}} = \\eta \\varepsilon p f P_{\\text{FNL}} P_{\\text{TNL}}$$ where $k_{\\text{eff}} = 1$ is critical."
+        },
+        {
+          "id": "NEAF6",
+          "type": "recall",
+          "ask": "Reactivity ($\\rho$) in dimensionless form, pcm, and dollars (\\$)",
+          "reveal": "$$\\rho = \\frac{k_{\\text{eff}} - 1}{k_{\\text{eff}}}, \\qquad \\rho_{\\text{pcm}} = 10^5 \\rho, \\qquad \\rho_{\\$} = \\frac{\\rho}{\\beta_{\\text{eff}}}$$ with $\\beta_{\\text{eff}} \\approx 0.0065$ for $^{235}\\text{U}$ and $0.0021$ for $^{239}\\text{Pu}$."
+        },
+        {
+          "id": "NEAF7",
+          "type": "recall",
+          "ask": "One-group delayed-neutron stable reactor period ($T$), power transient $P(t)$, and doubling time ($t_2$)",
+          "reveal": "$$T \\approx \\frac{\\beta_{\\text{eff}} - \\rho}{\\lambda_{\\text{eff}} \\rho} \\quad (\\rho \\ll \\beta_{\\text{eff}}), \\qquad P(t) = P_0 e^{t/T}, \\qquad t_2 = T \\ln 2 \\approx 0.693 T$$ with $\\lambda_{\\text{eff}} \\approx 0.08\\text{ s}^{-1}$."
+        },
+        {
+          "id": "NEAF8",
+          "type": "recall",
+          "ask": "Linear heat generation rate ($q'$), cladding surface heat flux ($q''$), and Departure from Nucleate Boiling Ratio (DNBR)",
+          "reveal": "$$q' = q''' \\pi R_f^2, \\qquad q'' = \\frac{q'}{2\\pi R_o}, \\qquad \\text{DNBR} = \\frac{q''_{\\text{CHF}}}{q''_{\\text{actual}}} \\ge 1.30$$ with $q'$ in W/m and $q''$ in $\\text{W/m}^2$."
+        },
+        {
+          "id": "NEAF9",
+          "type": "recall",
+          "ask": "Fuel-pin radial centerline temperature ($T_{\\text{CL}}$) across pellet, helium gap, cladding, and coolant convection",
+          "reveal": "$$T_{\\text{CL}} - T_\\infty = q'\\left[\\frac{1}{4\\pi k_f} + \\frac{1}{2\\pi R_f h_g} + \\frac{\\ln(R_o / R_i)}{2\\pi k_c} + \\frac{1}{2\\pi R_o h_\\infty}\\right]$$ with $q'$ in W/m, radii in m, $k$ in $\\text{W/(m}\\cdot\\text{K)}$, and $h$ in $\\text{W/(m}^2\\cdot\\text{K)}$."
+        },
+        {
+          "id": "NEAF10",
+          "type": "recall",
+          "ask": "Uranium enrichment feed-to-product ratio ($F/P$), tails-to-product ratio ($T/P$), and fuel burnup ($B$)",
+          "reveal": "$$\\frac{F}{P} = \\frac{x_p - x_t}{x_f - x_t}, \\qquad \\frac{T}{P} = \\frac{F}{P} - 1, \\qquad B = \\frac{P_{\\text{th}} \\Delta t_{\\text{EFPD}}}{m_{\\text{U,init}}}$$ with $x_f = 0.00711$ for natural uranium and $B$ in $\\text{MWd/tU}$ or $\\text{GWd/tU}$."
+        },
+        {
+          "id": "NEAF11",
+          "type": "recall",
+          "ask": "Way-Wigner post-SCRAM decay heat correlation and emergency boil-off makeup water flow rate",
+          "reveal": "$$\\frac{P_d(t)}{P_0} = 0.066\\left[t^{-0.2} - (t + t_0)^{-0.2}\\right], \\qquad \\dot{m}_{\\text{boil}} = \\frac{P_d(t)}{h_{fg}}$$ with both shutdown time $t$ and prior run duration $t_0$ in **seconds**."
+        },
+        {
+          "id": "NEAF12",
+          "type": "recall",
+          "ask": "D-T fusion reaction with product energies, Lawson ignition triple product, and nuclear LCOE with Capital Recovery Factor (CRF)",
+          "reveal": "$${}^2_1\\text{H} + {}^3_1\\text{H} \\to {}^4_2\\text{He}\\,(3.5\\text{ MeV}) + {}^1_0\\text{n}\\,(14.1\\text{ MeV})\\;(Q = 17.6\\text{ MeV}), \\qquad n T \\tau_E \\ge 3 \\times 10^{21}\\text{ keV}\\cdot\\text{s/m}^3$$ $$\\text{LCOE} = \\frac{(\\text{CRF}\\cdot C_{\\text{cap}} + C_{\\text{O\\&M,fix}})\\times 1{,}000}{8{,}760\\cdot \\text{CF}} + C_{\\text{O\\&M,var}} + C_{\\text{fuel}} + C_{\\text{decom}}, \\qquad \\text{CRF} = \\frac{i(1+i)^n}{(1+i)^n - 1}$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "NEAP1",
+          "type": "numeric",
+          "vars": {
+            "Pe": {
+              "pick": [
+                600,
+                800,
+                900,
+                1000,
+                1100,
+                1200,
+                1400
+              ]
+            },
+            "eta_pct": {
+              "min": 31,
+              "max": 36,
+              "step": 1
+            },
+            "V_m3": {
+              "min": 24,
+              "max": 42,
+              "step": 2
+            },
+            "Sig_f": {
+              "min": 0.07,
+              "max": 0.105,
+              "step": 0.005
+            },
+            "CF_pct": {
+              "pick": [
+                85,
+                88,
+                90,
+                92,
+                95
+              ]
+            }
+          },
+          "calc": {
+            "eta": "eta_pct / 100",
+            "Pth_MW": "Pe / eta",
+            "Ef": "200 * 1.6022 * 10^(-13)",
+            "Rf_e19": "(Pth_MW * 10^6 / Ef) / 10^19",
+            "m_fiss_day": "(Rf_e19 * 10^19 * 86400 / (6.0221 * 10^23)) * 235.04 / 1000",
+            "m_cons_day": "1.169 * m_fiss_day",
+            "EFPD": "540 * (CF_pct / 100)",
+            "m_cycle": "m_cons_day * EFPD",
+            "phi_e13": "(Rf_e19 * 10^19 / (Sig_f * V_m3 * 10^6)) / 10^13"
+          },
+          "ensure": [
+            "Pth_MW > 1500",
+            "Pth_MW < 5000",
+            "phi_e13 > 1.0",
+            "phi_e13 < 10.0"
+          ],
+          "stem": "A pressurized water reactor delivers {{Pe}} $\\text{MW}_e$ at a net thermal efficiency of {{eta_pct}}%. Its active core has a volume of {{V_m3}} $\\text{m}^3$ and a core-averaged macroscopic fission cross-section $\\Sigma_f = {{Sig_f:3}}\\text{ cm}^{-1}$. Take $E_f = 200\\text{ MeV/fission}$, thermal capture-to-fission ratio $\\alpha = 0.169$, $N_A = 6.0221 \\times 10^{23}\\text{ atoms/mol}$, and $M_{235} = 235.04\\text{ g/mol}$. The plant runs an 18-month (540-day) refueling cycle at a {{CF_pct}}% capacity factor.",
+          "parts": [
+            {
+              "ask": "Find the reactor thermal power $P_{\\text{th}}$ (in $\\text{MW}_{\\text{th}}$) and total fission rate $R_{f,\\text{tot}}$ (in $10^{19}\\text{ fissions/s}$).",
+              "hint": "$P_{\\text{th}} = P_e / \\eta_{\\text{th}}$ and $R_{f,\\text{tot}} = P_{\\text{th}}(\\text{W}) / E_f$ with $E_f = 3.2044 \\times 10^{-11}\\text{ J}$.",
+              "work": "$P_{\\text{th}} = {{Pe}} / ({{eta:2}}) = {{Pth_MW:1}}\\text{ MW}_{\\text{th}}$; $R_{f,\\text{tot}} = ({{Pth_MW:1}} \\times 10^6) / (3.2044 \\times 10^{-11}) = {{Rf_e19:2}} \\times 10^{19}\\text{ fissions/s}$.",
+              "answers": [
+                {
+                  "label": "P_th",
+                  "value": "Pth_MW",
+                  "unit": "MW_th",
+                  "dp": 1
+                },
+                {
+                  "label": "R_f,tot",
+                  "value": "Rf_e19",
+                  "unit": "10^19 fissions/s",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the daily total $^{235}\\text{U}$ mass consumed (in kg/day) and the total $^{235}\\text{U}$ consumed over the 540-day cycle (in kg).",
+              "hint": "$\\dot{m}_{\\text{fiss}} = (R_{f,\\text{tot}} \\times 86{,}400 / N_A) M_{235}$, then multiply by $(1 + \\alpha) = 1.169$ and by $\\text{EFPD} = 540 \\times \\text{CF}$.",
+              "work": "$\\dot{m}_{\\text{fiss}} = {{m_fiss_day:2}}\\text{ kg/day}$; $\\dot{m}_{\\text{cons}} = 1.169({{m_fiss_day:2}}) = {{m_cons_day:2}}\\text{ kg/day}$; $m_{\\text{cycle}} = ({{m_cons_day:2}})({{EFPD:1}}) = {{m_cycle:0}}\\text{ kg}$.",
+              "answers": [
+                {
+                  "label": "m_dot_cons",
+                  "value": "m_cons_day",
+                  "unit": "kg/day",
+                  "dp": 2
+                },
+                {
+                  "label": "m_cycle",
+                  "value": "m_cycle",
+                  "unit": "kg",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Find the core-averaged thermal neutron flux $\\bar{\\phi}$ (in $10^{13}\\text{ n/(cm}^2\\cdot\\text{s)}$).",
+              "hint": "Convert $V$ to $\\text{cm}^3$ ($1\\text{ m}^3 = 10^6\\text{ cm}^3$) and use $\\bar{\\phi} = R_{f,\\text{tot}} / (\\Sigma_f V)$.",
+              "work": "$\\bar{\\phi} = ({{Rf_e19:2}} \\times 10^{19}) / ({{Sig_f:3}} \\times {{V_m3}} \\times 10^6) = {{phi_e13:2}} \\times 10^{13}\\text{ n/(cm}^2\\cdot\\text{s)}$.",
+              "answers": [
+                {
+                  "label": "phi_bar",
+                  "value": "phi_e13",
+                  "unit": "10^13 n/(cm^2*s)",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "NEAP2",
+          "type": "numeric",
+          "vars": {
+            "eta": {
+              "min": 1.62,
+              "max": 1.8,
+              "step": 0.03
+            },
+            "eps": {
+              "pick": [
+                1.02,
+                1.03,
+                1.04,
+                1.05
+              ]
+            },
+            "p_res": {
+              "min": 0.84,
+              "max": 0.89,
+              "step": 0.01
+            },
+            "f_util": {
+              "min": 0.7,
+              "max": 0.78,
+              "step": 0.02
+            },
+            "P_FNL": {
+              "pick": [
+                0.96,
+                0.97,
+                0.98
+              ]
+            },
+            "P_TNL": {
+              "pick": [
+                0.97,
+                0.98,
+                0.99
+              ]
+            },
+            "rho_step_pcm": {
+              "min": 30,
+              "max": 120,
+              "step": 5
+            },
+            "t_sec": {
+              "pick": [
+                30,
+                45,
+                60,
+                90
+              ]
+            }
+          },
+          "calc": {
+            "k_inf": "eta * eps * p_res * f_util",
+            "k_eff": "k_inf * P_FNL * P_TNL",
+            "rho_init_pcm": "((k_eff - 1) / k_eff) * 10^5",
+            "rho_step": "rho_step_pcm * 10^(-5)",
+            "rho_cents": "(rho_step / 0.0065) * 100",
+            "T_period": "(0.0065 - rho_step) / (0.08 * rho_step)",
+            "t_double": "T_period * ln(2)",
+            "P_ratio": "exp(t_sec / T_period)"
+          },
+          "ensure": [
+            "k_eff > 1.002",
+            "k_eff < 1.15",
+            "T_period > 30",
+            "P_ratio < 5.0"
+          ],
+          "stem": "A thermal $^{235}\\text{U}$ reactor lattice has $\\eta = {{eta:2}}$, $\\varepsilon = {{eps:2}}$, $p = {{p_res:2}}$, $f = {{f_util:2}}$, $P_{\\text{FNL}} = {{P_FNL:2}}$, and $P_{\\text{TNL}} = {{P_TNL:2}}$. After control rods bring the reactor to exact criticality ($k_{\\text{eff}} = 1.0000$), an operator withdraws a rod bank slightly to insert $+{{rho_step_pcm}}\\text{ pcm}$ of reactivity. Take $\\beta_{\\text{eff}} = 0.0065$ and $\\lambda_{\\text{eff}} = 0.08\\text{ s}^{-1}$.",
+          "parts": [
+            {
+              "ask": "Find $k_\\infty$, $k_{\\text{eff}}$, and the initial excess reactivity $\\rho_{\\text{init}}$ in pcm.",
+              "hint": "$k_\\infty = \\eta \\varepsilon p f$, $k_{\\text{eff}} = k_\\infty P_{\\text{FNL}} P_{\\text{TNL}}$, and $\\rho_{\\text{pcm}} = 10^5 (k_{\\text{eff}} - 1)/k_{\\text{eff}}$.",
+              "work": "$k_\\infty = ({{eta:2}})({{eps:2}})({{p_res:2}})({{f_util:2}}) = {{k_inf:4}}$; $k_{\\text{eff}} = ({{k_inf:4}})({{P_FNL:2}})({{P_TNL:2}}) = {{k_eff:4}}$; $\\rho_{\\text{init}} = 10^5({{k_eff:4}} - 1)/{{k_eff:4}} = {{rho_init_pcm:0}}\\text{ pcm}$.",
+              "answers": [
+                {
+                  "label": "k_inf",
+                  "value": "k_inf",
+                  "unit": "",
+                  "dp": 4
+                },
+                {
+                  "label": "k_eff",
+                  "value": "k_eff",
+                  "unit": "",
+                  "dp": 4
+                },
+                {
+                  "label": "rho_init",
+                  "value": "rho_init_pcm",
+                  "unit": "pcm",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "For the $+{{rho_step_pcm}}\\text{ pcm}$ insertion, find the reactivity in cents and the stable reactor period $T$ (in s).",
+              "hint": "$\\rho_{\\text{cents}} = 100 \\rho / \\beta_{\\text{eff}}$ and $T = (\\beta_{\\text{eff}} - \\rho)/(\\lambda_{\\text{eff}} \\rho)$.",
+              "work": "$\\rho = {{rho_step_pcm}} \\times 10^{-5}$; $\\rho_{\\text{cents}} = 100(\\rho/0.0065) = {{rho_cents:2}}\\text{ cents}$; $T = (0.0065 - \\rho)/(0.08\\rho) = {{T_period:1}}\\text{ s}$.",
+              "answers": [
+                {
+                  "label": "rho_cents",
+                  "value": "rho_cents",
+                  "unit": "cents",
+                  "dp": 2
+                },
+                {
+                  "label": "T",
+                  "value": "T_period",
+                  "unit": "s",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the power doubling time $t_2$ (in s) and the power ratio $P({{t_sec}}\\text{ s})/P_0$.",
+              "hint": "$t_2 = T \\ln 2$ and $P(t)/P_0 = e^{t/T}$.",
+              "work": "$t_2 = ({{T_period:1}})\\ln 2 = {{t_double:1}}\\text{ s}$; $P({{t_sec}})/P_0 = e^{ {{t_sec}}/{{T_period:1}} } = {{P_ratio:3}}$.",
+              "answers": [
+                {
+                  "label": "t_2",
+                  "value": "t_double",
+                  "unit": "s",
+                  "dp": 1
+                },
+                {
+                  "label": "P(t)/P_0",
+                  "value": "P_ratio",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "NEAP3",
+          "type": "numeric",
+          "vars": {
+            "qp_kW": {
+              "min": 26.0,
+              "max": 44.0,
+              "step": 1.0
+            },
+            "kf": {
+              "pick": [
+                2.6,
+                2.8,
+                3.0,
+                3.2
+              ]
+            },
+            "hg": {
+              "pick": [
+                5000,
+                6000,
+                7000,
+                8000
+              ]
+            },
+            "T_inf": {
+              "min": 295,
+              "max": 320,
+              "step": 5
+            },
+            "h_inf": {
+              "pick": [
+                28000,
+                32000,
+                36000,
+                40000
+              ]
+            },
+            "q_chf": {
+              "min": 2.2,
+              "max": 2.8,
+              "step": 0.1
+            }
+          },
+          "calc": {
+            "qp": "qp_kW * 1000",
+            "Rf": "0.00410",
+            "Ri": "0.00418",
+            "Ro": "0.00475",
+            "kc": "16.0",
+            "dT_conv": "qp / (2 * pi * Ro * h_inf)",
+            "dT_clad": "qp * ln(Ro / Ri) / (2 * pi * kc)",
+            "dT_gap": "qp / (2 * pi * Rf * hg)",
+            "dT_fuel": "qp / (4 * pi * kf)",
+            "T_co": "T_inf + dT_conv",
+            "T_CL": "T_co + dT_clad + dT_gap + dT_fuel",
+            "q_flux_MW": "(qp / (2 * pi * Ro)) / 10^6",
+            "DNBR": "q_chf / q_flux_MW"
+          },
+          "ensure": [
+            "T_CL < 2450",
+            "DNBR >= 1.35"
+          ],
+          "stem": "A PWR fuel rod operates at a linear heat generation rate $q' = {{qp_kW:1}}\\text{ kW/m}$. The $\\text{UO}_2$ pellet has radius $R_f = 4.10\\text{ mm}$ and thermal conductivity $k_f = {{kf:1}}\\text{ W/(m}\\cdot\\text{K)}$. The helium gap has conductance $h_g = {{hg}}\\text{ W/(m}^2\\cdot\\text{K)}$. The Zircaloy-4 cladding has $R_i = 4.18\\text{ mm}$, $R_o = 4.75\\text{ mm}$, and $k_c = 16.0\\text{ W/(m}\\cdot\\text{K)}$. Pressurized coolant at $T_\\infty = {{T_inf}}{}^\\circ\\text{C}$ has $h_\\infty = {{h_inf}}\\text{ W/(m}^2\\cdot\\text{K)}$ and a local Critical Heat Flux $q''_{\\text{CHF}} = {{q_chf:2}}\\text{ MW/m}^2$.",
+          "parts": [
+            {
+              "ask": "Find the outer cladding surface temperature $T_{co}$ and the fuel centerline temperature $T_{\\text{CL}}$ (both in ${}^\\circ\\text{C}$).",
+              "hint": "Add $\\Delta T_{\\text{conv}} = q'/(2\\pi R_o h_\\infty)$ to $T_\\infty$ for $T_{co}$, then add $\\Delta T_{\\text{clad}}$, $\\Delta T_{\\text{gap}}$, and $\\Delta T_{\\text{fuel}} = q'/(4\\pi k_f)$.",
+              "work": "$\\Delta T_{\\text{conv}} = {{dT_conv:1}}{}^\\circ\\text{C} \\Rightarrow T_{co} = {{T_co:1}}{}^\\circ\\text{C}$; $\\Delta T_{\\text{clad}} = {{dT_clad:1}}{}^\\circ\\text{C}$, $\\Delta T_{\\text{gap}} = {{dT_gap:1}}{}^\\circ\\text{C}$, $\\Delta T_{\\text{fuel}} = {{dT_fuel:1}}{}^\\circ\\text{C} \\Rightarrow T_{\\text{CL}} = {{T_CL:1}}{}^\\circ\\text{C}$.",
+              "answers": [
+                {
+                  "label": "T_co",
+                  "value": "T_co",
+                  "unit": "degC",
+                  "dp": 1
+                },
+                {
+                  "label": "T_CL",
+                  "value": "T_CL",
+                  "unit": "degC",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the cladding surface heat flux $q''$ (in $\\text{MW/m}^2$) and the Departure from Nucleate Boiling Ratio (DNBR).",
+              "hint": "$q'' = q' / (2\\pi R_o)$ and $\\text{DNBR} = q''_{\\text{CHF}} / q''$.",
+              "work": "$q'' = {{qp:0}} / (2\\pi \\times 0.00475) = {{q_flux_MW:3}}\\text{ MW/m}^2$; $\\text{DNBR} = {{q_chf:2}} / {{q_flux_MW:3}} = {{DNBR:2}}$.",
+              "answers": [
+                {
+                  "label": "q''",
+                  "value": "q_flux_MW",
+                  "unit": "MW/m^2",
+                  "dp": 3
+                },
+                {
+                  "label": "DNBR",
+                  "value": "DNBR",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "NEAP4",
+          "type": "numeric",
+          "vars": {
+            "P_tU": {
+              "min": 18.0,
+              "max": 34.0,
+              "step": 1.0
+            },
+            "xp_pct": {
+              "min": 3.5,
+              "max": 5.0,
+              "step": 0.25
+            },
+            "xt_pct": {
+              "pick": [
+                0.2,
+                0.22,
+                0.25,
+                0.28,
+                0.3
+              ]
+            }
+          },
+          "calc": {
+            "xf": "0.00711",
+            "xp": "xp_pct / 100",
+            "xt": "xt_pct / 100",
+            "FP_ratio": "(xp - xt) / (xf - xt)",
+            "F_tU": "FP_ratio * P_tU",
+            "T_tU": "F_tU - P_tU"
+          },
+          "ensure": [
+            "FP_ratio > 5.0",
+            "FP_ratio < 15.0",
+            "T_tU > 50"
+          ],
+          "stem": "A PWR reload batch requires {{P_tU:1}} metric tons of {{xp_pct:2}}% enriched uranium ($x_p = {{xp:4}}$). The enrichment cascade is fed with natural uranium ($x_f = 0.00711$) and discharges depleted uranium tails at an assay of {{xt_pct:2}}% ($x_t = {{xt:4}}$).",
+          "parts": [
+            {
+              "ask": "Find the feed-to-product mass ratio $F/P$.",
+              "hint": "$F/P = (x_p - x_t) / (x_f - x_t)$.",
+              "work": "$F/P = ({{xp:4}} - {{xt:4}}) / (0.00711 - {{xt:4}}) = {{FP_ratio:3}}$.",
+              "answers": [
+                {
+                  "label": "F/P",
+                  "value": "FP_ratio",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the required natural uranium feed $F$ and depleted uranium tails $T$ (both in metric tons).",
+              "hint": "$F = (F/P) P$ and $T = F - P$.",
+              "work": "$F = ({{FP_ratio:3}})({{P_tU:1}}) = {{F_tU:1}}\\text{ t}$; $T = {{F_tU:1}} - {{P_tU:1}} = {{T_tU:1}}\\text{ t}$.",
+              "answers": [
+                {
+                  "label": "F",
+                  "value": "F_tU",
+                  "unit": "tU",
+                  "dp": 1
+                },
+                {
+                  "label": "T",
+                  "value": "T_tU",
+                  "unit": "tU",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "NEAP5",
+          "type": "numeric",
+          "vars": {
+            "Pe": {
+              "pick": [
+                150,
+                200,
+                250,
+                300,
+                350
+              ]
+            },
+            "eta_smr_pct": {
+              "pick": [
+                31,
+                32,
+                33,
+                34
+              ]
+            },
+            "eta_vhtr_pct": {
+              "pick": [
+                44,
+                45,
+                46,
+                48,
+                50
+              ]
+            },
+            "dT_cw": {
+              "pick": [
+                8,
+                10,
+                12
+              ]
+            },
+            "CF_pct": {
+              "pick": [
+                85,
+                88,
+                90,
+                92
+              ]
+            }
+          },
+          "calc": {
+            "Pth_smr": "Pe / (eta_smr_pct / 100)",
+            "Pth_vhtr": "Pe / (eta_vhtr_pct / 100)",
+            "Qrej_smr": "Pth_smr - Pe",
+            "Qrej_vhtr": "Pth_vhtr - Pe",
+            "rej_drop_pct": "((Qrej_smr - Qrej_vhtr) / Qrej_smr) * 100",
+            "mcw_smr_m3s": "(Qrej_smr * 1000 / (4.187 * dT_cw)) / 1000",
+            "mcw_vhtr_m3s": "(Qrej_vhtr * 1000 / (4.187 * dT_cw)) / 1000",
+            "m235_smr": "Pth_smr * 365 * (CF_pct / 100) * 0.001230",
+            "m235_vhtr": "Pth_vhtr * 365 * (CF_pct / 100) * 0.001230",
+            "m235_saved": "m235_smr - m235_vhtr"
+          },
+          "ensure": [
+            "eta_vhtr_pct - eta_smr_pct >= 10",
+            "m235_saved > 20"
+          ],
+          "stem": "Compare two {{Pe}} $\\text{MW}_e$ advanced nuclear modules operating at a {{CF_pct}}% annual capacity factor (365 days/yr): an integral water-cooled SMR with net thermal efficiency $\\eta_{\\text{SMR}} = {{eta_smr_pct}}\\%$ and a helium-cooled Gen IV VHTR with $\\eta_{\\text{VHTR}} = {{eta_vhtr_pct}}\\%$. Both reject waste heat to once-through cooling water ($c_p = 4.187\\text{ kJ/(kg}\\cdot\\text{K)}$, $\\rho = 1{,}000\\text{ kg/m}^3$) with a {{dT_cw}} ${}^\\circ\\text{C}$ temperature rise. Take $^{235}\\text{U}$ consumption as $1.230\\text{ g/MWd}_{\\text{th}}$.",
+          "parts": [
+            {
+              "ask": "Find the required core thermal ratings $P_{\\text{th,SMR}}$ and $P_{\\text{th,VHTR}}$ (in $\\text{MW}_{\\text{th}}$).",
+              "hint": "$P_{\\text{th}} = P_e / \\eta_{\\text{th}}$.",
+              "work": "$P_{\\text{th,SMR}} = {{Pe}} / 0.{{eta_smr_pct}} = {{Pth_smr:1}}\\text{ MW}_{\\text{th}}$; $P_{\\text{th,VHTR}} = {{Pe}} / 0.{{eta_vhtr_pct}} = {{Pth_vhtr:1}}\\text{ MW}_{\\text{th}}$.",
+              "answers": [
+                {
+                  "label": "P_th,SMR",
+                  "value": "Pth_smr",
+                  "unit": "MW_th",
+                  "dp": 1
+                },
+                {
+                  "label": "P_th,VHTR",
+                  "value": "Pth_vhtr",
+                  "unit": "MW_th",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the cooling-water flow rate for the VHTR (in $\\text{m}^3/\\text{s}$) and the percentage reduction in waste heat rejection compared with the SMR.",
+              "hint": "$Q_{\\text{rej}} = P_{\\text{th}} - P_e$ and $\\dot{V}_{\\text{cw}} = Q_{\\text{rej}}(\\text{kW}) / (4.187 \\Delta T \\times 1000)$.",
+              "work": "$Q_{\\text{rej,SMR}} = {{Qrej_smr:1}}\\text{ MW}_{\\text{th}}$, $Q_{\\text{rej,VHTR}} = {{Qrej_vhtr:1}}\\text{ MW}_{\\text{th}}$ (reduction $= {{rej_drop_pct:1}}\\%$); $\\dot{V}_{\\text{cw,VHTR}} = {{mcw_vhtr_m3s:2}}\\text{ m}^3/\\text{s}$.",
+              "answers": [
+                {
+                  "label": "V_dot_cw,VHTR",
+                  "value": "mcw_vhtr_m3s",
+                  "unit": "m^3/s",
+                  "dp": 2
+                },
+                {
+                  "label": "Q_rej drop",
+                  "value": "rej_drop_pct",
+                  "unit": "%",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the annual $^{235}\\text{U}$ mass saved by choosing the VHTR over the SMR (in kg/yr).",
+              "hint": "$m_{235} = P_{\\text{th}} \\times 365 \\times \\text{CF} \\times 0.001230\\text{ kg/MWd}_{\\text{th}}$; take the difference.",
+              "work": "$m_{\\text{SMR}} = {{m235_smr:1}}\\text{ kg/yr}$, $m_{\\text{VHTR}} = {{m235_vhtr:1}}\\text{ kg/yr}$; $\\Delta m_{\\text{saved}} = {{m235_saved:1}}\\text{ kg/yr}$.",
+              "answers": [
+                {
+                  "label": "Delta m_235",
+                  "value": "m235_saved",
+                  "unit": "kg/yr",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "NEAP6",
+          "type": "numeric",
+          "vars": {
+            "P0_MW": {
+              "pick": [
+                1800,
+                2400,
+                2700,
+                3000,
+                3400,
+                3800,
+                4200
+              ]
+            },
+            "run_days": {
+              "pick": [
+                180,
+                270,
+                365,
+                500
+              ]
+            },
+            "t_hr": {
+              "pick": [
+                0.5,
+                1.0,
+                2.0,
+                4.0,
+                8.0,
+                12.0,
+                24.0
+              ]
+            }
+          },
+          "calc": {
+            "t0_sec": "run_days * 86400",
+            "t_sec": "t_hr * 3600",
+            "frac": "0.066 * (t_sec^(-0.2) - (t_sec + t0_sec)^(-0.2))",
+            "frac_pct": "frac * 100",
+            "Pd_MW": "frac * P0_MW",
+            "m_boil_kgs": "(Pd_MW * 1000) / 2257",
+            "m_boil_th": "m_boil_kgs * 3.6"
+          },
+          "ensure": [
+            "Pd_MW > 5.0",
+            "Pd_MW < 100.0"
+          ],
+          "stem": "A {{P0_MW}} $\\text{MW}_{\\text{th}}$ PWR scrams after {{run_days}} days of continuous full-power operation. Using the Way-Wigner correlation $P_d(t)/P_0 = 0.066[t^{-0.2} - (t + t_0)^{-0.2}]$, evaluate decay heat at $t = {{t_hr:1}}\\text{ h}$ after shutdown. Take atmospheric latent heat of vaporization $h_{fg} = 2{,}257\\text{ kJ/kg}$.",
+          "parts": [
+            {
+              "ask": "Find the decay heat percentage $P_d/P_0$ (in %) and decay thermal power $P_d$ (in $\\text{MW}_{\\text{th}}$) at $t = {{t_hr:1}}\\text{ h}$.",
+              "hint": "Convert BOTH $t$ and $t_0$ to seconds before plugging into the Way-Wigner formula.",
+              "work": "$t = {{t_sec:0}}\\text{ s}$, $t_0 = {{t0_sec:0}}\\text{ s}$; $P_d/P_0 = 0.066[({{t_sec:0}})^{-0.2} - ({{t_sec:0}} + {{t0_sec:0}})^{-0.2}] = {{frac_pct:2}}\\%$; $P_d = {{Pd_MW:2}}\\text{ MW}_{\\text{th}}$.",
+              "answers": [
+                {
+                  "label": "P_d/P_0",
+                  "value": "frac_pct",
+                  "unit": "%",
+                  "dp": 2
+                },
+                {
+                  "label": "P_d",
+                  "value": "Pd_MW",
+                  "unit": "MW_th",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the minimum emergency makeup water flow rate $\\dot{m}_{\\text{boil}}$ (in kg/s and t/h) to remove this decay heat by atmospheric boiling.",
+              "hint": "$\\dot{m}_{\\text{boil}} = P_d(\\text{kW}) / h_{fg}$ and multiply kg/s by $3.6$ to get t/h.",
+              "work": "$\\dot{m}_{\\text{boil}} = ({{Pd_MW:2}} \\times 1000) / 2257 = {{m_boil_kgs:2}}\\text{ kg/s} = {{m_boil_th:1}}\\text{ t/h}$.",
+              "answers": [
+                {
+                  "label": "m_dot_boil",
+                  "value": "m_boil_kgs",
+                  "unit": "kg/s",
+                  "dp": 2
+                },
+                {
+                  "label": "m_dot_boil",
+                  "value": "m_boil_th",
+                  "unit": "t/h",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "NEAP7",
+          "type": "numeric",
+          "vars": {
+            "Pfus_MW": {
+              "min": 500,
+              "max": 2500,
+              "step": 100
+            }
+          },
+          "calc": {
+            "Q_J": "17.6 * 1.6022 * 10^(-13)",
+            "Rfus_e20": "(Pfus_MW * 10^6 / Q_J) / 10^20",
+            "mD_gday": "(Rfus_e20 * 10^20 * 86400 / (6.0221 * 10^23)) * 2.0141",
+            "mT_gday": "(Rfus_e20 * 10^20 * 86400 / (6.0221 * 10^23)) * 3.0160",
+            "mDT_gday": "mD_gday + mT_gday"
+          },
+          "ensure": [
+            "Rfus_e20 > 1.0",
+            "mDT_gday > 100"
+          ],
+          "stem": "A Deuterium-Tritium (D-T) fusion blanket produces {{Pfus_MW}} $\\text{MW}_{\\text{th}}$ purely from D-T reactions ($Q = 17.6\\text{ MeV}$ per reaction). Take $1\\text{ MeV} = 1.6022 \\times 10^{-13}\\text{ J}$, $N_A = 6.0221 \\times 10^{23}\\text{ mol}^{-1}$, $M_D = 2.0141\\text{ g/mol}$, and $M_T = 3.0160\\text{ g/mol}$.",
+          "parts": [
+            {
+              "ask": "Find the required D-T fusion reaction rate $R_{\\text{fus}}$ (in $10^{20}\\text{ reactions/s}$).",
+              "hint": "$R_{\\text{fus}} = P_{\\text{fus}}(\\text{W}) / Q(\\text{J})$.",
+              "work": "$Q = 17.6 \\times 1.6022 \\times 10^{-13} = 2.820 \\times 10^{-12}\\text{ J}$; $R_{\\text{fus}} = ({{Pfus_MW}} \\times 10^6) / (2.820 \\times 10^{-12}) = {{Rfus_e20:2}} \\times 10^{20}\\text{ s}^{-1}$.",
+              "answers": [
+                {
+                  "label": "R_fus",
+                  "value": "Rfus_e20",
+                  "unit": "10^20 s^-1",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the daily mass consumption of deuterium, tritium, and total D+T fuel (all in g/day).",
+              "hint": "$\\dot{m} = (R_{\\text{fus}} \\times 86{,}400 / N_A) M$.",
+              "work": "$\\dot{m}_D = {{mD_gday:1}}\\text{ g/day}$, $\\dot{m}_T = {{mT_gday:1}}\\text{ g/day}$, $\\dot{m}_{\\text{D+T}} = {{mDT_gday:1}}\\text{ g/day}$.",
+              "answers": [
+                {
+                  "label": "m_dot_D",
+                  "value": "mD_gday",
+                  "unit": "g/day",
+                  "dp": 1
+                },
+                {
+                  "label": "m_dot_T",
+                  "value": "mT_gday",
+                  "unit": "g/day",
+                  "dp": 1
+                },
+                {
+                  "label": "m_dot_D+T",
+                  "value": "mDT_gday",
+                  "unit": "g/day",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "NEAP8",
+          "type": "numeric",
+          "vars": {
+            "C_ov": {
+              "pick": [
+                4500,
+                5000,
+                5500,
+                6000,
+                6500
+              ]
+            },
+            "IDC_pct": {
+              "pick": [
+                18,
+                20,
+                22,
+                25
+              ]
+            },
+            "i_pct": {
+              "pick": [
+                5,
+                6,
+                7,
+                8,
+                9
+              ]
+            },
+            "n_yr": {
+              "pick": [
+                30,
+                40,
+                50
+              ]
+            },
+            "C_fix": {
+              "pick": [
+                100,
+                110,
+                120,
+                130
+              ]
+            },
+            "CF_base_pct": {
+              "pick": [
+                85,
+                88,
+                90,
+                92
+              ]
+            },
+            "CF_part_pct": {
+              "pick": [
+                45,
+                50,
+                55,
+                60
+              ]
+            }
+          },
+          "calc": {
+            "C_cap": "C_ov * (1 + IDC_pct / 100)",
+            "i_rate": "i_pct / 100",
+            "CRF": "(i_rate * (1 + i_rate)^n_yr) / ((1 + i_rate)^n_yr - 1)",
+            "C_var_tot": "2.50 + 7.50 + 1.50",
+            "LCOE_base": "((CRF * C_cap + C_fix) * 1000) / (8760 * (CF_base_pct / 100)) + C_var_tot",
+            "LCOE_part": "((CRF * C_cap + C_fix) * 1000) / (8760 * (CF_part_pct / 100)) + C_var_tot",
+            "pct_inc": "((LCOE_part - LCOE_base) / LCOE_base) * 100"
+          },
+          "ensure": [
+            "LCOE_base > 50",
+            "LCOE_base < 160",
+            "pct_inc > 25"
+          ],
+          "stem": "A proposed Generation III+ nuclear plant has an overnight capital cost of $\\${{C_ov}}/\\text{kW}_e$ plus {{IDC_pct}}% in Interest During Construction (IDC). Take a real discount rate $i = {{i_pct}}\\%$, amortization period $n = {{n_yr}}$ years, fixed O&M $C_{\\text{O\\&M,fix}} = \\${{C_fix}}/(\\text{kW}\\cdot\\text{yr})$, variable O&M $\\$2.50/\\text{MWh}$, nuclear fuel $\\$7.50/\\text{MWh}$, and decommissioning fund $\\$1.50/\\text{MWh}$.",
+          "parts": [
+            {
+              "ask": "Find the total capitalized cost $C_{\\text{cap}}$ (in $\\text{USD/kW}_e$) and the Capital Recovery Factor (CRF).",
+              "hint": "$C_{\\text{cap}} = C_{\\text{overnight}}(1 + \\text{IDC})$ and $\\text{CRF} = \\frac{i(1+i)^n}{(1+i)^n - 1}$.",
+              "work": "$C_{\\text{cap}} = {{C_ov}}(1 + {{IDC_pct}}/100) = {{C_cap:0}}\\text{ USD/kW}_e$; $\\text{CRF} = {{CRF:5}}$.",
+              "answers": [
+                {
+                  "label": "C_cap",
+                  "value": "C_cap",
+                  "unit": "USD/kW_e",
+                  "dp": 0
+                },
+                {
+                  "label": "CRF",
+                  "value": "CRF",
+                  "unit": "",
+                  "dp": 5
+                }
+              ]
+            },
+            {
+              "ask": "Find the LCOE at baseload operation ($\\text{CF} = {{CF_base_pct}}\\%$) and at part-load operation ($\\text{CF} = {{CF_part_pct}}\\%$) (both in USD/MWh).",
+              "hint": "$\\text{LCOE} = \\frac{(\\text{CRF}\\cdot C_{\\text{cap}} + C_{\\text{O\\&M,fix}})\\times 1000}{8760\\cdot\\text{CF}} + 11.50$.",
+              "work": "$\\text{LCOE}_{\\text{base}} = {{LCOE_base:2}}\\text{ USD/MWh}$; $\\text{LCOE}_{\\text{part}} = {{LCOE_part:2}}\\text{ USD/MWh}$ (a {{pct_inc:1}}% increase).",
+              "answers": [
+                {
+                  "label": "LCOE_base",
+                  "value": "LCOE_base",
+                  "unit": "USD/MWh",
+                  "dp": 2
+                },
+                {
+                  "label": "LCOE_part",
+                  "value": "LCOE_part",
+                  "unit": "USD/MWh",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "NEAT1",
+          "type": "recall",
+          "ask": "Fissile nuclide vs. fertile nuclide (with $^{235}\\text{U}$ and $^{238}\\text{U}$)",
+          "reveal": "A **fissile** nuclide ($^{235}\\text{U}$) fissions readily with low-energy thermal neutrons ($0.0253\\text{ eV}$). A **fertile** nuclide ($^{238}\\text{U}$) cannot sustain a thermal chain reaction (fast fission threshold $\\sim 1\\text{ MeV}$) but captures neutrons to breed fissile $^{239}\\text{Pu}$."
+        },
+        {
+          "id": "NEAT2",
+          "type": "recall",
+          "ask": "Radiative capture ($\\alpha = \\sigma_\\gamma / \\sigma_f$) in $^{235}\\text{U}$",
+          "reveal": "Non-fission neutron absorption in $^{235}\\text{U}$ that forms $^{236}\\text{U}$ and emits a gamma ray instead of splitting the nucleus. For thermal neutrons, $\\alpha \\approx 0.169$ ($\\approx 14.5\\%$ of absorptions), raising $^{235}\\text{U}$ consumption from $1.05$ to $1.23\\text{ g/MWd}_{\\text{th}}$."
+        },
+        {
+          "id": "NEAT3",
+          "type": "recall",
+          "ask": "Microscopic cross-section ($\\sigma$), macroscopic cross-section ($\\Sigma$), and neutron flux ($\\phi$)",
+          "reveal": "$\\sigma$ is the effective target area per nucleus ($1\\text{ b} = 10^{-24}\\text{ cm}^2$); $\\Sigma = N\\sigma$ ($\\text{cm}^{-1}$) is interaction probability per unit path length; $\\phi = nv$ ($\\text{n/(cm}^2\\cdot\\text{s)}$) is total neutron path length per unit volume per second."
+        },
+        {
+          "id": "NEAT4",
+          "type": "recall",
+          "ask": "Moderator and Moderating Ratio ($\\text{MR}$)",
+          "reveal": "A light-nucleus material that slows $2\\text{ MeV}$ prompt neutrons to thermal energy with minimal absorption, ranked by $\\text{MR} = \\xi \\Sigma_s / \\Sigma_a$ ($\\text{H}_2\\text{O} = 71$, $\\text{Be} = 143$, graphite $= 192$, $\\text{D}_2\\text{O} = 5{,}670$)."
+        },
+        {
+          "id": "NEAT5",
+          "type": "recall",
+          "ask": "Delayed neutrons and prompt criticality",
+          "reveal": "A small fraction $\\beta$ of fission neutrons ($0.65\\%$ for $^{235}\\text{U}$, $0.21\\%$ for $^{239}\\text{Pu}$) emitted seconds after fission from precursor beta decay, slowing power transients to mechanical timescales. **Prompt criticality** occurs at $\\rho \\ge \\beta_{\\text{eff}}$ ($\\ge \\$1.00$), where prompt neutrons alone sustain a millisecond runaway."
+        },
+        {
+          "id": "NEAT6",
+          "type": "recall",
+          "ask": "Fuel temperature (Doppler) coefficient ($\\alpha_F$) and void coefficient ($\\alpha_V$)",
+          "reveal": "$\\alpha_F < 0$ arises from Doppler broadening of $^{238}\\text{U}$ resonance absorption peaks as fuel heats up, inserting instant negative reactivity. $\\alpha_V$ is the reactivity response to steam voids: negative in LWRs (boiling removes water moderator), positive in graphite-moderated RBMKs."
+        },
+        {
+          "id": "NEAT7",
+          "type": "recall",
+          "ask": "Xenon-135 poisoning and the post-shutdown iodine pit",
+          "reveal": "$^{135}\\text{Xe}$ ($\\sigma_a \\approx 2.6 \\times 10^6\\text{ b}$) forms mainly from $^{135}\\text{I}$ decay ($t_{1/2} = 6.57\\text{ h}$). After shutdown, neutron burnout stops while $^{135}\\text{I}$ keeps decaying into $^{135}\\text{Xe}$, peaking at $8$ to $11\\text{ h}$ (up to $-3{,}000\\text{ pcm}$) and delaying restart $24$ to $40\\text{ h}$."
+        },
+        {
+          "id": "NEAT8",
+          "type": "recall",
+          "ask": "Critical Heat Flux (CHF), Departure from Nucleate Boiling (DNB), and dryout",
+          "reveal": "CHF is the surface heat flux where boiling transitions to an insulating vapor film, causing cladding temperatures to spike rapidly. This boiling crisis is called **DNB** in PWRs and **dryout** in BWRs; cores enforce $\\text{DNBR} \\ge 1.30$."
+        },
+        {
+          "id": "NEAT9",
+          "type": "recall",
+          "ask": "Integral Pressurized Water Reactor (iPWR) SMR and LB-LOCA",
+          "reveal": "An **iPWR SMR** ($\\le 300\\text{ MW}_e$) houses the core, helical steam generators, and pressurizer inside a single pressure vessel, removing large external primary coolant pipes and physically eliminating a **Large-Break Loss-of-Coolant Accident (LB-LOCA)**."
+        },
+        {
+          "id": "NEAT10",
+          "type": "recall",
+          "ask": "Defense-in-Depth and the three physical containment barriers",
+          "reveal": "The IAEA five-level safety philosophy backed by three physical barriers confining fission products: (1) $\\text{UO}_2$ ceramic pellet and Zircaloy cladding, (2) reactor pressure vessel and primary coolant boundary, and (3) steel-lined reinforced concrete containment building."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "NEAC1",
+          "type": "recall",
+          "ask": "Light water slows neutrons in ~18 collisions vs. ~35 for heavy water. Why can CANDU burn natural uranium ($0.711\\%$ $^{235}\\text{U}$) while a PWR cannot?",
+          "reveal": "Hydrogen in light water absorbs far more thermal neutrons than deuterium in heavy water ($\\text{MR} = 71$ vs. $5{,}670$). With natural uranium in light water, hydrogen capture lowers thermal utilization $f$ enough to keep $k_\\infty < 1$."
+        },
+        {
+          "id": "NEAC2",
+          "type": "recall",
+          "ask": "How does a $+150\\text{ pcm}$ reactivity insertion compare in a $^{239}\\text{Pu}$ core ($\\beta_{\\text{eff}} = 0.0021$) versus a $^{235}\\text{U}$ core ($\\beta_{\\text{eff}} = 0.0065$)?",
+          "reveal": "In $^{235}\\text{U}$, $+150\\text{ pcm}$ is only $\\$0.23$ (well below prompt criticality). In $^{239}\\text{Pu}$, it is $0.00150/0.0021 = \\$0.71$, much closer to prompt criticality with a far shorter reactor period."
+        },
+        {
+          "id": "NEAC3",
+          "type": "recall",
+          "ask": "Why does halving a $\\text{UO}_2$ pellet's diameter at fixed linear heat rate $q'$ NOT lower $\\Delta T_{\\text{fuel}} = T_{\\text{CL}} - T_{fo}$?",
+          "reveal": "Uniform cylindrical heat generation gives $\\Delta T_{\\text{fuel}} = q'/(4\\pi k_f)$, which is independent of radius $R_f$. Designers use thinner pins to spread core power across more rods (lowering $q'$ per rod) and increase surface area."
+        },
+        {
+          "id": "NEAC4",
+          "type": "recall",
+          "ask": "Why does a Sodium-Cooled Fast Reactor (SFR) require an intermediate non-radioactive sodium loop?",
+          "reveal": "Primary sodium passing through the core becomes radioactive ($^{24}\\text{Na}$). The intermediate loop isolates radioactive primary sodium from the steam generator so a tube leak and sodium-water reaction cannot release radioactive sodium."
+        },
+        {
+          "id": "NEAC5",
+          "type": "recall",
+          "ask": "If control rods stop fission within 2 seconds during a SCRAM, why did Fukushima Daiichi still suffer core meltdowns hours later?",
+          "reveal": "Stopping fission does not stop **decay heat** from accumulated fission products ($\\sim 6$ to $7\\%$ initially, $\\sim 1\\%$ at 1 hour). When the tsunami caused a Station Blackout (SBO), loss of cooling boiled the cores dry and triggered exothermic Zircaloy-steam oxidation ($\\text{Zr} + 2\\text{H}_2\\text{O} \\to \\text{ZrO}_2 + 2\\text{H}_2$)."
+        },
+        {
+          "id": "NEAC6",
+          "type": "recall",
+          "ask": "Compare the physical root causes of Three Mile Island (1979) and Chernobyl (1986).",
+          "reveal": "Three Mile Island (PWR) was caused by a stuck-open relief valve (PORV) and ambiguous instrumentation that led operators to throttle ECCS, though containment held. Chernobyl (RBMK-1000) suffered a prompt-critical surge from a **positive void coefficient** and graphite-tipped control rods with no pressure containment."
+        },
+        {
+          "id": "NEAC7",
+          "type": "recall",
+          "ask": "Why does a D-T fusion power plant require a lithium blanket surrounding the plasma chamber?",
+          "reveal": "Tritium ($^3\\text{H}$, $t_{1/2} = 12.3\\text{ yr}$) does not occur naturally in commercial quantities. The $14.1\\text{ MeV}$ fusion neutrons strike $^6\\text{Li}$ in the blanket ($^6\\text{Li} + n \\to {}^4\\text{He} + {}^3\\text{H} + 4.8\\text{ MeV}$) to both extract thermal energy and breed fresh tritium fuel."
+        },
+        {
+          "id": "NEAC8",
+          "type": "recall",
+          "ask": "Why is nuclear LCOE highly sensitive to capacity factor, and what are the Philippine PEP 2023-2050 nuclear targets under EO 164?",
+          "reveal": "Capital cost plus IDC and fixed O&M account for $\\sim 85\\%$ of nuclear LCOE (fuel is $<10\\%$), so running at part load sharply raises cost per MWh. Under EO 164 (2022) and PEP 2023-2050, the Philippines targets $1{,}200\\text{ MW}$ by 2032, $2{,}400\\text{ MW}$ by 2035, and $4{,}800\\text{ MW}$ by 2050, contingent on IAEA Milestones Phase 2 and an independent regulator (PhilATOM)."
+        }
+      ]
+    }
+  ]
+}

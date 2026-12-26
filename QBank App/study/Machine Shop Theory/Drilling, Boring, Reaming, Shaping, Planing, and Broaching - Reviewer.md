@@ -3,6 +3,7 @@ type: reviewer
 area: "Machine Design, Materials and Shop Practice"
 subject: Machine Shop Theory
 topic: "Machine tools & operations"
+drill: mshop-drilling-boring-reaming-shaping
 board-subject: MD
 tags:
   - machine-shop-theory

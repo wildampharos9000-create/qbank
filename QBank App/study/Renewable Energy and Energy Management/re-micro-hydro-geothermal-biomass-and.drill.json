@@ -1,0 +1,1195 @@
+{
+  "id": "re-micro-hydro-geothermal-biomass-and",
+  "title": "Micro-hydro, geothermal, biomass & ocean energy",
+  "lesson": "Micro-hydro, geothermal, biomass & ocean energy",
+  "subject": "Renewable Energy and Energy Management",
+  "reviewer": "Micro-hydro, geothermal, biomass & ocean energy - Reviewer",
+  "solvingGuide": "## Spot it\n- Micro-hydro: gross head $h_g$, FDC flow $Q_{80}$ minus $Q_{\\text{env}}$, penstock $L, D, f_D, \\sum K$, valve closure time $t_c$, or ELC ballast dump load.\n- Binary geothermal ORC: liquid brine $\\dot{m}_{\\text{geo}}, T_{\\text{geo,in}}, c_{p,\\text{geo}}$, organic enthalpies ($h_1, h_{2s}, h_3, h_4, h_{4f}$), and pinch-point $\\Delta T_{\\text{pp}}$.\n- Bioenergy: dry ultimate analysis plus moisture $M_{\\text{ar}}$; livestock manure $TS, VS, \\text{HRT}$; or gasifier $\\dot{m}_{\\text{bio}}, \\dot{V}_{\\text{gas}}$, and dry syngas composition.\n- Ocean energy: tidal current $V$ and rotor $D$; irregular wave $H_s, T_e$; or OTEC $T_H, T_C, \\Delta T_{\\text{sw}}, P_{\\text{gross}}$.\n\n## 3-Minute Steps\n1. Micro-hydro: compute $Q = Q_{\\text{river}} - Q_{\\text{env}}$, $v = 4Q/(\\pi D^2)$, $h_f = (f_D L/D + \\sum K)v^2/(2g)$, $h = h_g - h_f$, and $EP = 9.81 Q h e_t e_g$ (kW). For water hammer, find $a$, $t_{\\text{crit}} = 2L/a$, pick rapid ($\\Delta p = \\rho a v$) or slow ($\\Delta h = 2Lv/(gt_c)$), and add $p_{\\text{static}} = \\rho g h_g$.\n2. Binary ORC: set $T_{\\text{geo,pp}} = T_{\\text{evap}} + \\Delta T_{\\text{pp}}$, solve vaporizer first for $\\dot{m}_{\\text{wf}}$, then preheater for $T_{\\text{geo,out}}$ (check silica floor). Use Kelvin in $e_{\\text{geo}}$ for $\\eta_{\\text{II}}$.\n3. Bioenergy: scale dry fractions and $\\text{HHV}_d$ by $(1 - M_{\\text{ar}})$, then subtract $2.442(9H_{\\text{ar}} + M_{\\text{ar}})$ for $\\text{LHV}_{\\text{ar}}$. Divide daily biogas energy by $86{,}400\\text{ s/day}$ or hourly gasifier flow by $3{,}600\\text{ s/h}$ to get kW.\n4. Ocean: use $\\rho_{\\text{sw}} = 1{,}025\\text{ kg/m}^3$ for tidal power, $J = (\\rho_{\\text{sw}} g^2/(64\\pi)) H_s^2 T_e \\approx 0.491 H_s^2 T_e$ (kW/m) for irregular waves, and Kelvin temperatures for OTEC Carnot efficiency.\n\n## Traps\n- Forgetting to subtract environmental flow $Q_{\\text{env}}$ from river flow on an FDC.\n- Using surge pressure alone instead of $p_{\\text{static}} + \\Delta p_{\\text{surge}}$ for maximum valve pressure.\n- Using degrees Celsius inside $\\ln(T_{\\text{in}}/T_0)$ for geothermal exergy or inside OTEC $\\eta_C = 1 - T_C/T_H$.\n- Omitting the $9H_{\\text{ar}}$ combustion-water term in $\\text{LHV}_{\\text{ar}}$, or inverting gasifier $\\text{ER}$ with combustion $\\phi = 1/\\text{ER}$.\n- Using monochromatic $1/(32\\pi)$ instead of irregular $1/(64\\pi)$ with significant wave height $H_s$.\n\n## Sanity check\n- Micro-hydro penstock efficiency $e_p = h/h_g$ is $90\\%$ to $95\\%$; steel wave speed $a$ is $1{,}000$ to $1{,}300\\text{ m/s}$.\n- Binary ORC $\\eta_{\\text{net}}$ is $8\\%$ to $14\\%$ and $\\eta_{\\text{II}}$ is $25\\%$ to $45\\%$; air-blown syngas $\\text{LHV}$ is $4$ to $6\\text{ MJ/Nm}^3$ with $\\eta_{\\text{cg}} = 65\\%$ to $80\\%$.\n- OTEC net efficiency sits at $2.0\\%$ to $2.5\\%$ and requires $2$ to $4\\text{ m}^3/\\text{s}$ of cold seawater per $\\text{MW}_e$ gross.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "MGBOF1",
+          "type": "recall",
+          "ask": "$90^\\circ$ V-notch (Thomson) weir and contracted rectangular weir (Francis) discharge formulas",
+          "reveal": "$$Q_{\\text{V-notch}} = 1.38\\,H^{2.5}, \\qquad Q_{\\text{rect}} = 1.84(b - 0.2H)H^{1.5}$$ with crest head $H$ and width $b$ in $\\text{m}$, giving $Q$ in $\\text{m}^3/\\text{s}$."
+        },
+        {
+          "id": "MGBOF2",
+          "type": "recall",
+          "ask": "Penstock total head loss (Darcy-Weisbach plus minor losses) and micro-hydro electrical power output",
+          "reveal": "$$h_f = \\left(f_D \\frac{L}{D} + \\sum K\\right)\\frac{v^2}{2g}, \\qquad EP = \\gamma Q h\\,e_t e_g = 9.81\\,Q(h_g - h_f)e_t e_g$$ with $Q$ in $\\text{m}^3/\\text{s}$, $h$ in $\\text{m}$, and $EP$ in $\\text{kW}$."
+        },
+        {
+          "id": "MGBOF3",
+          "type": "recall",
+          "ask": "Elastic penstock pressure-wave celerity $a$, critical closure time $t_{\\text{crit}}$, and rapid Joukowsky surge $\\Delta p_J$",
+          "reveal": "$$a = \\sqrt{\\frac{K_w/\\rho}{1 + \\dfrac{K_w D}{E_p e_w}}}, \\qquad t_{\\text{crit}} = \\frac{2L}{a}, \\qquad \\Delta p_J = \\rho a \\Delta v$$ for rapid closure ($t_c \\le t_{\\text{crit}}$), with $a$ in $\\text{m/s}$ and $\\Delta p_J$ in $\\text{Pa}$."
+        },
+        {
+          "id": "MGBOF4",
+          "type": "recall",
+          "ask": "Slow-closure water-hammer pressure head rise ($t_c > 2L/a$)",
+          "reveal": "$$\\Delta h_{\\text{slow}} \\approx \\frac{2 L \\Delta v}{g t_c}, \\qquad \\Delta p_{\\text{slow}} = \\rho g \\Delta h_{\\text{slow}}$$ with $L$ in $\\text{m}$, $\\Delta v$ in $\\text{m/s}$, and closure time $t_c$ in $\\text{s}$."
+        },
+        {
+          "id": "MGBOF5",
+          "type": "recall",
+          "ask": "Electronic Load Controller (ELC) power balance, three-phase resistive dump current, and wye per-phase ballast resistance",
+          "reveal": "$$P_{\\text{dump}} = P_{\\text{gen}} - P_{\\text{consumer}}, \\qquad I_{\\text{dump}} = \\frac{P_{\\text{dump}}}{\\sqrt{3}\\,V_{LL}}, \\qquad R_{\\text{ph}} = \\frac{V_{LL}^2}{P_{\\text{ballast,rated}}}$$ at unity power factor ($\\text{PF} = 1.0$)."
+        },
+        {
+          "id": "MGBOF6",
+          "type": "recall",
+          "ask": "Binary geothermal ORC pinch-point vaporizer balance and preheater reinjection temperature",
+          "reveal": "$$\\dot{Q}_{\\text{vap}} = \\dot{m}_{\\text{geo}} c_{p,\\text{geo}}(T_{\\text{geo,in}} - T_{\\text{geo,pp}}) = \\dot{m}_{\\text{wf}}(h_1 - h_{4f})$$ and $$T_{\\text{geo,out}} = T_{\\text{geo,pp}} - \\frac{\\dot{m}_{\\text{wf}}(h_{4f} - h_4)}{\\dot{m}_{\\text{geo}} c_{p,\\text{geo}}}$$ where $T_{\\text{geo,pp}} = T_{\\text{evap}} + \\Delta T_{\\text{pp}}$."
+        },
+        {
+          "id": "MGBOF7",
+          "type": "recall",
+          "ask": "Geothermal brine specific flow exergy $e_{\\text{geo}}$ and Second-Law utilization efficiency $\\eta_{\\text{II}}$",
+          "reveal": "$$e_{\\text{geo}} \\approx c_{p,\\text{geo}}\\left[(T_{\\text{in}} - T_0) - T_0 \\ln\\left(\\frac{T_{\\text{in}}}{T_0}\\right)\\right], \\qquad \\eta_{\\text{II}} = \\frac{\\dot{W}_{\\text{net}}}{\\dot{m}_{\\text{geo}}\\,e_{\\text{geo}}}$$ with all temperatures in Kelvin ($\\text{K}$) and $e_{\\text{geo}}$ in $\\text{kJ/kg}$."
+        },
+        {
+          "id": "MGBOF8",
+          "type": "recall",
+          "ask": "Biomass dry-to-as-received HHV and as-received LHV equations",
+          "reveal": "$$\\text{HHV}_{\\text{ar}} = \\text{HHV}_d (1 - M_{\\text{ar}}), \\qquad \\text{LHV}_{\\text{ar}} = \\text{HHV}_{\\text{ar}} - 2.442(9 H_{\\text{ar}} + M_{\\text{ar}})$$ in $\\text{MJ/kg}$, where $H_{\\text{ar}} = H_d(1 - M_{\\text{ar}})$ and $h_{fg} = 2.442\\text{ MJ/kg}$ at $25^\\circ\\text{C}$."
+        },
+        {
+          "id": "MGBOF9",
+          "type": "recall",
+          "ask": "Biogas lower heating value and total anaerobic digester volume",
+          "reveal": "$$\\text{LHV}_{\\text{biogas}} = 35.8\\,y_{\\text{CH}_4} \\quad (\\text{MJ/Nm}^3), \\qquad V_{\\text{total}} = \\frac{Q_{\\text{slurry}} \\cdot \\text{HRT}}{f_{\\text{fill}}}$$ with $Q_{\\text{slurry}}$ in $\\text{m}^3/\\text{day}$, $\\text{HRT}$ in days, and active liquid fill fraction $f_{\\text{fill}}$."
+        },
+        {
+          "id": "MGBOF10",
+          "type": "recall",
+          "ask": "Gasifier Equivalence Ratio ($\\text{ER}$), dry producer gas LHV, and Cold Gas Efficiency ($\\eta_{\\text{cg}}$)",
+          "reveal": "$$\\text{ER} = \\frac{(A/F)_{\\text{actual}}}{(A/F)_{\\text{stoich}}} = \\frac{1}{\\phi}, \\qquad \\text{LHV}_{\\text{gas}} = 12.63 y_{\\text{CO}} + 10.78 y_{\\text{H}_2} + 35.80 y_{\\text{CH}_4}, \\qquad \\eta_{\\text{cg}} = \\frac{\\dot{V}_{\\text{gas}}\\,\\text{LHV}_{\\text{gas}}}{\\dot{m}_{\\text{bio}}\\,\\text{LHV}_{\\text{bio}}}$$ with $\\text{LHV}_{\\text{gas}}$ in $\\text{MJ/Nm}^3$."
+        },
+        {
+          "id": "MGBOF11",
+          "type": "recall",
+          "ask": "Tidal stream hydrokinetic turbine electrical power output and deep-water irregular wave power flux $J$",
+          "reveal": "$$P_{\\text{elec}} = \\frac{1}{2}\\rho_{\\text{sw}} A V^3 C_p \\eta_{\\text{dt}} \\quad (\\text{W}), \\qquad J = \\frac{\\rho_{\\text{sw}} g^2}{64\\pi} H_s^2 T_e \\approx 0.491\\,H_s^2 T_e \\quad (\\text{kW/m})$$ with seawater density $\\rho_{\\text{sw}} = 1{,}025\\text{ kg/m}^3$, $H_s$ in $\\text{m}$, and $T_e$ in $\\text{s}$."
+        },
+        {
+          "id": "MGBOF12",
+          "type": "recall",
+          "ask": "Deep-water Airy wavelength $\\lambda$, group velocity $c_g$, and OTEC Carnot and net plant efficiencies",
+          "reveal": "$$\\lambda = \\frac{g T^2}{2\\pi}, \\qquad c_g = \\frac{c}{2} = \\frac{g T}{4\\pi}, \\qquad \\eta_C = 1 - \\frac{T_C}{T_H} \\ (\\text{K}), \\qquad \\eta_{\\text{net}} = \\frac{P_{\\text{gross}} - P_{\\text{parasitic}}}{\\dot{Q}_{\\text{evap}}}$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "MGBOP1",
+          "type": "numeric",
+          "vars": {
+            "hg": {
+              "min": 36.0,
+              "max": 72.0,
+              "step": 2.0
+            },
+            "Q80": {
+              "min": 0.14,
+              "max": 0.26,
+              "step": 0.01
+            },
+            "Qenv": {
+              "min": 0.015,
+              "max": 0.035,
+              "step": 0.005
+            },
+            "L": {
+              "min": 100,
+              "max": 200,
+              "step": 10
+            },
+            "D": {
+              "pick": [
+                0.24,
+                0.26,
+                0.28,
+                0.3,
+                0.32
+              ]
+            },
+            "ew": {
+              "pick": [
+                0.005,
+                0.006,
+                0.007,
+                0.008
+              ]
+            },
+            "fD": {
+              "pick": [
+                0.018,
+                0.02,
+                0.022
+              ]
+            },
+            "sumK": {
+              "pick": [
+                2.0,
+                2.4,
+                2.8,
+                3.2
+              ]
+            },
+            "et": {
+              "pick": [
+                0.76,
+                0.78,
+                0.8
+              ]
+            },
+            "eg": {
+              "pick": [
+                0.86,
+                0.88,
+                0.9
+              ]
+            }
+          },
+          "calc": {
+            "Q": "Q80 - Qenv",
+            "A": "pi * D^2 / 4",
+            "v": "Q / A",
+            "hf": "(fD * L / D + sumK) * v^2 / (2 * 9.81)",
+            "h": "hg - hf",
+            "ep": "h / hg",
+            "WP": "9.81 * Q * h",
+            "EP": "WP * et * eg",
+            "Kw": "2150000000",
+            "Ep": "205000000000",
+            "a": "sqrt((Kw / 1000) / (1 + Kw * D / (Ep * ew)))",
+            "tcrit": "2 * L / a",
+            "pstat": "1000 * 9.81 * hg / 1000",
+            "dpJ": "1000 * a * v / 1000",
+            "pmax": "pstat + dpJ"
+          },
+          "ensure": [
+            "Q >= 0.10",
+            "v >= 1.5",
+            "v <= 4.0",
+            "ep >= 0.85",
+            "ep <= 0.97",
+            "pmax > 1000"
+          ],
+          "stem": "A run-of-river micro-hydro site has gross head $h_g = {{hg:1}}\\text{ m}$, $80\\%$ exceedance river flow $Q_{80} = {{Q80:3}}\\text{ m}^3/\\text{s}$, and environmental flow $Q_{\\text{env}} = {{Qenv:3}}\\text{ m}^3/\\text{s}$. Its welded steel penstock ($E_p = 205\\text{ GPa}$, $K_w = 2.15\\text{ GPa}$, $\\rho = 1{,}000\\text{ kg/m}^3$) has length $L = {{L}}\\text{ m}$, internal diameter $D = {{D:3}}\\text{ m}$, wall thickness $e_w = {{ew:3}}\\text{ m}$, Darcy friction factor $f_D = {{fD:3}}$, and minor-loss sum $\\sum K = {{sumK:1}}$. Turbine efficiency is $e_t = {{et:2}}$ and belt-plus-generator efficiency is $e_g = {{eg:2}}$.",
+          "parts": [
+            {
+              "ask": "Find the net head $h$ (m) and electrical output $EP$ (kW).",
+              "hint": "Subtract $Q_{\\text{env}}$ first, find $v = 4Q/(\\pi D^2)$, then $h = h_g - h_f$ and $EP = 9.81 Q h e_t e_g$.",
+              "work": "$Q = {{Q80:3}} - {{Qenv:3}} = {{Q:3}}\\text{ m}^3/\\text{s}$, $v = {{v:3}}\\text{ m/s}$, $h_f = {{hf:3}}\\text{ m}$, $h = {{hg:1}} - {{hf:3}} = {{h:2}}\\text{ m}$, and $EP = 9.81({{Q:3}})({{h:2}})({{et:2}})({{eg:2}}) = {{EP:2}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "h",
+                  "value": "h",
+                  "unit": "m",
+                  "dp": 2
+                },
+                {
+                  "label": "EP",
+                  "value": "EP",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the pressure-wave celerity $a$ (m/s) and the maximum valve pressure $p_{\\max}$ (kPa) for rapid shutoff ($t_c \\le 2L/a$).",
+              "hint": "Compute $a = \\sqrt{(K_w/\\rho)/(1 + K_w D/(E_p e_w))}$, then $p_{\\max} = \\rho g h_g + \\rho a v$ (convert Pa to kPa).",
+              "work": "$a = {{a:1}}\\text{ m/s}$ ($t_{\\text{crit}} = {{tcrit:3}}\\text{ s}$). $p_{\\text{static}} = {{pstat:1}}\\text{ kPa}$, $\\Delta p_J = \\rho a v = {{dpJ:1}}\\text{ kPa}$, so $p_{\\max} = {{pstat:1}} + {{dpJ:1}} = {{pmax:1}}\\text{ kPa}$.",
+              "answers": [
+                {
+                  "label": "a",
+                  "value": "a",
+                  "unit": "m/s",
+                  "dp": 1
+                },
+                {
+                  "label": "p_max",
+                  "value": "pmax",
+                  "unit": "kPa",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MGBOP2",
+          "type": "numeric",
+          "vars": {
+            "hg": {
+              "min": 35.0,
+              "max": 65.0,
+              "step": 5.0
+            },
+            "Qrated": {
+              "min": 0.12,
+              "max": 0.24,
+              "step": 0.02
+            },
+            "hfRated": {
+              "min": 2.5,
+              "max": 5.5,
+              "step": 0.5
+            },
+            "frac": {
+              "pick": [
+                0.35,
+                0.4,
+                0.45,
+                0.5
+              ]
+            },
+            "etDry": {
+              "pick": [
+                0.73,
+                0.75,
+                0.77
+              ]
+            },
+            "egDry": {
+              "pick": [
+                0.84,
+                0.85,
+                0.86
+              ]
+            },
+            "EP": {
+              "min": 35.0,
+              "max": 75.0,
+              "step": 2.5
+            },
+            "Pcons": {
+              "min": 8.0,
+              "max": 25.0,
+              "step": 1.5
+            },
+            "Vll": {
+              "pick": [
+                380,
+                400,
+                415
+              ]
+            }
+          },
+          "calc": {
+            "Qdry": "frac * Qrated",
+            "hfDry": "hfRated * frac^2",
+            "hDry": "hg - hfDry",
+            "EPdry": "9.81 * Qdry * hDry * etDry * egDry",
+            "Pbal": "1.15 * EP",
+            "Pdump": "EP - Pcons",
+            "Idump": "Pdump * 1000 / (sqrt(3) * Vll)",
+            "Rph": "Vll^2 / (Pbal * 1000)"
+          },
+          "ensure": [
+            "Pdump >= 12",
+            "EPdry > 5",
+            "Rph > 1.0"
+          ],
+          "stem": "A rural micro-hydro plant has gross head $h_g = {{hg:1}}\\text{ m}$, rated flow $Q = {{Qrated:3}}\\text{ m}^3/\\text{s}$, and rated penstock friction loss $h_f = {{hfRated:2}}\\text{ m}$. Its three-phase, ${{Vll}}\\text{ V}$ (line-to-line) synchronous generator is rated at $EP = {{EP:1}}\\text{ kW}$ and regulated by an Electronic Load Controller (ELC) with a wye-connected resistive ballast bank sized at $115\\%$ of rated output.",
+          "parts": [
+            {
+              "ask": "During the dry season, river flow drops to ${{frac:2}}$ of rated flow ($e_{t,\\text{dry}} = {{etDry:2}}$, $e_{g,\\text{dry}} = {{egDry:2}}$). Using $h_f \\propto Q^2$, find the dry-season electrical output $EP_{\\text{dry}}$ (kW).",
+              "hint": "Scale head loss by the square of the flow fraction: $h_{f,\\text{dry}} = h_f \\cdot f^2$, then $h_{\\text{dry}} = h_g - h_{f,\\text{dry}}$.",
+              "work": "$Q_{\\text{dry}} = ({{frac:2}})({{Qrated:3}}) = {{Qdry:4}}\\text{ m}^3/\\text{s}$, $h_{f,\\text{dry}} = {{hfRated:2}}({{frac:2}})^2 = {{hfDry:3}}\\text{ m}$, $h_{\\text{dry}} = {{hDry:2}}\\text{ m}$, and $EP_{\\text{dry}} = 9.81({{Qdry:4}})({{hDry:2}})({{etDry:2}})({{egDry:2}}) = {{EPdry:2}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "EP_dry",
+                  "value": "EPdry",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "At night during wet-season rated output ($EP = {{EP:1}}\\text{ kW}$), village demand drops to $P_{\\text{consumer}} = {{Pcons:1}}\\text{ kW}$. Find the three-phase dump current $I_{\\text{dump}}$ (A) and the wye per-phase ballast resistance $R_{\\text{ph}}$ ($\\Omega$).",
+              "hint": "$P_{\\text{dump}} = EP - P_{\\text{consumer}}$, $I_{\\text{dump}} = P_{\\text{dump}}/(\\sqrt{3}V_{LL})$, and $R_{\\text{ph}} = V_{LL}^2/(1.15\\,EP)$.",
+              "work": "$P_{\\text{dump}} = {{EP:1}} - {{Pcons:1}} = {{Pdump:2}}\\text{ kW}$, $I_{\\text{dump}} = {{Pdump:2}} \\times 10^3 / (\\sqrt{3} \\times {{Vll}}) = {{Idump:2}}\\text{ A}$. Rated ballast is $P_{\\text{ballast}} = 1.15({{EP:1}}) = {{Pbal:2}}\\text{ kW}$, giving $R_{\\text{ph}} = {{Vll}}^2 / ({{Pbal:2}} \\times 10^3) = {{Rph:2}}\\ \\Omega$.",
+              "answers": [
+                {
+                  "label": "I_dump",
+                  "value": "Idump",
+                  "unit": "A",
+                  "dp": 2
+                },
+                {
+                  "label": "R_ph",
+                  "value": "Rph",
+                  "unit": "ohm",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MGBOP3",
+          "type": "numeric",
+          "vars": {
+            "mgeo": {
+              "min": 60.0,
+              "max": 120.0,
+              "step": 5.0
+            },
+            "Tgin": {
+              "min": 145.0,
+              "max": 175.0,
+              "step": 5.0
+            },
+            "Tevap": {
+              "min": 95.0,
+              "max": 115.0,
+              "step": 5.0
+            },
+            "dTpp": {
+              "pick": [
+                6.0,
+                8.0,
+                10.0
+              ]
+            },
+            "cp": {
+              "pick": [
+                4.2,
+                4.25,
+                4.3
+              ]
+            },
+            "h4f": {
+              "pick": [
+                185.0,
+                195.0,
+                205.0
+              ]
+            },
+            "dhvap": {
+              "pick": [
+                265.0,
+                277.0,
+                285.0
+              ]
+            },
+            "dhis": {
+              "pick": [
+                58.0,
+                63.5,
+                68.0
+              ]
+            },
+            "h3": {
+              "pick": [
+                18.5,
+                20.5,
+                22.5
+              ]
+            },
+            "wp": {
+              "pick": [
+                1.4,
+                1.6,
+                1.8
+              ]
+            },
+            "etat": {
+              "pick": [
+                0.82,
+                0.84,
+                0.86
+              ]
+            },
+            "etag": {
+              "pick": [
+                0.94,
+                0.95,
+                0.96
+              ]
+            },
+            "Waux": {
+              "min": 250,
+              "max": 450,
+              "step": 50
+            }
+          },
+          "calc": {
+            "h1": "h4f + dhvap",
+            "h2s": "h1 - dhis",
+            "h4": "h3 + wp",
+            "Tgpp": "Tevap + dTpp",
+            "Qvap": "mgeo * cp * (Tgin - Tgpp)",
+            "mwf": "Qvap / (h1 - h4f)",
+            "Qpre": "mwf * (h4f - h4)",
+            "Tgout": "Tgpp - Qpre / (mgeo * cp)",
+            "Wt": "mwf * etat * (h1 - h2s)",
+            "Wp": "mwf * wp",
+            "Wnet": "Wt * etag - Wp - Waux",
+            "TinK": "Tgin + 273.15",
+            "T0K": "298.15",
+            "egeo": "cp * ((TinK - T0K) - T0K * ln(TinK / T0K))",
+            "Egeo": "mgeo * egeo",
+            "etaII": "100 * Wnet / Egeo"
+          },
+          "ensure": [
+            "Tgin - Tgpp >= 25",
+            "Tgout >= 72",
+            "Wnet >= 800",
+            "etaII >= 15",
+            "etaII <= 55"
+          ],
+          "stem": "A binary geothermal ORC plant receives $\\dot{m}_{\\text{geo}} = {{mgeo:1}}\\text{ kg/s}$ of pressurized brine at $T_{\\text{geo,in}} = {{Tgin:1}}^\\circ\\text{C}$ ($c_{p,\\text{geo}} = {{cp:2}}\\text{ kJ/kg}\\cdot\\text{K}$). Isopentane evaporates at $T_{\\text{evap}} = {{Tevap:1}}^\\circ\\text{C}$ with pinch-point difference $\\Delta T_{\\text{pp}} = {{dTpp:1}}^\\circ\\text{C}$. Working-fluid properties are $h_{4f} = {{h4f:1}}\\text{ kJ/kg}$, $h_1 = {{h1:1}}\\text{ kJ/kg}$, $h_{2s} = {{h2s:1}}\\text{ kJ/kg}$, $h_3 = {{h3:1}}\\text{ kJ/kg}$, and feed pump work $w_p = {{wp:1}}\\text{ kJ/kg}$. Take $\\eta_t = {{etat:2}}$, $\\eta_g = {{etag:2}}$, auxiliary fan and brine pump load $\\dot{W}_{\\text{aux}} = {{Waux}}\\text{ kW}$, and ambient dead state $T_0 = 25.0^\\circ\\text{C}$ ($298.15\\text{ K}$).",
+          "parts": [
+            {
+              "ask": "Find the working-fluid mass flow rate $\\dot{m}_{\\text{wf}}$ (kg/s) and brine reinjection temperature $T_{\\text{geo,out}}$ ($^\\circ\\text{C}$).",
+              "hint": "Set $T_{\\text{geo,pp}} = T_{\\text{evap}} + \\Delta T_{\\text{pp}}$, solve the vaporizer for $\\dot{m}_{\\text{wf}}$, then solve the preheater with $h_4 = h_3 + w_p$.",
+              "work": "$T_{\\text{geo,pp}} = {{Tgpp:1}}^\\circ\\text{C}$, $\\dot{Q}_{\\text{vap}} = {{Qvap:1}}\\text{ kW}$, $\\dot{m}_{\\text{wf}} = {{Qvap:1}}/({{h1:1}} - {{h4f:1}}) = {{mwf:2}}\\text{ kg/s}$. With $h_4 = {{h4:1}}\\text{ kJ/kg}$, $\\dot{Q}_{\\text{pre}} = {{Qpre:1}}\\text{ kW}$, giving $T_{\\text{geo,out}} = {{Tgout:2}}^\\circ\\text{C}$.",
+              "answers": [
+                {
+                  "label": "m_wf",
+                  "value": "mwf",
+                  "unit": "kg/s",
+                  "dp": 2
+                },
+                {
+                  "label": "T_geo,out",
+                  "value": "Tgout",
+                  "unit": "deg C",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the net electrical power output $\\dot{W}_{\\text{net}}$ (kW) and Second-Law utilization efficiency $\\eta_{\\text{II}}$ (%).",
+              "hint": "$\\dot{W}_{\\text{net}} = \\dot{m}_{\\text{wf}}\\eta_t(h_1 - h_{2s})\\eta_g - \\dot{m}_{\\text{wf}}w_p - \\dot{W}_{\\text{aux}}$, and convert $T_{\\text{geo,in}}$ to Kelvin for $e_{\\text{geo}}$.",
+              "work": "$\\dot{W}_t = {{Wt:1}}\\text{ kW}$, $\\dot{W}_p = {{Wp:1}}\\text{ kW}$, so $\\dot{W}_{\\text{net}} = {{Wnet:1}}\\text{ kW}$. With $T_{\\text{in}} = {{TinK:2}}\\text{ K}$, $e_{\\text{geo}} = {{egeo:2}}\\text{ kJ/kg}$, $\\dot{E}_{\\text{geo}} = {{Egeo:1}}\\text{ kW}$, and $\\eta_{\\text{II}} = {{etaII:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "W_net",
+                  "value": "Wnet",
+                  "unit": "kW",
+                  "dp": 1
+                },
+                {
+                  "label": "eta_II",
+                  "value": "etaII",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MGBOP4",
+          "type": "numeric",
+          "vars": {
+            "Cd": {
+              "pick": [
+                0.45,
+                0.46,
+                0.47,
+                0.48,
+                0.49
+              ]
+            },
+            "Hd": {
+              "pick": [
+                0.056,
+                0.058,
+                0.06,
+                0.062
+              ]
+            },
+            "Od": {
+              "pick": [
+                0.41,
+                0.42,
+                0.43,
+                0.44
+              ]
+            },
+            "Sd": {
+              "pick": [
+                0.001,
+                0.002
+              ]
+            },
+            "HHVd": {
+              "min": 17.6,
+              "max": 19.6,
+              "step": 0.2
+            },
+            "Mar": {
+              "min": 0.3,
+              "max": 0.52,
+              "step": 0.02
+            },
+            "ea": {
+              "pick": [
+                0.25,
+                0.3,
+                0.35,
+                0.4
+              ]
+            }
+          },
+          "calc": {
+            "dryFrac": "1 - Mar",
+            "Car": "Cd * dryFrac",
+            "Har": "Hd * dryFrac",
+            "Oar": "Od * dryFrac",
+            "Sar": "Sd * dryFrac",
+            "HHVar": "HHVd * dryFrac",
+            "LHVar": "HHVar - 2.442 * (9 * Har + Mar)",
+            "Wta": "11.5 * Car + 34.5 * (Har - Oar / 8) + 4.3 * Sar",
+            "Waa": "Wta * (1 + ea)",
+            "eaPct": "ea * 100",
+            "MarPct": "Mar * 100",
+            "CdPct": "Cd * 100",
+            "HdPct": "Hd * 100",
+            "OdPct": "Od * 100",
+            "SdPct": "Sd * 100"
+          },
+          "ensure": [
+            "Cd + Hd + Od + Sd <= 0.995",
+            "LHVar > 5.0",
+            "Wta > 1.5"
+          ],
+          "stem": "Dry sugarcane bagasse has ultimate mass analysis $C = {{CdPct:1}}\\%$, $H = {{HdPct:1}}\\%$, $O = {{OdPct:1}}\\%$, $S = {{SdPct:1}}\\%$ (balance N and ash) and dry higher heating value $\\text{HHV}_d = {{HHVd:2}}\\text{ MJ/kg}$. As received from the mill, its wet-basis moisture content is $M_{\\text{ar}} = {{MarPct:1}}\\%$, and it burns in a stoker boiler with ${{eaPct:0}}\\%$ excess air ($h_{fg} = 2.442\\text{ MJ/kg}$ at $25^\\circ\\text{C}$).",
+          "parts": [
+            {
+              "ask": "Find the as-received higher heating value $\\text{HHV}_{\\text{ar}}$ and lower heating value $\\text{LHV}_{\\text{ar}}$ (MJ/kg).",
+              "hint": "Multiply $\\text{HHV}_d$ and $H_d$ by $(1 - M_{\\text{ar}})$, then subtract $2.442(9 H_{\\text{ar}} + M_{\\text{ar}})$.",
+              "work": "$1 - M_{\\text{ar}} = {{dryFrac:3}}$, $H_{\\text{ar}} = {{Har:4}}$, $\\text{HHV}_{\\text{ar}} = ({{HHVd:2}})({{dryFrac:3}}) = {{HHVar:3}}\\text{ MJ/kg}$, and $\\text{LHV}_{\\text{ar}} = {{HHVar:3}} - 2.442(9 \\times {{Har:4}} + {{Mar:2}}) = {{LHVar:3}}\\text{ MJ/kg}$.",
+              "answers": [
+                {
+                  "label": "HHV_ar",
+                  "value": "HHVar",
+                  "unit": "MJ/kg",
+                  "dp": 3
+                },
+                {
+                  "label": "LHV_ar",
+                  "value": "LHVar",
+                  "unit": "MJ/kg",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the actual combustion air required $W_{aa,\\text{ar}}$ (kg air/kg as-received fuel).",
+              "hint": "Compute $W_{ta,\\text{ar}} = 11.5 C_{\\text{ar}} + 34.5(H_{\\text{ar}} - O_{\\text{ar}}/8) + 4.3 S_{\\text{ar}}$, then multiply by $(1 + \\text{excess air})$.",
+              "work": "$W_{ta,\\text{ar}} = 11.5({{Car:4}}) + 34.5({{Har:4}} - {{Oar:4}}/8) + 4.3({{Sar:5}}) = {{Wta:3}}\\text{ kg/kg}$, so $W_{aa,\\text{ar}} = ({{Wta:3}})(1 + {{ea:2}}) = {{Waa:3}}\\text{ kg air/kg fuel}$.",
+              "answers": [
+                {
+                  "label": "W_aa,ar",
+                  "value": "Waa",
+                  "unit": "kg/kg",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MGBOP5",
+          "type": "numeric",
+          "vars": {
+            "Nhogs": {
+              "min": 1500,
+              "max": 4000,
+              "step": 250
+            },
+            "mHog": {
+              "pick": [
+                4.0,
+                4.5,
+                5.0
+              ]
+            },
+            "TSf": {
+              "pick": [
+                0.16,
+                0.18,
+                0.2
+              ]
+            },
+            "VSf": {
+              "pick": [
+                0.78,
+                0.8,
+                0.82
+              ]
+            },
+            "Ybg": {
+              "pick": [
+                0.38,
+                0.4,
+                0.42,
+                0.45
+              ]
+            },
+            "yCH4": {
+              "pick": [
+                0.58,
+                0.6,
+                0.62,
+                0.64
+              ]
+            },
+            "HRT": {
+              "pick": [
+                20,
+                25,
+                30
+              ]
+            },
+            "ffill": {
+              "pick": [
+                0.75,
+                0.8,
+                0.85
+              ]
+            },
+            "etaEg": {
+              "pick": [
+                0.32,
+                0.34,
+                0.36
+              ]
+            }
+          },
+          "calc": {
+            "mMan": "Nhogs * mHog",
+            "TS": "mMan * TSf",
+            "VS": "TS * VSf",
+            "Vbg": "VS * Ybg",
+            "LHVbg": "yCH4 * 35.8",
+            "Pth": "Vbg * LHVbg * 1000 / 86400",
+            "Pelec": "Pth * etaEg",
+            "Qslurry": "(2 * mMan) / 1020",
+            "Vtot": "Qslurry * HRT / ffill",
+            "TSpct": "TSf * 100",
+            "VSpct": "VSf * 100",
+            "CH4pct": "yCH4 * 100",
+            "fillPct": "ffill * 100",
+            "egPct": "etaEg * 100"
+          },
+          "ensure": [
+            "Vbg > 200",
+            "Pelec > 15",
+            "Vtot > 200"
+          ],
+          "stem": "A ${{Nhogs}}$-head commercial swine farm collects ${{mHog:1}}\\text{ kg/day}$ of fresh manure per hog ($TS = {{TSpct:0}}\\%$ of manure, $VS = {{VSpct:0}}\\%$ of $TS$). Manure is diluted $1:1$ by mass with washdown water (slurry density $\\rho_s = 1{,}020\\text{ kg/m}^3$) and fed to a mesophilic anaerobic digester ($\\text{HRT} = {{HRT}}\\text{ days}$, ${{fillPct:0}}\\%$ active liquid fill). Specific biogas yield is $Y_{\\text{bg}} = {{Ybg:2}}\\text{ Nm}^3/\\text{kg }VS$ containing ${{CH4pct:0}}\\%\\ \\text{CH}_4$ ($\\text{LHV}_{\\text{CH}_4} = 35.8\\text{ MJ/Nm}^3$), feeding a continuous gas engine-generator at $\\eta_{eg} = {{egPct:0}}\\%$.",
+          "parts": [
+            {
+              "ask": "Find the daily biogas volume $\\dot{V}_{\\text{biogas}}$ ($\\text{Nm}^3/\\text{day}$) and continuous electrical power output $P_{\\text{elec}}$ (kW).",
+              "hint": "$VS = m_{\\text{manure}} \\cdot TS \\cdot VS_{\\text{frac}}$, $\\dot{V}_{\\text{biogas}} = VS \\cdot Y_{\\text{bg}}$, and divide daily energy (kJ/day) by $86{,}400\\text{ s/day}$.",
+              "work": "$m_{\\text{manure}} = {{mMan:0}}\\text{ kg/day}$, $VS = {{VS:1}}\\text{ kg/day}$, $\\dot{V}_{\\text{biogas}} = {{Vbg:1}}\\text{ Nm}^3/\\text{day}$. With $\\text{LHV}_{\\text{bg}} = {{LHVbg:2}}\\text{ MJ/Nm}^3$, $P_{\\text{th}} = {{Pth:2}}\\text{ kW}$, and $P_{\\text{elec}} = {{Pelec:2}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "V_biogas",
+                  "value": "Vbg",
+                  "unit": "Nm^3/day",
+                  "dp": 1
+                },
+                {
+                  "label": "P_elec",
+                  "value": "Pelec",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the required total digester volume $V_{\\text{total}}$ ($\\text{m}^3$).",
+              "hint": "With $1:1$ dilution, $m_{\\text{slurry}} = 2 m_{\\text{manure}}$, $Q_{\\text{slurry}} = m_{\\text{slurry}}/\\rho_s$, and $V_{\\text{total}} = Q_{\\text{slurry}} \\cdot \\text{HRT} / f_{\\text{fill}}$.",
+              "work": "$Q_{\\text{slurry}} = 2({{mMan:0}})/1{,}020 = {{Qslurry:2}}\\text{ m}^3/\\text{day}$, so $V_{\\text{total}} = ({{Qslurry:2}})({{HRT}})/({{ffill:2}}) = {{Vtot:1}}\\text{ m}^3$.",
+              "answers": [
+                {
+                  "label": "V_total",
+                  "value": "Vtot",
+                  "unit": "m^3",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MGBOP6",
+          "type": "numeric",
+          "vars": {
+            "mbio": {
+              "min": 120,
+              "max": 260,
+              "step": 20
+            },
+            "LHVbio": {
+              "min": 14.8,
+              "max": 17.2,
+              "step": 0.4
+            },
+            "AFs": {
+              "pick": [
+                5.2,
+                5.4,
+                5.6,
+                5.8
+              ]
+            },
+            "ERtarget": {
+              "min": 0.24,
+              "max": 0.36,
+              "step": 0.02
+            },
+            "VperKg": {
+              "pick": [
+                2.15,
+                2.25,
+                2.3,
+                2.4
+              ]
+            },
+            "yCO": {
+              "pick": [
+                0.18,
+                0.19,
+                0.2,
+                0.21
+              ]
+            },
+            "yH2": {
+              "pick": [
+                0.14,
+                0.15,
+                0.16,
+                0.17
+              ]
+            },
+            "yCH4": {
+              "pick": [
+                0.02,
+                0.025,
+                0.03
+              ]
+            },
+            "etaEg": {
+              "pick": [
+                0.26,
+                0.28,
+                0.3
+              ]
+            }
+          },
+          "calc": {
+            "mair": "round(mbio * AFs * ERtarget, 0)",
+            "Vgas": "round(mbio * VperKg, 0)",
+            "AFact": "mair / mbio",
+            "ER": "AFact / AFs",
+            "LHVgas": "yCO * 12.63 + yH2 * 10.78 + yCH4 * 35.80",
+            "Qbio": "(mbio / 3600) * (LHVbio * 1000)",
+            "Qgas": "(Vgas / 3600) * (LHVgas * 1000)",
+            "etacg": "100 * Qgas / Qbio",
+            "Pelec": "Qgas * etaEg",
+            "COpct": "yCO * 100",
+            "H2pct": "yH2 * 100",
+            "CH4pct": "yCH4 * 100",
+            "egPct": "etaEg * 100"
+          },
+          "ensure": [
+            "ER >= 0.22",
+            "ER <= 0.38",
+            "etacg >= 60",
+            "etacg <= 85"
+          ],
+          "stem": "An air-blown downdraft wood-chip gasifier feeds $\\dot{m}_{\\text{bio}} = {{mbio}}\\text{ kg/h}$ of dry chips ($\\text{LHV}_{\\text{bio}} = {{LHVbio:1}}\\text{ MJ/kg}$, $(A/F)_s = {{AFs:2}}\\text{ kg/kg}$) with actual air supply $\\dot{m}_{\\text{air}} = {{mair:0}}\\text{ kg/h}$. It produces $\\dot{V}_{\\text{gas}} = {{Vgas:0}}\\text{ Nm}^3/\\text{h}$ of dry producer gas with ${{COpct:1}}\\%\\ \\text{CO}$, ${{H2pct:1}}\\%\\ \\text{H}_2$, and ${{CH4pct:1}}\\%\\ \\text{CH}_4$ (balance $\\text{CO}_2$ and $\\text{N}_2$). The cleaned gas drives an IC engine-generator with $\\eta_{eg} = {{egPct:0}}\\%$.",
+          "parts": [
+            {
+              "ask": "Find the Equivalence Ratio $\\text{ER}$ and the dry producer gas lower heating value $\\text{LHV}_{\\text{gas}}$ ($\\text{MJ/Nm}^3$).",
+              "hint": "$\\text{ER} = (\\dot{m}_{\\text{air}}/\\dot{m}_{\\text{bio}})/(A/F)_s$ and $\\text{LHV}_{\\text{gas}} = 12.63 y_{\\text{CO}} + 10.78 y_{\\text{H}_2} + 35.80 y_{\\text{CH}_4}$.",
+              "work": "$(A/F)_{\\text{actual}} = {{mair:0}}/{{mbio}} = {{AFact:3}}$, so $\\text{ER} = {{AFact:3}}/{{AFs:2}} = {{ER:3}}$. $\\text{LHV}_{\\text{gas}} = {{yCO:3}}(12.63) + {{yH2:3}}(10.78) + {{yCH4:3}}(35.80) = {{LHVgas:3}}\\text{ MJ/Nm}^3$.",
+              "answers": [
+                {
+                  "label": "ER",
+                  "value": "ER",
+                  "unit": "",
+                  "dp": 3
+                },
+                {
+                  "label": "LHV_gas",
+                  "value": "LHVgas",
+                  "unit": "MJ/Nm^3",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the Cold Gas Efficiency $\\eta_{\\text{cg}}$ (%) and electrical power output $P_{\\text{elec}}$ (kW).",
+              "hint": "Convert hourly rates to kW by dividing by $3{,}600\\text{ s/h}$; $\\eta_{\\text{cg}} = \\dot{Q}_{\\text{gas}}/\\dot{Q}_{\\text{bio}}$ and $P_{\\text{elec}} = \\dot{Q}_{\\text{gas}}\\eta_{eg}$.",
+              "work": "$\\dot{Q}_{\\text{bio}} = {{Qbio:1}}\\text{ kW}$, $\\dot{Q}_{\\text{gas}} = {{Qgas:1}}\\text{ kW}$, giving $\\eta_{\\text{cg}} = {{etacg:2}}\\%$ and $P_{\\text{elec}} = ({{Qgas:1}})({{etaEg:2}}) = {{Pelec:1}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "eta_cg",
+                  "value": "etacg",
+                  "unit": "%",
+                  "dp": 2
+                },
+                {
+                  "label": "P_elec",
+                  "value": "Pelec",
+                  "unit": "kW",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MGBOP7",
+          "type": "numeric",
+          "vars": {
+            "D": {
+              "min": 12.0,
+              "max": 20.0,
+              "step": 2.0
+            },
+            "V": {
+              "min": 1.8,
+              "max": 3.2,
+              "step": 0.1
+            },
+            "Cp": {
+              "pick": [
+                0.38,
+                0.4,
+                0.42,
+                0.44
+              ]
+            },
+            "etadt": {
+              "pick": [
+                0.85,
+                0.88,
+                0.9
+              ]
+            },
+            "Hs": {
+              "min": 1.8,
+              "max": 3.4,
+              "step": 0.2
+            },
+            "Te": {
+              "min": 7.0,
+              "max": 11.0,
+              "step": 0.5
+            },
+            "Bcap": {
+              "min": 12.0,
+              "max": 24.0,
+              "step": 2.0
+            },
+            "etawec": {
+              "pick": [
+                0.4,
+                0.45,
+                0.5
+              ]
+            }
+          },
+          "calc": {
+            "A": "pi * D^2 / 4",
+            "Ptidal": "0.5 * 1025 * A * V^3 * Cp * etadt / 1000",
+            "Vwind": "V * (1025 / 1.225)^(1/3)",
+            "lam": "9.81 * Te^2 / (2 * pi)",
+            "cg": "9.81 * Te / (4 * pi)",
+            "J": "1025 * 9.81^2 / (64 * pi) * Hs^2 * Te / 1000",
+            "Pwec": "J * Bcap * etawec"
+          },
+          "ensure": [
+            "Ptidal > 150",
+            "J > 10",
+            "Pwec > 60"
+          ],
+          "stem": "A marine-energy assessment in Eastern Visayas evaluates two resources using seawater density $\\rho_{\\text{sw}} = 1{,}025\\text{ kg/m}^3$ and $g = 9.81\\text{ m/s}^2$: (1) a tidal stream turbine with rotor diameter $D = {{D:1}}\\text{ m}$ in a $V = {{V:2}}\\text{ m/s}$ current ($C_p = {{Cp:2}}$, $\\eta_{\\text{dt}} = {{etadt:2}}$); and (2) an irregular deep-water wave site with significant wave height $H_s = {{Hs:2}}\\text{ m}$ and energy period $T_e = {{Te:1}}\\text{ s}$, using a WEC with capture width $B_{\\text{cap}} = {{Bcap:1}}\\text{ m}$ and efficiency $\\eta_{\\text{wec}} = {{etawec:2}}$.",
+          "parts": [
+            {
+              "ask": "Find the tidal stream turbine electrical output $P_{\\text{elec}}$ (kW) and the equivalent sea-level wind speed $V_{\\text{wind,eq}}$ (m/s, $\\rho_{\\text{air}} = 1.225\\text{ kg/m}^3$) carrying the same kinetic power density.",
+              "hint": "$P_{\\text{elec}} = \\frac{1}{2}\\rho_{\\text{sw}}(\\pi D^2/4)V^3 C_p \\eta_{\\text{dt}}$ and $V_{\\text{wind,eq}} = V(\\rho_{\\text{sw}}/\\rho_{\\text{air}})^{1/3}$.",
+              "work": "$A = {{A:2}}\\text{ m}^2$, $P_{\\text{elec}} = {{Ptidal:1}}\\text{ kW}$, and $V_{\\text{wind,eq}} = {{V:2}}(1{,}025/1.225)^{1/3} = {{Vwind:2}}\\text{ m/s}$.",
+              "answers": [
+                {
+                  "label": "P_elec",
+                  "value": "Ptidal",
+                  "unit": "kW",
+                  "dp": 1
+                },
+                {
+                  "label": "V_wind,eq",
+                  "value": "Vwind",
+                  "unit": "m/s",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the irregular deep-water wave power flux $J$ (kW/m) and the WEC electrical output $P_{\\text{wec}}$ (kW).",
+              "hint": "$J = (\\rho_{\\text{sw}} g^2 / (64\\pi)) H_s^2 T_e / 1{,}000$ (kW/m) and $P_{\\text{wec}} = J B_{\\text{cap}} \\eta_{\\text{wec}}$.",
+              "work": "$\\lambda = {{lam:1}}\\text{ m}$, $c_g = {{cg:2}}\\text{ m/s}$, $J = {{J:2}}\\text{ kW/m}$, and $P_{\\text{wec}} = ({{J:2}})({{Bcap:1}})({{etawec:2}}) = {{Pwec:1}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "J",
+                  "value": "J",
+                  "unit": "kW/m",
+                  "dp": 2
+                },
+                {
+                  "label": "P_wec",
+                  "value": "Pwec",
+                  "unit": "kW",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MGBOP8",
+          "type": "numeric",
+          "vars": {
+            "Pgross": {
+              "min": 2.0,
+              "max": 10.0,
+              "step": 1.0
+            },
+            "TH": {
+              "min": 25.5,
+              "max": 29.0,
+              "step": 0.5
+            },
+            "TC": {
+              "min": 4.0,
+              "max": 6.5,
+              "step": 0.5
+            },
+            "dTw": {
+              "pick": [
+                2.5,
+                3.0,
+                3.5
+              ]
+            },
+            "dTc": {
+              "pick": [
+                2.5,
+                3.0,
+                3.5
+              ]
+            },
+            "etaG": {
+              "pick": [
+                0.03,
+                0.032,
+                0.034,
+                0.035
+              ]
+            },
+            "fpar": {
+              "pick": [
+                0.22,
+                0.25,
+                0.28,
+                0.3
+              ]
+            }
+          },
+          "calc": {
+            "etaC": "100 * (1 - (TC + 273.15) / (TH + 273.15))",
+            "Qevap": "Pgross / etaG",
+            "Qcond": "Qevap - Pgross",
+            "mcold": "(Qcond * 1000) / (4.00 * dTc)",
+            "QcoldVol": "mcold / 1025",
+            "Pnet": "Pgross * (1 - fpar)",
+            "etaNet": "100 * Pnet / Qevap",
+            "etaGpct": "etaG * 100",
+            "fparPct": "fpar * 100"
+          },
+          "ensure": [
+            "TH - TC >= 20",
+            "etaNet >= 1.8",
+            "etaNet <= 3.0"
+          ],
+          "stem": "A ${{Pgross:1}}\\text{ MW}_e$ (gross) closed-cycle ammonia OTEC plant operates between warm surface seawater at $T_H = {{TH:1}}^\\circ\\text{C}$ (temperature drop $\\Delta T_w = {{dTw:1}}^\\circ\\text{C}$) and cold deep seawater at $T_C = {{TC:1}}^\\circ\\text{C}$ (temperature rise $\\Delta T_c = {{dTc:1}}^\\circ\\text{C}$), with $c_{p,\\text{sw}} = 4.00\\text{ kJ/kg}\\cdot\\text{K}$ and $\\rho_{\\text{sw}} = 1{,}025\\text{ kg/m}^3$. Gross cycle efficiency is $\\eta_{\\text{gross}} = {{etaGpct:1}}\\%$ and parasitic pumping consumes ${{fparPct:0}}\\%$ of gross electrical power.",
+          "parts": [
+            {
+              "ask": "Find the Carnot efficiency $\\eta_C$ (%) and evaporator heat duty $\\dot{Q}_{\\text{evap}}$ ($\\text{MW}_{\\text{th}}$).",
+              "hint": "Convert $T_H$ and $T_C$ to Kelvin for $\\eta_C = 1 - T_C/T_H$, and compute $\\dot{Q}_{\\text{evap}} = P_{\\text{gross}}/\\eta_{\\text{gross}}$.",
+              "work": "$\\eta_C = 1 - ({{TC:1}} + 273.15)/({{TH:1}} + 273.15) = {{etaC:2}}\\%$, and $\\dot{Q}_{\\text{evap}} = {{Pgross:1}} / {{etaG:3}} = {{Qevap:2}}\\text{ MW}_{\\text{th}}$.",
+              "answers": [
+                {
+                  "label": "eta_C",
+                  "value": "etaC",
+                  "unit": "%",
+                  "dp": 2
+                },
+                {
+                  "label": "Q_evap",
+                  "value": "Qevap",
+                  "unit": "MW",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the cold deep seawater volumetric flow rate $Q_{\\text{cold}}$ ($\\text{m}^3/\\text{s}$) and net plant thermal efficiency $\\eta_{\\text{net}}$ (%).",
+              "hint": "$\\dot{Q}_{\\text{cond}} = \\dot{Q}_{\\text{evap}} - P_{\\text{gross}}$, $\\dot{m}_{\\text{cold}} = \\dot{Q}_{\\text{cond}}/(c_{p,\\text{sw}}\\Delta T_c)$, $Q_{\\text{cold}} = \\dot{m}_{\\text{cold}}/\\rho_{\\text{sw}}$, and $\\eta_{\\text{net}} = P_{\\text{net}}/\\dot{Q}_{\\text{evap}}$.",
+              "work": "$\\dot{Q}_{\\text{cond}} = {{Qcond:2}}\\text{ MW}_{\\text{th}}$, $\\dot{m}_{\\text{cold}} = {{mcold:0}}\\text{ kg/s}$, $Q_{\\text{cold}} = {{QcoldVol:2}}\\text{ m}^3/\\text{s}$. $P_{\\text{net}} = {{Pnet:2}}\\text{ MW}_e$, giving $\\eta_{\\text{net}} = {{etaNet:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "Q_cold",
+                  "value": "QcoldVol",
+                  "unit": "m^3/s",
+                  "dp": 2
+                },
+                {
+                  "label": "eta_net",
+                  "value": "etaNet",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "MGBOT1",
+          "type": "recall",
+          "ask": "Flow Duration Curve (FDC) and environmental (compensation) flow",
+          "reveal": "An FDC plots stream discharge $Q$ against percentage of time equaled or exceeded ($Q_{80}$, $Q_{95}$). Environmental flow $Q_{\\text{env}}$ is the minimum discharge left in the natural riverbed (typically $10\\%$ of mean annual flow or $Q_{95}$) that must be subtracted from river flow to get turbine design flow."
+        },
+        {
+          "id": "MGBOT2",
+          "type": "recall",
+          "ask": "Banki-Michell cross-flow turbine",
+          "reveal": "A double-pass cylindrical drum impulse turbine suited to $5$ to $100\\text{ m}$ head where the water jet passes radially inward then outward through curved blades. Splitting its inlet nozzle into $1/3$ and $2/3$ cells holds efficiency above $75\\%$ down to $30\\%$ dry-season flow."
+        },
+        {
+          "id": "MGBOT3",
+          "type": "recall",
+          "ask": "Electronic Load Controller (ELC) and ballast (dump) load",
+          "reveal": "An off-grid micro-hydro governor that keeps turbine flow wide open and diverts unused electrical power into a resistive heater bank ($P_{\\text{consumer}} + P_{\\text{dump}} = P_{\\text{gen}}$), locking frequency at $60\\text{ Hz}$ without water-hammer transients."
+        },
+        {
+          "id": "MGBOT4",
+          "type": "recall",
+          "ask": "Dry working fluid (in a binary geothermal ORC)",
+          "reveal": "An organic fluid (such as isopentane or R245fa) whose saturated vapor curve on a $T$-$s$ diagram has a positive slope ($dT/ds > 0$), so expanding saturated vapor exits in the superheated region without forming blade-eroding liquid droplets."
+        },
+        {
+          "id": "MGBOT5",
+          "type": "recall",
+          "ask": "Pinch-point temperature difference ($\\Delta T_{\\text{pp}}$) and silica-scaling floor",
+          "reveal": "$\\Delta T_{\\text{pp}} = T_{\\text{geo,pp}} - T_{\\text{evap}}$ (typically $5$ to $10^\\circ\\text{C}$) is the closest temperature approach between cooling brine and boiling organic fluid at the vaporizer bubble point. The silica-scaling floor ($70$ to $90^\\circ\\text{C}$) is the minimum brine reinjection temperature needed to prevent amorphous $\\text{SiO}_2$ fouling."
+        },
+        {
+          "id": "MGBOT6",
+          "type": "recall",
+          "ask": "Enhanced Geothermal Systems (EGS)",
+          "reveal": "Deep hot crystalline rock ($3$ to $5\\text{ km}$, $150$ to $250^\\circ\\text{C}$) lacking natural permeability or water, engineered by high-pressure hydraulic stimulation to open fractures for closed-loop water circulation feeding a surface binary ORC plant."
+        },
+        {
+          "id": "MGBOT7",
+          "type": "recall",
+          "ask": "Anaerobic digestion (four stages and mesophilic regime)",
+          "reveal": "Oxygen-free bacterial breakdown of wet organic waste through hydrolysis, acidogenesis, acetogenesis, and methanogenesis to produce $55$ to $65\\%\\ \\text{CH}_4$ biogas. Mesophilic operation runs at $35$ to $40^\\circ\\text{C}$ ($\\text{HRT} = 20$ to $30\\text{ days}$, optimal $\\text{C/N} = 20:1$ to $30:1$)."
+        },
+        {
+          "id": "MGBOT8",
+          "type": "recall",
+          "ask": "Downdraft (co-current) biomass gasifier",
+          "reveal": "A fixed-bed gasifier where biomass and gas both move downward through drying, pyrolysis, a $900$ to $1{,}200^\\circ\\text{C}$ oxidation throat, and a reduction zone; passing pyrolysis vapors through the hot throat thermally cracks heavy tars, making it suitable for IC engines."
+        },
+        {
+          "id": "MGBOT9",
+          "type": "recall",
+          "ask": "Transesterification and Coconut Methyl Ester (CME)",
+          "reveal": "The alkaline-catalyzed reaction of vegetable oil triglycerides with methanol ($\\text{NaOH}$ or $\\text{KOH}$ at $55$ to $65^\\circ\\text{C}$) yielding biodiesel (FAME) and glycerol while cutting viscosity roughly tenfold. In the Philippines under RA 9367, CME is the mandated diesel biodiesel blend alongside E10 bioethanol in gasoline."
+        },
+        {
+          "id": "MGBOT10",
+          "type": "recall",
+          "ask": "Oscillating Water Column (OWC) and Wells turbine",
+          "reveal": "A partially submerged coastal wave chamber where rising and falling water compresses and decompresses trapped air through a Wells turbine, a symmetrical-airfoil air turbine that rotates in the same direction regardless of reversing airflow."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "MGBOC1",
+          "type": "recall",
+          "ask": "Why do off-grid micro-hydro plants use an ELC with a ballast heater instead of a fast mechanical gate governor?",
+          "reveal": "Fast gate closure on a long penstock causes destructive Joukowsky water-hammer surges ($\\Delta p_J = \\rho a \\Delta v$), and mechanical governors are costly to maintain in remote villages. An ELC holds total electrical load constant at wide-open turbine flow, keeping $60\\text{ Hz}$ with zero hydraulic transient."
+        },
+        {
+          "id": "MGBOC2",
+          "type": "recall",
+          "ask": "Why does a 2-cell Banki-Michell cross-flow turbine outperform a Pump-as-Turbine (PAT) on a monsoon-driven Philippine stream?",
+          "reveal": "A PAT has fixed impeller geometry, so its efficiency plunges below $70\\%$ rated flow. A 2-cell cross-flow runner closes one of its $1/3$ and $2/3$ nozzle compartments during dry months, maintaining over $75\\%$ efficiency down to $30$ to $40\\%$ flow."
+        },
+        {
+          "id": "MGBOC3",
+          "type": "recall",
+          "ask": "Why does a binary ORC replace single-flash steam plants for geothermal reservoirs below $180^\\circ\\text{C}$?",
+          "reveal": "Flashing liquid brine below $170^\\circ\\text{C}$ yields a tiny steam fraction ($x < 10\\%$) at low pressure, wasting over $90\\%$ of the brine mass and exposing turbines to corrosive non-condensable gases. A binary ORC keeps pressurized brine in a closed tube loop and vaporizes a high-density organic fluid instead."
+        },
+        {
+          "id": "MGBOC4",
+          "type": "recall",
+          "ask": "Why must you solve a binary ORC from the pinch point first rather than picking an arbitrary brine reinjection temperature?",
+          "reveal": "Choosing $T_{\\text{geo,out}}$ arbitrarily can silently force $T_{\\text{geo,pp}} < T_{\\text{evap}}$ inside the heat exchanger (violating the Second Law) or drop brine below the $70$ to $90^\\circ\\text{C}$ amorphous silica saturation floor, fouling tubes and plugging reinjection wells."
+        },
+        {
+          "id": "MGBOC5",
+          "type": "recall",
+          "ask": "Why is the as-received $\\text{LHV}_{\\text{ar}}$ of wet bagasse much lower than $\\text{HHV}_d (1 - M_{\\text{ar}})$?",
+          "reveal": "Multiplying by $(1 - M_{\\text{ar}})$ only accounts for moisture diluting dry combustible mass (giving $\\text{HHV}_{\\text{ar}}$). $\\text{LHV}_{\\text{ar}}$ also deducts the $2.442\\text{ MJ/kg}$ latent heat required to vaporize both free moisture $M_{\\text{ar}}$ and combustion water $9 H_{\\text{ar}}$."
+        },
+        {
+          "id": "MGBOC6",
+          "type": "recall",
+          "ask": "What happens inside an air-blown biomass gasifier if Equivalence Ratio $\\text{ER}$ rises from $0.28$ to $0.65$, and how does $\\text{ER}$ relate to combustion $\\phi$?",
+          "reveal": "Extra oxygen burns combustible $\\text{CO}$ and $\\text{H}_2$ into inert $\\text{CO}_2$ and $\\text{H}_2\\text{O}$ while adding $\\text{N}_2$ dilution, raising bed temperature but sharply lowering syngas LHV and Cold Gas Efficiency. Gasifier $\\text{ER} = (A/F)_{\\text{act}}/(A/F)_s$ is the reciprocal of combustion equivalence ratio $\\phi = 1/\\text{ER}$."
+        },
+        {
+          "id": "MGBOC7",
+          "type": "recall",
+          "ask": "Why does raw biogas need $\\text{H}_2\\text{S}$ scrubbing before entering an IC engine, and why is an optimal C/N ratio of $20:1$ to $30:1$ required?",
+          "reveal": "Raw biogas contains $500$ to $3{,}000\\text{ ppm}$ $\\text{H}_2\\text{S}$, which burns to sulfuric acid ($\\text{H}_2\\text{SO}_4$) and corrodes piston rings and cylinder liners. Too high a C/N starves bacteria of nitrogen, while too low a C/N releases toxic free ammonia ($\\text{NH}_3$) that kills methanogens."
+        },
+        {
+          "id": "MGBOC8",
+          "type": "recall",
+          "ask": "Why does a $2.6\\text{ m/s}$ tidal stream carry the same kinetic power density as a $24.5\\text{ m/s}$ wind, and why is OTEC net efficiency only $2.0$ to $2.5\\%$?",
+          "reveal": "Seawater ($1{,}025\\text{ kg/m}^3$) is $836\\times$ denser than air ($1.225\\text{ kg/m}^3$), so $V_{\\text{wind}}/V_{\\text{tide}} = 836^{1/3} \\approx 9.42$. For OTEC, a $22^\\circ\\text{C}$ tropical thermocline caps Carnot efficiency near $7.3\\%$, heat-exchanger pinch drops gross efficiency to $3.0$ to $3.5\\%$, and pumping massive flows up a $1{,}000\\text{ m}$ cold-water pipe consumes $20$ to $30\\%$ of gross output."
+        }
+      ]
+    }
+  ]
+}

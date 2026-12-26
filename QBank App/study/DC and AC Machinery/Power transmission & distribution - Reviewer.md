@@ -3,6 +3,7 @@ type: reviewer
 area: "Mathematics, Engineering Economics and Basic Engineering Sciences"
 subject: DC and AC Machinery
 topic: "Power transmission & distribution"
+drill: dcm-power-transmission-and-distribution
 board-subject: MESL
 tags:
   - dc-and-ac-machinery

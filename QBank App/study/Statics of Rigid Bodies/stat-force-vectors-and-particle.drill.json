@@ -1,0 +1,845 @@
+{
+  "id": "stat-force-vectors-and-particle",
+  "title": "Force Vectors and Particle Equilibrium",
+  "lesson": "Force Vectors and Particle Equilibrium",
+  "subject": "Statics of Rigid Bodies",
+  "reviewer": "Force Vectors and Particle Equilibrium - Reviewer",
+  "solvingGuide": "## Spot it\n- Multiple 2D forces given with angles (from $+x$, from $+y$, compass bearings, or slope triangles) asking for resultant $F_R$ and direction $\\theta$.\n- 3D vectors in $\\mathbf{i}, \\mathbf{j}, \\mathbf{k}$ or 3D point coordinates asking for direction cosines, unit vector, dot product, angle, projection, or scalar triple product.\n- A weight $W$ (or mass $m$) supported at a ring, knot, or smooth cylinder by cables, booms, pulleys, or a spring ($F = ks$) in 2D or 3D.\n\n## 3-Minute Steps\n1. **Units and angles:** Convert mass in $\\text{kg}$ to $W = 9.81m\\text{ N}$ for SI problems (keep `kgf` only when all loads and options are in `kg`). Watch angles measured from the vertical or North/South ($x$ uses $\\sin$, $y$ uses $\\cos$).\n2. **2D resultant:** Sum $F_{Rx} = \\sum F_x$ and $F_{Ry} = \\sum F_y$, compute $F_R = \\sqrt{F_{Rx}^2 + F_{Ry}^2}$ and $\\theta_{\\text{ref}} = \\tan^{-1}|F_{Ry}/F_{Rx}|$, then place the angle in the quadrant of $(F_{Rx}, F_{Ry})$.\n3. **3D vectors:** Build $\\mathbf{r}_{AB} = B - A$ (head minus tail), scale forces via $\\mathbf{F} = F(\\mathbf{r}/r)$, use $\\mathbf{A}\\cdot\\mathbf{B} = AB\\cos\\theta$ for angles/orthogonality, and project onto line $a$ with $F_a = \\mathbf{F}\\cdot\\mathbf{u}_a$ and $F_\\perp = \\sqrt{F^2 - F_a^2}$.\n4. **2D/3D particle equilibrium:** Isolate the knot/ring, draw cables pulling away and smooth normals pushing toward the body, and solve $\\sum F_x = 0$, $\\sum F_y = 0$ (and $\\sum F_z = 0$ in 3D). Look for a decoupled or symmetric axis first, and use $s = l - l_0 = F/k$ for springs.\n\n## Traps\n- Using $\\cos$ for $x$ when an angle is measured from the vertical or North/South.\n- Trusting calculator $\\tan^{-1}(F_{Ry}/F_{Rx})$ in Quadrant II or III without sketching $(F_{Rx}, F_{Ry})$.\n- Flipping the Law of Cosines sign between head-to-tail interior angle $\\psi$ ($-2AB\\cos\\psi$) and tail-to-tail angle $\\theta_{\\text{tail}}$ ($+2AB\\cos\\theta_{\\text{tail}}$).\n- Computing tail-minus-head ($A - B$) instead of head-minus-tail ($B - A$), or plugging total spring length $l$ instead of stretch $s = l - l_0$ into $F = ks$.\n- Treating transverse/azimuth angles as coordinate direction angles $(\\alpha, \\beta, \\gamma)$, or confusing a $60^\\circ$ inclined wall with its $30^\\circ$ normal.\n\n## Sanity check\n- Resultant magnitude satisfies $F_R \\le \\sum F_i$, and orthogonal projection satisfies $|F_a| \\le F$.\n- Direction cosines always satisfy $\\cos^2\\alpha + \\cos^2\\beta + \\cos^2\\gamma = 1$ and $|\\cos\\theta| \\le 1$.\n- Every cable tension must come out positive, and for a symmetric two-cable hanger with sag $d$, $T > W/2$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "FVPF1",
+          "type": "recall",
+          "ask": "Newton's Second Law and weight formulas in SI/FPS and English Engineering (`lbm` with $g_c$)",
+          "reveal": "$$\\mathbf{F} = m\\mathbf{a}, \\qquad W = mg \\text{ (SI, FPS)}, \\qquad W = \\frac{mg}{g_c} \\text{ (English Eng.)}$$ with $g = 9.81\\text{ m/s}^2 = 32.2\\text{ ft/s}^2$ and $g_c = 32.174\\text{ lbm}\\cdot\\text{ft}/(\\text{lbf}\\cdot\\text{s}^2)$."
+        },
+        {
+          "id": "FVPF2",
+          "type": "recall",
+          "ask": "Direct FPS-SI and Philippine board conversion factors for `lb`, `slug`, `ft`, `kgf`, and `kip`",
+          "reveal": "$1\\text{ lb} = 4.448\\text{ N}$, $1\\text{ slug} = 14.59\\text{ kg} = 32.174\\text{ lbm}$, $1\\text{ ft} = 0.3048\\text{ m}$, $1\\text{ kgf} = 9.81\\text{ N}$, and $1\\text{ kip} = 1000\\text{ lb}$."
+        },
+        {
+          "id": "FVPF3",
+          "type": "recall",
+          "ask": "Component of weight $W$ tending to move a block down a smooth ramp inclined at angle $\\theta$ from the horizontal",
+          "reveal": "$$F_{\\text{down}} = W\\sin\\theta$$ with $F_{\\text{down}}$ and $W$ in matching force units ($\\text{N}$, $\\text{kN}$, $\\text{lbf}$, or $\\text{kgf}$)."
+        },
+        {
+          "id": "FVPF4",
+          "type": "recall",
+          "ask": "Law of Cosines and Law of Sines for an oblique force triangle with sides $A, B, C$ and opposite interior angles $a, b, c$",
+          "reveal": "$$C = \\sqrt{A^2 + B^2 - 2AB\\cos c}, \\qquad \\frac{A}{\\sin a} = \\frac{B}{\\sin b} = \\frac{C}{\\sin c}$$ When using the tail-to-tail angle $\\theta_{\\text{tail}} = 180^\\circ - c$, the cosine term becomes $+2AB\\cos\\theta_{\\text{tail}}$."
+        },
+        {
+          "id": "FVPF5",
+          "type": "recall",
+          "ask": "2D coplanar resultant magnitude $F_R$ and reference angle $\\theta_{\\text{ref}}$ from scalar component sums",
+          "reveal": "$$F_{Rx} = \\sum F_x, \\quad F_{Ry} = \\sum F_y, \\quad F_R = \\sqrt{F_{Rx}^2 + F_{Ry}^2}, \\quad \\theta_{\\text{ref}} = \\tan^{-1}\\left|\\frac{F_{Ry}}{F_{Rx}}\\right|$$ Assign the quadrant from the signs of $(F_{Rx}, F_{Ry})$."
+        },
+        {
+          "id": "FVPF6",
+          "type": "recall",
+          "ask": "2D rectangular force components using a similar slope triangle with horizontal leg $a$, vertical leg $b$, and hypotenuse $c = \\sqrt{a^2 + b^2}$",
+          "reveal": "$$F_x = \\pm F\\left(\\frac{a}{c}\\right), \\qquad F_y = \\pm F\\left(\\frac{b}{c}\\right)$$ with signs set by the arrowhead sense of $\\mathbf{F}$."
+        },
+        {
+          "id": "FVPF7",
+          "type": "recall",
+          "ask": "3D Cartesian magnitude $A$, unit vector $\\mathbf{u}_A$, and direction-cosine identity",
+          "reveal": "$$A = \\sqrt{A_x^2 + A_y^2 + A_z^2}, \\qquad \\mathbf{u}_A = \\frac{\\mathbf{A}}{A} = \\cos\\alpha\\,\\mathbf{i} + \\cos\\beta\\,\\mathbf{j} + \\cos\\gamma\\,\\mathbf{k}, \\qquad \\cos^2\\alpha + \\cos^2\\beta + \\cos^2\\gamma = 1$$ with $\\alpha, \\beta, \\gamma \\in [0^\\circ, 180^\\circ]$ from $+x, +y, +z$."
+        },
+        {
+          "id": "FVPF8",
+          "type": "recall",
+          "ask": "3D position vector $\\mathbf{r}_{AB}$ from tail $A$ to head $B$ and force vector $\\mathbf{F}$ directed along line $AB$",
+          "reveal": "$$\\mathbf{r}_{AB} = (x_B - x_A)\\mathbf{i} + (y_B - y_A)\\mathbf{j} + (z_B - z_A)\\mathbf{k}, \\qquad \\mathbf{F} = F\\mathbf{u}_{AB} = F\\frac{\\mathbf{r}_{AB}}{r_{AB}}$$ using head-minus-tail coordinates."
+        },
+        {
+          "id": "FVPF9",
+          "type": "recall",
+          "ask": "Dot product of two 3D vectors $\\mathbf{A}$ and $\\mathbf{B}$, angle $\\theta$ between them, and orthogonality test",
+          "reveal": "$$\\mathbf{A}\\cdot\\mathbf{B} = A_x B_x + A_y B_y + A_z B_z = AB\\cos\\theta, \\qquad \\theta = \\cos^{-1}\\left(\\frac{\\mathbf{A}\\cdot\\mathbf{B}}{AB}\\right)$$ Two nonzero vectors are orthogonal ($\\theta = 90^\\circ$) if and only if $\\mathbf{A}\\cdot\\mathbf{B} = 0$."
+        },
+        {
+          "id": "FVPF10",
+          "type": "recall",
+          "ask": "Scalar projection $A_a$, vector projection $\\mathbf{A}_a$, and perpendicular magnitude $A_\\perp$ of $\\mathbf{A}$ onto line $a$-$a$ (unit vector $\\mathbf{u}_a$)",
+          "reveal": "$$A_a = \\mathbf{A}\\cdot\\mathbf{u}_a, \\qquad \\mathbf{A}_a = A_a\\mathbf{u}_a, \\qquad A_\\perp = \\sqrt{A^2 - A_a^2}$$"
+        },
+        {
+          "id": "FVPF11",
+          "type": "recall",
+          "ask": "Linearly elastic spring force $F$ in terms of stiffness $k$, deformed length $l$, and unstretched length $l_0$",
+          "reveal": "$$F = ks, \\qquad s = l - l_0$$ with $k$ in $\\text{N/m}$ (or $\\text{lb/ft}$) and deformation $s$ in $\\text{m}$ (or $\\text{ft}$)."
+        },
+        {
+          "id": "FVPF12",
+          "type": "recall",
+          "ask": "Scalar particle equilibrium equations (2D and 3D) and Lami's Theorem for three concurrent coplanar forces",
+          "reveal": "2D: $$\\sum F_x = 0, \\quad \\sum F_y = 0$$ 3D: add $$\\sum F_z = 0$$ Lami's Theorem (3 concurrent coplanar forces): $$\\frac{F_1}{\\sin\\alpha} = \\frac{F_2}{\\sin\\beta} = \\frac{F_3}{\\sin\\gamma}$$ where $\\alpha, \\beta, \\gamma$ are the angles opposite $F_1, F_2, F_3$."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "FVPP1",
+          "type": "numeric",
+          "vars": {
+            "F1": {
+              "min": 80,
+              "max": 220,
+              "step": 10
+            },
+            "F2": {
+              "min": 100,
+              "max": 280,
+              "step": 10
+            },
+            "th1": {
+              "pick": [
+                10,
+                15,
+                20,
+                25,
+                30
+              ]
+            },
+            "th2": {
+              "pick": [
+                10,
+                15,
+                20,
+                25,
+                30
+              ]
+            }
+          },
+          "calc": {
+            "psi": "90 + th1 + th2",
+            "FR": "sqrt(F1^2 + F2^2 - 2*F1*F2*cosd(psi))",
+            "th": "asin(F2*sind(psi)/FR)*180/pi",
+            "phi": "th + th1"
+          },
+          "ensure": [
+            "th1 + th2 <= 60",
+            "FR > 50",
+            "F2*sind(psi)/FR < 0.99"
+          ],
+          "stem": "A screw eye is subjected to two concurrent forces: $F_1 = {{F1}}\\text{ N}$ directed at ${{th1}}^\\circ$ above the $+x$ axis, and $F_2 = {{F2}}\\text{ N}$ directed at ${{th2}}^\\circ$ to the right of the $+y$ axis.",
+          "parts": [
+            {
+              "ask": "Find the magnitude of the resultant force $F_R$ in $\\text{N}$ using the parallelogram law and Law of Cosines.",
+              "hint": "The interior angle opposite $F_R$ in the head-to-tail triangle is $\\psi = 180^\\circ - (90^\\circ - \\theta_1 - \\theta_2) = 90^\\circ + \\theta_1 + \\theta_2$.",
+              "work": "$\\psi = 90^\\circ + {{th1}}^\\circ + {{th2}}^\\circ = {{psi}}^\\circ$; $F_R = \\sqrt{{{F1}}^2 + {{F2}}^2 - 2({{F1}})({{F2}})\\cos {{psi}}^\\circ} = {{FR:1}}\\text{ N}$",
+              "answers": [
+                {
+                  "label": "F_R",
+                  "value": "FR",
+                  "unit": "N",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the direction angle $\\phi$ of $\\mathbf{F}_R$ measured counterclockwise from the $+x$ axis (in degrees).",
+              "hint": "Use the Law of Sines $\\sin\\theta = (F_2 / F_R)\\sin\\psi$, then add $\\theta_1$.",
+              "work": "$\\theta = \\sin^{-1}\\left(\\frac{{{F2}}\\sin {{psi}}^\\circ}{{{FR:2}}}\\right) = {{th:2}}^\\circ$; $\\phi = {{th:2}}^\\circ + {{th1}}^\\circ = {{phi:1}}^\\circ$",
+              "answers": [
+                {
+                  "label": "phi",
+                  "value": "phi",
+                  "unit": "deg",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FVPP2",
+          "type": "numeric",
+          "vars": {
+            "F1": {
+              "min": 120,
+              "max": 280,
+              "step": 20
+            },
+            "F2": {
+              "min": 300,
+              "max": 520,
+              "step": 20
+            },
+            "th1": {
+              "pick": [
+                15,
+                20,
+                25,
+                30,
+                35,
+                40
+              ]
+            },
+            "th2": {
+              "pick": [
+                125,
+                132,
+                138,
+                144,
+                150,
+                156
+              ]
+            }
+          },
+          "calc": {
+            "FRx": "F1*cosd(th1) + F2*cosd(th2)",
+            "FRy": "F1*sind(th1) + F2*sind(th2)",
+            "FR": "sqrt(FRx^2 + FRy^2)",
+            "thRef": "atan(FRy/abs(FRx))*180/pi",
+            "thetaR": "180 - thRef"
+          },
+          "ensure": [
+            "FRx < -20",
+            "FRy > 40"
+          ],
+          "stem": "Two coplanar forces act at a pin: $F_1 = {{F1}}\\text{ N}$ at ${{th1}}^\\circ$ and $F_2 = {{F2}}\\text{ N}$ at ${{th2}}^\\circ$, both angles measured counterclockwise from the $+x$ axis.",
+          "parts": [
+            {
+              "ask": "Compute the scalar $x$-component $F_{Rx}$ (include the minus sign) and resultant magnitude $F_R$, both in $\\text{N}$.",
+              "hint": "Sum $F_{Rx} = F_1\\cos\\theta_1 + F_2\\cos\\theta_2$ and $F_{Ry} = F_1\\sin\\theta_1 + F_2\\sin\\theta_2$.",
+              "work": "$F_{Rx} = {{F1}}\\cos {{th1}}^\\circ + {{F2}}\\cos {{th2}}^\\circ = {{FRx:2}}\\text{ N}$; $F_{Ry} = {{F1}}\\sin {{th1}}^\\circ + {{F2}}\\sin {{th2}}^\\circ = {{FRy:2}}\\text{ N}$; $F_R = \\sqrt{({{FRx:2}})^2 + ({{FRy:2}})^2} = {{FR:1}}\\text{ N}$",
+              "answers": [
+                {
+                  "label": "F_Rx",
+                  "value": "FRx",
+                  "unit": "N",
+                  "dp": 2,
+                  "neg": true
+                },
+                {
+                  "label": "F_R",
+                  "value": "FR",
+                  "unit": "N",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Determine the true direction angle $\\theta_R$ measured counterclockwise from the $+x$ axis (in degrees).",
+              "hint": "Because $F_{Rx} < 0$ and $F_{Ry} > 0$, the resultant lies in Quadrant II: $\\theta_R = 180^\\circ - \\tan^{-1}(F_{Ry}/|F_{Rx}|)$.",
+              "work": "$\\theta_{\\text{ref}} = \\tan^{-1}({{FRy:2}}/|{{FRx:2}}|) = {{thRef:2}}^\\circ$; $\\theta_R = 180^\\circ - {{thRef:2}}^\\circ = {{thetaR:1}}^\\circ$",
+              "answers": [
+                {
+                  "label": "theta_R",
+                  "value": "thetaR",
+                  "unit": "deg",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FVPP3",
+          "type": "numeric",
+          "vars": {
+            "F": {
+              "min": 80,
+              "max": 260,
+              "step": 10
+            },
+            "phi": {
+              "pick": [
+                30,
+                35,
+                40,
+                45,
+                50,
+                55,
+                60
+              ]
+            },
+            "th": {
+              "pick": [
+                25,
+                30,
+                35,
+                40,
+                45,
+                50,
+                55,
+                60
+              ]
+            }
+          },
+          "calc": {
+            "Fz": "F*sind(phi)",
+            "Fp": "F*cosd(phi)",
+            "Fx": "Fp*cosd(th)",
+            "Fy": "-Fp*sind(th)",
+            "beta": "acos(Fy/F)*180/pi"
+          },
+          "ensure": [
+            "Fx > 5",
+            "Fy < -5"
+          ],
+          "stem": "A 3D force $F = {{F}}\\text{ lb}$ acts at an elevation angle of ${{phi}}^\\circ$ above the horizontal $x$-$y$ plane. Its horizontal projection $F'$ lies in the $+x, -y$ quadrant at ${{th}}^\\circ$ clockwise from the $+x$ axis.",
+          "parts": [
+            {
+              "ask": "Find the Cartesian components $F_x$ and $F_y$ in $\\text{lb}$ (keep the negative sign on $F_y$).",
+              "hint": "Resolve first into $F' = F\\cos\\phi$ in the $x$-$y$ plane, then $F_x = F'\\cos\\theta$ and $F_y = -F'\\sin\\theta$.",
+              "work": "$F' = {{F}}\\cos {{phi}}^\\circ = {{Fp:2}}\\text{ lb}$; $F_x = ({{Fp:2}})\\cos {{th}}^\\circ = {{Fx:2}}\\text{ lb}$; $F_y = -({{Fp:2}})\\sin {{th}}^\\circ = {{Fy:2}}\\text{ lb}$",
+              "answers": [
+                {
+                  "label": "F_x",
+                  "value": "Fx",
+                  "unit": "lb",
+                  "dp": 2
+                },
+                {
+                  "label": "F_y",
+                  "value": "Fy",
+                  "unit": "lb",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the coordinate direction angle $\\beta$ measured from the $+y$ axis (in degrees).",
+              "hint": "Use $\\beta = \\cos^{-1}(F_y / F)$; a negative $F_y$ gives an obtuse angle in $(90^\\circ, 180^\\circ)$.",
+              "work": "$\\beta = \\cos^{-1}({{Fy:2}}/{{F}}) = {{beta:1}}^\\circ$",
+              "answers": [
+                {
+                  "label": "beta",
+                  "value": "beta",
+                  "unit": "deg",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FVPP4",
+          "type": "numeric",
+          "vars": {
+            "FAB": {
+              "min": 80,
+              "max": 200,
+              "step": 10
+            },
+            "FAC": {
+              "min": 90,
+              "max": 240,
+              "step": 10
+            },
+            "xB": {
+              "pick": [
+                3,
+                4,
+                5,
+                6
+              ]
+            },
+            "yC": {
+              "pick": [
+                2,
+                3,
+                4
+              ]
+            },
+            "zA": {
+              "pick": [
+                3,
+                4,
+                5,
+                6
+              ]
+            }
+          },
+          "calc": {
+            "rAB": "sqrt(xB^2 + zA^2)",
+            "rAC": "sqrt(xB^2 + yC^2 + zA^2)",
+            "FRx": "FAB*xB/rAB + FAC*xB/rAC",
+            "FRy": "FAC*yC/rAC",
+            "FRz": "-FAB*zA/rAB - FAC*zA/rAC",
+            "FR": "sqrt(FRx^2 + FRy^2 + FRz^2)"
+          },
+          "ensure": [
+            "FR > 50"
+          ],
+          "stem": "Two roof cables exert forces $F_{AB} = {{FAB}}\\text{ N}$ and $F_{AC} = {{FAC}}\\text{ N}$ on a wall hook at $A(0, 0, {{zA}}\\text{ m})$. Cable $AB$ anchors at $B({{xB}}\\text{ m}, 0, 0)$ and cable $AC$ anchors at $C({{xB}}\\text{ m}, {{yC}}\\text{ m}, 0)$.",
+          "parts": [
+            {
+              "ask": "Compute the resultant components $F_{Rx}$ and $F_{Rz}$ in $\\text{N}$ (keep the negative sign on $F_{Rz}$).",
+              "hint": "Form head-minus-tail vectors $\\mathbf{r}_{AB} = x_B\\mathbf{i} - z_A\\mathbf{k}$ and $\\mathbf{r}_{AC} = x_B\\mathbf{i} + y_C\\mathbf{j} - z_A\\mathbf{k}$, then scale each by $F/r$.",
+              "work": "$r_{AB} = {{rAB:3}}\\text{ m}$, $r_{AC} = {{rAC:3}}\\text{ m}$; $F_{Rx} = {{FAB}}({{xB}}/{{rAB:3}}) + {{FAC}}({{xB}}/{{rAC:3}}) = {{FRx:1}}\\text{ N}$; $F_{Rz} = -{{FAB}}({{zA}}/{{rAB:3}}) - {{FAC}}({{zA}}/{{rAC:3}}) = {{FRz:1}}\\text{ N}$",
+              "answers": [
+                {
+                  "label": "F_Rx",
+                  "value": "FRx",
+                  "unit": "N",
+                  "dp": 1
+                },
+                {
+                  "label": "F_Rz",
+                  "value": "FRz",
+                  "unit": "N",
+                  "dp": 1,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the magnitude of the 3D resultant force $F_R$ in $\\text{N}$.",
+              "hint": "Include $F_{Ry} = F_{AC}(y_C/r_{AC})$ in $F_R = \\sqrt{F_{Rx}^2 + F_{Ry}^2 + F_{Rz}^2}$.",
+              "work": "$F_{Ry} = {{FRy:1}}\\text{ N}$; $F_R = \\sqrt{({{FRx:1}})^2 + ({{FRy:1}})^2 + ({{FRz:1}})^2} = {{FR:1}}\\text{ N}$",
+              "answers": [
+                {
+                  "label": "F_R",
+                  "value": "FR",
+                  "unit": "N",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FVPP5",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "pick": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            "b": {
+              "pick": [
+                2,
+                3,
+                4
+              ]
+            },
+            "c": {
+              "pick": [
+                1,
+                2,
+                3
+              ]
+            },
+            "d": {
+              "pick": [
+                2,
+                3,
+                4,
+                5
+              ]
+            },
+            "e": {
+              "pick": [
+                1,
+                2,
+                3
+              ]
+            },
+            "F": {
+              "min": 60,
+              "max": 180,
+              "step": 10
+            }
+          },
+          "calc": {
+            "rBA": "sqrt(a^2 + b^2 + c^2)",
+            "rBC": "sqrt(d^2 + e^2)",
+            "dot": "b*d + c*e",
+            "cosTh": "dot/(rBA*rBC)",
+            "theta": "acos(cosTh)*180/pi",
+            "FBA": "F*cosTh"
+          },
+          "ensure": [
+            "cosTh > 0.15",
+            "cosTh < 0.98"
+          ],
+          "stem": "At pipe joint $B$, segment $BA$ has position vector $\\mathbf{r}_{BA} = (-{{a}}\\mathbf{i} - {{b}}\\mathbf{j} + {{c}}\\mathbf{k})\\text{ ft}$ and cable $BC$ has position vector $\\mathbf{r}_{BC} = (-{{d}}\\mathbf{j} + {{e}}\\mathbf{k})\\text{ ft}$ carrying tension $F = {{F}}\\text{ lb}$ along $BC$.",
+          "parts": [
+            {
+              "ask": "Find the angle $\\theta$ between cable $BC$ and pipe segment $BA$ (in degrees).",
+              "hint": "Use $\\cos\\theta = (\\mathbf{r}_{BA}\\cdot\\mathbf{r}_{BC})/(r_{BA}\\,r_{BC})$.",
+              "work": "$r_{BA} = {{rBA:3}}\\text{ ft}$, $r_{BC} = {{rBC:3}}\\text{ ft}$, $\\mathbf{r}_{BA}\\cdot\\mathbf{r}_{BC} = ({{b}})({{d}}) + ({{c}})({{e}}) = {{dot}}$; $\\theta = \\cos^{-1}({{dot}}/({{rBA:3}}\\times {{rBC:3}})) = {{theta:2}}^\\circ$",
+              "answers": [
+                {
+                  "label": "theta",
+                  "value": "theta",
+                  "unit": "deg",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Compute the scalar projection $F_{BA}$ of force $F$ parallel to pipe $BA$ (in $\\text{lb}$).",
+              "hint": "Multiply $F$ by $\\cos\\theta$ (equivalently $\\mathbf{F}\\cdot\\mathbf{u}_{BA}$).",
+              "work": "$F_{BA} = ({{F}}\\text{ lb})({{cosTh:4}}) = {{FBA:2}}\\text{ lb}$",
+              "answers": [
+                {
+                  "label": "F_BA",
+                  "value": "FBA",
+                  "unit": "lb",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FVPP6",
+          "type": "numeric",
+          "vars": {
+            "m": {
+              "min": 6,
+              "max": 18,
+              "step": 1
+            },
+            "th": {
+              "pick": [
+                25,
+                30,
+                35,
+                40,
+                45
+              ]
+            },
+            "k": {
+              "min": 250,
+              "max": 550,
+              "step": 25
+            },
+            "l0": {
+              "pick": [
+                0.3,
+                0.4,
+                0.5
+              ]
+            },
+            "L": {
+              "pick": [
+                1.8,
+                2.0,
+                2.2,
+                2.5
+              ]
+            }
+          },
+          "calc": {
+            "W": "m*9.81",
+            "TAC": "W/sind(th)",
+            "TAB": "TAC*cosd(th)",
+            "sAB": "TAB/k",
+            "lAB": "l0 + sAB",
+            "lAC": "(L - lAB)/cosd(th)"
+          },
+          "ensure": [
+            "sAB > 0.08",
+            "sAB < 1.0",
+            "lAC > 0.4"
+          ],
+          "stem": "A lamp of mass $m = {{m}}\\text{ kg}$ hangs at ring $A$ from cord $AC$ inclined at ${{th}}^\\circ$ above $-x$ and horizontal spring $AB$ ($k = {{k}}\\text{ N/m}$, unstretched length $l_0 = {{l0:1}}\\text{ m}$). The horizontal distance between wall mounts $C$ and $B$ is $L = {{L:1}}\\text{ m}$. Use $g = 9.81\\text{ m/s}^2$.",
+          "parts": [
+            {
+              "ask": "Find the spring tension $T_{AB}$ (in $\\text{N}$) and spring stretch $s_{AB}$ (in $\\text{m}$).",
+              "hint": "From $\\sum F_y = 0$, $T_{AC} = W/\\sin\\theta$; from $\\sum F_x = 0$, $T_{AB} = T_{AC}\\cos\\theta$; then $s_{AB} = T_{AB}/k$.",
+              "work": "$W = ({{m}})(9.81) = {{W:2}}\\text{ N}$; $T_{AC} = {{W:2}}/\\sin {{th}}^\\circ = {{TAC:2}}\\text{ N}$; $T_{AB} = {{TAC:2}}\\cos {{th}}^\\circ = {{TAB:2}}\\text{ N}$; $s_{AB} = {{TAB:2}}/{{k}} = {{sAB:4}}\\text{ m}$",
+              "answers": [
+                {
+                  "label": "T_AB",
+                  "value": "TAB",
+                  "unit": "N",
+                  "dp": 2
+                },
+                {
+                  "label": "s_AB",
+                  "value": "sAB",
+                  "unit": "m",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Determine the required length of cord $AC$ in $\\text{m}$.",
+              "hint": "Add $l_{AB} = l_0 + s_{AB}$, then use horizontal span geometry $L = l_{AC}\\cos\\theta + l_{AB}$.",
+              "work": "$l_{AB} = {{l0:1}} + {{sAB:4}} = {{lAB:4}}\\text{ m}$; $l_{AC} = ({{L:1}} - {{lAB:4}})/\\cos {{th}}^\\circ = {{lAC:3}}\\text{ m}$",
+              "answers": [
+                {
+                  "label": "l_AC",
+                  "value": "lAC",
+                  "unit": "m",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FVPP7",
+          "type": "numeric",
+          "vars": {
+            "W": {
+              "min": 80,
+              "max": 320,
+              "step": 20
+            },
+            "L": {
+              "min": 20,
+              "max": 48,
+              "step": 2
+            },
+            "d": {
+              "min": 2,
+              "max": 8,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "half": "L/2",
+            "Lhalf": "sqrt(half^2 + d^2)",
+            "T": "(W/2)*(Lhalf/d)",
+            "Ltot": "2*Lhalf"
+          },
+          "ensure": [
+            "d < L/3",
+            "T > W/2"
+          ],
+          "stem": "A load $W = {{W}}\\text{ lb}$ hangs from the midpoint of a rope stretched between two rigid walls ${{L}}\\text{ ft}$ apart, producing a midpoint sag of $d = {{d:1}}\\text{ ft}$.",
+          "parts": [
+            {
+              "ask": "Find the tension $T$ in each half of the rope (in $\\text{lb}$).",
+              "hint": "By symmetry both halves carry equal tension $T$ along a right triangle of horizontal leg $L/2$ and vertical leg $d$: $2T(d/L_{\\text{half}}) = W$.",
+              "work": "$L_{\\text{half}} = \\sqrt{({{half:1}})^2 + ({{d:1}})^2} = {{Lhalf:3}}\\text{ ft}$; $T = \\frac{{{W}}}{2}\\left(\\frac{{{Lhalf:3}}}{{{d:1}}}\\right) = {{T:2}}\\text{ lb}$",
+              "answers": [
+                {
+                  "label": "T",
+                  "value": "T",
+                  "unit": "lb",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the total length of the rope $L_{\\text{tot}}$ in $\\text{ft}$.",
+              "hint": "Double the half-rope hypotenuse $L_{\\text{half}}$.",
+              "work": "$L_{\\text{tot}} = 2({{Lhalf:3}}) = {{Ltot:2}}\\text{ ft}$",
+              "answers": [
+                {
+                  "label": "L_tot",
+                  "value": "Ltot",
+                  "unit": "ft",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FVPP8",
+          "type": "numeric",
+          "vars": {
+            "W": {
+              "min": 40,
+              "max": 200,
+              "step": 10
+            },
+            "x0": {
+              "pick": [
+                2,
+                3,
+                4,
+                5
+              ]
+            },
+            "y0": {
+              "pick": [
+                3,
+                4,
+                5,
+                6
+              ]
+            },
+            "z0": {
+              "pick": [
+                6,
+                7,
+                8,
+                9,
+                10
+              ]
+            }
+          },
+          "calc": {
+            "r": "sqrt(x0^2 + y0^2 + z0^2)",
+            "FB": "W*r/(2*z0)",
+            "FD": "W*x0/z0"
+          },
+          "ensure": [
+            "FB > 10",
+            "FD > 5"
+          ],
+          "stem": "A crate of weight $W = {{W}}\\text{ lb}$ hangs from ring $A(0, 0, 0)$ supported by horizontal cable $AD$ along $+x$ and two symmetric cables anchored at $B(-{{x0}}\\text{ ft}, -{{y0}}\\text{ ft}, {{z0}}\\text{ ft})$ and $C(-{{x0}}\\text{ ft}, {{y0}}\\text{ ft}, {{z0}}\\text{ ft})$.",
+          "parts": [
+            {
+              "ask": "Find the tension $F_B$ (equal to $F_C$ by $y$-symmetry) in $\\text{lb}$.",
+              "hint": "Write $\\sum F_y = 0 \\implies F_B = F_C$, then $\\sum F_z = 0 \\implies 2F_B(z_0/r) = W$.",
+              "work": "$r = \\sqrt{{{x0}}^2 + {{y0}}^2 + {{z0}}^2} = {{r:3}}\\text{ ft}$; $F_B = F_C = \\frac{{{W}}({{r:3}})}{2({{z0}})} = {{FB:2}}\\text{ lb}$",
+              "answers": [
+                {
+                  "label": "F_B",
+                  "value": "FB",
+                  "unit": "lb",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the tension $F_D$ in the horizontal cable along $+x$ (in $\\text{lb}$).",
+              "hint": "From $\\sum F_x = 0$, $F_D = 2F_B(x_0/r) = W x_0 / z_0$.",
+              "work": "$F_D = 2({{FB:2}})\\left(\\frac{{{x0}}}{{{r:3}}}\\right) = {{FD:2}}\\text{ lb}$",
+              "answers": [
+                {
+                  "label": "F_D",
+                  "value": "FD",
+                  "unit": "lb",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "FVPT1",
+          "type": "recall",
+          "ask": "Statics vs. dynamics (kinematics and kinetics)",
+          "reveal": "Statics analyzes rigid bodies at rest or moving at constant velocity (zero acceleration); dynamics analyzes accelerated motion, split into kinematics (geometry of motion) and kinetics (forces causing motion)."
+        },
+        {
+          "id": "FVPT2",
+          "type": "recall",
+          "ask": "Particle (mechanics idealization)",
+          "reveal": "A body whose mass is retained while its physical size and shape are neglected because all forces pass through a single common point, removing rotational moments from the analysis."
+        },
+        {
+          "id": "FVPT3",
+          "type": "recall",
+          "ask": "Rigid body and concentrated force",
+          "reveal": "A rigid body is a collection of particles that stay at fixed distances from each other under load; a concentrated force idealizes a load at a single point when the contact area is small compared with the body."
+        },
+        {
+          "id": "FVPT4",
+          "type": "recall",
+          "ask": "Concurrent, coplanar, and collinear force systems",
+          "reveal": "Concurrent forces have lines of action meeting at one common point, coplanar forces lie in the same plane, and collinear forces share the same line of action."
+        },
+        {
+          "id": "FVPT5",
+          "type": "recall",
+          "ask": "Scalar vs. vector quantity",
+          "reveal": "A scalar is completely specified by magnitude (mass, time, length, speed); a vector requires magnitude, line of action, and arrowhead sense (force, position, displacement, moment)."
+        },
+        {
+          "id": "FVPT6",
+          "type": "recall",
+          "ask": "Coordinate direction angles ($\\alpha, \\beta, \\gamma$) and direction cosines",
+          "reveal": "Angles in $[0^\\circ, 180^\\circ]$ measured from the positive $x, y, z$ axes to the tail of a 3D vector; their cosines equal the components of the unit vector $\\mathbf{u}_A = \\mathbf{A}/A$."
+        },
+        {
+          "id": "FVPT7",
+          "type": "recall",
+          "ask": "Position vector ($\\mathbf{r}_{AB}$)",
+          "reveal": "A directed length vector from tail $A$ to head $B$ obtained by head-minus-tail coordinate subtraction: $\\mathbf{r}_{AB} = \\mathbf{r}_B - \\mathbf{r}_A$."
+        },
+        {
+          "id": "FVPT8",
+          "type": "recall",
+          "ask": "Free-body diagram (FBD)",
+          "reveal": "An isolated sketch of a particle freed from all supports, showing every active force (weight, applied loads) and reactive force (tensions, spring forces, normal reactions) acting directly on it."
+        },
+        {
+          "id": "FVPT9",
+          "type": "recall",
+          "ask": "Idealized cable and frictionless pulley",
+          "reveal": "An inextensible, weightless cable carries tension (pulling force) only along its line of action; passing continuously over a frictionless pulley keeps the tension $T$ constant on both sides regardless of wrap angle."
+        },
+        {
+          "id": "FVPT10",
+          "type": "recall",
+          "ask": "Smooth contact surface and scalar triple product",
+          "reveal": "A smooth surface has zero friction and exerts only a normal force $\\mathbf{N}$ perpendicular to the tangent surface toward the body. The scalar triple product $(\\mathbf{A}\\times\\mathbf{B})\\cdot\\mathbf{C}$ is the $3\\times 3$ determinant of the three vectors' components."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "FVPC1",
+          "type": "recall",
+          "ask": "Why can a parallelogram-law component $F_u$ be larger than the resultant $F$ itself, whereas an orthogonal projection $F_a = \\mathbf{F}\\cdot\\mathbf{u}_a$ cannot exceed $F$?",
+          "reveal": "Parallelogram resolution along non-orthogonal $u$-$v$ axes forms an oblique triangle where the side opposite an obtuse angle can exceed $F$; an orthogonal projection forms a right triangle with hypotenuse $F$, so $|F_a| = |F\\cos\\theta| \\le F$."
+        },
+        {
+          "id": "FVPC2",
+          "type": "recall",
+          "ask": "Two forces give $F_{Rx} = -135.7\\text{ N}$ and $F_{Ry} = +303.5\\text{ N}$, and a calculator outputs $\\tan^{-1}(303.5/-135.7) = -65.9^\\circ$. What went wrong and what is the true angle?",
+          "reveal": "The calculator returns the principal angle in Quadrant IV, whereas negative $F_{Rx}$ and positive $F_{Ry}$ lie in Quadrant II; the true angle from $+x$ is $180^\\circ - 65.9^\\circ = 114.1^\\circ$."
+        },
+        {
+          "id": "FVPC3",
+          "type": "recall",
+          "ask": "Can a 3D vector exist with $\\alpha = 60^\\circ, \\beta = 45^\\circ$? What about $\\alpha = 40^\\circ, \\beta = 40^\\circ$?",
+          "reveal": "For $60^\\circ$ and $45^\\circ$: $\\cos^2 60^\\circ + \\cos^2 45^\\circ = 0.75 \\le 1$, so $\\gamma = 60^\\circ$ or $120^\\circ$ (valid). For $40^\\circ$ and $40^\\circ$: $2\\cos^2 40^\\circ \\approx 1.174 > 1$, so no such vector exists."
+        },
+        {
+          "id": "FVPC4",
+          "type": "recall",
+          "ask": "What happens if you compute $\\mathbf{r}_A - \\mathbf{r}_B$ instead of $\\mathbf{r}_B - \\mathbf{r}_A$ for a cable pulling on node $A$?",
+          "reveal": "You reverse the unit vector $\\mathbf{u}$, turning a tensile pull (from $A$ toward $B$) into a compressive push (from $B$ toward $A$), which flips every sign in that cable's column and yields a negative tension scalar."
+        },
+        {
+          "id": "FVPC5",
+          "type": "recall",
+          "ask": "A spring of stiffness $k = 400\\text{ N/m}$ and unstretched length $l_0 = 0.5\\text{ m}$ measures $0.8\\text{ m}$ in equilibrium. Which length enters $F = ks$, and what is $F$?",
+          "reveal": "Only the deformation $s = l - l_0 = 0.8 - 0.5 = 0.3\\text{ m}$ enters $F = ks$, giving $F = 120\\text{ N}$ (never plug in the total length $0.8\\text{ m}$)."
+        },
+        {
+          "id": "FVPC6",
+          "type": "recall",
+          "ask": "Why does a continuous cable over a frictionless pulley carry equal tension $T$ on both sides even when the two branches leave at different angles?",
+          "reveal": "Because the pulley is frictionless, it exerts no tangential force on the rope; equilibrium of the rope segment around the rim requires equal tension $T$ throughout the continuous cord."
+        },
+        {
+          "id": "FVPC7",
+          "type": "recall",
+          "ask": "When should you keep Philippine board forces in `kg` (`kgf`) versus multiplying mass in `kg` by $g = 9.81\\text{ m/s}^2$?",
+          "reveal": "Keep `kg` (`kgf`) throughout a homogeneous force-only problem when loads and answer choices are in `kg`; multiply mass in `kg` by $9.81\\text{ m/s}^2$ when working in SI (`N` or `kN`) or mixing with $\\text{N}\\cdot\\text{m}$."
+        },
+        {
+          "id": "FVPC8",
+          "type": "recall",
+          "ask": "Why can't transverse/azimuth angles (like $60^\\circ$ above the $x$-$y$ plane and $45^\\circ$ from $+x$) be plugged directly into $\\cos\\alpha\\,\\mathbf{i} + \\cos\\beta\\,\\mathbf{j} + \\cos\\gamma\\,\\mathbf{k}$?",
+          "reveal": "Transverse and elevation/azimuth angles are measured to a plane and its projection, not directly from the positive $x, y, z$ axes to the 3D vector itself; you must resolve in two orthogonal steps first."
+        }
+      ]
+    }
+  ]
+}

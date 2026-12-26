@@ -1,0 +1,962 @@
+{
+  "id": "econ-financial-accounting-and-capital",
+  "title": "Financial Accounting and Capital Financing",
+  "lesson": "Financial Accounting and Capital Financing",
+  "subject": "Engineering Economics",
+  "reviewer": "Financial Accounting and Capital Financing - Reviewer",
+  "solvingGuide": "## Spot it\n- Balance sheet, income statement, cash flow, or ratios: current, acid-test, debt-to-equity, TIE, ROA, ROE, turnover.\n- Stock valuation and required return: preferred perpetuity, constant-growth dividends, or CAPM beta and risk premium.\n- Loans: amortize, uniform annual payment, unpaid balance after $k$ payments, or deferred start.\n- Bonds: bond value/price to yield, redemption above par, yield to maturity, or bond sinking fund.\n- Cost of capital: after-tax cost of debt, WACC, or MARR.\n\n## 3-Minute Steps\n1. **Match the period first:** for semiannual bonds or loans, halve $r$ and $i$ and double $n$; for nominal rates with annual payments, convert to $i_{\\text{eff}}$ first.\n2. **Bond price:** compute coupon on face value $Fr$, set redemption $R$ ($F$ at par, or stated premium), then $P = Fr(P/A, i, n) + R(P/F, i, n)$.\n3. **Redemption or YTM:** solve $R = [P - Fr(P/A, i, n)](F/P, i, n)$, or estimate YTM via $[Fr + (R - P)/n]/[(R + P)/2]$ and bracket.\n4. **Loans and sinking funds:** use $(A/P, i, n)$ for amortization, $B_k = A(P/A, i, n-k)$ for remaining balance, and $F(A/F, i_s, n)$ at the fund rate for sinking funds.\n5. **WACC:** take debt after tax $k_d = i_d(1 - T)$, leave preferred and common equity unadjusted for tax, then sum $w_j k_j$.\n\n## Traps\n- Coupon $Fr$ is always on face value $F$, never on market price $P$ or redemption $R$.\n- Deferred loan starting $d$ years after acquisition compounds for $d - 1$ periods before the ordinary annuity begins.\n- Quick ratio removes inventory and prepaid expenses; TIE uses EBIT, not net income.\n- Current yield $Fr/P$ is not yield to maturity unless the bond is at par (though some board stems asking 'rate of interest of this investment' key coupon over price).\n- Sinking fund uses $(A/F)$ at fund rate $i_s$; amortization uses $(A/P)$ at loan rate $i$.\n\n## Sanity check\n- Coupon rate above yield means price above redemption (premium); below yield means discount.\n- Quick ratio is always less than or equal to current ratio; $\\text{ROE} = \\text{ROA} \\times (\\text{assets}/\\text{equity})$.\n- WACC must lie strictly between the cheapest component cost and the highest component cost.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "FACF1",
+          "type": "recall",
+          "ask": "Accounting equation and working capital",
+          "reveal": "$$\\text{Assets} = \\text{Liabilities} + \\text{Owners' Equity}, \\qquad \\text{Working Capital} = \\text{CA} - \\text{CL}$$ in pesos, where $\\text{CA}$ is current assets and $\\text{CL}$ is current liabilities."
+        },
+        {
+          "id": "FACF2",
+          "type": "recall",
+          "ask": "Indirect-method operating cash flow ($\\text{CFO}$)",
+          "reveal": "$$\\text{CFO} = \\text{Net Income} + \\text{Depreciation} - \\Delta(\\text{Receivables}) - \\Delta(\\text{Inventory}) + \\Delta(\\text{Payables})$$ in pesos per period."
+        },
+        {
+          "id": "FACF3",
+          "type": "recall",
+          "ask": "Current ratio and quick (acid-test) ratio",
+          "reveal": "$$\\text{Current Ratio} = \\frac{\\text{CA}}{\\text{CL}}, \\qquad \\text{Quick Ratio} = \\frac{\\text{Cash} + \\text{Marketable Securities} + \\text{Receivables}}{\\text{CL}} = \\frac{\\text{CA} - \\text{Inventory} - \\text{Prepaid}}{\\text{CL}}$$"
+        },
+        {
+          "id": "FACF4",
+          "type": "recall",
+          "ask": "Debt-to-equity ratio, debt ratio, and times interest earned (TIE)",
+          "reveal": "$$D/E = \\frac{\\text{Total Liabilities}}{\\text{Owners' Equity}} = \\frac{\\text{DR}}{1 - \\text{DR}}, \\qquad \\text{DR} = \\frac{\\text{Total Liabilities}}{\\text{Total Assets}}, \\qquad \\text{TIE} = \\frac{\\text{EBIT}}{\\text{Interest Expense}}$$"
+        },
+        {
+          "id": "FACF5",
+          "type": "recall",
+          "ask": "Return on assets (ROA), return on equity (ROE), and their link",
+          "reveal": "$$\\text{ROA} = \\frac{\\text{Net Income}}{\\text{Total Assets}}, \\qquad \\text{ROE} = \\frac{\\text{Net Income}}{\\text{Owners' Equity}} = \\text{ROA} \\times \\frac{\\text{Total Assets}}{\\text{Owners' Equity}}$$"
+        },
+        {
+          "id": "FACF6",
+          "type": "recall",
+          "ask": "Preferred stock value and constant-growth (Gordon) common stock value",
+          "reveal": "$$P_0 = \\frac{D}{k_p} \\quad (\\text{preferred}), \\qquad P_0 = \\frac{D_1}{k - g} \\quad (\\text{common, } k > g)$$ where $D_1$ is the next annual dividend and $g$ is the constant growth rate."
+        },
+        {
+          "id": "FACF7",
+          "type": "recall",
+          "ask": "Capital Asset Pricing Model (CAPM) required return on equity",
+          "reveal": "$$k_e = r_f + \\beta(r_m - r_f)$$ where $r_f$ is the risk-free rate, $\\beta$ is stock volatility relative to the market, and $(r_m - r_f)$ is the market risk premium."
+        },
+        {
+          "id": "FACF8",
+          "type": "recall",
+          "ask": "Level-payment loan amortization and outstanding balance after $k$ payments",
+          "reveal": "$$A = P\\frac{i(1+i)^n}{(1+i)^n - 1}, \\qquad B_k = A\\frac{1 - (1+i)^{-(n-k)}}{i} = P(1+i)^k - A\\frac{(1+i)^k - 1}{i}$$ with interest in payment $k+1$ equal to $I_{k+1} = i B_k$."
+        },
+        {
+          "id": "FACF9",
+          "type": "recall",
+          "ask": "Deferred loan amortization when the first of $n$ equal payments is $d$ years after the loan",
+          "reveal": "$$A = P(1+i)^{d-1}\\frac{i(1+i)^n}{(1+i)^n - 1}$$ Compound the loan for $d - 1$ periods so the ordinary annuity begins one period later at year $d$."
+        },
+        {
+          "id": "FACF10",
+          "type": "recall",
+          "ask": "Bond value (price) at a required yield $i$ per period",
+          "reveal": "$$P = Fr\\frac{1 - (1+i)^{-n}}{i} + R(1+i)^{-n}$$ where $F$ is face value, $r$ is bond rate per period, $R$ is redemption value, $i$ is yield per period, and $n$ is the number of periods."
+        },
+        {
+          "id": "FACF11",
+          "type": "recall",
+          "ask": "Redemption price $R$ from bond price $P$, and approximate yield to maturity",
+          "reveal": "$$R = \\left[P - Fr\\frac{1 - (1+i)^{-n}}{i}\\right](1+i)^n, \\qquad i_{\\text{approx}} \\approx \\frac{Fr + (R - P)/n}{(R + P)/2}$$"
+        },
+        {
+          "id": "FACF12",
+          "type": "recall",
+          "ask": "Bond sinking fund deposit, balance after $k$ deposits, and issuer's yearly outlay",
+          "reveal": "$$D_{\\text{sf}} = F\\frac{i_s}{(1+i_s)^n - 1}, \\qquad B_k = D_{\\text{sf}}\\frac{(1+i_s)^k - 1}{i_s}, \\qquad \\text{Yearly Outlay} = Fr + D_{\\text{sf}}$$ where $i_s$ is the sinking-fund interest rate."
+        },
+        {
+          "id": "FACF13",
+          "type": "recall",
+          "ask": "After-tax cost of debt and Weighted Average Cost of Capital (WACC)",
+          "reveal": "$$k_d = i_d(1 - T), \\qquad \\text{WACC} = w_d k_d + w_p k_p + w_e k_e$$ where $T$ is the corporate tax rate and the capital weights sum to 1."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "FACP1",
+          "type": "numeric",
+          "vars": {
+            "cash": {
+              "min": 500,
+              "max": 1400,
+              "step": 100
+            },
+            "rec": {
+              "min": 1000,
+              "max": 2400,
+              "step": 200
+            },
+            "inv": {
+              "min": 1200,
+              "max": 2800,
+              "step": 200
+            },
+            "prep": {
+              "pick": [
+                100,
+                150,
+                200
+              ]
+            },
+            "CL": {
+              "min": 1500,
+              "max": 3000,
+              "step": 250
+            },
+            "eq": {
+              "min": 3000,
+              "max": 6000,
+              "step": 500
+            },
+            "ebit": {
+              "min": 1500,
+              "max": 3200,
+              "step": 100
+            },
+            "intr": {
+              "min": 250,
+              "max": 600,
+              "step": 50
+            },
+            "T_pct": {
+              "pick": [
+                20,
+                25,
+                30
+              ]
+            }
+          },
+          "calc": {
+            "CA": "cash + rec + inv + prep",
+            "WC": "CA - CL",
+            "QR": "(cash + rec) / CL",
+            "TIE": "ebit / intr",
+            "NI": "(ebit - intr) * (1 - T_pct / 100)",
+            "ROE_pct": "100 * NI / eq"
+          },
+          "ensure": [
+            "WC > 500",
+            "QR > 0.5",
+            "QR < 3.0",
+            "ebit > intr + 500",
+            "ROE_pct > 5",
+            "ROE_pct < 60"
+          ],
+          "stem": "A manufacturing firm reports the following year-end figures (in P thousand): cash {{cash}}, accounts receivable {{rec}}, inventory {{inv}}, prepaid expenses {{prep}}, current liabilities {{CL}}, and owners' equity {{eq}}. For the year, EBIT is P{{ebit}} thousand, interest expense is P{{intr}} thousand, and the corporate income tax rate is {{T_pct}}%.",
+          "parts": [
+            {
+              "ask": "Find the working capital (in P thousand) and the quick (acid-test) ratio.",
+              "hint": "$\\text{CA} = \\text{cash} + \\text{receivables} + \\text{inventory} + \\text{prepaid}$; $\\text{WC} = \\text{CA} - \\text{CL}$; $\\text{Quick} = (\\text{cash} + \\text{receivables})/\\text{CL}$.",
+              "work": "$\\text{CA} = {{cash}} + {{rec}} + {{inv}} + {{prep}} = {{CA:0}}$ thousand; $\\text{WC} = {{CA:0}} - {{CL}} = {{WC:0}}$ thousand; $\\text{Quick} = ({{cash}} + {{rec}})/{{CL}} = {{QR:2}}$",
+              "answers": [
+                {
+                  "label": "WC",
+                  "value": "WC",
+                  "unit": "P thousand",
+                  "dp": 0
+                },
+                {
+                  "label": "Quick ratio",
+                  "value": "QR",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the times interest earned (TIE) ratio and the return on equity (ROE) in percent.",
+              "hint": "$\\text{TIE} = \\text{EBIT}/\\text{interest}$; $\\text{NI} = (\\text{EBIT} - \\text{interest})(1 - T)$; $\\text{ROE} = 100 \\times \\text{NI}/\\text{equity}$.",
+              "work": "$\\text{TIE} = {{ebit}}/{{intr}} = {{TIE:2}}$; $\\text{NI} = ({{ebit}} - {{intr}})(1 - {{T_pct}}/100) = {{NI:2}}$ thousand; $\\text{ROE} = 100({{NI:2}})/{{eq}} = {{ROE_pct:2}}\\%$",
+              "answers": [
+                {
+                  "label": "TIE",
+                  "value": "TIE",
+                  "unit": "",
+                  "dp": 2
+                },
+                {
+                  "label": "ROE",
+                  "value": "ROE_pct",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FACP2",
+          "type": "numeric",
+          "vars": {
+            "rf_pct": {
+              "min": 4.0,
+              "max": 10.0,
+              "step": 0.5
+            },
+            "beta": {
+              "min": 0.8,
+              "max": 1.8,
+              "step": 0.1
+            },
+            "rp_pct": {
+              "min": 5.5,
+              "max": 9.5,
+              "step": 0.5
+            },
+            "D1": {
+              "min": 2.5,
+              "max": 8.0,
+              "step": 0.5
+            },
+            "g_pct": {
+              "min": 3.0,
+              "max": 7.0,
+              "step": 0.5
+            },
+            "par_p": {
+              "pick": [
+                100,
+                200,
+                500
+              ]
+            },
+            "dp_pct": {
+              "min": 6.0,
+              "max": 10.0,
+              "step": 0.5
+            },
+            "kp_pct": {
+              "min": 8.0,
+              "max": 14.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "ke_pct": "rf_pct + beta * rp_pct",
+            "ke": "ke_pct / 100",
+            "g": "g_pct / 100",
+            "P_common": "D1 / (ke - g)",
+            "Dp": "par_p * dp_pct / 100",
+            "P_pref": "Dp / (kp_pct / 100)"
+          },
+          "ensure": [
+            "ke_pct > g_pct + 3.0",
+            "P_common > 10",
+            "P_common < 300"
+          ],
+          "stem": "A stock has a volatility $\\beta = {{beta:1}}$ relative to the market, the risk-free treasury bill rate is {{rf_pct:1}}%, and the market risk premium is {{rp_pct:1}}%. Its common share will pay a dividend of P{{D1:2}} one year from now, growing at {{g_pct:1}}% per year indefinitely. Separately, a preferred share of par P{{par_p}} pays {{dp_pct:1}}% annually and investors require {{kp_pct:1}}%.",
+          "parts": [
+            {
+              "ask": "Find the CAPM required return on the common stock in percent and the constant-growth common share price in pesos.",
+              "hint": "$k_e = r_f + \\beta(r_m - r_f)$ and $P_0 = D_1 / (k_e - g)$.",
+              "work": "$k_e = {{rf_pct:1}} + {{beta:1}}({{rp_pct:1}}) = {{ke_pct:2}}\\%$; $P_0 = {{D1:2}} / ({{ke:4}} - {{g:4}}) = \\text{P}{{P_common:2}}$",
+              "answers": [
+                {
+                  "label": "k_e",
+                  "value": "ke_pct",
+                  "unit": "%",
+                  "dp": 2
+                },
+                {
+                  "label": "P_common",
+                  "value": "P_common",
+                  "unit": "P",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the value of one preferred share in pesos.",
+              "hint": "$D_p = (\\text{par})(\\text{dividend rate})$ and $P_{\\text{pref}} = D_p / k_p$.",
+              "work": "$D_p = {{par_p}}({{dp_pct:1}}\\%) = \\text{P}{{Dp:2}}$; $P_{\\text{pref}} = {{Dp:2}} / ({{kp_pct:1}}\\%) = \\text{P}{{P_pref:2}}$",
+              "answers": [
+                {
+                  "label": "P_pref",
+                  "value": "P_pref",
+                  "unit": "P",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FACP3",
+          "type": "numeric",
+          "vars": {
+            "P": {
+              "min": 200000,
+              "max": 900000,
+              "step": 50000
+            },
+            "i_pct": {
+              "pick": [
+                6,
+                8,
+                9,
+                10,
+                12,
+                14
+              ]
+            },
+            "n": {
+              "pick": [
+                5,
+                6,
+                8,
+                10
+              ]
+            },
+            "k": {
+              "pick": [
+                2,
+                3,
+                4
+              ]
+            }
+          },
+          "calc": {
+            "i": "i_pct / 100",
+            "A": "P * i * (1 + i)^n / ((1 + i)^n - 1)",
+            "rem": "n - k",
+            "kp1": "k + 1",
+            "Bk": "A * (1 - (1 + i)^(-rem)) / i",
+            "Ik1": "i * Bk"
+          },
+          "ensure": [
+            "k < n - 1",
+            "A > 0",
+            "Bk > 0"
+          ],
+          "stem": "A loan of P{{P}} is amortized by {{n}} equal end-of-year payments at {{i_pct}}% effective annual interest.",
+          "parts": [
+            {
+              "ask": "Find the uniform annual payment $A$ in pesos.",
+              "hint": "$A = P(A/P, i, n) = P\\dfrac{i(1+i)^n}{(1+i)^n - 1}$.",
+              "work": "$A = {{P}}\\dfrac{({{i:2}})(1+{{i:2}})^{ {{n}} }}{(1+{{i:2}})^{ {{n}} } - 1} = \\text{P}{{A:2}}$",
+              "answers": [
+                {
+                  "label": "A",
+                  "value": "A",
+                  "unit": "P",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the unpaid balance just after payment {{k}} and the interest included in payment {{kp1}}.",
+              "hint": "Prospective method: $B_k = A(P/A, i, n - k)$, and $I_{k+1} = i B_k$.",
+              "work": "$B_{ {{k}} } = {{A:2}}\\dfrac{1 - (1+{{i:2}})^{-{{rem}} }}{ {{i:2}} } = \\text{P}{{Bk:2}}$; $I = {{i:2}}({{Bk:2}}) = \\text{P}{{Ik1:2}}$",
+              "answers": [
+                {
+                  "label": "B_k",
+                  "value": "Bk",
+                  "unit": "P",
+                  "dp": 2
+                },
+                {
+                  "label": "I_{k+1}",
+                  "value": "Ik1",
+                  "unit": "P",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FACP4",
+          "type": "numeric",
+          "vars": {
+            "P": {
+              "min": 200000,
+              "max": 800000,
+              "step": 50000
+            },
+            "i_pct": {
+              "pick": [
+                6,
+                8,
+                9,
+                10,
+                12,
+                14
+              ]
+            },
+            "n": {
+              "pick": [
+                6,
+                8,
+                10,
+                12
+              ]
+            },
+            "d": {
+              "pick": [
+                3,
+                4,
+                5,
+                6
+              ]
+            }
+          },
+          "calc": {
+            "i": "i_pct / 100",
+            "dm1": "d - 1",
+            "P_def": "P * (1 + i)^dm1",
+            "A": "P_def * i * (1 + i)^n / ((1 + i)^n - 1)"
+          },
+          "ensure": [
+            "A > 0"
+          ],
+          "stem": "A company borrows P{{P}} at {{i_pct}}% effective annual interest and agrees to repay it in {{n}} equal annual payments, with the first payment made {{d}} years after the loan is acquired.",
+          "parts": [
+            {
+              "ask": "Find the accumulated debt one year before the first payment and the uniform annual payment $A$ in pesos.",
+              "hint": "First payment at year $d$ means the debt compounds for $d - 1$ years before the ordinary annuity starts.",
+              "work": "$P_{d-1} = {{P}}(1 + {{i:2}})^{ {{dm1}} } = \\text{P}{{P_def:2}}$; $A = {{P_def:2}}(A/P, {{i_pct}}\\%, {{n}}) = \\text{P}{{A:2}}$",
+              "answers": [
+                {
+                  "label": "P_{d-1}",
+                  "value": "P_def",
+                  "unit": "P",
+                  "dp": 2
+                },
+                {
+                  "label": "A",
+                  "value": "A",
+                  "unit": "P",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FACP5",
+          "type": "numeric",
+          "vars": {
+            "F": {
+              "pick": [
+                1000,
+                5000,
+                10000,
+                20000,
+                50000,
+                100000
+              ]
+            },
+            "r_nom": {
+              "pick": [
+                6,
+                8,
+                10,
+                12
+              ]
+            },
+            "i_nom": {
+              "pick": [
+                4,
+                6,
+                8,
+                10,
+                12,
+                14
+              ]
+            },
+            "years": {
+              "pick": [
+                3,
+                5,
+                6,
+                8,
+                10
+              ]
+            },
+            "red_pct": {
+              "pick": [
+                100,
+                105,
+                110
+              ]
+            }
+          },
+          "calc": {
+            "r_semi": "r_nom / 200",
+            "i_semi": "i_nom / 200",
+            "n_semi": "2 * years",
+            "Fr": "F * r_semi",
+            "R": "F * red_pct / 100",
+            "P": "Fr * (1 - (1 + i_semi)^(-n_semi)) / i_semi + R * (1 + i_semi)^(-n_semi)",
+            "prem_diff": "P - R"
+          },
+          "ensure": [
+            "abs((r_nom) - (i_nom)) > 1e-9",
+            "abs(prem_diff) > 1"
+          ],
+          "stem": "A P{{F}} bond with a nominal bond rate of {{r_nom}}% payable semiannually is redeemed at {{red_pct}}% of face value in {{years}} years. An investor wants to earn {{i_nom}}% nominal interest compounded semiannually.",
+          "parts": [
+            {
+              "ask": "Find the bond price $P$ in pesos and the signed premium/discount $(P - R)$ in pesos (positive for a premium, negative for a discount).",
+              "hint": "Use semiannual values: $r = r_{\\text{nom}}/2$, $i = i_{\\text{nom}}/2$, $n = 2N$, $Fr = F r$ on face value, and $R = (\\text{redemption \\%})F$.",
+              "work": "$Fr = {{F}}({{r_semi:3}}) = \\text{P}{{Fr:2}}$, $R = \\text{P}{{R:2}}$, $i = {{i_semi:3}}$, $n = {{n_semi}}$; $P = {{Fr:2}}(P/A) + {{R:2}}(P/F) = \\text{P}{{P:2}}$; $P - R = \\text{P}{{prem_diff:2}}$",
+              "answers": [
+                {
+                  "label": "P",
+                  "value": "P",
+                  "unit": "P",
+                  "dp": 2
+                },
+                {
+                  "label": "P - R",
+                  "value": "prem_diff",
+                  "unit": "P",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FACP6",
+          "type": "numeric",
+          "vars": {
+            "F": {
+              "pick": [
+                1000,
+                2000,
+                5000,
+                10000
+              ]
+            },
+            "r_pct": {
+              "pick": [
+                6,
+                8,
+                9,
+                10
+              ]
+            },
+            "i_pct": {
+              "pick": [
+                8,
+                10,
+                12,
+                14
+              ]
+            },
+            "n": {
+              "pick": [
+                5,
+                6,
+                7,
+                8,
+                10
+              ]
+            },
+            "P_mult": {
+              "pick": [
+                0.92,
+                0.96,
+                1.04,
+                1.08,
+                1.12
+              ]
+            }
+          },
+          "calc": {
+            "r": "r_pct / 100",
+            "i": "i_pct / 100",
+            "Fr": "F * r",
+            "P0": "F * P_mult",
+            "PA": "(1 - (1 + i)^(-n)) / i",
+            "R_req": "(P0 - Fr * PA) * (1 + i)^n",
+            "ytm_approx_pct": "100 * (Fr + (F - P0) / n) / ((F + P0) / 2)"
+          },
+          "ensure": [
+            "abs((r_pct) - (i_pct)) > 1e-9",
+            "R_req > 200",
+            "ytm_approx_pct > 2",
+            "ytm_approx_pct < 25"
+          ],
+          "stem": "A P{{F}} face-value bond with a {{r_pct}}% annual coupon rate matures in {{n}} years and currently sells for P{{P0:2}}.",
+          "parts": [
+            {
+              "ask": "If a buyer requires an annual yield of {{i_pct}}%, what redemption price $R$ (in pesos) must the bond pay at maturity?",
+              "hint": "Solve $P_0 = Fr(P/A, i, n) + R(P/F, i, n)$ for $R = [P_0 - Fr(P/A, i, n)](1 + i)^n$.",
+              "work": "$Fr = \\text{P}{{Fr:2}}$; $R = [{{P0:2}} - {{Fr:2}}({{PA:6}})](1 + {{i:2}})^{ {{n}} } = \\text{P}{{R_req:2}}$",
+              "answers": [
+                {
+                  "label": "R",
+                  "value": "R_req",
+                  "unit": "P",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "If instead the bond is redeemed at par ($R = F$), find its approximate yield to maturity in percent using the standard approximation formula.",
+              "hint": "$i_{\\text{approx}} \\approx \\dfrac{Fr + (F - P_0)/n}{(F + P_0)/2}$.",
+              "work": "$i_{\\text{approx}} = \\dfrac{ {{Fr:2}} + ({{F}} - {{P0:2}})/{{n}} }{({{F}} + {{P0:2}})/2} = {{ytm_approx_pct:2}}\\%$",
+              "answers": [
+                {
+                  "label": "YTM_approx",
+                  "value": "ytm_approx_pct",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FACP7",
+          "type": "numeric",
+          "vars": {
+            "Nb": {
+              "pick": [
+                50,
+                100,
+                200,
+                500,
+                1000
+              ]
+            },
+            "F1": {
+              "pick": [
+                1000,
+                1500,
+                2000
+              ]
+            },
+            "r_pct": {
+              "pick": [
+                6,
+                8,
+                9,
+                10,
+                12
+              ]
+            },
+            "isf_pct": {
+              "pick": [
+                3,
+                4,
+                5,
+                6
+              ]
+            },
+            "n": {
+              "pick": [
+                10,
+                12,
+                15,
+                20
+              ]
+            },
+            "k": {
+              "pick": [
+                5,
+                6,
+                8,
+                10
+              ]
+            }
+          },
+          "calc": {
+            "F_tot": "Nb * F1",
+            "r": "r_pct / 100",
+            "i_sf": "isf_pct / 100",
+            "dep": "F_tot * i_sf / ((1 + i_sf)^n - 1)",
+            "outlay": "F_tot * r + dep",
+            "bal_k": "dep * ((1 + i_sf)^k - 1) / i_sf"
+          },
+          "ensure": [
+            "k < n - 1",
+            "dep > 100"
+          ],
+          "stem": "A corporation issues {{Nb}} bonds of P{{F1}} face value each, bearing {{r_pct}}% annual interest and redeemable at par in {{n}} years. To retire the issue, it sets up a sinking fund with equal year-end deposits earning {{isf_pct}}% per year.",
+          "parts": [
+            {
+              "ask": "Find the annual sinking-fund deposit and the issuer's total yearly outlay (coupon plus deposit) in pesos.",
+              "hint": "Total face $F = N_b F_1$; deposit $= F(A/F, i_s, n)$; yearly outlay $= Fr + \\text{deposit}$.",
+              "work": "$F = {{Nb}}({{F1}}) = \\text{P}{{F_tot:0}}$; $\\text{Deposit} = {{F_tot:0}}(A/F, {{isf_pct}}\\%, {{n}}) = \\text{P}{{dep:2}}$; $\\text{Outlay} = {{F_tot:0}}({{r:2}}) + {{dep:2}} = \\text{P}{{outlay:2}}$",
+              "answers": [
+                {
+                  "label": "Deposit",
+                  "value": "dep",
+                  "unit": "P",
+                  "dp": 2
+                },
+                {
+                  "label": "Yearly outlay",
+                  "value": "outlay",
+                  "unit": "P",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the principal accumulated in the sinking fund at the end of year {{k}} in pesos.",
+              "hint": "$B_k = \\text{Deposit} \\times (F/A, i_s, k)$.",
+              "work": "$B_{ {{k}} } = {{dep:2}}\\dfrac{(1 + {{i_sf:2}})^{ {{k}} } - 1}{ {{i_sf:2}} } = \\text{P}{{bal_k:2}}$",
+              "answers": [
+                {
+                  "label": "B_k",
+                  "value": "bal_k",
+                  "unit": "P",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FACP8",
+          "type": "numeric",
+          "vars": {
+            "wd_pct": {
+              "pick": [
+                25,
+                30,
+                35,
+                40,
+                45
+              ]
+            },
+            "wp_pct": {
+              "pick": [
+                10,
+                15,
+                20
+              ]
+            },
+            "id_pct": {
+              "min": 6.0,
+              "max": 11.0,
+              "step": 0.5
+            },
+            "T_pct": {
+              "pick": [
+                20,
+                25,
+                30
+              ]
+            },
+            "Dp": {
+              "min": 6.0,
+              "max": 12.0,
+              "step": 1.0
+            },
+            "Pnet": {
+              "min": 80,
+              "max": 110,
+              "step": 5
+            },
+            "rf_pct": {
+              "min": 5.0,
+              "max": 8.0,
+              "step": 0.5
+            },
+            "beta": {
+              "min": 0.9,
+              "max": 1.5,
+              "step": 0.1
+            },
+            "rp_pct": {
+              "min": 6.0,
+              "max": 9.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "we_pct": "100 - wd_pct - wp_pct",
+            "kd_pct": "id_pct * (1 - T_pct / 100)",
+            "kp_pct": "100 * Dp / Pnet",
+            "ke_pct": "rf_pct + beta * rp_pct",
+            "WACC_pct": "(wd_pct * kd_pct + wp_pct * kp_pct + we_pct * ke_pct) / 100"
+          },
+          "ensure": [
+            "we_pct >= 35",
+            "kd_pct < kp_pct",
+            "kp_pct < ke_pct"
+          ],
+          "stem": "A company finances projects using target weights of {{wd_pct}}% debt, {{wp_pct}}% preferred stock, and {{we_pct}}% common equity. Pre-tax debt costs {{id_pct:1}}% and the corporate tax rate is {{T_pct}}%. Preferred stock pays an annual dividend of P{{Dp:2}} and nets P{{Pnet}} after issue costs. Common equity has $r_f = {{rf_pct:1}}\\%$, $\\beta = {{beta:1}}$, and a market risk premium of {{rp_pct:1}}%.",
+          "parts": [
+            {
+              "ask": "Find the after-tax cost of debt $k_d$ and the cost of preferred stock $k_p$, both in percent.",
+              "hint": "$k_d = i_d(1 - T)$ and $k_p = D_p / P_{\\text{net}}$.",
+              "work": "$k_d = {{id_pct:1}}(1 - {{T_pct}}/100) = {{kd_pct:2}}\\%$; $k_p = 100({{Dp:2}})/{{Pnet}} = {{kp_pct:2}}\\%$",
+              "answers": [
+                {
+                  "label": "k_d",
+                  "value": "kd_pct",
+                  "unit": "%",
+                  "dp": 2
+                },
+                {
+                  "label": "k_p",
+                  "value": "kp_pct",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the weighted average cost of capital (WACC) in percent.",
+              "hint": "Compute $k_e = r_f + \\beta(r_m - r_f)$, then $\\text{WACC} = w_d k_d + w_p k_p + w_e k_e$.",
+              "work": "$k_e = {{rf_pct:1}} + {{beta:1}}({{rp_pct:1}}) = {{ke_pct:2}}\\%$; $\\text{WACC} = ({{wd_pct}}\\%)({{kd_pct:2}}) + ({{wp_pct}}\\%)({{kp_pct:2}}) + ({{we_pct}}\\%)({{ke_pct:2}}) = {{WACC_pct:2}}\\%$",
+              "answers": [
+                {
+                  "label": "WACC",
+                  "value": "WACC_pct",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "FACT1",
+          "type": "recall",
+          "ask": "Balance sheet",
+          "reveal": "A financial snapshot on a stated date listing what the firm owns (assets), owes to outsiders (liabilities), and leaves for owners (equity), ordered by liquidity."
+        },
+        {
+          "id": "FACT2",
+          "type": "recall",
+          "ask": "Working capital",
+          "reveal": "Current assets minus current liabilities; the short-term buffer available to run day-to-day operations."
+        },
+        {
+          "id": "FACT3",
+          "type": "recall",
+          "ask": "Quick (acid-test) ratio",
+          "reveal": "Cash plus marketable securities plus receivables divided by current liabilities; it excludes inventory and prepaid items because inventory must still be sold and collected."
+        },
+        {
+          "id": "FACT4",
+          "type": "recall",
+          "ask": "Times interest earned (TIE)",
+          "reveal": "EBIT divided by interest expense; a coverage ratio measuring how many times operating profit can pay the firm's interest burden."
+        },
+        {
+          "id": "FACT5",
+          "type": "recall",
+          "ask": "Cumulative preferred stock",
+          "reveal": "Preferred stock whose omitted dividends accumulate and must be paid in full before common shareholders receive any dividend."
+        },
+        {
+          "id": "FACT6",
+          "type": "recall",
+          "ask": "Amortization",
+          "reveal": "Repaying a debt, principal and interest included, by a series of equal payments at equal intervals, where each payment covers interest first and reduces principal with the remainder."
+        },
+        {
+          "id": "FACT7",
+          "type": "recall",
+          "ask": "Bond",
+          "reveal": "A certificate of indebtedness of a corporation or government, usually for at least 10 years, binding the issuer to pay a stated redemption sum at maturity plus periodic interest."
+        },
+        {
+          "id": "FACT8",
+          "type": "recall",
+          "ask": "Debenture bond vs. mortgage bond",
+          "reveal": "A mortgage bond is backed by a mortgage on specific issuer assets; a debenture bond has no specific collateral and rests solely on the issuer's general credit and promise to pay."
+        },
+        {
+          "id": "FACT9",
+          "type": "recall",
+          "ask": "Flat price and accrued interest",
+          "reveal": "The flat price is the actual purchase price of a bond on any day; the difference between the flat price and the quoted price is the accrued interest earned since the last coupon date."
+        },
+        {
+          "id": "FACT10",
+          "type": "recall",
+          "ask": "Consol",
+          "reveal": "A government bond with no maturity date that pays a fixed coupon $Fr$ forever; its value is the perpetuity $P = Fr/i$."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "FACC1",
+          "type": "recall",
+          "ask": "Why is depreciation added back to net income when computing operating cash flow, and how can a profitable firm still lose cash?",
+          "reveal": "Depreciation is a non-cash expense that reduced net income without any cash leaving the firm. A profitable firm can still lose cash if receivables or inventory grow rapidly, equipment is bought, debt is repaid, or dividends are paid."
+        },
+        {
+          "id": "FACC2",
+          "type": "recall",
+          "ask": "Why is the quick ratio never larger than the current ratio, and when are they equal?",
+          "reveal": "The quick ratio removes inventory and prepaid expenses from the numerator while keeping current liabilities in the denominator. They are equal only when inventory and prepaid items are both zero."
+        },
+        {
+          "id": "FACC3",
+          "type": "recall",
+          "ask": "When does adding debt raise return on equity (ROE), and what risk increases at the same time?",
+          "reveal": "Debt raises ROE whenever the assets earn a higher return than the after-tax cost of debt, because lenders receive only fixed interest. At the same time, interest obligations rise and times interest earned falls, increasing vulnerability to a drop in sales."
+        },
+        {
+          "id": "FACC4",
+          "type": "recall",
+          "ask": "Why does a bond's market price fall when the required yield rises?",
+          "reveal": "Its coupon payments ($Fr$) and redemption value ($R$) are fixed in pesos, so a buyer demanding a higher return must pay less today for the same future cash stream."
+        },
+        {
+          "id": "FACC5",
+          "type": "recall",
+          "ask": "Why does a premium bond's price decline toward redemption value as maturity approaches, even at a constant yield?",
+          "reveal": "The extra above-yield coupons that justified paying a premium are paid out one by one, leaving fewer discounted periods until the bond pays exactly its redemption value at maturity."
+        },
+        {
+          "id": "FACC6",
+          "type": "recall",
+          "ask": "For a bond bought at a premium, how does the current yield ($Fr/P_0$) compare with the yield to maturity (YTM)?",
+          "reveal": "Current yield is higher than YTM because current yield ignores the capital loss (the premium) that disappears when the bond is redeemed at par. For a discount bond, current yield is lower than YTM."
+        },
+        {
+          "id": "FACC7",
+          "type": "recall",
+          "ask": "Why does WACC use the after-tax cost of debt but the unadjusted cost of preferred and common equity?",
+          "reveal": "Interest on debt is tax-deductible, creating a tax shield so the firm's net cost is $i_d(1 - T)$. Dividends are paid out of after-tax profit with no tax deduction, so shareholders' required return is already the firm's cost."
+        },
+        {
+          "id": "FACC8",
+          "type": "recall",
+          "ask": "How does the MARR differ from WACC, and how is MARR set under capital rationing?",
+          "reveal": "WACC is the floor (the average cost of financing an average-risk project), whereas MARR is a management policy hurdle rate built from WACC plus a risk allowance. Under capital rationing, MARR is set to the rate of return of the best project that cannot be funded."
+        }
+      ]
+    }
+  ]
+}

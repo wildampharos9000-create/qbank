@@ -2,7 +2,9 @@
 type: drill-set
 generated: drill_to_md
 drill: md2-vbelt-rope-chain
+area: Machine Design, Materials and Shop Practice (MDSP)
 subject: Machine Design 2
+semester: 4th Year - 2nd Semester
 topic: "Khurmi Ch. 20-21 & Llovido Sec. I-K V-belt, Rope and Chain Drives"
 companion: "[[V-belt, Rope and Chain Drives]]"
 tags:

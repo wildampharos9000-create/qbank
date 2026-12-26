@@ -3,6 +3,7 @@ type: reviewer
 area: Power and Industrial Plant Engineering
 subject: Control Engineering
 topic: "Modeling, stability & PID controllers"
+drill: ctrl-frequency-domain-analysis-bode
 board-subject: PIPE
 tags:
   - control-engineering

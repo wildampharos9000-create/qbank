@@ -3,6 +3,7 @@ type: reviewer
 area: "Machine Design, Materials and Shop Practice"
 subject: Engineering Drawing
 topic: "Projections, sections & working drawings"
+drill: edraw-dimensioning-conventions-welding
 board-subject: MD
 tags:
   - engineering-drawing

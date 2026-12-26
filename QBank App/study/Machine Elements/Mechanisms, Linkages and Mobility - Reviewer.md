@@ -3,6 +3,7 @@ type: reviewer
 area: "Machine Design, Materials and Shop Practice"
 subject: Machine Elements
 topic: "Mechanisms & kinematics of machinery"
+drill: melem-mechanisms-linkages-and-mobility
 board-subject: MD
 tags:
   - machine-elements

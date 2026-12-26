@@ -2,12 +2,11 @@
 type: drill-set
 generated: drill_to_md
 drill: ppe-hydro-alco
-area: Power and Industrial Plant Engineering
+area: Power and Industrial Plant Engineering (PIPE)
 subject: Power Plant Engineering
 semester: 4th Year - 1st Semester
 topic: "9.10 Hydroelectric Power Plants (ALCO additions)"
 companion: "[[Hydroelectric Power Plants]]"
-board-subject: PIPE
 tags:
   - drill
 ---

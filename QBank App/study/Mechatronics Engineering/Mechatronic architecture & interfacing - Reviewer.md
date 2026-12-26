@@ -3,6 +3,7 @@ type: reviewer
 area: "Machine Design, Materials and Shop Practice"
 subject: Mechatronics Engineering
 topic: "Mechatronic architecture & interfacing"
+drill: mech-mechatronic-architecture-and
 board-subject: MDSP
 tags:
   - mechatronics-engineering

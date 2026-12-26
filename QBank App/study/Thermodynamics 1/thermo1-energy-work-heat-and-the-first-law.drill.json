@@ -1,0 +1,886 @@
+{
+  "id": "thermo1-energy-work-heat-and-the-first-law",
+  "title": "Energy, Work, Heat, and the First Law for Closed Systems",
+  "lesson": "Energy, Work, Heat, and the First Law for Closed Systems",
+  "subject": "Thermodynamics 1",
+  "reviewer": "Energy, Work, Heat, and the First Law for Closed Systems - Reviewer",
+  "solvingGuide": "## Spot it\n- Closed-system First Law: rigid tank, piston on stops, insulated room with fan, paddle wheel, or electric heater.\n- Ideal-gas nonflow processes: isometric ($V=C$), isobaric ($P=C$), isothermal ($T=C$), isentropic ($PV^k=C$), or polytropic ($PV^n=C$).\n- Pure-substance vapor processes or unrestrained expansion into an evacuated chamber.\n- Calorimetry, phase-change mixing, shaft/spring/raising/acceleration work, and pump-motor or turbine-generator efficiencies.\n\n## 3-Minute Steps\n1. Draw the system boundary and write $Q_{\\text{in}} - Q_{\\text{out}} + W_{\\text{other,in}} - W_{\\text{other,out}} - W_b = \\Delta U + \\Delta\\text{KE} + \\Delta\\text{PE}$.\n2. Identify moving-boundary work: rigid tank ($W_b = 0$), constant pressure ($Q - W_{\\text{other}} = \\Delta H$), spring (trapezoid area), or stops (isochoric to lift-off, then isobaric).\n3. Convert pressures to absolute and temperatures to K or R before using ideal-gas or polytropic relations.\n4. For vapors, never use $PV = mRT$ or $\\Delta u = c_v\\Delta T$; read $u, h, v, s$ from steam tables.\n5. For calorimetry, check phase change ($0^\\circ\\text{C}$ or $100^\\circ\\text{C}$) before solving $m_h c_h (T_h - T_{\\text{eq}}) = m_c c_c (T_{\\text{eq}} - T_c)$.\n\n## Traps\n- Forgetting to divide $V^2/2$ and $gz$ (in $\\text{m}^2/\\text{s}^2$) by 1000 before adding to $u$ or $h$ in kJ/kg.\n- Reversing the ME sign convention: expansion work by the gas is positive ($W_b > 0$); compression work on the gas is negative ($W_b < 0$).\n- Using $Q = \\Delta H$ when pressure changes (fails for piston on stops or spring-loaded pistons).\n- Using the one-term entropy formula $\\Delta S = m c_p \\ln(T_2/T_1)$ on isothermal or polytropic paths.\n- Mixing rpm and rev/s in $\\dot{W}_{\\text{sh}} = 2\\pi\\dot{n}T$, or dropping the factor of 2 on liquid films ($dA = 2b\\,dx$).\n\n## Sanity check\n- Rigid tank with shaft or electric work in and $Q = 0$: both $T_2$ and $P_2$ must rise.\n- Polytropic ideal gas with $n = k$: $C_n = 0$ and $W_n = -\\Delta U$; with $1 < n < k$, $C_n < 0$.\n- Device chains: combined efficiency must be smaller than each individual efficiency, and input power must exceed output power.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "FL1F1",
+          "type": "recall",
+          "ask": "Specific total energy $e$ and specific mechanical energy $e_{\\text{mech}}$ of a fluid",
+          "reveal": "$$e = u + \\frac{V^2}{2} + gz, \\qquad e_{\\text{mech}} = \\frac{P}{\\rho} + \\frac{V^2}{2} + gz$$ with $1\\ \\text{kJ/kg} = 1000\\ \\text{m}^2/\\text{s}^2$ and $g = 9.81\\ \\text{m/s}^2$."
+        },
+        {
+          "id": "FL1F2",
+          "type": "recall",
+          "ask": "Sensible heat $Q_s$ and latent heat $Q_L$ (with standard water reference values in SI)",
+          "reveal": "$$Q_s = mc\\Delta T, \\qquad Q_L = \\pm mL$$ For water: $c_w = 4.186\\ \\text{kJ/(kg}\\cdot\\text{K)}$, $L_f = 334\\ \\text{kJ/kg}$, and $L_v = 2257\\ \\text{kJ/kg}$."
+        },
+        {
+          "id": "FL1F3",
+          "type": "recall",
+          "ask": "General energy balance, closed-system First Law (ME sign convention), and complete-cycle relation",
+          "reveal": "$$E_{\\text{in}} - E_{\\text{out}} = \\Delta E_{\\text{system}}, \\qquad Q - W = \\Delta U + \\Delta\\text{KE} + \\Delta\\text{PE}$$ For a complete cycle ($\\Delta E = 0$): $Q_{\\text{net,in}} = W_{\\text{net,out}}$."
+        },
+        {
+          "id": "FL1F4",
+          "type": "recall",
+          "ask": "Enthalpy definition and the constant-pressure closed-system energy identity",
+          "reveal": "$$H = U + PV \\quad (h = u + Pv)$$ For a quasi-equilibrium constant-pressure closed process: $$Q - W_{\\text{other}} = \\Delta U + W_b = \\Delta H$$"
+        },
+        {
+          "id": "FL1F5",
+          "type": "recall",
+          "ask": "Electrical power, rotating shaft power, and linear spring work",
+          "reveal": "$$\\dot{W}_e = \\mathbf{V}I = I^2 R = \\frac{\\mathbf{V}^2}{R}, \\qquad \\dot{W}_{\\text{sh}} = 2\\pi\\dot{n}T, \\qquad W_{\\text{spring}} = \\frac{1}{2}k(x_2^2 - x_1^2)$$ with $\\dot{n}$ in rev/s ($\\text{rpm}/60$), $T$ in $\\text{N}\\cdot\\text{m}$, and $k$ in kN/m."
+        },
+        {
+          "id": "FL1F6",
+          "type": "recall",
+          "ask": "Surface tension work of a liquid film, gravitational raising power, and acceleration work",
+          "reveal": "$$W_{\\text{surface}} = 2b\\sigma_s\\Delta x, \\qquad \\dot{W}_g = mgV_{\\text{vertical}}, \\qquad W_a = \\frac{1}{2}m(V_2^2 - V_1^2)$$ The factor of $2$ accounts for both top and bottom liquid-air surfaces."
+        },
+        {
+          "id": "FL1F7",
+          "type": "recall",
+          "ask": "Nonflow reversible boundary work $W_n$ vs. steady-flow reversible shaft work $W_s$",
+          "reveal": "$$W_n = \\int_1^2 P\\,dV \\quad (\\text{closed system}), \\qquad W_s = -\\int_1^2 V\\,dP \\quad (\\text{open steady-flow, } \\Delta\\text{KE} = \\Delta\\text{PE} = 0)$$"
+        },
+        {
+          "id": "FL1F8",
+          "type": "recall",
+          "ask": "Moving-boundary work $W_b$ for constant-$V$, constant-$P$, isothermal ideal gas, and polytropic ($n \\neq 1$) paths",
+          "reveal": "Constant $V$: $W_b = 0$. Constant $P$: $W_b = P_0(V_2 - V_1)$. Isothermal ideal gas: $W_b = P_1 V_1 \\ln(V_2/V_1)$. Polytropic ($n \\neq 1$): $$W_b = \\frac{P_2 V_2 - P_1 V_1}{1 - n} = \\frac{mR(T_2 - T_1)}{1 - n}$$"
+        },
+        {
+          "id": "FL1F9",
+          "type": "recall",
+          "ask": "Ideal-gas $\\Delta U$, $\\Delta H$, and general two-term $\\Delta S$ formulas (constant specific heats)",
+          "reveal": "$$\\Delta U = m c_v (T_2 - T_1), \\qquad \\Delta H = m c_p (T_2 - T_1)$$ $$\\Delta S = m c_v \\ln\\left(\\frac{T_2}{T_1}\\right) + mR\\ln\\left(\\frac{V_2}{V_1}\\right) = m c_p \\ln\\left(\\frac{T_2}{T_1}\\right) - mR\\ln\\left(\\frac{P_2}{P_1}\\right)$$"
+        },
+        {
+          "id": "FL1F10",
+          "type": "recall",
+          "ask": "Polytropic process $T$-$P$-$V$ relations, polytropic specific heat $C_n$, and polytropic heat transfer $Q$ for an ideal gas",
+          "reveal": "$$\\frac{T_2}{T_1} = \\left(\\frac{V_1}{V_2}\\right)^{n-1} = \\left(\\frac{P_2}{P_1}\\right)^{\\frac{n-1}{n}}, \\qquad C_n = c_v\\left(\\frac{k - n}{1 - n}\\right), \\qquad Q = m C_n (T_2 - T_1)$$"
+        },
+        {
+          "id": "FL1F11",
+          "type": "recall",
+          "ask": "Incompressible substance $\\Delta u$, $\\Delta h$, compressed-liquid enthalpy estimate, and insulated calorimetry balance",
+          "reveal": "$$\\Delta u = c_{\\text{avg}}\\Delta T, \\qquad \\Delta h = c_{\\text{avg}}\\Delta T + v\\Delta P, \\qquad h_{@P,T} \\approx h_{f@T} + v_{f@T}(P - P_{\\text{sat}@T})$$ Insulated mixing: $m_h c_h (T_h - T_{\\text{eq}}) = m_c c_c (T_{\\text{eq}} - T_c)$."
+        },
+        {
+          "id": "FL1F12",
+          "type": "recall",
+          "ask": "Combined pump-motor efficiency, combined turbine-generator efficiency, and annual electric energy saved by a high-efficiency motor",
+          "reveal": "$$\\eta_{\\text{pump-motor}} = \\eta_p \\eta_m = \\frac{\\Delta\\dot{E}_{\\text{mech,fluid}}}{\\dot{W}_{\\text{elec,in}}}, \\qquad \\eta_{\\text{turbine-gen}} = \\eta_t \\eta_g = \\frac{\\dot{W}_{\\text{elec,out}}}{|\\Delta\\dot{E}_{\\text{mech,fluid}}|}$$ $$\\Delta E = \\dot{W}_{\\text{shaft}} \\cdot H \\cdot LF \\left(\\frac{1}{\\eta_{\\text{st}}} - \\frac{1}{\\eta_{\\text{eff}}}\\right)$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "FL1P1",
+          "type": "numeric",
+          "vars": {
+            "T": {
+              "min": 120,
+              "max": 420,
+              "step": 20
+            },
+            "N": {
+              "min": 1500,
+              "max": 5000,
+              "step": 250
+            }
+          },
+          "calc": {
+            "ndot": "N / 60",
+            "WkW": "2 * pi * ndot * T / 1000",
+            "Whp": "WkW / 0.7457"
+          },
+          "ensure": [
+            "WkW > 15",
+            "WkW < 250"
+          ],
+          "stem": "A rotating drive shaft transmits a constant torque of {{T}} $\\text{N}\\cdot\\text{m}$ while turning at {{N}} rpm. Use $1\\ \\text{hp} = 0.7457\\ \\text{kW}$.",
+          "parts": [
+            {
+              "ask": "Determine the shaft power transmitted in kW.",
+              "hint": "$\\dot{W}_{\\text{sh}} = 2\\pi (N/60) T / 1000$",
+              "work": "$\\dot{W}_{\\text{sh}} = 2\\pi ({{N}}/60)({{T}}) / 1000 = {{WkW:2}}\\ \\text{kW}$",
+              "answers": [
+                {
+                  "label": "W_sh",
+                  "value": "WkW",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Convert this shaft power to mechanical horsepower (hp).",
+              "hint": "$\\dot{W}_{\\text{hp}} = \\dot{W}_{\\text{kW}} / 0.7457$",
+              "work": "$\\dot{W}_{\\text{hp}} = {{WkW:2}} / 0.7457 = {{Whp:1}}\\ \\text{hp}$",
+              "answers": [
+                {
+                  "label": "W_hp",
+                  "value": "Whp",
+                  "unit": "hp",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FL1P2",
+          "type": "numeric",
+          "vars": {
+            "dz": {
+              "min": 40,
+              "max": 120,
+              "step": 5
+            },
+            "mdot": {
+              "min": 800,
+              "max": 2400,
+              "step": 100
+            },
+            "ft": {
+              "pick": [
+                0.74,
+                0.76,
+                0.78,
+                0.8,
+                0.82,
+                0.84,
+                0.86
+              ]
+            },
+            "fg": {
+              "pick": [
+                0.91,
+                0.92,
+                0.93,
+                0.94,
+                0.95,
+                0.96
+              ]
+            }
+          },
+          "calc": {
+            "g": "9.81",
+            "Emech": "mdot * g * dz / 1000",
+            "Wsh": "round(Emech * ft, 0)",
+            "Welec": "round(Wsh * fg, 0)",
+            "etat": "100 * Wsh / Emech",
+            "etatg": "100 * Welec / Emech"
+          },
+          "ensure": [
+            "Wsh > 100",
+            "Welec < Wsh",
+            "etat > 60",
+            "etat < 95",
+            "etatg > 55",
+            "etatg < etat"
+          ],
+          "stem": "A hydraulic turbine-generator sits {{dz}} m below the free surface of a large reservoir supplying water at $\\dot{m} = {{mdot}}\\ \\text{kg/s}$ (neglect exit kinetic energy; $g = 9.81\\ \\text{m/s}^2$). The turbine shaft delivers {{Wsh}} kW and the generator outputs {{Welec}} kW of electricity.",
+          "parts": [
+            {
+              "ask": "Find the rate of mechanical energy supplied by the water in kW.",
+              "hint": "$|\\Delta\\dot{E}_{\\text{mech}}| = \\dot{m} g \\Delta z / 1000$",
+              "work": "$|\\Delta\\dot{E}_{\\text{mech}}| = ({{mdot}})(9.81)({{dz}}) / 1000 = {{Emech:1}}\\ \\text{kW}$",
+              "answers": [
+                {
+                  "label": "E_mech_dot",
+                  "value": "Emech",
+                  "unit": "kW",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Determine the turbine mechanical efficiency in %.",
+              "hint": "$\\eta_{\\text{turbine}} = \\dot{W}_{\\text{shaft}} / |\\Delta\\dot{E}_{\\text{mech}}|$",
+              "work": "$\\eta_{\\text{turbine}} = ({{Wsh}} / {{Emech:1}}) \\times 100 = {{etat:1}}\\%$",
+              "answers": [
+                {
+                  "label": "eta_t",
+                  "value": "etat",
+                  "unit": "%",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Determine the combined turbine-generator efficiency in %.",
+              "hint": "$\\eta_{\\text{turbine-gen}} = \\dot{W}_{\\text{elec}} / |\\Delta\\dot{E}_{\\text{mech}}|$",
+              "work": "$\\eta_{\\text{turbine-gen}} = ({{Welec}} / {{Emech:1}}) \\times 100 = {{etatg:1}}\\%$",
+              "answers": [
+                {
+                  "label": "eta_tg",
+                  "value": "etatg",
+                  "unit": "%",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FL1P3",
+          "type": "numeric",
+          "vars": {
+            "P1": {
+              "pick": [
+                100,
+                120,
+                140,
+                150,
+                180,
+                200
+              ]
+            },
+            "V1": {
+              "min": 0.3,
+              "max": 0.9,
+              "step": 0.05
+            },
+            "vr": {
+              "pick": [
+                0.2,
+                0.25,
+                0.3,
+                0.35,
+                0.4,
+                0.5
+              ]
+            }
+          },
+          "calc": {
+            "V2": "round(V1 * vr, 3)",
+            "P2": "P1 * V1 / V2",
+            "Wb": "P1 * V1 * ln(V2 / V1)"
+          },
+          "ensure": [
+            "V2 > 0.04",
+            "V2 < V1",
+            "Wb < -10"
+          ],
+          "stem": "A piston-cylinder device initially contains {{V1:2}} $\\text{m}^3$ of air at {{P1}} kPa. The air is compressed isothermally in a quasi-equilibrium manner to {{V2:3}} $\\text{m}^3$. Treat air as an ideal gas.",
+          "parts": [
+            {
+              "ask": "Find the final pressure $P_2$ in kPa.",
+              "hint": "Boyle's law: $P_1 V_1 = P_2 V_2$",
+              "work": "$P_2 = P_1 V_1 / V_2 = ({{P1}})({{V1:2}}) / ({{V2:3}}) = {{P2:1}}\\ \\text{kPa}$",
+              "answers": [
+                {
+                  "label": "P_2",
+                  "value": "P2",
+                  "unit": "kPa",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the boundary work $W_b$ in kJ using the ME sign convention ($W_{\\text{out}} > 0$).",
+              "hint": "$W_b = P_1 V_1 \\ln(V_2 / V_1)$ (negative for compression)",
+              "work": "$W_b = ({{P1}})({{V1:2}}) \\ln({{V2:3}} / {{V1:2}}) = {{Wb:2}}\\ \\text{kJ}$",
+              "answers": [
+                {
+                  "label": "W_b",
+                  "value": "Wb",
+                  "unit": "kJ",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FL1P4",
+          "type": "numeric",
+          "vars": {
+            "V1": {
+              "pick": [
+                0.04,
+                0.05,
+                0.06,
+                0.08,
+                0.1
+              ]
+            },
+            "P1": {
+              "pick": [
+                150,
+                180,
+                200,
+                220,
+                250
+              ]
+            },
+            "ks": {
+              "pick": [
+                100,
+                120,
+                150,
+                180,
+                200
+              ]
+            },
+            "A": {
+              "pick": [
+                0.2,
+                0.25,
+                0.3,
+                0.4
+              ]
+            },
+            "mult": {
+              "pick": [
+                1.5,
+                1.8,
+                2.0,
+                2.2,
+                2.5
+              ]
+            }
+          },
+          "calc": {
+            "V2": "round(V1 * mult, 3)",
+            "dV": "V2 - V1",
+            "x2": "dV / A",
+            "Fsp": "ks * x2",
+            "Psp": "Fsp / A",
+            "P2": "P1 + Psp",
+            "Wtot": "0.5 * (P1 + P2) * dV",
+            "Wsp": "0.5 * ks * x2^2"
+          },
+          "ensure": [
+            "x2 >= 0.05",
+            "x2 <= 0.60",
+            "P2 < 1200",
+            "Wtot > 2"
+          ],
+          "stem": "A piston-cylinder device ($A = {{A:2}}\\ \\text{m}^2$) contains {{V1:2}} $\\text{m}^3$ of gas at {{P1}} kPa. A linear spring ($k = {{ks}}\\ \\text{kN/m}$) touches the piston with zero initial force. Heat is added until the volume expands to {{V2:3}} $\\text{m}^3$.",
+          "parts": [
+            {
+              "ask": "Determine the final gas pressure $P_2$ in kPa.",
+              "hint": "$x_2 = (V_2 - V_1)/A$, $P_{\\text{spring}} = k x_2 / A$, $P_2 = P_1 + P_{\\text{spring}}$",
+              "work": "$x_2 = ({{V2:3}} - {{V1:2}})/{{A:2}} = {{x2:3}}\\ \\text{m}$, $P_2 = {{P1}} + ({{ks}})({{x2:3}})/{{A:2}} = {{P2:1}}\\ \\text{kPa}$",
+              "answers": [
+                {
+                  "label": "P_2",
+                  "value": "P2",
+                  "unit": "kPa",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Determine the total boundary work done by the gas in kJ.",
+              "hint": "Trapezoidal $P$-$V$ area: $W_{\\text{total}} = \\frac{1}{2}(P_1 + P_2)(V_2 - V_1)$",
+              "work": "$W_{\\text{total}} = \\frac{1}{2}({{P1}} + {{P2:1}})({{V2:3}} - {{V1:2}}) = {{Wtot:2}}\\ \\text{kJ}$",
+              "answers": [
+                {
+                  "label": "W_total",
+                  "value": "Wtot",
+                  "unit": "kJ",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Determine the work done to compress the spring alone in kJ.",
+              "hint": "$W_{\\text{spring}} = \\frac{1}{2} k x_2^2$",
+              "work": "$W_{\\text{spring}} = \\frac{1}{2}({{ks}})({{x2:3}})^2 = {{Wsp:2}}\\ \\text{kJ}$",
+              "answers": [
+                {
+                  "label": "W_spring",
+                  "value": "Wsp",
+                  "unit": "kJ",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FL1P5",
+          "type": "numeric",
+          "vars": {
+            "V1": {
+              "min": 0.3,
+              "max": 0.8,
+              "step": 0.05
+            },
+            "P1": {
+              "pick": [
+                250,
+                300,
+                350,
+                400,
+                450,
+                500
+              ]
+            },
+            "t1": {
+              "min": 20,
+              "max": 45,
+              "step": 5
+            },
+            "I": {
+              "min": 1.5,
+              "max": 4.5,
+              "step": 0.5
+            },
+            "Volt": {
+              "pick": [
+                110,
+                120,
+                220,
+                240
+              ]
+            },
+            "tmin": {
+              "min": 4,
+              "max": 10,
+              "step": 1
+            },
+            "Qout": {
+              "min": 2.0,
+              "max": 8.0,
+              "step": 0.4
+            }
+          },
+          "calc": {
+            "R": "0.297",
+            "cp": "1.039",
+            "T1": "t1 + 273",
+            "We": "Volt * I * tmin * 60 / 1000",
+            "m": "P1 * V1 / (R * T1)",
+            "t2": "t1 + (We - Qout) / (m * cp)"
+          },
+          "ensure": [
+            "We > Qout + 15",
+            "t2 > t1 + 10",
+            "t2 < 250"
+          ],
+          "stem": "A piston-cylinder device initially contains {{V1:2}} $\\text{m}^3$ of nitrogen ($R = 0.297\\ \\text{kJ/(kg}\\cdot\\text{K)}$, $c_p = 1.039\\ \\text{kJ/(kg}\\cdot\\text{K)}$) at {{P1}} kPa and {{t1}} $^\\circ\\text{C}$. An internal resistance heater runs at {{I:1}} A and {{Volt}} V for {{tmin}} min while {{Qout:1}} kJ of heat escapes at constant pressure. Use $T(\\text{K}) = t(^\\circ\\text{C}) + 273$.",
+          "parts": [
+            {
+              "ask": "Find the electrical work input $W_{e,\\text{in}}$ in kJ.",
+              "hint": "$W_{e,\\text{in}} = \\mathbf{V} I \\Delta t / 1000$ with $\\Delta t$ in seconds",
+              "work": "$W_{e,\\text{in}} = ({{Volt}})({{I:1}})({{tmin}} \\times 60) / 1000 = {{We:2}}\\ \\text{kJ}$",
+              "answers": [
+                {
+                  "label": "W_e",
+                  "value": "We",
+                  "unit": "kJ",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Determine the final temperature of the nitrogen in $^\\circ\\text{C}$.",
+              "hint": "Constant pressure: $W_{e,\\text{in}} - Q_{\\text{out}} = \\Delta H = m c_p (t_2 - t_1)$, with $m = P_1 V_1 / (R T_1)$",
+              "work": "$m = ({{P1}})({{V1:2}})/((0.297)({{T1}})) = {{m:3}}\\ \\text{kg}$; $t_2 = {{t1}} + ({{We:2}} - {{Qout:1}})/(({{m:3}})(1.039)) = {{t2:2}}\\ ^\\circ\\text{C}$",
+              "answers": [
+                {
+                  "label": "t_2",
+                  "value": "t2",
+                  "unit": "degC",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FL1P6",
+          "type": "numeric",
+          "vars": {
+            "m": {
+              "min": 0.8,
+              "max": 3.0,
+              "step": 0.2
+            },
+            "t1": {
+              "min": 22,
+              "max": 72,
+              "step": 5
+            },
+            "n": {
+              "pick": [
+                1.15,
+                1.2,
+                1.25,
+                1.3,
+                1.35
+              ]
+            },
+            "pr": {
+              "pick": [
+                0.25,
+                0.3,
+                0.4,
+                0.5,
+                0.6
+              ]
+            }
+          },
+          "calc": {
+            "R": "0.287",
+            "k": "1.40",
+            "cv": "R / (k - 1)",
+            "T1": "t1 + 273.15",
+            "T2": "T1 * pr^((n - 1) / n)",
+            "Wn": "m * R * (T2 - T1) / (1 - n)",
+            "Cn": "cv * (k - n) / (1 - n)",
+            "Q": "m * Cn * (T2 - T1)"
+          },
+          "ensure": [
+            "T2 > 180",
+            "Wn > 10",
+            "Q > 1"
+          ],
+          "stem": "A closed cylinder holds {{m:1}} kg of air ($R = 0.287\\ \\text{kJ/(kg}\\cdot\\text{K)}$, $k = 1.40$, $c_v = 0.7175\\ \\text{kJ/(kg}\\cdot\\text{K)}$) at {{t1}} $^\\circ\\text{C}$. The air expands reversibly according to $PV^{ {{n:2}} } = C$ until $P_2 / P_1 = {{pr:2}}$. Use $T(\\text{K}) = t(^\\circ\\text{C}) + 273.15$.",
+          "parts": [
+            {
+              "ask": "Find the final absolute temperature $T_2$ in K.",
+              "hint": "$T_2 = T_1 (P_2 / P_1)^{(n-1)/n}$",
+              "work": "$T_2 = ({{T1:2}})({{pr:2}})^{({{n:2}}-1)/{{n:2}}} = {{T2:2}}\\ \\text{K}$",
+              "answers": [
+                {
+                  "label": "T_2",
+                  "value": "T2",
+                  "unit": "K",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the polytropic nonflow boundary work $W_n$ in kJ.",
+              "hint": "$W_n = m R (T_2 - T_1) / (1 - n)$",
+              "work": "$W_n = ({{m:1}})(0.287)({{T2:2}} - {{T1:2}}) / (1 - {{n:2}}) = {{Wn:2}}\\ \\text{kJ}$",
+              "answers": [
+                {
+                  "label": "W_n",
+                  "value": "Wn",
+                  "unit": "kJ",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the heat transferred $Q$ in kJ using $C_n = c_v (k - n)/(1 - n)$.",
+              "hint": "$Q = m C_n (T_2 - T_1)$ (matches $\\Delta U + W_n$)",
+              "work": "$C_n = 0.7175(1.40 - {{n:2}})/(1 - {{n:2}}) = {{Cn:4}}\\ \\text{kJ/(kg}\\cdot\\text{K)}$; $Q = ({{m:1}})({{Cn:4}})({{T2:2}} - {{T1:2}}) = {{Q:2}}\\ \\text{kJ}$",
+              "answers": [
+                {
+                  "label": "Q",
+                  "value": "Q",
+                  "unit": "kJ",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FL1P7",
+          "type": "numeric",
+          "vars": {
+            "mfe": {
+              "min": 20,
+              "max": 90,
+              "step": 5
+            },
+            "Tfe": {
+              "min": 65,
+              "max": 120,
+              "step": 5
+            },
+            "Vw": {
+              "min": 0.25,
+              "max": 0.8,
+              "step": 0.05
+            },
+            "Tw": {
+              "min": 15,
+              "max": 30,
+              "step": 5
+            }
+          },
+          "calc": {
+            "cfe": "0.45",
+            "cw": "4.18",
+            "vw": "0.001",
+            "mw": "Vw / vw",
+            "Teq": "(mfe * cfe * Tfe + mw * cw * Tw) / (mfe * cfe + mw * cw)",
+            "Qtr": "mfe * cfe * (Tfe - Teq)"
+          },
+          "ensure": [
+            "Tfe > Tw + 30",
+            "Teq > Tw + 0.2",
+            "Teq < Tfe - 10"
+          ],
+          "stem": "A {{mfe}}-kg iron block ($c_{\\text{iron}} = 0.45\\ \\text{kJ/(kg}\\cdot^\\circ\\text{C)}$) at {{Tfe}} $^\\circ\\text{C}$ is dropped into an insulated rigid tank containing {{Vw:2}} $\\text{m}^3$ of liquid water ($c_{\\text{water}} = 4.18\\ \\text{kJ/(kg}\\cdot^\\circ\\text{C)}$, $v_{\\text{water}} = 0.001\\ \\text{m}^3/\\text{kg}$) at {{Tw}} $^\\circ\\text{C}$.",
+          "parts": [
+            {
+              "ask": "Determine the final thermal equilibrium temperature $T_{\\text{eq}}$ in $^\\circ\\text{C}$.",
+              "hint": "$m_w = V_w / v_w$ and $m_{\\text{fe}} c_{\\text{fe}} (T_{\\text{fe}} - T_{\\text{eq}}) = m_w c_w (T_{\\text{eq}} - T_w)$",
+              "work": "$m_w = {{Vw:2}} / 0.001 = {{mw:0}}\\ \\text{kg}$; $T_{\\text{eq}} = \\frac{({{mfe}})(0.45)({{Tfe}}) + ({{mw:0}})(4.18)({{Tw}})}{({{mfe}})(0.45) + ({{mw:0}})(4.18)} = {{Teq:2}}\\ ^\\circ\\text{C}$",
+              "answers": [
+                {
+                  "label": "T_eq",
+                  "value": "Teq",
+                  "unit": "degC",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the total heat transferred from the iron block to the water in kJ.",
+              "hint": "$Q = m_{\\text{fe}} c_{\\text{fe}} (T_{\\text{fe}} - T_{\\text{eq}})$",
+              "work": "$Q = ({{mfe}})(0.45)({{Tfe}} - {{Teq:2}}) = {{Qtr:1}}\\ \\text{kJ}$",
+              "answers": [
+                {
+                  "label": "Q",
+                  "value": "Qtr",
+                  "unit": "kJ",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FL1P8",
+          "type": "numeric",
+          "vars": {
+            "V1": {
+              "min": 0.25,
+              "max": 0.6,
+              "step": 0.05
+            },
+            "P1": {
+              "pick": [
+                100,
+                120,
+                150,
+                180,
+                200
+              ]
+            },
+            "t1": {
+              "min": 17,
+              "max": 47,
+              "step": 5
+            },
+            "Plift": {
+              "pick": [
+                250,
+                300,
+                350,
+                400,
+                450
+              ]
+            },
+            "vmult": {
+              "pick": [
+                1.5,
+                1.8,
+                2.0,
+                2.2,
+                2.5
+              ]
+            }
+          },
+          "calc": {
+            "R": "0.287",
+            "T1": "t1 + 273",
+            "V3": "round(V1 * vmult, 3)",
+            "T3": "T1 * (Plift * V3) / (P1 * V1)",
+            "W13": "Plift * (V3 - V1)",
+            "m": "P1 * V1 / (R * T1)"
+          },
+          "ensure": [
+            "Plift > P1 + 50",
+            "T3 < 2500",
+            "W13 > 20"
+          ],
+          "stem": "A piston-cylinder device initially contains {{V1:2}} $\\text{m}^3$ of air ($R = 0.287\\ \\text{kPa}\\cdot\\text{m}^3/\\text{(kg}\\cdot\\text{K)}$) at {{P1}} kPa and {{t1}} $^\\circ\\text{C}$, resting on a set of stops. A pressure of {{Plift}} kPa is required to lift the piston. The air is heated until its volume reaches {{V3:3}} $\\text{m}^3$. Use $T(\\text{K}) = t(^\\circ\\text{C}) + 273$.",
+          "parts": [
+            {
+              "ask": "Determine the final temperature $T_3$ in K.",
+              "hint": "Combined ideal-gas law: $P_1 V_1 / T_1 = P_3 V_3 / T_3$ with $P_3 = P_{\\text{lift}}$",
+              "work": "$T_3 = ({{T1}})({{Plift}})({{V3:3}}) / (({{P1}})({{V1:2}})) = {{T3:1}}\\ \\text{K}$",
+              "answers": [
+                {
+                  "label": "T_3",
+                  "value": "T3",
+                  "unit": "K",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Determine the total boundary work done by the air in kJ.",
+              "hint": "$W_{12} = 0$ on the stops; $W_{23} = P_{\\text{lift}}(V_3 - V_1)$",
+              "work": "$W_{13} = 0 + ({{Plift}})({{V3:3}} - {{V1:2}}) = {{W13:1}}\\ \\text{kJ}$",
+              "answers": [
+                {
+                  "label": "W_13",
+                  "value": "W13",
+                  "unit": "kJ",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the mass of air inside the cylinder in kg.",
+              "hint": "$m = P_1 V_1 / (R T_1)$",
+              "work": "$m = ({{P1}})({{V1:2}}) / ((0.287)({{T1}})) = {{m:4}}\\ \\text{kg}$",
+              "answers": [
+                {
+                  "label": "m",
+                  "value": "m",
+                  "unit": "kg",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "FL1T1",
+          "type": "recall",
+          "ask": "Total energy ($E$) and macroscopic vs. microscopic energy",
+          "reveal": "Total energy $E$ is the sum of macroscopic energy (bulk kinetic $\\text{KE}$ and potential $\\text{PE}$ relative to an external frame) and microscopic internal energy ($U$, independent of external frames)."
+        },
+        {
+          "id": "FL1T2",
+          "type": "recall",
+          "ask": "Four microscopic components of internal energy ($U$)",
+          "reveal": "Sensible energy (molecular kinetic motions), latent energy (intermolecular phase bonds), chemical energy (atomic bonds inside molecules), and nuclear energy (fission and fusion binding energy)."
+        },
+        {
+          "id": "FL1T3",
+          "type": "recall",
+          "ask": "Mechanical energy ($e_{\\text{mech}}$)",
+          "reveal": "The form of fluid energy ($P/\\rho + V^2/2 + gz$) that an ideal mechanical device such as an ideal turbine can convert directly and completely into shaft work, excluding thermal energy."
+        },
+        {
+          "id": "FL1T4",
+          "type": "recall",
+          "ask": "Heat ($Q$) and adiabatic process",
+          "reveal": "Heat is energy transferred across a system boundary solely by virtue of a temperature difference. An adiabatic process is any process during which no heat crosses the boundary ($Q = 0$)."
+        },
+        {
+          "id": "FL1T5",
+          "type": "recall",
+          "ask": "Sensible heat vs. latent heat",
+          "reveal": "Sensible heat changes a body's temperature without changing its phase ($Q_s = mc\\Delta T$); latent heat changes a body's phase at constant temperature ($Q_L = \\pm mL$)."
+        },
+        {
+          "id": "FL1T6",
+          "type": "recall",
+          "ask": "Three physical modes of heat transfer",
+          "reveal": "Conduction (Fourier's law, adjacent particle collisions/lattice vibrations), convection (Newton's law of cooling, conduction plus bulk fluid motion), and radiation (Stefan-Boltzmann law, electromagnetic waves needing no medium)."
+        },
+        {
+          "id": "FL1T7",
+          "type": "recall",
+          "ask": "Point function vs. path function",
+          "reveal": "Point functions (properties like $P, V, T, U, H, S$) depend only on state and have exact differentials ($dU$). Path functions (heat $Q$ and work $W$) depend on the process path and have inexact differentials ($\\delta Q, \\delta W$)."
+        },
+        {
+          "id": "FL1T8",
+          "type": "recall",
+          "ask": "Quasi-equilibrium (quasi-static) process",
+          "reveal": "A sufficiently slow process in which the system remains infinitesimally close to equilibrium with uniform internal pressure at every instant, so boundary work equals $\\int_1^2 P\\,dV$."
+        },
+        {
+          "id": "FL1T9",
+          "type": "recall",
+          "ask": "Higher Heating Value (HHV) vs. Lower Heating Value (LHV)",
+          "reveal": "HHV assumes water formed in combustion products is condensed to liquid (releasing its latent heat); LHV assumes water leaves the flue gas as vapor."
+        },
+        {
+          "id": "FL1T10",
+          "type": "recall",
+          "ask": "Incompressible substance",
+          "reveal": "A solid or liquid modeled with constant specific volume ($v = \\text{constant}$), so $P\\,dv \\approx 0$ and its constant-volume and constant-pressure specific heats are identical ($c_p = c_v = c$)."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "FL1C1",
+          "type": "recall",
+          "ask": "An electric resistance heater runs inside a perfectly insulated room. Is the energy entering the system heat or work if the boundary encloses (a) the air only, vs. (b) the room plus the heating wire?",
+          "reveal": "(a) Around the air only, no electrons cross the boundary and $\\Delta T$ drives transfer from the hot wire, so it is heat ($Q_{\\text{in}}$). (b) Around the room plus wire, electrons cross the boundary through the supply cord, so it is electrical work ($W_{e,\\text{in}}$) with $Q = 0$."
+        },
+        {
+          "id": "FL1C2",
+          "type": "recall",
+          "ask": "Why is writing $\\Delta W = W_2 - W_1$ physically invalid for a gas expanding in a cylinder?",
+          "reveal": "Work is a path function, not a state property. A system stores energy ($U, E$), never heat or work, so $W_1$ and $W_2$ have no meaning; write the path integral $W_{12} = \\int_1^2 \\delta W$."
+        },
+        {
+          "id": "FL1C3",
+          "type": "recall",
+          "ask": "Air in a cylinder rests on stops at 100 kPa, and 500 kPa is needed to lift the piston. If heat is added until pressure reaches 450 kPa, how much boundary work is done?",
+          "reveal": "Zero. Because $450\\ \\text{kPa} < 500\\ \\text{kPa}$, the piston never lifts off the stops, so volume stays constant ($dV = 0$) and $W_b = \\int P\\,dV = 0$."
+        },
+        {
+          "id": "FL1C4",
+          "type": "recall",
+          "ask": "When does the identity $Q - W_{\\text{other}} = \\Delta U + W_b = \\Delta H$ hold, and why does it fail for a piston-on-stops process?",
+          "reveal": "It holds only when pressure stays constant throughout the entire process ($W_b = P_0\\Delta V$). On stops, pressure rises at constant volume before lift-off, so $P_1 \\neq P_3$ and $\\Delta U + W_b \\neq \\Delta H$."
+        },
+        {
+          "id": "FL1C5",
+          "type": "recall",
+          "ask": "Why is adiabatic ($Q = 0$) not the same as isentropic ($\\Delta S = 0$)? Give a standard counterexample.",
+          "reveal": "Isentropic requires a process to be both adiabatic and internally reversible. Throttling across a valve or stirring a fluid in an insulated tank has $Q = 0$ yet $\\Delta S > 0$ because of irreversibilities."
+        },
+        {
+          "id": "FL1C6",
+          "type": "recall",
+          "ask": "Saturated steam expands isothermally in a piston-cylinder into the superheated region. Why is $Q = W_n$ wrong even though $\\Delta T = 0$?",
+          "reveal": "$Q = W_n$ requires $\\Delta U = 0$, which holds at constant $T$ only for an ideal gas ($u = u(T)$). For steam undergoing phase change or superheating at constant $T$, $\\Delta u \\neq 0$, so $W_n = Q - m(u_2 - u_1)$."
+        },
+        {
+          "id": "FL1C7",
+          "type": "recall",
+          "ask": "Why does unrestrained expansion of water or gas into an evacuated rigid tank produce zero boundary work even though the fluid volume increases?",
+          "reveal": "The external pressure resisting the expanding fluid across the vacuum is zero (and the rigid outer tank walls do not move), so $W_b = 0$ despite $V_2 > V_1$."
+        },
+        {
+          "id": "FL1C8",
+          "type": "recall",
+          "ask": "A 150-W electric fan runs continuously inside a sealed, perfectly insulated room. Does the room air cool down or heat up, and why?",
+          "reveal": "It heats up. Taking the sealed room as the closed system, $Q = 0$ and $W_b = 0$, while the motor adds $150\\ \\text{J/s}$ of electrical work ($W_{e,\\text{in}}$) across the boundary, so $\\Delta U = W_{e,\\text{in}} > 0$."
+        }
+      ]
+    }
+  ]
+}

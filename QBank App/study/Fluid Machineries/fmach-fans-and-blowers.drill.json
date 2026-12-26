@@ -1,0 +1,817 @@
+{
+  "id": "fmach-fans-and-blowers",
+  "title": "Fans and Blowers",
+  "lesson": "Fans and Blowers",
+  "subject": "Fluid Machineries",
+  "reviewer": "Fans and Blowers - Reviewer",
+  "solvingGuide": "## Spot it\nLook for a water manometer reading (mm or cm of water), duct velocity or dimensions, air or flue-gas temperature and barometer, or a fan law change in speed, wheel diameter, or density.\n\n## 3-Minute Steps\n1. Find the gas density $\\rho = P/(RT)$ in $\\text{kg/m}^3$ (use $1.2\\text{ kg/m}^3$ only for standard air at $101.325\\text{ kPa}$ and $21.2\\ ^\\circ\\text{C}$).\n2. Convert manometer readings to metres of water first, then to static head in metres of air: $h_s = (\\rho_w/\\rho_a) h_w$ (keeping inlet suction negative so $h_{w2} - h_{w1}$ adds magnitudes).\n3. Find velocity head $h_v = V_o^2/(2g)$ (or $(V_2^2 - V_1^2)/(2g)$ when two ducts are given) and total head $h = h_s + h_v$.\n4. Compute $P_{\\text{air}} = \\gamma_a Q h$ (with $\\gamma_a = 0.00981\\rho_a$ in $\\text{kN/m}^3$ for kW), $P_{\\text{brake}} = P_{\\text{air}}/e_m$, and $e_s = e_m(h_s/h)$.\n5. For operating-point changes on the same system, apply $Q \\propto N D^3$, $\\Delta P \\propto \\rho N^2 D^2$, and $P \\propto \\rho N^3 D^5$.\n\n## Traps\n- Never mix $9.81\\text{ kN/m}^3$ with $1.2\\text{ kg/m}^3$: use $1000/1.2 = 833.3$ or $9.81/0.011772$.\n- Keep the minus sign on suction gauge pressure; dropping it cuts $h_s$ and power roughly in half.\n- Convert temperatures to Kelvin before using $\\rho_2/\\rho_1 = T_1/T_2$.\n- In the third fan law, volume flow $Q$ stays constant at fixed speed and size while pressure and power scale with density.\n\n## Sanity check\n- For standard air, $1\\text{ mm}$ of water is $0.8333\\text{ m}$ of air ($100\\text{ mm}$ is $83.3\\text{ m}$).\n- Static efficiency $e_s$ must always be less than mechanical efficiency $e_m$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "FB1F1",
+          "type": "recall",
+          "ask": "Static head $h_s$ in metres of air from a water manometer reading $h_w$",
+          "reveal": "$$h_s = \\frac{\\gamma_w h_w}{\\gamma_a} = \\frac{\\rho_w h_w}{\\rho_a}$$ with $h_w$ in m of water, $\\rho_w = 1000\\text{ kg/m}^3$, and $\\rho_a = 1.2\\text{ kg/m}^3$ for standard air ($\\rho_w/\\rho_a = 833.3$)."
+        },
+        {
+          "id": "FB1F2",
+          "type": "recall",
+          "ask": "Velocity head $h_v$ and total head $h$ for a fan drawing air from rest at atmospheric pressure",
+          "reveal": "$$h_v = \\frac{V_o^2}{2g}, \\quad h = h_s + h_v$$ with $V_o$ in m/s, $g = 9.81\\text{ m/s}^2$, and heads in m of air."
+        },
+        {
+          "id": "FB1F3",
+          "type": "recall",
+          "ask": "Bernoulli's equation for total head $h$ across a fan with both suction and discharge ducts",
+          "reveal": "$$h = \\frac{P_2 - P_1}{\\gamma_a} + \\frac{V_2^2 - V_1^2}{2g} = \\frac{\\gamma_w(h_{w2} - h_{w1})}{\\gamma_a} + \\frac{V_2^2 - V_1^2}{2g}$$ in m of air, keeping $P_1$ (or $h_{w1}$) negative when suction is below atmospheric."
+        },
+        {
+          "id": "FB1F4",
+          "type": "recall",
+          "ask": "Fan capacity $Q$ at the fan outlet",
+          "reveal": "$$Q = A V_o$$ with outlet area $A$ in $\\text{m}^2$, outlet velocity $V_o$ in m/s, and $Q$ in $\\text{m}^3/\\text{s}$."
+        },
+        {
+          "id": "FB1F5",
+          "type": "recall",
+          "ask": "Air power (fan power output) $P_{\\text{air}}$ in head form and in pressure form",
+          "reveal": "$$P_{\\text{air}} = \\gamma_a Q h = Q\\,\\Delta P_t$$ in kW when $\\gamma_a = 0.00981\\rho_a$ is in $\\text{kN/m}^3$, $Q$ in $\\text{m}^3/\\text{s}$, $h$ in m of air, and $\\Delta P_t$ in kPa."
+        },
+        {
+          "id": "FB1F6",
+          "type": "recall",
+          "ask": "Brake power $P_{\\text{brake}}$ and mechanical (total) efficiency $e_m$",
+          "reveal": "$$e_m = \\frac{P_{\\text{air}}}{P_{\\text{brake}}}, \\quad P_{\\text{brake}} = \\frac{P_{\\text{air}}}{e_m}$$ with $P_{\\text{air}}$ and $P_{\\text{brake}}$ in kW."
+        },
+        {
+          "id": "FB1F7",
+          "type": "recall",
+          "ask": "Static efficiency $e_s$ in terms of mechanical efficiency $e_m$ and heads",
+          "reveal": "$$e_s = e_m \\frac{h_s}{h} = \\frac{\\gamma_a Q h_s}{P_{\\text{brake}}}$$ dimensionless (always less than $e_m$ since $h_s < h$)."
+        },
+        {
+          "id": "FB1F8",
+          "type": "recall",
+          "ask": "First fan law: effect of speed $N$ at constant wheel size and gas density",
+          "reveal": "$$\\frac{Q_2}{Q_1} = \\frac{N_2}{N_1}, \\quad \\frac{h_2}{h_1} = \\left(\\frac{N_2}{N_1}\\right)^2, \\quad \\frac{P_2}{P_1} = \\left(\\frac{N_2}{N_1}\\right)^3$$ (exponents 1, 2, 3)."
+        },
+        {
+          "id": "FB1F9",
+          "type": "recall",
+          "ask": "Second fan law: effect of wheel diameter $D$ at constant speed and gas density",
+          "reveal": "$$\\frac{Q_2}{Q_1} = \\left(\\frac{D_2}{D_1}\\right)^3, \\quad \\frac{h_2}{h_1} = \\left(\\frac{D_2}{D_1}\\right)^2, \\quad \\frac{P_2}{P_1} = \\left(\\frac{D_2}{D_1}\\right)^5$$ (exponents 3, 2, 5)."
+        },
+        {
+          "id": "FB1F10",
+          "type": "recall",
+          "ask": "Third fan law: effect of gas density $\\rho$ at constant wheel size and speed",
+          "reveal": "$$Q_2 = Q_1, \\quad \\frac{\\Delta P_2}{\\Delta P_1} = \\frac{\\rho_2}{\\rho_1}, \\quad \\frac{P_2}{P_1} = \\frac{\\rho_2}{\\rho_1}$$ where pressure is read in manometer units (not metres of gas)."
+        },
+        {
+          "id": "FB1F11",
+          "type": "recall",
+          "ask": "Combined fan laws when speed $N$, wheel diameter $D$, and gas density $\\rho$ change together",
+          "reveal": "$$Q \\propto N D^3, \\quad \\Delta P \\propto \\rho N^2 D^2, \\quad P \\propto \\rho N^3 D^5$$"
+        },
+        {
+          "id": "FB1F12",
+          "type": "recall",
+          "ask": "Ideal-gas air density $\\rho$ and standard-air constants for fan calculations",
+          "reveal": "$$\\rho = \\frac{P}{RT}$$ with $R = 0.287\\text{ kJ/(kg}\\cdot\\text{K)}$, $P$ in kPa, and $T$ in K. Standard air ($101.325\\text{ kPa}$, $21.2\\ ^\\circ\\text{C}$): $\\rho_a = 1.2\\text{ kg/m}^3$, $\\gamma_a = 0.011772\\text{ kN/m}^3$, and $1\\text{ mm H}_2\\text{O} = 9.81\\text{ Pa}$."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "FB1P1",
+          "type": "numeric",
+          "vars": {
+            "w_mm": {
+              "pick": [
+                600,
+                700,
+                750,
+                800,
+                900,
+                1000
+              ]
+            },
+            "ht_mm": {
+              "pick": [
+                450,
+                500,
+                550,
+                600,
+                650,
+                700
+              ]
+            },
+            "Vo": {
+              "min": 8,
+              "max": 18,
+              "step": 1
+            },
+            "hw_mm": {
+              "min": 30,
+              "max": 90,
+              "step": 5
+            },
+            "em_pct": {
+              "min": 55,
+              "max": 75,
+              "step": 5
+            }
+          },
+          "calc": {
+            "Q": "(w_mm/1000)*(ht_mm/1000)*Vo",
+            "hs": "(1000/1.2)*(hw_mm/1000)",
+            "hv": "(Vo^2)/(2*9.81)",
+            "h": "hs + hv",
+            "Pair": "0.011772*Q*h",
+            "Pbrake": "Pair/(em_pct/100)",
+            "es_pct": "em_pct*(hs/h)"
+          },
+          "ensure": [
+            "Q > 1.5",
+            "Q < 15",
+            "es_pct < em_pct"
+          ],
+          "stem": "A centrifugal fan discharges standard air ($\\rho_a = 1.2\\text{ kg/m}^3$, $\\gamma_a = 0.011772\\text{ kN/m}^3$) through a {{w_mm}} mm by {{ht_mm}} mm rectangular outlet at {{Vo}} m/s. A water manometer at the discharge reads {{hw_mm}} mm of water, and the mechanical efficiency is {{em_pct}}%.",
+          "parts": [
+            {
+              "ask": "Find the capacity $Q$ in $\\text{m}^3/\\text{s}$ and the total head $h$ in m of air.",
+              "hint": "$Q = A V_o$, $h_s = (1000/1.2) h_w$, $h_v = V_o^2/(2g)$, and $h = h_s + h_v$.",
+              "work": "$Q = ({{w_mm}}/1000)({{ht_mm}}/1000)({{Vo}}) = {{Q:2}}\\text{ m}^3/\\text{s}$; $h_s = (1000/1.2)({{hw_mm}}/1000) = {{hs:2}}\\text{ m}$; $h_v = {{Vo}}^2/(2 \\times 9.81) = {{hv:2}}\\text{ m}$; $h = {{hs:2}} + {{hv:2}} = {{h:2}}\\text{ m of air}$.",
+              "answers": [
+                {
+                  "label": "Q",
+                  "value": "Q",
+                  "unit": "m^3/s",
+                  "dp": 2
+                },
+                {
+                  "label": "h",
+                  "value": "h",
+                  "unit": "m of air",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the air power $P_{\\text{air}}$ and brake power $P_{\\text{brake}}$ in kW.",
+              "hint": "$P_{\\text{air}} = \\gamma_a Q h$ and $P_{\\text{brake}} = P_{\\text{air}}/e_m$.",
+              "work": "$P_{\\text{air}} = (0.011772)({{Q:2}})({{h:2}}) = {{Pair:2}}\\text{ kW}$; $P_{\\text{brake}} = {{Pair:2}}/({{em_pct}}/100) = {{Pbrake:2}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "P_air",
+                  "value": "Pair",
+                  "unit": "kW",
+                  "dp": 2
+                },
+                {
+                  "label": "P_brake",
+                  "value": "Pbrake",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the static efficiency $e_s$ in percent.",
+              "hint": "$e_s = e_m (h_s / h)$.",
+              "work": "$e_s = ({{em_pct}}\\%)({{hs:2}}/{{h:2}}) = {{es_pct:1}}\\%$.",
+              "answers": [
+                {
+                  "label": "e_s",
+                  "value": "es_pct",
+                  "unit": "%",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FB1P2",
+          "type": "numeric",
+          "vars": {
+            "V": {
+              "min": 6.0,
+              "max": 16.0,
+              "step": 0.5
+            },
+            "hsw_cm": {
+              "min": 1.5,
+              "max": 6.0,
+              "step": 0.25
+            },
+            "Pbar": {
+              "min": 96.0,
+              "max": 102.0,
+              "step": 0.5
+            },
+            "Tc": {
+              "min": 20,
+              "max": 45,
+              "step": 5
+            }
+          },
+          "calc": {
+            "rho": "Pbar/(0.287*(Tc + 273))",
+            "hv_air": "(V^2)/(2*9.81)",
+            "hvw_cm": "hv_air*(rho/1000)*100",
+            "htw_cm": "hsw_cm + hvw_cm"
+          },
+          "ensure": [
+            "rho > 0.9",
+            "rho < 1.3",
+            "htw_cm > hsw_cm"
+          ],
+          "stem": "Air flows in a duct at {{V:1}} m/s with a static pressure of {{hsw_cm:2}} cm of water gauge. The barometric pressure is {{Pbar:1}} kPa and the air temperature is {{Tc}} $^\\circ\\text{C}$ ($R = 0.287\\text{ kJ/(kg}\\cdot\\text{K)}$, $T(\\text{K}) = T(^\\circ\\text{C}) + 273$).",
+          "parts": [
+            {
+              "ask": "Find the air density $\\rho$ in $\\text{kg/m}^3$.",
+              "hint": "$\\rho = P/(RT)$ with $P$ in kPa and $T$ in K.",
+              "work": "$\\rho = {{Pbar:1}} / [0.287({{Tc}} + 273)] = {{rho:3}}\\text{ kg/m}^3$.",
+              "answers": [
+                {
+                  "label": "rho",
+                  "value": "rho",
+                  "unit": "kg/m^3",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the total pressure against which the fan operates, in cm of water.",
+              "hint": "Find $h_v = V^2/(2g)$ in m of air, convert to cm of water with $(\\rho/1000)\\times 100$, then add to $h_{s,w}$.",
+              "work": "$h_v = {{V:1}}^2/(2 \\times 9.81) = {{hv_air:3}}\\text{ m of air}$; $h_{v,w} = {{hv_air:3}}({{rho:3}}/1000)(100) = {{hvw_cm:3}}\\text{ cm H}_2\\text{O}$; $h_{t,w} = {{hsw_cm:2}} + {{hvw_cm:3}} = {{htw_cm:2}}\\text{ cm H}_2\\text{O}$.",
+              "answers": [
+                {
+                  "label": "h_t",
+                  "value": "htw_cm",
+                  "unit": "cm of water",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FB1P3",
+          "type": "numeric",
+          "vars": {
+            "N1": {
+              "pick": [
+                400,
+                500,
+                600,
+                700,
+                800,
+                900
+              ]
+            },
+            "N2": {
+              "pick": [
+                500,
+                600,
+                700,
+                750,
+                900,
+                1000,
+                1100,
+                1200
+              ]
+            },
+            "Q1": {
+              "min": 3.0,
+              "max": 10.0,
+              "step": 0.5
+            },
+            "h1": {
+              "min": 20,
+              "max": 80,
+              "step": 5
+            },
+            "P1": {
+              "min": 2.0,
+              "max": 12.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "r": "N2/N1",
+            "Q2": "Q1*r",
+            "h2": "h1*(r^2)",
+            "P2": "P1*(r^3)"
+          },
+          "ensure": [
+            "r >= 1.15",
+            "r <= 1.75"
+          ],
+          "stem": "A fan running at {{N1}} rpm delivers {{Q1:1}} $\\text{m}^3/\\text{s}$ against a static pressure of {{h1}} mm of water and requires {{P1:1}} kW. The speed is increased to {{N2}} rpm on the same duct system and at the same air density.",
+          "parts": [
+            {
+              "ask": "Find the new capacity $Q_2$ in $\\text{m}^3/\\text{s}$ and the new static pressure $h_2$ in mm of water.",
+              "hint": "First fan law: $Q_2/Q_1 = N_2/N_1$ and $h_2/h_1 = (N_2/N_1)^2$.",
+              "work": "$N_2/N_1 = {{N2}}/{{N1}} = {{r:3}}$; $Q_2 = ({{Q1:1}})({{r:3}}) = {{Q2:2}}\\text{ m}^3/\\text{s}$; $h_2 = ({{h1}})({{r:3}})^2 = {{h2:1}}\\text{ mm of water}$.",
+              "answers": [
+                {
+                  "label": "Q_2",
+                  "value": "Q2",
+                  "unit": "m^3/s",
+                  "dp": 2
+                },
+                {
+                  "label": "h_2",
+                  "value": "h2",
+                  "unit": "mm of water",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the new power $P_2$ in kW.",
+              "hint": "First fan law: $P_2/P_1 = (N_2/N_1)^3$.",
+              "work": "$P_2 = ({{P1:1}})({{r:3}})^3 = {{P2:2}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "P_2",
+                  "value": "P2",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FB1P4",
+          "type": "numeric",
+          "vars": {
+            "Q1": {
+              "min": 4.0,
+              "max": 40.0,
+              "step": 2.0
+            },
+            "h1": {
+              "min": 100,
+              "max": 320,
+              "step": 10
+            },
+            "P1": {
+              "min": 6.0,
+              "max": 200.0,
+              "step": 4.0
+            },
+            "T2c": {
+              "min": 60,
+              "max": 220,
+              "step": 10
+            },
+            "PmmHg": {
+              "pick": [
+                720,
+                730,
+                735,
+                740,
+                750,
+                760
+              ]
+            }
+          },
+          "calc": {
+            "P2_kPa": "PmmHg*(101.325/760)",
+            "rho2": "P2_kPa/(0.287*(T2c + 273.15))",
+            "ratio": "rho2/1.2",
+            "h2": "h1*ratio",
+            "P2": "P1*ratio"
+          },
+          "ensure": [
+            "ratio > 0.45",
+            "ratio < 0.92"
+          ],
+          "stem": "A fan rated on standard air ($\\rho_1 = 1.2\\text{ kg/m}^3$) delivers {{Q1:1}} $\\text{m}^3/\\text{s}$ at a static pressure of {{h1}} mm of water and draws {{P1:1}} kW. At the same speed and on the same duct system, it handles hot gas ($R = 0.287\\text{ kJ/(kg}\\cdot\\text{K)}$) at {{T2c}} $^\\circ\\text{C}$ and a barometric pressure of {{PmmHg}} mmHg.",
+          "parts": [
+            {
+              "ask": "Find the gas density $\\rho_2$ in $\\text{kg/m}^3$.",
+              "hint": "Convert mmHg to kPa with $101.325/760$, then use $\\rho_2 = P_2/(R T_2)$ with $T_2 = T_{2c} + 273.15\\text{ K}$.",
+              "work": "$P_2 = {{PmmHg}}(101.325/760) = {{P2_kPa:2}}\\text{ kPa}$; $\\rho_2 = {{P2_kPa:2}}/[0.287({{T2c}} + 273.15)] = {{rho2:4}}\\text{ kg/m}^3$.",
+              "answers": [
+                {
+                  "label": "rho_2",
+                  "value": "rho2",
+                  "unit": "kg/m^3",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the new static pressure $h_2$ in mm of water and the new power $P_2$ in kW.",
+              "hint": "Third fan law: at fixed speed and size, $Q$ is unchanged while $h_2/h_1 = P_2/P_1 = \\rho_2/\\rho_1$.",
+              "work": "$\\rho_2/\\rho_1 = {{rho2:4}}/1.2 = {{ratio:4}}$; $h_2 = ({{h1}})({{ratio:4}}) = {{h2:1}}\\text{ mm of water}$; $P_2 = ({{P1:1}})({{ratio:4}}) = {{P2:2}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "h_2",
+                  "value": "h2",
+                  "unit": "mm of water",
+                  "dp": 1
+                },
+                {
+                  "label": "P_2",
+                  "value": "P2",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FB1P5",
+          "type": "numeric",
+          "vars": {
+            "Q1": {
+              "min": 300,
+              "max": 800,
+              "step": 50
+            },
+            "N1": {
+              "pick": [
+                250,
+                300,
+                350,
+                400,
+                450
+              ]
+            },
+            "N2": {
+              "pick": [
+                305,
+                360,
+                420,
+                480,
+                540,
+                600
+              ]
+            },
+            "P1": {
+              "min": 2.4,
+              "max": 9.6,
+              "step": 0.6
+            },
+            "T2c": {
+              "min": 45,
+              "max": 120,
+              "step": 5
+            }
+          },
+          "calc": {
+            "rN": "N2/N1",
+            "rRho": "(21 + 273)/(T2c + 273)",
+            "Q2": "Q1*rN",
+            "P2": "P1*(rN^3)*rRho"
+          },
+          "ensure": [
+            "rN >= 1.15",
+            "rN <= 1.65"
+          ],
+          "stem": "A fan listed at standard conditions ($21\\ ^\\circ\\text{C}$) delivers {{Q1}} $\\text{m}^3/\\text{min}$ at {{N1}} rpm and requires {{P1:1}} kW. Its speed is changed to {{N2}} rpm and it handles air at {{T2c}} $^\\circ\\text{C}$ at the same barometric pressure.",
+          "parts": [
+            {
+              "ask": "Find the new capacity $Q_2$ in $\\text{m}^3/\\text{min}$.",
+              "hint": "Volume flow depends only on speed ($Q_2 = Q_1 (N_2/N_1)$), not on temperature.",
+              "work": "$Q_2 = ({{Q1}})({{N2}}/{{N1}}) = {{Q2:1}}\\text{ m}^3/\\text{min}$.",
+              "answers": [
+                {
+                  "label": "Q_2",
+                  "value": "Q2",
+                  "unit": "m^3/min",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the new power $P_2$ in kW.",
+              "hint": "Combine speed and density laws: $P_2 = P_1 (N_2/N_1)^3 (T_1/T_2)$ with absolute temperatures in Kelvin.",
+              "work": "$N_2/N_1 = {{rN:4}}$; $\\rho_2/\\rho_1 = (21+273)/({{T2c}}+273) = {{rRho:4}}$; $P_2 = ({{P1:1}})({{rN:4}})^3({{rRho:4}}) = {{P2:2}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "P_2",
+                  "value": "P2",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FB1P6",
+          "type": "numeric",
+          "vars": {
+            "h1_vac": {
+              "min": 15,
+              "max": 45,
+              "step": 5
+            },
+            "h2_pos": {
+              "min": 50,
+              "max": 110,
+              "step": 5
+            },
+            "V1": {
+              "min": 4.0,
+              "max": 8.0,
+              "step": 0.5
+            },
+            "V2": {
+              "min": 10.0,
+              "max": 18.0,
+              "step": 0.5
+            },
+            "Q": {
+              "min": 2.5,
+              "max": 12.0,
+              "step": 0.5
+            },
+            "Pbrake": {
+              "min": 4.0,
+              "max": 22.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "hs": "(h2_pos + h1_vac)/1.2",
+            "hv": "(V2^2 - V1^2)/(2*9.81)",
+            "h": "hs + hv",
+            "Pair": "0.011772*Q*h",
+            "em_pct": "(Pair/Pbrake)*100"
+          },
+          "ensure": [
+            "em_pct >= 45",
+            "em_pct <= 88",
+            "V2 > V1 + 2"
+          ],
+          "stem": "Standard air ($\\rho_a = 1.2\\text{ kg/m}^3$, $\\gamma_a = 0.011772\\text{ kN/m}^3$) enters a blower through a suction duct at {{V1:1}} m/s with a static pressure of {{h1_vac}} mm of water below atmospheric. It leaves through a discharge duct at {{V2:1}} m/s and a static pressure of {{h2_pos}} mm of water above atmospheric. The capacity is {{Q:1}} $\\text{m}^3/\\text{s}$ and the shaft power input is {{Pbrake:1}} kW.",
+          "parts": [
+            {
+              "ask": "Find the total head $h$ in m of air.",
+              "hint": "Keep $h_{w1} = -{{h1_vac}}\\text{ mm}$ negative so $h_s = (1000/1.2)(h_{w2} - h_{w1})$, then add $h_v = (V_2^2 - V_1^2)/(2g)$.",
+              "work": "$h_s = (1000/1.2)[{{h2_pos}} - (-{{h1_vac}})]/1000 = {{hs:2}}\\text{ m}$; $h_v = ({{V2:1}}^2 - {{V1:1}}^2)/(2 \\times 9.81) = {{hv:2}}\\text{ m}$; $h = {{hs:2}} + {{hv:2}} = {{h:2}}\\text{ m of air}$.",
+              "answers": [
+                {
+                  "label": "h",
+                  "value": "h",
+                  "unit": "m of air",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the air power $P_{\\text{air}}$ in kW and the mechanical efficiency $e_m$ in percent.",
+              "hint": "$P_{\\text{air}} = \\gamma_a Q h$ and $e_m = (P_{\\text{air}}/P_{\\text{brake}}) \\times 100\\%$.",
+              "work": "$P_{\\text{air}} = (0.011772)({{Q:1}})({{h:2}}) = {{Pair:2}}\\text{ kW}$; $e_m = ({{Pair:2}}/{{Pbrake:1}})\\times 100 = {{em_pct:1}}\\%$.",
+              "answers": [
+                {
+                  "label": "P_air",
+                  "value": "Pair",
+                  "unit": "kW",
+                  "dp": 2
+                },
+                {
+                  "label": "e_m",
+                  "value": "em_pct",
+                  "unit": "%",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FB1P7",
+          "type": "numeric",
+          "vars": {
+            "Q": {
+              "min": 1.2,
+              "max": 4.0,
+              "step": 0.2
+            },
+            "hsw_cm": {
+              "min": 2.0,
+              "max": 5.5,
+              "step": 0.25
+            },
+            "D1_mm": {
+              "pick": [
+                300,
+                350,
+                400,
+                450,
+                500
+              ]
+            },
+            "D2_mm": {
+              "pick": [
+                250,
+                275,
+                300,
+                325,
+                350,
+                400
+              ]
+            },
+            "Tc": {
+              "pick": [
+                20,
+                25,
+                30,
+                35
+              ]
+            },
+            "em_pct": {
+              "min": 60,
+              "max": 80,
+              "step": 5
+            }
+          },
+          "calc": {
+            "rho": "101.325/(0.287*(Tc + 273))",
+            "hs": "(hsw_cm/100)*(1000/rho)",
+            "V1": "Q/((pi/4)*((D1_mm/1000)^2))",
+            "V2": "Q/((pi/4)*((D2_mm/1000)^2))",
+            "hv": "(V2^2 - V1^2)/(2*9.81)",
+            "h": "hs + hv",
+            "es_pct": "em_pct*(hs/h)"
+          },
+          "ensure": [
+            "D2_mm < D1_mm",
+            "V2 <= 32",
+            "V1 >= 6",
+            "hv > 1.0",
+            "es_pct >= 30",
+            "es_pct < em_pct"
+          ],
+          "stem": "A fan draws {{Q:1}} $\\text{m}^3/\\text{s}$ of air at {{Tc}} $^\\circ\\text{C}$ and $101.325\\text{ kPa}$ against a static pressure of {{hsw_cm:2}} cm of water through a {{D1_mm}} mm diameter inlet duct and discharges it through a {{D2_mm}} mm diameter outlet duct. The total fan mechanical efficiency is {{em_pct}}%.",
+          "parts": [
+            {
+              "ask": "Find the static head $h_s$ and total head $h$ in m of air.",
+              "hint": "Find $\\rho = 101.325/[0.287(T + 273)]$, $h_s = (h_{s,w}/100)(1000/\\rho)$, velocities $V = Q/(\\frac{\\pi}{4}D^2)$, and $h = h_s + (V_2^2 - V_1^2)/(2g)$.",
+              "work": "$\\rho = {{rho:3}}\\text{ kg/m}^3$; $h_s = ({{hsw_cm:2}}/100)(1000/{{rho:3}}) = {{hs:2}}\\text{ m}$; $V_1 = {{V1:2}}\\text{ m/s}$, $V_2 = {{V2:2}}\\text{ m/s}$; $h_v = {{hv:2}}\\text{ m}$; $h = {{hs:2}} + {{hv:2}} = {{h:2}}\\text{ m of air}$.",
+              "answers": [
+                {
+                  "label": "h_s",
+                  "value": "hs",
+                  "unit": "m of air",
+                  "dp": 2
+                },
+                {
+                  "label": "h",
+                  "value": "h",
+                  "unit": "m of air",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the static fan efficiency $e_s$ in percent.",
+              "hint": "$e_s = e_m (h_s / h)$.",
+              "work": "$e_s = ({{em_pct}}\\%)({{hs:2}}/{{h:2}}) = {{es_pct:1}}\\%$.",
+              "answers": [
+                {
+                  "label": "e_s",
+                  "value": "es_pct",
+                  "unit": "%",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "FB1T1",
+          "type": "recall",
+          "ask": "Fan",
+          "reveal": "A machine that applies shaft power to a gas to increase its energy and cause it to flow, used where pressure rise is low (up to about $50\\text{ mmHg}$ or $6.7\\text{ kPa}$) and volume flow is comparatively large."
+        },
+        {
+          "id": "FB1T2",
+          "type": "recall",
+          "ask": "Blower",
+          "reveal": "A fan used to force air under pressure where system resistance is imposed mainly on the discharge side (in industrial usage, a centrifugal machine compressing gas up to $241\\text{ kPa}$ gage, usually not water cooled)."
+        },
+        {
+          "id": "FB1T3",
+          "type": "recall",
+          "ask": "Exhauster",
+          "reveal": "A fan used to withdraw air under suction where the system resistance is imposed mainly on the inlet side, so its inlet operates below atmospheric pressure."
+        },
+        {
+          "id": "FB1T4",
+          "type": "recall",
+          "ask": "ASME pressure-ratio classification for fans, blowers, and compressors",
+          "reveal": "By discharge-to-suction pressure ratio: fans up to $1.11$, blowers from $1.11$ to $1.20$, and compressors above $1.20$."
+        },
+        {
+          "id": "FB1T5",
+          "type": "recall",
+          "ask": "Propeller fan",
+          "reveal": "An axial-flow fan with a propeller or disk-type wheel mounted within a ring or plate (no cylinder or guide vanes), suited for large volumes at very low pressure."
+        },
+        {
+          "id": "FB1T6",
+          "type": "recall",
+          "ask": "Tubeaxial fan",
+          "reveal": "An axial-flow fan consisting of a propeller or disk-type wheel enclosed inside a cylindrical housing without air guide vanes."
+        },
+        {
+          "id": "FB1T7",
+          "type": "recall",
+          "ask": "Vaneaxial fan",
+          "reveal": "An axial-flow fan with a disk-type wheel inside a cylinder plus a set of stationary air guide vanes before or after the wheel to recover swirl into static pressure."
+        },
+        {
+          "id": "FB1T8",
+          "type": "recall",
+          "ask": "Centrifugal fan",
+          "reveal": "A radial-flow fan in which gas enters axially at the wheel eye, turns $90^\\circ$, and discharges radially into a scroll-type housing that recovers velocity into static pressure."
+        },
+        {
+          "id": "FB1T9",
+          "type": "recall",
+          "ask": "Forward-curved, backward-curved, and radial centrifugal blades",
+          "reveal": "Forward-curved blades curve with rotation (high flow at low speed, overloading power); backward-curved blades curve against rotation (highest efficiency, non-overloading); radial blades are straight, rugged, and self-cleaning for dusty gas."
+        },
+        {
+          "id": "FB1T10",
+          "type": "recall",
+          "ask": "Forced draft (FD), induced draft (ID), and balanced (combined) draft",
+          "reveal": "FD uses a blower to push combustion air into the furnace; ID uses an exhauster to pull flue gas out to the chimney; balanced (combined) draft uses both together."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "FB1C1",
+          "type": "recall",
+          "ask": "What separates a blower from an exhauster, and how do forced draft and induced draft boiler fans map to them?",
+          "reveal": "The distinction is where the system resistance lies, not construction: a blower pushes against downstream (discharge) resistance, while an exhauster pulls against upstream (inlet) resistance. A forced draft fan is a blower and an induced draft fan is an exhauster."
+        },
+        {
+          "id": "FB1C2",
+          "type": "recall",
+          "ask": "Why does a vaneaxial fan develop higher pressure than a tubeaxial or propeller fan?",
+          "reveal": "Enclosing the wheel in a cylinder (tubeaxial) confines the flow compared with a ring-mounted propeller fan, and adding guide vanes (vaneaxial) removes swirl and converts its kinetic energy into static pressure."
+        },
+        {
+          "id": "FB1C3",
+          "type": "recall",
+          "ask": "Why can the static efficiency $e_s$ of a fan never exceed its mechanical efficiency $e_m$?",
+          "reveal": "Because $e_s = e_m(h_s/h)$ and $h = h_s + h_v$ with $h_v > 0$ for any moving gas, so $h_s/h < 1$. Static efficiency credits only static pressure produced, not the discharge kinetic energy."
+        },
+        {
+          "id": "FB1C4",
+          "type": "recall",
+          "ask": "A fan tested on standard air later handles a gas of half the density at the same speed and size. What happens to the head in metres of gas and to the water manometer reading?",
+          "reveal": "The head in metres of gas stays unchanged because internal velocities are unchanged, while the water manometer reading (and pressure rise) halves because $\\Delta P = \\gamma_g h$ scales directly with density."
+        },
+        {
+          "id": "FB1C5",
+          "type": "recall",
+          "ask": "Why must the drive motor of an induced draft (ID) fan handling hot flue gas be checked at cold-start density?",
+          "reveal": "At fixed speed a fan delivers constant volume flow while power scales directly with gas density ($P \\propto \\rho$). Cold air is much denser than hot flue gas, so a cold start can draw full standard-air power and overload a motor sized only for hot gas."
+        },
+        {
+          "id": "FB1C6",
+          "type": "recall",
+          "ask": "Why does slowing a fan by 20% with a variable-speed drive save much more power than closing a damper to cut flow by 20%?",
+          "reveal": "By the first fan law, $Q \\propto N$ and $P \\propto N^3$, so reducing speed to $0.8N$ cuts power to $0.8^3 = 51\\%$, whereas throttling with a damper adds system resistance and saves little shaft power."
+        },
+        {
+          "id": "FB1C7",
+          "type": "recall",
+          "ask": "Which centrifugal blade form is preferred for a forced draft fan on clean air versus an induced draft fan on fly-ash-laden flue gas, and why?",
+          "reveal": "Backward-curved blades suit clean-air FD fans because they give the highest efficiency and a non-overloading power curve. Radial (straight) blades suit dusty ID gas because they are rugged, self-cleaning, and resist erosion and fouling."
+        },
+        {
+          "id": "FB1C8",
+          "type": "recall",
+          "ask": "In Bernoulli's equation for a fan with suction below atmospheric and discharge above atmospheric, what happens if you drop the minus sign on the inlet reading?",
+          "reveal": "Instead of adding the magnitudes in $P_2 - P_1 = P_2 - (-|P_1|)$, dropping the sign subtracts them, severely understating static head, total head, air power, and calculated efficiency."
+        }
+      ]
+    }
+  ]
+}

@@ -3,6 +3,7 @@ type: reviewer
 area: "Mathematics, Engineering Economics and Basic Engineering Sciences"
 subject: Advanced Mathematics for ME
 topic: "Fourier analysis, PDEs & numerical methods"
+drill: amath-numerical-methods-for-roots-linear
 board-subject: MESL
 tags:
   - advanced-mathematics-for-me

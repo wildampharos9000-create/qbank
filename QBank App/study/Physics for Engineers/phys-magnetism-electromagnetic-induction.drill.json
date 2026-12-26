@@ -1,0 +1,913 @@
+{
+  "id": "phys-magnetism-electromagnetic-induction",
+  "title": "Magnetism, Electromagnetic Induction, and Maxwell's Equations",
+  "lesson": "Magnetism, Electromagnetic Induction, and Maxwell's Equations",
+  "subject": "Physics for Engineers",
+  "reviewer": "Magnetism, Electromagnetic Induction, and Maxwell's Equations - Reviewer",
+  "solvingGuide": "## Spot it\n- Charged particle in $\\mathbf{B}$ or crossed $\\mathbf{E}$ and $\\mathbf{B}$: asks for undeflected speed $v$, cyclotron radius $r$, or frequency $f$.\n- Current loop or parallel conductors: gives $N, I, A, B$ and angle (torque), or $I_1, I_2, d, L$ (wire force).\n- Field of wire, loop, solenoid, or toroid: asks for $B$ at distance $r$ or inside a winding.\n- Induction and generators: gives changing $B(t)$, sliding rod speed $v$, rotating bar $\\omega$, or coil rpm.\n- Inductance, RL transients, and LC/RLC: asks for $L$, $U_B$, $u_B$, $i(t)$, $f_0$, or $R_{\\text{crit}}$.\n- Displacement current and EM waves: charging capacitor gap $B(r)$, or wave $E_{\\max}$, $B_{\\max}$, $I$, and $p_{\\text{rad}}$.\n\n## 3-Minute Steps\n1. Particle motion: use $v = E/B$ for velocity selector, then $r = mv/(|q|B)$ and $f = |q|B/(2\\pi m)$.\n2. Torque and busbars: convert coil-plane angle $\\alpha$ to normal angle $\\theta = 90^\\circ - \\alpha$ before $\\tau = NIAB\\sin\\theta$; for parallel wires, compute $F/L = (2 \\times 10^{-7}) I_1 I_2 / d$.\n3. Induction: pick $|\\mathcal{E}| = BLv$ (sliding rod), $\\frac{1}{2}B\\omega L^2$ (pivoted bar), or $\\mathcal{E}_{\\max} = NBA\\omega$ (generator, with $\\omega = 2\\pi \\cdot \\text{rpm}/60$).\n4. Inductance and transients: find $L = \\mu_0 \\mu_r N^2 A / \\ell$ and $\\tau = L/R$; use $i(t) = (\\mathcal{E}/R)(1 - e^{-t/\\tau})$ for growth, $f_0 = 1/(2\\pi\\sqrt{LC})$, and $R_{\\text{crit}} = 2\\sqrt{L/C}$.\n5. Maxwell and EM waves: set $I_d = I_c = \\varepsilon_0 A (dE/dt)$; for vacuum waves, use $E = cB$, $c = \\lambda f$, $I = E_{\\max}^2/(2\\mu_0 c) = E_{\\text{rms}}^2/(\\mu_0 c)$, and $p_{\\text{ref}} = 2I/c$.\n\n## Traps\n- Static magnetic fields do zero work ($W_B = 0$) and change direction only; reverse the right-hand rule for negative charges.\n- Never confuse coil-plane angle $\\alpha$ with area-normal angle $\\theta = 90^\\circ - \\alpha$.\n- Parallel currents in the same direction attract; antiparallel currents repel.\n- In a solenoid, $n = N/\\ell$ is turns per meter, not total turns $N$; inside a solid wire ($r \\le R$), $B \\propto r/R^2$, not $1/r$.\n- RL time constant is $\\tau = L/R$ (never $LR$); pivoted-bar motional emf carries a factor of $1/2$.\n- EM wave fields satisfy $B = E/c$ (never $cE$); distinguish peak intensity $E_{\\max}^2/(2\\mu_0 c)$ from rms $E_{\\text{rms}}^2/(\\mu_0 c)$.\n\n## Sanity check\n- Cyclotron frequency $f$ does not depend on speed $v$ or radius $r$.\n- For constant-speed sliding rails, mechanical power $F_B v$ must equal electrical dissipation $I^2 R$.\n- At $t = \\tau = L/R$, RL growth current reaches $63.2\\%$ of steady state $\\mathcal{E}/R$.\n- In a vacuum EM wave, $B$ in teslas is numerically about $3 \\times 10^8$ times smaller than $E$ in V/m.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "MEF1",
+          "type": "recall",
+          "ask": "Lorentz force on a point charge $q$ moving at velocity $\\mathbf{v}$ in fields $\\mathbf{E}$ and $\\mathbf{B}$",
+          "reveal": "$$\\mathbf{F} = q(\\mathbf{E} + \\mathbf{v} \\times \\mathbf{B})$$ with magnetic magnitude $F_B = |q|vB\\sin\\phi$ ($F$ in N, $q$ in C, $v$ in m/s, $B$ in T)."
+        },
+        {
+          "id": "MEF2",
+          "type": "recall",
+          "ask": "Cyclotron orbit radius $r$, cyclotron frequency $f$, and velocity-selector speed $v$",
+          "reveal": "$$r = \\frac{mv}{|q|B}, \\qquad f = \\frac{|q|B}{2\\pi m}, \\qquad v = \\frac{E}{B}$$ with $r$ in m, $f$ in Hz, $m$ in kg, $E$ in V/m, and $B$ in T."
+        },
+        {
+          "id": "MEF3",
+          "type": "recall",
+          "ask": "Hall voltage $V_H$ across a conducting strip of thickness $t$ and carrier density $n$",
+          "reveal": "$$V_H = v_d B w = \\frac{I B}{n |q| t}$$ with $V_H$ in V, $I$ in A, $B$ in T, $n$ in $\\text{m}^{-3}$, and $t$ in m."
+        },
+        {
+          "id": "MEF4",
+          "type": "recall",
+          "ask": "Magnetic force on a straight current-carrying wire, magnetic dipole moment $\\mu$, coil torque $\\tau$, and dipole potential energy $U$",
+          "reveal": "$$F = I L B \\sin\\phi, \\qquad \\mu = N I A, \\qquad \\tau = N I A B \\sin\\theta, \\qquad U = -\\mu B \\cos\\theta$$ where $\\theta$ is the angle between the area normal $\\hat{\\mathbf{n}}$ and $\\mathbf{B}$."
+        },
+        {
+          "id": "MEF5",
+          "type": "recall",
+          "ask": "Biot-Savart law and the magnetic field of a long straight wire, a circular loop center ($N$ turns), and inside a solid wire ($r \\le R$)",
+          "reveal": "$$d\\mathbf{B} = \\frac{\\mu_0}{4\\pi}\\frac{I\\,d\\mathbf{l}\\times\\hat{\\mathbf{r}}}{r^2}, \\quad B_{\\text{wire}} = \\frac{\\mu_0 I}{2\\pi r}, \\quad B_{\\text{loop}} = \\frac{\\mu_0 N I}{2R}, \\quad B_{\\text{in}} = \\frac{\\mu_0 I r}{2\\pi R^2}$$ with $\\mu_0 = 4\\pi \\times 10^{-7}\\ \\text{T}\\cdot\\text{m/A}$."
+        },
+        {
+          "id": "MEF6",
+          "type": "recall",
+          "ask": "Force per unit length between two long parallel wires, ideal solenoid interior field, and toroid core field",
+          "reveal": "$$\\frac{F}{L} = \\frac{\\mu_0 I_1 I_2}{2\\pi d}, \\qquad B_{\\text{sol}} = \\mu_0 n I = \\frac{\\mu_0 N I}{\\ell}, \\qquad B_{\\text{tor}} = \\frac{\\mu_0 N I}{2\\pi r}$$ where $n = N/\\ell$ is turns per meter."
+        },
+        {
+          "id": "MEF7",
+          "type": "recall",
+          "ask": "Faraday-Lenz law, sliding-rod motional emf, pivoted rotating-bar motional emf, and AC generator peak emf",
+          "reveal": "$$\\mathcal{E} = -N\\frac{d\\Phi_B}{dt}, \\qquad |\\mathcal{E}|_{\\text{rod}} = B L v, \\qquad |\\mathcal{E}|_{\\text{pivot}} = \\frac{1}{2} B \\omega L^2, \\qquad \\mathcal{E}_{\\max} = N B A \\omega$$ with $\\mathcal{E}$ in V and $\\omega = 2\\pi f$ in rad/s."
+        },
+        {
+          "id": "MEF8",
+          "type": "recall",
+          "ask": "Self-inductance of a solenoid, mutual inductance via coupling coefficient $k$, and series-coupled equivalent inductance",
+          "reveal": "$$L = \\frac{\\mu_0 \\mu_r N^2 A}{\\ell}, \\qquad M = k\\sqrt{L_1 L_2}, \\qquad L_{\\text{eq}} = L_1 + L_2 \\pm 2M$$ with $L, M$ in H ($+$ for series-aiding, $-$ for series-opposing)."
+        },
+        {
+          "id": "MEF9",
+          "type": "recall",
+          "ask": "Stored magnetic energy $U_B$ in an inductor and magnetic energy density $u_B$ in vacuum and in a linear medium",
+          "reveal": "$$U_B = \\frac{1}{2} L I^2, \\qquad u_B = \\frac{B^2}{2\\mu_0} \\quad \\left(\\text{medium: } u_B = \\frac{B^2}{2\\mu_0 \\mu_r}\\right)$$ with $U_B$ in J and $u_B$ in $\\text{J/m}^3$."
+        },
+        {
+          "id": "MEF10",
+          "type": "recall",
+          "ask": "First-order RL current growth and decay, inductive time constant $\\tau$, LC natural frequency $f_0$, and RLC critical resistance $R_{\\text{crit}}$",
+          "reveal": "$$i_{\\text{growth}}(t) = \\frac{\\mathcal{E}}{R}\\left(1 - e^{-t/\\tau}\\right), \\quad i_{\\text{decay}}(t) = I_0 e^{-t/\\tau}, \\quad \\tau = \\frac{L}{R}, \\quad f_0 = \\frac{1}{2\\pi\\sqrt{LC}}, \\quad R_{\\text{crit}} = 2\\sqrt{\\frac{L}{C}}$$"
+        },
+        {
+          "id": "MEF11",
+          "type": "recall",
+          "ask": "Maxwell's displacement current $I_d$ and the generalized Ampere-Maxwell law",
+          "reveal": "$$I_d = \\varepsilon_0 \\frac{d\\Phi_E}{dt} = \\varepsilon_0 A \\frac{dE}{dt}, \\qquad \\oint \\mathbf{B}\\cdot d\\mathbf{l} = \\mu_0\\left(I_c + \\varepsilon_0 \\frac{d\\Phi_E}{dt}\\right)$$ with $\\varepsilon_0 = 8.854 \\times 10^{-12}\\ \\text{F/m}$."
+        },
+        {
+          "id": "MEF12",
+          "type": "recall",
+          "ask": "Vacuum EM wave speed $c$, field amplitude ratio, Poynting vector $\\mathbf{S}$, wave intensity $I$, and radiation pressure $p_{\\text{rad}}$",
+          "reveal": "$$c = \\frac{1}{\\sqrt{\\mu_0 \\varepsilon_0}}, \\quad E = cB, \\quad \\mathbf{S} = \\frac{1}{\\mu_0}(\\mathbf{E}\\times\\mathbf{B}), \\quad I = \\frac{E_{\\max}^2}{2\\mu_0 c} = \\frac{E_{\\text{rms}}^2}{\\mu_0 c}, \\quad p_{\\text{abs}} = \\frac{I}{c}, \\quad p_{\\text{ref}} = \\frac{2I}{c}$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "MEP1",
+          "type": "numeric",
+          "vars": {
+            "m26": {
+              "pick": [
+                1.661,
+                1.993,
+                2.325,
+                2.657,
+                3.321,
+                3.819
+              ]
+            },
+            "E_kV": {
+              "min": 10.0,
+              "max": 30.0,
+              "step": 2.5
+            },
+            "B1": {
+              "min": 0.04,
+              "max": 0.1,
+              "step": 0.01
+            },
+            "B2": {
+              "min": 0.2,
+              "max": 0.5,
+              "step": 0.05
+            }
+          },
+          "calc": {
+            "q": "1.602*10^(-19)",
+            "m": "m26*10^(-26)",
+            "E": "E_kV*1000",
+            "v": "E/B1",
+            "v_km": "v/1000",
+            "r_cm": "(m*v/(q*B2))*100",
+            "f_kHz": "(q*B2/(2*pi*m))/1000"
+          },
+          "ensure": [
+            "v_km >= 100",
+            "v_km <= 800",
+            "r_cm >= 3",
+            "r_cm <= 60",
+            "f_kHz >= 80"
+          ],
+          "stem": "Singly ionized atoms ($q = +1.602 \\times 10^{-19}\\ \\text{C}$, $m = {{m26:3}} \\times 10^{-26}\\ \\text{kg}$) pass undeflected through a velocity selector with $E = {{E_kV:1}}\\ \\text{kV/m}$ and $B_1 = {{B1:2}}\\ \\text{T}$, then enter a uniform spectrometer field $B_2 = {{B2:2}}\\ \\text{T}$ perpendicular to their velocity.",
+          "parts": [
+            {
+              "ask": "Find the selected ion speed $v$ in km/s.",
+              "hint": "$v = E / B_1$",
+              "work": "$v = ({{E_kV:1}} \\times 10^3)/({{B1:2}}) = {{v:0}}\\ \\text{m/s} = {{v_km:1}}\\ \\text{km/s}$",
+              "answers": [
+                {
+                  "label": "v",
+                  "value": "v_km",
+                  "unit": "km/s",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the circular orbit radius $r$ in cm and the cyclotron frequency $f$ in kHz inside $B_2$.",
+              "hint": "$r = mv/(|q|B_2)$ and $f = |q|B_2/(2\\pi m)$",
+              "work": "$r = ({{m26:3}}\\times 10^{-26})({{v:0}})/[(1.602\\times 10^{-19})({{B2:2}})] = {{r_cm:2}}\\ \\text{cm}$; $f = (1.602\\times 10^{-19})({{B2:2}})/[2\\pi({{m26:3}}\\times 10^{-26})] = {{f_kHz:1}}\\ \\text{kHz}$",
+              "answers": [
+                {
+                  "label": "r",
+                  "value": "r_cm",
+                  "unit": "cm",
+                  "dp": 2
+                },
+                {
+                  "label": "f",
+                  "value": "f_kHz",
+                  "unit": "kHz",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MEP2",
+          "type": "numeric",
+          "vars": {
+            "N": {
+              "min": 40,
+              "max": 120,
+              "step": 10
+            },
+            "a": {
+              "min": 0.08,
+              "max": 0.16,
+              "step": 0.02
+            },
+            "b": {
+              "min": 0.06,
+              "max": 0.12,
+              "step": 0.02
+            },
+            "I": {
+              "min": 2.0,
+              "max": 7.5,
+              "step": 0.5
+            },
+            "B": {
+              "min": 0.3,
+              "max": 0.9,
+              "step": 0.1
+            },
+            "alpha": {
+              "pick": [
+                20,
+                25,
+                30,
+                35,
+                40,
+                50,
+                60
+              ]
+            }
+          },
+          "calc": {
+            "A": "a*b",
+            "theta": "90 - alpha",
+            "mu": "N*I*A",
+            "tau": "mu*B*sind(theta)",
+            "U": "-mu*B*cosd(theta)"
+          },
+          "ensure": [
+            "a >= b",
+            "mu > 0.5",
+            "tau > 0.1"
+          ],
+          "stem": "A rectangular motor coil has $N = {{N}}$ turns, dimensions ${{a:2}}\\ \\text{m} \\times {{b:2}}\\ \\text{m}$, and carries $I = {{I:1}}\\ \\text{A}$ in a uniform magnetic field $B = {{B:2}}\\ \\text{T}$. The plane of the coil makes an angle $\\alpha = {{alpha}}^\\circ$ with $\\mathbf{B}$.",
+          "parts": [
+            {
+              "ask": "Find the magnetic dipole moment $\\mu$ in $\\text{A}\\cdot\\text{m}^2$.",
+              "hint": "$\\mu = N I A$ where $A = a b$",
+              "work": "$A = ({{a:2}})({{b:2}}) = {{A:4}}\\ \\text{m}^2$; $\\mu = ({{N}})({{I:1}})({{A:4}}) = {{mu:3}}\\ \\text{A}\\cdot\\text{m}^2$",
+              "answers": [
+                {
+                  "label": "\\mu",
+                  "value": "mu",
+                  "unit": "A·m^2",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the magnetic torque $\\tau$ in $\\text{N}\\cdot\\text{m}$ and magnetic potential energy $U$ in J.",
+              "hint": "Convert plane angle to normal angle $\\theta = 90^\\circ - \\alpha$, then $\\tau = \\mu B \\sin\\theta$ and $U = -\\mu B \\cos\\theta$",
+              "work": "$\\theta = 90^\\circ - {{alpha}}^\\circ = {{theta}}^\\circ$; $\\tau = ({{mu:3}})({{B:2}})\\sin {{theta}}^\\circ = {{tau:3}}\\ \\text{N}\\cdot\\text{m}$; $U = -({{mu:3}})({{B:2}})\\cos {{theta}}^\\circ = {{U:3}}\\ \\text{J}$",
+              "answers": [
+                {
+                  "label": "\\tau",
+                  "value": "tau",
+                  "unit": "N·m",
+                  "dp": 3
+                },
+                {
+                  "label": "U",
+                  "value": "U",
+                  "unit": "J",
+                  "dp": 3,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MEP3",
+          "type": "numeric",
+          "vars": {
+            "d_cm": {
+              "min": 5.0,
+              "max": 12.0,
+              "step": 1.0
+            },
+            "I1": {
+              "min": 100,
+              "max": 240,
+              "step": 10
+            },
+            "I2": {
+              "min": 140,
+              "max": 320,
+              "step": 10
+            },
+            "L": {
+              "min": 1.5,
+              "max": 4.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "d": "d_cm/100",
+            "k": "2*10^(-7)",
+            "B1_mT": "(k*I1/d)*1000",
+            "Bmid_mT": "(k*abs(I2 - I1)/(d/2))*1000",
+            "F": "(k*I1*I2/d)*L"
+          },
+          "ensure": [
+            "abs(I2 - I1) >= 30",
+            "F >= 0.05",
+            "F <= 2.0"
+          ],
+          "stem": "Two long parallel copper busbars in a substation are separated by $d = {{d_cm:1}}\\ \\text{cm}$ and carry steady DC currents $I_1 = {{I1}}\\ \\text{A}$ and $I_2 = {{I2}}\\ \\text{A}$ in the same direction.",
+          "parts": [
+            {
+              "ask": "Find the magnetic field $B_1$ produced by busbar 1 at busbar 2, and the net field $B_{\\text{mid}}$ midway between them (both in mT).",
+              "hint": "$B_1 = \\frac{\\mu_0 I_1}{2\\pi d}$; for same-direction currents, midpoint fields oppose and subtract: $B_{\\text{mid}} = \\frac{\\mu_0 |I_2 - I_1|}{2\\pi (d/2)}$",
+              "work": "$B_1 = (2\\times 10^{-7})({{I1}})/({{d:3}}) = {{B1_mT:4}}\\ \\text{mT}$; $B_{\\text{mid}} = (2\\times 10^{-7})|{{I2}} - {{I1}}|/({{d:3}}/2) = {{Bmid_mT:4}}\\ \\text{mT}$",
+              "answers": [
+                {
+                  "label": "B_1",
+                  "value": "B1_mT",
+                  "unit": "mT",
+                  "dp": 4
+                },
+                {
+                  "label": "B_{\\text{mid}}",
+                  "value": "Bmid_mT",
+                  "unit": "mT",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find the attractive magnetic force $F$ on a $L = {{L:2}}\\ \\text{m}$ span of busbar 2 in N.",
+              "hint": "$F = \\frac{\\mu_0 I_1 I_2}{2\\pi d} L$",
+              "work": "$F = [(2\\times 10^{-7})({{I1}})({{I2}})/({{d:3}})]({{L:2}}) = {{F:4}}\\ \\text{N}$",
+              "answers": [
+                {
+                  "label": "F",
+                  "value": "F",
+                  "unit": "N",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MEP4",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "min": 0.4,
+              "max": 1.0,
+              "step": 0.1
+            },
+            "v": {
+              "min": 2.0,
+              "max": 8.0,
+              "step": 0.5
+            },
+            "R": {
+              "min": 0.8,
+              "max": 3.0,
+              "step": 0.2
+            },
+            "B": {
+              "min": 0.25,
+              "max": 0.8,
+              "step": 0.05
+            }
+          },
+          "calc": {
+            "emf": "B*L*v",
+            "I": "emf/R",
+            "FB": "I*L*B",
+            "P": "FB*v"
+          },
+          "ensure": [
+            "emf >= 0.4",
+            "I >= 0.2",
+            "P <= 50"
+          ],
+          "stem": "A conducting rod of length $L = {{L:2}}\\ \\text{m}$ slides at constant speed $v = {{v:1}}\\ \\text{m/s}$ along frictionless U-shaped rails closed by a $R = {{R:1}}\\ \\Omega$ resistor in a uniform magnetic field $B = {{B:2}}\\ \\text{T}$ perpendicular to the rails.",
+          "parts": [
+            {
+              "ask": "Find the motional emf $|\\mathcal{E}|$ in V and the induced current $I$ in A.",
+              "hint": "$|\\mathcal{E}| = B L v$ and $I = |\\mathcal{E}|/R$",
+              "work": "$|\\mathcal{E}| = ({{B:2}})({{L:2}})({{v:1}}) = {{emf:3}}\\ \\text{V}$; $I = ({{emf:3}})/({{R:1}}) = {{I:3}}\\ \\text{A}$",
+              "answers": [
+                {
+                  "label": "|\\mathcal{E}|",
+                  "value": "emf",
+                  "unit": "V",
+                  "dp": 3
+                },
+                {
+                  "label": "I",
+                  "value": "I",
+                  "unit": "A",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the retarding magnetic force $F_B$ in N and the required mechanical power $P$ in W.",
+              "hint": "$F_B = I L B$ and $P = F_B v = I^2 R$",
+              "work": "$F_B = ({{I:3}})({{L:2}})({{B:2}}) = {{FB:4}}\\ \\text{N}$; $P = ({{FB:4}})({{v:1}}) = {{P:3}}\\ \\text{W}$",
+              "answers": [
+                {
+                  "label": "F_B",
+                  "value": "FB",
+                  "unit": "N",
+                  "dp": 4
+                },
+                {
+                  "label": "P",
+                  "value": "P",
+                  "unit": "W",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MEP5",
+          "type": "numeric",
+          "vars": {
+            "N": {
+              "min": 150,
+              "max": 400,
+              "step": 25
+            },
+            "A": {
+              "min": 0.01,
+              "max": 0.03,
+              "step": 0.005
+            },
+            "rpm": {
+              "pick": [
+                900,
+                1200,
+                1500,
+                1800,
+                2400,
+                3000,
+                3600
+              ]
+            },
+            "B": {
+              "min": 0.2,
+              "max": 0.6,
+              "step": 0.05
+            }
+          },
+          "calc": {
+            "f": "rpm/60",
+            "omega": "2*pi*f",
+            "Emax": "N*B*A*omega",
+            "Erms": "Emax/sqrt(2)"
+          },
+          "ensure": [
+            "Emax >= 40",
+            "Emax <= 1000"
+          ],
+          "stem": "An AC generator armature has $N = {{N}}$ turns, cross-sectional area $A = {{A:3}}\\ \\text{m}^2$, and rotates at ${{rpm}}\\ \\text{rpm}$ in a uniform magnetic field $B = {{B:2}}\\ \\text{T}$.",
+          "parts": [
+            {
+              "ask": "Find the angular speed $\\omega$ in rad/s.",
+              "hint": "$\\omega = 2\\pi f = 2\\pi(\\text{rpm}/60)$",
+              "work": "$f = {{rpm}}/60 = {{f:2}}\\ \\text{Hz}$; $\\omega = 2\\pi({{f:2}}) = {{omega:2}}\\ \\text{rad/s}$",
+              "answers": [
+                {
+                  "label": "\\omega",
+                  "value": "omega",
+                  "unit": "rad/s",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the peak induced emf $\\mathcal{E}_{\\max}$ and rms emf $\\mathcal{E}_{\\text{rms}}$ in V.",
+              "hint": "$\\mathcal{E}_{\\max} = N B A \\omega$ and $\\mathcal{E}_{\\text{rms}} = \\mathcal{E}_{\\max}/\\sqrt{2}$",
+              "work": "$\\mathcal{E}_{\\max} = ({{N}})({{B:2}})({{A:3}})({{omega:2}}) = {{Emax:1}}\\ \\text{V}$; $\\mathcal{E}_{\\text{rms}} = {{Emax:1}}/\\sqrt{2} = {{Erms:1}}\\ \\text{V}$",
+              "answers": [
+                {
+                  "label": "\\mathcal{E}_{\\max}",
+                  "value": "Emax",
+                  "unit": "V",
+                  "dp": 1
+                },
+                {
+                  "label": "\\mathcal{E}_{\\text{rms}}",
+                  "value": "Erms",
+                  "unit": "V",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MEP6",
+          "type": "numeric",
+          "vars": {
+            "N": {
+              "min": 600,
+              "max": 1200,
+              "step": 100
+            },
+            "ell": {
+              "min": 0.24,
+              "max": 0.48,
+              "step": 0.04
+            },
+            "a_cm": {
+              "min": 2.0,
+              "max": 4.0,
+              "step": 0.5
+            },
+            "R": {
+              "min": 10,
+              "max": 24,
+              "step": 2
+            },
+            "V_dc": {
+              "pick": [
+                12,
+                18,
+                24,
+                30,
+                36,
+                48
+              ]
+            },
+            "t_ms": {
+              "min": 0.3,
+              "max": 1.0,
+              "step": 0.1
+            },
+            "C_uF": {
+              "pick": [
+                5,
+                10,
+                15,
+                20,
+                25,
+                30
+              ]
+            }
+          },
+          "calc": {
+            "mu0": "4*pi*10^(-7)",
+            "a": "a_cm/100",
+            "A": "pi*a^2",
+            "L": "mu0*N^2*A/ell",
+            "L_mH": "L*1000",
+            "tau_ms": "(L/R)*1000",
+            "Iss": "V_dc/R",
+            "it": "Iss*(1 - exp(-t_ms/tau_ms))",
+            "UB_mJ": "0.5*L*Iss^2*1000",
+            "C": "C_uF*10^(-6)",
+            "f0": "1/(2*pi*sqrt(L*C))",
+            "Rcrit": "2*sqrt(L/C)"
+          },
+          "ensure": [
+            "L_mH >= 1.5",
+            "L_mH <= 35",
+            "t_ms/tau_ms >= 0.3",
+            "t_ms/tau_ms <= 3.5"
+          ],
+          "stem": "An air-core solenoid has $N = {{N}}$ turns, length $\\ell = {{ell:2}}\\ \\text{m}$, radius $a = {{a_cm:1}}\\ \\text{cm}$, and winding resistance $R = {{R}}\\ \\Omega$. It is switched onto a ${{V_dc}}\\ \\text{V}$ DC supply at $t = 0$. Later, the same inductor is wired in series with a $C = {{C_uF}}\\ \\mu\\text{F}$ capacitor.",
+          "parts": [
+            {
+              "ask": "Find the self-inductance $L$ in mH and inductive time constant $\\tau$ in ms.",
+              "hint": "$L = \\mu_0 N^2 (\\pi a^2)/\\ell$ and $\\tau = L/R$",
+              "work": "$L = (4\\pi\\times 10^{-7})({{N}})^2\\pi({{a:4}})^2/({{ell:2}}) = {{L_mH:3}}\\ \\text{mH}$; $\\tau = {{L_mH:3}}/{{R}} = {{tau_ms:4}}\\ \\text{ms}$",
+              "answers": [
+                {
+                  "label": "L",
+                  "value": "L_mH",
+                  "unit": "mH",
+                  "dp": 3
+                },
+                {
+                  "label": "\\tau",
+                  "value": "tau_ms",
+                  "unit": "ms",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find the current $i(t)$ at $t = {{t_ms:2}}\\ \\text{ms}$ in A and steady-state stored magnetic energy $U_B$ in mJ.",
+              "hint": "$i(t) = (\\mathcal{E}/R)(1 - e^{-t/\\tau})$ and $U_B = \\frac{1}{2} L I_{\\text{ss}}^2$",
+              "work": "$I_{\\text{ss}} = {{V_dc}}/{{R}} = {{Iss:3}}\\ \\text{A}$; $i({{t_ms:2}}\\ \\text{ms}) = {{Iss:3}}(1 - e^{-{{t_ms:2}}/{{tau_ms:4}}}) = {{it:3}}\\ \\text{A}$; $U_B = \\frac{1}{2}({{L_mH:3}}\\ \\text{mH})({{Iss:3}})^2 = {{UB_mJ:3}}\\ \\text{mJ}$",
+              "answers": [
+                {
+                  "label": "i(t)",
+                  "value": "it",
+                  "unit": "A",
+                  "dp": 3
+                },
+                {
+                  "label": "U_B",
+                  "value": "UB_mJ",
+                  "unit": "mJ",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "When connected with $C = {{C_uF}}\\ \\mu\\text{F}$, find the LC natural frequency $f_0$ in Hz and critical damping resistance $R_{\\text{crit}}$ in $\\Omega$.",
+              "hint": "$f_0 = 1/(2\\pi\\sqrt{LC})$ and $R_{\\text{crit}} = 2\\sqrt{L/C}$",
+              "work": "$f_0 = 1/[2\\pi\\sqrt{({{L_mH:3}}\\times 10^{-3})({{C_uF}}\\times 10^{-6})}] = {{f0:1}}\\ \\text{Hz}$; $R_{\\text{crit}} = 2\\sqrt{({{L_mH:3}}\\times 10^{-3})/({{C_uF}}\\times 10^{-6})} = {{Rcrit:2}}\\ \\Omega$",
+              "answers": [
+                {
+                  "label": "f_0",
+                  "value": "f0",
+                  "unit": "Hz",
+                  "dp": 1
+                },
+                {
+                  "label": "R_{\\text{crit}}",
+                  "value": "Rcrit",
+                  "unit": "\\Omega",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MEP7",
+          "type": "numeric",
+          "vars": {
+            "R_cm": {
+              "min": 4.0,
+              "max": 10.0,
+              "step": 1.0
+            },
+            "Ic": {
+              "min": 0.8,
+              "max": 3.2,
+              "step": 0.2
+            },
+            "r1_frac": {
+              "pick": [
+                0.4,
+                0.5,
+                0.6,
+                0.75
+              ]
+            },
+            "r3_mult": {
+              "pick": [
+                1.5,
+                1.6,
+                1.8,
+                2.0
+              ]
+            }
+          },
+          "calc": {
+            "eps0": "8.854*10^(-12)",
+            "k": "2*10^(-7)",
+            "R": "R_cm/100",
+            "r1_cm": "R_cm*r1_frac",
+            "r3_cm": "R_cm*r3_mult",
+            "r1": "r1_cm/100",
+            "r3": "r3_cm/100",
+            "A": "pi*R^2",
+            "dEdt_13": "(Ic/(eps0*A))/10^(13)",
+            "B1_uT": "(k*Ic*r1/(R^2))*10^6",
+            "Brim_uT": "(k*Ic/R)*10^6",
+            "B3_uT": "(k*Ic/r3)*10^6"
+          },
+          "ensure": [
+            "dEdt_13 >= 0.2",
+            "Brim_uT >= 1.5"
+          ],
+          "stem": "A circular parallel-plate capacitor with air-gap plates of radius $R = {{R_cm:1}}\\ \\text{cm}$ is charged by a steady current $I_c = {{Ic:2}}\\ \\text{A}$ (neglect edge fringing).",
+          "parts": [
+            {
+              "ask": "Find the rate of change of the electric field $dE/dt$ between the plates in $10^{13}\\ \\text{V/(m}\\cdot\\text{s)}$.",
+              "hint": "$I_d = I_c = \\varepsilon_0 A (dE/dt)$ with $A = \\pi R^2$ and $\\varepsilon_0 = 8.854 \\times 10^{-12}\\ \\text{F/m}$",
+              "work": "$dE/dt = {{Ic:2}}/[(8.854\\times 10^{-12})\\pi({{R:3}})^2] = {{dEdt_13:3}} \\times 10^{13}\\ \\text{V/(m}\\cdot\\text{s)}$",
+              "answers": [
+                {
+                  "label": "dE/dt",
+                  "value": "dEdt_13",
+                  "unit": "×10^13 V/(m·s)",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the induced magnetic field $B$ at $r_1 = {{r1_cm:2}}\\ \\text{cm}$ (inside), at the rim $r_2 = {{R_cm:1}}\\ \\text{cm}$, and outside at $r_3 = {{r3_cm:2}}\\ \\text{cm}$ (all in $\\mu\\text{T}$).",
+              "hint": "Inside ($r \\le R$): $B = \\frac{\\mu_0 I_d r}{2\\pi R^2}$; outside ($r \\ge R$): $B = \\frac{\\mu_0 I_d}{2\\pi r}$",
+              "work": "$B(r_1) = (2\\times 10^{-7})({{Ic:2}})({{r1:4}})/({{R:3}})^2 = {{B1_uT:3}}\\ \\mu\\text{T}$; $B(R) = (2\\times 10^{-7})({{Ic:2}})/({{R:3}}) = {{Brim_uT:3}}\\ \\mu\\text{T}$; $B(r_3) = (2\\times 10^{-7})({{Ic:2}})/({{r3:4}}) = {{B3_uT:3}}\\ \\mu\\text{T}$",
+              "answers": [
+                {
+                  "label": "B(r_1)",
+                  "value": "B1_uT",
+                  "unit": "µT",
+                  "dp": 3
+                },
+                {
+                  "label": "B(R)",
+                  "value": "Brim_uT",
+                  "unit": "µT",
+                  "dp": 3
+                },
+                {
+                  "label": "B(r_3)",
+                  "value": "B3_uT",
+                  "unit": "µT",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MEP8",
+          "type": "numeric",
+          "vars": {
+            "f_MHz": {
+              "pick": [
+                50,
+                60,
+                80,
+                100,
+                120,
+                150,
+                200,
+                250
+              ]
+            },
+            "Emax": {
+              "min": 60,
+              "max": 240,
+              "step": 15
+            },
+            "A_panel": {
+              "min": 1.0,
+              "max": 4.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "c": "2.998*10^8",
+            "mu0": "4*pi*10^(-7)",
+            "lam": "c/(f_MHz*10^6)",
+            "Bmax_uT": "(Emax/c)*10^6",
+            "I_avg": "Emax^2/(2*mu0*c)",
+            "Fref_uN": "(2*I_avg/c)*A_panel*10^6"
+          },
+          "ensure": [
+            "lam >= 1.0",
+            "I_avg >= 4.0"
+          ],
+          "stem": "A sinusoidal plane electromagnetic wave travels in vacuum with frequency $f = {{f_MHz}}\\ \\text{MHz}$ and peak electric field $E_{\\max} = {{Emax}}\\ \\text{V/m}$. It strikes a perfectly reflecting flat panel of area $A = {{A_panel:1}}\\ \\text{m}^2$ at normal incidence.",
+          "parts": [
+            {
+              "ask": "Find the wavelength $\\lambda$ in m and the peak magnetic field $B_{\\max}$ in $\\mu\\text{T}$.",
+              "hint": "$\\lambda = c/f$ and $B_{\\max} = E_{\\max}/c$ with $c = 2.998 \\times 10^8\\ \\text{m/s}$",
+              "work": "$\\lambda = (2.998\\times 10^8)/({{f_MHz}}\\times 10^6) = {{lam:3}}\\ \\text{m}$; $B_{\\max} = {{Emax}}/(2.998\\times 10^8) = {{Bmax_uT:4}}\\ \\mu\\text{T}$",
+              "answers": [
+                {
+                  "label": "\\lambda",
+                  "value": "lam",
+                  "unit": "m",
+                  "dp": 3
+                },
+                {
+                  "label": "B_{\\max}",
+                  "value": "Bmax_uT",
+                  "unit": "µT",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find the time-averaged wave intensity $I$ in $\\text{W/m}^2$ and the total radiation force $F_{\\text{ref}}$ on the reflecting panel in $\\mu\\text{N}$.",
+              "hint": "$I = E_{\\max}^2/(2\\mu_0 c)$ and $F_{\\text{ref}} = (2I/c)A$",
+              "work": "$I = ({{Emax}})^2/[2(4\\pi\\times 10^{-7})(2.998\\times 10^8)] = {{I_avg:2}}\\ \\text{W/m}^2$; $F_{\\text{ref}} = [2({{I_avg:2}})/(2.998\\times 10^8)]({{A_panel:1}}) = {{Fref_uN:4}}\\ \\mu\\text{N}$",
+              "answers": [
+                {
+                  "label": "I",
+                  "value": "I_avg",
+                  "unit": "W/m^2",
+                  "dp": 2
+                },
+                {
+                  "label": "F_{\\text{ref}}",
+                  "value": "Fref_uN",
+                  "unit": "µN",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "MET1",
+          "type": "recall",
+          "ask": "Lorentz force",
+          "reveal": "The combined electric and magnetic force $\\mathbf{F} = q(\\mathbf{E} + \\mathbf{v}\\times\\mathbf{B})$ acting on a moving charge; its magnetic part is always perpendicular to velocity and does zero work."
+        },
+        {
+          "id": "MET2",
+          "type": "recall",
+          "ask": "Magnetic flux ($\\Phi_B$) and its SI unit",
+          "reveal": "The surface integral $\\Phi_B = \\int \\mathbf{B}\\cdot d\\mathbf{A}$ counting magnetic field lines piercing an area, measured in webers ($1\\ \\text{Wb} = 1\\ \\text{T}\\cdot\\text{m}^2$)."
+        },
+        {
+          "id": "MET3",
+          "type": "recall",
+          "ask": "Hall effect",
+          "reveal": "The transverse voltage $V_H = IB/(n|q|t)$ developed across a current-carrying conductor placed in a perpendicular magnetic field, whose sign identifies carrier polarity (electrons vs. holes)."
+        },
+        {
+          "id": "MET4",
+          "type": "recall",
+          "ask": "Magnetic dipole moment ($\\boldsymbol{\\mu}$)",
+          "reveal": "A vector $\\boldsymbol{\\mu} = N I A \\hat{\\mathbf{n}}$ (units $\\text{A}\\cdot\\text{m}^2$ or J/T) characterizing a current loop, where $\\hat{\\mathbf{n}}$ follows the right-hand curl of the current."
+        },
+        {
+          "id": "MET5",
+          "type": "recall",
+          "ask": "Diamagnetic, paramagnetic, and ferromagnetic materials",
+          "reveal": "Diamagnetic materials ($\\mu_r < 1$, e.g., copper, bismuth) weakly oppose $\\mathbf{B}$; paramagnetic materials ($\\mu_r > 1$, e.g., aluminum, oxygen) weakly align with $\\mathbf{B}$; ferromagnetic materials ($\\mu_r \\gg 1$, e.g., iron, silicon steel) form aligned magnetic domains with hysteresis."
+        },
+        {
+          "id": "MET6",
+          "type": "recall",
+          "ask": "Curie temperature ($T_C$)",
+          "reveal": "The critical temperature ($770^\\circ\\text{C}$ for pure iron) above which thermal agitation destroys ferromagnetic domain alignment and the material reverts to paramagnetism."
+        },
+        {
+          "id": "MET7",
+          "type": "recall",
+          "ask": "Lenz's law",
+          "reveal": "The direction rule behind the minus sign in Faraday's law: induced current always produces a magnetic field that opposes the change in magnetic flux, enforcing conservation of energy."
+        },
+        {
+          "id": "MET8",
+          "type": "recall",
+          "ask": "Eddy currents",
+          "reveal": "Closed swirling loops of current driven by non-conservative induced electric fields inside bulk metal in a changing magnetic field, minimized in transformer cores using thin insulated silicon-steel laminations."
+        },
+        {
+          "id": "MET9",
+          "type": "recall",
+          "ask": "Self-inductance ($L$) and mutual inductance ($M$)",
+          "reveal": "Self-inductance $L = N\\Phi_B/i$ measures a coil's opposition to changes in its own current; mutual inductance $M = N_2\\Phi_{21}/i_1$ measures flux linkage induced in a second coil by current in the first (both in henrys, $1\\ \\text{H} = 1\\ \\text{Wb/A}$)."
+        },
+        {
+          "id": "MET10",
+          "type": "recall",
+          "ask": "Displacement current ($I_d$) and Poynting vector ($\\mathbf{S}$)",
+          "reveal": "Displacement current $I_d = \\varepsilon_0 (d\\Phi_E/dt)$ is the effective magnetic-field source produced by a changing electric flux; the Poynting vector $\\mathbf{S} = (\\mathbf{E}\\times\\mathbf{B})/\\mu_0$ gives the direction and power flux ($\\text{W/m}^2$) of an electromagnetic wave."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "MEC1",
+          "type": "recall",
+          "ask": "Why does a static magnetic field never change a charged particle's kinetic energy, and how do cyclotron radius and frequency scale when speed $v$ doubles?",
+          "reveal": "Because $\\mathbf{F}_B = q\\mathbf{v}\\times\\mathbf{B}$ is always perpendicular to $\\mathbf{v}$, magnetic work $W_B = 0$ and speed stays constant. Doubling $v$ doubles the orbit radius $r = mv/(|q|B)$, while cyclotron frequency $f = |q|B/(2\\pi m)$ stays unchanged."
+        },
+        {
+          "id": "MEC2",
+          "type": "recall",
+          "ask": "Do two long parallel feeders carrying opposite-direction currents attract or repel, and do their magnetic fields add or subtract at the midpoint between them?",
+          "reveal": "Antiparallel currents repel each other. By the right-hand grip rule, both wires produce magnetic fields in the same direction at the midpoint, so their midpoint fields add ($B_{\\text{mid}} = B_1 + B_2$)."
+        },
+        {
+          "id": "MEC3",
+          "type": "recall",
+          "ask": "How does the magnetic field $B(r)$ behave inside vs. outside a long solid cylindrical wire of radius $R$ carrying uniform current $I$?",
+          "reveal": "Inside ($r \\le R$), enclosed current scales as $r^2/R^2$, so $B = \\mu_0 I r/(2\\pi R^2)$ rises linearly from zero at the axis to a maximum at $r = R$. Outside ($r \\ge R$), $B = \\mu_0 I/(2\\pi r)$ decays inversely with $r$."
+        },
+        {
+          "id": "MEC4",
+          "type": "recall",
+          "ask": "Compare the induced emf in a coil sitting in a steady $5.0\\ \\text{T}$ field versus an identical coil in a field that is instantaneously $0\\ \\text{T}$ but rising at $100\\ \\text{T/s}$.",
+          "reveal": "The second coil has the larger emf ($N A \\cdot 100\\ \\text{T/s}$), while the steady $5.0\\ \\text{T}$ field induces $0\\ \\text{V}$, because Faraday's law depends strictly on the time rate of change $d\\Phi_B/dt$."
+        },
+        {
+          "id": "MEC5",
+          "type": "recall",
+          "ask": "Why does Kirchhoff's voltage loop rule ($\\sum V = 0$) fail for a loop enclosing a time-varying magnetic flux, and why does opening a switch on a large DC field winding draw an arc?",
+          "reveal": "A changing magnetic flux induces a non-conservative electric field with $\\oint \\mathbf{E}\\cdot d\\mathbf{l} = -d\\Phi_B/dt \\ne 0$, so potential is not single-valued. Interrupting inductor current forces a huge negative $di/dt$, creating a large voltage spike $\\mathcal{E}_L = -L\\,di/dt$ that ionizes the air gap until $\\frac{1}{2}LI^2$ dissipates."
+        },
+        {
+          "id": "MEC6",
+          "type": "recall",
+          "ask": "What are the mechanical SHM analogs of charge $q$, current $i$, inductance $L$, resistance $R$, and reciprocal capacitance $1/C$ in a series RLC circuit?",
+          "reveal": "Charge $q$ maps to displacement $x$, current $i$ to velocity $v$, inductance $L$ to mass $m$, resistance $R$ to viscous damping $b$, and $1/C$ to spring stiffness $k$."
+        },
+        {
+          "id": "MEC7",
+          "type": "recall",
+          "ask": "How does Maxwell's displacement current resolve the charging-capacitor paradox, and what physical phenomenon does it predict when paired with Faraday's law?",
+          "reveal": "Adding $I_d = \\varepsilon_0 (d\\Phi_E/dt)$ to Ampere's law makes both a flat disk pierced by the wire ($I_c$) and a bulging surface through the air gap ($I_d = I_c$) yield the same $\\oint \\mathbf{B}\\cdot d\\mathbf{l} = \\mu_0 I_c$. Coupled with Faraday's law in vacuum, it predicts self-propagating EM waves at speed $c = 1/\\sqrt{\\mu_0 \\varepsilon_0}$."
+        },
+        {
+          "id": "MEC8",
+          "type": "recall",
+          "ask": "How are $\\mathbf{E}$, $\\mathbf{B}$, and $\\mathbf{S}$ oriented in a vacuum plane EM wave, and why does a perfect mirror experience twice the radiation pressure of a perfect absorber?",
+          "reveal": "$\\mathbf{E}$, $\\mathbf{B}$, and $\\mathbf{S}$ are mutually perpendicular with $\\mathbf{E}$ and $\\mathbf{B}$ oscillating in phase ($E = cB$, direction along $\\mathbf{E}\\times\\mathbf{B}$). Reflection reverses wave momentum ($\\Delta p = 2 p_{\\text{inc}}$), doubling the pressure from $I/c$ to $2I/c$."
+        }
+      ]
+    }
+  ]
+}

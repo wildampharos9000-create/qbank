@@ -1,0 +1,964 @@
+{
+  "id": "thermo2-gas-power-cycles",
+  "title": "Gas Power Cycles",
+  "lesson": "Gas Power Cycles",
+  "subject": "Thermodynamics 2",
+  "reviewer": "Gas Power Cycles - Reviewer",
+  "solvingGuide": "## Spot it\n- Otto: spark-ignition, constant-volume heat addition, compression ratio $r_k$ or percent clearance $c$.\n- Diesel: compression-ignition, constant-pressure heat addition, cutoff ratio $r_c$ or fuel-cutoff percentage of stroke.\n- Dual: limited-pressure or mixed cycle with both $r_p = P_3/P_2$ and $r_c = V_4/V_3$ (5 states).\n- Brayton: gas turbine, pressure ratio $r_p = P_2/P_1$, $BWR$, $e_c$, $e_t$, regenerator $\\varepsilon$, intercooling $P_x$, or Table A-17 $P_r$.\n\n## 3-Minute Steps\n1. Convert temperatures to K, convert $c$ to $r_k = 1 + 1/c$, and find $r_c = 1 + (p/100)(r_k - 1)$ if cutoff is given as percent of stroke.\n2. Reciprocating cycles: find $T_2 = T_1 r_k^{k-1}$, then apply $q_A$ ($c_v$ for constant volume, $c_p$ for constant pressure), exhaust shortcut ($T_4 = T_1 r_c^k$ for Diesel, $T_5 = T_1 r_p r_c^k$ for dual), $w_{\\text{net}} = q_A - q_R$, and $P_m = w_{\\text{net}}/(v_1 - v_2)$.\n3. Brayton cycles: find isentropic $T_{2s} = T_1 r_p^{(k-1)/k}$ and $T_{4s} = T_3/r_p^{(k-1)/k}$ (or use $P_{r2}/P_{r1} = r_p$ with Table A-17), apply $e_c$ and $e_t$ for actual states, then compute $w_c$, $w_t$, $BWR = w_c/w_t$, $e = w_{\\text{net}}/q_A$, and $\\dot{W}_{\\text{net}} = \\dot{m} w_{\\text{net}}$.\n4. Regeneration: check $T_4 > T_2$ first; use $T_5 = T_2 + \\varepsilon(T_4 - T_2)$ and $q_A = c_p(T_3 - T_5)$.\n\n## Traps\n- Compression ratio $r_k$ is a volume ratio, while Brayton $r_p$ is a pressure ratio ($r_p = r_k^k$ for isentropic compression).\n- Use $c_v = 0.718\\ \\text{kJ/(kg}\\cdot\\text{K)}$ for constant-volume heat transfer and $c_p = 1.005\\ \\text{kJ/(kg}\\cdot\\text{K)}$ for constant-pressure heat transfer.\n- MEP divides by displacement $v_1 - v_2$, never $v_1$.\n- Diesel closed-form efficiency has $r_c^k$ in the numerator (not $r_c^{k-1}$).\n- Compressor efficiency puts ideal work on top; turbine efficiency puts actual work on top.\n- Intercooling or reheating alone lowers thermal efficiency; they raise efficiency only when paired with regeneration.\n\n## Sanity check\n- Otto at $r_k = 8$ to $10$ ($k = 1.4$) gives $e \\approx 56\\ \\%$ to $60\\ \\%$.\n- At the same $r_k$, efficiency always ranks Otto > dual > Diesel.\n- Gas turbine $BWR$ is typically $35\\ \\%$ to $65\\ \\%$ (compared with about $1\\ \\%$ for Rankine pumps).\n- Regeneration stops helping once $r_p$ exceeds $r_{p,\\text{opt}} = (T_3/T_1)^{k/[2(k-1)]}$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "GPC1F1",
+          "type": "recall",
+          "ask": "Compression ratio $r_k$ in terms of cylinder volumes and in terms of percent clearance $c$",
+          "reveal": "$$r_k = \\frac{V_1}{V_2} = \\frac{V_D + V_c}{V_c} = 1 + \\frac{1}{c}$$ Dimensionless volume ratio (for Otto, also $V_4/V_3$)."
+        },
+        {
+          "id": "GPC1F2",
+          "type": "recall",
+          "ask": "Percent clearance $c$, displacement volume $V_D$, and mean effective pressure $P_m$ (MEP)",
+          "reveal": "$$c = \\frac{V_c}{V_D} = \\frac{1}{r_k - 1}, \\quad V_D = V_1 - V_2 = \\frac{\\pi}{4}D^2 L, \\quad P_m = \\frac{W_{\\text{net}}}{V_D} = \\frac{w_{\\text{net}}}{v_1 - v_2}$$ with $P_m$ in kPa when $w_{\\text{net}}$ is in kJ/kg and $v$ is in $\\text{m}^3/\\text{kg}$."
+        },
+        {
+          "id": "GPC1F3",
+          "type": "recall",
+          "ask": "Cold-air-standard Otto cycle thermal efficiency $e$ and isentropic temperature ratio",
+          "reveal": "$$e = 1 - \\frac{1}{r_k^{k-1}}, \\qquad \\frac{T_2}{T_1} = \\frac{T_3}{T_4} = r_k^{k-1}$$ with $k = 1.4$ for cold air ($k - 1 = 0.4$)."
+        },
+        {
+          "id": "GPC1F4",
+          "type": "recall",
+          "ask": "Otto cycle specific heat added $q_A$, specific heat rejected $q_R$, and net work $w_{\\text{net}}$",
+          "reveal": "$$q_A = c_v(T_3 - T_2), \\quad q_R = c_v(T_4 - T_1), \\quad w_{\\text{net}} = q_A - q_R$$ with $c_v = 0.718\\ \\text{kJ/(kg}\\cdot\\text{K)}$ and $T$ in K."
+        },
+        {
+          "id": "GPC1F5",
+          "type": "recall",
+          "ask": "Diesel cycle cutoff ratio $r_c$, expansion ratio $r_e$, relation to $r_k$, and $r_c$ for fuel cutoff at $p\\ \\%$ of stroke",
+          "reveal": "$$r_c = \\frac{V_3}{V_2} = \\frac{T_3}{T_2}, \\quad r_e = \\frac{V_4}{V_3}, \\quad r_k = r_c r_e, \\quad r_c = 1 + \\frac{p}{100}(r_k - 1)$$"
+        },
+        {
+          "id": "GPC1F6",
+          "type": "recall",
+          "ask": "Cold-air-standard Diesel cycle thermal efficiency $e$, heat transfers $q_A$ and $q_R$, and exhaust temperature shortcut $T_4$",
+          "reveal": "$$e = 1 - \\frac{1}{r_k^{k-1}}\\cdot\\frac{r_c^k - 1}{k(r_c - 1)}, \\quad q_A = c_p(T_3 - T_2), \\quad q_R = c_v(T_4 - T_1), \\quad T_4 = T_1 r_c^k$$"
+        },
+        {
+          "id": "GPC1F7",
+          "type": "recall",
+          "ask": "Dual (limited-pressure) cycle heat added $q_A$, exhaust temperature $T_5$, and closed-form thermal efficiency $e$",
+          "reveal": "$$q_A = c_v(T_3 - T_2) + c_p(T_4 - T_3), \\quad T_5 = T_1 r_p r_c^k, \\quad e = 1 - \\frac{1}{r_k^{k-1}}\\cdot\\frac{r_p r_c^k - 1}{(r_p - 1) + r_p k(r_c - 1)}$$ where $r_p = P_3/P_2$ and $r_c = V_4/V_3$."
+        },
+        {
+          "id": "GPC1F8",
+          "type": "recall",
+          "ask": "Cold-air-standard ideal Brayton cycle thermal efficiency $e$ and isentropic temperature ratio in terms of pressure ratio $r_p$",
+          "reveal": "$$e = 1 - \\frac{1}{r_p^{(k-1)/k}} = 1 - \\frac{T_1}{T_2}, \\qquad \\frac{T_2}{T_1} = \\frac{T_3}{T_4} = r_p^{(k-1)/k}$$ where $r_p = P_2/P_1 = P_3/P_4$ and $(k - 1)/k = 0.2857$ for $k = 1.4$."
+        },
+        {
+          "id": "GPC1F9",
+          "type": "recall",
+          "ask": "Brayton back work ratio $BWR$ and inlet mass flow rate $\\dot{m}$ from volumetric flow rate $\\dot{V}_1$",
+          "reveal": "$$BWR = \\frac{W_C}{W_t} = \\frac{w_c}{w_t}, \\qquad \\dot{m} = \\frac{P_1 \\dot{V}_1}{R T_1}$$ with $P_1$ in kPa, $\\dot{V}_1$ in $\\text{m}^3/\\text{s}$, $R = 0.287\\ \\text{kJ/(kg}\\cdot\\text{K)}$, and $T_1$ in K."
+        },
+        {
+          "id": "GPC1F10",
+          "type": "recall",
+          "ask": "Optimum pressure ratio $r_{p,\\text{opt}}$ for maximum net work per kg in a cold-air-standard Brayton cycle",
+          "reveal": "$$r_{p,\\text{opt}} = \\left(\\frac{T_3}{T_1}\\right)^{k/[2(k-1)]}, \\qquad T_2 = T_4 = \\sqrt{T_1 T_3}$$ For $k = 1.4$, the exponent $k/[2(k-1)] = 1.75$."
+        },
+        {
+          "id": "GPC1F11",
+          "type": "recall",
+          "ask": "Compressor isentropic efficiency $e_c$ and turbine isentropic efficiency $e_t$ (enthalpy and constant-$c_p$ forms)",
+          "reveal": "$$e_c = \\frac{h_{2s} - h_1}{h_{2a} - h_1} \\approx \\frac{T_{2s} - T_1}{T_{2a} - T_1}, \\qquad e_t = \\frac{h_3 - h_{4a}}{h_3 - h_{4s}} \\approx \\frac{T_3 - T_{4a}}{T_3 - T_{4s}}$$ Thus $w_{c,a} = w_{c,s}/e_c$ and $w_{t,a} = e_t w_{t,s}$."
+        },
+        {
+          "id": "GPC1F12",
+          "type": "recall",
+          "ask": "Regenerator effectiveness $\\varepsilon$, ideal regenerative Brayton efficiency, and optimum intermediate pressure $P_x$ for two-stage intercooling",
+          "reveal": "$$\\varepsilon = \\frac{h_5 - h_2}{h_4 - h_2} \\approx \\frac{T_5 - T_2}{T_4 - T_2}, \\quad e_{\\text{regen,ideal}} = 1 - \\frac{T_1}{T_3} r_p^{(k-1)/k}, \\quad P_x = \\sqrt{P_1 P_2}$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "GPC1P1",
+          "type": "numeric",
+          "vars": {
+            "rk": {
+              "min": 7,
+              "max": 11,
+              "step": 0.5
+            },
+            "P1": {
+              "pick": [
+                95,
+                100,
+                101.325,
+                105,
+                110
+              ]
+            },
+            "T1": {
+              "min": 285,
+              "max": 320,
+              "step": 5
+            },
+            "qA": {
+              "min": 650,
+              "max": 1200,
+              "step": 50
+            }
+          },
+          "calc": {
+            "k": "1.4",
+            "cv": "0.718",
+            "R": "0.287",
+            "fac": "rk^(k-1)",
+            "T2": "T1*fac",
+            "T3": "T2 + qA/cv",
+            "T4": "T3/fac",
+            "qR": "cv*(T4 - T1)",
+            "wnet": "qA - qR",
+            "eff": "100*(1 - 1/fac)",
+            "v1": "R*T1/P1",
+            "v2": "v1/rk",
+            "Pm": "wnet/(v1 - v2)",
+            "c_pct": "100/(rk - 1)"
+          },
+          "ensure": [
+            "T3 < 3000",
+            "wnet > 200",
+            "Pm > 200"
+          ],
+          "stem": "An air-standard Otto cycle has a compression ratio of {{rk:1}}. At the start of compression, air is at {{P1}} kPa and {{T1}} K. Heat added during constant-volume combustion is {{qA}} kJ/kg. Use $c_v = 0.718\\ \\text{kJ/(kg}\\cdot\\text{K)}$, $R = 0.287\\ \\text{kJ/(kg}\\cdot\\text{K)}$, and $k = 1.4$.",
+          "parts": [
+            {
+              "ask": "Find the temperature after compression $T_2$ and the peak temperature $T_3$, both in K.",
+              "hint": "$T_2 = T_1 r_k^{k-1}$ and $T_3 = T_2 + q_A/c_v$.",
+              "work": "$T_2 = ({{T1}})({{rk:1}})^{0.4} = {{T2:1}}\\text{ K}$; $T_3 = {{T2:1}} + {{qA}}/0.718 = {{T3:1}}\\text{ K}$",
+              "answers": [
+                {
+                  "label": "T2",
+                  "value": "T2",
+                  "unit": "K",
+                  "dp": 1
+                },
+                {
+                  "label": "T3",
+                  "value": "T3",
+                  "unit": "K",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the net work $w_{\\text{net}}$ (kJ/kg) and the thermal efficiency $e$ (%).",
+              "hint": "$e = 1 - r_k^{1-k}$ and $w_{\\text{net}} = e q_A = q_A - c_v(T_4 - T_1)$.",
+              "work": "$T_4 = {{T3:1}}/({{rk:1}})^{0.4} = {{T4:1}}\\text{ K}$; $q_R = 0.718({{T4:1}} - {{T1}}) = {{qR:1}}\\text{ kJ/kg}$; $w_{\\text{net}} = {{qA}} - {{qR:1}} = {{wnet:1}}\\text{ kJ/kg}$; $e = 1 - 1/({{rk:1}})^{0.4} = {{eff:1}}\\%$",
+              "answers": [
+                {
+                  "label": "w_net",
+                  "value": "wnet",
+                  "unit": "kJ/kg",
+                  "dp": 1
+                },
+                {
+                  "label": "e",
+                  "value": "eff",
+                  "unit": "%",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the mean effective pressure $P_m$ (kPa) and the percent clearance $c$ (%).",
+              "hint": "$v_1 = RT_1/P_1$, $v_2 = v_1/r_k$, $P_m = w_{\\text{net}}/(v_1 - v_2)$, and $c = 1/(r_k - 1)$.",
+              "work": "$v_1 = (0.287)({{T1}})/({{P1}}) = {{v1:4}}\\text{ m}^3/\\text{kg}$; $v_2 = {{v2:4}}\\text{ m}^3/\\text{kg}$; $P_m = {{wnet:1}}/({{v1:4}} - {{v2:4}}) = {{Pm:1}}\\text{ kPa}$; $c = 100/({{rk:1}} - 1) = {{c_pct:1}}\\%$",
+              "answers": [
+                {
+                  "label": "P_m",
+                  "value": "Pm",
+                  "unit": "kPa",
+                  "dp": 1
+                },
+                {
+                  "label": "c",
+                  "value": "c_pct",
+                  "unit": "%",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "GPC1P2",
+          "type": "numeric",
+          "vars": {
+            "rk": {
+              "min": 14,
+              "max": 22,
+              "step": 1
+            },
+            "rc": {
+              "min": 1.5,
+              "max": 2.6,
+              "step": 0.1
+            },
+            "P1": {
+              "pick": [
+                95,
+                100,
+                101.325,
+                105
+              ]
+            },
+            "T1": {
+              "min": 285,
+              "max": 320,
+              "step": 5
+            }
+          },
+          "calc": {
+            "k": "1.4",
+            "cp": "1.005",
+            "cv": "0.718",
+            "R": "0.287",
+            "A": "rk^(k-1)",
+            "T2": "T1*A",
+            "T3": "T2*rc",
+            "T4": "T1*(rc^k)",
+            "qA": "cp*(T3 - T2)",
+            "qR": "cv*(T4 - T1)",
+            "wnet": "qA - qR",
+            "B": "(rc^k - 1)/(k*(rc - 1))",
+            "eff": "100*(1 - B/A)",
+            "v1": "R*T1/P1",
+            "v2": "v1/rk",
+            "Pm": "wnet/(v1 - v2)"
+          },
+          "ensure": [
+            "rc < rk",
+            "T3 < 2800",
+            "eff > 40",
+            "eff < 80"
+          ],
+          "stem": "An air-standard Diesel cycle has a compression ratio of {{rk}} and a cutoff ratio of {{rc:1}}. At the beginning of compression, the air is at {{P1}} kPa and {{T1}} K. Use $c_p = 1.005\\ \\text{kJ/(kg}\\cdot\\text{K)}$, $c_v = 0.718\\ \\text{kJ/(kg}\\cdot\\text{K)}$, $R = 0.287\\ \\text{kJ/(kg}\\cdot\\text{K)}$, and $k = 1.4$.",
+          "parts": [
+            {
+              "ask": "Find the heat added $q_A$ in kJ/kg.",
+              "hint": "$T_2 = T_1 r_k^{k-1}$, $T_3 = r_c T_2$, and $q_A = c_p(T_3 - T_2)$.",
+              "work": "$T_2 = ({{T1}})({{rk}})^{0.4} = {{T2:1}}\\text{ K}$; $T_3 = ({{rc:1}})({{T2:1}}) = {{T3:1}}\\text{ K}$; $q_A = 1.005({{T3:1}} - {{T2:1}}) = {{qA:1}}\\text{ kJ/kg}$",
+              "answers": [
+                {
+                  "label": "q_A",
+                  "value": "qA",
+                  "unit": "kJ/kg",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the net work $w_{\\text{net}}$ (kJ/kg) and thermal efficiency $e$ (%).",
+              "hint": "$T_4 = T_1 r_c^k$, $q_R = c_v(T_4 - T_1)$, $w_{\\text{net}} = q_A - q_R$, and $e = w_{\\text{net}}/q_A$.",
+              "work": "$T_4 = ({{T1}})({{rc:1}})^{1.4} = {{T4:1}}\\text{ K}$; $q_R = 0.718({{T4:1}} - {{T1}}) = {{qR:1}}\\text{ kJ/kg}$; $w_{\\text{net}} = {{qA:1}} - {{qR:1}} = {{wnet:1}}\\text{ kJ/kg}$; $e = {{eff:1}}\\%$",
+              "answers": [
+                {
+                  "label": "w_net",
+                  "value": "wnet",
+                  "unit": "kJ/kg",
+                  "dp": 1
+                },
+                {
+                  "label": "e",
+                  "value": "eff",
+                  "unit": "%",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the mean effective pressure $P_m$ in kPa.",
+              "hint": "$v_1 = RT_1/P_1$, $v_2 = v_1/r_k$, and $P_m = w_{\\text{net}}/(v_1 - v_2)$.",
+              "work": "$v_1 = (0.287)({{T1}})/({{P1}}) = {{v1:4}}\\text{ m}^3/\\text{kg}$; $v_2 = {{v2:5}}\\text{ m}^3/\\text{kg}$; $P_m = {{wnet:1}}/({{v1:4}} - {{v2:5}}) = {{Pm:1}}\\text{ kPa}$",
+              "answers": [
+                {
+                  "label": "P_m",
+                  "value": "Pm",
+                  "unit": "kPa",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "GPC1P3",
+          "type": "numeric",
+          "vars": {
+            "rk": {
+              "min": 12,
+              "max": 18,
+              "step": 1
+            },
+            "rp": {
+              "min": 1.2,
+              "max": 1.8,
+              "step": 0.1
+            },
+            "rc": {
+              "min": 1.3,
+              "max": 2.0,
+              "step": 0.1
+            },
+            "T1": {
+              "min": 285,
+              "max": 320,
+              "step": 5
+            }
+          },
+          "calc": {
+            "k": "1.4",
+            "cp": "1.005",
+            "cv": "0.718",
+            "A": "rk^(k-1)",
+            "T2": "T1*A",
+            "T3": "rp*T2",
+            "T4": "rc*T3",
+            "T5": "T1*rp*(rc^k)",
+            "Qx": "cv*(T3 - T2)",
+            "Qy": "cp*(T4 - T3)",
+            "qA": "Qx + Qy",
+            "qR": "cv*(T5 - T1)",
+            "wnet": "qA - qR",
+            "eff": "100*wnet/qA"
+          },
+          "ensure": [
+            "T4 < 3000",
+            "wnet > 250",
+            "eff > 45",
+            "eff < 80"
+          ],
+          "stem": "An air-standard dual (limited-pressure) cycle has a compression ratio $r_k = {{rk}}$, pressure ratio $r_p = {{rp:1}}$, and cutoff ratio $r_c = {{rc:1}}$. Air enters compression at 100 kPa and {{T1}} K. Use $c_p = 1.005\\ \\text{kJ/(kg}\\cdot\\text{K)}$, $c_v = 0.718\\ \\text{kJ/(kg}\\cdot\\text{K)}$, and $k = 1.4$.",
+          "parts": [
+            {
+              "ask": "Find the end-of-constant-volume temperature $T_3$ and peak temperature $T_4$, both in K.",
+              "hint": "$T_2 = T_1 r_k^{k-1}$, $T_3 = r_p T_2$, and $T_4 = r_c T_3$.",
+              "work": "$T_2 = ({{T1}})({{rk}})^{0.4} = {{T2:1}}\\text{ K}$; $T_3 = ({{rp:1}})({{T2:1}}) = {{T3:1}}\\text{ K}$; $T_4 = ({{rc:1}})({{T3:1}}) = {{T4:1}}\\text{ K}$",
+              "answers": [
+                {
+                  "label": "T3",
+                  "value": "T3",
+                  "unit": "K",
+                  "dp": 1
+                },
+                {
+                  "label": "T4",
+                  "value": "T4",
+                  "unit": "K",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the total heat added $q_A$ in kJ/kg.",
+              "hint": "$q_A = c_v(T_3 - T_2) + c_p(T_4 - T_3)$.",
+              "work": "$Q_x = 0.718({{T3:1}} - {{T2:1}}) = {{Qx:1}}\\text{ kJ/kg}$; $Q_y = 1.005({{T4:1}} - {{T3:1}}) = {{Qy:1}}\\text{ kJ/kg}$; $q_A = {{qA:1}}\\text{ kJ/kg}$",
+              "answers": [
+                {
+                  "label": "q_A",
+                  "value": "qA",
+                  "unit": "kJ/kg",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the net work $w_{\\text{net}}$ (kJ/kg) and thermal efficiency $e$ (%).",
+              "hint": "$T_5 = T_1 r_p r_c^k$, $q_R = c_v(T_5 - T_1)$, $w_{\\text{net}} = q_A - q_R$, and $e = w_{\\text{net}}/q_A$.",
+              "work": "$T_5 = ({{T1}})({{rp:1}})({{rc:1}})^{1.4} = {{T5:1}}\\text{ K}$; $q_R = 0.718({{T5:1}} - {{T1}}) = {{qR:1}}\\text{ kJ/kg}$; $w_{\\text{net}} = {{qA:1}} - {{qR:1}} = {{wnet:1}}\\text{ kJ/kg}$; $e = {{eff:1}}\\%$",
+              "answers": [
+                {
+                  "label": "w_net",
+                  "value": "wnet",
+                  "unit": "kJ/kg",
+                  "dp": 1
+                },
+                {
+                  "label": "e",
+                  "value": "eff",
+                  "unit": "%",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "GPC1P4",
+          "type": "numeric",
+          "vars": {
+            "rp": {
+              "min": 6,
+              "max": 14,
+              "step": 1
+            },
+            "T1": {
+              "min": 285,
+              "max": 315,
+              "step": 5
+            },
+            "T3": {
+              "min": 1150,
+              "max": 1500,
+              "step": 50
+            }
+          },
+          "calc": {
+            "k": "1.4",
+            "cp": "1.005",
+            "exp_k": "(k-1)/k",
+            "fac": "rp^exp_k",
+            "T2": "T1*fac",
+            "T4": "T3/fac",
+            "wc": "cp*(T2 - T1)",
+            "wt": "cp*(T3 - T4)",
+            "wnet": "wt - wc",
+            "qA": "cp*(T3 - T2)",
+            "BWR": "100*wc/wt",
+            "eff": "100*(1 - 1/fac)",
+            "rp_opt": "(T3/T1)^(k/(2*(k-1)))"
+          },
+          "ensure": [
+            "T3 > T2 + 250",
+            "wnet > 100",
+            "BWR > 20",
+            "BWR < 75"
+          ],
+          "stem": "An ideal cold-air-standard Brayton cycle operates with a pressure ratio of {{rp}}. Air enters the compressor at {{T1}} K and enters the turbine at {{T3}} K. Use $c_p = 1.005\\ \\text{kJ/(kg}\\cdot\\text{K)}$ and $k = 1.4$.",
+          "parts": [
+            {
+              "ask": "Find the compressor exit temperature $T_2$ and turbine exit temperature $T_4$, both in K.",
+              "hint": "$T_2 = T_1 r_p^{(k-1)/k}$ and $T_4 = T_3 / r_p^{(k-1)/k}$.",
+              "work": "$r_p^{(k-1)/k} = ({{rp}})^{0.4/1.4} = {{fac:4}}$; $T_2 = ({{T1}})({{fac:4}}) = {{T2:1}}\\text{ K}$; $T_4 = {{T3}}/{{fac:4}} = {{T4:1}}\\text{ K}$",
+              "answers": [
+                {
+                  "label": "T2",
+                  "value": "T2",
+                  "unit": "K",
+                  "dp": 1
+                },
+                {
+                  "label": "T4",
+                  "value": "T4",
+                  "unit": "K",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the back work ratio $BWR$ (%) and thermal efficiency $e$ (%).",
+              "hint": "$BWR = w_c/w_t = (T_2 - T_1)/(T_3 - T_4)$ and $e = 1 - 1/r_p^{(k-1)/k}$.",
+              "work": "$w_c = {{wc:1}}\\text{ kJ/kg}$, $w_t = {{wt:1}}\\text{ kJ/kg}$; $BWR = {{wc:1}}/{{wt:1}} = {{BWR:1}}\\%$; $e = 1 - 1/{{fac:4}} = {{eff:1}}\\%$",
+              "answers": [
+                {
+                  "label": "BWR",
+                  "value": "BWR",
+                  "unit": "%",
+                  "dp": 1
+                },
+                {
+                  "label": "e",
+                  "value": "eff",
+                  "unit": "%",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the optimum pressure ratio $r_{p,\\text{opt}}$ that maximizes net work per kg for these inlet temperatures.",
+              "hint": "$r_{p,\\text{opt}} = (T_3/T_1)^{k/[2(k-1)]}$.",
+              "work": "$r_{p,\\text{opt}} = ({{T3}}/{{T1}})^{1.4/0.8} = {{rp_opt:1}}$",
+              "answers": [
+                {
+                  "label": "r_p,opt",
+                  "value": "rp_opt",
+                  "unit": "",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "GPC1P5",
+          "type": "numeric",
+          "vars": {
+            "rp": {
+              "min": 8,
+              "max": 14,
+              "step": 1
+            },
+            "T1": {
+              "min": 290,
+              "max": 310,
+              "step": 5
+            },
+            "T3": {
+              "min": 1250,
+              "max": 1500,
+              "step": 50
+            },
+            "ec_pct": {
+              "pick": [
+                78,
+                80,
+                82,
+                85,
+                88
+              ]
+            },
+            "et_pct": {
+              "pick": [
+                80,
+                82,
+                85,
+                88,
+                90
+              ]
+            },
+            "Vdot": {
+              "min": 4.0,
+              "max": 9.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "k": "1.4",
+            "cp": "1.005",
+            "R": "0.287",
+            "P1": "100",
+            "fac": "rp^((k-1)/k)",
+            "T2s": "T1*fac",
+            "T4s": "T3/fac",
+            "ec": "ec_pct/100",
+            "et": "et_pct/100",
+            "T2a": "T1 + (T2s - T1)/ec",
+            "T4a": "T3 - et*(T3 - T4s)",
+            "wc": "cp*(T2a - T1)",
+            "wt": "cp*(T3 - T4a)",
+            "wnet": "wt - wc",
+            "qA": "cp*(T3 - T2a)",
+            "eff": "100*wnet/qA",
+            "BWR": "100*wc/wt",
+            "mdot": "P1*Vdot/(R*T1)",
+            "Wdot": "mdot*wnet"
+          },
+          "ensure": [
+            "wnet > 80",
+            "eff > 15",
+            "eff < 55",
+            "BWR < 85"
+          ],
+          "stem": "Air enters the compressor of an actual cold-air-standard Brayton cycle at 100 kPa and {{T1}} K with a volumetric flow rate of {{Vdot:1}} $\\text{m}^3/\\text{s}$. The pressure ratio is {{rp}}, the turbine inlet temperature is {{T3}} K, the compressor isentropic efficiency is {{ec_pct}} %, and the turbine isentropic efficiency is {{et_pct}} %. Use $c_p = 1.005\\ \\text{kJ/(kg}\\cdot\\text{K)}$, $R = 0.287\\ \\text{kJ/(kg}\\cdot\\text{K)}$, and $k = 1.4$.",
+          "parts": [
+            {
+              "ask": "Find the actual compressor exit temperature $T_{2a}$ and actual turbine exit temperature $T_{4a}$, both in K.",
+              "hint": "$T_{2a} = T_1 + (T_{2s} - T_1)/e_c$ and $T_{4a} = T_3 - e_t(T_3 - T_{4s})$.",
+              "work": "$T_{2s} = {{T2s:1}}\\text{ K} \\Rightarrow T_{2a} = {{T1}} + ({{T2s:1}} - {{T1}})/{{ec:2}} = {{T2a:1}}\\text{ K}$; $T_{4s} = {{T4s:1}}\\text{ K} \\Rightarrow T_{4a} = {{T3}} - {{et:2}}({{T3}} - {{T4s:1}}) = {{T4a:1}}\\text{ K}$",
+              "answers": [
+                {
+                  "label": "T2a",
+                  "value": "T2a",
+                  "unit": "K",
+                  "dp": 1
+                },
+                {
+                  "label": "T4a",
+                  "value": "T4a",
+                  "unit": "K",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the thermal efficiency $e$ (%) and back work ratio $BWR$ (%).",
+              "hint": "$w_c = c_p(T_{2a} - T_1)$, $w_t = c_p(T_3 - T_{4a})$, $q_A = c_p(T_3 - T_{2a})$, $e = (w_t - w_c)/q_A$, and $BWR = w_c/w_t$.",
+              "work": "$w_c = {{wc:1}}\\text{ kJ/kg}$, $w_t = {{wt:1}}\\text{ kJ/kg}$, $q_A = {{qA:1}}\\text{ kJ/kg}$; $e = {{wnet:1}}/{{qA:1}} = {{eff:1}}\\%$; $BWR = {{wc:1}}/{{wt:1}} = {{BWR:1}}\\%$",
+              "answers": [
+                {
+                  "label": "e",
+                  "value": "eff",
+                  "unit": "%",
+                  "dp": 1
+                },
+                {
+                  "label": "BWR",
+                  "value": "BWR",
+                  "unit": "%",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the net power developed $\\dot{W}_{\\text{net}}$ in kW.",
+              "hint": "$\\dot{m} = P_1 \\dot{V}_1/(RT_1)$ and $\\dot{W}_{\\text{net}} = \\dot{m}(w_t - w_c)$.",
+              "work": "$\\dot{m} = (100)({{Vdot:1}})/[(0.287)({{T1}})] = {{mdot:3}}\\text{ kg/s}$; $\\dot{W}_{\\text{net}} = ({{mdot:3}})({{wnet:1}}) = {{Wdot:0}}\\text{ kW}$",
+              "answers": [
+                {
+                  "label": "W_net",
+                  "value": "Wdot",
+                  "unit": "kW",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "GPC1P6",
+          "type": "numeric",
+          "vars": {
+            "h2s": {
+              "min": 540,
+              "max": 620,
+              "step": 10
+            },
+            "h3": {
+              "min": 1400,
+              "max": 1620,
+              "step": 20
+            },
+            "h4s": {
+              "min": 760,
+              "max": 860,
+              "step": 10
+            },
+            "ec_pct": {
+              "pick": [
+                78,
+                80,
+                82,
+                85,
+                88
+              ]
+            },
+            "et_pct": {
+              "pick": [
+                80,
+                82,
+                85,
+                88,
+                90
+              ]
+            },
+            "Vdot": {
+              "min": 3.5,
+              "max": 8.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "h1": "300.19",
+            "P1": "100",
+            "T1": "300",
+            "R": "0.287",
+            "ec": "ec_pct/100",
+            "et": "et_pct/100",
+            "w_cs": "h2s - h1",
+            "w_ts": "h3 - h4s",
+            "w_ca": "w_cs/ec",
+            "w_ta": "et*w_ts",
+            "h2a": "h1 + w_ca",
+            "qA": "h3 - h2a",
+            "wnet": "w_ta - w_ca",
+            "eff": "100*wnet/qA",
+            "BWR": "100*w_ca/w_ta",
+            "mdot": "P1*Vdot/(R*T1)",
+            "Wdot": "mdot*wnet"
+          },
+          "ensure": [
+            "wnet > 120",
+            "qA > 500",
+            "eff > 15",
+            "eff < 50",
+            "BWR < 80"
+          ],
+          "stem": "In a variable-specific-heat Brayton cycle (air enters at 100 kPa, 300 K, $h_1 = 300.19\\ \\text{kJ/kg}$, volumetric flow rate {{Vdot:1}} $\\text{m}^3/\\text{s}$), Table A-17 gives isentropic states $h_{2s} = {{h2s}}\\ \\text{kJ/kg}$, $h_3 = {{h3}}\\ \\text{kJ/kg}$, and $h_{4s} = {{h4s}}\\ \\text{kJ/kg}$. The compressor efficiency is {{ec_pct}} % and the turbine efficiency is {{et_pct}} %.",
+          "parts": [
+            {
+              "ask": "Find the actual compressor work $w_{c,a}$ and actual turbine work $w_{t,a}$, both in kJ/kg.",
+              "hint": "$w_{c,a} = (h_{2s} - h_1)/e_c$ and $w_{t,a} = e_t(h_3 - h_{4s})$.",
+              "work": "$w_{c,a} = ({{h2s}} - 300.19)/{{ec:2}} = {{w_ca:2}}\\text{ kJ/kg}$; $w_{t,a} = {{et:2}}({{h3}} - {{h4s}}) = {{w_ta:2}}\\text{ kJ/kg}$",
+              "answers": [
+                {
+                  "label": "w_c,a",
+                  "value": "w_ca",
+                  "unit": "kJ/kg",
+                  "dp": 2
+                },
+                {
+                  "label": "w_t,a",
+                  "value": "w_ta",
+                  "unit": "kJ/kg",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the cycle thermal efficiency $e$ (%) and back work ratio $BWR$ (%).",
+              "hint": "$h_{2a} = h_1 + w_{c,a}$, $q_A = h_3 - h_{2a}$, $e = (w_{t,a} - w_{c,a})/q_A$, and $BWR = w_{c,a}/w_{t,a}$.",
+              "work": "$h_{2a} = 300.19 + {{w_ca:2}} = {{h2a:2}}\\text{ kJ/kg}$; $q_A = {{h3}} - {{h2a:2}} = {{qA:2}}\\text{ kJ/kg}$; $e = {{wnet:2}}/{{qA:2}} = {{eff:1}}\\%$; $BWR = {{w_ca:2}}/{{w_ta:2}} = {{BWR:1}}\\%$",
+              "answers": [
+                {
+                  "label": "e",
+                  "value": "eff",
+                  "unit": "%",
+                  "dp": 1
+                },
+                {
+                  "label": "BWR",
+                  "value": "BWR",
+                  "unit": "%",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the net power developed $\\dot{W}_{\\text{net}}$ in kW.",
+              "hint": "$\\dot{m} = P_1 \\dot{V}_1/(RT_1)$ with $R = 0.287\\ \\text{kJ/(kg}\\cdot\\text{K)}$, then $\\dot{W}_{\\text{net}} = \\dot{m}(w_{t,a} - w_{c,a})$.",
+              "work": "$\\dot{m} = (100)({{Vdot:1}})/[(0.287)(300)] = {{mdot:3}}\\text{ kg/s}$; $\\dot{W}_{\\text{net}} = ({{mdot:3}})({{wnet:2}}) = {{Wdot:0}}\\text{ kW}$",
+              "answers": [
+                {
+                  "label": "W_net",
+                  "value": "Wdot",
+                  "unit": "kW",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "GPC1P7",
+          "type": "numeric",
+          "vars": {
+            "rp": {
+              "min": 5,
+              "max": 9,
+              "step": 1
+            },
+            "T1": {
+              "min": 285,
+              "max": 315,
+              "step": 5
+            },
+            "T3": {
+              "min": 1200,
+              "max": 1500,
+              "step": 50
+            },
+            "eps_pct": {
+              "pick": [
+                65,
+                70,
+                75,
+                80,
+                85
+              ]
+            }
+          },
+          "calc": {
+            "k": "1.4",
+            "cp": "1.005",
+            "fac": "rp^((k-1)/k)",
+            "T2": "T1*fac",
+            "T4": "T3/fac",
+            "eps": "eps_pct/100",
+            "T5": "T2 + eps*(T4 - T2)",
+            "wnet": "cp*((T3 - T4) - (T2 - T1))",
+            "qA": "cp*(T3 - T5)",
+            "eff_act": "100*wnet/qA",
+            "eff_ideal": "100*(1 - (T1/T3)*fac)"
+          },
+          "ensure": [
+            "T4 > T2 + 80",
+            "eff_act > 35",
+            "eff_ideal < 80"
+          ],
+          "stem": "A regenerator with effectiveness $\\varepsilon = {{eps_pct}}\\%$ is added to an ideal cold-air-standard Brayton cycle having pressure ratio $r_p = {{rp}}$, compressor inlet temperature $T_1 = {{T1}}$ K, and turbine inlet temperature $T_3 = {{T3}}$ K. Use $c_p = 1.005\\ \\text{kJ/(kg}\\cdot\\text{K)}$ and $k = 1.4$.",
+          "parts": [
+            {
+              "ask": "Find the air temperature leaving the regenerator $T_5$ (K) and the combustor heat added $q_A$ (kJ/kg).",
+              "hint": "$T_2 = T_1 r_p^{(k-1)/k}$, $T_4 = T_3/r_p^{(k-1)/k}$, $T_5 = T_2 + \\varepsilon(T_4 - T_2)$, and $q_A = c_p(T_3 - T_5)$.",
+              "work": "$T_2 = {{T2:1}}\\text{ K}$, $T_4 = {{T4:1}}\\text{ K}$; $T_5 = {{T2:1}} + {{eps:2}}({{T4:1}} - {{T2:1}}) = {{T5:1}}\\text{ K}$; $q_A = 1.005({{T3}} - {{T5:1}}) = {{qA:1}}\\text{ kJ/kg}$",
+              "answers": [
+                {
+                  "label": "T5",
+                  "value": "T5",
+                  "unit": "K",
+                  "dp": 1
+                },
+                {
+                  "label": "q_A",
+                  "value": "qA",
+                  "unit": "kJ/kg",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the thermal efficiency with this regenerator $e$ (%) and the efficiency with an ideal regenerator $e_{\\text{ideal}}$ (%).",
+              "hint": "$w_{\\text{net}} = c_p[(T_3 - T_4) - (T_2 - T_1)]$, $e = w_{\\text{net}}/q_A$, and $e_{\\text{ideal}} = 1 - (T_1/T_3)r_p^{(k-1)/k}$.",
+              "work": "$w_{\\text{net}} = {{wnet:1}}\\text{ kJ/kg}$; $e = {{wnet:1}}/{{qA:1}} = {{eff_act:1}}\\%$; $e_{\\text{ideal}} = 1 - ({{T1}}/{{T3}})({{fac:4}}) = {{eff_ideal:1}}\\%$",
+              "answers": [
+                {
+                  "label": "e",
+                  "value": "eff_act",
+                  "unit": "%",
+                  "dp": 1
+                },
+                {
+                  "label": "e_ideal",
+                  "value": "eff_ideal",
+                  "unit": "%",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "GPC1T1",
+          "type": "recall",
+          "ask": "Internal combustion (IC) engine vs. external combustion engine",
+          "reveal": "An IC engine burns fuel inside the work-producing unit so combustion products form the working fluid (gasoline, diesel, gas turbines). An external combustion engine burns fuel outside and transfers heat through a wall (Rankine steam plant)."
+        },
+        {
+          "id": "GPC1T2",
+          "type": "recall",
+          "ask": "Air-standard assumptions (and cold-air-standard analysis)",
+          "reveal": "Air behaves as an ideal gas in an internally reversible closed loop, with combustion replaced by external heat addition and exhaust by heat rejection. Cold-air-standard adds constant room-temperature specific heats ($c_p = 1.005$, $c_v = 0.718\\ \\text{kJ/(kg}\\cdot\\text{K)}$, $k = 1.4$)."
+        },
+        {
+          "id": "GPC1T3",
+          "type": "recall",
+          "ask": "Bore ($D$), stroke ($L$), top dead center (TDC), and bottom dead center (BDC)",
+          "reveal": "Bore is the cylinder diameter; stroke is piston travel between extreme positions. TDC is the piston position at minimum cylinder volume, and BDC is the position at maximum volume."
+        },
+        {
+          "id": "GPC1T4",
+          "type": "recall",
+          "ask": "Clearance volume ($V_c$) and displacement (swept) volume ($V_D$)",
+          "reveal": "Clearance volume $V_c$ is the minimum volume trapped at TDC. Displacement volume $V_D = V_{\\max} - V_{\\min} = \\frac{\\pi}{4}D^2 L$ is the volume swept by the piston per stroke."
+        },
+        {
+          "id": "GPC1T5",
+          "type": "recall",
+          "ask": "Compression ratio ($r_k$) and percent clearance ($c$)",
+          "reveal": "Compression ratio $r_k = V_1/V_2$ is the ratio of maximum to minimum cylinder volume (a volume ratio, not a pressure ratio). Percent clearance $c = V_c/V_D = 1/(r_k - 1)$ expresses clearance as a fraction of displacement."
+        },
+        {
+          "id": "GPC1T6",
+          "type": "recall",
+          "ask": "Mean effective pressure (MEP, $P_m$)",
+          "reveal": "The constant hypothetical pressure that, acting on the piston through one full stroke, would produce the same net work as the actual cycle ($P_m = W_{\\text{net}}/V_D$). It allows fair comparison of engines of different sizes."
+        },
+        {
+          "id": "GPC1T7",
+          "type": "recall",
+          "ask": "Cutoff ratio ($r_c$) and expansion ratio ($r_e$)",
+          "reveal": "Cutoff ratio is the volume ratio across constant-pressure heat addition ($V_3/V_2$ in Diesel, $V_4/V_3$ in dual), representing fuel load. Expansion ratio is the volume ratio across isentropic expansion ($V_4/V_3$ in Diesel), with $r_k = r_c r_e$."
+        },
+        {
+          "id": "GPC1T8",
+          "type": "recall",
+          "ask": "Back work ratio ($BWR$)",
+          "reveal": "The fraction of turbine work consumed to drive the compressor ($W_C/W_t$). In gas turbines it is typically 40 to 60 % because the compressor handles a large-volume gas, compared with about 1 % in Rankine pumps."
+        },
+        {
+          "id": "GPC1T9",
+          "type": "recall",
+          "ask": "Regenerator (recuperator) and regenerator effectiveness ($\\varepsilon$)",
+          "reveal": "A counter-flow heat exchanger that uses hot turbine exhaust gas to preheat compressed air before the combustor. Effectiveness $\\varepsilon = (h_5 - h_2)/(h_4 - h_2)$ is the ratio of actual heat recovered to the maximum possible."
+        },
+        {
+          "id": "GPC1T10",
+          "type": "recall",
+          "ask": "Ericsson cycle vs. Stirling cycle",
+          "reveal": "Both use isothermal compression and isothermal expansion with ideal regeneration and reach Carnot efficiency ($1 - T_L/T_H$). Ericsson regenerates at constant pressure, while Stirling regenerates at constant volume."
+        },
+        {
+          "id": "GPC1T11",
+          "type": "recall",
+          "ask": "Octane number vs. cetane number",
+          "reveal": "Octane number rates spark-ignition knock resistance (% iso-octane in iso-octane/n-heptane). Cetane number rates diesel ignition quality (% n-cetane matching ignition delay); gasoline needs high octane while diesel needs high cetane."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "GPC1C1",
+          "type": "recall",
+          "ask": "Otto efficiency depends only on $r_k$. Why can a spark-ignition engine not simply run at $r_k = 20$?",
+          "reveal": "Knock (autoignition). Because the fuel-air mixture is compressed together, high compression heats the unburned end gas until it autoignites ahead of the flame front, limiting practical spark-ignition $r_k$ to about 8 to 12."
+        },
+        {
+          "id": "GPC1C2",
+          "type": "recall",
+          "ask": "Rank Otto, dual, and Diesel efficiency (a) at the same compression ratio and heat input, and (b) at the same peak pressure and temperature.",
+          "reveal": "(a) Same $r_k$ and heat input: Otto > dual > Diesel. (b) Same peak $P$ and $T$: Diesel > dual > Otto."
+        },
+        {
+          "id": "GPC1C3",
+          "type": "recall",
+          "ask": "At the same compression ratio, Otto is more efficient than Diesel. Why are real diesel engines more efficient in practice?",
+          "reveal": "A diesel engine compresses air alone with no fuel present, so there is no knock limit and it operates at much higher compression ratios (about 14 to 22 vs. 8 to 12 for gasoline)."
+        },
+        {
+          "id": "GPC1C4",
+          "type": "recall",
+          "ask": "What happens to Diesel thermal efficiency as the cutoff ratio $r_c$ (engine load) increases, and why?",
+          "reveal": "Efficiency decreases because the cutoff factor $B = (r_c^k - 1)/[k(r_c - 1)]$ grows with $r_c$: more fuel burns later in the power stroke, leaving less expansion to convert that heat into work."
+        },
+        {
+          "id": "GPC1C5",
+          "type": "recall",
+          "ask": "Why is the Brayton cycle so sensitive to compressor and turbine isentropic efficiencies compared with a Rankine cycle?",
+          "reveal": "Compressing a gas takes 40 to 60 % of turbine output ($BWR$), so net work is a small difference between two large numbers. A 20 % loss in both machines can cut net power roughly in half."
+        },
+        {
+          "id": "GPC1C6",
+          "type": "recall",
+          "ask": "When does a Brayton regenerator stop helping, and how does ideal regenerative Brayton efficiency change as pressure ratio $r_p$ rises?",
+          "reveal": "Regeneration helps only when $T_4 > T_2$; above $r_{p,\\text{opt}}$ the exhaust is colder than the compressed air and would cool it. Ideal regenerative efficiency $1 - (T_1/T_3)r_p^{(k-1)/k}$ falls as $r_p$ rises."
+        },
+        {
+          "id": "GPC1C7",
+          "type": "recall",
+          "ask": "How do intercooling and reheating affect Brayton net work, back work ratio, and thermal efficiency (alone vs. with regeneration)?",
+          "reveal": "Both increase net work and lower $BWR$. Alone, either lowers thermal efficiency (more heat added at lower average temperature); paired with regeneration, both raise efficiency by recovering the hotter exhaust."
+        },
+        {
+          "id": "GPC1C8",
+          "type": "recall",
+          "ask": "When should you use Table A-17 relative pressure $P_r$ instead of $T_2/T_1 = r_p^{(k-1)/k}$, and how is $P_r$ applied?",
+          "reveal": "Use Table A-17 when temperatures exceed about 1000 K and $c_p$ varies noticeably. For an isentropic process, $P_{r2}/P_{r1} = P_2/P_1$: multiply $P_r$ by $r_p$ for compression (or divide for expansion) and interpolate $h$."
+        }
+      ]
+    }
+  ]
+}

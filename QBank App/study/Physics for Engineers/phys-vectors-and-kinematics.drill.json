@@ -1,0 +1,1114 @@
+{
+  "id": "phys-vectors-and-kinematics",
+  "title": "Vectors and Kinematics",
+  "lesson": "Vectors and Kinematics",
+  "subject": "Physics for Engineers",
+  "reviewer": "Vectors and Kinematics - Reviewer",
+  "solvingGuide": "## Spot it\n- 2D/3D vector algebra: given magnitudes and quadrant angles or $\\hat{\\mathbf{i}}, \\hat{\\mathbf{j}}, \\hat{\\mathbf{k}}$ components; asks for resultant $R$, difference $D$, unit vector $\\hat{\\mathbf{u}}_A$, angle $\\theta$, scalar projection, $\\mathbf{A}\\times\\mathbf{B}$, or $(\\mathbf{A}\\times\\mathbf{B})\\cdot\\mathbf{C}$.\n- Calculus and 1D rectilinear motion: given $x(t)$ or $v(t)$ (polynomial, trig, or $1/t$), braking distance over a query time, a symmetric accel-cruise-decel profile, or free fall / two-ball interception.\n- 2D/3D trajectories and projectiles: space curve $\\mathbf{r}(t)$, level-ground $y_{\\max}, T, R$, cliff drop ($y = -h$), or inclined-plane slant range ($\\beta$).\n- Curvilinear and circular motion: curved path of radius $r$ (or $\\rho$) with changing speed $a_t = dv/dt = r\\alpha$, normal acceleration $a_n = v^2/r = r\\omega^2$, or constant angular acceleration.\n- Relative velocity: moving-target projectile, river crossing (minimum time vs. zero drift), or aircraft wind triangle with compass bearings.\n\n## 3-Minute Steps\n1. Vectors: resolve 2D vectors into signed $(x, y)$ components and use $\\operatorname{atan2}(R_y, R_x)$ for quadrant-correct angles. In 3D, use $\\mathbf{A}\\cdot\\mathbf{B} = AB\\cos\\theta$ for angle/projection, keep the minus sign on the $\\hat{\\mathbf{j}}$ cofactor in $\\mathbf{A}\\times\\mathbf{B}$, and dot the result with $\\mathbf{C}$ for the scalar triple product.\n2. 1D kinematics: differentiate $\\mathbf{r} \\to \\mathbf{v} \\to \\mathbf{a}$ (radian mode for trig); for total distance, solve $v(t) = 0$ first and split the integral at any interior root. For braking, check $t_{\\text{stop}} = v_0/|a|$ before plugging in $t$. For multi-stage trips, equate the $v(t)$ trapezoid area to total distance.\n3. Projectiles: split $V_{0x} = V_0\\cos\\alpha$ and $V_{0y} = V_0\\sin\\alpha$. Use level-ground shortcuts only when $y = 0$; for cliffs set $y = -h$ in $y = V_{0y}t - \\frac{1}{2}gt^2$ or the trajectory equation; for inclines convert $\\theta_{\\text{slope}}$ to horizontal $\\alpha = \\theta_{\\text{slope}} \\pm \\beta$ before $R = 2V_0^2\\sin(\\alpha \\mp \\beta)\\cos\\alpha / (g\\cos^2\\beta)$.\n4. Curvilinear and circular: convert rpm via $\\omega = 2\\pi N/60$ and revolutions via $1\\text{ rev} = 2\\pi\\text{ rad}$. Compute $a_n = v^2/r$, $a_t = dv/dt = r\\alpha$, $a = \\sqrt{a_t^2 + a_n^2}$, and inward angle $\\psi = \\tan^{-1}(a_n/|a_t|)$.\n5. Relative velocity: write $\\mathbf{v}_A = \\mathbf{v}_{A/W} + \\mathbf{v}_W$, flip \"wind from\" directions by $180^\\circ$ to \"toward\", and use $v_x = v\\sin\\phi$, $v_y = v\\cos\\phi$ for compass bearings clockwise from North.\n\n## Traps\n- Forgetting to add $180^\\circ$ to $\\tan^{-1}(R_y/R_x)$ when $R_x < 0$, or forgetting the minus sign on the $\\hat{\\mathbf{j}}$ term in $\\mathbf{A}\\times\\mathbf{B}$.\n- Evaluating trig calculus $\\mathbf{r}(t) = A\\sin t\\,\\hat{\\mathbf{i}} + B\\cos t\\,\\hat{\\mathbf{j}}$ in Degree mode instead of Radian mode.\n- Plugging $t > t_{\\text{stop}}$ into $v_0 t + \\frac{1}{2}at^2$ (pretends brakes push the body backward) or equating displacement to total distance when $v(t)$ changes sign.\n- Applying level-ground $R = V_0^2\\sin 2\\theta/g$ to cliff shots, using $t_{\\text{peak}}$ instead of $2t_{\\text{peak}}$, or confusing slope-referenced $\\theta_{\\text{slope}}$ with horizontal $\\alpha$ on inclines.\n- Setting $a = 0$ at the apex of a vertical throw ($a = g$ downward) or in uniform circular motion ($a_n = v^2/r \\ne 0$).\n- Swapping $\\sin$ and $\\cos$ on compass bearings or failing to flip \"wind blowing from\" by $180^\\circ$.\n\n## Sanity check\n- Total distance always satisfies $d \\ge |\\Delta x|$; total curvilinear acceleration satisfies $a \\ge \\max(|a_t|, a_n)$.\n- Cliff horizontal range always exceeds the level-ground range $V_0^2\\sin 2\\alpha / g$; upslope range is shorter than level range, and downslope range is longer.\n- With a tailwind component, aircraft ground speed exceeds airspeed; with a headwind component, ground speed is lower.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "VKF1",
+          "type": "recall",
+          "ask": "3D rectangular vector magnitude $A$, unit vector $\\hat{\\mathbf{u}}_A$, and direction cosine identity",
+          "reveal": "$$A = \\sqrt{A_x^2 + A_y^2 + A_z^2}, \\qquad \\hat{\\mathbf{u}}_A = \\frac{\\mathbf{A}}{|\\mathbf{A}|} = \\cos\\alpha\\,\\hat{\\mathbf{i}} + \\cos\\beta\\,\\hat{\\mathbf{j}} + \\cos\\gamma\\,\\hat{\\mathbf{k}}, \\qquad \\cos^2\\alpha + \\cos^2\\beta + \\cos^2\\gamma = 1$$ with $\\cos\\alpha = A_x/A$, $\\cos\\beta = A_y/A$, $\\cos\\gamma = A_z/A$."
+        },
+        {
+          "id": "VKF2",
+          "type": "recall",
+          "ask": "Law of cosines for the sum $|\\mathbf{A} + \\mathbf{B}|$ and difference $|\\mathbf{A} - \\mathbf{B}|$ of two vectors at tail-to-tail angle $\\theta$, plus 2D component resultant",
+          "reveal": "$$|\\mathbf{A} \\pm \\mathbf{B}| = \\sqrt{A^2 + B^2 \\pm 2AB\\cos\\theta}, \\qquad R_x = \\sum A_{ix}, \\quad R_y = \\sum A_{iy}, \\quad R = \\sqrt{R_x^2 + R_y^2}, \\quad \\theta_R = \\operatorname{atan2}(R_y, R_x)$$"
+        },
+        {
+          "id": "VKF3",
+          "type": "recall",
+          "ask": "Dot product $\\mathbf{A}\\cdot\\mathbf{B}$, angle $\\theta$ between vectors, and scalar and vector projections of $\\mathbf{A}$ onto $\\mathbf{B}$",
+          "reveal": "$$\\mathbf{A}\\cdot\\mathbf{B} = AB\\cos\\theta = A_x B_x + A_y B_y + A_z B_z, \\qquad \\operatorname{comp}_{\\mathbf{B}}\\mathbf{A} = \\frac{\\mathbf{A}\\cdot\\mathbf{B}}{|\\mathbf{B}|}, \\qquad \\operatorname{proj}_{\\mathbf{B}}\\mathbf{A} = \\left(\\frac{\\mathbf{A}\\cdot\\mathbf{B}}{|\\mathbf{B}|^2}\\right)\\mathbf{B}$$"
+        },
+        {
+          "id": "VKF4",
+          "type": "recall",
+          "ask": "Cross product $\\mathbf{A} \\times \\mathbf{B}$ component form, magnitude $|\\mathbf{A} \\times \\mathbf{B}|$, and scalar triple product",
+          "reveal": "$$\\mathbf{A}\\times\\mathbf{B} = (A_y B_z - A_z B_y)\\hat{\\mathbf{i}} - (A_x B_z - A_z B_x)\\hat{\\mathbf{j}} + (A_x B_y - A_y B_x)\\hat{\\mathbf{k}}, \\qquad |\\mathbf{A}\\times\\mathbf{B}| = AB\\sin\\theta$$ Scalar triple product: $(\\mathbf{A}\\times\\mathbf{B})\\cdot\\mathbf{C}$ (magnitude equals the parallelepiped volume)."
+        },
+        {
+          "id": "VKF5",
+          "type": "recall",
+          "ask": "Calculus definitions of 1D velocity $v$, acceleration $a$ (time and position forms), displacement $\\Delta x$, total distance $d$, and velocity change $\\Delta v$",
+          "reveal": "$$v = \\frac{dx}{dt}, \\qquad a = \\frac{dv}{dt} = \\frac{d^2 x}{dt^2} = v\\frac{dv}{dx}, \\qquad \\Delta x = \\int_{t_1}^{t_2} v\\,dt, \\qquad d = \\int_{t_1}^{t_2} |v|\\,dt, \\qquad \\Delta v = \\int_{t_1}^{t_2} a\\,dt$$"
+        },
+        {
+          "id": "VKF6",
+          "type": "recall",
+          "ask": "Four 1D constant-acceleration kinematic equations and standard gravitational acceleration $g$ in SI, CGS, and English units",
+          "reveal": "$$v = v_0 + at, \\qquad \\Delta x = v_0 t + \\frac{1}{2}at^2, \\qquad v^2 = v_0^2 + 2a\\,\\Delta x, \\qquad \\Delta x = \\frac{v_0 + v}{2}\\,t$$ with $g = 9.81\\text{ m/s}^2 = 981\\text{ cm/s}^2 = 32.2\\text{ ft/s}^2$ downward."
+        },
+        {
+          "id": "VKF7",
+          "type": "recall",
+          "ask": "3D vector kinematics ($\\mathbf{r}, \\mathbf{v}, \\mathbf{a}$) and 2D projectile parametric equations from launch at $(0, 0)$",
+          "reveal": "$$\\mathbf{v} = \\frac{d\\mathbf{r}}{dt}, \\quad \\mathbf{a} = \\frac{d\\mathbf{v}}{dt}; \\qquad x = (V_0\\cos\\theta)t, \\quad y = (V_0\\sin\\theta)t - \\frac{1}{2}gt^2, \\quad V_x = V_0\\cos\\theta, \\quad V_y = V_0\\sin\\theta - gt$$"
+        },
+        {
+          "id": "VKF8",
+          "type": "recall",
+          "ask": "General parabolic projectile trajectory equation $y(x)$ (time eliminated)",
+          "reveal": "$$y = x\\tan\\theta - \\frac{g x^2}{2 V_0^2 \\cos^2\\theta}$$ where $y$ is signed vertical displacement relative to launch ($y > 0$ above, $y < 0$ below)."
+        },
+        {
+          "id": "VKF9",
+          "type": "recall",
+          "ask": "Level-ground projectile time to peak $t_{\\text{peak}}$, maximum height $y_{\\max}$, total flight time $T$, horizontal range $R$, and maximum range $R_{\\max}$",
+          "reveal": "$$t_{\\text{peak}} = \\frac{V_0\\sin\\theta}{g}, \\quad y_{\\max} = \\frac{(V_0\\sin\\theta)^2}{2g}, \\quad T = \\frac{2V_0\\sin\\theta}{g}, \\quad R = \\frac{V_0^2\\sin 2\\theta}{g}, \\quad R_{\\max} = \\frac{V_0^2}{g}\\text{ at }\\theta = 45^\\circ$$"
+        },
+        {
+          "id": "VKF10",
+          "type": "recall",
+          "ask": "Projectile slant range $R_{\\text{up}}$ and $R_{\\text{down}}$ on an inclined plane of angle $\\beta$ (with launch angle $\\alpha$ measured from the horizontal) and optimal launch angle",
+          "reveal": "$$R_{\\text{up/down}} = \\frac{2 V_0^2 \\sin(\\alpha \\mp \\beta)\\cos\\alpha}{g\\cos^2\\beta} \\quad (-\\text{ upslope},\\ +\\text{ downslope})$$ Maximum slant range occurs at $\\alpha_{\\text{opt}} = 45^\\circ \\pm \\beta/2$, giving $R_{\\max} = V_0^2 / [g(1 \\pm \\sin\\beta)]$."
+        },
+        {
+          "id": "VKF11",
+          "type": "recall",
+          "ask": "Curvilinear normal-tangential acceleration components ($a_t, a_n$), total acceleration $a$, and instantaneous radius of curvature $\\rho$ for $y = f(x)$",
+          "reveal": "$$a_t = \\frac{dv}{dt} = r\\alpha, \\qquad a_n = \\frac{v^2}{\\rho} = r\\omega^2, \\qquad a = \\sqrt{a_t^2 + a_n^2}, \\qquad \\rho = \\frac{[1 + (dy/dx)^2]^{3/2}}{|d^2 y/dx^2|}$$"
+        },
+        {
+          "id": "VKF12",
+          "type": "recall",
+          "ask": "Angular-linear links ($s, v, a_t, \\omega$ from rpm $N$), constant-$\\alpha$ equations, and relative velocity equation",
+          "reveal": "$$s = r\\theta, \\quad v = r\\omega, \\quad a_t = r\\alpha, \\quad \\omega = \\frac{2\\pi N}{60}, \\quad \\omega_f = \\omega_0 + \\alpha t, \\quad \\theta = \\omega_0 t + \\frac{1}{2}\\alpha t^2, \\quad \\omega_f^2 = \\omega_0^2 + 2\\alpha\\theta$$ Relative velocity: $\\mathbf{v}_A = \\mathbf{v}_B + \\mathbf{v}_{A/B}$ (so $\\mathbf{v}_{A/B} = \\mathbf{v}_A - \\mathbf{v}_B = -\\mathbf{v}_{B/A}$)."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "VKP1",
+          "type": "numeric",
+          "vars": {
+            "A": {
+              "min": 30,
+              "max": 60,
+              "step": 5
+            },
+            "alpha": {
+              "min": 25,
+              "max": 45,
+              "step": 5
+            },
+            "B": {
+              "min": 40,
+              "max": 70,
+              "step": 5
+            },
+            "beta": {
+              "min": 40,
+              "max": 60,
+              "step": 5
+            },
+            "C": {
+              "min": 20,
+              "max": 40,
+              "step": 5
+            },
+            "phi": {
+              "min": 15,
+              "max": 35,
+              "step": 5
+            }
+          },
+          "calc": {
+            "Ax": "A * cosd(alpha)",
+            "Ay": "A * sind(alpha)",
+            "Bx": "-B * cosd(beta)",
+            "By": "B * sind(beta)",
+            "Cx": "C * sind(phi)",
+            "Cy": "-C * cosd(phi)",
+            "Rx": "Ax + Bx + Cx",
+            "Ry": "Ay + By + Cy",
+            "R": "sqrt(Rx^2 + Ry^2)",
+            "thetaR": "atan(Ry / Rx) * 180 / pi",
+            "Dx": "Ax - Bx",
+            "Dy": "Ay - By",
+            "D": "sqrt(Dx^2 + Dy^2)",
+            "thetaD": "atan(Dy / Dx) * 180 / pi"
+          },
+          "ensure": [
+            "Rx > 3",
+            "Ry > 5",
+            "Dx > 10",
+            "Dy < -3"
+          ],
+          "stem": "Three coplanar displacement vectors lie in the $xy$-plane: $\\mathbf{A}$ has magnitude {{A:1}} m at ${{alpha}}^\\circ$ above the $+x$-axis (Quadrant I), $\\mathbf{B}$ has magnitude {{B:1}} m at ${{beta}}^\\circ$ above the $-x$-axis (Quadrant II), and $\\mathbf{C}$ has magnitude {{C:1}} m at ${{phi}}^\\circ$ east of the $-y$-axis (Quadrant IV).",
+          "parts": [
+            {
+              "ask": "Find the magnitude $R$ (m) and counterclockwise angle $\\theta_R$ (deg from $+x$) of the resultant $\\mathbf{R} = \\mathbf{A} + \\mathbf{B} + \\mathbf{C}$.",
+              "hint": "Sum signed components $R_x = A\\cos\\alpha - B\\cos\\beta + C\\sin\\phi$ and $R_y = A\\sin\\alpha + B\\sin\\beta - C\\cos\\phi$, then $R = \\sqrt{R_x^2 + R_y^2}$.",
+              "work": "$R_x = {{Ax:3}} + ({{Bx:3}}) + {{Cx:3}} = {{Rx:3}}\\text{ m}$, $R_y = {{Ay:3}} + {{By:3}} + ({{Cy:3}}) = {{Ry:3}}\\text{ m}$; $R = \\sqrt{R_x^2 + R_y^2} = {{R:2}}\\text{ m}$, $\\theta_R = \\tan^{-1}({{Ry:3}}/{{Rx:3}}) = {{thetaR:2}}^\\circ$.",
+              "answers": [
+                {
+                  "label": "R",
+                  "value": "R",
+                  "unit": "m",
+                  "dp": 2
+                },
+                {
+                  "label": "theta_R",
+                  "value": "thetaR",
+                  "unit": "deg",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the magnitude $D$ (m) and signed angle $\\theta_D$ (deg from $+x$, in Quadrant IV) of the difference $\\mathbf{D} = \\mathbf{A} - \\mathbf{B}$.",
+              "hint": "Subtract components: $D_x = A_x - B_x$ and $D_y = A_y - B_y$, then $\\theta_D = \\tan^{-1}(D_y/D_x)$.",
+              "work": "$D_x = {{Ax:3}} - ({{Bx:3}}) = {{Dx:3}}\\text{ m}$, $D_y = {{Ay:3}} - {{By:3}} = {{Dy:3}}\\text{ m}$; $D = \\sqrt{D_x^2 + D_y^2} = {{D:2}}\\text{ m}$, $\\theta_D = \\tan^{-1}({{Dy:3}}/{{Dx:3}}) = {{thetaD:2}}^\\circ$.",
+              "answers": [
+                {
+                  "label": "D",
+                  "value": "D",
+                  "unit": "m",
+                  "dp": 2
+                },
+                {
+                  "label": "theta_D",
+                  "value": "thetaD",
+                  "unit": "deg",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "VKP2",
+          "type": "numeric",
+          "vars": {
+            "Ax": {
+              "min": 1,
+              "max": 5,
+              "step": 1
+            },
+            "Ay": {
+              "min": 2,
+              "max": 6,
+              "step": 1
+            },
+            "Az": {
+              "min": 4,
+              "max": 10,
+              "step": 1
+            },
+            "Bxm": {
+              "min": 1,
+              "max": 4,
+              "step": 1
+            },
+            "By": {
+              "min": 1,
+              "max": 4,
+              "step": 1
+            },
+            "Bzm": {
+              "min": 2,
+              "max": 6,
+              "step": 1
+            },
+            "Cx": {
+              "min": 1,
+              "max": 5,
+              "step": 1
+            },
+            "Cym": {
+              "min": 1,
+              "max": 4,
+              "step": 1
+            },
+            "Cz": {
+              "min": 1,
+              "max": 4,
+              "step": 1
+            }
+          },
+          "calc": {
+            "Bx": "-Bxm",
+            "Bz": "-Bzm",
+            "Cy": "-Cym",
+            "magA": "sqrt(Ax^2 + Ay^2 + Az^2)",
+            "magB": "sqrt(Bx^2 + By^2 + Bz^2)",
+            "dotAB": "Ax*Bx + Ay*By + Az*Bz",
+            "cosT": "dotAB / (magA * magB)",
+            "theta": "acos(cosT) * 180 / pi",
+            "compBA": "dotAB / magB",
+            "cpx": "Ay*Bz - Az*By",
+            "cpy": "-(Ax*Bz - Az*Bx)",
+            "cpz": "Ax*By - Ay*Bx",
+            "stp": "cpx*Cx + cpy*Cy + cpz*Cz"
+          },
+          "ensure": [
+            "dotAB < -5",
+            "abs(cosT) < 0.99",
+            "abs(stp) > 5"
+          ],
+          "stem": "Three 3D vectors (in meters) are given by $\\mathbf{A} = {{Ax}}\\hat{\\mathbf{i}} + {{Ay}}\\hat{\\mathbf{j}} + {{Az}}\\hat{\\mathbf{k}}$, $\\mathbf{B} = -{{Bxm}}\\hat{\\mathbf{i}} + {{By}}\\hat{\\mathbf{j}} - {{Bzm}}\\hat{\\mathbf{k}}$, and $\\mathbf{C} = {{Cx}}\\hat{\\mathbf{i}} - {{Cym}}\\hat{\\mathbf{j}} + {{Cz}}\\hat{\\mathbf{k}}$.",
+          "parts": [
+            {
+              "ask": "Find the magnitude $|\\mathbf{A}|$ (m) and the angle $\\theta$ (deg) between $\\mathbf{A}$ and $\\mathbf{B}$.",
+              "hint": "Compute $|\\mathbf{A}|$, $|\\mathbf{B}|$, and $\\mathbf{A}\\cdot\\mathbf{B}$; then $\\theta = \\cos^{-1}[(\\mathbf{A}\\cdot\\mathbf{B})/(|\\mathbf{A}||\\mathbf{B}|)]$.",
+              "work": "$|\\mathbf{A}| = {{magA:3}}\\text{ m}$, $|\\mathbf{B}| = {{magB:3}}\\text{ m}$, $\\mathbf{A}\\cdot\\mathbf{B} = {{dotAB:1}}\\text{ m}^2$, so $\\theta = \\cos^{-1}({{cosT:4}}) = {{theta:2}}^\\circ$.",
+              "answers": [
+                {
+                  "label": "|A|",
+                  "value": "magA",
+                  "unit": "m",
+                  "dp": 3
+                },
+                {
+                  "label": "theta",
+                  "value": "theta",
+                  "unit": "deg",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the signed scalar projection $\\operatorname{comp}_{\\mathbf{B}}\\mathbf{A}$ (m) of $\\mathbf{A}$ onto $\\mathbf{B}$.",
+              "hint": "$\\operatorname{comp}_{\\mathbf{B}}\\mathbf{A} = (\\mathbf{A}\\cdot\\mathbf{B})/|\\mathbf{B}|$.",
+              "work": "$\\operatorname{comp}_{\\mathbf{B}}\\mathbf{A} = ({{dotAB:1}})/({{magB:3}}) = {{compBA:3}}\\text{ m}$.",
+              "answers": [
+                {
+                  "label": "comp_B(A)",
+                  "value": "compBA",
+                  "unit": "m",
+                  "dp": 3,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the scalar triple product $(\\mathbf{A} \\times \\mathbf{B})\\cdot\\mathbf{C}$ ($\\text{m}^3$).",
+              "hint": "Expand $\\mathbf{A}\\times\\mathbf{B}$ (remembering the minus sign on the $\\hat{\\mathbf{j}}$ cofactor), then dot with $\\mathbf{C}$.",
+              "work": "$\\mathbf{A}\\times\\mathbf{B} = ({{cpx:0}})\\hat{\\mathbf{i}} + ({{cpy:0}})\\hat{\\mathbf{j}} + ({{cpz:0}})\\hat{\\mathbf{k}}$, so $(\\mathbf{A}\\times\\mathbf{B})\\cdot\\mathbf{C} = ({{cpx:0}})({{Cx}}) + ({{cpy:0}})(-{{Cym}}) + ({{cpz:0}})({{Cz}}) = {{stp:1}}\\text{ m}^3$.",
+              "answers": [
+                {
+                  "label": "(A x B).C",
+                  "value": "stp",
+                  "unit": "m^3",
+                  "dp": 1,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "VKP3",
+          "type": "numeric",
+          "vars": {
+            "c1": {
+              "min": 2.0,
+              "max": 5.0,
+              "step": 0.2
+            },
+            "c2": {
+              "min": 3.0,
+              "max": 9.0,
+              "step": 0.6
+            },
+            "ta": {
+              "min": 3.0,
+              "max": 7.0,
+              "step": 0.5
+            },
+            "tend": {
+              "min": 1.8,
+              "max": 3.0,
+              "step": 0.2
+            },
+            "k1": {
+              "min": 8,
+              "max": 18,
+              "step": 2
+            },
+            "k2": {
+              "min": 4,
+              "max": 10,
+              "step": 1
+            },
+            "t1": {
+              "pick": [
+                0.15,
+                0.2,
+                0.25,
+                0.3
+              ]
+            },
+            "t2": {
+              "pick": [
+                0.3,
+                0.4,
+                0.5,
+                0.6
+              ]
+            }
+          },
+          "calc": {
+            "a_ta": "6 * c1 * ta",
+            "trev": "sqrt(c2 / (3 * c1))",
+            "x_rev": "c1 * trev^3 - c2 * trev",
+            "x_end": "c1 * tend^3 - c2 * tend",
+            "dx": "x_end",
+            "dist": "abs(x_rev) + abs(x_end - x_rev)",
+            "ds": "(k1/5) * (t2^5 - t1^5) + k2 * ln(t2 / t1)"
+          },
+          "ensure": [
+            "trev > 0.3",
+            "trev < tend - 0.3",
+            "x_end > 1.0",
+            "t2 > t1 + 0.05"
+          ],
+          "stem": "(a) A particle moves along the $x$-axis according to $x(t) = {{c1:1}}t^3 - {{c2:1}}t$ (with $x$ in m and $t$ in s). (b) A second particle has velocity $v(t) = {{k1}}t^4 + {{k2}}/t\\text{ cm/s}$.",
+          "parts": [
+            {
+              "ask": "For particle (a), find the acceleration $a$ ($\\text{m/s}^2$) at $t = {{ta:1}}\\text{ s}$ and the direction-reversal time $t_{\\text{rev}}$ (s).",
+              "hint": "Differentiate twice: $v = 3c_1 t^2 - c_2$ and $a = 6c_1 t$; set $v(t_{\\text{rev}}) = 0$.",
+              "work": "$a({{ta:1}}) = 6({{c1:1}})({{ta:1}}) = {{a_ta:2}}\\text{ m/s}^2$; $t_{\\text{rev}} = \\sqrt{{{c2:1}} / [3({{c1:1}})]} = {{trev:3}}\\text{ s}$.",
+              "answers": [
+                {
+                  "label": "a(t)",
+                  "value": "a_ta",
+                  "unit": "m/s^2",
+                  "dp": 2
+                },
+                {
+                  "label": "t_rev",
+                  "value": "trev",
+                  "unit": "s",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "For particle (a) from $t = 0$ to $t = {{tend:1}}\\text{ s}$, find the net displacement $\\Delta x$ (m) and total distance traveled $d$ (m).",
+              "hint": "Evaluate $x(0)$, $x(t_{\\text{rev}})$, and $x(t_{\\text{end}})$; split total distance at $t_{\\text{rev}}$.",
+              "work": "$x(t_{\\text{rev}}) = {{x_rev:3}}\\text{ m}$, $x({{tend:1}}) = {{x_end:3}}\\text{ m}$, so $\\Delta x = {{dx:2}}\\text{ m}$ and $d = |{{x_rev:3}}| + |{{x_end:3}} - ({{x_rev:3}})| = {{dist:2}}\\text{ m}$.",
+              "answers": [
+                {
+                  "label": "Delta_x",
+                  "value": "dx",
+                  "unit": "m",
+                  "dp": 2
+                },
+                {
+                  "label": "d",
+                  "value": "dist",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "For particle (b), find the displacement $\\Delta s$ (cm) between $t = {{t1:2}}\\text{ s}$ and $t = {{t2:2}}\\text{ s}$.",
+              "hint": "Integrate $\\Delta s = [(k_1/5)t^5 + k_2\\ln t]_{t_1}^{t_2}$.",
+              "work": "$\\Delta s = \\frac{{{k1}}}{5}({{t2:2}}^5 - {{t1:2}}^5) + {{k2}}\\ln({{t2:2}}/{{t1:2}}) = {{ds:2}}\\text{ cm}$.",
+              "answers": [
+                {
+                  "label": "Delta_s",
+                  "value": "ds",
+                  "unit": "cm",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "VKP4",
+          "type": "numeric",
+          "vars": {
+            "v0": {
+              "min": 3.0,
+              "max": 8.0,
+              "step": 0.5
+            },
+            "ab": {
+              "min": 1.5,
+              "max": 4.0,
+              "step": 0.5
+            },
+            "tq": {
+              "min": 3.0,
+              "max": 7.0,
+              "step": 0.5
+            },
+            "L_km": {
+              "min": 0.8,
+              "max": 1.8,
+              "step": 0.1
+            },
+            "T_tot": {
+              "min": 50,
+              "max": 90,
+              "step": 5
+            },
+            "at": {
+              "min": 2.0,
+              "max": 4.0,
+              "step": 0.2
+            },
+            "vb": {
+              "min": 4.0,
+              "max": 12.0,
+              "step": 0.5
+            },
+            "tf": {
+              "min": 4.5,
+              "max": 8.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "g": "9.81",
+            "tstop": "v0 / ab",
+            "db": "v0^2 / (2 * ab)",
+            "L_m": "L_km * 1000",
+            "disc": "T_tot^2 - 4 * (L_m / at)",
+            "t1": "(T_tot - sqrt(disc)) / 2",
+            "vmax_kmh": "at * t1 * 3.6",
+            "h_bal": "0.5 * g * tf^2 - vb * tf"
+          },
+          "ensure": [
+            "tq > tstop + 0.5",
+            "disc > 100",
+            "t1 > 2",
+            "h_bal > 20"
+          ],
+          "stem": "(a) A bicycle moving at {{v0:1}} m/s brakes with constant deceleration {{ab:1}} $\\text{m/s}^2$ until it comes to rest. (b) A commuter train covers {{L_km:2}} km between stops in {{T_tot}} s using symmetric acceleration and deceleration of {{at:1}} $\\text{m/s}^2$ around a constant-speed cruise. (c) A stone is released from a balloon ascending at {{vb:1}} m/s and hits the ground {{tf:1}} s later ($g = 9.81\\text{ m/s}^2$).",
+          "parts": [
+            {
+              "ask": "For the bicycle in (a), find the stopping time $t_{\\text{stop}}$ (s) and the actual distance traveled $d$ (m) during the first {{tq:1}} s.",
+              "hint": "Check $t_{\\text{stop}} = v_0/a_b$; since $t_q > t_{\\text{stop}}$, the bicycle stops early and covers $d = v_0^2/(2a_b)$.",
+              "work": "$t_{\\text{stop}} = {{v0:1}}/{{ab:1}} = {{tstop:2}}\\text{ s} < {{tq:1}}\\text{ s}$, so $d = ({{v0:1}})^2 / [2({{ab:1}})] = {{db:2}}\\text{ m}$.",
+              "answers": [
+                {
+                  "label": "t_stop",
+                  "value": "tstop",
+                  "unit": "s",
+                  "dp": 2
+                },
+                {
+                  "label": "d",
+                  "value": "db",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "For the train in (b), find the acceleration time $t_1$ (s) and maximum cruise speed $v_{\\max}$ (km/h).",
+              "hint": "Trapezoid area gives $a_t t_1 (T - t_1) = L$; take the smaller root $t_1 < T/2$ and multiply $a_t t_1$ by $3.6$.",
+              "work": "$t_1 = [{{T_tot}} - \\sqrt{{{T_tot}}^2 - 4({{L_m:0}}/{{at:1}})}]/2 = {{t1:2}}\\text{ s}$, $v_{\\max} = ({{at:1}})({{t1:3}})(3.6) = {{vmax_kmh:2}}\\text{ km/h}$.",
+              "answers": [
+                {
+                  "label": "t_1",
+                  "value": "t1",
+                  "unit": "s",
+                  "dp": 2
+                },
+                {
+                  "label": "v_max",
+                  "value": "vmax_kmh",
+                  "unit": "km/h",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "For the balloon in (c), find its release altitude $h$ (m) above the ground.",
+              "hint": "With $+y$ upward, $0 - h = v_b t_f - \\frac{1}{2}g t_f^2$, so $h = \\frac{1}{2}g t_f^2 - v_b t_f$.",
+              "work": "$h = 0.5(9.81)({{tf:1}})^2 - ({{vb:1}})({{tf:1}}) = {{h_bal:1}}\\text{ m}$.",
+              "answers": [
+                {
+                  "label": "h",
+                  "value": "h_bal",
+                  "unit": "m",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "VKP5",
+          "type": "numeric",
+          "vars": {
+            "v01": {
+              "min": 65,
+              "max": 95,
+              "step": 5
+            },
+            "delay": {
+              "min": 3.0,
+              "max": 6.0,
+              "step": 0.5
+            },
+            "ym": {
+              "min": 100,
+              "max": 180,
+              "step": 10
+            },
+            "hc": {
+              "min": 30,
+              "max": 70,
+              "step": 5
+            },
+            "V0": {
+              "min": 45,
+              "max": 75,
+              "step": 5
+            },
+            "theta": {
+              "min": 25,
+              "max": 50,
+              "step": 5
+            }
+          },
+          "calc": {
+            "g": "9.81",
+            "disc1": "v01^2 - 2 * g * ym",
+            "t1d": "(v01 + sqrt(disc1)) / g",
+            "t2": "t1d - delay",
+            "v02": "(ym + 0.5 * g * t2^2) / t2",
+            "V0x": "V0 * cosd(theta)",
+            "V0y": "V0 * sind(theta)",
+            "Hplain": "hc + V0y^2 / (2 * g)",
+            "T_cliff": "(V0y + sqrt(V0y^2 + 2 * g * hc)) / g",
+            "R_cliff": "V0x * T_cliff"
+          },
+          "ensure": [
+            "disc1 > 400",
+            "t2 > 2.0",
+            "v02 > 15",
+            "v02 < 120"
+          ],
+          "stem": "(a) Ball 1 is launched straight up at {{v01}} m/s; Ball 2 is launched {{delay:1}} s later from the same point to meet Ball 1 at $y = {{ym}}\\text{ m}$ while Ball 1 is descending. (b) From the edge of a {{hc}} m vertical cliff, a projectile is launched at $V_0 = {{V0}}\\text{ m/s}$ and $\\theta = {{theta}}^\\circ$ above the horizontal ($g = 9.81\\text{ m/s}^2$).",
+          "parts": [
+            {
+              "ask": "For the two-ball interception in (a), find Ball 1's descent time $t_{1,\\text{down}}$ (s) and Ball 2's required launch speed $v_{02}$ (m/s).",
+              "hint": "Take the larger root of $\\frac{1}{2}g t_1^2 - v_{01}t_1 + y_m = 0$, set $t_2 = t_{1,\\text{down}} - \\Delta t$, and solve $y_m = v_{02}t_2 - \\frac{1}{2}gt_2^2$.",
+              "work": "$t_{1,\\text{down}} = ({{v01}} + \\sqrt{{{disc1:1}}})/9.81 = {{t1d:2}}\\text{ s}$, $t_2 = {{t2:2}}\\text{ s}$, $v_{02} = [{{ym}} + 4.905({{t2:3}})^2]/{{t2:3}} = {{v02:2}}\\text{ m/s}$.",
+              "answers": [
+                {
+                  "label": "t_1,down",
+                  "value": "t1d",
+                  "unit": "s",
+                  "dp": 2
+                },
+                {
+                  "label": "v_02",
+                  "value": "v02",
+                  "unit": "m/s",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "For the cliff projectile in (b), find the maximum height $H_{\\text{plain}}$ (m) above the plain below.",
+              "hint": "$H_{\\text{plain}} = h_c + V_{0y}^2/(2g)$ with $V_{0y} = V_0\\sin\\theta$.",
+              "work": "$V_{0y} = {{V0y:2}}\\text{ m/s}$, $H_{\\text{plain}} = {{hc}} + ({{V0y:2}})^2/(19.62) = {{Hplain:1}}\\text{ m}$.",
+              "answers": [
+                {
+                  "label": "H_plain",
+                  "value": "Hplain",
+                  "unit": "m",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "For the cliff projectile in (b), find total time of flight $T$ (s) and horizontal distance $R$ (m) from the cliff base.",
+              "hint": "Solve $4.905 T^2 - V_{0y} T - h_c = 0$ for the positive root $T$, then $R = V_{0x} T$.",
+              "work": "$T = [{{V0y:2}} + \\sqrt{({{V0y:2}})^2 + 19.62({{hc}})}]/9.81 = {{T_cliff:2}}\\text{ s}$, $R = ({{V0x:2}})({{T_cliff:3}}) = {{R_cliff:1}}\\text{ m}$.",
+              "answers": [
+                {
+                  "label": "T",
+                  "value": "T_cliff",
+                  "unit": "s",
+                  "dp": 2
+                },
+                {
+                  "label": "R",
+                  "value": "R_cliff",
+                  "unit": "m",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "VKP6",
+          "type": "numeric",
+          "vars": {
+            "A1": {
+              "min": 1,
+              "max": 6,
+              "step": 1
+            },
+            "A2": {
+              "min": 2,
+              "max": 8,
+              "step": 1
+            },
+            "A3": {
+              "min": 2,
+              "max": 6,
+              "step": 1
+            },
+            "V0": {
+              "min": 50,
+              "max": 100,
+              "step": 5
+            },
+            "alpha": {
+              "min": 40,
+              "max": 65,
+              "step": 5
+            },
+            "beta": {
+              "min": 10,
+              "max": 24,
+              "step": 2
+            },
+            "gam": {
+              "min": 24,
+              "max": 44,
+              "step": 4
+            }
+          },
+          "calc": {
+            "g": "9.81",
+            "v_pi": "sqrt(A1^2 + (2 * A3 * pi)^2)",
+            "a_pi": "sqrt(A2^2 + (2 * A3)^2)",
+            "R_up": "2 * V0^2 * sind(alpha - beta) * cosd(alpha) / (g * cosd(beta)^2)",
+            "T_up": "R_up * cosd(beta) / (V0 * cosd(alpha))",
+            "R_down_s": "2 * V0^2 * sind(gam) * cosd(gam - beta) / (g * cosd(beta)^2)",
+            "R_down_h": "2 * V0^2 * sind(gam + beta) * cosd(gam) / (g * cosd(beta)^2)"
+          },
+          "ensure": [
+            "alpha > beta + 10",
+            "gam > beta + 4",
+            "gam + beta < 80"
+          ],
+          "stem": "(a) A particle moves along $\\mathbf{r}(t) = ({{A1}}\\sin t)\\hat{\\mathbf{i}} + ({{A2}}\\cos t)\\hat{\\mathbf{j}} + {{A3}}t^2\\hat{\\mathbf{k}}\\text{ m}$ (with $t$ in s and trig arguments in radians). (b) A projectile is fired at $V_0 = {{V0}}\\text{ m/s}$ and horizontal angle $\\alpha = {{alpha}}^\\circ$ up a hillside inclined at $\\beta = {{beta}}^\\circ$ ($g = 9.81\\text{ m/s}^2$).",
+          "parts": [
+            {
+              "ask": "For the 3D space curve in (a), find the magnitudes $|\\mathbf{v}(\\pi)|$ (m/s) and $|\\mathbf{a}(\\pi)|$ ($\\text{m/s}^2$) at $t = \\pi\\text{ s}$.",
+              "hint": "Differentiate in radian mode: $\\mathbf{v}(\\pi) = -A_1\\hat{\\mathbf{i}} + 2A_3\\pi\\hat{\\mathbf{k}}$ and $\\mathbf{a}(\\pi) = A_2\\hat{\\mathbf{j}} + 2A_3\\hat{\\mathbf{k}}$.",
+              "work": "$|\\mathbf{v}(\\pi)| = \\sqrt{(-{{A1}})^2 + (2\\cdot{{A3}}\\pi)^2} = {{v_pi:2}}\\text{ m/s}$; $|\\mathbf{a}(\\pi)| = \\sqrt{{{A2}}^2 + (2\\cdot{{A3}})^2} = {{a_pi:2}}\\text{ m/s}^2$.",
+              "answers": [
+                {
+                  "label": "|v(pi)|",
+                  "value": "v_pi",
+                  "unit": "m/s",
+                  "dp": 2
+                },
+                {
+                  "label": "|a(pi)|",
+                  "value": "a_pi",
+                  "unit": "m/s^2",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "For the upslope shot in (b), find the slant range $R_{\\text{up}}$ (m) along the hill and the time of flight $T_{\\text{up}}$ (s).",
+              "hint": "$R_{\\text{up}} = 2V_0^2\\sin(\\alpha - \\beta)\\cos\\alpha / (g\\cos^2\\beta)$ and $T_{\\text{up}} = R_{\\text{up}}\\cos\\beta / (V_0\\cos\\alpha)$.",
+              "work": "$R_{\\text{up}} = 2({{V0}})^2\\sin({{alpha}}-{{beta}})\\cos({{alpha}})/[9.81\\cos^2({{beta}})] = {{R_up:1}}\\text{ m}$, $T_{\\text{up}} = {{T_up:2}}\\text{ s}$.",
+              "answers": [
+                {
+                  "label": "R_up",
+                  "value": "R_up",
+                  "unit": "m",
+                  "dp": 1
+                },
+                {
+                  "label": "T_up",
+                  "value": "T_up",
+                  "unit": "s",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "If the same projectile is fired down the ${{beta}}^\\circ$ slope at ${{gam}}^\\circ$, find the downslope slant range when ${{gam}}^\\circ$ is measured (i) above the downward slope ($R_{\\text{down,s}}$) and (ii) above the horizontal ($R_{\\text{down,h}}$), both in m.",
+              "hint": "Above slope: $\\alpha = \\gamma - \\beta$, giving $\\sin\\gamma\\cos(\\gamma - \\beta)$; above horizontal: $\\sin(\\gamma + \\beta)\\cos\\gamma$.",
+              "work": "$R_{\\text{down,s}} = 2({{V0}})^2\\sin({{gam}})\\cos({{gam}}-{{beta}})/[9.81\\cos^2({{beta}})] = {{R_down_s:1}}\\text{ m}$; $R_{\\text{down,h}} = 2({{V0}})^2\\sin({{gam}}+{{beta}})\\cos({{gam}})/[9.81\\cos^2({{beta}})] = {{R_down_h:1}}\\text{ m}$.",
+              "answers": [
+                {
+                  "label": "R_down,s",
+                  "value": "R_down_s",
+                  "unit": "m",
+                  "dp": 1
+                },
+                {
+                  "label": "R_down,h",
+                  "value": "R_down_h",
+                  "unit": "m",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "VKP7",
+          "type": "numeric",
+          "vars": {
+            "wf": {
+              "min": 200,
+              "max": 600,
+              "step": 25
+            },
+            "tfw": {
+              "min": 8,
+              "max": 20,
+              "step": 1
+            },
+            "r": {
+              "min": 60,
+              "max": 160,
+              "step": 10
+            },
+            "v0": {
+              "min": 8,
+              "max": 20,
+              "step": 1
+            },
+            "at": {
+              "min": 0.4,
+              "max": 1.6,
+              "step": 0.1
+            },
+            "tc": {
+              "min": 2.0,
+              "max": 6.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "alpha_fw": "wf / tfw",
+            "theta_fw": "0.5 * wf * tfw",
+            "Nrev": "theta_fw / (2 * pi)",
+            "an0": "v0^2 / r",
+            "a0": "sqrt(at^2 + an0^2)",
+            "psi0": "atan(an0 / at) * 180 / pi",
+            "vt": "v0 + at * tc",
+            "ant": "vt^2 / r",
+            "at_tot": "sqrt(at^2 + ant^2)",
+            "psit": "atan(ant / at) * 180 / pi"
+          },
+          "ensure": [
+            "an0 > 0.3",
+            "ant < 15"
+          ],
+          "stem": "(a) A flywheel starts from rest and accelerates uniformly to $\\omega_f = {{wf}}\\text{ rad/s}$ in {{tfw}} s. (b) A motorcycle enters a circular curve of radius $r = {{r}}\\text{ m}$ at $v_0 = {{v0}}\\text{ m/s}$ while accelerating uniformly along the path at $a_t = {{at:2}}\\text{ m/s}^2$.",
+          "parts": [
+            {
+              "ask": "For the flywheel in (a), find its angular acceleration $\\alpha$ ($\\text{rad/s}^2$), angular displacement $\\theta$ (rad), and revolutions completed $N_{\\text{rev}}$.",
+              "hint": "$\\alpha = \\omega_f / t$, $\\theta = \\frac{1}{2}\\omega_f t$, and $N_{\\text{rev}} = \\theta/(2\\pi)$.",
+              "work": "$\\alpha = {{wf}}/{{tfw}} = {{alpha_fw:2}}\\text{ rad/s}^2$, $\\theta = 0.5({{wf}})({{tfw}}) = {{theta_fw:1}}\\text{ rad}$, $N_{\\text{rev}} = {{theta_fw:1}}/(2\\pi) = {{Nrev:1}}\\text{ rev}$.",
+              "answers": [
+                {
+                  "label": "alpha",
+                  "value": "alpha_fw",
+                  "unit": "rad/s^2",
+                  "dp": 2
+                },
+                {
+                  "label": "theta",
+                  "value": "theta_fw",
+                  "unit": "rad",
+                  "dp": 1
+                },
+                {
+                  "label": "N_rev",
+                  "value": "Nrev",
+                  "unit": "rev",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "For the motorcycle in (b) at entry, find normal acceleration $a_{n,0}$ ($\\text{m/s}^2$), total acceleration $a_0$ ($\\text{m/s}^2$), and inward angle $\\psi_0$ (deg from tangent).",
+              "hint": "$a_{n,0} = v_0^2/r$, $a_0 = \\sqrt{a_t^2 + a_{n,0}^2}$, and $\\psi_0 = \\tan^{-1}(a_{n,0}/a_t)$.",
+              "work": "$a_{n,0} = {{v0}}^2/{{r}} = {{an0:3}}\\text{ m/s}^2$, $a_0 = \\sqrt{{{at:2}}^2 + {{an0:3}}^2} = {{a0:3}}\\text{ m/s}^2$, $\\psi_0 = \\tan^{-1}({{an0:3}}/{{at:2}}) = {{psi0:2}}^\\circ$.",
+              "answers": [
+                {
+                  "label": "a_n0",
+                  "value": "an0",
+                  "unit": "m/s^2",
+                  "dp": 3
+                },
+                {
+                  "label": "a_0",
+                  "value": "a0",
+                  "unit": "m/s^2",
+                  "dp": 3
+                },
+                {
+                  "label": "psi_0",
+                  "value": "psi0",
+                  "unit": "deg",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "For the motorcycle in (b) at $t = {{tc:1}}\\text{ s}$ later, find $a_{n,t}$ ($\\text{m/s}^2$), total acceleration $a_t'$ ($\\text{m/s}^2$), and inward angle $\\psi_t$ (deg).",
+              "hint": "Update speed $v = v_0 + a_t t$ first, then recompute $a_n = v^2/r$, $a$, and $\\psi$.",
+              "work": "$v = {{v0}} + ({{at:2}})({{tc:1}}) = {{vt:2}}\\text{ m/s}$, $a_{n,t} = {{ant:3}}\\text{ m/s}^2$, $a = {{at_tot:3}}\\text{ m/s}^2$, $\\psi_t = {{psit:2}}^\\circ$.",
+              "answers": [
+                {
+                  "label": "a_nt",
+                  "value": "ant",
+                  "unit": "m/s^2",
+                  "dp": 3
+                },
+                {
+                  "label": "a_tot",
+                  "value": "at_tot",
+                  "unit": "m/s^2",
+                  "dp": 3
+                },
+                {
+                  "label": "psi_t",
+                  "value": "psit",
+                  "unit": "deg",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "VKP8",
+          "type": "numeric",
+          "vars": {
+            "V0_ft": {
+              "min": 160,
+              "max": 280,
+              "step": 10
+            },
+            "th_m": {
+              "min": 35,
+              "max": 60,
+              "step": 2
+            },
+            "vtank": {
+              "min": 6,
+              "max": 18,
+              "step": 2
+            },
+            "v_air": {
+              "min": 220,
+              "max": 380,
+              "step": 20
+            },
+            "v_wind": {
+              "min": 30,
+              "max": 70,
+              "step": 5
+            },
+            "trk": {
+              "min": 20,
+              "max": 45,
+              "step": 5
+            }
+          },
+          "calc": {
+            "g_ft": "32.2",
+            "T_m": "2 * V0_ft * sind(th_m) / g_ft",
+            "d0_ft": "(V0_ft * cosd(th_m) + vtank) * T_m",
+            "b_q": "2 * v_wind * sind(trk)",
+            "c_q": "v_air^2 - v_wind^2",
+            "vg": "(b_q + sqrt(b_q^2 + 4 * c_q)) / 2",
+            "vaw_x": "vg * sind(trk) - v_wind",
+            "vaw_y": "vg * cosd(trk)",
+            "hdg": "atan(vaw_x / vaw_y) * 180 / pi"
+          },
+          "ensure": [
+            "vaw_x > 10",
+            "hdg > 2",
+            "hdg < trk - 2"
+          ],
+          "stem": "(a) A trench mortar fires a shell at ${{th_m}}^\\circ$ above horizontal with muzzle speed $V_0 = {{V0_ft}}\\text{ ft/s}$ toward a tank advancing directly toward the mortar on level ground at $v_{\\text{tank}} = {{vtank}}\\text{ ft/s}$ ($g = 32.2\\text{ ft/s}^2$). (b) An aircraft maintains an airspeed of {{v_air}} mph while a steady wind blows toward the East at {{v_wind}} mph, and the pilot wants a ground track of $\\text{N}\\,{{trk}}^\\circ\\,\\text{E}$.",
+          "parts": [
+            {
+              "ask": "For the mortar in (a), find the shell flight time $T$ (s) and the required initial horizontal distance $d_0$ (ft) to the tank when firing.",
+              "hint": "$T = 2V_0\\sin\\theta / g$, and $d_0 = (V_0\\cos\\theta + v_{\\text{tank}})T$.",
+              "work": "$T = 2({{V0_ft}})\\sin({{th_m}}^\\circ)/32.2 = {{T_m:2}}\\text{ s}$, $d_0 = ({{V0_ft}}\\cos{{th_m}}^\\circ + {{vtank}})({{T_m:3}}) = {{d0_ft:1}}\\text{ ft}$.",
+              "answers": [
+                {
+                  "label": "T",
+                  "value": "T_m",
+                  "unit": "s",
+                  "dp": 2
+                },
+                {
+                  "label": "d_0",
+                  "value": "d0_ft",
+                  "unit": "ft",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "For the aircraft in (b), find the resulting ground speed $v_g$ (mph) and the compass heading angle $\\theta_{\\text{hdg}}$ (deg east of north).",
+              "hint": "Write $\\mathbf{v}_{A/W} = (v_g\\sin\\phi - v_w)\\hat{\\mathbf{i}} + (v_g\\cos\\phi)\\hat{\\mathbf{j}}$, set $|\\mathbf{v}_{A/W}| = v_{\\text{air}}$ to solve for $v_g$, then $\\theta_{\\text{hdg}} = \\tan^{-1}(v_{A/W,x}/v_{A/W,y})$.",
+              "work": "$v_g^2 - ({{b_q:2}})v_g - {{c_q:0}} = 0 \\implies v_g = {{vg:2}}\\text{ mph}$; $v_{A/W,x} = {{vaw_x:2}}\\text{ mph}$, $v_{A/W,y} = {{vaw_y:2}}\\text{ mph}$, $\\theta_{\\text{hdg}} = \\tan^{-1}({{vaw_x:2}}/{{vaw_y:2}}) = {{hdg:2}}^\\circ\\text{ E of N}$.",
+              "answers": [
+                {
+                  "label": "v_g",
+                  "value": "vg",
+                  "unit": "mph",
+                  "dp": 2
+                },
+                {
+                  "label": "theta_hdg",
+                  "value": "hdg",
+                  "unit": "deg",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "VKT1",
+          "type": "recall",
+          "ask": "Statics vs. dynamics, and kinematics vs. kinetics",
+          "reveal": "Statics analyzes bodies at rest or in equilibrium; dynamics analyzes bodies in motion under forces. Dynamics splits into kinematics (geometry of motion without reference to forces) and kinetics (motion related to the forces causing it)."
+        },
+        {
+          "id": "VKT2",
+          "type": "recall",
+          "ask": "Scalar quantity vs. vector quantity",
+          "reveal": "A scalar has magnitude only and adds algebraically (speed, distance, mass, time, energy, temperature). A vector has magnitude, direction, and sense along a line of action and obeys vector addition (displacement, velocity, acceleration, force, weight, momentum, torque)."
+        },
+        {
+          "id": "VKT3",
+          "type": "recall",
+          "ask": "Unit vector ($\\hat{\\mathbf{u}}_A$) and direction cosines ($\\cos\\alpha, \\cos\\beta, \\cos\\gamma$)",
+          "reveal": "A unit vector $\\hat{\\mathbf{u}}_A = \\mathbf{A}/|\\mathbf{A}|$ is a dimensionless vector of length $1$ pointing along $\\mathbf{A}$. Its rectangular components $(\\cos\\alpha, \\cos\\beta, \\cos\\gamma)$ are the cosines of the angles from $+x$, $+y$, and $+z$."
+        },
+        {
+          "id": "VKT4",
+          "type": "recall",
+          "ask": "Geometric meaning of the dot product, cross product, and scalar triple product",
+          "reveal": "$\\mathbf{A}\\cdot\\mathbf{B}$ is a scalar ($0$ if perpendicular, negative if obtuse). $\\mathbf{A}\\times\\mathbf{B}$ is a vector perpendicular to both factors by the right-hand rule with magnitude equal to the parallelogram area ($0$ if parallel). $|(\\mathbf{A}\\times\\mathbf{B})\\cdot\\mathbf{C}|$ is the parallelepiped volume ($0$ if coplanar)."
+        },
+        {
+          "id": "VKT5",
+          "type": "recall",
+          "ask": "Displacement ($\\Delta x$) vs. distance traveled ($d$)",
+          "reveal": "Displacement $\\Delta x = x_2 - x_1 = \\int v\\,dt$ is the signed net change in position; distance $d = \\int |v|\\,dt$ is the positive total path length covered. They agree in magnitude only when motion never reverses."
+        },
+        {
+          "id": "VKT6",
+          "type": "recall",
+          "ask": "Graphical slope and area rules connecting $x(t)$, $v(t)$, and $a(t)$",
+          "reveal": "Slopes differentiate ($x \\to v \\to a$): the slope of $x(t)$ is $v(t)$ and the slope of $v(t)$ is $a(t)$. Signed areas integrate ($a \\to v \\to x$): the area under $a(t)$ is $\\Delta v$ and the signed area under $v(t)$ is $\\Delta x$."
+        },
+        {
+          "id": "VKT7",
+          "type": "recall",
+          "ask": "Free fall vs. terminal speed",
+          "reveal": "In ideal free fall (no air drag), all bodies accelerate downward at constant $g$ regardless of mass. In air, upward drag increases with speed until it balances weight $W$, giving zero acceleration and constant downward terminal speed."
+        },
+        {
+          "id": "VKT8",
+          "type": "recall",
+          "ask": "Ideal projectile motion",
+          "reveal": "Two-dimensional motion under uniform downward gravity alone ($a_x = 0$, $a_y = -g$, drag neglected), producing a downward-opening parabola with constant horizontal velocity $V_x = V_0\\cos\\theta$."
+        },
+        {
+          "id": "VKT9",
+          "type": "recall",
+          "ask": "Tangential acceleration ($a_t$) vs. normal (centripetal) acceleration ($a_n$)",
+          "reveal": "Tangential acceleration $a_t = dv/dt$ acts along the path tangent $\\hat{\\mathbf{e}}_t$ and changes speed; normal acceleration $a_n = v^2/\\rho$ points inward along $\\hat{\\mathbf{e}}_n$ toward the center of curvature and changes direction."
+        },
+        {
+          "id": "VKT10",
+          "type": "recall",
+          "ask": "Relative velocity ($\\mathbf{v}_{A/B}$) and meteorological wind direction convention",
+          "reveal": "$\\mathbf{v}_{A/B} = \\mathbf{v}_A - \\mathbf{v}_B$ is the velocity of $A$ measured from translating frame $B$. Meteorology states wind by the direction it blows from, whereas vector addition requires the direction it blows toward ($180^\\circ$ opposite)."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "VKC1",
+          "type": "recall",
+          "ask": "Why does $|\\mathbf{A} + \\mathbf{B}|$ use $+2AB\\cos\\theta$ while $|\\mathbf{A} - \\mathbf{B}|$ uses $-2AB\\cos\\theta$ when $\\theta$ is the tail-to-tail angle?",
+          "reveal": "In head-to-tail addition of $\\mathbf{A}$ and $\\mathbf{B}$, the interior triangle angle opposite the resultant is $180^\\circ - \\theta$, and $-\\cos(180^\\circ - \\theta) = +\\cos\\theta$. For $\\mathbf{A} - \\mathbf{B}$, the triangle directly encloses angle $\\theta$, keeping $-2AB\\cos\\theta$."
+        },
+        {
+          "id": "VKC2",
+          "type": "recall",
+          "ask": "What two angle errors occur when computing a 2D resultant direction or converting a compass bearing?",
+          "reveal": "First, $\\tan^{-1}(R_y/R_x)$ returns values only in $(-90^\\circ, +90^\\circ)$, so you must add $180^\\circ$ whenever $R_x < 0$ (Quadrants II and III). Second, compass bearings measure clockwise from $+y$ (North), so $v_x = v\\sin\\phi$ and $v_y = v\\cos\\phi$, opposite to standard math angles from $+x$."
+        },
+        {
+          "id": "VKC3",
+          "type": "recall",
+          "ask": "Why does plugging $t = 3.0\\text{ s}$ directly into $v_0 t + \\frac{1}{2}at^2$ give the wrong braking distance when $t_{\\text{stop}} = 2.0\\text{ s}$?",
+          "reveal": "The constant-acceleration formula assumes the braking acceleration continues past $v = 0$ and reverses the body backward for the extra $1.0\\text{ s}$. Because friction brakes hold the body at rest once $v = 0$, you must cap time at $t_{\\text{stop}} = v_0/|a|$ and use $d = v_0^2/(2|a|)$."
+        },
+        {
+          "id": "VKC4",
+          "type": "recall",
+          "ask": "At the highest point of a projectile trajectory, what are the velocity and acceleration?",
+          "reveal": "Vertical velocity is zero ($V_y = 0$), but total speed is nonzero ($V = V_x = V_0\\cos\\theta$) unless launched straight up, and acceleration remains $g$ downward (never zero)."
+        },
+        {
+          "id": "VKC5",
+          "type": "recall",
+          "ask": "How do mass, complementary launch angles ($\\theta$ and $90^\\circ - \\theta$), and air drag affect level-ground projectile motion?",
+          "reveal": "Ideal range depends only on $V_0$, $\\theta$, and $g$, never on mass. Complementary angles produce the same level range because $\\sin[2(90^\\circ - \\theta)] = \\sin 2\\theta$, though the steeper angle reaches greater height and flight time. Real air drag lowers speed, maximum height, and range."
+        },
+        {
+          "id": "VKC6",
+          "type": "recall",
+          "ask": "Why does $R = V_0^2\\sin 2\\theta / g$ fail for cliff shots, and what angle convention must be checked on inclined-plane projectile problems?",
+          "reveal": "$R = V_0^2\\sin 2\\theta / g$ requires $y = 0$ (equal launch and landing elevations); cliff shots land at $y = -h$ and require the full quadratic in $t$ or trajectory equation. On inclines, check whether the given angle is horizontal ($\\alpha$) or slope-referenced ($\\theta_{\\text{slope}}$), since $\\alpha = \\theta_{\\text{slope}} + \\beta$ upslope and $\\alpha = \\theta_{\\text{slope}} - \\beta$ downslope."
+        },
+        {
+          "id": "VKC7",
+          "type": "recall",
+          "ask": "Is the acceleration of a body in uniform circular motion zero? Why is $a_t = V/t$ generally wrong?",
+          "reveal": "No: constant speed sets $a_t = dv/dt = 0$, but the turning velocity vector produces nonzero inward normal acceleration $a_n = v^2/r$. Also, $a_t = dv/dt = (V_f - V_0)/t$ for constant $a_t$; $V/t$ holds only when starting from rest ($V_0 = 0$)."
+        },
+        {
+          "id": "VKC8",
+          "type": "recall",
+          "ask": "In a 2D river crossing, how does the minimum-time heading differ from the zero-drift heading, and when is zero drift impossible?",
+          "reveal": "Minimum time aims straight across ($\\theta = 0^\\circ$), giving $t_{\\min} = W/v_{B/W}$ with downstream drift $v_W t_{\\min}$. Zero drift aims upstream at $\\sin\\phi = v_W/v_{B/W}$ and is impossible whenever the current meets or exceeds boat speed ($v_W \\ge v_{B/W}$)."
+        }
+      ]
+    }
+  ]
+}

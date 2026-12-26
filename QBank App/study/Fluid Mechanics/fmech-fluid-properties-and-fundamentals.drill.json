@@ -1,0 +1,754 @@
+{
+  "id": "fmech-fluid-properties-and-fundamentals",
+  "title": "Fluid Properties and Fundamentals",
+  "lesson": "Fluid Properties and Fundamentals",
+  "subject": "Fluid Mechanics",
+  "reviewer": "Fluid Properties and Fundamentals - Reviewer",
+  "solvingGuide": "## Spot it\nLook for mass/volume/SG/API prompts, oil-film shear (plates, inclines, pistons, journal bearings), surface tension (droplets, soap bubbles, capillary tubes), bulk modulus or speed of sound, vapor pressure or suction lift, and poise/stokes unit conversions.\n\n## 3-Minute Steps\n1. Convert all inputs to consistent SI units first (mm to m, L to $\\text{m}^3$, poise to $\\text{Pa}\\cdot\\text{s}$, $^\\circ\\text{C}$ to K, gauge to absolute).\n2. Mass properties: $\\rho = m/V = \\text{SG} \\times 1000$, $\\gamma = \\rho g$, $v = 1/\\rho$; for API oils, $\\text{SG}_{15.6} = 141.5/(131.5 + {}^\\circ\\text{API})$ and $\\text{SG}_t = \\text{SG}_{15.6}[1 - 0.00072(t - 15.6)]$.\n3. Oil films: find radial clearance $h = (D - d)/2$ and surface speed $U = \\omega R$; compute $\\tau = \\mu U/h$, $F = \\tau A$, $T = F R$, and $P = F U = T\\omega$.\n4. Surface tension: match geometry ($4\\sigma/d$ droplet, $8\\sigma/d$ soap bubble, $2\\sigma/d$ jet; $h = 4\\sigma\\cos\\theta/(\\gamma d)$ tube).\n5. Compressibility and suction lift: $\\Delta V/V = -\\Delta p/E_v$, $c = \\sqrt{E_v/\\rho}$ (liquid) or $\\sqrt{kRT}$ (gas), $h_{\\max} = (p_{\\text{atm}} - p_v)/\\gamma$, and $\\text{Ca} = (p - p_v)/(\\frac{1}{2}\\rho V^2)$.\n\n## Traps\n- Using diametral clearance instead of radial clearance $h = (D - d)/2$ halves the shear stress.\n- Using gauge pressure instead of absolute pressure in gas bulk modulus ($E_v = p$ or $kp$) or vapor pressure.\n- Confusing droplet ($4\\sigma/d$, 1 surface) with soap bubble ($8\\sigma/d$, 2 surfaces), or mixing radius $R$ with diameter $d$.\n- Mixing poise ($1\\text{ Pa}\\cdot\\text{s} = 10\\text{ P} = 1000\\text{ cP}$) with stokes ($1\\text{ m}^2/\\text{s} = 10^4\\text{ St} = 10^6\\text{ cSt}$).\n- Using $\\rho = 1000\\text{ kg/m}^3$ for hot water in suction-lift problems instead of the stated temperature density.\n\n## Sanity check\n- Oils have SG 0.8 to 0.95; water is 1.0 ($\\gamma = 9.81\\text{ kN/m}^3$); mercury is 13.6.\n- Water at $20^\\circ\\text{C}$: $\\mu \\approx 1\\text{ cP}$, $\\nu \\approx 1\\text{ cSt}$, $c \\approx 1480\\text{ m/s}$, $h \\approx 30\\text{ mm}$ in a 1 mm clean glass tube.\n- Air at $20^\\circ\\text{C}$: $\\rho \\approx 1.20\\text{ kg/m}^3$, $c \\approx 343\\text{ m/s}$; incompressible gas flow requires $\\text{Ma} < 0.3$.\n- Maximum suction lift of water at sea level must be under 10.33 m.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "FPF1",
+          "type": "recall",
+          "ask": "Density $\\rho$, specific weight $\\gamma$, specific volume $v$, and specific gravity $\\text{SG}$",
+          "reveal": "$$\\rho = \\frac{m}{V}, \\quad \\gamma = \\frac{W}{V} = \\rho g, \\quad v = \\frac{1}{\\rho}, \\quad \\text{SG} = \\frac{\\rho}{\\rho_w} = \\frac{\\gamma}{\\gamma_w}$$ with standard board water $\\rho_w = 1000\\text{ kg/m}^3$ and $\\gamma_w = 9.81\\text{ kN/m}^3$."
+        },
+        {
+          "id": "FPF2",
+          "type": "recall",
+          "ask": "API gravity to specific gravity conversion and petroleum temperature correction (in $^\\circ\\text{C}$)",
+          "reveal": "$$\\text{SG}_{15.6} = \\frac{141.5}{131.5 + {}^\\circ\\text{API}}, \\qquad \\text{SG}_t = \\text{SG}_{15.6}\\,[1 - 0.00072(t - 15.6)]$$ with $t$ in $^\\circ\\text{C}$ (English form uses $1 - 0.0004(t - 60)$ for $t$ in $^\\circ\\text{F}$)."
+        },
+        {
+          "id": "FPF3",
+          "type": "recall",
+          "ask": "Baume gravity formulas for liquids lighter than water and heavier than water",
+          "reveal": "Lighter than water: $$^\\circ\\text{B\\'e} = \\frac{140}{\\text{SG}} - 130$$ Heavier than water: $$^\\circ\\text{B\\'e} = 145 - \\frac{145}{\\text{SG}}$$"
+        },
+        {
+          "id": "FPF4",
+          "type": "recall",
+          "ask": "Ideal-gas density and specific weight",
+          "reveal": "$$\\rho = \\frac{p}{RT}, \\qquad \\gamma = \\rho g$$ with absolute pressure $p$ (Pa or kPa), absolute temperature $T$ (K), and gas constant $R$ ($0.287\\text{ kJ/(kg}\\cdot\\text{K)}$ or $287\\text{ J/(kg}\\cdot\\text{K)}$ for air)."
+        },
+        {
+          "id": "FPF5",
+          "type": "recall",
+          "ask": "Bulk modulus of elasticity $E_v$, compressibility $\\beta$, finite liquid volume change, and ideal-gas $E_v$",
+          "reveal": "$$E_v = -V\\frac{dp}{dV} = \\rho\\frac{dp}{d\\rho}, \\quad \\beta = \\frac{1}{E_v}, \\quad \\frac{\\Delta V}{V} \\approx -\\frac{\\Delta p}{E_v}$$ For an ideal gas (absolute $p$): $E_v = p$ (isothermal) and $E_v = kp$ (isentropic)."
+        },
+        {
+          "id": "FPF6",
+          "type": "recall",
+          "ask": "Speed of sound $c$ in a liquid (SI and English) and in an ideal gas, plus Mach number $\\text{Ma}$",
+          "reveal": "$$c = \\sqrt{\\frac{E_v}{\\rho}} \\text{ (liquid SI)}, \\quad c = \\sqrt{\\frac{E_v g_c}{\\rho}} \\text{ (liquid English)}, \\quad c = \\sqrt{kRT} \\text{ (ideal gas)}, \\quad \\text{Ma} = \\frac{V}{c}$$"
+        },
+        {
+          "id": "FPF7",
+          "type": "recall",
+          "ask": "Newton's law of viscosity, linear-profile shear force, kinematic viscosity $\\nu$, and CGS conversions",
+          "reveal": "$$\\tau = \\mu\\frac{du}{dy}, \\quad F = \\mu A\\frac{U}{h}, \\quad \\nu = \\frac{\\mu}{\\rho}$$ Conversions: $1\\text{ Pa}\\cdot\\text{s} = 10\\text{ P} = 1000\\text{ cP}$, $1\\text{ m}^2/\\text{s} = 10^4\\text{ St} = 10^6\\text{ cSt}$, and $1\\text{ lbf}\\cdot\\text{s/ft}^2 = 47.88\\text{ Pa}\\cdot\\text{s}$."
+        },
+        {
+          "id": "FPF8",
+          "type": "recall",
+          "ask": "Shear stress, torque, and power loss in a concentric journal bearing (radius $R$, length $L$, radial clearance $c$, speed $\\omega$)",
+          "reveal": "$$\\tau = \\frac{\\mu \\omega R}{c}, \\qquad T = \\tau(2\\pi R L)R = \\frac{2\\pi \\mu \\omega R^3 L}{c}, \\qquad P = T\\omega$$ where $\\omega = 2\\pi N/60$ in rad/s."
+        },
+        {
+          "id": "FPF9",
+          "type": "recall",
+          "ask": "Power-law and Bingham plastic non-Newtonian shear stress and apparent viscosity $\\mu_a$",
+          "reveal": "Power law: $$\\tau = K\\left(\\frac{du}{dy}\\right)^n, \\quad \\mu_a = K\\left(\\frac{du}{dy}\\right)^{n-1}$$ Bingham plastic: $$\\tau = \\tau_y + \\mu_p\\frac{du}{dy}, \\quad \\mu_a = \\frac{\\tau}{du/dy}$$"
+        },
+        {
+          "id": "FPF10",
+          "type": "recall",
+          "ask": "Excess internal pressure $\\Delta p$ due to surface tension $\\sigma$ in a droplet, a soap bubble, and a cylindrical jet (diameter $d$)",
+          "reveal": "Droplet (1 surface): $$\\Delta p = \\frac{4\\sigma}{d}$$ Soap bubble (2 surfaces): $$\\Delta p = \\frac{8\\sigma}{d}$$ Cylindrical jet (1 surface): $$\\Delta p = \\frac{2\\sigma}{d}$$"
+        },
+        {
+          "id": "FPF11",
+          "type": "recall",
+          "ask": "Capillary rise or depression $h$ in a circular tube of diameter $d$ and between parallel plates spaced $t$ apart",
+          "reveal": "Circular tube: $$h = \\frac{4\\sigma\\cos\\theta}{\\gamma d}$$ Parallel plates: $$h = \\frac{2\\sigma\\cos\\theta}{\\gamma t}$$ with $\\sigma$ in N/m, $\\gamma$ in $\\text{N/m}^3$, and $d, t$ in m."
+        },
+        {
+          "id": "FPF12",
+          "type": "recall",
+          "ask": "Theoretical maximum suction lift $h_{\\max}$ and cavitation number $\\text{Ca}$",
+          "reveal": "$$h_{\\max} = \\frac{p_{\\text{atm}} - p_v}{\\gamma}, \\qquad \\text{Ca} = \\frac{p - p_v}{\\frac{1}{2}\\rho V^2}$$ using absolute pressures $p_{\\text{atm}}, p, p_v$ and liquid specific weight $\\gamma$ at the operating temperature."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "FPP1",
+          "type": "numeric",
+          "vars": {
+            "api": {
+              "min": 24,
+              "max": 42,
+              "step": 1
+            },
+            "t": {
+              "min": 25,
+              "max": 55,
+              "step": 5
+            },
+            "mdot": {
+              "min": 0.15,
+              "max": 0.6,
+              "step": 0.05
+            }
+          },
+          "calc": {
+            "sg15": "141.5 / (131.5 + api)",
+            "cf": "1 - 0.00072 * (t - 15.6)",
+            "sg_t": "sg15 * cf",
+            "rho_t": "sg_t * 1000",
+            "m_day": "mdot * 86400",
+            "V_day": "m_day / rho_t"
+          },
+          "ensure": [
+            "sg_t > 0.70",
+            "sg_t < 0.96",
+            "V_day > 5",
+            "V_day < 100"
+          ],
+          "stem": "A diesel engine burns fuel oil rated at {{api}} $^\\circ\\text{API}$ at a steady mass rate of {{mdot:2}} kg/s. The fuel in the day tank is kept at {{t}} $^\\circ\\text{C}$. Take standard water density as $1000\\text{ kg/m}^3$.",
+          "parts": [
+            {
+              "ask": "Find the specific gravity of the fuel oil at $15.6^\\circ\\text{C}$ and at {{t}} $^\\circ\\text{C}$.",
+              "hint": "$\\text{SG}_{15.6} = 141.5/(131.5 + {}^\\circ\\text{API})$ and $\\text{SG}_t = \\text{SG}_{15.6}[1 - 0.00072(t - 15.6)]$.",
+              "work": "$\\text{SG}_{15.6} = 141.5/(131.5 + {{api}}) = {{sg15:4}}$; $\\text{SG}_{t} = {{sg15:4}}[1 - 0.00072({{t}} - 15.6)] = {{sg_t:4}}$.",
+              "answers": [
+                {
+                  "label": "SG at 15.6 C",
+                  "value": "sg15",
+                  "unit": "",
+                  "dp": 4
+                },
+                {
+                  "label": "SG at t",
+                  "value": "sg_t",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find the day-tank volume needed for one 24-hour day in $\\text{m}^3$.",
+              "hint": "Compute daily mass $m = \\dot{m}(86{,}400\\text{ s})$ and divide by $\\rho_t = 1000\\,\\text{SG}_t$.",
+              "work": "$m = ({{mdot:2}})(86{,}400) = {{m_day:0}}\\text{ kg}$; $V = {{m_day:0}}/{{rho_t:1}} = {{V_day:2}}\\text{ m}^3$.",
+              "answers": [
+                {
+                  "label": "V_day",
+                  "value": "V_day",
+                  "unit": "m^3",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FPP2",
+          "type": "numeric",
+          "vars": {
+            "V1": {
+              "min": 1.0,
+              "max": 4.5,
+              "step": 0.25
+            },
+            "p1_kpa": {
+              "pick": [
+                100,
+                120,
+                150,
+                200
+              ]
+            },
+            "p2_mpa": {
+              "min": 12,
+              "max": 32,
+              "step": 2
+            },
+            "Ev_gpa": {
+              "pick": [
+                2.1,
+                2.15,
+                2.18,
+                2.2,
+                2.25
+              ]
+            },
+            "rho1": {
+              "pick": [
+                998.0,
+                998.2,
+                999.0,
+                1000.0
+              ]
+            }
+          },
+          "calc": {
+            "dp_mpa": "p2_mpa - p1_kpa / 1000",
+            "dV": "-V1 * dp_mpa / (Ev_gpa * 1000)",
+            "rho2": "rho1 / (1 + dV / V1)"
+          },
+          "ensure": [
+            "dV < -0.004",
+            "dV > -0.10",
+            "rho2 > rho1"
+          ],
+          "stem": "A volume of {{V1:2}} $\\text{m}^3$ of water (initial density $\\rho_1 = {{rho1:1}}\\text{ kg/m}^3$, bulk modulus $E_v = {{Ev_gpa:2}}\\text{ GPa}$) is pressurized from {{p1_kpa}} kPa to {{p2_mpa}} MPa.",
+          "parts": [
+            {
+              "ask": "Find the volume change $\\Delta V$ in $\\text{m}^3$ (include the negative sign for compression).",
+              "hint": "$\\Delta V = -V_1\\,\\Delta p / E_v$ with $\\Delta p$ and $E_v$ in the same pressure units.",
+              "work": "$\\Delta p = {{p2_mpa}} - {{p1_kpa}}/1000 = {{dp_mpa:3}}\\text{ MPa}$; $\\Delta V = -({{V1:2}})({{dp_mpa:3}})/({{Ev_gpa:2}}\\times 1000) = {{dV:5}}\\text{ m}^3$.",
+              "answers": [
+                {
+                  "label": "Delta V",
+                  "value": "dV",
+                  "unit": "m^3",
+                  "dp": 4,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the final density $\\rho_2$ in $\\text{kg/m}^3$.",
+              "hint": "Mass is constant: $\\rho_2 = \\rho_1 / (1 + \\Delta V / V_1)$.",
+              "work": "$\\rho_2 = {{rho1:1}} / (1 + ({{dV:5}})/{{V1:2}}) = {{rho2:1}}\\text{ kg/m}^3$.",
+              "answers": [
+                {
+                  "label": "rho_2",
+                  "value": "rho2",
+                  "unit": "kg/m^3",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FPP3",
+          "type": "numeric",
+          "vars": {
+            "T_c": {
+              "min": -10,
+              "max": 45,
+              "step": 5
+            },
+            "V": {
+              "min": 60,
+              "max": 300,
+              "step": 10
+            }
+          },
+          "calc": {
+            "T_k": "T_c + 273.15",
+            "c": "sqrt(1.4 * 287 * T_k)",
+            "Ma": "V / c"
+          },
+          "ensure": [
+            "c > 310",
+            "c < 370",
+            "Ma > 0.15",
+            "Ma < 1.0"
+          ],
+          "stem": "Air ($k = 1.4$, $R = 287\\text{ J/(kg}\\cdot\\text{K)}$) at {{T_c}} $^\\circ\\text{C}$ flows past a body at a speed of {{V}} m/s.",
+          "parts": [
+            {
+              "ask": "Find the local speed of sound $c$ in m/s.",
+              "hint": "Convert temperature to kelvin first, then use $c = \\sqrt{kRT}$.",
+              "work": "$T = {{T_c}} + 273.15 = {{T_k:2}}\\text{ K}$; $c = \\sqrt{1.4(287)({{T_k:2}})} = {{c:1}}\\text{ m/s}$.",
+              "answers": [
+                {
+                  "label": "c",
+                  "value": "c",
+                  "unit": "m/s",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the Mach number $\\text{Ma}$ of the flow.",
+              "hint": "$\\text{Ma} = V / c$.",
+              "work": "$\\text{Ma} = {{V}} / {{c:1}} = {{Ma:3}}$.",
+              "answers": [
+                {
+                  "label": "Ma",
+                  "value": "Ma",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FPP4",
+          "type": "numeric",
+          "vars": {
+            "mu_p": {
+              "min": 0.6,
+              "max": 7.4,
+              "step": 0.2
+            },
+            "sg": {
+              "min": 0.78,
+              "max": 0.96,
+              "step": 0.02
+            }
+          },
+          "calc": {
+            "mu_pas": "mu_p * 0.1",
+            "rho": "sg * 1000",
+            "nu_si": "mu_pas / rho",
+            "nu_cst": "nu_si * 1000000"
+          },
+          "ensure": [
+            "nu_cst > 50",
+            "nu_cst < 1200"
+          ],
+          "stem": "A lubricating oil has a specific gravity of {{sg:2}} and a dynamic viscosity of {{mu_p:1}} poise (P).",
+          "parts": [
+            {
+              "ask": "Find the dynamic viscosity $\\mu$ in $\\text{Pa}\\cdot\\text{s}$.",
+              "hint": "$1\\text{ Pa}\\cdot\\text{s} = 10\\text{ P}$, so multiply poise by $0.1$.",
+              "work": "$\\mu = {{mu_p:1}} \\times 0.1 = {{mu_pas:2}}\\text{ Pa}\\cdot\\text{s}$.",
+              "answers": [
+                {
+                  "label": "mu",
+                  "value": "mu_pas",
+                  "unit": "Pa*s",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the kinematic viscosity $\\nu$ in centistokes (cSt).",
+              "hint": "$\\nu = \\mu / \\rho$ in $\\text{m}^2/\\text{s}$, and $1\\text{ m}^2/\\text{s} = 10^6\\text{ cSt}$.",
+              "work": "$\\rho = {{sg:2}} \\times 1000 = {{rho:0}}\\text{ kg/m}^3$; $\\nu = ({{mu_pas:2}}/{{rho:0}}) \\times 10^6 = {{nu_cst:1}}\\text{ cSt}$.",
+              "answers": [
+                {
+                  "label": "nu",
+                  "value": "nu_cst",
+                  "unit": "cSt",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FPP5",
+          "type": "numeric",
+          "vars": {
+            "m": {
+              "min": 6,
+              "max": 24,
+              "step": 2
+            },
+            "s": {
+              "min": 0.12,
+              "max": 0.27,
+              "step": 0.03
+            },
+            "theta": {
+              "pick": [
+                15,
+                20,
+                25,
+                30,
+                35,
+                40
+              ]
+            },
+            "mu": {
+              "min": 0.2,
+              "max": 1.0,
+              "step": 0.1
+            },
+            "h_mm": {
+              "min": 0.2,
+              "max": 0.9,
+              "step": 0.1
+            }
+          },
+          "calc": {
+            "W_slope": "m * 9.81 * sind(theta)",
+            "A": "s ^ 2",
+            "tau": "W_slope / A",
+            "V": "tau * (h_mm / 1000) / mu"
+          },
+          "ensure": [
+            "V > 0.2",
+            "V < 15.0"
+          ],
+          "stem": "A {{m}} kg block with a square base {{s:2}} m on a side slides down an incline at {{theta}}$^\\circ$ to the horizontal on a thin oil film of viscosity $\\mu = {{mu:1}}\\text{ Pa}\\cdot\\text{s}$ and thickness {{h_mm:1}} mm. Assume a linear velocity profile and $g = 9.81\\text{ m/s}^2$.",
+          "parts": [
+            {
+              "ask": "Find the shear stress $\\tau$ in the oil film at steady speed, in Pa.",
+              "hint": "At constant speed, $W\\sin\\theta = \\tau A$ with $A = s^2$.",
+              "work": "$W\\sin\\theta = ({{m}})(9.81)\\sin({{theta}}^\\circ) = {{W_slope:2}}\\text{ N}$; $A = ({{s:2}})^2 = {{A:4}}\\text{ m}^2$; $\\tau = {{W_slope:2}}/{{A:4}} = {{tau:1}}\\text{ Pa}$.",
+              "answers": [
+                {
+                  "label": "tau",
+                  "value": "tau",
+                  "unit": "Pa",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the terminal (steady) sliding speed $V$ of the block in m/s.",
+              "hint": "$V = \\tau h / \\mu$ with $h$ in metres.",
+              "work": "$V = ({{tau:1}})({{h_mm:1}}\\times 10^{-3}) / {{mu:1}} = {{V:2}}\\text{ m/s}$.",
+              "answers": [
+                {
+                  "label": "V",
+                  "value": "V",
+                  "unit": "m/s",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FPP6",
+          "type": "numeric",
+          "vars": {
+            "d_mm": {
+              "min": 40,
+              "max": 100,
+              "step": 10
+            },
+            "L_mm": {
+              "min": 50,
+              "max": 130,
+              "step": 10
+            },
+            "N": {
+              "min": 600,
+              "max": 2100,
+              "step": 150
+            },
+            "c_mm": {
+              "min": 0.1,
+              "max": 0.35,
+              "step": 0.05
+            },
+            "mu": {
+              "min": 0.03,
+              "max": 0.1,
+              "step": 0.01
+            }
+          },
+          "calc": {
+            "R": "d_mm / 2000",
+            "L": "L_mm / 1000",
+            "c": "c_mm / 1000",
+            "omega": "N * 2 * pi / 60",
+            "V": "omega * R",
+            "tau": "mu * V / c",
+            "A": "2 * pi * R * L",
+            "T": "tau * A * R",
+            "P": "T * omega"
+          },
+          "ensure": [
+            "T > 0.05",
+            "T < 20.0",
+            "P > 5",
+            "P < 2500"
+          ],
+          "stem": "A {{d_mm}} mm diameter shaft rotates at {{N}} rpm inside a concentric journal bearing {{L_mm}} mm long. The radial clearance is {{c_mm:2}} mm and the lubricating oil has $\\mu = {{mu:2}}\\text{ Pa}\\cdot\\text{s}$. Assume a linear velocity profile in the film.",
+          "parts": [
+            {
+              "ask": "Find the viscous resisting torque $T$ in $\\text{N}\\cdot\\text{m}$.",
+              "hint": "$\\omega = 2\\pi N/60$, $\\tau = \\mu\\omega R/c$, $A = 2\\pi R L$, and $T = \\tau A R$.",
+              "work": "$\\omega = {{omega:2}}\\text{ rad/s}$, $V = {{V:3}}\\text{ m/s}$, $\\tau = {{tau:1}}\\text{ Pa}$, $A = {{A:5}}\\text{ m}^2$, $T = ({{tau:1}})({{A:5}})({{R:3}}) = {{T:3}}\\text{ N}\\cdot\\text{m}$.",
+              "answers": [
+                {
+                  "label": "T",
+                  "value": "T",
+                  "unit": "N*m",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the power lost to fluid friction $P$ in W.",
+              "hint": "$P = T\\omega$.",
+              "work": "$P = ({{T:3}})({{omega:2}}) = {{P:1}}\\text{ W}$.",
+              "answers": [
+                {
+                  "label": "P",
+                  "value": "P",
+                  "unit": "W",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FPP7",
+          "type": "numeric",
+          "vars": {
+            "d_drop_mm": {
+              "min": 0.6,
+              "max": 3.0,
+              "step": 0.2
+            },
+            "d_tube_mm": {
+              "min": 1.0,
+              "max": 4.0,
+              "step": 0.25
+            }
+          },
+          "calc": {
+            "sigma": "0.0728",
+            "gamma": "9790",
+            "dp_drop": "4 * sigma / (d_drop_mm / 1000)",
+            "h_mm": "(4 * sigma / (gamma * (d_tube_mm / 1000))) * 1000"
+          },
+          "ensure": [
+            "dp_drop > 50",
+            "h_mm > 5",
+            "h_mm < 35"
+          ],
+          "stem": "Take water at $20^\\circ\\text{C}$ with surface tension $\\sigma = 0.0728\\text{ N/m}$, specific weight $\\gamma = 9.790\\text{ kN/m}^3$, and contact angle $\\theta = 0^\\circ$ on clean glass.",
+          "parts": [
+            {
+              "ask": "Find the excess internal pressure $\\Delta p$ inside a spherical water droplet of diameter {{d_drop_mm:1}} mm, in Pa.",
+              "hint": "A droplet has 1 surface: $\\Delta p = 4\\sigma / d$.",
+              "work": "$\\Delta p = 4(0.0728)/({{d_drop_mm:1}}\\times 10^{-3}) = {{dp_drop:1}}\\text{ Pa}$.",
+              "answers": [
+                {
+                  "label": "Delta p",
+                  "value": "dp_drop",
+                  "unit": "Pa",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the capillary rise $h$ of water in a clean glass tube of diameter {{d_tube_mm:2}} mm, in mm.",
+              "hint": "$h = 4\\sigma\\cos\\theta / (\\gamma d)$ with $\\gamma$ in $\\text{N/m}^3$ and $d$ in m.",
+              "work": "$h = 4(0.0728)(1) / (9790 \\times {{d_tube_mm:2}}\\times 10^{-3}) \\times 1000 = {{h_mm:1}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "h",
+                  "value": "h_mm",
+                  "unit": "mm",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FPP8",
+          "type": "numeric",
+          "vars": {
+            "p_atm": {
+              "pick": [
+                84.56,
+                90.0,
+                95.0,
+                100.0,
+                101.325
+              ]
+            },
+            "p_v": {
+              "pick": [
+                2.339,
+                7.385,
+                19.95,
+                31.51
+              ]
+            },
+            "p_loc": {
+              "min": 55,
+              "max": 120,
+              "step": 5
+            },
+            "V": {
+              "min": 12,
+              "max": 24,
+              "step": 2
+            }
+          },
+          "calc": {
+            "rho": "998",
+            "gamma_kn": "rho * 9.81 / 1000",
+            "h_max": "(p_atm - p_v) / gamma_kn",
+            "Ca": "(p_loc - p_v) * 1000 / (0.5 * rho * V ^ 2)"
+          },
+          "ensure": [
+            "h_max > 4.0",
+            "p_loc > p_v + 15",
+            "Ca > 0.10",
+            "Ca < 2.0"
+          ],
+          "stem": "Water ($\\rho = 998\\text{ kg/m}^3$, vapor pressure $p_v = {{p_v:3}}\\text{ kPa}$ abs) is handled at an atmospheric pressure of {{p_atm:3}} kPa abs. In a test section of the piping, the undisturbed water flows at {{V}} m/s where the local absolute pressure is {{p_loc}} kPa. Take $g = 9.81\\text{ m/s}^2$.",
+          "parts": [
+            {
+              "ask": "Find the theoretical maximum suction lift $h_{\\max}$ in m.",
+              "hint": "$h_{\\max} = (p_{\\text{atm}} - p_v)/\\gamma$ with $\\gamma = \\rho g / 1000$ in $\\text{kN/m}^3$.",
+              "work": "$\\gamma = (998)(9.81)/1000 = {{gamma_kn:3}}\\text{ kN/m}^3$; $h_{\\max} = ({{p_atm:3}} - {{p_v:3}})/{{gamma_kn:3}} = {{h_max:2}}\\text{ m}$.",
+              "answers": [
+                {
+                  "label": "h_max",
+                  "value": "h_max",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the cavitation number $\\text{Ca}$ in the test section.",
+              "hint": "$\\text{Ca} = (p - p_v)/(\\frac{1}{2}\\rho V^2)$ with pressures in Pa.",
+              "work": "$\\text{Ca} = ({{p_loc}} - {{p_v:3}})\\times 1000 / (0.5 \\times 998 \\times {{V}}^2) = {{Ca:3}}$.",
+              "answers": [
+                {
+                  "label": "Ca",
+                  "value": "Ca",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "FPT1",
+          "type": "recall",
+          "ask": "Fluid",
+          "reveal": "A substance that deforms continuously under an applied shear stress, however small. At rest, a fluid cannot sustain a shear stress."
+        },
+        {
+          "id": "FPT2",
+          "type": "recall",
+          "ask": "Continuum hypothesis and Knudsen number ($Kn$)",
+          "reveal": "Treating a fluid as continuous matter without molecular gaps so density and velocity are smooth functions of position. It holds when the Knudsen number $Kn = \\lambda/L < 0.01$ (mean free path $\\lambda$ divided by characteristic length $L$)."
+        },
+        {
+          "id": "FPT3",
+          "type": "recall",
+          "ask": "Ideal (perfect) fluid",
+          "reveal": "An idealized fluid with zero viscosity (no internal friction) and zero compressibility. No real fluid is ideal, but the model is used where viscous effects are small."
+        },
+        {
+          "id": "FPT4",
+          "type": "recall",
+          "ask": "No-slip condition",
+          "reveal": "The physical boundary condition that a real fluid layer in direct contact with a solid surface sticks to it and has zero velocity relative to that surface."
+        },
+        {
+          "id": "FPT5",
+          "type": "recall",
+          "ask": "Hydrometer, Jolly balance, and tensiometer",
+          "reveal": "A hydrometer reads liquid SG where the free surface cuts its stem; a Jolly balance measures the SG of a solid by weighing it in air and in water; a tensiometer measures surface tension by the force needed to detach a ring."
+        },
+        {
+          "id": "FPT6",
+          "type": "recall",
+          "ask": "Viscosity index (VI) and Saybolt Universal Seconds (SSU)",
+          "reveal": "VI is an empirical rating of how little an oil's viscosity changes with temperature (higher VI means less change). SSU is the time in seconds for 60 mL of oil to flow through a standard orifice."
+        },
+        {
+          "id": "FPT7",
+          "type": "recall",
+          "ask": "Apparent viscosity ($\\mu_a$)",
+          "reveal": "The ratio $\\tau/(du/dy)$ at a given shear rate. It is constant for a Newtonian fluid and varies with shear rate for a non-Newtonian fluid."
+        },
+        {
+          "id": "FPT8",
+          "type": "recall",
+          "ask": "Bingham plastic, pseudoplastic, dilatant, thixotropic, and rheopectic fluids",
+          "reveal": "Bingham plastic needs a yield stress $\\tau_y$ before flowing (toothpaste, drilling mud); pseudoplastic thins with shear rate ($n < 1$, paint, ketchup); dilatant thickens with shear rate ($n > 1$, cornstarch-water); thixotropic thins with time under steady shear; rheopectic thickens with time."
+        },
+        {
+          "id": "FPT9",
+          "type": "recall",
+          "ask": "Cohesion, adhesion, surfactant, and contact angle ($\\theta$)",
+          "reveal": "Cohesion is attraction between like liquid molecules; adhesion is attraction between liquid and solid wall molecules; a surfactant lowers surface tension; contact angle $\\theta$ is the angle measured inside the liquid between the liquid surface and the wall ($\\theta < 90^\\circ$ wets, $\\theta > 90^\\circ$ does not wet)."
+        },
+        {
+          "id": "FPT10",
+          "type": "recall",
+          "ask": "Vapor pressure ($p_v$) and cavitation",
+          "reveal": "Vapor pressure is the absolute saturation pressure at which a liquid and its vapor are in equilibrium at a given temperature. Cavitation is the formation of vapor bubbles where local flow pressure drops to $p_v$, followed by their violent collapse where pressure recovers, causing noise, vibration, pitting, and head loss."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "FPC1",
+          "type": "recall",
+          "ask": "Why does the viscosity of a liquid decrease as temperature rises, whereas the viscosity of a gas increases?",
+          "reveal": "In liquids, viscosity comes mainly from cohesive attraction between closely packed molecules, which weakens as temperature rises. In gases, viscosity comes from momentum exchange by molecules colliding across layers, which grows with molecular speed as temperature rises."
+        },
+        {
+          "id": "FPC2",
+          "type": "recall",
+          "ask": "Why is the isothermal bulk modulus of an ideal gas at 100 kPa gauge pressure not equal to 100 kPa?",
+          "reveal": "Gas bulk modulus ($E_v = p$ isothermal, $E_v = kp$ isentropic) uses absolute pressure, not gauge pressure. At 100 kPa gauge and 101.325 kPa atmospheric pressure, $E_v = 201.325\\text{ kPa}$."
+        },
+        {
+          "id": "FPC3",
+          "type": "recall",
+          "ask": "What Mach number limit allows a gas flow to be treated as incompressible, and how does it differ from the subsonic regime?",
+          "reveal": "A gas flow is treated as incompressible for $\\text{Ma} < 0.3$ (density change under about 4.5% since $\\Delta\\rho/\\rho \\approx \\text{Ma}^2/2$). Subsonic flow extends up to $\\text{Ma} < 0.8$ (or $< 1$), so flows between Ma 0.3 and 0.8 are subsonic yet compressible."
+        },
+        {
+          "id": "FPC4",
+          "type": "recall",
+          "ask": "A liquid droplet and a soap bubble have the same diameter and surface tension. Which has the larger excess internal pressure, and by what factor?",
+          "reveal": "The soap bubble has twice the excess internal pressure ($8\\sigma/d$ vs. $4\\sigma/d$) because a thin soap film has two free surfaces (inner and outer) while a droplet has only one."
+        },
+        {
+          "id": "FPC5",
+          "type": "recall",
+          "ask": "Mercury stands lower inside a clean glass capillary tube than outside. What does this tell you about cohesion vs. adhesion, the contact angle $\\theta$, and the sign of $h$?",
+          "reveal": "Cohesion in mercury exceeds its adhesion to glass, so mercury does not wet glass ($\\theta > 90^\\circ$, about $130^\\circ$ to $140^\\circ$). Because $\\cos\\theta < 0$, the formula $h = 4\\sigma\\cos\\theta/(\\gamma d)$ gives a negative $h$, indicating a capillary depression."
+        },
+        {
+          "id": "FPC6",
+          "type": "recall",
+          "ask": "Why can a pump at sea level never lift $20^\\circ\\text{C}$ water more than about 10.1 m on the suction side, no matter how powerful the pump is?",
+          "reveal": "Atmospheric pressure pushes the water up the suction pipe, and the pressure at the top of the column cannot fall below the vapor pressure $p_v$ ($2.339\\text{ kPa}$ at $20^\\circ\\text{C}$) without the water boiling into vapor. Thus $h_{\\max} = (p_{\\text{atm}} - p_v)/\\gamma \\approx 10.1\\text{ m}$."
+        },
+        {
+          "id": "FPC7",
+          "type": "recall",
+          "ask": "In a concentric piston-cylinder or journal bearing, what is the film thickness $h$, and what error happens if you plug in the diametral clearance?",
+          "reveal": "The film thickness is the radial clearance $h = (D - d)/2$, half the difference between bore and shaft diameters. Using the diametral difference doubles $h$ and halves the calculated shear stress, force, torque, and power."
+        },
+        {
+          "id": "FPC8",
+          "type": "recall",
+          "ask": "How does pressure affect kinematic viscosity $\\nu$ in gases vs. liquids, and why is water's $\\nu$ smaller than air's even though water has a much larger $\\mu$?",
+          "reveal": "In gases, $\\mu$ is nearly independent of pressure while $\\rho \\propto p$, so $\\nu = \\mu/\\rho$ decreases inversely with pressure; in liquids, $\\nu$ is nearly independent of pressure. At $20^\\circ\\text{C}$, water is about 55 times higher in $\\mu$ than air but about 830 times denser, making its $\\nu$ about 15 times smaller."
+        }
+      ]
+    }
+  ]
+}

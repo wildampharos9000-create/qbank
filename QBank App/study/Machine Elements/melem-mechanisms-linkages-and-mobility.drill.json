@@ -1,0 +1,771 @@
+{
+  "id": "melem-mechanisms-linkages-and-mobility",
+  "title": "Mechanisms, Linkages and Mobility",
+  "lesson": "Mechanisms, Linkages and Mobility",
+  "subject": "Machine Elements",
+  "reviewer": "Mechanisms, Linkages and Mobility - Reviewer",
+  "solvingGuide": "## Spot it\n- Term questions: link, mechanism, machine, structure, lower vs. higher pair, Grashof/drag-link, instant center.\n- Calculations: Gruebler/Kutzbach mobility, rolling cylinders and chains, Grashof class, quick-return ratio, Scotch yoke/Oldham, toggle, steering, Geneva, dividing head (40:1), and Hooke's joint.\n\n## 3-Minute Steps\n1. Mobility: count frame in $N$, count $k$ links at a pin as $k-1$ joints ($J_1$), cam/gear/slot as $J_2$, then compute $M = 3(N-1) - 2J_1 - J_2$. For $M = 1$ with lower pairs only, $N = \\frac{2}{3}(J_1 + 2)$.\n2. Rolling cylinders: diameters are inversely proportional to speed ($D \\propto 1/N$). External contact: $C = (D_1 + D_2)/2$; internal (same direction): $C = (D_2 - D_1)/2$; chained row A-B-C: $C_{AC} = r_A + 2r_B + r_C$.\n3. Grashof: sort $s \\le p \\le q \\le l$ and test $s + l \\le p + q$. If $s + l < p + q$, frame adjacent to $s$ is crank-rocker, frame $= s$ is double-crank (drag-link), frame opposite $s$ is double-rocker.\n4. Quick return: slotted lever uses $\\cos(\\alpha/2) = r/d$, Whitworth uses $\\cos(\\alpha/2) = d/r$, and $Q = (360^\\circ - \\alpha)/\\alpha$.\n5. Special mechanisms: Hooke's joint $n_{2,\\max} = n_1/\\cos\\beta$, $n_{2,\\min} = n_1\\cos\\beta$, fluctuation $= n_1\\sin\\beta\\tan\\beta$; Geneva $\\lambda = \\sin(\\pi/n)$, $(\\omega_2/\\omega_1)_{\\max} = \\lambda/(1-\\lambda)$; steering $\\cot\\delta_o - \\cot\\delta_i = b/\\ell$; toggle $P = F/(2\\tan\\alpha)$.\n\n## Traps\n- Leaving the frame out of $N$ lowers $M$ by 3; a 3-link pin is 2 joints, not 1.\n- Forgetting the middle cylinder diameter in a 3-cylinder chain.\n- Using speed ratio directly as diameter ratio instead of inverting it (faster wheel is smaller).\n- Assuming $M = 0$ always means a rigid structure (equal parallel cranks move due to redundant constraint).\n- Confusing crank-and-slotted-lever (shaper, $r < d$) with Whitworth (slotter, $d < r$).\n\n## Sanity check\n- Four-bar and slider-crank have $M = 1$; five-bar has $M = 2$; truss has $M = 0$.\n- Quick-return ratio $Q > 1$ (typical board shaper value is 3:2, $\\alpha = 144^\\circ$).\n- Outer steering angle $\\delta_o$ is always smaller than inner steering angle $\\delta_i$.\n- Hooke's joint speed fluctuation is about 12.4% at $\\beta = 20^\\circ$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "MLM1F1",
+          "type": "recall",
+          "ask": "Gruebler's equation for the mobility $M$ of a planar mechanism",
+          "reveal": "$$M = 3(N - 1) - 2J_1 - J_2$$ where $N$ is the number of links (frame included), $J_1$ is the number of one-freedom (lower) joints, and $J_2$ is the number of two-freedom (higher) joints."
+        },
+        {
+          "id": "MLM1F2",
+          "type": "recall",
+          "ask": "Kutzbach's equation for the mobility $M$ of a spatial mechanism",
+          "reveal": "$$M = 6(N - 1) - 5J_1 - 4J_2 - 3J_3 - 2J_4 - J_5$$ where $N$ includes the frame and $J_k$ is the number of joints permitting $k$ degrees of freedom."
+        },
+        {
+          "id": "MLM1F3",
+          "type": "recall",
+          "ask": "Link-joint relation for a closed planar $M = 1$ mechanism with all lower pairs, and total instant centers for $N$ links",
+          "reveal": "$$J = \\frac{3}{2}N - 2 \\quad \\text{or} \\quad N = \\frac{2}{3}(J + 2)$$ and the number of instant centers is $$N_{\\text{ic}} = \\frac{N(N - 1)}{2}$$"
+        },
+        {
+          "id": "MLM1F4",
+          "type": "recall",
+          "ask": "Pure rolling contact speed ratio, external/internal center distances, and 3-cylinder chain span $C_{AC}$",
+          "reveal": "$$\\frac{N_1}{N_2} = \\frac{D_2}{D_1}, \\qquad C_{\\text{ext}} = \\frac{D_1 + D_2}{2}, \\qquad C_{\\text{int}} = \\frac{D_2 - D_1}{2}, \\qquad C_{AC} = r_A + 2r_B + r_C$$"
+        },
+        {
+          "id": "MLM1F5",
+          "type": "recall",
+          "ask": "Grashof's law condition for continuous relative rotation in a planar four-bar linkage",
+          "reveal": "$$s + l \\le p + q$$ where $s$ is the shortest link, $l$ is the longest link, and $p, q$ are the two intermediate link lengths."
+        },
+        {
+          "id": "MLM1F6",
+          "type": "recall",
+          "ask": "Quick-return time ratio $Q$ and return-stroke crank angle $\\alpha$ for crank-and-slotted-lever and Whitworth mechanisms",
+          "reveal": "$$Q = \\frac{360^\\circ - \\alpha}{\\alpha}, \\qquad \\cos\\frac{\\alpha}{2} = \\frac{r}{d}\\ (\\text{slotted lever}), \\qquad \\cos\\frac{\\alpha}{2} = \\frac{d}{r}\\ (\\text{Whitworth})$$ where $r$ is the crank radius and $d$ is the fixed center distance."
+        },
+        {
+          "id": "MLM1F7",
+          "type": "recall",
+          "ask": "Stroke and time ratio $Q$ of an offset slider-crank mechanism (crank $r$, rod $l$, offset $e$)",
+          "reveal": "$$\\text{stroke} = \\sqrt{(l + r)^2 - e^2} - \\sqrt{(l - r)^2 - e^2}, \\qquad Q = \\frac{180^\\circ + \\delta}{180^\\circ - \\delta}$$ where $\\delta = \\arcsin\\left(\\frac{e}{l - r}\\right) - \\arcsin\\left(\\frac{e}{l + r}\\right)$. For an in-line slider-crank ($e = 0$), $\\text{stroke} = 2r$."
+        },
+        {
+          "id": "MLM1F8",
+          "type": "recall",
+          "ask": "Scotch yoke peak velocity and acceleration, and Oldham coupling peak disc sliding speed",
+          "reveal": "Scotch yoke: $v_{\\max} = r\\omega$ and $a_{\\max} = r\\omega^2$ (simple harmonic motion $x = r\\cos\\theta$). Oldham coupling: $v_{\\max} = \\omega e$, where $e$ is the parallel shaft offset."
+        },
+        {
+          "id": "MLM1F9",
+          "type": "recall",
+          "ask": "Toggle mechanism output force $P$ and mechanical advantage for knee load $F$ at link angle $\\alpha$",
+          "reveal": "$$P = \\frac{F}{2\\tan\\alpha}, \\qquad \\text{MA} = \\frac{P}{F} = \\frac{1}{2\\tan\\alpha}$$"
+        },
+        {
+          "id": "MLM1F10",
+          "type": "recall",
+          "ask": "Fundamental condition for correct steering and rear-axle center turning radius $R$",
+          "reveal": "$$\\cot\\delta_o - \\cot\\delta_i = \\frac{b}{\\ell}, \\qquad R = \\frac{\\ell}{\\tan\\delta_i} + \\frac{b}{2}$$ where $\\delta_i, \\delta_o$ are inner and outer front-wheel steering angles, $b$ is pivot spacing, and $\\ell$ is wheelbase."
+        },
+        {
+          "id": "MLM1F11",
+          "type": "recall",
+          "ask": "External Geneva wheel crank radius $a$, slot-bottom distance $b$, indexing time fraction, and max speed ratio (for $n$ slots, center distance $C$)",
+          "reveal": "With $\\lambda = \\sin(\\pi/n)$: $$a = C\\sin\\frac{\\pi}{n}, \\quad b = C\\cos\\frac{\\pi}{n}, \\quad \\frac{t_{\\text{index}}}{t_{\\text{cycle}}} = \\frac{n - 2}{2n}, \\quad \\left(\\frac{\\omega_2}{\\omega_1}\\right)_{\\max} = \\frac{\\lambda}{1 - \\lambda}$$"
+        },
+        {
+          "id": "MLM1F12",
+          "type": "recall",
+          "ask": "Hooke's joint instantaneous speed ratio, max/min driven speeds, and total speed fluctuation (shaft angle $\\beta$)",
+          "reveal": "$$\\frac{\\omega_2}{\\omega_1} = \\frac{\\cos\\beta}{1 - \\cos^2\\theta_1\\sin^2\\beta}, \\quad \\omega_{2,\\max} = \\frac{\\omega_1}{\\cos\\beta}, \\quad \\omega_{2,\\min} = \\omega_1\\cos\\beta, \\quad \\frac{\\omega_{2,\\max} - \\omega_{2,\\min}}{\\omega_1} = \\sin\\beta\\tan\\beta$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "MLM1P1",
+          "type": "numeric",
+          "vars": {
+            "J1": {
+              "pick": [
+                4,
+                7,
+                10,
+                13,
+                16,
+                19,
+                22,
+                25,
+                28,
+                31,
+                34
+              ]
+            }
+          },
+          "calc": {
+            "N": "(2 * (J1 + 2)) / 3",
+            "Nic": "N * (N - 1) / 2"
+          },
+          "ensure": [
+            "N >= 4",
+            "Nic >= 6"
+          ],
+          "stem": "A closed planar mechanism uses only one-freedom lower pairs ($J_2 = 0$) and has $J_1 = {{J1}}$ joints. It is designed to operate as a constrained mechanism with mobility $M = 1$.",
+          "parts": [
+            {
+              "ask": "Find the required number of links $N$ (including the frame).",
+              "hint": "Set $M = 1$ and $J_2 = 0$ in Gruebler's equation: $N = \\frac{2}{3}(J_1 + 2)$.",
+              "work": "$N = \\frac{2}{3}({{J1}} + 2) = {{N:0}}$ links",
+              "answers": [
+                {
+                  "label": "N",
+                  "value": "N",
+                  "unit": "links",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Find the total number of instant centers for this mechanism.",
+              "hint": "$N_{\\text{ic}} = N(N - 1)/2$.",
+              "work": "$N_{\\text{ic}} = ({{N:0}})({{N:0}} - 1)/2 = {{Nic:0}}$",
+              "answers": [
+                {
+                  "label": "N_ic",
+                  "value": "Nic",
+                  "unit": "centers",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MLM1P2",
+          "type": "numeric",
+          "vars": {
+            "rs": {
+              "min": 1.5,
+              "max": 3.5,
+              "step": 0.25
+            },
+            "D1": {
+              "min": 12,
+              "max": 32,
+              "step": 2
+            }
+          },
+          "calc": {
+            "D2": "rs * D1",
+            "Cint": "(D2 - D1) / 2",
+            "Cext": "(D1 + D2) / 2"
+          },
+          "ensure": [
+            "Cint > 2",
+            "Cext < 200"
+          ],
+          "stem": "Two parallel shafts are connected by friction cylinders in pure rolling contact with a speed ratio $N_1/N_2 = {{rs:2}}$. The smaller (faster) cylinder has diameter $D_1 = {{D1}}$ cm.",
+          "parts": [
+            {
+              "ask": "Find the center distance if the cylinders turn in the same direction (internal contact).",
+              "hint": "$D_2 = (N_1/N_2) D_1$ and $C_{\\text{int}} = (D_2 - D_1)/2$.",
+              "work": "$D_2 = ({{rs:2}})({{D1}}) = {{D2:2}}\\text{ cm}$; $C_{\\text{int}} = ({{D2:2}} - {{D1}})/2 = {{Cint:2}}\\text{ cm}$",
+              "answers": [
+                {
+                  "label": "C_int",
+                  "value": "Cint",
+                  "unit": "cm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the center distance if the same two cylinders roll in opposite directions (external contact).",
+              "hint": "$C_{\\text{ext}} = (D_1 + D_2)/2$.",
+              "work": "$C_{\\text{ext}} = ({{D1}} + {{D2:2}})/2 = {{Cext:2}}\\text{ cm}$",
+              "answers": [
+                {
+                  "label": "C_ext",
+                  "value": "Cext",
+                  "unit": "cm",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MLM1P3",
+          "type": "numeric",
+          "vars": {
+            "nA": {
+              "pick": [
+                3,
+                4,
+                5,
+                6
+              ]
+            },
+            "nB": {
+              "pick": [
+                2,
+                3
+              ]
+            },
+            "nC": {
+              "pick": [
+                1,
+                2,
+                4
+              ]
+            },
+            "DA": {
+              "min": 8,
+              "max": 24,
+              "step": 2
+            }
+          },
+          "calc": {
+            "DB": "DA * nA / nB",
+            "DC": "DA * nA / nC",
+            "CAC": "DA / 2 + DB + DC / 2"
+          },
+          "ensure": [
+            "nA > nB",
+            "abs((nB) - (nC)) > 1e-9",
+            "CAC > 15",
+            "CAC < 250"
+          ],
+          "stem": "Three friction cylinders A, B, and C roll in a straight row without slip at speed ratio $N_A : N_B : N_C = {{nA}} : {{nB}} : {{nC}}$. Cylinder A has diameter $D_A = {{DA}}$ cm.",
+          "parts": [
+            {
+              "ask": "Find the diameter of the middle cylinder B.",
+              "hint": "Diameters are inversely proportional to speeds: $D_B = D_A (N_A / N_B)$.",
+              "work": "$D_B = {{DA}} \\times ({{nA}} / {{nB}}) = {{DB:2}}\\text{ cm}$",
+              "answers": [
+                {
+                  "label": "D_B",
+                  "value": "DB",
+                  "unit": "cm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the center-to-center distance from cylinder A to cylinder C.",
+              "hint": "Include the full diameter of the middle cylinder: $C_{AC} = D_A/2 + D_B + D_C/2$.",
+              "work": "$D_C = {{DA}}({{nA}}/{{nC}}) = {{DC:2}}\\text{ cm}$; $C_{AC} = {{DA}}/2 + {{DB:2}} + {{DC:2}}/2 = {{CAC:2}}\\text{ cm}$",
+              "answers": [
+                {
+                  "label": "C_AC",
+                  "value": "CAC",
+                  "unit": "cm",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MLM1P4",
+          "type": "numeric",
+          "vars": {
+            "d": {
+              "min": 120,
+              "max": 240,
+              "step": 15
+            },
+            "r": {
+              "min": 40,
+              "max": 90,
+              "step": 5
+            },
+            "R": {
+              "min": 300,
+              "max": 500,
+              "step": 25
+            },
+            "Nc": {
+              "min": 20,
+              "max": 60,
+              "step": 5
+            }
+          },
+          "calc": {
+            "alpha": "2 * acos(r / d) * 180 / pi",
+            "Q": "(360 - alpha) / alpha",
+            "tcut": "((360 - alpha) / 360) * (60 / Nc)",
+            "stroke": "2 * R * (r / d)"
+          },
+          "ensure": [
+            "r / d >= 0.25",
+            "r / d <= 0.65"
+          ],
+          "stem": "A shaper crank-and-slotted-lever quick-return mechanism has fixed center distance $d = {{d}}$ mm, crank radius $r = {{r}}$ mm, slotted-lever length to the ram pin $R = {{R}}$ mm, and crank speed $N_c = {{Nc}}$ rpm.",
+          "parts": [
+            {
+              "ask": "Find the time ratio $Q$ (cutting time to return time).",
+              "hint": "$\\alpha = 2\\arccos(r/d)$ in degrees and $Q = (360^\\circ - \\alpha)/\\alpha$.",
+              "work": "$\\alpha = 2\\arccos({{r}}/{{d}}) = {{alpha:2}}^\\circ$; $Q = (360 - {{alpha:2}})/{{alpha:2}} = {{Q:3}}$",
+              "answers": [
+                {
+                  "label": "Q",
+                  "value": "Q",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the duration of one cutting stroke in seconds.",
+              "hint": "$t_{\\text{cut}} = \\frac{360^\\circ - \\alpha}{360^\\circ} \\cdot \\frac{60}{N_c}$.",
+              "work": "$t_{\\text{cut}} = \\frac{360 - {{alpha:2}}}{360} \\cdot \\frac{60}{ {{Nc}} } = {{tcut:3}}\\text{ s}$",
+              "answers": [
+                {
+                  "label": "t_cut",
+                  "value": "tcut",
+                  "unit": "s",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the approximate ram stroke in mm.",
+              "hint": "$\\text{stroke} = 2R\\sin\\beta = 2R(r/d)$.",
+              "work": "$\\text{stroke} = 2({{R}})({{r}}/{{d}}) = {{stroke:1}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "S",
+                  "value": "stroke",
+                  "unit": "mm",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MLM1P5",
+          "type": "numeric",
+          "vars": {
+            "Ns": {
+              "min": 180,
+              "max": 600,
+              "step": 30
+            },
+            "r": {
+              "min": 30,
+              "max": 90,
+              "step": 5
+            },
+            "e": {
+              "min": 15,
+              "max": 55,
+              "step": 5
+            }
+          },
+          "calc": {
+            "omega": "2 * pi * Ns / 60",
+            "vmax": "omega * (r / 1000)",
+            "amax": "omega ^ 2 * (r / 1000)",
+            "vold": "omega * (e / 1000)"
+          },
+          "ensure": [
+            "vmax > 0.4",
+            "amax < 500"
+          ],
+          "stem": "A shaft turning at {{Ns}} rpm drives both a Scotch yoke of crank radius $r = {{r}}$ mm and an Oldham coupling connecting two parallel shafts offset by $e = {{e}}$ mm.",
+          "parts": [
+            {
+              "ask": "Find the peak velocity and peak acceleration of the Scotch yoke.",
+              "hint": "$\\omega = 2\\pi N/60$, $v_{\\max} = r\\omega$, and $a_{\\max} = r\\omega^2$ (convert $r$ to m).",
+              "work": "$\\omega = 2\\pi({{Ns}})/60 = {{omega:3}}\\text{ rad/s}$; $v_{\\max} = ({{r}}/1000)({{omega:3}}) = {{vmax:3}}\\text{ m/s}$; $a_{\\max} = ({{r}}/1000)({{omega:3}})^2 = {{amax:2}}\\text{ m/s}^2$",
+              "answers": [
+                {
+                  "label": "v_max",
+                  "value": "vmax",
+                  "unit": "m/s",
+                  "dp": 3
+                },
+                {
+                  "label": "a_max",
+                  "value": "amax",
+                  "unit": "m/s^2",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the peak sliding speed of the Oldham coupling disc center.",
+              "hint": "$v_{\\text{old}} = \\omega e$ (convert $e$ to m).",
+              "work": "$v_{\\text{old}} = ({{omega:3}})({{e}}/1000) = {{vold:3}}\\text{ m/s}$",
+              "answers": [
+                {
+                  "label": "v_old",
+                  "value": "vold",
+                  "unit": "m/s",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MLM1P6",
+          "type": "numeric",
+          "vars": {
+            "ell": {
+              "min": 2.2,
+              "max": 3.4,
+              "step": 0.2
+            },
+            "b": {
+              "min": 1.2,
+              "max": 1.7,
+              "step": 0.1
+            },
+            "di": {
+              "min": 20,
+              "max": 36,
+              "step": 2
+            }
+          },
+          "calc": {
+            "cot_di": "1 / tand(di)",
+            "cot_do": "cot_di + b / ell",
+            "do_deg": "atan(1 / cot_do) * 180 / pi",
+            "R": "ell / tand(di) + b / 2"
+          },
+          "ensure": [
+            "do_deg > 10",
+            "do_deg < di"
+          ],
+          "stem": "A vehicle has a wheelbase $\\ell = {{ell:1}}$ m and front-wheel steering pivot spacing $b = {{b:1}}$ m. During a low-speed turn, the inner front wheel is steered to $\\delta_i = {{di}}^\\circ$.",
+          "parts": [
+            {
+              "ask": "Find the theoretically correct outer-wheel steering angle $\\delta_o$ in degrees.",
+              "hint": "Use $\\cot\\delta_o = \\cot\\delta_i + b/\\ell$, then $\\delta_o = \\arctan(1/\\cot\\delta_o)$.",
+              "work": "$\\cot\\delta_o = \\cot{{di}}^\\circ + {{b:1}}/{{ell:1}} = {{cot_do:4}}$; $\\delta_o = \\arctan(1/{{cot_do:4}}) = {{do_deg:2}}^\\circ$",
+              "answers": [
+                {
+                  "label": "delta_o",
+                  "value": "do_deg",
+                  "unit": "deg",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the turning radius $R$ of the center of the rear axle in meters.",
+              "hint": "$R = \\ell/\\tan\\delta_i + b/2$.",
+              "work": "$R = {{ell:1}}/\\tan{{di}}^\\circ + {{b:1}}/2 = {{R:3}}\\text{ m}$",
+              "answers": [
+                {
+                  "label": "R",
+                  "value": "R",
+                  "unit": "m",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MLM1P7",
+          "type": "numeric",
+          "vars": {
+            "n": {
+              "pick": [
+                4,
+                5,
+                6,
+                8,
+                10,
+                12
+              ]
+            },
+            "C": {
+              "min": 80,
+              "max": 200,
+              "step": 10
+            },
+            "N1": {
+              "min": 30,
+              "max": 120,
+              "step": 15
+            }
+          },
+          "calc": {
+            "lam": "sin(pi / n)",
+            "a": "C * lam",
+            "b": "C * cos(pi / n)",
+            "w1": "2 * pi * N1 / 60",
+            "tidx": "((n - 2) / (2 * n)) * (60 / N1)",
+            "w2max": "w1 * lam / (1 - lam)"
+          },
+          "ensure": [
+            "a > 15",
+            "w2max > 0.5"
+          ],
+          "stem": "An external Geneva wheel has $n = {{n}}$ slots, a center distance $C = {{C}}$ mm, and a driving crank rotating at $N_1 = {{N1}}$ rpm.",
+          "parts": [
+            {
+              "ask": "Find the crank pin radius $a$ and the slot-bottom distance $b$ in mm.",
+              "hint": "$a = C\\sin(\\pi/n)$ and $b = C\\cos(\\pi/n)$.",
+              "work": "$a = {{C}}\\sin(\\pi/{{n}}) = {{a:2}}\\text{ mm}$; $b = {{C}}\\cos(\\pi/{{n}}) = {{b:2}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "a",
+                  "value": "a",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "b",
+                  "value": "b",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the indexing time per cycle (in s) and the maximum angular speed of the Geneva wheel (in rad/s).",
+              "hint": "$t_{\\text{idx}} = \\frac{n - 2}{2n}\\frac{60}{N_1}$ and $\\omega_{2,\\max} = \\omega_1\\frac{\\lambda}{1 - \\lambda}$ with $\\lambda = \\sin(\\pi/n)$.",
+              "work": "$t_{\\text{idx}} = \\frac{{{n}} - 2}{2({{n}})}\\frac{60}{{{N1}}} = {{tidx:3}}\\text{ s}$; $\\omega_1 = {{w1:3}}\\text{ rad/s}$, $\\omega_{2,\\max} = {{w1:3}} \\cdot \\frac{ {{lam:4}} }{1 - {{lam:4}} } = {{w2max:3}}\\text{ rad/s}$",
+              "answers": [
+                {
+                  "label": "t_idx",
+                  "value": "tidx",
+                  "unit": "s",
+                  "dp": 3
+                },
+                {
+                  "label": "omega_2max",
+                  "value": "w2max",
+                  "unit": "rad/s",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MLM1P8",
+          "type": "numeric",
+          "vars": {
+            "beta": {
+              "min": 10,
+              "max": 30,
+              "step": 2
+            },
+            "n1": {
+              "min": 400,
+              "max": 1600,
+              "step": 100
+            },
+            "th1": {
+              "pick": [
+                20,
+                30,
+                40,
+                45,
+                50,
+                60
+              ]
+            }
+          },
+          "calc": {
+            "n2max": "n1 / cosd(beta)",
+            "dn": "n1 * sind(beta) * tand(beta)",
+            "n2": "n1 * cosd(beta) / (1 - (cosd(th1) ^ 2) * (sind(beta) ^ 2))"
+          },
+          "ensure": [
+            "dn > 5",
+            "n2 > 0"
+          ],
+          "stem": "A single Hooke's (universal) joint connects two shafts at an angle $\\beta = {{beta}}^\\circ$, with the driving shaft running at $n_1 = {{n1}}$ rpm.",
+          "parts": [
+            {
+              "ask": "Find the maximum driven-shaft speed $n_{2,\\max}$ and the total speed fluctuation $\\Delta n = n_{2,\\max} - n_{2,\\min}$ in rpm.",
+              "hint": "$n_{2,\\max} = n_1/\\cos\\beta$ and $\\Delta n = n_1\\sin\\beta\\tan\\beta$.",
+              "work": "$n_{2,\\max} = {{n1}}/\\cos{{beta}}^\\circ = {{n2max:1}}\\text{ rpm}$; $\\Delta n = {{n1}}\\sin{{beta}}^\\circ\\tan{{beta}}^\\circ = {{dn:1}}\\text{ rpm}$",
+              "answers": [
+                {
+                  "label": "n_2max",
+                  "value": "n2max",
+                  "unit": "rpm",
+                  "dp": 1
+                },
+                {
+                  "label": "Delta_n",
+                  "value": "dn",
+                  "unit": "rpm",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the instantaneous driven speed $n_2$ when the driving yoke is at $\\theta_1 = {{th1}}^\\circ$ from the plane of the two shafts.",
+              "hint": "$n_2 = n_1 \\frac{\\cos\\beta}{1 - \\cos^2\\theta_1\\sin^2\\beta}$.",
+              "work": "$n_2 = {{n1}} \\cdot \\frac{\\cos{{beta}}^\\circ}{1 - \\cos^2{{th1}}^\\circ\\sin^2{{beta}}^\\circ} = {{n2:1}}\\text{ rpm}$",
+              "answers": [
+                {
+                  "label": "n_2",
+                  "value": "n2",
+                  "unit": "rpm",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "MLM1T1",
+          "type": "recall",
+          "ask": "Link (and binary, ternary, quaternary links)",
+          "reveal": "A rigid body (or rigid intermediate connector that can push or pull) carrying one or more joints to connect with other members in a kinematic chain. Named by joint count: binary (2), ternary (3), quaternary (4)."
+        },
+        {
+          "id": "MLM1T2",
+          "type": "recall",
+          "ask": "Mechanism vs. machine vs. structure",
+          "reveal": "A mechanism transforms motion through compelled relative motion ($M \\ge 1$). A machine combines mechanisms to transform, transmit, or use energy, load, or motion. A structure carries loads with no relative motion ($M \\le 0$)."
+        },
+        {
+          "id": "MLM1T3",
+          "type": "recall",
+          "ask": "Lower pair vs. higher pair",
+          "reveal": "A lower pair has surface contact where one element encloses the other (revolute, prismatic, screw, cylindrical, spherical, planar). A higher pair has point or line contact (cam and follower, gear teeth, wheel on a rail)."
+        },
+        {
+          "id": "MLM1T4",
+          "type": "recall",
+          "ask": "Form closure vs. force closure",
+          "reveal": "Form closure (self-closed pair) keeps joint elements together by geometry alone (shaft in a bearing). Force closure requires an external force, spring, or gravity to maintain contact (spring-loaded cam follower)."
+        },
+        {
+          "id": "MLM1T5",
+          "type": "recall",
+          "ask": "Kinematic chain and kinematic inversion",
+          "reveal": "A kinematic chain is an assembly of links and joints; fixing one link turns it into a mechanism. A kinematic inversion is a different mechanism obtained by fixing a different link of the same kinematic chain."
+        },
+        {
+          "id": "MLM1T6",
+          "type": "recall",
+          "ask": "Mobility ($M$) and idle freedom",
+          "reveal": "Mobility is the number of independent inputs (degrees of freedom) needed to fix the position of every link. An idle freedom is an extra degree of freedom counted by the mobility equation that does not affect output motion (such as roller spin on a cam follower)."
+        },
+        {
+          "id": "MLM1T7",
+          "type": "recall",
+          "ask": "Grashof mechanism and drag-link mechanism",
+          "reveal": "A Grashof mechanism ($s + l < p + q$) is a four-bar linkage in which at least one link can make a full rotation relative to the other three. A drag-link (double-crank) mechanism is the Grashof inversion with the shortest link fixed so both side cranks rotate fully."
+        },
+        {
+          "id": "MLM1T8",
+          "type": "recall",
+          "ask": "Instant center (centro / virtual center)",
+          "reveal": "A point common to two bodies in relative plane motion at which their velocities are equal, so one body instantaneously rotates about the other at that point."
+        },
+        {
+          "id": "MLM1T9",
+          "type": "recall",
+          "ask": "Quick-return mechanism and time ratio $Q$",
+          "reveal": "A mechanism (used in shapers and slotters) that drives a ram forward slowly during cutting and returns it quickly at constant input speed. The time ratio $Q$ is cutting-stroke time divided by return-stroke time ($Q > 1$)."
+        },
+        {
+          "id": "MLM1T10",
+          "type": "recall",
+          "ask": "Toggle mechanism",
+          "reveal": "A linkage operated near its dead-center (collinear) position where a small input force produces a very large output force at the cost of a very small output travel (used in rock crushers and toggle clamps)."
+        },
+        {
+          "id": "MLM1T11",
+          "type": "recall",
+          "ask": "Geneva wheel (Maltese cross) and locking arc",
+          "reveal": "An intermittent-motion mechanism whose slotted wheel turns $360^\\circ/n$ per driving-crank revolution via tangential pin entry, then dwells while a circular locking arc on the crank disc holds it stationary."
+        },
+        {
+          "id": "MLM1T12",
+          "type": "recall",
+          "ask": "Constant-velocity (homokinetic) joint",
+          "reveal": "A shaft coupling (such as Rzeppa, tripod, or double Cardan) that transmits equal instantaneous angular velocity across an angle by keeping its drive points in the plane bisecting the angle between the two shafts."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "MLM1C1",
+          "type": "recall",
+          "ask": "Why must the number of links $N$ be even for a closed planar $M = 1$ mechanism with all lower pairs, and what is the minimum closed chain?",
+          "reveal": "From $3(N - 1) - 2J_1 = 1$, $J_1 = \\frac{3}{2}N - 2$; for $J_1$ to be an integer, $N$ must be even (4, 6, 8, ...). The minimum closed one-freedom chain with all lower pairs has 4 links and 4 turning pairs."
+        },
+        {
+          "id": "MLM1C2",
+          "type": "recall",
+          "ask": "How do you count (a) the frame, (b) a pin shared by $k$ links, and (c) a cam roller follower in Gruebler's equation?",
+          "reveal": "(a) Count the frame once in $N$ regardless of how many ground pivots it has. (b) A pin joining $k$ links counts as $k - 1$ revolute ($J_1$) joints. (c) A roller is a separate link whose spin adds 1 idle freedom, giving $M = 2$ as counted and useful mobility $M = 1$."
+        },
+        {
+          "id": "MLM1C3",
+          "type": "recall",
+          "ask": "Why do coupled locomotive drive wheels (three equal parallel cranks with one coupling rod) move freely even though Gruebler's equation gives $M = 0$?",
+          "reveal": "Equal crank lengths and equal axle spacing make the third crank a redundant constraint forming parallelograms, so the real mobility is $M = 1$. Because this relies on exact geometry, tiny length errors cause binding unless clearance or flexibility is provided."
+        },
+        {
+          "id": "MLM1C4",
+          "type": "recall",
+          "ask": "For a Grashof four-bar ($s + l < p + q$), how does the fixed link select the inversion, and what occurs when $s + l = p + q$?",
+          "reveal": "Fixing a link adjacent to $s$ gives a crank-rocker; fixing $s$ gives a double-crank (drag-link); fixing the link opposite $s$ gives a Grashof double-rocker. When $s + l = p + q$, it is a change-point mechanism where all four links can align collinearly and the output branch becomes undetermined without a flywheel or secondary phase link."
+        },
+        {
+          "id": "MLM1C5",
+          "type": "recall",
+          "ask": "Which link of the slider-crank chain is fixed to produce the Whitworth quick-return vs. the crank-and-slotted-lever quick-return, and which machine uses each?",
+          "reveal": "Fixing the crank ($d < r$) gives the Whitworth quick-return, widely used in slotting machines (slotters). Fixing the connecting rod ($r < d$) gives the crank-and-slotted-lever mechanism, used in shaping machines (shapers)."
+        },
+        {
+          "id": "MLM1C6",
+          "type": "recall",
+          "ask": "In a shaper's crank-and-slotted-lever mechanism, how do you lengthen the ram stroke without changing the lever, and how does the time ratio $Q$ change?",
+          "reveal": "Increase the crank pin radius $r$, since ram stroke $2R(r/d)$ is proportional to $r$. Raising $r/d$ reduces the return crank angle $\\alpha = 2\\arccos(r/d)$, which increases the time ratio $Q = (360^\\circ - \\alpha)/\\alpha$."
+        },
+        {
+          "id": "MLM1C7",
+          "type": "recall",
+          "ask": "Identify the three inversions of the double-slider chain by what the fixed link carries and what output each produces.",
+          "reveal": "Elliptical trammel (fixed link carries both sliding slots): a point on the bar traces an ellipse and the midpoint traces a circle. Scotch yoke (fixed link carries one turning and one sliding pair): converts rotation to pure simple harmonic motion. Oldham coupling (fixed link carries both turning pairs): connects parallel offset shafts at equal angular speed."
+        },
+        {
+          "id": "MLM1C8",
+          "type": "recall",
+          "ask": "Distinguish exact straight-line mechanisms from approximate four-bar straight-line mechanisms with examples of each.",
+          "reveal": "Exact mechanisms trace a mathematically straight line (Peaucellier-Lipkin 8-link inversor with revolute joints only, Hart's inversor, and Scott Russell with one slider). Approximate four-bars use a nearly straight segment of a coupler curve (Watt, Chebyshev, Roberts, and Hoeken)."
+        },
+        {
+          "id": "MLM1C9",
+          "type": "recall",
+          "ask": "Why is the Ackermann steering gear preferred in vehicles over the Davis steering gear despite Davis being theoretically exact?",
+          "reveal": "Davis uses sliding pairs that wear rapidly and add weight, whereas Ackermann is a four-bar trapezoid using only turning pairs, making it simpler, lighter, and more durable while giving an acceptable low-speed approximation."
+        },
+        {
+          "id": "MLM1C10",
+          "type": "recall",
+          "ask": "What two conditions make a double Hooke's joint transmit constant angular velocity, and what happens if the intermediate-shaft yokes are set $90^\\circ$ apart?",
+          "reveal": "The intermediate shaft must make equal angles with the input and output shafts ($\\beta_1 = \\beta_2$) and both yokes on the intermediate shaft must lie in the same plane. Setting the yokes $90^\\circ$ apart causes the speed fluctuations of the two joints to add instead of cancel."
+        }
+      ]
+    }
+  ]
+}

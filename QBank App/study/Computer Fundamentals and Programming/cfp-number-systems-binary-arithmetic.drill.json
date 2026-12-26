@@ -1,0 +1,658 @@
+{
+  "id": "cfp-number-systems-binary-arithmetic",
+  "title": "Number Systems, Binary Arithmetic, Boolean Algebra, and Flowcharting",
+  "lesson": "Number Systems, Binary Arithmetic, Boolean Algebra, and Flowcharting",
+  "subject": "Computer Fundamentals and Programming",
+  "reviewer": "Number Systems, Binary Arithmetic, Boolean Algebra, and Flowcharting - Reviewer",
+  "solvingGuide": "## Spot it\n- Base conversions (duodecimal, octal-to-hex, repeating binary fractions), binary codes (8421 BCD, Excess-3, Gray code, parity), binary/hex arithmetic, radix complements, signed two's complement flags ($C$ vs. $V$), IEEE 754 hex decoding, Boolean algebra and 4-variable K-maps with don't-cares, or ISO/IEC 5807:1985 flowcharts and dry-run trace tables.\n\n## 3-Minute Steps\n1. **Base conversions and codes:** Use Horner's nested multiply-add for base-$r$ integers; bridge octal and hex through binary outward from the radix point (pad left for integer, right for fraction); use $G_i = B_{i+1} \\oplus B_i$ for binary-to-Gray and $B_i = B_{i+1} \\oplus G_i$ for Gray-to-binary.\n2. **Arithmetic and complements:** For hex addition, subtract 16 and carry 1 whenever a column sum reaches 16 or more. For $r$'s complement subtraction $M - N$, pad $N$ to $n$ digits, add $r^n - N$ to $M$, and discard an end carry if present.\n3. **Signed flags, BCD, and IEEE 754:** Check signed overflow by $V = C_{n-1} \\oplus C_n$ (or range $[-2^{n-1}, 2^{n-1}-1]$). Add `0110` ($+6$) to any BCD nibble $> 9$ or with binary carry out $= 1$. For IEEE 754 single precision, split 32 bits as `1 | 8 | 23` and evaluate $(-1)^S (1.F)_2 \\times 2^{E-127}$.\n4. **Boolean, K-maps, and flowcharts:** Apply absorption and consensus before expanding; label 4-variable K-maps in Gray order (`00, 01, 11, 10`), grab essential prime implicants first, and convert SOP to NAND-NAND or POS to NOR-NOR. For loops, count $N+1$ checks for pre-test loops and track the post-exit counter value.\n\n## Traps\n- Never pad fractional binary groups on the left of the radix point; always pad trailing zeros on the right.\n- Never treat unsigned carry out ($C_n = 1$) as signed overflow; signed overflow requires $V = C_{n-1} \\oplus C_n = 1$.\n- Do not align the 8-bit IEEE 754 exponent on hex nibble boundaries (it spans bit 30 down to bit 23).\n- Do not confuse the Boolean dual (swaps $+$ with $\\cdot$ and $0$ with $1$ only) with the complement (also inverts every literal).\n- Never initialize a running maximum to `0` when negative readings are possible, and do not report the last in-loop counter value instead of the post-exit value.\n\n## Sanity check\n- Larger radices produce equal or shorter integer strings; division satisfies $\\text{Dividend} = \\text{Divisor} \\times \\text{Quotient} + \\text{Remainder}$.\n- Plug one `1`-minterm and one `0`-maxterm into any simplified Boolean result to verify truth-table match.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "NSB1F1",
+          "type": "recall",
+          "ask": "Positional expansion of a base-$r$ numeral with $m$ integer digits and $k$ fractional digits",
+          "reveal": "$$N_r = \\sum_{i=-k}^{m-1} d_i\\, r^i, \\qquad 0 \\le d_i \\le r - 1$$"
+        },
+        {
+          "id": "NSB1F2",
+          "type": "recall",
+          "ask": "Horner's nested evaluation for an $m$-digit base-$r$ integer",
+          "reveal": "$$N_{\\text{int}} = (\\cdots((d_{m-1} \\cdot r + d_{m-2}) \\cdot r + d_{m-3})\\cdots) \\cdot r + d_0$$ evaluated from left to right without computing powers of $r$ separately."
+        },
+        {
+          "id": "NSB1F3",
+          "type": "recall",
+          "ask": "Binary-to-Gray and Gray-to-binary bit conversion equations for an $n$-bit word",
+          "reveal": "Binary to Gray: $$G_{n-1} = B_{n-1}, \\quad G_i = B_{i+1} \\oplus B_i$$ Gray to Binary: $$B_{n-1} = G_{n-1}, \\quad B_i = B_{i+1} \\oplus G_i$$ for $i = n-2, \\dots, 0$."
+        },
+        {
+          "id": "NSB1F4",
+          "type": "recall",
+          "ask": "Diminished radix complement $(r-1)$'s and radix complement $r$'s for an $n$-digit base-$r$ integer $N$",
+          "reveal": "$$N_{r-1} = (r^n - 1) - N, \\qquad N_r = r^n - N = N_{r-1} + 1$$"
+        },
+        {
+          "id": "NSB1F5",
+          "type": "recall",
+          "ask": "1-bit full-adder sum bit $S_i$ and outgoing carry bit $C_{i+1}$",
+          "reveal": "$$S_i = A_i \\oplus B_i \\oplus C_i, \\qquad C_{i+1} = A_i B_i + C_i(A_i \\oplus B_i)$$"
+        },
+        {
+          "id": "NSB1F6",
+          "type": "recall",
+          "ask": "Signed value and representable integer range of an $n$-bit two's complement word",
+          "reveal": "$$V_{\\text{signed}} = -b_{n-1} 2^{n-1} + \\sum_{i=0}^{n-2} b_i 2^i$$ with range $[-2^{n-1},\\ +(2^{n-1} - 1)]$ (for $n = 8$: $[-128, +127]$)."
+        },
+        {
+          "id": "NSB1F7",
+          "type": "recall",
+          "ask": "Unsigned carry flag $C$ and signed two's complement overflow flag $V$ from an $n$-bit adder",
+          "reveal": "$$C = C_n, \\qquad V = C_{n-1} \\oplus C_n$$ where $C_{n-1}$ is the carry into the MSB and $C_n$ is the carry out of the MSB."
+        },
+        {
+          "id": "NSB1F8",
+          "type": "recall",
+          "ask": "Fixed-point $Qm.n$ real value for stored integer count $K$ and uniform resolution $\\Delta$",
+          "reveal": "$$V = K \\times 2^{-n}, \\qquad \\Delta = 2^{-n}$$"
+        },
+        {
+          "id": "NSB1F9",
+          "type": "recall",
+          "ask": "IEEE 754 single-precision normalized value (bias 127) and machine epsilon for float and double",
+          "reveal": "$$V = (-1)^S \\times (1.F)_2 \\times 2^{E - 127}$$ $$\\epsilon_{\\text{mach, float}} = 2^{-23} \\approx 1.192 \\times 10^{-7}, \\qquad \\epsilon_{\\text{mach, double}} = 2^{-52} \\approx 2.220 \\times 10^{-16}$$"
+        },
+        {
+          "id": "NSB1F10",
+          "type": "recall",
+          "ask": "Boolean OR-over-AND distributive law and the three standard absorption laws",
+          "reveal": "$$A + BC = (A + B)(A + C)$$ $$A + AB = A, \\qquad A(A + B) = A, \\qquad A + \\overline{A}B = A + B$$"
+        },
+        {
+          "id": "NSB1F11",
+          "type": "recall",
+          "ask": "Consensus theorem in SOP form and its dual POS form",
+          "reveal": "$$AB + \\overline{A}C + BC = AB + \\overline{A}C$$ Dual: $$(A + B)(\\overline{A} + C)(B + C) = (A + B)(\\overline{A} + C)$$"
+        },
+        {
+          "id": "NSB1F12",
+          "type": "recall",
+          "ask": "Canonical SOP/POS index-set relation and condition check counts for pre-test vs. post-test loops running $N$ times",
+          "reveal": "$$F = \\sum m(\\mathcal{S}) = \\prod M(\\mathcal{U} \\setminus \\mathcal{S}), \\qquad \\mathcal{U} = \\{0, 1, \\dots, 2^n - 1\\}$$ For $N$ loop body executions: pre-test (`while`/`for`) checks $N + 1$ times; post-test (`do-while`) checks $N$ times."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "NSB1P1",
+          "type": "numeric",
+          "vars": {
+            "r": {
+              "pick": [
+                5,
+                8,
+                12,
+                16
+              ]
+            },
+            "d2": {
+              "min": 1,
+              "max": 4,
+              "step": 1
+            },
+            "d1": {
+              "min": 0,
+              "max": 11,
+              "step": 1
+            },
+            "d0": {
+              "min": 0,
+              "max": 11,
+              "step": 1
+            }
+          },
+          "calc": {
+            "s1": "d2*r + d1",
+            "N10": "s1*r + d0"
+          },
+          "ensure": [
+            "d2 < r",
+            "d1 < r",
+            "d0 < r",
+            "max(d1 > 0, d0 > 0) > 0"
+          ],
+          "stem": "A 3-digit unsigned integer in base {{r}} has digit values $d_2 = {{d2}}$, $d_1 = {{d1}}$, and $d_0 = {{d0}}$ from MSB to LSB (for bases above 10, $10 = \\text{A}$ and $11 = \\text{B}$). Use Horner's nested method to convert it to decimal.",
+          "parts": [
+            {
+              "ask": "Find the first nested Horner value $s_1 = d_2 r + d_1$.",
+              "hint": "Multiply the leftmost digit $d_2$ by the radix $r$ and add $d_1$.",
+              "work": "$s_1 = ({{d2}})({{r}}) + {{d1}} = {{s1}}$",
+              "answers": [
+                {
+                  "label": "s_1",
+                  "value": "s1",
+                  "unit": "",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Find the exact decimal value $N_{10}$.",
+              "hint": "$N_{10} = s_1 r + d_0$",
+              "work": "$N_{10} = ({{s1}})({{r}}) + {{d0}} = {{N10}}$",
+              "answers": [
+                {
+                  "label": "N_10",
+                  "value": "N10",
+                  "unit": "",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "NSB1P2",
+          "type": "numeric",
+          "vars": {
+            "d2": {
+              "min": 1,
+              "max": 7,
+              "step": 1
+            },
+            "d1": {
+              "min": 0,
+              "max": 7,
+              "step": 1
+            },
+            "d0": {
+              "min": 0,
+              "max": 7,
+              "step": 1
+            },
+            "f1": {
+              "min": 1,
+              "max": 7,
+              "step": 1
+            },
+            "f2": {
+              "min": 1,
+              "max": 7,
+              "step": 1
+            }
+          },
+          "calc": {
+            "N_int": "(d2*8 + d1)*8 + d0",
+            "N_frac": "f1/8 + f2/64",
+            "N_tot": "N_int + N_frac"
+          },
+          "ensure": [
+            "N_int >= 64"
+          ],
+          "stem": "Convert the mixed octal number $({{d2}}{{d1}}{{d0}}.{{f1}}{{f2}})_8$ to its exact decimal value.",
+          "parts": [
+            {
+              "ask": "Find the integer part $N_{\\text{int}}$ in base 10.",
+              "hint": "$N_{\\text{int}} = (d_2 \\cdot 8 + d_1) \\cdot 8 + d_0$",
+              "work": "$N_{\\text{int}} = ({{d2}} \\times 8 + {{d1}}) \\times 8 + {{d0}} = {{N_int}}$",
+              "answers": [
+                {
+                  "label": "N_int",
+                  "value": "N_int",
+                  "unit": "",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Find the complete decimal value $N_{10}$ to 5 decimal places.",
+              "hint": "$N_{10} = N_{\\text{int}} + f_1/8 + f_2/64$",
+              "work": "$N_{10} = {{N_int}} + {{f1}}/8 + {{f2}}/64 = {{N_int}} + {{N_frac:5}} = {{N_tot:5}}$",
+              "answers": [
+                {
+                  "label": "N_10",
+                  "value": "N_tot",
+                  "unit": "",
+                  "dp": 5
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "NSB1P3",
+          "type": "numeric",
+          "vars": {
+            "M": {
+              "min": 20000,
+              "max": 95000,
+              "step": 125
+            },
+            "N": {
+              "min": 1050,
+              "max": 18500,
+              "step": 50
+            }
+          },
+          "calc": {
+            "C9": "99999 - N",
+            "C10": "C9 + 1",
+            "S_raw": "M + C10",
+            "diff": "S_raw - 100000"
+          },
+          "ensure": [
+            "M > N + 1000"
+          ],
+          "stem": "Evaluate the unsigned subtraction ${{M}} - {{N}}$ using 5-digit 10's complement arithmetic (pad the subtrahend $N$ to 5 digits before complementing).",
+          "parts": [
+            {
+              "ask": "Find the 5-digit 10's complement of $N$.",
+              "hint": "$N_{10\\text{'s}} = (99999 - N) + 1 = 100000 - N$",
+              "work": "$N_{9\\text{'s}} = 99999 - {{N}} = {{C9}}$; $N_{10\\text{'s}} = {{C9}} + 1 = {{C10}}$",
+              "answers": [
+                {
+                  "label": "N_10s",
+                  "value": "C10",
+                  "unit": "",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Find the final difference $M - N$ after adding $M + N_{10\\text{'s}}$ and discarding the end carry.",
+              "hint": "Add $M + N_{10\\text{'s}}$ and subtract $10^5$ to discard the end carry.",
+              "work": "$S = {{M}} + {{C10}} = {{S_raw}}$; discarding the end carry gives ${{diff}}$",
+              "answers": [
+                {
+                  "label": "M - N",
+                  "value": "diff",
+                  "unit": "",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "NSB1P4",
+          "type": "numeric",
+          "vars": {
+            "magA": {
+              "min": 65,
+              "max": 120,
+              "step": 1
+            },
+            "magB": {
+              "min": 65,
+              "max": 120,
+              "step": 1
+            }
+          },
+          "calc": {
+            "A": "-magA",
+            "B": "-magB",
+            "true_sum": "A + B",
+            "reg_val": "true_sum + 256"
+          },
+          "ensure": [
+            "true_sum < -128",
+            "true_sum >= -256",
+            "reg_val >= 0",
+            "reg_val <= 127"
+          ],
+          "stem": "An 8-bit ALU adds two negative signed two's complement integers: $A = -{{magA}}$ and $B = -{{magB}}$ (valid 8-bit signed range is $[-128, +127]$).",
+          "parts": [
+            {
+              "ask": "Find the true mathematical sum $A + B$.",
+              "hint": "Add the two negative integers directly in decimal.",
+              "work": "$A + B = (-{{magA}}) + (-{{magB}}) = {{true_sum}}$ (outside $[-128, +127]$, so signed overflow $V = 1$)",
+              "answers": [
+                {
+                  "label": "A + B",
+                  "value": "true_sum",
+                  "unit": "",
+                  "dp": 0,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the wrapped signed decimal value stored in the 8-bit result register after discarding carry $C_8$.",
+              "hint": "Modulo-$2^8$ wrap-around adds $256$ to the negative overflow sum.",
+              "work": "$V_{\\text{reg}} = {{true_sum}} + 256 = {{reg_val}}$",
+              "answers": [
+                {
+                  "label": "V_reg",
+                  "value": "reg_val",
+                  "unit": "",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "NSB1P5",
+          "type": "numeric",
+          "vars": {
+            "n": {
+              "pick": [
+                4,
+                6,
+                8,
+                10,
+                12
+              ]
+            },
+            "K": {
+              "min": -200,
+              "max": 400,
+              "step": 5
+            }
+          },
+          "calc": {
+            "res": "2^(-n)",
+            "val": "K * res"
+          },
+          "ensure": [
+            "abs((K) - (0)) > 1e-9"
+          ],
+          "stem": "An embedded controller stores a signed temperature offset in fixed-point $Qm.{{n}}$ format ($n = {{n}}$ fractional bits). The raw signed integer register reads $K = {{K}}$.",
+          "parts": [
+            {
+              "ask": "Find the uniform quantization resolution $\\Delta = 2^{-n}$.",
+              "hint": "$\\Delta = 2^{-n}$",
+              "work": "$\\Delta = 2^{-{{n}}} = {{res:6}}$",
+              "answers": [
+                {
+                  "label": "Delta",
+                  "value": "res",
+                  "unit": "",
+                  "dp": 6
+                }
+              ]
+            },
+            {
+              "ask": "Find the decoded physical value $V = K \\times 2^{-n}$.",
+              "hint": "Multiply the signed integer count $K$ by $\\Delta = 2^{-n}$.",
+              "work": "$V = ({{K}})(2^{-{{n}}}) = {{val:4}}$",
+              "answers": [
+                {
+                  "label": "V",
+                  "value": "val",
+                  "unit": "",
+                  "dp": 4,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "NSB1P6",
+          "type": "numeric",
+          "vars": {
+            "S": {
+              "pick": [
+                0,
+                1
+              ]
+            },
+            "E": {
+              "min": 124,
+              "max": 134,
+              "step": 1
+            },
+            "frac": {
+              "pick": [
+                0.0625,
+                0.125,
+                0.25,
+                0.3125,
+                0.375,
+                0.5,
+                0.5625,
+                0.625,
+                0.75,
+                0.875
+              ]
+            }
+          },
+          "calc": {
+            "e": "E - 127",
+            "sign": "1 - 2*S",
+            "val": "sign * (1 + frac) * 2^e"
+          },
+          "ensure": [
+            "E >= 124",
+            "E <= 134"
+          ],
+          "stem": "A normalized 32-bit IEEE 754 single-precision floating-point word (bias $= 127$) has sign bit $S = {{S}}$, biased exponent $E = {{E}}$, and fractional part $(0.F)_2 = {{frac:4}}$.",
+          "parts": [
+            {
+              "ask": "Find the unbiased true exponent $e = E - 127$.",
+              "hint": "Subtract the single-precision bias 127 from $E$.",
+              "work": "$e = {{E}} - 127 = {{e}}$",
+              "answers": [
+                {
+                  "label": "e",
+                  "value": "e",
+                  "unit": "",
+                  "dp": 0,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the exact decoded decimal value $V$.",
+              "hint": "$V = (-1)^S \\times (1 + F) \\times 2^e$",
+              "work": "$V = ({{sign}}) \\times (1 + {{frac:4}}) \\times 2^{ {{e}} } = {{val:5}}$",
+              "answers": [
+                {
+                  "label": "V",
+                  "value": "val",
+                  "unit": "",
+                  "dp": 5,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "NSB1P7",
+          "type": "numeric",
+          "vars": {
+            "k0": {
+              "pick": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "step": {
+              "pick": [
+                2,
+                3,
+                4,
+                5
+              ]
+            },
+            "N": {
+              "min": 3,
+              "max": 12,
+              "step": 1
+            }
+          },
+          "calc": {
+            "limit": "k0 + N*step",
+            "runs": "(limit - k0)/step",
+            "checks": "runs + 1",
+            "k_exit": "limit"
+          },
+          "ensure": [
+            "runs >= 3",
+            "limit <= 65"
+          ],
+          "stem": "A pre-test `for` loop initializes counter `k = {{k0}}`, tests the condition `k < {{limit}}`, and updates `k = k + {{step}}` after each loop body execution.",
+          "parts": [
+            {
+              "ask": "How many times does the loop body execute?",
+              "hint": "Count integers $k = k_0, k_0 + s, \\dots$ strictly less than the limit: $N = (\\text{limit} - k_0)/s$.",
+              "work": "$N = ({{limit}} - {{k0}})/{{step}} = {{runs}}$ executions",
+              "answers": [
+                {
+                  "label": "Body runs",
+                  "value": "runs",
+                  "unit": "",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "How many times is the pre-test condition `k < {{limit}}` evaluated, and what is the post-exit value of `k`?",
+              "hint": "A pre-test loop evaluates its condition $N + 1$ times and exits on the first value that fails the bound.",
+              "work": "Checks $= {{runs}} + 1 = {{checks}}$; `k` exits at ${{k_exit}}$",
+              "answers": [
+                {
+                  "label": "Checks",
+                  "value": "checks",
+                  "unit": "",
+                  "dp": 0
+                },
+                {
+                  "label": "Final k",
+                  "value": "k_exit",
+                  "unit": "",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "NSB1T1",
+          "type": "recall",
+          "ask": "Horner's method",
+          "reveal": "Left-to-right nested multiply-and-add evaluation of a base-$r$ integer polynomial without computing powers of $r$ separately."
+        },
+        {
+          "id": "NSB1T2",
+          "type": "recall",
+          "ask": "Terminating binary fraction",
+          "reveal": "A reduced fraction $p/q$ terminates in base 2 if and only if $q$ is a pure power of 2 ($q = 2^n$); any factor of 5 in $q$ (such as $0.1_{10}$ or $0.2_{10}$) repeats infinitely."
+        },
+        {
+          "id": "NSB1T3",
+          "type": "recall",
+          "ask": "8421 BCD (Binary-Coded Decimal)",
+          "reveal": "A weighted code that encodes each individual decimal digit (`0` to `9`) as its own 4-bit nibble (`0000` to `1001`); the six patterns `1010` to `1111` are invalid."
+        },
+        {
+          "id": "NSB1T4",
+          "type": "recall",
+          "ask": "Excess-3 (XS-3) code",
+          "reveal": "An unweighted code formed by adding `0011` ($+3$) to each 8421 BCD digit; it is self-complementing, meaning bitwise inversion yields the Excess-3 code of the 9's complement $(9 - d)$."
+        },
+        {
+          "id": "NSB1T5",
+          "type": "recall",
+          "ask": "Gray code (reflected binary code)",
+          "reveal": "An unweighted unit-distance binary code where consecutive integers differ in exactly one bit, preventing multi-track transition glitches on optical rotary shaft encoders."
+        },
+        {
+          "id": "NSB1T6",
+          "type": "recall",
+          "ask": "Parity bit (even vs. odd parity)",
+          "reveal": "An appended check bit chosen so the total count of `1`s is even (even parity) or odd (odd parity); it detects any odd number of bit flips, misses even counts, and cannot locate errors."
+        },
+        {
+          "id": "NSB1T7",
+          "type": "recall",
+          "ask": "Sign extension and arithmetic right shift",
+          "reveal": "Sign extension copies the MSB into new upper bits when widening a two's complement word; an arithmetic right shift duplicates the MSB to preserve sign during signed division by 2 (unlike a logical right shift, which inserts `0`)."
+        },
+        {
+          "id": "NSB1T8",
+          "type": "recall",
+          "ask": "IEEE 754 single-precision special values ($E = 0$ and $E = 255$)",
+          "reveal": "$E = 0, F = 0 \\to \\pm 0$; $E = 0, F \\ne 0 \\to$ subnormal (gradual underflow); $E = 255, F = 0 \\to \\pm\\infty$; $E = 255, F \\ne 0 \\to$ NaN (Not a Number)."
+        },
+        {
+          "id": "NSB1T9",
+          "type": "recall",
+          "ask": "Prime implicant (PI), essential prime implicant (EPI), and don't-care ($X$)",
+          "reveal": "A PI is a maximal power-of-two K-map loop; an EPI covers at least one `1`-cell covered by no other PI. A don't-care $X$ is treated as `1` only to enlarge a loop covering mandatory `1`s."
+        },
+        {
+          "id": "NSB1T10",
+          "type": "recall",
+          "ask": "Extended ISO/IEC 5807:1985 flowchart symbols, loop invariant, and termination variant",
+          "reveal": "Predefined Process (double-barred rectangle) calls a subroutine, Preparation (hexagon) initializes counters, and Off-Page Connector (downward pentagon) links across sheets. A loop invariant stays true before and after every iteration; a termination variant is a non-negative integer that strictly decreases each pass."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "NSB1C1",
+          "type": "recall",
+          "ask": "Why does $0.3_{10}$ repeat infinitely in binary, whereas $0.375_{10}$ terminates after 3 binary places?",
+          "reveal": "$0.3_{10} = 3/(2 \\times 5)$ has a factor of 5 in its reduced denominator that does not divide any power of 2, so it repeats infinitely ($0.0\\overline{1001}_2$). By contrast, $0.375_{10} = 3/8 = 3/2^3$ has a pure power of 2 in its denominator and terminates cleanly at $(0.011)_2$."
+        },
+        {
+          "id": "NSB1C2",
+          "type": "recall",
+          "ask": "When bridging binary, octal, and hexadecimal across a radix point, where must missing bits be padded with zeros?",
+          "reveal": "Always group outward from the radix point: pad leading zeros on the **left** of the integer part, and pad trailing zeros on the **right** of the fractional part (padding on the left of a fraction shifts bit weights and destroys the value)."
+        },
+        {
+          "id": "NSB1C3",
+          "type": "recall",
+          "ask": "An 8-bit binary adder produces $C_8 = 1$ (carry out) and $C_7 = 1$ (carry into MSB). Did unsigned overflow or signed two's complement overflow occur?",
+          "reveal": "Unsigned overflow occurred ($C_8 = 1$, sum $\\ge 256$), but signed two's complement overflow did **not** occur because $V = C_7 \\oplus C_8 = 1 \\oplus 1 = 0$ (for example, $(-1) + (-1) = -2$)."
+        },
+        {
+          "id": "NSB1C4",
+          "type": "recall",
+          "ask": "Can adding a positive two's complement integer and a negative two's complement integer ever cause signed overflow ($V = 1$)?",
+          "reveal": "No. Adding operands of opposite sign always stays within $[-2^{n-1}, +(2^{n-1} - 1)]$, so $V = 0$ always, even when a carry out $C_n = 1$ occurs."
+        },
+        {
+          "id": "NSB1C5",
+          "type": "recall",
+          "ask": "Why must packed BCD addition add `0110` ($+6$) whenever a 4-bit nibble sum exceeds 9 or generates a binary carry out of bit 3?",
+          "reveal": "A 4-bit binary adder counts modulo 16 instead of modulo 10. Adding `0110` ($+6$) skips the six invalid BCD states (`1010` to `1111`), restores the valid decimal digit (`0` to `9`), and propagates the decimal carry `1` to the next nibble."
+        },
+        {
+          "id": "NSB1C6",
+          "type": "recall",
+          "ask": "How does taking the Boolean dual of an expression differ from taking its Boolean complement?",
+          "reveal": "The **dual** interchanges $+$ with $\\cdot$ and $0$ with $1$ while leaving all variable literals unchanged. The **complement** (generalized De Morgan) performs those same swaps **and** inverts every individual literal."
+        },
+        {
+          "id": "NSB1C7",
+          "type": "recall",
+          "ask": "How do 2-level SOP (AND-OR) and POS (OR-AND) logic networks map to universal NAND-only and NOR-only gates?",
+          "reveal": "By bubble pushing (double negation on internal wires), any 2-level SOP (AND-OR) circuit maps 1-for-1 into a 2-level **NAND-NAND** circuit, and any 2-level POS (OR-AND) circuit maps 1-for-1 into a 2-level **NOR-NOR** circuit."
+        },
+        {
+          "id": "NSB1C8",
+          "type": "recall",
+          "ask": "Why should a sentinel-controlled sensor flowchart use a priming read, initialize `max` to the first valid reading rather than `0`, and check `count > 0` after the loop?",
+          "reveal": "A priming read lets an immediate sentinel exit with 0 iterations, `count > 0` prevents division by zero when computing the average on an empty stream, and initializing `max` to the first valid reading avoids falsely reporting `0` when all measurements are negative."
+        }
+      ]
+    }
+  ]
+}

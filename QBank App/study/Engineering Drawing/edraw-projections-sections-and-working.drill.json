@@ -1,0 +1,810 @@
+{
+  "id": "edraw-projections-sections-and-working",
+  "title": "Projections, sections & working drawings",
+  "lesson": "Projections, sections & working drawings",
+  "subject": "Engineering Drawing",
+  "reviewer": "Projections, sections & working drawings - Reviewer",
+  "solvingGuide": "## Spot it\n- Inclined or oblique faces, pipes, or conduits asking for foreshortened views, auxiliary view type, true length $TL$, slope angle, percent grade, or compass bearing.\n- Sheet-metal cylinders, hoppers, or conical frustums asking for stretchout length, slant radii, central sector angle $\\theta$, outer chord, or lateral blank area.\n- Sectional view conventions (full, half, offset, broken-out, revolved, removed, aligned), unhatched longitudinal features, and conventional breaks.\n- Pictorial projection scale factors (true isometric projection vs. isometric drawing, cavalier vs. cabinet oblique, perspective).\n- Chain vs. baseline tolerance stack-up, ISO metric and Unified thread callouts and tap-drill sizes, ASME B46.1 surface texture symbols, AWS A2.4 welding symbols, and assembly working drawings.\n\n## 3-Minute Steps\n1. **Orthographic & Descriptive Geometry:** Inclined projections use $L_{\\text{top}} = L\\cos\\theta$ and $L_{\\text{side}} = L\\sin\\theta$. For 3D lines, find $H = \\sqrt{\\Delta x^2 + \\Delta y^2}$, $TL = \\sqrt{H^2 + \\Delta z^2}$, $\\alpha = \\arctan(\\Delta z/H)$, $\\text{Grade} = (\\Delta z/H)\\times 100\\%$, and bearing $\\beta = \\arctan(|\\Delta x/\\Delta y|)$ in the top view.\n2. **Developments:** Cylinder stretchout is $L = \\pi D$ (seam at shortest element). For a cone frustum, halve diameters to get $R_1, R_2$, find virtual apex height $H_{\\text{full}} = h R_1/(R_1 - R_2)$ and $H_{\\text{top}} = H_{\\text{full}} - h$, compute $s_1, s_2$, then $\\theta = 360^\\circ(R_1/s_1)$, $c_{\\text{outer}} = 2s_1\\sin(\\theta/2)$, and $A_{\\text{lat}} = \\pi(R_1 + R_2)(s_1 - s_2)$.\n3. **Sections & Pictorials:** Leave shafts, bolts, nuts, pins, keys, bearings, gear teeth, spokes, and thin ribs/webs unhatched longitudinally; draw no line at offset bends; divide half sections with a centerline. True isometric scale is $\\sqrt{2/3} \\approx 0.8165$ (isometric drawing is $1:1$, or $1.2247\\times$ larger); cavalier depth is $1:1$, cabinet depth is $1:2$.\n4. **Dimensioning, Threads & Symbols:** Chain stack-up is $T_n = nt$; baseline from datum is $t$; baseline between two features is $2t$. Metric lowercase (`6g`) and Unified `A` = external; Metric uppercase (`6H`) and Unified `B` = internal. Tap drill $D_{\\text{tap}} \\approx d - P$ (metric) or $d - 1/\\text{TPI}$ (inch). AWS weld symbols below reference line = arrow side; above = other side.\n\n## Traps\n- Dividing $\\Delta z$ by $TL$ instead of horizontal plan length $H$ when computing slope angle or percent grade.\n- Plugging diameter $D_1$ instead of radius $R_1$ into $\\theta = 360^\\circ(R_1/s_1)$, or using frustum height $h$ instead of full slant height $s_1$.\n- Hatching longitudinal shafts, fasteners, keys, or thin webs, or drawing a visible line at an offset-section bend.\n- Confusing true isometric projection ($0.8165\\times$) with isometric drawing ($1.00\\times$), or swapping cavalier ($1:1$) and cabinet ($1:2$) oblique.\n- Reversing AWS A2.4 weld sides (below = arrow side, above = other side) or forgetting $L = nP$ for multi-start threads.\n\n## Sanity check\n- $TL$ strictly exceeds both $H$ and $\\Delta z$; cone sector angle $\\theta$ is strictly less than $360^\\circ$ and outer arc $s_1 \\theta_{\\text{rad}}$ equals $\\pi D_1$.\n- Cabinet depth is always half of cavalier depth; tap drill diameter is roughly $85\\%$ to $90\\%$ of nominal major diameter $d$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "PSW1F1",
+          "type": "recall",
+          "ask": "Foreshortened top-view length $L_{\\text{top}}$, right-side height $L_{\\text{side}}$, and projected hole minor axes $b_{\\text{top}}, b_{\\text{side}}$ for a face of true length $L$ and hole diameter $d$ inclined at $\\theta$ from horizontal",
+          "reveal": "$$L_{\\text{top}} = L\\cos\\theta, \\quad L_{\\text{side}} = L\\sin\\theta, \\quad b_{\\text{top}} = d\\cos\\theta, \\quad b_{\\text{side}} = d\\sin\\theta$$ The major axis of the projected ellipse stays true length $d$ along the hinge-line direction."
+        },
+        {
+          "id": "PSW1F2",
+          "type": "recall",
+          "ask": "Horizontal plan-view length $H$ and 3D true length $TL$ of an oblique line with coordinate differences $\\Delta x, \\Delta y, \\Delta z$",
+          "reveal": "$$H = \\sqrt{\\Delta x^2 + \\Delta y^2}, \\qquad TL = \\sqrt{H^2 + \\Delta z^2} = \\sqrt{\\Delta x^2 + \\Delta y^2 + \\Delta z^2}$$ with $\\Delta x, \\Delta y, \\Delta z$ in consistent length units (m or mm)."
+        },
+        {
+          "id": "PSW1F3",
+          "type": "recall",
+          "ask": "True slope angle $\\alpha$ and percent grade of an oblique 3D line from elevation rise $\\Delta z$ and horizontal plan length $H$",
+          "reveal": "$$\\tan\\alpha = \\frac{\\Delta z}{H} \\implies \\alpha = \\arctan\\left(\\frac{\\Delta z}{H}\\right), \\qquad \\text{Grade} = \\frac{\\Delta z}{H} \\times 100\\%$$ Always divide by horizontal run $H$, never by true length $TL$."
+        },
+        {
+          "id": "PSW1F4",
+          "type": "recall",
+          "ask": "Compass bearing angle $\\beta$ of a 3D line measured from North or South toward East or West",
+          "reveal": "$$\\beta = \\arctan\\left(\\left|\\frac{\\Delta x}{\\Delta y}\\right|\\right)$$ Measured strictly in the horizontal top view; elevation $\\Delta z$ never affects bearing."
+        },
+        {
+          "id": "PSW1F5",
+          "type": "recall",
+          "ask": "Stretchout length $L_{\\text{cyl}}$ for the parallel-line flat-pattern development of a right circular cylinder of diameter $D$",
+          "reveal": "$$L_{\\text{cyl}} = \\pi D$$ Lay out perpendicular element heights along this stretchout line, placing the seam at the shortest element."
+        },
+        {
+          "id": "PSW1F6",
+          "type": "recall",
+          "ask": "Virtual full cone height $H_{\\text{full}}$ and top cone height $H_{\\text{top}}$ for a right circular cone frustum with base radius $R_1$, top radius $R_2$, and vertical height $h$",
+          "reveal": "$$H_{\\text{full}} = \\frac{h R_1}{R_1 - R_2}, \\qquad H_{\\text{top}} = H_{\\text{full}} - h$$ derived from similar right triangles extending the frustum sides to the virtual apex."
+        },
+        {
+          "id": "PSW1F7",
+          "type": "recall",
+          "ask": "Outer and inner development slant radii $s_1, s_2$ and central sector angle $\\theta$ (in degrees) of a right circular cone frustum",
+          "reveal": "$$s_1 = \\sqrt{R_1^2 + H_{\\text{full}}^2}, \\quad s_2 = \\sqrt{R_2^2 + H_{\\text{top}}^2}, \\quad \\theta = 360^\\circ\\left(\\frac{R_1}{s_1}\\right)$$ Use base radius $R_1$ (never diameter $D_1$) and full slant radius $s_1$."
+        },
+        {
+          "id": "PSW1F8",
+          "type": "recall",
+          "ask": "Outer chord width $c_{\\text{outer}}$ and net lateral sheet-metal area $A_{\\text{lat}}$ of a right circular cone frustum flat pattern",
+          "reveal": "$$c_{\\text{outer}} = 2 s_1 \\sin\\left(\\frac{\\theta}{2}\\right), \\qquad A_{\\text{lat}} = \\pi (R_1 + R_2)(s_1 - s_2)$$ with radii and slant heights in mm (or m) and $\\theta$ in degrees."
+        },
+        {
+          "id": "PSW1F9",
+          "type": "recall",
+          "ask": "True isometric projection foreshortening factor $k_{\\text{iso}}$ and the linear enlargement ratio of a standard isometric drawing relative to a true isometric projection",
+          "reveal": "$$k_{\\text{iso}} = \\sqrt{\\frac{2}{3}} \\approx 0.8165, \\qquad \\frac{1}{k_{\\text{iso}}} = \\sqrt{\\frac{3}{2}} \\approx 1.2247$$ A standard isometric drawing uses $100\\%$ lengths on $30^\\circ$ axes, making it $22.47\\%$ larger linearly."
+        },
+        {
+          "id": "PSW1F10",
+          "type": "recall",
+          "ask": "Drawn receding depths for cavalier oblique ($D_{\\text{cav}}$) and cabinet oblique ($D_{\\text{cab}}$) projections of true depth $D$",
+          "reveal": "$$D_{\\text{cav}} = D \\quad (1:1), \\qquad D_{\\text{cab}} = 0.5 D \\quad (1:2)$$ Both draw the front face at exact $1:1$ true size and shape."
+        },
+        {
+          "id": "PSW1F11",
+          "type": "recall",
+          "ask": "Worst-case bilateral tolerance stack-up for $n$ chained dimensions ($T_{\\text{chain}, n}$) vs. baseline dimensioning from a datum and between two intermediate features, each with $\\pm t$",
+          "reveal": "$$T_{\\text{chain}, n} = \\sum_{i=1}^{n} t_i = n t, \\qquad T_{\\text{base, datum}} = t, \\qquad T_{\\text{base}, AB} = 2t$$ Total permissible tolerance band equals $2T$."
+        },
+        {
+          "id": "PSW1F12",
+          "type": "recall",
+          "ask": "ISO $60^\\circ$ thread fundamental triangle height $H$, basic pitch diameter $d_2$, basic minor diameter $d_1$, thread lead $L$, and quick $75\\%$ tap-drill diameters $D_{\\text{tap}}$",
+          "reveal": "$$H = \\frac{\\sqrt{3}}{2}P, \\quad d_2 = d - 0.75 H, \\quad d_1 = d - 1.25 H, \\quad L = n P$$ Quick tap drill: $D_{\\text{tap, metric}} \\approx d - P$ and $D_{\\text{tap, inch}} \\approx d - 1/\\text{TPI}$ (with Unified pitch $P = 1/\\text{TPI}$)."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "PSW1P1",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "min": 50,
+              "max": 120,
+              "step": 5
+            },
+            "theta": {
+              "min": 20,
+              "max": 60,
+              "step": 5
+            },
+            "d": {
+              "min": 12,
+              "max": 36,
+              "step": 2
+            }
+          },
+          "calc": {
+            "Ltop": "L*cosd(theta)",
+            "Lside": "L*sind(theta)",
+            "btop": "d*cosd(theta)",
+            "bside": "d*sind(theta)"
+          },
+          "ensure": [
+            "L > 2*d",
+            "Ltop > 10",
+            "Lside > 10"
+          ],
+          "stem": "A machined steel bracket has an inclined mounting face of true slope length {{L:1}} mm. The face appears as a straight edge in the front view inclined at $\\theta = {{theta}}^\\circ$ from the horizontal. A circular mounting hole of diameter $d = {{d:1}}$ mm is drilled perpendicular to the inclined face.",
+          "parts": [
+            {
+              "ask": "Find the projected length of the inclined face in the top view ($L_{\\text{top}}$) and its projected height in the right-side view ($L_{\\text{side}}$), both in mm.",
+              "hint": "$L_{\\text{top}} = L\\cos\\theta$ and $L_{\\text{side}} = L\\sin\\theta$",
+              "work": "$L_{\\text{top}} = ({{L:1}})\\cos({{theta}}^\\circ) = {{Ltop:2}}\\text{ mm}$, $L_{\\text{side}} = ({{L:1}})\\sin({{theta}}^\\circ) = {{Lside:2}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "L_top",
+                  "value": "Ltop",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "L_side",
+                  "value": "Lside",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the minor axes of the projected elliptical hole in the top view ($b_{\\text{top}}$) and right-side view ($b_{\\text{side}}$), both in mm.",
+              "hint": "Major axis equals $d$; minor axes are $b_{\\text{top}} = d\\cos\\theta$ and $b_{\\text{side}} = d\\sin\\theta$.",
+              "work": "$b_{\\text{top}} = ({{d:1}})\\cos({{theta}}^\\circ) = {{btop:2}}\\text{ mm}$, $b_{\\text{side}} = ({{d:1}})\\sin({{theta}}^\\circ) = {{bside:2}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "b_top",
+                  "value": "btop",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "b_side",
+                  "value": "bside",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PSW1P2",
+          "type": "numeric",
+          "vars": {
+            "dx": {
+              "min": 2.0,
+              "max": 8.0,
+              "step": 0.5
+            },
+            "dy": {
+              "min": 2.0,
+              "max": 8.0,
+              "step": 0.5
+            },
+            "dz": {
+              "min": 1.0,
+              "max": 5.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "H": "sqrt(dx^2 + dy^2)",
+            "TL": "sqrt(H^2 + dz^2)",
+            "alpha": "atan(dz/H)*180/pi",
+            "grade": "(dz/H)*100",
+            "beta": "atan(dx/dy)*180/pi"
+          },
+          "ensure": [
+            "H > 2.5",
+            "alpha > 8",
+            "alpha < 65"
+          ],
+          "stem": "A rigid steel conduit runs straight from point $A(0, 0, 0)$ to point $B({{dx:1}}\\text{ m East}, {{dy:1}}\\text{ m North}, {{dz:1}}\\text{ m Up})$ inside a pump house.",
+          "parts": [
+            {
+              "ask": "Find the horizontal plan-view length $H$ and the true length $TL$ of the conduit in meters.",
+              "hint": "$H = \\sqrt{\\Delta x^2 + \\Delta y^2}$ and $TL = \\sqrt{H^2 + \\Delta z^2}$",
+              "work": "$H = \\sqrt{{{dx:1}}^2 + {{dy:1}}^2} = {{H:2}}\\text{ m}$, $TL = \\sqrt{{{H:2}}^2 + {{dz:1}}^2} = {{TL:2}}\\text{ m}$",
+              "answers": [
+                {
+                  "label": "H",
+                  "value": "H",
+                  "unit": "m",
+                  "dp": 2
+                },
+                {
+                  "label": "TL",
+                  "value": "TL",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the true slope angle $\\alpha$ (in degrees) and the percent grade.",
+              "hint": "$\\alpha = \\arctan(\\Delta z / H)$ and $\\text{Grade} = (\\Delta z / H) \\times 100\\%$",
+              "work": "$\\alpha = \\arctan({{dz:1}}/{{H:2}}) = {{alpha:2}}^\\circ$, $\\text{Grade} = ({{dz:1}}/{{H:2}})\\times 100\\% = {{grade:1}}\\%$",
+              "answers": [
+                {
+                  "label": "alpha",
+                  "value": "alpha",
+                  "unit": "deg",
+                  "dp": 2
+                },
+                {
+                  "label": "Grade",
+                  "value": "grade",
+                  "unit": "%",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the compass bearing angle $\\beta$ measured East of North (in degrees).",
+              "hint": "$\\beta = \\arctan(\\Delta x / \\Delta y)$ in the horizontal top view.",
+              "work": "$\\beta = \\arctan({{dx:1}}/{{dy:1}}) = {{beta:2}}^\\circ$ (so bearing is $\\text{N } {{beta:2}}^\\circ \\text{ E}$)",
+              "answers": [
+                {
+                  "label": "beta",
+                  "value": "beta",
+                  "unit": "deg",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PSW1P3",
+          "type": "numeric",
+          "vars": {
+            "D1": {
+              "min": 220,
+              "max": 440,
+              "step": 20
+            },
+            "D2": {
+              "min": 100,
+              "max": 260,
+              "step": 20
+            },
+            "h": {
+              "min": 140,
+              "max": 320,
+              "step": 20
+            }
+          },
+          "calc": {
+            "R1": "D1/2",
+            "R2": "D2/2",
+            "Hfull": "h*R1/(R1 - R2)",
+            "Htop": "Hfull - h",
+            "s1": "sqrt(R1^2 + Hfull^2)",
+            "s2": "sqrt(R2^2 + Htop^2)",
+            "theta": "360*(R1/s1)",
+            "couter": "2*s1*sind(theta/2)",
+            "Alat": "pi*(R1 + R2)*(s1 - s2)/1000000"
+          },
+          "ensure": [
+            "D1 >= D2 + 80",
+            "theta > 40",
+            "theta < 320",
+            "s1 < 1200"
+          ],
+          "stem": "A galvanized sheet-metal hopper reducer is a frustum of a right circular cone with base diameter $D_1 = {{D1}}\\text{ mm}$, top diameter $D_2 = {{D2}}\\text{ mm}$, and vertical height $h = {{h}}\\text{ mm}$ (neglect seam allowance).",
+          "parts": [
+            {
+              "ask": "Find the outer development slant radius $s_1$ and inner development slant radius $s_2$ in mm.",
+              "hint": "Find $R_1 = D_1/2$, $R_2 = D_2/2$, $H_{\\text{full}} = h R_1/(R_1 - R_2)$, $H_{\\text{top}} = H_{\\text{full}} - h$, then $s = \\sqrt{R^2 + H^2}$.",
+              "work": "$R_1 = {{R1:1}}\\text{ mm}$, $R_2 = {{R2:1}}\\text{ mm}$, $H_{\\text{full}} = {{Hfull:1}}\\text{ mm}$, $H_{\\text{top}} = {{Htop:1}}\\text{ mm}$; $s_1 = \\sqrt{{{R1:1}}^2 + {{Hfull:1}}^2} = {{s1:2}}\\text{ mm}$, $s_2 = \\sqrt{{{R2:1}}^2 + {{Htop:1}}^2} = {{s2:2}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "s_1",
+                  "value": "s1",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "s_2",
+                  "value": "s2",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the central sector angle $\\theta$ (in degrees) and the outer chord width $c_{\\text{outer}}$ (in mm).",
+              "hint": "$\\theta = 360^\\circ(R_1/s_1)$ and $c_{\\text{outer}} = 2 s_1 \\sin(\\theta/2)$",
+              "work": "$\\theta = 360^\\circ({{R1:1}}/{{s1:2}}) = {{theta:2}}^\\circ$, $c_{\\text{outer}} = 2({{s1:2}})\\sin({{theta:2}}^\\circ/2) = {{couter:2}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "theta",
+                  "value": "theta",
+                  "unit": "deg",
+                  "dp": 2
+                },
+                {
+                  "label": "c_outer",
+                  "value": "couter",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the net lateral sheet-metal blank area $A_{\\text{lat}}$ in $\\text{m}^2$.",
+              "hint": "$A_{\\text{lat}} = \\pi(R_1 + R_2)(s_1 - s_2)$, then divide by $10^6$ to convert $\\text{mm}^2$ to $\\text{m}^2$.",
+              "work": "$A_{\\text{lat}} = \\pi({{R1:1}} + {{R2:1}})({{s1:2}} - {{s2:2}})/10^6 = {{Alat:4}}\\text{ m}^2$",
+              "answers": [
+                {
+                  "label": "A_lat",
+                  "value": "Alat",
+                  "unit": "m^2",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PSW1P4",
+          "type": "numeric",
+          "vars": {
+            "W": {
+              "min": 60,
+              "max": 140,
+              "step": 5
+            },
+            "H": {
+              "min": 35,
+              "max": 85,
+              "step": 5
+            },
+            "D": {
+              "min": 24,
+              "max": 76,
+              "step": 4
+            }
+          },
+          "calc": {
+            "kiso": "sqrt(2/3)",
+            "Wiso": "W*kiso",
+            "Hiso": "H*kiso",
+            "Diso": "D*kiso",
+            "Dcab": "0.5*D"
+          },
+          "ensure": [
+            "W > H",
+            "H >= D"
+          ],
+          "stem": "A rectangular cast-iron block measures width $W = {{W:1}}\\text{ mm}$, height $H = {{H:1}}\\text{ mm}$, and depth $D = {{D:1}}\\text{ mm}$.",
+          "parts": [
+            {
+              "ask": "Find the drawn width $W_{\\text{iso}}$, height $H_{\\text{iso}}$, and depth $D_{\\text{iso}}$ (in mm) for a true isometric projection.",
+              "hint": "Multiply every principal edge by $k_{\\text{iso}} = \\sqrt{2/3} \\approx 0.81650$.",
+              "work": "$W_{\\text{iso}} = ({{W:1}})\\sqrt{2/3} = {{Wiso:2}}\\text{ mm}$, $H_{\\text{iso}} = ({{H:1}})\\sqrt{2/3} = {{Hiso:2}}\\text{ mm}$, $D_{\\text{iso}} = ({{D:1}})\\sqrt{2/3} = {{Diso:2}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "W_iso",
+                  "value": "Wiso",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "H_iso",
+                  "value": "Hiso",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "D_iso",
+                  "value": "Diso",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the drawn receding depth $D_{\\text{cab}}$ (in mm) for a cabinet oblique drawing (front face $W \\times H$ parallel to the projection plane).",
+              "hint": "Cabinet oblique scales receding depth to half ($1:2$), whereas cavalier uses full ($1:1$).",
+              "work": "$D_{\\text{cab}} = 0.5({{D:1}}) = {{Dcab:2}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "D_cab",
+                  "value": "Dcab",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PSW1P5",
+          "type": "numeric",
+          "vars": {
+            "n": {
+              "pick": [
+                3,
+                4,
+                5,
+                6
+              ]
+            },
+            "L1": {
+              "min": 15,
+              "max": 35,
+              "step": 5
+            },
+            "p": {
+              "min": 20,
+              "max": 45,
+              "step": 5
+            },
+            "t": {
+              "pick": [
+                0.05,
+                0.1,
+                0.12,
+                0.15,
+                0.2,
+                0.25
+              ]
+            }
+          },
+          "calc": {
+            "Ln": "L1 + (n - 1)*p",
+            "Tchain": "n*t",
+            "Lmax_chain": "Ln + Tchain",
+            "Bchain": "2*Tchain",
+            "Bbase_datum": "2*t",
+            "Lmin_adj_base": "p - 2*t"
+          },
+          "ensure": [
+            "Ln >= 60",
+            "Ln <= 280"
+          ],
+          "stem": "A steel mounting bar has {{n}} inline holes spaced at a nominal pitch of {{p}} mm, with the first hole located {{L1}} mm from the left datum edge (so the last hole is nominally {{Ln}} mm from the datum). Each individual dimension on the drawing carries a bilateral tolerance of $\\pm {{t:2}}\\text{ mm}$.",
+          "parts": [
+            {
+              "ask": "Under chain dimensioning, find the worst-case maximum distance from the datum to the last hole ($L_{\\max,\\text{chain}}$) and its total tolerance band ($B_{\\text{chain}}$), both in mm.",
+              "hint": "Chain tolerance adds across all $n$ links: $T_{\\text{chain}} = nt$, $L_{\\max} = L_n + T_{\\text{chain}}$, total band $B = 2 T_{\\text{chain}}$.",
+              "work": "$T_{\\text{chain}} = ({{n}})({{t:2}}) = {{Tchain:2}}\\text{ mm}$, $L_{\\max,\\text{chain}} = {{Ln}} + {{Tchain:2}} = {{Lmax_chain:2}}\\text{ mm}$, $B_{\\text{chain}} = 2({{Tchain:2}}) = {{Bchain:2}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "L_max,chain",
+                  "value": "Lmax_chain",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "B_chain",
+                  "value": "Bchain",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Under baseline dimensioning from the left datum, find the total tolerance band from the datum to the last hole ($B_{\\text{base,datum}}$) and the worst-case minimum spacing between the last two holes ($L_{\\min,\\text{adj}}$), both in mm.",
+              "hint": "From datum, tolerance is $\\pm t$ (band $2t$). Between two holes, difference of two baseline dimensions gives $\\pm 2t$.",
+              "work": "$B_{\\text{base,datum}} = 2({{t:2}}) = {{Bbase_datum:2}}\\text{ mm}$, $L_{\\min,\\text{adj}} = {{p}} - 2({{t:2}}) = {{Lmin_adj_base:2}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "B_base,datum",
+                  "value": "Bbase_datum",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "L_min,adj",
+                  "value": "Lmin_adj_base",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PSW1P6",
+          "type": "numeric",
+          "vars": {
+            "d": {
+              "pick": [
+                8,
+                10,
+                12,
+                14,
+                16,
+                18,
+                20,
+                22,
+                24,
+                27,
+                30
+              ]
+            },
+            "P": {
+              "pick": [
+                1.0,
+                1.25,
+                1.5,
+                1.75,
+                2.0,
+                2.5,
+                3.0,
+                3.5
+              ]
+            }
+          },
+          "calc": {
+            "H": "sqrt(3)/2*P",
+            "d2": "d - 0.75*H",
+            "d1": "d - 1.25*H",
+            "Dtap": "d - P"
+          },
+          "ensure": [
+            "P/d >= 0.08",
+            "P/d <= 0.19"
+          ],
+          "stem": "A working drawing specifies an external ISO metric $60^\\circ$ thread `M{{d}} x {{P:2}} - 6g` with nominal major diameter $d = {{d:1}}\\text{ mm}$ and pitch $P = {{P:2}}\\text{ mm}$.",
+          "parts": [
+            {
+              "ask": "Find the fundamental triangle height $H$, basic pitch diameter $d_2$, and basic minor diameter $d_1$, all in mm.",
+              "hint": "$H = (\\sqrt{3}/2)P$, $d_2 = d - 0.75 H$, $d_1 = d - 1.25 H$",
+              "work": "$H = (\\sqrt{3}/2)({{P:2}}) = {{H:3}}\\text{ mm}$, $d_2 = {{d:1}} - 0.75({{H:3}}) = {{d2:2}}\\text{ mm}$, $d_1 = {{d:1}} - 1.25({{H:3}}) = {{d1:2}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "H",
+                  "value": "H",
+                  "unit": "mm",
+                  "dp": 3
+                },
+                {
+                  "label": "d_2",
+                  "value": "d2",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "d_1",
+                  "value": "d1",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the recommended quick $75\\%$ internal tap-drill diameter $D_{\\text{tap}}$ (in mm) for a mating tapped hole.",
+              "hint": "$D_{\\text{tap, metric}} \\approx d - P$",
+              "work": "$D_{\\text{tap}} = {{d:1}} - {{P:2}} = {{Dtap:2}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "D_tap",
+                  "value": "Dtap",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PSW1P7",
+          "type": "numeric",
+          "vars": {
+            "d": {
+              "pick": [
+                0.25,
+                0.3125,
+                0.375,
+                0.4375,
+                0.5,
+                0.5625,
+                0.625,
+                0.75,
+                0.875,
+                1.0
+              ]
+            },
+            "TPI": {
+              "pick": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                16,
+                18,
+                20,
+                24,
+                28
+              ]
+            },
+            "ns": {
+              "pick": [
+                1,
+                2
+              ]
+            }
+          },
+          "calc": {
+            "P": "1/TPI",
+            "Lead": "ns*P",
+            "Dtap": "d - P"
+          },
+          "ensure": [
+            "P/d >= 0.06",
+            "P/d <= 0.22"
+          ],
+          "stem": "A working drawing calls out an internal Unified inch thread with nominal major diameter $d = {{d:4}}\\text{ in.}$, ${{TPI}}\\text{ TPI}$, and ${{ns}}$ thread start(s).",
+          "parts": [
+            {
+              "ask": "Find the thread pitch $P$ and axial lead $L$, both in inches.",
+              "hint": "$P = 1/\\text{TPI}$ and $L = n P$",
+              "work": "$P = 1/{{TPI}} = {{P:4}}\\text{ in.}$, $L = ({{ns}})({{P:4}}) = {{Lead:4}}\\text{ in.}$",
+              "answers": [
+                {
+                  "label": "P",
+                  "value": "P",
+                  "unit": "in.",
+                  "dp": 4
+                },
+                {
+                  "label": "L",
+                  "value": "Lead",
+                  "unit": "in.",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find the quick $75\\%$ tap-drill diameter $D_{\\text{tap}}$ in inches.",
+              "hint": "$D_{\\text{tap, inch}} \\approx d - 1/\\text{TPI}$",
+              "work": "$D_{\\text{tap}} = {{d:4}} - {{P:4}} = {{Dtap:4}}\\text{ in.}$",
+              "answers": [
+                {
+                  "label": "D_tap",
+                  "value": "Dtap",
+                  "unit": "in.",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "PSW1T1",
+          "type": "recall",
+          "ask": "Orthographic projection and the glass box",
+          "reveal": "A parallel projection system where all projectors strike the projection plane at $90^\\circ$ (observer at infinity). Placing the part inside a six-sided transparent glass box and unfolding along hinge lines produces the six principal views at true length/shape for parallel edges and faces."
+        },
+        {
+          "id": "PSW1T2",
+          "type": "recall",
+          "ask": "45-degree miter line",
+          "reveal": "A $45^\\circ$ construction line placed between the top and right-side (or left-side) views to transfer depth dimensions 1:1 without re-measuring, while front/top align vertically (width) and front/side align horizontally (height)."
+        },
+        {
+          "id": "PSW1T3",
+          "type": "recall",
+          "ask": "Normal, inclined, and oblique surfaces",
+          "reveal": "Normal: parallel to one principal plane (true size in 1 view, edge in 2). Inclined: perpendicular to one principal plane and tilted to two (edge in 1 view, foreshortened in 2). Oblique: tilted to all three principal planes (foreshortened in all 3 views)."
+        },
+        {
+          "id": "PSW1T4",
+          "type": "recall",
+          "ask": "Primary auxiliary view vs. secondary (successive) auxiliary view",
+          "reveal": "A primary auxiliary view projects from a principal view onto a plane perpendicular to one principal plane to show an inclined surface in true size. A secondary auxiliary view projects from a primary auxiliary view to show an oblique surface in true size."
+        },
+        {
+          "id": "PSW1T5",
+          "type": "recall",
+          "ask": "Bearing, true slope angle, and dihedral angle",
+          "reveal": "Bearing is the horizontal compass angle measured strictly in the top view from N/S toward E/W. True slope angle is measured in a true-length elevation view. Dihedral angle is the true angle between two intersecting planes, seen where their line of intersection appears as a point view."
+        },
+        {
+          "id": "PSW1T6",
+          "type": "recall",
+          "ask": "Developable vs. non-developable surfaces (gores and zones)",
+          "reveal": "Developable surfaces (prisms, cylinders, pyramids, cones, convolutes) unfold flat with zero stretching. Non-developable double-curved or warped surfaces (spheres, tori, paraboloids, helicoids) cannot unfold without stretching and are approximated with narrow meridian strips (gores) or horizontal frustum bands (zones)."
+        },
+        {
+          "id": "PSW1T7",
+          "type": "recall",
+          "ask": "Stretchout line and standard sheet-metal seam placement",
+          "reveal": "The stretchout line is the flat baseline along which the true perimeter of a prism or cylinder is laid out. Standard shop practice places the seam along the shortest element to minimize weld length and draws the flat pattern inside-up."
+        },
+        {
+          "id": "PSW1T8",
+          "type": "recall",
+          "ask": "Full, half, offset, and broken-out sectional views",
+          "reveal": "Full cuts straight across the part; half removes one quarter of a symmetrical part (divided by a centerline); offset steps at $90^\\circ$ through staggered features (no line at bends); broken-out exposes a local feature with a freehand short-break line and no cutting-plane line."
+        },
+        {
+          "id": "PSW1T9",
+          "type": "recall",
+          "ask": "Revolved, removed, and aligned sectional views",
+          "reveal": "Revolved rotates a cross-section $90^\\circ$ in place on a bar or spoke; removed places that cross-section elsewhere on the sheet with a label (`SECTION A-A`); aligned bends the cutting plane through odd holes or spokes and rotates them into alignment to avoid foreshortened distortion."
+        },
+        {
+          "id": "PSW1T10",
+          "type": "recall",
+          "ask": "Unidirectional vs. aligned dimensioning systems",
+          "reveal": "Unidirectional (ASME Y14.5 standard) letters every dimension numeral horizontally so all numbers read from the bottom edge. Aligned (ISO 129 alternative) aligns numerals parallel to dimension lines so they read from the bottom and right-hand edges."
+        },
+        {
+          "id": "PSW1T11",
+          "type": "recall",
+          "ask": "Simplified, schematic, and detailed screw thread representations",
+          "reveal": "Simplified (industry standard) uses offset minor-diameter lines and an ISO $270^\\circ$ three-quarter end circle; schematic uses alternating long thin crest and short thick root lines; detailed draws the actual $60^\\circ$ V-profile (reserved for large threads $\\varnothing \\ge 25\\text{ mm}$)."
+        },
+        {
+          "id": "PSW1T12",
+          "type": "recall",
+          "ask": "Detail drawing, assembly drawing, numbered balloons, BOM, and ECO",
+          "reveal": "A detail drawing specifies one component per sheet for manufacturing. An assembly drawing shows parts in operating position with envelope/mounting dimensions, numbered balloons tied to a Bill of Materials (BOM) above the title block. Post-release changes require an Engineering Change Order (ECO) logged in the upper-right Revision Block."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "PSW1C1",
+          "type": "recall",
+          "ask": "What is the exact four-step descriptive geometry chain used to recover the true size and shape of an oblique surface?",
+          "reveal": "Find a True Length (TL) line on the plane; project perpendicular to that TL line to get its Point View (PV), which turns the oblique plane into an Edge View (EV) in the primary auxiliary; then project parallel to that EV in a secondary auxiliary to obtain True Size and Shape (TS)."
+        },
+        {
+          "id": "PSW1C2",
+          "type": "recall",
+          "ask": "Which development method applies to (a) prisms and cylinders, (b) pyramids and cones, and (c) square-to-round duct transitions, and what shape does an oblique cut on a right cylinder form on the flat pattern?",
+          "reveal": "(a) Parallel-line development, (b) radial-line development, and (c) triangulation. An oblique elliptical cut on a right circular cylinder unrolls into a smooth sinusoidal curve."
+        },
+        {
+          "id": "PSW1C3",
+          "type": "recall",
+          "ask": "Which mechanical features are left UNHATCHED when cut longitudinally along their axis in a sectional view, and when ARE they hatched?",
+          "reveal": "Solid shafts, axles, pins, keys, rivets, bolts, nuts, studs, washers, bearings, gear teeth, spokes, and thin ribs/webs stay unhatched when cut longitudinally along their axis. They ARE hatched normally when cut transversely (perpendicular to their axis)."
+        },
+        {
+          "id": "PSW1C4",
+          "type": "recall",
+          "ask": "State the four key drawing rules for sectional views regarding (a) half-section dividers, (b) offset-section bends, (c) touching mating parts, and (d) hidden lines.",
+          "reveal": "(a) Separate the exterior and sectioned halves with a centerline (never a solid line) and omit exterior hidden lines; (b) draw no visible line at $90^\\circ$ offset bends; (c) reverse $45^\\circ$ hatch directions on touching mating parts; (d) omit hidden lines in sections unless strictly needed for clarity."
+        },
+        {
+          "id": "PSW1C5",
+          "type": "recall",
+          "ask": "What conventional break profiles represent a solid round shaft, a hollow pipe, wood, and a rectangular bar, and what length is written on the dimension line?",
+          "reveal": "Solid shaft: S-curve break; hollow pipe/tube: double S-curve break exposing the bore; wood: jagged zigzag; rectangular bar: freehand short-break line. Always write the true uncut length on the dimension line."
+        },
+        {
+          "id": "PSW1C6",
+          "type": "recall",
+          "ask": "How are non-isometric lines constructed in an isometric drawing, and how do the major and minor axes of an isometric ellipse align on a cylinder?",
+          "reveal": "Never measure non-isometric lines directly; plot their endpoints using coordinate offsets along the three isometric axes (box method). On any cylinder, the major axis of the isometric ellipse runs perpendicular to the cylinder centerline and the minor axis runs along the centerline."
+        },
+        {
+          "id": "PSW1C7",
+          "type": "recall",
+          "ask": "What are the two orientation rules for oblique drawings, and why are perspective projections never used as dimensioned shop drawings?",
+          "reveal": "Place the face with the most circles/arcs and the longest dimension parallel to the front projection plane so circles draw true and receding distortion is minimized. Perspective views shrink continuously toward vanishing points, so they cannot be scaled accurately for manufacturing."
+        },
+        {
+          "id": "PSW1C8",
+          "type": "recall",
+          "ask": "State the ASME Y14.5 rules for dimension row spacing, arrowhead ratio, diameter vs. radius symbols, hidden-line dimensioning, and reference dimensions.",
+          "reveal": "First dimension row at least $10\\text{ mm}$ from outline, subsequent rows at least $6\\text{ mm}$ apart; arrowheads $3:1$; use $\\varnothing$ for full circles/holes and $R$ for arcs $< 180^\\circ$; never dimension to hidden lines (cut a section instead); enclose repeated convenience dimensions in parentheses like `(110)` with no inspection tolerance."
+        },
+        {
+          "id": "PSW1C9",
+          "type": "recall",
+          "ask": "How do you distinguish external vs. internal threads in Unified and ISO metric callouts, what do the three surface texture symbols mean, and how are AWS A2.4 welding symbol sides and bend modifiers read?",
+          "reveal": "Unified `A` and ISO lowercase (`6g`) = external; Unified `B` and ISO uppercase (`6H`) = internal. Surface texture: open V = any process, closed triangle = machining required, circle in V = no material removal. AWS A2.4: below reference line = arrow side, above = other side, circle at bend = weld-all-around, filled flag = field weld."
+        }
+      ]
+    }
+  ]
+}

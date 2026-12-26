@@ -1,0 +1,685 @@
+{
+  "id": "comb-thermochemistry-of-reacting-systems",
+  "title": "Thermochemistry of Reacting Systems, Heating Values, and Adiabatic Flame Temperature",
+  "lesson": "Thermochemistry of Reacting Systems, Heating Values, and Adiabatic Flame Temperature",
+  "subject": "Combustion Engineering",
+  "reviewer": "Thermochemistry of Reacting Systems, Heating Values, and Adiabatic Flame Temperature - Reviewer",
+  "solvingGuide": "## Spot it\n- **Heating values (HHV/LHV):** Pure fuel formula with $\\bar{h}_f^\\circ$ data, or coal ultimate analysis ($C, H, O, S, M$) and fuel-oil ${}^\\circ\\text{API}$ / $\\text{SG}$ for empirical correlations.\n- **Steady-flow combustor ($Q_{\\text{out}}$):** Fuel and air enter steadily at given temperatures (possibly with excess air or incomplete $\\text{CO}$), flue gas exits at a known $T_{\\text{prod}}$.\n- **Closed rigid bomb:** Keywords \"rigid tank\", \"constant-volume bomb\", or \"closed vessel\" with $(P_1, T_1)$ and final $T_2$.\n- **Adiabatic flame temperature ($T_{\\text{ad}}$):** Insulated combustor ($Q = 0, W = 0$) with unknown $T_{\\text{prod}}$ across stoichiometric, lean, rich, or preheated air cases.\n- **Second-Law analysis:** Asked for $S_{\\text{gen}}$, exergy destruction $X_{\\text{destroyed}}$, or reversible work $W_{\\text{rev}}$ of a reacting stream.\n\n## 3-Minute Steps\n1. **Heating values:** Balance complete combustion per $1\\ \\text{kmol}$ fuel; use $\\bar{h}_{f,\\text{H}_2\\text{O}(\\ell)}^\\circ = -285{,}830$ for HHV or $\\bar{h}_{f,\\text{H}_2\\text{O(g)}}^\\circ = -241{,}820\\ \\text{kJ/kmol}$ for LHV, then divide $|\\bar{h}_C|$ by $M_{\\text{fuel}}$. For empirical conversion: $Q_L = Q_h - 2442(9H + M)$.\n2. **Steady-flow balance:** Write the actual balanced reaction (check C, H, O atoms). Compute $H_{\\text{react}} = \\sum N_r(\\bar{h}_f^\\circ + \\bar{h} - \\bar{h}^\\circ)_r$ and $H_{\\text{prod}} = \\sum N_p(\\bar{h}_f^\\circ + \\bar{h} - \\bar{h}^\\circ)_p$, then $Q_{\\text{out}} = H_{\\text{react}} - H_{\\text{prod}}$ and $\\dot{Q}_{\\text{out}} = \\dot{m}_{\\text{fuel}}(Q_{\\text{out}}/M_{\\text{fuel}})$.\n3. **Closed bomb balance:** Count gaseous moles $N_{r,\\text{gas}}$ and $N_{p,\\text{gas}}$, find $P_2 = P_1(N_{p,\\text{gas}}/N_{r,\\text{gas}})(T_2/T_1)$, subtract $R_u T$ from every gaseous species bracket, and compute $Q_{\\text{out}} = U_{\\text{react}} - U_{\\text{prod}}$.\n4. **Adiabatic flame temperature:** Set $H_{\\text{prod}} = H_{\\text{react}}$, move all $\\bar{h}_f^\\circ$ and $\\bar{h}_{298}$ constants to the RHS ($\\sum N_p \\bar{h}_p(T_{\\text{ad}}) = \\text{RHS}$), bracket with adjacent ideal-gas table rows, and linearly interpolate $T_{\\text{ad}}$.\n5. **Second-Law reacting balance:** Compute mole fractions $y_i$, evaluate $\\bar{s}_i = \\bar{s}_i^\\circ(T) - R_u \\ln(y_i P_m / P_0)$ for every gas, sum $S_{\\text{react}}$ and $S_{\\text{prod}}$, then $S_{\\text{gen}} = S_{\\text{prod}} - S_{\\text{react}} - Q/T_0$ and $X_{\\text{destroyed}} = T_0 S_{\\text{gen}}$.\n\n## Traps\n- Never use liquid $\\text{H}_2\\text{O}$ ($-285{,}830\\ \\text{kJ/kmol}$) at flame or furnace exhaust temperatures; use vapor ($-241{,}820\\ \\text{kJ/kmol}$).\n- Always subtract $\\bar{h}_{298}$ from ideal-gas table $\\bar{h}(T)$ for every gas, including $\\text{N}_2$ and excess $\\text{O}_2$; below $25\\ ^\\circ\\text{C}$, $(\\bar{h} - \\bar{h}^\\circ)_r$ is negative.\n- Never use the $\\bar{h}_C^\\circ$ shortcut when $\\text{CO}$ is present; sum $\\bar{h}_f^\\circ$ term by term.\n- In closed-system combustion at $25\\ ^\\circ\\text{C}$, $(\\bar{h} - \\bar{h}^\\circ)_r = 0$, but $-R_u T_1$ still applies to every gaseous reactant (omit $P\\bar{v}$ for solids/liquids).\n- Never omit $-R_u \\ln(y_i P_m / P_0)$ in mixture entropy calculations, and check whether fuel enters pure ($y_{\\text{fuel}} = 1$) or premixed.\n\n## Sanity check\n- Hydrocarbon HHVs cluster near $45{,}000$ to $55{,}500\\ \\text{kJ/kg}$; bituminous coal near $25{,}000$ to $34{,}000\\ \\text{kJ/kg}$; fuel oil near $44{,}000$ to $46{,}000\\ \\text{kJ/kg}$.\n- Stoichiometric hydrocarbon-air $T_{\\text{ad}}$ sits near $2300$ to $2400\\ \\text{K}$; $400\\%$ theoretical air pulls it down near $950$ to $1000\\ \\text{K}$.\n- $S_{\\text{gen}}$ must be strictly positive; adiabatic hydrocarbon combustion destroys roughly $25\\%$ to $35\\%$ of fuel chemical exergy.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "TCF1",
+          "type": "recall",
+          "ask": "Total molar enthalpy of a reacting species $i$ at temperature $T$ relative to the standard reference state ($25\\ ^\\circ\\text{C}$, $1\\ \\text{atm}$)",
+          "reveal": "$$\\bar{h}_{\\text{total},i}(T) = \\bar{h}_{f,i}^\\circ + \\left(\\bar{h}_i(T) - \\bar{h}_i^\\circ\\right) \\quad [\\text{kJ/kmol}]$$ where $\\bar{h}_{f,i}^\\circ$ is the enthalpy of formation at $298.15\\ \\text{K}$ and $\\bar{h}_i(T) - \\bar{h}_i^\\circ$ is the sensible enthalpy change above $298\\ \\text{K}$."
+        },
+        {
+          "id": "TCF2",
+          "type": "recall",
+          "ask": "Enthalpy of reaction ($\\bar{h}_R$) and enthalpy of combustion ($\\bar{h}_C$) at the standard reference state ($25\\ ^\\circ\\text{C}$, $1\\ \\text{atm}$)",
+          "reveal": "$$\\bar{h}_R = \\bar{h}_C = H_{\\text{prod}} - H_{\\text{react}} = \\sum N_p \\bar{h}_{f,p}^\\circ - \\sum N_r \\bar{h}_{f,r}^\\circ \\quad [\\text{kJ/kmol fuel}]$$ Negative for exothermic combustion; heating value equals $|\\bar{h}_C| / M_{\\text{fuel}}$ in $\\text{kJ/kg}$."
+        },
+        {
+          "id": "TCF3",
+          "type": "recall",
+          "ask": "Relation between Higher Heating Value (HHV, $Q_h$) and Lower Heating Value (LHV, $Q_L$) in terms of water formed per kg fuel",
+          "reveal": "$$\\text{HHV} = \\text{LHV} + m_w h_{fg,\\text{H}_2\\text{O}}, \\qquad Q_L = Q_h - 2442(9H + M) \\quad [\\text{kJ/kg}]$$ where $m_w = 9H + M$ (mass fractions of fuel hydrogen $H$ and moisture $M$) and $h_{fg,\\text{H}_2\\text{O}} = 2442\\ \\text{kJ/kg}$ ($44{,}010\\ \\text{kJ/kmol}$) at $25\\ ^\\circ\\text{C}$."
+        },
+        {
+          "id": "TCF4",
+          "type": "recall",
+          "ask": "Relation between constant-pressure enthalpy of reaction ($\\Delta H_R$) and constant-volume internal energy of reaction ($\\Delta U_R$) in bomb calorimetry",
+          "reveal": "$$\\Delta H_R = \\Delta U_R + \\Delta n_{\\text{gas}} R_u T \\quad [\\text{kJ/kmol}]$$ where $\\Delta n_{\\text{gas}} = N_{p,\\text{gas}} - N_{r,\\text{gas}}$ counts gaseous moles only and $R_u = 8.31447\\ \\text{kJ/(kmol}\\cdot\\text{K)}$."
+        },
+        {
+          "id": "TCF5",
+          "type": "recall",
+          "ask": "Dulong's empirical formula for the higher heating value ($Q_h$) of coal from ultimate analysis mass fractions ($C, H, O, S$)",
+          "reveal": "$$Q_h = 33{,}820\\,C + 144{,}212\\left(H - \\frac{O}{8}\\right) + 9{,}304\\,S \\quad [\\text{kJ/kg}]$$ with $C, H, O, S$ entered as decimal mass fractions."
+        },
+        {
+          "id": "TCF6",
+          "type": "recall",
+          "ask": "ASME (${}^\\circ\\text{API}$) and U.S. Bureau of Standards (SG) empirical HHV formulas for petroleum fuel oils, plus the petroleum hydrogen approximation",
+          "reveal": "ASME: $$Q_h = 41{,}130 + 139.6({}^\\circ\\text{API}) \\quad [\\text{kJ/kg}]$$ Bureau of Standards: $$Q_h = 51{,}716 - 8{,}793.8(\\text{SG})^2 \\quad [\\text{kJ/kg}]$$ with petroleum hydrogen percent $H_2 = 26 - 15(\\text{SG})\\%$ and $\\text{SG} = 141.5 / (131.5 + {}^\\circ\\text{API})$."
+        },
+        {
+          "id": "TCF7",
+          "type": "recall",
+          "ask": "General First-Law steady-flow energy balance for a reacting system per kmol of fuel",
+          "reveal": "$$Q - W = \\sum N_p \\left(\\bar{h}_f^\\circ + \\bar{h} - \\bar{h}^\\circ\\right)_p - \\sum N_r \\left(\\bar{h}_f^\\circ + \\bar{h} - \\bar{h}^\\circ\\right)_r \\quad [\\text{kJ/kmol fuel}]$$"
+        },
+        {
+          "id": "TCF8",
+          "type": "recall",
+          "ask": "Steady-flow reacting energy balance using $\\bar{h}_C^\\circ$ (complete combustion only) and heat output rate $\\dot{Q}_{\\text{out}}$ for a work-free combustor",
+          "reveal": "$$Q - W = \\bar{h}_C^\\circ + \\sum N_p(\\bar{h} - \\bar{h}^\\circ)_p - \\sum N_r(\\bar{h} - \\bar{h}^\\circ)_r$$ For $W = 0$: $$Q_{\\text{out}} = H_{\\text{react}} - H_{\\text{prod}}, \\qquad \\dot{Q}_{\\text{out}} = \\dot{m}_{\\text{fuel}}\\left(\\frac{Q_{\\text{out}}}{M_{\\text{fuel}}}\\right) \\quad [\\text{kW}]$$"
+        },
+        {
+          "id": "TCF9",
+          "type": "recall",
+          "ask": "Closed-system (constant-volume) reacting First-Law energy balance and rigid-vessel final pressure $P_2$",
+          "reveal": "$$Q - W = \\sum N_p \\left(\\bar{h}_f^\\circ + \\bar{h} - \\bar{h}^\\circ - P\\bar{v}\\right)_p - \\sum N_r \\left(\\bar{h}_f^\\circ + \\bar{h} - \\bar{h}^\\circ - P\\bar{v}\\right)_r$$ Replace $P\\bar{v} = R_u T$ for ideal gases and drop $P\\bar{v}$ for solids/liquids. Rigid-vessel final pressure: $$P_2 = P_1\\left(\\frac{N_{p,\\text{gas}}}{N_{r,\\text{gas}}}\\right)\\left(\\frac{T_2}{T_1}\\right)$$"
+        },
+        {
+          "id": "TCF10",
+          "type": "recall",
+          "ask": "Adiabatic flame temperature ($T_{\\text{ad}}$) energy balance for steady-flow vs. constant-volume combustion and the linear table-interpolation formula",
+          "reveal": "Steady flow (constant $P$): $H_{\\text{prod}}(T_{\\text{ad}}) = H_{\\text{react}}$. Closed rigid vessel (constant $V$): $U_{\\text{prod}}(T_{\\text{ad},v}) = U_{\\text{react}}$. Linear interpolation between bracketing rows $T_1$ and $T_2$: $$T_{\\text{ad}} = T_1 + \\frac{\\text{RHS} - S(T_1)}{S(T_2) - S(T_1)}(T_2 - T_1)$$"
+        },
+        {
+          "id": "TCF11",
+          "type": "recall",
+          "ask": "Absolute molar entropy of component $i$ in an ideal-gas mixture at temperature $T$ and total mixture pressure $P_m$",
+          "reveal": "$$\\bar{s}_i(T, P_i) = \\bar{s}_i^\\circ(T, P_0) - R_u \\ln\\left(\\frac{y_i P_m}{P_0}\\right) \\quad [\\text{kJ/(kmol}\\cdot\\text{K)}]$$ where $y_i = N_i / N_{\\text{mix}}$ is the mole fraction and $P_0 = 1\\ \\text{atm}$."
+        },
+        {
+          "id": "TCF12",
+          "type": "recall",
+          "ask": "Entropy generation ($S_{\\text{gen}}$), exergy destruction ($X_{\\text{destroyed}}$), and isothermal standard reversible work ($W_{\\text{rev}}$) for a reacting system",
+          "reveal": "$$S_{\\text{gen}} = S_{\\text{prod}} - S_{\\text{react}} - \\sum \\frac{Q_k}{T_k} \\ge 0, \\qquad X_{\\text{destroyed}} = T_0 S_{\\text{gen}}$$ For isothermal reaction with pure species at $T_0 = 25\\ ^\\circ\\text{C}$ and $1\\ \\text{atm}$: $$W_{\\text{rev}} = \\sum N_r \\bar{g}_{f,r}^\\circ - \\sum N_p \\bar{g}_{f,p}^\\circ = -\\Delta G^\\circ \\quad [\\text{kJ/kmol}]$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "TCP1",
+          "type": "numeric",
+          "vars": {
+            "C_pct": {
+              "min": 66,
+              "max": 80,
+              "step": 1
+            },
+            "H_pct": {
+              "min": 3.5,
+              "max": 6.0,
+              "step": 0.25
+            },
+            "O_pct": {
+              "min": 4.0,
+              "max": 10.0,
+              "step": 0.5
+            },
+            "S_pct": {
+              "min": 0.5,
+              "max": 3.0,
+              "step": 0.25
+            },
+            "M_pct": {
+              "min": 2.0,
+              "max": 8.0,
+              "step": 0.5
+            },
+            "API": {
+              "min": 16,
+              "max": 36,
+              "step": 1
+            }
+          },
+          "calc": {
+            "C": "C_pct / 100",
+            "H": "H_pct / 100",
+            "O": "O_pct / 100",
+            "S": "S_pct / 100",
+            "M": "M_pct / 100",
+            "Qh_coal": "33820*C + 144212*(H - O/8) + 9304*S",
+            "mw_coal": "9*H + M",
+            "QL_coal": "Qh_coal - 2442*mw_coal",
+            "SG": "141.5 / (131.5 + API)",
+            "Qh_oil": "41130 + 139.6*API",
+            "H2_oil": "(26 - 15*SG) / 100",
+            "QL_oil": "Qh_oil - 9*H2_oil*2442"
+          },
+          "ensure": [
+            "C_pct + H_pct + O_pct + S_pct + M_pct < 98",
+            "Qh_coal > 22000",
+            "Qh_coal < 36000",
+            "QL_coal > 20000",
+            "QL_oil > 38000"
+          ],
+          "stem": "A Philippine power plant evaluates two fuels: (1) a bituminous coal with as-received ultimate analysis {{C_pct}}% C, {{H_pct:2}}% H, {{O_pct:1}}% O, {{S_pct:2}}% S, and {{M_pct:1}}% moisture (balance ash), and (2) a petroleum fuel oil rated at {{API}} ${}^\\circ\\text{API}$. Take $h_{fg,\\text{H}_2\\text{O}} = 2442\\ \\text{kJ/kg}$ at $25\\ ^\\circ\\text{C}$.",
+          "parts": [
+            {
+              "ask": "Using Dulong's formula, find the coal higher heating value ($Q_h$) and lower heating value ($Q_L$) in $\\text{kJ/kg}$.",
+              "hint": "$Q_h = 33{,}820\\,C + 144{,}212(H - O/8) + 9{,}304\\,S$ and $Q_L = Q_h - 2442(9H + M)$.",
+              "work": "$Q_h = 33{,}820({{C:4}}) + 144{,}212({{H:4}} - {{O:4}}/8) + 9{,}304({{S:4}}) = {{Qh_coal:1}}\\ \\text{kJ/kg}$. Water formed: $m_w = 9({{H:4}}) + {{M:4}} = {{mw_coal:4}}\\ \\text{kg/kg}$, so $Q_L = {{Qh_coal:1}} - 2442({{mw_coal:4}}) = {{QL_coal:1}}\\ \\text{kJ/kg}$.",
+              "answers": [
+                {
+                  "label": "Q_h (coal)",
+                  "value": "Qh_coal",
+                  "unit": "kJ/kg",
+                  "dp": 1
+                },
+                {
+                  "label": "Q_L (coal)",
+                  "value": "QL_coal",
+                  "unit": "kJ/kg",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "For the fuel oil, find its ASME higher heating value ($Q_h$) and approximate lower heating value ($Q_L$) using $H_2 = 26 - 15(\\text{SG})\\%$.",
+              "hint": "$\\text{SG} = 141.5/(131.5 + {}^\\circ\\text{API})$, $Q_h = 41{,}130 + 139.6({}^\\circ\\text{API})$, and $Q_L = Q_h - 9(H_2)(2442)$ with $H_2$ as a decimal.",
+              "work": "$\\text{SG} = 141.5 / (131.5 + {{API}}) = {{SG:4}}$, $Q_h = 41{,}130 + 139.6({{API}}) = {{Qh_oil:1}}\\ \\text{kJ/kg}$. Hydrogen fraction $H_2 = (26 - 15({{SG:4}}))/100 = {{H2_oil:4}}$, so $Q_L = {{Qh_oil:1}} - 9({{H2_oil:4}})(2442) = {{QL_oil:1}}\\ \\text{kJ/kg}$.",
+              "answers": [
+                {
+                  "label": "Q_h (oil)",
+                  "value": "Qh_oil",
+                  "unit": "kJ/kg",
+                  "dp": 1
+                },
+                {
+                  "label": "Q_L (oil)",
+                  "value": "QL_oil",
+                  "unit": "kJ/kg",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TCP2",
+          "type": "numeric",
+          "vars": {
+            "nC": {
+              "min": 5,
+              "max": 16,
+              "step": 1
+            }
+          },
+          "calc": {
+            "nH": "2*nC + 2",
+            "nH2O": "nC + 1",
+            "nO2": "nC + nH/4",
+            "M_fuel": "12.011*nC + 1.00794*nH",
+            "hf_fuel": "-41070 - 26110*nC",
+            "hC_HHV": "nC*(-393520) + nH2O*(-285830) - hf_fuel",
+            "HHV": "abs(hC_HHV) / M_fuel",
+            "hC_LHV": "nC*(-393520) + nH2O*(-241820) - hf_fuel",
+            "LHV": "abs(hC_LHV) / M_fuel",
+            "dn_gas": "nC - nO2",
+            "uC_HHV": "hC_HHV - dn_gas*8.31447*298.15",
+            "HHV_v": "abs(uC_HHV) / M_fuel"
+          },
+          "ensure": [
+            "HHV > 45000",
+            "HHV < 50000",
+            "LHV > 42000",
+            "HHV_v < HHV"
+          ],
+          "stem": "A liquid normal alkane fuel $\\text{C}_{ {{nC}} }\\text{H}_{ {{nH}} }(\\ell)$ (molar mass $M = {{M_fuel:3}}\\ \\text{kg/kmol}$, $\\bar{h}_f^\\circ = {{hf_fuel:0}}\\ \\text{kJ/kmol}$) burns completely with stoichiometric air at $25\\ ^\\circ\\text{C}$ ($298.15\\ \\text{K}$) and $1\\ \\text{atm}$. Use Table A-26 values: $\\bar{h}_{f,\\text{CO}_2}^\\circ = -393{,}520$, $\\bar{h}_{f,\\text{H}_2\\text{O}(\\ell)}^\\circ = -285{,}830$, $\\bar{h}_{f,\\text{H}_2\\text{O(g)}}^\\circ = -241{,}820\\ \\text{kJ/kmol}$, and $R_u = 8.31447\\ \\text{kJ/(kmol}\\cdot\\text{K)}$.",
+          "parts": [
+            {
+              "ask": "Find the molar enthalpy of combustion $\\bar{h}_C$ (in $\\text{kJ/kmol}$, include sign) and the higher heating value $\\text{HHV}$ (in $\\text{kJ/kg}$) for liquid $\\text{H}_2\\text{O}$ products.",
+              "hint": "$\\bar{h}_C = N_{\\text{CO}_2}\\bar{h}_{f,\\text{CO}_2}^\\circ + N_{\\text{H}_2\\text{O}}\\bar{h}_{f,\\text{H}_2\\text{O}(\\ell)}^\\circ - \\bar{h}_{f,\\text{fuel}}^\\circ$ and $\\text{HHV} = |\\bar{h}_C| / M$.",
+              "work": "$\\bar{h}_C = ({{nC}})(-393{,}520) + ({{nH2O}})(-285{,}830) - ({{hf_fuel:0}}) = {{hC_HHV:0}}\\ \\text{kJ/kmol}$, so $\\text{HHV} = |{{hC_HHV:0}}| / {{M_fuel:3}} = {{HHV:1}}\\ \\text{kJ/kg}$.",
+              "answers": [
+                {
+                  "label": "h_C",
+                  "value": "hC_HHV",
+                  "unit": "kJ/kmol",
+                  "dp": 0,
+                  "neg": true
+                },
+                {
+                  "label": "HHV",
+                  "value": "HHV",
+                  "unit": "kJ/kg",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the lower heating value $\\text{LHV}$ (in $\\text{kJ/kg}$) for vapor $\\text{H}_2\\text{O}$ products.",
+              "hint": "Replace $\\bar{h}_{f,\\text{H}_2\\text{O}(\\ell)}^\\circ$ with $\\bar{h}_{f,\\text{H}_2\\text{O(g)}}^\\circ = -241{,}820\\ \\text{kJ/kmol}$.",
+              "work": "$\\bar{h}_{C,\\text{LHV}} = ({{nC}})(-393{,}520) + ({{nH2O}})(-241{,}820) - ({{hf_fuel:0}}) = {{hC_LHV:0}}\\ \\text{kJ/kmol}$, so $\\text{LHV} = |{{hC_LHV:0}}| / {{M_fuel:3}} = {{LHV:1}}\\ \\text{kJ/kg}$.",
+              "answers": [
+                {
+                  "label": "LHV",
+                  "value": "LHV",
+                  "unit": "kJ/kg",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the constant-volume higher heating value $\\text{HHV}_v$ (in $\\text{kJ/kg}$) measured in a rigid bomb calorimeter at $298.15\\ \\text{K}$.",
+              "hint": "$\\Delta n_{\\text{gas}} = N_{\\text{CO}_2} - N_{\\text{O}_2}$ (fuel and product water are liquids), $\\bar{u}_C = \\bar{h}_C - \\Delta n_{\\text{gas}} R_u T$, and $\\text{HHV}_v = |\\bar{u}_C| / M$.",
+              "work": "$N_{\\text{O}_2} = {{nO2:2}}$, $\\Delta n_{\\text{gas}} = {{nC}} - {{nO2:2}} = {{dn_gas:2}}\\ \\text{kmol}$. $\\bar{u}_C = {{hC_HHV:0}} - ({{dn_gas:2}})(8.31447)(298.15) = {{uC_HHV:0}}\\ \\text{kJ/kmol}$, so $\\text{HHV}_v = |{{uC_HHV:0}}| / {{M_fuel:3}} = {{HHV_v:1}}\\ \\text{kJ/kg}$.",
+              "answers": [
+                {
+                  "label": "HHV_v",
+                  "value": "HHV_v",
+                  "unit": "kJ/kg",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TCP3",
+          "type": "numeric",
+          "vars": {
+            "m_f": {
+              "min": 0.03,
+              "max": 0.12,
+              "step": 0.005
+            },
+            "ea_pct": {
+              "min": 20,
+              "max": 80,
+              "step": 5
+            },
+            "co_pct": {
+              "min": 5,
+              "max": 20,
+              "step": 1
+            }
+          },
+          "calc": {
+            "a_O2": "5*(1 + ea_pct/100)",
+            "n_N2": "3.76*a_O2",
+            "n_CO": "3*(co_pct/100)",
+            "n_CO2": "3 - n_CO",
+            "n_O2p": "a_O2 - n_CO2 - 0.5*n_CO - 2",
+            "AF": "(a_O2*4.76*29)/44",
+            "m_air": "AF*m_f",
+            "H_react": "-118910 + a_O2*(8150 - 8682) + n_N2*(8141 - 8669)",
+            "H_prod": "n_CO2*(-393520 + 71078 - 9364) + n_CO*(-110530 + 47517 - 8669) + 4*(-241820 + 57999 - 9904) + n_O2p*(49292 - 8682) + n_N2*(47073 - 8669)",
+            "Q_out_mol": "H_react - H_prod",
+            "q_out_kg": "Q_out_mol / 44",
+            "Q_dot_kW": "m_f * q_out_kg / 60"
+          },
+          "ensure": [
+            "n_O2p > 0.2",
+            "Q_out_mol > 50000",
+            "Q_dot_kW > 1.0"
+          ],
+          "stem": "Liquid propane ($\\text{C}_3\\text{H}_8(\\ell)$, $M = 44\\ \\text{kg/kmol}$, $\\bar{h}_f^\\circ = -118{,}910\\ \\text{kJ/kmol}$) enters a steady-flow combustion chamber at $25\\ ^\\circ\\text{C}$ at {{m_f:3}} $\\text{kg/min}$ and burns with {{ea_pct}}% excess air ($M_{\\text{air}} = 29\\ \\text{kg/kmol}$) entering at $7\\ ^\\circ\\text{C}$ ($280\\ \\text{K}$). All hydrogen forms $\\text{H}_2\\text{O(g)}$, while {{co_pct}}% of the carbon forms $\\text{CO}$ and the rest forms $\\text{CO}_2$. Products exit at $1500\\ \\text{K}$. Ideal-gas enthalpies ($\\text{kJ/kmol}$): at $280\\ \\text{K}$, $\\bar{h}_{\\text{O}_2} = 8150$, $\\bar{h}_{\\text{N}_2} = 8141$; at $298\\ \\text{K}$, $\\bar{h}_{\\text{O}_2}^\\circ = 8682$, $\\bar{h}_{\\text{N}_2}^\\circ = 8669$, $\\bar{h}_{\\text{H}_2\\text{O}}^\\circ = 9904$, $\\bar{h}_{\\text{CO}_2}^\\circ = 9364$, $\\bar{h}_{\\text{CO}}^\\circ = 8669$; at $1500\\ \\text{K}$, $\\bar{h}_{\\text{O}_2} = 49{,}292$, $\\bar{h}_{\\text{N}_2} = 47{,}073$, $\\bar{h}_{\\text{H}_2\\text{O}} = 57{,}999$, $\\bar{h}_{\\text{CO}_2} = 71{,}078$, $\\bar{h}_{\\text{CO}} = 47{,}517$. Use $\\bar{h}_{f,\\text{CO}_2}^\\circ = -393{,}520$, $\\bar{h}_{f,\\text{CO}}^\\circ = -110{,}530$, and $\\bar{h}_{f,\\text{H}_2\\text{O(g)}}^\\circ = -241{,}820\\ \\text{kJ/kmol}$.",
+          "parts": [
+            {
+              "ask": "Find the air-fuel ratio $\\text{AF}$ (in $\\text{kg air/kg fuel}$) and the mass flow rate of air $\\dot{m}_{\\text{air}}$ (in $\\text{kg/min}$).",
+              "hint": "Stoichiometric $\\text{O}_2$ is $5\\ \\text{kmol/kmol }\\text{C}_3\\text{H}_8$; scale by $(1 + \\text{EA})$ and multiply by $4.76(29)/44$.",
+              "work": "$a_{\\text{O}_2} = 5(1 + {{ea_pct}}/100) = {{a_O2:2}}\\ \\text{kmol}$. $\\text{AF} = ({{a_O2:2}})(4.76)(29)/44 = {{AF:2}}\\ \\text{kg/kg}$, and $\\dot{m}_{\\text{air}} = ({{AF:2}})({{m_f:3}}) = {{m_air:2}}\\ \\text{kg/min}$.",
+              "answers": [
+                {
+                  "label": "AF",
+                  "value": "AF",
+                  "unit": "kg/kg",
+                  "dp": 2
+                },
+                {
+                  "label": "m_dot_air",
+                  "value": "m_air",
+                  "unit": "kg/min",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the heat transfer out per kmol of propane $Q_{\\text{out}}$ (in $\\text{kJ/kmol}$) and the heat transfer rate $\\dot{Q}_{\\text{out}}$ (in $\\text{kW}$).",
+              "hint": "Balance $N_{\\text{O}_2,p} = a_{\\text{O}_2} - N_{\\text{CO}_2} - 0.5 N_{\\text{CO}} - 2$, compute $H_{\\text{react}}$ (note negative air $\\bar{h}_{280} - \\bar{h}_{298}$) and $H_{\\text{prod}}$, then $Q_{\\text{out}} = H_{\\text{react}} - H_{\\text{prod}}$.",
+              "work": "Products per kmol fuel: ${{n_CO2:2}}\\ \\text{CO}_2$, ${{n_CO:2}}\\ \\text{CO}$, $4\\ \\text{H}_2\\text{O}$, ${{n_O2p:2}}\\ \\text{O}_2$, ${{n_N2:2}}\\ \\text{N}_2$. $H_{\\text{react}} = {{H_react:1}}\\ \\text{kJ/kmol}$ and $H_{\\text{prod}} = {{H_prod:1}}\\ \\text{kJ/kmol}$, so $Q_{\\text{out}} = {{Q_out_mol:0}}\\ \\text{kJ/kmol}$, $q_{\\text{out}} = {{q_out_kg:1}}\\ \\text{kJ/kg}$, and $\\dot{Q}_{\\text{out}} = ({{m_f:3}})({{q_out_kg:1}})/60 = {{Q_dot_kW:2}}\\ \\text{kW}$.",
+              "answers": [
+                {
+                  "label": "Q_out",
+                  "value": "Q_out_mol",
+                  "unit": "kJ/kmol",
+                  "dp": 0
+                },
+                {
+                  "label": "Q_dot_out",
+                  "value": "Q_dot_kW",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TCP4",
+          "type": "numeric",
+          "vars": {
+            "n_O2": {
+              "min": 2.2,
+              "max": 4.5,
+              "step": 0.1
+            },
+            "P1": {
+              "min": 1.0,
+              "max": 4.0,
+              "step": 0.2
+            }
+          },
+          "calc": {
+            "Ru": "8.31447",
+            "T1": "298.15",
+            "T2": "1000",
+            "Nr": "1 + n_O2",
+            "Np": "1 + 2 + (n_O2 - 2)",
+            "P2": "P1*(Np/Nr)*(T2/T1)",
+            "U_react": "(-74850 - Ru*T1) + n_O2*(0 - Ru*T1)",
+            "U_prod": "(-393520 + 42769 - 9364 - Ru*T2) + 2*(-241820 + 35882 - 9904 - Ru*T2) + (n_O2 - 2)*(31389 - 8682 - Ru*T2)",
+            "Q_out": "U_react - U_prod",
+            "q_out": "Q_out / 16.043"
+          },
+          "ensure": [
+            "Q_out > 500000",
+            "P2 > 3.0"
+          ],
+          "stem": "A rigid constant-volume bomb holds $1\\ \\text{kmol}$ of methane gas ($\\text{CH}_4\\text{(g)}$, $M = 16.043\\ \\text{kg/kmol}$, $\\bar{h}_f^\\circ = -74{,}850\\ \\text{kJ/kmol}$) and {{n_O2:1}} $\\text{kmol}$ of $\\text{O}_2\\text{(g)}$ at $25\\ ^\\circ\\text{C}$ ($298.15\\ \\text{K}$) and {{P1:1}} $\\text{atm}$. The mixture burns completely and cools to $T_2 = 1000\\ \\text{K}$. Ideal-gas enthalpies ($\\text{kJ/kmol}$): at $298\\ \\text{K}$, $\\bar{h}_{\\text{O}_2}^\\circ = 8682$, $\\bar{h}_{\\text{CO}_2}^\\circ = 9364$, $\\bar{h}_{\\text{H}_2\\text{O}}^\\circ = 9904$; at $1000\\ \\text{K}$, $\\bar{h}_{\\text{O}_2} = 31{,}389$, $\\bar{h}_{\\text{CO}_2} = 42{,}769$, $\\bar{h}_{\\text{H}_2\\text{O}} = 35{,}882$. Use $\\bar{h}_{f,\\text{CO}_2}^\\circ = -393{,}520$, $\\bar{h}_{f,\\text{H}_2\\text{O(g)}}^\\circ = -241{,}820\\ \\text{kJ/kmol}$, and $R_u = 8.31447\\ \\text{kJ/(kmol}\\cdot\\text{K)}$.",
+          "parts": [
+            {
+              "ask": "Find the final pressure $P_2$ inside the rigid bomb (in $\\text{atm}$).",
+              "hint": "$P_2 = P_1 (N_{p,\\text{gas}} / N_{r,\\text{gas}})(T_2 / T_1)$ with absolute temperatures.",
+              "work": "Reaction: $\\text{CH}_4 + {{n_O2:1}}\\,\\text{O}_2 \\rightarrow \\text{CO}_2 + 2\\,\\text{H}_2\\text{O(g)} + (n_{\\text{O}_2}-2)\\,\\text{O}_2$, so $N_r = N_p = {{Nr:1}}\\ \\text{kmol}$. $P_2 = ({{P1:1}})(1000 / 298.15) = {{P2:2}}\\ \\text{atm}$.",
+              "answers": [
+                {
+                  "label": "P_2",
+                  "value": "P2",
+                  "unit": "atm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the heat transfer out of the bomb per kmol ($Q_{\\text{out}}$ in $\\text{kJ/kmol}$) and per kg ($q_{\\text{out}}$ in $\\text{kJ/kg}$) of methane.",
+              "hint": "Subtract $R_u T_1$ from every gaseous reactant (even at $298.15\\ \\text{K}$) and $R_u T_2$ from every gaseous product, then $Q_{\\text{out}} = U_{\\text{react}} - U_{\\text{prod}}$.",
+              "work": "$U_{\\text{react}} = {{U_react:1}}\\ \\text{kJ/kmol}$ and $U_{\\text{prod}} = {{U_prod:1}}\\ \\text{kJ/kmol}$. $Q_{\\text{out}} = {{U_react:1}} - ({{U_prod:1}}) = {{Q_out:0}}\\ \\text{kJ/kmol}$, and $q_{\\text{out}} = {{Q_out:0}} / 16.043 = {{q_out:0}}\\ \\text{kJ/kg}$.",
+              "answers": [
+                {
+                  "label": "Q_out",
+                  "value": "Q_out",
+                  "unit": "kJ/kmol",
+                  "dp": 0
+                },
+                {
+                  "label": "q_out",
+                  "value": "q_out",
+                  "unit": "kJ/kg",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TCP5",
+          "type": "numeric",
+          "vars": {
+            "hO2": {
+              "min": 13770,
+              "max": 15770,
+              "step": 100
+            }
+          },
+          "calc": {
+            "hN2": "hO2 - 189",
+            "dH_air": "12.5*(hO2 - 8682) + 47*(hN2 - 8669)",
+            "RHS0": "8*(393520 + 9364) + 9*(241820 + 9904) + 47*(8669) - 249950",
+            "RHS": "RHS0 + dH_air",
+            "S2500": "8*131290 + 9*108868 + 47*82981",
+            "S2550": "8*134368 + 9*111565 + 47*84814",
+            "T_ad": "2500 + 50*(RHS - S2500)/(S2550 - S2500)",
+            "dT_ad": "T_ad - 2394.5"
+          },
+          "ensure": [
+            "RHS > S2500",
+            "RHS < S2550",
+            "T_ad > 2500",
+            "T_ad < 2550"
+          ],
+          "stem": "Liquid octane ($\\text{C}_8\\text{H}_{18}(\\ell)$, $\\bar{h}_f^\\circ = -249{,}950\\ \\text{kJ/kmol}$) at $25\\ ^\\circ\\text{C}$ burns completely in a steady-flow adiabatic combustor with $100\\%$ theoretical air preheated so that $\\bar{h}_{\\text{O}_2,\\text{in}} = {{hO2:0}}\\ \\text{kJ/kmol}$ and $\\bar{h}_{\\text{N}_2,\\text{in}} = {{hN2:0}}\\ \\text{kJ/kmol}$. Reference values at $298\\ \\text{K}$ ($\\text{kJ/kmol}$): $\\bar{h}_{\\text{O}_2}^\\circ = 8682$, $\\bar{h}_{\\text{N}_2}^\\circ = 8669$, $\\bar{h}_{\\text{CO}_2}^\\circ = 9364$, $\\bar{h}_{\\text{H}_2\\text{O}}^\\circ = 9904$; $\\bar{h}_{f,\\text{CO}_2}^\\circ = -393{,}520$, $\\bar{h}_{f,\\text{H}_2\\text{O(g)}}^\\circ = -241{,}820$. Bracketing product enthalpies ($\\text{kJ/kmol}$): at $2500\\ \\text{K}$, $\\bar{h}_{\\text{CO}_2} = 131{,}290$, $\\bar{h}_{\\text{H}_2\\text{O}} = 108{,}868$, $\\bar{h}_{\\text{N}_2} = 82{,}981$; at $2550\\ \\text{K}$, $\\bar{h}_{\\text{CO}_2} = 134{,}368$, $\\bar{h}_{\\text{H}_2\\text{O}} = 111{,}565$, $\\bar{h}_{\\text{N}_2} = 84{,}814$. With unpreheated air ($298\\ \\text{K}$), $T_{\\text{ad}} = 2394.5\\ \\text{K}$.",
+          "parts": [
+            {
+              "ask": "Find the sensible enthalpy carried in by the preheated air ($\\Delta H_{\\text{air}}$) and the target product enthalpy sum $\\text{RHS} = 8\\bar{h}_{\\text{CO}_2} + 9\\bar{h}_{\\text{H}_2\\text{O}} + 47\\bar{h}_{\\text{N}_2}$ (both in $\\text{kJ/kmol}$ fuel).",
+              "hint": "Reaction: $\\text{C}_8\\text{H}_{18} + 12.5(\\text{O}_2 + 3.76\\,\\text{N}_2) \\rightarrow 8\\,\\text{CO}_2 + 9\\,\\text{H}_2\\text{O} + 47\\,\\text{N}_2$. Add $\\Delta H_{\\text{air}}$ to the unpreheated $\\text{RHS}_0 = 5{,}646{,}081\\ \\text{kJ}$.",
+              "work": "$\\Delta H_{\\text{air}} = 12.5({{hO2:0}} - 8682) + 47({{hN2:0}} - 8669) = {{dH_air:0}}\\ \\text{kJ/kmol}$. $\\text{RHS} = 5{,}646{,}081 + {{dH_air:0}} = {{RHS:0}}\\ \\text{kJ/kmol}$.",
+              "answers": [
+                {
+                  "label": "Delta H_air",
+                  "value": "dH_air",
+                  "unit": "kJ/kmol",
+                  "dp": 0
+                },
+                {
+                  "label": "RHS",
+                  "value": "RHS",
+                  "unit": "kJ/kmol",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Linearly interpolate between $2500\\ \\text{K}$ and $2550\\ \\text{K}$ to find $T_{\\text{ad}}$ and the temperature gain $\\Delta T_{\\text{ad}}$ over unpreheated air (in $\\text{K}$).",
+              "hint": "Compute $S(2500) = 5{,}930{,}239\\ \\text{kJ}$ and $S(2550) = 6{,}065{,}287\\ \\text{kJ}$, then interpolate.",
+              "work": "$T_{\\text{ad}} = 2500 + 50({{RHS:0}} - 5{,}930{,}239)/(6{,}065{,}287 - 5{,}930{,}239) = {{T_ad:1}}\\ \\text{K}$, giving $\\Delta T_{\\text{ad}} = {{T_ad:1}} - 2394.5 = {{dT_ad:1}}\\ \\text{K}$.",
+              "answers": [
+                {
+                  "label": "T_ad",
+                  "value": "T_ad",
+                  "unit": "K",
+                  "dp": 1
+                },
+                {
+                  "label": "Delta T_ad",
+                  "value": "dT_ad",
+                  "unit": "K",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TCP6",
+          "type": "numeric",
+          "vars": {
+            "P_in": {
+              "min": 1.0,
+              "max": 4.0,
+              "step": 0.2
+            },
+            "dp_pct": {
+              "min": 2.0,
+              "max": 12.0,
+              "step": 0.5
+            },
+            "T0": {
+              "min": 290,
+              "max": 306,
+              "step": 2
+            }
+          },
+          "calc": {
+            "Ru": "8.31447",
+            "P_out": "P_in*(1 - dp_pct/100)",
+            "y_O2r": "3 / 14.28",
+            "y_N2r": "11.28 / 14.28",
+            "S_react": "1*(186.16 - Ru*ln(1*P_in)) + 3*(205.04 - Ru*ln(y_O2r*P_in)) + 11.28*(191.61 - Ru*ln(y_N2r*P_in))",
+            "y_CO2p": "1 / 15.28",
+            "y_H2Op": "2 / 15.28",
+            "y_O2p": "1 / 15.28",
+            "y_N2p": "11.28 / 15.28",
+            "S_prod": "1*(302.52 - Ru*ln(y_CO2p*P_out)) + 2*(258.96 - Ru*ln(y_H2Op*P_out)) + 1*(264.47 - Ru*ln(y_O2p*P_out)) + 11.28*(247.98 - Ru*ln(y_N2p*P_out))",
+            "S_gen": "S_prod - S_react",
+            "X_dest_MJ": "T0*S_gen / 1000"
+          },
+          "ensure": [
+            "P_out > 0.5",
+            "S_gen > 900",
+            "X_dest_MJ > 250"
+          ],
+          "stem": "Methane gas ($\\text{CH}_4\\text{(g)}$) and $50\\%$ excess air enter a steady-flow adiabatic combustor separately at $298\\ \\text{K}$ and {{P_in:1}} $\\text{atm}$. Combustion is complete and products exit at $T_{\\text{ad}} = 1789\\ \\text{K}$ after a {{dp_pct:1}}% combustor pressure drop ($P_{\\text{out}} = {{P_out:3}}\\ \\text{atm}$). Take $P_0 = 1\\ \\text{atm}$, $T_0 = {{T0}}\\ \\text{K}$, and $R_u = 8.31447\\ \\text{kJ/(kmol}\\cdot\\text{K)}$. Standard absolute entropies $\\bar{s}^\\circ(T)$ ($\\text{kJ/(kmol}\\cdot\\text{K)}$): at $298\\ \\text{K}$, $\\text{CH}_4 = 186.16$, $\\text{O}_2 = 205.04$, $\\text{N}_2 = 191.61$; at $1789\\ \\text{K}$, $\\text{CO}_2 = 302.52$, $\\text{H}_2\\text{O(g)} = 258.96$, $\\text{O}_2 = 264.47$, $\\text{N}_2 = 247.98$.",
+          "parts": [
+            {
+              "ask": "Find the total absolute entropy of the reactants $S_{\\text{react}}$ and products $S_{\\text{prod}}$ (in $\\text{kJ/(kmol }\\text{CH}_4\\cdot\\text{K)}$).",
+              "hint": "Reaction: $\\text{CH}_4 + 3(\\text{O}_2 + 3.76\\,\\text{N}_2) \\rightarrow \\text{CO}_2 + 2\\,\\text{H}_2\\text{O} + \\text{O}_2 + 11.28\\,\\text{N}_2$. Pure $\\text{CH}_4$ enters separately ($y_{\\text{CH}_4} = 1$); apply $\\bar{s}_i = \\bar{s}_i^\\circ - R_u \\ln(y_i P_m / P_0)$.",
+              "work": "Air moles $= 14.28$ ($y_{\\text{O}_2} = 0.2101$, $y_{\\text{N}_2} = 0.7899$), product moles $= 15.28$. Evaluating $\\sum N_i(\\bar{s}_i^\\circ - R_u \\ln(y_i P_m))$ gives $S_{\\text{react}} = {{S_react:2}}$ and $S_{\\text{prod}} = {{S_prod:2}}\\ \\text{kJ/(kmol}\\cdot\\text{K)}$.",
+              "answers": [
+                {
+                  "label": "S_react",
+                  "value": "S_react",
+                  "unit": "kJ/(kmol*K)",
+                  "dp": 2
+                },
+                {
+                  "label": "S_prod",
+                  "value": "S_prod",
+                  "unit": "kJ/(kmol*K)",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the entropy generation $S_{\\text{gen}}$ (in $\\text{kJ/(kmol}\\cdot\\text{K)}$) and exergy destruction $X_{\\text{destroyed}}$ (in $\\text{MJ/kmol }\\text{CH}_4$).",
+              "hint": "For an adiabatic combustor ($Q = 0$), $S_{\\text{gen}} = S_{\\text{prod}} - S_{\\text{react}}$ and $X_{\\text{destroyed}} = T_0 S_{\\text{gen}}$.",
+              "work": "$S_{\\text{gen}} = {{S_prod:2}} - {{S_react:2}} = {{S_gen:2}}\\ \\text{kJ/(kmol}\\cdot\\text{K)}$, and $X_{\\text{destroyed}} = ({{T0}})({{S_gen:2}}) / 1000 = {{X_dest_MJ:2}}\\ \\text{MJ/kmol}$.",
+              "answers": [
+                {
+                  "label": "S_gen",
+                  "value": "S_gen",
+                  "unit": "kJ/(kmol*K)",
+                  "dp": 2
+                },
+                {
+                  "label": "X_destroyed",
+                  "value": "X_dest_MJ",
+                  "unit": "MJ/kmol",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "TCT1",
+          "type": "recall",
+          "ask": "Standard reference state (for reacting-system thermochemistry)",
+          "reveal": "The common baseline condition fixed at $25\\ ^\\circ\\text{C}$ ($298.15\\ \\text{K}$, $77\\ ^\\circ\\text{F}$) and $1\\ \\text{atm}$ ($101.325\\ \\text{kPa}$), where every stable element in its natural form ($\\text{C(s)}$ graphite, $\\text{H}_2\\text{(g)}$, $\\text{O}_2\\text{(g)}$, $\\text{N}_2\\text{(g)}$) is assigned $\\bar{h}_f^\\circ = 0$."
+        },
+        {
+          "id": "TCT2",
+          "type": "recall",
+          "ask": "Enthalpy of formation ($\\bar{h}_f^\\circ$)",
+          "reveal": "The heat transferred when $1\\ \\text{kmol}$ of a substance is formed from its stable elements in a steady-flow process at $25\\ ^\\circ\\text{C}$ and $1\\ \\text{atm}$ (negative for exothermic formation such as $\\text{CO}_2$ at $-393{,}520\\ \\text{kJ/kmol}$; positive for endothermic compounds such as $\\text{C}_2\\text{H}_2$ at $+226{,}730\\ \\text{kJ/kmol}$)."
+        },
+        {
+          "id": "TCT3",
+          "type": "recall",
+          "ask": "Sensible enthalpy change relative to the reference state ($\\bar{h}(T) - \\bar{h}^\\circ$)",
+          "reveal": "The thermal enthalpy added or removed as a species moves from $298\\ \\text{K}$ to temperature $T$, computed from the same ideal-gas table so the table's internal $0\\ \\text{K}$ datum cancels out."
+        },
+        {
+          "id": "TCT4",
+          "type": "recall",
+          "ask": "Enthalpy of reaction ($\\bar{h}_R$) and enthalpy of combustion ($\\bar{h}_C$)",
+          "reveal": "The difference $H_{\\text{prod}} - H_{\\text{react}}$ for a complete reaction when products return to the reactant state ($25\\ ^\\circ\\text{C}$, $1\\ \\text{atm}$); called enthalpy of combustion ($\\bar{h}_C$) for burning fuels and always negative for exothermic combustion."
+        },
+        {
+          "id": "TCT5",
+          "type": "recall",
+          "ask": "Higher heating value (HHV, $Q_h$) vs. lower heating value (LHV, $Q_L$)",
+          "reveal": "The positive magnitude $|h_C|$ of heat released per unit mass of fuel upon complete combustion: HHV assumes product $\\text{H}_2\\text{O}$ condenses to liquid, whereas LHV assumes product $\\text{H}_2\\text{O}$ remains vapor (lower by $m_w h_{fg,\\text{H}_2\\text{O}}$, with $h_{fg} = 2442\\ \\text{kJ/kg}$ at $25\\ ^\\circ\\text{C}$)."
+        },
+        {
+          "id": "TCT6",
+          "type": "recall",
+          "ask": "Fuel-phase heating value gap",
+          "reveal": "The extra heat released when a fuel enters as a gas rather than a liquid at $25\\ ^\\circ\\text{C}$, equal to the fuel's enthalpy of vaporization $h_{fg,\\text{fuel}}$ (for octane, $41{,}500\\ \\text{kJ/kmol}$ or $363\\ \\text{kJ/kg}$)."
+        },
+        {
+          "id": "TCT7",
+          "type": "recall",
+          "ask": "Junkers flow calorimeter vs. oxygen bomb calorimeter",
+          "reveal": "A Junkers steady-flow gas calorimeter measures constant-pressure heating value ($Q_p = -\\Delta H_R = \\text{HHV}_p$), whereas a rigid oxygen bomb calorimeter measures constant-volume heating value ($Q_v = -\\Delta U_R = \\text{HHV}_v$)."
+        },
+        {
+          "id": "TCT8",
+          "type": "recall",
+          "ask": "Adiabatic flame temperature ($T_{\\text{ad}}$)",
+          "reveal": "The maximum temperature reached by combustion products when fuel burns in a perfectly insulated chamber with zero heat transfer ($Q = 0$) and zero work ($W = 0$)."
+        },
+        {
+          "id": "TCT9",
+          "type": "recall",
+          "ask": "High-temperature dissociation (in flames)",
+          "reveal": "Endothermic reverse reactions above roughly $2000\\ \\text{K}$ ($\\text{CO}_2 \\rightleftharpoons \\text{CO} + \\frac{1}{2}\\text{O}_2$ and $\\text{H}_2\\text{O} \\rightleftharpoons \\text{H}_2 + \\frac{1}{2}\\text{O}_2$) that absorb energy and cap real stoichiometric hydrocarbon-air flames below the ideal $T_{\\text{ad}}$."
+        },
+        {
+          "id": "TCT10",
+          "type": "recall",
+          "ask": "Third Law of Thermodynamics and Gibbs function of formation ($\\bar{g}_f^\\circ$)",
+          "reveal": "The Third Law sets the entropy of a pure crystalline solid at $0\\ \\text{K}$ to zero, establishing absolute entropies $\\bar{s}^\\circ(T, P_0)$ for reacting systems; $\\bar{g}_f^\\circ = \\bar{h}_f^\\circ - T_0 \\bar{s}^\\circ$ gives the maximum isothermal reversible work $W_{\\text{rev}} = -\\Delta G^\\circ$ at $25\\ ^\\circ\\text{C}$ and $1\\ \\text{atm}$."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "TCC1",
+          "type": "recall",
+          "ask": "Why do $\\bar{h}_f^\\circ$ of $\\text{H}_2\\text{O}(\\ell)$ ($-285{,}830\\ \\text{kJ/kmol}$) and $\\text{H}_2\\text{O(g)}$ ($-241{,}820\\ \\text{kJ/kmol}$) differ at $25\\ ^\\circ\\text{C}$, and what error occurs if liquid $\\text{H}_2\\text{O}$ is used in a $1500\\ \\text{K}$ furnace?",
+          "reveal": "They differ by $44{,}010\\ \\text{kJ/kmol}$ ($2442\\ \\text{kJ/kg}$), the latent heat of vaporization $\\bar{h}_{fg}$ of water at $25\\ ^\\circ\\text{C}$. Using liquid $\\text{H}_2\\text{O}$ at $1500\\ \\text{K}$ adds $44{,}010\\ \\text{kJ/kmol}$ of phantom heat per mole of water because exhaust water above the dew point is always vapor."
+        },
+        {
+          "id": "TCC2",
+          "type": "recall",
+          "ask": "Which has a higher HHV per kilogram, gaseous octane or liquid octane, and why?",
+          "reveal": "Gaseous octane has the higher HHV ($48{,}255$ vs. $47{,}891\\ \\text{kJ/kg}$), higher by its enthalpy of vaporization at $25\\ ^\\circ\\text{C}$ ($363\\ \\text{kJ/kg}$ or $41{,}500\\ \\text{kJ/kmol}$), because liquid octane must absorb that latent heat to vaporize before reacting."
+        },
+        {
+          "id": "TCC3",
+          "type": "recall",
+          "ask": "When are constant-pressure $\\text{HHV}_p$ and constant-volume $\\text{HHV}_v$ equal, and why do routine tests often treat bomb readings as HHV?",
+          "reveal": "They are equal only when $\\Delta n_{\\text{gas}} = 0$ (such as pure solid carbon burning to $\\text{CO}_2$). For hydrocarbons, $\\Delta n_{\\text{gas}} R_u T$ is under $0.3\\%$ of HHV (about $0.20\\%$ for liquid octane), so routine engineering tests report bomb readings directly as HHV."
+        },
+        {
+          "id": "TCC4",
+          "type": "recall",
+          "ask": "Why is the steady-flow shortcut $Q - W = \\bar{h}_C^\\circ + \\sum N_p(\\bar{h} - \\bar{h}^\\circ)_p - \\sum N_r(\\bar{h} - \\bar{h}^\\circ)_r$ invalid when $\\text{CO}$ forms in the flue gas?",
+          "reveal": "$\\bar{h}_C^\\circ$ is defined strictly for complete combustion (all $\\text{C}$ to $\\text{CO}_2$). Every kmol of $\\text{CO}$ leaves $282{,}990\\ \\text{kJ/kmol}$ ($71.9\\%$ of carbon's heating value) unburned, so you must sum $\\bar{h}_f^\\circ$ for $\\text{CO}_2$ and $\\text{CO}$ separately."
+        },
+        {
+          "id": "TCC5",
+          "type": "recall",
+          "ask": "In constant-volume combustion starting at $25\\ ^\\circ\\text{C}$, why does $-R_u T_1$ still appear for gaseous reactants, and when is $P\\bar{v}$ dropped?",
+          "reveal": "At $298.15\\ \\text{K}$, only the sensible term $(\\bar{h} - \\bar{h}^\\circ)_r$ vanishes; internal energy still requires $\\bar{u} = \\bar{h} - R_u T_1$ ($R_u T_1 = 2479\\ \\text{kJ/kmol}$) for every gaseous reactant. $P\\bar{v}$ is dropped only for solid or liquid species whose volume is negligible."
+        },
+        {
+          "id": "TCC6",
+          "type": "recall",
+          "ask": "How does constant-volume $T_{\\text{ad},v}$ compare to constant-pressure $T_{\\text{ad},p}$, and why does a constant-$c_p$ estimate ($1.1\\ \\text{kJ/(kg}\\cdot\\text{K)}$) fail for $T_{\\text{ad}}$?",
+          "reveal": "$T_{\\text{ad},v}$ is $300$ to $500\\ \\text{K}$ higher than $T_{\\text{ad},p}$ because no flow or boundary work is done and $c_v < c_p$. Using constant $c_p \\approx 1.1\\ \\text{kJ/(kg}\\cdot\\text{K)}$ overpredicts $T_{\\text{ad}}$ by $400$ to $500\\ \\text{K}$ because the specific heats of $\\text{CO}_2$ and $\\text{H}_2\\text{O}$ rise sharply above $1000\\ \\text{K}$."
+        },
+        {
+          "id": "TCC7",
+          "type": "recall",
+          "ask": "Where does $T_{\\text{ad}}$ peak, how do excess air, air preheating, and oxygen enrichment shift it, and why do gas turbines run at $300\\%$ to $400\\%$ theoretical air?",
+          "reveal": "$T_{\\text{ad}}$ peaks at complete combustion with $100\\%$ theoretical air ($\\phi = 1$). Excess air and incomplete combustion lower $T_{\\text{ad}}$, while air preheating and oxygen enrichment raise it. Gas turbines run at $300\\%$ to $400\\%$ theoretical air to dilute the flame from $\\sim 2400\\ \\text{K}$ down into the $1300$ to $1700\\ \\text{K}$ blade-material window."
+        },
+        {
+          "id": "TCC8",
+          "type": "recall",
+          "ask": "Why does adding excess air to an adiabatic combustor lower $T_{\\text{ad}}$ while increasing entropy generation $S_{\\text{gen}}$ and exergy destruction $X_{\\text{destroyed}}$?",
+          "reveal": "Excess air dilutes the products and stores the same released chemical energy at a lower thermal temperature while adding irreversible gas mixing, which degrades work potential and increases both $S_{\\text{gen}}$ and $X_{\\text{destroyed}} = T_0 S_{\\text{gen}}$."
+        }
+      ]
+    }
+  ]
+}

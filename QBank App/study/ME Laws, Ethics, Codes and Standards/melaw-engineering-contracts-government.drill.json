@@ -1,0 +1,753 @@
+{
+  "id": "melaw-engineering-contracts-government",
+  "title": "Engineering Contracts, Government Procurement (RA 9184), and Professional Liability",
+  "lesson": "Engineering Contracts, Government Procurement (RA 9184), and Professional Liability",
+  "subject": "ME Laws, Ethics, Codes and Standards",
+  "reviewer": "Engineering Contracts, Government Procurement (RA 9184), and Professional Liability - Reviewer",
+  "solvingGuide": "## Spot it\n- Progress billing with 15% mobilization recoupment and 10% retention capped at 50% completion.\n- RA 9184 / RA 12009 eligibility screening (NFCC with $K = 15$, SLCC, ABC ceiling) and LCRB vs. MEARB scoring.\n- Procurement securities (Bid on ABC; Performance and Warranty on TCP), slippage tiers, and Sec. 68 liquidated damages.\n- Civil Code Art. 1723 15-year collapse liability, solidary exposure, E&O payout, and CIAC critical-path delay settlements.\n\n## 3-Minute Steps\n1. **Progress billing:** Compute $G_i = C\\,\\Delta w_i$, deduct $R_{\\text{adv},i} = 0.15\\,G_i$, and deduct $R_{\\text{ret},i} = 0.10\\,C\\,\\max(0, \\min(w_i, 0.50) - w_{i-1})$ for on-schedule work.\n2. **Eligibility & MEARB:** Check $\\text{SLCC} \\ge 0.50\\,\\text{ABC}$ (infra/non-expendable) and $\\text{NFCC} = [(\\text{CA} - \\text{CL}) \\times 15] - \\text{Ongoing} \\ge \\text{ABC}$; disqualify failing bidders and bids $> \\text{ABC}$ before scoring $S_{\\text{total}} = w_t S_{\\text{tech}} + w_f (B_{\\min}/B_i \\times 100)$.\n3. **Securities & LD:** Base Bid Security on **ABC** ($2\\%$ cash/LOC/BG, $5\\%$ surety) and Performance/Warranty Security on **TCP**; compute $\\text{LD} = 0.001 \\times C_{\\text{unperformed}} \\times N_{\\text{days}}$ against the $10\\%$ TCP cap.\n4. **Art. 1723 & CIAC delays:** Check collapse year $\\le 15$ and filing deadline $= \\text{collapse year} + 10$; E&O payout $= \\min(\\max(0, S - D), L)$. For CIAC delays, grant time extensions for owner + force majeure + concurrent delays, pay overhead only on owner-caused days, and charge LD only on inexcusable days.\n\n## Traps\n- Computing Bid Security from TCP instead of ABC, or taking 10% retention after mobilization recoupment instead of on gross billing.\n- Using outdated $K = 10$ or $20$ in NFCC instead of fixed $K = 15$, or allowing a 10% CLC for Infrastructure bids (CLC is for Goods only).\n- Letting an Envelope 1 disqualified bidder anchor $B_{\\min}$ in MEARB, or confusing Goods cash Performance Security (5%) with Infrastructure (10%).\n- Adding the Art. 1723 10-year suit deadline to building completion instead of to the collapse date, or awarding overhead money for force majeure or concurrent delays.\n\n## Sanity check\n- Across all billings, $A_{\\text{mob}} + \\sum P_{\\text{net}} + \\sum R_{\\text{ret}} = C$ and on-schedule retention caps at $0.05\\,C$.\n- Surety bond percentages are always higher than cash/LOC percentages ($5\\%$ vs. $2\\%$; $30\\%$ vs. $5\\%/10\\%$). E&O insurer payout + PME out-of-pocket must equal the PME fault share.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "ECPLF1",
+          "type": "recall",
+          "ask": "Mobilization advance ($A_{\\text{mob}}$) and periodic advance recoupment ($R_{\\text{adv},i}$) on a government construction contract (RA 9184 Annex E)",
+          "reveal": "$$A_{\\text{mob}} = 0.15\\,C, \\qquad R_{\\text{adv},i} = 0.15\\,G_i$$ where $C$ is the Total Contract Price (PHP) and $G_i = C\\,\\Delta w_i$ is the gross progress billing $i$ (PHP)."
+        },
+        {
+          "id": "ECPLF2",
+          "type": "recall",
+          "ask": "Periodic retention money ($R_{\\text{ret},i}$) and maximum cumulative retention cap for an on-schedule government project",
+          "reveal": "$$R_{\\text{ret},i} = 0.10\\,C\\,\\max\\!\\bigl(0,\\ \\min(w_i, 0.50) - w_{i-1}\\bigr)$$ with $10\\%$ taken on gross billing before deductions up to $50\\%$ cumulative completion, capping total held retention at $0.05\\,C$."
+        },
+        {
+          "id": "ECPLF3",
+          "type": "recall",
+          "ask": "Net cash payable ($P_{\\text{net},i}$) on progress billing $i$",
+          "reveal": "$$P_{\\text{net},i} = G_i - R_{\\text{adv},i} - R_{\\text{ret},i}$$ where $G_i$ is gross billing, $R_{\\text{adv},i}$ is $15\\%$ mobilization recoupment, and $R_{\\text{ret},i}$ is retention money withheld (all in PHP)."
+        },
+        {
+          "id": "ECPLF4",
+          "type": "recall",
+          "ask": "Net Financial Contracting Capacity (NFCC) formula, fixed $K$ factor, and passing condition (RA 9184 2016 Revised IRR)",
+          "reveal": "$$\\text{NFCC} = \\bigl[(\\text{CA} - \\text{CL}) \\times 15\\bigr] - \\text{Ongoing} \\ge \\text{ABC}$$ where $\\text{CA}$ is Current Assets, $\\text{CL}$ is Current Liabilities, $K = 15$ is fixed regardless of contract duration, and $\\text{Ongoing}$ is the value of all uncompleted portions of ongoing contracts."
+        },
+        {
+          "id": "ECPLF5",
+          "type": "recall",
+          "ask": "Single Largest Completed Contract (SLCC) minimum thresholds under RA 9184 IRR",
+          "reveal": "$$\\text{SLCC} \\ge 0.50\\,\\text{ABC}$$ for Infrastructure Projects and Non-Expendable Goods/Services, and $$\\text{SLCC} \\ge 0.25\\,\\text{ABC}$$ for Expendable Supplies (adjusted to current prices via PSA CPI)."
+        },
+        {
+          "id": "ECPLF6",
+          "type": "recall",
+          "ask": "RA 12009 MEARB (and QCBE) normalized financial score ($S_{\\text{fin}}$) and combined score ($S_{\\text{total}}$)",
+          "reveal": "$$S_{\\text{fin}} = \\left(\\frac{B_{\\min}}{B_i}\\right) \\times 100, \\qquad S_{\\text{total}} = w_t\\,S_{\\text{tech}} + w_f\\,S_{\\text{fin}}$$ where $B_{\\min}$ is the lowest financial bid among eligible bidders, $B_i$ is bidder $i$'s bid, and $w_t + w_f = 1$."
+        },
+        {
+          "id": "ECPLF7",
+          "type": "recall",
+          "ask": "Statutory Bid Security and Performance Security percentages and base amounts under RA 9184 IRR (Secs. 27.2 and 39.2)",
+          "reveal": "**Bid Security (based on ABC):** $2\\%$ cash/check/irrevocable LOC/bank draft/bank guarantee, $5\\%$ surety bond, or a notarized Bid Securing Declaration (BSD). **Performance Security (based on TCP, within 10 calendar days of NOA):** $5\\%$ (Goods/Consulting) or $10\\%$ (Infrastructure) cash/LOC/bank guarantee, or $30\\%$ surety bond."
+        },
+        {
+          "id": "ECPLF8",
+          "type": "recall",
+          "ask": "Infrastructure Warranty Security percentages (Sec. 62.2.3.3) and structural defect warranty periods (Sec. 62.2.3.2)",
+          "reveal": "**Infrastructure Warranty Security (of TCP, valid 1 year from Final Acceptance):** $5\\%$ cash/LOC, $10\\%$ bank guarantee, or $30\\%$ surety bond. **Structural warranty periods:** $15$ years (Permanent, NBCP Types 4 and 5), $5$ years (Semi-Permanent, Types 1 to 3), and $2$ years (Other structures)."
+        },
+        {
+          "id": "ECPLF9",
+          "type": "recall",
+          "ask": "Daily liquidated damages ($\\text{LD}_{\\text{daily}}$), rescission cap, and negative slippage intervention thresholds (RA 9184 Sec. 68 & Annex E)",
+          "reveal": "$$\\text{LD}_{\\text{daily}} = 0.001 \\times C_{\\text{unperformed}}$$ per calendar day of unexcused delay, with rescission triggered at $\\text{LD}_{\\text{cum}} \\ge 0.10\\,C$. Physical slippage $= w_{\\text{actual}} - w_{\\text{planned}}$ triggers Early Warning at $-5\\%$, Warning at $-10\\%$, and Terminal Stage (termination/blacklisting) at $-15\\%$ or worse."
+        },
+        {
+          "id": "ECPLF10",
+          "type": "recall",
+          "ask": "Errors & Omissions (E&O) insurer payout formula and Civil Code Art. 1723 suit-filing deadline",
+          "reveal": "$$\\text{Insurer Payout} = \\min\\bigl(\\max(0,\\ S - D),\\ L\\bigr)$$ where $S$ is the engineer's damage share, $D$ is the deductible, and $L$ is the policy limit. Under Art. 1723, collapse must occur within $15$ years of completion and the filing deadline is $\\text{Year}_{\\text{collapse}} + 10$ years."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "ECPLP1",
+          "type": "numeric",
+          "vars": {
+            "C": {
+              "min": 20,
+              "max": 60,
+              "step": 2
+            },
+            "w1": {
+              "pick": [
+                15,
+                20,
+                25,
+                30,
+                35
+              ]
+            },
+            "w2": {
+              "pick": [
+                55,
+                60,
+                65,
+                70,
+                75
+              ]
+            }
+          },
+          "calc": {
+            "Amob": "0.15 * C",
+            "Rmax": "0.05 * C",
+            "dw2": "(w2 - w1) / 100",
+            "G2": "C * dw2",
+            "Radv2": "0.15 * G2",
+            "Rret2": "0.10 * C * (0.50 - w1 / 100)",
+            "Pnet2": "G2 - Radv2 - Rret2"
+          },
+          "ensure": [
+            "w1 < 50",
+            "w2 > 50",
+            "Pnet2 > 0"
+          ],
+          "stem": "A mechanical contractor executes an on-schedule PHP {{C}} million chilled-water plant contract under RA 9184 Annex E payment rules. The contractor draws the full 15% mobilization advance before starting work. Billing 1 covered 0% to {{w1}}% physical accomplishment, and Billing 2 moves cumulative accomplishment from {{w1}}% to {{w2}}%.",
+          "parts": [
+            {
+              "ask": "Find the initial 15% mobilization advance and the maximum cumulative retention cap (for on-schedule work) in PHP million.",
+              "hint": "$A_{\\text{mob}} = 0.15\\,C$ and $R_{\\text{ret,max}} = 0.10(0.50\\,C) = 0.05\\,C$.",
+              "work": "$A_{\\text{mob}} = 0.15({{C}}) = {{Amob:2}}\\text{ PHP M}$; $R_{\\text{ret,max}} = 0.05({{C}}) = {{Rmax:2}}\\text{ PHP M}$.",
+              "answers": [
+                {
+                  "label": "A_mob",
+                  "value": "Amob",
+                  "unit": "PHP million",
+                  "dp": 2
+                },
+                {
+                  "label": "R_ret,max",
+                  "value": "Rmax",
+                  "unit": "PHP million",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "For Billing 2 ({{w1}}% to {{w2}}%), find the retention money withheld and the net cash payable in PHP million.",
+              "hint": "Retention applies only to the band from {{w1}}% up to 50%, while 15% advance recoupment applies to the full gross billing $G_2$.",
+              "work": "$G_2 = {{C}}({{dw2:2}}) = {{G2:3}}\\text{ PHP M}$; $R_{\\text{adv},2} = 0.15({{G2:3}}) = {{Radv2:3}}\\text{ PHP M}$; $R_{\\text{ret},2} = 0.10({{C}})(0.50 - {{w1}}/100) = {{Rret2:3}}\\text{ PHP M}$; $P_{\\text{net},2} = {{G2:3}} - {{Radv2:3}} - {{Rret2:3}} = {{Pnet2:3}}\\text{ PHP M}$.",
+              "answers": [
+                {
+                  "label": "R_ret,2",
+                  "value": "Rret2",
+                  "unit": "PHP million",
+                  "dp": 3
+                },
+                {
+                  "label": "P_net,2",
+                  "value": "Pnet2",
+                  "unit": "PHP million",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ECPLP2",
+          "type": "numeric",
+          "vars": {
+            "ABC": {
+              "min": 30,
+              "max": 80,
+              "step": 5
+            },
+            "CA": {
+              "min": 14.0,
+              "max": 30.0,
+              "step": 0.5
+            },
+            "CL": {
+              "min": 8.0,
+              "max": 20.0,
+              "step": 0.5
+            },
+            "Ong": {
+              "min": 20,
+              "max": 60,
+              "step": 2
+            }
+          },
+          "calc": {
+            "SLCCmin": "0.50 * ABC",
+            "NWC": "CA - CL",
+            "NFCC": "NWC * 15 - Ong",
+            "Margin": "NFCC - ABC"
+          },
+          "ensure": [
+            "NWC >= 3.0",
+            "NWC <= 10.0",
+            "NFCC > 10",
+            "abs(Margin) >= 1.0"
+          ],
+          "stem": "A government hospital bids out a central HVAC infrastructure project with $\\text{ABC} = \\text{PHP } {{ABC}}$ million. A mechanical contractor submits audited financial statements showing Current Assets $= \\text{PHP } {{CA:1}}$ million, Current Liabilities $= \\text{PHP } {{CL:1}}$ million, and uncompleted ongoing contracts totaling PHP {{Ong}} million.",
+          "parts": [
+            {
+              "ask": "Find the minimum required Single Largest Completed Contract (SLCC) for this infrastructure project in PHP million.",
+              "hint": "For Infrastructure Projects under RA 9184 IRR, $\\text{SLCC}_{\\min} = 0.50\\,\\text{ABC}$.",
+              "work": "$\\text{SLCC}_{\\min} = 0.50({{ABC}}) = {{SLCCmin:2}}\\text{ PHP M}$.",
+              "answers": [
+                {
+                  "label": "SLCC_min",
+                  "value": "SLCCmin",
+                  "unit": "PHP million",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Compute the contractor's NFCC ($K = 15$) and its NFCC margin ($\\text{NFCC} - \\text{ABC}$; negative means disqualified) in PHP million.",
+              "hint": "$\\text{NFCC} = [(\\text{CA} - \\text{CL}) \\times 15] - \\text{Ongoing}$.",
+              "work": "$\\text{NFCC} = [({{CA:1}} - {{CL:1}}) \\times 15] - {{Ong}} = {{NFCC:2}}\\text{ PHP M}$; $\\text{Margin} = {{NFCC:2}} - {{ABC}} = {{Margin:2}}\\text{ PHP M}$.",
+              "answers": [
+                {
+                  "label": "NFCC",
+                  "value": "NFCC",
+                  "unit": "PHP million",
+                  "dp": 2
+                },
+                {
+                  "label": "Margin",
+                  "value": "Margin",
+                  "unit": "PHP million",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ECPLP3",
+          "type": "numeric",
+          "vars": {
+            "BA": {
+              "min": 30.0,
+              "max": 55.0,
+              "step": 0.6
+            },
+            "dB": {
+              "min": 0.9,
+              "max": 4.5,
+              "step": 0.3
+            },
+            "StA": {
+              "min": 80,
+              "max": 89,
+              "step": 1
+            },
+            "StC": {
+              "min": 90,
+              "max": 98,
+              "step": 1
+            },
+            "wt": {
+              "pick": [
+                55,
+                60,
+                65,
+                70
+              ]
+            }
+          },
+          "calc": {
+            "BC": "BA + dB",
+            "wf": "100 - wt",
+            "SfinC": "(BA / BC) * 100",
+            "StotA": "(wt / 100) * StA + (wf / 100) * 100",
+            "StotC": "(wt / 100) * StC + (wf / 100) * SfinC"
+          },
+          "ensure": [
+            "BC > BA",
+            "StC > StA"
+          ],
+          "stem": "Under RA 12009 MEARB evaluation for a chilled-water plant, two Envelope 1 eligible bidders advance to financial scoring with a {{wt}}% Technical / {{wf}}% Financial weighting. Bidder A bids PHP {{BA:1}} million (the lowest eligible bid) with a technical score of {{StA}}. Bidder C bids PHP {{BC:1}} million with a technical score of {{StC}}.",
+          "parts": [
+            {
+              "ask": "Find Bidder C's normalized financial score $S_{\\text{fin},C}$.",
+              "hint": "$S_{\\text{fin},C} = (B_{\\min} / B_C) \\times 100$, where $B_{\\min} = B_A$.",
+              "work": "$S_{\\text{fin},C} = ({{BA:1}} / {{BC:1}}) \\times 100 = {{SfinC:2}}$.",
+              "answers": [
+                {
+                  "label": "S_fin,C",
+                  "value": "SfinC",
+                  "unit": "pts",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Compute the combined MEARB scores $S_{\\text{total},A}$ and $S_{\\text{total},C}$.",
+              "hint": "$S_{\\text{total}} = w_t S_{\\text{tech}} + w_f S_{\\text{fin}}$, with $S_{\\text{fin},A} = 100$.",
+              "work": "$S_{\\text{total},A} = ({{wt}}/100)({{StA}}) + ({{wf}}/100)(100) = {{StotA:2}}$; $S_{\\text{total},C} = ({{wt}}/100)({{StC}}) + ({{wf}}/100)({{SfinC:2}}) = {{StotC:2}}$.",
+              "answers": [
+                {
+                  "label": "S_total,A",
+                  "value": "StotA",
+                  "unit": "pts",
+                  "dp": 2
+                },
+                {
+                  "label": "S_total,C",
+                  "value": "StotC",
+                  "unit": "pts",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ECPLP4",
+          "type": "numeric",
+          "vars": {
+            "ABC": {
+              "min": 25,
+              "max": 75,
+              "step": 2
+            },
+            "disc": {
+              "min": 2,
+              "max": 8,
+              "step": 1
+            },
+            "wplan": {
+              "min": 55,
+              "max": 80,
+              "step": 2
+            },
+            "lag": {
+              "min": 4,
+              "max": 22,
+              "step": 1
+            },
+            "unperf": {
+              "pick": [
+                15,
+                20,
+                25,
+                30,
+                35
+              ]
+            },
+            "days": {
+              "min": 15,
+              "max": 60,
+              "step": 5
+            }
+          },
+          "calc": {
+            "TCP": "ABC - disc",
+            "wact": "wplan - lag",
+            "BidCash": "0.02 * ABC",
+            "PerfSurety": "0.30 * TCP",
+            "Slip": "wact - wplan",
+            "Cunp": "(unperf / 100) * TCP",
+            "LDk": "0.001 * Cunp * 1000 * days",
+            "LDcap": "0.10 * TCP"
+          },
+          "ensure": [
+            "TCP >= 15",
+            "wact >= 20",
+            "Slip < 0"
+          ],
+          "stem": "A water district bids out a permanent booster pumping station (infrastructure project) with $\\text{ABC} = \\text{PHP } {{ABC}}$ million, awarded at a Total Contract Price of $\\text{TCP} = \\text{PHP } {{TCP}}$ million. Mid-project, actual physical accomplishment is {{wact}}% versus planned accomplishment of {{wplan}}%. At the original completion date, {{unperf}}% of the contract remains unperformed for {{days}} unexcused calendar days.",
+          "parts": [
+            {
+              "ask": "Find the minimum Cash Bid Security (2% of ABC) and Surety Bond Performance Security (30% of TCP) in PHP million.",
+              "hint": "Bid Security is based on ABC; Performance Security is based on TCP.",
+              "work": "$\\text{Bid Security} = 0.02({{ABC}}) = {{BidCash:2}}\\text{ PHP M}$; $\\text{Performance Security} = 0.30({{TCP}}) = {{PerfSurety:2}}\\text{ PHP M}$.",
+              "answers": [
+                {
+                  "label": "Bid Sec (cash)",
+                  "value": "BidCash",
+                  "unit": "PHP million",
+                  "dp": 2
+                },
+                {
+                  "label": "Perf Sec (surety)",
+                  "value": "PerfSurety",
+                  "unit": "PHP million",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Compute the physical slippage (include negative sign) in percent.",
+              "hint": "$\\text{Slippage} = w_{\\text{actual}} - w_{\\text{planned}}$.",
+              "work": "$\\text{Slippage} = {{wact}}\\% - {{wplan}}\\% = {{Slip:1}}\\%$.",
+              "answers": [
+                {
+                  "label": "Slippage",
+                  "value": "Slip",
+                  "unit": "%",
+                  "dp": 1,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Compute the accrued liquidated damages in PHP thousand and the 10% rescission cap in PHP million.",
+              "hint": "$\\text{LD} = 0.001 \\times C_{\\text{unperformed}} \\times N_{\\text{days}}$; cap $= 0.10\\,\\text{TCP}$.",
+              "work": "$C_{\\text{unperformed}} = ({{unperf}}/100)({{TCP}}) = {{Cunp:2}}\\text{ PHP M}$; $\\text{LD} = 0.001({{Cunp:2}} \\times 1000)({{days}}) = {{LDk:1}}\\text{ PHP k}$; $\\text{LD}_{\\text{cap}} = 0.10({{TCP}}) = {{LDcap:2}}\\text{ PHP M}$.",
+              "answers": [
+                {
+                  "label": "LD",
+                  "value": "LDk",
+                  "unit": "PHP thousand",
+                  "dp": 1
+                },
+                {
+                  "label": "LD_cap",
+                  "value": "LDcap",
+                  "unit": "PHP million",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ECPLP5",
+          "type": "numeric",
+          "vars": {
+            "Ycol": {
+              "min": 3,
+              "max": 14,
+              "step": 1
+            },
+            "Tdmg": {
+              "min": 12,
+              "max": 36,
+              "step": 2
+            },
+            "pPME": {
+              "pick": [
+                45,
+                50,
+                55,
+                60,
+                65,
+                70
+              ]
+            },
+            "Ded": {
+              "pick": [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            },
+            "Lim": {
+              "pick": [
+                8.0,
+                10.0,
+                12.0,
+                15.0
+              ]
+            }
+          },
+          "calc": {
+            "Ydead": "Ycol + 10",
+            "Share": "(pPME / 100) * Tdmg",
+            "Payout": "min(max(0, Share - Ded), Lim)",
+            "OOP": "Share - Payout"
+          },
+          "ensure": [
+            "Share > Ded",
+            "OOP > 0"
+          ],
+          "stem": "A PME designs and supervises a permanent structural-steel rooftop cooling-tower platform. In Year {{Ycol}} after building completion, the platform collapses, causing total proven damages of PHP {{Tdmg}} million. A court apportions internal fault at {{pPME}}% PME and the remainder to the contractor. The PME carries an E&O policy with a PHP {{Lim:1}} million limit and a PHP {{Ded:2}} million deductible.",
+          "parts": [
+            {
+              "ask": "Under Civil Code Art. 1723, what is the latest year after building completion in which the owner can file suit?",
+              "hint": "Because collapse occurred within 15 years, the owner has 10 years from the collapse date to file suit.",
+              "work": "$\\text{Filing Deadline} = {{Ycol}} + 10 = \\text{Year } {{Ydead}}$.",
+              "answers": [
+                {
+                  "label": "Deadline Year",
+                  "value": "Ydead",
+                  "unit": "years",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Compute the PME's internal fault share, E&O insurer payout, and PME out-of-pocket cost in PHP million.",
+              "hint": "$\\text{Payout} = \\min(\\max(0, S - D), L)$ and $\\text{Out-of-Pocket} = S - \\text{Payout}$.",
+              "work": "$S = ({{pPME}}/100)({{Tdmg}}) = {{Share:2}}\\text{ PHP M}$; $\\text{Payout} = \\min(\\max(0, {{Share:2}} - {{Ded:2}}), {{Lim:1}}) = {{Payout:2}}\\text{ PHP M}$; $\\text{OOP} = {{Share:2}} - {{Payout:2}} = {{OOP:2}}\\text{ PHP M}$.",
+              "answers": [
+                {
+                  "label": "PME Share",
+                  "value": "Share",
+                  "unit": "PHP million",
+                  "dp": 2
+                },
+                {
+                  "label": "Insurer Payout",
+                  "value": "Payout",
+                  "unit": "PHP million",
+                  "dp": 2
+                },
+                {
+                  "label": "PME Out-of-Pocket",
+                  "value": "OOP",
+                  "unit": "PHP million",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ECPLP6",
+          "type": "numeric",
+          "vars": {
+            "C": {
+              "min": 14,
+              "max": 40,
+              "step": 2
+            },
+            "Torig": {
+              "pick": [
+                120,
+                150,
+                180,
+                210,
+                240
+              ]
+            },
+            "dfm": {
+              "min": 6,
+              "max": 18,
+              "step": 2
+            },
+            "down": {
+              "min": 6,
+              "max": 24,
+              "step": 2
+            },
+            "dconc": {
+              "min": 4,
+              "max": 14,
+              "step": 2
+            },
+            "dinex": {
+              "min": 8,
+              "max": 30,
+              "step": 2
+            },
+            "roh": {
+              "min": 15,
+              "max": 35,
+              "step": 5
+            },
+            "unp": {
+              "pick": [
+                20,
+                25,
+                30,
+                35,
+                40
+              ]
+            }
+          },
+          "calc": {
+            "dText": "dfm + down + dconc",
+            "Trev": "Torig + dText",
+            "Tact": "Trev + dinex",
+            "Cunp": "(unp / 100) * C",
+            "LDk": "0.001 * Cunp * 1000 * dinex",
+            "OHk": "down * roh",
+            "Netk": "OHk - LDk"
+          },
+          "ensure": [
+            "abs(Netk) >= 10"
+          ],
+          "stem": "A PHP {{C}} million steam-piping retrofit with an original duration of {{Torig}} calendar days finishes in {{Tact}} calendar days. A CIAC tribunal verifies four non-overlapping critical-path delay blocks: {{dfm}} days typhoon shutdown (force majeure), {{down}} days late owner-supplied valves (contractor extended overhead = PHP {{roh}} thousand/day), {{dconc}} days concurrent delay, and {{dinex}} days contractor procurement delay (with {{unp}}% of the contract unperformed).",
+          "parts": [
+            {
+              "ask": "Find the approved contract time extension and revised contract duration in calendar days.",
+              "hint": "Sum force majeure, owner-caused, and concurrent delays for $\\Delta T_{\\text{ext}}$.",
+              "work": "$\\Delta T_{\\text{ext}} = {{dfm}} + {{down}} + {{dconc}} = {{dText}}\\text{ days}$; $T_{\\text{revised}} = {{Torig}} + {{dText}} = {{Trev}}\\text{ days}$.",
+              "answers": [
+                {
+                  "label": "Time Extension",
+                  "value": "dText",
+                  "unit": "days",
+                  "dp": 0
+                },
+                {
+                  "label": "Revised Duration",
+                  "value": "Trev",
+                  "unit": "days",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Compute the owner's liquidated damages ($0.1\\%$/day of unperformed scope), the contractor's compensable overhead claim, and the net CIAC adjustment payable to the contractor (negative if owed to owner) in PHP thousand.",
+              "hint": "Only owner-caused days earn overhead; only inexcusable days incur LD.",
+              "work": "$\\text{LD} = 0.001({{Cunp:2}} \\times 1000)({{dinex}}) = {{LDk:1}}\\text{ PHP k}$; $\\text{Overhead} = {{down}}({{roh}}) = {{OHk:1}}\\text{ PHP k}$; $\\text{Net} = {{OHk:1}} - {{LDk:1}} = {{Netk:1}}\\text{ PHP k}$.",
+              "answers": [
+                {
+                  "label": "LD",
+                  "value": "LDk",
+                  "unit": "PHP thousand",
+                  "dp": 1
+                },
+                {
+                  "label": "Overhead Claim",
+                  "value": "OHk",
+                  "unit": "PHP thousand",
+                  "dp": 1
+                },
+                {
+                  "label": "Net to Contractor",
+                  "value": "Netk",
+                  "unit": "PHP thousand",
+                  "dp": 1,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "ECPLT1",
+          "type": "recall",
+          "ask": "CIAP Document 102 vs. CIAP Document 101",
+          "reveal": "**CIAP Document 102** is the *Uniform General Conditions of Contract for Private Construction* in the Philippines; **CIAP Document 101** is the *General Conditions of Contract for Government Construction* (read with RA 9184 Annex E and the RA 12009 IRR)."
+        },
+        {
+          "id": "ECPLT2",
+          "type": "recall",
+          "ask": "Change Order vs. Extra Work Order",
+          "reveal": "A **Change Order** modifies quantities or scope of existing Bill of Quantities (BOQ) items, whereas an **Extra Work Order** introduces new work items not in the original BOQ; both require written approval, and cumulative positive variations on public works are generally capped at $10\\%$ of the original contract price."
+        },
+        {
+          "id": "ECPLT3",
+          "type": "recall",
+          "ask": "Retention Money",
+          "reveal": "A $10\\%$ holdback deducted from each gross progress billing (before other deductions) up to $50\\%$ cumulative completion for on-schedule work (capping at $5\\%$ of TCP) to secure defect correction and subcontractor payment until Final Acceptance."
+        },
+        {
+          "id": "ECPLT4",
+          "type": "recall",
+          "ask": "Two-Envelope System (non-discretionary pass/fail criterion)",
+          "reveal": "A public bidding procedure where the BAC opens Envelope 1 (Eligibility and Technical Documents) first on a strict pass/fail basis; any bidder who misses a required document or fails NFCC/SLCC is rated failed and their Envelope 2 (Financial Proposal) is returned unopened."
+        },
+        {
+          "id": "ECPLT5",
+          "type": "recall",
+          "ask": "Bid Securing Declaration (BSD)",
+          "reveal": "A notarized undertaking under RA 9184 IRR Sec. 27.2 submitted in lieu of cash or a surety bond as Bid Security; it requires no upfront fee, but defaulting exposes the bidder to automatic blacklisting and administrative penalties."
+        },
+        {
+          "id": "ECPLT6",
+          "type": "recall",
+          "ask": "MEARB (Most Economically Advantageous Responsive Bid)",
+          "reveal": "An award criterion introduced by **RA 12009 (NGPA)** alongside LCRB that weights technical quality and life-cycle cost (such as chiller COP, energy efficiency, and reliability) together with normalized bid price."
+        },
+        {
+          "id": "ECPLT7",
+          "type": "recall",
+          "ask": "Solidary Liability (*in solidum*) under Civil Code Art. 1723",
+          "reveal": "Liability triggered when a design engineer or architect also supervises construction: the owner can legally collect $100\\%$ of the collapse judgment from the engineer alone, leaving the engineer to seek reimbursement from the contractor for its internal fault share."
+        },
+        {
+          "id": "ECPLT8",
+          "type": "recall",
+          "ask": "Vicarious Liability (Civil Code Art. 2180)",
+          "reveal": "Direct and solidary civil liability of an engineering firm or industrial employer for damages caused by employed engineers or technicians acting within their assigned duties, unless the employer proves diligence of a good father of a family (*bonus pater familias*) in both selection and supervision."
+        },
+        {
+          "id": "ECPLT9",
+          "type": "recall",
+          "ask": "*Res Ipsa Loquitur*",
+          "reveal": "An evidentiary doctrine (\"the thing speaks for itself\") presuming negligence when an accident, such as a newly hydrotested pressure vessel rupturing at half its rated MAWP, would not ordinarily occur without negligence and the equipment was under the defendant's exclusive control."
+        },
+        {
+          "id": "ECPLT10",
+          "type": "recall",
+          "ask": "CIAC (Construction Industry Arbitration Commission, EO 1008)",
+          "reveal": "The specialized Philippine arbitral body created by Executive Order No. 1008 with original and exclusive jurisdiction over private and government construction contract disputes whenever the parties agree to arbitrate."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "ECPLC1",
+          "type": "recall",
+          "ask": "In a construction contract, how are conflicts resolved between Technical Specifications and Contract Drawings, and between written words and numeric figures?",
+          "reveal": "**Technical Specifications** outrank Contract Drawings (specifications govern material grades and quality while drawings govern physical dimensions and locations). Within the same tier, **written words prevail over numeric figures** and large-scale specific details prevail over general small-scale drawings."
+        },
+        {
+          "id": "ECPLC2",
+          "type": "recall",
+          "ask": "Under CIAP Document 102, does an owner's approval of a contractor's shop drawings relieve the contractor of responsibility for fabrication or field-dimension errors?",
+          "reveal": "**No.** Under CIAP Document 102 Sec. 7.04, shop-drawing approval verifies general design conformance only; the contractor remains fully responsible for field dimensions, fabrication errors, and defective workmanship."
+        },
+        {
+          "id": "ECPLC3",
+          "type": "recall",
+          "ask": "When can a bidder submit a 10% Committed Line of Credit (CLC) in place of an NFCC computation under RA 9184 IRR?",
+          "reveal": "A $10\\%$ Committed Line of Credit from a Universal or Commercial Bank is allowed in lieu of NFCC **only for Goods procurement**, never for Infrastructure Projects (RA 9184 IRR Secs. 23.4.1.4 and 23.4.2.6)."
+        },
+        {
+          "id": "ECPLC4",
+          "type": "recall",
+          "ask": "What happens in Philippine public bidding if a contractor submits the lowest price but fails NFCC, or submits a bid price above the ABC?",
+          "reveal": "A bidder who fails NFCC (or SLCC) is disqualified at Envelope 1 before Envelope 2 is opened, so its price cannot win LCRB or anchor $B_{\\min}$ in MEARB. Any bid exceeding the **ABC** is automatically disqualified."
+        },
+        {
+          "id": "ECPLC5",
+          "type": "recall",
+          "ask": "If a PME is acquitted of criminal reckless imprudence (RPC Art. 365), can the PME still lose a civil tort suit or face PRC/BME license revocation?",
+          "reveal": "**Yes.** Criminal conviction requires *proof beyond reasonable doubt*, whereas civil quasi-delict requires *preponderance of evidence* and PRC/BME administrative discipline requires only *substantial evidence*. However, Civil Code Art. 2177 bars double civil recovery for the same act."
+        },
+        {
+          "id": "ECPLC6",
+          "type": "recall",
+          "ask": "What are the four cumulative elements required to prove quasi-delict (*culpa aquiliana*) against an engineer under Civil Code Art. 2176?",
+          "reveal": "(1) **Duty of care** (professional standard of care), (2) **Breach of duty**, (3) **Proximate causation** (direct, continuous cause without efficient intervening cause), and (4) **Actual damage or injury**."
+        },
+        {
+          "id": "ECPLC7",
+          "type": "recall",
+          "ask": "If a Philippine factory construction contract contains an arbitration clause naming ICC or SIAC, does CIAC still have jurisdiction?",
+          "reveal": "**Yes.** Under EO 1008 and CIAC Revised Rules Sec. 4.1 (affirmed by RA 9285), the mere presence of any arbitration clause in a Philippine construction contract automatically vests original and exclusive jurisdiction in **CIAC**."
+        },
+        {
+          "id": "ECPLC8",
+          "type": "recall",
+          "ask": "How do the four critical-path delay classes differ in granting time extensions, extended overhead compensation, and liquidated damages?",
+          "reveal": "**Excusable Compensable** (owner delay): time extension + overhead, no LD. **Excusable Non-Compensable** (force majeure) and **Concurrent Delay**: time extension only, no overhead, no LD. **Inexcusable Delay** (contractor fault): no time extension, no overhead, owner charges LD."
+        }
+      ]
+    }
+  ]
+}

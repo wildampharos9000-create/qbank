@@ -3,6 +3,7 @@ type: reviewer
 area: "Machine Design, Materials and Shop Practice"
 subject: Engineering Drawing
 topic: "Projections, sections & working drawings"
+drill: edraw-descriptive-geometry-intersections
 lesson: "Descriptive Geometry, Intersections, and Sheet-Metal Developments"
 board-subject: MD
 tags:

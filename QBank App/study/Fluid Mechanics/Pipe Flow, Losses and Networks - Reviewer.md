@@ -3,6 +3,7 @@ type: reviewer
 area: "Power and Industrial Plant Engineering"
 subject: Fluid Mechanics
 topic: "Pipe flow & losses"
+drill: fmech-pipe-flow-losses-and-networks
 board-subject: PIPE
 tags:
   - fluid-mechanics

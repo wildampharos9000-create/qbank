@@ -3,6 +3,7 @@ type: reviewer
 area: "Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)"
 subject: Physics for Engineers
 topic: "Rotational motion, equilibrium & gravitation"
+drill: phys-rotational-motion-static
 board-subject: MESL
 tags:
   - physics-for-engineers

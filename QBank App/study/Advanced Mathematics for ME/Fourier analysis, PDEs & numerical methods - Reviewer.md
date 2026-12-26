@@ -3,6 +3,7 @@ type: reviewer
 area: "Mathematics, Engineering Economics and Basic Engineering Sciences"
 subject: Advanced Mathematics for ME
 topic: "Fourier analysis, PDEs & numerical methods"
+drill: amath-fourier-analysis-pdes-and-numerical
 board-subject: MESL
 tags:
   - advanced-mathematics-for-me

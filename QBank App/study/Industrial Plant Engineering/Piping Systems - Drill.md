@@ -2,7 +2,9 @@
 type: drill-set
 generated: drill_to_md
 drill: ipe-piping-systems
+area: Power and Industrial Plant Engineering (PIPE)
 subject: Industrial Plant Engineering
+semester: 4th Year - 2nd Semester
 topic: "Piping Systems"
 companion: "[[Piping Systems]]"
 tags:

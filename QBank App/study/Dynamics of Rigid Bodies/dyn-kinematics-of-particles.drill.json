@@ -1,0 +1,722 @@
+{
+  "id": "dyn-kinematics-of-particles",
+  "title": "Kinematics of particles",
+  "lesson": "Kinematics of particles",
+  "subject": "Dynamics of Rigid Bodies",
+  "reviewer": "Kinematics of particles - Reviewer",
+  "solvingGuide": "## Spot it\n- Straight-line motion with constant $a$, variable $a(t)$ or $a(s)$, free fall, or piecewise graphs.\n- Curved path motion: projectiles (level, horizontal drop, cliff, incline), $n$-$t$ curvature or circular RPM, polar/cylindrical rotating arms, pulley cords, or relative velocity.\n\n## 3-Minute Steps\n1. Convert units first: divide $\\text{km/h}$ by $3.6$ for $\\text{m/s}$, multiply $\\text{mph}$ by $1.4667$ for $\\text{ft/s}$, and convert $\\text{rpm}$ to $\\text{rad/s}$ via $\\omega = 2\\pi N/60$.\n2. Pick one fixed positive axis (set $+y$ upward at release so $a_y = -g = -9.81\\text{ m/s}^2$ or $-32.2\\text{ ft/s}^2$).\n3. Match the coordinate frame to the geometry: rectangular $(x,y)$ for projectiles, $n$-$t$ for known curves ($a = \\sqrt{a_t^2 + a_n^2}$), polar $(r,\\theta)$ for rotating arms ($a_r = \\ddot{r} - r\\dot{\\theta}^2$, $a_\\theta = r\\ddot{\\theta} + 2\\dot{r}\\dot{\\theta}$), and cord-length sums ($\\sum c_i s_i = L$) for pulleys.\n4. For calculus total distance, solve $v(t) = 0$ inside the interval and sum $|\\Delta s|$ across each monotonic leg.\n\n## Traps\n- Using $R = v_0^2 \\sin 2\\theta / g$ when landing elevation differs from launch ($y \\ne 0$).\n- Setting $v_0 = 0$ for an object dropped from an ascending balloon or elevator (it inherits carrier velocity).\n- Using degrees instead of radians in $v = r\\omega$, $a_n = r\\omega^2$, or polar equations, or dropping the Coriolis term $2\\dot{r}\\dot{\\theta}$.\n- Forgetting sound-return time $t_2 = h/c$ in bridge or well splash problems.\n\n## Sanity check\n- Check units and signs: braking $a$ is negative along forward motion; $a_n = v^2/\\rho$ is always positive inward while $a_r$ points outward.\n- For level projectiles, $H/R = \\frac{1}{4}\\tan\\theta$, and maximum range occurs at $45^\\circ$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "KP1F1",
+          "type": "recall",
+          "ask": "Three differential equations linking rectilinear position $s$, velocity $v$, acceleration $a$, and time $t$",
+          "reveal": "$$v = \\frac{ds}{dt}, \\qquad a = \\frac{dv}{dt} = \\frac{d^2 s}{dt^2}, \\qquad a\\,ds = v\\,dv$$ with $s$ in $\\text{m}$ ($\\text{ft}$), $v$ in $\\text{m/s}$ ($\\text{ft/s}$), and $a$ in $\\text{m/s}^2$ ($\\text{ft/s}^2$)."
+        },
+        {
+          "id": "KP1F2",
+          "type": "recall",
+          "ask": "Four kinematic equations for rectilinear motion with constant acceleration $a_c$",
+          "reveal": "$$v_f = v_0 + a_c t, \\qquad s - s_0 = v_0 t + \\frac{1}{2}a_c t^2, \\qquad v_f^2 = v_0^2 + 2a_c(s - s_0), \\qquad s - s_0 = \\frac{v_0 + v_f}{2}\\,t$$ Valid only when $a_c$ is constant."
+        },
+        {
+          "id": "KP1F3",
+          "type": "recall",
+          "ask": "Vertical free-fall equations with $+y$ upward from the release point ($y_0 = 0$)",
+          "reveal": "$$v_y = v_{0y} - g t, \\qquad y = v_{0y} t - \\frac{1}{2}g t^2, \\qquad v_y^2 = v_{0y}^2 - 2g y$$ with $g = 9.81\\text{ m/s}^2$ (SI) or $32.2\\text{ ft/s}^2$ (FPS)."
+        },
+        {
+          "id": "KP1F4",
+          "type": "recall",
+          "ask": "Parabolic trajectory equation $y(x)$ for a projectile launched from $(0,0)$ at speed $v_0$ and angle $\\theta$",
+          "reveal": "$$y = x\\tan\\theta - \\frac{g x^2}{2 v_0^2 \\cos^2\\theta}$$ Valid for any target coordinate $(x, y)$, level or elevated."
+        },
+        {
+          "id": "KP1F5",
+          "type": "recall",
+          "ask": "Level-ground projectile time of flight $T$, maximum height $H$, and horizontal range $R$",
+          "reveal": "$$T = \\frac{2 v_0 \\sin\\theta}{g}, \\qquad H = \\frac{v_0^2 \\sin^2\\theta}{2g}, \\qquad R = \\frac{v_0^2 \\sin 2\\theta}{g}$$ Requires $y_{\\text{land}} = y_{\\text{launch}}$; $R_{\\max} = v_0^2/g$ at $\\theta = 45^\\circ$."
+        },
+        {
+          "id": "KP1F6",
+          "type": "recall",
+          "ask": "Slant range $R_{\\text{inc}}$ and time of flight $t_{\\text{hit}}$ for a projectile launched at $\\theta$ onto an upslope incline of angle $\\beta$",
+          "reveal": "$$R_{\\text{inc}} = \\frac{2 v_0^2 \\cos\\theta \\sin(\\theta - \\beta)}{g \\cos^2\\beta}, \\qquad t_{\\text{hit}} = \\frac{2 v_0 \\sin(\\theta - \\beta)}{g \\cos\\beta}$$ Replace $\\beta$ by $-\\beta$ for a downward slope; optimal launch angle is $\\theta_{\\text{opt}} = 45^\\circ + \\beta/2$."
+        },
+        {
+          "id": "KP1F7",
+          "type": "recall",
+          "ask": "Normal-tangential ($n$-$t$) acceleration components and total acceleration magnitude",
+          "reveal": "$$a_t = \\dot{v} = \\frac{dv}{dt}, \\qquad a_n = \\frac{v^2}{\\rho}, \\qquad a = \\sqrt{a_t^2 + a_n^2}$$ where $\\mathbf{u}_t$ is tangent to the path and $\\mathbf{u}_n$ points inward toward the center of curvature."
+        },
+        {
+          "id": "KP1F8",
+          "type": "recall",
+          "ask": "Radius of curvature $\\rho$ for a plane curve $y = f(x)$",
+          "reveal": "$$\\rho = \\frac{\\left[1 + \\left(\\frac{dy}{dx}\\right)^2\\right]^{3/2}}{\\left|\\frac{d^2 y}{dx^2}\\right|}$$ in $\\text{m}$ ($\\text{ft}$)."
+        },
+        {
+          "id": "KP1F9",
+          "type": "recall",
+          "ask": "Circular motion linear-angular coupling ($v, a_t, a_n$) and constant angular acceleration equations",
+          "reveal": "$$v = r\\omega = \\pi D N, \\qquad a_t = r\\alpha, \\qquad a_n = \\frac{v^2}{r} = r\\omega^2$$ $$\\omega_f = \\omega_0 + \\alpha t, \\qquad \\theta = \\omega_0 t + \\frac{1}{2}\\alpha t^2, \\qquad \\omega_f^2 = \\omega_0^2 + 2\\alpha\\theta$$ with $\\theta$ in $\\text{rad}$, $\\omega$ in $\\text{rad/s}$, and $\\alpha$ in $\\text{rad/s}^2$."
+        },
+        {
+          "id": "KP1F10",
+          "type": "recall",
+          "ask": "Velocity components and magnitude in polar and cylindrical $(r, \\theta, z)$ coordinates",
+          "reveal": "$$v_r = \\dot{r}, \\qquad v_\\theta = r\\dot{\\theta}, \\qquad v_z = \\dot{z}, \\qquad v = \\sqrt{\\dot{r}^2 + (r\\dot{\\theta})^2 + \\dot{z}^2}$$ with $\\theta$ strictly in radians."
+        },
+        {
+          "id": "KP1F11",
+          "type": "recall",
+          "ask": "Acceleration components and magnitude in polar and cylindrical $(r, \\theta, z)$ coordinates",
+          "reveal": "$$a_r = \\ddot{r} - r\\dot{\\theta}^2, \\qquad a_\\theta = r\\ddot{\\theta} + 2\\dot{r}\\dot{\\theta}, \\qquad a_z = \\ddot{z}, \\qquad a = \\sqrt{a_r^2 + a_\\theta^2 + a_z^2}$$ where $-r\\dot{\\theta}^2$ is centripetal and $2\\dot{r}\\dot{\\theta}$ is Coriolis acceleration."
+        },
+        {
+          "id": "KP1F12",
+          "type": "recall",
+          "ask": "Pulley cord-length constraint chain and translating-frame relative velocity and acceleration equations",
+          "reveal": "Pulley constraint from a fixed datum: $$\\sum c_i s_i = L_{\\text{const}} \\implies \\sum c_i v_i = 0 \\implies \\sum c_i a_i = 0$$ Relative motion (translating frame on $A$): $$\\mathbf{v}_B = \\mathbf{v}_A + \\mathbf{v}_{B/A}, \\qquad \\mathbf{a}_B = \\mathbf{a}_A + \\mathbf{a}_{B/A}$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "KP1P1",
+          "type": "numeric",
+          "vars": {
+            "v0_kph": {
+              "min": 54,
+              "max": 126,
+              "step": 6
+            },
+            "s": {
+              "min": 35,
+              "max": 110,
+              "step": 5
+            }
+          },
+          "calc": {
+            "v0": "v0_kph / 3.6",
+            "a": "-(v0^2) / (2 * s)",
+            "t": "-v0 / a"
+          },
+          "ensure": [
+            "abs(a) >= 2.0",
+            "abs(a) <= 10.0",
+            "t >= 2.0",
+            "t <= 12.0"
+          ],
+          "stem": "A truck traveling at {{v0_kph}} km/h skids uniformly to a stop over a distance of {{s}} m after the brakes are applied.",
+          "parts": [
+            {
+              "ask": "Find the constant acceleration $a$ in $\\text{m/s}^2$ (signed, taking initial motion as positive).",
+              "hint": "Convert km/h to m/s by dividing by $3.6$, then use $v_f^2 = v_0^2 + 2a\\Delta s$ with $v_f = 0$.",
+              "work": "$v_0 = {{v0_kph}}/3.6 = {{v0:2}}\\text{ m/s}$; $a = -v_0^2/(2s) = -({{v0:2}})^2/(2\\times {{s}}) = {{a:2}}\\text{ m/s}^2$",
+              "answers": [
+                {
+                  "label": "a",
+                  "value": "a",
+                  "unit": "m/s^2",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the stopping time $t$ in seconds.",
+              "hint": "Use $v_f = v_0 + a t$ with $v_f = 0$.",
+              "work": "$t = -v_0/a = -({{v0:2}})/({{a:3}}) = {{t:2}}\\text{ s}$",
+              "answers": [
+                {
+                  "label": "t",
+                  "value": "t",
+                  "unit": "s",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "KP1P2",
+          "type": "numeric",
+          "vars": {
+            "v0": {
+              "min": 3.0,
+              "max": 12.0,
+              "step": 0.5
+            },
+            "t": {
+              "min": 4.0,
+              "max": 10.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "g": "9.81",
+            "h": "0.5 * g * t^2 - v0 * t",
+            "vy": "v0 - g * t"
+          },
+          "ensure": [
+            "h > 40",
+            "h < 450",
+            "vy < -15"
+          ],
+          "stem": "A stone is dropped from a balloon while the balloon is ascending steadily at {{v0:1}} m/s. The stone hits the ground {{t:1}} s after release (use $g = 9.81\\text{ m/s}^2$ and $+y$ upward).",
+          "parts": [
+            {
+              "ask": "Find the height $h$ of the balloon above the ground at the instant of release in meters.",
+              "hint": "With $+y$ upward at release, $v_{0y} = +v_0$ and $y = -h = v_{0y}t - \\frac{1}{2}gt^2$.",
+              "work": "$h = \\frac{1}{2}(9.81)({{t:1}})^2 - ({{v0:1}})({{t:1}}) = {{h:2}}\\text{ m}$",
+              "answers": [
+                {
+                  "label": "h",
+                  "value": "h",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the signed vertical velocity $v_y$ of the stone at impact in $\\text{m/s}$ ($+y$ upward).",
+              "hint": "Use $v_y = v_{0y} - g t$.",
+              "work": "$v_y = {{v0:1}} - (9.81)({{t:1}}) = {{vy:2}}\\text{ m/s}$",
+              "answers": [
+                {
+                  "label": "v_y",
+                  "value": "vy",
+                  "unit": "m/s",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "KP1P3",
+          "type": "numeric",
+          "vars": {
+            "T": {
+              "min": 2.0,
+              "max": 6.5,
+              "step": 0.25
+            },
+            "c": {
+              "pick": [
+                335,
+                340,
+                342,
+                345,
+                350
+              ]
+            }
+          },
+          "calc": {
+            "g": "9.81",
+            "A": "g / (2 * c)",
+            "t1": "(-1 + sqrt(1 + 4 * A * T)) / (2 * A)",
+            "h": "0.5 * g * t1^2"
+          },
+          "ensure": [
+            "t1 > 1.5",
+            "h > 15",
+            "h < 200"
+          ],
+          "stem": "A stone is dropped from rest from the deck of a bridge in still air. The sound of the splash reaches the deck {{T:2}} s later. Take the speed of sound as $c = {{c}}\\text{ m/s}$ and $g = 9.81\\text{ m/s}^2$.",
+          "parts": [
+            {
+              "ask": "Find the free-fall time $t_1$ of the stone in seconds.",
+              "hint": "Combine $t_1 + t_2 = T$ with $t_2 = h/c = gt_1^2/(2c)$ to solve $\\frac{g}{2c}t_1^2 + t_1 - T = 0$.",
+              "work": "$A = 9.81/(2\\times {{c}}) = {{A:6}}$; $t_1 = (-1 + \\sqrt{1 + 4({{A:6}})({{T:2}})})/(2\\times {{A:6}}) = {{t1:3}}\\text{ s}$",
+              "answers": [
+                {
+                  "label": "t_1",
+                  "value": "t1",
+                  "unit": "s",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the height $h$ of the bridge deck above the water in meters.",
+              "hint": "Use $h = \\frac{1}{2}g t_1^2$.",
+              "work": "$h = 0.5(9.81)({{t1:3}})^2 = {{h:2}}\\text{ m}$",
+              "answers": [
+                {
+                  "label": "h",
+                  "value": "h",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "KP1P4",
+          "type": "numeric",
+          "vars": {
+            "v0_kph": {
+              "min": 240,
+              "max": 540,
+              "step": 10
+            },
+            "h": {
+              "min": 200,
+              "max": 900,
+              "step": 20
+            }
+          },
+          "calc": {
+            "g": "9.81",
+            "v0x": "v0_kph / 3.6",
+            "t": "sqrt(2 * h / g)",
+            "x": "v0x * t",
+            "vfy": "-g * t",
+            "vf": "sqrt(v0x^2 + vfy^2)"
+          },
+          "ensure": [
+            "t > 5",
+            "x > 300",
+            "x < 2500"
+          ],
+          "stem": "An aircraft flying horizontally at {{v0_kph}} km/h at an altitude of {{h}} m releases a supply package. Neglect air resistance and use $g = 9.81\\text{ m/s}^2$.",
+          "parts": [
+            {
+              "ask": "Find the horizontal distance $x$ from the release point to impact in meters.",
+              "hint": "Compute $t = \\sqrt{2h/g}$ from vertical fall, then $x = v_{0x} t$ with $v_{0x}$ in m/s.",
+              "work": "$v_{0x} = {{v0_kph}}/3.6 = {{v0x:2}}\\text{ m/s}$; $t = \\sqrt{2({{h}})/9.81} = {{t:3}}\\text{ s}$; $x = ({{v0x:2}})({{t:3}}) = {{x:1}}\\text{ m}$",
+              "answers": [
+                {
+                  "label": "x",
+                  "value": "x",
+                  "unit": "m",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the impact speed $v_f$ of the package in $\\text{m/s}$.",
+              "hint": "Combine $v_x = v_{0x}$ and $v_{fy} = -g t$ via $v_f = \\sqrt{v_{0x}^2 + v_{fy}^2}$.",
+              "work": "$v_{fy} = -9.81({{t:3}}) = {{vfy:2}}\\text{ m/s}$; $v_f = \\sqrt{({{v0x:2}})^2 + ({{vfy:2}})^2} = {{vf:1}}\\text{ m/s}$",
+              "answers": [
+                {
+                  "label": "v_f",
+                  "value": "vf",
+                  "unit": "m/s",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "KP1P5",
+          "type": "numeric",
+          "vars": {
+            "v0": {
+              "min": 25,
+              "max": 75,
+              "step": 5
+            },
+            "theta": {
+              "min": 35,
+              "max": 65,
+              "step": 5
+            },
+            "beta": {
+              "min": 10,
+              "max": 25,
+              "step": 5
+            }
+          },
+          "calc": {
+            "g": "9.81",
+            "t_hit": "(2 * v0 * sind(theta - beta)) / (g * cosd(beta))",
+            "R_inc": "(2 * v0^2 * cosd(theta) * sind(theta - beta)) / (g * (cosd(beta))^2)"
+          },
+          "ensure": [
+            "theta - beta >= 15",
+            "t_hit > 1.0",
+            "R_inc > 20",
+            "R_inc < 600"
+          ],
+          "stem": "A projectile is fired at $v_0 = {{v0}}\\text{ m/s}$ at an elevation angle $\\theta = {{theta}}^\\circ$ above the horizontal from the foot of a hillside inclined upward at $\\beta = {{beta}}^\\circ$ above the horizontal ($g = 9.81\\text{ m/s}^2$).",
+          "parts": [
+            {
+              "ask": "Find the time of flight $t_{\\text{hit}}$ until the projectile strikes the hillside in seconds.",
+              "hint": "Use $t_{\\text{hit}} = \\frac{2 v_0 \\sin(\\theta - \\beta)}{g \\cos\\beta}$.",
+              "work": "$t_{\\text{hit}} = \\frac{2({{v0}})\\sin({{theta}}^\\circ - {{beta}}^\\circ)}{9.81\\cos({{beta}}^\\circ)} = {{t_hit:2}}\\text{ s}$",
+              "answers": [
+                {
+                  "label": "t_hit",
+                  "value": "t_hit",
+                  "unit": "s",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the slant range $R_{\\text{inc}}$ measured along the hillside in meters.",
+              "hint": "Use $R_{\\text{inc}} = \\frac{2 v_0^2 \\cos\\theta \\sin(\\theta - \\beta)}{g \\cos^2\\beta}$.",
+              "work": "$R_{\\text{inc}} = \\frac{2({{v0}})^2\\cos({{theta}}^\\circ)\\sin({{theta}}^\\circ - {{beta}}^\\circ)}{9.81\\cos^2({{beta}}^\\circ)} = {{R_inc:1}}\\text{ m}$",
+              "answers": [
+                {
+                  "label": "R_inc",
+                  "value": "R_inc",
+                  "unit": "m",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "KP1P6",
+          "type": "numeric",
+          "vars": {
+            "k": {
+              "pick": [
+                0.02,
+                0.04,
+                0.05,
+                0.08,
+                0.1
+              ]
+            },
+            "x": {
+              "min": 4,
+              "max": 16,
+              "step": 2
+            },
+            "v": {
+              "min": 8,
+              "max": 24,
+              "step": 2
+            },
+            "at": {
+              "min": 1.0,
+              "max": 4.5,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "dy": "2 * k * x",
+            "d2y": "2 * k",
+            "rho": "(1 + dy^2)^1.5 / abs(d2y)",
+            "an": "v^2 / rho",
+            "a": "sqrt(at^2 + an^2)"
+          },
+          "ensure": [
+            "rho >= 8",
+            "rho <= 150",
+            "an >= 0.5",
+            "a <= 40"
+          ],
+          "stem": "A particle moves along the parabolic path $y = {{k:2}}x^2$ (with $x$ and $y$ in meters). As it passes $x = {{x}}\\text{ m}$, its speed is $v = {{v}}\\text{ m/s}$ and its speed is increasing at $a_t = {{at:1}}\\text{ m/s}^2$.",
+          "parts": [
+            {
+              "ask": "Find the radius of curvature $\\rho$ of the path at $x = {{x}}\\text{ m}$ in meters.",
+              "hint": "Compute $dy/dx = 2kx$ and $d^2y/dx^2 = 2k$, then $\\rho = [1 + (dy/dx)^2]^{3/2}/|d^2y/dx^2|$.",
+              "work": "$dy/dx = {{dy:2}}$, $d^2y/dx^2 = {{d2y:2}}$; $\\rho = (1 + {{dy:2}}^2)^{3/2}/{{d2y:2}} = {{rho:2}}\\text{ m}$",
+              "answers": [
+                {
+                  "label": "rho",
+                  "value": "rho",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the magnitude of the total acceleration $a$ in $\\text{m/s}^2$.",
+              "hint": "Find $a_n = v^2/\\rho$, then $a = \\sqrt{a_t^2 + a_n^2}$.",
+              "work": "$a_n = {{v}}^2/{{rho:2}} = {{an:2}}\\text{ m/s}^2$; $a = \\sqrt{({{at:1}})^2 + ({{an:2}})^2} = {{a:2}}\\text{ m/s}^2$",
+              "answers": [
+                {
+                  "label": "a",
+                  "value": "a",
+                  "unit": "m/s^2",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "KP1P7",
+          "type": "numeric",
+          "vars": {
+            "c1": {
+              "pick": [
+                0.3,
+                0.4,
+                0.5,
+                0.6,
+                0.8
+              ]
+            },
+            "c2": {
+              "pick": [
+                0.25,
+                0.3,
+                0.4,
+                0.5,
+                0.6
+              ]
+            },
+            "t": {
+              "min": 1.5,
+              "max": 3.5,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "r": "c1 * t^2",
+            "rdot": "2 * c1 * t",
+            "rddot": "2 * c1",
+            "thdot": "2 * c2 * t",
+            "thddot": "2 * c2",
+            "ar": "rddot - r * thdot^2",
+            "ath": "r * thddot + 2 * rdot * thdot",
+            "a": "sqrt(ar^2 + ath^2)"
+          },
+          "ensure": [
+            "ar < -0.5",
+            "a < 80"
+          ],
+          "stem": "A collar slides outward along a rotating slotted arm such that $r = {{c1:1}}t^2\\text{ m}$ and $\\theta = {{c2:2}}t^2\\text{ rad}$, where $t$ is in seconds. Evaluate its motion at $t = {{t:1}}\\text{ s}$.",
+          "parts": [
+            {
+              "ask": "Find the radial acceleration component $a_r$ in $\\text{m/s}^2$ (signed, outward positive).",
+              "hint": "Use $a_r = \\ddot{r} - r\\dot{\\theta}^2$ with $\\dot{\\theta}$ in rad/s.",
+              "work": "$r = {{r:2}}\\text{ m}$, $\\ddot{r} = {{rddot:2}}\\text{ m/s}^2$, $\\dot{\\theta} = {{thdot:2}}\\text{ rad/s}$; $a_r = {{rddot:2}} - ({{r:2}})({{thdot:2}})^2 = {{ar:2}}\\text{ m/s}^2$",
+              "answers": [
+                {
+                  "label": "a_r",
+                  "value": "ar",
+                  "unit": "m/s^2",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the transverse acceleration component $a_\\theta$ in $\\text{m/s}^2$.",
+              "hint": "Include both angular acceleration and Coriolis terms: $a_\\theta = r\\ddot{\\theta} + 2\\dot{r}\\dot{\\theta}$.",
+              "work": "$\\dot{r} = {{rdot:2}}\\text{ m/s}$, $\\ddot{\\theta} = {{thddot:2}}\\text{ rad/s}^2$; $a_\\theta = ({{r:2}})({{thddot:2}}) + 2({{rdot:2}})({{thdot:2}}) = {{ath:2}}\\text{ m/s}^2$",
+              "answers": [
+                {
+                  "label": "a_theta",
+                  "value": "ath",
+                  "unit": "m/s^2",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the magnitude of the total acceleration $a$ in $\\text{m/s}^2$.",
+              "hint": "Use $a = \\sqrt{a_r^2 + a_\\theta^2}$.",
+              "work": "$a = \\sqrt{({{ar:2}})^2 + ({{ath:2}})^2} = {{a:2}}\\text{ m/s}^2$",
+              "answers": [
+                {
+                  "label": "a",
+                  "value": "a",
+                  "unit": "m/s^2",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "KP1P8",
+          "type": "numeric",
+          "vars": {
+            "W": {
+              "min": 300,
+              "max": 1000,
+              "step": 50
+            },
+            "vW": {
+              "min": 2.5,
+              "max": 7.5,
+              "step": 0.5
+            },
+            "vBW": {
+              "min": 9.0,
+              "max": 18.0,
+              "step": 1.0
+            }
+          },
+          "calc": {
+            "theta": "asin(vW / vBW) * 180 / pi",
+            "vB_kph": "sqrt(vBW^2 - vW^2)",
+            "vB": "vB_kph / 3.6",
+            "t": "W / vB"
+          },
+          "ensure": [
+            "vW / vBW <= 0.75",
+            "vW / vBW >= 0.15",
+            "t >= 60",
+            "t <= 600"
+          ],
+          "stem": "A river {{W}} m wide flows downstream at $v_W = {{vW:1}}\\text{ km/h}$. A boat with a still-water speed of $v_{B/W} = {{vBW:1}}\\text{ km/h}$ aims upstream so that its resultant path goes straight across to the point directly opposite its launch point.",
+          "parts": [
+            {
+              "ask": "Find the upstream heading angle $\\theta$ measured from the straight-across line in degrees.",
+              "hint": "Cancel the current by setting $v_{B/W}\\sin\\theta = v_W$.",
+              "work": "$\\theta = \\arcsin({{vW:1}}/{{vBW:1}}) = {{theta:1}}^\\circ$",
+              "answers": [
+                {
+                  "label": "theta",
+                  "value": "theta",
+                  "unit": "deg",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the crossing time $t$ in seconds.",
+              "hint": "Find resultant speed $v_B = \\sqrt{v_{B/W}^2 - v_W^2}$, convert km/h to m/s ($\\div 3.6$), then $t = W/v_B$.",
+              "work": "$v_B = \\sqrt{{{vBW:1}}^2 - {{vW:1}}^2}/3.6 = {{vB:3}}\\text{ m/s}$; $t = {{W}}/{{vB:3}} = {{t:1}}\\text{ s}$",
+              "answers": [
+                {
+                  "label": "t",
+                  "value": "t",
+                  "unit": "s",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "KP1T1",
+          "type": "recall",
+          "ask": "Kinematics vs. kinetics",
+          "reveal": "**Kinematics** studies the geometry of motion (position, velocity, acceleration) without asking what forces cause it; **kinetics** relates forces to the resulting motion."
+        },
+        {
+          "id": "KP1T2",
+          "type": "recall",
+          "ask": "Particle (in engineering mechanics)",
+          "reveal": "A body idealized as a single moving point with mass but negligible size and rotational orientation for the motion being tracked."
+        },
+        {
+          "id": "KP1T3",
+          "type": "recall",
+          "ask": "Displacement ($\\Delta s$) vs. total distance traveled ($s_T$)",
+          "reveal": "**Displacement** ($\\Delta s = s_2 - s_1$) is the signed vector change from initial to final position; **total distance** ($s_T$) is the positive scalar sum of all monotonic path lengths across any direction reversals."
+        },
+        {
+          "id": "KP1T4",
+          "type": "recall",
+          "ask": "Average velocity vs. average speed",
+          "reveal": "**Average velocity** is $v_{\\text{avg}} = \\Delta s / \\Delta t$, while **average speed** is $(v_{\\text{sp}})_{\\text{avg}} = s_T / \\Delta t$; they match only when the particle does not reverse direction."
+        },
+        {
+          "id": "KP1T5",
+          "type": "recall",
+          "ask": "Terminal velocity (terminal speed)",
+          "reveal": "The constant vertical speed reached by a falling body in air when upward aerodynamic drag grows equal to its downward weight."
+        },
+        {
+          "id": "KP1T6",
+          "type": "recall",
+          "ask": "Erratic rectilinear motion",
+          "reveal": "Straight-line motion whose acceleration changes in stages (piecewise constant, linear, or empirical), analyzed across linked $a$-$t$, $v$-$t$, $s$-$t$, $v$-$s$, and $a$-$s$ graphs by slope and area rules."
+        },
+        {
+          "id": "KP1T7",
+          "type": "recall",
+          "ask": "Tangential acceleration ($a_t$) vs. normal acceleration ($a_n$)",
+          "reveal": "**Tangential acceleration** ($a_t = \\dot{v}$) changes the speed (magnitude of $\\mathbf{v}$) along the path; **normal (centripetal) acceleration** ($a_n = v^2/\\rho$) bends the direction of $\\mathbf{v}$ toward the center of curvature."
+        },
+        {
+          "id": "KP1T8",
+          "type": "recall",
+          "ask": "Radius of curvature ($\\rho$)",
+          "reveal": "The radius of the osculating circle that best approximates a curved path at a given point; on a straight line $\\rho \\to \\infty$, and on a circle $\\rho = r$."
+        },
+        {
+          "id": "KP1T9",
+          "type": "recall",
+          "ask": "Coriolis acceleration ($2\\dot{r}\\dot{\\theta}$)",
+          "reveal": "The transverse acceleration term in polar coordinates arising half from the rotating direction of radial velocity $\\dot{r}\\mathbf{u}_r$ and half from the changing magnitude of transverse speed $r\\dot{\\theta}$ as $r$ varies."
+        },
+        {
+          "id": "KP1T10",
+          "type": "recall",
+          "ask": "Absolute dependent motion vs. translating-frame relative motion",
+          "reveal": "**Dependent motion** couples particles through inextensible cord-length constraints ($\\sum c_i s_i = L$); **relative motion** tracks one particle from a non-rotating frame attached to another ($\\mathbf{v}_{B/A} = \\mathbf{v}_B - \\mathbf{v}_A$)."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "KP1C1",
+          "type": "recall",
+          "ask": "How do the signs of velocity $v$ and acceleration $a$ tell whether a particle in rectilinear motion is speeding up or slowing down?",
+          "reveal": "It **speeds up** when $v$ and $a$ have the **same sign**, and **slows down (decelerates)** when $v$ and $a$ have **opposite signs**."
+        },
+        {
+          "id": "KP1C2",
+          "type": "recall",
+          "ask": "What are the velocity and acceleration at the highest point (apex) of a vertical throw or projectile?",
+          "reveal": "Vertical velocity is zero ($v_y = 0$, while horizontal $v_x = v_0\\cos\\theta$ remains constant), but acceleration is still **$a_y = -g$ downward**, never zero."
+        },
+        {
+          "id": "KP1C3",
+          "type": "recall",
+          "ask": "Why is $v_{0y}$ not zero when a stone is dropped from an ascending balloon or elevator?",
+          "reveal": "Dropping means zero velocity relative to the carrier, so at release the stone inherits the carrier's upward velocity ($v_{0y} = +v_{\\text{carrier}}$)."
+        },
+        {
+          "id": "KP1C4",
+          "type": "recall",
+          "ask": "On level ground without air drag, how do complementary launch angles (such as $30^\\circ$ and $60^\\circ$) compare in range and maximum height?",
+          "reveal": "Complementary angles ($\\theta_1 + \\theta_2 = 90^\\circ$) produce the **same horizontal range** $R$ because $\\sin(180^\\circ - 2\\theta) = \\sin 2\\theta$, while the steeper angle reaches a greater maximum height and stays in the air longer."
+        },
+        {
+          "id": "KP1C5",
+          "type": "recall",
+          "ask": "When is the range formula $R = v_0^2 \\sin 2\\theta / g$ invalid, and what should you use instead?",
+          "reveal": "It is invalid whenever the target is above or below the launch elevation ($y \\ne 0$). Instead, solve $y = (v_0\\sin\\theta)t - \\frac{1}{2}g t^2$ for $t$ (or use the trajectory equation) and compute $x = (v_0\\cos\\theta)t$."
+        },
+        {
+          "id": "KP1C6",
+          "type": "recall",
+          "ask": "If a particle moves along a curve at constant speed, is its acceleration zero? What is the radius of curvature at the apex of a projectile?",
+          "reveal": "No: $a_t = 0$, but $a = a_n = v^2/\\rho$ points inward toward the center of curvature. At a projectile's apex, $v = v_0\\cos\\theta$ and $a_n = g$, so $\\rho_{\\text{apex}} = (v_0\\cos\\theta)^2 / g$."
+        },
+        {
+          "id": "KP1C7",
+          "type": "recall",
+          "ask": "How do the directions of $\\mathbf{u}_r$ and $\\mathbf{u}_n$ differ on a circular path, and what angular unit is required in circular and polar formulas?",
+          "reveal": "$\\mathbf{u}_r$ points **outward** from the pole ($a_r = -r\\dot{\\theta}^2$), whereas $\\mathbf{u}_n$ points **inward** ($a_n = +v^2/r$), so $a_r = -a_n$. All linear-angular and polar formulas strictly require **radians**."
+        },
+        {
+          "id": "KP1C8",
+          "type": "recall",
+          "ask": "How does air resistance change the maximum height, range, impact speed, and shape of a projectile trajectory?",
+          "reveal": "Air drag reduces maximum height, horizontal range, and impact speed, making the trajectory asymmetric with a steeper descent than ascent."
+        }
+      ]
+    }
+  ]
+}

@@ -2,12 +2,11 @@
 type: drill-set
 generated: drill_to_md
 drill: ppe-variable-load-alco
-area: Power and Industrial Plant Engineering
+area: Power and Industrial Plant Engineering (PIPE)
 subject: Power Plant Engineering
 semester: 4th Year - 1st Semester
 topic: "Agulan Lesson 3.0 & ALCO Variable Load Problems"
 companion: "[[Variable Load Problems]]"
-board-subject: PIPE
 tags:
   - drill
 ---
@@ -73,7 +72,7 @@ A 50 MW power plant has an average load of 31500 kW and a load factor of 0.7.
 >
 > $\text{Peak} = 31500/0.7$ kW $= 45.00$ MW
 >
-> **Answer:** $\text{Peak} = 45.00$ MW
+> **Answer:** $Peak = 45.00$ MW
 
 > [!question]- Part 2. Find the reserve over peak.
 > **Hint**
@@ -84,11 +83,11 @@ A 50 MW power plant has an average load of 31500 kW and a load factor of 0.7.
 >
 > $\text{Reserve} = 50 - 45.00 = 5.00$ MW
 >
-> **Answer:** $\text{Reserve} = 5.00$ MW
+> **Answer:** $Reserve = 5.000$ MW
 
 ### VLA2
 
-The daily energy produced in a certain power plant is 480000 kWh. The plant capacity is 25 MW.
+The daily energy produced in a certain power plant is 600000 kWh. The plant capacity is 30 MW.
 
 > [!question]- Part 1. Find the daily average load.
 > **Hint**
@@ -97,9 +96,9 @@ The daily energy produced in a certain power plant is 480000 kWh. The plant capa
 >
 > **Work**
 >
-> $\text{Average} = 480000/24 = 20.00$ MW
+> $\text{Average} = 600000/24 = 25.00$ MW
 >
-> **Answer:** $\text{Average load} = 20.00$ MW
+> **Answer:** $Average load = 25.00$ MW
 
 > [!question]- Part 2. Find the daily plant factor (average load over capacity).
 > **Hint**
@@ -108,13 +107,13 @@ The daily energy produced in a certain power plant is 480000 kWh. The plant capa
 >
 > **Work**
 >
-> $\text{Plant factor} = 20.00/25 = 0.800$
+> $\text{Plant factor} = 25.00/30 = 0.833$
 >
-> **Answer:** $\text{Plant factor} = 0.800$
+> **Answer:** $Plant factor = 0.8333$
 
 ### VLA3
 
-The annual energy produced in a 100 MW power plant is 438 GWh (438 million kWh).
+The annual energy produced in a 90 MW power plant is 438 GWh (438 million kWh).
 
 > [!question]- Part 1. Find the annual capacity factor.
 > **Hint**
@@ -123,9 +122,9 @@ The annual energy produced in a 100 MW power plant is 438 GWh (438 million kWh).
 >
 > **Work**
 >
-> $\text{CF} = 438\times 1000/(100\times 8760) = 0.500$
+> $\text{CF} = 438\times 1000/(90\times 8760) = 0.556$
 >
-> **Answer:** $\text{CF} = 0.500$
+> **Answer:** $CF = 0.5556$
 
 > [!question]- Part 2. Find the equivalent full-load hours.
 > **Hint**
@@ -134,13 +133,13 @@ The annual energy produced in a 100 MW power plant is 438 GWh (438 million kWh).
 >
 > **Work**
 >
-> $h = 0.500\times 8760 = 4,380$ h
+> $h = 0.556\times 8760 = 4,867$ h
 >
-> **Answer:** $h = 4,380$ h
+> **Answer:** $h = 4,867$ h
 
 ### VLA4
 
-A power plant has a use factor of 0.5 and a capacity factor of 0.44.
+A power plant has a use factor of 0.6 and a capacity factor of 0.44.
 
 > [!question]- Part 1. How many hours did it operate during the year?
 > **Hint**
@@ -149,9 +148,9 @@ A power plant has a use factor of 0.5 and a capacity factor of 0.44.
 >
 > **Work**
 >
-> $t = 8760(0.44/0.5) = 7,708.8$ h
+> $t = 8760(0.44/0.6) = 6,424.0$ h
 >
-> **Answer:** $t = 7,708.8$ h
+> **Answer:** $t = 6,424.0$ h
 
 > [!question]- Part 2. How many days is that?
 > **Hint**
@@ -160,9 +159,9 @@ A power plant has a use factor of 0.5 and a capacity factor of 0.44.
 >
 > **Work**
 >
-> $t/24 = 321.2$ days
+> $t/24 = 267.7$ days
 >
-> **Answer:** $\text{days} = 321.2$ days
+> **Answer:** $days = 267.7$ days
 
 ### VLA5
 
@@ -175,7 +174,7 @@ A station of 100 MW capacity has a maximum demand of 80 MW and an annual load fa
 >
 > **Work**
 >
-> $E = 0.4\times 80\times 8760 = 280,320$ MWh
+> $E = 0.4\times80\times 8760 = 280,320$ MWh
 >
 > **Answer:** $E = 280,320$ MWh
 
@@ -188,7 +187,7 @@ A station of 100 MW capacity has a maximum demand of 80 MW and an annual load fa
 >
 > $\text{CF} = 0.320$
 >
-> **Answer:** $\text{CF} = 0.320$
+> **Answer:** $CF = 0.3200$
 
 > [!question]- Part 3. Find the reserve over peak.
 > **Hint**
@@ -199,11 +198,11 @@ A station of 100 MW capacity has a maximum demand of 80 MW and an annual load fa
 >
 > $100 - 80 = 20$ MW
 >
-> **Answer:** $\text{Reserve} = 20$ MW
+> **Answer:** $Reserve = 20.00$ MW
 
 ### VLA6
 
-A plant with an installed capacity of 30000 kW has a utilization factor of 0.83 and a capacity factor of 0.56.
+A plant with an installed capacity of 30000 kW has a utilization factor of 0.8 and a capacity factor of 0.6.
 
 > [!question]- Part 1. Find the load factor in percent.
 > **Hint**
@@ -212,9 +211,9 @@ A plant with an installed capacity of 30000 kW has a utilization factor of 0.83 
 >
 > **Work**
 >
-> $\text{LF} = 0.56/0.83 = 0.6747 = 67.47\%$
+> $\text{LF} = 0.6/0.8 = 0.7500 = 75.00\%$
 >
-> **Answer:** $\text{LF} = 67.47\%$
+> **Answer:** $LF = 75.00$ %
 
 > [!question]- Part 2. Find the maximum demand and average load in kW.
 > **Hint**
@@ -223,13 +222,13 @@ A plant with an installed capacity of 30000 kW has a utilization factor of 0.83 
 >
 > **Work**
 >
-> $\text{MD} = 24,900$ kW; $\text{Avg} = 16,800$ kW
+> $\text{MD} = 24,000$ kW; $\text{Avg} = 18,000$ kW
 >
-> **Answer:** $\text{MD} = 24,900$ kW; $\text{Average load} = 16,800$ kW
+> **Answer:** $MD = 24,000$ kW; $Average load = 18,000$ kW
 
 ### VLA7
 
-A generating station supplies four regions with peak loads of 10 MW, 5 MW, 8 MW, and 7 MW. The diversity factor at the station is 1.5 and the annual load factor is 0.6.
+A generating station supplies four regions with peak loads of 12 MW, 5 MW, 8 MW, and 9 MW. The diversity factor at the station is 1.6 and the annual load factor is 0.65.
 
 > [!question]- Part 1. Find the maximum demand on the station.
 > **Hint**
@@ -238,9 +237,9 @@ A generating station supplies four regions with peak loads of 10 MW, 5 MW, 8 MW,
 >
 > **Work**
 >
-> $\text{MD} = 30/1.5 = 20.00$ MW
+> $\text{MD} = 34/1.6 = 21.25$ MW
 >
-> **Answer:** $\text{MD} = 20.00$ MW
+> **Answer:** $MD = 21.25$ MW
 
 > [!question]- Part 2. Find the annual energy supplied in MWh.
 > **Hint**
@@ -249,9 +248,9 @@ A generating station supplies four regions with peak loads of 10 MW, 5 MW, 8 MW,
 >
 > **Work**
 >
-> $E = 0.6\times 20.00\times 8760 = 105,120$ MWh
+> $E = 0.65\times 21.25\times 8760 = 120,998$ MWh
 >
-> **Answer:** $E = 105,120$ MWh
+> **Answer:** $E = 120,998$ MWh
 
 > [!question]- Part 3. Find the recommended installed capacity with a 20% growth margin.
 > **Hint**
@@ -260,13 +259,13 @@ A generating station supplies four regions with peak loads of 10 MW, 5 MW, 8 MW,
 >
 > **Work**
 >
-> $C = 1.20(20.00) = 24.00$ MW
+> $C = 1.20(21.25) = 25.50$ MW
 >
-> **Answer:** $\text{Capacity} = 24.00$ MW
+> **Answer:** $Capacity = 25.50$ MW
 
 ### VLA8
 
-A power station with a maximum demand of 45 MW cost PHP 3.0 billion to build. Annual fixed charges are 0.12 of capital cost, running cost is PHP 3.5/kWh, and the annual load factor is 0.4.
+A power station with a maximum demand of 40 MW cost PHP 3.6 billion to build. Annual fixed charges are 0.12 of capital cost, running cost is PHP 3.5/kWh, and the annual load factor is 0.7.
 
 > [!question]- Part 1. Find the fixed charge component in PHP/kWh.
 > **Hint**
@@ -275,9 +274,9 @@ A power station with a maximum demand of 45 MW cost PHP 3.0 billion to build. An
 >
 > **Work**
 >
-> $F = 360.0$ million PHP/yr; $E = 157.68$ million kWh/yr; $F/E = 2.28$ PHP/kWh
+> $F = 432.0$ million PHP/yr; $E = 245.28$ million kWh/yr; $F/E = 1.76$ PHP/kWh
 >
-> **Answer:** $\text{Fixed/kWh} = 2.28$ PHP/kWh
+> **Answer:** $Fixed/kWh = 1.761$ PHP/kWh
 
 > [!question]- Part 2. Find the total cost of generation in PHP/kWh.
 > **Hint**
@@ -286,9 +285,9 @@ A power station with a maximum demand of 45 MW cost PHP 3.0 billion to build. An
 >
 > **Work**
 >
-> $\text{Total} = 2.28 + 3.5 = 5.78$ PHP/kWh
+> $\text{Total} = 1.76 + 3.5 = 5.26$ PHP/kWh
 >
-> **Answer:** $\text{Total cost} = 5.78$ PHP/kWh
+> **Answer:** $Total cost = 5.261$ PHP/kWh
 
 
 ## Terms

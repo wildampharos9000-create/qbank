@@ -2,12 +2,11 @@
 type: drill-set
 generated: drill_to_md
 drill: md1-fatigue
-area: Machine Design, Materials and Shop Practice
+area: Machine Design, Materials and Shop Practice (MDSP)
 subject: Machine Design 1
 semester: 4th Year - 1st Semester
 topic: "Khurmi Ch. 6 Variable Stresses in Machine Parts"
 companion: "[[Variable Stresses and Fatigue]]"
-board-subject: MD
 tags:
   - drill
 ---
@@ -57,6 +56,7 @@ tags:
 > [!question]- FAF12. Combined variable bending and torsion, ductile shaft
 > $\tfrac{1}{2}\sqrt{\sigma_{ne}^2 + 4\tau_{es}^2} = \tau_y/F.S.$
 
+
 ## Problems with fresh numbers
 
 ### FA1
@@ -72,7 +72,7 @@ A uniform plate 100 mm wide carries a tensile load that varies from 150 kN to 20
 >
 > $W_m = (200 + 150)/2 = 175.0$ kN; $W_v = (200 - 150)/2 = 25.0$ kN
 >
-> **Answer:** $W_m = 175.0$ kN; $W_v = 25.0$ kN
+> **Answer:** $W_m = 175.0$ kN; $W_v = 25.00$ kN
 
 > [!question]- Part 2. Find the plate thickness.
 > **Hint**
@@ -98,7 +98,7 @@ A ductile rod carries an axial load that varies from -100 kN to 600 kN (negative
 >
 > $W_m = 250$ kN, $W_v = 350$ kN; $d^2 = 2[250 \times 10^3/(0.7854 \times 380) + 1.8 \times 350 \times 10^3/(0.7854 \times 240)]$; $d = 91.4$ mm
 >
-> **Answer:** $d = 91.4$ mm
+> **Answer:** $d = 91.43$ mm
 
 ### FA3
 
@@ -111,9 +111,9 @@ A 40 mm carbon steel shaft ($\sigma_u$ = 660 MPa, $\sigma_y$ = 480 MPa) carries 
 >
 > **Work**
 >
-> $T_m = 350$ N·m, $\tau_m = 27.85$ MPa; $T_v = 1150$ N·m, $\tau_v = 91.51$ MPa
+> $T_m = 350$ N·m, $\tau_m = 27.85$ MPa; $T_v = 1,150$ N·m, $\tau_v = 91.51$ MPa
 >
-> **Answer:** $\tau_m = 27.85$ MPa; $\tau_v = 91.51$ MPa
+> **Answer:** $tau_m = 27.85$ MPa; $tau_v = 91.51$ MPa
 
 > [!question]- Part 2. Find the factor of safety.
 > **Hint**
@@ -124,7 +124,7 @@ A 40 mm carbon steel shaft ($\sigma_u$ = 660 MPa, $\sigma_y$ = 480 MPa) carries 
 >
 > $\tau_e = 181.50$ MPa, $\tau_y = 240.0$ MPa; $F.S. = 1/[27.85/240.0 + 91.51/(181.50 \times 0.87 \times 0.85)] = 1.25$
 >
-> **Answer:** $F.S. = 1.25$
+> **Answer:** $F.S. = 1.253$
 
 ### FA4
 
@@ -139,7 +139,7 @@ A bending stress fluctuates between 250 MPa and -200 MPa. Take $\sigma_y = 0.55\
 >
 > $\sigma_m = 25.0$, $\sigma_v = 225.0$ MPa; $\sigma_u = 2(25.0 + 225.0/0.5) = 950.0$ MPa
 >
-> **Answer:** $\sigma_u = 950.0$ MPa
+> **Answer:** $sigma_u = 950.0$ MPa
 
 > [!question]- Part 2. Find the minimum ultimate strength by Soderberg.
 > **Hint**
@@ -150,7 +150,7 @@ A bending stress fluctuates between 250 MPa and -200 MPa. Take $\sigma_y = 0.55\
 >
 > $\sigma_u = 2(25.0/0.55 + 225.0/0.5) = 990.9$ MPa
 >
-> **Answer:** $\sigma_u = 990.9$ MPa
+> **Answer:** $sigma_u = 990.9$ MPa
 
 ### FA5
 
@@ -165,7 +165,7 @@ A steel rod carries a completely reversed axial load of 150 kN. $\sigma_u$ = 900
 >
 > $\sigma_{ea} = 0.5 \times 900 \times 0.7 = 315.0$ MPa
 >
-> **Answer:** $\sigma_{ea} = 315.0$ MPa
+> **Answer:** $sigma_ea = 315.0$ MPa
 
 > [!question]- Part 2. Find the rod diameter.
 > **Hint**
@@ -176,7 +176,7 @@ A steel rod carries a completely reversed axial load of 150 kN. $\sigma_u$ = 900
 >
 > $d^2 = 2 \times 150 \times 10^3/(0.7854 \times 315.0 \times 0.8 \times 0.85)$; $d = 42.2$ mm
 >
-> **Answer:** $d = 42.2$ mm
+> **Answer:** $d = 42.23$ mm
 
 ### FA6
 
@@ -191,7 +191,7 @@ A plate 60 mm × 10 mm has a central hole of 15 mm and carries 12 kN in tension.
 >
 > $A = (60 - 15)(10) = 450$ mm²; $\sigma = 12 \times 10^3/450 = 26.67$ MPa
 >
-> **Answer:** $\sigma_{\text{nom}} = 26.67$ MPa
+> **Answer:** $sigma_nom = 26.67$ MPa
 
 > [!question]- Part 2. Find the peak static stress and the fatigue factor.
 > **Hint**
@@ -202,11 +202,11 @@ A plate 60 mm × 10 mm has a central hole of 15 mm and carries 12 kN in tension.
 >
 > $\sigma_{\max} = 2.5 \times 26.67 = 66.67$ MPa; $K_f = 1 + 0.9(2.5 - 1) = 2.35$
 >
-> **Answer:** $\sigma_{\max} = 66.67$ MPa; $K_f = 2.35$
+> **Answer:** $sigma_max = 66.67$ MPa; $K_f = 2.350$
 
 ### FA7
 
-A hot-rolled steel shaft without a keyway carries a bending moment varying from -220 N·m to 440 N·m and a torque varying from -110 N·m to 330 N·m. Material properties: $\sigma_u$ = 550 MPa, $\sigma_y$ = 410 MPa, $\sigma_e = 0.5\sigma_u$, $\tau_e = 0.55\sigma_e$, $\tau_y = 0.5\sigma_y$, $K_{sur}$ = 0.62, $K_{sz}$ = 0.85, $K_f = K_{fs} = 1$, $F.S.$ = 2. Use Soderberg equivalent stresses with maximum shear stress theory.
+A hot-rolled steel shaft without a keyway carries a bending moment varying from -220 N·m to 500 N·m and a torque varying from -50 N·m to 330 N·m. Material properties: $\sigma_u$ = 550 MPa, $\sigma_y$ = 410 MPa, $\sigma_e = 0.5\sigma_u$, $\tau_e = 0.55\sigma_e$, $\tau_y = 0.5\sigma_y$, $K_{sur}$ = 0.62, $K_{sz}$ = 0.85, $K_f = K_{fs} = 1$, $F.S.$ = 2. Use Soderberg equivalent stresses with maximum shear stress theory.
 
 > [!question]- Part 1. Find the mean and variable bending moments and torques.
 > **Hint**
@@ -215,9 +215,9 @@ A hot-rolled steel shaft without a keyway carries a bending moment varying from 
 >
 > **Work**
 >
-> $M_m = 110.0$ N·m, $M_v = 330.0$ N·m; $T_m = 110.0$ N·m, $T_v = 220.0$ N·m
+> $M_m = 140.0$ N·m, $M_v = 360.0$ N·m; $T_m = 140.0$ N·m, $T_v = 190.0$ N·m
 >
-> **Answer:** $M_v = 330.0$ N·m; $T_v = 220.0$ N·m
+> **Answer:** $M_v = 360.0$ N·m; $T_v = 190.0$ N·m
 
 > [!question]- Part 2. Find the required shaft diameter.
 > **Hint**
@@ -226,9 +226,10 @@ A hot-rolled steel shaft without a keyway carries a bending moment varying from 
 >
 > **Work**
 >
-> $\sigma_{ne} = 10.63 \times 10^6/d^3$, $\tau_{es} = 3.44 \times 10^6/d^3$; $d = 39.5$ mm
+> $\sigma_{ne} = 11.80 \times 10^6/d^3$, $\tau_{es} = 3.20 \times 10^6/d^3$; $d = 40.3$ mm
 >
-> **Answer:** $d = 39.5$ mm
+> **Answer:** $d = 40.31$ mm
+
 
 ## Terms
 
@@ -261,6 +262,7 @@ A hot-rolled steel shaft without a keyway carries a bending moment varying from 
 
 > [!question]- FAT10. Gerber parabola
 > Parabola from $\sigma_e$ to $\sigma_u$; closest to test data for ductile metals.
+
 
 ## Theory check
 

@@ -2,7 +2,9 @@
 type: drill-set
 generated: drill_to_md
 drill: ppe-steam-cycles-alco
+area: Power and Industrial Plant Engineering (PIPE)
 subject: Power Plant Design with Renewable Energy
+semester: 4th Year - 1st Semester
 topic: "Lesson 2.0 Steam Power Plant & ALCO Steam Cycles"
 companion: "[[Steam Power Plant Layout, Circuits and Components]]"
 tags:

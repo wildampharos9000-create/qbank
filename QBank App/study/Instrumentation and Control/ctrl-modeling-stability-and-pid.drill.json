@@ -1,0 +1,842 @@
+{
+  "id": "ctrl-modeling-stability-and-pid",
+  "title": "Modeling, stability & PID controllers",
+  "lesson": "Modeling, stability & PID controllers",
+  "subject": "Instrumentation and Control",
+  "reviewer": "Modeling, stability & PID controllers - Reviewer",
+  "solvingGuide": "## Spot it\n- Matrices $(A, B, C, D)$ -> transfer function $G(s)$, eigenvalues, controllability/observability, or pole-placement gain $K$.\n- Characteristic polynomial ($n \\ge 3$) with unknown $K$ -> Routh-Hurwitz stability range $K_{\\max}$ and $\\omega_{\\text{osc}}$.\n- Open-loop $G(s)H(s)$ with gain $K$ -> Root Locus real-axis segments, centroid $\\sigma_a$, asymptotes, and breakaway point.\n- Bode plot or $G(j\\omega)$ -> corner frequencies, asymptotic slopes, $GM_{\\text{dB}}$, $PM$, and Nyquist $Z = N + P$.\n- FOPDT reaction curve ($K, L, T$) or ultimate cycling ($K_u, P_u$) -> Ziegler-Nichols PID tuning and parallel gains.\n- Liquid flow $Q$, $\\Delta P$, $SG$, or thermal plant safety -> $C_v$, $K_v$, equal-percentage lift $x$, and FO/FC selection.\n\n## 3-Minute Steps\n1. **State-space:** Compute $\\det(sI - A) = 0$ for eigenvalues, $G(s) = C(sI - A)^{-1}B + D$, $\\det(\\mathcal{C}) \\ne 0$ for controllability, and match $\\det(sI - (A - BK))$ to the desired polynomial for $K$.\n2. **Routh-Hurwitz:** Screen for missing or negative coefficients first. For cubics ($a_3 s^3 + a_2 s^2 + a_1 s + a_0 = 0$), enforce $a_2 a_1 > a_3 a_0$ and $\\omega_{\\text{osc}} = \\sqrt{a_1 / a_3}$. For $n \\ge 4$, build the array (Case 1 single zero -> $\\varepsilon$; Case 2 all-zero row -> $dA/ds$).\n3. **Root Locus:** Mark real-axis segments with an odd count of real poles plus zeros to the right; compute $\\sigma_a = (\\sum p_j - \\sum z_i)/(n - m)$, $\\theta_a = (2k+1)180^\\circ/(n - m)$, and breakaway roots from $dK/ds = 0$.\n4. **Bode & Nyquist:** Normalize every factor to $(1 + s/\\omega_c)$ first. Solve $\\angle L(j\\omega_{pc}) = -180^\\circ$ for $GM_{\\text{dB}} = -20\\log_{10}|L(j\\omega_{pc})|$, and $|L(j\\omega_{gc})| = 1$ for $PM = 180^\\circ + \\angle L(j\\omega_{gc})$. Stable iff $Z = N + P = 0$.\n5. **Ziegler-Nichols PID:** Method 2 uses $P_u = 2\\pi/\\omega_u$ ($K_p = 0.6K_u, T_i = 0.5P_u, T_d = 0.125P_u$); Method 1 uses FOPDT ($K_p = 1.2T/(KL), T_i = 2L, T_d = 0.5L$). Convert via $K_i = K_p/T_i$, $K_d = K_p T_d$, $PB = 100\\%/K_p$.\n6. **Control valves:** Use $C_v = Q\\sqrt{SG/\\Delta P}$ (gpm, psi), $K_v = 0.865\\,C_v$, and $x = 1 + \\ln(C_v/C_{v,\\max})/\\ln R$. Pick FC for fuel/steam/chemicals and FO for cooling/emergency vents.\n\n## Traps\n- Never judge internal stability solely from a simplified $G(s)$; check eigenvalues of $A$ for hidden RHP pole-zero cancellations.\n- Always make the denominator monic before writing controllable canonical matrices, and never divide a Routh row by a negative number.\n- Factor out $p$ from $(s + p) = p(1 + s/p)$ before reading Bode DC gain, and remember $GM_{\\text{dB}} > 0$ when $|L(j\\omega_{pc})| < 1$.\n- Use period $P_u = 2\\pi/\\omega_u$ (seconds), not $\\omega_u$ (rad/s), in Z-N Method 2, and put $SG$ in the numerator of $C_v = Q\\sqrt{SG/\\Delta P}$.\n\n## Sanity check\n- Stable minimum-phase loop: $\\omega_{gc} < \\omega_{pc}$, $GM_{\\text{dB}} > 0$, and $PM > 0^\\circ$.\n- Z-N PID ratio: $T_i = 4 T_d$ in both Method 1 ($2L$ vs. $0.5L$) and Method 2 ($0.5P_u$ vs. $0.125P_u$).\n- Water valve ($SG = 1$) at $\\Delta P = 16\\text{ psi}$: $\\sqrt{1/16} = 0.25$, so $C_v = Q/4$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "MSPF1",
+          "type": "recall",
+          "ask": "Standard continuous-time LTI state-space equations and the state-space-to-transfer-function formula",
+          "reveal": "$$\\dot{\\mathbf{x}}(t) = A\\mathbf{x}(t) + B\\mathbf{u}(t), \\qquad \\mathbf{y}(t) = C\\mathbf{x}(t) + D\\mathbf{u}(t), \\qquad G(s) = C(sI - A)^{-1}B + D$$"
+        },
+        {
+          "id": "MSPF2",
+          "type": "recall",
+          "ask": "State transition matrix $\\Phi(t)$ and complete time-domain state response $\\mathbf{x}(t)$",
+          "reveal": "$$\\Phi(t) = e^{At} = \\mathcal{L}^{-1}\\{(sI - A)^{-1}\\}, \\qquad \\mathbf{x}(t) = e^{At}\\mathbf{x}(0) + \\int_0^t e^{A(t-\\tau)}B\\mathbf{u}(\\tau)\\,d\\tau$$ where the first term is the zero-input response and the integral is the zero-state response."
+        },
+        {
+          "id": "MSPF3",
+          "type": "recall",
+          "ask": "Kalman controllability matrix $\\mathcal{C}$, observability matrix $\\mathcal{O}$, and full-state feedback closed-loop characteristic equation",
+          "reveal": "$$\\mathcal{C} = \\begin{bmatrix} B & AB & \\dots & A^{n-1}B \\end{bmatrix}, \\quad \\mathcal{O} = \\begin{bmatrix} C \\\\ CA \\\\ \\vdots \\\\ CA^{n-1} \\end{bmatrix}, \\quad \\det(sI - (A - BK)) = 0$$ Full rank ($\\text{rank} = n$, or $\\det \\ne 0$ for SISO) is necessary and sufficient."
+        },
+        {
+          "id": "MSPF4",
+          "type": "recall",
+          "ask": "Cubic Routh-Hurwitz stability shortcut and boundary oscillation frequency for $a_3 s^3 + a_2 s^2 + a_1 s + a_0 = 0$",
+          "reveal": "Strictly stable iff all $a_i > 0$ and $$a_2 a_1 > a_3 a_0$$ At the stability boundary ($a_2 a_1 = a_3 a_0$), $$\\omega_{\\text{osc}} = \\sqrt{\\frac{a_1}{a_3}} = \\sqrt{\\frac{a_0}{a_2}}$$"
+        },
+        {
+          "id": "MSPF5",
+          "type": "recall",
+          "ask": "Root Locus angle condition and magnitude condition for $1 + K G(s)H(s) = 0$ ($K \\ge 0$)",
+          "reveal": "Angle condition: $$\\angle G(s)H(s) = \\sum_{i=1}^{m} \\angle(s - z_i) - \\sum_{j=1}^{n} \\angle(s - p_j) = \\pm 180^\\circ(2k + 1)$$ Magnitude condition: $$K = \\frac{1}{|G(s)H(s)|} = \\frac{\\prod_{j=1}^{n} |s - p_j|}{\\prod_{i=1}^{m} |s - z_i|}$$"
+        },
+        {
+          "id": "MSPF6",
+          "type": "recall",
+          "ask": "Root Locus asymptote centroid $\\sigma_a$, asymptote angles $\\theta_a$, and breakaway equation",
+          "reveal": "$$\\sigma_a = \\frac{\\sum p_j - \\sum z_i}{n - m}, \\qquad \\theta_a = \\frac{(2k + 1)180^\\circ}{n - m} \\quad (k = 0, 1, \\dots, n - m - 1)$$ Breakaway/break-in points satisfy $\\dfrac{dK}{ds} = 0$ with $K(s) = -\\dfrac{1}{G(s)H(s)}$."
+        },
+        {
+          "id": "MSPF7",
+          "type": "recall",
+          "ask": "Gain Margin ($GM$, $GM_{\\text{dB}}$) and Phase Margin ($PM$) definitions in terms of $L(j\\omega)$",
+          "reveal": "$$GM = \\frac{1}{|L(j\\omega_{pc})|}, \\qquad GM_{\\text{dB}} = -20\\log_{10}|L(j\\omega_{pc})|, \\qquad PM = 180^\\circ + \\angle L(j\\omega_{gc})$$ where $\\angle L(j\\omega_{pc}) = -180^\\circ$ and $|L(j\\omega_{gc})| = 1$."
+        },
+        {
+          "id": "MSPF8",
+          "type": "recall",
+          "ask": "Nyquist stability criterion linking closed-loop RHP poles $Z$, open-loop RHP poles $P$, and encirclements $N$",
+          "reveal": "$$Z = N + P$$ where $N$ is the net number of clockwise encirclements of $-1 + j0$ (CCW is negative). Closed-loop stability requires $Z = 0 \\iff N = -P$."
+        },
+        {
+          "id": "MSPF9",
+          "type": "recall",
+          "ask": "Standard (ISA) and parallel PID transfer functions, gain conversions, and proportional band $PB$",
+          "reveal": "$$G_c(s) = K_p\\left(1 + \\frac{1}{T_i s} + T_d s\\right) = K_p + \\frac{K_i}{s} + K_d s$$ with $K_i = \\dfrac{K_p}{T_i}$, $K_d = K_p T_d$, and $PB(\\%) = \\dfrac{100\\%}{K_p}$."
+        },
+        {
+          "id": "MSPF10",
+          "type": "recall",
+          "ask": "Ziegler-Nichols Method 1 (open-loop FOPDT) PID tuning formulas from static gain $K$, dead time $L$, and time constant $T$",
+          "reveal": "For $G_p(s) = \\dfrac{K e^{-Ls}}{Ts + 1}$: $$K_p = 1.2\\frac{T}{KL}, \\qquad T_i = 2L, \\qquad T_d = 0.5L$$ (PI uses $K_p = 0.9T/(KL)$ and $T_i = 3.33L$; P uses $K_p = T/(KL)$.)"
+        },
+        {
+          "id": "MSPF11",
+          "type": "recall",
+          "ask": "Ziegler-Nichols Method 2 (closed-loop ultimate gain) PID tuning formulas from $K_u$ and $P_u$",
+          "reveal": "$$K_p = 0.6\\,K_u, \\qquad T_i = 0.5\\,P_u, \\qquad T_d = 0.125\\,P_u$$ where $P_u = 2\\pi/\\omega_u$ in seconds (PI uses $K_p = 0.45K_u, T_i = P_u/1.2$; P uses $K_p = 0.5K_u$)."
+        },
+        {
+          "id": "MSPF12",
+          "type": "recall",
+          "ask": "Liquid control valve sizing formulas for $C_v$ (US customary) and $K_v$ (SI metric)",
+          "reveal": "$$Q = C_v\\sqrt{\\frac{\\Delta P}{SG}} \\iff C_v = Q\\sqrt{\\frac{SG}{\\Delta P}}$$ with $Q$ in US gpm and $\\Delta P$ in psi; metric flow factor $K_v = 0.865\\,C_v$ ($Q$ in $\\text{m}^3/\\text{h}$, $\\Delta P$ in bar)."
+        },
+        {
+          "id": "MSPF13",
+          "type": "recall",
+          "ask": "Equal-percentage inherent valve flow characteristic and its inverse formula for stem lift $x$",
+          "reveal": "$$\\frac{C_v(x)}{C_{v,\\max}} = R^{x - 1} \\iff x = 1 + \\frac{\\ln(C_v / C_{v,\\max})}{\\ln R}$$ where $x \\in [0, 1]$ is fractional stem lift and $R$ (typically $30$ to $50$) is valve rangeability."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "MSPP1",
+          "type": "numeric",
+          "vars": {
+            "a0": {
+              "min": 1,
+              "max": 8,
+              "step": 1
+            },
+            "a1": {
+              "min": 1,
+              "max": 6,
+              "step": 1
+            },
+            "sig": {
+              "min": 3,
+              "max": 8,
+              "step": 0.5
+            },
+            "wd": {
+              "min": 2,
+              "max": 8,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "alpha1": "2*sig",
+            "alpha0": "sig^2 + wd^2",
+            "k1": "alpha0 - a0",
+            "k2": "alpha1 - a1",
+            "wn": "sqrt(alpha0)",
+            "zeta": "sig / wn"
+          },
+          "ensure": [
+            "k1 > 1",
+            "k2 > 0.5",
+            "zeta > 0.25",
+            "zeta < 0.95"
+          ],
+          "stem": "A second-order mechanical plant in controllable canonical form has $A = \\begin{bmatrix} 0 & 1 \\\\ -{{a0}} & -{{a1}} \\end{bmatrix}$ and $B = \\begin{bmatrix} 0 \\\\ 1 \\end{bmatrix}$. Full-state feedback $u = -K\\mathbf{x}$ with $K = [k_1,\\; k_2]$ is designed to place the closed-loop poles at $s = -{{sig:1}} \\pm j{{wd:1}}$.",
+          "parts": [
+            {
+              "ask": "Find the state-feedback gains $k_1$ and $k_2$.",
+              "hint": "Equate $\\det(sI - (A - BK)) = s^2 + (a_1 + k_2)s + (a_0 + k_1)$ to $(s + \\sigma)^2 + \\omega_d^2 = s^2 + 2\\sigma s + (\\sigma^2 + \\omega_d^2)$.",
+              "work": "Desired polynomial: $s^2 + {{alpha1:2}}s + {{alpha0:2}}$. Matching coefficients: $k_1 = {{alpha0:2}} - {{a0}} = {{k1:2}}$ and $k_2 = {{alpha1:2}} - {{a1}} = {{k2:2}}$.",
+              "answers": [
+                {
+                  "label": "k_1",
+                  "value": "k1",
+                  "unit": "",
+                  "dp": 2
+                },
+                {
+                  "label": "k_2",
+                  "value": "k2",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the closed-loop damping ratio $\\zeta$ of the placed poles.",
+              "hint": "$\\omega_n = \\sqrt{\\sigma^2 + \\omega_d^2}$ and $\\zeta = \\sigma / \\omega_n$.",
+              "work": "$\\omega_n = \\sqrt{ {{sig:1}}^2 + {{wd:1}}^2} = {{wn:3}}\\text{ rad/s}$, so $\\zeta = {{sig:1}}/{{wn:3}} = {{zeta:3}}$.",
+              "answers": [
+                {
+                  "label": "zeta",
+                  "value": "zeta",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MSPP2",
+          "type": "numeric",
+          "vars": {
+            "p1": {
+              "min": 1.0,
+              "max": 5.0,
+              "step": 0.5
+            },
+            "p2": {
+              "min": 2.5,
+              "max": 9.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "a2": "p1 + p2",
+            "a1": "p1 * p2",
+            "Kmax": "a2 * a1",
+            "wosc": "sqrt(a1)",
+            "Tosc": "2 * pi / wosc"
+          },
+          "ensure": [
+            "p2 > p1 + 0.5",
+            "Kmax < 500"
+          ],
+          "stem": "A unity-feedback control loop has open-loop transfer function $G(s) = \\dfrac{K}{s(s + {{p1:1}})(s + {{p2:1}})}$ with $K > 0$.",
+          "parts": [
+            {
+              "ask": "Use the Routh-Hurwitz criterion to find the upper stability gain bound $K_{\\max}$.",
+              "hint": "Expand $s(s + p_1)(s + p_2) + K = s^3 + a_2 s^2 + a_1 s + K = 0$ and apply the cubic shortcut $a_2 a_1 > a_3 a_0$.",
+              "work": "$a_2 = {{p1:1}} + {{p2:1}} = {{a2:2}}$, $a_1 = ({{p1:1}})({{p2:1}}) = {{a1:2}}$. Stability requires $K < a_2 a_1 = ({{a2:2}})({{a1:2}}) = {{Kmax:2}}$.",
+              "answers": [
+                {
+                  "label": "K_max",
+                  "value": "Kmax",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "At $K = K_{\\max}$, find the marginal oscillation frequency $\\omega_{\\text{osc}}$ (rad/s) and oscillation period $T_{\\text{osc}}$ (s).",
+              "hint": "Form the auxiliary polynomial $A(s) = a_2 s^2 + K_{\\max} = 0$, giving $\\omega_{\\text{osc}} = \\sqrt{a_1}$ and $T_{\\text{osc}} = 2\\pi/\\omega_{\\text{osc}}$.",
+              "work": "$\\omega_{\\text{osc}} = \\sqrt{ {{a1:2}} } = {{wosc:3}}\\text{ rad/s}$, and $T_{\\text{osc}} = 2\\pi / {{wosc:3}} = {{Tosc:3}}\\text{ s}$.",
+              "answers": [
+                {
+                  "label": "omega_osc",
+                  "value": "wosc",
+                  "unit": "rad/s",
+                  "dp": 3
+                },
+                {
+                  "label": "T_osc",
+                  "value": "Tosc",
+                  "unit": "s",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MSPP3",
+          "type": "numeric",
+          "vars": {
+            "p1": {
+              "min": 1.0,
+              "max": 5.0,
+              "step": 0.5
+            },
+            "p2": {
+              "min": 2.5,
+              "max": 9.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "a2": "p1 + p2",
+            "a1": "p1 * p2",
+            "sigma_a": "-a2 / 3",
+            "disc": "a2^2 - 3*a1",
+            "s_ba": "(-a2 + sqrt(disc)) / 3",
+            "K_ba": "-(s_ba^3 + a2*s_ba^2 + a1*s_ba)"
+          },
+          "ensure": [
+            "p2 > p1 + 0.5",
+            "disc > 0.1",
+            "s_ba < 0",
+            "s_ba > -p1",
+            "K_ba > 0"
+          ],
+          "stem": "Consider the Root Locus ($K \\ge 0$) of the unity-feedback plant $G(s)H(s) = \\dfrac{K}{s(s + {{p1:1}})(s + {{p2:1}})}$.",
+          "parts": [
+            {
+              "ask": "Find the asymptote centroid $\\sigma_a$ on the real axis.",
+              "hint": "$\\sigma_a = (\\sum p_j - \\sum z_i) / (n - m)$ with $n = 3$ poles at $0, -p_1, -p_2$ and $m = 0$ finite zeros.",
+              "work": "$\\sigma_a = (0 - {{p1:1}} - {{p2:1}}) / 3 = {{sigma_a:3}}$.",
+              "answers": [
+                {
+                  "label": "sigma_a",
+                  "value": "sigma_a",
+                  "unit": "",
+                  "dp": 3,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the valid real-axis breakaway point $s_{\\text{ba}}$ and the gain $K_{\\text{ba}}$ at breakaway.",
+              "hint": "Set $dK/ds = -(3s^2 + 2a_2 s + a_1) = 0$ and keep the root inside the valid real-axis segment $(-p_1, 0)$.",
+              "work": "$s_{\\text{ba}} = (-{{a2:2}} + \\sqrt{ {{a2:2}}^2 - 3({{a1:2}})})/3 = {{s_ba:3}}$; $K_{\\text{ba}} = -(s_{\\text{ba}}^3 + {{a2:2}}s_{\\text{ba}}^2 + {{a1:2}}s_{\\text{ba}}) = {{K_ba:3}}$.",
+              "answers": [
+                {
+                  "label": "s_ba",
+                  "value": "s_ba",
+                  "unit": "",
+                  "dp": 3,
+                  "neg": true
+                },
+                {
+                  "label": "K_ba",
+                  "value": "K_ba",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MSPP4",
+          "type": "numeric",
+          "vars": {
+            "K": {
+              "min": 0.6,
+              "max": 2.4,
+              "step": 0.1
+            },
+            "tau1": {
+              "pick": [
+                0.5,
+                0.8,
+                1.0,
+                1.25,
+                1.5,
+                2.0
+              ]
+            },
+            "tau2": {
+              "pick": [
+                0.2,
+                0.25,
+                0.4,
+                0.5,
+                0.6,
+                0.8
+              ]
+            },
+            "PM_deg": {
+              "pick": [
+                30,
+                35,
+                40,
+                45,
+                50,
+                55,
+                60
+              ]
+            }
+          },
+          "calc": {
+            "wpc": "1 / sqrt(tau1 * tau2)",
+            "mag_pc": "K / (wpc * sqrt(1 + (tau1*wpc)^2) * sqrt(1 + (tau2*wpc)^2))",
+            "GM_dB": "-20 * log(mag_pc)",
+            "t_val": "tand(90 - PM_deg)",
+            "s_tau": "tau1 + tau2",
+            "p_tau": "tau1 * tau2",
+            "wgc_des": "(-s_tau + sqrt(s_tau^2 + 4 * t_val^2 * p_tau)) / (2 * t_val * p_tau)",
+            "K_des": "wgc_des * sqrt(1 + (tau1*wgc_des)^2) * sqrt(1 + (tau2*wgc_des)^2)"
+          },
+          "ensure": [
+            "tau1 > tau2 + 0.15",
+            "GM_dB > 1.0",
+            "GM_dB < 25.0",
+            "K_des > 0.05"
+          ],
+          "stem": "A unity-feedback plant is given in Bode time-constant form as $G(s) = \\dfrac{K}{s({{tau1:2}}s + 1)({{tau2:2}}s + 1)}$.",
+          "parts": [
+            {
+              "ask": "For $K = {{K:1}}$, find the phase crossover frequency $\\omega_{pc}$ (rad/s) and the Gain Margin $GM_{\\text{dB}}$ (dB).",
+              "hint": "Setting $\\angle G(j\\omega_{pc}) = -180^\\circ$ gives $\\tau_1 \\tau_2 \\omega_{pc}^2 = 1$; then $GM_{\\text{dB}} = -20\\log_{10}|G(j\\omega_{pc})|$.",
+              "work": "$\\omega_{pc} = 1/\\sqrt{({{tau1:2}})({{tau2:2}})} = {{wpc:3}}\\text{ rad/s}$; $|G(j\\omega_{pc})| = {{mag_pc:4}}$, so $GM_{\\text{dB}} = -20\\log_{10}({{mag_pc:4}}) = {{GM_dB:2}}\\text{ dB}$.",
+              "answers": [
+                {
+                  "label": "omega_pc",
+                  "value": "wpc",
+                  "unit": "rad/s",
+                  "dp": 3
+                },
+                {
+                  "label": "GM_dB",
+                  "value": "GM_dB",
+                  "unit": "dB",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the gain crossover frequency $\\omega_{gc}$ (rad/s) and required gain $K_{\\text{req}}$ to achieve a Phase Margin of $PM = {{PM_deg}}^\\circ$.",
+              "hint": "Use $\\tan^{-1}(\\tau_1\\omega_{gc}) + \\tan^{-1}(\\tau_2\\omega_{gc}) = 90^\\circ - PM$, solve the quadratic for $\\omega_{gc}$, then set $|G(j\\omega_{gc})| = 1$.",
+              "work": "With $\\tan(90^\\circ - {{PM_deg}}^\\circ) = {{t_val:4}}$, solving $({{t_val:4}})({{p_tau:3}})\\omega_{gc}^2 + ({{s_tau:2}})\\omega_{gc} - {{t_val:4}} = 0$ gives $\\omega_{gc} = {{wgc_des:3}}\\text{ rad/s}$ and $K_{\\text{req}} = {{K_des:3}}$.",
+              "answers": [
+                {
+                  "label": "omega_gc",
+                  "value": "wgc_des",
+                  "unit": "rad/s",
+                  "dp": 3
+                },
+                {
+                  "label": "K_req",
+                  "value": "K_des",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MSPP5",
+          "type": "numeric",
+          "vars": {
+            "p1": {
+              "min": 1.0,
+              "max": 4.0,
+              "step": 0.5
+            },
+            "p2": {
+              "min": 3.0,
+              "max": 8.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "a2": "p1 + p2",
+            "a1": "p1 * p2",
+            "Ku": "a2 * a1",
+            "wu": "sqrt(a1)",
+            "Pu": "2 * pi / wu",
+            "Kp": "0.6 * Ku",
+            "Ti": "0.5 * Pu",
+            "Td": "0.125 * Pu",
+            "Ki": "Kp / Ti",
+            "Kd": "Kp * Td"
+          },
+          "ensure": [
+            "p2 > p1 + 0.5",
+            "Ku < 400"
+          ],
+          "stem": "A unity-feedback plant $G_p(s) = \\dfrac{1}{s(s + {{p1:1}})(s + {{p2:1}})}$ is tuned with a standard (ISA) PID controller using Ziegler-Nichols Method 2 (closed-loop ultimate cycling).",
+          "parts": [
+            {
+              "ask": "Find the ultimate gain $K_u$ and ultimate period $P_u$ (s).",
+              "hint": "With P-only control, $s^3 + (p_1+p_2)s^2 + p_1 p_2 s + K_p = 0$ gives $K_u = (p_1+p_2)p_1 p_2$, $\\omega_u = \\sqrt{p_1 p_2}$, and $P_u = 2\\pi/\\omega_u$.",
+              "work": "$K_u = ({{a2:2}})({{a1:2}}) = {{Ku:2}}$, $\\omega_u = \\sqrt{ {{a1:2}} } = {{wu:3}}\\text{ rad/s}$, and $P_u = 2\\pi/{{wu:3}} = {{Pu:3}}\\text{ s}$.",
+              "answers": [
+                {
+                  "label": "K_u",
+                  "value": "Ku",
+                  "unit": "",
+                  "dp": 2
+                },
+                {
+                  "label": "P_u",
+                  "value": "Pu",
+                  "unit": "s",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Calculate the Z-N Method 2 PID parameters $K_p$, $T_i$ (s), and $T_d$ (s).",
+              "hint": "$K_p = 0.6K_u$, $T_i = 0.5P_u$, and $T_d = 0.125P_u$.",
+              "work": "$K_p = 0.6({{Ku:2}}) = {{Kp:2}}$, $T_i = 0.5({{Pu:3}}) = {{Ti:3}}\\text{ s}$, $T_d = 0.125({{Pu:3}}) = {{Td:3}}\\text{ s}$.",
+              "answers": [
+                {
+                  "label": "K_p",
+                  "value": "Kp",
+                  "unit": "",
+                  "dp": 2
+                },
+                {
+                  "label": "T_i",
+                  "value": "Ti",
+                  "unit": "s",
+                  "dp": 3
+                },
+                {
+                  "label": "T_d",
+                  "value": "Td",
+                  "unit": "s",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Convert the ISA settings into the parallel PID gains $K_i$ ($\\text{s}^{-1}$) and $K_d$ (s).",
+              "hint": "$K_i = K_p / T_i$ and $K_d = K_p T_d$.",
+              "work": "$K_i = {{Kp:2}} / {{Ti:3}} = {{Ki:2}}\\text{ s}^{-1}$ and $K_d = ({{Kp:2}})({{Td:3}}) = {{Kd:2}}\\text{ s}$.",
+              "answers": [
+                {
+                  "label": "K_i",
+                  "value": "Ki",
+                  "unit": "s^-1",
+                  "dp": 2
+                },
+                {
+                  "label": "K_d",
+                  "value": "Kd",
+                  "unit": "s",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MSPP6",
+          "type": "numeric",
+          "vars": {
+            "du": {
+              "pick": [
+                5,
+                8,
+                10,
+                12,
+                15
+              ]
+            },
+            "T_init": {
+              "min": 40,
+              "max": 65,
+              "step": 5
+            },
+            "dT": {
+              "min": 10,
+              "max": 30,
+              "step": 2
+            },
+            "L": {
+              "min": 6,
+              "max": 24,
+              "step": 2
+            },
+            "T_const": {
+              "min": 30,
+              "max": 120,
+              "step": 10
+            }
+          },
+          "calc": {
+            "T_final": "T_init + dT",
+            "K_proc": "dT / du",
+            "Kp": "1.2 * T_const / (K_proc * L)",
+            "Ti": "2 * L",
+            "Td": "0.5 * L",
+            "PB": "100 / Kp"
+          },
+          "ensure": [
+            "T_const >= 3 * L",
+            "Kp >= 0.5",
+            "Kp <= 20"
+          ],
+          "stem": "During a manual open-loop step test on a steam water heater, stepping the steam valve by $\\Delta u = +{{du}}\\%$ raises the outlet temperature from ${{T_init}}\\ {}^\\circ\\text{C}$ to ${{T_final}}\\ {}^\\circ\\text{C}$. The inflection-point tangent gives dead time $L = {{L}}\\text{ s}$ and apparent time constant $T = {{T_const}}\\text{ s}$.",
+          "parts": [
+            {
+              "ask": "Find the FOPDT process static gain $K$ ($^\\circ\\text{C}/\\%$).",
+              "hint": "$K = \\Delta y / \\Delta u = (T_{\\text{final}} - T_{\\text{init}}) / \\Delta u$.",
+              "work": "$K = ({{T_final}} - {{T_init}}) / {{du}} = {{K_proc:3}}\\ {}^\\circ\\text{C}/\\%$.",
+              "answers": [
+                {
+                  "label": "K",
+                  "value": "K_proc",
+                  "unit": "degC/%",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Calculate the Ziegler-Nichols Method 1 PID settings $K_p$ ($\\%/^\\circ\\text{C}$), $T_i$ (s), and $T_d$ (s).",
+              "hint": "$K_p = 1.2\\,T/(KL)$, $T_i = 2L$, and $T_d = 0.5L$.",
+              "work": "$K_p = 1.2({{T_const}})/[({{K_proc:3}})({{L}})] = {{Kp:2}}\\%/^\\circ\\text{C}$, $T_i = 2({{L}}) = {{Ti:1}}\\text{ s}$, $T_d = 0.5({{L}}) = {{Td:1}}\\text{ s}$.",
+              "answers": [
+                {
+                  "label": "K_p",
+                  "value": "Kp",
+                  "unit": "%/degC",
+                  "dp": 2
+                },
+                {
+                  "label": "T_i",
+                  "value": "Ti",
+                  "unit": "s",
+                  "dp": 1
+                },
+                {
+                  "label": "T_d",
+                  "value": "Td",
+                  "unit": "s",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the proportional band $PB$ (%) on a $100\\ {}^\\circ\\text{C}$ transmitter span.",
+              "hint": "On a $100\\ {}^\\circ\\text{C}$ span, the dimensionless gain equals $K_p$ numerically, so $PB = 100\\% / K_p$.",
+              "work": "$PB = 100\\% / {{Kp:2}} = {{PB:1}}\\%$.",
+              "answers": [
+                {
+                  "label": "PB",
+                  "value": "PB",
+                  "unit": "%",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MSPP7",
+          "type": "numeric",
+          "vars": {
+            "Q": {
+              "min": 60,
+              "max": 240,
+              "step": 10
+            },
+            "SG": {
+              "pick": [
+                0.85,
+                0.9,
+                0.95,
+                1.0,
+                1.05,
+                1.1
+              ]
+            },
+            "dP": {
+              "pick": [
+                9,
+                12,
+                16,
+                20,
+                25,
+                36
+              ]
+            },
+            "R": {
+              "pick": [
+                30,
+                40,
+                50
+              ]
+            },
+            "margin": {
+              "pick": [
+                1.25,
+                1.33,
+                1.4,
+                1.5
+              ]
+            },
+            "td": {
+              "pick": [
+                4,
+                5,
+                6
+              ]
+            }
+          },
+          "calc": {
+            "Cv": "Q * sqrt(SG / dP)",
+            "Kv": "0.865 * Cv",
+            "Cv_max": "round(Cv * margin, 0)",
+            "Q_min": "round(Q / td, 0)",
+            "Cv_min": "Q_min * sqrt(SG / dP)",
+            "x_des": "100 * (1 + ln(Cv / Cv_max) / ln(R))",
+            "x_min": "100 * (1 + ln(Cv_min / Cv_max) / ln(R))"
+          },
+          "ensure": [
+            "Cv_max > Cv * 1.1",
+            "x_des < 98",
+            "x_des > 70",
+            "x_min > 20",
+            "x_min < 80"
+          ],
+          "stem": "A cooling-coil liquid line requires a design flow rate of $Q = {{Q}}\\text{ gpm}$ (liquid specific gravity $SG = {{SG:2}}$) with an available pressure drop of $\\Delta P = {{dP}}\\text{ psi}$ across the control valve. A commercial equal-percentage valve with $C_{v,\\max} = {{Cv_max}}$ and rangeability $R = {{R}}$ is selected, and $\\Delta P$ stays constant at minimum turndown flow $Q_{\\min} = {{Q_min}}\\text{ gpm}$.",
+          "parts": [
+            {
+              "ask": "Calculate the required valve flow coefficient $C_v$ and metric flow factor $K_v$.",
+              "hint": "$C_v = Q\\sqrt{SG / \\Delta P}$ and $K_v = 0.865\\,C_v$.",
+              "work": "$C_v = ({{Q}})\\sqrt{ {{SG:2}}/{{dP}} } = {{Cv:2}}$ and $K_v = 0.865({{Cv:2}}) = {{Kv:2}}$.",
+              "answers": [
+                {
+                  "label": "C_v",
+                  "value": "Cv",
+                  "unit": "",
+                  "dp": 2
+                },
+                {
+                  "label": "K_v",
+                  "value": "Kv",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the fractional stem lift $x_{\\text{design}}$ (%) at design flow and $x_{\\min}$ (%) at turndown flow.",
+              "hint": "Invert $C_v(x)/C_{v,\\max} = R^{x - 1}$ to get $x = 1 + \\ln(C_v / C_{v,\\max}) / \\ln R$, then multiply by $100\\%$.",
+              "work": "At design flow ($C_v = {{Cv:2}}$): $x_{\\text{design}} = 100[1 + \\ln({{Cv:2}}/{{Cv_max}})/\\ln({{R}})] = {{x_des:1}}\\%$. At turndown ($C_{v,\\min} = {{Cv_min:2}}$): $x_{\\min} = 100[1 + \\ln({{Cv_min:2}}/{{Cv_max}})/\\ln({{R}})] = {{x_min:1}}\\%$.",
+              "answers": [
+                {
+                  "label": "x_design",
+                  "value": "x_des",
+                  "unit": "%",
+                  "dp": 1
+                },
+                {
+                  "label": "x_min",
+                  "value": "x_min",
+                  "unit": "%",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "MSPT1",
+          "type": "recall",
+          "ask": "State variables ($\\mathbf{x}$)",
+          "reveal": "The smallest set of internal variables whose values at $t_0$, together with future inputs $\\mathbf{u}(t)$, completely determine all future system behavior; their count $n$ equals the number of independent energy-storage elements."
+        },
+        {
+          "id": "MSPT2",
+          "type": "recall",
+          "ask": "State transition matrix ($\\Phi(t) = e^{At}$)",
+          "reveal": "The matrix operator that propagates the free (zero-input) state vector forward in time from initial condition $\\mathbf{x}(0)$."
+        },
+        {
+          "id": "MSPT3",
+          "type": "recall",
+          "ask": "Internal (asymptotic) stability vs. BIBO stability",
+          "reveal": "Internal stability requires $\\text{Re}(\\lambda_i) < 0$ for every eigenvalue of $A$ and guarantees BIBO stability; BIBO stability checks only the poles of $G(s)$ and can miss an unstable RHP mode hidden by pole-zero cancellation."
+        },
+        {
+          "id": "MSPT4",
+          "type": "recall",
+          "ask": "Complete state controllability and observability",
+          "reveal": "A system is completely controllable iff $\\text{rank}(\\mathcal{C}) = n$ (the input can steer every state to any target), and completely observable iff $\\text{rank}(\\mathcal{O}) = n$ (the output history reveals every initial state)."
+        },
+        {
+          "id": "MSPT5",
+          "type": "recall",
+          "ask": "Routh-Hurwitz Special Case 1 vs. Special Case 2",
+          "reveal": "Special Case 1 is a single zero in the first column with nonzero entries to its right (replace with $\\varepsilon \\to 0^+$); Special Case 2 is an entire row of zeros caused by symmetric roots (form auxiliary polynomial $A(s)$ from the row above and substitute $dA/ds$)."
+        },
+        {
+          "id": "MSPT6",
+          "type": "recall",
+          "ask": "Root Locus",
+          "reveal": "The graphical paths of all closed-loop poles in the $s$-plane as a single loop gain $K$ varies from $0$ to $+\\infty$."
+        },
+        {
+          "id": "MSPT7",
+          "type": "recall",
+          "ask": "Phase crossover frequency ($\\omega_{pc}$) and gain crossover frequency ($\\omega_{gc}$)",
+          "reveal": "$\\omega_{pc}$ is the frequency where open-loop phase $\\angle L(j\\omega) = -180^\\circ$ (used for $GM$); $\\omega_{gc}$ is the frequency where open-loop magnitude $|L(j\\omega)| = 1$ or $0\\text{ dB}$ (used for $PM$)."
+        },
+        {
+          "id": "MSPT8",
+          "type": "recall",
+          "ask": "Closed-loop bandwidth ($\\omega_{BW}$)",
+          "reveal": "The frequency where closed-loop magnitude $|T(j\\omega)|$ drops $3\\text{ dB}$ ($0.707$) below its DC value; wider bandwidth gives faster rise time ($t_r \\propto 1/\\omega_{BW}$) but admits more high-frequency sensor noise."
+        },
+        {
+          "id": "MSPT9",
+          "type": "recall",
+          "ask": "Integrator windup and anti-windup",
+          "reveal": "Windup happens when a saturated actuator cannot remove error while the PID integrator keeps accumulating it, causing large overshoot on recovery; anti-windup clamps or bleeds off the integral accumulator during saturation."
+        },
+        {
+          "id": "MSPT10",
+          "type": "recall",
+          "ask": "Valve authority ($N$)",
+          "reveal": "The ratio $N = \\Delta P_{\\text{valve}} / \\Delta P_{\\text{total}}$ at design flow (typically kept $\\ge 0.25$ to $0.50$) so the control valve retains control over the line rather than losing authority to piping friction."
+        },
+        {
+          "id": "MSPT11",
+          "type": "recall",
+          "ask": "Valve positioner",
+          "reveal": "A fast local feedback loop mounted on a control valve actuator that measures actual stem position and forces stem lift to match the controller command, overcoming packing friction and deadband (hysteresis)."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "MSPC1",
+          "type": "recall",
+          "ask": "A state-space model has eigenvalues $\\lambda_1 = -3$ and $\\lambda_2 = +2$, but its transfer function cancels $(s - 2)$ and reduces to $G(s) = 1/(s + 3)$. Is the physical plant stable?",
+          "reveal": "No. Although $G(s)$ is BIBO-stable, the plant is internally unstable because the hidden eigenvalue $\\lambda_2 = +2$ produces a growing internal mode $e^{+2t}$ whenever excited by nonzero initial conditions or disturbances."
+        },
+        {
+          "id": "MSPC2",
+          "type": "recall",
+          "ask": "How does adding an open-loop pole (such as a PI integrator) vs. adding an open-loop zero (such as a PD/lead compensator) shift the Root Locus?",
+          "reveal": "Adding an open-loop pole pulls the asymptote centroid $\\sigma_a$ to the right toward the RHP, reducing relative stability and slowing settling; adding an open-loop zero pulls $\\sigma_a$ to the left into the LHP, improving stability."
+        },
+        {
+          "id": "MSPC3",
+          "type": "recall",
+          "ask": "Why do frequency-response methods (Bode and Nyquist) succeed where Routh-Hurwitz and Root Locus struggle?",
+          "reveal": "Bode and Nyquist handle pure time delays $e^{-Ls}$ (which add unbounded phase lag $-\\omega L$ at $0\\text{ dB}$) exactly and can be built directly from experimental sinusoidal sweep data without knowing an analytical rational polynomial."
+        },
+        {
+          "id": "MSPC4",
+          "type": "recall",
+          "ask": "When an open-loop plant is unstable ($P = 2$ RHP poles), what Nyquist encirclement count $N$ around $-1 + j0$ is required for closed-loop stability?",
+          "reveal": "Exactly $N = -P = -2$, meaning two net counterclockwise encirclements of $-1 + j0$ so that $Z = N + P = -2 + 2 = 0$ closed-loop RHP poles."
+        },
+        {
+          "id": "MSPC5",
+          "type": "recall",
+          "ask": "What happens to integral action strength if you increase the integral (reset) time $T_i$ on an ISA PID controller?",
+          "reveal": "Integral action becomes weaker (slower reset), because the parallel integral gain is $K_i = K_p / T_i$ and the reset rate is $R_i = 1/T_i$."
+        },
+        {
+          "id": "MSPC6",
+          "type": "recall",
+          "ask": "How do industrial PID controllers eliminate setpoint derivative kick and limit high-frequency transmitter noise amplification?",
+          "reveal": "They apply derivative-on-measurement ($-K_p T_d \\dot{c}$ instead of $+K_p T_d \\dot{e}$) to eliminate setpoint spikes, and add a first-order derivative filter $G_D(s) = K_p T_d s / [1 + (T_d/N)s]$ ($N = 8$ to $20$) to cap high-frequency gain at $N K_p$."
+        },
+        {
+          "id": "MSPC7",
+          "type": "recall",
+          "ask": "Which fail-safe valve action (FC or FO) should be chosen for boiler fuel/steam supply vs. reactor or server-room cooling water?",
+          "reveal": "Fail-Closed (FC / Air-to-Open) for fuel, steam, or hazardous chemical supply so utility loss stops energy or chemical input; Fail-Open (FO / Air-to-Close) for cooling water and emergency vents so utility loss maximizes cooling or relief."
+        },
+        {
+          "id": "MSPC8",
+          "type": "recall",
+          "ask": "Why is an equal-percentage control valve preferred over a linear valve on heat-exchanger lines with long piping runs?",
+          "reveal": "Pipe friction grows with $Q^2$, causing $\\Delta P$ across the valve to drop sharply at high flow; the equal-percentage valve's exponentially rising $C_v$ compensates for falling $\\Delta P$ to produce a nearly linear installed flow curve."
+        },
+        {
+          "id": "MSPC9",
+          "type": "recall",
+          "ask": "Name the four mechanical parts of a self-acting liquid-filled temperature control loop and the exact purpose of its over-temperature protection.",
+          "reveal": "The four parts are the sensor bulb, capillary tube, bellows (or piston) actuator, and control valve. Over-temperature protection absorbs excess liquid expansion above setpoint to protect the control system itself (bellows and actuator) from irreversible mechanical damage."
+        }
+      ]
+    }
+  ]
+}

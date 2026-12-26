@@ -3,6 +3,7 @@ type: reviewer
 area: "Mathematics, Engineering Economics and Basic Engineering Sciences"
 subject: Basic Electronics
 topic: "Electronics & instrumentation devices"
+drill: belec-operational-amplifiers-thyristors
 lesson: "Operational Amplifiers, Thyristors (SCR and TRIAC), and Digital Logic Gates"
 board-subject: MESL
 tags:

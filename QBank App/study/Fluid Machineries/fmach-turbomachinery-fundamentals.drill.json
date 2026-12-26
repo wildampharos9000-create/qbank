@@ -1,0 +1,1122 @@
+{
+  "id": "fmach-turbomachinery-fundamentals",
+  "title": "Turbomachinery Fundamentals",
+  "lesson": "Turbomachinery Fundamentals",
+  "subject": "Fluid Machineries",
+  "reviewer": "Turbomachinery Fundamentals - Reviewer",
+  "solvingGuide": "## Spot it\n- Impeller diameters, blade widths, rpm, flow, and blade angles ($\\beta_2$, $\\alpha_1$) -> velocity triangles, Euler head $H_e$, slip ($\\sigma$), and degree of reaction $R$.\n- \"Geometrically similar\", \"same head\", \"same power\", or model-to-prototype scaling -> exact affinity laws ($Q \\propto ND^3$, $H \\propto N^2D^2$, $P \\propto \\rho N^3D^5$).\n- \"Specific speed\", \"double suction\", \"two-stage\", or \"same specific speed\" -> pump $N_s = N\\sqrt{Q}/H^{3/4}$ (US: rpm, gpm, ft) or SI $\\omega_s = N_s/2734$.\n- Hydro station net head, flow/power, units, or 60 Hz poles -> turbine $N_s = N\\sqrt{P}/H^{5/4}$, unit quantities ($N_{11}, Q_{11}, P_{11}$), and $N = 7200/p$.\n- Model cavitation test, suction specific speed $S$, Thoma $\\sigma_c$, or altitude setting -> $\\text{NPSH}_R \\propto N^2D^2$ and $H_{s,\\max} = H_b - H_v - \\sigma_c H$.\n\n## 3-Minute Steps\n1. **Velocity triangles & Euler head:** Compute $U = \\pi DN/60$ and $V_m = Q/(\\pi Db)$ (radial). With angles from the tangent, $V_u = U - V_m\\cot\\beta$. Pump $H_e = (U_2V_{u2} - U_1V_{u1})/g$, $H = \\eta_h H_e$; turbine $H_e = (U_1V_{u1} - U_2V_{u2})/g = \\eta_h H$.\n2. **Slip & reaction:** Wiesner $\\sigma = 1 - \\sqrt{\\sin\\beta_2}/Z^{0.7}$, $V_{u2}' = \\sigma V_{u2\\infty}$; Stodola $\\Delta V_u = \\pi U_2\\sin\\beta_2/Z$. Reaction $R = 1 - (V_2^2 - V_1^2)/(2gH_e)$ (pump) or $1 - (V_{u1} + V_{u2})/(2U)$ (axial).\n3. **Affinity laws:** Write $Q_2/Q_1 = (N_2/N_1)(D_2/D_1)^3$, $H_2/H_1 = (N_2/N_1)^2(D_2/D_1)^2$, $P_2/P_1 = (\\rho_2/\\rho_1)(N_2/N_1)^3(D_2/D_1)^5$. Same head fixes $ND$; same power fixes $N^3D^5$.\n4. **Pump specific speed & stages:** Use $Q/2$ per eye for double suction and $H/n$ per stage for multistage ($1\\text{ m}^3/\\text{s} = 15{,}850\\text{ gpm}$, $1\\text{ m} = 3.281\\text{ ft}$). Same $N_s$ gives $H_2 = H_1(N_2\\sqrt{Q_2}/(N_1\\sqrt{Q_1}))^{4/3}$.\n5. **Turbine scaling & poles:** Match $N_{11} = ND/\\sqrt{H}$, $Q_{11} = Q/(D^2\\sqrt{H})$, $P_{11} = P/(D^2H^{3/2})$. English $N_s = 0.2623 N\\sqrt{\\text{kW}}/h_{\\text{m}}^{5/4}$ (metric $= 3.81 \\times$ English). Round $p = 7200/N$ to the nearest even integer.\n6. **Cavitation similarity:** Scale $\\text{NPSH}_R \\propto N^2D^2$. Check $S = N\\sqrt{Q}/\\text{NPSH}_R^{3/4}$ and turbine setting $H_{s,\\max} = H_b - H_v - \\sigma_c H$ (negative means submerged below tailwater).\n\n## Traps\n- Angle reference: pump and steam texts measure $\\alpha, \\beta$ from the tangent; compressor and gas-turbine texts measure from the axial or radial direction (swapping $\\sin$ and $\\cos$).\n- Trimmed impeller ($Q \\propto D$, $P \\propto D^3$) vs. geometrically similar pumps ($Q \\propto D^3$, $P \\propto D^5$).\n- Forgetting to halve $Q$ for double suction or divide $H$ by $n$ for multistage pump $N_s$.\n- Mixing English and metric turbine $N_s$: the $0.2623$ formula outputs English $N_s$, while the lecture runner-type table is metric ($3.81\\times$ larger).\n- Using station total power instead of single-unit power in turbine $N_s$.\n\n## Sanity check\n- Radial pumps: US $N_s = 500$ to $4000$ ($\\omega_s = 0.18$ to $1.46$); mixed $4000$ to $9000$; axial $> 9000$.\n- Turbines (English $N_s$): Pelton $1.3$ to $18$, Francis $16$ to $105$, Kaplan $79$ to $289$ (multiply by $3.81$ for metric).\n- Raising pump speed by $20\\%$ raises flow $20\\%$, head $44\\%$, power $72.8\\%$, and $\\text{NPSH}_R$ $44\\%$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "TMF1",
+          "type": "recall",
+          "ask": "Velocity triangle closure, blade speed $U$, whirl and meridional components (angles from tangent), and continuity for radial and axial rotors",
+          "reveal": "$$\\vec{V} = \\vec{W} + \\vec{U}, \\qquad U = \\frac{\\pi DN}{60}, \\qquad V_u = V\\cos\\alpha = U - V_m\\cot\\beta, \\qquad V_m = V\\sin\\alpha = W\\sin\\beta$$ Continuity: $Q = \\pi D b V_m$ (radial, blade width $b$) and $Q = \\frac{\\pi}{4}(D_{\\text{tip}}^2 - D_{\\text{hub}}^2)V_m$ (axial)."
+        },
+        {
+          "id": "TMF2",
+          "type": "recall",
+          "ask": "Euler turbomachine equation for shaft torque $T$, power $P$, work per unit mass $w$, and Euler head $H_e$ (pump and turbine)",
+          "reveal": "$$T = \\dot{m}(r_2V_{u2} - r_1V_{u1}), \\qquad P = \\dot{m}(U_2V_{u2} - U_1V_{u1}) = \\rho g Q H_e, \\qquad w = U_2V_{u2} - U_1V_{u1}$$ Pump: $H_e = \\frac{U_2V_{u2} - U_1V_{u1}}{g}$. Turbine: $H_e = \\frac{U_1V_{u1} - U_2V_{u2}}{g}$."
+        },
+        {
+          "id": "TMF3",
+          "type": "recall",
+          "ask": "Energy form of the Euler head (showing dynamic, centrifugal, and diffusion terms) and hydraulic efficiency $\\eta_h$",
+          "reveal": "$$gH_e = \\frac{V_2^2 - V_1^2}{2} + \\frac{U_2^2 - U_1^2}{2} + \\frac{W_1^2 - W_2^2}{2}$$ Hydraulic efficiency: $\\eta_h = H/H_e$ for a pump ($H = \\eta_h H_e$) and $\\eta_h = H_e/H$ for a turbine ($H_e = \\eta_h H$)."
+        },
+        {
+          "id": "TMF4",
+          "type": "recall",
+          "ask": "Ideal Euler head $H_e$ of a radial pump with no inlet whirl ($V_{u1} = 0$) as a function of flow $Q$, and ideal shutoff head",
+          "reveal": "$$H_e = \\frac{U_2(U_2 - V_{m2}\\cot\\beta_2)}{g} = \\frac{U_2^2}{g} - \\frac{U_2\\cot\\beta_2}{g\\pi D_2 b_2}Q$$ At shutoff ($Q = 0$), the ideal Euler head is $H_{e,0} = U_2^2/g$ for any outlet blade angle $\\beta_2$."
+        },
+        {
+          "id": "TMF5",
+          "type": "recall",
+          "ask": "Impeller slip factor $\\sigma$, Stodola slip velocity $\\Delta V_u$, and Wiesner slip factor with its validity limit",
+          "reveal": "$$\\sigma = \\frac{V_{u2}'}{V_{u2\\infty}}, \\qquad \\Delta V_u = V_{u2\\infty} - V_{u2}'$$ Stodola: $\\Delta V_u = \\frac{\\pi U_2\\sin\\beta_2}{Z}$. Wiesner: $\\sigma = 1 - \\frac{\\sqrt{\\sin\\beta_2}}{Z^{0.7}}$, valid for $D_1/D_2 < \\exp(-8.16\\sin\\beta_2/Z)$."
+        },
+        {
+          "id": "TMF6",
+          "type": "recall",
+          "ask": "Degree of reaction $R$ for a general pump, a general turbine, a compressible stage, and an axial stage",
+          "reveal": "Pump: $$R = \\frac{(U_2^2 - U_1^2) + (W_1^2 - W_2^2)}{2gH_e} = 1 - \\frac{V_2^2 - V_1^2}{2gH_e}$$ Turbine: $R = 1 - \\frac{V_1^2 - V_2^2}{2gH_e}$. Compressible stage: $R = \\frac{\\Delta h_{\\text{moving}}}{\\Delta h_{\\text{moving}} + \\Delta h_{\\text{fixed}}}$. Axial stage ($V_u$ positive along $U$): $R = 1 - \\frac{V_{u1} + V_{u2}}{2U}$."
+        },
+        {
+          "id": "TMF7",
+          "type": "recall",
+          "ask": "Dimensionless turbomachinery groups: flow coefficient $\\phi$, head coefficient $\\psi$, power coefficient $\\lambda$, efficiency $\\eta$, and Reynolds number $\\text{Re}$",
+          "reveal": "$$\\phi = \\frac{Q}{\\omega D^3}, \\qquad \\psi = \\frac{gH}{\\omega^2 D^2}, \\qquad \\lambda = \\frac{P}{\\rho \\omega^3 D^5}, \\qquad \\eta = \\frac{\\psi\\phi}{\\lambda}, \\qquad \\text{Re} = \\frac{\\rho \\omega D^2}{\\mu}$$"
+        },
+        {
+          "id": "TMF8",
+          "type": "recall",
+          "ask": "Exact affinity laws for geometrically similar turbomachines ($Q, H, P$) and the constraints for same head and same power",
+          "reveal": "$$\\frac{Q_2}{Q_1} = \\frac{N_2}{N_1}\\left(\\frac{D_2}{D_1}\\right)^3, \\qquad \\frac{H_2}{H_1} = \\left(\\frac{N_2}{N_1}\\right)^2\\left(\\frac{D_2}{D_1}\\right)^2, \\qquad \\frac{P_2}{P_1} = \\frac{\\rho_2}{\\rho_1}\\left(\\frac{N_2}{N_1}\\right)^3\\left(\\frac{D_2}{D_1}\\right)^5$$ Same head: $N_1D_1 = N_2D_2$. Same power (same fluid): $D_2 = D_1(N_1/N_2)^{3/5}$."
+        },
+        {
+          "id": "TMF9",
+          "type": "recall",
+          "ask": "Efficiency scale-up (step-up) relation from a smaller model ($D_m, \\eta_m$) to a larger prototype ($D_p, \\eta_p$)",
+          "reveal": "$$\\frac{1 - \\eta_p}{1 - \\eta_m} = \\left(\\frac{D_m}{D_p}\\right)^n$$ with exponent $n \\approx 0.2$ to $0.25$."
+        },
+        {
+          "id": "TMF10",
+          "type": "recall",
+          "ask": "Pump specific speed in dimensionless ($\\omega_s$), US customary ($N_s$), and metric forms, plus the conversion factors",
+          "reveal": "$$\\omega_s = \\frac{\\omega\\sqrt{Q}}{(gH)^{3/4}}, \\qquad N_s = \\frac{N\\sqrt{Q}}{H^{3/4}}$$ US uses rpm, gpm (per eye), ft (per stage); metric uses rpm, $\\text{m}^3/\\text{s}$, m. Conversions: $N_s^{\\text{US}} = 2734\\,\\omega_s = 51.65\\,N_s^{\\text{metric}}$."
+        },
+        {
+          "id": "TMF11",
+          "type": "recall",
+          "ask": "Turbine unit quantities ($N_u, Q_u, P_u$ and diameter-scaled $N_{11}, Q_{11}, P_{11}$) and model-to-prototype scaling",
+          "reveal": "$$N_u = \\frac{N}{\\sqrt{H}}, \\quad Q_u = \\frac{Q}{\\sqrt{H}}, \\quad P_u = \\frac{P}{H^{3/2}}; \\qquad N_{11} = \\frac{ND}{\\sqrt{H}}, \\quad Q_{11} = \\frac{Q}{D^2\\sqrt{H}}, \\quad P_{11} = \\frac{P}{D^2H^{3/2}}$$ Prototype: $N_p = N_m\\frac{D_m}{D_p}\\sqrt{\\frac{H_p}{H_m}}$, $Q_p = Q_m\\left(\\frac{D_p}{D_m}\\right)^2\\sqrt{\\frac{H_p}{H_m}}$, $P_p = P_m\\left(\\frac{D_p}{D_m}\\right)^2\\left(\\frac{H_p}{H_m}\\right)^{3/2}$."
+        },
+        {
+          "id": "TMF12",
+          "type": "recall",
+          "ask": "Turbine specific speed in English, SI-to-English ($0.2623$), metric, and dimensionless forms, plus 60 Hz synchronous generator speed",
+          "reveal": "$$N_s^{\\text{Eng}} = \\frac{N\\sqrt{\\text{hp}}}{h_{\\text{ft}}^{5/4}} = \\frac{0.2623\\,N\\sqrt{\\text{kW}}}{h_{\\text{m}}^{5/4}}, \\qquad N_s^{\\text{met}} = \\frac{N\\sqrt{\\text{kW}}}{h_{\\text{m}}^{5/4}} = 3.81\\,N_s^{\\text{Eng}}$$ Dimensionless: $\\omega_s = \\frac{\\omega\\sqrt{P/\\rho}}{(gH)^{5/4}}$ ($N_s^{\\text{met}} = 165.8\\,\\omega_s$, $N_s^{\\text{Eng}} = 43.5\\,\\omega_s$). Generator speed: $N = 120f/p = 7200/p$ rpm at 60 Hz."
+        },
+        {
+          "id": "TMF13",
+          "type": "recall",
+          "ask": "Cavitation similarity formulas: $\\text{NPSH}_R$ scaling, Thoma number $\\sigma$ (pump and turbine), suction specific speed $S$, and maximum turbine setting $H_{s,\\max}$",
+          "reveal": "$$\\frac{\\text{NPSH}_{R2}}{\\text{NPSH}_{R1}} = \\left(\\frac{N_2}{N_1}\\right)^2\\left(\\frac{D_2}{D_1}\\right)^2, \\qquad S = \\frac{N\\sqrt{Q}}{\\text{NPSH}_R^{3/4}}$$ Pump Thoma: $\\sigma = \\text{NPSH}/H$. Turbine Thoma: $\\sigma = (H_b - H_v - H_s)/H$, giving $H_{s,\\max} = H_b - H_v - \\sigma_c H$."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "TMP1",
+          "type": "numeric",
+          "vars": {
+            "N": {
+              "pick": [
+                1160,
+                1450,
+                1500,
+                1750
+              ]
+            },
+            "Q": {
+              "min": 0.04,
+              "max": 0.12,
+              "step": 0.005
+            },
+            "D1": {
+              "min": 0.14,
+              "max": 0.22,
+              "step": 0.01
+            },
+            "b1_mm": {
+              "min": 30,
+              "max": 55,
+              "step": 5
+            },
+            "D2": {
+              "min": 0.28,
+              "max": 0.42,
+              "step": 0.02
+            },
+            "b2_mm": {
+              "min": 18,
+              "max": 34,
+              "step": 2
+            },
+            "beta2": {
+              "min": 20,
+              "max": 35,
+              "step": 1
+            },
+            "etah": {
+              "min": 0.8,
+              "max": 0.9,
+              "step": 0.01
+            }
+          },
+          "calc": {
+            "rho": "998.2",
+            "g": "9.81",
+            "b1": "b1_mm/1000",
+            "b2": "b2_mm/1000",
+            "U1": "pi*D1*N/60",
+            "Vm1": "Q/(pi*D1*b1)",
+            "beta1": "atan(Vm1/U1)*180/pi",
+            "U2": "pi*D2*N/60",
+            "Vm2": "Q/(pi*D2*b2)",
+            "Vu2": "U2 - Vm2/tand(beta2)",
+            "V2": "sqrt(Vm2^2 + Vu2^2)",
+            "He": "U2*Vu2/g",
+            "P_kw": "rho*g*Q*He/1000",
+            "R": "1 - (V2^2 - Vm1^2)/(2*g*He)",
+            "H": "etah*He"
+          },
+          "ensure": [
+            "D2 >= 1.6*D1",
+            "D2 <= 2.4*D1",
+            "Vm1 >= 1.5",
+            "Vm1 <= 5.5",
+            "Vm2 >= 1.2",
+            "Vm2 <= 4.5",
+            "Vu2 > 0.4*U2",
+            "He > 15",
+            "He < 140",
+            "R > 0.35",
+            "R < 0.85"
+          ],
+          "stem": "A single-stage centrifugal pump runs at {{N}} rpm and delivers water ($\\rho = 998.2\\text{ kg/m}^3$, $g = 9.81\\text{ m/s}^2$) at $Q = {{Q:3}}\\text{ m}^3/\\text{s}$. The impeller has $D_1 = {{D1:2}}\\text{ m}$, $b_1 = {{b1_mm}}\\text{ mm}$, $D_2 = {{D2:2}}\\text{ m}$, $b_2 = {{b2_mm}}\\text{ mm}$, and backward outlet blade angle $\\beta_2 = {{beta2}}^\\circ$ (measured from the tangent). Water enters radially without whirl ($V_{u1} = 0$), and blade thickness and slip are neglected.",
+          "parts": [
+            {
+              "ask": "Find the inlet blade speed $U_1$ (m/s), the inlet blade angle $\\beta_1$ (deg), and the outlet whirl velocity $V_{u2}$ (m/s).",
+              "hint": "$U = \\pi DN/60$, $V_m = Q/(\\pi Db)$, $\\beta_1 = \\tan^{-1}(V_{m1}/U_1)$, and $V_{u2} = U_2 - V_{m2}/\\tan\\beta_2$.",
+              "work": "$U_1 = \\pi({{D1:2}})({{N}})/60 = {{U1:2}}\\text{ m/s}$, $V_{m1} = {{Q:3}}/(\\pi({{D1:2}})({{b1:3}})) = {{Vm1:3}}\\text{ m/s}$, $\\beta_1 = \\tan^{-1}({{Vm1:3}}/{{U1:2}}) = {{beta1:1}}^\\circ$. At outlet: $U_2 = \\pi({{D2:2}})({{N}})/60 = {{U2:2}}\\text{ m/s}$, $V_{m2} = {{Q:3}}/(\\pi({{D2:2}})({{b2:3}})) = {{Vm2:3}}\\text{ m/s}$, $V_{u2} = {{U2:2}} - {{Vm2:3}}/\\tan({{beta2}}^\\circ) = {{Vu2:2}}\\text{ m/s}$.",
+              "answers": [
+                {
+                  "label": "U_1",
+                  "value": "U1",
+                  "unit": "m/s",
+                  "dp": 2
+                },
+                {
+                  "label": "\\beta_1",
+                  "value": "beta1",
+                  "unit": "deg",
+                  "dp": 1
+                },
+                {
+                  "label": "V_{u2}",
+                  "value": "Vu2",
+                  "unit": "m/s",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the Euler head $H_e$ (m) and Euler power $P$ (kW).",
+              "hint": "$H_e = U_2V_{u2}/g$ and $P = \\rho gQH_e/1000$.",
+              "work": "$H_e = ({{U2:2}})({{Vu2:2}})/9.81 = {{He:2}}\\text{ m}$, $P = (998.2)(9.81)({{Q:3}})({{He:2}})/1000 = {{P_kw:1}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "H_e",
+                  "value": "He",
+                  "unit": "m",
+                  "dp": 2
+                },
+                {
+                  "label": "P",
+                  "value": "P_kw",
+                  "unit": "kW",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the degree of reaction $R$ and the delivered head $H$ (m) if $\\eta_h = {{etah:2}}$.",
+              "hint": "$R = 1 - (V_2^2 - V_1^2)/(2gH_e)$ with $V_1 = V_{m1}$, and $H = \\eta_h H_e$.",
+              "work": "With $V_2 = \\sqrt{{{Vm2:3}}^2 + {{Vu2:2}}^2} = {{V2:2}}\\text{ m/s}$, $R = 1 - ({{V2:2}}^2 - {{Vm1:3}}^2)/(2\\cdot 9.81\\cdot {{He:2}}) = {{R:2}}$, and $H = ({{etah:2}})({{He:2}}) = {{H:2}}\\text{ m}$.",
+              "answers": [
+                {
+                  "label": "R",
+                  "value": "R",
+                  "unit": "",
+                  "dp": 2
+                },
+                {
+                  "label": "H",
+                  "value": "H",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TMP2",
+          "type": "numeric",
+          "vars": {
+            "U2": {
+              "min": 18.0,
+              "max": 34.0,
+              "step": 0.5
+            },
+            "Vm2": {
+              "min": 1.8,
+              "max": 3.6,
+              "step": 0.1
+            },
+            "beta2": {
+              "min": 20,
+              "max": 34,
+              "step": 1
+            },
+            "Z": {
+              "pick": [
+                6,
+                7,
+                8,
+                9,
+                10,
+                12
+              ]
+            },
+            "etah": {
+              "min": 0.8,
+              "max": 0.9,
+              "step": 0.01
+            }
+          },
+          "calc": {
+            "g": "9.81",
+            "Vu2_inf": "U2 - Vm2/tand(beta2)",
+            "wiesner_lim": "exp(-8.16*sind(beta2)/Z)",
+            "sigma": "1 - sqrt(sind(beta2))/(Z^0.7)",
+            "Vu2_w": "sigma*Vu2_inf",
+            "He_w": "U2*Vu2_w/g",
+            "H_w": "etah*He_w",
+            "dVu_s": "pi*U2*sind(beta2)/Z",
+            "Vu2_s": "Vu2_inf - dVu_s",
+            "He_s": "U2*Vu2_s/g"
+          },
+          "ensure": [
+            "wiesner_lim > 0.50",
+            "Vu2_inf > 8",
+            "Vu2_s > 4",
+            "sigma > 0.75",
+            "sigma < 0.95"
+          ],
+          "stem": "A radial centrifugal pump impeller ($D_1/D_2 = 0.50$, no inlet whirl) has $Z = {{Z}}$ blades, outlet blade angle $\\beta_2 = {{beta2}}^\\circ$ (from tangent), tip speed $U_2 = {{U2:1}}\\text{ m/s}$, outlet meridional velocity $V_{m2} = {{Vm2:1}}\\text{ m/s}$, and hydraulic efficiency $\\eta_h = {{etah:2}}$.",
+          "parts": [
+            {
+              "ask": "Find the ideal outlet whirl velocity $V_{u2\\infty}$ (m/s) and the Wiesner slip factor $\\sigma$.",
+              "hint": "$V_{u2\\infty} = U_2 - V_{m2}/\\tan\\beta_2$ and $\\sigma = 1 - \\sqrt{\\sin\\beta_2}/Z^{0.7}$.",
+              "work": "$V_{u2\\infty} = {{U2:1}} - {{Vm2:1}}/\\tan({{beta2}}^\\circ) = {{Vu2_inf:2}}\\text{ m/s}$. Validity: $\\exp(-8.16\\sin{{beta2}}^\\circ/{{Z}}) = {{wiesner_lim:3}} > 0.50$. $\\sigma = 1 - \\sqrt{\\sin{{beta2}}^\\circ}/{{Z}}^{0.7} = {{sigma:3}}$.",
+              "answers": [
+                {
+                  "label": "V_{u2\\infty}",
+                  "value": "Vu2_inf",
+                  "unit": "m/s",
+                  "dp": 2
+                },
+                {
+                  "label": "\\sigma",
+                  "value": "sigma",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Using Wiesner's slip factor, find the Euler head with slip $H_e'$ (m) and the delivered head $H$ (m).",
+              "hint": "$V_{u2}' = \\sigma V_{u2\\infty}$, $H_e' = U_2V_{u2}'/g$, and $H = \\eta_h H_e'$.",
+              "work": "$V_{u2}' = ({{sigma:3}})({{Vu2_inf:2}}) = {{Vu2_w:2}}\\text{ m/s}$, $H_e' = ({{U2:1}})({{Vu2_w:2}})/9.81 = {{He_w:2}}\\text{ m}$, $H = ({{etah:2}})({{He_w:2}}) = {{H_w:2}}\\text{ m}$.",
+              "answers": [
+                {
+                  "label": "H_e'",
+                  "value": "He_w",
+                  "unit": "m",
+                  "dp": 2
+                },
+                {
+                  "label": "H",
+                  "value": "H_w",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "For comparison, find the Euler head with slip $H_{e,\\text{Stod}}'$ (m) using Stodola's correlation.",
+              "hint": "$\\Delta V_u = \\pi U_2\\sin\\beta_2/Z$, $V_{u2}' = V_{u2\\infty} - \\Delta V_u$, and $H_e' = U_2V_{u2}'/g$.",
+              "work": "$\\Delta V_u = \\pi({{U2:1}})\\sin({{beta2}}^\\circ)/{{Z}} = {{dVu_s:2}}\\text{ m/s}$, $V_{u2}' = {{Vu2_inf:2}} - {{dVu_s:2}} = {{Vu2_s:2}}\\text{ m/s}$, $H_{e,\\text{Stod}}' = ({{U2:1}})({{Vu2_s:2}})/9.81 = {{He_s:2}}\\text{ m}$.",
+              "answers": [
+                {
+                  "label": "H_{e,\\text{Stod}}'",
+                  "value": "He_s",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TMP3",
+          "type": "numeric",
+          "vars": {
+            "N": {
+              "pick": [
+                300,
+                360,
+                400,
+                450,
+                514,
+                600
+              ]
+            },
+            "H": {
+              "min": 40,
+              "max": 110,
+              "step": 5
+            },
+            "Q": {
+              "min": 2.5,
+              "max": 8.0,
+              "step": 0.5
+            },
+            "D1": {
+              "min": 0.8,
+              "max": 1.4,
+              "step": 0.05
+            },
+            "B1": {
+              "min": 0.18,
+              "max": 0.35,
+              "step": 0.01
+            },
+            "etah": {
+              "min": 0.88,
+              "max": 0.94,
+              "step": 0.01
+            },
+            "etao": {
+              "min": 0.84,
+              "max": 0.91,
+              "step": 0.01
+            }
+          },
+          "calc": {
+            "rho": "998.2",
+            "g": "9.81",
+            "U1": "pi*D1*N/60",
+            "Vm1": "Q/(pi*D1*B1)",
+            "Vu1": "etah*g*H/U1",
+            "alpha1": "atan(Vm1/Vu1)*180/pi",
+            "T_knm": "rho*Q*(D1/2)*Vu1/1000",
+            "P_shaft": "etao*rho*g*Q*H/1000"
+          },
+          "ensure": [
+            "etao <= etah - 0.02",
+            "U1 >= 16",
+            "U1 <= 36",
+            "Vm1 >= 3.0",
+            "Vm1 <= 9.0",
+            "Vu1 >= 14",
+            "Vu1 <= 38",
+            "alpha1 >= 10",
+            "alpha1 <= 30"
+          ],
+          "stem": "A Francis turbine runner turns at {{N}} rpm under a net head $H = {{H}}\\text{ m}$ and passes $Q = {{Q:1}}\\text{ m}^3/\\text{s}$ of water ($\\rho = 998.2\\text{ kg/m}^3$, $g = 9.81\\text{ m/s}^2$). The inlet diameter is $D_1 = {{D1:2}}\\text{ m}$, inlet width is $B_1 = {{B1:2}}\\text{ m}$, hydraulic efficiency is $\\eta_h = {{etah:2}}$, overall efficiency is $\\eta_o = {{etao:2}}$, and the discharge leaves without whirl ($V_{u2} = 0$). Neglect blade thickness.",
+          "parts": [
+            {
+              "ask": "Find the inlet blade speed $U_1$ (m/s), inlet meridional velocity $V_{m1}$ (m/s), and inlet whirl velocity $V_{u1}$ (m/s).",
+              "hint": "$U_1 = \\pi D_1N/60$, $V_{m1} = Q/(\\pi D_1B_1)$, and $V_{u1} = \\eta_h gH/U_1$ since $V_{u2} = 0$.",
+              "work": "$U_1 = \\pi({{D1:2}})({{N}})/60 = {{U1:2}}\\text{ m/s}$, $V_{m1} = {{Q:1}}/(\\pi({{D1:2}})({{B1:2}})) = {{Vm1:2}}\\text{ m/s}$, $V_{u1} = ({{etah:2}})(9.81)({{H}})/{{U1:2}} = {{Vu1:2}}\\text{ m/s}$.",
+              "answers": [
+                {
+                  "label": "U_1",
+                  "value": "U1",
+                  "unit": "m/s",
+                  "dp": 2
+                },
+                {
+                  "label": "V_{m1}",
+                  "value": "Vm1",
+                  "unit": "m/s",
+                  "dp": 2
+                },
+                {
+                  "label": "V_{u1}",
+                  "value": "Vu1",
+                  "unit": "m/s",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the guide vane angle $\\alpha_1$ (deg), runner torque $T$ ($\\text{kN}\\cdot\\text{m}$), and shaft power $P_{\\text{shaft}}$ (kW).",
+              "hint": "$\\alpha_1 = \\tan^{-1}(V_{m1}/V_{u1})$, $T = \\rho Q r_1 V_{u1}/1000$, and $P_{\\text{shaft}} = \\eta_o \\rho g Q H/1000$.",
+              "work": "$\\alpha_1 = \\tan^{-1}({{Vm1:2}}/{{Vu1:2}}) = {{alpha1:1}}^\\circ$, $T = (998.2)({{Q:1}})({{D1:2}}/2)({{Vu1:2}})/1000 = {{T_knm:1}}\\text{ kN}\\cdot\\text{m}$, $P_{\\text{shaft}} = ({{etao:2}})(998.2)(9.81)({{Q:1}})({{H}})/1000 = {{P_shaft:0}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "\\alpha_1",
+                  "value": "alpha1",
+                  "unit": "deg",
+                  "dp": 1
+                },
+                {
+                  "label": "T",
+                  "value": "T_knm",
+                  "unit": "kN*m",
+                  "dp": 1
+                },
+                {
+                  "label": "P_{\\text{shaft}}",
+                  "value": "P_shaft",
+                  "unit": "kW",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TMP4",
+          "type": "numeric",
+          "vars": {
+            "U": {
+              "min": 90,
+              "max": 180,
+              "step": 10
+            },
+            "Vm": {
+              "min": 40,
+              "max": 90,
+              "step": 5
+            },
+            "alpha1": {
+              "min": 24,
+              "max": 36,
+              "step": 2
+            },
+            "Vu1_imp": {
+              "min": 130,
+              "max": 280,
+              "step": 5
+            }
+          },
+          "calc": {
+            "Vu1_sym": "Vm/tand(alpha1)",
+            "Vu2_sym": "U - Vu1_sym",
+            "w_sym": "U*(Vu1_sym - Vu2_sym)/1000",
+            "Vu2_imp": "2*U - Vu1_imp",
+            "w_imp": "U*(Vu1_imp - Vu2_imp)/1000"
+          },
+          "ensure": [
+            "Vu1_sym > 0.65*U",
+            "Vu1_sym < 0.95*U",
+            "Vu2_sym > 5",
+            "Vu1_imp > 1.25*U",
+            "Vu1_imp < 1.85*U",
+            "Vu2_imp > 10"
+          ],
+          "stem": "An axial turbine stage operates with constant blade speed $U = {{U}}\\text{ m/s}$ and constant meridional velocity $V_m = {{Vm}}\\text{ m/s}$ (whirl velocity $V_u$ taken positive in the direction of $U$, frictionless blading).",
+          "parts": [
+            {
+              "ask": "For a 50% reaction (symmetrical) stage with inlet absolute flow angle $\\alpha_1 = {{alpha1}}^\\circ$ (from tangent), find $V_{u1}$ (m/s), $V_{u2}$ (m/s), and specific work $w$ (kJ/kg).",
+              "hint": "$V_{u1} = V_m/\\tan\\alpha_1$; for $R = 0.5$, $V_{u1} + V_{u2} = U$; and $w = U(V_{u1} - V_{u2})/1000$.",
+              "work": "$V_{u1} = {{Vm}}/\\tan({{alpha1}}^\\circ) = {{Vu1_sym:1}}\\text{ m/s}$, $V_{u2} = {{U}} - {{Vu1_sym:1}} = {{Vu2_sym:1}}\\text{ m/s}$, $w = {{U}}({{Vu1_sym:1}} - {{Vu2_sym:1}})/1000 = {{w_sym:2}}\\text{ kJ/kg}$.",
+              "answers": [
+                {
+                  "label": "V_{u1}",
+                  "value": "Vu1_sym",
+                  "unit": "m/s",
+                  "dp": 1
+                },
+                {
+                  "label": "V_{u2}",
+                  "value": "Vu2_sym",
+                  "unit": "m/s",
+                  "dp": 1
+                },
+                {
+                  "label": "w_{\\text{sym}}",
+                  "value": "w_sym",
+                  "unit": "kJ/kg",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "For an impulse stage ($R = 0$) at the same $U$ and $V_m$ with inlet whirl $V_{u1} = {{Vu1_imp}}\\text{ m/s}$, find the outlet whirl $V_{u2}$ (m/s) and specific work $w$ (kJ/kg).",
+              "hint": "For $R = 0$, $V_{u1} + V_{u2} = 2U$; then $w = U(V_{u1} - V_{u2})/1000$.",
+              "work": "$V_{u2} = 2({{U}}) - {{Vu1_imp}} = {{Vu2_imp:1}}\\text{ m/s}$, $w = {{U}}({{Vu1_imp}} - {{Vu2_imp:1}})/1000 = {{w_imp:2}}\\text{ kJ/kg}$.",
+              "answers": [
+                {
+                  "label": "V_{u2,\\text{imp}}",
+                  "value": "Vu2_imp",
+                  "unit": "m/s",
+                  "dp": 1
+                },
+                {
+                  "label": "w_{\\text{imp}}",
+                  "value": "w_imp",
+                  "unit": "kJ/kg",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TMP5",
+          "type": "numeric",
+          "vars": {
+            "D1": {
+              "min": 0.18,
+              "max": 0.35,
+              "step": 0.01
+            },
+            "N1": {
+              "pick": [
+                1160,
+                1450,
+                1500,
+                1750
+              ]
+            },
+            "Q1": {
+              "min": 0.04,
+              "max": 0.14,
+              "step": 0.005
+            },
+            "H1": {
+              "min": 16,
+              "max": 42,
+              "step": 2
+            },
+            "eta": {
+              "min": 0.76,
+              "max": 0.88,
+              "step": 0.02
+            },
+            "D2": {
+              "min": 0.25,
+              "max": 0.55,
+              "step": 0.02
+            },
+            "N2": {
+              "pick": [
+                880,
+                960,
+                1160,
+                1450,
+                1750
+              ]
+            },
+            "N3": {
+              "pick": [
+                900,
+                1200,
+                1800,
+                2100
+              ]
+            }
+          },
+          "calc": {
+            "rho": "998.2",
+            "g": "9.81",
+            "P1": "rho*g*Q1*H1/(eta*1000)",
+            "rN": "N2/N1",
+            "rD": "D2/D1",
+            "Q2": "Q1*rN*(rD^3)",
+            "H2": "H1*(rN^2)*(rD^2)",
+            "P2": "P1*(rN^3)*(rD^5)",
+            "D3": "D1*((N1/N3)^(3/5))"
+          },
+          "ensure": [
+            "abs(D2 - D1) >= 0.04",
+            "abs((N2) - (N1)) > 1e-9",
+            "abs((N3) - (N1)) > 1e-9",
+            "rD >= 0.75",
+            "rD <= 2.0",
+            "P2 >= 5",
+            "P2 <= 500"
+          ],
+          "stem": "A centrifugal pump with impeller diameter $D_1 = {{D1:2}}\\text{ m}$ runs at $N_1 = {{N1}}\\text{ rpm}$ and delivers $Q_1 = {{Q1:3}}\\text{ m}^3/\\text{s}$ of water ($\\rho = 998.2\\text{ kg/m}^3$, $g = 9.81\\text{ m/s}^2$) against a head $H_1 = {{H1}}\\text{ m}$ at overall efficiency $\\eta = {{eta:2}}$.",
+          "parts": [
+            {
+              "ask": "Find the shaft power $P_1$ (kW) of pump 1.",
+              "hint": "$P_1 = \\rho g Q_1 H_1 / (1000\\,\\eta)$.",
+              "work": "$P_1 = (998.2)(9.81)({{Q1:3}})({{H1}})/(1000 \\cdot {{eta:2}}) = {{P1:2}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "P_1",
+                  "value": "P1",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "A geometrically similar pump of diameter $D_2 = {{D2:2}}\\text{ m}$ runs at $N_2 = {{N2}}\\text{ rpm}$ at the homologous point (same efficiency). Find its flow $Q_2$ ($\\text{m}^3/\\text{s}$), head $H_2$ (m), and shaft power $P_2$ (kW).",
+              "hint": "$Q_2 = Q_1(N_2/N_1)(D_2/D_1)^3$, $H_2 = H_1(N_2/N_1)^2(D_2/D_1)^2$, $P_2 = P_1(N_2/N_1)^3(D_2/D_1)^5$.",
+              "work": "Ratios: $N_2/N_1 = {{N2}}/{{N1}} = {{rN:3}}$, $D_2/D_1 = {{D2:2}}/{{D1:2}} = {{rD:3}}$. $Q_2 = {{Q1:3}}({{rN:3}})({{rD:3}})^3 = {{Q2:4}}\\text{ m}^3/\\text{s}$, $H_2 = {{H1}}({{rN:3}})^2({{rD:3}})^2 = {{H2:2}}\\text{ m}$, $P_2 = {{P1:2}}({{rN:3}})^3({{rD:3}})^5 = {{P2:1}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "Q_2",
+                  "value": "Q2",
+                  "unit": "m^3/s",
+                  "dp": 4
+                },
+                {
+                  "label": "H_2",
+                  "value": "H2",
+                  "unit": "m",
+                  "dp": 2
+                },
+                {
+                  "label": "P_2",
+                  "value": "P2",
+                  "unit": "kW",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "What diameter $D_3$ (m) of a similar pump running at $N_3 = {{N3}}\\text{ rpm}$ draws the same shaft power $P_1$?",
+              "hint": "Constant $N^3D^5$ gives $D_3 = D_1(N_1/N_3)^{3/5}$.",
+              "work": "$D_3 = {{D1:2}}({{N1}}/{{N3}})^{3/5} = {{D3:3}}\\text{ m}$.",
+              "answers": [
+                {
+                  "label": "D_3",
+                  "value": "D3",
+                  "unit": "m",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TMP6",
+          "type": "numeric",
+          "vars": {
+            "N1": {
+              "pick": [
+                1000,
+                1160,
+                1450,
+                1750
+              ]
+            },
+            "Q1": {
+              "min": 0.03,
+              "max": 0.15,
+              "step": 0.005
+            },
+            "H1": {
+              "min": 18,
+              "max": 50,
+              "step": 2
+            },
+            "D1": {
+              "min": 0.25,
+              "max": 0.5,
+              "step": 0.05
+            },
+            "N2": {
+              "pick": [
+                880,
+                960,
+                1160,
+                1450
+              ]
+            },
+            "Q2": {
+              "min": 0.08,
+              "max": 0.35,
+              "step": 0.01
+            }
+          },
+          "calc": {
+            "g": "9.81",
+            "omega1": "2*pi*N1/60",
+            "ws": "omega1*sqrt(Q1)/((g*H1)^0.75)",
+            "Q1_gpm": "Q1*15850",
+            "H1_ft": "H1/0.3048",
+            "Ns_us": "N1*sqrt(Q1_gpm)/(H1_ft^0.75)",
+            "H2": "H1*((N2*sqrt(Q2)/(N1*sqrt(Q1)))^(4/3))",
+            "D2": "D1*(N1/N2)*sqrt(H2/H1)"
+          },
+          "ensure": [
+            "abs((N2) - (N1)) > 1e-9",
+            "Q2 > 1.25*Q1",
+            "Ns_us >= 700",
+            "Ns_us <= 4500",
+            "H2 >= 12",
+            "H2 <= 120"
+          ],
+          "stem": "A single-stage, single-suction pump with impeller diameter $D_1 = {{D1:2}}\\text{ m}$ delivers $Q_1 = {{Q1:3}}\\text{ m}^3/\\text{s}$ against $H_1 = {{H1}}\\text{ m}$ at $N_1 = {{N1}}\\text{ rpm}$ ($g = 9.81\\text{ m/s}^2$, $1\\text{ m}^3/\\text{s} = 15{,}850\\text{ gpm}$, $1\\text{ ft} = 0.3048\\text{ m}$).",
+          "parts": [
+            {
+              "ask": "Find its dimensionless specific speed $\\omega_s$ and its US customary specific speed $N_s$ (rpm, gpm, ft).",
+              "hint": "$\\omega_s = \\omega\\sqrt{Q_1}/(gH_1)^{3/4}$ with $\\omega = 2\\pi N_1/60$, and $N_s = N_1\\sqrt{Q_{1,\\text{gpm}}}/H_{1,\\text{ft}}^{3/4}$.",
+              "work": "$\\omega = 2\\pi({{N1}})/60 = {{omega1:1}}\\text{ rad/s}$, $\\omega_s = {{omega1:1}}\\sqrt{{{Q1:3}}}/(9.81\\cdot {{H1}})^{3/4} = {{ws:3}}$. With $Q_1 = {{Q1_gpm:1}}\\text{ gpm}$ and $H_1 = {{H1_ft:2}}\\text{ ft}$, $N_s = {{N1}}\\sqrt{{{Q1_gpm:1}}}/{{H1_ft:2}}^{3/4} = {{Ns_us:0}}$.",
+              "answers": [
+                {
+                  "label": "\\omega_s",
+                  "value": "ws",
+                  "unit": "",
+                  "dp": 3
+                },
+                {
+                  "label": "N_s",
+                  "value": "Ns_us",
+                  "unit": "US",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "A second pump of the same specific speed must deliver $Q_2 = {{Q2:2}}\\text{ m}^3/\\text{s}$ at $N_2 = {{N2}}\\text{ rpm}$. Find its head $H_2$ (m) and impeller diameter $D_2$ (m).",
+              "hint": "$H_2 = H_1(N_2\\sqrt{Q_2}/(N_1\\sqrt{Q_1}))^{4/3}$ and $D_2 = D_1(N_1/N_2)\\sqrt{H_2/H_1}$.",
+              "work": "$H_2 = {{H1}}\\left(\\frac{{{N2}}\\sqrt{{{Q2:2}}}}{{{N1}}\\sqrt{{{Q1:3}}}}\\right)^{4/3} = {{H2:2}}\\text{ m}$, $D_2 = {{D1:2}}\\left(\\frac{{{N1}}}{{{N2}}}\\right)\\sqrt{\\frac{{{H2:2}}}{{{H1}}}} = {{D2:3}}\\text{ m}$.",
+              "answers": [
+                {
+                  "label": "H_2",
+                  "value": "H2",
+                  "unit": "m",
+                  "dp": 2
+                },
+                {
+                  "label": "D_2",
+                  "value": "D2",
+                  "unit": "m",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TMP7",
+          "type": "numeric",
+          "vars": {
+            "Dm": {
+              "min": 0.25,
+              "max": 0.45,
+              "step": 0.05
+            },
+            "Hm": {
+              "min": 4,
+              "max": 10,
+              "step": 1
+            },
+            "Nm": {
+              "pick": [
+                500,
+                600,
+                750,
+                900
+              ]
+            },
+            "Qm": {
+              "min": 0.24,
+              "max": 0.6,
+              "step": 0.03
+            },
+            "etam": {
+              "min": 0.84,
+              "max": 0.9,
+              "step": 0.01
+            },
+            "scale": {
+              "pick": [
+                4,
+                5,
+                6,
+                8
+              ]
+            },
+            "Hp": {
+              "min": 35,
+              "max": 90,
+              "step": 5
+            }
+          },
+          "calc": {
+            "gamma": "9.81",
+            "Dp": "Dm*scale",
+            "Pm": "gamma*Qm*Hm*etam",
+            "Np": "Nm*(Dm/Dp)*sqrt(Hp/Hm)",
+            "Qp": "Qm*((Dp/Dm)^2)*sqrt(Hp/Hm)",
+            "Pp": "Pm*((Dp/Dm)^2)*((Hp/Hm)^1.5)",
+            "Ns_met": "Np*sqrt(Pp)/(Hp^1.25)",
+            "Ns_eng": "0.2623*Ns_met"
+          },
+          "ensure": [
+            "Np >= 120",
+            "Np <= 600",
+            "Ns_met >= 80",
+            "Ns_met <= 500"
+          ],
+          "stem": "A model hydraulic turbine with runner diameter $D_m = {{Dm:2}}\\text{ m}$ is tested under $H_m = {{Hm}}\\text{ m}$ at $N_m = {{Nm}}\\text{ rpm}$, passing $Q_m = {{Qm:2}}\\text{ m}^3/\\text{s}$ at efficiency $\\eta_m = {{etam:2}}$ ($\\gamma = 9.81\\text{ kN/m}^3$). The geometrically similar prototype has diameter $D_p = {{Dp:2}}\\text{ m}$ and works under net head $H_p = {{Hp}}\\text{ m}$ at the same efficiency.",
+          "parts": [
+            {
+              "ask": "Find the model power $P_m$ (kW) and the prototype speed $N_p$ (rpm).",
+              "hint": "$P_m = \\gamma Q_m H_m \\eta_m$ and $N_p = N_m(D_m/D_p)\\sqrt{H_p/H_m}$ from equal $N_{11}$.",
+              "work": "$P_m = (9.81)({{Qm:2}})({{Hm}})({{etam:2}}) = {{Pm:2}}\\text{ kW}$, $N_p = {{Nm}}({{Dm:2}}/{{Dp:2}})\\sqrt{{{Hp}}/{{Hm}}} = {{Np:1}}\\text{ rpm}$.",
+              "answers": [
+                {
+                  "label": "P_m",
+                  "value": "Pm",
+                  "unit": "kW",
+                  "dp": 2
+                },
+                {
+                  "label": "N_p",
+                  "value": "Np",
+                  "unit": "rpm",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the prototype discharge $Q_p$ ($\\text{m}^3/\\text{s}$) and prototype power $P_p$ (kW).",
+              "hint": "$Q_p = Q_m(D_p/D_m)^2\\sqrt{H_p/H_m}$ and $P_p = P_m(D_p/D_m)^2(H_p/H_m)^{3/2}$.",
+              "work": "$Q_p = {{Qm:2}}({{Dp:2}}/{{Dm:2}})^2\\sqrt{{{Hp}}/{{Hm}}} = {{Qp:2}}\\text{ m}^3/\\text{s}$, $P_p = {{Pm:2}}({{Dp:2}}/{{Dm:2}})^2({{Hp}}/{{Hm}})^{3/2} = {{Pp:0}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "Q_p",
+                  "value": "Qp",
+                  "unit": "m^3/s",
+                  "dp": 2
+                },
+                {
+                  "label": "P_p",
+                  "value": "Pp",
+                  "unit": "kW",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Find the turbine specific speed in metric units $N_{s,\\text{met}}$ (rpm, kW, m) and English units $N_{s,\\text{eng}}$ (rpm, hp, ft).",
+              "hint": "$N_{s,\\text{met}} = N_p\\sqrt{P_p}/H_p^{5/4}$ and $N_{s,\\text{eng}} = 0.2623\\,N_{s,\\text{met}}$.",
+              "work": "$N_{s,\\text{met}} = {{Np:1}}\\sqrt{{{Pp:0}}}/{{Hp}}^{5/4} = {{Ns_met:0}}$, $N_{s,\\text{eng}} = 0.2623({{Ns_met:0}}) = {{Ns_eng:1}}$.",
+              "answers": [
+                {
+                  "label": "N_{s,\\text{met}}",
+                  "value": "Ns_met",
+                  "unit": "metric",
+                  "dp": 0
+                },
+                {
+                  "label": "N_{s,\\text{eng}}",
+                  "value": "Ns_eng",
+                  "unit": "English",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TMP8",
+          "type": "numeric",
+          "vars": {
+            "H": {
+              "min": 50,
+              "max": 160,
+              "step": 10
+            },
+            "sigma_c": {
+              "min": 0.06,
+              "max": 0.14,
+              "step": 0.01
+            },
+            "z": {
+              "min": 200,
+              "max": 1600,
+              "step": 100
+            }
+          },
+          "calc": {
+            "gamma": "9.792",
+            "pv": "2.339",
+            "pb": "101.325*((1 - 0.0000225577*z)^5.25588)",
+            "Hb": "pb/gamma",
+            "Hv": "pv/gamma",
+            "Hs_max": "Hb - Hv - sigma_c*H",
+            "Hb0": "101.325/gamma",
+            "Hs_max0": "Hb0 - Hv - sigma_c*H"
+          },
+          "ensure": [
+            "Hs_max > -10",
+            "Hs_max < 6"
+          ],
+          "stem": "A Francis turbine works under a net head $H = {{H}}\\text{ m}$ with a critical Thoma cavitation number $\\sigma_c = {{sigma_c:2}}$ from model testing. Water is at $20^\\circ\\text{C}$ ($p_v = 2.339\\text{ kPa}$, $\\gamma = 9.792\\text{ kN/m}^3$), and the plant site is at altitude $z = {{z}}\\text{ m}$. Use the standard atmosphere relation $p_b = 101.325(1 - 2.25577\\times 10^{-5}z)^{5.25588}\\text{ kPa}$.",
+          "parts": [
+            {
+              "ask": "Find the local barometric pressure $p_b$ (kPa) and atmospheric pressure head $H_b$ (m) at the site.",
+              "hint": "Evaluate $p_b$ at $z = {{z}}\\text{ m}$ and divide by $\\gamma = 9.792\\text{ kN/m}^3$.",
+              "work": "$p_b = 101.325(1 - 2.25577\\times 10^{-5}({{z}}))^{5.25588} = {{pb:2}}\\text{ kPa}$, $H_b = {{pb:2}}/9.792 = {{Hb:3}}\\text{ m}$.",
+              "answers": [
+                {
+                  "label": "p_b",
+                  "value": "pb",
+                  "unit": "kPa",
+                  "dp": 2
+                },
+                {
+                  "label": "H_b",
+                  "value": "Hb",
+                  "unit": "m",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the maximum allowable runner setting $H_{s,\\max}$ (m) above tailwater at the site (enter a negative value if submerged below tailwater), and compare with the sea-level maximum setting $H_{s,\\max,0}$ (m).",
+              "hint": "$H_{s,\\max} = H_b - H_v - \\sigma_c H$ with $H_v = p_v/\\gamma = 0.239\\text{ m}$ and sea-level $H_{b0} = 101.325/9.792 = 10.348\\text{ m}$.",
+              "work": "At site: $H_{s,\\max} = {{Hb:3}} - {{Hv:3}} - ({{sigma_c:2}})({{H}}) = {{Hs_max:2}}\\text{ m}$. At sea level: $H_{s,\\max,0} = {{Hb0:3}} - {{Hv:3}} - ({{sigma_c:2}})({{H}}) = {{Hs_max0:2}}\\text{ m}$.",
+              "answers": [
+                {
+                  "label": "H_{s,\\max}",
+                  "value": "Hs_max",
+                  "unit": "m",
+                  "dp": 2,
+                  "neg": true
+                },
+                {
+                  "label": "H_{s,\\max,0}",
+                  "value": "Hs_max0",
+                  "unit": "m",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "TMT1",
+          "type": "recall",
+          "ask": "Turbomachine (rotodynamic machine) vs. positive displacement machine",
+          "reveal": "A turbomachine transfers energy continuously between rotating blades and a flowing fluid by changing its angular momentum (fixing head $\\approx U^2/g$ at shutoff); a positive displacement machine traps a fixed volume per cycle (piston, gear, vane, or screw) and fixes flow per revolution."
+        },
+        {
+          "id": "TMT2",
+          "type": "recall",
+          "ask": "Absorbing vs. producing turbomachines",
+          "reveal": "Absorbing machines add energy to the fluid (pumps, fans, blowers, compressors); producing machines extract energy from the fluid (hydraulic, steam, gas, and wind turbines)."
+        },
+        {
+          "id": "TMT3",
+          "type": "recall",
+          "ask": "Meridional plane and radial, mixed, and axial flow paths",
+          "reveal": "The meridional plane contains the shaft axis. Radial rotors change radius sharply ($r_2 \\gg r_1$, high head, small flow), mixed rotors change radius moderately (Francis), and axial rotors keep radius nearly constant ($r_2 \\approx r_1$, low head, large flow)."
+        },
+        {
+          "id": "TMT4",
+          "type": "recall",
+          "ask": "Absolute velocity ($V$), blade velocity ($U$), relative velocity ($W$), meridional velocity ($V_m$), and whirl velocity ($V_u$)",
+          "reveal": "$V$ is fluid velocity relative to the casing, $U = \\omega r$ is tangential blade speed, and $W$ is fluid velocity relative to (tangent to) the blade ($\\vec{V} = \\vec{W} + \\vec{U}$). $V_m$ carries the flow rate; $V_u$ (tangential projection of $V$ on $U$) carries angular momentum."
+        },
+        {
+          "id": "TMT5",
+          "type": "recall",
+          "ask": "Outlet blade angle $\\beta_2$ categories (measured from tangent opposite $U$)",
+          "reveal": "Backward-curved ($\\beta_2 < 90^\\circ$, falling stable head curve, high efficiency), radial ($\\beta_2 = 90^\\circ$, flat ideal head curve), and forward-curved ($\\beta_2 > 90^\\circ$, rising unstable head curve with high exit kinetic energy)."
+        },
+        {
+          "id": "TMT6",
+          "type": "recall",
+          "ask": "Euler head ($H_e$) and hydraulic efficiency ($\\eta_h$)",
+          "reveal": "Euler head is the ideal energy per unit weight imparted to (or extracted from) the fluid by the blades with zero friction or leakage. Hydraulic efficiency $\\eta_h$ accounts for passage and casing friction/shock losses ($H = \\eta_h H_e$ for pumps; $H_e = \\eta_h H$ for turbines)."
+        },
+        {
+          "id": "TMT7",
+          "type": "recall",
+          "ask": "Impeller slip ($\\Delta V_u$) and slip factor ($\\sigma$)",
+          "reveal": "With a finite number of blades $Z$, a passage relative eddy turns the flow backward so actual outlet whirl $V_{u2}'$ is smaller than ideal $V_{u2\\infty}$; $\\Delta V_u = V_{u2\\infty} - V_{u2}'$ and $\\sigma = V_{u2}'/V_{u2\\infty} < 1$."
+        },
+        {
+          "id": "TMT8",
+          "type": "recall",
+          "ask": "Degree of reaction ($R$)",
+          "reveal": "The fraction of total rotor energy transfer that occurs as a change in static pressure (static head or static enthalpy) inside the rotor, rather than kinetic energy ($R = 0$ is impulse; $R = 0.5$ is symmetrical blading)."
+        },
+        {
+          "id": "TMT9",
+          "type": "recall",
+          "ask": "Geometric, kinematic, and dynamic similarity and homologous points",
+          "reveal": "Geometric similarity scales all lengths and keeps blade angles identical; kinematic similarity makes velocity triangles similar (equal $\\phi$); dynamic similarity makes force ratios match (equal $\\psi, \\lambda$). Operating points with equal $\\phi$ are homologous points."
+        },
+        {
+          "id": "TMT10",
+          "type": "recall",
+          "ask": "Specific speed ($N_s$)",
+          "reveal": "A shape number evaluated at the best-efficiency point that classifies rotor geometry independent of size: for a pump, the speed to deliver 1 gpm at 1 ft head; for a turbine, the speed to develop unit power under unit head."
+        },
+        {
+          "id": "TMT11",
+          "type": "recall",
+          "ask": "Unit quantities, Thoma cavitation number ($\\sigma$), and suction specific speed ($S$)",
+          "reveal": "Unit quantities ($N_u, Q_u, P_u$) reduce turbine performance to 1 m (or 1 ft) head. Thoma number $\\sigma = \\text{NPSH}/H$ checks cavitation similarity ($\\sigma > \\sigma_c$ is safe). Suction specific speed $S = N\\sqrt{Q}/\\text{NPSH}_R^{3/4}$ characterizes impeller eye cavitation limit (typical $8000$ to $11{,}000$ US)."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "TMC1",
+          "type": "recall",
+          "ask": "Why is the Euler head of a pump the same for water and air at identical velocity triangles, while the pressure rise is roughly 800 times larger in water?",
+          "reveal": "$H_e = (U_2V_{u2} - U_1V_{u1})/g$ depends only on velocities, not density. Pressure rise is $\\Delta p = \\rho g H_e$, which scales directly with fluid density $\\rho$."
+        },
+        {
+          "id": "TMC2",
+          "type": "recall",
+          "ask": "A forward-curved impeller gives a larger Euler head than a backward-curved impeller of the same size and speed. Why do pumps use backward-curved blades?",
+          "reveal": "The extra head of a forward-curved blade is mostly exit velocity head ($V_2^2/2g$), which suffers heavy losses during diffusion in the volute, and its rising $H$-$Q$ curve is unstable. Backward-curved blades give higher efficiency and a falling, stable head curve."
+        },
+        {
+          "id": "TMC3",
+          "type": "recall",
+          "ask": "What happens if the discharge valve is closed on a running rotodynamic pump compared with a positive displacement pump?",
+          "reveal": "A rotodynamic pump's pressure rises only to its shutoff head ($\\approx U_2^2/g$ ideally) and stops there. A positive displacement pump keeps pushing a fixed volume per revolution, so pressure climbs until something fails unless a relief valve opens."
+        },
+        {
+          "id": "TMC4",
+          "type": "recall",
+          "ask": "If a pump's speed increases by 20% at homologous points, by what factors do flow, head, shaft power, and $\\text{NPSH}_R$ change, and what does constant efficiency assume?",
+          "reveal": "Flow $\\times 1.20$, head $\\times 1.44$, power $\\times 1.728$, and $\\text{NPSH}_R \\times 1.44$. Constant efficiency assumes negligible Reynolds-number (scale/viscosity) effects; because $\\text{NPSH}_R$ grows as $N^2$, raising speed can trigger cavitation."
+        },
+        {
+          "id": "TMC5",
+          "type": "recall",
+          "ask": "When should you use impeller trim laws ($Q \\propto D$, $P \\propto D^3$) versus exact geometrically similar pump laws ($Q \\propto D^3$, $P \\propto D^5$)?",
+          "reveal": "Use trim laws only for trimming a smaller impeller inside the same casing (blade width $b$ stays fixed, approximate for small trims). Use exact similarity laws ($D^3, D^5$) whenever two machines are geometrically similar."
+        },
+        {
+          "id": "TMC6",
+          "type": "recall",
+          "ask": "Why does a radial-flow stage develop much higher head per stage than an axial-flow stage?",
+          "reveal": "In a radial rotor $r_2 \\gg r_1$, so $U_2 \\gg U_1$ adds a large centrifugal pressure term $(U_2^2 - U_1^2)/(2g)$ in Euler's equation. In an axial rotor $U_1 = U_2$, so head comes only from the change in whirl velocity."
+        },
+        {
+          "id": "TMC7",
+          "type": "recall",
+          "ask": "How do double-suction and multistage designs enter pump specific speed $N_s$, and by what factor is $N_s$ overstated if total flow is used for a double-suction pump?",
+          "reveal": "Double suction uses $Q/2$ (flow per eye) and multistage uses $H/n$ (head per stage). Using total $Q$ instead of $Q/2$ for a double-suction pump overstates $N_s$ by $\\sqrt{2} = 1.414$."
+        },
+        {
+          "id": "TMC8",
+          "type": "recall",
+          "ask": "Why do students often misclassify a Francis turbine as a Pelton wheel when using $N_s = 0.2623\\,N\\sqrt{\\text{kW}}/h_{\\text{m}}^{5/4}$?",
+          "reveal": "The $0.2623$ formula returns the English specific speed (rpm, hp, ft), whereas the standard lecture runner-type table is in metric units ($3.81\\times$ larger). For example, $N_s = 28$ English equals $107$ metric (Francis, not Pelton)."
+        },
+        {
+          "id": "TMC9",
+          "type": "recall",
+          "ask": "What do $R = 0$ and $R = 0.5$ mean physically in a turbine stage, and why do high-head or high-altitude reaction turbines often require $H_{s,\\max} < 0$?",
+          "reveal": "$R = 0$ (impulse) has zero static pressure drop across the rotor and $W_1 = W_2$; $R = 0.5$ has symmetrical blading ($V_1 = W_2$, $V_2 = W_1$) splitting static drop equally between fixed and moving rows. In $H_{s,\\max} = H_b - H_v - \\sigma_c H$, high altitude lowers $H_b$ and high head enlarges $\\sigma_c H$, pushing $H_{s,\\max}$ negative so the runner must be submerged below tailwater."
+        }
+      ]
+    }
+  ]
+}

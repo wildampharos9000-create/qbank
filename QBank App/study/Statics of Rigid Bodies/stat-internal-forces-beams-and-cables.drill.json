@@ -1,0 +1,813 @@
+{
+  "id": "stat-internal-forces-beams-and-cables",
+  "title": "Internal Forces, Beams, and Cables",
+  "lesson": "Internal Forces, Beams, and Cables",
+  "subject": "Statics of Rigid Bodies",
+  "reviewer": "Internal Forces, Beams, and Cables - Reviewer",
+  "solvingGuide": "## Spot it\n- Single-cut internal loadings ($N, V, M$) at a named point or just left/right of a load.\n- Full-beam SFD/BMD, zero-shear location $x_0$, or $M_{\\max}$ on simply supported, cantilever, or overhanging beams.\n- Weightless cables under discrete point loads (find $F_H$, segment tensions, or sags).\n- Parabolic cables (\"uniformly distributed horizontally\" or shallow sag $L/d > 10$) vs. catenary cables (self-weight along arc length with $L/d \\le 10$, or given cable length $2s$).\n\n## 3-Minute Steps\n1. **Single cut ($N, V, M$):** Isolate the free-end segment if possible; otherwise find reactions first. Cut at the point, reduce distributed loads only on the kept segment, draw positive $N, V, M$, and solve $\\sum F_x = 0$, $\\sum F_y = 0$, $\\sum M_C = 0$.\n2. **SFD/BMD & $M_{\\max}$:** Use standard formulas ($wL^2/8$, $PL/4$, $wL^2/2$, $w_0 L^2/6$) when applicable. Otherwise march left to right using $\\Delta V = \\int w\\,dx$ and point jumps, locate $V = 0$, and integrate the shear area for $M_{\\max}$.\n3. **Point-load cable:** Find end vertical reactions $A_y, E_y$ globally, cut at the known sag $y_C$ to solve constant $F_H$, then compute $T_i = \\sqrt{F_H^2 + V_i^2}$ in each segment.\n4. **Parabolic cable:** Compute $H = w_0 L^2/(8d)$ (or $L = \\sqrt{8d H_{\\text{allow}}/w_0}$), $T_{\\max} = \\sqrt{H^2 + (w_0 L/2)^2}$, and $S \\approx L + 8d^2/(3L) - 32d^4/(5L^3)$.\n5. **Catenary cable:** If $2s$ and $T_{\\max}$ are given, use $y = T_{\\max}/w$, $c = \\sqrt{y^2 - s^2}$, $d = y - c$, $H = wc$, and $L = 2c\\ln((s+y)/c)$. If $2s$ and $d$ are given, use $c = (s^2 - d^2)/(2d)$. If $L$ and $d$ are given, solve $c[\\cosh((L/2)/c) - 1] = d$.\n\n## Traps\n- Never replace a distributed load across the whole beam before cutting through it.\n- In $dV/dx = w(x)$, upward $w$ is positive, so downward gravity loads slope $V$ downward.\n- A clockwise couple jumps $M$ upward ($+M_0$); a counterclockwise couple jumps $M$ downward ($-M_0$).\n- On cantilevers and overhangs, peak $|M|$ often occurs at a wall or roller where $V \\ne 0$.\n- In Capote catenary equations, $y = c + d$ is measured from the directrix and $s$ is half the cable length; switch from parabolic to catenary whenever $L/d \\le 10$.\n\n## Sanity check\n- $M$ closes back to $0$ at any free or simply supported end without an end couple.\n- Every cable segment tension satisfies $T_i > F_H$, peaking in the steepest segment.\n- Cable length always exceeds span ($S > L$ and $2s > L$), and $T_{\\max} = w(c+d) > H = wc$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "IFBF1",
+          "type": "recall",
+          "ask": "Differential relations linking upward distributed load intensity $w(x)$, shear force $V(x)$, and bending moment $M(x)$",
+          "reveal": "$$\\frac{dV}{dx} = w(x), \\qquad \\frac{dM}{dx} = V(x)$$ with $w(x)$ positive upward (so downward gravity loads give negative $dV/dx$)."
+        },
+        {
+          "id": "IFBF2",
+          "type": "recall",
+          "ask": "Integral area rules and concentrated jump rules for SFD and BMD from left to right",
+          "reveal": "$$\\Delta V = \\int_{x_1}^{x_2} w(x)\\,dx, \\quad \\Delta M = \\int_{x_1}^{x_2} V(x)\\,dx, \\quad \\Delta V_{\\text{point}} = +F_{\\uparrow}, \\quad \\Delta M_{\\text{couple}} = +M_{0,\\text{CW}}$$ A downward force drops $V$, and a CCW couple drops $M$."
+        },
+        {
+          "id": "IFBF3",
+          "type": "recall",
+          "ask": "Simply supported beam of span $L$ with full downward UDL $w$: reactions, $|V_{\\max}|$, and $M_{\\max}$",
+          "reveal": "$$R_A = R_B = \\frac{wL}{2}, \\qquad |V_{\\max}| = \\frac{wL}{2} \\text{ (at supports)}, \\qquad M_{\\max} = +\\frac{wL^2}{8} \\text{ (at midspan)}$$"
+        },
+        {
+          "id": "IFBF4",
+          "type": "recall",
+          "ask": "Simply supported beam of span $L$ with a single point load $P$: $M_{\\max}$ at midspan and at offset distances $(a, b)$",
+          "reveal": "Center load: $$M_{\\max} = +\\frac{PL}{4}, \\quad |V_{\\max}| = \\frac{P}{2}$$ Offset load ($a + b = L$): $$M_{\\max} = +\\frac{Pab}{L} \\text{ under } P, \\quad R_A = \\frac{Pb}{L}, \\quad R_B = \\frac{Pa}{L}$$"
+        },
+        {
+          "id": "IFBF5",
+          "type": "recall",
+          "ask": "Cantilever beam of length $L$: maximum bending moment at the fixed wall for tip load $P$, full UDL $w$, and triangular load ($0$ at tip to $w_0$ at wall)",
+          "reveal": "Tip load $P$: $M_{\\max} = -PL$. Full UDL $w$: $M_{\\max} = -\\dfrac{wL^2}{2}$. Triangular load: $M_{\\max} = -\\dfrac{w_0 L^2}{6}$ (with $R_{\\text{wall}} = \\dfrac{w_0 L}{2}$)."
+        },
+        {
+          "id": "IFBF6",
+          "type": "recall",
+          "ask": "Constant horizontal tension component $F_H$ and segment tension $T$ for a flexible cable carrying only vertical loads",
+          "reveal": "$$T\\cos\\theta = F_H = \\text{constant}, \\qquad T = \\frac{F_H}{\\cos\\theta} = \\sqrt{F_H^2 + V_{\\text{seg}}^2}$$"
+        },
+        {
+          "id": "IFBF7",
+          "type": "recall",
+          "ask": "Parabolic cable deflection curve $y(x)$ with origin at the lowest point",
+          "reveal": "$$y = \\frac{w_0}{2H}x^2 = \\frac{4d}{L^2}x^2$$ where $w_0$ is the uniform horizontal load, $H$ is lowest-point tension, $L$ is symmetrical span, and $d$ is sag."
+        },
+        {
+          "id": "IFBF8",
+          "type": "recall",
+          "ask": "Symmetrical parabolic cable (span $L$, sag $d$, horizontal load $w_0$): lowest-point tension $H$ and maximum support tension $T_{\\max}$",
+          "reveal": "$$H = \\frac{w_0 L^2}{8d}, \\qquad T_{\\max} = \\sqrt{H^2 + \\left(\\frac{w_0 L}{2}\\right)^2} = \\frac{w_0 L}{2}\\sqrt{1 + \\left(\\frac{L}{4d}\\right)^2}$$"
+        },
+        {
+          "id": "IFBF9",
+          "type": "recall",
+          "ask": "Total cable length $S$ of a symmetrical parabolic cable (board series approximation and exact formula)",
+          "reveal": "Series ($d/L \\le 0.1$): $$S \\approx L + \\frac{8d^2}{3L} - \\frac{32d^4}{5L^3}$$ Exact ($m = 4d/L$): $$S = \\frac{L}{2}\\left[\\sqrt{1 + m^2} + \\frac{1}{m}\\ln\\left(m + \\sqrt{1 + m^2}\\right)\\right]$$"
+        },
+        {
+          "id": "IFBF10",
+          "type": "recall",
+          "ask": "Unsymmetrical parabolic cable (horizontal distances $x_1, x_2$ from lowest point, sags $d_1, d_2$): horizontal tension $H$ and support tensions",
+          "reveal": "$$H = \\frac{w_0 x_1^2}{2d_1} = \\frac{w_0 x_2^2}{2d_2} \\implies \\frac{x_1}{\\sqrt{d_1}} = \\frac{x_2}{\\sqrt{d_2}}, \\qquad T_{A,B} = \\sqrt{(w_0 x_{1,2})^2 + H^2}$$"
+        },
+        {
+          "id": "IFBF11",
+          "type": "recall",
+          "ask": "Catenary cable equations in directrix origin ($c = H/w$, $y = c + d$): tensions, hyperbolic curves, Pythagorean relation, and horizontal distance $x$",
+          "reveal": "$$H = wc, \\quad T = wy = w(c+d), \\quad y = c\\cosh\\left(\\frac{x}{c}\\right), \\quad s = c\\sinh\\left(\\frac{x}{c}\\right), \\quad s^2 = y^2 - c^2, \\quad x = c\\ln\\left(\\frac{s+y}{c}\\right)$$"
+        },
+        {
+          "id": "IFBF12",
+          "type": "recall",
+          "ask": "Closed-form catenary parameter $c$ when half-length $s$ and sag $d$ are known (zero iteration)",
+          "reveal": "$$c = \\frac{s^2 - d^2}{2d}$$ derived by substituting $y = c + d$ into $s^2 = y^2 - c^2$, followed by $y = c + d$ and $T_{\\max} = wy$."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "IFBP1",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "pick": [
+                6,
+                8,
+                9,
+                10,
+                12
+              ]
+            },
+            "a": {
+              "pick": [
+                2,
+                3,
+                4
+              ]
+            },
+            "P": {
+              "min": 4,
+              "max": 14,
+              "step": 2
+            },
+            "M0": {
+              "min": 6,
+              "max": 24,
+              "step": 3
+            }
+          },
+          "calc": {
+            "b": "L - a",
+            "Ay": "(M0 + P * b) / L",
+            "VB": "Ay",
+            "VC": "Ay - P",
+            "MB": "Ay * a"
+          },
+          "ensure": [
+            "b >= 2",
+            "VB > 0.5",
+            "VC < -0.2"
+          ],
+          "stem": "A {{L}}-m simply supported beam $AD$ (pin at $A$, roller at $D$) carries a downward point load of {{P}} kN at $x = {{a}}$ m from $A$ and a {{M0}}-kN$\\cdot$m counterclockwise couple moment at roller $D$.",
+          "parts": [
+            {
+              "ask": "Find the internal shear force just to the left ($V_B$) and just to the right ($V_C$) of the point load in kN.",
+              "hint": "Sum moments about $D$ to get $A_y = (M_0 + P(L-a))/L$, then cut just left ($V_B = A_y$) and just right ($V_C = A_y - P$).",
+              "work": "$A_y = \\frac{ {{M0}} + ({{P}})({{b}})}{ {{L}} } = {{Ay:2}}\\text{ kN}$. Just left: $V_B = A_y = {{VB:2}}\\text{ kN}$. Just right: $V_C = {{Ay:2}} - {{P}} = {{VC:2}}\\text{ kN}$.",
+              "answers": [
+                {
+                  "label": "V_B",
+                  "value": "VB",
+                  "unit": "kN",
+                  "dp": 2
+                },
+                {
+                  "label": "V_C",
+                  "value": "VC",
+                  "unit": "kN",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the internal bending moment $M_B$ at the point load in kN$\\cdot$m.",
+              "hint": "Take $\\sum M_B = 0$ on the left segment of length $a$: $M_B = A_y a$.",
+              "work": "$M_B = A_y a = ({{Ay:2}})({{a}}) = {{MB:2}}\\text{ kN}\\cdot\\text{m}$.",
+              "answers": [
+                {
+                  "label": "M_B",
+                  "value": "MB",
+                  "unit": "kN*m",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "IFBP2",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "pick": [
+                3.0,
+                4.0,
+                4.5,
+                6.0
+              ]
+            },
+            "w0": {
+              "min": 600,
+              "max": 2400,
+              "step": 200
+            },
+            "frac": {
+              "pick": [
+                0.4,
+                0.5,
+                0.6,
+                0.75
+              ]
+            }
+          },
+          "calc": {
+            "xf": "L * frac",
+            "wC": "w0 * xf / L",
+            "VC": "0.5 * wC * xf",
+            "MC": "-VC * (xf / 3)"
+          },
+          "ensure": [
+            "xf >= 1.2",
+            "VC > 100",
+            "MC < -50"
+          ],
+          "stem": "A {{L:1}}-m cantilever beam $AB$ is fixed at $A$ and free at $B$, carrying a downward triangular distributed load that varies linearly from {{w0}} N/m at $A$ to $0$ at $B$. Consider cross section $C$ located {{xf:2}} m from free end $B$.",
+          "parts": [
+            {
+              "ask": "Find the internal shear force $V_C$ at section $C$ in N.",
+              "hint": "Isolate the free right segment $BC$. Find $w_C = w_0(x_f/L)$ by similar triangles, then $V_C = \\frac{1}{2}w_C x_f$.",
+              "work": "$w_C = ({{w0}})\\frac{ {{xf:2}} }{ {{L:1}} } = {{wC:1}}\\text{ N/m}$, so $V_C = \\frac{1}{2}({{wC:1}})({{xf:2}}) = {{VC:1}}\\text{ N}$.",
+              "answers": [
+                {
+                  "label": "V_C",
+                  "value": "VC",
+                  "unit": "N",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the internal bending moment $M_C$ at section $C$ in N$\\cdot$m (include sign).",
+              "hint": "The triangular resultant on $BC$ acts at $x_f/3$ to the right of $C$, bending the cantilever concave downward ($M_C < 0$).",
+              "work": "$M_C = -V_C\\left(\\frac{x_f}{3}\\right) = -({{VC:1}})\\left(\\frac{ {{xf:2}} }{3}\\right) = {{MC:1}}\\text{ N}\\cdot\\text{m}$.",
+              "answers": [
+                {
+                  "label": "M_C",
+                  "value": "MC",
+                  "unit": "N*m",
+                  "dp": 1,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "IFBP3",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "min": 4.5,
+              "max": 12.0,
+              "step": 0.5
+            },
+            "w0": {
+              "min": 3,
+              "max": 12,
+              "step": 1.5
+            }
+          },
+          "calc": {
+            "Ay": "w0 * L / 6",
+            "x0": "L / sqrt(3)",
+            "Mmax": "w0 * L^2 / (9 * sqrt(3))"
+          },
+          "ensure": [
+            "Ay > 2",
+            "Mmax > 5"
+          ],
+          "stem": "A {{L:1}}-m simply supported beam $AB$ carries a downward triangular distributed load varying linearly from $0$ at $A$ ($x = 0$) to {{w0:1}} kN/m at $B$ ($x = {{L:1}}$ m).",
+          "parts": [
+            {
+              "ask": "Find the distance $x_0$ from support $A$ where the shear force is zero (in m).",
+              "hint": "Find $A_y = w_0 L / 6$, write $V(x) = A_y - \\frac{w_0}{2L}x^2 = 0$, and solve for $x_0 = L/\\sqrt{3}$.",
+              "work": "$A_y = \\frac{({{w0:1}})({{L:1}})}{6} = {{Ay:2}}\\text{ kN}$. Setting $V(x_0) = 0$ gives $x_0 = \\frac{ {{L:1}} }{\\sqrt{3}} = {{x0:2}}\\text{ m}$.",
+              "answers": [
+                {
+                  "label": "x_0",
+                  "value": "x0",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the maximum bending moment $M_{\\max}$ in kN$\\cdot$m.",
+              "hint": "Evaluate $M(x_0) = A_y x_0 - \\frac{w_0}{6L}x_0^3 = \\frac{w_0 L^2}{9\\sqrt{3}}$.",
+              "work": "$M_{\\max} = \\frac{({{w0:1}})({{L:1}})^2}{9\\sqrt{3}} = {{Mmax:2}}\\text{ kN}\\cdot\\text{m}$.",
+              "answers": [
+                {
+                  "label": "M_max",
+                  "value": "Mmax",
+                  "unit": "kN*m",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "IFBP4",
+          "type": "numeric",
+          "vars": {
+            "L1": {
+              "pick": [
+                3,
+                4,
+                5,
+                6
+              ]
+            },
+            "L2": {
+              "pick": [
+                1.5,
+                2,
+                2.5,
+                3
+              ]
+            },
+            "w": {
+              "min": 2,
+              "max": 10,
+              "step": 1
+            }
+          },
+          "calc": {
+            "W": "w * L2",
+            "By": "W * (L1 + L2 / 2) / L1",
+            "Ay": "W - By",
+            "VBleft": "Ay",
+            "MB": "Ay * L1"
+          },
+          "ensure": [
+            "L1 > L2",
+            "Ay < -0.5",
+            "MB < -2"
+          ],
+          "stem": "An overhanging beam $ABC$ has a pin at $A$ ($x = 0$), a roller at $B$ ($x = {{L1}}$ m), and a free overhang $BC$ of length {{L2:1}} m carrying a downward UDL of {{w}} kN/m on $BC$ only.",
+          "parts": [
+            {
+              "ask": "Find the upward roller reaction $B_y$ and the shear force $V_{B^-}$ just left of roller $B$ in kN.",
+              "hint": "Sum moments about $A$ for $B_y = W(L_1 + L_2/2)/L_1$, then $A_y = W - B_y$ (negative downward), which equals $V_{B^-}$.",
+              "work": "$W = ({{w}})({{L2:1}}) = {{W:2}}\\text{ kN}$. $B_y = \\frac{({{W:2}})({{L1}} + {{L2:1}}/2)}{ {{L1}} } = {{By:2}}\\text{ kN}$, and $V_{B^-} = A_y = {{W:2}} - {{By:2}} = {{VBleft:2}}\\text{ kN}$.",
+              "answers": [
+                {
+                  "label": "B_y",
+                  "value": "By",
+                  "unit": "kN",
+                  "dp": 2
+                },
+                {
+                  "label": "V_B-",
+                  "value": "VBleft",
+                  "unit": "kN",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the bending moment $M_B$ at roller $B$ in kN$\\cdot$m (include sign).",
+              "hint": "Integrate the constant shear area on $AB$: $M_B = A_y L_1 = -\\frac{1}{2}w L_2^2$.",
+              "work": "$M_B = ({{VBleft:2}})({{L1}}) = {{MB:2}}\\text{ kN}\\cdot\\text{m}$.",
+              "answers": [
+                {
+                  "label": "M_B",
+                  "value": "MB",
+                  "unit": "kN*m",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "IFBP5",
+          "type": "numeric",
+          "vars": {
+            "a1": {
+              "pick": [
+                2,
+                3,
+                4
+              ]
+            },
+            "a2": {
+              "pick": [
+                4,
+                5,
+                6
+              ]
+            },
+            "a3": {
+              "pick": [
+                6,
+                8
+              ]
+            },
+            "a4": {
+              "pick": [
+                2,
+                3
+              ]
+            },
+            "PB": {
+              "min": 3,
+              "max": 8,
+              "step": 1
+            },
+            "PC": {
+              "min": 10,
+              "max": 20,
+              "step": 2
+            },
+            "PD": {
+              "min": 2,
+              "max": 6,
+              "step": 1
+            },
+            "yC": {
+              "pick": [
+                8,
+                10,
+                12,
+                14
+              ]
+            }
+          },
+          "calc": {
+            "L": "a1 + a2 + a3 + a4",
+            "Ay": "(PB * (a2 + a3 + a4) + PC * (a3 + a4) + PD * a4) / L",
+            "FH": "(Ay * (a1 + a2) - PB * a2) / yC",
+            "TAB": "sqrt(FH^2 + Ay^2)",
+            "yB": "a1 * Ay / FH"
+          },
+          "ensure": [
+            "FH > 2",
+            "yB > 1",
+            "yB < yC"
+          ],
+          "stem": "A weightless flexible cable anchored at level supports $A$ and $E$ ({{L}} m apart) carries vertical downward loads of {{PB}} kN at $B$ ({{a1}} m from $A$), {{PC}} kN at $C$ ({{a2}} m right of $B$, with sag $y_C = {{yC}}$ m), and {{PD}} kN at $D$ ({{a3}} m right of $C$, {{a4}} m left of $E$).",
+          "parts": [
+            {
+              "ask": "Find the constant horizontal tension component $F_H$ in kN.",
+              "hint": "Find $A_y$ from $\\sum M_E = 0$ on the whole cable, then cut at $C$ and take $\\sum M_C = 0$ on left segment $ABC$.",
+              "work": "$A_y = {{Ay:2}}\\text{ kN}$. Cutting at $C$: $F_H = \\frac{A_y(a_1+a_2) - P_B a_2}{y_C} = {{FH:2}}\\text{ kN}$.",
+              "answers": [
+                {
+                  "label": "F_H",
+                  "value": "FH",
+                  "unit": "kN",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the tension $T_{AB}$ in segment $AB$ (in kN) and the sag $y_B$ at joint $B$ (in m).",
+              "hint": "Use $T_{AB} = \\sqrt{F_H^2 + A_y^2}$ and $\\tan\\theta_{AB} = A_y/F_H = y_B/a_1$.",
+              "work": "$T_{AB} = \\sqrt{({{FH:2}})^2 + ({{Ay:2}})^2} = {{TAB:2}}\\text{ kN}$; $y_B = a_1\\frac{A_y}{F_H} = {{yB:2}}\\text{ m}$.",
+              "answers": [
+                {
+                  "label": "T_AB",
+                  "value": "TAB",
+                  "unit": "kN",
+                  "dp": 2
+                },
+                {
+                  "label": "y_B",
+                  "value": "yB",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "IFBP6",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "pick": [
+                60,
+                80,
+                100,
+                120,
+                150
+              ]
+            },
+            "w0": {
+              "min": 8,
+              "max": 24,
+              "step": 2
+            },
+            "d": {
+              "pick": [
+                1.5,
+                2.0,
+                2.5,
+                3.0,
+                4.0
+              ]
+            }
+          },
+          "calc": {
+            "H": "w0 * L^2 / (8 * d)",
+            "Vmax": "w0 * L / 2",
+            "Tmax": "sqrt(H^2 + Vmax^2)",
+            "S": "L + (8 * d^2) / (3 * L) - (32 * d^4) / (5 * L^3)"
+          },
+          "ensure": [
+            "L / d > 15",
+            "Tmax > 500"
+          ],
+          "stem": "A pipeline crossing a river is suspended from a steel cable stretched between level posts {{L}} m apart. The combined weight is {{w0}} $\\text{kg}_f$/m uniformly distributed horizontally, and the allowable sag is {{d:1}} m.",
+          "parts": [
+            {
+              "ask": "Find the maximum cable tension $T_{\\max}$ at the posts in $\\text{kg}_f$.",
+              "hint": "Compute $H = w_0 L^2/(8d)$ and $V_{\\max} = w_0 L/2$, then $T_{\\max} = \\sqrt{H^2 + V_{\\max}^2}$.",
+              "work": "$H = \\frac{({{w0}})({{L}})^2}{8({{d:1}})} = {{H:1}}\\text{ kg}_f$, $V_{\\max} = {{Vmax:1}}\\text{ kg}_f$, so $T_{\\max} = \\sqrt{H^2 + V_{\\max}^2} = {{Tmax:1}}\\text{ kg}_f$.",
+              "answers": [
+                {
+                  "label": "T_max",
+                  "value": "Tmax",
+                  "unit": "kg_f",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the required cable length $S$ between posts in m (using the parabolic series formula).",
+              "hint": "Use $S \\approx L + \\frac{8d^2}{3L} - \\frac{32d^4}{5L^3}$.",
+              "work": "$S = {{L}} + \\frac{8({{d:1}})^2}{3({{L}})} - \\frac{32({{d:1}})^4}{5({{L}})^3} = {{S:2}}\\text{ m}$.",
+              "answers": [
+                {
+                  "label": "S",
+                  "value": "S",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "IFBP7",
+          "type": "numeric",
+          "vars": {
+            "w0": {
+              "pick": [
+                0.02,
+                0.025,
+                0.03,
+                0.04,
+                0.05
+              ]
+            },
+            "Tult": {
+              "min": 800,
+              "max": 1800,
+              "step": 150
+            },
+            "FS": {
+              "pick": [
+                2.0,
+                2.5,
+                3.0
+              ]
+            },
+            "d": {
+              "pick": [
+                0.4,
+                0.5,
+                0.6,
+                0.8,
+                1.0
+              ]
+            }
+          },
+          "calc": {
+            "Hallow": "Tult / FS",
+            "L": "sqrt(8 * d * Hallow / w0)"
+          },
+          "ensure": [
+            "L > 80",
+            "L < 600"
+          ],
+          "stem": "An aluminum cable weighing {{w0:3}} $\\text{kg}_f$/m (distributed horizontally) is strung between level poles with an allowable sag of {{d:1}} m. The limiting tension at the lowest point before applying a safety factor is {{Tult}} $\\text{kg}_f$, and the required factor of safety is $\\text{FS} = {{FS:1}}$.",
+          "parts": [
+            {
+              "ask": "Find the allowable horizontal tension $H_{\\text{allow}}$ at the lowest point in $\\text{kg}_f$.",
+              "hint": "Divide the limiting lowest-point tension by the factor of safety.",
+              "work": "$H_{\\text{allow}} = \\frac{ {{Tult}} }{ {{FS:1}} } = {{Hallow:1}}\\text{ kg}_f$.",
+              "answers": [
+                {
+                  "label": "H_allow",
+                  "value": "Hallow",
+                  "unit": "kg_f",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the allowable pole spacing $L$ in m.",
+              "hint": "Solve $H_{\\text{allow}} = w_0 L^2/(8d)$ for $L = \\sqrt{8d H_{\\text{allow}}/w_0}$.",
+              "work": "$L = \\sqrt{\\frac{8({{d:1}})({{Hallow:1}})}{ {{w0:3}} }} = {{L:2}}\\text{ m}$.",
+              "answers": [
+                {
+                  "label": "L",
+                  "value": "L",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "IFBP8",
+          "type": "numeric",
+          "vars": {
+            "Lcab": {
+              "pick": [
+                120,
+                150,
+                180,
+                200,
+                240
+              ]
+            },
+            "w": {
+              "pick": [
+                40,
+                50,
+                60,
+                75,
+                80
+              ]
+            },
+            "ratio": {
+              "pick": [
+                1.3,
+                1.4,
+                1.5,
+                1.6666667,
+                1.8
+              ]
+            }
+          },
+          "calc": {
+            "s": "Lcab / 2",
+            "Tmax": "round(w * s * ratio, 0)",
+            "y": "Tmax / w",
+            "c": "sqrt(y^2 - s^2)",
+            "d": "y - c",
+            "H": "w * c",
+            "L": "2 * c * ln((s + y) / c)"
+          },
+          "ensure": [
+            "y > s * 1.15",
+            "L / d <= 10",
+            "d >= 10"
+          ],
+          "stem": "A uniform cable {{Lcab}} m long, weighing {{w}} N per linear meter along its arc, is suspended between supports at the same elevation. The maximum tension at the supports is {{Tmax:0}} N.",
+          "parts": [
+            {
+              "ask": "Find the cable sag $d$ (in m) and the tension at the lowest point $H$ (in N).",
+              "hint": "Use $s = L_{\\text{cab}}/2$, $y = T_{\\max}/w$, $c = \\sqrt{y^2 - s^2}$, $d = y - c$, and $H = wc$.",
+              "work": "$s = {{s:1}}\\text{ m}$, $y = \\frac{ {{Tmax:0}} }{ {{w}} } = {{y:2}}\\text{ m}$, $c = \\sqrt{y^2 - s^2} = {{c:2}}\\text{ m}$, $d = y - c = {{d:2}}\\text{ m}$, $H = wc = {{H:1}}\\text{ N}$.",
+              "answers": [
+                {
+                  "label": "d",
+                  "value": "d",
+                  "unit": "m",
+                  "dp": 2
+                },
+                {
+                  "label": "H",
+                  "value": "H",
+                  "unit": "N",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the horizontal distance (span) $L$ between supports in m.",
+              "hint": "Use $x = c\\ln((s+y)/c)$ and $L = 2x$.",
+              "work": "$L = 2c\\ln\\left(\\frac{s+y}{c}\\right) = 2({{c:2}})\\ln\\left(\\frac{ {{s:1}} + {{y:2}} }{ {{c:2}} }\\right) = {{L:2}}\\text{ m}$.",
+              "answers": [
+                {
+                  "label": "L",
+                  "value": "L",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "IFBT1",
+          "type": "recall",
+          "ask": "Internal normal force ($N$)",
+          "reveal": "The internal force component perpendicular to a cut cross section, preventing relative axial translation (positive in tension)."
+        },
+        {
+          "id": "IFBT2",
+          "type": "recall",
+          "ask": "Internal shear force ($V$)",
+          "reveal": "The internal force component tangent to a cut cross section, preventing relative transverse sliding between the two beam segments."
+        },
+        {
+          "id": "IFBT3",
+          "type": "recall",
+          "ask": "Internal bending moment ($M$) vs. torsional moment ($M_y$ or $T$)",
+          "reveal": "Bending moment acts about an axis in the cross-section plane to resist bending rotation, whereas torsional moment acts about the longitudinal axis perpendicular to the cut to resist twisting."
+        },
+        {
+          "id": "IFBT4",
+          "type": "recall",
+          "ask": "Standard 2D positive beam sign convention",
+          "reveal": "Positive $N$ pulls away from the cut (tension), positive $V$ tends to rotate the segment clockwise (down on a right cut face), and positive $M$ bends the beam concave upward (sagging, CCW on a right cut face)."
+        },
+        {
+          "id": "IFBT5",
+          "type": "recall",
+          "ask": "Shear force diagram (SFD) and bending moment diagram (BMD)",
+          "reveal": "Plots of internal shear $V(x)$ and internal bending moment $M(x)$ along a beam's length $x$, with positive values above the axis, used to read peak values and locations."
+        },
+        {
+          "id": "IFBT6",
+          "type": "recall",
+          "ask": "Flexible, inextensible cable",
+          "reveal": "An idealized cable with zero bending resistance ($M = 0$) and constant length under load, so its internal force is purely axial tension $T$ tangent to the cable curve."
+        },
+        {
+          "id": "IFBT7",
+          "type": "recall",
+          "ask": "Parabolic cable",
+          "reveal": "A flexible cable carrying a load distributed uniformly along the horizontal projection $x$ (such as a bridge roadway or suspended horizontal pipe), forming $y = 4dx^2/L^2$."
+        },
+        {
+          "id": "IFBT8",
+          "type": "recall",
+          "ask": "Catenary cable",
+          "reveal": "A uniform heavy cable carrying only its own weight $w$ distributed uniformly along its arc length $s$, forming a hyperbolic cosine curve $y = c\\cosh(x/c)$."
+        },
+        {
+          "id": "IFBT9",
+          "type": "recall",
+          "ask": "Catenary parameter $c$ (minimum clearance / directrix distance)",
+          "reveal": "The ratio $c = H/w$ (with units of length), representing the vertical distance from the horizontal directrix ($y = 0$) up to the cable's lowest point."
+        },
+        {
+          "id": "IFBT10",
+          "type": "recall",
+          "ask": "Span-to-sag board criterion ($L/d \\le 10$)",
+          "reveal": "The Philippine board rule for self-weighted cables: use the exact catenary equations whenever $L/d \\le 10$, and the shallow-sag parabolic approximation only when $L/d > 10$."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "IFBC1",
+          "type": "recall",
+          "ask": "Why must you section a beam BEFORE replacing a distributed load with its single resultant force?",
+          "reveal": "Cutting through a distributed load leaves only part of it on the isolated segment; reducing the full-beam load beforehand puts the wrong force magnitude and moment arm on the cut segment."
+        },
+        {
+          "id": "IFBC2",
+          "type": "recall",
+          "ask": "How do $V(x)$ and $M(x)$ behave when crossing (a) a downward point load $P$ and (b) a counterclockwise couple $M_0$ from left to right?",
+          "reveal": "Across a downward point load $P$, $V$ jumps down by $-P$ while $M$ stays continuous (only its slope changes). Across a CCW couple $M_0$, $V$ stays continuous while $M$ jumps down by $-M_0$."
+        },
+        {
+          "id": "IFBC3",
+          "type": "recall",
+          "ask": "What is the polynomial degree ladder relating $w(x)$, $V(x)$, and $M(x)$?",
+          "reveal": "If $w(x)$ has degree $n$, then $V(x)$ has degree $n+1$ and $M(x)$ has degree $n+2$: $w = 0 \\to V$ constant $\\to M$ linear; $w$ constant $\\to V$ linear $\\to M$ parabolic; $w$ linear $\\to V$ parabolic $\\to M$ cubic."
+        },
+        {
+          "id": "IFBC4",
+          "type": "recall",
+          "ask": "Does the maximum magnitude of bending moment always occur at an interior point where $V = 0$?",
+          "reveal": "No. Zero shear locates smooth interior extrema, but on cantilevers and overhanging beams the largest $|M|$ frequently occurs at a fixed wall or overhang roller where $V \\ne 0$."
+        },
+        {
+          "id": "IFBC5",
+          "type": "recall",
+          "ask": "On a cantilever carrying a triangular load from $0$ at the free end to $w_0$ at the fixed wall, how does the vertical wall reaction compare to the total load, and where is $M_{\\max}$?",
+          "reveal": "By vertical equilibrium, the wall reaction equals the entire total load $W = \\frac{1}{2}w_0 L$ (never half of it), and $|M_{\\max}| = w_0 L^2/6$ occurs at the fixed wall."
+        },
+        {
+          "id": "IFBC6",
+          "type": "recall",
+          "ask": "In a multi-segment cable carrying vertical loads, why is $F_H$ constant while $T$ varies, and which segment has the largest tension?",
+          "reveal": "With no horizontal intermediate loads, horizontal equilibrium forces $T\\cos\\theta = F_H$ to stay constant everywhere; thus $T = F_H/\\cos\\theta$ is largest in the steepest segment (largest $\\theta$ and vertical shear)."
+        },
+        {
+          "id": "IFBC7",
+          "type": "recall",
+          "ask": "What error happens if you apply parabolic cable formulas to a deep-sag self-weighted cable ($L/d \\le 10$)?",
+          "reveal": "Parabolic formulas underestimate maximum support tension $T_{\\max}$ (by roughly $17\\%$ at $L/d = 3$) because they ignore the extra weight per unit horizontal run on the steep outer sections."
+        },
+        {
+          "id": "IFBC8",
+          "type": "recall",
+          "ask": "How do Hibbeler and Capote & Mandawe differ in catenary $y$-origin and in the meaning of symbol $S$?",
+          "reveal": "Hibbeler puts $y = 0$ at the lowest point ($y_{\\text{Hib}} = c[\\cosh(x/c)-1]$), while Capote puts $y = 0$ at the directrix $c$ below it ($y = c+d$). Capote also uses $S$ for total parabolic length but for half catenary length ($S^2 = y^2 - c^2$)."
+        }
+      ]
+    }
+  ]
+}

@@ -3,6 +3,7 @@ type: reviewer
 area: "Mathematics, Engineering Economics and Basic Engineering Sciences"
 subject: Chemistry for Engineers
 topic: "Thermochemistry, electrochemistry & nuclear chemistry"
+drill: chem-electrochemistry-and-corrosion
 board-subject: MESL
 tags:
   - chemistry-for-engineers

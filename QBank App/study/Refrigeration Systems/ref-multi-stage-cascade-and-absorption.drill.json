@@ -1,0 +1,726 @@
+{
+  "id": "ref-multi-stage-cascade-and-absorption",
+  "title": "Multi-Stage, Cascade, and Absorption Refrigeration",
+  "lesson": "Multi-Stage, Cascade, and Absorption Refrigeration",
+  "subject": "Refrigeration Systems",
+  "reviewer": "Multi-Stage, Cascade, and Absorption Refrigeration - Reviewer",
+  "solvingGuide": "## Spot it\n- **Two-stage:** 'two-stage', 'flash tank', 'intercooler', 'minimum work'.\n- **Cascade:** 'cascade condenser', separate low-temp and high-temp loops.\n- **Air-cycle:** 'reversed Brayton / Joule', 'expander', 'after-cooler', aircraft cooling.\n- **Steam-jet:** 'flash chamber', 'vacuum refrigeration', 'makeup water', chilled water above $0\\ ^\\circ\\text{C}$.\n- **Absorption:** 'generator', 'absorber', 'rectifier', 'analyzer', $\\text{NH}_3$-$\\text{H}_2\\text{O}$ or $\\text{H}_2\\text{O}$-LiBr.\n\n## 3-Minute Steps\n1. **Two-stage:** $P_2 = \\sqrt{P_1 P_4}$ (absolute), $m_1 = Q_A/(h_1 - h_8)$, $m_3 = m_1(h_2 - h_7)/(h_3 - h_6)$, $W = m_1(h_2 - h_1) + m_3(h_4 - h_3)$.\n2. **Cascade:** $m_{\\text{low}} = Q_A/(h_1 - h_4)$, $m_{\\text{high}} = m_{\\text{low}}(h_2 - h_3)/(h_5 - h_8)$, $\\text{COP} = Q_A/(W_1 + W_2)$.\n3. **Air-cycle:** Convert to K or $^{\\circ}\\text{R}$; use $T_2/T_1 = T_3/T_4 = r_p^{(k-1)/k}$, $RE = \\dot{m} c_p (T_1 - T_4)$, $\\text{COP} = 1/(r_p^{(k-1)/k} - 1)$.\n4. **Steam-jet:** $\\dot{m}_c = Q_A/[4.187(t_{\\text{in}} - t_{\\text{out}})]$, $\\dot{n} = Q_A/(h_3 - h_4)$, $\\dot{V} = \\dot{n} v_3$.\n5. **Absorption:** $\\text{COP} = Q_E/Q_G$; reversible limit $\\text{COP}_{\\max} = (1 - T_0/T_G)[T_E/(T_0 - T_E)]$.\n\n## Traps\n- Use absolute pressures in $P_2 = \\sqrt{P_1 P_4}$ and absolute temperatures (K or $^{\\circ}\\text{R}$) in air-cycle and absorption COP limits.\n- Do not use $m_1$ for the high-stage compressor in a flash-intercooled system.\n- Do not swap refrigerant and absorbent: $\\text{NH}_3$ is the refrigerant in $\\text{NH}_3$-$\\text{H}_2\\text{O}$, while water is the refrigerant in $\\text{H}_2\\text{O}$-LiBr.\n- Use $h_3 - h_4$ (positive denominator) in steam-jet flashed vapor flow.\n\n## Sanity check\n- Two-stage: $m_3 > m_1$ because flash vapor joins the high-stage suction.\n- Air-cycle: $T_3 < T_2$ (cooled in after-cooler) and $T_4 < T_1$ (cold air warms in space).\n- Steam-jet: flashed vapor $\\dot{n}$ is roughly 1% to 2% of chilled-water flow $\\dot{m}_c$.\n- Absorption: actual $\\text{COP} < 1$ and strictly below $\\text{COP}_{\\max}$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "MCAF1",
+          "type": "recall",
+          "ask": "Optimum intermediate pressure for minimum total work in a two-stage compression system",
+          "reveal": "$$P_2 = \\sqrt{P_1 P_4}$$ where $P_1$ is absolute evaporator pressure and $P_4$ is absolute condenser pressure (same form $P_2 = \\sqrt{P_1 P_6}$ for a direct-contact cascade condenser)."
+        },
+        {
+          "id": "MCAF2",
+          "type": "recall",
+          "ask": "Low-stage and high-stage refrigerant mass flow rates in a two-stage flash-intercooled cycle (one evaporator)",
+          "reveal": "$$m_1 = \\frac{Q_A}{h_1 - h_8}, \\qquad m_3 = m_1 \\frac{h_2 - h_7}{h_3 - h_6}$$ where $h_8 = h_7 = h_f$ at $P_2$ and $h_6 = h_5 = h_f$ at $P_4$."
+        },
+        {
+          "id": "MCAF3",
+          "type": "recall",
+          "ask": "Total compressor power and COP for a two-stage vapor-compression system with one evaporator",
+          "reveal": "$$W_{\\text{total}} = m_1(h_2 - h_1) + m_3(h_4 - h_3), \\qquad \\text{COP} = \\frac{Q_A}{W_{\\text{total}}}$$"
+        },
+        {
+          "id": "MCAF4",
+          "type": "recall",
+          "ask": "Cascade condenser energy balance and high-temperature loop mass flow rate",
+          "reveal": "$$m_1(h_2 - h_3) = m_5(h_5 - h_8) \\implies m_5 = m_1 \\frac{h_2 - h_3}{h_5 - h_8}$$ with low-temperature loop flow $m_1 = Q_A / (h_1 - h_4)$."
+        },
+        {
+          "id": "MCAF5",
+          "type": "recall",
+          "ask": "Isentropic temperature-pressure ratio relation for an ideal air-cycle (reversed Brayton) refrigerator",
+          "reveal": "$$\\frac{T_2}{T_1} = \\frac{T_3}{T_4} = \\left(\\frac{P_2}{P_1}\\right)^{(k-1)/k} = r_p^{(k-1)/k}$$ using absolute temperatures (K or $^{\\circ}\\text{R}$) and $k = 1.4$ for air."
+        },
+        {
+          "id": "MCAF6",
+          "type": "recall",
+          "ask": "Refrigerating effect, net shaft work, and ideal COP of an air-cycle (reversed Brayton) system",
+          "reveal": "$$RE = \\dot{m} c_p (T_1 - T_4), \\qquad W_{\\text{net}} = W_C - W_E, \\qquad \\text{COP} = \\frac{1}{r_p^{(k-1)/k} - 1} = \\frac{1}{(T_2/T_1) - 1}$$ with $c_p = 1.0062\\text{ kJ/(kg}\\cdot\\text{K)}$."
+        },
+        {
+          "id": "MCAF7",
+          "type": "recall",
+          "ask": "Chilled-water mass flow rate in a steam-jet vacuum refrigeration plant",
+          "reveal": "$$\\dot{m}_c = \\frac{Q_A}{c_w (t_{\\text{return}} - t_{\\text{chilled}})}$$ where $c_w = 4.187\\text{ kJ/(kg}\\cdot\\text{K)}$ and $1\\text{ TR} = 3.516\\text{ kW}$."
+        },
+        {
+          "id": "MCAF8",
+          "type": "recall",
+          "ask": "Flashed vapor mass flow rate and volume flow rate in a steam-jet vacuum refrigeration system",
+          "reveal": "$$\\dot{n} = \\frac{Q_A}{h_3 - h_4}, \\qquad \\dot{V}_{\\text{vap}} = \\dot{n} v_3$$ where $h_3 = h_f + x(h_g - h_f)$ is the vapor enthalpy leaving the flash chamber and $h_4 = h_f$ of the makeup water."
+        },
+        {
+          "id": "MCAF9",
+          "type": "recall",
+          "ask": "Generator mass balance, generator heat input $Q_G$, and actual COP of a vapor-absorption cycle",
+          "reveal": "$$m_1 = m_2 + m_3, \\qquad Q_G = m_3 h_3 + m_2 h_2 - m_1 h_1, \\qquad \\text{COP} = \\frac{Q_E}{Q_G}$$ (neglecting solution pump work $W_p$)."
+        },
+        {
+          "id": "MCAF10",
+          "type": "recall",
+          "ask": "Maximum (reversible) COP of a heat-driven vapor-absorption refrigeration system",
+          "reveal": "$$\\text{COP}_{\\max} = \\left(1 - \\frac{T_0}{T_G}\\right)\\left(\\frac{T_E}{T_0 - T_E}\\right)$$ with $T_G$, $T_0$, and $T_E$ all in Kelvin."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "MCAP1",
+          "type": "numeric",
+          "vars": {
+            "TR": {
+              "min": 8,
+              "max": 30,
+              "step": 2
+            },
+            "P1": {
+              "min": 120,
+              "max": 220,
+              "step": 10
+            },
+            "P4": {
+              "min": 850,
+              "max": 1350,
+              "step": 50
+            },
+            "h1": {
+              "min": 235,
+              "max": 248,
+              "step": 1
+            },
+            "dh12": {
+              "min": 16,
+              "max": 26,
+              "step": 1
+            },
+            "h3": {
+              "min": 250,
+              "max": 262,
+              "step": 1
+            },
+            "dh34": {
+              "min": 16,
+              "max": 26,
+              "step": 1
+            },
+            "h5": {
+              "min": 98,
+              "max": 118,
+              "step": 2
+            },
+            "h7": {
+              "min": 54,
+              "max": 72,
+              "step": 2
+            }
+          },
+          "calc": {
+            "QA": "TR * 3.516",
+            "h2": "h1 + dh12",
+            "h4": "h3 + dh34",
+            "h6": "h5",
+            "h8": "h7",
+            "P2": "sqrt(P1 * P4)",
+            "m1": "QA / (h1 - h8)",
+            "m3": "m1 * (h2 - h7) / (h3 - h6)",
+            "Wlow": "m1 * (h2 - h1)",
+            "Whigh": "m3 * (h4 - h3)",
+            "Wtot": "Wlow + Whigh",
+            "COP": "QA / Wtot"
+          },
+          "ensure": [
+            "h1 - h8 > 140",
+            "h3 - h6 > 120",
+            "m3 > m1",
+            "COP > 2.0",
+            "COP < 6.0"
+          ],
+          "stem": "A two-stage vapor-compression system with a flash intercooler delivers {{TR}} TR of cooling ($1\\text{ TR} = 3.516\\text{ kW}$) between evaporator pressure $P_1 = {{P1}}\\text{ kPa}$ and condenser pressure $P_4 = {{P4}}\\text{ kPa}$. Given: $h_1 = {{h1:1}}\\text{ kJ/kg}$, $h_2 = {{h2:1}}\\text{ kJ/kg}$, $h_3 = {{h3:1}}\\text{ kJ/kg}$, $h_4 = {{h4:1}}\\text{ kJ/kg}$, $h_5 = h_6 = {{h5:1}}\\text{ kJ/kg}$, and $h_7 = h_8 = {{h7:1}}\\text{ kJ/kg}$.",
+          "parts": [
+            {
+              "ask": "Find the optimum intermediate pressure $P_2$ in kPa.",
+              "hint": "$P_2 = \\sqrt{P_1 P_4}$",
+              "work": "$P_2 = \\sqrt{({{P1}})({{P4}})} = {{P2:1}}\\text{ kPa}$",
+              "answers": [
+                {
+                  "label": "P_2",
+                  "value": "P2",
+                  "unit": "kPa",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the low-stage mass flow rate $m_1$ and high-stage mass flow rate $m_3$ in kg/s.",
+              "hint": "$m_1 = Q_A/(h_1 - h_8)$ and $m_3 = m_1(h_2 - h_7)/(h_3 - h_6)$",
+              "work": "$Q_A = {{TR}}(3.516) = {{QA:2}}\\text{ kW}$; $m_1 = {{QA:2}}/({{h1:1}} - {{h8:1}}) = {{m1:4}}\\text{ kg/s}$; $m_3 = {{m1:4}}({{h2:1}} - {{h7:1}})/({{h3:1}} - {{h6:1}}) = {{m3:4}}\\text{ kg/s}$",
+              "answers": [
+                {
+                  "label": "m_1",
+                  "value": "m1",
+                  "unit": "kg/s",
+                  "dp": 3
+                },
+                {
+                  "label": "m_3",
+                  "value": "m3",
+                  "unit": "kg/s",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the total compressor power $W_{\\text{total}}$ in kW and the cycle COP.",
+              "hint": "$W_{\\text{total}} = m_1(h_2 - h_1) + m_3(h_4 - h_3)$ and $\\text{COP} = Q_A / W_{\\text{total}}$",
+              "work": "$W_{\\text{low}} = {{m1:4}}({{h2:1}} - {{h1:1}}) = {{Wlow:2}}\\text{ kW}$; $W_{\\text{high}} = {{m3:4}}({{h4:1}} - {{h3:1}}) = {{Whigh:2}}\\text{ kW}$; $W_{\\text{total}} = {{Wtot:2}}\\text{ kW}$; $\\text{COP} = {{QA:2}}/{{Wtot:2}} = {{COP:2}}$",
+              "answers": [
+                {
+                  "label": "W_total",
+                  "value": "Wtot",
+                  "unit": "kW",
+                  "dp": 2
+                },
+                {
+                  "label": "COP",
+                  "value": "COP",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MCAP2",
+          "type": "numeric",
+          "vars": {
+            "QA": {
+              "min": 30,
+              "max": 120,
+              "step": 5
+            },
+            "h1": {
+              "min": 218,
+              "max": 236,
+              "step": 2
+            },
+            "dh12": {
+              "min": 22,
+              "max": 36,
+              "step": 2
+            },
+            "h3": {
+              "min": 42,
+              "max": 60,
+              "step": 2
+            },
+            "h5": {
+              "min": 240,
+              "max": 258,
+              "step": 2
+            },
+            "dh56": {
+              "min": 22,
+              "max": 36,
+              "step": 2
+            },
+            "h7": {
+              "min": 96,
+              "max": 116,
+              "step": 2
+            }
+          },
+          "calc": {
+            "h2": "h1 + dh12",
+            "h4": "h3",
+            "h6": "h5 + dh56",
+            "h8": "h7",
+            "m1": "QA / (h1 - h4)",
+            "m5": "m1 * (h2 - h3) / (h5 - h8)",
+            "W1": "m1 * (h2 - h1)",
+            "W2": "m5 * (h6 - h5)",
+            "Wtot": "W1 + W2",
+            "COP": "QA / Wtot"
+          },
+          "ensure": [
+            "h1 - h4 > 150",
+            "h5 - h8 > 120",
+            "m5 > m1",
+            "COP > 1.5",
+            "COP < 4.5"
+          ],
+          "stem": "A cascade refrigeration system delivers $Q_A = {{QA}}\\text{ kW}$ at the low-temperature evaporator. Low-temperature loop enthalpies: $h_1 = {{h1:1}}\\text{ kJ/kg}$, $h_2 = {{h2:1}}\\text{ kJ/kg}$, $h_3 = h_4 = {{h3:1}}\\text{ kJ/kg}$. High-temperature loop enthalpies: $h_5 = {{h5:1}}\\text{ kJ/kg}$, $h_6 = {{h6:1}}\\text{ kJ/kg}$, $h_7 = h_8 = {{h7:1}}\\text{ kJ/kg}$.",
+          "parts": [
+            {
+              "ask": "Determine the mass flow rate in the low-temperature loop ($m_1$) and high-temperature loop ($m_5$) in kg/s.",
+              "hint": "$m_1 = Q_A / (h_1 - h_4)$ and $m_5 = m_1(h_2 - h_3)/(h_5 - h_8)$",
+              "work": "$m_1 = {{QA}}/({{h1:1}} - {{h4:1}}) = {{m1:4}}\\text{ kg/s}$; $m_5 = {{m1:4}}({{h2:1}} - {{h3:1}})/({{h5:1}} - {{h8:1}}) = {{m5:4}}\\text{ kg/s}$",
+              "answers": [
+                {
+                  "label": "m_1",
+                  "value": "m1",
+                  "unit": "kg/s",
+                  "dp": 3
+                },
+                {
+                  "label": "m_5",
+                  "value": "m5",
+                  "unit": "kg/s",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the total compressor power $W_{\\text{total}}$ in kW and the overall COP.",
+              "hint": "$W_{\\text{total}} = m_1(h_2 - h_1) + m_5(h_6 - h_5)$ and $\\text{COP} = Q_A / W_{\\text{total}}$",
+              "work": "$W_1 = {{m1:4}}({{h2:1}} - {{h1:1}}) = {{W1:2}}\\text{ kW}$; $W_2 = {{m5:4}}({{h6:1}} - {{h5:1}}) = {{W2:2}}\\text{ kW}$; $W_{\\text{total}} = {{Wtot:2}}\\text{ kW}$; $\\text{COP} = {{QA}}/{{Wtot:2}} = {{COP:2}}$",
+              "answers": [
+                {
+                  "label": "W_total",
+                  "value": "Wtot",
+                  "unit": "kW",
+                  "dp": 2
+                },
+                {
+                  "label": "COP",
+                  "value": "COP",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MCAP3",
+          "type": "numeric",
+          "vars": {
+            "t1": {
+              "min": 35,
+              "max": 65,
+              "step": 5
+            },
+            "dt12": {
+              "min": 80,
+              "max": 160,
+              "step": 10
+            },
+            "t4": {
+              "min": -20,
+              "max": 15,
+              "step": 5
+            }
+          },
+          "calc": {
+            "t2": "t1 + dt12",
+            "T1": "t1 + 459.7",
+            "T2": "t2 + 459.7",
+            "T4": "t4 + 459.7",
+            "T3": "T4 * (T2 / T1)",
+            "t3": "T3 - 459.7",
+            "COP": "1 / ((T2 / T1) - 1)"
+          },
+          "ensure": [
+            "t1 > t4 + 25",
+            "t3 < t2",
+            "COP > 2.0",
+            "COP < 7.0"
+          ],
+          "stem": "In an ideal (reversed Joule cycle) air-refrigerating system, air enters the compression cylinder at $t_1 = {{t1}}\\ ^\\circ\\text{F}$, enters the after-cooler at $t_2 = {{t2}}\\ ^\\circ\\text{F}$, and enters the brine tank after expansion at $t_4 = {{t4}}\\ ^\\circ\\text{F}$. Use $^{\\circ}\\text{R} = {}^{\\circ}\\text{F} + 459.7$.",
+          "parts": [
+            {
+              "ask": "Calculate the temperature $t_3$ of the air leaving the after-cooler in $^{\\circ}\\text{F}$.",
+              "hint": "Convert to Rankine and use $T_3/T_4 = T_2/T_1$.",
+              "work": "$T_1 = {{T1:1}}\\ ^\\circ\\text{R}$, $T_2 = {{T2:1}}\\ ^\\circ\\text{R}$, $T_4 = {{T4:1}}\\ ^\\circ\\text{R}$; $T_3 = {{T4:1}}({{T2:1}}/{{T1:1}}) = {{T3:1}}\\ ^\\circ\\text{R} = {{t3:1}}\\ ^\\circ\\text{F}$",
+              "answers": [
+                {
+                  "label": "t_3",
+                  "value": "t3",
+                  "unit": "F",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Calculate the ideal COP of the air-cycle system.",
+              "hint": "$\\text{COP} = 1 / [(T_2/T_1) - 1]$",
+              "work": "$\\text{COP} = 1 / [({{T2:1}}/{{T1:1}}) - 1] = {{COP:2}}$",
+              "answers": [
+                {
+                  "label": "COP",
+                  "value": "COP",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MCAP4",
+          "type": "numeric",
+          "vars": {
+            "mdot": {
+              "min": 0.4,
+              "max": 1.6,
+              "step": 0.1
+            },
+            "rp": {
+              "pick": [
+                2.5,
+                3.0,
+                3.5,
+                4.0,
+                4.5,
+                5.0,
+                5.5,
+                6.0
+              ]
+            },
+            "t1c": {
+              "min": 10,
+              "max": 24,
+              "step": 2
+            },
+            "t3c": {
+              "min": 30,
+              "max": 50,
+              "step": 2
+            }
+          },
+          "calc": {
+            "cp": "1.0062",
+            "k": "1.4",
+            "T1": "t1c + 273.15",
+            "T3": "t3c + 273.15",
+            "ratio": "rp^((k - 1) / k)",
+            "T4": "T3 / ratio",
+            "t4c": "T4 - 273.15",
+            "RE": "mdot * cp * (T1 - T4)",
+            "COP": "1 / (ratio - 1)"
+          },
+          "ensure": [
+            "T1 - T4 > 15",
+            "t4c > -110",
+            "t4c < 5",
+            "RE > 8"
+          ],
+          "stem": "An ideal air-cycle (reversed Brayton) aircraft cooling unit circulates $\\dot{m} = {{mdot:1}}\\text{ kg/s}$ of air ($c_p = 1.0062\\text{ kJ/(kg}\\cdot\\text{K)}$, $k = 1.4$) with a compressor pressure ratio of $r_p = P_2/P_1 = {{rp:1}}$. Air enters the compressor at $t_1 = {{t1c}}\\ ^\\circ\\text{C}$ and leaves the after-cooler at $t_3 = {{t3c}}\\ ^\\circ\\text{C}$.",
+          "parts": [
+            {
+              "ask": "Find the air temperature $t_4$ leaving the expander turbine in $^{\\circ}\\text{C}$.",
+              "hint": "$T_4 = T_3 / r_p^{(k-1)/k}$ with $T$ in Kelvin.",
+              "work": "$T_3 = {{T3:2}}\\text{ K}$; $r_p^{(k-1)/k} = {{rp:1}}^{0.4/1.4} = {{ratio:4}}$; $T_4 = {{T3:2}}/{{ratio:4}} = {{T4:2}}\\text{ K} = {{t4c:1}}\\ ^\\circ\\text{C}$",
+              "answers": [
+                {
+                  "label": "t_4",
+                  "value": "t4c",
+                  "unit": "C",
+                  "dp": 1,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the refrigerating effect $RE$ in kW and the ideal COP.",
+              "hint": "$RE = \\dot{m} c_p (T_1 - T_4)$ and $\\text{COP} = 1 / (r_p^{(k-1)/k} - 1)$",
+              "work": "$RE = ({{mdot:1}})(1.0062)({{T1:2}} - {{T4:2}}) = {{RE:2}}\\text{ kW}$; $\\text{COP} = 1/({{ratio:4}} - 1) = {{COP:2}}$",
+              "answers": [
+                {
+                  "label": "RE",
+                  "value": "RE",
+                  "unit": "kW",
+                  "dp": 2
+                },
+                {
+                  "label": "COP",
+                  "value": "COP",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MCAP5",
+          "type": "numeric",
+          "vars": {
+            "TR": {
+              "min": 60,
+              "max": 200,
+              "step": 10
+            },
+            "tin": {
+              "min": 10,
+              "max": 18,
+              "step": 1
+            },
+            "x": {
+              "pick": [
+                0.95,
+                0.96,
+                0.97,
+                0.98,
+                0.99
+              ]
+            }
+          },
+          "calc": {
+            "tout": "4",
+            "QA": "TR * 3.516",
+            "hf": "16.8",
+            "hg": "2508.7",
+            "vg": "157.23",
+            "h4": "round(4.187 * tin, 1)",
+            "mc": "QA / (4.187 * (tin - tout))",
+            "Vc": "(mc / 1000) * 60",
+            "h3": "hf + x * (hg - hf)",
+            "ndot": "QA / (h3 - h4)",
+            "Vvap": "ndot * x * vg"
+          },
+          "ensure": [
+            "tin - tout >= 6",
+            "mc > 4",
+            "Vvap > 10"
+          ],
+          "stem": "A steam-jet vacuum refrigeration plant delivers {{TR}} TR of cooling ($1\\text{ TR} = 3.516\\text{ kW}$). Warm return water enters the flash chamber at $t_{\\text{in}} = {{tin}}\\ ^\\circ\\text{C}$ and chilled water leaves at $t_{\\text{out}} = 4\\ ^\\circ\\text{C}$ ($h_f = 16.8\\text{ kJ/kg}$, $h_g = 2508.7\\text{ kJ/kg}$, $v_g = 157.23\\text{ m}^3/\\text{kg}$). Flashed vapor leaves at quality $x = {{x:2}}$, and makeup water enters at ${{tin}}\\ ^\\circ\\text{C}$ ($h_4 = {{h4:1}}\\text{ kJ/kg}$). Use $c_w = 4.187\\text{ kJ/(kg}\\cdot\\text{K)}$ and $\\rho_w = 1000\\text{ kg/m}^3$.",
+          "parts": [
+            {
+              "ask": "Find the chilled-water volume flow rate $\\dot{V}_c$ in $\\text{m}^3/\\text{min}$.",
+              "hint": "$\\dot{m}_c = Q_A / [4.187(t_{\\text{in}} - t_{\\text{out}})]$, then $\\dot{V}_c = (\\dot{m}_c / 1000) \\times 60$.",
+              "work": "$Q_A = {{TR}}(3.516) = {{QA:2}}\\text{ kW}$; $\\dot{m}_c = {{QA:2}}/[4.187({{tin}} - 4)] = {{mc:3}}\\text{ kg/s}$; $\\dot{V}_c = ({{mc:3}}/1000)(60) = {{Vc:3}}\\text{ m}^3/\\text{min}$",
+              "answers": [
+                {
+                  "label": "V_c",
+                  "value": "Vc",
+                  "unit": "m^3/min",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the flashed vapor mass flow rate $\\dot{n}$ in kg/s and the wet-vapor volume flow rate $\\dot{V}_{\\text{vap}} = \\dot{n}(x v_g)$ in $\\text{m}^3/\\text{s}$.",
+              "hint": "$h_3 = h_f + x(h_g - h_f)$ and $\\dot{n} = Q_A / (h_3 - h_4)$.",
+              "work": "$h_3 = 16.8 + {{x:2}}(2508.7 - 16.8) = {{h3:1}}\\text{ kJ/kg}$; $\\dot{n} = {{QA:2}}/({{h3:1}} - {{h4:1}}) = {{ndot:4}}\\text{ kg/s}$; $\\dot{V}_{\\text{vap}} = {{ndot:4}}({{x:2}})(157.23) = {{Vvap:1}}\\text{ m}^3/\\text{s}$",
+              "answers": [
+                {
+                  "label": "n_dot",
+                  "value": "ndot",
+                  "unit": "kg/s",
+                  "dp": 4
+                },
+                {
+                  "label": "V_vap",
+                  "value": "Vvap",
+                  "unit": "m^3/s",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MCAP6",
+          "type": "numeric",
+          "vars": {
+            "QE": {
+              "min": 50,
+              "max": 250,
+              "step": 10
+            },
+            "tE": {
+              "min": 2,
+              "max": 10,
+              "step": 1
+            },
+            "t0": {
+              "min": 26,
+              "max": 38,
+              "step": 2
+            },
+            "tG": {
+              "min": 95,
+              "max": 150,
+              "step": 5
+            },
+            "COPact": {
+              "min": 0.5,
+              "max": 0.8,
+              "step": 0.05
+            }
+          },
+          "calc": {
+            "TE": "tE + 273.15",
+            "T0": "t0 + 273.15",
+            "TG": "tG + 273.15",
+            "QG": "QE / COPact",
+            "COPmax": "(1 - T0 / TG) * (TE / (T0 - TE))"
+          },
+          "ensure": [
+            "T0 - TE >= 18",
+            "TG - T0 >= 55",
+            "COPmax > COPact + 0.5"
+          ],
+          "stem": "An absorption chiller provides $Q_E = {{QE}}\\text{ kW}$ of cooling at $t_E = {{tE}}\\ ^\\circ\\text{C}$ while rejecting heat to surroundings at $t_0 = {{t0}}\\ ^\\circ\\text{C}$. The generator receives heat at $t_G = {{tG}}\\ ^\\circ\\text{C}$, and the actual COP is ${{COPact:2}}$.",
+          "parts": [
+            {
+              "ask": "Find the required generator heat input $Q_G$ in kW.",
+              "hint": "$Q_G = Q_E / \\text{COP}$",
+              "work": "$Q_G = {{QE}} / {{COPact:2}} = {{QG:2}}\\text{ kW}$",
+              "answers": [
+                {
+                  "label": "Q_G",
+                  "value": "QG",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the maximum (reversible) theoretical COP.",
+              "hint": "$\\text{COP}_{\\max} = (1 - T_0/T_G)[T_E/(T_0 - T_E)]$ with temperatures in Kelvin.",
+              "work": "$T_E = {{TE:2}}\\text{ K}$, $T_0 = {{T0:2}}\\text{ K}$, $T_G = {{TG:2}}\\text{ K}$; $\\text{COP}_{\\max} = (1 - {{T0:2}}/{{TG:2}})({{TE:2}}/({{T0:2}} - {{TE:2}})) = {{COPmax:2}}$",
+              "answers": [
+                {
+                  "label": "COP_max",
+                  "value": "COPmax",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "MCAT1",
+          "type": "recall",
+          "ask": "Flash tank / intercooler (in two-stage vapor compression)",
+          "reveal": "An intermediate-pressure vessel that desuperheats low-stage discharge vapor to saturated vapor while flashing condenser liquid so flash vapor bypasses the evaporator and enters the high-stage compressor."
+        },
+        {
+          "id": "MCAT2",
+          "type": "recall",
+          "ask": "Cascade refrigeration system",
+          "reveal": "Two independent vapor-compression cycles coupled thermally by a cascade condenser, allowing different refrigerants in each loop to reach temperatures below $-46\\ ^\\circ\\text{C}$ down to about $-100\\ ^\\circ\\text{C}$."
+        },
+        {
+          "id": "MCAT3",
+          "type": "recall",
+          "ask": "Cascade condenser",
+          "reveal": "The heat exchanger linking a cascade system's two loops, where the condenser of the low-temperature loop rejects heat directly to the evaporator of the high-temperature loop."
+        },
+        {
+          "id": "MCAT4",
+          "type": "recall",
+          "ask": "Air-cycle (reversed Brayton / Bell-Coleman) refrigerator",
+          "reveal": "A gas-phase refrigeration cycle using air without phase change through a compressor, constant-pressure after-cooler, work-recovering expander turbine, and refrigerated space."
+        },
+        {
+          "id": "MCAT5",
+          "type": "recall",
+          "ask": "Steam-jet vacuum refrigeration",
+          "reveal": "A refrigeration system using water as the refrigerant, where high-velocity motive steam through a nozzle maintains a deep vacuum in a flash chamber so chilled water boils at $4\\ ^\\circ\\text{C}$ to $10\\ ^\\circ\\text{C}$."
+        },
+        {
+          "id": "MCAT6",
+          "type": "recall",
+          "ask": "Vapor-absorption refrigeration system",
+          "reveal": "A heat-driven refrigeration cycle that replaces the mechanical vapor compressor with an absorber, liquid solution pump, and generator, requiring external heat ($Q_G$) instead of large shaft work."
+        },
+        {
+          "id": "MCAT7",
+          "type": "recall",
+          "ask": "Absorber (in an absorption cycle)",
+          "reveal": "The vessel cooled by cooling water where weak solution absorbs low-pressure refrigerant vapor from the evaporator to form a strong solution."
+        },
+        {
+          "id": "MCAT8",
+          "type": "recall",
+          "ask": "Generator (in an absorption cycle)",
+          "reveal": "The heat exchanger where external heat ($Q_G$) boils off high-pressure refrigerant vapor from the strong solution, leaving weak solution behind."
+        },
+        {
+          "id": "MCAT9",
+          "type": "recall",
+          "ask": "Regenerator (solution heat exchanger)",
+          "reveal": "A heat exchanger in an absorption cycle that partially preheats the strong solution entering the generator using heat from the hot weak solution returning to the absorber."
+        },
+        {
+          "id": "MCAT10",
+          "type": "recall",
+          "ask": "Analyzer and rectifier (dephlegmator)",
+          "reveal": "The analyzer sits above the generator to begin separating water vapor from ammonia vapor; the rectifier is cooled downstream to perform the final removal of water vapor before the condenser."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "MCAC1",
+          "type": "recall",
+          "ask": "Why does a single-stage compressor suffer across a large temperature lift, and how does two-stage flash intercooling help?",
+          "reveal": "A large lift causes a high pressure ratio (low volumetric efficiency and high discharge temperature) and heavy throttling losses. Two-stage flash intercooling lowers each stage's pressure ratio, cuts total work, and removes flash vapor before the evaporator."
+        },
+        {
+          "id": "MCAC2",
+          "type": "recall",
+          "ask": "How does a multi-stage vapor-compression system differ from a cascade refrigeration system in refrigerant choice?",
+          "reveal": "A multi-stage system circulates the same refrigerant through both compressors, whereas a closed cascade system separates the loops at a cascade condenser so two different refrigerants can match their respective temperature ranges."
+        },
+        {
+          "id": "MCAC3",
+          "type": "recall",
+          "ask": "In what temperature ranges are cascade refrigeration systems used versus specialized cryogenic cycles?",
+          "reveal": "Cascade systems cool objects below $-46\\ ^\\circ\\text{C}$ down to about $-100\\ ^\\circ\\text{C}$, while cryogenic temperatures from $-250\\ ^\\circ\\text{F}$ to $-459\\ ^\\circ\\text{F}$ (about $-157\\ ^\\circ\\text{C}$ to $-273\\ ^\\circ\\text{C}$) require specialized cryogenic cycles."
+        },
+        {
+          "id": "MCAC4",
+          "type": "recall",
+          "ask": "Why is air-cycle refrigeration used in aircraft, and why does it use an expander turbine instead of a throttling valve?",
+          "reveal": "Air-cycle hardware is lightweight and compact for aircraft cabins. Because air stays a single-phase gas, work-producing expansion in a turbine produces a sharp temperature drop and recovers shaft work ($W_{\\text{net}} = W_C - W_E$)."
+        },
+        {
+          "id": "MCAC5",
+          "type": "recall",
+          "ask": "Why can a steam-jet vacuum refrigeration system not provide sub-zero cooling?",
+          "reveal": "Water is the refrigerant, and it freezes at $0\\ ^\\circ\\text{C}$, limiting chilled-water operation to temperatures above freezing (typically $4\\ ^\\circ\\text{C}$ to $10\\ ^\\circ\\text{C}$)."
+        },
+        {
+          "id": "MCAC6",
+          "type": "recall",
+          "ask": "Identify the refrigerant, absorbent, and rectifier requirement for $\\text{NH}_3$-$\\text{H}_2\\text{O}$ versus $\\text{H}_2\\text{O}$-LiBr absorption systems.",
+          "reveal": "In $\\text{NH}_3$-$\\text{H}_2\\text{O}$, ammonia is the refrigerant, water is the absorbent, and an analyzer plus rectifier are needed to strip water vapor. In $\\text{H}_2\\text{O}$-LiBr, water is the refrigerant, LiBr is the non-volatile absorbent, and no rectifier is needed."
+        },
+        {
+          "id": "MCAC7",
+          "type": "recall",
+          "ask": "What is the physical difference between an absorbent and an adsorbent?",
+          "reveal": "An absorbent takes gases or liquids into its bulk volume (such as liquid water absorbing ammonia), whereas an adsorbent binds them onto its solid surface (such as silica gel)."
+        },
+        {
+          "id": "MCAC8",
+          "type": "recall",
+          "ask": "What is the typical actual COP of a single-effect absorption system, and when is it economical?",
+          "reveal": "Actual COP is typically less than 1 (around $0.5$ to $0.8$), so it is economical mainly where low-cost waste heat, process steam, or solar heat is available and quiet operation is valued."
+        }
+      ]
+    }
+  ]
+}

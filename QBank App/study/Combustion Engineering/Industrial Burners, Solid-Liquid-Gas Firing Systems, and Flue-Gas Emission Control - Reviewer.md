@@ -3,6 +3,7 @@ type: reviewer
 area: Power and Industrial Plant Engineering
 subject: Combustion Engineering
 topic: "Combustion & flue gas analysis"
+drill: comb-industrial-burners-solid-liquid-gas
 board-subject: PIPE
 tags:
   - combustion-engineering

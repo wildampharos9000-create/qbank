@@ -2,12 +2,11 @@
 type: drill-set
 generated: drill_to_md
 drill: formula-sheet
-area: Power and Industrial Plant Engineering
+area: Power and Industrial Plant Engineering (PIPE)
 subject: Power Plant Engineering
 semester: 4th Year - 1st Semester
 topic: "Lessons 7 and 8"
 companion: "[[Geothermal Power Plants]]"
-board-subject: PIPE
 tags:
   - drill
 ---

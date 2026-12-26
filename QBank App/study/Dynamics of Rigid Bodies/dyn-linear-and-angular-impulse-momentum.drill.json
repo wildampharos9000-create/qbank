@@ -1,0 +1,883 @@
+{
+  "id": "dyn-linear-and-angular-impulse-momentum",
+  "title": "Linear and Angular Impulse, Momentum, and Impact (Coefficient of Restitution)",
+  "lesson": "Linear and Angular Impulse, Momentum, and Impact (Coefficient of Restitution)",
+  "subject": "Dynamics of Rigid Bodies",
+  "reviewer": "Linear and Angular Impulse, Momentum, and Impact (Coefficient of Restitution) - Reviewer",
+  "solvingGuide": "## Spot it\n- Short contact time $\\Delta t$, stopping force, or $F(t)$ graph: linear impulse-momentum ($I = F_{\\text{avg}}\\Delta t = m\\Delta v$).\n- Head-on collision with $e$, coupling, recoil, or barges in still water: 1D momentum conservation, restitution $e$, or CM invariance.\n- Bullet into hanging block or bouncing ball dropped from $h_0$: two-stage ballistic pendulum or drop-rebound series ($h_n = e^{2n}h_0$).\n- Angled floor bounce or 2D collision of smooth spheres: oblique impact on $n$-$t$ axes.\n- Water jet on curved blade, ore on conveyor belt, or rocket burn rate: control-volume jet momentum or variable-mass equations.\n- Spinning turntable/clutch, rolling spool pulled for time $t$, or ball hitting a pivoted bar: angular impulse-momentum and eccentric impact.\n\n## 3-Minute Steps\n1. Pick positive axes and assign explicit $+$ and $-$ signs to every velocity (rebounds flip sign).\n2. In English units, convert speed to ft/s and divide weight in $\\text{lb}_f$ or $\\text{lb}_m$ by $g_c = 32.2\\ \\text{ft/s}^2$ for slugs (weights cancel only in pure ratio/conservation equations).\n3. For 1D direct impact, write $m_A v_{A1} + m_B v_{B1} = m_A v_{A2} + m_B v_{B2}$ and $v_{B2} = v_{A2} + e(v_{A1} - v_{B1})$, then solve simultaneously.\n4. For 2D smooth oblique impact, freeze both $t$-components and run 1D impact strictly along the normal $n$-axis.\n5. For rolling spools, take angular impulse-momentum about contact point $C$ ($I_C = I_G + mR^2$) to bypass unknown static friction.\n6. For eccentric impact on a pivoted bar, conserve angular momentum about pivot $O$ and apply $e$ at contact point $C$ ($v_C = d\\omega_2$).\n\n## Traps\n- Never subtract magnitudes on a rebound: $\\Delta v = v_2 - (-v_1) = v_2 + v_1$.\n- Never forget $g_c = 32.2$ when computing English momentum or force.\n- Never equate bullet KE directly to block PE in a ballistic pendulum (impact is plastic, losing $\\frac{M}{m_b+M}$ of KE).\n- Never use $e = h_1/h_0$ instead of $e = \\sqrt{h_1/h_0}$, and never mix floor angles ($e = \\tan\\theta\\cot\\beta$) with normal angles ($e = \\tan\\alpha_1/\\tan\\alpha_2$).\n- Never use single-vane flow $\\dot{m}_{\\text{rel}} = \\rho A(v_j - u)$ on a Pelton bucket series (which intercepts full $\\dot{m} = \\rho A v_j$).\n- Never conserve linear momentum on a pivoted bar during eccentric impact (the pin exerts $\\int O_x\\,dt$ unless $d = q$).\n\n## Sanity check\n- Total linear momentum after any isolated collision must match before, and $T_2 \\le T_1$.\n- For $e < 1$ on a smooth floor, rebound angle from the floor must satisfy $\\theta < \\beta$ and $v_2 < v_1$.\n- Center of percussion $q = I_O/(m\\bar{r})$ always lies below $G$ ($q > \\bar{r}$; for a uniform end-pivoted rod, $q = \\frac{2}{3}L$).",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "IMPF1",
+          "type": "recall",
+          "ask": "Linear momentum, linear impulse, and the Principle of Linear Impulse and Momentum (including English $g_c$ form)",
+          "reveal": "$$\\mathbf{L} = m\\mathbf{v} = \\frac{W}{g}\\mathbf{v}, \\qquad \\mathbf{I} = \\int_{t_1}^{t_2} \\mathbf{F}\\,dt = \\mathbf{F}_{\\text{avg}}\\,\\Delta t, \\qquad m\\mathbf{v}_1 + \\sum \\int_{t_1}^{t_2} \\mathbf{F}\\,dt = m\\mathbf{v}_2$$ with units $\\text{N}\\cdot\\text{s}$ ($\\text{kg}\\cdot\\text{m/s}$) in SI and $\\text{lb}_f\\cdot\\text{s}$ in English (divide $\\text{lb}_m$ or $\\text{lb}_f$ by $g_c = 32.2\\ \\text{ft/s}^2$)."
+        },
+        {
+          "id": "IMPF2",
+          "type": "recall",
+          "ask": "Conservation of linear momentum for a system of particles and center-of-mass invariance from rest",
+          "reveal": "$$\\sum m_i \\mathbf{v}_{i1} = \\sum m_i \\mathbf{v}_{i2} \\quad (\\text{when } \\sum \\int \\mathbf{F}_{\\text{ext}}\\,dt = \\mathbf{0}), \\qquad m_1 \\Delta x_1 + m_2 \\Delta x_2 = 0$$ Weights $W_i$ may replace $m_i$ directly in both equations because $g$ cancels."
+        },
+        {
+          "id": "IMPF3",
+          "type": "recall",
+          "ask": "Common velocity $v_c$, phase impulses, and coefficient of restitution $e$ in direct central impact",
+          "reveal": "$$v_c = \\frac{m_A v_{A1} + m_B v_{B1}}{m_A + m_B}, \\qquad e = \\frac{\\int R\\,dt}{\\int P\\,dt} = \\frac{v_{B2} - v_{A2}}{v_{A1} - v_{B1}}$$ where $\\int P\\,dt = m_A(v_{A1} - v_c)$ is the deformation impulse, $\\int R\\,dt = m_A(v_c - v_{A2})$ is the restitution impulse, and $0 \\le e \\le 1$."
+        },
+        {
+          "id": "IMPF4",
+          "type": "recall",
+          "ask": "Closed-form kinetic energy dissipated $\\Delta T_{\\text{loss}}$ in a 1D direct central impact",
+          "reveal": "$$\\Delta T_{\\text{loss}} = T_1 - T_2 = \\frac{1}{2}\\frac{m_A m_B}{m_A + m_B}(1 - e^2)(v_{A1} - v_{B1})^2$$ Zero when $e = 1$ (elastic) and maximum when $e = 0$ (perfectly plastic)."
+        },
+        {
+          "id": "IMPF5",
+          "type": "recall",
+          "ask": "Two-stage ballistic pendulum equations (post-impact speed $v_f$, vertical rise $h$, and maximum swing angle $\\theta_{\\max}$)",
+          "reveal": "$$v_f = \\frac{m_b v_b}{m_b + M} = \\frac{W_b v_b}{W_b + W_{\\text{blk}} }, \\qquad h = \\frac{v_f^2}{2g}, \\qquad \\cos\\theta_{\\max} = 1 - \\frac{h}{L}$$ Fractional KE lost during impact is $\\frac{M}{m_b + M}$."
+        },
+        {
+          "id": "IMPF6",
+          "type": "recall",
+          "ask": "Drop-and-rebound on a fixed floor: $e$, $n$-th bounce height $h_n$, total distance $S_{\\text{total}}$, and total time $t_{\\text{total}}$",
+          "reveal": "$$e = \\sqrt{\\frac{h_1}{h_0}}, \\qquad h_n = e^{2n}h_0, \\qquad S_{\\text{total}} = h_0\\frac{1 + e^2}{1 - e^2}, \\qquad t_{\\text{total}} = \\sqrt{\\frac{2h_0}{g}}\\,\\frac{1 + e}{1 - e}$$"
+        },
+        {
+          "id": "IMPF7",
+          "type": "recall",
+          "ask": "Smooth 2D oblique impact tangential rules and smooth-floor rebound angle formulas (floor vs. normal conventions)",
+          "reveal": "$$(v_{A2})_t = (v_{A1})_t, \\qquad (v_{B2})_t = (v_{B1})_t$$ Smooth floor rebound: $e = \\tan\\theta\\cot\\beta = \\frac{\\tan\\theta}{\\tan\\beta}$ (angles $\\beta, \\theta$ from the floor) or $e = \\frac{\\tan\\alpha_1}{\\tan\\alpha_2}$ (angles $\\alpha_1, \\alpha_2$ from the normal)."
+        },
+        {
+          "id": "IMPF8",
+          "type": "recall",
+          "ask": "Steady fluid-jet force on a vane, comparing single moving vane vs. Pelton bucket series",
+          "reveal": "$$\\mathbf{F}_{\\text{on vane}} = \\dot{m}(\\mathbf{v}_{\\text{in}} - \\mathbf{v}_{\\text{out}}), \\qquad F_x = \\dot{m}_{\\text{eff}}(v_j - u)(1 - \\cos\\theta_{\\text{def}})$$ Single moving vane uses $\\dot{m}_{\\text{rel}} = \\rho A(v_j - u)$ (max power at $u = v_j/3$); Pelton bucket series uses full $\\dot{m} = \\rho A v_j$ (max power at $u = v_j/2$)."
+        },
+        {
+          "id": "IMPF9",
+          "type": "recall",
+          "ask": "Conveyor-belt mass accretion force/power and vertical Tsiolkovsky rocket equation with gravity loss",
+          "reveal": "Conveyor: $F = \\dot{m}_{\\text{in}} v$, $P = \\dot{m}_{\\text{in}} v^2$ (half to KE, half to slip heat). Rocket: $$T = \\dot{m}_e v_e, \\qquad v_{\\text{burnout}} = v_0 + v_e\\ln\\!\\left(\\frac{m_0}{m_f}\\right) - g t_b$$ where $t_b = (m_0 - m_f)/\\dot{m}_e$."
+        },
+        {
+          "id": "IMPF10",
+          "type": "recall",
+          "ask": "Particle angular momentum $\\mathbf{H}_O$, Principle of Angular Impulse and Momentum, and central-force conservation",
+          "reveal": "$$\\mathbf{H}_O = \\mathbf{r} \\times m\\mathbf{v} \\quad (\\text{2D: } H_O = d\\,mv = mrv\\sin\\phi), \\qquad (\\mathbf{H}_O)_1 + \\sum \\int_{t_1}^{t_2} \\mathbf{M}_O\\,dt = (\\mathbf{H}_O)_2$$ Under central force ($\\sum \\mathbf{M}_O = \\mathbf{0}$): $r_1 v_1 \\sin\\phi_1 = r_2 v_2 \\sin\\phi_2$."
+        },
+        {
+          "id": "IMPF11",
+          "type": "recall",
+          "ask": "Planar rigid-body angular momentum about $G$, fixed pivot $O$, arbitrary point $P$, and rolling contact point $C$",
+          "reveal": "$$H_G = I_G\\omega, \\qquad H_O = I_O\\omega, \\qquad H_P = I_G\\omega + m v_G d, \\qquad H_C = I_C\\omega = (I_G + mR^2)\\omega$$ For pure rolling without slipping, $I_C\\omega_1 + \\sum \\int M_C\\,dt = I_C\\omega_2$ bypasses static friction $F_f$."
+        },
+        {
+          "id": "IMPF12",
+          "type": "recall",
+          "ask": "Eccentric impact on a stationary pivoted rigid body ($\\omega_2$, $v_{s2}$), center of percussion $q$, and pin impulse ratio",
+          "reveal": "$$\\omega_2 = \\frac{m_s v_{s1} d(1 + e)}{I_O + m_s d^2}, \\qquad v_{s2} = d\\omega_2 - e v_{s1}, \\qquad q = \\frac{I_O}{m\\bar{r}} = \\bar{r} + \\frac{k_G^2}{\\bar{r}}, \\qquad \\frac{\\int O_x\\,dt}{\\int F\\,dt} = \\frac{d}{q} - 1$$ For a uniform end-pivoted slender rod of length $L$, $q = \\frac{2}{3}L$."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "IMPP1",
+          "type": "numeric",
+          "vars": {
+            "m": {
+              "min": 900,
+              "max": 1800,
+              "step": 100
+            },
+            "v1": {
+              "min": 14,
+              "max": 26,
+              "step": 2
+            },
+            "Fmax": {
+              "min": 6,
+              "max": 14,
+              "step": 1
+            },
+            "t1": {
+              "pick": [
+                0.3,
+                0.4,
+                0.5,
+                0.6
+              ]
+            },
+            "t2": {
+              "pick": [
+                0.6,
+                0.8,
+                1.0,
+                1.2
+              ]
+            }
+          },
+          "calc": {
+            "ttot": "2*t1 + t2",
+            "I_kNs": "Fmax*(t1 + t2)",
+            "v2": "v1 - (I_kNs*1000)/m",
+            "Favg": "I_kNs/ttot"
+          },
+          "ensure": [
+            "v2 > 2.0",
+            "v2 < v1 - 2.0"
+          ],
+          "stem": "A {{m}} kg vehicle moving at {{v1:1}} m/s applies a braking force that ramps linearly from 0 to {{Fmax:1}} kN in {{t1:2}} s, stays constant at {{Fmax:1}} kN for {{t2:2}} s, and drops linearly back to 0 in {{t1:2}} s.",
+          "parts": [
+            {
+              "ask": "Find the total braking impulse in $\\text{kN}\\cdot\\text{s}$.",
+              "hint": "Compute the trapezoidal area under $F(t)$: $I = \\frac{1}{2}F_{\\max} t_1 + F_{\\max} t_2 + \\frac{1}{2}F_{\\max} t_1 = F_{\\max}(t_1 + t_2)$.",
+              "work": "$I = ({{Fmax:1}}\\text{ kN})({{t1:2}} + {{t2:2}})\\text{ s} = {{I_kNs:2}}\\text{ kN}\\cdot\\text{s}$",
+              "answers": [
+                {
+                  "label": "I",
+                  "value": "I_kNs",
+                  "unit": "kN*s",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the vehicle's final speed $v_2$ (m/s) and equivalent average braking force $F_{\\text{avg}}$ (kN) over the {{ttot:2}} s interval.",
+              "hint": "$m v_1 - I = m v_2$ and $F_{\\text{avg}} = I / \\Delta t$.",
+              "work": "$v_2 = {{v1:1}} - \\frac{({{I_kNs:2}})(1000)}{ {{m}} } = {{v2:2}}\\text{ m/s}$, $F_{\\text{avg}} = \\frac{ {{I_kNs:2}} }{ {{ttot:2}} } = {{Favg:2}}\\text{ kN}$",
+              "answers": [
+                {
+                  "label": "v2",
+                  "value": "v2",
+                  "unit": "m/s",
+                  "dp": 2
+                },
+                {
+                  "label": "Favg",
+                  "value": "Favg",
+                  "unit": "kN",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "IMPP2",
+          "type": "numeric",
+          "vars": {
+            "mA": {
+              "min": 2,
+              "max": 7,
+              "step": 0.5
+            },
+            "mB": {
+              "min": 3,
+              "max": 8,
+              "step": 0.5
+            },
+            "vA1": {
+              "min": 5,
+              "max": 12,
+              "step": 1
+            },
+            "vB1_mag": {
+              "min": 1,
+              "max": 6,
+              "step": 1
+            },
+            "e": {
+              "pick": [
+                0.45,
+                0.55,
+                0.65,
+                0.75,
+                0.85
+              ]
+            }
+          },
+          "calc": {
+            "vB1": "-vB1_mag",
+            "vc": "(mA*vA1 + mB*vB1)/(mA + mB)",
+            "vrel": "vA1 - vB1",
+            "vA2": "(mA*vA1 + mB*vB1 - mB*e*vrel)/(mA + mB)",
+            "vB2": "vA2 + e*vrel",
+            "Idef": "mA*(vA1 - vc)",
+            "dT": "0.5*(mA*mB/(mA + mB))*(1 - e^2)*vrel^2"
+          },
+          "ensure": [
+            "abs(vA2) > 0.2",
+            "abs(vc) > 0.2",
+            "dT > 5"
+          ],
+          "stem": "Sphere $A$ ($m_A = {{mA:1}}$ kg) moves rightward at $v_{A1} = +{{vA1:1}}$ m/s and collides head-on with sphere $B$ ($m_B = {{mB:1}}$ kg) moving leftward at $v_{B1} = -{{vB1_mag:1}}$ m/s. The coefficient of restitution is $e = {{e:2}}$. Take rightward as positive.",
+          "parts": [
+            {
+              "ask": "Find the common velocity $v_c$ at maximum deformation and the post-impact velocities $v_{A2}$ and $v_{B2}$ in m/s.",
+              "hint": "$v_c = (m_A v_{A1} + m_B v_{B1})/(m_A + m_B)$, then solve $m_A v_{A2} + m_B v_{B2} = (m_A + m_B)v_c$ with $v_{B2} - v_{A2} = e(v_{A1} - v_{B1})$.",
+              "work": "$v_c = \\frac{({{mA:1}})({{vA1:1}}) + ({{mB:1}})(-{{vB1_mag:1}})}{ {{mA:1}} + {{mB:1}} } = {{vc:2}}\\text{ m/s}$; $v_{A2} = {{vA2:2}}\\text{ m/s}$, $v_{B2} = {{vB2:2}}\\text{ m/s}$",
+              "answers": [
+                {
+                  "label": "vc",
+                  "value": "vc",
+                  "unit": "m/s",
+                  "dp": 2,
+                  "neg": true
+                },
+                {
+                  "label": "vA2",
+                  "value": "vA2",
+                  "unit": "m/s",
+                  "dp": 2,
+                  "neg": true
+                },
+                {
+                  "label": "vB2",
+                  "value": "vB2",
+                  "unit": "m/s",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the deformation impulse $\\int P\\,dt$ on sphere $A$ ($\\text{N}\\cdot\\text{s}$) and the kinetic energy lost $\\Delta T_{\\text{loss}}$ (J).",
+              "hint": "$\\int P\\,dt = m_A(v_{A1} - v_c)$ and $\\Delta T_{\\text{loss}} = \\frac{1}{2}\\frac{m_A m_B}{m_A + m_B}(1 - e^2)(v_{A1} - v_{B1})^2$.",
+              "work": "$\\int P\\,dt = ({{mA:1}})({{vA1:1}} - {{vc:2}}) = {{Idef:2}}\\text{ N}\\cdot\\text{s}$; $\\Delta T_{\\text{loss}} = {{dT:2}}\\text{ J}$",
+              "answers": [
+                {
+                  "label": "Idef",
+                  "value": "Idef",
+                  "unit": "N*s",
+                  "dp": 2
+                },
+                {
+                  "label": "dT",
+                  "value": "dT",
+                  "unit": "J",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "IMPP3",
+          "type": "numeric",
+          "vars": {
+            "Wb": {
+              "pick": [
+                3,
+                4,
+                5,
+                6,
+                8
+              ]
+            },
+            "vb": {
+              "min": 240,
+              "max": 420,
+              "step": 20
+            },
+            "Wblk": {
+              "min": 350,
+              "max": 700,
+              "step": 50
+            },
+            "L": {
+              "pick": [
+                1.4,
+                1.6,
+                1.8,
+                2.0,
+                2.4
+              ]
+            }
+          },
+          "calc": {
+            "g": "9.81",
+            "vf": "Wb*vb/(Wb + Wblk)",
+            "h": "vf^2/(2*g)",
+            "theta_max": "acos(1 - h/L)*180/pi",
+            "pct_loss": "100*Wblk/(Wb + Wblk)"
+          },
+          "ensure": [
+            "h/L > 0.08",
+            "h/L < 0.85"
+          ],
+          "stem": "A {{Wb:1}} N bullet fired horizontally at {{vb}} m/s embeds into a {{Wblk}} N wooden block hanging at rest from a {{L:2}} m rope ($g = 9.81\\ \\text{m/s}^2$).",
+          "parts": [
+            {
+              "ask": "Find the common post-impact velocity $v_f$ (m/s) and the maximum vertical rise $h$ (m) of the block.",
+              "hint": "Stage 1 (momentum): $v_f = W_b v_b / (W_b + W_{\\text{blk}})$. Stage 2 (energy): $h = v_f^2 / (2g)$.",
+              "work": "$v_f = \\frac{({{Wb:1}})({{vb}})}{ {{Wb:1}} + {{Wblk}} } = {{vf:3}}\\text{ m/s}$, $h = \\frac{({{vf:3}})^2}{2(9.81)} = {{h:4}}\\text{ m}$",
+              "answers": [
+                {
+                  "label": "vf",
+                  "value": "vf",
+                  "unit": "m/s",
+                  "dp": 2
+                },
+                {
+                  "label": "h",
+                  "value": "h",
+                  "unit": "m",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the maximum swing angle $\\theta_{\\max}$ (deg) and the percentage of initial kinetic energy lost during impact.",
+              "hint": "$\\cos\\theta_{\\max} = 1 - h/L$ and fractional KE lost $= W_{\\text{blk}}/(W_b + W_{\\text{blk}})$.",
+              "work": "$\\theta_{\\max} = \\cos^{-1}\\left(1 - \\frac{ {{h:4}} }{ {{L:2}} }\\right) = {{theta_max:1}}^\\circ$; $\\%\\text{loss} = \\frac{ {{Wblk}} }{ {{Wb:1}} + {{Wblk}} }\\times 100 = {{pct_loss:2}}\\%$",
+              "answers": [
+                {
+                  "label": "theta_max",
+                  "value": "theta_max",
+                  "unit": "deg",
+                  "dp": 1
+                },
+                {
+                  "label": "KE_loss",
+                  "value": "pct_loss",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "IMPP4",
+          "type": "numeric",
+          "vars": {
+            "h0": {
+              "min": 1.5,
+              "max": 4.5,
+              "step": 0.25
+            },
+            "e": {
+              "min": 0.55,
+              "max": 0.85,
+              "step": 0.05
+            }
+          },
+          "calc": {
+            "g": "9.81",
+            "h1": "e^2 * h0",
+            "h3": "e^6 * h0",
+            "Stot": "h0 * (1 + e^2)/(1 - e^2)",
+            "ttot": "sqrt(2*h0/g) * (1 + e)/(1 - e)"
+          },
+          "ensure": [
+            "h3 > 0.05",
+            "Stot < 60"
+          ],
+          "stem": "A steel ball is dropped from rest at height $h_0 = {{h0:2}}$ m onto a heavy horizontal steel plate with coefficient of restitution $e = {{e:2}}$ ($g = 9.81\\ \\text{m/s}^2$).",
+          "parts": [
+            {
+              "ask": "Find the rebound heights $h_1$ after the 1st bounce and $h_3$ after the 3rd bounce in meters.",
+              "hint": "$h_n = e^{2n} h_0$.",
+              "work": "$h_1 = ({{e:2}})^2({{h0:2}}) = {{h1:3}}\\text{ m}$, $h_3 = ({{e:2}})^6({{h0:2}}) = {{h3:3}}\\text{ m}$",
+              "answers": [
+                {
+                  "label": "h1",
+                  "value": "h1",
+                  "unit": "m",
+                  "dp": 3
+                },
+                {
+                  "label": "h3",
+                  "value": "h3",
+                  "unit": "m",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the total vertical distance $S_{\\text{total}}$ (m) traveled and total elapsed time $t_{\\text{total}}$ (s) before coming to rest.",
+              "hint": "$S_{\\text{total}} = h_0\\frac{1+e^2}{1-e^2}$ and $t_{\\text{total}} = \\sqrt{\\frac{2h_0}{g}}\\frac{1+e}{1-e}$.",
+              "work": "$S_{\\text{total}} = {{h0:2}}\\frac{1 + ({{e:2}})^2}{1 - ({{e:2}})^2} = {{Stot:2}}\\text{ m}$, $t_{\\text{total}} = \\sqrt{\\frac{2({{h0:2}})}{9.81}}\\frac{1 + {{e:2}} }{1 - {{e:2}} } = {{ttot:2}}\\text{ s}$",
+              "answers": [
+                {
+                  "label": "S_total",
+                  "value": "Stot",
+                  "unit": "m",
+                  "dp": 2
+                },
+                {
+                  "label": "t_total",
+                  "value": "ttot",
+                  "unit": "s",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "IMPP5",
+          "type": "numeric",
+          "vars": {
+            "v1": {
+              "min": 10,
+              "max": 24,
+              "step": 1
+            },
+            "beta": {
+              "min": 25,
+              "max": 60,
+              "step": 5
+            },
+            "e": {
+              "min": 0.5,
+              "max": 0.85,
+              "step": 0.05
+            }
+          },
+          "calc": {
+            "v2t": "v1 * cosd(beta)",
+            "v2n": "e * v1 * sind(beta)",
+            "theta": "atan(e * tand(beta)) * 180 / pi",
+            "v2": "sqrt(v2t^2 + v2n^2)"
+          },
+          "ensure": [
+            "theta < beta",
+            "v2 < v1"
+          ],
+          "stem": "A smooth ball is thrown toward a smooth horizontal floor at $v_1 = {{v1:1}}$ m/s making an angle $\\beta = {{beta}}^\\circ$ with the horizontal floor. The coefficient of restitution is $e = {{e:2}}$.",
+          "parts": [
+            {
+              "ask": "Find the rebound angle $\\theta$ measured from the horizontal floor in degrees.",
+              "hint": "For floor-referenced angles, $\\tan\\theta = e\\tan\\beta$.",
+              "work": "$\\theta = \\tan^{-1}({{e:2}}\\tan {{beta}}^\\circ) = {{theta:2}}^\\circ$",
+              "answers": [
+                {
+                  "label": "theta",
+                  "value": "theta",
+                  "unit": "deg",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the rebound speed $v_2$ in m/s.",
+              "hint": "$(v_2)_t = v_1\\cos\\beta$, $(v_2)_n = e v_1\\sin\\beta$, and $v_2 = \\sqrt{(v_2)_t^2 + (v_2)_n^2}$.",
+              "work": "$(v_2)_t = {{v2t:2}}\\text{ m/s}$, $(v_2)_n = {{v2n:2}}\\text{ m/s}$, $v_2 = \\sqrt{({{v2t:2}})^2 + ({{v2n:2}})^2} = {{v2:2}}\\text{ m/s}$",
+              "answers": [
+                {
+                  "label": "v2",
+                  "value": "v2",
+                  "unit": "m/s",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "IMPP6",
+          "type": "numeric",
+          "vars": {
+            "d_mm": {
+              "pick": [
+                30,
+                35,
+                40,
+                45,
+                50
+              ]
+            },
+            "vj": {
+              "min": 22,
+              "max": 40,
+              "step": 2
+            },
+            "ang": {
+              "pick": [
+                120,
+                135,
+                150,
+                160,
+                165
+              ]
+            },
+            "u": {
+              "min": 8,
+              "max": 18,
+              "step": 2
+            }
+          },
+          "calc": {
+            "rho": "1000",
+            "A": "pi * (d_mm/1000)^2 / 4",
+            "mdot": "rho * A * vj",
+            "Fx_stat": "mdot * vj * (1 - cosd(ang))",
+            "Fy_stat": "-mdot * vj * sind(ang)",
+            "vrel": "vj - u",
+            "Fx_pelton": "mdot * vrel * (1 - cosd(ang))",
+            "P_kW": "Fx_pelton * u / 1000"
+          },
+          "ensure": [
+            "u <= 0.70 * vj",
+            "u >= 0.25 * vj"
+          ],
+          "stem": "A horizontal water jet ($\\rho = 1{,}000\\ \\text{kg/m}^3$) of diameter $d = {{d_mm}}$ mm and speed $v_j = {{vj:1}}$ m/s strikes a smooth curved vane that deflects the stream through ${{ang}}^\\circ$ from the $+x$ direction ($+x$ rightward, $+y$ upward).",
+          "parts": [
+            {
+              "ask": "For a stationary vane, find the horizontal force $F_x$ and vertical force $F_y$ (in N) exerted by the jet on the vane.",
+              "hint": "$\\dot{m} = \\rho A v_j$, $F_x = \\dot{m} v_j(1 - \\cos\\theta_{\\text{def}})$, and $F_y = -\\dot{m} v_j\\sin\\theta_{\\text{def}}$.",
+              "work": "$\\dot{m} = {{mdot:2}}\\text{ kg/s}$; $F_x = ({{mdot:2}})({{vj:1}})(1 - \\cos {{ang}}^\\circ) = {{Fx_stat:1}}\\text{ N}$, $F_y = -({{mdot:2}})({{vj:1}})\\sin {{ang}}^\\circ = {{Fy_stat:1}}\\text{ N}$",
+              "answers": [
+                {
+                  "label": "Fx",
+                  "value": "Fx_stat",
+                  "unit": "N",
+                  "dp": 1
+                },
+                {
+                  "label": "Fy",
+                  "value": "Fy_stat",
+                  "unit": "N",
+                  "dp": 1,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "If the jet drives a series of Pelton buckets moving at $u = {{u:1}}$ m/s in the $+x$ direction, find the horizontal thrust $F_{x,\\text{series}}$ (N) and mechanical power $P$ (kW).",
+              "hint": "A bucket series intercepts full $\\dot{m} = \\rho A v_j$: $F_x = \\dot{m}(v_j - u)(1 - \\cos\\theta_{\\text{def}})$ and $P = F_x u$.",
+              "work": "$v_{\\text{rel}} = {{vrel:1}}\\text{ m/s}$; $F_{x,\\text{series}} = ({{mdot:2}})({{vrel:1}})(1 - \\cos {{ang}}^\\circ) = {{Fx_pelton:1}}\\text{ N}$; $P = {{Fx_pelton:1}}({{u:1}})/1000 = {{P_kW:2}}\\text{ kW}$",
+              "answers": [
+                {
+                  "label": "Fx_series",
+                  "value": "Fx_pelton",
+                  "unit": "N",
+                  "dp": 1
+                },
+                {
+                  "label": "P",
+                  "value": "P_kW",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "IMPP7",
+          "type": "numeric",
+          "vars": {
+            "m0": {
+              "min": 3000,
+              "max": 6000,
+              "step": 500
+            },
+            "mf": {
+              "min": 800,
+              "max": 1600,
+              "step": 200
+            },
+            "mdot": {
+              "min": 40,
+              "max": 80,
+              "step": 5
+            },
+            "ve": {
+              "min": 1800,
+              "max": 2800,
+              "step": 100
+            }
+          },
+          "calc": {
+            "g": "9.81",
+            "T_kN": "mdot * ve / 1000",
+            "a0": "(mdot*ve - m0*g)/m0",
+            "tb": "(m0 - mf)/mdot",
+            "vb": "ve * ln(m0/mf) - g * tb"
+          },
+          "ensure": [
+            "m0 / mf >= 2.2",
+            "a0 > 4.0",
+            "vb > 800"
+          ],
+          "stem": "A vertical sounding rocket launches from rest with initial mass $m_0 = {{m0}}$ kg and dry structure mass $m_f = {{mf}}$ kg. Its engine burns propellant at $\\dot{m}_e = {{mdot}}$ kg/s with relative exhaust speed $v_e = {{ve}}$ m/s. Neglect drag ($g = 9.81\\ \\text{m/s}^2$).",
+          "parts": [
+            {
+              "ask": "Find the rocket thrust $T$ (kN) and initial upward acceleration $a_0$ ($\\text{m/s}^2$) at liftoff.",
+              "hint": "$T = \\dot{m}_e v_e$ and $a_0 = (T - m_0 g)/m_0$.",
+              "work": "$T = ({{mdot}})({{ve}})/1000 = {{T_kN:1}}\\text{ kN}$; $a_0 = \\frac{({{T_kN:1}})(1000) - ({{m0}})(9.81)}{ {{m0}} } = {{a0:2}}\\text{ m/s}^2$",
+              "answers": [
+                {
+                  "label": "T",
+                  "value": "T_kN",
+                  "unit": "kN",
+                  "dp": 1
+                },
+                {
+                  "label": "a0",
+                  "value": "a0",
+                  "unit": "m/s^2",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the burn duration $t_b$ (s) and the burnout velocity $v_{\\text{burnout}}$ (m/s).",
+              "hint": "$t_b = (m_0 - m_f)/\\dot{m}_e$ and $v_{\\text{burnout}} = v_e\\ln(m_0/m_f) - g t_b$.",
+              "work": "$t_b = \\frac{ {{m0}} - {{mf}} }{ {{mdot}} } = {{tb:1}}\\text{ s}$; $v_{\\text{burnout}} = {{ve}}\\ln\\left(\\frac{ {{m0}} }{ {{mf}} }\\right) - 9.81({{tb:1}}) = {{vb:1}}\\text{ m/s}$",
+              "answers": [
+                {
+                  "label": "tb",
+                  "value": "tb",
+                  "unit": "s",
+                  "dp": 1
+                },
+                {
+                  "label": "v_burnout",
+                  "value": "vb",
+                  "unit": "m/s",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "IMPP8",
+          "type": "numeric",
+          "vars": {
+            "mb": {
+              "min": 4,
+              "max": 10,
+              "step": 1
+            },
+            "L": {
+              "pick": [
+                0.9,
+                1.0,
+                1.2,
+                1.5,
+                1.8
+              ]
+            },
+            "ms": {
+              "pick": [
+                0.3,
+                0.4,
+                0.5,
+                0.6,
+                0.8
+              ]
+            },
+            "vs1": {
+              "min": 10,
+              "max": 22,
+              "step": 2
+            },
+            "d_frac": {
+              "pick": [
+                0.5,
+                0.6,
+                0.75,
+                0.85,
+                0.95
+              ]
+            },
+            "e": {
+              "pick": [
+                0.4,
+                0.5,
+                0.6,
+                0.7,
+                0.8
+              ]
+            }
+          },
+          "calc": {
+            "d": "round(d_frac * L, 3)",
+            "rbar": "L / 2",
+            "IO": "mb * L^2 / 3",
+            "w2": "ms * vs1 * d * (1 + e) / (IO + ms * d^2)",
+            "vs2": "d * w2 - e * vs1",
+            "F_imp": "ms * (vs1 - vs2)",
+            "Ox_imp": "mb * rbar * w2 - F_imp",
+            "q": "2 * L / 3"
+          },
+          "ensure": [
+            "abs(vs2) > 0.3",
+            "abs(Ox_imp) > 0.1"
+          ],
+          "stem": "A uniform slender bar ($m_b = {{mb:1}}$ kg, $L = {{L:2}}$ m) hangs vertically at rest from a smooth top pin $O$. A ${{ms:2}}$ kg steel ball moving horizontally rightward at $v_{s1} = {{vs1:1}}$ m/s strikes the bar at $d = {{d:3}}$ m below $O$ with $e = {{e:2}}$ ($+x$ rightward, CCW about $O$ positive).",
+          "parts": [
+            {
+              "ask": "Find the bar's post-impact angular velocity $\\omega_2$ (rad/s) and the ball's post-impact velocity $v_{s2}$ (m/s).",
+              "hint": "$I_O = \\frac{1}{3}m_b L^2$, $\\omega_2 = \\frac{m_s v_{s1} d(1+e)}{I_O + m_s d^2}$, and $v_{s2} = d\\omega_2 - e v_{s1}$.",
+              "work": "$I_O = {{IO:3}}\\text{ kg}\\cdot\\text{m}^2$; $\\omega_2 = \\frac{({{ms:2}})({{vs1:1}})({{d:3}})(1+{{e:2}})}{ {{IO:3}} + ({{ms:2}})({{d:3}})^2} = {{w2:3}}\\text{ rad/s}$; $v_{s2} = ({{d:3}})({{w2:3}}) - ({{e:2}})({{vs1:1}}) = {{vs2:3}}\\text{ m/s}$",
+              "answers": [
+                {
+                  "label": "w2",
+                  "value": "w2",
+                  "unit": "rad/s",
+                  "dp": 2
+                },
+                {
+                  "label": "vs2",
+                  "value": "vs2",
+                  "unit": "m/s",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the horizontal pin impulse $\\int O_x\\,dt$ ($\\text{N}\\cdot\\text{s}$) on the bar and the center of percussion distance $q$ (m) from pin $O$.",
+              "hint": "$\\int F\\,dt = m_s(v_{s1} - v_{s2})$, $\\int O_x\\,dt = m_b \\bar{r} \\omega_2 - \\int F\\,dt$, and $q = I_O/(m_b \\bar{r}) = \\frac{2}{3}L$.",
+              "work": "$\\int F\\,dt = {{F_imp:3}}\\text{ N}\\cdot\\text{s}$; $\\int O_x\\,dt = ({{mb:1}})({{rbar:3}})({{w2:3}}) - {{F_imp:3}} = {{Ox_imp:2}}\\text{ N}\\cdot\\text{s}$; $q = \\frac{2}{3}({{L:2}}) = {{q:3}}\\text{ m}$",
+              "answers": [
+                {
+                  "label": "Ox_imp",
+                  "value": "Ox_imp",
+                  "unit": "N*s",
+                  "dp": 2,
+                  "neg": true
+                },
+                {
+                  "label": "q",
+                  "value": "q",
+                  "unit": "m",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "IMPT1",
+          "type": "recall",
+          "ask": "Linear momentum ($\\mathbf{L}$ or $\\mathbf{P}$) and linear impulse ($\\mathbf{I}$)",
+          "reveal": "Linear momentum is mass times velocity ($\\mathbf{L} = m\\mathbf{v}$). Linear impulse is the time integral of a force ($\\mathbf{I} = \\int_{t_1}^{t_2} \\mathbf{F}\\,dt$), equal to the signed area under the $F(t)$ curve."
+        },
+        {
+          "id": "IMPT2",
+          "type": "recall",
+          "ask": "Impulsive force vs. non-impulsive force",
+          "reveal": "An impulsive force is a very large force acting over a brief instant ($\\Delta t \\approx 10^{-3}$ s) that produces a finite impulse (contact or blast force). A non-impulsive force is a moderate force (weight, light spring, drag) whose impulse $F\\Delta t$ vanishes as $\\Delta t \\to 0$."
+        },
+        {
+          "id": "IMPT3",
+          "type": "recall",
+          "ask": "Line of impact ($n$-axis) and plane of contact ($t$-axis)",
+          "reveal": "The line of impact ($n$-axis) is the common normal passing through the contact point perpendicular to the contacting surfaces; all impulsive contact forces act along $n$. The plane of contact ($t$-axis) is tangent to both surfaces and carries zero impulsive force when contact is smooth."
+        },
+        {
+          "id": "IMPT4",
+          "type": "recall",
+          "ask": "Direct central impact vs. oblique central impact",
+          "reveal": "Impact is central when both mass centers lie on the line of impact. It is direct when both initial velocities also lie along that line, and oblique when one or both initial velocities meet the line of impact at an angle."
+        },
+        {
+          "id": "IMPT5",
+          "type": "recall",
+          "ask": "Deformation phase and restitution phase of an impact",
+          "reveal": "During the deformation (compression) phase ($t_1$ to $t_c$), contact force $P(t)$ compresses both bodies until they share a common velocity $v_c$. During the restitution (recovery) phase ($t_c$ to $t_2$), restoring force $R(t)$ pushes them apart until separation."
+        },
+        {
+          "id": "IMPT6",
+          "type": "recall",
+          "ask": "Coefficient of restitution ($e$) and its three physical regimes",
+          "reveal": "The ratio of restitution impulse to deformation impulse ($0 \\le e \\le 1$): perfectly elastic ($e = 1$, KE conserved), inelastic ($0 < e < 1$, partial KE loss), and perfectly plastic ($e = 0$, bodies stick together at $v_c$ with maximum KE loss)."
+        },
+        {
+          "id": "IMPT7",
+          "type": "recall",
+          "ask": "Ballistic pendulum",
+          "reveal": "A hanging block that catches a high-speed projectile in two distinct stages: a perfectly plastic impact ($e = 0$) governed strictly by horizontal momentum conservation, followed by an upward swing governed strictly by mechanical energy conservation."
+        },
+        {
+          "id": "IMPT8",
+          "type": "recall",
+          "ask": "Single moving vane vs. Pelton bucket series in steady fluid-jet impact",
+          "reveal": "A single moving vane retreats from the nozzle and intercepts only the reduced flow $\\dot{m}_{\\text{rel}} = \\rho A(v_j - u)$, whereas a Pelton wheel's consecutive buckets intercept the full nozzle flow $\\dot{m} = \\rho A v_j$."
+        },
+        {
+          "id": "IMPT9",
+          "type": "recall",
+          "ask": "Angular momentum ($\\mathbf{H}_O$) and central-force motion",
+          "reveal": "Angular momentum is the moment of linear momentum about a reference point $O$ ($\\mathbf{H}_O = \\mathbf{r} \\times m\\mathbf{v}$). In central-force motion, every external force passes through $O$ ($\\sum \\mathbf{M}_O = \\mathbf{0}$), so $\\mathbf{H}_O$ is conserved."
+        },
+        {
+          "id": "IMPT10",
+          "type": "recall",
+          "ask": "Eccentric impact and center of percussion ($q$)",
+          "reveal": "Eccentric impact occurs when the line of impact misses the mass center of one or both colliding rigid bodies. The center of percussion ($q = I_O/(m\\bar{r})$) is the unique strike distance from pivot $O$ that produces zero horizontal impulsive pin reaction ($\\int O_x\\,dt = 0$)."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "IMPC1",
+          "type": "recall",
+          "ask": "When must you divide weight by $g_c = 32.2\\ \\text{ft/s}^2$ in English impulse-momentum problems, and when can weights replace masses directly?",
+          "reveal": "Always divide by $g_c = 32.2\\ \\text{ft/s}^2$ when computing actual momentum in $\\text{lb}_f\\cdot\\text{s}$ or impact force in $\\text{lb}_f$. Weights may replace masses directly only in pure conservation or CM-invariance ratios ($\\sum W_i v_{i1} = \\sum W_i v_{i2}$ or $\\sum W_i \\Delta x_i = 0$) where $g$ cancels from every term."
+        },
+        {
+          "id": "IMPC2",
+          "type": "recall",
+          "ask": "In a ballistic pendulum, why can you NOT equate the bullet's initial kinetic energy directly to the block's final potential energy?",
+          "reveal": "Because embedding is a perfectly plastic collision ($e = 0$) that dissipates a fraction $\\frac{M}{m_b + M}$ (often 95% to 99%) of the bullet's kinetic energy as heat and deformation. Mechanical energy is conserved only after impact during the upward swing."
+        },
+        {
+          "id": "IMPC3",
+          "type": "recall",
+          "ask": "For a perfectly elastic ($e = 1$) 1D impact against a stationary target ($v_{B1} = 0$), how does the striker behave when $m_A = m_B$, $m_A < m_B$, and $m_A > m_B$?",
+          "reveal": "For $m_A = m_B$, the striker stops dead and transfers all velocity to $B$. For $m_A < m_B$, the lighter striker rebounds backward ($v_{A2} < 0$). For $m_A > m_B$, the heavier striker keeps moving forward ($v_{A2} > 0$)."
+        },
+        {
+          "id": "IMPC4",
+          "type": "recall",
+          "ask": "In an oblique bounce off a smooth horizontal floor with $e < 1$, how do the floor-referenced angle $\\theta$ and normal-referenced angle $\\alpha_2$ compare with incoming angles $\\beta$ and $\\alpha_1$?",
+          "reveal": "The tangential component stays unchanged while the normal component shrinks by $e$, flattening the bounce closer to the floor. Therefore the floor angle shrinks ($\\theta < \\beta$) while the normal angle grows ($\\alpha_2 > \\alpha_1$)."
+        },
+        {
+          "id": "IMPC5",
+          "type": "recall",
+          "ask": "Why does a Pelton bucket series produce more power than a single moving vane at the same speed $u$, and what is the optimal $u/v_j$ ratio for each?",
+          "reveal": "Consecutive Pelton buckets intercept the full nozzle flow $\\dot{m} = \\rho A v_j$, whereas a single moving vane intercepts only $\\dot{m}_{\\text{rel}} = \\rho A(v_j - u)$. Power peaks at $u = v_j/2$ for a Pelton bucket series and at $u = v_j/3$ for a single moving vane."
+        },
+        {
+          "id": "IMPC6",
+          "type": "recall",
+          "ask": "When material drops vertically onto a horizontal conveyor belt moving at constant speed $v$, why is the drive power double the rate of kinetic energy gained by the material?",
+          "reveal": "Required drive power is $P = Fv = \\dot{m}_{\\text{in}} v^2$, while the material gains kinetic energy at $\\dot{T} = \\frac{1}{2}\\dot{m}_{\\text{in}} v^2$. Exactly 50% of the drive power dissipates as impact slip friction as the material accelerates up to belt speed."
+        },
+        {
+          "id": "IMPC7",
+          "type": "recall",
+          "ask": "When blocks are pulled inward on a freely spinning turntable, or when a spinning clutch locks onto a stationary disk, what happens to angular momentum and rotational kinetic energy?",
+          "reveal": "External torque is zero, so angular momentum is conserved ($I_1\\omega_1 = I_2\\omega_2$) in both cases. Rotational kinetic energy is not conserved: pulling blocks inward increases KE (positive internal work), while clutch lockup decreases KE (friction heat)."
+        },
+        {
+          "id": "IMPC8",
+          "type": "recall",
+          "ask": "During eccentric impact on a pivoted bar, why is linear momentum not conserved, and how does the pin impulse direction depend on strike distance $d$ relative to $q$?",
+          "reveal": "Linear momentum is not conserved because the fixed pivot exerts an external impulsive reaction $\\int O_x\\,dt$ (conserve $H_O$ instead and apply $e$ at contact point $C$). Striking above $q$ ($d < q$) makes the pin push opposite the blow; striking below $q$ ($d > q$) makes it push in the same direction; striking at $d = q$ gives zero pin impulse."
+        }
+      ]
+    }
+  ]
+}

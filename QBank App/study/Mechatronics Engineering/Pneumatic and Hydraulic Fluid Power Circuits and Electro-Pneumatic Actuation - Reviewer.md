@@ -3,6 +3,7 @@ type: reviewer
 area: "Machine Design, Materials and Shop Practice"
 subject: Mechatronics Engineering
 topic: "Actuators, power electronics & drives"
+drill: mech-pneumatic-and-hydraulic-fluid-power
 board-subject: MD
 tags:
   - mechatronics-engineering

@@ -3,6 +3,7 @@ type: reviewer
 area: "Machine Design, Materials and Shop Practice"
 subject: Mechatronics Engineering
 topic: "Sensors, encoders & signal conditioning"
+drill: mech-sensors-encoders-and-signal
 board-subject: MD
 tags:
   - mechatronics-engineering

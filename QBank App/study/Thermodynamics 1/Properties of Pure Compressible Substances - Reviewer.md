@@ -3,6 +3,7 @@ type: reviewer
 area: Power and Industrial Plant Engineering
 subject: Thermodynamics 1
 topic: "Pure substances & steam properties"
+drill: thermo1-properties-of-pure-compressible
 board-subject: PIPE
 tags:
   - thermodynamics-1

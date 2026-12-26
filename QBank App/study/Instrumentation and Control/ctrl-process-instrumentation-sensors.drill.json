@@ -1,0 +1,1023 @@
+{
+  "id": "ctrl-process-instrumentation-sensors",
+  "title": "Process Instrumentation, Sensors, Transmitters, and Final Control Valves",
+  "lesson": "Process Instrumentation, Sensors, Transmitters, and Final Control Valves",
+  "subject": "Instrumentation and Control",
+  "reviewer": "Process Instrumentation, Sensors, Transmitters, and Final Control Valves - Reviewer",
+  "solvingGuide": "## Spot it\n- ISA-5.1 tag, mounting bubble, or signal line on a P&ID -> first letter is measured variable (`T, P, F, L, A`), succeeding letters give function (`E, T, I, C, Y, V, S`).\n- Sensor accuracy specs or thermowell step response -> RSS loop uncertainty $e_{\\text{RSS}}$ and first-order lag with dead time $\\theta, \\tau$.\n- Thermocouple mV or Pt100 lead resistance -> add CJC reference EMF $E(T_{\\text{ref}}, 0\\ {}^\\circ\\text{C})$ or compute $2R_L$ 2-wire offset.\n- Pressurized tank DP level -> write $\\Delta P = P_{\\text{HP}} - P_{\\text{LP}}$ explicitly for dry-leg zero elevation or wet-leg zero suppression.\n- Orifice/Venturi DP flow or 4 to 20 mA / 3 to 15 psig loop -> square-root scaling $\\sqrt{\\Delta P/\\Delta P_{\\max}}$, live-zero fraction, and $R_{\\max} = (V_s - V_{\\min})/0.020$.\n- Control valve sizing, split-range, or hot-water throttling -> $C_v, K_v$, authority $N$, installed characteristic $f_{\\text{inst}}(x)$, fail-safe action, and choked-flow check $\\Delta P_{\\text{choked}}$.\n\n## 3-Minute Steps\n1. **Live-zero scaling:** Compute fractional span $f = (I - 4)/16 = (P_{\\text{air}} - 3)/12$, then $\\text{PV} = \\text{LRV} + f(\\text{URV} - \\text{LRV})$.\n2. **Loop uncertainty & lag:** Convert $\\pm\\%$ of span to engineering units before taking $e_{\\text{RSS}} = \\sqrt{\\sum e_i^2}$. For $t \\ge \\theta$, evaluate $T(t) = T_0 + (T_f - T_0)(1 - e^{-(t - \\theta)/\\tau})$.\n3. **Temperature sensors:** Add $E(T_{\\text{ref}}, 0\\ {}^\\circ\\text{C})$ to measured mV before dividing by sensitivity; for Pt100, use $R(T) = 100[1 + 0.00385 T]$ (slope $0.385\\ \\Omega/{}^\\circ\\text{C}$).\n4. **DP level & flow:** Evaluate $\\Delta P = \\rho_w g(SG_p h + SG_p d - SG_w H_{\\text{wet}})$ at $h = 0$ (LRV) and $h = H$ (URV). For DP flow, use $Q/Q_{\\max} = \\sqrt{\\Delta P/\\Delta P_{\\max}}$.\n5. **Control valves:** Pick FC/ATO for fuel/steam and FO/ATC for cooling/vents. Compute $C_v = Q\\sqrt{SG/\\Delta P}$, $K_v = 0.865\\,C_v$, $N = \\Delta P_v/\\Delta P_{\\text{total}}$, and cap $\\Delta P$ at $\\Delta P_{\\text{choked}} = F_L^2(P_1 - F_F P_v)$ in absolute pressure.\n\n## Traps\n- Dividing raw thermocouple mV by sensitivity without CJC under-reports temperature by ambient terminal temperature ($25\\text{ to }35\\ {}^\\circ\\text{C}$).\n- Enabling square-root extraction in both the smart DP transmitter and the PLC takes the fourth root of $\\Delta P$.\n- Plugging gauge pressure (psig) instead of absolute pressure (psia) into $F_F$ and $\\Delta P_{\\text{choked}}$ corrupts choked-flow sizing.\n- Specifying a magmeter on non-conductive oil, condensate, air, or steam yields zero signal (requires $\\ge 5\\ \\mu\\text{S/cm}$).\n- Exceeding $R_{\\max}$ clips the top of the $4\\text{ to }20\\text{ mA}$ range, while dropping below $250\\ \\Omega$ breaks HART communication.\n\n## Sanity check\n- First-order step response hits $63.2\\%$ at $t = \\theta + 1\\tau$ and $95.0\\%$ at $t = \\theta + 3\\tau$.\n- At $25\\%$ flow, a DP flowmeter produces only $(0.25)^2 = 6.25\\%$ of $\\Delta P_{\\max}$; at $50\\%$ of $\\Delta P_{\\max}$, flow is $\\sqrt{0.50} = 70.7\\%$.\n- Choked cavitation requires $\\Delta P_{\\text{actual}} \\ge \\Delta P_{\\text{choked}}$ with $P_2 > P_v$; if $P_2 < P_v$, the valve is flashing.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "PIF1",
+          "type": "recall",
+          "ask": "Span, turndown ratio (rangeability), and root-sum-square (RSS) loop uncertainty for $n$ independent instruments",
+          "reveal": "$$\\text{Span} = \\text{URV} - \\text{LRV}, \\qquad \\text{Turndown} = \\frac{Q_{\\max}}{Q_{\\min}}, \\qquad e_{\\text{RSS}} = \\sqrt{e_1^2 + e_2^2 + \\dots + e_n^2}$$ with all component errors $e_i$ in the same units."
+        },
+        {
+          "id": "PIF2",
+          "type": "recall",
+          "ask": "First-order sensor step response $T(t)$ with dead time $\\theta$ and time constant $\\tau$, plus the $1\\tau$ and $3\\tau$ completion percentages",
+          "reveal": "$$T(t) = T_0 + (T_f - T_0)\\left(1 - e^{-(t - \\theta)/\\tau}\\right) \\quad (t \\ge \\theta)$$ with $T(t) = T_0$ for $0 \\le t < \\theta$; the response completes $63.2\\%$ at $1\\tau$, $86.5\\%$ at $2\\tau$, $95.0\\%$ at $3\\tau$, and $99.3\\%$ at $5\\tau$."
+        },
+        {
+          "id": "PIF3",
+          "type": "recall",
+          "ask": "Thermocouple cold-junction compensation (Law of Intermediate Temperatures) referencing $0\\ {}^\\circ\\text{C}$",
+          "reveal": "$$E(T_h, 0\\ {}^\\circ\\text{C}) = E_{\\text{measured}}(T_h, T_{\\text{ref}}) + E_{\\text{table}}(T_{\\text{ref}}, 0\\ {}^\\circ\\text{C})$$ with all EMFs in mV."
+        },
+        {
+          "id": "PIF4",
+          "type": "recall",
+          "ask": "Linear Pt100 RTD resistance-temperature equation and IEC 60751 standard values for $R_0$ and $\\alpha$",
+          "reveal": "$$R(T) = R_0\\,[1 + \\alpha(T - T_0)]$$ with $R_0 = 100.0\\ \\Omega$ at $T_0 = 0\\ {}^\\circ\\text{C}$ and $\\alpha = 0.00385\\ /{}^\\circ\\text{C}$ (sensitivity $0.385\\ \\Omega/{}^\\circ\\text{C}$)."
+        },
+        {
+          "id": "PIF5",
+          "type": "recall",
+          "ask": "General hydrostatic DP level equation covering dry-leg zero elevation ($d$) and wet-leg zero suppression ($H_{\\text{wet}}$)",
+          "reveal": "$$\\Delta P = P_{\\text{HP}} - P_{\\text{LP}} = \\rho_w g\\,(SG_p\\,h + SG_p\\,d - SG_w\\,H_{\\text{wet}})$$ in Pa (divide by $1000$ for kPa), where $h$ is liquid height above the bottom tap."
+        },
+        {
+          "id": "PIF6",
+          "type": "recall",
+          "ask": "Square-root scaling relation for differential-pressure (DP) flowmeters (orifice, nozzle, Venturi)",
+          "reveal": "$$\\frac{Q}{Q_{\\max}} = \\sqrt{\\frac{\\Delta P}{\\Delta P_{\\max}}} \\qquad \\Longleftrightarrow \\qquad \\frac{\\Delta P}{\\Delta P_{\\max}} = \\left(\\frac{Q}{Q_{\\max}}\\right)^2$$"
+        },
+        {
+          "id": "PIF7",
+          "type": "recall",
+          "ask": "Linear scaling formulas for $4\\text{ to }20\\text{ mA}$ DC electronic loops and $3\\text{ to }15\\text{ psig}$ pneumatic loops",
+          "reveal": "$$X = \\text{LRV} + \\frac{I - 4}{16}(\\text{URV} - \\text{LRV}), \\qquad X = \\text{LRV} + \\frac{P_{\\text{air}} - 3}{12}(\\text{URV} - \\text{LRV})$$ with $I$ in mA and $P_{\\text{air}}$ in psig ($20\\text{ to }100\\text{ kPa}$)."
+        },
+        {
+          "id": "PIF8",
+          "type": "recall",
+          "ask": "Maximum loop compliance resistance $R_{\\max}$ for a 2-wire $4\\text{ to }20\\text{ mA}$ transmitter and the minimum loop resistance required for HART",
+          "reveal": "$$R_{\\text{loop,total}} \\le R_{\\max} = \\frac{V_s - V_{\\min}}{0.020\\text{ A}}$$ in $\\Omega$, and HART communication requires $R_{\\text{loop,total}} \\ge 250\\ \\Omega$."
+        },
+        {
+          "id": "PIF9",
+          "type": "recall",
+          "ask": "ANSI/ISA-75.01.01 liquid control valve sizing equations for $C_v$ and $K_v$ and the conversion factor between them",
+          "reveal": "$$C_v = Q\\sqrt{\\frac{SG}{\\Delta P}} \\text{ (gpm, psi)}, \\qquad K_v = Q\\sqrt{\\frac{SG}{\\Delta P}} \\text{ (m}^3\\text{/h, bar)}, \\qquad K_v = 0.865\\,C_v \\; (C_v = 1.156\\,K_v)$$"
+        },
+        {
+          "id": "PIF10",
+          "type": "recall",
+          "ask": "Control valve authority $N$ and its recommended design window",
+          "reveal": "$$N = \\frac{\\Delta P_{v,\\text{full}}}{\\Delta P_{v,\\text{full}} + \\Delta P_{\\text{line,full}}} = \\frac{\\Delta P_{v,\\text{full}}}{\\Delta P_{\\text{total}}}$$ with a typical good-design window of $0.25 \\le N \\le 0.50$."
+        },
+        {
+          "id": "PIF11",
+          "type": "recall",
+          "ask": "Inherent equal-percentage valve characteristic $f(x)$ and installed flow characteristic $f_{\\text{inst}}(x)$ in terms of authority $N$",
+          "reveal": "$$f(x) = R^{x - 1}, \\qquad f_{\\text{inst}}(x) = \\frac{Q(x)}{Q_{\\max}} = \\frac{1}{\\sqrt{1 + N\\left(\\frac{1}{f(x)^2} - 1\\right)}}$$ where $x \\in [0, 1]$ is fractional lift and $R$ is valve rangeability."
+        },
+        {
+          "id": "PIF12",
+          "type": "recall",
+          "ask": "Choked liquid pressure drop $\\Delta P_{\\text{choked}}$ and liquid critical pressure ratio factor $F_F$ (ANSI/ISA-75.01.01)",
+          "reveal": "$$\\Delta P_{\\text{choked}} = F_L^2\\,(P_1 - F_F\\,P_v), \\qquad F_F = 0.96 - 0.28\\sqrt{\\frac{P_v}{P_c}}$$ with $P_1, P_v, P_c$ all in absolute pressure units ($P_c = 3206\\text{ psia}$ or $22.06\\text{ MPa}$ for water)."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "PIP1",
+          "type": "numeric",
+          "vars": {
+            "span": {
+              "pick": [
+                100,
+                150,
+                200,
+                250,
+                300,
+                400
+              ]
+            },
+            "ps": {
+              "pick": [
+                0.3,
+                0.4,
+                0.5,
+                0.6,
+                0.8
+              ]
+            },
+            "pt": {
+              "pick": [
+                0.1,
+                0.15,
+                0.2,
+                0.25,
+                0.3
+              ]
+            },
+            "pp": {
+              "pick": [
+                0.05,
+                0.1,
+                0.15,
+                0.2
+              ]
+            },
+            "theta": {
+              "min": 1.0,
+              "max": 4.0,
+              "step": 0.5
+            },
+            "tau": {
+              "min": 5.0,
+              "max": 14.0,
+              "step": 1.0
+            },
+            "T0": {
+              "min": 30,
+              "max": 70,
+              "step": 10
+            },
+            "dT": {
+              "min": 50,
+              "max": 120,
+              "step": 10
+            },
+            "dt_lag": {
+              "min": 4.0,
+              "max": 16.0,
+              "step": 1.0
+            },
+            "pct_target": {
+              "pick": [
+                80,
+                85,
+                90,
+                95
+              ]
+            }
+          },
+          "calc": {
+            "es": "ps/100*span",
+            "et": "pt/100*span",
+            "ep": "pp/100*span",
+            "e_rss": "sqrt(es^2 + et^2 + ep^2)",
+            "e_wc": "es + et + ep",
+            "Tf": "T0 + dT",
+            "t_eval": "theta + dt_lag",
+            "T_eval": "T0 + dT*(1 - exp(-(t_eval - theta)/tau))",
+            "T_target": "T0 + dT*pct_target/100",
+            "t_req": "theta - tau*ln(1 - (T_target - T0)/(Tf - T0))"
+          },
+          "ensure": [
+            "Tf <= span",
+            "t_eval < t_req",
+            "e_rss > 0.2"
+          ],
+          "stem": "A heat-exchanger outlet temperature loop is calibrated for $0\\text{ to }{{span}}\\ {}^\\circ\\text{C}$. Component accuracies (all as $\\%$ of span) are: Pt100 sensor $\\pm {{ps:2}}\\%$, transmitter $\\pm {{pt:2}}\\%$, and PLC input card $\\pm {{pp:2}}\\%$. The thermowell sensor has dead time $\\theta = {{theta:1}}\\text{ s}$ and time constant $\\tau = {{tau:1}}\\text{ s}$. At $t = 0$, fluid temperature steps from ${{T0}}\\ {}^\\circ\\text{C}$ to ${{Tf}}\\ {}^\\circ\\text{C}$.",
+          "parts": [
+            {
+              "ask": "Compute the overall RSS loop uncertainty $e_{\\text{RSS}}$ and worst-case uncertainty $e_{\\text{wc}}$ in ${}^\\circ\\text{C}$.",
+              "hint": "Convert each $\\pm\\%$ of span to ${}^\\circ\\text{C}$, then take $\\sqrt{e_1^2 + e_2^2 + e_3^2}$ and $e_1 + e_2 + e_3$.",
+              "work": "$e_s = {{es:3}}\\ {}^\\circ\\text{C},\\; e_t = {{et:3}}\\ {}^\\circ\\text{C},\\; e_p = {{ep:3}}\\ {}^\\circ\\text{C}$; $e_{\\text{RSS}} = \\sqrt{ {{es:3}}^2 + {{et:3}}^2 + {{ep:3}}^2 } = {{e_rss:3}}\\ {}^\\circ\\text{C}$; $e_{\\text{wc}} = {{e_wc:2}}\\ {}^\\circ\\text{C}$.",
+              "answers": [
+                {
+                  "label": "e_RSS",
+                  "value": "e_rss",
+                  "unit": "°C",
+                  "dp": 3
+                },
+                {
+                  "label": "e_wc",
+                  "value": "e_wc",
+                  "unit": "°C",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the indicated temperature at $t = {{t_eval:1}}\\text{ s}$.",
+              "hint": "$T(t) = T_0 + (T_f - T_0)(1 - e^{-(t - \\theta)/\\tau})$ for $t \\ge \\theta$.",
+              "work": "$T({{t_eval:1}}) = {{T0}} + ({{Tf}} - {{T0}})(1 - e^{-({{t_eval:1}} - {{theta:1}})/{{tau:1}} }) = {{T_eval:2}}\\ {}^\\circ\\text{C}$.",
+              "answers": [
+                {
+                  "label": "T(t)",
+                  "value": "T_eval",
+                  "unit": "°C",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the time $t$ required for the indicated temperature to reach ${{T_target:1}}\\ {}^\\circ\\text{C}$.",
+              "hint": "Solve $t = \\theta - \\tau \\ln\\!\\left(1 - \\frac{T - T_0}{T_f - T_0}\\right)$.",
+              "work": "$t = {{theta:1}} - ({{tau:1}})\\ln\\!\\left(1 - \\frac{ {{T_target:1}} - {{T0}} }{ {{Tf}} - {{T0}} }\\right) = {{t_req:2}}\\text{ s}$.",
+              "answers": [
+                {
+                  "label": "t",
+                  "value": "t_req",
+                  "unit": "s",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PIP2",
+          "type": "numeric",
+          "vars": {
+            "E_meas": {
+              "min": 8.0,
+              "max": 24.0,
+              "step": 0.4
+            },
+            "E_ref": {
+              "min": 0.8,
+              "max": 1.6,
+              "step": 0.05
+            },
+            "S_uV": {
+              "pick": [
+                40.0,
+                41.0,
+                42.0
+              ]
+            },
+            "T_true": {
+              "min": 80,
+              "max": 240,
+              "step": 10
+            },
+            "RL": {
+              "min": 0.35,
+              "max": 1.5,
+              "step": 0.05
+            }
+          },
+          "calc": {
+            "E_tot": "E_meas + E_ref",
+            "Th": "E_tot/(S_uV/1000)",
+            "R_true": "100*(1 + 0.00385*T_true)",
+            "R_2w": "R_true + 2*RL",
+            "T_2w": "(R_2w/100 - 1)/0.00385",
+            "dT_err": "T_2w - T_true"
+          },
+          "ensure": [
+            "Th > 200",
+            "Th < 700",
+            "dT_err > 1.0"
+          ],
+          "stem": "(1) A Type K thermocouple produces a measured EMF of ${{E_meas:2}}\\text{ mV}$ at a terminal block whose $0\\ {}^\\circ\\text{C}$-referenced EMF is $E_{\\text{ref}} = {{E_ref:3}}\\text{ mV}$. Take average sensitivity $S = {{S_uV:1}}\\ \\mu\\text{V}/{}^\\circ\\text{C}$. (2) Separately, a Pt100 RTD ($R_0 = 100.0\\ \\Omega$, $\\alpha = 0.00385\\ /{}^\\circ\\text{C}$) measures a feedwater line at ${{T_true:1}}\\ {}^\\circ\\text{C}$ through a 2-wire cable with resistance $R_L = {{RL:2}}\\ \\Omega$ per conductor.",
+          "parts": [
+            {
+              "ask": "Find the cold-junction-compensated EMF $E_{\\text{total}}$ (in mV) and the estimated hot-junction temperature $T_h$ (in ${}^\\circ\\text{C}$).",
+              "hint": "Add $E_{\\text{ref}}$ to $E_{\\text{meas}}$, then divide by $S$ in $\\text{mV}/{}^\\circ\\text{C}$.",
+              "work": "$E_{\\text{total}} = {{E_meas:2}} + {{E_ref:3}} = {{E_tot:3}}\\text{ mV}$; $T_h = {{E_tot:3}} / ({{S_uV:1}} \\times 10^{-3}) = {{Th:1}}\\ {}^\\circ\\text{C}$.",
+              "answers": [
+                {
+                  "label": "E_total",
+                  "value": "E_tot",
+                  "unit": "mV",
+                  "dp": 3
+                },
+                {
+                  "label": "T_h",
+                  "value": "Th",
+                  "unit": "°C",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the true Pt100 resistance $R_{\\text{true}}$, the 2-wire indicated temperature $T_{\\text{2-wire}}$, and the 2-wire temperature error $\\Delta T_{\\text{error}}$.",
+              "hint": "$R_{\\text{2-wire}} = R_{\\text{true}} + 2R_L$ and $\\Delta T_{\\text{error}} = 2R_L / (R_0\\alpha)$.",
+              "work": "$R_{\\text{true}} = 100[1 + 0.00385({{T_true:1}})] = {{R_true:2}}\\ \\Omega$; $R_{\\text{2-wire}} = {{R_2w:2}}\\ \\Omega \\implies T_{\\text{2-wire}} = {{T_2w:2}}\\ {}^\\circ\\text{C}$; $\\Delta T_{\\text{error}} = +{{dT_err:2}}\\ {}^\\circ\\text{C}$.",
+              "answers": [
+                {
+                  "label": "R_true",
+                  "value": "R_true",
+                  "unit": "ohm",
+                  "dp": 2
+                },
+                {
+                  "label": "T_2-wire",
+                  "value": "T_2w",
+                  "unit": "°C",
+                  "dp": 2
+                },
+                {
+                  "label": "dT_error",
+                  "value": "dT_err",
+                  "unit": "°C",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PIP3",
+          "type": "numeric",
+          "vars": {
+            "H": {
+              "min": 1.0,
+              "max": 2.4,
+              "step": 0.1
+            },
+            "dH_extra": {
+              "min": 0.2,
+              "max": 0.6,
+              "step": 0.1
+            },
+            "SG_p": {
+              "min": 0.72,
+              "max": 0.9,
+              "step": 0.02
+            },
+            "frac_act": {
+              "min": 0.2,
+              "max": 0.85,
+              "step": 0.05
+            }
+          },
+          "calc": {
+            "H_wet": "H + dH_extra",
+            "LRV": "9.81*(0 - 1.00*H_wet)",
+            "URV": "9.81*(SG_p*H - 1.00*H_wet)",
+            "Span": "URV - LRV",
+            "dP_meas": "round(9.81*(SG_p*H*frac_act - 1.00*H_wet), 2)",
+            "h_calc": "(dP_meas - LRV)/(9.81*SG_p)",
+            "I_mA": "4 + 16*(h_calc/H)"
+          },
+          "ensure": [
+            "URV < -1.0",
+            "h_calc > 0.1",
+            "h_calc < H - 0.05"
+          ],
+          "stem": "A boiler steam drum has level taps spaced $H = {{H:2}}\\text{ m}$ apart with hot boiler water of specific gravity $SG_p = {{SG_p:2}}$. A condensing pot keeps the LP wet leg full of cool condensate ($SG_w = 1.00$) over a vertical height $H_{\\text{wet}} = {{H_wet:2}}\\text{ m}$ down to the DP transmitter at the bottom tap elevation. Take $\\rho_w = 1000\\text{ kg/m}^3$ and $g = 9.81\\text{ m/s}^2$.",
+          "parts": [
+            {
+              "ask": "Calculate the calibrated LRV (at $h = 0$), URV (at $h = {{H:2}}\\text{ m}$), and Span in kPa.",
+              "hint": "$\\Delta P(h) = \\rho_w g(SG_p h - SG_w H_{\\text{wet}})/1000$ in kPa; both LRV and URV are negative.",
+              "work": "$\\text{LRV} = 9.81(-{{H_wet:2}}) = {{LRV:2}}\\text{ kPa}$; $\\text{URV} = 9.81[({{SG_p:2}})({{H:2}}) - {{H_wet:2}}] = {{URV:2}}\\text{ kPa}$; $\\text{Span} = {{URV:2}} - ({{LRV:2}}) = {{Span:2}}\\text{ kPa}$.",
+              "answers": [
+                {
+                  "label": "LRV",
+                  "value": "LRV",
+                  "unit": "kPa",
+                  "dp": 2,
+                  "neg": true
+                },
+                {
+                  "label": "URV",
+                  "value": "URV",
+                  "unit": "kPa",
+                  "dp": 2,
+                  "neg": true
+                },
+                {
+                  "label": "Span",
+                  "value": "Span",
+                  "unit": "kPa",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "When the transmitter senses $\\Delta P = {{dP_meas:2}}\\text{ kPa}$, determine the drum water level $h$ (in m) and the linear $4\\text{ to }20\\text{ mA}$ output.",
+              "hint": "$h = (\\Delta P - \\text{LRV})/(9.81\\,SG_p)$ and $I = 4 + 16(h/H)$.",
+              "work": "$h = [{{dP_meas:2}} - ({{LRV:2}})]/[9.81({{SG_p:2}})] = {{h_calc:3}}\\text{ m}$; $I = 4 + 16({{h_calc:3}}/{{H:2}}) = {{I_mA:2}}\\text{ mA}$.",
+              "answers": [
+                {
+                  "label": "h",
+                  "value": "h_calc",
+                  "unit": "m",
+                  "dp": 3
+                },
+                {
+                  "label": "I",
+                  "value": "I_mA",
+                  "unit": "mA",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PIP4",
+          "type": "numeric",
+          "vars": {
+            "Q_max": {
+              "min": 60,
+              "max": 240,
+              "step": 10
+            },
+            "dP_max": {
+              "pick": [
+                16.0,
+                20.0,
+                25.0,
+                36.0,
+                40.0,
+                50.0
+              ]
+            },
+            "f_dP": {
+              "min": 0.16,
+              "max": 0.84,
+              "step": 0.04
+            },
+            "td_pct": {
+              "pick": [
+                20,
+                25,
+                30,
+                35
+              ]
+            }
+          },
+          "calc": {
+            "dP": "round(dP_max*f_dP, 2)",
+            "frac_dp": "dP/dP_max",
+            "frac_q": "sqrt(frac_dp)",
+            "Q_act": "Q_max*frac_q",
+            "I_dp": "4 + 16*frac_dp",
+            "I_flow": "4 + 16*frac_q",
+            "dP_td": "dP_max*(td_pct/100)^2"
+          },
+          "ensure": [
+            "dP > 2.0",
+            "Q_act < Q_max"
+          ],
+          "stem": "An orifice-plate flowmeter on a boiler feedwater header is sized for full-scale flow $Q_{\\max} = {{Q_max:1}}\\text{ m}^3/\\text{h}$ at $\\Delta P_{\\max} = {{dP_max:1}}\\text{ kPa}$. At a given operating point, the measured differential pressure is $\\Delta P = {{dP:2}}\\text{ kPa}$.",
+          "parts": [
+            {
+              "ask": "Calculate the actual volumetric flow rate $Q$ in $\\text{m}^3/\\text{h}$.",
+              "hint": "$Q = Q_{\\max}\\sqrt{\\Delta P / \\Delta P_{\\max}}$.",
+              "work": "$Q = {{Q_max:1}}\\sqrt{ {{dP:2}}/{{dP_max:1}} } = {{Q_act:2}}\\text{ m}^3/\\text{h}$.",
+              "answers": [
+                {
+                  "label": "Q",
+                  "value": "Q_act",
+                  "unit": "m^3/h",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the $4\\text{ to }20\\text{ mA}$ transmitter output if it transmits raw linear $\\Delta P$ ($I_{\\text{DP}}$) versus square-root-extracted linear flow ($I_{\\text{flow}}$).",
+              "hint": "$I_{\\text{DP}} = 4 + 16(\\Delta P/\\Delta P_{\\max})$ and $I_{\\text{flow}} = 4 + 16(Q/Q_{\\max})$.",
+              "work": "$I_{\\text{DP}} = 4 + 16({{frac_dp:4}}) = {{I_dp:2}}\\text{ mA}$; $I_{\\text{flow}} = 4 + 16({{frac_q:4}}) = {{I_flow:2}}\\text{ mA}$.",
+              "answers": [
+                {
+                  "label": "I_DP",
+                  "value": "I_dp",
+                  "unit": "mA",
+                  "dp": 2
+                },
+                {
+                  "label": "I_flow",
+                  "value": "I_flow",
+                  "unit": "mA",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "What differential pressure occurs when the plant turns down to ${{td_pct}}\\%$ of maximum flow?",
+              "hint": "$\\Delta P = \\Delta P_{\\max}(Q/Q_{\\max})^2$.",
+              "work": "$\\Delta P = ({{dP_max:1}})({{td_pct}}/100)^2 = {{dP_td:2}}\\text{ kPa}$.",
+              "answers": [
+                {
+                  "label": "dP",
+                  "value": "dP_td",
+                  "unit": "kPa",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PIP5",
+          "type": "numeric",
+          "vars": {
+            "LRV": {
+              "pick": [
+                0,
+                50,
+                100,
+                200
+              ]
+            },
+            "Span": {
+              "pick": [
+                800,
+                1000,
+                1200,
+                1600,
+                2000,
+                2400
+              ]
+            },
+            "Vs": {
+              "min": 22.0,
+              "max": 32.0,
+              "step": 1.0
+            },
+            "Vmin": {
+              "min": 9.5,
+              "max": 12.5,
+              "step": 0.5
+            },
+            "R_wire": {
+              "min": 20,
+              "max": 90,
+              "step": 5
+            },
+            "R_ind": {
+              "min": 50,
+              "max": 200,
+              "step": 25
+            },
+            "I_meas": {
+              "min": 5.6,
+              "max": 19.2,
+              "step": 0.4
+            }
+          },
+          "calc": {
+            "URV": "LRV + Span",
+            "R_plc": "250",
+            "R_max": "(Vs - Vmin)/0.020",
+            "R_tot": "R_wire + R_plc + R_ind",
+            "V_tx": "Vs - 0.020*R_tot",
+            "P_val": "LRV + ((I_meas - 4)/16)*Span"
+          },
+          "ensure": [
+            "R_tot <= R_max - 20",
+            "V_tx >= Vmin + 0.4"
+          ],
+          "stem": "A 2-wire smart pressure transmitter calibrated for ${{LRV}}\\text{ to }{{URV}}\\text{ kPa}$ requires a minimum terminal voltage $V_{\\min} = {{Vmin:1}}\\text{ V}$ and is powered by a $V_s = {{Vs:1}}\\text{ V DC}$ supply. The series loop includes two-way cable resistance $R_{\\text{wire}} = {{R_wire}}\\ \\Omega$, a PLC/HART input resistor $R_{\\text{PLC}} = 250\\ \\Omega$, and a panel indicator with $R_{\\text{ind}} = {{R_ind}}\\ \\Omega$.",
+          "parts": [
+            {
+              "ask": "Find the maximum allowable loop resistance $R_{\\max}$, the actual total loop resistance $R_{\\text{total}}$, and the transmitter terminal voltage $V_{\\text{tx}}$ at $20.0\\text{ mA}$.",
+              "hint": "$R_{\\max} = (V_s - V_{\\min})/0.020$ and $V_{\\text{tx}} = V_s - 0.020\\,R_{\\text{total}}$.",
+              "work": "$R_{\\max} = ({{Vs:1}} - {{Vmin:1}})/0.020 = {{R_max:1}}\\ \\Omega$; $R_{\\text{total}} = {{R_wire}} + 250 + {{R_ind}} = {{R_tot:1}}\\ \\Omega$; $V_{\\text{tx}} = {{Vs:1}} - 0.020({{R_tot:1}}) = {{V_tx:2}}\\text{ V}$.",
+              "answers": [
+                {
+                  "label": "R_max",
+                  "value": "R_max",
+                  "unit": "ohm",
+                  "dp": 1
+                },
+                {
+                  "label": "R_total",
+                  "value": "R_tot",
+                  "unit": "ohm",
+                  "dp": 1
+                },
+                {
+                  "label": "V_tx",
+                  "value": "V_tx",
+                  "unit": "V",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "What process pressure corresponds to a measured loop current of ${{I_meas:1}}\\text{ mA}$?",
+              "hint": "$P = \\text{LRV} + \\frac{I - 4}{16}(\\text{URV} - \\text{LRV})$.",
+              "work": "$P = {{LRV}} + \\frac{ {{I_meas:1}} - 4 }{16}({{Span}}) = {{P_val:1}}\\text{ kPa}$.",
+              "answers": [
+                {
+                  "label": "P",
+                  "value": "P_val",
+                  "unit": "kPa",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PIP6",
+          "type": "numeric",
+          "vars": {
+            "I_cool": {
+              "min": 4.8,
+              "max": 11.2,
+              "step": 0.4
+            },
+            "I_heat": {
+              "min": 12.8,
+              "max": 19.2,
+              "step": 0.4
+            }
+          },
+          "calc": {
+            "P_air1": "3 + 12*(I_cool - 4)/16",
+            "Open_cool": "100*(9 - P_air1)/(9 - 3)",
+            "P_air2": "3 + 12*(I_heat - 4)/16",
+            "Open_heat": "100*(P_air2 - 9)/(15 - 9)"
+          },
+          "ensure": [
+            "Open_cool > 5",
+            "Open_cool < 95",
+            "Open_heat > 5",
+            "Open_heat < 95"
+          ],
+          "stem": "A reactor jacket uses split-range control from a single $4\\text{ to }20\\text{ mA}$ controller output converted linearly to $3\\text{ to }15\\text{ psig}$: the cooling water valve (FO/ATC) is $100\\%$ open at $3\\text{ psig}$ ($4\\text{ mA}$) and $0\\%$ open at $9\\text{ psig}$ ($12\\text{ mA}$); the heating steam valve (FC/ATO) is $0\\%$ open at $9\\text{ psig}$ ($12\\text{ mA}$) and $100\\%$ open at $15\\text{ psig}$ ($20\\text{ mA}$).",
+          "parts": [
+            {
+              "ask": "At a controller output of ${{I_cool:1}}\\text{ mA}$, find the pneumatic signal $P_{\\text{air}}$ (psig) and the cooling valve opening ($\\%$).",
+              "hint": "$P_{\\text{air}} = 3 + 12(I - 4)/16$; for FO cooling ($3\\text{ to }9\\text{ psig}$), $\\text{Open} = 100(9 - P_{\\text{air}})/6$.",
+              "work": "$P_{\\text{air}} = 3 + 12({{I_cool:1}} - 4)/16 = {{P_air1:2}}\\text{ psig}$; $\\text{Cooling} = 100(9 - {{P_air1:2}})/6 = {{Open_cool:1}}\\%$ (steam is $0\\%$).",
+              "answers": [
+                {
+                  "label": "P_air",
+                  "value": "P_air1",
+                  "unit": "psig",
+                  "dp": 2
+                },
+                {
+                  "label": "Cooling",
+                  "value": "Open_cool",
+                  "unit": "%",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "At a controller output of ${{I_heat:1}}\\text{ mA}$, find the pneumatic signal $P_{\\text{air}}$ (psig) and the heating steam valve opening ($\\%$).",
+              "hint": "For FC heating ($9\\text{ to }15\\text{ psig}$), $\\text{Open} = 100(P_{\\text{air}} - 9)/6$.",
+              "work": "$P_{\\text{air}} = 3 + 12({{I_heat:1}} - 4)/16 = {{P_air2:2}}\\text{ psig}$; $\\text{Steam} = 100({{P_air2:2}} - 9)/6 = {{Open_heat:1}}\\%$ (cooling is $0\\%$).",
+              "answers": [
+                {
+                  "label": "P_air",
+                  "value": "P_air2",
+                  "unit": "psig",
+                  "dp": 2
+                },
+                {
+                  "label": "Steam",
+                  "value": "Open_heat",
+                  "unit": "%",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PIP7",
+          "type": "numeric",
+          "vars": {
+            "Q": {
+              "min": 80,
+              "max": 300,
+              "step": 10
+            },
+            "SG": {
+              "pick": [
+                0.85,
+                0.9,
+                0.95,
+                1.0,
+                1.05
+              ]
+            },
+            "dP_tot": {
+              "min": 25.0,
+              "max": 70.0,
+              "step": 5.0
+            },
+            "N_ratio": {
+              "min": 0.2,
+              "max": 0.48,
+              "step": 0.02
+            },
+            "R": {
+              "pick": [
+                30,
+                40,
+                50
+              ]
+            },
+            "x": {
+              "pick": [
+                0.4,
+                0.5,
+                0.6,
+                0.7
+              ]
+            }
+          },
+          "calc": {
+            "dP_v": "round(dP_tot*N_ratio, 1)",
+            "dP_line": "round(dP_tot - dP_v, 1)",
+            "N": "dP_v/dP_tot",
+            "Cv": "Q*sqrt(SG/dP_v)",
+            "Kv": "0.865*Cv",
+            "f_inh_eq": "R^(x - 1)",
+            "f_inst_eq_pct": "100/sqrt(1 + N*(1/f_inh_eq^2 - 1))",
+            "f_inst_lin_pct": "100/sqrt(1 + N*(1/x^2 - 1))"
+          },
+          "ensure": [
+            "dP_v >= 5.0",
+            "Cv >= 15.0"
+          ],
+          "stem": "A chilled-water branch requires $Q = {{Q}}\\text{ gpm}$ of liquid ($SG = {{SG:2}}$) at full load. The pump supplies total differential pressure $\\Delta P_{\\text{total}} = {{dP_tot:1}}\\text{ psi}$, of which $\\Delta P_{\\text{line}} = {{dP_line:1}}\\text{ psi}$ is lost in the coil and piping at full load.",
+          "parts": [
+            {
+              "ask": "Calculate the available valve pressure drop $\\Delta P_v$ (psi) and the valve authority $N$.",
+              "hint": "$\\Delta P_v = \\Delta P_{\\text{total}} - \\Delta P_{\\text{line}}$ and $N = \\Delta P_v / \\Delta P_{\\text{total}}$.",
+              "work": "$\\Delta P_v = {{dP_tot:1}} - {{dP_line:1}} = {{dP_v:1}}\\text{ psi}$; $N = {{dP_v:1}} / {{dP_tot:1}} = {{N:2}}$.",
+              "answers": [
+                {
+                  "label": "dP_v",
+                  "value": "dP_v",
+                  "unit": "psi",
+                  "dp": 1
+                },
+                {
+                  "label": "N",
+                  "value": "N",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the required liquid flow coefficients $C_v$ and $K_v$.",
+              "hint": "$C_v = Q\\sqrt{SG / \\Delta P_v}$ and $K_v = 0.865\\,C_v$.",
+              "work": "$C_v = {{Q}}\\sqrt{ {{SG:2}}/{{dP_v:1}} } = {{Cv:2}}$; $K_v = 0.865({{Cv:2}}) = {{Kv:2}}$.",
+              "answers": [
+                {
+                  "label": "C_v",
+                  "value": "Cv",
+                  "unit": "",
+                  "dp": 2
+                },
+                {
+                  "label": "K_v",
+                  "value": "Kv",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "At stem lift $x = {{x:2}}$, find the installed flow percentage for an equal-percentage trim ($R = {{R}}$) and for a linear trim.",
+              "hint": "Use $f_{\\text{inst}}(x) = 1/\\sqrt{1 + N(f(x)^{-2} - 1)}$ with $f(x) = R^{x-1}$ or $f(x) = x$.",
+              "work": "Equal-%: $f_{\\text{inh}} = {{R}}^{ {{x:2}} - 1 } = {{f_inh_eq:4}} \\implies f_{\\text{inst}} = {{f_inst_eq_pct:1}}\\%$. Linear: $f_{\\text{inst,lin}} = {{f_inst_lin_pct:1}}\\%$.",
+              "answers": [
+                {
+                  "label": "Equal-% installed",
+                  "value": "f_inst_eq_pct",
+                  "unit": "%",
+                  "dp": 1
+                },
+                {
+                  "label": "Linear installed",
+                  "value": "f_inst_lin_pct",
+                  "unit": "%",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PIP8",
+          "type": "numeric",
+          "vars": {
+            "Cv": {
+              "min": 25.0,
+              "max": 80.0,
+              "step": 5.0
+            },
+            "FL": {
+              "min": 0.6,
+              "max": 0.84,
+              "step": 0.03
+            },
+            "SG": {
+              "pick": [
+                0.88,
+                0.9,
+                0.92,
+                0.95,
+                0.98
+              ]
+            },
+            "Pv": {
+              "min": 30.0,
+              "max": 90.0,
+              "step": 5.0
+            },
+            "P1": {
+              "min": 180.0,
+              "max": 320.0,
+              "step": 10.0
+            },
+            "P2": {
+              "min": 50.0,
+              "max": 130.0,
+              "step": 10.0
+            }
+          },
+          "calc": {
+            "Pc": "3206",
+            "FF": "0.96 - 0.28*sqrt(Pv/Pc)",
+            "dP_choked": "FL^2*(P1 - FF*Pv)",
+            "dP_act": "P1 - P2",
+            "Q_max": "Cv*sqrt(dP_choked/SG)",
+            "Q_uncorr": "Cv*sqrt(dP_act/SG)"
+          },
+          "ensure": [
+            "P2 > Pv + 5",
+            "dP_act > dP_choked + 10",
+            "dP_choked > 20"
+          ],
+          "stem": "A hot boiler-feedwater control valve ($C_v = {{Cv:1}}$, $F_L = {{FL:2}}$) throttles water ($SG = {{SG:2}}$, $P_v = {{Pv:1}}\\text{ psia}$, $P_c = 3206\\text{ psia}$) from $P_1 = {{P1:1}}\\text{ psia}$ to $P_2 = {{P2:1}}\\text{ psia}$.",
+          "parts": [
+            {
+              "ask": "Compute the critical pressure ratio factor $F_F$ and the choked pressure drop $\\Delta P_{\\text{choked}}$ (in psi).",
+              "hint": "$F_F = 0.96 - 0.28\\sqrt{P_v / P_c}$ and $\\Delta P_{\\text{choked}} = F_L^2(P_1 - F_F P_v)$ in absolute pressure.",
+              "work": "$F_F = 0.96 - 0.28\\sqrt{ {{Pv:1}}/3206 } = {{FF:4}}$; $\\Delta P_{\\text{choked}} = ({{FL:2}})^2[{{P1:1}} - ({{FF:4}})({{Pv:1}})] = {{dP_choked:2}}\\text{ psi}$ (since $\\Delta P_{\\text{act}} = {{dP_act:1}}\\text{ psi} > {{dP_choked:2}}\\text{ psi}$ and $P_2 > P_v$, flow is choked and cavitating).",
+              "answers": [
+                {
+                  "label": "F_F",
+                  "value": "FF",
+                  "unit": "",
+                  "dp": 4
+                },
+                {
+                  "label": "dP_choked",
+                  "value": "dP_choked",
+                  "unit": "psi",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the actual choked flow rate $Q_{\\max}$ (gpm) and the erroneous uncorrected flow prediction $Q_{\\text{uncorr}}$ (gpm) if choking were ignored.",
+              "hint": "Use $\\Delta P_{\\text{choked}}$ for $Q_{\\max}$ and $\\Delta P_{\\text{actual}} = P_1 - P_2$ for $Q_{\\text{uncorr}}$.",
+              "work": "$Q_{\\max} = {{Cv:1}}\\sqrt{ {{dP_choked:2}}/{{SG:2}} } = {{Q_max:1}}\\text{ gpm}$; $Q_{\\text{uncorr}} = {{Cv:1}}\\sqrt{ {{dP_act:1}}/{{SG:2}} } = {{Q_uncorr:1}}\\text{ gpm}$.",
+              "answers": [
+                {
+                  "label": "Q_max",
+                  "value": "Q_max",
+                  "unit": "gpm",
+                  "dp": 1
+                },
+                {
+                  "label": "Q_uncorr",
+                  "value": "Q_uncorr",
+                  "unit": "gpm",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "PIT1",
+          "type": "recall",
+          "ask": "ANSI/ISA-5.1 P&ID bubble shapes and signal-line styles",
+          "reveal": "Plain circle = field-mounted; circle with one horizontal line = control-room panel; circle inside a square with a line = shared DCS/PLC display. Dashed line = electrical ($4\\text{ to }20\\text{ mA}$); solid line with `//` = pneumatic ($3\\text{ to }15\\text{ psig}$); `o-o-o` = software/data link."
+        },
+        {
+          "id": "PIT2",
+          "type": "recall",
+          "ask": "Relay vs. transmitter (Philippine ME board and ISA convention)",
+          "reveal": "A relay passes on information in an unchanged or modified form (such as an I/P transducer `TY`), whereas a transmitter converts a primary element's raw output into a standardized long-distance signal ($4\\text{ to }20\\text{ mA}$ DC or $3\\text{ to }15\\text{ psig}$)."
+        },
+        {
+          "id": "PIT3",
+          "type": "recall",
+          "ask": "Accuracy vs. precision (repeatability)",
+          "reveal": "Accuracy is closeness to the true physical value (typically $\\pm\\%$ of span or reading). Precision is how tightly repeated measurements of the same steady input cluster together; a miscalibrated gauge can be precise yet inaccurate."
+        },
+        {
+          "id": "PIT4",
+          "type": "recall",
+          "ask": "Hysteresis vs. deadband",
+          "reveal": "Hysteresis is the largest output difference at the same input approached upscale versus downscale (caused by backlash or friction). Deadband is the largest input change that produces zero detectable output change."
+        },
+        {
+          "id": "PIT5",
+          "type": "recall",
+          "ask": "Thermowell and two-color (ratio) pyrometer",
+          "reveal": "A thermowell is a drilled bar-stock protective sleeve letting crews replace a probe without draining the line, at the cost of higher $\\tau$ and wake-vibration checks (ASME PTC 19.3 TW). A two-color pyrometer takes the radiation ratio at two wavelengths to cancel emissivity ($\\varepsilon$) and light dust/smoke loss."
+        },
+        {
+          "id": "PIT6",
+          "type": "recall",
+          "ask": "Gauge, absolute, and differential pressure references (plus pigtail siphon)",
+          "reveal": "Gauge ($P_g$) references local atmosphere; absolute ($P_{\\text{abs}} = P_g + P_{\\text{atm}}$) references sealed full vacuum; differential ($\\Delta P = P_{\\text{HP}} - P_{\\text{LP}}$) compares two taps. A water-filled pigtail siphon protects a Bourdon gauge from live steam."
+        },
+        {
+          "id": "PIT7",
+          "type": "recall",
+          "ask": "Zero elevation (dry leg) vs. zero suppression (wet leg) in DP level measurement",
+          "reveal": "Mounting a DP transmitter $d$ below the bottom tap fills the HP leg and produces a positive LRV (zero elevation). Installing a condensing pot on the top tap fills the LP leg to $H_{\\text{wet}}$ and makes $\\Delta P$ negative across the span (zero suppression)."
+        },
+        {
+          "id": "PIT8",
+          "type": "recall",
+          "ask": "Live zero ($4\\text{ mA}$ / $3\\text{ psig}$) and NAMUR NE43 fault limits",
+          "reveal": "Live zero assigns $4\\text{ mA}$ (or $3\\text{ psig}$) to $0\\%$ process value so $0\\text{ mA}$ (or $0\\text{ psig}$) immediately flags a broken wire or air line, while powering 2-wire transmitters off $< 3.5\\text{ mA}$. NAMUR NE43 uses $\\le 3.6\\text{ mA}$ or $\\ge 21.0\\text{ mA}$ for diagnostic faults."
+        },
+        {
+          "id": "PIT9",
+          "type": "recall",
+          "ask": "HART protocol and Intrinsic Safety (IS) barriers",
+          "reveal": "HART superimposes a zero-average Bell 202 FSK digital signal ($1200/2200\\text{ Hz}$, $\\pm 0.5\\text{ mA}$) onto $4\\text{ to }20\\text{ mA}$ analog loops (needing $R_{\\text{total}} \\ge 250\\ \\Omega$). IS Zener or galvanic barriers limit loop voltage and current entering hazardous zones so a short cannot ignite gas."
+        },
+        {
+          "id": "PIT10",
+          "type": "recall",
+          "ask": "Valve positioner, bench set, and split-range control",
+          "reveal": "A positioner senses actual stem travel and supplies full air pressure to overcome packing friction and stiction. Bench set is the unloaded spring air range (e.g., $3\\text{ to }15\\text{ psig}$). Split-range control drives two valves sequentially from one controller output without overlap."
+        },
+        {
+          "id": "PIT11",
+          "type": "recall",
+          "ask": "Wire drawing, cavitation, and flashing in liquid control valves",
+          "reveal": "Wire drawing is high-velocity seat erosion in an oversized valve throttled near closed ($5\\%\\text{ to }15\\%$ lift). Cavitation ($P_{vc} < P_v < P_2$) forms vapor bubbles that implode downstream and pit metal; flashing ($P_{vc} < P_2 < P_v$) leaves a two-phase erosive jet downstream."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "PIC1",
+          "type": "recall",
+          "ask": "Why must you never run ordinary copper wire from a field thermocouple head back to a control-room transmitter?",
+          "reveal": "Switching to copper at the field head moves the cold reference junction out into the hot pipe rack where the transmitter's CJC sensor cannot measure it. Always use matched thermocouple extension-grade wire or mount a head transmitter right at the thermowell."
+        },
+        {
+          "id": "PIC2",
+          "type": "recall",
+          "ask": "How do 2-wire, 3-wire, and 4-wire Pt100 RTD circuits handle cable lead resistance?",
+          "reveal": "2-wire adds both lead resistances ($2R_L$) directly in series. 3-wire (industrial standard) puts two matched leads in adjacent Wheatstone bridge arms so equal resistance cancels. 4-wire drives constant current on two outer leads and senses voltage on two inner high-impedance leads, cancelling even unequal lead resistances."
+        },
+        {
+          "id": "PIC3",
+          "type": "recall",
+          "ask": "Why does a DP orifice flowmeter suffer poor turndown ($3:1$ to $4:1$) and high pumping penalty compared to a Venturi tube?",
+          "reveal": "Because $\\Delta P \\propto Q^2$, turning flow down to $25\\%$ drops $\\Delta P$ to $6.25\\%$ of full scale where noise and zero drift dominate. Abrupt downstream eddies waste $60\\%\\text{ to }70\\%$ of measured $\\Delta P$ across an orifice plate, versus only $10\\%\\text{ to }15\\%$ in a Venturi diffuser."
+        },
+        {
+          "id": "PIC4",
+          "type": "recall",
+          "ask": "Match the best modern flowmeter to: (a) conductive slurry with zero pressure drop, (b) direct mass flow independent of density, (c) high-temperature plant steam with no moving parts.",
+          "reveal": "(a) Electromagnetic (magmeter, Faraday's law, needs conductivity $\\ge 5\\ \\mu\\text{S/cm}$); (b) Coriolis mass flowmeter; (c) Vortex-shedding flowmeter ($Re > 10{,}000$, Strouhal number $St$)."
+        },
+        {
+          "id": "PIC5",
+          "type": "recall",
+          "ask": "Why does process industry standardize on $4\\text{ to }20\\text{ mA}$ DC current loops instead of $0\\text{ to }10\\text{ V}$ voltage signals over long plant cable runs?",
+          "reveal": "In a series current loop, Kirchhoff's current law keeps current identical through the cable and PLC regardless of wire resistance, eliminating $IR$ drop error while resisting electromagnetic noise and enabling live-zero fault detection plus 2-wire loop power."
+        },
+        {
+          "id": "PIC6",
+          "type": "recall",
+          "ask": "How do you select Fail-Closed (FC/ATO) versus Fail-Open (FO/ATC) control valve action for heating steam/fuel versus reactor cooling water?",
+          "reveal": "Choose FC/ATO for fuel, heating steam, and hazardous reagent feeds so air or power loss slams the valve shut. Choose FO/ATC for reactor cooling water, condenser bypass, and emergency vents so utility loss floods cooling or relieves pressure."
+        },
+        {
+          "id": "PIC7",
+          "type": "recall",
+          "ask": "Why does an equal-percentage control valve trim produce a nearly linear installed flow curve in real piping ($N \\approx 0.20\\text{ to }0.40$)?",
+          "reveal": "As flow rises, pipe friction steals pressure drop from the valve, bowing any inherent characteristic upward. A linear trim bows into an erratic quick-opening curve, whereas an equal-percentage trim bows upward into a nearly straight linear installed curve with steady loop gain."
+        },
+        {
+          "id": "PIC8",
+          "type": "recall",
+          "ask": "How do globe, V-notch ball, butterfly, and diaphragm control valves compare in throttling service?",
+          "reveal": "Globe valves give precision throttling and tight shutoff; V-notch ball valves provide high rangeability ($> 100:1$) and shear fibrous slurries; butterfly valves suit large ducts/water lines throttled only between $15^\\circ$ and $65^\\circ$; diaphragm valves isolate corrosive chemicals or sterile fluids from metal stems."
+        },
+        {
+          "id": "PIC9",
+          "type": "recall",
+          "ask": "How do engineers mitigate severe cavitation or high aerodynamic noise ($> 85\\text{ dBA}$) in a high-pressure-drop control valve?",
+          "reveal": "Specify multi-stage anti-cavitation or drilled-hole cage trims that split the pressure drop across several small stages so $P_{vc}$ stays above $P_v$, pair with hardened Stellite/tungsten-carbide seats, or choose a higher-$F_L$ globe valve body instead of a low-$F_L$ rotary body."
+        }
+      ]
+    }
+  ]
+}

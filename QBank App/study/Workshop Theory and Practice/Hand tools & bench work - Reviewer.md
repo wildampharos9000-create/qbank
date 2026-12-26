@@ -3,6 +3,7 @@ type: reviewer
 area: "Machine Design, Materials and Shop Practice"
 subject: Workshop Theory and Practice
 topic: "Hand tools & bench work"
+drill: wshop-hand-tools-and-bench-work
 board-subject: MD
 tags:
   - workshop-theory-and-practice

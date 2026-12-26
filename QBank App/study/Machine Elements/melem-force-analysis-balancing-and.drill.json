@@ -1,0 +1,998 @@
+{
+  "id": "melem-force-analysis-balancing-and",
+  "title": "Force Analysis, Balancing and Flywheels",
+  "lesson": "Force Analysis, Balancing and Flywheels",
+  "subject": "Machine Elements",
+  "reviewer": "Force Analysis, Balancing and Flywheels - Reviewer",
+  "solvingGuide": "## Spot it\n- Slider-crank forces: bore, gas pressure, reciprocating mass, rpm, crank angle, rod thrust, side thrust, or crank torque.\n- Balancing: rotating masses in one plane (static) or several planes (dynamic, planes L and R), partial balancing fraction c, or multi-cylinder inline balance and firing order.\n- Flywheels: turning-moment diagram areas, energy between two speeds, clutching two flywheels, rim weight and thickness, rim hoop stress, or punch-press flywheel sizing.\n\n## 3-Minute Steps\n1. Convert shaft speed to rad/s ($\\omega = 2\\pi N / 60$) and keep units consistent (SI: m, kg, Pa, N, J; English: ft for $W = I g / R^2$ with $g = 32.2\\text{ ft/s}^2$, or inches throughout with $g = 386.4\\text{ in./s}^2$).\n2. Slider-crank: compute $F_g = p\\pi D^2/4$, $n = L/r$, $\\sin\\phi = \\sin\\theta/n$, $F_I = m_R r\\omega^2(\\cos\\theta + \\cos 2\\theta/n)$, $F_p = F_g - F_I$, then $F_q = F_p/\\cos\\phi$, $N = F_p\\tan\\phi$, and $T = F_q\\sin(\\theta + \\phi)r$.\n3. Balancing: tabulate $m$, $r$, $mr$, and angle (plus $x$ and $mrx$ for two planes). One plane: $m_b = \\sqrt{H^2 + V^2}/r_b$ at $180^\\circ$ opposite the resultant. Two planes: solve couple about plane L for $m_R r_R$, then force closure for $m_L r_L$.\n4. Flywheel: find $\\Delta E$ from cumulative turning-moment areas ($E_{\\max} - E_{\\min}$), speed drop ($\\frac{1}{2}I(\\omega_1^2 - \\omega_2^2)$), or punching work ($\\frac{1}{2}\\tau_u \\pi d t^2$). Then $I = \\Delta E / (C_s \\omega_{\\text{mean}}^2)$, $m_{\\text{rim}} = f I / R^2 = \\rho b t \\pi D$, and hoop stress $\\sigma = \\rho v^2$.\n\n## Traps\n- $C_s$ divides by the mean speed, and $\\pm 2\\%$ speed variation means $C_s = 0.04$ (total swing), not $0.02$.\n- $\\Delta E$ is the difference between the largest and smallest cumulative running energies, not the largest single area on the turning-moment diagram.\n- Balancing mass sits $180^\\circ$ opposite the resultant vector, and the couple polygon uses $mrx$ with negative $x$ left of the reference plane.\n- Crank radius $r$ is half the stroke, and $\\theta$ is measured from outer dead center (ODC). Gas force is internal and never enters the shaking force.\n- A clutch connection conserves angular momentum ($I_1\\omega_1 = (I_1+I_2)\\omega_f$), not kinetic energy.\n- Flywheel $I$ uses the flywheel's own shaft speed, and rim hoop stress $\\sigma = \\rho v^2$ depends only on rim speed (not rim cross-section).\n\n## Sanity check\n- For $n \\ge 4$, crank torque satisfies $T \\le 1.0 F_p r$, and each cylinder's secondary force is $1/n$ ($25\\%$ at $n=4$) of its primary force.\n- Cast iron ($\\rho = 7200\\text{ kg/m}^3$) at $30\\text{ m/s}$ rim speed develops about $6.5\\text{ MPa}$ hoop stress.\n- Clutching two equal flywheels halves the speed and loses half the initial kinetic energy.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "FABF1",
+          "type": "recall",
+          "ask": "Torque ratio of a four-bar linkage whose coupler is a two-force member (in terms of moment arms $h_2, h_4$ and angular velocities $\\omega_2, \\omega_4$)",
+          "reveal": "$$\\frac{T_4}{T_2} = \\frac{h_4}{h_2} = \\frac{\\omega_2}{\\omega_4}$$ where $T_2 = F h_2$ and $T_4 = F h_4$ (frictionless power balance)."
+        },
+        {
+          "id": "FABF2",
+          "type": "recall",
+          "ask": "D'Alembert inertia force, inertia torque, and offset distance $h$ of the single equivalent inertia force from mass center $G$",
+          "reveal": "$$\\mathbf{F}_I = -m\\mathbf{a}_G, \\qquad T_I = -I_G\\alpha, \\qquad h = \\frac{I_G\\alpha}{m a_G}$$ with the offset placed to the side whose moment about $G$ opposes $\\alpha$."
+        },
+        {
+          "id": "FABF3",
+          "type": "recall",
+          "ask": "Reciprocating inertia force $F_I$ and piston effort $F_p$ of a slider-crank engine (crank angle $\\theta$ from outer dead center, $n = L/r$)",
+          "reveal": "$$F_I = m_R r \\omega^2\\left(\\cos\\theta + \\frac{\\cos 2\\theta}{n}\\right), \\qquad F_p = F_g - F_I = p\\frac{\\pi D^2}{4} - F_I$$ where $F_g$ and $F_p$ are positive toward the crank."
+        },
+        {
+          "id": "FABF4",
+          "type": "recall",
+          "ask": "Two-mass equivalent split of a connecting rod of mass $m_c$ and length $L$ (mass center at $l_A$ from crankpin $A$ and $l_B$ from piston pin $B$)",
+          "reveal": "$$m_B = m_c\\frac{l_A}{L} \\text{ (reciprocating at piston)}, \\qquad m_A = m_c\\frac{l_B}{L} \\text{ (rotating at crankpin)}$$"
+        },
+        {
+          "id": "FABF5",
+          "type": "recall",
+          "ask": "Connecting-rod thrust $F_q$, cylinder wall side thrust $N$, crank effort $F_t$, radial crankpin force $F_r$, and crankpin torque $T$",
+          "reveal": "$$F_q = \\frac{F_p}{\\cos\\phi}, \\quad N = F_p\\tan\\phi, \\quad F_t = F_q\\sin(\\theta + \\phi), \\quad F_r = F_q\\cos(\\theta + \\phi), \\quad T = F_t r = F_p r\\frac{\\sin(\\theta + \\phi)}{\\cos\\phi}$$"
+        },
+        {
+          "id": "FABF6",
+          "type": "recall",
+          "ask": "Vector equilibrium conditions for static balance (one plane) and dynamic balance (several planes), plus the two-plane couple equation for plane $R$",
+          "reveal": "Static balance: $$\\sum m_i \\mathbf{r}_i = 0$$ Dynamic balance adds: $$\\sum m_i \\mathbf{r}_i x_i = 0$$ Taking moments about plane $L$: $$m_R \\mathbf{r}_R = -\\frac{\\sum m_i \\mathbf{r}_i x_i}{x_R - x_L}$$"
+        },
+        {
+          "id": "FABF7",
+          "type": "recall",
+          "ask": "Residual primary forces along the stroke ($F_\\parallel$) and perpendicular to the stroke ($F_\\perp$) when a rotating counterweight balances fraction $c$ of reciprocating mass $m_R$",
+          "reveal": "$$F_\\parallel = (1 - c)m_R r\\omega^2\\cos\\theta, \\qquad F_\\perp = c\\,m_R r\\omega^2\\sin\\theta$$ The secondary force $(m_R r\\omega^2/n)\\cos 2\\theta$ is unchanged."
+        },
+        {
+          "id": "FABF8",
+          "type": "recall",
+          "ask": "Unbalanced secondary force of a 4-cylinder inline engine ($0, 180, 180, 0^\\circ$) and unbalanced primary couple of a 3-cylinder inline engine ($120^\\circ$ spacing, cylinder pitch $a$)",
+          "reveal": "4-cylinder inline secondary force amplitude: $$F_{\\text{sec}} = \\frac{4 m_R r\\omega^2}{n}$$ 3-cylinder inline primary couple amplitude: $$M_{\\text{prim}} = \\sqrt{3}\\,m_R r\\omega^2 a$$"
+        },
+        {
+          "id": "FABF9",
+          "type": "recall",
+          "ask": "Flywheel kinetic energy change between speeds $\\omega_1$ and $\\omega_2$, and coefficient of fluctuation of speed $C_s$",
+          "reveal": "$$\\Delta E = \\frac{1}{2}I(\\omega_1^2 - \\omega_2^2), \\qquad C_s = \\frac{\\omega_{\\max} - \\omega_{\\min}}{\\omega_{\\text{mean}}} = \\frac{2(N_{\\max} - N_{\\min})}{N_{\\max} + N_{\\min}}$$"
+        },
+        {
+          "id": "FABF10",
+          "type": "recall",
+          "ask": "Flywheel sizing equation for moment of inertia $I$ in terms of $\\Delta E$, $C_s$, and $\\omega_{\\text{mean}}$ (and the rim-speed form)",
+          "reveal": "$$I = \\frac{\\Delta E}{C_s \\omega_{\\text{mean}}^2}$$ For a thin rim ($I = m R^2$, $v = R\\omega_{\\text{mean}}$): $$\\Delta E = m v^2 C_s$$"
+        },
+        {
+          "id": "FABF11",
+          "type": "recall",
+          "ask": "Flywheel rim mass from $I$ (rim fraction $f$), rectangular rim cross-section relation, and centrifugal hoop stress $\\sigma$ in SI and English units",
+          "reveal": "$$m_{\\text{rim}} = \\frac{f I}{R^2} = \\rho b t \\pi D, \\qquad \\sigma = \\rho v^2 \\text{ (SI)} \\quad \\text{or} \\quad \\sigma = \\frac{\\gamma v^2}{g} \\text{ (English, } v \\text{ in in./s, } g = 386.4\\text{ in./s}^2\\text{)}$$"
+        },
+        {
+          "id": "FABF12",
+          "type": "recall",
+          "ask": "Punch-press maximum shearing force $F_{\\max}$, work per hole $E$, and final speed $\\omega_f$ when clutching a rotating flywheel to a stationary one",
+          "reveal": "Punch press: $$F_{\\max} = \\tau_u \\pi d t, \\qquad E = \\frac{1}{2}F_{\\max} t$$ Clutching ($\\omega_2 = 0$): $$\\omega_f = \\frac{I_1 \\omega_1}{I_1 + I_2}, \\qquad E_{\\text{lost}} = \\frac{1}{2}I_1 \\omega_1^2 \\frac{I_2}{I_1 + I_2}$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "FABP1",
+          "type": "numeric",
+          "vars": {
+            "D": {
+              "pick": [
+                80,
+                90,
+                100,
+                110,
+                120
+              ]
+            },
+            "r": {
+              "pick": [
+                50,
+                55,
+                60,
+                65,
+                70
+              ]
+            },
+            "n": {
+              "pick": [
+                3.5,
+                4.0,
+                4.5,
+                5.0
+              ]
+            },
+            "Nrpm": {
+              "min": 1200,
+              "max": 2400,
+              "step": 150
+            },
+            "mR": {
+              "min": 0.8,
+              "max": 2.0,
+              "step": 0.2
+            },
+            "theta": {
+              "min": 25,
+              "max": 55,
+              "step": 5
+            },
+            "p": {
+              "min": 2.0,
+              "max": 4.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "theta2": "2*theta",
+            "L": "n*r",
+            "w": "2*pi*Nrpm/60",
+            "r_m": "r/1000",
+            "D_m": "D/1000",
+            "Fg": "p*1000000*pi*D_m^2/4",
+            "FI": "mR*r_m*w^2*(cosd(theta) + cosd(theta2)/n)",
+            "Fp_N": "Fg - FI",
+            "Fp": "Fp_N/1000",
+            "phi_rad": "asin(sind(theta)/n)",
+            "theta_rad": "theta*pi/180",
+            "Fq": "(Fp_N/cos(phi_rad))/1000",
+            "Nside": "(Fp_N*tan(phi_rad))/1000",
+            "Ft_N": "(Fp_N/cos(phi_rad))*sin(theta_rad + phi_rad)",
+            "T": "Ft_N*r_m"
+          },
+          "ensure": [
+            "FI > 200",
+            "Fp > 3",
+            "T > 100"
+          ],
+          "stem": "A single-cylinder reciprocating engine has bore $D = {{D}}$ mm, crank radius $r = {{r}}$ mm, connecting-rod ratio $n = L/r = {{n:1}}$, and reciprocating mass $m_R = {{mR:1}}$ kg. At $N = {{Nrpm}}$ rpm and crank angle $\\theta = {{theta}}^\\circ$ past outer dead center on the power stroke, the gas pressure is $p = {{p:1}}$ MPa. Neglect friction and rod-inertia couple.",
+          "parts": [
+            {
+              "ask": "Find the reciprocating inertia force $F_I$ (in N) and the net piston effort $F_p$ (in kN).",
+              "hint": "$F_g = p\\pi D^2/4$, $F_I = m_R r\\omega^2(\\cos\\theta + \\cos 2\\theta/n)$, and $F_p = F_g - F_I$.",
+              "work": "$\\omega = 2\\pi({{Nrpm}})/60 = {{w:2}}\\text{ rad/s}$. $F_g = ({{p:1}}\\times 10^6)\\frac{\\pi}{4}({{D_m:3}})^2 = {{Fg:1}}\\text{ N}$. $F_I = ({{mR:1}})({{r_m:3}})({{w:2}})^2(\\cos {{theta}}^\\circ + \\cos {{theta2}}^\\circ/{{n:1}}) = {{FI:1}}\\text{ N}$. $F_p = ({{Fg:1}} - {{FI:1}})/1000 = {{Fp:2}}\\text{ kN}$.",
+              "answers": [
+                {
+                  "label": "F_I",
+                  "value": "FI",
+                  "unit": "N",
+                  "dp": 1
+                },
+                {
+                  "label": "F_p",
+                  "value": "Fp",
+                  "unit": "kN",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the connecting-rod thrust $F_q$ (in kN) and the cylinder wall side thrust $N$ (in kN).",
+              "hint": "$\\sin\\phi = \\sin\\theta/n$, $F_q = F_p/\\cos\\phi$, and $N = F_p\\tan\\phi$.",
+              "work": "$\\sin\\phi = \\sin {{theta}}^\\circ / {{n:1}}$, giving $F_q = {{Fp:2}}/\\cos\\phi = {{Fq:2}}\\text{ kN}$ and $N = {{Fp:2}}\\tan\\phi = {{Nside:2}}\\text{ kN}$.",
+              "answers": [
+                {
+                  "label": "F_q",
+                  "value": "Fq",
+                  "unit": "kN",
+                  "dp": 2
+                },
+                {
+                  "label": "N",
+                  "value": "Nside",
+                  "unit": "kN",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the crankpin torque $T$ (in $\\text{N}\\cdot\\text{m}$).",
+              "hint": "$F_t = F_q\\sin(\\theta + \\phi)$ and $T = F_t r$.",
+              "work": "$F_t = F_q\\sin(\\theta + \\phi) = {{Ft_N:1}}\\text{ N}$, so $T = ({{Ft_N:1}})({{r_m:3}}) = {{T:1}}\\text{ N}\\cdot\\text{m}$.",
+              "answers": [
+                {
+                  "label": "T",
+                  "value": "T",
+                  "unit": "N*m",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FABP2",
+          "type": "numeric",
+          "vars": {
+            "m1": {
+              "min": 3.0,
+              "max": 6.0,
+              "step": 0.5
+            },
+            "r1": {
+              "pick": [
+                0.12,
+                0.15,
+                0.18,
+                0.2
+              ]
+            },
+            "m2": {
+              "min": 2.5,
+              "max": 5.0,
+              "step": 0.5
+            },
+            "r2": {
+              "pick": [
+                0.15,
+                0.18,
+                0.2,
+                0.22
+              ]
+            },
+            "th2": {
+              "min": 50,
+              "max": 80,
+              "step": 5
+            },
+            "m3": {
+              "min": 2.0,
+              "max": 4.0,
+              "step": 0.5
+            },
+            "r3": {
+              "pick": [
+                0.1,
+                0.12,
+                0.14,
+                0.16
+              ]
+            },
+            "th3": {
+              "min": 130,
+              "max": 160,
+              "step": 5
+            },
+            "rb": {
+              "pick": [
+                0.1,
+                0.12,
+                0.15
+              ]
+            },
+            "Nrpm": {
+              "pick": [
+                500,
+                600,
+                750,
+                900,
+                1000
+              ]
+            }
+          },
+          "calc": {
+            "mr1": "m1*r1",
+            "mr2": "m2*r2",
+            "mr3": "m3*r3",
+            "H": "mr1 + mr2*cosd(th2) + mr3*cosd(th3)",
+            "V": "mr2*sind(th2) + mr3*sind(th3)",
+            "mr_res": "sqrt(H^2 + V^2)",
+            "mb": "mr_res/rb",
+            "th_res": "atan(V/H)*180/pi",
+            "th_b": "th_res + 180",
+            "w": "2*pi*Nrpm/60",
+            "Funb": "mr_res*w^2"
+          },
+          "ensure": [
+            "H > 0.15",
+            "V > 0.25",
+            "mb > 2.0",
+            "mb < 25.0"
+          ],
+          "stem": "Three masses rotate in the same transverse plane of a shaft: $m_1 = {{m1:1}}$ kg at $r_1 = {{r1:2}}$ m ($0^\\circ$), $m_2 = {{m2:1}}$ kg at $r_2 = {{r2:2}}$ m (${{th2}}^\\circ$), and $m_3 = {{m3:1}}$ kg at $r_3 = {{r3:2}}$ m (${{th3}}^\\circ$), with angles measured counterclockwise from mass 1. A single balancing mass is placed in the same plane at radius $r_b = {{rb:2}}$ m.",
+          "parts": [
+            {
+              "ask": "Find the required balancing mass $m_b$ (in kg) and its angular position $\\theta_b$ (in degrees counterclockwise from mass 1).",
+              "hint": "Compute $H = \\sum m r\\cos\\theta$ and $V = \\sum m r\\sin\\theta$. Then $m_b = \\sqrt{H^2 + V^2}/r_b$ at $180^\\circ$ opposite the resultant.",
+              "work": "$m_1 r_1 = {{mr1:3}}$, $m_2 r_2 = {{mr2:3}}$, $m_3 r_3 = {{mr3:3}}\\text{ kg}\\cdot\\text{m}$. $H = {{H:4}}$, $V = {{V:4}}\\text{ kg}\\cdot\\text{m}$, giving $m r_{\\text{res}} = {{mr_res:4}}\\text{ kg}\\cdot\\text{m}$ at ${{th_res:2}}^\\circ$. Thus $m_b = {{mr_res:4}}/{{rb:2}} = {{mb:2}}\\text{ kg}$ at ${{th_res:2}}^\\circ + 180^\\circ = {{th_b:1}}^\\circ$.",
+              "answers": [
+                {
+                  "label": "m_b",
+                  "value": "mb",
+                  "unit": "kg",
+                  "dp": 2
+                },
+                {
+                  "label": "theta_b",
+                  "value": "th_b",
+                  "unit": "deg",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the unbalanced centrifugal force $F$ (in N) at ${{Nrpm}}$ rpm if no balancing mass is fitted.",
+              "hint": "$F = (m r_{\\text{res}})\\omega^2$ with $\\omega = 2\\pi N / 60$.",
+              "work": "$\\omega = 2\\pi({{Nrpm}})/60 = {{w:2}}\\text{ rad/s}$, so $F = ({{mr_res:4}})({{w:2}})^2 = {{Funb:0}}\\text{ N}$.",
+              "answers": [
+                {
+                  "label": "F",
+                  "value": "Funb",
+                  "unit": "N",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FABP3",
+          "type": "numeric",
+          "vars": {
+            "mR": {
+              "min": 1.2,
+              "max": 3.6,
+              "step": 0.2
+            },
+            "r": {
+              "pick": [
+                0.05,
+                0.06,
+                0.075,
+                0.08,
+                0.1
+              ]
+            },
+            "n": {
+              "pick": [
+                3.5,
+                4.0,
+                4.5,
+                5.0
+              ]
+            },
+            "Nrpm": {
+              "min": 900,
+              "max": 2100,
+              "step": 150
+            },
+            "c": {
+              "pick": [
+                0.5,
+                0.55,
+                0.6,
+                0.65,
+                0.7,
+                0.75
+              ]
+            }
+          },
+          "calc": {
+            "w": "2*pi*Nrpm/60",
+            "Fprim": "mR*r*w^2",
+            "Fpar": "(1 - c)*Fprim",
+            "Fperp": "c*Fprim",
+            "Fsec": "Fprim/n"
+          },
+          "ensure": [
+            "Fpar > 200",
+            "Fperp > 400",
+            "Fsec > 150"
+          ],
+          "stem": "A single-cylinder reciprocating engine has reciprocating mass $m_R = {{mR:1}}$ kg, crank radius $r = {{r:3}}$ m, connecting-rod ratio $n = L/r = {{n:1}}$, and runs at $N = {{Nrpm}}$ rpm. A rotating counterweight balances fraction $c = {{c:2}}$ of the primary reciprocating mass.",
+          "parts": [
+            {
+              "ask": "Find the maximum residual primary unbalanced force along the line of stroke $F_{\\parallel,\\max}$ (in N) and perpendicular to the stroke $F_{\\perp,\\max}$ (in N).",
+              "hint": "$F_{\\parallel,\\max} = (1 - c)m_R r\\omega^2$ and $F_{\\perp,\\max} = c\\,m_R r\\omega^2$.",
+              "work": "$\\omega = 2\\pi({{Nrpm}})/60 = {{w:2}}\\text{ rad/s}$, $m_R r\\omega^2 = {{Fprim:1}}\\text{ N}$. $F_{\\parallel,\\max} = (1 - {{c:2}})({{Fprim:1}}) = {{Fpar:1}}\\text{ N}$ and $F_{\\perp,\\max} = ({{c:2}})({{Fprim:1}}) = {{Fperp:1}}\\text{ N}$.",
+              "answers": [
+                {
+                  "label": "F_par",
+                  "value": "Fpar",
+                  "unit": "N",
+                  "dp": 1
+                },
+                {
+                  "label": "F_perp",
+                  "value": "Fperp",
+                  "unit": "N",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the maximum secondary unbalanced reciprocating force $F_{\\text{sec},\\max}$ (in N).",
+              "hint": "The rotating counterweight does not reduce the secondary force: $F_{\\text{sec},\\max} = m_R r\\omega^2 / n$.",
+              "work": "$F_{\\text{sec},\\max} = {{Fprim:1}} / {{n:1}} = {{Fsec:1}}\\text{ N}$.",
+              "answers": [
+                {
+                  "label": "F_sec",
+                  "value": "Fsec",
+                  "unit": "N",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FABP4",
+          "type": "numeric",
+          "vars": {
+            "m": {
+              "min": 300,
+              "max": 900,
+              "step": 50
+            },
+            "R": {
+              "min": 0.4,
+              "max": 0.85,
+              "step": 0.05
+            },
+            "N1": {
+              "min": 200,
+              "max": 400,
+              "step": 20
+            },
+            "dN": {
+              "min": 8,
+              "max": 28,
+              "step": 4
+            }
+          },
+          "calc": {
+            "N2": "N1 - dN",
+            "I": "m*R^2",
+            "w1": "2*pi*N1/60",
+            "w2": "2*pi*N2/60",
+            "dE_J": "0.5*I*(w1^2 - w2^2)",
+            "dE_kJ": "dE_J/1000",
+            "Cs": "2*(N1 - N2)/(N1 + N2)"
+          },
+          "ensure": [
+            "N2 > 150",
+            "Cs >= 0.02",
+            "Cs <= 0.15",
+            "dE_kJ > 1.0"
+          ],
+          "stem": "A rim-type flywheel of mass $m = {{m}}$ kg and mean radius $R = {{R:2}}$ m slows from $N_1 = {{N1}}$ rpm to $N_2 = {{N2}}$ rpm during a work stroke. Neglect the inertia of the hub and arms.",
+          "parts": [
+            {
+              "ask": "Find the kinetic energy $\\Delta E$ released by the flywheel (in kJ) and its coefficient of fluctuation of speed $C_s$.",
+              "hint": "$I = m R^2$, $\\Delta E = \\frac{1}{2}I(\\omega_1^2 - \\omega_2^2)$, and $C_s = 2(N_1 - N_2)/(N_1 + N_2)$.",
+              "work": "$I = ({{m}})({{R:2}})^2 = {{I:1}}\\text{ kg}\\cdot\\text{m}^2$, $\\omega_1 = {{w1:3}}\\text{ rad/s}$, $\\omega_2 = {{w2:3}}\\text{ rad/s}$. $\\Delta E = \\frac{1}{2}({{I:1}})({{w1:3}}^2 - {{w2:3}}^2) = {{dE_J:0}}\\text{ J} = {{dE_kJ:2}}\\text{ kJ}$. $C_s = 2({{N1}} - {{N2}})/({{N1}} + {{N2}}) = {{Cs:4}}$.",
+              "answers": [
+                {
+                  "label": "Delta E",
+                  "value": "dE_kJ",
+                  "unit": "kJ",
+                  "dp": 2
+                },
+                {
+                  "label": "C_s",
+                  "value": "Cs",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FABP5",
+          "type": "numeric",
+          "vars": {
+            "m1": {
+              "min": 200,
+              "max": 600,
+              "step": 50
+            },
+            "k1": {
+              "min": 0.5,
+              "max": 0.9,
+              "step": 0.05
+            },
+            "N1": {
+              "min": 400,
+              "max": 800,
+              "step": 50
+            },
+            "m2": {
+              "min": 400,
+              "max": 1200,
+              "step": 100
+            },
+            "k2": {
+              "min": 0.3,
+              "max": 0.6,
+              "step": 0.05
+            }
+          },
+          "calc": {
+            "I1": "m1*k1^2",
+            "I2": "m2*k2^2",
+            "w1": "2*pi*N1/60",
+            "wf": "I1*w1/(I1 + I2)",
+            "Nf": "N1*I1/(I1 + I2)",
+            "E1": "0.5*I1*w1^2",
+            "Ef": "0.5*(I1 + I2)*wf^2",
+            "Elost_kJ": "(E1 - Ef)/1000"
+          },
+          "ensure": [
+            "Nf > 100",
+            "Elost_kJ > 20"
+          ],
+          "stem": "A flywheel of mass $m_1 = {{m1}}$ kg and radius of gyration $k_1 = {{k1:2}}$ m rotates at $N_1 = {{N1}}$ rpm. It is suddenly clutched to a coaxial second flywheel of mass $m_2 = {{m2}}$ kg and radius of gyration $k_2 = {{k2:2}}$ m initially at rest.",
+          "parts": [
+            {
+              "ask": "Find the common final speed $N_f$ (in rpm) and the kinetic energy lost in the clutch $E_{\\text{lost}}$ (in kJ).",
+              "hint": "Angular momentum is conserved: $(I_1 + I_2)\\omega_f = I_1\\omega_1$. Energy lost is $E_{\\text{lost}} = \\frac{1}{2}I_1\\omega_1^2 - \\frac{1}{2}(I_1 + I_2)\\omega_f^2$.",
+              "work": "$I_1 = ({{m1}})({{k1:2}})^2 = {{I1:1}}\\text{ kg}\\cdot\\text{m}^2$, $I_2 = ({{m2}})({{k2:2}})^2 = {{I2:1}}\\text{ kg}\\cdot\\text{m}^2$. $N_f = ({{N1}})({{I1:1}})/({{I1:1}} + {{I2:1}}) = {{Nf:1}}\\text{ rpm}$. $E_{\\text{lost}} = ({{E1:0}} - {{Ef:0}})/1000 = {{Elost_kJ:1}}\\text{ kJ}$.",
+              "answers": [
+                {
+                  "label": "N_f",
+                  "value": "Nf",
+                  "unit": "rpm",
+                  "dp": 1
+                },
+                {
+                  "label": "E_lost",
+                  "value": "Elost_kJ",
+                  "unit": "kJ",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FABP6",
+          "type": "numeric",
+          "vars": {
+            "a1": {
+              "min": 80,
+              "max": 200,
+              "step": 20
+            },
+            "a2mag": {
+              "min": 220,
+              "max": 380,
+              "step": 20
+            },
+            "a3": {
+              "min": 260,
+              "max": 440,
+              "step": 20
+            },
+            "a4mag": {
+              "min": 160,
+              "max": 300,
+              "step": 20
+            },
+            "a5": {
+              "min": 300,
+              "max": 520,
+              "step": 20
+            },
+            "Nrpm": {
+              "pick": [
+                240,
+                270,
+                300,
+                360,
+                400
+              ]
+            },
+            "pct": {
+              "pick": [
+                0.5,
+                1.0,
+                1.5,
+                2.0
+              ]
+            },
+            "R": {
+              "pick": [
+                0.5,
+                0.55,
+                0.6,
+                0.65,
+                0.7
+              ]
+            }
+          },
+          "calc": {
+            "a2": "-a2mag",
+            "a4": "-a4mag",
+            "a6": "-(a1 + a2 + a3 + a4 + a5)",
+            "E1": "a1",
+            "E2": "E1 + a2",
+            "E3": "E2 + a3",
+            "E4": "E3 + a4",
+            "E5": "E4 + a5",
+            "Emax": "max(0, max(E1, max(E2, max(E3, max(E4, E5)))))",
+            "Emin": "min(0, min(E1, min(E2, min(E3, min(E4, E5)))))",
+            "dE": "Emax - Emin",
+            "Cs": "2*pct/100",
+            "w": "2*pi*Nrpm/60",
+            "I": "dE/(Cs*w^2)",
+            "m": "I/R^2",
+            "D": "2*R",
+            "A_mm2": "(m/(7200*pi*D))*1000000",
+            "t_mm": "sqrt(A_mm2/2)"
+          },
+          "ensure": [
+            "a6 < -100",
+            "dE > a5",
+            "m > 20",
+            "m < 500"
+          ],
+          "stem": "The signed energy areas between the turning-moment curve and the mean torque line of an engine over one cycle are $+{{a1}}$, ${{a2}}$, $+{{a3}}$, ${{a4}}$, $+{{a5}}$, and ${{a6}}$ J, in order. The mean speed is $N = {{Nrpm}}$ rpm and the speed must stay within $\\pm {{pct:1}}\\%$ of the mean. Neglecting hub and arms, size a cast-iron rim ($\\rho = 7200\\text{ kg/m}^3$) of mean radius $R = {{R:2}}$ m with width $b = 2t$.",
+          "parts": [
+            {
+              "ask": "Find the maximum fluctuation of energy $\\Delta E$ (in J) and the required moment of inertia $I$ (in $\\text{kg}\\cdot\\text{m}^2$).",
+              "hint": "Track cumulative energy $E - E_0$ after each area; $\\Delta E = E_{\\max} - E_{\\min}$. Remember $\\pm p\\%$ gives $C_s = 2p/100$, and $I = \\Delta E / (C_s\\omega^2)$.",
+              "work": "Cumulative totals $E - E_0$: $0, {{E1}}, {{E2}}, {{E3}}, {{E4}}, {{E5}}, 0\\text{ J}$. Thus $E_{\\max} = {{Emax}}\\text{ J}$, $E_{\\min} = {{Emin}}\\text{ J}$, and $\\Delta E = {{Emax}} - ({{Emin}}) = {{dE}}\\text{ J}$. With $C_s = {{Cs:3}}$ and $\\omega = {{w:3}}\\text{ rad/s}$, $I = {{dE}} / ({{Cs:3}}\\times {{w:3}}^2) = {{I:2}}\\text{ kg}\\cdot\\text{m}^2$.",
+              "answers": [
+                {
+                  "label": "Delta E",
+                  "value": "dE",
+                  "unit": "J",
+                  "dp": 0
+                },
+                {
+                  "label": "I",
+                  "value": "I",
+                  "unit": "kg*m^2",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the rim mass $m$ (in kg) and radial thickness $t$ (in mm).",
+              "hint": "$m = I / R^2$, $A = m / (\\rho\\pi D)$, and $b = 2t$ gives $2t^2 = A$.",
+              "work": "$m = {{I:2}}/{{R:2}}^2 = {{m:2}}\\text{ kg}$. $A = {{m:2}}/(7200\\pi\\times {{D:2}}) = {{A_mm2:0}}\\text{ mm}^2$, so $t = \\sqrt{ {{A_mm2:0}} / 2 } = {{t_mm:1}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "m",
+                  "value": "m",
+                  "unit": "kg",
+                  "dp": 2
+                },
+                {
+                  "label": "t",
+                  "value": "t_mm",
+                  "unit": "mm",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FABP7",
+          "type": "numeric",
+          "vars": {
+            "D": {
+              "min": 0.8,
+              "max": 1.8,
+              "step": 0.1
+            },
+            "rho": {
+              "pick": [
+                7100,
+                7200,
+                7250,
+                7850
+              ]
+            },
+            "Nrpm": {
+              "min": 400,
+              "max": 800,
+              "step": 50
+            },
+            "s_all": {
+              "pick": [
+                5.0,
+                6.0,
+                7.0,
+                8.0,
+                10.0
+              ]
+            }
+          },
+          "calc": {
+            "v": "pi*D*Nrpm/60",
+            "sigma": "rho*v^2/1000000",
+            "vmax": "sqrt(s_all*1000000/rho)",
+            "Nmax": "60*vmax/(pi*D)"
+          },
+          "ensure": [
+            "sigma > 2.0",
+            "sigma < 40.0",
+            "Nmax > 200"
+          ],
+          "stem": "A flywheel rim has mean diameter $D = {{D:1}}$ m, material density $\\rho = {{rho}}\\text{ kg/m}^3$, and allowable centrifugal hoop stress $\\sigma_{\\text{all}} = {{s_all:1}}$ MPa.",
+          "parts": [
+            {
+              "ask": "Find the rim hoop stress $\\sigma$ (in MPa) at $N = {{Nrpm}}$ rpm.",
+              "hint": "$v = \\pi D N / 60$ and $\\sigma = \\rho v^2$.",
+              "work": "$v = \\pi({{D:1}})({{Nrpm}})/60 = {{v:2}}\\text{ m/s}$, so $\\sigma = ({{rho}})({{v:2}})^2 / 10^6 = {{sigma:2}}\\text{ MPa}$.",
+              "answers": [
+                {
+                  "label": "sigma",
+                  "value": "sigma",
+                  "unit": "MPa",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the maximum permissible rim speed $v_{\\max}$ (in m/s) and maximum shaft speed $N_{\\max}$ (in rpm).",
+              "hint": "$v_{\\max} = \\sqrt{\\sigma_{\\text{all}}/\\rho}$ and $N_{\\max} = 60 v_{\\max} / (\\pi D)$.",
+              "work": "$v_{\\max} = \\sqrt{ {{s_all:1}}\\times 10^6 / {{rho}} } = {{vmax:2}}\\text{ m/s}$ and $N_{\\max} = 60({{vmax:2}})/(\\pi\\times {{D:1}}) = {{Nmax:1}}\\text{ rpm}$.",
+              "answers": [
+                {
+                  "label": "v_max",
+                  "value": "vmax",
+                  "unit": "m/s",
+                  "dp": 2
+                },
+                {
+                  "label": "N_max",
+                  "value": "Nmax",
+                  "unit": "rpm",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FABP8",
+          "type": "numeric",
+          "vars": {
+            "d": {
+              "pick": [
+                0.75,
+                0.875,
+                0.9375,
+                1.0,
+                1.125,
+                1.25
+              ]
+            },
+            "t": {
+              "pick": [
+                0.375,
+                0.5,
+                0.625,
+                0.75
+              ]
+            },
+            "sus": {
+              "pick": [
+                45,
+                49,
+                50,
+                55,
+                60
+              ]
+            },
+            "Nrpm": {
+              "pick": [
+                200,
+                225,
+                250,
+                275,
+                300
+              ]
+            },
+            "Cs": {
+              "pick": [
+                0.08,
+                0.1,
+                0.12,
+                0.15
+              ]
+            },
+            "k": {
+              "pick": [
+                15,
+                18,
+                20,
+                24
+              ]
+            }
+          },
+          "calc": {
+            "F_kips": "sus*pi*d*t",
+            "E_inkips": "0.5*F_kips*t",
+            "E_inlb": "E_inkips*1000",
+            "w": "2*pi*Nrpm/60",
+            "I": "E_inlb/(Cs*w^2)",
+            "W": "I*386.4/k^2"
+          },
+          "ensure": [
+            "F_kips > 30",
+            "W > 100",
+            "W < 3000"
+          ],
+          "stem": "A punch press shears a $d = {{d:4}}$ in. diameter hole in a $t = {{t:3}}$ in. thick steel plate with ultimate shear strength $s_{us} = {{sus}}$ ksi. The flywheel is mounted on a shaft turning at $N = {{Nrpm}}$ rpm, has a radius of gyration $k = {{k}}$ in., and supplies all the punching energy with coefficient of fluctuation $C_s = {{Cs:2}}$. Take $g = 386.4\\text{ in./s}^2$.",
+          "parts": [
+            {
+              "ask": "Find the maximum punching force $F$ (in kips) and the punching energy per hole $E$ (in in.-kips).",
+              "hint": "$F = s_{us}\\pi d t$ and $E = \\frac{1}{2} F t$.",
+              "work": "$F = ({{sus}})\\pi({{d:4}})({{t:3}}) = {{F_kips:2}}\\text{ kips}$ and $E = \\frac{1}{2}({{F_kips:2}})({{t:3}}) = {{E_inkips:2}}\\text{ in.-kips}$.",
+              "answers": [
+                {
+                  "label": "F",
+                  "value": "F_kips",
+                  "unit": "kips",
+                  "dp": 2
+                },
+                {
+                  "label": "E",
+                  "value": "E_inkips",
+                  "unit": "in.-kips",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the required flywheel moment of inertia $I$ (in $\\text{in.-lb-s}^2$) and flywheel weight $W$ (in lb).",
+              "hint": "$I = \\Delta E / (C_s\\omega^2)$ with $\\Delta E$ in in.-lb, and $W = I g / k^2$.",
+              "work": "$\\omega = 2\\pi({{Nrpm}})/60 = {{w:2}}\\text{ rad/s}$, $I = {{E_inlb:0}}/({{Cs:2}}\\times {{w:2}}^2) = {{I:1}}\\text{ in.-lb-s}^2$, and $W = ({{I:1}})(386.4)/{{k}}^2 = {{W:1}}\\text{ lb}$.",
+              "answers": [
+                {
+                  "label": "I",
+                  "value": "I",
+                  "unit": "in.-lb-s^2",
+                  "dp": 1
+                },
+                {
+                  "label": "W",
+                  "value": "W",
+                  "unit": "lb",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "FABT1",
+          "type": "recall",
+          "ask": "Two-force member vs. three-force member",
+          "reveal": "A two-force member is loaded at two pins only, so its forces are equal, opposite, and collinear along the pin-to-pin line. A three-force member is loaded at three points, so in equilibrium its three lines of action are concurrent (or parallel) and the force triangle closes."
+        },
+        {
+          "id": "FABT2",
+          "type": "recall",
+          "ask": "D'Alembert's principle",
+          "reveal": "A formulation of Newton's second law that converts a dynamics problem into static equilibrium by adding an inertia force $\\mathbf{F}_I = -m\\mathbf{a}_G$ at mass center $G$ and an inertia torque $T_I = -I_G\\alpha$ opposing the accelerations."
+        },
+        {
+          "id": "FABT3",
+          "type": "recall",
+          "ask": "Piston effort ($F_p$)",
+          "reveal": "The net force along the line of stroke that the piston delivers to the connecting rod, equal to the gas force minus the reciprocating inertia force (both taken positive toward the crank)."
+        },
+        {
+          "id": "FABT4",
+          "type": "recall",
+          "ask": "Crank effort ($F_t$) vs. radial crankpin force ($F_r$)",
+          "reveal": "Crank effort $F_t$ is the tangential component of the connecting-rod thrust at the crankpin that produces turning torque ($T = F_t r$). The radial component $F_r$ acts along the crank arm, loading the crankpin and main bearings without doing work."
+        },
+        {
+          "id": "FABT5",
+          "type": "recall",
+          "ask": "Shaking force and shaking moment",
+          "reveal": "The resultant force and resultant moment that the moving parts of a machine exert on its frame (bearings and mountings). In a reciprocating engine, the shaking force equals the vector sum of all inertia forces, while the shaking moment adds the reaction to the fluctuating crankshaft torque."
+        },
+        {
+          "id": "FABT6",
+          "type": "recall",
+          "ask": "Static balance vs. dynamic balance",
+          "reveal": "Static balance requires zero resultant centrifugal force ($\\sum m\\mathbf{r} = 0$) so the rotor rests in any angular position on knife-edges. Dynamic balance requires both zero resultant force and zero resultant couple ($\\sum m\\mathbf{r}x = 0$), achieved with two correction planes."
+        },
+        {
+          "id": "FABT7",
+          "type": "recall",
+          "ask": "Primary and secondary reciprocating forces",
+          "reveal": "The primary force ($m_R r\\omega^2\\cos\\theta$) oscillates once per crank revolution at crank speed. The secondary force ($(m_R r\\omega^2/n)\\cos 2\\theta$) oscillates at twice crank speed with amplitude reduced by $1/n$ (where $n = L/r$)."
+        },
+        {
+          "id": "FABT8",
+          "type": "recall",
+          "ask": "Firing order and even four-stroke firing interval",
+          "reveal": "Firing order is the sequence in which cylinders fire numbered from the front. For even firing in a four-stroke engine with $N_c$ cylinders, the interval is $720^\\circ/N_c$: 3-cylinder 1-3-2 ($240^\\circ$), 4-cylinder 1-3-4-2 ($180^\\circ$), and 6-cylinder 1-5-3-6-2-4 ($120^\\circ$)."
+        },
+        {
+          "id": "FABT9",
+          "type": "recall",
+          "ask": "Flywheel vs. governor",
+          "reveal": "A flywheel is a rotating mass that stores and releases kinetic energy to smooth cyclic speed fluctuations within a cycle without changing the energy supplied. A governor regulates the fuel or energy supply to hold the mean speed over many cycles as the load changes."
+        },
+        {
+          "id": "FABT10",
+          "type": "recall",
+          "ask": "Maximum fluctuation of energy ($\\Delta E$), coefficient of fluctuation of speed ($C_s$), and coefficient of steadiness",
+          "reveal": "$\\Delta E = E_{\\max} - E_{\\min}$ is the spread between the highest and lowest cumulative running energies on the turning-moment diagram over one cycle. $C_s = (\\omega_{\\max} - \\omega_{\\min})/\\omega_{\\text{mean}}$ is the fractional speed swing, and its reciprocal $1/C_s$ is the coefficient of steadiness."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "FABC1",
+          "type": "recall",
+          "ask": "Why is the cylinder gas force absent from the engine shaking force, and why does a force-balanced engine still transmit vibration to its mounts?",
+          "reveal": "Gas pressure pushes equally and oppositely on the piston and the cylinder head (which is part of the frame), so it is an internal force and cancels out. A force-balanced engine still experiences a shaking moment from the reaction to the fluctuating crankshaft torque (and any unbalanced rocking couple)."
+        },
+        {
+          "id": "FABC2",
+          "type": "recall",
+          "ask": "On the power stroke at outer dead center (ODC), does piston inertia raise or lower the force delivered to the connecting rod? What happens at inner dead center (IDC)?",
+          "reveal": "At ODC it lowers the piston effort because $F_p = F_g - m_R r\\omega^2(1 + 1/n)$. At IDC the inertia force reverses toward the crank ($-m_R r\\omega^2(1 - 1/n)$), so it adds to the piston effort."
+        },
+        {
+          "id": "FABC3",
+          "type": "recall",
+          "ask": "A rotor carrying two equal masses on opposite sides of the shaft in different axial planes rests motionless in every position on knife-edges. Is it balanced for high-speed operation?",
+          "reveal": "No. It is statically balanced ($\\sum m\\mathbf{r} = 0$), but because the equal and opposite centrifugal forces are axially separated they form an unbalanced couple that rocks the bearings at speed. Two correction planes are needed for dynamic balance."
+        },
+        {
+          "id": "FABC4",
+          "type": "recall",
+          "ask": "What happens if you fit a rotating counterweight on the crankshaft to balance 100% of the primary reciprocating force ($c = 1$) of a single-cylinder engine?",
+          "reveal": "The primary force along the stroke drops to zero, but a perpendicular primary force of full amplitude $m_R r\\omega^2\\sin\\theta$ appears across the engine, and the secondary force is untouched. Partial balancing ($c = 1/2$ to $2/3$) splits the unbalance instead."
+        },
+        {
+          "id": "FABC5",
+          "type": "recall",
+          "ask": "Contrast the inherent balance of a 4-cylinder inline engine ($0, 180, 180, 0^\\circ$) and a 6-cylinder inline engine ($0, 240, 120, 120, 240, 0^\\circ$).",
+          "reveal": "A 4-cylinder inline engine has balanced primary force, primary couple, and secondary couple, but its secondary forces add to $4 m_R r\\omega^2/n$ at twice crank speed (often cancelled by twin Lanchester shafts). A 6-cylinder inline engine achieves complete primary and secondary balance of both forces and couples."
+        },
+        {
+          "id": "FABC6",
+          "type": "recall",
+          "ask": "In a turning-moment diagram, why is the maximum fluctuation of energy $\\Delta E$ not simply the largest single area above or below the mean torque line?",
+          "reveal": "Because consecutive positive or negative net swings accumulate before reversing. You must track the running total of signed areas over the full cycle and take $\\Delta E = E_{\\max} - E_{\\min}$."
+        },
+        {
+          "id": "FABC7",
+          "type": "recall",
+          "ask": "How does doubling the rim speed affect flywheel rim hoop stress, and does increasing the rim cross-sectional area reduce that stress?",
+          "reveal": "Since $\\sigma = \\rho v^2$, doubling the rim speed quadruples the hoop stress. Increasing the rim cross-section does not reduce hoop stress because both the centrifugal load and the resisting area scale proportionally with cross-sectional area."
+        },
+        {
+          "id": "FABC8",
+          "type": "recall",
+          "ask": "When a rotating flywheel is clutched to a second stationary flywheel, what physical quantity is conserved and what happens to the total kinetic energy?",
+          "reveal": "Angular momentum is conserved ($I_1\\omega_1 = (I_1 + I_2)\\omega_f$), but kinetic energy is not: a fraction $I_2/(I_1 + I_2)$ of the initial kinetic energy is dissipated as heat during clutch slip."
+        }
+      ]
+    }
+  ]
+}

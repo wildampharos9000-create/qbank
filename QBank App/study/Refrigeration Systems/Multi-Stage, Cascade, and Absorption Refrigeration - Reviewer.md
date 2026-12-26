@@ -3,6 +3,7 @@ type: reviewer
 area: "Power and Industrial Plant Engineering"
 subject: Refrigeration Systems
 topic: "Absorption & special systems"
+drill: ref-multi-stage-cascade-and-absorption
 board-subject: PIPE
 tags:
   - refrigeration-systems

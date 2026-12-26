@@ -1,0 +1,995 @@
+{
+  "id": "melem-epicyclic-planetary-gear-trains",
+  "title": "Epicyclic (Planetary) Gear Trains, Differentials, and Intermittent Mechanisms",
+  "lesson": "Epicyclic (Planetary) Gear Trains, Differentials, and Intermittent Mechanisms",
+  "subject": "Machine Elements",
+  "reviewer": "Epicyclic (Planetary) Gear Trains, Differentials, and Intermittent Mechanisms - Reviewer",
+  "solvingGuide": "## Spot it\n- Simple planetary set: tooth counts $N_S, N_P, N_R$, one fixed member, input speed, planet speed, or pitch-line velocity.\n- Compound (Fergusson) or multi-stage epicyclic train: compound planets $B, C$ on one carrier pin, or cascaded planetary stages.\n- Torque and efficiency: input power or torque, overall efficiency $\\eta$, ring holding torque, tooth load with $K_\\gamma$, or rolling vs. circulating-power efficiency.\n- Differentials: bevel differential cornering speeds, split-$\\mu$ Torsen LSD torque, or planetary AWD center differential torque split.\n- Intermittent mechanisms: external or internal Geneva sizing and kinematics, ratchet self-locking and holding torque, or cam indexer inertial torque.\n\n## 3-Minute Steps\n1. Simple planetary: complete any missing tooth count with $N_R = N_S + 2N_P$, then solve $N_S n_S + N_R n_R = (N_S + N_R)n_A$. For planet speed, use $(n_P - n_A)/(n_S - n_A) = -N_S/N_P$.\n2. Compound epicyclic: lock the arm ($n_A = 0$), find $e = (-1)^q(\\prod N_{\\text{drivers}})/(\\prod N_{\\text{driven}})$ counting external meshes only, and apply $(n_L - n_A)/(n_F - n_A) = e$.\n3. Torque and holding torque: compute $T_{\\text{in}} = P_{\\text{in}}/\\omega_{\\text{in}}$ and $T_{\\text{out,load}} = \\eta P_{\\text{in}}/\\omega_{\\text{out}}$, then solve $T_S + T_A + T_R = 0$ on the gearbox control volume.\n4. Differentials: use $n_c = (n_L + n_R)/2$ and $n_{o/i} = n_c(1 \\pm T/(2R))$ for bevel diffs; $T_{\\text{open}} = 2T_{\\min}$ and $T_{\\text{LSD}} = (1 + \\text{TBR})T_{\\min}$ on split-$\\mu$; $T_S : T_R = N_S : N_R$ for planetary AWD center diffs.\n5. Geneva and cam indexers: compute $\\lambda = \\sin(\\pi/n)$, $a = C\\lambda$, $b = C\\cos(\\pi/n)$, $\\omega_1 = 2\\pi N_1/60$, $\\omega_{2,\\max} = \\omega_1\\lambda/(1 \\mp \\lambda)$, and $\\alpha_{\\text{entry}} = \\omega_1^2\\tan(\\pi/n)$. For cam indexers, convert $\\Delta\\theta$ to rad and use $\\alpha_{\\max} = C_a\\Delta\\theta/t_{\\text{idx}}^2$ ($C_a = 2\\pi$ cycloidal, $4.8881$ modified-trapezoidal).\n\n## Traps\n- Never drop the minus sign in $e_0 = -N_S/N_R$ (one external mesh and one internal mesh give $q = 1$).\n- Passing assembly $(N_S + N_R)/k \\in \\mathbb{Z}$ does not guarantee adjacency $(N_S + N_P)\\sin(\\pi/k) > N_P + 2$.\n- Friction decreases holding torque in a reducer because $T_{R,\\text{hold}} = T_{A,\\text{load}} - T_S$. If output reverses, holding torque magnitude is the sum $|T_{\\text{out}}| + |T_{\\text{in}}|$.\n- Simple planetary efficiency exceeds $\\eta_0$, whereas high-ratio Fergusson efficiency drops far below $\\eta_0$ due to circulating power.\n- Do not swap external and internal Geneva signs: external has dwell $> 180^\\circ$ and $\\lambda/(1 - \\lambda)$; internal has dwell $< 180^\\circ$ and $\\lambda/(1 + \\lambda)$.\n- Use active index time $t_{\\text{idx}}$ (not total cycle period $T_{\\text{cyc}}$) and radians for $\\Delta\\theta$ in cam indexer formulas.\n\n## Sanity check\n- In Mode 1 ($R$ fixed, $S \\to A$), $n_A$ has the same sign as $n_S$ and is slower than $0.5 n_S$, while $n_P$ is opposite to $n_S$.\n- In a bevel differential, $(n_{\\text{outer}} + n_{\\text{inner}})/2$ must equal $n_c$ exactly.\n- For a 6-slot external Geneva, $\\lambda = 0.5$ so $\\omega_{2,\\max} = \\omega_1$. For equal index time, $T_{\\text{mod-trap}} < T_{\\text{cycloidal}} < T_{\\text{4-slot Geneva}}$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "EPGF1",
+          "type": "recall",
+          "ask": "Three geometric constraints of a simple planetary gear set with $k$ equally spaced planets and standard full-depth teeth",
+          "reveal": "Coaxial: $$N_R = N_S + 2N_P$$ Assembly: $$\\frac{N_S + N_R}{k} \\in \\mathbb{Z}$$ Adjacency: $$(N_S + N_P)\\sin\\!\\left(\\frac{\\pi}{k}\\right) > N_P + 2$$"
+        },
+        {
+          "id": "EPGF2",
+          "type": "recall",
+          "ask": "Willis equation (arm-locked train value $e$) for any epicyclic gear train from first coaxial gear $F$ to last coaxial gear $L$",
+          "reveal": "$$e = \\frac{n_L - n_A}{n_F - n_A} = (-1)^q \\frac{\\prod N_{\\text{drivers}} }{\\prod N_{\\text{driven}} }$$ where $q$ is the number of external gear meshes along the path from $F$ to $L$ (internal meshes add $0$ to $q$)."
+        },
+        {
+          "id": "EPGF3",
+          "type": "recall",
+          "ask": "Fundamental speed law of a simple planetary gear set and the planet speed relation relative to the carrier",
+          "reveal": "$$N_S n_S + N_R n_R = (N_S + N_R)n_A \\qquad \\text{and} \\qquad \\frac{n_P - n_A}{n_S - n_A} = -\\frac{N_S}{N_P}$$ with relative meshing pitch-line velocity $v_{\\text{rel}} = r_S|\\omega_S - \\omega_A|$."
+        },
+        {
+          "id": "EPGF4",
+          "type": "recall",
+          "ask": "Output-to-input speed ratio $n_{\\text{out}}/n_{\\text{in}}$ for Mode 1 (ring fixed, sun input) and Mode 5 (carrier fixed, sun input) of a simple planetary set",
+          "reveal": "Mode 1 ($R$ fixed, $S \\to A$): $$\\frac{n_A}{n_S} = \\frac{N_S}{N_S + N_R}$$ Mode 5 ($A$ fixed, $S \\to R$): $$\\frac{n_R}{n_S} = -\\frac{N_S}{N_R}$$"
+        },
+        {
+          "id": "EPGF5",
+          "type": "recall",
+          "ask": "Compound Fergusson epicyclic train arm-locked train value $e$ and output speed $n_D$ (fixed gear $A$, compound planets $B/C$, output gear $D$, arm speed $n_a$)",
+          "reveal": "$$e = +\\frac{N_A N_C}{N_B N_D}, \\qquad n_D = n_a(1 - e)$$ with coaxial center-distance check $N_A + N_B = N_D + N_C$ for equal module."
+        },
+        {
+          "id": "EPGF6",
+          "type": "recall",
+          "ask": "Global torque equilibrium, frictionless torque proportions $T_S : T_R : T_A$, and Mode 1 ring holding torque with efficiency $\\eta$",
+          "reveal": "$$T_S + T_A + T_R = 0, \\qquad T_S : T_R : T_A = N_S : N_R : -(N_S + N_R)$$ With efficiency $\\eta < 1$: $$T_{A,\\text{load}} = \\eta T_S \\frac{\\omega_S}{\\omega_A}, \\qquad T_{R,\\text{hold}} = T_{A,\\text{load}} - T_S$$"
+        },
+        {
+          "id": "EPGF7",
+          "type": "recall",
+          "ask": "Average and design tangential tooth load per planet on a $k$-planet sun gear (with mesh load-sharing factor $K_\\gamma$)",
+          "reveal": "$$W_{t,\\text{avg}} = \\frac{T_S}{k r_S}, \\qquad W_{t,\\text{design}} = K_\\gamma \\frac{T_S}{k r_S}$$ where $r_S = m N_S/2$ (in m for $T_S$ in $\\text{N}\\cdot\\text{m}$ and $W_t$ in N), and $K_\\gamma \\approx 1.10$ to $1.25$ (AGMA 6123)."
+        },
+        {
+          "id": "EPGF8",
+          "type": "recall",
+          "ask": "Overall mechanical efficiency $\\eta$ of a Mode 1 simple planetary reducer and of a compound Fergusson train ($e_0 > 1$) in terms of arm-locked efficiency $\\eta_0$",
+          "reveal": "Simple Mode 1: $$\\eta = 1 - (1 - \\eta_0)\\frac{N_R}{N_S + N_R} = \\frac{N_S + N_R \\eta_0}{N_S + N_R}$$ Fergusson ($e_0 > 1$): $$\\eta = \\frac{\\eta_0(e_0 - 1)}{e_0 - \\eta_0}$$ with circulating-power ratio $|P_{\\text{roll},D}|/P_{\\text{out}} = e_0/(e_0 - 1) = |VR| + 1$."
+        },
+        {
+          "id": "EPGF9",
+          "type": "recall",
+          "ask": "Open bevel differential speed law, cornering wheel speeds (turn radius $R$, track width $T$), and ideal torque split",
+          "reveal": "$$n_c = \\frac{n_L + n_R}{2}, \\qquad n_{\\text{outer/inner}} = n_c\\!\\left(1 \\pm \\frac{T}{2R}\\right), \\qquad T_L = T_R = \\frac{T_c}{2}$$"
+        },
+        {
+          "id": "EPGF10",
+          "type": "recall",
+          "ask": "Split-$\\mu$ total tractive axle torque for an open differential vs. a Torsen LSD (with $\\text{TBR}$), and planetary AWD center differential torque split",
+          "reveal": "Split-$\\mu$: $$T_{\\text{tot,open}} = 2 T_{\\min}, \\qquad T_{\\text{tot,LSD}} = (1 + \\text{TBR}) T_{\\min}$$ Planetary AWD center diff ($A$ input, $S$ front, $R$ rear): $$\\frac{T_{\\text{front}} }{T_c} = \\frac{N_S}{N_S + N_R}, \\qquad \\frac{T_{\\text{rear}} }{T_c} = \\frac{N_R}{N_S + N_R}$$"
+        },
+        {
+          "id": "EPGF11",
+          "type": "recall",
+          "ask": "External and internal Geneva drive geometry ($\\lambda, a, b$), motion/dwell fractions, peak angular velocity $\\omega_{2,\\max}$, and entry acceleration $\\alpha_{\\text{entry}}$ ($n \\ge 3$ slots)",
+          "reveal": "$$\\lambda = \\sin\\!\\left(\\frac{\\pi}{n}\\right), \\quad a = C\\lambda, \\quad b = C\\cos\\!\\left(\\frac{\\pi}{n}\\right), \\quad \\alpha_{\\text{entry}} = \\omega_1^2\\tan\\!\\left(\\frac{\\pi}{n}\\right)$$ External: motion $= \\frac{1}{2} - \\frac{1}{n}$, dwell $= \\frac{1}{2} + \\frac{1}{n}$, $\\omega_{2,\\max} = \\omega_1\\frac{\\lambda}{1 - \\lambda}$. Internal: motion $= \\frac{1}{2} + \\frac{1}{n}$, dwell $= \\frac{1}{2} - \\frac{1}{n}$, $\\omega_{2,\\max} = \\omega_1\\frac{\\lambda}{1 + \\lambda}$."
+        },
+        {
+          "id": "EPGF12",
+          "type": "recall",
+          "ask": "Ratchet-and-pawl friction angle $\\rho$ and holding torque $T_{\\text{hold}}$, plus cam indexer peak angular acceleration $\\alpha_{\\max}$ (cycloidal and modified-trapezoidal)",
+          "reveal": "Ratchet: $$\\rho = \\arctan\\mu, \\qquad T_{\\text{hold}} = (F_p \\cos\\theta_{\\text{in}}) R_r$$ Cam indexer: $$\\alpha_{\\max} = C_a \\frac{\\Delta\\theta}{t_{\\text{idx}}^2}$$ with $\\Delta\\theta$ in rad, $C_a = 2\\pi$ (cycloidal) and $C_a = 4.8881$ (modified-trapezoidal), and $T_{\\max} = I\\alpha_{\\max}$."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "EPGP1",
+          "type": "numeric",
+          "vars": {
+            "NS": {
+              "pick": [
+                18,
+                20,
+                24,
+                28,
+                30,
+                32,
+                36
+              ]
+            },
+            "NP": {
+              "pick": [
+                15,
+                16,
+                18,
+                20,
+                22,
+                24
+              ]
+            },
+            "m": {
+              "pick": [
+                2.0,
+                2.5,
+                3.0,
+                3.5,
+                4.0
+              ]
+            },
+            "nS": {
+              "min": 800,
+              "max": 2400,
+              "step": 100
+            }
+          },
+          "calc": {
+            "NR": "NS + 2*NP",
+            "nA": "NS*nS/(NS + NR)",
+            "nP": "nA - (NS/NP)*(nS - nA)",
+            "rS": "m*NS/2000",
+            "vrel": "rS*2*pi*abs(nS - nA)/60"
+          },
+          "ensure": [
+            "NR >= 48",
+            "NR <= 96",
+            "nP < -100",
+            "vrel > 1.0",
+            "vrel < 15.0"
+          ],
+          "stem": "A simple planetary gear set has $N_S = {{NS}}$, $N_P = {{NP}}$, $N_R = {{NR}}$, and module $m = {{m:1}}$ mm. It runs in Mode 1 (ring $R$ fixed, sun $S$ input at $+{{nS}}$ rpm, carrier $A$ output).",
+          "parts": [
+            {
+              "ask": "Find the carrier output speed $n_A$ and the absolute planet speed $n_P$ (include sign) in rpm.",
+              "hint": "Use $N_S n_S + N_R n_R = (N_S + N_R)n_A$ with $n_R = 0$, then $(n_P - n_A)/(n_S - n_A) = -N_S/N_P$.",
+              "work": "$n_A = \\frac{ {{NS}} }{ {{NS}} + {{NR}} }({{nS}}) = {{nA:1}}\\text{ rpm}$; $n_P = {{nA:1}} - \\frac{ {{NS}} }{ {{NP}} }({{nS}} - {{nA:1}}) = {{nP:1}}\\text{ rpm}$.",
+              "answers": [
+                {
+                  "label": "n_A",
+                  "value": "nA",
+                  "unit": "rpm",
+                  "dp": 1
+                },
+                {
+                  "label": "n_P",
+                  "value": "nP",
+                  "unit": "rpm",
+                  "dp": 1,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the true relative meshing pitch-line velocity $v_{\\text{rel}}$ at the sun mesh in m/s.",
+              "hint": "$r_S = m N_S / 2$ (in m) and $v_{\\text{rel}} = r_S \\cdot 2\\pi |n_S - n_A| / 60$.",
+              "work": "$r_S = {{m:1}}({{NS}})/2000 = {{rS:4}}\\text{ m}$; $v_{\\text{rel}} = {{rS:4}} \\cdot \\frac{2\\pi|{{nS}} - {{nA:1}}|}{60} = {{vrel:3}}\\text{ m/s}$.",
+              "answers": [
+                {
+                  "label": "v_rel",
+                  "value": "vrel",
+                  "unit": "m/s",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EPGP2",
+          "type": "numeric",
+          "vars": {
+            "NA": {
+              "pick": [
+                80,
+                90,
+                96,
+                100,
+                108,
+                120
+              ]
+            },
+            "NB": {
+              "pick": [
+                18,
+                20,
+                22,
+                24,
+                25
+              ]
+            },
+            "dN": {
+              "pick": [
+                1,
+                2,
+                3
+              ]
+            },
+            "na": {
+              "min": 600,
+              "max": 1800,
+              "step": 100
+            }
+          },
+          "calc": {
+            "NC": "NB + dN",
+            "ND": "NA + NB - NC",
+            "e": "(NA*NC)/(NB*ND)",
+            "nD": "na*(1 - e)",
+            "nB": "na*(1 + NA/NB)"
+          },
+          "ensure": [
+            "ND >= 70",
+            "e > 1.02",
+            "e < 1.35",
+            "nD < -10"
+          ],
+          "stem": "In a compound Fergusson epicyclic train (all gears equal module), gear $A$ ($N_A = {{NA}}$) is fixed to the frame. Compound planets $B$ ($N_B = {{NB}}$) and $C$ ($N_C = {{NC}}$) are keyed together on the carrier pin and mesh externally with $A$ and output gear $D$ ($N_D = {{ND}}$), respectively. The carrier arm $a$ rotates at $n_a = +{{na}}$ rpm.",
+          "parts": [
+            {
+              "ask": "Find the arm-locked train value $e$ and the output gear speed $n_D$ (include sign) in rpm.",
+              "hint": "Two external meshes give $e = +(N_A N_C)/(N_B N_D)$, and $n_D = n_a(1 - e)$.",
+              "work": "$e = +\\frac{({{NA}})({{NC}})}{({{NB}})({{ND}})} = {{e:4}}$; $n_D = {{na}}(1 - {{e:4}}) = {{nD:2}}\\text{ rpm}$.",
+              "answers": [
+                {
+                  "label": "e",
+                  "value": "e",
+                  "unit": "",
+                  "dp": 4
+                },
+                {
+                  "label": "n_D",
+                  "value": "nD",
+                  "unit": "rpm",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the absolute speed of the compound planet $n_B = n_C$ in rpm.",
+              "hint": "From $(n_B - n_a)/(0 - n_a) = -N_A/N_B$, we get $n_B = n_a(1 + N_A/N_B)$.",
+              "work": "$n_B = {{na}}\\left(1 + \\frac{ {{NA}} }{ {{NB}} }\\right) = {{nB:1}}\\text{ rpm}$.",
+              "answers": [
+                {
+                  "label": "n_B",
+                  "value": "nB",
+                  "unit": "rpm",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EPGP3",
+          "type": "numeric",
+          "vars": {
+            "NS1": {
+              "pick": [
+                18,
+                20,
+                22,
+                24,
+                26
+              ]
+            },
+            "NP1": {
+              "pick": [
+                16,
+                18,
+                20,
+                22
+              ]
+            },
+            "NS2": {
+              "pick": [
+                20,
+                22,
+                24,
+                26,
+                28
+              ]
+            },
+            "NP2": {
+              "pick": [
+                16,
+                18,
+                20,
+                22
+              ]
+            },
+            "nS1": {
+              "min": 1200,
+              "max": 2400,
+              "step": 150
+            }
+          },
+          "calc": {
+            "NR1": "NS1 + 2*NP1",
+            "NR2": "NS2 + 2*NP2",
+            "nA1": "nS1*NS1/(NS1 + NR1)",
+            "nA2": "nA1*NS2/(NS2 + NR2)",
+            "VR": "nS1/nA2"
+          },
+          "ensure": [
+            "VR >= 8.0",
+            "VR <= 25.0",
+            "nA2 >= 50"
+          ],
+          "stem": "A two-stage coaxial planetary winch reducer has both rings fixed ($n_{R1} = n_{R2} = 0$). Stage 1 has $N_{S1} = {{NS1}}$, $N_{P1} = {{NP1}}$, $N_{R1} = {{NR1}}$ with sun input $n_{S1} = {{nS1}}$ rpm. Carrier $A_1$ is splined directly to sun $S_2$ of Stage 2 ($N_{S2} = {{NS2}}$, $N_{P2} = {{NP2}}$, $N_{R2} = {{NR2}}$).",
+          "parts": [
+            {
+              "ask": "Find the intermediate carrier speed $n_{A1}$ and final output speed $n_{A2}$ in rpm.",
+              "hint": "Apply Mode 1 sequentially: $n_{A1} = \\frac{N_{S1}}{N_{S1}+N_{R1}} n_{S1}$ and $n_{A2} = \\frac{N_{S2}}{N_{S2}+N_{R2}} n_{A1}$.",
+              "work": "$n_{A1} = \\frac{ {{NS1}} }{ {{NS1}}+{{NR1}} }({{nS1}}) = {{nA1:1}}\\text{ rpm}$; $n_{A2} = \\frac{ {{NS2}} }{ {{NS2}}+{{NR2}} }({{nA1:1}}) = {{nA2:2}}\\text{ rpm}$.",
+              "answers": [
+                {
+                  "label": "n_A1",
+                  "value": "nA1",
+                  "unit": "rpm",
+                  "dp": 1
+                },
+                {
+                  "label": "n_A2",
+                  "value": "nA2",
+                  "unit": "rpm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the overall velocity ratio $VR = n_{S1}/n_{A2}$.",
+              "hint": "Multiply the two stage velocity ratios or divide $n_{S1}$ by $n_{A2}$.",
+              "work": "$VR = \\frac{ {{nS1}} }{ {{nA2:2}} } = {{VR:2}}$.",
+              "answers": [
+                {
+                  "label": "VR",
+                  "value": "VR",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EPGP4",
+          "type": "numeric",
+          "vars": {
+            "NS": {
+              "pick": [
+                18,
+                20,
+                24,
+                28,
+                30,
+                32
+              ]
+            },
+            "NP": {
+              "pick": [
+                15,
+                16,
+                18,
+                20,
+                21
+              ]
+            },
+            "k": {
+              "pick": [
+                3,
+                4
+              ]
+            },
+            "m": {
+              "pick": [
+                2.5,
+                3.0,
+                3.5,
+                4.0
+              ]
+            },
+            "Pin": {
+              "min": 10,
+              "max": 30,
+              "step": 2.5
+            },
+            "nS": {
+              "pick": [
+                1200,
+                1500,
+                1750,
+                1800
+              ]
+            },
+            "eta": {
+              "pick": [
+                95,
+                96,
+                97,
+                98
+              ]
+            },
+            "Kg": {
+              "pick": [
+                1.1,
+                1.15,
+                1.2,
+                1.25
+              ]
+            }
+          },
+          "calc": {
+            "NR": "NS + 2*NP",
+            "assem": "(NS + NR)/k",
+            "adjL": "(NS + NP)*sin(pi/k)",
+            "adjR": "NP + 2",
+            "wS": "2*pi*nS/60",
+            "TS": "Pin*1000/wS",
+            "VR": "(NS + NR)/NS",
+            "TAload": "(eta/100)*VR*TS",
+            "TRhold": "TAload - TS",
+            "rS": "m*NS/2000",
+            "Wtdes": "Kg*TS/(k*rS)"
+          },
+          "ensure": [
+            "abs(assem - round(assem, 0)) < 0.0001",
+            "adjL > adjR + 1.0",
+            "TRhold > 50",
+            "Wtdes > 200"
+          ],
+          "stem": "A {{k}}-planet simple planetary reducer ($N_S = {{NS}}$, $N_P = {{NP}}$, $N_R = {{NR}}$, module $m = {{m:1}}$ mm) operates in Mode 1 (ring fixed, sun input, carrier output) with input power $P_{\\text{in}} = {{Pin:1}}$ kW at $n_S = {{nS}}$ rpm, overall efficiency $\\eta = {{eta}}\\%$, and mesh load-sharing factor $K_\\gamma = {{Kg:2}}$.",
+          "parts": [
+            {
+              "ask": "Find the input sun torque $T_S$, actual output load torque $T_{A,\\text{load}}$, and ring holding torque $T_{R,\\text{hold}}$ in $\\text{N}\\cdot\\text{m}$.",
+              "hint": "$T_S = P_{\\text{in}}/\\omega_S$, $T_{A,\\text{load}} = \\eta (\\frac{N_S+N_R}{N_S}) T_S$, and $T_{R,\\text{hold}} = T_{A,\\text{load}} - T_S$.",
+              "work": "$\\omega_S = \\frac{2\\pi({{nS}})}{60} = {{wS:2}}\\text{ rad/s}$; $T_S = \\frac{ {{Pin:1}}\\times 10^3}{ {{wS:2}} } = {{TS:2}}\\text{ N}\\cdot\\text{m}$; $VR = \\frac{ {{NS}}+{{NR}} }{ {{NS}} } = {{VR:3}}$; $T_{A,\\text{load}} = ({{eta}}/100)({{VR:3}})({{TS:2}}) = {{TAload:2}}\\text{ N}\\cdot\\text{m}$; $T_{R,\\text{hold}} = {{TAload:2}} - {{TS:2}} = {{TRhold:2}}\\text{ N}\\cdot\\text{m}$.",
+              "answers": [
+                {
+                  "label": "T_S",
+                  "value": "TS",
+                  "unit": "N·m",
+                  "dp": 2
+                },
+                {
+                  "label": "T_A,load",
+                  "value": "TAload",
+                  "unit": "N·m",
+                  "dp": 2
+                },
+                {
+                  "label": "T_R,hold",
+                  "value": "TRhold",
+                  "unit": "N·m",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the design tangential tooth load per planet $W_{t,\\text{design}}$ in N.",
+              "hint": "$W_{t,\\text{design}} = K_\\gamma T_S / (k r_S)$ with $r_S = m N_S / 2$ in meters.",
+              "work": "$r_S = {{m:1}}({{NS}})/2000 = {{rS:4}}\\text{ m}$; $W_{t,\\text{design}} = {{Kg:2}} \\cdot \\frac{ {{TS:2}} }{ {{k}}({{rS:4}})} = {{Wtdes:1}}\\text{ N}$.",
+              "answers": [
+                {
+                  "label": "W_t,design",
+                  "value": "Wtdes",
+                  "unit": "N",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EPGP5",
+          "type": "numeric",
+          "vars": {
+            "etap": {
+              "pick": [
+                97.5,
+                98.0,
+                98.5,
+                99.0
+              ]
+            },
+            "NS": {
+              "pick": [
+                18,
+                20,
+                24,
+                28,
+                30
+              ]
+            },
+            "NR": {
+              "pick": [
+                54,
+                60,
+                72,
+                80,
+                90
+              ]
+            },
+            "iF": {
+              "pick": [
+                16.5,
+                20,
+                25,
+                33,
+                50,
+                60,
+                80,
+                99
+              ]
+            }
+          },
+          "calc": {
+            "eta0": "(etap/100)^2",
+            "froll": "NR/(NS + NR)",
+            "etasimp": "(1 - (1 - eta0)*froll)*100",
+            "e0": "(iF + 1)/iF",
+            "etaferg": "(eta0*(e0 - 1)/(e0 - eta0))*100"
+          },
+          "ensure": [
+            "NR >= 2*NS",
+            "etaferg > 15",
+            "etaferg < 85"
+          ],
+          "stem": "Each gear mesh in two different two-mesh epicyclic reducers has a single-pair efficiency of $\\eta_{\\text{pair}} = {{etap:1}}\\%$ ($\\eta_0 = \\eta_{\\text{pair}}^2$). Compare a Mode 1 simple planetary reducer ($N_S = {{NS}}$, $N_R = {{NR}}$) against a compound Fergusson reducer having reduction ratio $|VR| = {{iF}}$ ($e_0 = (|VR|+1)/|VR| > 1$).",
+          "parts": [
+            {
+              "ask": "Find the overall efficiency $\\eta_{\\text{simple}}$ of the simple planetary reducer in percent.",
+              "hint": "$\\eta_{\\text{simple}} = 1 - (1 - \\eta_0)\\frac{N_R}{N_S + N_R}$.",
+              "work": "$\\eta_0 = ({{etap:1}}/100)^2 = {{eta0:6}}$; $\\eta_{\\text{simple}} = [1 - (1 - {{eta0:6}})\\frac{ {{NR}} }{ {{NS}}+{{NR}} }]\\times 100 = {{etasimp:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "eta_simple",
+                  "value": "etasimp",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the overall efficiency $\\eta_{\\text{Ferg}}$ of the Fergusson compound reducer in percent.",
+              "hint": "With $e_0 = (|VR|+1)/|VR|$, use $\\eta_{\\text{Ferg}} = \\frac{\\eta_0(e_0 - 1)}{e_0 - \\eta_0}$.",
+              "work": "$e_0 = \\frac{ {{iF}} + 1}{ {{iF}} } = {{e0:5}}$; $\\eta_{\\text{Ferg}} = \\frac{ {{eta0:6}}({{e0:5}} - 1)}{ {{e0:5}} - {{eta0:6}} }\\times 100 = {{etaferg:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "eta_Ferg",
+                  "value": "etaferg",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EPGP6",
+          "type": "numeric",
+          "vars": {
+            "ifd": {
+              "pick": [
+                3.5,
+                3.73,
+                3.9,
+                4.1,
+                4.3
+              ]
+            },
+            "etafd": {
+              "pick": [
+                95,
+                96,
+                97
+              ]
+            },
+            "T": {
+              "pick": [
+                1.48,
+                1.52,
+                1.56,
+                1.6,
+                1.64
+              ]
+            },
+            "Tprop": {
+              "min": 240,
+              "max": 420,
+              "step": 20
+            },
+            "nprop": {
+              "min": 1800,
+              "max": 3000,
+              "step": 200
+            },
+            "R": {
+              "pick": [
+                10,
+                12,
+                14,
+                16,
+                18
+              ]
+            },
+            "Tmin": {
+              "min": 80,
+              "max": 160,
+              "step": 20
+            },
+            "TBR": {
+              "pick": [
+                2.5,
+                3.0,
+                3.5,
+                4.0
+              ]
+            }
+          },
+          "calc": {
+            "nc": "nprop/ifd",
+            "Tc": "(etafd/100)*ifd*Tprop",
+            "nout": "nc*(1 + T/(2*R))",
+            "nin": "nc*(1 - T/(2*R))",
+            "TtotLSD": "(1 + TBR)*Tmin"
+          },
+          "ensure": [
+            "TtotLSD < Tc*0.85",
+            "nout - nin > 30"
+          ],
+          "stem": "A rear-wheel-drive vehicle has final-drive bevel ratio ${{ifd:2}}:1$ ($\\eta_{\\text{fd}} = {{etafd}}\\%$) and track width $T = {{T:2}}$ m. The propeller shaft delivers $T_{\\text{prop}} = {{Tprop}}$ $\\text{N}\\cdot\\text{m}$ at $n_{\\text{prop}} = {{nprop}}$ rpm.",
+          "parts": [
+            {
+              "ask": "Find the differential cage speed $n_c$, outer wheel speed $n_{\\text{outer}}$, and inner wheel speed $n_{\\text{inner}}$ during a steady turn of radius $R = {{R}}$ m (in rpm).",
+              "hint": "$n_c = n_{\\text{prop}}/i_{\\text{fd}}$ and $n_{\\text{outer/inner}} = n_c(1 \\pm T/(2R))$.",
+              "work": "$n_c = {{nprop}}/{{ifd:2}} = {{nc:2}}\\text{ rpm}$; $n_{\\text{outer}} = {{nc:2}}(1 + \\frac{ {{T:2}} }{2({{R}})}) = {{nout:2}}\\text{ rpm}$; $n_{\\text{inner}} = {{nc:2}}(1 - \\frac{ {{T:2}} }{2({{R}})}) = {{nin:2}}\\text{ rpm}$.",
+              "answers": [
+                {
+                  "label": "n_c",
+                  "value": "nc",
+                  "unit": "rpm",
+                  "dp": 2
+                },
+                {
+                  "label": "n_outer",
+                  "value": "nout",
+                  "unit": "rpm",
+                  "dp": 2
+                },
+                {
+                  "label": "n_inner",
+                  "value": "nin",
+                  "unit": "rpm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the cage torque $T_c$ and the split-$\\mu$ total tractive axle torque $T_{\\text{tot,LSD}}$ if the icy wheel is capped at $T_{\\min} = {{Tmin}}$ $\\text{N}\\cdot\\text{m}$ using a Torsen LSD with $\\text{TBR} = {{TBR:1}}:1$ (in $\\text{N}\\cdot\\text{m}$).",
+              "hint": "$T_c = \\eta_{\\text{fd}} i_{\\text{fd}} T_{\\text{prop}}$ and $T_{\\text{tot,LSD}} = (1 + \\text{TBR})T_{\\min}$.",
+              "work": "$T_c = ({{etafd}}/100)({{ifd:2}})({{Tprop}}) = {{Tc:2}}\\text{ N}\\cdot\\text{m}$; $T_{\\text{tot,LSD}} = (1 + {{TBR:1}})({{Tmin}}) = {{TtotLSD:1}}\\text{ N}\\cdot\\text{m}$.",
+              "answers": [
+                {
+                  "label": "T_c",
+                  "value": "Tc",
+                  "unit": "N·m",
+                  "dp": 2
+                },
+                {
+                  "label": "T_tot,LSD",
+                  "value": "TtotLSD",
+                  "unit": "N·m",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EPGP7",
+          "type": "numeric",
+          "vars": {
+            "n": {
+              "pick": [
+                4,
+                5,
+                6,
+                8
+              ]
+            },
+            "C": {
+              "min": 80,
+              "max": 200,
+              "step": 10
+            },
+            "N1": {
+              "min": 60,
+              "max": 180,
+              "step": 15
+            }
+          },
+          "calc": {
+            "w1": "2*pi*N1/60",
+            "Tcyc": "60/N1",
+            "lam": "sin(pi/n)",
+            "a": "C*lam",
+            "tdwlext": "(0.5 + 1/n)*Tcyc",
+            "w2ext": "w1*lam/(1 - lam)",
+            "w2int": "w1*lam/(1 + lam)",
+            "aent": "(w1^2)*tan(pi/n)"
+          },
+          "ensure": [
+            "a > 30",
+            "w2ext < 60",
+            "aent > 15"
+          ],
+          "stem": "A rotary indexing station uses a {{n}}-slot Geneva drive with center distance $C = {{C}}$ mm driven continuously at $N_1 = {{N1}}$ rpm.",
+          "parts": [
+            {
+              "ask": "Find the crank pin radius $a$ (in mm) and the external Geneva dwell time $t_{\\text{dwl,ext}}$ per cycle (in s).",
+              "hint": "$\\lambda = \\sin(\\pi/n)$, $a = C\\lambda$, and $t_{\\text{dwl,ext}} = (\\frac{1}{2} + \\frac{1}{n})(60/N_1)$.",
+              "work": "$\\lambda = \\sin(\\pi/{{n}}) = {{lam:4}}$; $a = {{C}}({{lam:4}}) = {{a:2}}\\text{ mm}$; $t_{\\text{dwl,ext}} = (0.5 + 1/{{n}})(60/{{N1}}) = {{tdwlext:3}}\\text{ s}$.",
+              "answers": [
+                {
+                  "label": "a",
+                  "value": "a",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "t_dwl,ext",
+                  "value": "tdwlext",
+                  "unit": "s",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the maximum wheel angular velocity for external ($\\omega_{2,\\max,\\text{ext}}$) and internal ($\\omega_{2,\\max,\\text{int}}$) layouts (in rad/s), and the entry acceleration $\\alpha_{\\text{entry}}$ (in $\\text{rad/s}^2$).",
+              "hint": "$\\omega_1 = 2\\pi N_1/60$, $\\omega_{2,\\max} = \\omega_1\\lambda/(1 \\mp \\lambda)$, and $\\alpha_{\\text{entry}} = \\omega_1^2\\tan(\\pi/n)$.",
+              "work": "$\\omega_1 = {{w1:4}}\\text{ rad/s}$; $\\omega_{2,\\max,\\text{ext}} = {{w1:4}}\\frac{ {{lam:4}} }{1 - {{lam:4}} } = {{w2ext:2}}\\text{ rad/s}$; $\\omega_{2,\\max,\\text{int}} = {{w1:4}}\\frac{ {{lam:4}} }{1 + {{lam:4}} } = {{w2int:3}}\\text{ rad/s}$; $\\alpha_{\\text{entry}} = ({{w1:4}})^2\\tan(\\pi/{{n}}) = {{aent:2}}\\text{ rad/s}^2$.",
+              "answers": [
+                {
+                  "label": "omega_2,max,ext",
+                  "value": "w2ext",
+                  "unit": "rad/s",
+                  "dp": 2
+                },
+                {
+                  "label": "omega_2,max,int",
+                  "value": "w2int",
+                  "unit": "rad/s",
+                  "dp": 3
+                },
+                {
+                  "label": "alpha_entry",
+                  "value": "aent",
+                  "unit": "rad/s^2",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EPGP8",
+          "type": "numeric",
+          "vars": {
+            "I": {
+              "min": 0.045,
+              "max": 0.165,
+              "step": 0.01
+            },
+            "nst": {
+              "pick": [
+                4,
+                6,
+                8
+              ]
+            },
+            "Ncyc": {
+              "pick": [
+                45,
+                60,
+                75,
+                90,
+                120
+              ]
+            },
+            "fidx": {
+              "pick": [
+                0.25,
+                0.3,
+                0.3333,
+                0.4
+              ]
+            }
+          },
+          "calc": {
+            "dth": "2*pi/nst",
+            "tidx": "fidx*(60/Ncyc)",
+            "acyc": "2*pi*dth/(tidx^2)",
+            "Tcyc": "I*acyc",
+            "amt": "4.8881*dth/(tidx^2)",
+            "Tmt": "I*amt"
+          },
+          "ensure": [
+            "tidx >= 0.12",
+            "tidx <= 0.60",
+            "Tcyc >= 2.0",
+            "Tcyc <= 80.0"
+          ],
+          "stem": "A {{nst}}-station rotary assembly table ($\\Delta\\theta = 2\\pi/{{nst}}$ rad) with mass moment of inertia $I = {{I:3}}$ $\\text{kg}\\cdot\\text{m}^2$ operates at ${{Ncyc}}$ cycles/min with an active index duration of $t_{\\text{idx}} = {{tidx:3}}$ s.",
+          "parts": [
+            {
+              "ask": "Find the peak angular acceleration $\\alpha_{\\max,\\text{cyc}}$ (in $\\text{rad/s}^2$) and peak inertial torque $T_{\\max,\\text{cyc}}$ (in $\\text{N}\\cdot\\text{m}$) for a cycloidal cam indexer.",
+              "hint": "$\\alpha_{\\max,\\text{cyc}} = 2\\pi\\Delta\\theta/t_{\\text{idx}}^2$ and $T_{\\max} = I\\alpha_{\\max}$.",
+              "work": "$\\Delta\\theta = 2\\pi/{{nst}} = {{dth:4}}\\text{ rad}$; $\\alpha_{\\max,\\text{cyc}} = \\frac{2\\pi({{dth:4}})}{({{tidx:3}})^2} = {{acyc:2}}\\text{ rad/s}^2$; $T_{\\max,\\text{cyc}} = ({{I:3}})({{acyc:2}}) = {{Tcyc:2}}\\text{ N}\\cdot\\text{m}$.",
+              "answers": [
+                {
+                  "label": "alpha_max,cyc",
+                  "value": "acyc",
+                  "unit": "rad/s^2",
+                  "dp": 2
+                },
+                {
+                  "label": "T_max,cyc",
+                  "value": "Tcyc",
+                  "unit": "N·m",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the peak inertial torque $T_{\\max,\\text{mt}}$ (in $\\text{N}\\cdot\\text{m}$) for a modified-trapezoidal cam indexer ($C_a = 4.8881$).",
+              "hint": "$\\alpha_{\\max,\\text{mt}} = 4.8881\\Delta\\theta/t_{\\text{idx}}^2$ and $T_{\\max,\\text{mt}} = I\\alpha_{\\max,\\text{mt}}$.",
+              "work": "$\\alpha_{\\max,\\text{mt}} = \\frac{4.8881({{dth:4}})}{({{tidx:3}})^2} = {{amt:2}}\\text{ rad/s}^2$; $T_{\\max,\\text{mt}} = ({{I:3}})({{amt:2}}) = {{Tmt:2}}\\text{ N}\\cdot\\text{m}$.",
+              "answers": [
+                {
+                  "label": "T_max,mt",
+                  "value": "Tmt",
+                  "unit": "N·m",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "EPGT1",
+          "type": "recall",
+          "ask": "Epicyclic (planetary) gear train",
+          "reveal": "A gear train in which one or more planet gears spin on pins mounted to a rotating arm (carrier) $A$ while orbiting a central axis; it has two degrees of freedom ($F = 2$) until one of its three coaxial members ($S, R, A$) is fixed."
+        },
+        {
+          "id": "EPGT2",
+          "type": "recall",
+          "ask": "Arm-locked train value ($e$)",
+          "reveal": "The ordinary fixed-axis speed ratio from first coaxial gear $F$ to last coaxial gear $L$ measured in a reference frame fixed to the rotating carrier ($n_A = 0$)."
+        },
+        {
+          "id": "EPGT3",
+          "type": "recall",
+          "ask": "Fergusson's paradox",
+          "reveal": "The sensitivity of a compound epicyclic train near $e = 1$ where a one-tooth change flips output rotation direction (forward for $e < 1$, backward for $e > 1$) while producing a very high speed reduction."
+        },
+        {
+          "id": "EPGT4",
+          "type": "recall",
+          "ask": "Holding (fixing) torque ($T_{\\text{hold}}$)",
+          "reveal": "The external reaction torque supplied by housing bolts or a brake band to keep a stationary member at $\\omega = 0$; it transmits zero mechanical power yet balances $T_S + T_A + T_R = 0$."
+        },
+        {
+          "id": "EPGT5",
+          "type": "recall",
+          "ask": "Rolling (relative) power vs. coupling (carried) power",
+          "reveal": "Rolling power $T_i(\\omega_i - \\omega_A)$ crosses the meshing gear teeth in the carrier frame and suffers mesh friction loss; coupling power $T_i\\omega_A$ rides straight through as rigid-body carrier rotation with zero mesh loss."
+        },
+        {
+          "id": "EPGT6",
+          "type": "recall",
+          "ask": "Mesh load-sharing factor ($K_\\gamma$)",
+          "reveal": "A design multiplier (typically $1.10$ to $1.25$ under AGMA 6123 for a floating sun with $3$ or $4$ planets) that accounts for uneven tooth load distribution caused by carrier pin spacing and tooth thickness tolerances."
+        },
+        {
+          "id": "EPGT7",
+          "type": "recall",
+          "ask": "Open bevel differential",
+          "reveal": "A symmetric bevel epicyclic train ($e = -1$) whose carrier cage speed equals the arithmetic mean of the two axle speeds while frictionless spider pinions enforce a $50/50$ torque split."
+        },
+        {
+          "id": "EPGT8",
+          "type": "recall",
+          "ask": "Torque Bias Ratio (TBR)",
+          "reveal": "The maximum ratio of torque delivered to the high-traction wheel divided by the torque supported by the low-traction wheel in a torque-sensing limited-slip differential (typically $2.5:1$ to $4:1$)."
+        },
+        {
+          "id": "EPGT9",
+          "type": "recall",
+          "ask": "Geneva drive (Maltese cross mechanism)",
+          "reveal": "An intermittent-motion mechanism converting continuous crank rotation into alternating index and dwell periods using a roller pin entering radial wheel slots tangentially and a circular locking disk."
+        },
+        {
+          "id": "EPGT10",
+          "type": "recall",
+          "ask": "Ratchet and pawl mechanism",
+          "reveal": "An asymmetric toothed wheel paired with a pivoted pawl that converts reciprocating oscillation into unidirectional intermittent rotation or serves as a one-way static backstop."
+        },
+        {
+          "id": "EPGT11",
+          "type": "recall",
+          "ask": "Escapement",
+          "reveal": "An oscillator-regulated mechanism (such as anchor, deadbeat, or lever) that releases a spring- or weight-driven escape wheel one tooth per cycle while delivering a small impulse to sustain the oscillator."
+        },
+        {
+          "id": "EPGT12",
+          "type": "recall",
+          "ask": "Cam indexer vs. star wheel",
+          "reveal": "A star wheel pairs Geneva-like entry/exit slots with partial gear teeth for an independent dwell ratio; a cam indexer uses a precision 3D cam track and preloaded followers to achieve arbitrary dwell, zero entry/exit acceleration, and finite jerk."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "EPGC1",
+          "type": "recall",
+          "ask": "Why does passing the assembly condition $(N_S + N_R)/k \\in \\mathbb{Z}$ not guarantee a planetary set can be built, and why does $k = 2$ always satisfy assembly?",
+          "reveal": "Even when assembly passes, neighboring planet addendum circles collide if adjacency $(N_S + N_P)\\sin(\\pi/k) > N_P + 2$ fails. From $N_R = N_S + 2N_P$, $N_S$ and $N_R$ always have the same parity, so $N_S + N_R$ is always even and divisible by $k = 2$."
+        },
+        {
+          "id": "EPGC2",
+          "type": "recall",
+          "ask": "Why is $e_0 = -N_S/N_R$ negative for a simple planetary set, and why is the true meshing velocity $v_{\\text{rel}}$ lower than the ground-frame sun velocity $v_{\\text{abs}}$ in Mode 1?",
+          "reveal": "The path from sun to ring has one external mesh ($S$ to $P$, reverses direction) and one internal mesh ($P$ to $R$, preserves direction), giving $q = 1$ and $e_0 < 0$. In Mode 1, $\\omega_A$ has the same sign as $\\omega_S$, so $|\\omega_S - \\omega_A| < |\\omega_S|$ and $v_{\\text{rel}} < v_{\\text{abs}}$."
+        },
+        {
+          "id": "EPGC3",
+          "type": "recall",
+          "ask": "Does internal friction increase or decrease the ring holding torque in a Mode 1 planetary reducer, and how does holding torque change when input and output rotate in opposite directions?",
+          "reveal": "Friction decreases holding torque because $\\eta < 1$ lowers $T_{A,\\text{load}}$ for a given $T_S$, reducing $T_{R,\\text{hold}} = T_{A,\\text{load}} - T_S$. When input and output rotate in opposite directions (such as Mode 5), the resisting load torque acts in the same sense as $T_{\\text{in}}$, so $|T_{\\text{hold}}| = |T_{\\text{out}}| + |T_{\\text{in}}|$."
+        },
+        {
+          "id": "EPGC4",
+          "type": "recall",
+          "ask": "Why is a Mode 1 simple planetary reducer more efficient than its arm-locked train ($\\eta > \\eta_0$), whereas a high-ratio Fergusson compound train is far less efficient ($\\eta \\ll \\eta_0$)?",
+          "reveal": "In a simple Mode 1 reducer, part of the input power rides directly through the carrier as lossless coupling power, so less than $100\\%$ crosses the teeth. In a Fergusson train near $e_0 = 1$, internal rolling power circulating across the teeth is $|VR| + 1$ times the output power, multiplying mesh losses."
+        },
+        {
+          "id": "EPGC5",
+          "type": "recall",
+          "ask": "Why does an open bevel differential stall on split-$\\mu$ ice, and what happens to a pure Torsen LSD when one tire lifts completely off the ground?",
+          "reveal": "An open differential enforces equal torque on both axles ($T_L = T_R = T_{\\min}$), capping total tractive torque at $2T_{\\min}$ rather than sending all torque to the spinning wheel. Because a pure Torsen multiplies $T_{\\text{low}}$ by $\\text{TBR}$, an airborne wheel ($T_{\\text{low}} = 0$) delivers zero torque unless brake drag or preload adds seed resistance."
+        },
+        {
+          "id": "EPGC6",
+          "type": "recall",
+          "ask": "If one wheel of an open bevel differential is held stationary ($n_L = 0$), how fast does the opposite wheel spin, and how does a planetary AWD center differential achieve an asymmetric torque split?",
+          "reveal": "From $n_c = (n_L + n_R)/2$, holding $n_L = 0$ makes the opposite wheel spin at $n_R = 2n_c$. A planetary AWD center differential drives the carrier and sends sun torque to the front and ring torque to the rear in the fixed ratio $N_S : N_R$."
+        },
+        {
+          "id": "EPGC7",
+          "type": "recall",
+          "ask": "How do external and internal Geneva drives differ in dwell fraction, rotation direction, peak angular velocity, and peak angular acceleration?",
+          "reveal": "An external Geneva has dwell $> 180^\\circ$, reverses rotation, has higher peak velocity $\\omega_1\\lambda/(1 - \\lambda)$, and reaches an interior acceleration peak higher than entry. An internal Geneva has dwell $< 180^\\circ$, keeps the same rotation sense, has lower peak velocity $\\omega_1\\lambda/(1 + \\lambda)$, and has its maximum acceleration right at entry ($\\omega_1^2\\tan(\\pi/n)$)."
+        },
+        {
+          "id": "EPGC8",
+          "type": "recall",
+          "ask": "Why does a Geneva drive still suffer infinite jerk at entry despite tangential pin engagement, how is a ratchet pawl kept self-locking, and when should a designer switch to a cam indexer?",
+          "reveal": "Tangency sets entry velocity $\\omega_2 = 0$, but $\\alpha_2$ jumps instantaneously from $0$ to $\\omega_1^2\\tan(\\pi/n)$, creating infinite jerk. A ratchet pawl self-locks when its line of action tilts inward toward the wheel center ($\\theta_{\\text{in}} > 0$) or no further outward than $\\rho = \\arctan\\mu$. Switch to a cam indexer above roughly $60$ to $120$ cycles/min with high inertia or when an arbitrary dwell fraction is needed."
+        }
+      ]
+    }
+  ]
+}

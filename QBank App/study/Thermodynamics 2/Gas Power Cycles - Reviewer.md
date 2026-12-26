@@ -3,6 +3,7 @@ type: reviewer
 area: Power and Industrial Plant Engineering
 subject: Thermodynamics 2
 topic: "Gas power cycles"
+drill: thermo2-gas-power-cycles
 board-subject: PIPE
 tags:
   - thermodynamics-2

@@ -1,0 +1,937 @@
+{
+  "id": "def-strain-energy-castigliano-s-theorem",
+  "title": "Strain Energy, Castigliano's Theorem, Impact Loading, and Static Failure Theories",
+  "lesson": "Strain Energy, Castigliano's Theorem, Impact Loading, and Static Failure Theories",
+  "subject": "Mechanics of Deformable Bodies",
+  "reviewer": "Strain Energy, Castigliano's Theorem, Impact Loading, and Static Failure Theories - Reviewer",
+  "solvingGuide": "## Spot it\n- **Castigliano & least work:** truss joint deflection, 3D bent rod/crank, helical spring deflection, or propped cantilever redundant reaction.\n- **Impact loading:** mass dropped from height $h$, suddenly applied load ($h = 0$), horizontal strike at velocity $v$, or rotating flywheel suddenly stopped.\n- **Static failure:** factor of safety under combined loading for ductile steel ($S_y$) or brittle cast iron ($S_{ut}, S_{uc}$).\n\n## 3-Minute Steps\n1. **Castigliano:** Add a dummy load $Q$ (translation) or couple $M_0$ (slope in rad) if no real load acts there. Write $N, M, T$ with $Q$ or redundant $R$ symbolic, differentiate inside the sum/integral first, set $Q = 0$ immediately, then sum/integrate (or set $\\partial U/\\partial R = 0$ for a rigid redundant support).\n2. **Impact:** Compute static deflection $\\Delta_{\\text{st}}$ under weight $W = mg$ (adding deflections in series for stepped rods or cushion springs), then compute $n = 1 + \\sqrt{1 + 2h/\\Delta_{\\text{st}}}$ ($n = 2$ for $h = 0$). For horizontal velocity or flywheel stop, equate kinetic energy directly to elastic strain energy.\n3. **Failure theories:** Classify ductile ($\\varepsilon_f \\ge 5\\%$) vs. brittle ($\\varepsilon_f < 5\\%$). Rank 3D principals $\\sigma_1 \\ge \\sigma_2 \\ge \\sigma_3$ (including $\\sigma_z = 0$) before applying Tresca; for brittle Quadrant IV ($\\sigma_A > 0 > \\sigma_B$), compare $|\\sigma_B/\\sigma_A|$ to $1$ for Modified Mohr and keep the minus sign on $\\sigma_B$.\n\n## Traps\n- Never superpose strain energy directly: $U(P_1 + P_2) \\ne U(P_1) + U(P_2)$.\n- Never set dummy load $Q = 0$ before differentiating.\n- In Quadrant I, Tresca uses $\\sigma_1 - 0 = \\sigma_1$, not $\\sigma_1 - \\sigma_2$.\n- In solid-shaft torsional impact, energy is $\\tau_{\\max}^2 V / (4G)$, not $2G$.\n- In Quadrant IV BCM/MM, $\\sigma_B < 0$ so $-\\sigma_B/S_{uc}$ is positive and adds to the tension term.\n\n## Sanity check\n- Vertical drop impact factor must satisfy $n \\ge 2$, and a series cushion spring must lower $\\sigma_{\\max}$.\n- Ductile metals always satisfy $N_{\\text{Tresca}} \\le N_{\\text{vm}} \\le 1.155 N_{\\text{Tresca}}$.\n- Cast iron in Quadrant IV always satisfies $N_{\\text{BCM}} \\le N_{\\text{MM}} \\le N_{\\text{MNS}}$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "SEF1",
+          "type": "recall",
+          "ask": "Uniaxial elastic strain energy density $u$, pure shear strain energy density $u_{\\text{shear}}$, and modulus of resilience $u_r$",
+          "reveal": "$$u = \\frac{\\sigma^2}{2E}, \\qquad u_{\\text{shear}} = \\frac{\\tau^2}{2G}, \\qquad u_r = \\frac{S_y^2}{2E}$$ With $\\sigma$ and $E$ in MPa, $u$ is directly in $\\text{MJ/m}^3$ ($1\\text{ MJ/m}^3 = 1{,}000\\text{ kJ/m}^3$)."
+        },
+        {
+          "id": "SEF2",
+          "type": "recall",
+          "ask": "Total elastic strain energy $U$ of a member carrying axial force $N$, torque $T$, bending moment $M$, and transverse shear $V$",
+          "reveal": "$$U = \\int_0^L \\frac{N^2}{2AE}\\,dx + \\int_0^L \\frac{T^2}{2GJ}\\,dx + \\int_0^L \\frac{M^2}{2EI}\\,dx + \\int_0^L \\frac{\\kappa V^2}{2GA}\\,dx$$ Valid along principal centroidal axes for linear-elastic material."
+        },
+        {
+          "id": "SEF3",
+          "type": "recall",
+          "ask": "3D isotropic strain energy density $u$ and its volumetric ($u_v$) and distortional ($u_d$) split in terms of principal stresses $\\sigma_1, \\sigma_2, \\sigma_3$",
+          "reveal": "$$u = \\frac{1}{2E}\\left[\\sigma_1^2 + \\sigma_2^2 + \\sigma_3^2 - 2\\nu(\\sigma_1\\sigma_2 + \\sigma_2\\sigma_3 + \\sigma_3\\sigma_1)\\right] = u_v + u_d$$ $$u_v = \\frac{1 - 2\\nu}{6E}(\\sigma_1 + \\sigma_2 + \\sigma_3)^2, \\qquad u_d = \\frac{1 + \\nu}{3E}\\sigma_{\\text{vm}}^2$$"
+        },
+        {
+          "id": "SEF4",
+          "type": "recall",
+          "ask": "Castigliano's second theorem differentiated under the sum/integral sign for displacement $\\Delta_i$ along load $P_i$",
+          "reveal": "$$\\Delta_i = \\frac{\\partial U}{\\partial P_i} = \\sum \\frac{NL}{AE}\\frac{\\partial N}{\\partial P_i} + \\int_0^L \\frac{M}{EI}\\frac{\\partial M}{\\partial P_i}\\,dx + \\int_0^L \\frac{T}{GJ}\\frac{\\partial T}{\\partial P_i}\\,dx + \\int_0^L \\frac{\\kappa V}{GA}\\frac{\\partial V}{\\partial P_i}\\,dx$$"
+        },
+        {
+          "id": "SEF5",
+          "type": "recall",
+          "ask": "Castigliano's theorem of least work for an unyielding redundant support reaction $R_j$ (and modification for known settlement $\\delta_s$)",
+          "reveal": "$$\\frac{\\partial U}{\\partial R_j} = 0$$ For a known support settlement $\\delta_s$, set $\\partial U/\\partial R_j = +\\delta_s$ if the support moves in the assumed direction of $R_j$, or $-\\delta_s$ if opposite."
+        },
+        {
+          "id": "SEF6",
+          "type": "recall",
+          "ask": "Axial deflection $\\delta$ of a close-coiled helical spring from Castigliano's theorem (including direct shear correction)",
+          "reveal": "$$\\delta = \\frac{8 P D^3 n_c}{G d^4}\\left(1 + \\frac{1}{2C^2}\\right)$$ where $D$ is mean coil diameter, $d$ is wire diameter, $n_c$ is active coils, and $C = D/d$ is the spring index."
+        },
+        {
+          "id": "SEF7",
+          "type": "recall",
+          "ask": "Unified vertical drop impact amplification factor $n$ (and the suddenly applied load limit at $h = 0$)",
+          "reveal": "$$n = \\frac{\\Delta_{\\max}}{\\Delta_{\\text{st}}} = \\frac{\\sigma_{\\max}}{\\sigma_{\\text{st}}} = \\frac{F_{\\text{dyn}}}{W} = 1 + \\sqrt{1 + \\frac{2h}{\\Delta_{\\text{st}}}}$$ For a suddenly applied load ($h = 0$), $n = 2$."
+        },
+        {
+          "id": "SEF8",
+          "type": "recall",
+          "ask": "Horizontal impact deflection $\\Delta_{\\max}$ and impact factor $n$ for a mass $m$ striking at velocity $v$",
+          "reveal": "$$\\Delta_{\\max} = v\\sqrt{\\frac{m}{k}}, \\qquad n = \\sqrt{\\frac{v^2}{g\\Delta_{\\text{st}}}}$$ Derived from $\\frac{1}{2}mv^2 = \\frac{1}{2}k\\Delta_{\\max}^2$."
+        },
+        {
+          "id": "SEF9",
+          "type": "recall",
+          "ask": "Torsional impact energy balance for a rotating flywheel ($I_m, \\omega$) suddenly stopped at the far end of a solid circular shaft",
+          "reveal": "$$\\frac{1}{2}I_m\\omega^2 = \\frac{T_{\\max}^2 L}{2GJ} = \\frac{\\tau_{\\max}^2}{4G} V_{\\text{solid}}$$ giving $T_{\\max} = \\sqrt{2GJ\\cdot\\text{KE}/L}$, $\\tau_{\\max} = T_{\\max}r/J$, and $\\phi_{\\max} = T_{\\max}L/(GJ)$."
+        },
+        {
+          "id": "SEF10",
+          "type": "recall",
+          "ask": "Maximum Shear Stress Theory (Tresca) and Distortion Energy Theory (von Mises) yield criteria for ductile metals",
+          "reveal": "Tresca (ranked $\\sigma_1 \\ge \\sigma_2 \\ge \\sigma_3$): $$\\sigma_1 - \\sigma_3 = \\frac{S_y}{N}$$ von Mises (plane stress): $$\\sigma_{\\text{vm}} = \\sqrt{\\sigma_A^2 - \\sigma_A\\sigma_B + \\sigma_B^2} = \\sqrt{\\sigma_x^2 - \\sigma_x\\sigma_y + \\sigma_y^2 + 3\\tau_{xy}^2} = \\frac{S_y}{N}$$"
+        },
+        {
+          "id": "SEF11",
+          "type": "recall",
+          "ask": "Brittle Coulomb-Mohr (BCM) equation in Quadrant IV ($\\sigma_A > 0 > \\sigma_B$) with positive strength magnitudes $S_{ut}, S_{uc}$",
+          "reveal": "$$\\frac{\\sigma_A}{S_{ut}} - \\frac{\\sigma_B}{S_{uc}} = \\frac{1}{N}$$ Because $\\sigma_B < 0$, the term $-\\sigma_B/S_{uc}$ is positive and adds to $\\sigma_A/S_{ut}$."
+        },
+        {
+          "id": "SEF12",
+          "type": "recall",
+          "ask": "Modified Mohr (MM) criterion in Quadrant IV ($\\sigma_A > 0 > \\sigma_B$) for both slope regimes",
+          "reveal": "If $|\\sigma_B/\\sigma_A| \\le 1$: $$\\frac{\\sigma_A}{S_{ut}} = \\frac{1}{N}$$ If $|\\sigma_B/\\sigma_A| > 1$: $$\\frac{S_{uc} - S_{ut}}{S_{uc}S_{ut}}\\sigma_A - \\frac{\\sigma_B}{S_{uc}} = \\frac{1}{N}$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "SEP1",
+          "type": "numeric",
+          "vars": {
+            "E_GPa": {
+              "pick": [
+                190,
+                200,
+                205,
+                210
+              ]
+            },
+            "nu": {
+              "pick": [
+                0.28,
+                0.29,
+                0.3,
+                0.31,
+                0.32
+              ]
+            },
+            "Sy": {
+              "min": 260,
+              "max": 440,
+              "step": 10
+            },
+            "s1": {
+              "min": 130,
+              "max": 220,
+              "step": 10
+            },
+            "s2": {
+              "min": 20,
+              "max": 90,
+              "step": 10
+            },
+            "s3": {
+              "min": -120,
+              "max": -40,
+              "step": 10
+            }
+          },
+          "calc": {
+            "E": "E_GPa*1000",
+            "u_kJ": "(s1^2 + s2^2 + s3^2 - 2*nu*(s1*s2 + s2*s3 + s3*s1))/(2*E)*1000",
+            "sm": "(s1 + s2 + s3)/3",
+            "uv_kJ": "3*(1 - 2*nu)/(2*E)*(sm^2)*1000",
+            "ud_kJ": "u_kJ - uv_kJ",
+            "svm": "sqrt(0.5*((s1 - s2)^2 + (s2 - s3)^2 + (s3 - s1)^2))",
+            "Nvm": "Sy/svm"
+          },
+          "ensure": [
+            "s1 > s2",
+            "svm < Sy",
+            "Nvm > 1.05",
+            "Nvm < 3.5",
+            "uv_kJ > 0.1"
+          ],
+          "stem": "A ductile steel shaft element ($E = {{E_GPa}}$ GPa, $\\nu = {{nu:2}}$, $S_y = {{Sy}}$ MPa) experiences 3D principal stresses $\\sigma_1 = {{s1}}$ MPa, $\\sigma_2 = {{s2}}$ MPa, and $\\sigma_3 = {{s3}}$ MPa.",
+          "parts": [
+            {
+              "ask": "Find the total strain energy density $u$ and the distortional strain energy density $u_d$ in $\\text{kJ/m}^3$.",
+              "hint": "Keep $\\sigma$ and $E$ in MPa so $u$ is in $\\text{MJ/m}^3$, then multiply by $1000$ for $\\text{kJ/m}^3$; $u_d = u - u_v$ with $\\sigma_m = (\\sigma_1+\\sigma_2+\\sigma_3)/3$.",
+              "work": "$E = {{E}}$ MPa; $\\sigma_m = {{sm:2}}$ MPa; $u = {{u_kJ:2}}\\text{ kJ/m}^3$; $u_v = {{uv_kJ:2}}\\text{ kJ/m}^3$; $u_d = u - u_v = {{ud_kJ:2}}\\text{ kJ/m}^3$.",
+              "answers": [
+                {
+                  "label": "u",
+                  "value": "u_kJ",
+                  "unit": "kJ/m^3",
+                  "dp": 2
+                },
+                {
+                  "label": "u_d",
+                  "value": "ud_kJ",
+                  "unit": "kJ/m^3",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the von Mises equivalent stress $\\sigma_{\\text{vm}}$ in MPa and the yield factor of safety $N_{\\text{vm}}$.",
+              "hint": "$\\sigma_{\\text{vm}} = \\sqrt{\\frac{1}{2}[(\\sigma_1-\\sigma_2)^2+(\\sigma_2-\\sigma_3)^2+(\\sigma_3-\\sigma_1)^2]}$ and $N_{\\text{vm}} = S_y/\\sigma_{\\text{vm}}$.",
+              "work": "$\\sigma_{\\text{vm}} = {{svm:2}}$ MPa; $N_{\\text{vm}} = {{Sy}}/{{svm:2}} = {{Nvm:2}}$.",
+              "answers": [
+                {
+                  "label": "sigma_vm",
+                  "value": "svm",
+                  "unit": "MPa",
+                  "dp": 1
+                },
+                {
+                  "label": "N_vm",
+                  "value": "Nvm",
+                  "unit": "-",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SEP2",
+          "type": "numeric",
+          "vars": {
+            "b_mm": {
+              "pick": [
+                40,
+                50,
+                60,
+                75
+              ]
+            },
+            "h_mm": {
+              "pick": [
+                80,
+                100,
+                120,
+                150
+              ]
+            },
+            "L": {
+              "min": 1.0,
+              "max": 2.4,
+              "step": 0.1
+            },
+            "P_kN": {
+              "min": 4,
+              "max": 16,
+              "step": 1
+            },
+            "E_GPa": {
+              "pick": [
+                200,
+                210
+              ]
+            },
+            "G_GPa": {
+              "pick": [
+                77,
+                80,
+                82
+              ]
+            }
+          },
+          "calc": {
+            "b": "b_mm/1000",
+            "h": "h_mm/1000",
+            "A": "b*h",
+            "I": "b*h^3/12",
+            "P": "P_kN*1000",
+            "E": "E_GPa*1000000000",
+            "G": "G_GPa*1000000000",
+            "Ub": "P^2*L^3/(6*E*I)",
+            "Us": "1.2*P^2*L/(2*G*A)",
+            "Utot": "Ub + Us",
+            "delta_mm": "2*Utot/P*1000"
+          },
+          "ensure": [
+            "h_mm > b_mm",
+            "L/h >= 8",
+            "delta_mm > 1",
+            "delta_mm < 60"
+          ],
+          "stem": "A solid rectangular steel cantilever beam ($b = {{b_mm}}$ mm, $h = {{h_mm}}$ mm, $L = {{L:1}}$ m, $E = {{E_GPa}}$ GPa, $G = {{G_GPa}}$ GPa) carries a single downward load $P = {{P_kN}}$ kN at its free end. Use $\\kappa = 6/5$ for transverse shear.",
+          "parts": [
+            {
+              "ask": "Find the bending strain energy $U_b$ and transverse shear strain energy $U_s$ in J.",
+              "hint": "With $M(x) = -Px$ and $V(x) = -P$, $U_b = P^2 L^3/(6EI)$ and $U_s = \\kappa P^2 L/(2GA)$.",
+              "work": "$U_b = {{P}}^2({{L:1}})^3/(6EI) = {{Ub:2}}$ J; $U_s = (1.2)({{P}})^2({{L:1}})/(2GA) = {{Us:3}}$ J.",
+              "answers": [
+                {
+                  "label": "U_b",
+                  "value": "Ub",
+                  "unit": "J",
+                  "dp": 2
+                },
+                {
+                  "label": "U_s",
+                  "value": "Us",
+                  "unit": "J",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the total tip deflection $\\delta$ in mm using $W_{\\text{ext}} = U_{\\text{total}}$.",
+              "hint": "$\\frac{1}{2}P\\delta = U_b + U_s \\implies \\delta = 2U_{\\text{total}}/P$.",
+              "work": "$U_{\\text{total}} = {{Utot:3}}$ J; $\\delta = 2({{Utot:3}})/{{P}} = {{delta_mm:2}}$ mm.",
+              "answers": [
+                {
+                  "label": "delta",
+                  "value": "delta_mm",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SEP3",
+          "type": "numeric",
+          "vars": {
+            "d_mm": {
+              "pick": [
+                25,
+                30,
+                35,
+                40,
+                45
+              ]
+            },
+            "L1": {
+              "min": 0.4,
+              "max": 0.9,
+              "step": 0.05
+            },
+            "L2": {
+              "min": 0.25,
+              "max": 0.6,
+              "step": 0.05
+            },
+            "P_kN": {
+              "min": 0.6,
+              "max": 2.4,
+              "step": 0.2
+            },
+            "E_GPa": {
+              "pick": [
+                200,
+                210
+              ]
+            },
+            "G_GPa": {
+              "pick": [
+                77,
+                80,
+                82
+              ]
+            }
+          },
+          "calc": {
+            "d": "d_mm/1000",
+            "I": "pi*d^4/64",
+            "J": "2*I",
+            "EI": "E_GPa*1000000000*I",
+            "GJ": "G_GPa*1000000000*J",
+            "P": "P_kN*1000",
+            "d_bend_mm": "(P*L2^3/(3*EI) + P*L1^3/(3*EI))*1000",
+            "d_tors_mm": "(P*L2^2*L1/GJ)*1000",
+            "d_tot_mm": "d_bend_mm + d_tors_mm"
+          },
+          "ensure": [
+            "L1 >= L2",
+            "d_tot_mm > 2",
+            "d_tot_mm < 90"
+          ],
+          "stem": "A solid circular steel rod ($d = {{d_mm}}$ mm, $E = {{E_GPa}}$ GPa, $G = {{G_GPa}}$ GPa) is bent at $90^\\circ$ in the horizontal plane. Segment AB ($L_1 = {{L1:2}}$ m) is fixed at A, and segment BC ($L_2 = {{L2:2}}$ m) extends perpendicular to AB. A downward force $P = {{P_kN:1}}$ kN acts at free end C (neglect transverse shear).",
+          "parts": [
+            {
+              "ask": "Using Castigliano's second theorem, find the vertical tip deflection at C due to torsion in AB ($\\delta_{AB,\\text{tors}}$) and the total vertical deflection $\\delta_C$ in mm.",
+              "hint": "$\\delta_C = \\frac{PL_2^3}{3EI} + \\frac{PL_1^3}{3EI} + \\frac{PL_2^2 L_1}{GJ}$ with $I = \\pi d^4/64$ and $J = 2I$.",
+              "work": "$\\delta_{\\text{bend}} = {{d_bend_mm:2}}$ mm; $\\delta_{AB,\\text{tors}} = {{P}}({{L2:2}})^2({{L1:2}})/(GJ) = {{d_tors_mm:2}}$ mm; $\\delta_C = {{d_tot_mm:2}}$ mm.",
+              "answers": [
+                {
+                  "label": "delta_tors",
+                  "value": "d_tors_mm",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "delta_C",
+                  "value": "d_tot_mm",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SEP4",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "min": 3.0,
+              "max": 7.0,
+              "step": 0.5
+            },
+            "P": {
+              "min": 16,
+              "max": 80,
+              "step": 4
+            }
+          },
+          "calc": {
+            "RB": "5*P/16",
+            "RA": "P - RB",
+            "MA": "P*(L/2) - RB*L"
+          },
+          "ensure": [
+            "RB > 0",
+            "MA > 0"
+          ],
+          "stem": "A uniform beam AB of length $L = {{L:1}}$ m is fixed at A and supported by an unyielding roller at B. A downward concentrated load $P = {{P}}$ kN acts at the midpoint C ($L/2$ from B). Neglect shear deformation.",
+          "parts": [
+            {
+              "ask": "Use Castigliano's theorem of least work ($\\partial U/\\partial R_B = 0$) to find the upward roller reaction $R_B$ and fixed-end vertical reaction $R_A$ in kN.",
+              "hint": "Integrating $\\int_0^L M (\\partial M/\\partial R_B)\\,dx = 0$ gives $R_B = \\frac{5}{16}P$ and $R_A = P - R_B$.",
+              "work": "$R_B = \\frac{5}{16}({{P}}) = {{RB:2}}$ kN; $R_A = {{P}} - {{RB:2}} = {{RA:2}}$ kN.",
+              "answers": [
+                {
+                  "label": "R_B",
+                  "value": "RB",
+                  "unit": "kN",
+                  "dp": 2
+                },
+                {
+                  "label": "R_A",
+                  "value": "RA",
+                  "unit": "kN",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the fixed-end hogging moment $M_A$ in $\\text{kN}\\cdot\\text{m}$.",
+              "hint": "Sum moments about A: $M_A = P(L/2) - R_B L$.",
+              "work": "$M_A = ({{P}})({{L:1}}/2) - ({{RB:2}})({{L:1}}) = {{MA:2}}\\text{ kN}\\cdot\\text{m}$.",
+              "answers": [
+                {
+                  "label": "M_A",
+                  "value": "MA",
+                  "unit": "kN·m",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SEP5",
+          "type": "numeric",
+          "vars": {
+            "m": {
+              "min": 10,
+              "max": 40,
+              "step": 2
+            },
+            "h_mm": {
+              "min": 80,
+              "max": 240,
+              "step": 10
+            },
+            "L1": {
+              "min": 0.6,
+              "max": 1.2,
+              "step": 0.1
+            },
+            "L2": {
+              "min": 0.2,
+              "max": 0.45,
+              "step": 0.05
+            },
+            "d_mm": {
+              "pick": [
+                16,
+                18,
+                20,
+                22,
+                24
+              ]
+            },
+            "D_mm": {
+              "pick": [
+                28,
+                30,
+                32,
+                36
+              ]
+            },
+            "E_GPa": {
+              "pick": [
+                200,
+                210
+              ]
+            }
+          },
+          "calc": {
+            "W": "m*9.81",
+            "h": "h_mm/1000",
+            "L": "L1 + L2",
+            "As": "pi*(d_mm/1000)^2/4",
+            "Al": "pi*(D_mm/1000)^2/4",
+            "E": "E_GPa*1000000000",
+            "s_st": "W/(As*1000000)",
+            "dstA": "W*L/(As*E)",
+            "nA": "1 + sqrt(1 + 2*h/dstA)",
+            "smaxA": "nA*s_st",
+            "dstB": "(W/E)*(L1/Al + L2/As)",
+            "nB": "1 + sqrt(1 + 2*h/dstB)",
+            "smaxB": "nB*s_st"
+          },
+          "ensure": [
+            "D_mm >= d_mm + 6",
+            "smaxA > 40",
+            "smaxB < 450",
+            "smaxB > smaxA + 15"
+          ],
+          "stem": "Two steel rods ($E = {{E_GPa}}$ GPa) of total length $L = {{L:2}}$ m are each struck axially by a collar of mass $m = {{m}}$ kg falling through $h = {{h_mm}}$ mm ($g = 9.81\\text{ m/s}^2$). Rod A has a uniform diameter $d = {{d_mm}}$ mm over its full length. Rod B has an upper diameter $D = {{D_mm}}$ mm for $L_1 = {{L1:1}}$ m and a lower neck $d = {{d_mm}}$ mm for $L_2 = {{L2:2}}$ m.",
+          "parts": [
+            {
+              "ask": "Find the maximum impact stress $\\sigma_{\\max,A}$ in uniform Rod A in MPa.",
+              "hint": "Compute $W = mg$, $\\sigma_{\\text{st}} = W/A_{\\text{small}}$, $\\Delta_{\\text{st},A} = WL/(A_{\\text{small}}E)$, and $n_A = 1 + \\sqrt{1 + 2h/\\Delta_{\\text{st},A}}$.",
+              "work": "$W = {{W:2}}$ N; $\\sigma_{\\text{st}} = {{s_st:4}}$ MPa; $n_A = {{nA:1}}$; $\\sigma_{\\max,A} = n_A\\sigma_{\\text{st}} = {{smaxA:1}}$ MPa.",
+              "answers": [
+                {
+                  "label": "sigma_max_A",
+                  "value": "smaxA",
+                  "unit": "MPa",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the maximum impact stress $\\sigma_{\\max,B}$ in the neck of stepped Rod B in MPa.",
+              "hint": "Sum static elongations in series: $\\Delta_{\\text{st},B} = (W/E)(L_1/A_{\\text{large}} + L_2/A_{\\text{small}})$, then multiply $\\sigma_{\\text{st,neck}}$ by $n_B$.",
+              "work": "$n_B = {{nB:1}}$; $\\sigma_{\\max,B} = n_B\\sigma_{\\text{st,neck}} = {{smaxB:1}}$ MPa.",
+              "answers": [
+                {
+                  "label": "sigma_max_B",
+                  "value": "smaxB",
+                  "unit": "MPa",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SEP6",
+          "type": "numeric",
+          "vars": {
+            "d_mm": {
+              "pick": [
+                30,
+                35,
+                40,
+                45,
+                50
+              ]
+            },
+            "L": {
+              "min": 0.8,
+              "max": 2.0,
+              "step": 0.1
+            },
+            "G_GPa": {
+              "pick": [
+                77,
+                80,
+                82
+              ]
+            },
+            "Im": {
+              "min": 0.25,
+              "max": 1.2,
+              "step": 0.05
+            },
+            "N_rpm": {
+              "min": 150,
+              "max": 450,
+              "step": 25
+            }
+          },
+          "calc": {
+            "w": "2*pi*N_rpm/60",
+            "KE": "0.5*Im*w^2",
+            "d": "d_mm/1000",
+            "J": "pi*d^4/32",
+            "G": "G_GPa*1000000000",
+            "Tmax": "sqrt(2*G*J*KE/L)",
+            "taumax": "Tmax*(d/2)/J/1000000",
+            "phi_deg": "(Tmax*L/(G*J))*180/pi"
+          },
+          "ensure": [
+            "taumax > 40",
+            "taumax < 320",
+            "phi_deg > 1",
+            "phi_deg < 25"
+          ],
+          "stem": "A solid circular steel shaft ($d = {{d_mm}}$ mm, $L = {{L:1}}$ m, $G = {{G_GPa}}$ GPa) carries a flywheel of mass moment of inertia $I_m = {{Im:2}}\\text{ kg}\\cdot\\text{m}^2$ rotating at $N = {{N_rpm}}$ rpm. The opposite end of the shaft is locked instantaneously by a brake.",
+          "parts": [
+            {
+              "ask": "Find the maximum dynamic torque $T_{\\max}$ in $\\text{N}\\cdot\\text{m}$.",
+              "hint": "Equate $\\text{KE} = \\frac{1}{2}I_m\\omega^2$ to $T_{\\max}^2 L/(2GJ)$ with $\\omega = 2\\pi N/60$.",
+              "work": "$\\omega = {{w:2}}$ rad/s; $\\text{KE} = {{KE:2}}$ J; $T_{\\max} = \\sqrt{2GJ\\cdot\\text{KE}/L} = {{Tmax:1}}\\text{ N}\\cdot\\text{m}$.",
+              "answers": [
+                {
+                  "label": "T_max",
+                  "value": "Tmax",
+                  "unit": "N·m",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the maximum shear stress $\\tau_{\\max}$ in MPa and the maximum angle of twist $\\phi_{\\max}$ in degrees.",
+              "hint": "$\\tau_{\\max} = T_{\\max}(d/2)/J$ and $\\phi_{\\max} = (T_{\\max}L/(GJ))(180/\\pi)$.",
+              "work": "$\\tau_{\\max} = {{taumax:1}}$ MPa; $\\phi_{\\max} = {{phi_deg:2}}^\\circ$.",
+              "answers": [
+                {
+                  "label": "tau_max",
+                  "value": "taumax",
+                  "unit": "MPa",
+                  "dp": 1
+                },
+                {
+                  "label": "phi_max",
+                  "value": "phi_deg",
+                  "unit": "deg",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SEP7",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "min": 0.8,
+              "max": 1.8,
+              "step": 0.1
+            },
+            "I_e6": {
+              "pick": [
+                2.5,
+                3.0,
+                4.0,
+                5.0,
+                6.0
+              ]
+            },
+            "c_mm": {
+              "pick": [
+                45,
+                50,
+                60,
+                75
+              ]
+            },
+            "m": {
+              "min": 10,
+              "max": 30,
+              "step": 2
+            },
+            "h_mm": {
+              "min": 60,
+              "max": 180,
+              "step": 10
+            },
+            "ks_kN": {
+              "pick": [
+                80,
+                100,
+                120,
+                150,
+                200
+              ]
+            },
+            "E_GPa": {
+              "pick": [
+                200,
+                210
+              ]
+            }
+          },
+          "calc": {
+            "W": "m*9.81",
+            "h": "h_mm/1000",
+            "I": "I_e6*0.000001",
+            "c": "c_mm/1000",
+            "E": "E_GPa*1000000000",
+            "ks": "ks_kN*1000",
+            "dst_b": "W*L^3/(3*E*I)",
+            "dst_s": "W/ks",
+            "na": "1 + sqrt(1 + 2*h/dst_b)",
+            "smax_a": "na*W*L*c/I/1000000",
+            "nb": "1 + sqrt(1 + 2*h/(dst_b + dst_s))",
+            "smax_b": "nb*W*L*c/I/1000000"
+          },
+          "ensure": [
+            "smax_a > 40",
+            "smax_a < 320",
+            "smax_b > 10",
+            "smax_b < smax_a*0.8"
+          ],
+          "stem": "A steel cantilever beam ($L = {{L:1}}$ m, $I = {{I_e6:1}} \\times 10^6\\text{ mm}^4$, outer fiber distance $c = {{c_mm}}$ mm, $E = {{E_GPa}}$ GPa) is struck at its free end by a mass $m = {{m}}$ kg dropped from $h = {{h_mm}}$ mm ($g = 9.81\\text{ m/s}^2$).",
+          "parts": [
+            {
+              "ask": "Find the maximum bending stress $\\sigma_{\\max,a}$ at the fixed wall when the mass strikes the beam directly (in MPa).",
+              "hint": "$\\Delta_{\\text{st,beam}} = WL^3/(3EI)$, $n_a = 1 + \\sqrt{1 + 2h/\\Delta_{\\text{st,beam}}}$, and $\\sigma_{\\max,a} = n_a W L c / I$.",
+              "work": "$W = {{W:2}}$ N; $n_a = {{na:2}}$; $\\sigma_{\\max,a} = {{smax_a:1}}$ MPa.",
+              "answers": [
+                {
+                  "label": "sigma_max_a",
+                  "value": "smax_a",
+                  "unit": "MPa",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the maximum bending stress $\\sigma_{\\max,b}$ at the fixed wall when a cushion spring of stiffness $k_s = {{ks_kN}}$ kN/m is mounted in series at the beam tip (in MPa).",
+              "hint": "Add static deflections in series: $\\Delta_{\\text{st,total}} = \\Delta_{\\text{st,beam}} + W/k_s$, recompute $n_b$, and find $\\sigma_{\\max,b} = n_b W L c / I$.",
+              "work": "$n_b = {{nb:2}}$; $\\sigma_{\\max,b} = {{smax_b:1}}$ MPa.",
+              "answers": [
+                {
+                  "label": "sigma_max_b",
+                  "value": "smax_b",
+                  "unit": "MPa",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SEP8",
+          "type": "numeric",
+          "vars": {
+            "Sut": {
+              "pick": [
+                180,
+                200,
+                210,
+                240,
+                260
+              ]
+            },
+            "Suc": {
+              "pick": [
+                600,
+                650,
+                700,
+                750,
+                800
+              ]
+            },
+            "sx": {
+              "min": 20,
+              "max": 80,
+              "step": 10
+            },
+            "sy": {
+              "min": -220,
+              "max": -110,
+              "step": 10
+            },
+            "txy": {
+              "min": 40,
+              "max": 100,
+              "step": 5
+            }
+          },
+          "calc": {
+            "savg": "(sx + sy)/2",
+            "R": "sqrt(((sx - sy)/2)^2 + txy^2)",
+            "sA": "savg + R",
+            "sB": "savg - R",
+            "ratio": "abs(sB)/sA",
+            "N_MNS": "min(Sut/sA, Suc/abs(sB))",
+            "N_BCM": "1/(sA/Sut - sB/Suc)",
+            "N_MM": "1/(((Suc - Sut)/(Suc*Sut))*sA - sB/Suc)"
+          },
+          "ensure": [
+            "sA > 20",
+            "sB < -80",
+            "ratio > 1.25",
+            "N_BCM > 1.05",
+            "N_MNS < 6.0"
+          ],
+          "stem": "A gray cast iron bracket ($S_{ut} = {{Sut}}$ MPa, $S_{uc} = {{Suc}}$ MPa) has a critical plane-stress point with $\\sigma_x = {{sx}}$ MPa, $\\sigma_y = {{sy}}$ MPa, and $\\tau_{xy} = {{txy}}$ MPa.",
+          "parts": [
+            {
+              "ask": "Find the in-plane principal stresses $\\sigma_A$ (larger) and $\\sigma_B$ (smaller) in MPa.",
+              "hint": "$\\sigma_{\\text{avg}} = (\\sigma_x + \\sigma_y)/2$, $R = \\sqrt{((\\sigma_x - \\sigma_y)/2)^2 + \\tau_{xy}^2}$, $\\sigma_{A,B} = \\sigma_{\\text{avg}} \\pm R$.",
+              "work": "$\\sigma_{\\text{avg}} = {{savg:1}}$ MPa; $R = {{R:2}}$ MPa; $\\sigma_A = {{sA:2}}$ MPa; $\\sigma_B = {{sB:2}}$ MPa.",
+              "answers": [
+                {
+                  "label": "sigma_A",
+                  "value": "sA",
+                  "unit": "MPa",
+                  "dp": 1
+                },
+                {
+                  "label": "sigma_B",
+                  "value": "sB",
+                  "unit": "MPa",
+                  "dp": 1,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Compute the static factor of safety by Brittle Coulomb-Mohr ($N_{\\text{BCM}}$) and Modified Mohr ($N_{\\text{MM}}$).",
+              "hint": "In Quadrant IV with $|\\sigma_B/\\sigma_A| > 1$: $1/N_{\\text{BCM}} = \\sigma_A/S_{ut} - \\sigma_B/S_{uc}$ and $1/N_{\\text{MM}} = \\frac{S_{uc}-S_{ut}}{S_{uc}S_{ut}}\\sigma_A - \\sigma_B/S_{uc}$.",
+              "work": "$|\\sigma_B/\\sigma_A| = {{ratio:2}} > 1$; $N_{\\text{BCM}} = {{N_BCM:2}}$; $N_{\\text{MM}} = {{N_MM:2}}$.",
+              "answers": [
+                {
+                  "label": "N_BCM",
+                  "value": "N_BCM",
+                  "unit": "-",
+                  "dp": 2
+                },
+                {
+                  "label": "N_MM",
+                  "value": "N_MM",
+                  "unit": "-",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "SET1",
+          "type": "recall",
+          "ask": "Elastic strain energy ($U$)",
+          "reveal": "Recoverable internal work stored in a linear-elastic body deformed slowly from zero to its final load."
+        },
+        {
+          "id": "SET2",
+          "type": "recall",
+          "ask": "Modulus of resilience ($u_r$) vs. modulus of toughness ($u_t$)",
+          "reveal": "Modulus of resilience $u_r = S_y^2/(2E)$ is the maximum elastic strain energy per unit volume without permanent set; modulus of toughness $u_t$ is the total strain energy per unit volume absorbed up to fracture."
+        },
+        {
+          "id": "SET3",
+          "type": "recall",
+          "ask": "Volumetric ($u_v$) vs. distortional ($u_d$) strain energy density",
+          "reveal": "$u_v$ is hydrostatic volume-change energy driven by mean stress $\\sigma_m = \\frac{1}{3}(\\sigma_1+\\sigma_2+\\sigma_3)$; $u_d$ is deviatoric shape-change energy driven by stress differences, which governs ductile yielding."
+        },
+        {
+          "id": "SET4",
+          "type": "recall",
+          "ask": "Shear form factor ($\\kappa$)",
+          "reveal": "Cross-section factor accounting for non-uniform transverse shear stress in $U_{\\text{shear}}$: $6/5$ (solid rectangle), $10/9$ (solid circle), $2.0$ (thin-walled circular tube), and $A/A_{\\text{web}}$ (wide-flange I-beam)."
+        },
+        {
+          "id": "SET5",
+          "type": "recall",
+          "ask": "Dummy load ($Q$) or dummy couple ($M_0$)",
+          "reveal": "A fictitious symbolic force or couple placed where no real load acts so Castigliano's derivative can extract translation or slope (in radians), then set to zero immediately after differentiating."
+        },
+        {
+          "id": "SET6",
+          "type": "recall",
+          "ask": "Theorem of least work (Menabrea's theorem)",
+          "reveal": "For a statically indeterminate linear-elastic structure on unyielding supports, the true redundant reactions $R_j$ minimize total strain energy: $\\partial U/\\partial R_j = 0$."
+        },
+        {
+          "id": "SET7",
+          "type": "recall",
+          "ask": "Impact amplification factor ($n$)",
+          "reveal": "Dimensionless ratio of maximum dynamic deflection, stress, or force to the corresponding static value under weight $W = mg$: $n = \\Delta_{\\max}/\\Delta_{\\text{st}} = \\sigma_{\\max}/\\sigma_{\\text{st}} = F_{\\text{dyn}}/W$."
+        },
+        {
+          "id": "SET8",
+          "type": "recall",
+          "ask": "Reduced-shank bolt principle",
+          "reveal": "Turning a shock-loaded bolt shank down to the thread root diameter equalizes stress along the entire shank, increasing the volume working at $\\sigma_{\\max}$ and raising impact energy capacity."
+        },
+        {
+          "id": "SET9",
+          "type": "recall",
+          "ask": "Rayleigh's effective-mass correction ($\\eta$)",
+          "reveal": "Factor $\\eta = 1/(1 + \\alpha m_b/m)$ reducing striker kinetic energy when the struck member's mass $m_b$ is non-negligible ($\\alpha = 1/3$ axial rod, $33/140$ cantilever tip, $17/35$ simple beam midspan)."
+        },
+        {
+          "id": "SET10",
+          "type": "recall",
+          "ask": "Ductile vs. brittle classification for static failure theories",
+          "reveal": "Ductile metals ($\\varepsilon_f \\ge 5\\%$) fail by shear yielding and resist hydrostatic pressure; brittle materials ($\\varepsilon_f < 5\\%$, such as gray cast iron) fail by fracture with $S_{uc} > S_{ut}$."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "SEC1",
+          "type": "recall",
+          "ask": "Why can you not add the strain energies of two loads $P_1$ and $P_2$ applied separately to get $U(P_1 + P_2)$?",
+          "reveal": "Strain energy is quadratic in load ($U \\propto P^2$), not linear. Applying both loads together creates a cross term $U_{12}$ equal to the work of $P_1$ riding through the deflection caused by $P_2$."
+        },
+        {
+          "id": "SEC2",
+          "type": "recall",
+          "ask": "Under pure hydrostatic compression $\\sigma_1 = \\sigma_2 = \\sigma_3 = -p$, what happens to $u_v$, $u_d$, and ductile yielding?",
+          "reveal": "$u_v = \\frac{3(1-2\\nu)}{2E}p^2 > 0$ (for $\\nu < 0.5$), while every stress difference vanishes so $u_d = 0$ and $\\sigma_{\\text{vm}} = 0$. Ductile metals do not yield under pure hydrostatic pressure."
+        },
+        {
+          "id": "SEC3",
+          "type": "recall",
+          "ask": "When using a dummy load $Q$ in Castigliano's second theorem, why must you set $Q = 0$ after differentiating rather than before?",
+          "reveal": "Setting $Q = 0$ before differentiating erases $Q$ from $M$ or $N$ so $\\partial M/\\partial Q$ falsely becomes zero. Differentiating first captures the unit-load influence before removing the fictitious load."
+        },
+        {
+          "id": "SEC4",
+          "type": "recall",
+          "ask": "Why does releasing a weight $W$ from $h = 0$ (just touching a spring) produce $\\Delta_{\\max} = 2\\Delta_{\\text{st}}$ instead of $\\Delta_{\\text{st}}$?",
+          "reveal": "At $\\Delta_{\\text{st}}$, gravity has done work $W\\Delta_{\\text{st}}$ while the spring has stored only $\\frac{1}{2}W\\Delta_{\\text{st}}$. The excess kinetic energy carries the mass past equilibrium until $\\frac{1}{2}k\\Delta_{\\max}^2 = W\\Delta_{\\max}$, giving $\\Delta_{\\max} = 2\\Delta_{\\text{st}}$."
+        },
+        {
+          "id": "SEC5",
+          "type": "recall",
+          "ask": "Why does thickening 75% of an axially struck rod while leaving a short thin neck increase the peak impact stress?",
+          "reveal": "The thicker segment stiffens the rod (reducing $\\Delta_{\\text{st}}$) and absorbs little energy at lower stress, forcing the small neck volume to absorb most of the shock energy and raising peak stress."
+        },
+        {
+          "id": "SEC6",
+          "type": "recall",
+          "ask": "How do Tresca and von Mises compare in pure shear, uniaxial tension, and equal biaxial tension?",
+          "reveal": "In pure shear, Tresca predicts $S_{sy} = 0.500 S_y$ vs. von Mises $S_{sy} = 0.577 S_y$, making Tresca up to $15.5\\%$ more conservative. They agree identically at uniaxial tension and equal biaxial tension."
+        },
+        {
+          "id": "SEC7",
+          "type": "recall",
+          "ask": "Why do modern design codes drop Haigh (total strain energy) and St. Venant (max principal strain) for ductile metals?",
+          "reveal": "Haigh retains $u_v$ and falsely predicts yielding under pure hydrostatic compression ($\\approx 0.91 S_y$ at $\\nu = 0.30$); St. Venant overpredicts strength in Quadrant I biaxial tension ($S_y/(1-\\nu) \\approx 1.43 S_y$)."
+        },
+        {
+          "id": "SEC8",
+          "type": "recall",
+          "ask": "In Quadrant IV ($\\sigma_A > 0 > \\sigma_B$) for gray cast iron, how do Rankine, Modified Mohr, and Brittle Coulomb-Mohr rank in safety factor $N$, and when do MM and Rankine agree?",
+          "reveal": "Always $N_{\\text{BCM}} \\le N_{\\text{MM}} \\le N_{\\text{MNS}}$ (Rankine is unconservative; BCM is conservative; MM fits test data best). Modified Mohr matches Rankine whenever $|\\sigma_B/\\sigma_A| \\le 1$."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,843 @@
+{
+  "id": "edraw-dimensioning-conventions-welding",
+  "title": "Dimensioning Conventions, Welding-Fastener Symbols, and Assembly Working Drawings",
+  "lesson": "Dimensioning Conventions, Welding-Fastener Symbols, and Assembly Working Drawings",
+  "subject": "Engineering Drawing",
+  "reviewer": "Dimensioning Conventions, Welding-Fastener Symbols, and Assembly Working Drawings - Reviewer",
+  "solvingGuide": "## Spot it\n- Conical tapers ($D, d, L$), 1D Worst-Case vs. RSS axial gap stack-up, GD&T Feature Control Frames with `(M)` bonus tolerance and Virtual Condition, blind tapped holes and hex proportions, AWS A2.4 vs. ISO 2553 intermittent fillet welds, discrete $R_a$ surface roughness, and assembly sectioning or BOM audits.\n\n## 3-Minute Steps\n1. **Tapers & Stack-Up:** $C = (D - d)/L$, $\\alpha = 2\\arctan(C/2)$. Write closing gap $G_{\\text{nom}} = \\sum L_{\\text{cavity}} - \\sum L_{\\text{parts}}$, then $T_{\\text{WC}} = \\sum |t_i|$ and $T_{\\text{RSS}} = \\sqrt{\\sum t_i^2}$.\n2. **GD&T MMC & VC:** Hole MMC is smallest size ($VC = \\text{MMC} - t_{\\text{FCF}}$); pin MMC is largest size ($VC = \\text{MMC} + t_{\\text{FCF}}$). Bonus $= |d_{\\text{act}} - \\text{MMC}|$; actual positional diameter $= 2\\sqrt{\\Delta x^2 + \\Delta y^2}$.\n3. **Blind Holes & Hex Hardware:** $D_{\\text{tap}} \\approx d - P$, $L_e = 1.0D$ (steel), $1.5D$ (cast iron), $2.0D$ (aluminum), plus $3P$ to $5P$ runout; cone height $h_{\\text{cone}} = (D_{\\text{tap}}/2)/\\tan(59^\\circ)$. Hex proportions: $W = 1.5D$, $H = \\frac{2}{3}D$, $T = \\frac{7}{8}D$.\n4. **Welding Symbols:** AWS below = arrow side, above = other side; ISO System A solid = arrow side, dashed = other side. Throat $t = 0.7071 s$; clear gap $e = P - L$; $F_{\\text{allow}} = \\tau_{\\text{allow}} t L_{\\text{total}}$.\n5. **Surface Texture & Assemblies:** $R_a = \\frac{1}{N}\\sum |y_i|$ ($1\\ \\mu\\text{m} = 39.37\\ \\mu\\text{in}$). Reverse $45^\\circ$ hatch on touching parts, fill thin gaskets solid black, leave shafts/bolts/keys unhatched longitudinally, and build BOMs upward above the title block.\n\n## Traps\n- Forgetting the factor of 2 in $\\tan(\\alpha/2) = (D - d)/(2L)$ or in GD&T positional diameter $D_{\\text{pos}} = 2\\sqrt{\\Delta x^2 + \\Delta y^2}$.\n- Treating parenthesized reference dimensions `(140)` as toleranced stack-up links, or applying bonus tolerance under RFS (no `(M)` modifier).\n- Reading AWS `L-P` pitch $P$ as the clear gap instead of center-to-center pitch, or confusing ISO throat `a` with leg `z`.\n- Including the $118^\\circ$ drill cone in cylindrical tap-drill depth, or averaging signed deviations $y_i$ instead of $|y_i|$ for $R_a$.\n\n## Sanity check\n- $T_{\\text{RSS}} < T_{\\text{WC}}$ for $n \\ge 2$; hole $VC < \\text{MMC}$ while pin $VC > \\text{MMC}$; fillet throat $t \\approx 0.71 s$; staggered $n_2$ equals $n_1$ or $n_1 - 1$; $R_a < R_t$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "DCW1F1",
+          "type": "recall",
+          "ask": "Conical taper ratio $C$ and included cone angle $\\alpha$ from large diameter $D$, small diameter $d$, and axial length $L$",
+          "reveal": "$$C = \\frac{D - d}{L}, \\qquad \\tan\\left(\\frac{\\alpha}{2}\\right) = \\frac{D - d}{2L} = \\frac{C}{2} \\implies \\alpha = 2\\arctan\\left(\\frac{C}{2}\\right)$$ with $D, d, L$ in consistent length units (mm or in.)."
+        },
+        {
+          "id": "DCW1F2",
+          "type": "recall",
+          "ask": "Slope $S$ of a flat inclined wedge or gib from end heights $H, h$ and axial length $L$",
+          "reveal": "$$S = \\frac{H - h}{L}$$ denoted on drawings by the right-triangle slope symbol."
+        },
+        {
+          "id": "DCW1F3",
+          "type": "recall",
+          "ask": "Worst-case (arithmetic) tolerance stack-up $T_{\\text{WC}}$ for $n$ bilateral half-tolerances $t_i$",
+          "reveal": "$$T_{\\text{WC}} = \\sum_{i=1}^{n} |t_i|$$ guarantees 100% interchangeability when every part simultaneously hits its worst limit."
+        },
+        {
+          "id": "DCW1F4",
+          "type": "recall",
+          "ask": "Statistical Root-Sum-Square (RSS) tolerance stack-up $T_{\\text{RSS}}$ for $n$ independent bilateral half-tolerances $t_i$",
+          "reveal": "$$T_{\\text{RSS}} = \\sqrt{\\sum_{i=1}^{n} t_i^2}$$ assuming independent, centered normal part distributions (typically $\\pm 3\\sigma$)."
+        },
+        {
+          "id": "DCW1F5",
+          "type": "recall",
+          "ask": "GD&T Virtual Condition ($VC$) at MMC for an internal feature (hole) and an external feature (pin or shaft)",
+          "reveal": "$$VC_{\\text{hole}} = \\text{MMC}_{\\text{hole}} - t_{\\text{FCF}}, \\qquad VC_{\\text{pin}} = \\text{MMC}_{\\text{pin}} + t_{\\text{FCF}}$$ where $\\text{MMC}_{\\text{hole}} = d_{\\min}$ and $\\text{MMC}_{\\text{pin}} = d_{\\max}$."
+        },
+        {
+          "id": "DCW1F6",
+          "type": "recall",
+          "ask": "GD&T MMC bonus tolerance $t_{\\text{bonus}}$ and total allowable positional tolerance zone $t_{\\text{total}}$",
+          "reveal": "$$t_{\\text{bonus}} = |\\text{Actual Size} - \\text{MMC}|, \\qquad t_{\\text{total}} = t_{\\text{FCF}} + t_{\\text{bonus}}$$ applies only when the `(M)` modifier is specified in the Feature Control Frame."
+        },
+        {
+          "id": "DCW1F7",
+          "type": "recall",
+          "ask": "Actual cylindrical positional error diameter $D_{\\text{actual, pos}}$ from measured coordinate offsets $\\Delta x$ and $\\Delta y$",
+          "reveal": "$$D_{\\text{actual, pos}} = 2\\sqrt{\\Delta x^2 + \\Delta y^2}$$ Passes inspection when $D_{\\text{actual, pos}} \\le t_{\\text{total}}$."
+        },
+        {
+          "id": "DCW1F8",
+          "type": "recall",
+          "ask": "Metric tap-drill approximation $D_{\\text{tap}}$, minimum thread engagement $L_e$ (steel, cast iron, aluminum), and $118^\\circ$ drill-point cone height $h_{\\text{cone}}$",
+          "reveal": "$$D_{\\text{tap}} \\approx d - P, \\qquad h_{\\text{cone}} = \\frac{D_{\\text{tap}}/2}{\\tan(59^\\circ)} \\approx 0.300\\,D_{\\text{tap}}$$ Minimum engagement $L_e \\ge 1.0D$ (steel), $1.5D$ (cast iron or bronze), $2.0D$ (aluminum), with $3P$ to $5P$ runout added for cylindrical drill depth."
+        },
+        {
+          "id": "DCW1F9",
+          "type": "recall",
+          "ask": "Standard drafting proportions for a hexagonal bolt and nut in terms of nominal diameter $D$: width across flats $W$, head height $H$, and nut height $T$",
+          "reveal": "$$W = 1.5D, \\qquad H = \\frac{2}{3}D, \\qquad T = \\frac{7}{8}D$$ (width across corners $\\approx 1.732\\,W$; draw 3 visible faces in the main view)."
+        },
+        {
+          "id": "DCW1F10",
+          "type": "recall",
+          "ask": "Theoretical throat thickness $t$ of an equal-leg $45^\\circ$ fillet weld with leg size $s$",
+          "reveal": "$$t = s\\cos(45^\\circ) = 0.7071\\,s$$ where $s$ is the AWS leg size (ISO `z`) and $t$ is the ISO throat size (`a`)."
+        },
+        {
+          "id": "DCW1F11",
+          "type": "recall",
+          "ask": "Intermittent fillet weld clear gap $e$, starting-side segment count $n_1$, and staggered opposite-side segment count $n_2$",
+          "reveal": "$$e = P - L, \\qquad n_1 = \\left\\lfloor \\frac{L_{\\text{joint}} - L}{P} \\right\\rfloor + 1, \\qquad n_2 = \\left\\lfloor \\frac{L_{\\text{joint}} - P/2 - L}{P} \\right\\rfloor + 1$$ with allowable shear load $F_{\\text{allow}} = \\tau_{\\text{allow}}\\, t\\, (n_1 + n_2) L$."
+        },
+        {
+          "id": "DCW1F12",
+          "type": "recall",
+          "ask": "Arithmetic average surface roughness $R_a$ (integral and discrete forms) and unit conversion between $\\mu\\text{m}$ and $\\mu\\text{in}$",
+          "reveal": "$$R_a = \\frac{1}{L}\\int_0^L |y(x)|\\,dx \\approx \\frac{1}{N}\\sum_{i=1}^{N} |y_i|$$ with $1\\ \\mu\\text{m} = 39.37\\ \\mu\\text{in}$ (or $R_{a,\\text{in}} = R_a / 0.0254$)."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "DCW1P1",
+          "type": "numeric",
+          "vars": {
+            "D": {
+              "min": 40,
+              "max": 64,
+              "step": 2
+            },
+            "d": {
+              "min": 24,
+              "max": 48,
+              "step": 2
+            },
+            "L": {
+              "pick": [
+                80,
+                100,
+                120,
+                140,
+                160,
+                180,
+                200
+              ]
+            }
+          },
+          "calc": {
+            "C": "(D - d) / L",
+            "half_deg": "atan(C / 2) * 180 / pi",
+            "alpha": "2 * half_deg"
+          },
+          "ensure": [
+            "D - d >= 6",
+            "D - d <= 24",
+            "C >= 0.04",
+            "C <= 0.25"
+          ],
+          "stem": "A lathe spindle nose tapers uniformly from a large diameter $D = {{D:1}}\\text{ mm}$ to a small diameter $d = {{d:1}}\\text{ mm}$ over an axial taper length $L = {{L:1}}\\text{ mm}$.",
+          "parts": [
+            {
+              "ask": "Compute the conical taper ratio $C$ (as a decimal) and the included cone angle $\\alpha$ in degrees.",
+              "hint": "$C = (D - d)/L$ and $\\alpha = 2\\arctan(C/2)$.",
+              "work": "$C = ({{D:1}} - {{d:1}}) / {{L:1}} = {{C:4}}$. Half-angle $= \\arctan({{C:4}}/2) = {{half_deg:3}}^\\circ$, so $\\alpha = 2({{half_deg:3}}^\\circ) = {{alpha:2}}^\\circ$.",
+              "answers": [
+                {
+                  "label": "C",
+                  "value": "C",
+                  "unit": "",
+                  "dp": 4
+                },
+                {
+                  "label": "alpha",
+                  "value": "alpha",
+                  "unit": "deg",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DCW1P2",
+          "type": "numeric",
+          "vars": {
+            "Lh": {
+              "min": 76,
+              "max": 100,
+              "step": 2
+            },
+            "L1": {
+              "min": 20,
+              "max": 28,
+              "step": 1
+            },
+            "G_nom": {
+              "pick": [
+                0.4,
+                0.5,
+                0.6,
+                0.7,
+                0.8
+              ]
+            },
+            "th": {
+              "pick": [
+                0.08,
+                0.1,
+                0.12,
+                0.14
+              ]
+            },
+            "t1": {
+              "pick": [
+                0.04,
+                0.05,
+                0.06
+              ]
+            },
+            "t2": {
+              "pick": [
+                0.06,
+                0.08,
+                0.1
+              ]
+            }
+          },
+          "calc": {
+            "L2": "Lh - 2*L1 - G_nom",
+            "T_wc": "th + t1 + t2 + t1",
+            "T_rss": "sqrt(th^2 + t1^2 + t2^2 + t1^2)",
+            "G_min_wc": "G_nom - T_wc"
+          },
+          "ensure": [
+            "L2 >= 20",
+            "L2 <= 45",
+            "G_min_wc >= 0.05"
+          ],
+          "stem": "Inside a cast-iron housing cavity of length $L_h = {{Lh:2}} \\pm {{th:2}}\\text{ mm}$, two identical bearings ($L_1 = L_3 = {{L1:2}} \\pm {{t1:2}}\\text{ mm}$) and a central spacer ($L_2 = {{L2:2}} \\pm {{t2:2}}\\text{ mm}$) sit in series.",
+          "parts": [
+            {
+              "ask": "Find the nominal axial gap $G_{\\text{nom}}$, the Worst-Case bilateral tolerance $T_{\\text{WC}}$, and the minimum Worst-Case gap $G_{\\min,\\text{WC}}$ in mm.",
+              "hint": "$G_{\\text{nom}} = L_h - (L_1 + L_2 + L_3)$, $T_{\\text{WC}} = t_h + t_1 + t_2 + t_3$, and $G_{\\min,\\text{WC}} = G_{\\text{nom}} - T_{\\text{WC}}$.",
+              "work": "$G_{\\text{nom}} = {{Lh:2}} - (2 \\times {{L1:2}} + {{L2:2}}) = {{G_nom:2}}\\text{ mm}$; $T_{\\text{WC}} = {{th:2}} + {{t1:2}} + {{t2:2}} + {{t1:2}} = {{T_wc:2}}\\text{ mm}$; $G_{\\min,\\text{WC}} = {{G_nom:2}} - {{T_wc:2}} = {{G_min_wc:2}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "G_nom",
+                  "value": "G_nom",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "T_WC",
+                  "value": "T_wc",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "G_min,WC",
+                  "value": "G_min_wc",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the statistical Root-Sum-Square (RSS) bilateral tolerance $T_{\\text{RSS}}$ in mm.",
+              "hint": "$T_{\\text{RSS}} = \\sqrt{t_h^2 + t_1^2 + t_2^2 + t_3^2}$.",
+              "work": "$T_{\\text{RSS}} = \\sqrt{{{th:2}}^2 + {{t1:2}}^2 + {{t2:2}}^2 + {{t1:2}}^2} = {{T_rss:3}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "T_RSS",
+                  "value": "T_rss",
+                  "unit": "mm",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DCW1P3",
+          "type": "numeric",
+          "vars": {
+            "d_nom": {
+              "pick": [
+                10.2,
+                12.2,
+                14.2,
+                16.2,
+                18.2
+              ]
+            },
+            "tol_plus": {
+              "pick": [
+                0.15,
+                0.2,
+                0.25
+              ]
+            },
+            "tol_minus": {
+              "pick": [
+                0.05,
+                0.1,
+                0.15
+              ]
+            },
+            "t_fcf": {
+              "pick": [
+                0.2,
+                0.25,
+                0.3
+              ]
+            },
+            "bonus_in": {
+              "min": 0.06,
+              "max": 0.24,
+              "step": 0.02
+            },
+            "dx": {
+              "min": 0.08,
+              "max": 0.2,
+              "step": 0.02
+            },
+            "dy": {
+              "min": 0.06,
+              "max": 0.18,
+              "step": 0.02
+            }
+          },
+          "calc": {
+            "MMC": "d_nom - tol_minus",
+            "LMC": "d_nom + tol_plus",
+            "VC": "MMC - t_fcf",
+            "d_act": "MMC + bonus_in",
+            "t_total": "t_fcf + bonus_in",
+            "r_err": "sqrt(dx^2 + dy^2)",
+            "D_pos": "2 * r_err"
+          },
+          "ensure": [
+            "d_act < LMC",
+            "D_pos > 0.15"
+          ],
+          "stem": "A pump mounting flange specifies clearance holes as $\\varnothing {{d_nom:2}} +{{tol_plus:2}} / -{{tol_minus:2}}\\text{ mm}$ with a Feature Control Frame calling for Position $\\varnothing {{t_fcf:2}}$ `(M)` relative to datums `A | B | C`. During CMM inspection, Hole #1 measures an actual diameter of ${{d_act:2}}\\text{ mm}$ with center offsets $\\Delta x = +{{dx:2}}\\text{ mm}$ and $\\Delta y = -{{dy:2}}\\text{ mm}$ from basic true position.",
+          "parts": [
+            {
+              "ask": "Determine the hole's MMC and Virtual Condition $VC$ in mm.",
+              "hint": "For an internal hole, $\\text{MMC} = d_{\\min}$ and $VC = \\text{MMC} - t_{\\text{FCF}}$.",
+              "work": "$\\text{MMC} = {{d_nom:2}} - {{tol_minus:2}} = {{MMC:2}}\\text{ mm}$; $VC = {{MMC:2}} - {{t_fcf:2}} = {{VC:2}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "MMC",
+                  "value": "MMC",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "VC",
+                  "value": "VC",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Compute the total allowable positional tolerance diameter $t_{\\text{total}}$ and the actual measured positional error diameter $D_{\\text{pos}}$ in mm.",
+              "hint": "$t_{\\text{total}} = t_{\\text{FCF}} + (d_{\\text{act}} - \\text{MMC})$ and $D_{\\text{pos}} = 2\\sqrt{\\Delta x^2 + \\Delta y^2}$.",
+              "work": "Bonus $= {{d_act:2}} - {{MMC:2}} = {{bonus_in:2}}\\text{ mm}$, so $t_{\\text{total}} = {{t_fcf:2}} + {{bonus_in:2}} = {{t_total:2}}\\text{ mm}$. Actual error $D_{\\text{pos}} = 2\\sqrt{{{dx:2}}^2 + {{dy:2}}^2} = {{D_pos:3}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "t_total",
+                  "value": "t_total",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "D_pos",
+                  "value": "D_pos",
+                  "unit": "mm",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DCW1P4",
+          "type": "numeric",
+          "vars": {
+            "d": {
+              "pick": [
+                10,
+                12,
+                14,
+                16,
+                18,
+                20,
+                24
+              ]
+            },
+            "P": {
+              "pick": [
+                1.5,
+                1.75,
+                2.0,
+                2.5,
+                3.0
+              ]
+            },
+            "k_run": {
+              "pick": [
+                3,
+                4,
+                5
+              ]
+            }
+          },
+          "calc": {
+            "D_tap": "d - P",
+            "Le": "1.5 * d",
+            "L_drill": "Le + k_run * P",
+            "h_cone": "(D_tap / 2) / tand(59)",
+            "H_head": "(2 / 3) * d",
+            "T_nut": "(7 / 8) * d"
+          },
+          "ensure": [
+            "P / d >= 0.11",
+            "P / d <= 0.16"
+          ],
+          "stem": "A steel flange is fastened to a cast-iron pump casing using an `M{{d}} x {{P:2}} - 6H/6g` hex cap screw in a blind tapped hole. Use minimum cast-iron thread engagement $L_e = 1.5D$ and a cylindrical runout allowance of ${{k_run}}P$.",
+          "parts": [
+            {
+              "ask": "Find the approximate tap-drill diameter $D_{\\text{tap}}$, the required cylindrical tap-drill depth $L_{\\text{drill}}$, and the $118^\\circ$ drill-point cone height $h_{\\text{cone}}$ in mm.",
+              "hint": "$D_{\\text{tap}} \\approx d - P$, $L_{\\text{drill}} = 1.5d + kP$, and $h_{\\text{cone}} = (D_{\\text{tap}}/2)/\\tan(59^\\circ)$.",
+              "work": "$D_{\\text{tap}} = {{d}} - {{P:2}} = {{D_tap:2}}\\text{ mm}$; $L_e = 1.5({{d}}) = {{Le:1}}\\text{ mm}$; $L_{\\text{drill}} = {{Le:1}} + {{k_run}}({{P:2}}) = {{L_drill:2}}\\text{ mm}$; $h_{\\text{cone}} = ({{D_tap:2}}/2)/\\tan(59^\\circ) = {{h_cone:2}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "D_tap",
+                  "value": "D_tap",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "L_drill",
+                  "value": "L_drill",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "h_cone",
+                  "value": "h_cone",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Compute the standard drafting hex bolt head height $H$ and hex nut height $T$ in mm.",
+              "hint": "$H = \\frac{2}{3}D$ and $T = \\frac{7}{8}D$.",
+              "work": "$H = \\frac{2}{3}({{d}}) = {{H_head:2}}\\text{ mm}$; $T = \\frac{7}{8}({{d}}) = {{T_nut:2}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "H",
+                  "value": "H_head",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "T",
+                  "value": "T_nut",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DCW1P5",
+          "type": "numeric",
+          "vars": {
+            "s": {
+              "pick": [
+                5,
+                6,
+                8,
+                10
+              ]
+            },
+            "L": {
+              "pick": [
+                40,
+                50,
+                60,
+                75
+              ]
+            },
+            "P": {
+              "pick": [
+                120,
+                150,
+                180,
+                200
+              ]
+            },
+            "n1": {
+              "min": 5,
+              "max": 9,
+              "step": 1
+            },
+            "tau": {
+              "pick": [
+                120,
+                130,
+                145,
+                160
+              ]
+            }
+          },
+          "calc": {
+            "L_joint": "(n1 - 1) * P + L",
+            "t": "0.7071 * s",
+            "e": "P - L",
+            "n2": "n1 - 1",
+            "L_total": "(n1 + n2) * L",
+            "F_kN": "tau * t * L_total / 1000"
+          },
+          "ensure": [
+            "P >= 2 * L",
+            "L_joint >= 600",
+            "L_joint <= 1800"
+          ],
+          "stem": "A ${{L_joint}}\\text{ mm}$ long T-joint carries an AWS A2.4 staggered intermittent fillet weld symbol on both sides of the reference line, with leg size `{{s}}` on the left, `{{L}}-{{P}}` on the right, and allowable fillet shear stress $\\tau_{\\text{allow}} = {{tau}}\\text{ MPa}$.",
+          "parts": [
+            {
+              "ask": "Compute the effective throat thickness $t$, the clear unwelded gap $e$ between consecutive beads on the same side, and the combined effective weld length $L_{\\text{total}}$ across both sides (in mm).",
+              "hint": "$t = 0.7071s$, $e = P - L$, arrow side $n_1 = \\lfloor(L_{\\text{joint}} - L)/P\\rfloor + 1$, staggered other side $n_2 = \\lfloor(L_{\\text{joint}} - P/2 - L)/P\\rfloor + 1$.",
+              "work": "$t = 0.7071({{s}}) = {{t:3}}\\text{ mm}$; $e = {{P}} - {{L}} = {{e}}\\text{ mm}$; $n_1 = ({{L_joint}} - {{L}})/{{P}} + 1 = {{n1}}$, $n_2 = {{n2}}$; $L_{\\text{total}} = ({{n1}} + {{n2}})({{L}}) = {{L_total}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "t",
+                  "value": "t",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "e",
+                  "value": "e",
+                  "unit": "mm",
+                  "dp": 0
+                },
+                {
+                  "label": "L_total",
+                  "value": "L_total",
+                  "unit": "mm",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Find the joint's allowable shear load $F_{\\text{allow}}$ in kN.",
+              "hint": "$F_{\\text{allow}} = \\tau_{\\text{allow}} t L_{\\text{total}} / 1000$.",
+              "work": "$F_{\\text{allow}} = ({{tau}}\\text{ N/mm}^2)({{t:3}}\\text{ mm})({{L_total}}\\text{ mm}) / 1000 = {{F_kN:1}}\\text{ kN}$.",
+              "answers": [
+                {
+                  "label": "F_allow",
+                  "value": "F_kN",
+                  "unit": "kN",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DCW1P6",
+          "type": "numeric",
+          "vars": {
+            "y1": {
+              "min": 0.4,
+              "max": 1.2,
+              "step": 0.1
+            },
+            "y2": {
+              "min": 0.6,
+              "max": 1.6,
+              "step": 0.1
+            },
+            "y3": {
+              "min": 0.5,
+              "max": 1.3,
+              "step": 0.1
+            },
+            "y4": {
+              "min": 0.5,
+              "max": 1.4,
+              "step": 0.1
+            },
+            "y5": {
+              "min": 0.4,
+              "max": 1.3,
+              "step": 0.1
+            }
+          },
+          "calc": {
+            "y6": "y1 + y2 + y3 - y4 - y5",
+            "Ra": "(y1 + y2 + y3 + y4 + y5 + y6) / 6",
+            "Ra_in": "Ra / 0.0254",
+            "y_max": "max(y1, max(y2, y3))",
+            "y_min_mag": "max(y4, max(y5, y6))",
+            "Rt": "y_max + y_min_mag"
+          },
+          "ensure": [
+            "y6 >= 0.3",
+            "y6 <= 1.8",
+            "y2 > y1"
+          ],
+          "stem": "A stylus profilometer records 6 equally spaced vertical deviations from the centerline mean across a $0.8\\text{ mm}$ cutoff length on a ground shaft journal (in $\\mu\\text{m}$): $+{{y1:1}}, +{{y2:1}}, +{{y3:1}}, -{{y4:1}}, -{{y5:1}}, -{{y6:1}}$.",
+          "parts": [
+            {
+              "ask": "Compute the arithmetic average roughness $R_a$ in $\\mu\\text{m}$ and in $\\mu\\text{in}$, plus the total peak-to-valley height $R_t$ in $\\mu\\text{m}$.",
+              "hint": "$R_a = \\frac{1}{N}\\sum |y_i|$, $R_{a,\\text{in}} = R_a / 0.0254$, and $R_t = y_{\\max} - y_{\\min}$.",
+              "work": "$\\sum |y_i| = {{y1:1}} + {{y2:1}} + {{y3:1}} + {{y4:1}} + {{y5:1}} + {{y6:1}}$; $R_a = {{Ra:2}}\\ \\mu\\text{m}$; $R_{a,\\text{in}} = {{Ra:2}} / 0.0254 = {{Ra_in:1}}\\ \\mu\\text{in}$; $R_t = {{y_max:1}} - (-{{y_min_mag:1}}) = {{Rt:2}}\\ \\mu\\text{m}$.",
+              "answers": [
+                {
+                  "label": "Ra",
+                  "value": "Ra",
+                  "unit": "um",
+                  "dp": 2
+                },
+                {
+                  "label": "Ra (uin)",
+                  "value": "Ra_in",
+                  "unit": "uin",
+                  "dp": 1
+                },
+                {
+                  "label": "Rt",
+                  "value": "Rt",
+                  "unit": "um",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DCW1P7",
+          "type": "numeric",
+          "vars": {
+            "L_hs": {
+              "min": 84,
+              "max": 104,
+              "step": 2
+            },
+            "t_gk": {
+              "pick": [
+                0.6,
+                0.8,
+                1.0,
+                1.2
+              ]
+            },
+            "L_sp": {
+              "pick": [
+                5.0,
+                6.0,
+                7.0,
+                8.0
+              ]
+            },
+            "c_nom": {
+              "pick": [
+                0.5,
+                0.6,
+                0.7,
+                0.8,
+                0.9
+              ]
+            },
+            "t_hs": {
+              "pick": [
+                0.08,
+                0.1,
+                0.12
+              ]
+            },
+            "t_t": {
+              "pick": [
+                0.06,
+                0.08,
+                0.1
+              ]
+            },
+            "t_sp": {
+              "pick": [
+                0.04,
+                0.05,
+                0.06
+              ]
+            },
+            "t_bu": {
+              "pick": [
+                0.06,
+                0.08,
+                0.1
+              ]
+            }
+          },
+          "calc": {
+            "L_bu": "L_hs + t_gk - L_sp - c_nom",
+            "T_wc": "t_hs + t_t + t_sp + t_bu",
+            "c_min": "c_nom - T_wc",
+            "c_max": "c_nom + T_wc"
+          },
+          "ensure": [
+            "L_bu >= 70",
+            "c_min >= 0.05"
+          ],
+          "stem": "A flanged bearing housing subassembly has housing bore depth $L_{\\text{hs}} = {{L_hs:2}} \\pm {{t_hs:2}}\\text{ mm}$, compressed-fibre gasket thickness $t_{\\text{gk}} = {{t_gk:2}} \\pm {{t_t:2}}\\text{ mm}$ between the housing face and cover flange, bearing cover spigot projection $L_{\\text{sp}} = {{L_sp:2}} \\pm {{t_sp:2}}\\text{ mm}$, and bronze bushing axial length $L_{\\text{bu}} = {{L_bu:2}} \\pm {{t_bu:2}}\\text{ mm}$.",
+          "parts": [
+            {
+              "ask": "Compute the nominal axial clearance $c_{\\text{nom}}$, the minimum Worst-Case clearance $c_{\\min}$, and the maximum Worst-Case clearance $c_{\\max}$ between the cover spigot and bronze bushing (in mm).",
+              "hint": "The gasket increases cavity depth: $c_{\\text{nom}} = L_{\\text{hs}} + t_{\\text{gk}} - L_{\\text{sp}} - L_{\\text{bu}}$ and $T_{\\text{WC}} = \\sum |t_i|$.",
+              "work": "$c_{\\text{nom}} = {{L_hs:2}} + {{t_gk:2}} - {{L_sp:2}} - {{L_bu:2}} = {{c_nom:2}}\\text{ mm}$; $T_{\\text{WC}} = {{t_hs:2}} + {{t_t:2}} + {{t_sp:2}} + {{t_bu:2}} = {{T_wc:2}}\\text{ mm}$; $c_{\\min} = {{c_nom:2}} - {{T_wc:2}} = {{c_min:2}}\\text{ mm}$; $c_{\\max} = {{c_nom:2}} + {{T_wc:2}} = {{c_max:2}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "c_nom",
+                  "value": "c_nom",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "c_min",
+                  "value": "c_min",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "c_max",
+                  "value": "c_max",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "DCW1T1",
+          "type": "recall",
+          "ask": "Functional dimension (F) vs. Auxiliary / reference dimension (AUX)",
+          "reveal": "A functional dimension directly governs assembly fit, clearance, or load transfer and gets direct tolerances from functional datums. An auxiliary (reference) dimension sits in parentheses like `(140)` for shop convenience only, carries no inspection tolerance, and never enters a tolerance loop."
+        },
+        {
+          "id": "DCW1T2",
+          "type": "recall",
+          "ask": "Ordinate (arrowless) dimensioning vs. Coordinate (tabular) dimensioning",
+          "reveal": "Ordinate dimensioning omits dimension lines and arrowheads, placing coordinates at the ends of extension lines measured from a single `0` datum origin. Coordinate (tabular) dimensioning tags holes (`A1`, `B1`) on the view and lists `X`, `Y`, `DIA`, and `DEPTH` in a CNC table beside the view."
+        },
+        {
+          "id": "DCW1T3",
+          "type": "recall",
+          "ask": "Counterbore (`CBORE`) vs. Spotface (`SF`)",
+          "reveal": "Both use the $\\sqcup$ symbol, but a counterbore cuts a deep cylindrical pocket to recess a socket-head cap screw flush below the surface, whereas a spotface cuts a shallow flat seat (typically 1 to 2 mm deep) on a rough casting just to give a bolt head or washer a smooth bearing face."
+        },
+        {
+          "id": "DCW1T4",
+          "type": "recall",
+          "ask": "Feature Control Frame (FCF)",
+          "reveal": "A rectangular GD&T box read strictly left to right: (1) geometric characteristic symbol, (2) tolerance zone shape ($\\varnothing$ if cylindrical), total tolerance width, and optional material condition modifier (`M` or `L`), followed by (3) Primary, Secondary, and Tertiary datum references."
+        },
+        {
+          "id": "DCW1T5",
+          "type": "recall",
+          "ask": "3-2-1 Datum Reference Frame",
+          "reveal": "The inspection contact sequence locking all 6 rigid-body degrees of freedom: Primary Datum `A` contacts at least 3 non-collinear points (locks 3 DOF), Secondary Datum `B` contacts at least 2 points (locks 2 DOF), and Tertiary Datum `C` contacts 1 point (locks the final 1 DOF)."
+        },
+        {
+          "id": "DCW1T6",
+          "type": "recall",
+          "ask": "Rule #1 (Envelope Principle) vs. ISO 8015 Independence Principle",
+          "reveal": "Under ASME Y14.5 Rule #1, a regular feature of size must have perfect form at Maximum Material Condition (MMC) automatically. Under ISO 8015's default Independence Principle, size and form tolerances act independently unless the envelope modifier `(E)` is explicitly added."
+        },
+        {
+          "id": "DCW1T7",
+          "type": "recall",
+          "ask": "Maximum Material Condition (MMC), Least Material Condition (LMC), and Regardless of Feature Size (RFS)",
+          "reveal": "MMC is the size limit with the most material (smallest hole, largest shaft); LMC has the least material (largest hole, smallest shaft). RFS is the ASME Y14.5 default when no modifier is shown, meaning zero bonus tolerance is allowed."
+        },
+        {
+          "id": "DCW1T8",
+          "type": "recall",
+          "ask": "Virtual Condition (VC)",
+          "reveal": "The worst-case constant mating boundary generated by the combined effect of a feature's MMC size and its geometric tolerance at MMC ($VC_{\\text{hole}} = \\text{MMC} - t_{\\text{FCF}}$; $VC_{\\text{pin}} = \\text{MMC} + t_{\\text{FCF}}$)."
+        },
+        {
+          "id": "DCW1T9",
+          "type": "recall",
+          "ask": "Roughness vs. Waviness vs. Flaws on a machined surface",
+          "reveal": "Roughness consists of fine, closely spaced tool or abrasive marks measured over a short cutoff length (default $0.8\\text{ mm}$). Waviness consists of wider macro-scale undulations from vibration or deflection, and flaws are isolated random defects like cracks or blowholes excluded from $R_a$."
+        },
+        {
+          "id": "DCW1T10",
+          "type": "recall",
+          "ask": "Engineering Change Order (ECO) and Drawing Zoning",
+          "reveal": "An ECO is the formal post-release change document logged in the upper-right Revision Block (`REV`, `ZONE`, `DESCRIPTION`, `DATE`, `APPROVED`) with a matching revision triangle on the view. Drawing zoning uses border letters (bottom to top) and numbers (right to left) like `B3` to locate each edit."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "DCW1C1",
+          "type": "recall",
+          "ask": "Why must a shaft keyseat be dimensioned by width $b$ and distance $S$ from the opposite side of the shaft rather than depth from the outer circumference?",
+          "reveal": "Milling the keyseat cuts away the curved outer arc where the depth would be measured, leaving no physical surface for a micrometer anvil. Measuring $S$ from the untouched opposite side of the shaft (or $T$ from the opposite side of a hub bore) allows direct, repeatable shop inspection."
+        },
+        {
+          "id": "DCW1C2",
+          "type": "recall",
+          "ask": "Why does a GD&T cylindrical positional tolerance zone reduce scrap compared to a traditional coordinate $\\pm$ square tolerance zone?",
+          "reveal": "A round bolt entering a round hole depends only on radial offset from true center. Replacing an inscribed square coordinate box with a circumscribed cylindrical zone of the same worst-case diagonal clearance provides $57\\%$ more usable tolerance area without harming assembly fit."
+        },
+        {
+          "id": "DCW1C3",
+          "type": "recall",
+          "ask": "Which ASME Y14.5 geometric characteristic category NEVER uses a datum reference, and which two legacy symbols were retired in ASME Y14.5-2018?",
+          "reveal": "Form controls (Straightness, Flatness, Circularity, Cylindricity) never reference a datum because they control a feature relative to itself. Concentricity and Symmetry were retired in ASME Y14.5-2018 in favor of Position and Runout."
+        },
+        {
+          "id": "DCW1C4",
+          "type": "recall",
+          "ask": "Why does a blind tapped hole need $3P$ to $5P$ of cylindrical runout below the full threads, and is the $118^\\circ$ drill cone included in the stated drill depth?",
+          "reveal": "A standard plug tap has 3 to 5 chamfered lead-in threads and needs chip clearance so it does not bottom out and snap. The $118^\\circ$ conical drill point (drawn at $30^\\circ$ from horizontal) is excluded from the stated cylindrical drill-depth dimension."
+        },
+        {
+          "id": "DCW1C5",
+          "type": "recall",
+          "ask": "How do you distinguish a hex head from a square head in an orthographic view, and which thread takes precedence when an external bolt is sectioned inside a tapped hole?",
+          "reveal": "Draw a hexagonal head showing 3 visible faces (width across corners) and a square head showing 2 visible faces. Where an external bolt overlaps an internal tapped hole in section, the external thread always takes visual precedence (draw the bolt unhatched and show internal threads only past the bolt tip)."
+        },
+        {
+          "id": "DCW1C6",
+          "type": "recall",
+          "ask": "Compare the profiles and engineering jobs of NPT/NPTF, Acme, Square, and Buttress threads.",
+          "reveal": "NPT/NPTF use $60^\\circ$ threads on a $1:16$ diametral taper for pressure-tight pipe joints (`NPTF` seals metal-to-metal without sealant). Acme ($29^\\circ$, metric Trapezoidal $30^\\circ$) handles lead screws with split nuts, Square ($90^\\circ$) gives highest power-screw efficiency, and Buttress ($7^\\circ$ load / $45^\\circ$ back) takes heavy one-way axial thrust."
+        },
+        {
+          "id": "DCW1C7",
+          "type": "recall",
+          "ask": "How do AWS A2.4 and ISO 2553 System A differ on arrow-side placement, fillet size letters, and intermittent weld notation?",
+          "reveal": "AWS A2.4 uses a single solid line (below = arrow side, above = other side), states leg size $s$ directly, and writes `L-P` (length and center-to-center pitch). ISO 2553 System A uses a solid plus dashed line (solid = arrow side, dashed = other side regardless of position), prefixes `a` (throat) or `z` (leg), and writes `n x l (e)` using the clear gap $e = P - l$."
+        },
+        {
+          "id": "DCW1C8",
+          "type": "recall",
+          "ask": "In AWS A2.4 welding symbols, what do a kinked arrow line, a circle at the bend, a filled flag at the bend, and the fillet triangle's vertical leg position signify?",
+          "reveal": "A kink (break) in the arrow line points explicitly to the one member that requires edge preparation (bevel/J-groove). A circle at the bend means weld-all-around, a filled flag means field weld (on site), and the vertical leg of fillet, bevel, or J-groove symbols always sits on the left."
+        },
+        {
+          "id": "DCW1C9",
+          "type": "recall",
+          "ask": "State the key ASME assembly sectioning rules (mating parts, thin gaskets, longitudinal fasteners) and the ASME Y14.1 BOM placement rule.",
+          "reveal": "Hatch adjacent mating parts in opposite $45^\\circ$ directions, keep the same part's hatch identical across views, fill thin gaskets or shims solid black, and leave shafts, bolts, nuts, keys, pins, and thin webs unhatched longitudinally. Place the BOM directly above the title block building upward from Item 1 at the bottom, and omit separate detail drawings for standard commercial hardware."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,620 @@
+{
+  "id": "calc1-transcendental-functions",
+  "title": "Transcendental Functions - Trigonometric, Exponential, Logarithmic, and Hyperbolic Derivatives",
+  "lesson": "Transcendental Functions - Trigonometric, Exponential, Logarithmic, and Hyperbolic Derivatives",
+  "subject": "Calculus 1",
+  "reviewer": "Transcendental Functions - Trigonometric, Exponential, Logarithmic, and Hyperbolic Derivatives - Reviewer",
+  "solvingGuide": "## Spot it\n- Layered trig powers like $\\cos^n(g(x))$, disguised trig options, inverse trig forms ($\\arcsin$, $\\arctan$, $\\operatorname{arcsec}$), messy $\\ln(\\cdots)$ quotients, variable exponents $u(x)^{v(x)}$, hyperbolic/catenary equations $y = a\\cosh(x/a)$, or numerical slopes at bare radian values.\n\n## 3-Minute Steps\n1. Switch your calculator to RAD mode before touching any trig key.\n2. Simplify first: expand $\\ln(AB/C^p)$ with log laws, or take $\\ln$ of both sides for $y = u^v$.\n3. Differentiate from outside in, apply the sign rule (circular co-functions are negative; hyperbolic basic functions $\\sinh, \\cosh, \\tanh$ are positive while reciprocals $\\coth, \\operatorname{sech}, \\operatorname{csch}$ are negative), and factor out $e^{kt}$ or lowest trig powers immediately.\n4. Substitute numerical values last and match simplified or identity-equivalent options.\n\n## Traps\n- Evaluating trig derivatives in DEG mode instead of RAD mode.\n- Putting a minus sign on $(\\cosh u)' = +\\sinh u \\, u'$ or dropping the minus sign on $(\\operatorname{sech} u)' = -\\operatorname{sech} u \\tanh u \\, u'$.\n- Dropping $|u|$ in $(\\operatorname{arcsec} u)' = \\frac{u'}{|u|\\sqrt{u^2 - 1}}$ when $u < -1$.\n- Confusing $\\sin^{-1} x = \\arcsin x$ with $(\\sin x)^{-1} = \\csc x$, or applying only the power rule to $a^x$ or $u^v$.\n- Forgetting the modulus $M = \\log_{10} e \\approx 0.434294$ on $\\log_{10} u$, or assuming $v(0) = 0$ for damped vibration $x(t) = A e^{-\\alpha t}\\cos(\\omega t)$.\n\n## Sanity check\n- Check slope signs against the radian quadrant or monotonicity ($\\arcsin$, $\\arctan$, $\\operatorname{arcsec}$ all have positive derivatives with respect to $u$; $\\cosh x$ rises for $x > 0$).\n- Test symbolic answers numerically at $x = 0.5$ or $0.7$ rad using central difference $\\frac{f(x+h)-f(x-h)}{2h}$ ($h = 10^{-4}$).",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "TF1F1",
+          "type": "recall",
+          "ask": "Derivatives of $\\sin u$ and $\\cos u$ (angle $u$ in radians)",
+          "reveal": "$$\\frac{d}{dx}(\\sin u) = \\cos u \\, \\frac{du}{dx}, \\qquad \\frac{d}{dx}(\\cos u) = -\\sin u \\, \\frac{du}{dx}$$"
+        },
+        {
+          "id": "TF1F2",
+          "type": "recall",
+          "ask": "Derivatives of $\\tan u$ and $\\cot u$",
+          "reveal": "$$\\frac{d}{dx}(\\tan u) = \\sec^2 u \\, \\frac{du}{dx}, \\qquad \\frac{d}{dx}(\\cot u) = -\\csc^2 u \\, \\frac{du}{dx}$$"
+        },
+        {
+          "id": "TF1F3",
+          "type": "recall",
+          "ask": "Derivatives of $\\sec u$ and $\\csc u$",
+          "reveal": "$$\\frac{d}{dx}(\\sec u) = \\sec u \\tan u \\, \\frac{du}{dx}, \\qquad \\frac{d}{dx}(\\csc u) = -\\csc u \\cot u \\, \\frac{du}{dx}$$"
+        },
+        {
+          "id": "TF1F4",
+          "type": "recall",
+          "ask": "Derivative of $\\sin(x^\\circ)$ when $x$ is measured in degrees",
+          "reveal": "$$\\frac{d}{dx}\\bigl[\\sin(x^\\circ)\\bigr] = \\frac{\\pi}{180}\\cos(x^\\circ) \\approx 0.01745\\cos(x^\\circ)$$"
+        },
+        {
+          "id": "TF1F5",
+          "type": "recall",
+          "ask": "Derivatives of $\\arcsin u$, $\\arctan u$, and $\\operatorname{arcsec} u$ (modern principal branches)",
+          "reveal": "$$\\frac{d}{dx}(\\arcsin u) = \\frac{u'}{\\sqrt{1 - u^2}} \\;(|u| < 1), \\quad \\frac{d}{dx}(\\arctan u) = \\frac{u'}{1 + u^2}, \\quad \\frac{d}{dx}(\\operatorname{arcsec} u) = \\frac{u'}{|u|\\sqrt{u^2 - 1}} \\;(|u| > 1)$$"
+        },
+        {
+          "id": "TF1F6",
+          "type": "recall",
+          "ask": "Derivatives of $e^u$ and general exponential $a^u$ ($a > 0$)",
+          "reveal": "$$\\frac{d}{dx}(e^u) = e^u \\, \\frac{du}{dx}, \\qquad \\frac{d}{dx}(a^u) = a^u (\\ln a) \\, \\frac{du}{dx}$$"
+        },
+        {
+          "id": "TF1F7",
+          "type": "recall",
+          "ask": "Derivatives of $\\ln u$, $\\log_a u$, and common logarithm $\\log_{10} u$",
+          "reveal": "$$\\frac{d}{dx}(\\ln u) = \\frac{u'}{u}, \\qquad \\frac{d}{dx}(\\log_a u) = \\frac{u'}{u \\ln a} = \\frac{\\log_a e}{u} \\, u'$$ For $\\log_{10} u$, $\\frac{d}{dx}(\\log_{10} u) = \\frac{M}{u} u'$ where $M = \\log_{10} e \\approx 0.434294$."
+        },
+        {
+          "id": "TF1F8",
+          "type": "recall",
+          "ask": "General power-exponential derivative rule for $y = u(x)^{v(x)}$",
+          "reveal": "$$\\frac{d}{dx}\\bigl(u^v\\bigr) = v u^{v-1} \\, \\frac{du}{dx} + u^v (\\ln u) \\, \\frac{dv}{dx}$$ (Power-rule part plus exponential-rule part; equivalently differentiate $\\ln y = v \\ln u$ implicitly.)"
+        },
+        {
+          "id": "TF1F9",
+          "type": "recall",
+          "ask": "Exponential definitions of $\\cosh x$ and $\\sinh x$ and their fundamental identity",
+          "reveal": "$$\\cosh x = \\frac{e^x + e^{-x}}{2}, \\qquad \\sinh x = \\frac{e^x - e^{-x}}{2}, \\qquad \\cosh^2 x - \\sinh^2 x = 1$$"
+        },
+        {
+          "id": "TF1F10",
+          "type": "recall",
+          "ask": "Derivatives of all six hyperbolic functions ($\\sinh u, \\cosh u, \\tanh u, \\coth u, \\operatorname{sech} u, \\operatorname{csch} u$)",
+          "reveal": "$$(\\sinh u)' = \\cosh u \\, u', \\quad (\\cosh u)' = \\sinh u \\, u', \\quad (\\tanh u)' = \\operatorname{sech}^2 u \\, u'$$ $$(\\coth u)' = -\\operatorname{csch}^2 u \\, u', \\quad (\\operatorname{sech} u)' = -\\operatorname{sech} u \\tanh u \\, u', \\quad (\\operatorname{csch} u)' = -\\operatorname{csch} u \\coth u \\, u'$$"
+        },
+        {
+          "id": "TF1F11",
+          "type": "recall",
+          "ask": "Derivatives of $\\sinh^{-1} u$, $\\cosh^{-1} u$, and $\\tanh^{-1} u$ (principal branches)",
+          "reveal": "$$(\\sinh^{-1} u)' = \\frac{u'}{\\sqrt{u^2 + 1}}, \\quad (\\cosh^{-1} u)' = \\frac{u'}{\\sqrt{u^2 - 1}} \\;(u > 1), \\quad (\\tanh^{-1} u)' = \\frac{u'}{1 - u^2} \\;(|u| < 1)$$"
+        },
+        {
+          "id": "TF1F12",
+          "type": "recall",
+          "ask": "Standard $n$-th derivative formulas ($n \\ge 1$) for $e^{ax}$, $\\sin(ax)$, and $\\ln(ax + b)$",
+          "reveal": "$$\\frac{d^n}{dx^n}(e^{ax}) = a^n e^{ax}, \\quad \\frac{d^n}{dx^n}[\\sin(ax)] = a^n \\sin\\!\\left(ax + \\frac{n\\pi}{2}\\right), \\quad \\frac{d^n}{dx^n}[\\ln(ax + b)] = \\frac{(-1)^{n-1}(n - 1)!\\,a^n}{(ax + b)^n}$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "TF1P1",
+          "type": "numeric",
+          "vars": {
+            "k": {
+              "pick": [
+                2,
+                3,
+                4,
+                5
+              ]
+            },
+            "x0": {
+              "min": 0.5,
+              "max": 3.5,
+              "step": 0.25
+            }
+          },
+          "calc": {
+            "u": "k*x0",
+            "c": "cos(u)",
+            "secu": "1/c",
+            "tanu": "tan(u)",
+            "slope": "k*secu*tanu"
+          },
+          "ensure": [
+            "abs(c) > 0.25",
+            "abs(slope) > 0.1",
+            "abs(slope) < 50"
+          ],
+          "stem": "Consider the curve $y = \\sec({{k}}x)$ with $x$ in radians.",
+          "parts": [
+            {
+              "ask": "Find the slope $y'({{x0:2}})$ at $x = {{x0:2}}$ rad.",
+              "hint": "$y'(x) = k\\sec(kx)\\tan(kx)$, evaluated in RAD mode.",
+              "work": "$u = ({{k}})({{x0:2}}) = {{u:2}}\\text{ rad}$; $y'({{x0:2}}) = {{k}}\\sec({{u:2}})\\tan({{u:2}}) = {{k}}({{secu:4}})({{tanu:4}}) = {{slope:2}}$",
+              "answers": [
+                {
+                  "label": "y'",
+                  "value": "slope",
+                  "unit": "",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TF1P2",
+          "type": "numeric",
+          "vars": {
+            "b": {
+              "min": 1.5,
+              "max": 6.0,
+              "step": 0.25
+            },
+            "c": {
+              "min": 1.5,
+              "max": 6.0,
+              "step": 0.25
+            }
+          },
+          "calc": {
+            "dy1": "1/sqrt(b^2 - 1)",
+            "dy2": "1/(c*sqrt(c^2 - 1))"
+          },
+          "ensure": [
+            "b > 1.1",
+            "c > 1.1"
+          ],
+          "stem": "Use the modern principal branch of $\\operatorname{arcsec} u$, where $(\\operatorname{arcsec} u)' = \\frac{u'}{|u|\\sqrt{u^2 - 1}}$.",
+          "parts": [
+            {
+              "ask": "Evaluate $\\frac{dy}{dx}$ for $y = \\operatorname{arcsec}(e^x)$ at $x = \\ln({{b:2}})$.",
+              "hint": "With $u = e^x > 0$, $u' = e^x$ cancels $|u| = e^x$, leaving $\\frac{1}{\\sqrt{e^{2x} - 1}}$.",
+              "work": "At $x = \\ln({{b:2}})$, $e^x = {{b:2}}$, so $y' = \\frac{1}{\\sqrt{({{b:2}})^2 - 1}} = {{dy1:4}}$.",
+              "answers": [
+                {
+                  "label": "y'(ln b)",
+                  "value": "dy1",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Evaluate $\\frac{dy}{dx}$ for $y = \\operatorname{arcsec}(x)$ at $x = -{{c:2}}$.",
+              "hint": "Keep $|x|$ positive in the denominator because both arms of $\\operatorname{arcsec} x$ rise from left to right.",
+              "work": "$y'(-{{c:2}}) = \\frac{1}{|-{{c:2}}|\\sqrt{(-{{c:2}})^2 - 1}} = \\frac{1}{({{c:2}})\\sqrt{({{c:2}})^2 - 1}} = {{dy2:4}}$.",
+              "answers": [
+                {
+                  "label": "y'(-c)",
+                  "value": "dy2",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TF1P3",
+          "type": "numeric",
+          "vars": {
+            "k": {
+              "pick": [
+                2,
+                3,
+                4,
+                5
+              ]
+            },
+            "x1": {
+              "min": 0.25,
+              "max": 2.0,
+              "step": 0.25
+            },
+            "a": {
+              "min": 4,
+              "max": 12,
+              "step": 1
+            },
+            "x2": {
+              "min": 1,
+              "max": 9,
+              "step": 1
+            }
+          },
+          "calc": {
+            "dy1": "k/(1 + (k*x1)^2)",
+            "dy2": "1/sqrt(a^2 - x2^2)"
+          },
+          "ensure": [
+            "x2 < a - 0.5"
+          ],
+          "stem": "Evaluate two inverse trigonometric slopes on their principal branches.",
+          "parts": [
+            {
+              "ask": "Find $\\frac{dy}{dx}$ for $y = \\arctan({{k}}x)$ at $x = {{x1:2}}$.",
+              "hint": "$\\frac{d}{dx}[\\arctan(kx)] = \\frac{k}{1 + (kx)^2}$.",
+              "work": "$y'({{x1:2}}) = \\frac{ {{k}} }{1 + ({{k}} \\cdot {{x1:2}})^2} = {{dy1:4}}$.",
+              "answers": [
+                {
+                  "label": "y' (arctan)",
+                  "value": "dy1",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find $\\frac{dy}{dx}$ for $y = \\arcsin\\!\\left(\\frac{x}{ {{a}} }\\right)$ at $x = {{x2}}$.",
+              "hint": "For $a > 0$, $\\frac{d}{dx}[\\arcsin(x/a)] = \\frac{1}{\\sqrt{a^2 - x^2}}$.",
+              "work": "$y'({{x2}}) = \\frac{1}{\\sqrt{{{a}}^2 - {{x2}}^2}} = {{dy2:4}}$.",
+              "answers": [
+                {
+                  "label": "y' (arcsin)",
+                  "value": "dy2",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TF1P4",
+          "type": "numeric",
+          "vars": {
+            "k": {
+              "pick": [
+                1.5,
+                2,
+                2.5,
+                3,
+                4
+              ]
+            },
+            "x0": {
+              "min": 0.5,
+              "max": 2.5,
+              "step": 0.25
+            }
+          },
+          "calc": {
+            "u": "k*x0",
+            "yval": "u^x0",
+            "dy": "yval*(1 + ln(u))"
+          },
+          "ensure": [
+            "u > 0.5",
+            "dy > 0.1",
+            "dy < 5000"
+          ],
+          "stem": "A variable-exponent function is given by $y = ({{k:1}}x)^x$ for $x > 0$.",
+          "parts": [
+            {
+              "ask": "Evaluate $\\frac{dy}{dx}$ at $x = {{x0:2}}$.",
+              "hint": "Take $\\ln y = x\\ln(kx)$, differentiate implicitly to get $y' = (kx)^x[1 + \\ln(kx)]$.",
+              "work": "At $x = {{x0:2}}$, $kx = {{u:3}}$, $y = ({{u:3}})^{ {{x0:2}} } = {{yval:4}}$, and $y' = ({{yval:4}})[1 + \\ln({{u:3}})] = {{dy:3}}$.",
+              "answers": [
+                {
+                  "label": "dy/dx",
+                  "value": "dy",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TF1P5",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "min": 15,
+              "max": 40,
+              "step": 5
+            },
+            "x0": {
+              "min": 8,
+              "max": 30,
+              "step": 2
+            }
+          },
+          "calc": {
+            "u": "x0/a",
+            "coshu": "(exp(u) + exp(-u))/2",
+            "sinhu": "(exp(u) - exp(-u))/2",
+            "yval": "a*coshu",
+            "slope": "sinhu",
+            "theta": "atan(slope)*180/pi",
+            "y2": "coshu/a"
+          },
+          "ensure": [
+            "u >= 0.3",
+            "u <= 1.5"
+          ],
+          "stem": "A power transmission cable hangs in the catenary $y = {{a}}\\cosh\\!\\left(\\frac{x}{ {{a}} }\\right)$ (with $x$ and $y$ in meters). Consider the point at horizontal distance $x = {{x0}}$ m from the lowest point.",
+          "parts": [
+            {
+              "ask": "Find the elevation $y$ (in m) and the local slope $y'$ at $x = {{x0}}$ m.",
+              "hint": "$y = a\\cosh(x/a)$ and $y' = \\sinh(x/a)$ (note $(\\cosh u)' = +\\sinh u \\, u'$).",
+              "work": "$u = {{x0}}/{{a}} = {{u:4}}$; $y = {{a}}\\cosh({{u:4}}) = {{yval:2}}\\text{ m}$; $y' = \\sinh({{u:4}}) = {{slope:4}}$.",
+              "answers": [
+                {
+                  "label": "y",
+                  "value": "yval",
+                  "unit": "m",
+                  "dp": 2
+                },
+                {
+                  "label": "y'",
+                  "value": "slope",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find the angle $\\theta$ of the cable with the horizontal in degrees.",
+              "hint": "$\\theta = \\arctan(y')$.",
+              "work": "$\\theta = \\arctan({{slope:4}}) = {{theta:2}}^\\circ$.",
+              "answers": [
+                {
+                  "label": "theta",
+                  "value": "theta",
+                  "unit": "deg",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the second derivative $y''$ in $\\text{m}^{-1}$.",
+              "hint": "$y''(x) = \\frac{1}{a}\\cosh(x/a) = \\frac{1}{a}\\sqrt{1 + (y')^2}$.",
+              "work": "$y''({{x0}}) = \\frac{\\cosh({{u:4}})}{ {{a}} } = {{y2:5}}\\text{ m}^{-1}$.",
+              "answers": [
+                {
+                  "label": "y''",
+                  "value": "y2",
+                  "unit": "m^-1",
+                  "dp": 5
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TF1P6",
+          "type": "numeric",
+          "vars": {
+            "k": {
+              "pick": [
+                1,
+                2,
+                3
+              ]
+            },
+            "x0": {
+              "min": 1.0,
+              "max": 6.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "u": "k*x0",
+            "y2": "-2*k*sin(u) - (k^2)*x0*cos(u)"
+          },
+          "ensure": [
+            "abs(y2) > 0.1"
+          ],
+          "stem": "Let $y = x\\cos({{k}}x)$ with $x$ in radians.",
+          "parts": [
+            {
+              "ask": "Determine the second derivative $y''({{x0:1}})$ at $x = {{x0:1}}$ rad.",
+              "hint": "Apply the product rule twice: $y' = \\cos(kx) - kx\\sin(kx)$ and $y'' = -2k\\sin(kx) - k^2 x\\cos(kx)$.",
+              "work": "$u = ({{k}})({{x0:1}}) = {{u:2}}\\text{ rad}$; $y''({{x0:1}}) = -2({{k}})\\sin({{u:2}}) - ({{k}}^2)({{x0:1}})\\cos({{u:2}}) = {{y2:2}}$.",
+              "answers": [
+                {
+                  "label": "y''",
+                  "value": "y2",
+                  "unit": "",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TF1P7",
+          "type": "numeric",
+          "vars": {
+            "A": {
+              "min": 0.04,
+              "max": 0.16,
+              "step": 0.02
+            },
+            "alpha": {
+              "min": 0.2,
+              "max": 1.0,
+              "step": 0.1
+            },
+            "w": {
+              "pick": [
+                2,
+                3,
+                4,
+                5,
+                6
+              ]
+            }
+          },
+          "calc": {
+            "v0": "-alpha*A",
+            "a0": "A*(alpha^2 - w^2)",
+            "t1": "pi/w",
+            "env": "exp(-alpha*t1)",
+            "v1": "alpha*A*env",
+            "a1": "-A*(alpha^2 - w^2)*env"
+          },
+          "ensure": [
+            "w > alpha + 0.5"
+          ],
+          "stem": "The displacement of a damped machine mount is $x(t) = {{A:2}}\\,e^{-{{alpha:1}}t}\\cos({{w}}t)$ in meters, with $t$ in seconds.",
+          "parts": [
+            {
+              "ask": "Find the initial velocity $v(0)$ (in m/s) and initial acceleration $a(0)$ (in $\\text{m/s}^2$) at $t = 0$.",
+              "hint": "Factor $e^{-\\alpha t}$ out: $v(0) = -\\alpha A$ and $a(0) = A(\\alpha^2 - \\omega^2)$.",
+              "work": "$v(0) = -({{alpha:1}})({{A:2}}) = {{v0:3}}\\text{ m/s}$; $a(0) = ({{A:2}})({{alpha:1}}^2 - {{w}}^2) = {{a0:3}}\\text{ m/s}^2$.",
+              "answers": [
+                {
+                  "label": "v(0)",
+                  "value": "v0",
+                  "unit": "m/s",
+                  "dp": 3,
+                  "neg": true
+                },
+                {
+                  "label": "a(0)",
+                  "value": "a0",
+                  "unit": "m/s^2",
+                  "dp": 3,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "At $t_1 = \\frac{\\pi}{ {{w}} }\\text{ s}$ (where $\\omega t_1 = \\pi$), find $v(t_1)$ (in m/s) and $a(t_1)$ (in $\\text{m/s}^2$).",
+              "hint": "At $\\omega t_1 = \\pi$, $\\cos\\pi = -1$ and $\\sin\\pi = 0$, so $v(t_1) = \\alpha A e^{-\\alpha t_1}$ and $a(t_1) = -A(\\alpha^2 - \\omega^2)e^{-\\alpha t_1}$.",
+              "work": "$e^{-\\alpha t_1} = {{env:5}}$; $v(t_1) = ({{alpha:1}})({{A:2}})({{env:5}}) = {{v1:4}}\\text{ m/s}$; $a(t_1) = -({{a0:3}})({{env:5}}) = {{a1:4}}\\text{ m/s}^2$.",
+              "answers": [
+                {
+                  "label": "v(t1)",
+                  "value": "v1",
+                  "unit": "m/s",
+                  "dp": 4
+                },
+                {
+                  "label": "a(t1)",
+                  "value": "a1",
+                  "unit": "m/s^2",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "TF1T1",
+          "type": "recall",
+          "ask": "Transcendental function",
+          "reveal": "A non-algebraic function (such as trigonometric, inverse trigonometric, exponential, logarithmic, or hyperbolic) that cannot be expressed by a finite combination of polynomial, rational, and radical operations."
+        },
+        {
+          "id": "TF1T2",
+          "type": "recall",
+          "ask": "Radian scaling factor",
+          "reveal": "The constant $\\frac{\\pi}{180} \\approx 0.01745$ introduced by the chain rule when differentiating a trigonometric function of an angle in degrees, because $x^\\circ = \\frac{\\pi}{180}x$ rad."
+        },
+        {
+          "id": "TF1T3",
+          "type": "recall",
+          "ask": "Co-function sign symmetry (circular trig)",
+          "reveal": "The structural rule that every circular co-function ($\\cos u$, $\\cot u$, $\\csc u$) carries a minus sign in its derivative because each equals its partner evaluated at $\\frac{\\pi}{2} - u$."
+        },
+        {
+          "id": "TF1T4",
+          "type": "recall",
+          "ask": "Principal branch (inverse trig functions)",
+          "reveal": "The restricted, strictly monotonic range chosen for a trigonometric function so its inverse is single-valued and differentiable (for example, $[-\\pi/2, \\pi/2]$ for $\\arcsin x$ and $[0, \\pi/2) \\cup (\\pi/2, \\pi]$ for $\\operatorname{arcsec} x$)."
+        },
+        {
+          "id": "TF1T5",
+          "type": "recall",
+          "ask": "Natural base $e$",
+          "reveal": "The unique base $e \\approx 2.7182818$ for which the tangent slope of $y = e^x$ at $(0, 1)$ is exactly $1$, making $e^x$ equal to its own derivative."
+        },
+        {
+          "id": "TF1T6",
+          "type": "recall",
+          "ask": "Common-logarithm modulus $M$",
+          "reveal": "The base-conversion constant $M = \\log_{10} e = \\frac{1}{\\ln 10} \\approx 0.434294$ appearing in $\\frac{d}{dx}(\\log_{10} u) = \\frac{M}{u} u'$."
+        },
+        {
+          "id": "TF1T7",
+          "type": "recall",
+          "ask": "Logarithmic differentiation",
+          "reveal": "Taking the natural logarithm of both sides of an equation (such as $y = u(x)^{v(x)}$ or an implicit power relation) before differentiating implicitly to bring exponents down and split products or quotients."
+        },
+        {
+          "id": "TF1T8",
+          "type": "recall",
+          "ask": "Even-odd decomposition of $e^x$",
+          "reveal": "Splitting $e^x$ into its even part $\\cosh x = \\frac{e^x + e^{-x}}{2}$ and odd part $\\sinh x = \\frac{e^x - e^{-x}}{2}$ so that $e^x = \\cosh x + \\sinh x$ and $(\\cosh t, \\sinh t)$ traces the unit hyperbola $x^2 - y^2 = 1$."
+        },
+        {
+          "id": "TF1T9",
+          "type": "recall",
+          "ask": "Osborn's rule",
+          "reveal": "The rule for converting circular trigonometric identities into hyperbolic identities: replace every circular function by its hyperbolic counterpart and negate any product (or implied product) of two sines."
+        },
+        {
+          "id": "TF1T10",
+          "type": "recall",
+          "ask": "Catenary curve and catenary parameter $a$",
+          "reveal": "The shape $y = a\\cosh(x/a)$ of a uniform flexible cable hanging freely under its own weight $w$, where $a = H/w$ is the ratio of horizontal tension $H$ at the lowest point to weight per unit length $w$."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "TF1C1",
+          "type": "recall",
+          "ask": "Why must angles be in radians for $(\\sin x)' = \\cos x$ to hold, and what happens to the tangent slope if $x$ is measured in degrees?",
+          "reveal": "The fundamental limit $\\lim_{h \\to 0} \\frac{\\sin h}{h} = 1$ holds only when arc length equals angle in radians. Measuring $x$ in degrees stretches the horizontal axis by $180/\\pi \\approx 57.3$ and flattens every tangent slope by the factor $\\pi/180 \\approx 0.01745$."
+        },
+        {
+          "id": "TF1C2",
+          "type": "recall",
+          "ask": "Why is every inverse co-function derivative ($\\arccos u$, $\\operatorname{arccot} u$, $\\operatorname{arccsc} u$) the exact negative of its partner derivative?",
+          "reveal": "Each pair satisfies a constant complementary-angle identity ($\\arcsin u + \\arccos u = \\pi/2$, $\\arctan u + \\operatorname{arccot} u = \\pi/2$, $\\operatorname{arcsec} u + \\operatorname{arccsc} u = \\pi/2$). Differentiating both sides gives zero on the right, forcing the two derivatives to be negatives of each other."
+        },
+        {
+          "id": "TF1C3",
+          "type": "recall",
+          "ask": "Why does $(\\operatorname{arcsec} u)' = \\frac{u'}{|u|\\sqrt{u^2 - 1}}$ require absolute-value bars $|u|$ on the modern principal branch?",
+          "reveal": "On $[0, \\pi/2) \\cup (\\pi/2, \\pi]$, both arms of $\\operatorname{arcsec} u$ ($u < -1$ and $u > 1$) rise from left to right. When $u < -1$, both $\\sec y = u$ and $\\tan y = -\\sqrt{u^2 - 1}$ are negative, so their product is $+|u|\\sqrt{u^2 - 1} > 0$; omitting $|u|$ gives the wrong sign for negative inputs."
+        },
+        {
+          "id": "TF1C4",
+          "type": "recall",
+          "ask": "What is the difference between $\\sin^{-1} x$ and $(\\sin x)^{-1}$?",
+          "reveal": "$\\sin^{-1} x$ denotes the inverse function $\\arcsin x$ (derivative $\\frac{1}{\\sqrt{1 - x^2}}$), whereas $(\\sin x)^{-1}$ denotes the reciprocal $\\frac{1}{\\sin x} = \\csc x$ (derivative $-\\csc x \\cot x$)."
+        },
+        {
+          "id": "TF1C5",
+          "type": "recall",
+          "ask": "Why can you not differentiate $y = u(x)^{v(x)}$ using only the power rule or only the exponential rule?",
+          "reveal": "The power rule assumes a constant exponent and the exponential rule assumes a constant base. When both vary with $x$, both effects contribute, so you must add them ($v u^{v-1} u' + u^v \\ln u \\, v'$) or use logarithmic differentiation."
+        },
+        {
+          "id": "TF1C6",
+          "type": "recall",
+          "ask": "Why is $(\\cosh u)' = +\\sinh u \\, u'$ positive while $(\\operatorname{sech} u)' = -\\operatorname{sech} u \\tanh u \\, u'$ is negative?",
+          "reveal": "Differentiating $\\cosh x = \\frac{e^x + e^{-x}}{2}$ gives $\\frac{e^x - e^{-x}}{2} = +\\sinh x$ directly. Applying the quotient rule to $\\operatorname{sech} u = (\\cosh u)^{-1}$ introduces a minus sign from the $-1$ exponent, splitting hyperbolic derivatives into positive basic functions ($\\sinh, \\cosh, \\tanh$) and negative reciprocals ($\\coth, \\operatorname{sech}, \\operatorname{csch}$)."
+        },
+        {
+          "id": "TF1C7",
+          "type": "recall",
+          "ask": "How do the higher-order derivative cycles of $\\sin(ax)$ and $\\sinh(ax)$ differ?",
+          "reveal": "Circular $\\sin(ax)$ cycles through $\\cos \\to -\\sin \\to -\\cos \\to \\sin$ with period 4 ($y^{(4)} = a^4 \\sin(ax)$), whereas hyperbolic $\\sinh(ax)$ has no sign flip on $(\\cosh u)'$ and alternates with period 2 ($y'' = a^2 \\sinh(ax)$)."
+        },
+        {
+          "id": "TF1C8",
+          "type": "recall",
+          "ask": "For a damped machine mount $x(t) = A e^{-\\alpha t}\\cos(\\omega t)$, why is the initial velocity $v(0)$ not zero even though $\\cos(0) = 1$?",
+          "reveal": "By the product rule, $v(t) = A e^{-\\alpha t}[-\\alpha\\cos(\\omega t) - \\omega\\sin(\\omega t)]$. At $t = 0$, the sine term vanishes, but the decaying exponential envelope is already sloping downward, leaving $v(0) = -\\alpha A \\neq 0$."
+        }
+      ]
+    }
+  ]
+}

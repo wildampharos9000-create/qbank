@@ -3,6 +3,7 @@ type: reviewer
 area: "Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)"
 subject: Physics for Engineers
 topic: "Electrostatics & DC circuits"
+drill: phys-electrostatics-electric-fields
 board-subject: MESL
 tags:
   - physics-for-engineers

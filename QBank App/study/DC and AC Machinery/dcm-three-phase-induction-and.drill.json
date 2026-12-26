@@ -1,0 +1,1075 @@
+{
+  "id": "dcm-three-phase-induction-and",
+  "title": "Three-Phase Induction and Synchronous Machines, Motor Starting, and Selection",
+  "lesson": "Three-Phase Induction and Synchronous Machines, Motor Starting, and Selection",
+  "subject": "DC and AC Machinery",
+  "reviewer": "Three-Phase Induction and Synchronous Machines, Motor Starting, and Selection - Reviewer",
+  "solvingGuide": "## Spot it\n- Induction motor tests and power flow: given $V_L, f, P$, slip $s$ (or $N_r$), DC/no-load/blocked-rotor readings, or per-phase impedances.\n- Torque-slip and voltage dips: given $s_{\\max}$, $T_{\\max}$, voltage dip percentage, or external rotor resistance for standstill peak torque.\n- Motor starting: given $I_{\\text{DOL}}/I_{\\text{FL}}$, $s_{\\text{FL}}$, and Wye-Delta, autotransformer tap $k$, or primary resistor fraction $x$.\n- Alternators: given kVA, $V_L$, OCC/SCC test data, lagging/leading PF, or two parallel generators with droop slopes $s_P$ and no-load frequencies.\n- Synchronous motor PF correction and motor sizing: existing lagging plant adding a synchronous motor ($P_{\\text{sh}}, \\eta$), periodic duty cycle $(P_i, t_i)$, or high-altitude derating.\n\n## 3-Minute Steps\n1. Convert 3-phase line voltage to Y per-phase ($V_1 = V_L/\\sqrt{3}$), find $N_s = 120f/P$ and $\\omega_s = 2\\pi N_s/60$, and scale low-frequency blocked-rotor reactance by $f/f_{\\text{br}}$.\n2. Track induction power stages using $P_{\\text{ag}} : P_{\\text{RCL}} : P_{\\text{conv}} = 1 : s : (1-s)$, $P_{\\text{sh}} = P_{\\text{conv}} - P_{\\text{rot}}$, and $T_d = P_{\\text{ag}}/\\omega_s$.\n3. For voltage dips, scale torque by $(V_{\\text{new}}/V_{\\text{rated}})^2$; for starters, compute $T_{\\text{DOL}}/T_{\\text{FL}} = (I_{\\text{DOL}}/I_{\\text{FL}})^2 s_{\\text{FL}}$ and apply $1/3$ ($Y$-$\\Delta$), $k^2$ (autotransformer line current and torque), or $x$ and $x^2$ (primary resistor).\n4. For alternators, compute $Z_s = (E_{\\text{oc,L}}/\\sqrt{3})/I_{\\text{sc}}$, $X_s = \\sqrt{Z_s^2 - R_a^2}$, and $E_0 = \\sqrt{(V_p\\cos\\phi + I_a R_a)^2 + (V_p\\sin\\phi \\pm I_a X_s)^2}$ ($+$ lag, $-$ lead); for parallel droop, solve $s_{PA}(f_{\\text{nl},A}-f_{\\text{sys}}) + s_{PB}(f_{\\text{nl},B}-f_{\\text{sys}}) = P_L$.\n5. For synchronous motor PF correction, divide shaft power by $\\eta_{\\text{sm}}$ first ($P_{\\text{sm}} = P_{\\text{sh}}/\\eta_{\\text{sm}}$), find $Q_{\\text{sm}} = Q_{\\text{tot}} - Q_1$, then $S_{\\text{sm}} = \\sqrt{P_{\\text{sm}}^2 + Q_{\\text{sm}}^2}$.\n6. For intermittent duty sizing, compute $P_{\\text{rms}} = \\sqrt{\\sum P_i^2 t_i / t_{\\text{eff}}}$ using $t_{\\text{eff}} = t_{\\text{run}} + c\\,t_{\\text{rest}}$ ($c = 1/2$ TEFC, $1/3$ ODP) and check $P_{\\text{peak}} \\le 2.0\\,P_{\\text{rated}}$; above $1000\\text{ m}$, derate by $1\\%$ per $100\\text{ m}$.\n\n## Traps\n- Dividing $P_{\\text{ag}}$ by $\\omega_r$ instead of $\\omega_s$ for developed torque $T_d$, or forgetting the $1/2$ factor in the Y-stator DC test ($R_1 = V_{\\text{dc}}/(2I_{\\text{dc}})$).\n- Assuming added rotor resistance increases $T_{\\max}$ (it shifts $s_{\\max}$ only) or scaling torque linearly with $V$ instead of $V^2$.\n- Applying $x^2$ to line current in a primary resistor starter (line current scales by $x$, not $x^2$) or applying $k^2$ to motor winding current in an autotransformer.\n- Forgetting to divide $E_{\\text{oc,L}}$ by $\\sqrt{3}$ in $Z_s = E_{\\text{oc,ph}}/I_{\\text{sc}}$, or forgetting to divide synchronous motor shaft kW by $\\eta_{\\text{sm}}$ before adding to plant kW.\n\n## Sanity check\n- Industrial induction motors (10 to 100 kW) run near 85% to 95% efficiency and 0.80 to 0.90 lagging PF; a 10% voltage dip always cuts torque by 19%.\n- Alternator rated power angle $\\delta$ sits between $10^\\circ$ and $35^\\circ$ (well below $90^\\circ$); VR is positive at lagging PF and can turn negative at leading PF.\n- Over-excited synchronous motors supply leading kVAR ($Q_{\\text{tot}} < Q_1$), and normal motor loading should sit at 75% to 95% of nameplate rating.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "IMSMF1",
+          "type": "recall",
+          "ask": "Synchronous speed $N_s$, fractional slip $s$, rotor speed $N_r$, and rotor frequency $f_r$",
+          "reveal": "$$N_s = \\frac{120f}{P}, \\qquad s = \\frac{N_s - N_r}{N_s}, \\qquad N_r = N_s(1-s), \\qquad f_r = s f$$ with $N_s, N_r$ in rpm, $f, f_r$ in Hz, and $P$ equal to the number of poles."
+        },
+        {
+          "id": "IMSMF2",
+          "type": "recall",
+          "ask": "Shop-test extraction of $R_1$, $R_2'$, $P_{\\text{rot}}$, and frequency-scaled $X_{\\text{br}}(f)$ for a Y-connected induction motor",
+          "reveal": "$$R_1 = \\frac{V_{\\text{dc}}}{2I_{\\text{dc}}}, \\qquad R_{\\text{br}} = \\frac{P_{\\text{br}}}{3I_{\\text{br}}^2} = R_1 + R_2', \\qquad P_{\\text{rot}} = P_{\\text{nl}} - 3I_{\\text{nl}}^2 R_1, \\qquad X_{\\text{br}}(f) = X_{\\text{br}}(f_{\\text{br}})\\frac{f}{f_{\\text{br}}}$$ with $X_m = X_{\\text{nl}} - X_1$ and IEEE 112 $X_1/X_2'$ splits of 50/50% (Design A, D, wound rotor), 40/60% (Design B), and 30/70% (Design C)."
+        },
+        {
+          "id": "IMSMF3",
+          "type": "recall",
+          "ask": "Induction motor power-stage ratio ($P_{\\text{ag}}, P_{\\text{RCL}}, P_{\\text{conv}}$), shaft power $P_{\\text{sh}}$, and developed vs. shaft torque",
+          "reveal": "$$P_{\\text{ag}} : P_{\\text{RCL}} : P_{\\text{conv}} = 1 : s : (1 - s), \\qquad P_{\\text{sh}} = P_{\\text{conv}} - P_{\\text{rot}}$$ $$T_d = \\frac{P_{\\text{ag}}}{\\omega_s} = \\frac{P_{\\text{conv}}}{\\omega_r}, \\qquad T_{\\text{sh}} = \\frac{P_{\\text{sh}}}{\\omega_r}$$ where $\\omega_s = 2\\pi N_s/60$ and $\\omega_r = (1-s)\\omega_s$ in rad/s."
+        },
+        {
+          "id": "IMSMF4",
+          "type": "recall",
+          "ask": "Thevenin breakdown slip $s_{\\max}$ and breakdown (pull-out) torque $T_{\\max}$ of a three-phase induction motor",
+          "reveal": "$$s_{\\max} = \\frac{R_2'}{\\sqrt{R_{\\text{th}}^2 + (X_{\\text{th}} + X_2')^2}}, \\qquad T_{\\max} = \\frac{3V_{\\text{th}}^2}{2\\omega_s\\left[R_{\\text{th}} + \\sqrt{R_{\\text{th}}^2 + (X_{\\text{th}} + X_2')^2}\\right]}$$ Note that $T_{\\max}$ is independent of $R_2'$ and scales with $V^2$."
+        },
+        {
+          "id": "IMSMF5",
+          "type": "recall",
+          "ask": "Kloss torque-slip ratio equation (neglecting $R_{\\text{th}}$) and standstill starting torque ratio $T_{\\text{st}}/T_{\\max}$",
+          "reveal": "$$\\frac{T}{T_{\\max}} = \\frac{2}{\\dfrac{s}{s_{\\max}} + \\dfrac{s_{\\max}}{s}}, \\qquad \\frac{T_{\\text{st}}}{T_{\\max}} = \\frac{2 s_{\\max}}{1 + s_{\\max}^2}$$ valid when $R_{\\text{th}} \\ll X_{\\text{th}} + X_2'$."
+        },
+        {
+          "id": "IMSMF6",
+          "type": "recall",
+          "ask": "DOL starting torque ratio $T_{\\text{DOL}}/T_{\\text{FL}}$ and line-current / torque reduction factors for Wye-Delta, autotransformer (tap $k$), and primary resistor (fraction $x$)",
+          "reveal": "$$\\frac{T_{\\text{DOL}}}{T_{\\text{FL}}} = \\left(\\frac{I_{\\text{DOL}}}{I_{\\text{FL}}}\\right)^2 s_{\\text{FL}}$$ Wye-Delta: $I_{\\text{line}} = \\frac{1}{3}I_{\\text{DOL}},\\ T_{\\text{st}} = \\frac{1}{3}T_{\\text{DOL}}$. Autotransformer: $I_{\\text{line}} = k^2 I_{\\text{DOL}},\\ T_{\\text{st}} = k^2 T_{\\text{DOL}}$ ($I_{\\text{motor}} = k I_{\\text{DOL}}$). Primary resistor: $I_{\\text{line}} = x I_{\\text{DOL}},\\ T_{\\text{st}} = x^2 T_{\\text{DOL}}$."
+        },
+        {
+          "id": "IMSMF7",
+          "type": "recall",
+          "ask": "Alternator per-phase RMS EMF equation, pitch factor $k_p$, distribution factor $k_d$, and short-pitch angle $\\alpha$ to eliminate the $n$th odd harmonic",
+          "reveal": "$$E_{\\text{ph}} = 4.44\\,f\\Phi T_{\\text{ph}} k_p k_d, \\qquad k_p = \\cos\\left(\\frac{\\alpha}{2}\\right), \\qquad k_d = \\frac{\\sin(m\\beta/2)}{m\\sin(\\beta/2)}, \\qquad \\alpha = \\frac{180^\\circ}{n}$$ where $m$ is slots per pole per phase and $\\beta = 180^\\circ / (\\text{slots/pole})$."
+        },
+        {
+          "id": "IMSMF8",
+          "type": "recall",
+          "ask": "Alternator synchronous impedance $Z_s$ and reactance $X_s$ from OCC/SCC tests, internal EMF $E_0$, and voltage regulation VR",
+          "reveal": "$$Z_s = \\frac{E_{\\text{oc,L}}/\\sqrt{3}}{I_{\\text{sc}}}, \\qquad X_s = \\sqrt{Z_s^2 - R_a^2}$$ $$E_0 = \\sqrt{(V_p\\cos\\phi + I_a R_a)^2 + (V_p\\sin\\phi \\pm I_a X_s)^2}, \\qquad \\text{VR} = \\frac{E_0 - V_p}{V_p} \\times 100\\%$$ using $+$ for lagging PF and $-$ for leading PF."
+        },
+        {
+          "id": "IMSMF9",
+          "type": "recall",
+          "ask": "Cylindrical-rotor synchronous machine real power $P$, reactive power $Q$, and static stability limit $P_{\\max}$ (neglecting $R_a$)",
+          "reveal": "$$P = \\frac{3V_p E_0}{X_s}\\sin\\delta = P_{\\max}\\sin\\delta, \\qquad Q = \\frac{3V_p}{X_s}(E_0\\cos\\delta - V_p), \\qquad P_{\\max} = \\frac{3V_p E_0}{X_s}$$ where $\\delta$ is the power angle and static stability peaks at $\\delta = 90^\\circ$."
+        },
+        {
+          "id": "IMSMF10",
+          "type": "recall",
+          "ask": "Parallel alternator governor speed-droop equation for real power sharing",
+          "reveal": "$$P = s_P(f_{\\text{nl}} - f_{\\text{sys}}), \\qquad P_A + P_B = P_{\\text{load}}$$ where $s_P$ is the governor droop slope (MW/Hz or kW/Hz), $f_{\\text{nl}}$ is the no-load setpoint frequency, and $f_{\\text{sys}}$ is the common electrical frequency."
+        },
+        {
+          "id": "IMSMF11",
+          "type": "recall",
+          "ask": "Synchronous motor electrical input power, leading reactive power $Q_{\\text{sm}}$, kVA rating $S_{\\text{sm}}$, and operating PF for plant PF correction",
+          "reveal": "$$P_{\\text{sm}} = \\frac{P_{\\text{sh}}}{\\eta_{\\text{sm}}}, \\qquad Q_{\\text{sm}} = Q_{\\text{tot}} - Q_1, \\qquad S_{\\text{sm}} = \\sqrt{P_{\\text{sm}}^2 + Q_{\\text{sm}}^2}, \\qquad \\text{PF}_{\\text{sm}} = \\frac{P_{\\text{sm}}}{S_{\\text{sm}}}\\text{ leading}$$ where $Q_1 = P_1\\tan(\\arccos\\text{PF}_1)$ and $Q_{\\text{tot}} = (P_1 + P_{\\text{sm}})\\tan(\\arccos\\text{PF}_{\\text{tot}})$."
+        },
+        {
+          "id": "IMSMF12",
+          "type": "recall",
+          "ask": "Intermittent duty-cycle RMS power $P_{\\text{rms}}$ (with standstill cooling discount) and high-altitude motor derating rule above $1000\\text{ m}$",
+          "reveal": "$$P_{\\text{rms}} = \\sqrt{\\frac{\\sum P_i^2 t_i}{t_{\\text{eff}}}}, \\qquad t_{\\text{eff}} = t_{\\text{run}} + c\\,t_{\\text{rest}}$$ with $c = 1/2$ for TEFC and $c = 1/3$ for ODP, checking $P_{\\text{peak}} \\le 2.0\\,P_{\\text{rated}}$. Above $1000\\text{ m}$ elevation, derate allowable output by $1\\%$ per $100\\text{ m}$."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "IMSMP1",
+          "type": "numeric",
+          "vars": {
+            "VL": {
+              "pick": [
+                440,
+                460,
+                480
+              ]
+            },
+            "Vdc": {
+              "min": 10.0,
+              "max": 14.5,
+              "step": 0.5
+            },
+            "Idc": {
+              "pick": [
+                22,
+                24,
+                25,
+                26,
+                28
+              ]
+            },
+            "Inl": {
+              "min": 16.5,
+              "max": 20.5,
+              "step": 0.5
+            },
+            "Pnl": {
+              "min": 1450,
+              "max": 1850,
+              "step": 50
+            },
+            "Vbr": {
+              "min": 56.0,
+              "max": 65.0,
+              "step": 0.5
+            },
+            "Ibr": {
+              "pick": [
+                55,
+                60,
+                65
+              ]
+            },
+            "Pbr": {
+              "min": 4100,
+              "max": 5200,
+              "step": 100
+            },
+            "s_pct": {
+              "min": 2.5,
+              "max": 4.5,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "f": "60",
+            "fbr": "15",
+            "P": "4",
+            "V1": "VL / sqrt(3)",
+            "Ns": "120 * f / P",
+            "ws": "2 * pi * Ns / 60",
+            "R1": "Vdc / (2 * Idc)",
+            "Vbr_ph": "Vbr / sqrt(3)",
+            "Zbr": "Vbr_ph / Ibr",
+            "Rbr": "Pbr / (3 * Ibr^2)",
+            "R2": "Rbr - R1",
+            "Xbr15": "sqrt(Zbr^2 - Rbr^2)",
+            "Xbr60": "Xbr15 * (f / fbr)",
+            "X1": "0.40 * Xbr60",
+            "X2": "0.60 * Xbr60",
+            "Prot": "Pnl - 3 * Inl^2 * R1",
+            "Znl": "V1 / Inl",
+            "Rnl": "Pnl / (3 * Inl^2)",
+            "Xnl": "sqrt(Znl^2 - Rnl^2)",
+            "Xm": "Xnl - X1",
+            "s": "s_pct / 100",
+            "Zr_re": "R2 / s",
+            "Zr_im": "X2",
+            "den": "Zr_re^2 + (Xm + Zr_im)^2",
+            "Zf_re": "(Zr_re * Xm^2) / den",
+            "Zf_im": "(Xm * (Zr_re^2 + Zr_im * (Xm + Zr_im))) / den",
+            "Zin_re": "R1 + Zf_re",
+            "Zin_im": "X1 + Zf_im",
+            "Zin": "sqrt(Zin_re^2 + Zin_im^2)",
+            "I1": "V1 / Zin",
+            "PF": "Zin_re / Zin",
+            "Pin_kW": "(3 * V1 * I1 * PF) / 1000",
+            "Pscl_kW": "(3 * I1^2 * R1) / 1000",
+            "Pag_kW": "Pin_kW - Pscl_kW",
+            "Pconv_kW": "(1 - s) * Pag_kW",
+            "Psh_kW": "Pconv_kW - Prot / 1000",
+            "Td": "(Pag_kW * 1000) / ws",
+            "eta": "(Psh_kW / Pin_kW) * 100"
+          },
+          "ensure": [
+            "R2 > 0.10",
+            "Zbr > Rbr + 0.10",
+            "Znl > Rnl + 2.0",
+            "Prot > 600",
+            "Xm > 8.0",
+            "eta > 75",
+            "eta < 95",
+            "Psh_kW > 12"
+          ],
+          "stem": "A {{VL}} V (L-L), 60 Hz, 4-pole, Y-connected NEMA Design B squirrel-cage induction motor yields the following shop-test readings: DC stator test (L-L) $V_{\\text{dc}} = {{Vdc:1}}\\text{ V}$, $I_{\\text{dc}} = {{Idc}}\\text{ A}$; no-load test at {{VL}} V, 60 Hz with $I_{\\text{nl}} = {{Inl:1}}\\text{ A}$, $P_{\\text{nl}} = {{Pnl}}\\text{ W}$; blocked-rotor test at 15 Hz with $V_{\\text{br}} = {{Vbr:1}}\\text{ V}$ (L-L), $I_{\\text{br}} = {{Ibr}}\\text{ A}$, $P_{\\text{br}} = {{Pbr}}\\text{ W}$. Use the IEEE Design B split ($X_1 = 0.40 X_{\\text{br}}$, $X_2' = 0.60 X_{\\text{br}}$) and analyze the motor at slip $s = {{s_pct:1}}\\%$.",
+          "parts": [
+            {
+              "ask": "Find the referred rotor resistance $R_2'$ and magnetizing reactance $X_m$ (at 60 Hz) in $\\Omega$.",
+              "hint": "$R_1 = V_{\\text{dc}}/(2I_{\\text{dc}})$, $R_2' = P_{\\text{br}}/(3I_{\\text{br}}^2) - R_1$, scale $X_{\\text{br}}$ by $60/15$, and $X_m = X_{\\text{nl}} - X_1$.",
+              "work": "$R_1 = {{Vdc:1}}/(2\\times {{Idc}}) = {{R1:3}}\\ \\Omega$, $R_{\\text{br}} = {{Pbr}}/(3\\times {{Ibr}}^2) = {{Rbr:4}}\\ \\Omega$, so $R_2' = {{R2:3}}\\ \\Omega$. $X_{\\text{br}}(60\\text{ Hz}) = {{Xbr60:3}}\\ \\Omega \\implies X_1 = {{X1:3}}\\ \\Omega$. From no-load, $X_{\\text{nl}} = {{Xnl:3}}\\ \\Omega \\implies X_m = {{Xnl:3}} - {{X1:3}} = {{Xm:3}}\\ \\Omega$.",
+              "answers": [
+                {
+                  "label": "R2'",
+                  "value": "R2",
+                  "unit": "ohm",
+                  "dp": 3
+                },
+                {
+                  "label": "Xm",
+                  "value": "Xm",
+                  "unit": "ohm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "At $s = {{s_pct:1}}\\%$, find the stator current $I_1$ (A) and developed electromagnetic torque $T_d$ ($\\text{N}\\cdot\\text{m}$).",
+              "hint": "Combine $jX_m$ in parallel with $R_2'/s + jX_2'$, add $R_1 + jX_1$, then use $T_d = P_{\\text{ag}}/\\omega_s$.",
+              "work": "$\\mathbf{Z}_{\\text{in}} = {{Zin_re:3}} + j{{Zin_im:3}}\\ \\Omega$ ($|\\mathbf{Z}_{\\text{in}}| = {{Zin:3}}\\ \\Omega$), so $I_1 = {{V1:2}}/{{Zin:3}} = {{I1:2}}\\text{ A}$. $P_{\\text{ag}} = {{Pin_kW:2}} - {{Pscl_kW:2}} = {{Pag_kW:2}}\\text{ kW}$, giving $T_d = ({{Pag_kW:2}}\\times 1000)/{{ws:2}} = {{Td:2}}\\text{ N}\\cdot\\text{m}$.",
+              "answers": [
+                {
+                  "label": "I1",
+                  "value": "I1",
+                  "unit": "A",
+                  "dp": 2
+                },
+                {
+                  "label": "Td",
+                  "value": "Td",
+                  "unit": "N*m",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the shaft output power $P_{\\text{sh}}$ (kW) and overall efficiency $\\eta$ (%).",
+              "hint": "$P_{\\text{conv}} = (1-s)P_{\\text{ag}}$, $P_{\\text{sh}} = P_{\\text{conv}} - P_{\\text{rot}}$, and $\\eta = (P_{\\text{sh}}/P_{\\text{in}})\\times 100\\%$.",
+              "work": "$P_{\\text{rot}} = {{Prot:1}}\\text{ W}$, $P_{\\text{conv}} = (1-{{s:3}})({{Pag_kW:2}}) = {{Pconv_kW:2}}\\text{ kW}$, so $P_{\\text{sh}} = {{Psh_kW:2}}\\text{ kW}$ and $\\eta = ({{Psh_kW:2}}/{{Pin_kW:2}})\\times 100\\% = {{eta:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "P_sh",
+                  "value": "Psh_kW",
+                  "unit": "kW",
+                  "dp": 2
+                },
+                {
+                  "label": "eta",
+                  "value": "eta",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "IMSMP2",
+          "type": "numeric",
+          "vars": {
+            "VL": {
+              "pick": [
+                440,
+                460,
+                480
+              ]
+            },
+            "P": {
+              "pick": [
+                4,
+                6
+              ]
+            },
+            "R1": {
+              "min": 0.18,
+              "max": 0.34,
+              "step": 0.02
+            },
+            "R2": {
+              "min": 0.14,
+              "max": 0.28,
+              "step": 0.02
+            },
+            "X1": {
+              "min": 0.5,
+              "max": 0.85,
+              "step": 0.05
+            },
+            "X2": {
+              "min": 0.7,
+              "max": 1.15,
+              "step": 0.05
+            },
+            "Xm": {
+              "min": 11.0,
+              "max": 18.0,
+              "step": 1.0
+            },
+            "dip_pct": {
+              "pick": [
+                8,
+                10,
+                12,
+                15
+              ]
+            }
+          },
+          "calc": {
+            "f": "60",
+            "V1": "VL / sqrt(3)",
+            "Ns": "120 * f / P",
+            "ws": "2 * pi * Ns / 60",
+            "den_th": "R1^2 + (X1 + Xm)^2",
+            "Vth": "V1 * Xm / sqrt(den_th)",
+            "Rth": "(R1 * Xm^2) / den_th",
+            "Xth": "(Xm * (R1^2 + X1 * (X1 + Xm))) / den_th",
+            "D": "sqrt(Rth^2 + (Xth + X2)^2)",
+            "smax_pct": "(R2 / D) * 100",
+            "Tmax": "(3 * Vth^2) / (2 * ws * (Rth + D))",
+            "Tmax_dip": "(1 - dip_pct / 100)^2 * Tmax",
+            "Rext": "D - R2"
+          },
+          "ensure": [
+            "smax_pct > 5",
+            "smax_pct < 30",
+            "Rext > 0.5",
+            "Tmax > 100"
+          ],
+          "stem": "A {{VL}} V (L-L), 60 Hz, {{P}}-pole, Y-connected three-phase induction motor has per-phase IEEE equivalent-circuit parameters $R_1 = {{R1:2}}\\ \\Omega$, $R_2' = {{R2:2}}\\ \\Omega$, $X_1 = {{X1:2}}\\ \\Omega$, $X_2' = {{X2:2}}\\ \\Omega$, and $X_m = {{Xm:1}}\\ \\Omega$.",
+          "parts": [
+            {
+              "ask": "Using the exact Thevenin equivalent, find the breakdown slip $s_{\\max}$ (%) and breakdown torque $T_{\\max}$ ($\\text{N}\\cdot\\text{m}$).",
+              "hint": "$D = \\sqrt{R_{\\text{th}}^2 + (X_{\\text{th}} + X_2')^2}$, $s_{\\max} = R_2'/D$, $T_{\\max} = 3V_{\\text{th}}^2 / [2\\omega_s(R_{\\text{th}} + D)]$.",
+              "work": "$V_{\\text{th}} = {{Vth:2}}\\text{ V}$, $R_{\\text{th}} = {{Rth:4}}\\ \\Omega$, $X_{\\text{th}} = {{Xth:4}}\\ \\Omega$, $D = {{D:4}}\\ \\Omega$. Thus $s_{\\max} = {{R2:2}}/{{D:4}} = {{smax_pct:2}}\\%$ and $T_{\\max} = {{Tmax:2}}\\text{ N}\\cdot\\text{m}$.",
+              "answers": [
+                {
+                  "label": "s_max",
+                  "value": "smax_pct",
+                  "unit": "%",
+                  "dp": 2
+                },
+                {
+                  "label": "T_max",
+                  "value": "Tmax",
+                  "unit": "N*m",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the reduced breakdown torque $T_{\\max,\\text{dip}}$ ($\\text{N}\\cdot\\text{m}$) during a {{dip_pct}}% feeder voltage dip.",
+              "hint": "Torque scales with the square of supply voltage: $T \\propto V^2$.",
+              "work": "$T_{\\max,\\text{dip}} = (1 - {{dip_pct}}/100)^2({{Tmax:2}}) = {{Tmax_dip:2}}\\text{ N}\\cdot\\text{m}$.",
+              "answers": [
+                {
+                  "label": "T_max,dip",
+                  "value": "Tmax_dip",
+                  "unit": "N*m",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "If this were a wound-rotor motor, find the external referred rotor resistance $R_{\\text{ext}}'$ ($\\Omega$) needed to place peak torque $T_{\\max}$ right at standstill ($s_{\\max} = 1$).",
+              "hint": "Set $R_2' + R_{\\text{ext}}' = D = \\sqrt{R_{\\text{th}}^2 + (X_{\\text{th}} + X_2')^2}$.",
+              "work": "$R_{\\text{ext}}' = D - R_2' = {{D:4}} - {{R2:2}} = {{Rext:3}}\\ \\Omega$.",
+              "answers": [
+                {
+                  "label": "R_ext'",
+                  "value": "Rext",
+                  "unit": "ohm",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "IMSMP3",
+          "type": "numeric",
+          "vars": {
+            "IFL": {
+              "min": 40,
+              "max": 95,
+              "step": 2
+            },
+            "m_dol": {
+              "min": 5.0,
+              "max": 7.0,
+              "step": 0.5
+            },
+            "sFL_pct": {
+              "min": 3.0,
+              "max": 5.5,
+              "step": 0.5
+            },
+            "k_pct": {
+              "pick": [
+                60,
+                65,
+                70,
+                75,
+                80
+              ]
+            },
+            "Treq_pu": {
+              "min": 0.8,
+              "max": 1.35,
+              "step": 0.05
+            }
+          },
+          "calc": {
+            "IDOL": "m_dol * IFL",
+            "TDOL_pu": "m_dol^2 * (sFL_pct / 100)",
+            "Iyd": "IDOL / 3",
+            "k": "k_pct / 100",
+            "Iauto": "k^2 * IDOL",
+            "Ires": "k * IDOL",
+            "kmin_pct": "sqrt(Treq_pu / TDOL_pu) * 100",
+            "Iline_min": "(Treq_pu / TDOL_pu) * IDOL"
+          },
+          "ensure": [
+            "TDOL_pu > Treq_pu + 0.15",
+            "kmin_pct > 55",
+            "kmin_pct < 96"
+          ],
+          "stem": "A 460 V, 60 Hz, three-phase $\\Delta$-rated squirrel-cage induction motor has a full-load current of $I_{\\text{FL}} = {{IFL}}\\text{ A}$ and full-load slip $s_{\\text{FL}} = {{sFL_pct:1}}\\%$. Started direct-on-line (DOL), it draws ${{m_dol:1}}$ times full-load current. Neglect starter losses and magnetizing current.",
+          "parts": [
+            {
+              "ask": "Find the DOL starting current $I_{\\text{DOL}}$ (A) and DOL starting torque as a multiple of full-load torque ($T_{\\text{DOL}}/T_{\\text{FL}}$).",
+              "hint": "$I_{\\text{DOL}} = (I_{\\text{DOL}}/I_{\\text{FL}})I_{\\text{FL}}$ and $T_{\\text{DOL}}/T_{\\text{FL}} = (I_{\\text{DOL}}/I_{\\text{FL}})^2 s_{\\text{FL}}$.",
+              "work": "$I_{\\text{DOL}} = ({{m_dol:1}})({{IFL}}) = {{IDOL:1}}\\text{ A}$, $T_{\\text{DOL}}/T_{\\text{FL}} = ({{m_dol:1}})^2({{sFL_pct:1}}/100) = {{TDOL_pu:2}}$.",
+              "answers": [
+                {
+                  "label": "I_DOL",
+                  "value": "IDOL",
+                  "unit": "A",
+                  "dp": 1
+                },
+                {
+                  "label": "T_DOL/T_FL",
+                  "value": "TDOL_pu",
+                  "unit": "pu",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the supply line starting current (A) for (i) a Wye-Delta ($Y$-$\\Delta$) starter and (ii) an autotransformer on its {{k_pct}}% tap.",
+              "hint": "Wye-Delta scales line current by $1/3$; an autotransformer scales line current by $k^2$.",
+              "work": "$I_{Y\\text{-}\\Delta} = {{IDOL:1}}/3 = {{Iyd:1}}\\text{ A}$; $I_{\\text{line,auto}} = ({{k:2}})^2({{IDOL:1}}) = {{Iauto:1}}\\text{ A}$ (vs. ${{Ires:1}}\\text{ A}$ for a {{k_pct}}% primary resistor).",
+              "answers": [
+                {
+                  "label": "I_Y-Delta",
+                  "value": "Iyd",
+                  "unit": "A",
+                  "dp": 1
+                },
+                {
+                  "label": "I_line,auto",
+                  "value": "Iauto",
+                  "unit": "A",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "If the driven load requires a minimum breakaway torque of ${{Treq_pu:2}}\\,T_{\\text{FL}}$, find the minimum autotransformer tap $k_{\\min}$ (%) and resulting supply line current $I_{\\text{line}}$ (A).",
+              "hint": "Solve $k_{\\min}^2 T_{\\text{DOL}} = T_{\\text{req}}$, then $I_{\\text{line}} = k_{\\min}^2 I_{\\text{DOL}}$.",
+              "work": "$k_{\\min} = \\sqrt{{{Treq_pu:2}}/{{TDOL_pu:2}}} = {{kmin_pct:1}}\\%$, and $I_{\\text{line}} = ({{Treq_pu:2}}/{{TDOL_pu:2}})({{IDOL:1}}) = {{Iline_min:1}}\\text{ A}$.",
+              "answers": [
+                {
+                  "label": "k_min",
+                  "value": "kmin_pct",
+                  "unit": "%",
+                  "dp": 1
+                },
+                {
+                  "label": "I_line",
+                  "value": "Iline_min",
+                  "unit": "A",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "IMSMP4",
+          "type": "numeric",
+          "vars": {
+            "S_kVA": {
+              "pick": [
+                1000,
+                1200,
+                1500,
+                1800,
+                2000
+              ]
+            },
+            "VL": {
+              "pick": [
+                4160,
+                6600,
+                11000
+              ]
+            },
+            "Ra": {
+              "min": 0.3,
+              "max": 0.8,
+              "step": 0.1
+            },
+            "Eoc_ratio": {
+              "min": 0.55,
+              "max": 0.75,
+              "step": 0.05
+            },
+            "Isc_mult": {
+              "min": 1.3,
+              "max": 1.9,
+              "step": 0.1
+            },
+            "PF": {
+              "pick": [
+                0.75,
+                0.8,
+                0.85,
+                0.9
+              ]
+            }
+          },
+          "calc": {
+            "Vp": "VL / sqrt(3)",
+            "Ia": "(S_kVA * 1000) / (sqrt(3) * VL)",
+            "EocL": "round(VL * Eoc_ratio, 0)",
+            "Isc": "round(Ia * Isc_mult, 0)",
+            "Eoc_ph": "EocL / sqrt(3)",
+            "Zs": "Eoc_ph / Isc",
+            "Xs": "sqrt(Zs^2 - Ra^2)",
+            "sinp": "sqrt(1 - PF^2)",
+            "E0_lag": "sqrt((Vp * PF + Ia * Ra)^2 + (Vp * sinp + Ia * Xs)^2)",
+            "VR_lag": "((E0_lag - Vp) / Vp) * 100",
+            "E0_lead": "sqrt((Vp * PF + Ia * Ra)^2 + (Vp * sinp - Ia * Xs)^2)",
+            "VR_lead": "((E0_lead - Vp) / Vp) * 100",
+            "E0_re": "Vp + Xs * Ia * sinp",
+            "E0_im": "Xs * Ia * PF",
+            "E0_lossless": "sqrt(E0_re^2 + E0_im^2)",
+            "delta_deg": "atan(E0_im / E0_re) * 180 / pi",
+            "Pmax_MW": "(3 * Vp * E0_lossless / Xs) / 1000000"
+          },
+          "ensure": [
+            "Zs > Ra + 2.0",
+            "VR_lag > 10",
+            "VR_lag < 55",
+            "VR_lead < 5",
+            "delta_deg > 8",
+            "delta_deg < 38"
+          ],
+          "stem": "A {{S_kVA}} kVA, {{VL}} V (L-L), 60 Hz, 3-phase Y-connected cylindrical-rotor alternator has effective armature resistance $R_a = {{Ra:2}}\\ \\Omega$/phase. At a chosen DC field current, the OCC gives $E_{\\text{oc,L}} = {{EocL:0}}\\text{ V}$ (L-L) and the SCC gives $I_{\\text{sc}} = {{Isc:0}}\\text{ A}$.",
+          "parts": [
+            {
+              "ask": "Find the synchronous reactance $X_s$ in $\\Omega$/phase.",
+              "hint": "Convert $E_{\\text{oc,L}}$ to per-phase ($E_{\\text{oc,L}}/\\sqrt{3}$), find $Z_s = E_{\\text{oc,ph}}/I_{\\text{sc}}$, then $X_s = \\sqrt{Z_s^2 - R_a^2}$.",
+              "work": "$E_{\\text{oc,ph}} = {{EocL:0}}/\\sqrt{3} = {{Eoc_ph:1}}\\text{ V}$, $Z_s = {{Eoc_ph:1}}/{{Isc:0}} = {{Zs:3}}\\ \\Omega$, $X_s = \\sqrt{{{Zs:3}}^2 - {{Ra:2}}^2} = {{Xs:2}}\\ \\Omega$.",
+              "answers": [
+                {
+                  "label": "Xs",
+                  "value": "Xs",
+                  "unit": "ohm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Compute the full-load voltage regulation (%) at ${{PF:2}}$ lagging PF and at ${{PF:2}}$ leading PF (include sign for leading PF).",
+              "hint": "$E_0 = \\sqrt{(V_p\\cos\\phi + I_a R_a)^2 + (V_p\\sin\\phi \\pm I_a X_s)^2}$ ($+$ lag, $-$ lead), $\\text{VR} = (E_0 - V_p)/V_p \\times 100\\%$.",
+              "work": "$V_p = {{Vp:1}}\\text{ V}$, $I_a = {{Ia:2}}\\text{ A}$. Lagging: $E_0 = {{E0_lag:1}}\\text{ V} \\implies \\text{VR}_{\\text{lag}} = {{VR_lag:2}}\\%$. Leading: $E_0 = {{E0_lead:1}}\\text{ V} \\implies \\text{VR}_{\\text{lead}} = {{VR_lead:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "VR_lag",
+                  "value": "VR_lag",
+                  "unit": "%",
+                  "dp": 2
+                },
+                {
+                  "label": "VR_lead",
+                  "value": "VR_lead",
+                  "unit": "%",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Neglecting $R_a$, find the power angle $\\delta$ (degrees) and static stability limit $P_{\\max}$ (MW) at full load and ${{PF:2}}$ lagging PF.",
+              "hint": "$\\mathbf{E}_0 = (V_p + X_s I_a\\sin\\phi) + j(X_s I_a\\cos\\phi)$, $\\delta = \\arctan(E_{0,\\text{im}}/E_{0,\\text{re}})$, and $P_{\\max} = 3V_p E_0/X_s$.",
+              "work": "$\\mathbf{E}_0 = {{E0_re:1}} + j{{E0_im:1}}\\text{ V}$ ($E_0 = {{E0_lossless:1}}\\text{ V}$), so $\\delta = {{delta_deg:2}}^\\circ$ and $P_{\\max} = {{Pmax_MW:2}}\\text{ MW}$.",
+              "answers": [
+                {
+                  "label": "delta",
+                  "value": "delta_deg",
+                  "unit": "deg",
+                  "dp": 2
+                },
+                {
+                  "label": "P_max",
+                  "value": "Pmax_MW",
+                  "unit": "MW",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "IMSMP5",
+          "type": "numeric",
+          "vars": {
+            "PL": {
+              "min": 1.8,
+              "max": 4.2,
+              "step": 0.2
+            },
+            "fnlA": {
+              "min": 61.0,
+              "max": 62.0,
+              "step": 0.2
+            },
+            "sPA": {
+              "min": 0.8,
+              "max": 1.8,
+              "step": 0.2
+            },
+            "fnlB": {
+              "min": 60.8,
+              "max": 61.8,
+              "step": 0.2
+            },
+            "sPB": {
+              "min": 1.0,
+              "max": 2.2,
+              "step": 0.2
+            }
+          },
+          "calc": {
+            "fsys": "(sPA * fnlA + sPB * fnlB - PL) / (sPA + sPB)",
+            "PA": "sPA * (fnlA - fsys)",
+            "PB": "sPB * (fnlB - fsys)"
+          },
+          "ensure": [
+            "PA > 0.3",
+            "PB > 0.3",
+            "fsys > 58.5",
+            "fsys < 60.8"
+          ],
+          "stem": "Two isolated parallel alternators supply a combined plant load of $P_L = {{PL:2}}\\text{ MW}$. Generator A has no-load frequency $f_{\\text{nl},A} = {{fnlA:1}}\\text{ Hz}$ with governor droop slope $s_{PA} = {{sPA:1}}\\text{ MW/Hz}$. Generator B has $f_{\\text{nl},B} = {{fnlB:1}}\\text{ Hz}$ with $s_{PB} = {{sPB:1}}\\text{ MW/Hz}$.",
+          "parts": [
+            {
+              "ask": "Find the common system frequency $f_{\\text{sys}}$ in Hz.",
+              "hint": "Solve $s_{PA}(f_{\\text{nl},A} - f_{\\text{sys}}) + s_{PB}(f_{\\text{nl},B} - f_{\\text{sys}}) = P_L$ for $f_{\\text{sys}}$.",
+              "work": "$f_{\\text{sys}} = [({{sPA:1}})({{fnlA:1}}) + ({{sPB:1}})({{fnlB:1}}) - {{PL:2}}] / ({{sPA:1}} + {{sPB:1}}) = {{fsys:2}}\\text{ Hz}$.",
+              "answers": [
+                {
+                  "label": "f_sys",
+                  "value": "fsys",
+                  "unit": "Hz",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the real power output of Generator A ($P_A$) and Generator B ($P_B$) in MW.",
+              "hint": "Substitute $f_{\\text{sys}}$ back into $P = s_P(f_{\\text{nl}} - f_{\\text{sys}})$ for each unit.",
+              "work": "$P_A = {{sPA:1}}({{fnlA:1}} - {{fsys:2}}) = {{PA:2}}\\text{ MW}$, $P_B = {{sPB:1}}({{fnlB:1}} - {{fsys:2}}) = {{PB:2}}\\text{ MW}$.",
+              "answers": [
+                {
+                  "label": "P_A",
+                  "value": "PA",
+                  "unit": "MW",
+                  "dp": 2
+                },
+                {
+                  "label": "P_B",
+                  "value": "PB",
+                  "unit": "MW",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "IMSMP6",
+          "type": "numeric",
+          "vars": {
+            "P1": {
+              "min": 350,
+              "max": 750,
+              "step": 50
+            },
+            "PF1": {
+              "pick": [
+                0.7,
+                0.72,
+                0.75,
+                0.78,
+                0.8
+              ]
+            },
+            "VL": {
+              "pick": [
+                440,
+                460,
+                480
+              ]
+            },
+            "Psh": {
+              "min": 100,
+              "max": 220,
+              "step": 10
+            },
+            "eta_pct": {
+              "pick": [
+                90,
+                91,
+                92,
+                93,
+                94
+              ]
+            },
+            "PFtot": {
+              "pick": [
+                0.92,
+                0.94,
+                0.95,
+                0.96,
+                0.98
+              ]
+            }
+          },
+          "calc": {
+            "Q1": "P1 * sqrt(1 - PF1^2) / PF1",
+            "Psm": "Psh / (eta_pct / 100)",
+            "Ptot": "P1 + Psm",
+            "Qtot": "Ptot * sqrt(1 - PFtot^2) / PFtot",
+            "Qsm_lead": "Q1 - Qtot",
+            "Ssm": "sqrt(Psm^2 + Qsm_lead^2)",
+            "PFsm": "Psm / Ssm",
+            "Stot": "Ptot / PFtot",
+            "IL_new": "(Stot * 1000) / (sqrt(3) * VL)"
+          },
+          "ensure": [
+            "Qsm_lead > 40",
+            "PFsm > 0.30",
+            "PFsm < 0.95"
+          ],
+          "stem": "An industrial plant draws $P_1 = {{P1}}\\text{ kW}$ at ${{PF1:2}}$ lagging power factor from a {{VL}} V three-phase feeder. A new compressor is installed, driven by a synchronous motor rated at ${{Psh}}\\text{ kW}$ shaft output with ${{eta_pct}}\\%$ efficiency. The synchronous motor is over-excited to raise the combined plant power factor to ${{PFtot:2}}$ lagging.",
+          "parts": [
+            {
+              "ask": "Find the synchronous motor real electrical input power $P_{\\text{sm}}$ (kW) and the leading reactive power $Q_{\\text{sm}}$ (kVAR) it must supply.",
+              "hint": "$P_{\\text{sm}} = P_{\\text{sh}}/\\eta_{\\text{sm}}$; compute $Q_1 = P_1\\tan(\\arccos\\text{PF}_1)$ and $Q_{\\text{tot}} = (P_1+P_{\\text{sm}})\\tan(\\arccos\\text{PF}_{\\text{tot}})$, then $Q_{\\text{sm,lead}} = Q_1 - Q_{\\text{tot}}$.",
+              "work": "$P_{\\text{sm}} = {{Psh}}/({{eta_pct}}/100) = {{Psm:2}}\\text{ kW}$. $Q_1 = {{Q1:2}}\\text{ kVAR}$, $Q_{\\text{tot}} = {{Qtot:2}}\\text{ kVAR}$, so the motor supplies $Q_{\\text{sm}} = {{Q1:2}} - {{Qtot:2}} = {{Qsm_lead:2}}\\text{ kVAR}$ leading.",
+              "answers": [
+                {
+                  "label": "P_sm",
+                  "value": "Psm",
+                  "unit": "kW",
+                  "dp": 2
+                },
+                {
+                  "label": "Q_sm (lead)",
+                  "value": "Qsm_lead",
+                  "unit": "kVAR",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the required kVA rating $S_{\\text{sm}}$ (kVA) and operating leading power factor $\\text{PF}_{\\text{sm}}$ of the synchronous motor.",
+              "hint": "$S_{\\text{sm}} = \\sqrt{P_{\\text{sm}}^2 + Q_{\\text{sm}}^2}$ and $\\text{PF}_{\\text{sm}} = P_{\\text{sm}}/S_{\\text{sm}}$.",
+              "work": "$S_{\\text{sm}} = \\sqrt{{{Psm:2}}^2 + {{Qsm_lead:2}}^2} = {{Ssm:2}}\\text{ kVA}$, $\\text{PF}_{\\text{sm}} = {{Psm:2}}/{{Ssm:2}} = {{PFsm:3}}$ leading.",
+              "answers": [
+                {
+                  "label": "S_sm",
+                  "value": "Ssm",
+                  "unit": "kVA",
+                  "dp": 2
+                },
+                {
+                  "label": "PF_sm",
+                  "value": "PFsm",
+                  "unit": "leading",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the new combined feeder line current $I_{L,\\text{new}}$ in amperes.",
+              "hint": "$S_{\\text{tot}} = P_{\\text{tot}}/\\text{PF}_{\\text{tot}}$ and $I_{L,\\text{new}} = S_{\\text{tot}}/(\\sqrt{3}V_L)$.",
+              "work": "$S_{\\text{tot}} = {{Ptot:2}}/{{PFtot:2}} = {{Stot:2}}\\text{ kVA} \\implies I_{L,\\text{new}} = {{IL_new:1}}\\text{ A}$.",
+              "answers": [
+                {
+                  "label": "I_L,new",
+                  "value": "IL_new",
+                  "unit": "A",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "IMSMP7",
+          "type": "numeric",
+          "vars": {
+            "P1": {
+              "min": 35,
+              "max": 60,
+              "step": 5
+            },
+            "t1": {
+              "pick": [
+                10,
+                15,
+                20
+              ]
+            },
+            "P2": {
+              "min": 15,
+              "max": 30,
+              "step": 5
+            },
+            "t2": {
+              "pick": [
+                20,
+                25,
+                30,
+                35
+              ]
+            },
+            "P3": {
+              "pick": [
+                8,
+                10,
+                12,
+                15
+              ]
+            },
+            "t3": {
+              "pick": [
+                10,
+                15,
+                20
+              ]
+            },
+            "trest": {
+              "pick": [
+                20,
+                30,
+                40
+              ]
+            },
+            "Psh": {
+              "min": 25.0,
+              "max": 50.0,
+              "step": 1.0
+            },
+            "elev": {
+              "pick": [
+                1500,
+                1800,
+                2000,
+                2200,
+                2500
+              ]
+            },
+            "VL": {
+              "pick": [
+                440,
+                460,
+                480
+              ]
+            },
+            "eta_pct": {
+              "pick": [
+                91,
+                92,
+                93,
+                94
+              ]
+            },
+            "PF": {
+              "pick": [
+                0.85,
+                0.86,
+                0.88,
+                0.9
+              ]
+            }
+          },
+          "calc": {
+            "sumP2t": "P1^2 * t1 + P2^2 * t2 + P3^2 * t3",
+            "teff": "t1 + t2 + t3 + 0.5 * trest",
+            "Prms": "sqrt(sumP2t / teff)",
+            "df": "1 - 0.01 * (elev - 1000) / 100",
+            "Preq_sea": "Psh / df",
+            "Pin_kW": "Psh / (eta_pct / 100)",
+            "IL": "(Pin_kW * 1000) / (sqrt(3) * VL * PF)"
+          },
+          "ensure": [
+            "P1 > P2",
+            "P2 > P3",
+            "Prms > 15",
+            "Prms < 50",
+            "df > 0.75"
+          ],
+          "stem": "(a) A TEFC motor repeats a periodic duty cycle: {{P1}} kW for {{t1}} s, {{P2}} kW for {{t2}} s, {{P3}} kW for {{t3}} s, and rest (0 kW) for {{trest}} s (use TEFC standstill cooling factor $0.50$). (b) Separately, a centrifugal pump at {{elev}} m elevation ($40^\\circ\\text{C}$ ambient) requires ${{Psh:1}}\\text{ kW}$ continuous shaft power from a {{VL}} V, 60 Hz three-phase supply, with $\\eta = {{eta_pct}}\\%$ and $\\text{PF} = {{PF:2}}$ lagging (altitude derating $1\\%$ per $100\\text{ m}$ above $1000\\text{ m}$).",
+          "parts": [
+            {
+              "ask": "For part (a), compute the required thermally equivalent RMS power $P_{\\text{rms}}$ in kW.",
+              "hint": "$t_{\\text{eff}} = t_{\\text{run}} + 0.5\\,t_{\\text{rest}}$ and $P_{\\text{rms}} = \\sqrt{\\sum P_i^2 t_i / t_{\\text{eff}}}$.",
+              "work": "$\\sum P_i^2 t_i = {{sumP2t:0}}\\text{ kW}^2\\cdot\\text{s}$, $t_{\\text{eff}} = {{teff:1}}\\text{ s}$, so $P_{\\text{rms}} = \\sqrt{{{sumP2t:0}}/{{teff:1}}} = {{Prms:2}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "P_rms",
+                  "value": "Prms",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "For part (b), find the required sea-level continuous motor rating $P_{\\text{req,sea}}$ (kW) and the operating line current $I_L$ (A).",
+              "hint": "Derating factor $= 1 - 0.01(\\text{elev} - 1000)/100$; $P_{\\text{req,sea}} = P_{\\text{sh}}/\\text{df}$; $I_L = (P_{\\text{sh}}/\\eta)/(\\sqrt{3}V_L\\cos\\phi)$.",
+              "work": "Derating factor $= {{df:3}}$, so $P_{\\text{req,sea}} = {{Psh:1}}/{{df:3}} = {{Preq_sea:2}}\\text{ kW}$. Electrical input $P_{\\text{in}} = {{Pin_kW:2}}\\text{ kW}$, giving $I_L = {{IL:2}}\\text{ A}$.",
+              "answers": [
+                {
+                  "label": "P_req,sea",
+                  "value": "Preq_sea",
+                  "unit": "kW",
+                  "dp": 2
+                },
+                {
+                  "label": "I_L",
+                  "value": "IL",
+                  "unit": "A",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "IMSMT1",
+          "type": "recall",
+          "ask": "IEEE induction motor equivalent circuit convention",
+          "reveal": "Keeps the shunt magnetizing reactance $jX_m$ in the middle of the T-network (because air-gap $I_m$ is 25% to 45% of rated current), splits referred rotor resistance into $R_2'$ (copper loss) plus $R_2'(1-s)/s$ (mechanical load), and lumps core loss with friction and windage into $P_{\\text{rot}}$."
+        },
+        {
+          "id": "IMSMT2",
+          "type": "recall",
+          "ask": "Deep-bar and double-cage squirrel-cage rotors",
+          "reveal": "Rotor designs that use skin effect to achieve high effective resistance at standstill ($60\\text{ Hz}$ rotor frequency forces current into the narrow upper bar edge or high-resistance outer cage for high starting torque) and low resistance at full load ($f_r \\approx 1.8\\text{ Hz}$ spreads current across the full copper bar or inner cage for high efficiency)."
+        },
+        {
+          "id": "IMSMT3",
+          "type": "recall",
+          "ask": "NEMA Design Classes A, B, C, and D (MG 1)",
+          "reveal": "Design A: high inrush (6 to $8\\,I_{\\text{FL}}$), high $T_{\\max}$, low slip. Design B: general-purpose standard (5 to $6\\,I_{\\text{FL}}$, 2% to 5% slip: pumps, fans). Design C: double-cage, high $T_{\\text{st}}$ (2.0 to $2.5\\,T_{\\text{FL}}$), low slip (conveyors, compressors). Design D: high-resistance cage, very high $T_{\\text{st}} \\ge 2.75\\,T_{\\text{FL}}$, high slip 5% to 13% (punch presses, hoists)."
+        },
+        {
+          "id": "IMSMT4",
+          "type": "recall",
+          "ask": "NEMA locked-rotor kVA code letter",
+          "reveal": "A nameplate code (`A` through `V`, such as Code G at 5.60 to 6.29 kVA/hp) specifying locked-rotor apparent power per horsepower at rated voltage and frequency so worst-case DOL inrush current can be calculated directly."
+        },
+        {
+          "id": "IMSMT5",
+          "type": "recall",
+          "ask": "VFD constant-torque region vs. field-weakening region",
+          "reveal": "Below base frequency ($f \\le 60\\text{ Hz}$), the VFD holds $V/f$ constant to maintain rated flux and full rated torque (constant-torque region). Above base frequency, voltage caps at $V_{\\text{rated}}$ so flux and available torque drop as $1/f$ at constant power (field-weakening region)."
+        },
+        {
+          "id": "IMSMT6",
+          "type": "recall",
+          "ask": "Cylindrical (non-salient) rotor vs. salient-pole alternator rotor",
+          "reveal": "High-speed steam and gas turbines (1800 or 3600 rpm at 60 Hz) use solid forged 2- or 4-pole cylindrical rotors to withstand centrifugal stress; low-speed hydro turbines and diesel engines (100 to 1200 rpm) use large-diameter multi-pole salient-pole rotors."
+        },
+        {
+          "id": "IMSMT7",
+          "type": "recall",
+          "ask": "Open-Circuit Characteristic (OCC), Short-Circuit Characteristic (SCC), and Short-Circuit Ratio (SCR)",
+          "reveal": "OCC plots $E_{\\text{oc,L}}$ vs. $I_f$ (bends with iron saturation); SCC plots $I_{\\text{sc}}$ vs. $I_f$ as a straight line (demagnetizing armature reaction keeps the core unsaturated). $\\text{SCR} \\approx 1/X_{s,\\text{pu}}$; higher SCR indicates a larger air gap, better voltage regulation, and higher stability margin."
+        },
+        {
+          "id": "IMSMT8",
+          "type": "recall",
+          "ask": "Damper (amortisseur) windings and synchronous condenser",
+          "reveal": "Damper windings are short-circuited copper bars embedded in synchronous motor pole faces that start the rotor as an induction motor to ~95% $N_s$ and damp hunting. A synchronous condenser is an over-excited synchronous motor running unloaded solely to supply leading kVAR for power factor correction."
+        },
+        {
+          "id": "IMSMT9",
+          "type": "recall",
+          "ask": "Constant-torque, variable-torque (quadratic), and constant-power mechanical load profiles",
+          "reveal": "Constant-torque ($T = \\text{const}, P \\propto N$: conveyors, reciprocating compressors); variable-torque/quadratic ($T \\propto N^2, P \\propto N^3$: centrifugal pumps, fans); constant-power ($T \\propto 1/N$: lathe spindles, center-driven winders)."
+        },
+        {
+          "id": "IMSMT10",
+          "type": "recall",
+          "ask": "Motor enclosures (ODP, TEFC, XP), insulation thermal classes (A, B, F, H), and Service Factor (SF)",
+          "reveal": "ODP (IP22, clean dry indoor), TEFC (IP54 to IP55, dusty/outdoor industrial standard), XP (contains internal gas/dust explosion). Max hot-spot limits at $40^\\circ\\text{C}$ ambient: Class A ($105^\\circ\\text{C}$), B ($130^\\circ\\text{C}$), F ($155^\\circ\\text{C}$ standard), H ($180^\\circ\\text{C}$). SF (typically 1.15) is brief-overload margin, not a continuous design target."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "IMSMC1",
+          "type": "recall",
+          "ask": "Why does IEEE Standard 112 run the blocked-rotor test at 25% of rated frequency (15 Hz for a 60 Hz motor)?",
+          "reveal": "In deep-bar and double-cage rotors, skin effect at 60 Hz inflates effective rotor resistance and lowers leakage reactance compared to normal running slip ($f_r \\approx 1.5$ to $3\\text{ Hz}$). Testing at 15 Hz captures realistic running rotor parameters, after which $X_{\\text{br}}$ is scaled back by $f/f_{\\text{br}}$."
+        },
+        {
+          "id": "IMSMC2",
+          "type": "recall",
+          "ask": "What happens to breakdown torque $T_{\\max}$ and breakdown slip $s_{\\max}$ when you double rotor resistance $R_2'$ in a wound-rotor induction motor?",
+          "reveal": "Breakdown torque $T_{\\max}$ stays completely unchanged because $R_2'$ does not appear in the $T_{\\max}$ equation. Breakdown slip $s_{\\max}$ doubles, shifting the peak toward standstill and raising starting torque."
+        },
+        {
+          "id": "IMSMC3",
+          "type": "recall",
+          "ask": "At the same 70% reduced motor voltage, why does an autotransformer starter draw less supply line current than a primary resistor starter while delivering identical starting torque?",
+          "reveal": "Both apply $0.70\\,V_1$ to the motor, so both produce $0.70^2 = 49\\%$ of DOL torque and $70\\%$ of DOL motor current. A series resistor passes all $70\\%$ current directly from the line, whereas an autotransformer steps line current down by the turns ratio $k$ a second time to $0.70^2 = 49\\%$ of $I_{\\text{DOL}}$."
+        },
+        {
+          "id": "IMSMC4",
+          "type": "recall",
+          "ask": "Why does an alternator show positive voltage regulation at lagging PF, negative voltage regulation at strongly leading PF, and why is the synchronous-impedance (EMF) method called pessimistic?",
+          "reveal": "Lagging current produces demagnetizing armature reaction (reducing flux so $E_0 > V_p$, positive VR), while leading current is magnetizing (boosting flux so $E_0 < V_p$, negative VR). The EMF method uses a single constant (often unsaturated) $X_s$, which overestimates demagnetization and predicts a higher-than-actual VR."
+        },
+        {
+          "id": "IMSMC5",
+          "type": "recall",
+          "ask": "How does changing DC field excitation $I_f$ affect armature current $I_a$ and power factor on a synchronous motor V-curve at constant shaft load?",
+          "reveal": "Constant shaft load fixes active current $I_a\\cos\\phi$, so varying $I_f$ shifts only reactive current. Under-excitation ($E_b\\cos\\delta < V_p$) draws lagging current, normal excitation gives unity PF and minimum $I_a$, and over-excitation ($E_b\\cos\\delta > V_p$) draws leading current (supplying kVAR to the grid)."
+        },
+        {
+          "id": "IMSMC6",
+          "type": "recall",
+          "ask": "Why is a bare three-phase synchronous motor not self-starting, and what happens to its field winding during damper-bar startup?",
+          "reveal": "Sweeping stator poles exert alternating forward and reverse torque pulses 60 times per second on a stationary DC rotor, giving zero average torque. During damper-bar induction startup, the DC field winding is shorted through a discharge resistor to prevent dangerously high induced transformer voltages until the rotor reaches ~95% $N_s$."
+        },
+        {
+          "id": "IMSMC7",
+          "type": "recall",
+          "ask": "What two electrical penalties occur when an induction motor is heavily oversized (for example, running continuously at 33% rated load)?",
+          "reveal": "Near-constant magnetizing current $I_m$ dominates stator current at light load, causing power factor to plunge sharply (raising kVA demand and feeder losses) and lowering operating efficiency below its 75% to 95% rated-load optimum."
+        },
+        {
+          "id": "IMSMC8",
+          "type": "recall",
+          "ask": "State the Arrhenius thermal-life rule for motor insulation and explain why rest intervals are discounted in intermittent RMS duty-cycle sizing.",
+          "reveal": "Every $10^\\circ\\text{C}$ continuous temperature rise above an insulation class hot-spot limit cuts winding insulation life roughly in half. Rest intervals are discounted ($1/2$ for TEFC, $1/3$ for ODP) because the shaft-mounted cooling fan stops during standstill, reducing heat dissipation compared to running intervals."
+        }
+      ]
+    }
+  ]
+}

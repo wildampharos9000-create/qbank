@@ -3,6 +3,7 @@ type: reviewer
 area: "Power and Industrial Plant Engineering"
 subject: "Renewable Energy and Energy Management"
 topic: "Nuclear energy & advanced reactors"
+drill: ppe-nuclear-energy-and-advanced-reactors
 board-subject: PIPE
 tags:
   - renewable-energy-and-energy-management

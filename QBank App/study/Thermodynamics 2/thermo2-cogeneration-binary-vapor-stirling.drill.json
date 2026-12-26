@@ -1,0 +1,933 @@
+{
+  "id": "thermo2-cogeneration-binary-vapor-stirling",
+  "title": "Cogeneration, Binary Vapor, Stirling-Ericsson, and Jet Propulsion Cycles",
+  "lesson": "Cogeneration, Binary Vapor, Stirling-Ericsson, and Jet Propulsion Cycles",
+  "subject": "Thermodynamics 2",
+  "reviewer": "Cogeneration, Binary Vapor, Stirling-Ericsson, and Jet Propulsion Cycles - Reviewer",
+  "solvingGuide": "## Spot it\n- **Cogeneration:** Boiler steam splits to a process heater (extraction or expansion valve) and/or condenser; asks for $\\dot{W}_{\\text{net}}$, $\\dot{Q}_p$, $\\varepsilon_u$, or $\\text{PHR}$.\n- **Binary vapor:** Two Rankine cycles with different fluids (mercury + steam, or brine + ORC); asks for mass ratio $m$ or $\\eta_{\\text{bin}}$.\n- **Stirling / Ericsson:** Mentions constant-volume (Stirling) or constant-pressure (Ericsson) regeneration, $T_H$, $T_L$, $r_v$ or $r_p$, and regenerator effectiveness $\\varepsilon_R$.\n- **Turbojet:** Aircraft speed $V_1$, ambient $P_1, T_1$, compressor ratio $r_p$, turbine inlet $T_4$; asks for $V_6$, thrust $F$, $\\dot{W}_P$, $\\text{TSFC}$, or $\\eta_P$.\n\n## 3-Minute Steps\n1. **Cogeneration:** Track mass splits ($\\dot{m}_1 = \\dot{m}_2 + \\dot{m}_4$, $\\dot{m}_4 = \\dot{m}_5 + \\dot{m}_6$, $\\dot{m}_7 = \\dot{m}_3 + \\dot{m}_5$), set $h_3 = h_1$ across the expansion valve, sum $\\dot{W}_T$ and $\\dot{Q}_p$, mix condensate at $P_p$, and compute $\\varepsilon_u = (\\dot{W}_{\\text{net}} + \\dot{Q}_p)/\\dot{Q}_{\\text{in}}$.\n2. **Binary vapor:** Solve topping states ($a, b, c, d$) and bottoming states ($1, 2, 3, 4$), link via $m = h_{fg,\\text{bot}}/(h_b - h_c)$ (Case A, furnace economizer/superheater) or $m = (h_1 - h_4)/(h_b - h_c)$ (Case B), then compute $\\eta_{\\text{bin}} = w_{\\text{net}}/q_{\\text{in}}$.\n3. **Stirling / Ericsson:** Convert $T_H, T_L$ to K. For $\\varepsilon_R = 1$, use $\\eta = 1 - T_L/T_H$ and $w_{\\text{net}} = R(T_H - T_L)\\ln r$. For $\\varepsilon_R < 1$, add $(1 - \\varepsilon_R)c_v(T_H - T_L)$ (Stirling) or $(1 - \\varepsilon_R)c_p(T_H - T_L)$ (Ericsson) to $q_{\\text{in}}$.\n4. **Turbojet:** Diffuser $T_{2a} = T_1 + V_1^2/2010$ and $P_{2a}$ via $\\eta_D$; compressor $P_3 = r_p P_{2a}$ and $T_{3a}$; turbine coupling $T_{5a} = T_4 - (T_{3a} - T_{2a})$, back-calculate $T_{5s}$ for $P_5$; nozzle $V_6 = \\sqrt{2010\\,\\eta_N(T_{5a} - T_{6s})}$; thrust $F = \\dot{m}_a(V_6 - V_1)$ and $\\eta_P = F V_1 / \\dot{Q}_{\\text{in}}$.\n\n## Traps\n- Treating utilization factor $\\varepsilon_u$ as thermal efficiency $\\eta_{\\text{th}}$ (adiabatic back-pressure gives $\\varepsilon_u = 100\\%$ even when $\\eta_{\\text{th}} \\approx 20\\%$). \n- Applying $\\eta_{\\text{bin}} = \\eta_1 + \\eta_2 - \\eta_1\\eta_2$ when furnace flue gas directly heats the steam economizer and superheater (Case A).\n- Swapping $c_v$ (Stirling) and $c_p$ (Ericsson), or using degrees Celsius in $1 - T_L/T_H$.\n- Forgetting the factor of $1000$ between $c_p$ in $\\text{kJ/(kg}\\cdot\\text{K)}$ and $V^2/2$ in $\\text{J/kg}$ ($2c_p = 2010\\text{ J/(kg}\\cdot\\text{K)}$ for air).\n- Expanding a turbojet turbine to ambient $P_1$ instead of intermediate $P_5$, or using $T_{5a}$ instead of $T_{5s}$ to find $P_{5a}$.\n- Confusing overall propulsive efficiency $\\eta_P = \\dot{W}_P/\\dot{Q}_{\\text{in}}$ with Froude efficiency $\\eta_{\\text{prop}} = 2V_1/(V_6 + V_1)$.\n\n## Sanity check\n- Adiabatic cogeneration: $\\varepsilon_u = 1 - \\dot{Q}_{\\text{cond}}/\\dot{Q}_{\\text{in}}$ and $\\dot{Q}_{\\text{in}} + \\dot{W}_P = \\dot{W}_T + \\dot{Q}_p + \\dot{Q}_{\\text{cond}}$.\n- Mercury-steam binary cycle: $m$ is typically $6$ to $11\\text{ kg Hg/kg steam}$, and $\\eta_{\\text{bin}} > \\eta_{\\text{steam}}$.\n- Subsonic cruise turbojet: $V_6 \\approx 700$ to $1100\\text{ m/s}$, $P_5 > P_1$, and $\\eta_P \\approx 15\\%$ to $30\\%$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "CB1F1",
+          "type": "recall",
+          "ask": "Cogeneration utilization factor $\\varepsilon_u$ (general form and adiabatic form)",
+          "reveal": "$$\\varepsilon_u = \\frac{\\dot{W}_{\\text{net}} + \\dot{Q}_p}{\\dot{Q}_{\\text{in}}} = 1 - \\frac{\\dot{Q}_{\\text{out}}}{\\dot{Q}_{\\text{in}}}\\text{ (adiabatic)}$$ Dimensionless (often expressed in %)."
+        },
+        {
+          "id": "CB1F2",
+          "type": "recall",
+          "ask": "Power-to-heat ratio ($\\text{PHR}$) and heat-to-power ratio ($\\text{HPR}$) in cogeneration",
+          "reveal": "$$\\text{PHR} = \\frac{\\dot{W}_{\\text{net}}}{\\dot{Q}_p}, \\qquad \\text{HPR} = \\frac{\\dot{Q}_p}{\\dot{W}_{\\text{net}}}$$ Both are dimensionless."
+        },
+        {
+          "id": "CB1F3",
+          "type": "recall",
+          "ask": "Extraction-condensing turbine power $\\dot{W}_T$ and process heat $\\dot{Q}_p$ with an expansion bypass valve",
+          "reveal": "$$\\dot{W}_T = \\dot{m}_4(h_4 - h_5) + \\dot{m}_6(h_5 - h_6), \\qquad \\dot{Q}_p = \\dot{m}_3 h_3 + \\dot{m}_5 h_5 - \\dot{m}_7 h_7$$ with $h_3 = h_1$ (throttling) and $\\dot{m}_7 = \\dot{m}_3 + \\dot{m}_5$, in kW."
+        },
+        {
+          "id": "CB1F4",
+          "type": "recall",
+          "ask": "Binary vapor cycle mass ratio $m = \\dot{m}_{\\text{top}}/\\dot{m}_{\\text{bot}}$ for Case A (latent heat only) and Case B (full bottoming heat)",
+          "reveal": "$$m_{\\text{Case A}} = \\frac{h_{fg,\\text{bot}}}{h_b - h_c}, \\qquad m_{\\text{Case B}} = \\frac{h_1 - h_4}{h_b - h_c}$$ Units: $\\text{kg}_{\\text{top}}/\\text{kg}_{\\text{bot}}$."
+        },
+        {
+          "id": "CB1F5",
+          "type": "recall",
+          "ask": "Binary vapor cycle thermal efficiency $\\eta_{\\text{bin}}$ (general form and Case B series identity)",
+          "reveal": "$$\\eta_{\\text{bin}} = \\frac{w_{\\text{net}}}{q_{\\text{in}}}, \\qquad \\eta_{\\text{bin,Case B}} = \\eta_1 + \\eta_2 - \\eta_1\\eta_2$$ The series identity applies only when the topping condenser supplies 100% of the bottoming heat."
+        },
+        {
+          "id": "CB1F6",
+          "type": "recall",
+          "ask": "Net specific work $w_{\\text{net}}$ and ideal thermal efficiency of Stirling and Ericsson cycles",
+          "reveal": "$$w_{\\text{net,Stirling}} = R(T_H - T_L)\\ln r_v, \\qquad w_{\\text{net,Ericsson}} = R(T_H - T_L)\\ln r_p, \\qquad \\eta_{\\text{ideal}} = 1 - \\frac{T_L}{T_H}$$ with $T_H, T_L$ in K and $w_{\\text{net}}$ in kJ/kg."
+        },
+        {
+          "id": "CB1F7",
+          "type": "recall",
+          "ask": "Stirling cycle thermal efficiency with imperfect regenerator effectiveness $\\varepsilon_R < 1$",
+          "reveal": "$$\\eta_{\\text{Stirling},\\varepsilon} = \\frac{R(T_H - T_L)\\ln r_v}{R T_H \\ln r_v + (1 - \\varepsilon_R)c_v(T_H - T_L)}$$ Uses constant-volume specific heat $c_v$."
+        },
+        {
+          "id": "CB1F8",
+          "type": "recall",
+          "ask": "Ericsson cycle thermal efficiency with imperfect regenerator effectiveness $\\varepsilon_R < 1$",
+          "reveal": "$$\\eta_{\\text{Ericsson},\\varepsilon} = \\frac{R(T_H - T_L)\\ln r_p}{R T_H \\ln r_p + (1 - \\varepsilon_R)c_p(T_H - T_L)}$$ Uses constant-pressure specific heat $c_p$."
+        },
+        {
+          "id": "CB1F9",
+          "type": "recall",
+          "ask": "Turbojet diffuser exit temperature $T_{2a}$ and actual pressure $P_{2a}$ (with $V_2 \\approx 0$ and diffuser efficiency $\\eta_D$)",
+          "reveal": "$$T_{2a} = T_1 + \\frac{V_1^2}{2 c_p}, \\qquad P_{2a} = P_1\\left(1 + \\eta_D\\frac{T_{2a} - T_1}{T_1}\\right)^{k/(k-1)}$$ Use $c_p$ in $\\text{J/(kg}\\cdot\\text{K)}$ ($1005\\text{ J/(kg}\\cdot\\text{K)}$ for air)."
+        },
+        {
+          "id": "CB1F10",
+          "type": "recall",
+          "ask": "Turbojet shaft-coupling relation ($w_T = w_C$) and actual turbine exit pressure $P_{5a}$",
+          "reveal": "$$T_{5a} = T_4 - (T_{3a} - T_{2a}), \\qquad T_{5s} = T_4 - \\frac{T_4 - T_{5a}}{\\eta_T}, \\qquad P_{5a} = P_4\\left(\\frac{T_{5s}}{T_4}\\right)^{k/(k-1)}$$"
+        },
+        {
+          "id": "CB1F11",
+          "type": "recall",
+          "ask": "Turbojet nozzle exit velocity $V_6$ with nozzle efficiency $\\eta_N$",
+          "reveal": "$$T_{6s} = T_{5a}\\left(\\frac{P_1}{P_5}\\right)^{(k-1)/k}, \\qquad V_6 = \\sqrt{2\\,\\eta_N\\,c_p(T_{5a} - T_{6s})}$$ Use $c_p = 1005\\text{ J/(kg}\\cdot\\text{K)}$ so $V_6$ is in m/s."
+        },
+        {
+          "id": "CB1F12",
+          "type": "recall",
+          "ask": "Turbojet thrust $F$, propulsive power $\\dot{W}_P$, Froude efficiency $\\eta_{\\text{prop}}$, and overall propulsive efficiency $\\eta_P$",
+          "reveal": "$$F = \\dot{m}_a(V_6 - V_1), \\quad \\dot{W}_P = F V_1, \\quad \\eta_{\\text{prop}} = \\frac{2V_1}{V_6 + V_1}, \\quad \\eta_P = \\frac{\\dot{W}_P}{\\dot{Q}_{\\text{in}}} = \\eta_{\\text{th,jet}}\\cdot\\eta_{\\text{prop}}$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "CB1P1",
+          "type": "numeric",
+          "vars": {
+            "m1": {
+              "min": 10,
+              "max": 25,
+              "step": 1
+            },
+            "fev": {
+              "min": 0.04,
+              "max": 0.22,
+              "step": 0.02
+            },
+            "fext": {
+              "min": 0.5,
+              "max": 0.74,
+              "step": 0.02
+            }
+          },
+          "calc": {
+            "fcond": "1 - fev - fext",
+            "m3": "fev * m1",
+            "m5": "fext * m1",
+            "m6": "fcond * m1",
+            "m4": "m5 + m6",
+            "m7": "m3 + m5",
+            "fevPct": "fev * 100",
+            "fextPct": "fext * 100",
+            "fcondPct": "fcond * 100",
+            "h1": "3411.25",
+            "h5": "2739.24",
+            "h6": "2072.90",
+            "h7": "640.19",
+            "h8": "137.77",
+            "v8": "0.001005",
+            "v10": "0.001068",
+            "wP1": "v8 * (500 - 5)",
+            "h9": "h8 + wP1",
+            "h10": "(m7 * h7 + m6 * h9) / m1",
+            "wP2": "v10 * (7000 - 500)",
+            "h11": "h10 + wP2",
+            "WT": "m4 * (h1 - h5) + m6 * (h5 - h6)",
+            "WP": "m6 * wP1 + m1 * wP2",
+            "Wnet": "(WT - WP) / 1000",
+            "Qp": "(m3 * h1 + m5 * h5 - m7 * h7) / 1000",
+            "Qin": "m1 * (h1 - h11) / 1000",
+            "epsU": "100 * (Wnet + Qp) / Qin",
+            "PHR": "Wnet / Qp"
+          },
+          "ensure": [
+            "fcond >= 0.10",
+            "fcond <= 0.40",
+            "Wnet > 2",
+            "Qp > 5",
+            "epsU > 50",
+            "epsU < 100"
+          ],
+          "stem": "Steam enters the main header of an ideal extraction-condensing cogeneration plant at $7\\text{ MPa}$ and $500\\,^\\circ\\text{C}$ ($h_1 = 3411.25\\text{ kJ/kg}$) at $\\dot{m}_1 = {{m1}}\\text{ kg/s}$. Exactly {{fevPct:0}}% is throttled through an expansion valve to $500\\text{ kPa}$ ($h_3 = h_1$), {{fextPct:0}}% expands through the turbine to $500\\text{ kPa}$ ($h_5 = 2739.24\\text{ kJ/kg}$) for the process heater, and the remaining {{fcondPct:0}}% expands to the condenser at $5\\text{ kPa}$ ($h_6 = 2072.90\\text{ kJ/kg}$). Process condensate leaves as saturated liquid at $500\\text{ kPa}$ ($h_7 = 640.19\\text{ kJ/kg}$), mixes with pumped condenser condensate ($h_8 = 137.77\\text{ kJ/kg}$, $v_8 = 0.001005\\text{ m}^3/\\text{kg}$), and is pumped to $7\\text{ MPa}$ ($v_{10} = 0.001068\\text{ m}^3/\\text{kg}$).",
+          "parts": [
+            {
+              "ask": "Find the net power output $\\dot{W}_{\\text{net}}$ (in MW) and process heat supplied $\\dot{Q}_p$ (in MW).",
+              "hint": "$\\dot{W}_T = \\dot{m}_4(h_1 - h_5) + \\dot{m}_6(h_5 - h_6)$, $\\dot{W}_P = \\dot{m}_6 w_{P,1} + \\dot{m}_1 w_{P,2}$, and $\\dot{Q}_p = \\dot{m}_3 h_1 + \\dot{m}_5 h_5 - \\dot{m}_7 h_7$.",
+              "work": "$\\dot{m}_3 = {{m3:2}}$, $\\dot{m}_5 = {{m5:2}}$, $\\dot{m}_6 = {{m6:2}}$, $\\dot{m}_4 = {{m4:2}}$, $\\dot{m}_7 = {{m7:2}}\\text{ kg/s}$. $\\dot{W}_T = {{WT:1}}\\text{ kW}$, $\\dot{W}_P = {{WP:1}}\\text{ kW}$, so $\\dot{W}_{\\text{net}} = {{Wnet:2}}\\text{ MW}$ and $\\dot{Q}_p = {{Qp:2}}\\text{ MW}$.",
+              "answers": [
+                {
+                  "label": "W_net",
+                  "value": "Wnet",
+                  "unit": "MW",
+                  "dp": 2
+                },
+                {
+                  "label": "Q_p",
+                  "value": "Qp",
+                  "unit": "MW",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the utilization factor $\\varepsilon_u$ (in %) and power-to-heat ratio $\\text{PHR}$.",
+              "hint": "Find $h_{10}$ from the mixing chamber, $h_{11} = h_{10} + w_{P,2}$, $\\dot{Q}_{\\text{in}} = \\dot{m}_1(h_1 - h_{11})$, then $\\varepsilon_u = (\\dot{W}_{\\text{net}} + \\dot{Q}_p)/\\dot{Q}_{\\text{in}}$.",
+              "work": "$h_{10} = {{h10:2}}\\text{ kJ/kg}$, $h_{11} = {{h11:2}}\\text{ kJ/kg}$, $\\dot{Q}_{\\text{in}} = {{Qin:2}}\\text{ MW}$. $\\varepsilon_u = ({{Wnet:2}} + {{Qp:2}})/{{Qin:2}} = {{epsU:2}}\\%$, $\\text{PHR} = {{Wnet:2}}/{{Qp:2}} = {{PHR:3}}$.",
+              "answers": [
+                {
+                  "label": "eps_u",
+                  "value": "epsU",
+                  "unit": "%",
+                  "dp": 2
+                },
+                {
+                  "label": "PHR",
+                  "value": "PHR",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CB1P2",
+          "type": "numeric",
+          "vars": {
+            "m": {
+              "min": 6,
+              "max": 18,
+              "step": 1
+            },
+            "etaT": {
+              "min": 0.76,
+              "max": 0.9,
+              "step": 0.01
+            },
+            "etaP": {
+              "pick": [
+                0.75,
+                0.8,
+                0.85
+              ]
+            },
+            "loss": {
+              "min": 4,
+              "max": 12,
+              "step": 2
+            }
+          },
+          "calc": {
+            "etaTPct": "etaT * 100",
+            "etaPPct": "etaP * 100",
+            "h1": "3214.37",
+            "h2s": "2686.28",
+            "h3": "604.72",
+            "v3": "0.001084",
+            "h2a": "h1 - etaT * (h1 - h2s)",
+            "wPs": "v3 * (4000 - 400)",
+            "wPa": "wPs / etaP",
+            "h4a": "h3 + wPa",
+            "WTa": "m * (h1 - h2a)",
+            "WPa": "m * wPa",
+            "Wnet": "(WTa - WPa) / 1000",
+            "Qpa": "m * (h2a - h3) / 1000",
+            "Qina": "m * (h1 - h4a) / 1000",
+            "etaTh": "100 * Wnet / Qina",
+            "QpDel": "(1 - loss / 100) * Qpa",
+            "epsLoss": "100 * (Wnet + QpDel) / Qina"
+          },
+          "ensure": [
+            "Wnet > 1",
+            "Qpa > 5",
+            "etaTh > 10",
+            "etaTh < 30",
+            "epsLoss > 70",
+            "epsLoss < 100"
+          ],
+          "stem": "A back-pressure cogeneration plant supplies $\\dot{m} = {{m}}\\text{ kg/s}$ of steam at $4\\text{ MPa}$ and $400\\,^\\circ\\text{C}$ ($h_1 = 3214.37\\text{ kJ/kg}$) to a turbine with $\\eta_T = {{etaTPct:0}}\\%$ that exhausts to a process heater at $0.4\\text{ MPa}$ ($h_{2s} = 2686.28\\text{ kJ/kg}$). Condensate leaves the process heater as saturated liquid at $0.4\\text{ MPa}$ ($h_3 = 604.72\\text{ kJ/kg}$, $v_3 = 0.001084\\text{ m}^3/\\text{kg}$) and is pumped back to $4\\text{ MPa}$ with $\\eta_P = {{etaPPct:0}}\\%$. Distribution piping loses {{loss}}% of the process heat.",
+          "parts": [
+            {
+              "ask": "Find the actual net power $\\dot{W}_{\\text{net},a}$ (in MW) and process heat available at the heater $\\dot{Q}_{p,a}$ (in MW).",
+              "hint": "Compute $h_{2a} = h_1 - \\eta_T(h_1 - h_{2s})$ and $w_{P,a} = v_3(P_1 - P_3)/\\eta_P$.",
+              "work": "$h_{2a} = {{h2a:2}}\\text{ kJ/kg}$, $w_{P,a} = {{wPa:3}}\\text{ kJ/kg}$. $\\dot{W}_{\\text{net},a} = {{Wnet:2}}\\text{ MW}$ and $\\dot{Q}_{p,a} = {{Qpa:2}}\\text{ MW}$.",
+              "answers": [
+                {
+                  "label": "W_net,a",
+                  "value": "Wnet",
+                  "unit": "MW",
+                  "dp": 2
+                },
+                {
+                  "label": "Q_p,a",
+                  "value": "Qpa",
+                  "unit": "MW",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the thermal efficiency $\\eta_{\\text{th},a}$ (in %) and the actual utilization factor $\\varepsilon_{u,\\text{loss}}$ with piping loss (in %).",
+              "hint": "$\\dot{Q}_{\\text{in},a} = \\dot{m}(h_1 - h_{4a})$, $\\eta_{\\text{th},a} = \\dot{W}_{\\text{net},a}/\\dot{Q}_{\\text{in},a}$, and $\\dot{Q}_{p,\\text{del}} = (1 - \\text{loss})\\dot{Q}_{p,a}$.",
+              "work": "$h_{4a} = {{h4a:2}}\\text{ kJ/kg}$, $\\dot{Q}_{\\text{in},a} = {{Qina:2}}\\text{ MW}$, $\\eta_{\\text{th},a} = {{etaTh:2}}\\%$, $\\dot{Q}_{p,\\text{del}} = {{QpDel:2}}\\text{ MW}$, $\\varepsilon_{u,\\text{loss}} = {{epsLoss:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "eta_th,a",
+                  "value": "etaTh",
+                  "unit": "%",
+                  "dp": 2
+                },
+                {
+                  "label": "eps_u,loss",
+                  "value": "epsLoss",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CB1P3",
+          "type": "numeric",
+          "vars": {
+            "etaHg": {
+              "min": 0.78,
+              "max": 0.9,
+              "step": 0.02
+            },
+            "etaSt": {
+              "min": 0.78,
+              "max": 0.9,
+              "step": 0.02
+            },
+            "ha": {
+              "min": 355,
+              "max": 371,
+              "step": 2
+            }
+          },
+          "calc": {
+            "etaHgPct": "etaHg * 100",
+            "etaStPct": "etaSt * 100",
+            "hbs": "274.59",
+            "hc": "38.35",
+            "wPHg": "0.0755",
+            "hb": "ha - etaHg * (ha - hbs)",
+            "hd": "hc + wPHg",
+            "h1": "3330.99",
+            "h2s": "2197.77",
+            "hf4": "1087.43",
+            "hg4": "2800.90",
+            "hfgSt": "hg4 - hf4",
+            "h3": "191.81",
+            "wPSt": "4.03",
+            "h4": "h3 + wPSt",
+            "h2": "h1 - etaSt * (h1 - h2s)",
+            "mHg": "hfgSt / (hb - hc)",
+            "qHg": "mHg * (ha - hd)",
+            "qEcon": "hf4 - h4",
+            "qSH": "h1 - hg4",
+            "qIn": "qHg + qEcon + qSH",
+            "wTHg": "mHg * (ha - hb)",
+            "wTSt": "h1 - h2",
+            "wPTot": "mHg * wPHg + wPSt",
+            "wNet": "wTHg + wTSt - wPTot",
+            "etaBin": "100 * wNet / qIn"
+          },
+          "ensure": [
+            "hb > hc + 100",
+            "mHg > 5",
+            "mHg < 10",
+            "etaBin > 32",
+            "etaBin < 50"
+          ],
+          "stem": "In a mercury-steam binary vapor plant (Case A: furnace-fired economizer and superheater), mercury enters its turbine at $h_a = {{ha:1}}\\text{ kJ/kg}$ ($h_{bs} = 274.59\\text{ kJ/kg}$, $\\eta_{T,\\text{Hg}} = {{etaHgPct:0}}\\%$) and condenses to saturated liquid at $h_c = 38.35\\text{ kJ/kg}$ ($w_{P,\\text{Hg}} = 0.0755\\text{ kJ/kg}$). The mercury condenser supplies only the latent heat of water at $4.0\\text{ MPa}$ ($h_{f,4} = 1087.43\\text{ kJ/kg}$, $h_{g,4} = 2800.90\\text{ kJ/kg}$). Steam enters its turbine at $h_1 = 3330.99\\text{ kJ/kg}$ ($h_{2s} = 2197.77\\text{ kJ/kg}$, $\\eta_{T,\\text{st}} = {{etaStPct:0}}\\%$) and leaves the condenser at $h_3 = 191.81\\text{ kJ/kg}$ ($w_{P,\\text{st}} = 4.03\\text{ kJ/kg}$).",
+          "parts": [
+            {
+              "ask": "Find the mass of mercury circulated per kg of steam, $m$ (in kg Hg/kg steam).",
+              "hint": "Find actual mercury exit enthalpy $h_b = h_a - \\eta_{T,\\text{Hg}}(h_a - h_{bs})$, then $m = h_{fg,\\text{steam}}/(h_b - h_c)$.",
+              "work": "$h_b = {{hb:2}}\\text{ kJ/kg}$, $h_{fg,\\text{steam}} = {{hfgSt:2}}\\text{ kJ/kg}$, so $m = {{hfgSt:2}}/({{hb:2}} - 38.35) = {{mHg:3}}\\text{ kg Hg/kg steam}$.",
+              "answers": [
+                {
+                  "label": "m",
+                  "value": "mHg",
+                  "unit": "kg Hg/kg steam",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the net work per kg of steam $w_{\\text{net}}$ (in kJ/kg) and binary thermal efficiency $\\eta_{\\text{bin}}$ (in %).",
+              "hint": "Sum $q_{\\text{in}} = m(h_a - h_d) + (h_{f,4} - h_4) + (h_1 - h_{g,4})$ and $w_{\\text{net}} = m(h_a - h_b) + (h_1 - h_2) - (m w_{P,\\text{Hg}} + w_{P,\\text{st}})$.",
+              "work": "$q_{\\text{in}} = {{qHg:1}} + {{qEcon:1}} + {{qSH:1}} = {{qIn:1}}\\text{ kJ/kg}$, $w_{\\text{net}} = {{wTHg:1}} + {{wTSt:1}} - {{wPTot:2}} = {{wNet:1}}\\text{ kJ/kg}$, $\\eta_{\\text{bin}} = {{etaBin:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "w_net",
+                  "value": "wNet",
+                  "unit": "kJ/kg",
+                  "dp": 1
+                },
+                {
+                  "label": "eta_bin",
+                  "value": "etaBin",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CB1P4",
+          "type": "numeric",
+          "vars": {
+            "TL": {
+              "min": 280,
+              "max": 330,
+              "step": 10
+            },
+            "TH": {
+              "min": 850,
+              "max": 1200,
+              "step": 50
+            },
+            "rv": {
+              "min": 3,
+              "max": 8,
+              "step": 1
+            },
+            "P1": {
+              "pick": [
+                90,
+                100,
+                110,
+                120,
+                150
+              ]
+            },
+            "epsR": {
+              "pick": [
+                0.7,
+                0.75,
+                0.8,
+                0.85,
+                0.9
+              ]
+            }
+          },
+          "calc": {
+            "R": "0.287",
+            "cv": "0.718",
+            "epsPct": "epsR * 100",
+            "v1": "R * TL / P1",
+            "v2": "v1 / rv",
+            "P3": "P1 * rv * (TH / TL)",
+            "wNet": "R * (TH - TL) * ln(rv)",
+            "MEP": "wNet / (v1 - v2)",
+            "qReg": "cv * (TH - TL)",
+            "qInIdeal": "R * TH * ln(rv)",
+            "etaIdeal": "100 * (1 - TL / TH)",
+            "qInImp": "qInIdeal + (1 - epsR) * qReg",
+            "etaImp": "100 * wNet / qInImp"
+          },
+          "ensure": [
+            "TH - TL >= 500",
+            "wNet > 100",
+            "MEP > 100",
+            "etaImp > 30",
+            "etaImp < etaIdeal"
+          ],
+          "stem": "A Stirling cycle uses air ($R = 0.287\\text{ kJ/(kg}\\cdot\\text{K)}$, $c_v = 0.718\\text{ kJ/(kg}\\cdot\\text{K)}$) operating between $T_L = {{TL}}\\text{ K}$ and $T_H = {{TH}}\\text{ K}$ with compression ratio $r_v = {{rv}}$. At the start of isothermal compression, $P_1 = {{P1}}\\text{ kPa}$. The regenerator has effectiveness $\\varepsilon_R = {{epsPct:0}}\\%$.",
+          "parts": [
+            {
+              "ask": "Find the peak cycle pressure $P_3$ (in kPa) and the mean effective pressure $\\text{MEP}$ (in kPa).",
+              "hint": "$P_3 = P_1 r_v (T_H/T_L)$, $w_{\\text{net}} = R(T_H - T_L)\\ln r_v$, and $\\text{MEP} = w_{\\text{net}}/(v_1 - v_2)$.",
+              "work": "$v_1 = {{v1:4}}\\text{ m}^3/\\text{kg}$, $v_2 = {{v2:4}}\\text{ m}^3/\\text{kg}$, $P_3 = {{P3:1}}\\text{ kPa}$, $w_{\\text{net}} = {{wNet:2}}\\text{ kJ/kg}$, $\\text{MEP} = {{MEP:1}}\\text{ kPa}$.",
+              "answers": [
+                {
+                  "label": "P_3",
+                  "value": "P3",
+                  "unit": "kPa",
+                  "dp": 1
+                },
+                {
+                  "label": "MEP",
+                  "value": "MEP",
+                  "unit": "kPa",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the ideal thermal efficiency ($\\varepsilon_R = 100\\%$) and the actual thermal efficiency at $\\varepsilon_R = {{epsPct:0}}\\%$ (both in %).",
+              "hint": "$\\eta_{\\text{ideal}} = 1 - T_L/T_H$; for $\\varepsilon_R < 1$, add $(1 - \\varepsilon_R)c_v(T_H - T_L)$ to $R T_H \\ln r_v$.",
+              "work": "$\\eta_{\\text{ideal}} = {{etaIdeal:2}}\\%$. $q_{\\text{in},\\varepsilon} = {{qInIdeal:2}} + (1 - {{epsR:2}})({{qReg:2}}) = {{qInImp:2}}\\text{ kJ/kg}$, so $\\eta_{\\varepsilon} = {{etaImp:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "eta_ideal",
+                  "value": "etaIdeal",
+                  "unit": "%",
+                  "dp": 2
+                },
+                {
+                  "label": "eta_actual",
+                  "value": "etaImp",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CB1P5",
+          "type": "numeric",
+          "vars": {
+            "TL": {
+              "min": 290,
+              "max": 330,
+              "step": 10
+            },
+            "TH": {
+              "min": 950,
+              "max": 1300,
+              "step": 50
+            },
+            "rp": {
+              "min": 4,
+              "max": 10,
+              "step": 1
+            },
+            "epsR": {
+              "pick": [
+                0.75,
+                0.8,
+                0.85,
+                0.9
+              ]
+            }
+          },
+          "calc": {
+            "RHe": "2.0769",
+            "cpHe": "5.1926",
+            "Rair": "0.287",
+            "cpair": "1.005",
+            "epsPct": "epsR * 100",
+            "wNetHe": "RHe * (TH - TL) * ln(rp)",
+            "qInHe": "RHe * TH * ln(rp) + (1 - epsR) * cpHe * (TH - TL)",
+            "etaHe": "100 * wNetHe / qInHe",
+            "wNetAir": "Rair * (TH - TL) * ln(rp)",
+            "qInAir": "Rair * TH * ln(rp) + (1 - epsR) * cpair * (TH - TL)",
+            "etaAir": "100 * wNetAir / qInAir"
+          },
+          "ensure": [
+            "TH - TL >= 600",
+            "etaHe > etaAir",
+            "etaAir > 40",
+            "etaHe < 85"
+          ],
+          "stem": "An Ericsson cycle operates between $T_L = {{TL}}\\text{ K}$ and $T_H = {{TH}}\\text{ K}$ with pressure ratio $r_p = {{rp}}$ and regenerator effectiveness $\\varepsilon_R = {{epsPct:0}}\\%$. Compare helium ($R = 2.0769\\text{ kJ/(kg}\\cdot\\text{K)}$, $c_p = 5.1926\\text{ kJ/(kg}\\cdot\\text{K)}$) against air ($R = 0.287\\text{ kJ/(kg}\\cdot\\text{K)}$, $c_p = 1.005\\text{ kJ/(kg}\\cdot\\text{K)}$).",
+          "parts": [
+            {
+              "ask": "Find the net specific work for helium $w_{\\text{net,He}}$ and for air $w_{\\text{net,air}}$ (both in kJ/kg).",
+              "hint": "Use $w_{\\text{net}} = R(T_H - T_L)\\ln r_p$ for each gas.",
+              "work": "$w_{\\text{net,He}} = (2.0769)({{TH}} - {{TL}})\\ln({{rp}}) = {{wNetHe:1}}\\text{ kJ/kg}$; $w_{\\text{net,air}} = (0.287)({{TH}} - {{TL}})\\ln({{rp}}) = {{wNetAir:1}}\\text{ kJ/kg}$.",
+              "answers": [
+                {
+                  "label": "w_net,He",
+                  "value": "wNetHe",
+                  "unit": "kJ/kg",
+                  "dp": 1
+                },
+                {
+                  "label": "w_net,air",
+                  "value": "wNetAir",
+                  "unit": "kJ/kg",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the thermal efficiency at $\\varepsilon_R = {{epsPct:0}}\\%$ for helium $\\eta_{\\text{He}}$ and for air $\\eta_{\\text{air}}$ (both in %).",
+              "hint": "$q_{\\text{in},\\varepsilon} = R T_H \\ln r_p + (1 - \\varepsilon_R)c_p(T_H - T_L)$, then $\\eta = w_{\\text{net}}/q_{\\text{in},\\varepsilon}$.",
+              "work": "$q_{\\text{in,He}} = {{qInHe:1}}\\text{ kJ/kg} \\Rightarrow \\eta_{\\text{He}} = {{etaHe:2}}\\%$; $q_{\\text{in,air}} = {{qInAir:1}}\\text{ kJ/kg} \\Rightarrow \\eta_{\\text{air}} = {{etaAir:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "eta_He",
+                  "value": "etaHe",
+                  "unit": "%",
+                  "dp": 2
+                },
+                {
+                  "label": "eta_air",
+                  "value": "etaAir",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CB1P6",
+          "type": "numeric",
+          "vars": {
+            "V1": {
+              "min": 210,
+              "max": 290,
+              "step": 10
+            },
+            "P1": {
+              "pick": [
+                26,
+                30,
+                32,
+                36,
+                40
+              ]
+            },
+            "T1": {
+              "min": 223,
+              "max": 253,
+              "step": 5
+            },
+            "rp": {
+              "min": 8,
+              "max": 14,
+              "step": 1
+            },
+            "T4": {
+              "min": 1250,
+              "max": 1500,
+              "step": 25
+            },
+            "ma": {
+              "min": 35,
+              "max": 65,
+              "step": 5
+            }
+          },
+          "calc": {
+            "cp": "1.005",
+            "k": "1.4",
+            "expK": "(k - 1) / k",
+            "invK": "k / (k - 1)",
+            "T2": "T1 + (V1 ^ 2) / (2000 * cp)",
+            "P2": "P1 * ((T2 / T1) ^ invK)",
+            "P3": "rp * P2",
+            "T3": "T2 * (rp ^ expK)",
+            "qIn": "cp * (T4 - T3)",
+            "T5": "T4 - (T3 - T2)",
+            "P5": "P3 * ((T5 / T4) ^ invK)",
+            "T6": "T5 * ((P1 / P5) ^ expK)",
+            "V6": "sqrt(2000 * cp * (T5 - T6))",
+            "F": "ma * (V6 - V1) / 1000",
+            "WP": "F * V1 / 1000",
+            "Qin": "ma * qIn / 1000",
+            "etaP": "100 * WP / Qin",
+            "etaProp": "100 * (2 * V1) / (V6 + V1)"
+          },
+          "ensure": [
+            "T4 > T3 + 400",
+            "T5 > T6 + 200",
+            "P5 > P1 * 2",
+            "V6 > V1 + 400",
+            "etaP > 12",
+            "etaP < 35"
+          ],
+          "stem": "An ideal cold-air-standard turbojet ($c_p = 1.005\\text{ kJ/(kg}\\cdot\\text{K)}$, $k = 1.4$) cruises at $V_1 = {{V1}}\\text{ m/s}$ where ambient air is at $P_1 = {{P1}}\\text{ kPa}$ and $T_1 = {{T1}}\\text{ K}$. The compressor pressure ratio is $r_p = {{rp}}$, turbine inlet temperature is $T_4 = {{T4}}\\text{ K}$, and air mass flow rate is $\\dot{m}_a = {{ma}}\\text{ kg/s}$.",
+          "parts": [
+            {
+              "ask": "Find the nozzle exit velocity $V_6$ (in m/s) and the thrust $F$ (in kN).",
+              "hint": "Find $T_2, P_2$, then $T_3, P_3$, apply $T_5 = T_4 - (T_3 - T_2)$ to get $P_5$, expand isentropically to $P_1$ for $T_6$, and use $V_6 = \\sqrt{2000\\,c_p(T_5 - T_6)}$.",
+              "work": "$T_2 = {{T2:2}}\\text{ K}$, $T_3 = {{T3:2}}\\text{ K}$, $T_5 = {{T5:2}}\\text{ K}$, $P_5 = {{P5:2}}\\text{ kPa}$, $T_6 = {{T6:2}}\\text{ K}$, $V_6 = {{V6:1}}\\text{ m/s}$, $F = {{ma}}({{V6:1}} - {{V1}})/1000 = {{F:2}}\\text{ kN}$.",
+              "answers": [
+                {
+                  "label": "V_6",
+                  "value": "V6",
+                  "unit": "m/s",
+                  "dp": 1
+                },
+                {
+                  "label": "F",
+                  "value": "F",
+                  "unit": "kN",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the Froude propulsive efficiency $\\eta_{\\text{prop}}$ (in %) and overall propulsive efficiency $\\eta_P$ (in %).",
+              "hint": "$\\eta_{\\text{prop}} = 2V_1/(V_6 + V_1)$ and $\\eta_P = \\dot{W}_P/\\dot{Q}_{\\text{in}}$ where $\\dot{W}_P = F V_1$.",
+              "work": "$\\dot{W}_P = {{WP:2}}\\text{ MW}$, $\\dot{Q}_{\\text{in}} = {{Qin:2}}\\text{ MW}$, $\\eta_{\\text{prop}} = {{etaProp:2}}\\%$, $\\eta_P = {{etaP:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "eta_prop",
+                  "value": "etaProp",
+                  "unit": "%",
+                  "dp": 2
+                },
+                {
+                  "label": "eta_P",
+                  "value": "etaP",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CB1P7",
+          "type": "numeric",
+          "vars": {
+            "V1": {
+              "pick": [
+                240,
+                260,
+                280
+              ]
+            },
+            "rp": {
+              "pick": [
+                8,
+                10,
+                12
+              ]
+            },
+            "T4": {
+              "min": 1320,
+              "max": 1440,
+              "step": 30
+            },
+            "T5ab": {
+              "min": 1650,
+              "max": 1850,
+              "step": 50
+            },
+            "etaC": {
+              "pick": [
+                0.83,
+                0.85,
+                0.87
+              ]
+            },
+            "etaT": {
+              "pick": [
+                0.86,
+                0.88,
+                0.9
+              ]
+            },
+            "ma": {
+              "pick": [
+                45,
+                50,
+                55
+              ]
+            }
+          },
+          "calc": {
+            "P1": "32",
+            "T1": "233",
+            "etaD": "0.90",
+            "etaN": "0.92",
+            "LHV": "43000",
+            "cp": "1.005",
+            "k": "1.4",
+            "expK": "(k - 1) / k",
+            "invK": "k / (k - 1)",
+            "etaCPct": "etaC * 100",
+            "etaTPct": "etaT * 100",
+            "T2a": "T1 + (V1 ^ 2) / (2000 * cp)",
+            "T2seff": "T1 + etaD * (T2a - T1)",
+            "P2a": "P1 * ((T2seff / T1) ^ invK)",
+            "P3a": "rp * P2a",
+            "T3s": "T2a * (rp ^ expK)",
+            "T3a": "T2a + (T3s - T2a) / etaC",
+            "qInDry": "cp * (T4 - T3a)",
+            "T5a": "T4 - (T3a - T2a)",
+            "T5s": "T4 - (T4 - T5a) / etaT",
+            "P5a": "P3a * ((T5s / T4) ^ invK)",
+            "T6sDry": "T5a * ((P1 / P5a) ^ expK)",
+            "T6aDry": "T5a - etaN * (T5a - T6sDry)",
+            "V6Dry": "sqrt(2000 * cp * (T5a - T6aDry))",
+            "FDry": "ma * (V6Dry - V1) / 1000",
+            "mfDry": "ma * qInDry / LHV",
+            "TSFCDry": "1000 * mfDry / FDry",
+            "qInWet": "qInDry + cp * (T5ab - T5a)",
+            "T6sWet": "T5ab * ((P1 / P5a) ^ expK)",
+            "T6aWet": "T5ab - etaN * (T5ab - T6sWet)",
+            "V6Wet": "sqrt(2000 * cp * (T5ab - T6aWet))",
+            "FWet": "ma * (V6Wet - V1) / 1000",
+            "mfWet": "ma * qInWet / LHV",
+            "TSFCWet": "1000 * mfWet / FWet"
+          },
+          "ensure": [
+            "T5s > 800",
+            "P5a > P1 * 2",
+            "V6Dry > V1 + 300",
+            "FWet > FDry + 5",
+            "TSFCWet > TSFCDry"
+          ],
+          "stem": "An actual turbojet ($c_p = 1.005\\text{ kJ/(kg}\\cdot\\text{K)}$, $k = 1.4$, $\\text{LHV} = 43\\,000\\text{ kJ/kg}$) flies at $V_1 = {{V1}}\\text{ m/s}$ ($P_1 = 32\\text{ kPa}$, $T_1 = 233\\text{ K}$) with $r_p = {{rp}}$, $T_4 = {{T4}}\\text{ K}$, and $\\dot{m}_a = {{ma}}\\text{ kg/s}$. Component efficiencies are $\\eta_D = 90\\%$, $\\eta_C = {{etaCPct:0}}\\%$, $\\eta_T = {{etaTPct:0}}\\%$, and $\\eta_N = 92\\%$. An afterburner can reheat the turbine exhaust at constant pressure $P_{5a}$ to $T_{5\\text{ab}} = {{T5ab}}\\text{ K}$.",
+          "parts": [
+            {
+              "ask": "Find the dry thrust $F_{\\text{dry}}$ (in kN) and dry $\\text{TSFC}_{\\text{dry}}$ (in mg/(N·s)).",
+              "hint": "Find $T_{2a}, P_{2a}, T_{3a}$, then $T_{5a} = T_4 - (T_{3a} - T_{2a})$, back-calculate $T_{5s}$ for $P_{5a}$, and expand through the nozzle with $\\eta_N$.",
+              "work": "$T_{3a} = {{T3a:2}}\\text{ K}$, $T_{5a} = {{T5a:2}}\\text{ K}$, $P_{5a} = {{P5a:2}}\\text{ kPa}$, $V_{6,\\text{dry}} = {{V6Dry:1}}\\text{ m/s}$, $F_{\\text{dry}} = {{FDry:2}}\\text{ kN}$, $\\text{TSFC}_{\\text{dry}} = {{TSFCDry:2}}\\text{ mg/(N}\\cdot\\text{s)}$.",
+              "answers": [
+                {
+                  "label": "F_dry",
+                  "value": "FDry",
+                  "unit": "kN",
+                  "dp": 2
+                },
+                {
+                  "label": "TSFC_dry",
+                  "value": "TSFCDry",
+                  "unit": "mg/(N*s)",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "With the afterburner lit to ${{T5ab}}\\text{ K}$, find the wet thrust $F_{\\text{wet}}$ (in kN) and wet $\\text{TSFC}_{\\text{wet}}$ (in mg/(N·s)).",
+              "hint": "Add $c_p(T_{5\\text{ab}} - T_{5a})$ to $q_{\\text{in,dry}}$, expand from $(T_{5\\text{ab}}, P_{5a})$ to $P_1$ with $\\eta_N$, and recompute $F$ and $\\text{TSFC}$.",
+              "work": "$q_{\\text{in,wet}} = {{qInWet:1}}\\text{ kJ/kg}$, $V_{6,\\text{wet}} = {{V6Wet:1}}\\text{ m/s}$, $F_{\\text{wet}} = {{FWet:2}}\\text{ kN}$, $\\text{TSFC}_{\\text{wet}} = {{TSFCWet:2}}\\text{ mg/(N}\\cdot\\text{s)}$.",
+              "answers": [
+                {
+                  "label": "F_wet",
+                  "value": "FWet",
+                  "unit": "kN",
+                  "dp": 2
+                },
+                {
+                  "label": "TSFC_wet",
+                  "value": "TSFCWet",
+                  "unit": "mg/(N*s)",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "CB1T1",
+          "type": "recall",
+          "ask": "Cogeneration (CHP)",
+          "reveal": "Combined heat and power: the simultaneous production of electrical/shaft work and useful process heat from a single fuel energy input."
+        },
+        {
+          "id": "CB1T2",
+          "type": "recall",
+          "ask": "Topping vs. bottoming cogeneration",
+          "reveal": "Topping cogeneration generates electricity first and sends turbine exhaust heat to an industrial process; bottoming cogeneration heats a high-temperature process first and recovers its waste heat to generate power."
+        },
+        {
+          "id": "CB1T3",
+          "type": "recall",
+          "ask": "Back-pressure cogeneration plant",
+          "reveal": "A cogeneration plant with no condenser where all turbine exhaust steam goes directly to the process heater at intermediate pressure $P_p$; it achieves $\\varepsilon_u = 100\\%$ when adiabatic, but locks power and heat in a fixed ratio."
+        },
+        {
+          "id": "CB1T4",
+          "type": "recall",
+          "ask": "Extraction-condensing cogeneration plant",
+          "reveal": "A flexible cogeneration plant combining a pressure-reducing bypass valve, an intermediate turbine extraction port, and a low-pressure condenser so electrical power and process heat can vary independently."
+        },
+        {
+          "id": "CB1T5",
+          "type": "recall",
+          "ask": "Binary vapor cycle",
+          "reveal": "Two coupled Rankine cycles using different working fluids (such as a high-temperature mercury topping cycle and a bottoming steam cycle) linked through a condenser-boiler heat exchanger."
+        },
+        {
+          "id": "CB1T6",
+          "type": "recall",
+          "ask": "Organic Rankine Cycle (ORC)",
+          "reveal": "A low-temperature binary vapor cycle using an organic working fluid (such as isobutane, isopentane, or R-245fa) with a low boiling point and positive-slope (retrograde) saturated vapor line to recover geothermal or industrial waste heat."
+        },
+        {
+          "id": "CB1T7",
+          "type": "recall",
+          "ask": "Regenerator (in Stirling and Ericsson cycles)",
+          "reveal": "An internal heat-storage matrix (wire mesh in Stirling, counter-flow heat exchanger in Ericsson) that absorbs heat during constant-volume or constant-pressure cooling ($4 \\to 1$) and returns it during heating ($2 \\to 3$)."
+        },
+        {
+          "id": "CB1T8",
+          "type": "recall",
+          "ask": "Froude (aerodynamic) propulsive efficiency $\\eta_{\\text{prop}}$",
+          "reveal": "The ratio of propulsive power $\\dot{W}_P = F V_1$ to the rate of kinetic energy added to the airstream, $\\eta_{\\text{prop}} = 2V_1/(V_6 + V_1) = 2/(1 + V_6/V_1)$."
+        },
+        {
+          "id": "CB1T9",
+          "type": "recall",
+          "ask": "Afterburner (reheat in a turbojet)",
+          "reveal": "A secondary combustor placed downstream of the turbine and ahead of the nozzle that burns fuel in oxygen-rich exhaust gas to raise $T_5$ to $1700$ to $2000\\text{ K}$, boosting thrust by 35 to 50% at the expense of higher TSFC."
+        },
+        {
+          "id": "CB1T10",
+          "type": "recall",
+          "ask": "Bypass ratio (BPR) in a turbofan",
+          "reveal": "The ratio of cold fan bypass mass flow to hot core mass flow, $\\text{BPR} = \\dot{m}_{\\text{cold}}/\\dot{m}_{\\text{hot}}$ (typically 8 to 12 on modern commercial airliners)."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "CB1C1",
+          "type": "recall",
+          "ask": "In an adiabatic back-pressure cogeneration plant, if turbine efficiency drops from 100% to 80%, what happens to $\\dot{W}_{\\text{net}}$, $\\dot{Q}_p$, $\\eta_{\\text{th}}$, and $\\varepsilon_u$?",
+          "reveal": "$\\dot{W}_{\\text{net}}$ and $\\eta_{\\text{th}}$ both drop by 20%, $\\dot{Q}_p$ increases by that exact lost shaft power (higher exhaust enthalpy), and adiabatic $\\varepsilon_u$ stays at 100% because no condenser rejects heat."
+        },
+        {
+          "id": "CB1C2",
+          "type": "recall",
+          "ask": "Why is a high utilization factor $\\varepsilon_u$ not sufficient by itself to judge cogeneration performance?",
+          "reveal": "$\\varepsilon_u$ is a First-Law metric that weights high-exergy electrical work and low-exergy process heat equally. Throttling all steam through an expansion valve gives $\\varepsilon_u \\approx 100\\%$ with zero electrical output."
+        },
+        {
+          "id": "CB1C3",
+          "type": "recall",
+          "ask": "Why can $\\eta_{\\text{bin}} = \\eta_1 + \\eta_2 - \\eta_1\\eta_2$ NOT be used on a mercury-steam plant with a furnace-fired economizer and superheater?",
+          "reveal": "That series identity assumes 100% of fuel heat enters the topping cycle and all bottoming heat comes from the topping condenser. Direct furnace heating of water bypasses the mercury turbine, so $\\eta_{\\text{bin}} = w_{\\text{net}}/q_{\\text{in}}$ must be computed directly."
+        },
+        {
+          "id": "CB1C4",
+          "type": "recall",
+          "ask": "Why are neither water alone nor mercury alone ideal across the full $30\\,^\\circ\\text{C}$ to $600\\,^\\circ\\text{C}$ range?",
+          "reveal": "Water has a low critical temperature ($373.95\\,^\\circ\\text{C}$) requiring extreme boiler pressures at high temperature, whereas mercury at $40\\,^\\circ\\text{C}$ has a tiny saturation pressure ($< 0.001\\text{ kPa}$) and huge specific volume ($> 100\\,000\\text{ m}^3/\\text{kg}$)."
+        },
+        {
+          "id": "CB1C5",
+          "type": "recall",
+          "ask": "How do the Stirling and Ericsson cycles differ from the Carnot cycle, and why do both still reach Carnot efficiency with ideal regeneration?",
+          "reveal": "Stirling replaces Carnot's two isentropics with two constant-volume processes and Ericsson replaces them with two constant-pressure processes. With ideal internal regeneration ($\\varepsilon_R = 1$), all external heat transfer occurs isothermally at $T_H$ and $T_L$, making the cycle totally reversible."
+        },
+        {
+          "id": "CB1C6",
+          "type": "recall",
+          "ask": "Why does helium outperform air in real Stirling and Ericsson engines?",
+          "reveal": "Helium has a much larger gas constant $R$ (giving over 7 times the specific work per kg) and a smaller monatomic ratio $c_p/R = 2.5$ (vs. 3.5 for air), so it suffers a smaller efficiency penalty when $\\varepsilon_R < 1$."
+        },
+        {
+          "id": "CB1C7",
+          "type": "recall",
+          "ask": "In an actual turbojet, why must you find $T_{5a}$ before finding $T_{5s}$ and $P_{5a}$?",
+          "reveal": "The shaft balance $w_{T,a} = w_{C,a}$ directly fixes the actual turbine drop $T_4 - T_{5a} = T_{3a} - T_{2a}$. Because $P_{5a}$ is unknown beforehand, you must back-calculate $T_{5s} = T_4 - (T_4 - T_{5a})/\\eta_T$ first, then apply the isentropic relation for $P_{5a}$."
+        },
+        {
+          "id": "CB1C8",
+          "type": "recall",
+          "ask": "Why do high-bypass turbofans dominate subsonic commercial cruise ($M_1 \\approx 0.75$ to $0.90$) over pure turbojets, and why can a ramjet not take off on its own?",
+          "reveal": "Turbofans accelerate a large mass flow by a small $\\Delta V$, raising Froude efficiency $\\eta_{\\text{prop}} = 2/(1 + V_e/V_1)$ and cutting fuel burn and noise. A ramjet has no compressor or turbine, so at zero flight speed ram pressure is zero and it produces zero static thrust."
+        }
+      ]
+    }
+  ]
+}

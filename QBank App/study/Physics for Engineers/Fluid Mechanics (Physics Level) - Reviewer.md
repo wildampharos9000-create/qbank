@@ -3,6 +3,7 @@ type: reviewer
 area: "Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)"
 subject: Physics for Engineers
 topic: "Fluid mechanics (physics level)"
+drill: phys-fluid-mechanics-physics-level
 board-subject: MESL
 tags:
   - physics-for-engineers

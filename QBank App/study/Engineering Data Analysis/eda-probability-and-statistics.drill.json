@@ -1,0 +1,811 @@
+{
+  "id": "eda-probability-and-statistics",
+  "title": "Probability & statistics",
+  "lesson": "Probability & statistics",
+  "subject": "Engineering Data Analysis",
+  "reviewer": "Probability & statistics - Reviewer",
+  "solvingGuide": "## Spot it\n- **Counting & Venn:** \"in how many ways\", \"arrangements\", \"round table/necklace\", \"committee\", \"at least one\", or 3-set defect counts.\n- **Probability & Bayes:** \"or\", \"at least one\", \"odds in favor/against\", \"given that\", \"without replacement\", or two-stage pathways.\n- **Distributions:** fixed $n$ independent trials (Binomial), finite lot without replacement (Hypergeometric), rare defects per 1,000 (Poisson), or Normal $\\mu, \\sigma, Z$-score.\n- **Descriptive & correlation:** raw list asking for mean, median, mode, RMS, $\\sigma$ vs. $s$, CV, or paired $(x, y)$ asking for Pearson $r$.\n\n## 3-Minute Steps\n1. **Counting:** Ask whether swapping two chosen items creates a new outcome. Yes -> Permutation (${}_nP_r$, repeated $n!/(n_1!n_2!\\cdots)$, circular $(n-1)!$, necklace $(n-1)!/2$); No -> Combination (${}_nC_r$). For 3-set Venn, fill the triple overlap first.\n2. **Probability & Bayes:** For \"at least one\", use $1 - P(\\text{none})$. For \"A or B\", subtract $P(A \\cap B)$. Convert odds $a:b$ in favor to $a/(a+b)$ and $b:a$ against to $a/(a+b)$. For Bayes, build $P(A) = \\sum P(B_i)P(A \\mid B_i)$ first.\n3. **Discrete & Normal:** Match $p$ to the target event in Binomial $\\binom{n}{x}p^x q^{n-x}$; for rare defects ($n \\ge 20, p \\le 0.05$), use Poisson $\\lambda = np$. For Normal, compute $Z = (x - \\mu)/\\sigma$ and read left-tail $\\Phi(z)$.\n4. **Statistics & $r$:** Sort raw data before finding the median. Compute $\\bar{x}$, $x_{\\text{rms}} = \\sqrt{\\sum x_i^2 / n}$, and check whether the prompt asks for sample ($\\div(n-1)$) or population ($\\div n$) standard deviation.\n\n## Traps\n- Applying $(n-1)!$ twice in alternating circular seating (only the first group gets $(n-1)!$; the second gets $n!$) or forgetting $/2$ on necklaces.\n- Treating mutually exclusive events as independent (nonzero mutually exclusive events are strongly dependent) or counting Aces as face cards (12 face cards, not 16).\n- Flipping \"odds against\" vs. \"odds in favor\", dropping the second ordering $(W, B)$ in without-replacement draws, or omitting the minus sign on losses in $E[X]$.\n- Reading a left-tail $Z$-table directly for \"greater than $x$\" (always compute $1 - \\Phi(z)$), or dividing by $n$ when \"sample variance/SD\" is requested.\n\n## Sanity check\n- Every probability lies in $[0, 1]$, and $C(n, r) = P(n, r)/r!$.\n- $E[X]$ lies strictly between $\\min(x_i)$ and $\\max(x_i)$; for positive data, $\\text{HM} \\le \\text{GM} \\le \\text{AM} \\le \\text{RMS}$.\n- Sample SD $s$ is always strictly greater than population SD $\\sigma$ (for non-constant data), and $-1 \\le r \\le +1$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "PS1F1",
+          "type": "recall",
+          "ask": "Linear permutation $P(n, r)$, repeated-element permutation, circular permutation, and necklace permutation ($n \\ge 3$)",
+          "reveal": "$$P(n, r) = \\frac{n!}{(n - r)!}, \\quad P_{\\text{rep}} = \\frac{n!}{n_1!\\,n_2!\\cdots n_k!}, \\quad P_{\\text{circle}} = (n - 1)!, \\quad P_{\\text{necklace}} = \\frac{(n - 1)!}{2}$$"
+        },
+        {
+          "id": "PS1F2",
+          "type": "recall",
+          "ask": "Combination $C(n, r)$, non-empty subsets (\"at least one\" from $n$ distinct items), and 3-set Inclusion-Exclusion",
+          "reveal": "$$C(n, r) = \\frac{n!}{r!(n - r)!}, \\quad N_{\\ge 1} = 2^n - 1, \\quad |A \\cup B \\cup C| = \\sum|A| - \\sum|A \\cap B| + |A \\cap B \\cap C|$$"
+        },
+        {
+          "id": "PS1F3",
+          "type": "recall",
+          "ask": "Classical probability, complement rule, general addition rule, and odds conversion ($a:b$ in favor vs. $b:a$ against)",
+          "reveal": "$$P(E) = \\frac{n(E)}{n(S)}, \\quad P(E) = 1 - P(E'), \\quad P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$$ For odds $a:b$ in favor (or $b:a$ against), $P(E) = \\frac{a}{a + b}$ and $P(E') = \\frac{b}{a + b}$."
+        },
+        {
+          "id": "PS1F4",
+          "type": "recall",
+          "ask": "Conditional probability $P(B \\mid A)$, Law of Total Probability, and Bayes' theorem",
+          "reveal": "$$P(B \\mid A) = \\frac{P(A \\cap B)}{P(A)}, \\quad P(A) = \\sum_{i=1}^{k} P(B_i)P(A \\mid B_i), \\quad P(B_j \\mid A) = \\frac{P(B_j)P(A \\mid B_j)}{\\sum_{i=1}^{k} P(B_i)P(A \\mid B_i)}$$"
+        },
+        {
+          "id": "PS1F5",
+          "type": "recall",
+          "ask": "Series and parallel reliability for $n$ independent components, and the birthday problem probability of $k$ distinct birthdays",
+          "reveal": "$$R_{\\text{series}} = R_1 R_2 \\cdots R_n, \\quad R_{\\text{parallel}} = 1 - (1 - R_1)(1 - R_2)\\cdots(1 - R_n), \\quad P(\\text{all distinct}) = \\frac{P(365, k)}{365^k}$$"
+        },
+        {
+          "id": "PS1F6",
+          "type": "recall",
+          "ask": "Expected value $\\mu$, computational variance $\\sigma^2$, and linear transformation rules for $Y = aX + b$",
+          "reveal": "$$\\mu = E[X] = \\sum x\\,p(x), \\quad \\sigma^2 = E[X^2] - \\mu^2, \\quad E[aX + b] = aE[X] + b, \\quad \\text{Var}(aX + b) = a^2\\text{Var}(X)$$"
+        },
+        {
+          "id": "PS1F7",
+          "type": "recall",
+          "ask": "Binomial PMF, mean, and variance, plus Hypergeometric PMF for sampling $n$ without replacement from lot $N$ with $K$ successes",
+          "reveal": "$$P_{\\text{Bin}}(X = x) = \\binom{n}{x}p^x q^{n-x} \\; (\\mu = np,\\, \\sigma^2 = npq), \\quad P_{\\text{Hyp}}(X = x) = \\frac{\\binom{K}{x}\\binom{N - K}{n - x}}{\\binom{N}{n}}$$"
+        },
+        {
+          "id": "PS1F8",
+          "type": "recall",
+          "ask": "Poisson PMF, mean, and variance (plus rare-defect Binomial approximation) and Geometric PMF, mean, and variance",
+          "reveal": "$$P_{\\text{Pois}}(X = x) = \\frac{\\lambda^x e^{-\\lambda}}{x!} \\; (\\mu = \\sigma^2 = \\lambda \\approx np), \\quad P_{\\text{Geom}}(X = x) = q^{x-1}p \\; \\left(\\mu = \\frac{1}{p},\\, \\sigma^2 = \\frac{q}{p^2}\\right)$$"
+        },
+        {
+          "id": "PS1F9",
+          "type": "recall",
+          "ask": "Continuous Uniform $U(a, b)$ PDF, mean, and variance, and Exponential $\\text{Exp}(\\lambda)$ PDF, reliability $R(t)$, and mean",
+          "reveal": "$$U(a, b): f(x) = \\frac{1}{b - a},\\; \\mu = \\frac{a + b}{2},\\; \\sigma^2 = \\frac{(b - a)^2}{12} \\qquad \\text{Exp}(\\lambda): f(x) = \\lambda e^{-\\lambda x},\\; R(t) = e^{-\\lambda t},\\; \\mu = \\frac{1}{\\lambda}$$"
+        },
+        {
+          "id": "PS1F10",
+          "type": "recall",
+          "ask": "Normal standard score ($Z$-score), Empirical Rule percentages ($\\pm 1\\sigma, \\pm 2\\sigma, \\pm 3\\sigma$), and key $\\Phi(z)$ anchors",
+          "reveal": "$$Z = \\frac{x - \\mu}{\\sigma}$$ Bands: $\\pm 1\\sigma = 68.27\\%$, $\\pm 2\\sigma = 95.45\\%$, $\\pm 3\\sigma = 99.73\\%$. Anchors: $\\Phi(1) = 0.8413$, $\\Phi(1.645) = 0.9500$, $\\Phi(1.96) = 0.9750$, $\\Phi(2) = 0.9772$, $\\Phi(3) = 0.9987$."
+        },
+        {
+          "id": "PS1F11",
+          "type": "recall",
+          "ask": "Arithmetic mean, Root Mean Square (RMS), Geometric Mean (GM), Harmonic Mean (HM), and their ordering inequality",
+          "reveal": "$$\\bar{x} = \\frac{1}{n}\\sum x_i, \\quad x_{\\text{rms}} = \\sqrt{\\frac{1}{n}\\sum x_i^2}, \\quad \\text{GM} = (x_1\\cdots x_n)^{1/n}, \\quad \\text{HM} = \\frac{n}{\\sum(1/x_i)}$$ For positive data: $\\text{HM} \\le \\text{GM} \\le \\text{AM} \\le \\text{RMS}$."
+        },
+        {
+          "id": "PS1F12",
+          "type": "recall",
+          "ask": "Population variance $\\sigma^2$, sample variance $s^2$, coefficient of variation $\\text{CV}$, and Pearson correlation $r$",
+          "reveal": "$$\\sigma^2 = \\frac{1}{N}\\sum(x_i - \\mu)^2, \\quad s^2 = \\frac{1}{n - 1}\\sum(x_i - \\bar{x})^2, \\quad \\text{CV} = \\frac{s}{\\bar{x}}\\times 100\\%, \\quad r = \\frac{S_{xy}}{\\sqrt{S_{xx} S_{yy}}}$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "PS1P1",
+          "type": "numeric",
+          "vars": {
+            "Nlot": {
+              "pick": [
+                300,
+                400,
+                500,
+                600,
+                800
+              ]
+            },
+            "n123": {
+              "min": 1,
+              "max": 5,
+              "step": 1
+            },
+            "ab_only": {
+              "min": 4,
+              "max": 12,
+              "step": 1
+            },
+            "ac_only": {
+              "min": 2,
+              "max": 9,
+              "step": 1
+            },
+            "bc_only": {
+              "min": 2,
+              "max": 8,
+              "step": 1
+            },
+            "a_only": {
+              "min": 1,
+              "max": 12,
+              "step": 1
+            },
+            "b_only": {
+              "min": 2,
+              "max": 10,
+              "step": 1
+            },
+            "c_only": {
+              "min": 1,
+              "max": 8,
+              "step": 1
+            }
+          },
+          "calc": {
+            "n12": "ab_only + n123",
+            "n13": "ac_only + n123",
+            "n23": "bc_only + n123",
+            "nT": "a_only + ab_only + ac_only + n123",
+            "nB": "b_only + ab_only + bc_only + n123",
+            "nD": "c_only + ac_only + bc_only + n123",
+            "N_def": "nT + nB + nD - n12 - n13 - n23 + n123",
+            "N_good": "Nlot - N_def"
+          },
+          "ensure": [
+            "N_def >= 15",
+            "N_good > 200"
+          ],
+          "stem": "In a lot of {{Nlot}} machined parts, {{nT}} have insufficient tensile strength ($T$), {{nB}} have a burr ($B$), and {{nD}} have an unacceptable diameter ($D$). Further, {{n12}} have both $T$ and $B$, {{n13}} have $T$ and $D$, {{n23}} have $B$ and $D$, and {{n123}} have all three defects.",
+          "parts": [
+            {
+              "ask": "Find the total number of defective parts (having at least one defect).",
+              "hint": "Use 3-set Inclusion-Exclusion: $|T \\cup B \\cup D| = |T| + |B| + |D| - |T \\cap B| - |T \\cap D| - |B \\cap D| + |T \\cap B \\cap D|$.",
+              "work": "$|T \\cup B \\cup D| = {{nT}} + {{nB}} + {{nD}} - {{n12}} - {{n13}} - {{n23}} + {{n123}} = {{N_def:0}}\\text{ parts}$",
+              "answers": [
+                {
+                  "label": "N_def",
+                  "value": "N_def",
+                  "unit": "parts",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Find the number of parts with no defects.",
+              "hint": "$N_{\\text{good}} = N_{\\text{lot}} - |T \\cup B \\cup D|$",
+              "work": "$N_{\\text{good}} = {{Nlot}} - {{N_def:0}} = {{N_good:0}}\\text{ parts}$",
+              "answers": [
+                {
+                  "label": "N_good",
+                  "value": "N_good",
+                  "unit": "parts",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Find the number of parts that have insufficient tensile strength ($T$) only.",
+              "hint": "Subtract pairwise-only overlaps and the triple overlap from $|T|$: $|T_{\\text{only}}| = |T| - |T \\cap B| - |T \\cap D| + |T \\cap B \\cap D|$.",
+              "work": "$|T_{\\text{only}}| = {{nT}} - {{n12}} - {{n13}} + {{n123}} = {{a_only:0}}\\text{ parts}$",
+              "answers": [
+                {
+                  "label": "T_only",
+                  "value": "a_only",
+                  "unit": "parts",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PS1P2",
+          "type": "numeric",
+          "vars": {
+            "a1": {
+              "min": 1,
+              "max": 6,
+              "step": 1
+            },
+            "a2": {
+              "min": 1,
+              "max": 5,
+              "step": 1
+            },
+            "b1": {
+              "min": 1,
+              "max": 6,
+              "step": 1
+            },
+            "b2": {
+              "min": 1,
+              "max": 5,
+              "step": 1
+            }
+          },
+          "calc": {
+            "pA": "a2 / (a1 + a2)",
+            "qA": "a1 / (a1 + a2)",
+            "pB": "b1 / (b1 + b2)",
+            "qB": "b2 / (b1 + b2)",
+            "p_solved": "1 - qA * qB"
+          },
+          "ensure": [
+            "abs((pA) - (pB)) > 1e-9",
+            "p_solved > 0.3",
+            "p_solved < 0.99"
+          ],
+          "stem": "The odds against Engineer A solving a diagnostic fault are {{a1}} : {{a2}}, and the odds in favor of Engineer B solving the same fault are {{b1}} : {{b2}}. They work independently.",
+          "parts": [
+            {
+              "ask": "Find the probability $P(A)$ that Engineer A solves the fault.",
+              "hint": "Odds against $a_1 : a_2$ means $a_1$ unfavorable to $a_2$ favorable, so $P(A) = a_2 / (a_1 + a_2)$.",
+              "work": "$P(A) = \\frac{{{a2}}}{{{a1}} + {{a2}}} = {{pA:4}}$",
+              "answers": [
+                {
+                  "label": "P(A)",
+                  "value": "pA",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find the probability that the fault is solved (by at least one engineer).",
+              "hint": "Use the complement rule: $P(\\text{solved}) = 1 - P(A')P(B')$, where $P(B') = b_2 / (b_1 + b_2)$.",
+              "work": "$P(A') = \\frac{{{a1}}}{{{a1}} + {{a2}}} = {{qA:4}},\\; P(B') = \\frac{{{b2}}}{{{b1}} + {{b2}}} = {{qB:4}}$; $P(\\text{solved}) = 1 - ({{qA:4}})({{qB:4}}) = {{p_solved:4}}$",
+              "answers": [
+                {
+                  "label": "P(solved)",
+                  "value": "p_solved",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PS1P3",
+          "type": "numeric",
+          "vars": {
+            "Nkey": {
+              "min": 6,
+              "max": 12,
+              "step": 1
+            },
+            "k": {
+              "min": 2,
+              "max": 5,
+              "step": 1
+            },
+            "pU_pct": {
+              "min": 20,
+              "max": 55,
+              "step": 5
+            }
+          },
+          "calc": {
+            "pU": "pU_pct / 100",
+            "pL": "1 - pU",
+            "pE_L": "k / Nkey",
+            "pEnter": "pU + pL * pE_L",
+            "pL_given_E": "(pL * pE_L) / pEnter"
+          },
+          "ensure": [
+            "k < Nkey - 1",
+            "pEnter < 0.95"
+          ],
+          "stem": "A maintenance technician has {{Nkey}} master keys, only 1 of which unlocks a specific pump room. Historically, {{pU_pct}}% of pump rooms are left unlocked. The technician selects {{k}} keys at random and tries to enter the room.",
+          "parts": [
+            {
+              "ask": "Using the Law of Total Probability, find the probability $P(\\text{Enter})$ that the technician can enter the room.",
+              "hint": "$P(\\text{Enter}) = P(U)(1) + P(L)\\frac{k}{N_{\\text{key}}}$",
+              "work": "$P(\\text{Enter}) = ({{pU:2}})(1) + ({{pL:2}})\\left(\\frac{{{k}}}{{{Nkey}}}\\right) = {{pEnter:4}}$",
+              "answers": [
+                {
+                  "label": "P(Enter)",
+                  "value": "pEnter",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Given that the technician successfully entered the room, find the posterior probability $P(L \\mid \\text{Enter})$ that the room was actually locked.",
+              "hint": "Apply Bayes' theorem: $P(L \\mid \\text{Enter}) = \\frac{P(L)P(\\text{Enter} \\mid L)}{P(\\text{Enter})}$.",
+              "work": "$P(L \\mid \\text{Enter}) = \\frac{({{pL:2}})({{k}}/{{Nkey}})}{{{pEnter:4}}} = {{pL_given_E:4}}$",
+              "answers": [
+                {
+                  "label": "P(L|Enter)",
+                  "value": "pL_given_E",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PS1P4",
+          "type": "numeric",
+          "vars": {
+            "nB": {
+              "min": 3,
+              "max": 9,
+              "step": 1
+            },
+            "nW": {
+              "min": 4,
+              "max": 12,
+              "step": 1
+            }
+          },
+          "calc": {
+            "N": "nB + nW",
+            "p_one_each": "(2 * nB * nW) / (N * (N - 1))",
+            "p_both_B": "(nB * (nB - 1)) / (N * (N - 1))"
+          },
+          "ensure": [
+            "abs((nB) - (nW)) > 1e-9",
+            "N >= 8"
+          ],
+          "stem": "An inspection bin contains {{nB}} black (defective) bolts and {{nW}} white (good) bolts. Two bolts are drawn consecutively at random without replacement.",
+          "parts": [
+            {
+              "ask": "Find the probability of drawing 1 black bolt and 1 white bolt in either order.",
+              "hint": "Add both orderings $(B, W)$ and $(W, B)$: $P = 2\\left(\\frac{n_B}{N}\\right)\\left(\\frac{n_W}{N - 1}\\right)$.",
+              "work": "$P(1B, 1W) = \\left(\\frac{{{nB}}}{{{N:0}}}\\right)\\left(\\frac{{{nW}}}{{{N:0}} - 1}\\right) + \\left(\\frac{{{nW}}}{{{N:0}}}\\right)\\left(\\frac{{{nB}}}{{{N:0}} - 1}\\right) = {{p_one_each:4}}$",
+              "answers": [
+                {
+                  "label": "P(1B, 1W)",
+                  "value": "p_one_each",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find the probability that both drawn bolts are black.",
+              "hint": "$P(B_1 \\cap B_2) = \\left(\\frac{n_B}{N}\\right)\\left(\\frac{n_B - 1}{N - 1}\\right)$",
+              "work": "$P(2B) = \\left(\\frac{{{nB}}}{{{N:0}}}\\right)\\left(\\frac{{{nB}} - 1}{{{N:0}} - 1}\\right) = {{p_both_B:4}}$",
+              "answers": [
+                {
+                  "label": "P(2B)",
+                  "value": "p_both_B",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PS1P5",
+          "type": "numeric",
+          "vars": {
+            "k": {
+              "pick": [
+                1,
+                2,
+                3
+              ]
+            },
+            "W": {
+              "min": 8,
+              "max": 30,
+              "step": 2
+            },
+            "L": {
+              "min": 4,
+              "max": 18,
+              "step": 2
+            }
+          },
+          "calc": {
+            "pWin": "k / 6",
+            "pLose": "(6 - k) / 6",
+            "E_X": "W * pWin - L * pLose",
+            "E_X2": "(W^2) * pWin + (L^2) * pLose",
+            "SD_X": "sqrt(E_X2 - E_X^2)"
+          },
+          "ensure": [
+            "abs(E_X) <= 15",
+            "SD_X > 1"
+          ],
+          "stem": "In a game using one fair 6-sided die, a player wins {{W}} PHP if one of {{k}} designated winning faces appears, and loses {{L}} PHP on any other face.",
+          "parts": [
+            {
+              "ask": "Find the expected net winning $E[X]$ per roll in PHP (use a negative sign if the player loses on average).",
+              "hint": "$E[X] = (+W)P(\\text{win}) + (-L)P(\\text{lose})$",
+              "work": "$E[X] = ({{W}})\\left(\\frac{{{k}}}{6}\\right) + (-{{L}})\\left(\\frac{6 - {{k}}}{6}\\right) = {{E_X:2}}\\text{ PHP}$",
+              "answers": [
+                {
+                  "label": "E[X]",
+                  "value": "E_X",
+                  "unit": "PHP",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the standard deviation $\\sigma$ of the net winning per roll in PHP.",
+              "hint": "$\\sigma = \\sqrt{E[X^2] - (E[X])^2}$ where $E[X^2] = W^2 P(\\text{win}) + (-L)^2 P(\\text{lose})$.",
+              "work": "$E[X^2] = {{E_X2:2}},\\; \\sigma = \\sqrt{{{E_X2:2}} - ({{E_X:2}})^2} = {{SD_X:2}}\\text{ PHP}$",
+              "answers": [
+                {
+                  "label": "sigma",
+                  "value": "SD_X",
+                  "unit": "PHP",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PS1P6",
+          "type": "numeric",
+          "vars": {
+            "d": {
+              "min": 1,
+              "max": 6,
+              "step": 1
+            },
+            "n": {
+              "min": 100,
+              "max": 450,
+              "step": 25
+            }
+          },
+          "calc": {
+            "p": "d / 1000",
+            "lam": "n * p",
+            "p_bin": "1 - (1 - p)^n",
+            "p_pois": "1 - exp(-lam)"
+          },
+          "ensure": [
+            "lam >= 0.15",
+            "lam <= 2.5"
+          ],
+          "stem": "A bolt-heading machine averages {{d}} defective bolt(s) per 1,000 produced ($p = {{p:4}}$). A customer places a random order for {{n}} bolts.",
+          "parts": [
+            {
+              "ask": "Using the exact Binomial model, find the probability that the order contains at least one defective bolt.",
+              "hint": "$P(X \\ge 1) = 1 - P(X = 0) = 1 - (1 - p)^n$",
+              "work": "$P_{\\text{Bin}}(X \\ge 1) = 1 - (1 - {{p:4}})^{{{n}}} = {{p_bin:4}}$",
+              "answers": [
+                {
+                  "label": "P_Bin(X>=1)",
+                  "value": "p_bin",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Compute the Poisson mean $\\lambda = np$ and the Poisson approximation for $P(X \\ge 1)$.",
+              "hint": "$\\lambda = np$ and $P_{\\text{Pois}}(X \\ge 1) = 1 - e^{-\\lambda}$.",
+              "work": "$\\lambda = ({{n}})({{p:4}}) = {{lam:3}}$; $P_{\\text{Pois}}(X \\ge 1) = 1 - e^{-{{lam:3}}} = {{p_pois:4}}$",
+              "answers": [
+                {
+                  "label": "lambda",
+                  "value": "lam",
+                  "unit": "",
+                  "dp": 3
+                },
+                {
+                  "label": "P_Pois(X>=1)",
+                  "value": "p_pois",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PS1P7",
+          "type": "numeric",
+          "vars": {
+            "mu": {
+              "min": 40.0,
+              "max": 80.0,
+              "step": 2.0
+            },
+            "sigma": {
+              "pick": [
+                0.02,
+                0.04,
+                0.05,
+                0.08,
+                0.1
+              ]
+            },
+            "k_z": {
+              "min": -2.5,
+              "max": 2.5,
+              "step": 0.25
+            }
+          },
+          "calc": {
+            "x_meas": "mu + k_z * sigma",
+            "Z": "(x_meas - mu) / sigma",
+            "L_95": "mu - 2 * sigma",
+            "U_95": "mu + 2 * sigma"
+          },
+          "ensure": [
+            "abs(k_z) >= 0.5"
+          ],
+          "stem": "A CNC lathe turns shafts with normally distributed diameters having mean $\\mu = {{mu:2}}\\text{ mm}$ and standard deviation $\\sigma = {{sigma:2}}\\text{ mm}$.",
+          "parts": [
+            {
+              "ask": "Find the signed $Z$-score of a shaft measured at $x = {{x_meas:3}}\\text{ mm}$.",
+              "hint": "$Z = (x - \\mu)/\\sigma$ (keep the sign: negative if $x < \\mu$).",
+              "work": "$Z = \\frac{{{x_meas:3}} - {{mu:2}}}{{{sigma:2}}} = {{Z:2}}$",
+              "answers": [
+                {
+                  "label": "Z",
+                  "value": "Z",
+                  "unit": "",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Using the Empirical Rule ($\\mu \\pm 2\\sigma$), find the lower and upper diameter limits enclosing the middle $95.45\\%$ of shafts.",
+              "hint": "$L = \\mu - 2\\sigma$ and $U = \\mu + 2\\sigma$",
+              "work": "$L = {{mu:2}} - 2({{sigma:2}}) = {{L_95:2}}\\text{ mm},\\; U = {{mu:2}} + 2({{sigma:2}}) = {{U_95:2}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "L_95",
+                  "value": "L_95",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "U_95",
+                  "value": "U_95",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PS1P8",
+          "type": "numeric",
+          "vars": {
+            "x1": {
+              "min": 2,
+              "max": 12,
+              "step": 1
+            },
+            "d1": {
+              "min": 2,
+              "max": 8,
+              "step": 1
+            },
+            "d2": {
+              "min": 2,
+              "max": 8,
+              "step": 1
+            },
+            "d3": {
+              "min": 3,
+              "max": 12,
+              "step": 1
+            }
+          },
+          "calc": {
+            "x2": "x1 + d1",
+            "x3": "x2 + d2",
+            "x4": "x3 + d3",
+            "xbar": "(x1 + x2 + x3 + x4) / 4",
+            "rms": "sqrt((x1^2 + x2^2 + x3^2 + x4^2) / 4)",
+            "SS": "(x1 - xbar)^2 + (x2 - xbar)^2 + (x3 - xbar)^2 + (x4 - xbar)^2",
+            "sigma_pop": "sqrt(SS / 4)",
+            "s_samp": "sqrt(SS / 3)",
+            "cv_samp": "(s_samp / xbar) * 100"
+          },
+          "ensure": [
+            "SS > 10"
+          ],
+          "stem": "Four inspection readings (in mm) are recorded in sorted order: ${{x1}},\\; {{x2:0}},\\; {{x3:0}},\\; {{x4:0}}$.",
+          "parts": [
+            {
+              "ask": "Find the arithmetic mean $\\bar{x}$ and the root mean square value $x_{\\text{rms}}$.",
+              "hint": "$\\bar{x} = \\frac{1}{4}\\sum x_i$ and $x_{\\text{rms}} = \\sqrt{\\frac{1}{4}\\sum x_i^2}$.",
+              "work": "$\\bar{x} = \\frac{{{x1}} + {{x2:0}} + {{x3:0}} + {{x4:0}}}{4} = {{xbar:3}}\\text{ mm}$; $x_{\\text{rms}} = \\sqrt{\\frac{{{x1}}^2 + {{x2:0}}^2 + {{x3:0}}^2 + {{x4:0}}^2}{4}} = {{rms:3}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "mean",
+                  "value": "xbar",
+                  "unit": "mm",
+                  "dp": 3
+                },
+                {
+                  "label": "RMS",
+                  "value": "rms",
+                  "unit": "mm",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the population standard deviation $\\sigma$ ($\\div 4$) and the sample standard deviation $s$ ($\\div 3$).",
+              "hint": "Compute $SS = \\sum(x_i - \\bar{x})^2$, then $\\sigma = \\sqrt{SS/4}$ and $s = \\sqrt{SS/3}$.",
+              "work": "$SS = {{SS:3}}$; $\\sigma = \\sqrt{{{SS:3}}/4} = {{sigma_pop:3}}\\text{ mm}$; $s = \\sqrt{{{SS:3}}/3} = {{s_samp:3}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "sigma",
+                  "value": "sigma_pop",
+                  "unit": "mm",
+                  "dp": 3
+                },
+                {
+                  "label": "s",
+                  "value": "s_samp",
+                  "unit": "mm",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the sample coefficient of variation $\\text{CV} = (s / \\bar{x}) \\times 100\\%$.",
+              "hint": "Divide sample SD $s$ by the mean $\\bar{x}$ and multiply by $100$.",
+              "work": "$\\text{CV} = \\frac{{{s_samp:3}}}{{{xbar:3}}}\\times 100\\% = {{cv_samp:2}}\\%$",
+              "answers": [
+                {
+                  "label": "CV",
+                  "value": "cv_samp",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "PS1T1",
+          "type": "recall",
+          "ask": "Sample space ($S$) vs. Event ($E$)",
+          "reveal": "The sample space $S$ is the set of all possible outcomes of a random experiment; an event $E$ is any subset of $S$."
+        },
+        {
+          "id": "PS1T2",
+          "type": "recall",
+          "ask": "Permutation vs. Combination",
+          "reveal": "A permutation is an ordered arrangement where swapping two chosen items creates a different outcome; a combination is an unordered selection where order is irrelevant."
+        },
+        {
+          "id": "PS1T3",
+          "type": "recall",
+          "ask": "Mutually exclusive (disjoint) events",
+          "reveal": "Two events $A$ and $B$ that cannot occur simultaneously ($A \\cap B = \\emptyset$, so $P(A \\cap B) = 0$)."
+        },
+        {
+          "id": "PS1T4",
+          "type": "recall",
+          "ask": "Statistically independent events",
+          "reveal": "Two events where knowing one occurred does not change the probability of the other: $P(B \\mid A) = P(B)$, equivalently $P(A \\cap B) = P(A)P(B)$."
+        },
+        {
+          "id": "PS1T5",
+          "type": "recall",
+          "ask": "Odds in favor ($a:b$) vs. Odds against ($b:a$)",
+          "reveal": "Odds express the ratio of favorable ($a$) to unfavorable ($b$) outcomes rather than favorable to total ($a + b$). Odds $a:b$ in favor is identical to $b:a$ against, both giving $P(E) = a/(a + b)$."
+        },
+        {
+          "id": "PS1T6",
+          "type": "recall",
+          "ask": "Random variable ($X$): discrete vs. continuous",
+          "reveal": "A function mapping sample-space outcomes to real numbers. Discrete $X$ takes countable isolated values (described by a PMF $p(x)$); continuous $X$ spans an interval (described by a PDF $f(x)$ with $P(X = c) = 0$)."
+        },
+        {
+          "id": "PS1T7",
+          "type": "recall",
+          "ask": "Expected value ($E[X]$) and fair game",
+          "reveal": "The probability-weighted long-run mean of a random variable, $\\mu = E[X] = \\sum x\\,p(x)$. A game is fair when $E[\\text{net winning}] = 0$."
+        },
+        {
+          "id": "PS1T8",
+          "type": "recall",
+          "ask": "Memoryless property (Exponential distribution)",
+          "reveal": "The remaining waiting time does not depend on how much time has already elapsed: $P(T > s + t \\mid T > s) = P(T > t)$."
+        },
+        {
+          "id": "PS1T9",
+          "type": "recall",
+          "ask": "Parameter vs. Statistic",
+          "reveal": "A parameter (such as $\\mu, \\sigma$) summarizes an entire population; a statistic (such as $\\bar{x}, s$) is computed from a sample drawn from that population."
+        },
+        {
+          "id": "PS1T10",
+          "type": "recall",
+          "ask": "Stevens' four measurement scales (Nominal, Ordinal, Interval, Ratio)",
+          "reveal": "Nominal = unordered categories (defect type); Ordinal = ranked categories (Mohs hardness); Interval = equal gaps with arbitrary zero ($^\\circ\\text{C}$); Ratio = equal gaps with true absolute zero (Kelvin, kg, absolute kPa)."
+        },
+        {
+          "id": "PS1T11",
+          "type": "recall",
+          "ask": "Ogive and Box-and-whisker plot (Tukey outlier fences)",
+          "reveal": "An ogive plots cumulative frequency against upper class boundaries (median at 50%). A boxplot shows the five-number summary ($\\text{Min}, Q_1, Q_2, Q_3, \\text{Max}$) and flags outliers outside $[Q_1 - 1.5\\,\\text{IQR},\\, Q_3 + 1.5\\,\\text{IQR}]$."
+        },
+        {
+          "id": "PS1T12",
+          "type": "recall",
+          "ask": "Bessel's correction and Coefficient of Variation (CV)",
+          "reveal": "Bessel's correction divides sample sum of squares by $n - 1$ instead of $n$ to make $s^2$ unbiased. CV ($s/\\bar{x} \\times 100\\%$) is a dimensionless percentage spread used to compare datasets with different units or means."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "PS1C1",
+          "type": "recall",
+          "ask": "When seating 5 boys and 5 girls alternately around a round table, why is the answer $(5-1)! \\times 5!$ instead of $(5-1)! \\times (5-1)!$?",
+          "reveal": "Once the 5 boys are seated in $(5-1)! = 24$ circular ways, rotational symmetry is broken and the 5 gaps between them become distinguishable seats, so the 5 girls fill them in $5! = 120$ ways."
+        },
+        {
+          "id": "PS1C2",
+          "type": "recall",
+          "ask": "Can two events with nonzero probabilities be both mutually exclusive and statistically independent? Explain.",
+          "reveal": "No. If $A$ and $B$ are mutually exclusive, $P(A \\cap B) = 0$, whereas independence requires $P(A \\cap B) = P(A)P(B) > 0$. Knowing $A$ occurred guarantees $B$ did not, making them strongly dependent."
+        },
+        {
+          "id": "PS1C3",
+          "type": "recall",
+          "ask": "In a standard 52-card deck, why is $P(\\text{King or Diamond}) = 16/52$ instead of $17/52$, and how many face cards are in the deck?",
+          "reveal": "The King of Diamonds belongs to both events, so the general addition rule subtracts the $1/52$ overlap: $4/52 + 13/52 - 1/52 = 16/52 = 4/13$. There are 12 face cards (J, Q, K across 4 suits); Aces are not face cards."
+        },
+        {
+          "id": "PS1C4",
+          "type": "recall",
+          "ask": "When should you switch from the Binomial model to the Hypergeometric model, and when can you approximate the Binomial with the Poisson?",
+          "reveal": "Use Hypergeometric when sampling without replacement from a finite lot and the sample exceeds $5\\%$ of the lot ($n > 0.05 N$). Use Poisson ($\\lambda = np$) to approximate Binomial when $n$ is large ($n \\ge 20$) and $p$ is small ($p \\le 0.05$)."
+        },
+        {
+          "id": "PS1C5",
+          "type": "recall",
+          "ask": "For a continuous random variable $X$, why does $P(a \\le X \\le b) = P(a < X < b)$?",
+          "reveal": "Because the probability of any single exact point is zero ($P(X = c) = \\int_c^c f(x)\\,dx = 0$), so including or excluding the endpoints does not change the area under the PDF."
+        },
+        {
+          "id": "PS1C6",
+          "type": "recall",
+          "ask": "Does a Pearson correlation coefficient of $r = 0$ prove that $X$ and $Y$ are statistically independent?",
+          "reveal": "No. $r = 0$ only indicates zero linear correlation; a strong nonlinear relationship (such as a symmetric parabola $y = x^2$) can have $r = 0$ while $Y$ is completely determined by $X$."
+        },
+        {
+          "id": "PS1C7",
+          "type": "recall",
+          "ask": "Why is $40^\\circ\\text{C}$ not twice as hot as $20^\\circ\\text{C}$, whereas $400\\text{ K}$ is twice as hot as $200\\text{ K}$?",
+          "reveal": "Celsius is an interval scale with an arbitrary zero point ($0^\\circ\\text{C}$ is water's freezing point), so ratios are meaningless. Kelvin is a ratio scale with a true absolute zero ($0\\text{ K}$ = zero thermal energy)."
+        },
+        {
+          "id": "PS1C8",
+          "type": "recall",
+          "ask": "How do the Mean, Median, and Mode order themselves in a right-skewed (positively skewed) unimodal distribution, and why?",
+          "reveal": "$\\text{Mean} > \\text{Median} > \\text{Mode}$. Extreme high values in the long right tail pull the arithmetic mean furthest to the right, while the median stays resistant near the center and the mode stays at the peak."
+        },
+        {
+          "id": "PS1C9",
+          "type": "recall",
+          "ask": "Why is the sample variance $s^2$ divided by $n - 1$ instead of $n$, and what is the board exam convention when a question asks only for \"standard deviation\"?",
+          "reveal": "Deviations around the sample mean $\\bar{x}$ are smaller than around the true mean $\\mu$, so dividing by $n - 1$ (Bessel's correction) removes downward bias. On Philippine board exams, \"sample variance/SD\" always uses $n - 1$, while generic \"standard deviation\" often uses $\\div n$ (check both in STAT mode)."
+        },
+        {
+          "id": "PS1C10",
+          "type": "recall",
+          "ask": "What happens to the mean and variance of a random variable $X$ if every observation is shifted by $+b$ and scaled by $a$ ($Y = aX + b$)?",
+          "reveal": "The mean shifts and scales ($E[Y] = aE[X] + b$), while the variance scales by $a^2$ and ignores the shift ($\\text{Var}(Y) = a^2\\text{Var}(X)$, $\\text{SD}(Y) = |a|\\sigma_X$)."
+        }
+      ]
+    }
+  ]
+}

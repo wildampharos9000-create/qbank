@@ -3,6 +3,7 @@ type: reviewer
 area: "Power and Industrial Plant Engineering"
 subject: Fluid Machineries
 topic: "Pumps"
+drill: fmach-turbomachinery-fundamentals
 board-subject: PIPE
 tags:
   - fluid-machineries

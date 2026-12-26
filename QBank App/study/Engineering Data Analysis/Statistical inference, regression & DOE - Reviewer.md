@@ -3,6 +3,7 @@ type: reviewer
 area: "Mathematics, Engineering Economics and Basic Engineering Sciences"
 subject: Engineering Data Analysis
 topic: "Statistical inference, regression & DOE"
+drill: eda-statistical-inference-regression
 board-subject: MESL
 tags:
   - engineering-data-analysis

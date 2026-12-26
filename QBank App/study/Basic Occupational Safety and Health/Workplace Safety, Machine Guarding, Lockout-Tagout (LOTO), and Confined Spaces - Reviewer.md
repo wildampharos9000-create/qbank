@@ -3,6 +3,7 @@ type: reviewer
 area: "Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)"
 subject: Basic Occupational Safety and Health
 topic: "Workplace Safety, Machine Guarding, Lockout-Tagout (LOTO), and Confined Spaces"
+drill: bosh-workplace-safety-machine-guarding
 board-subject: MESL
 tags:
   - basic-occupational-safety-and-health

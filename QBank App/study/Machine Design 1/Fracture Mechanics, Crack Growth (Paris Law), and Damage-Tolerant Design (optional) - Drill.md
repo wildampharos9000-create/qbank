@@ -2,7 +2,9 @@
 type: drill-set
 generated: drill_to_md
 drill: md1-fracture-mechanics
+area: Machine Design, Materials and Shop Practice (MDSP)
 subject: Machine Design 1
+semester: 4th Year - 1st Semester
 topic: "Design stress, factor of safety & fatigue"
 companion: "[[Fracture Mechanics, Crack Growth (Paris Law), and Damage-Tolerant Design (optional)]]"
 tags:

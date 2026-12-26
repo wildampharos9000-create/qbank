@@ -3,6 +3,7 @@ type: reviewer
 area: "Power and Industrial Plant Engineering"
 subject: "Renewable Energy and Energy Management"
 topic: "Micro-hydro, geothermal, biomass & ocean energy"
+drill: re-micro-hydro-geothermal-biomass-and
 board-subject: PIPE
 tags:
   - renewable-energy-and-energy-management

@@ -2,12 +2,11 @@
 type: drill-set
 generated: drill_to_md
 drill: ppe-geothermal-alco
-area: Power and Industrial Plant Engineering
+area: Power and Industrial Plant Engineering (PIPE)
 subject: Power Plant Engineering
 semester: 4th Year - 1st Semester
 topic: "9.11 Geothermal Power Plants (ALCO additions)"
 companion: "[[Geothermal Power Plants]]"
-board-subject: PIPE
 tags:
   - drill
 ---

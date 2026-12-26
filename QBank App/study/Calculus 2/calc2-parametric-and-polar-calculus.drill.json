@@ -1,0 +1,762 @@
+{
+  "id": "calc2-parametric-and-polar-calculus",
+  "title": "Parametric and Polar Calculus",
+  "lesson": "Parametric and Polar Calculus",
+  "subject": "Calculus 2",
+  "reviewer": "Parametric and Polar Calculus - Reviewer",
+  "solvingGuide": "## Spot it\n- Parametric equations $x = f(t)$, $y = g(t)$ asking for slope $dy/dx$, concavity $d^2y/dx^2$, horizontal/vertical tangents, parametric integrals ($\\int xy\\,dx$, $\\int xy\\,dy$), area, arc length, or surface area of revolution.\n- Polar curves $r = f(\\theta)$ or $r^2 = g(\\theta)$ asking for tangent slope, radius-tangent angle $\\psi$, pole tangents, area inside one curve or between two curves, perimeter, or surface area of revolution.\n\n## 3-Minute Steps\n1. **Parametric derivatives:** compute $\\dot{x}$ and $\\dot{y}$, form $dy/dx = \\dot{y}/\\dot{x}$, then differentiate $dy/dx$ with respect to $t$ and divide by $\\dot{x}$ again for $d^2y/dx^2$.\n2. **Parametric integrals & length:** substitute $dx = \\dot{x}\\,dt$ (or $dy = \\dot{y}\\,dt$) with $t$-limits; simplify $ds = \\sqrt{\\dot{x}^2 + \\dot{y}^2}\\,dt$ (completing the square or using $1 - \\cos t = 2\\sin^2(t/2)$); multiply by $2\\pi y(t)$ or $2\\pi x(t)$ for surface area.\n3. **Polar areas:** determine the minimum single-trace period ($\\pi$ for circles through the pole and odd-$n$ roses; $2\\pi$ for cardioids, limacons, and even-$n$ roses; $r^2 \\ge 0$ for $r^2 = g(\\theta)$). For two curves, solve $r_1 = r_2$ and $r_i = 0$ separately.\n4. **Polar tangents, length & surface area:** compute $r' = dr/d\\theta$, use $dy/dx = (r'\\sin\\theta + r\\cos\\theta)/(r'\\cos\\theta - r\\sin\\theta)$ and $ds = \\sqrt{r^2 + (r')^2}\\,d\\theta$. For revolution, integrate over one half-plane only.\n\n## Traps\n- Dividing $\\ddot{y}/\\ddot{x}$ for $d^2y/dx^2$ (drops the chain-rule factor $1/\\dot{x}$).\n- Treating $dr/d\\theta$ as the polar tangent slope $dy/dx$.\n- Integrating period-$\\pi$ curves ($r = 2a\\cos\\theta$, $r = 2(\\sin\\theta + \\cos\\theta)$, odd-petal roses) over $[0, 2\\pi]$ and doubling the area.\n- Adding $\\pi$ to a cardioid perimeter (exact perimeter of $r = a(1 \\pm \\cos\\theta)$ is $8a$, with no $\\pi$).\n- Dropping absolute-value bars in $\\sqrt{f(t)^2} = |f(t)|$ or revolving an entire symmetric polar curve instead of one half.\n- Leaving the calculator in degree mode during radian trig evaluations.\n\n## Sanity check\n- Arc length $L$ must strictly exceed the straight chord distance $\\sqrt{\\Delta x^2 + \\Delta y^2}$.\n- Cardioid perimeter $8a$ sits cleanly between an inscribed circle of radius $a$ ($2\\pi a \\approx 6.28a$) and an enclosing circle of radius $2a$ ($4\\pi a \\approx 12.57a$).\n- Rose area ($\\frac{1}{4}\\pi a^2$ odd, $\\frac{1}{2}\\pi a^2$ even) must be strictly less than its enclosing disk $\\pi a^2$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "PPCF1",
+          "type": "recall",
+          "ask": "First derivative (tangent slope) $dy/dx$ of a parametric curve $x = f(t)$, $y = g(t)$",
+          "reveal": "$$\\frac{dy}{dx} = \\frac{dy/dt}{dx/dt} = \\frac{\\dot{y}}{\\dot{x}}$$ valid whenever $\\dot{x} \\neq 0$ (dimensionless in geometric $xy$-coordinates)."
+        },
+        {
+          "id": "PPCF2",
+          "type": "recall",
+          "ask": "Second derivative (concavity) $d^2y/dx^2$ of a parametric curve $x = f(t)$, $y = g(t)$",
+          "reveal": "$$\\frac{d^2y}{dx^2} = \\frac{\\frac{d}{dt}(dy/dx)}{dx/dt} = \\frac{\\dot{x}\\ddot{y} - \\dot{y}\\ddot{x}}{(\\dot{x})^3}$$ valid whenever $\\dot{x} \\neq 0$; never divide $\\ddot{y}$ by $\\ddot{x}$ directly."
+        },
+        {
+          "id": "PPCF3",
+          "type": "recall",
+          "ask": "Area under a parametric curve $x = f(t)$, $y = g(t)$ over $t \\in [\\alpha, \\beta]$ (vertical-strip and horizontal-strip forms)",
+          "reveal": "Vertical strip (to $x$-axis): $$A = \\int_{\\alpha}^{\\beta} y(t)\\dot{x}(t)\\,dt$$ Horizontal strip (to $y$-axis): $$A = \\int_{\\alpha}^{\\beta} x(t)\\dot{y}(t)\\,dt$$ (take absolute value if traced right-to-left or top-to-bottom)."
+        },
+        {
+          "id": "PPCF4",
+          "type": "recall",
+          "ask": "Arc-length differential $ds$ and total arc length $L$ of a parametric curve on $[\\alpha, \\beta]$",
+          "reveal": "$$ds = \\sqrt{\\dot{x}^2 + \\dot{y}^2}\\,dt, \\qquad L = \\int_{\\alpha}^{\\beta} \\sqrt{\\left(\\frac{dx}{dt}\\right)^2 + \\left(\\frac{dy}{dt}\\right)^2}\\,dt$$ for a single traversal in linear units."
+        },
+        {
+          "id": "PPCF5",
+          "type": "recall",
+          "ask": "Surface area of revolution of a parametric arc about the $x$-axis ($S_x$) and about the $y$-axis ($S_y$)",
+          "reveal": "$$S_x = \\int_{\\alpha}^{\\beta} 2\\pi y(t)\\sqrt{\\dot{x}^2 + \\dot{y}^2}\\,dt \\quad (y \\ge 0)$$ $$S_y = \\int_{\\alpha}^{\\beta} 2\\pi x(t)\\sqrt{\\dot{x}^2 + \\dot{y}^2}\\,dt \\quad (x \\ge 0)$$ in square units."
+        },
+        {
+          "id": "PPCF6",
+          "type": "recall",
+          "ask": "Slope of the tangent line $dy/dx$ to a polar curve $r = f(\\theta)$ (with $r' = dr/d\\theta$)",
+          "reveal": "$$\\frac{dy}{dx} = \\frac{dy/d\\theta}{dx/d\\theta} = \\frac{r'\\sin\\theta + r\\cos\\theta}{r'\\cos\\theta - r\\sin\\theta}$$ derived from $x = r\\cos\\theta$, $y = r\\sin\\theta$ with $dx/d\\theta \\neq 0$."
+        },
+        {
+          "id": "PPCF7",
+          "type": "recall",
+          "ask": "Angle $\\psi$ between the radius vector and the polar tangent line, and its relation to tangent inclination $\\phi$",
+          "reveal": "$$\\tan\\psi = \\frac{r}{dr/d\\theta} = \\frac{r}{r'}, \\qquad \\phi = \\theta + \\psi \\pmod{\\pi}$$ where $\\tan\\phi = dy/dx$."
+        },
+        {
+          "id": "PPCF8",
+          "type": "recall",
+          "ask": "Area enclosed by a single polar curve $r = f(\\theta)$ over a single non-overlapping interval $[\\alpha, \\beta]$",
+          "reveal": "$$A = \\frac{1}{2}\\int_{\\alpha}^{\\beta} r^2\\,d\\theta = \\frac{1}{2}\\int_{\\alpha}^{\\beta} [f(\\theta)]^2\\,d\\theta$$ in square units."
+        },
+        {
+          "id": "PPCF9",
+          "type": "recall",
+          "ask": "Area bounded between an outer polar curve $r_{\\text{outer}}(\\theta)$ and an inner polar curve $r_{\\text{inner}}(\\theta)$ on $[\\alpha, \\beta]$",
+          "reveal": "$$A = \\frac{1}{2}\\int_{\\alpha}^{\\beta} \\left(\\left[r_{\\text{outer}}(\\theta)\\right]^2 - \\left[r_{\\text{inner}}(\\theta)\\right]^2\\right)\\,d\\theta$$ valid when $0 \\le r_{\\text{inner}}(\\theta) \\le r_{\\text{outer}}(\\theta)$ on $[\\alpha, \\beta]$."
+        },
+        {
+          "id": "PPCF10",
+          "type": "recall",
+          "ask": "Polar arc-length differential $ds$ and total arc length $L$ of $r = f(\\theta)$ on $[\\alpha, \\beta]$",
+          "reveal": "$$ds = \\sqrt{r^2 + (r')^2}\\,d\\theta, \\qquad L = \\int_{\\alpha}^{\\beta} \\sqrt{r^2 + \\left(\\frac{dr}{d\\theta}\\right)^2}\\,d\\theta$$ in linear units for a single trace."
+        },
+        {
+          "id": "PPCF11",
+          "type": "recall",
+          "ask": "Surface area of revolution of a polar arc $r = f(\\theta)$ about the polar axis ($\\theta = 0$) and about $\\theta = \\pi/2$",
+          "reveal": "About $\\theta = 0$ ($r\\sin\\theta \\ge 0$): $$S_{\\theta=0} = \\int_{\\alpha}^{\\beta} 2\\pi(r\\sin\\theta)\\sqrt{r^2 + (r')^2}\\,d\\theta$$ About $\\theta = \\pi/2$ ($r\\cos\\theta \\ge 0$): $$S_{\\theta=\\pi/2} = \\int_{\\alpha}^{\\beta} 2\\pi(r\\cos\\theta)\\sqrt{r^2 + (r')^2}\\,d\\theta$$"
+        },
+        {
+          "id": "PPCF12",
+          "type": "recall",
+          "ask": "Closed-form board areas and perimeters for cardioid, odd/even roses, lemniscate, one cycloid arch, and astroid",
+          "reveal": "Cardioid $r=a(1\\pm\\cos\\theta)$: $A=\\frac{3}{2}\\pi a^2$, $L=8a$. Rose $r=a\\cos n\\theta$: $A=\\frac{1}{4}\\pi a^2$ ($n$ odd), $A=\\frac{1}{2}\\pi a^2$ ($n$ even). Lemniscate $r^2=a^2\\cos 2\\theta$: $A=a^2$. Cycloid (1 arch): $A=3\\pi a^2$, $L=8a$. Astroid: $A=\\frac{3}{8}\\pi a^2$, $L=6a$."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "PPCP1",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "pick": [
+                1,
+                2,
+                3
+              ]
+            },
+            "c": {
+              "pick": [
+                1,
+                2,
+                4,
+                5
+              ]
+            },
+            "b": {
+              "pick": [
+                1,
+                2,
+                3
+              ]
+            },
+            "d": {
+              "pick": [
+                2,
+                3,
+                4,
+                5,
+                6
+              ]
+            },
+            "t0": {
+              "pick": [
+                -3,
+                -2,
+                1,
+                2,
+                3
+              ]
+            }
+          },
+          "calc": {
+            "xdot": "2*a*t0",
+            "ydot": "3*b*t0^2 - d",
+            "xddot": "2*a",
+            "yddot": "6*b*t0",
+            "dydx": "ydot/xdot",
+            "d2ydx2": "(xdot*yddot - ydot*xddot)/(xdot^3)"
+          },
+          "ensure": [
+            "abs(xdot) >= 2",
+            "abs(dydx) > 0.05",
+            "abs(d2ydx2) > 0.02"
+          ],
+          "stem": "A plane curve is given parametrically by $x = {{a}}t^2 + {{c}}$ and $y = {{b}}t^3 - {{d}}t$. Evaluate its derivatives at $t = {{t0}}$.",
+          "parts": [
+            {
+              "ask": "Find the tangent slope $\\dfrac{dy}{dx}$ at $t = {{t0}}$.",
+              "hint": "$\\dot{x} = 2at$, $\\dot{y} = 3bt^2 - d$, and $dy/dx = \\dot{y}/\\dot{x}$.",
+              "work": "$\\dot{x} = 2({{a}})({{t0}}) = {{xdot}}$, $\\dot{y} = 3({{b}})({{t0}})^2 - {{d}} = {{ydot}}$, so $dy/dx = ({{ydot}})/({{xdot}}) = {{dydx:4}}$",
+              "answers": [
+                {
+                  "label": "dy/dx",
+                  "value": "dydx",
+                  "unit": "",
+                  "dp": 4,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the second derivative $\\dfrac{d^2y}{dx^2}$ at $t = {{t0}}$.",
+              "hint": "$\\dfrac{d^2y}{dx^2} = \\dfrac{\\dot{x}\\ddot{y} - \\dot{y}\\ddot{x}}{(\\dot{x})^3}$ (do not divide $\\ddot{y}$ by $\\ddot{x}$).",
+              "work": "$\\ddot{x} = {{xddot}}$, $\\ddot{y} = {{yddot}}$, so $d^2y/dx^2 = [({{xdot}})({{yddot}}) - ({{ydot}})({{xddot}})] / ({{xdot}})^3 = {{d2ydx2:4}}$",
+              "answers": [
+                {
+                  "label": "d2y/dx2",
+                  "value": "d2ydx2",
+                  "unit": "",
+                  "dp": 4,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PPCP2",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "pick": [
+                1,
+                2,
+                3
+              ]
+            },
+            "b": {
+              "min": 3,
+              "max": 9,
+              "step": 1
+            },
+            "T": {
+              "pick": [
+                1,
+                2,
+                3
+              ]
+            }
+          },
+          "calc": {
+            "Ix": "(3/8)*a^2*b*T^8",
+            "Iy": "(2/7)*a*b^2*T^7"
+          },
+          "ensure": [
+            "Ix > 1",
+            "Iy > 1"
+          ],
+          "stem": "A parametric path is defined by $x = {{a}}t^3$ and $y = {{b}}t^2$ for parameter values $t \\in [0, {{T}}]$.",
+          "parts": [
+            {
+              "ask": "Evaluate the parametric integral $\\displaystyle\\int_0^{{{T}}} xy\\,dx$ (with $t$-limits $0$ to ${{T}}$).",
+              "hint": "Substitute $dx = 3at^2\\,dt$, giving $3a^2 b\\int_0^T t^7\\,dt = \\frac{3}{8}a^2 b T^8$.",
+              "work": "$\\int_0^{{{T}}} ({{a}}t^3)({{b}}t^2)(3({{a}})t^2\\,dt) = \\frac{3}{8}({{a}})^2({{b}})({{T}})^8 = {{Ix:2}}$",
+              "answers": [
+                {
+                  "label": "I_x",
+                  "value": "Ix",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Evaluate the parametric integral $\\displaystyle\\int_0^{{{T}}} xy\\,dy$ (with $t$-limits $0$ to ${{T}}$).",
+              "hint": "Substitute $dy = 2bt\\,dt$, giving $2ab^2\\int_0^T t^6\\,dt = \\frac{2}{7}ab^2 T^7$.",
+              "work": "$\\int_0^{{{T}}} ({{a}}t^3)({{b}}t^2)(2({{b}})t\\,dt) = \\frac{2}{7}({{a}})({{b}})^2({{T}})^7 = {{Iy:2}}$",
+              "answers": [
+                {
+                  "label": "I_y",
+                  "value": "Iy",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PPCP3",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "min": 1.0,
+              "max": 12.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "A": "3*pi*a^2",
+            "L": "8*a",
+            "Sx": "(64/3)*pi*a^2"
+          },
+          "ensure": [
+            "A > 0",
+            "L > 0"
+          ],
+          "stem": "Consider one full arch of the cycloid $x = {{a:1}}(t - \\sin t)$, $y = {{a:1}}(1 - \\cos t)$ for $0 \\le t \\le 2\\pi$ (rolling radius $a = {{a:1}}$ units).",
+          "parts": [
+            {
+              "ask": "Find the area bounded by one arch and the $x$-axis (in square units).",
+              "hint": "$A = \\int_0^{2\\pi} y\\dot{x}\\,dt = a^2\\int_0^{2\\pi}(1 - \\cos t)^2\\,dt = 3\\pi a^2$.",
+              "work": "$A = 3\\pi({{a:1}})^2 = {{A:2}}\\text{ sq. units}$",
+              "answers": [
+                {
+                  "label": "A",
+                  "value": "A",
+                  "unit": "sq. units",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the arc length of one arch (in linear units).",
+              "hint": "$ds = 2a\\sin(t/2)\\,dt$ on $[0, 2\\pi]$, which integrates to $L = 8a$.",
+              "work": "$L = 8({{a:1}}) = {{L:2}}\\text{ units}$",
+              "answers": [
+                {
+                  "label": "L",
+                  "value": "L",
+                  "unit": "units",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the surface area generated when this arch is revolved about the $x$-axis (in square units).",
+              "hint": "$S_x = \\int_0^{2\\pi} 2\\pi y\\,ds = 8\\pi a^2\\int_0^{2\\pi}\\sin^3(t/2)\\,dt = \\frac{64}{3}\\pi a^2$.",
+              "work": "$S_x = \\frac{64}{3}\\pi({{a:1}})^2 = {{Sx:2}}\\text{ sq. units}$",
+              "answers": [
+                {
+                  "label": "S_x",
+                  "value": "Sx",
+                  "unit": "sq. units",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PPCP4",
+          "type": "numeric",
+          "vars": {
+            "k": {
+              "pick": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            "t1": {
+              "pick": [
+                -1,
+                0,
+                1
+              ]
+            },
+            "t2": {
+              "pick": [
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          },
+          "calc": {
+            "c": "1.5*k",
+            "u1": "t1 + 4",
+            "u2": "t2 + 4",
+            "F2": "u2*sqrt(u2^2 - 4) - 4*ln(u2 + sqrt(u2^2 - 4))",
+            "F1": "u1*sqrt(u1^2 - 4) - 4*ln(u1 + sqrt(u1^2 - 4))",
+            "L": "(3*k/2)*(F2 - F1)"
+          },
+          "ensure": [
+            "t2 > t1",
+            "L > 5"
+          ],
+          "stem": "A parametric curve is given by $x = {{k}}(2t + 3)^{3/2}$ and $y = {{c:1}}(3 + t)^2$ from $t = {{t1}}$ to $t = {{t2}}$.",
+          "parts": [
+            {
+              "ask": "Find the arc length $L$ of the curve over $[{{t1}}, {{t2}}]$.",
+              "hint": "Compute $\\dot{x} = 3k\\sqrt{2t+3}$ and $\\dot{y} = 3k(t+3)$, complete the square to $ds = 3k\\sqrt{(t+4)^2 - 4}\\,dt$, and let $u = t + 4$.",
+              "work": "With $u_1 = {{u1}}$ and $u_2 = {{u2}}$, $L = \\frac{3({{k}})}{2}\\left[u\\sqrt{u^2 - 4} - 4\\ln(u + \\sqrt{u^2 - 4})\\right]_{{{u1}}}^{{{u2}}} = {{L:2}}\\text{ units}$",
+              "answers": [
+                {
+                  "label": "L",
+                  "value": "L",
+                  "unit": "units",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PPCP5",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "pick": [
+                2,
+                3,
+                4,
+                5
+              ]
+            },
+            "b": {
+              "pick": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            "deg": {
+              "pick": [
+                30,
+                45,
+                90,
+                120,
+                135,
+                150
+              ]
+            }
+          },
+          "calc": {
+            "r": "a + b*cosd(deg)",
+            "rp": "-b*sind(deg)",
+            "dydth": "rp*sind(deg) + r*cosd(deg)",
+            "dxdth": "rp*cosd(deg) - r*sind(deg)",
+            "slope": "dydth/dxdth",
+            "tanpsi": "r/rp",
+            "psi_acute": "atan(abs(tanpsi))*180/pi"
+          },
+          "ensure": [
+            "r > 0.2",
+            "abs(dxdth) > 0.3",
+            "abs(rp) > 0.2"
+          ],
+          "stem": "Consider the polar curve $r = {{a}} + {{b}}\\cos\\theta$ evaluated at $\\theta = {{deg}}^\\circ$.",
+          "parts": [
+            {
+              "ask": "Find the tangent slope $\\dfrac{dy}{dx}$ at $\\theta = {{deg}}^\\circ$.",
+              "hint": "Use $r' = -b\\sin\\theta$ and $\\dfrac{dy}{dx} = \\dfrac{r'\\sin\\theta + r\\cos\\theta}{r'\\cos\\theta - r\\sin\\theta}$.",
+              "work": "$r = {{r:3}}$, $r' = {{rp:3}}$, $dy/d\\theta = {{dydth:3}}$, $dx/d\\theta = {{dxdth:3}}$, so $dy/dx = {{slope:3}}$",
+              "answers": [
+                {
+                  "label": "dy/dx",
+                  "value": "slope",
+                  "unit": "",
+                  "dp": 3,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the acute angle (in degrees) between the radius vector and the tangent line at $\\theta = {{deg}}^\\circ$.",
+              "hint": "Compute $\\tan\\psi = r/r'$, then take $\\arctan(|\\tan\\psi|)$ in degrees.",
+              "work": "$\\tan\\psi = ({{r:3}})/({{rp:3}}) = {{tanpsi:3}}$, so acute angle $= \\arctan(|{{tanpsi:3}}|) = {{psi_acute:2}}^\\circ$",
+              "answers": [
+                {
+                  "label": "psi_acute",
+                  "value": "psi_acute",
+                  "unit": "deg",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PPCP6",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "min": 2,
+              "max": 12,
+              "step": 1
+            },
+            "c": {
+              "min": 1.5,
+              "max": 8.0,
+              "step": 0.5
+            },
+            "k": {
+              "min": 2,
+              "max": 20,
+              "step": 1
+            }
+          },
+          "calc": {
+            "A_rose": "0.5*pi*a^2",
+            "A_circle": "0.5*pi*c^2",
+            "A_lemn": "k"
+          },
+          "ensure": [
+            "A_rose > 0",
+            "A_circle > 0"
+          ],
+          "stem": "Find the exact total area enclosed by three standard board-exam polar curves (paying close attention to single-trace periods).",
+          "parts": [
+            {
+              "ask": "Total area enclosed by the 4-petal rose $r = {{a}}\\cos 2\\theta$ (in sq. units).",
+              "hint": "For an even-$n$ rose $r = a\\cos n\\theta$, the full curve is traced once on $[0, 2\\pi]$ with total area $\\frac{1}{2}\\pi a^2$.",
+              "work": "$A = \\frac{1}{2}\\pi({{a}})^2 = {{A_rose:2}}\\text{ sq. units}$",
+              "answers": [
+                {
+                  "label": "A_rose",
+                  "value": "A_rose",
+                  "unit": "sq. units",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Total area enclosed by the off-center circle $r = {{c:1}}(\\sin\\theta + \\cos\\theta)$ (in sq. units).",
+              "hint": "This circle is traced once in a period of length $\\pi$ (not $2\\pi$), with diameter $c\\sqrt{2}$ and area $\\frac{1}{2}\\pi c^2$.",
+              "work": "$A = \\frac{1}{2}\\int_{-\\pi/4}^{3\\pi/4} ({{c:1}})^2(1 + \\sin 2\\theta)\\,d\\theta = \\frac{1}{2}\\pi({{c:1}})^2 = {{A_circle:2}}\\text{ sq. units}$",
+              "answers": [
+                {
+                  "label": "A_circle",
+                  "value": "A_circle",
+                  "unit": "sq. units",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Total area enclosed by both loops of the lemniscate $r^2 = {{k}}\\cos 2\\theta$ (in sq. units).",
+              "hint": "Two symmetric loops on $\\cos 2\\theta \\ge 0$ give $A = 4\\cdot\\frac{1}{2}\\int_0^{\\pi/4} k\\cos 2\\theta\\,d\\theta = k$.",
+              "work": "$A = 2({{k}})\\left[\\frac{\\sin 2\\theta}{2}\\right]_0^{\\pi/4} = {{A_lemn:2}}\\text{ sq. units}$",
+              "answers": [
+                {
+                  "label": "A_lemn",
+                  "value": "A_lemn",
+                  "unit": "sq. units",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PPCP7",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "min": 1.0,
+              "max": 8.0,
+              "step": 0.5
+            },
+            "d": {
+              "min": 2.0,
+              "max": 10.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "a3": "3*a",
+            "A_diff": "pi*a^2",
+            "A_common": "d^2*(pi/8 - 1/4)"
+          },
+          "ensure": [
+            "A_diff > 0",
+            "A_common > 0"
+          ],
+          "stem": "Compute the areas bounded by two classic pairs of intersecting polar curves.",
+          "parts": [
+            {
+              "ask": "Find the area inside the circle $r = {{a3:1}}\\cos\\theta$ and outside the cardioid $r = {{a:1}}(1 + \\cos\\theta)$ (in sq. units).",
+              "hint": "Intersections occur at $\\cos\\theta = 1/2$ ($\\theta = \\pm\\pi/3$). Integrate $2\\cdot\\frac{1}{2}\\int_0^{\\pi/3}[(3a\\cos\\theta)^2 - a^2(1+\\cos\\theta)^2]\\,d\\theta = \\pi a^2$.",
+              "work": "$A = a^2\\int_0^{\\pi/3}(3 + 4\\cos 2\\theta - 2\\cos\\theta)\\,d\\theta = \\pi({{a:1}})^2 = {{A_diff:3}}\\text{ sq. units}$",
+              "answers": [
+                {
+                  "label": "A_diff",
+                  "value": "A_diff",
+                  "unit": "sq. units",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the area common to the two circles $r = {{d:1}}\\sin\\theta$ and $r = {{d:1}}\\cos\\theta$ (in sq. units).",
+              "hint": "Split at $\\theta = \\pi/4$ and double the lower half: $A = 2\\cdot\\frac{1}{2}\\int_0^{\\pi/4}(d\\sin\\theta)^2\\,d\\theta = d^2(\\frac{\\pi}{8} - \\frac{1}{4})$.",
+              "work": "$A = ({{d:1}})^2\\left(\\frac{\\pi}{8} - \\frac{1}{4}\\right) = {{A_common:4}}\\text{ sq. units}$",
+              "answers": [
+                {
+                  "label": "A_common",
+                  "value": "A_common",
+                  "unit": "sq. units",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PPCP8",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "min": 1.5,
+              "max": 10.0,
+              "step": 0.5
+            },
+            "c": {
+              "pick": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            "k": {
+              "pick": [
+                0.5,
+                1.0,
+                1.5,
+                2.0
+              ]
+            }
+          },
+          "calc": {
+            "L_card": "8*a",
+            "L_spiral": "(c*sqrt(1 + k^2)/k)*(exp(k*pi/2) - 1)",
+            "S_card": "(32/5)*pi*a^2"
+          },
+          "ensure": [
+            "L_card > 0",
+            "L_spiral > 0",
+            "S_card > 0"
+          ],
+          "stem": "Evaluate the polar arc lengths and surface area of revolution for a cardioid and a logarithmic spiral.",
+          "parts": [
+            {
+              "ask": "Find the exact total perimeter of the cardioid $r = {{a:1}}(1 - \\sin\\theta)$ (in linear units).",
+              "hint": "Every cardioid $r = a(1 \\pm \\sin\\theta)$ or $a(1 \\pm \\cos\\theta)$ has exact perimeter $L = 8a$ (with no $\\pi$).",
+              "work": "$L = 8({{a:1}}) = {{L_card:2}}\\text{ units}$",
+              "answers": [
+                {
+                  "label": "L_card",
+                  "value": "L_card",
+                  "unit": "units",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the arc length of the logarithmic spiral $r = {{c}}e^{{{k:1}}\\theta}$ from $\\theta = 0$ to $\\theta = \\pi/2$ (in linear units).",
+              "hint": "Since $r' = kr$, $ds = r\\sqrt{1+k^2}\\,d\\theta$, giving $L = \\dfrac{c\\sqrt{1+k^2}}{k}(e^{k\\pi/2} - 1)$.",
+              "work": "$L = \\frac{{{c}}\\sqrt{1 + ({{k:1}})^2}}{{{k:1}}}\\left(e^{({{k:1}})\\pi/2} - 1\\right) = {{L_spiral:3}}\\text{ units}$",
+              "answers": [
+                {
+                  "label": "L_spiral",
+                  "value": "L_spiral",
+                  "unit": "units",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the surface area generated by revolving the cardioid $r = {{a:1}}(1 + \\cos\\theta)$ about the polar axis $\\theta = 0$ (in sq. units).",
+              "hint": "Integrate $2\\pi(r\\sin\\theta)\\,ds$ over the upper half $0 \\le \\theta \\le \\pi$ only, yielding $S = \\frac{32}{5}\\pi a^2$.",
+              "work": "$S = \\frac{32}{5}\\pi({{a:1}})^2 = {{S_card:2}}\\text{ sq. units}$",
+              "answers": [
+                {
+                  "label": "S_card",
+                  "value": "S_card",
+                  "unit": "sq. units",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "PPCT1",
+          "type": "recall",
+          "ask": "Parametric curve and orientation",
+          "reveal": "A plane curve given by $x = f(t)$ and $y = g(t)$ on $[\\alpha, \\beta]$; orientation is the direction the moving point travels as the parameter $t$ increases."
+        },
+        {
+          "id": "PPCT2",
+          "type": "recall",
+          "ask": "Newton's dot notation ($\\dot{x}, \\dot{y}, \\ddot{x}, \\ddot{y}$)",
+          "reveal": "Shorthand for parameter derivatives: $\\dot{x} = dx/dt$, $\\dot{y} = dy/dt$, $\\ddot{x} = d^2x/dt^2$, and $\\ddot{y} = d^2y/dt^2$."
+        },
+        {
+          "id": "PPCT3",
+          "type": "recall",
+          "ask": "Horizontal tangent vs. vertical tangent on a parametric curve",
+          "reveal": "A horizontal tangent occurs where $\\dot{y} = 0$ and $\\dot{x} \\neq 0$ ($dy/dx = 0$); a vertical tangent occurs where $\\dot{x} = 0$ and $\\dot{y} \\neq 0$ ($dx/dy = 0$)."
+        },
+        {
+          "id": "PPCT4",
+          "type": "recall",
+          "ask": "Singular point (cusp) on a parametric curve",
+          "reveal": "A parameter value $t_0$ where both $\\dot{x}(t_0) = 0$ and $\\dot{y}(t_0) = 0$, making $dy/dx$ take the $0/0$ indeterminate form that must be resolved via $\\lim_{t \\to t_0} \\dot{y}/\\dot{x}$."
+        },
+        {
+          "id": "PPCT5",
+          "type": "recall",
+          "ask": "Cycloid",
+          "reveal": "The curve $x = a(t - \\sin t)$, $y = a(1 - \\cos t)$ traced by a point on the rim of a circle of radius $a$ rolling along the $x$-axis without slipping; one arch ($[0, 2\\pi]$) has area $3\\pi a^2$ and length $8a$."
+        },
+        {
+          "id": "PPCT6",
+          "type": "recall",
+          "ask": "Astroid",
+          "reveal": "The four-cusped hypocycloid $x = a\\cos^3 t$, $y = a\\sin^3 t$ ($0 \\le t \\le 2\\pi$) with total perimeter $6a$ and enclosed area $\\frac{3}{8}\\pi a^2$."
+        },
+        {
+          "id": "PPCT7",
+          "type": "recall",
+          "ask": "Radius-tangent angle ($\\psi$)",
+          "reveal": "The counterclockwise angle from the extended polar radius ray to the tangent line at $(r, \\theta)$, given by $\\tan\\psi = r/r'$ and related to the tangent inclination by $\\phi = \\theta + \\psi$."
+        },
+        {
+          "id": "PPCT8",
+          "type": "recall",
+          "ask": "Tangent at the pole",
+          "reveal": "A ray $\\theta = \\theta_0$ where $r(\\theta_0) = 0$ and $r'(\\theta_0) \\neq 0$, which is tangent to the polar curve at the origin with slope $\\tan\\theta_0$."
+        },
+        {
+          "id": "PPCT9",
+          "type": "recall",
+          "ask": "Minimum tracing period",
+          "reveal": "The shortest angular interval that traces a closed polar curve exactly once without overlap ($\\pi$ for circles through the pole and odd-$n$ roses; $2\\pi$ for cardioids, limacons, and even-$n$ roses)."
+        },
+        {
+          "id": "PPCT10",
+          "type": "recall",
+          "ask": "Lemniscate of Bernoulli",
+          "reveal": "The figure-eight two-loop polar curve $r^2 = a^2\\cos 2\\theta$ or $r^2 = a^2\\sin 2\\theta$, defined only where the right side is nonnegative, with total enclosed area $a^2$ (no $\\pi$)."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "PPCC1",
+          "type": "recall",
+          "ask": "Why is $d^2y/dx^2$ NOT equal to $\\ddot{y}/\\ddot{x}$ for a parametric curve?",
+          "reveal": "Because $d^2y/dx^2 = \\frac{d}{dx}(dy/dx)$ requires differentiating the quotient $\\dot{y}/\\dot{x}$ with respect to $t$ and multiplying by the chain-rule factor $dt/dx = 1/\\dot{x}$, producing $(\\dot{x}\\ddot{y} - \\dot{y}\\ddot{x})/(\\dot{x})^3$."
+        },
+        {
+          "id": "PPCC2",
+          "type": "recall",
+          "ask": "At $\\theta = \\pi$ on the cardioid $r = 2(1 + \\cos\\theta)$, both $dx/d\\theta = 0$ and $dy/d\\theta = 0$. Does the curve have no tangent, a vertical tangent, or a horizontal tangent there?",
+          "reveal": "It has a horizontal cusp tangent ($y = 0$). When both derivatives vanish, $dy/dx$ is $0/0$ and L'Hopital's rule gives $\\lim_{\\theta \\to \\pi} dy/dx = 0$."
+        },
+        {
+          "id": "PPCC3",
+          "type": "recall",
+          "ask": "Why does $\\int_0^{\\pi} y(t)\\dot{x}(t)\\,dt$ return a negative number for the upper half of the ellipse $x = a\\cos t$, $y = b\\sin t$?",
+          "reveal": "As $t$ runs from $0$ to $\\pi$, $x$ moves right-to-left from $+a$ to $-a$ so $\\dot{x} = -a\\sin t < 0$. Swap the limits to $[\\pi, 0]$ or take the absolute value to get positive area."
+        },
+        {
+          "id": "PPCC4",
+          "type": "recall",
+          "ask": "Why is $dr/d\\theta$ not the slope of a polar tangent line, and what happens geometrically when $r'(\\theta) = 0$ with $r(\\theta) \\neq 0$?",
+          "reveal": "$r' = dr/d\\theta$ measures how fast radius changes with angle, not $dy/dx$. When $r' = 0$ and $r \\neq 0$ (such as a petal tip or a circle $r = a$), $\\tan\\psi = r/r' \\to \\infty$, so $\\psi = 90^\\circ$ and the tangent is perpendicular to the radius vector."
+        },
+        {
+          "id": "PPCC5",
+          "type": "recall",
+          "ask": "What error occurs if you integrate $\\frac{1}{2}\\int_0^{2\\pi} r^2\\,d\\theta$ for $r = 2(\\sin\\theta + \\cos\\theta)$ or the 3-petal rose $r = 6\\sin 3\\theta$?",
+          "reveal": "Both curves complete one full trace in an interval of length $\\pi$, so integrating over $[0, 2\\pi]$ traces every point twice and doubles the true area ($4\\pi$ instead of $2\\pi$, and $18\\pi$ instead of $9\\pi$)."
+        },
+        {
+          "id": "PPCC6",
+          "type": "recall",
+          "ask": "Why is solving $r_1(\\theta) = r_2(\\theta)$ alone not enough to find all intersection points between two polar curves?",
+          "reveal": "Both curves can pass through the pole $r = 0$ at different angles (for example, $r = 2\\sin\\theta$ hits the pole at $\\theta = 0$ while $r = 2\\cos\\theta$ hits it at $\\theta = \\pi/2$). Always check $r_1 = 0$ and $r_2 = 0$ separately."
+        },
+        {
+          "id": "PPCC7",
+          "type": "recall",
+          "ask": "What happens if you drop the absolute-value bars in $ds = 3a|\\sin t\\cos t|\\,dt$ for the astroid on $[0, 2\\pi]$, and why does cardioid perimeter have no $\\pi$?",
+          "reveal": "Dropping absolute-value bars gives $0$ because $\\sin t\\cos t$ alternates signs across quadrants; you must split at zeros or use symmetry ($L = 6a$). For a cardioid, $ds = 2a|\\cos(\\theta/2)|\\,d\\theta$ integrates to $\\sin(\\theta/2)$ evaluated at $0$ and $\\pi/2$, yielding an exact integer multiple $8a$ with no $\\pi$."
+        },
+        {
+          "id": "PPCC8",
+          "type": "recall",
+          "ask": "Why must you integrate over only one half of a symmetric closed polar curve (such as $0 \\le \\theta \\le \\pi$ for $r = a(1 + \\cos\\theta)$ about $\\theta = 0$) when finding surface area of revolution?",
+          "reveal": "Revolving the upper half already sweeps out the entire closed 3D surface once. Integrating over $[0, 2\\pi]$ either double-counts the surface or cancels to zero when signed $y = r\\sin\\theta$ turns negative in the lower half-plane."
+        }
+      ]
+    }
+  ]
+}

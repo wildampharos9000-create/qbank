@@ -1,0 +1,1128 @@
+{
+  "id": "vib-multi-dof-modal-analysis-tuned",
+  "title": "Multi-DOF Modal Analysis, Tuned Vibration Absorbers, and Machinery Fault Diagnostics",
+  "lesson": "Multi-DOF Modal Analysis, Tuned Vibration Absorbers, and Machinery Fault Diagnostics",
+  "subject": "Vibration Engineering",
+  "reviewer": "Multi-DOF Modal Analysis, Tuned Vibration Absorbers, and Machinery Fault Diagnostics - Reviewer",
+  "solvingGuide": "## Spot it\n- **2-DOF natural frequencies & modes:** Two masses/springs, bounce-pitch skid, or 2- to 3-rotor torsional shaft; asks for $\\omega_1, \\omega_2$, mode shapes, or nodal points.\n- **Modal decoupling:** Given $[M]$, $[K]$, and initial conditions $\\mathbf{x}(0), \\dot{\\mathbf{x}}(0)$; asks for $[P]$, $q_i(0)$, or $x_1(t), x_2(t)$.\n- **Rayleigh damping / Holzer:** Given $\\zeta_1, \\zeta_2$ at $\\omega_1, \\omega_2$ (asks for $\\alpha, \\beta, \\zeta_3$) or multi-disk shaft inertias and torsional stiffnesses (Holzer residual torque $T_n = 0$).\n- **Frahm vs. Den Hartog absorber:** Constant-speed machine (Frahm: $\\omega_a = \\omega_{\\text{op}}$, stroke $|X_a|$, split peaks) vs. variable-speed/broadband machine (Den Hartog: $f_{\\text{opt}}, \\zeta_{\\text{opt}}, c_{a,\\text{opt}}, X_{1,\\max}$).\n- **FFT, ISO 20816-3 & fault ID:** Given $F_{\\max}, N_{\\text{lines}}$, peak velocity lines, gear tooth counts $Z_1, Z_2$, or bearing geometry ($n_b, d_b, D_p, \\phi$).\n\n## 3-Minute Steps\n1. **2-DOF & modal:** Form symmetric $[M]$ and $[K]$, expand $\\det([K] - \\omega^2[M]) = 0$ for $\\lambda = \\omega^2$, take square roots, substitute into row 1 for mode ratios, normalize by $\\sqrt{\\mathbf{X}^T[M]\\mathbf{X}}$, and project $\\mathbf{q}(0) = [P]^T[M]\\mathbf{x}(0)$.\n2. **Rayleigh damping:** Solve $\\beta = \\frac{2(\\zeta_2\\omega_2 - \\zeta_1\\omega_1)}{\\omega_2^2 - \\omega_1^2}$ and $\\alpha = 2\\omega_1\\zeta_1 - \\beta\\omega_1^2$, then evaluate $\\zeta_3 = \\frac{\\alpha}{2\\omega_3} + \\frac{\\beta\\omega_3}{2}$.\n3. **Frahm absorber:** Set $\\omega_a = \\omega_{\\text{op}} = 2\\pi N/60$, $m_a = \\mu m_1$, $k_a = m_a\\omega_{\\text{op}}^2$, $|X_a| = F_0/k_a = \\delta_{\\text{st}}/\\mu$, and split peaks $r_{1,2}^2 = (1 + \\mu/2) \\mp \\sqrt{\\mu + \\mu^2/4}$.\n4. **Den Hartog absorber:** Set $f_{\\text{opt}} = 1/(1+\\mu)$, $k_{a,\\text{opt}} = m_a(f_{\\text{opt}}\\omega_1)^2$, $\\zeta_{\\text{opt}} = \\sqrt{3\\mu/[8(1+\\mu)^3]}$, $c_{a,\\text{opt}} = 2\\zeta_{\\text{opt}}m_a\\omega_1$, and $X_{1,\\max} = \\delta_{\\text{st}}\\sqrt{1 + 2/\\mu}$.\n5. **FFT & diagnostics:** Compute $\\Delta f = F_{\\max}/N_{\\text{lines}} = 1/T$, $f_s = 2.56 F_{\\max}$, $v_{\\text{rms}} = \\sqrt{\\sum (v_{\\text{pk},k}/\\sqrt{2})^2}$, $\\text{GMF} = Z_1 f_{\\text{in}}$, and bearing FTF, BPFO, BPFI, BSF.\n\n## Traps\n- Forgetting to take the square root of $\\lambda = \\omega^2$, or plugging $f$ (Hz) instead of $\\omega$ (rad/s) into Rayleigh damping or $k_a = m_a\\omega^2$.\n- Dropping $[M]$ in $\\mathbf{q}(0) = [P]^T[M]\\mathbf{x}(0)$ or checking ordinary dot-product orthogonality instead of $[M]$-orthogonality.\n- Mixing Den Hartog conventions: $\\zeta_{\\text{opt}} = \\sqrt{3\\mu/[8(1+\\mu)^3]}$ multiplies $\\omega_1$, whereas $\\zeta_{a,\\text{opt}} = \\sqrt{3\\mu/[8(1+\\mu)]}$ multiplies $\\omega_{a,\\text{opt}}$.\n- Comparing zero-to-peak velocity directly to ISO 20816-3 broadband RMS limits, or using $2 F_{\\max}$ instead of $2.56 F_{\\max}$ for industrial FFT sampling rate.\n- Confusing Frahm zero-to-peak stroke $|X_a|$ with peak-to-peak travel $2|X_a|$, or blaming the wrong gear from GMF sidebands ($\\pm f_{\\text{in}}$ vs. $\\pm f_{\\text{out}}$).\n\n## Sanity check\n- 2-DOF modes satisfy $(\\mathbf{X}^{(1)})^T[M]\\mathbf{X}^{(2)} = 0$; Frahm split peaks satisfy $r_1 r_2 = 1$; Den Hartog $k_{a,\\text{opt}} < m_a\\omega_1^2$; bearing frequencies satisfy $\\text{BPFO} + \\text{BPFI} = n_b f_r$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "MD1F1",
+          "type": "recall",
+          "ask": "Matrix equation of motion for a damped MDOF system and the undamped generalized eigenvalue problem",
+          "reveal": "$$[M]\\ddot{\\mathbf{x}} + [C]\\dot{\\mathbf{x}} + [K]\\mathbf{x} = \\mathbf{F}(t), \\qquad ([K] - \\omega^2[M])\\mathbf{X} = \\mathbf{0}, \\qquad \\det([K] - \\omega^2[M]) = 0$$ with $[M]$ in kg, $[C]$ in $\\text{N}\\cdot\\text{s/m}$, $[K]$ in $\\text{N/m}$, and $\\omega$ in rad/s."
+        },
+        {
+          "id": "MD1F2",
+          "type": "recall",
+          "ask": "Lagrange's equations with Rayleigh's dissipation function $\\mathcal{D}$ and quadratic forms for $T$, $V$, and $\\mathcal{D}$",
+          "reveal": "$$\\frac{d}{dt}\\!\\left(\\frac{\\partial T}{\\partial \\dot{q}_i}\\right) - \\frac{\\partial T}{\\partial q_i} + \\frac{\\partial \\mathcal{D}}{\\partial \\dot{q}_i} + \\frac{\\partial V}{\\partial q_i} = Q_i$$ with $T = \\frac{1}{2}\\dot{\\mathbf{q}}^T[M]\\dot{\\mathbf{q}}$, $V = \\frac{1}{2}\\mathbf{q}^T[K]\\mathbf{q}$, and $\\mathcal{D} = \\frac{1}{2}\\dot{\\mathbf{q}}^T[C]\\dot{\\mathbf{q}}$."
+        },
+        {
+          "id": "MD1F3",
+          "type": "recall",
+          "ask": "Modal orthogonality, $M$-orthonormal modal matrix $[P]$, and modal initial conditions $\\mathbf{q}(0)$ and $\\dot{\\mathbf{q}}(0)$",
+          "reveal": "$$(\\mathbf{X}^{(j)})^T[M]\\mathbf{X}^{(i)} = 0, \\quad \\mathbf{P}^{(i)} = \\frac{\\mathbf{X}^{(i)}}{\\sqrt{(\\mathbf{X}^{(i)})^T[M]\\mathbf{X}^{(i)}}}, \\quad [P]^T[M][P] = [I], \\quad [P]^T[K][P] = [\\Lambda]$$ and $\\mathbf{q}(0) = [P]^T[M]\\mathbf{x}(0)$, $\\dot{\\mathbf{q}}(0) = [P]^T[M]\\dot{\\mathbf{x}}(0)$ with $\\mathbf{x}(t) = [P]\\mathbf{q}(t)$."
+        },
+        {
+          "id": "MD1F4",
+          "type": "recall",
+          "ask": "Natural frequencies and elastic mode-shape ratio of a free-free 2-rotor torsional shaft ($J_1, J_2, k_t$)",
+          "reveal": "$$\\omega_1 = 0 \\text{ (rigid-body mode)}, \\qquad \\omega_2 = \\sqrt{k_t\\!\\left(\\frac{1}{J_1} + \\frac{1}{J_2}\\right)}, \\qquad \\frac{\\Theta_2}{\\Theta_1} = -\\frac{J_1}{J_2}$$ with $J_i$ in $\\text{kg}\\cdot\\text{m}^2$ and $k_t$ in $\\text{N}\\cdot\\text{m/rad}$."
+        },
+        {
+          "id": "MD1F5",
+          "type": "recall",
+          "ask": "Modal superposition formula for the MDOF receptance (FRF) matrix entry $H_{rs}(\\omega)$",
+          "reveal": "$$H_{rs}(\\omega) = \\frac{\\bar{X}_r}{F_{0s}} = \\sum_{i=1}^{n} \\frac{P_{ri} P_{si}}{(\\omega_i^2 - \\omega^2) + j(2\\zeta_i\\omega_i\\omega)}$$ in $\\text{m/N}$, where $r = s$ is a driving-point FRF and $r \\neq s$ is a transfer FRF."
+        },
+        {
+          "id": "MD1F6",
+          "type": "recall",
+          "ask": "Rayleigh proportional damping matrix $[C]$, modal damping ratio $\\zeta_i$, and minimum damping $\\zeta_{\\min}$",
+          "reveal": "$$[C] = \\alpha[M] + \\beta[K], \\qquad \\zeta_i = \\frac{\\alpha}{2\\omega_i} + \\frac{\\beta\\omega_i}{2}, \\qquad \\zeta_{\\min} = \\sqrt{\\alpha\\beta} \\text{ at } \\omega = \\sqrt{\\frac{\\alpha}{\\beta}}$$ with $\\alpha$ in $\\text{s}^{-1}$ and $\\beta$ in s."
+        },
+        {
+          "id": "MD1F7",
+          "type": "recall",
+          "ask": "Holzer's torsional tabulation recurrence equations and the free-free shaft boundary condition",
+          "reveal": "$$T_i = T_{i-1} + J_i\\omega^2\\theta_i, \\qquad \\theta_{i+1} = \\theta_i - \\frac{T_i}{k_{ti}}$$ starting with $\\theta_1 = 1\\text{ rad}$ and $T_0 = 0$; for a free-free shaft, an exact natural frequency satisfies $T_n(\\omega) = 0$."
+        },
+        {
+          "id": "MD1F8",
+          "type": "recall",
+          "ask": "Undamped Frahm dynamic vibration absorber tuning condition, steady-state stroke $|X_a|$, and minimum sizing formulas",
+          "reveal": "$$\\omega_a = \\sqrt{\\frac{k_a}{m_a}} = \\omega_{\\text{op}}, \\qquad X_a = -\\frac{F_0}{k_a} = -\\frac{\\delta_{\\text{st}}}{\\mu}, \\qquad k_{a,\\min} = \\frac{F_0}{|X_a|_{\\max}}, \\quad m_{a,\\min} = \\frac{k_{a,\\min}}{\\omega_{\\text{op}}^2}$$ where $\\mu = m_a/m_1$ and $\\delta_{\\text{st}} = F_0/k_1$."
+        },
+        {
+          "id": "MD1F9",
+          "type": "recall",
+          "ask": "Split-peak natural frequency ratios $\\Omega_{1,2}/\\omega_1$ for an undamped Frahm absorber tuned to $\\omega_a = \\omega_1$",
+          "reveal": "$$\\left(\\frac{\\Omega_{1,2}}{\\omega_1}\\right)^2 = \\left(1 + \\frac{\\mu}{2}\\right) \\mp \\sqrt{\\mu + \\frac{\\mu^2}{4}}$$ satisfying the identity $(\\Omega_1/\\omega_1)(\\Omega_2/\\omega_1) = 1$."
+        },
+        {
+          "id": "MD1F10",
+          "type": "recall",
+          "ask": "Den Hartog optimal damped absorber tuning ratio $f_{\\text{opt}}$, optimal damping ratio $\\zeta_{\\text{opt}}$, damper $c_{a,\\text{opt}}$, and peak amplification",
+          "reveal": "$$f_{\\text{opt}} = \\frac{1}{1+\\mu}, \\quad \\zeta_{\\text{opt}} = \\sqrt{\\frac{3\\mu}{8(1+\\mu)^3}}, \\quad c_{a,\\text{opt}} = 2\\zeta_{\\text{opt}}m_a\\omega_1, \\quad \\left|\\frac{X_1}{\\delta_{\\text{st}}}\\right|_{\\max} = \\sqrt{1 + \\frac{2}{\\mu}}$$ (in absorber-referenced form, $\\zeta_{a,\\text{opt}} = \\sqrt{3\\mu/[8(1+\\mu)]}$ with $c_{a,\\text{opt}} = 2\\zeta_{a,\\text{opt}}m_a\\omega_{a,\\text{opt}}$)."
+        },
+        {
+          "id": "MD1F11",
+          "type": "recall",
+          "ask": "Centrifugal pendulum vibration absorber (CPVA) natural frequency $\\omega_p$ and geometric tuning condition for engine order $n$",
+          "reveal": "$$\\omega_p = \\Omega\\sqrt{\\frac{R}{L}}, \\qquad \\frac{R}{L} = n^2$$ where $\\Omega$ is shaft speed (rad/s), $R$ is hinge radius (m), and $L$ is pendulum length (m)."
+        },
+        {
+          "id": "MD1F12",
+          "type": "recall",
+          "ask": "FFT setup equations ($\\Delta f, T, f_s, N$), harmonic velocity-displacement relations, and Parseval broadband RMS velocity",
+          "reveal": "$$\\Delta f = \\frac{F_{\\max}}{N_{\\text{lines}}} = \\frac{1}{T}, \\quad f_s = 2.56 F_{\\max}, \\quad N = 2.56 N_{\\text{lines}}$$ and $v_{\\text{pk}} = \\omega x_{\\text{pk}} = \\frac{\\omega}{2}x_{\\text{pp}}$, $v_{\\text{rms}} = \\frac{v_{\\text{pk}}}{\\sqrt{2}}$, $v_{\\text{rms,total}} = \\sqrt{\\sum v_{\\text{rms},k}^2}$."
+        },
+        {
+          "id": "MD1F13",
+          "type": "recall",
+          "ask": "Gear mesh frequency (GMF), hunting tooth frequency ($f_{\\text{HT}}$), and AC induction motor pole-pass frequency ($f_{pp}$)",
+          "reveal": "$$\\text{GMF} = Z_1 f_{\\text{in}} = Z_2 f_{\\text{out}}, \\qquad f_{\\text{HT}} = \\frac{\\text{GMF}\\cdot\\gcd(Z_1, Z_2)}{Z_1 Z_2}, \\qquad f_{pp} = p\\,s\\,f_L$$ where $s = (N_s - N)/N_s$ and $N_s = 120 f_L / p$."
+        },
+        {
+          "id": "MD1F14",
+          "type": "recall",
+          "ask": "Rolling-element bearing kinematic defect frequencies (FTF, BPFO, BPFI, BSF) and their exact sum identity",
+          "reveal": "$$\\text{FTF} = \\frac{f_r}{2}(1 - \\gamma), \\quad \\text{BPFO} = n_b\\,\\text{FTF}, \\quad \\text{BPFI} = \\frac{n_b f_r}{2}(1 + \\gamma), \\quad \\text{BSF} = \\frac{D_p f_r}{2 d_b}(1 - \\gamma^2)$$ where $\\gamma = \\frac{d_b}{D_p}\\cos\\phi$; exact sum check: $\\text{BPFO} + \\text{BPFI} = n_b f_r$."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "MD1P1",
+          "type": "numeric",
+          "vars": {
+            "m": {
+              "min": 800,
+              "max": 1800,
+              "step": 100
+            },
+            "JG": {
+              "min": 300,
+              "max": 750,
+              "step": 50
+            },
+            "k1": {
+              "min": 120,
+              "max": 260,
+              "step": 20
+            },
+            "k2": {
+              "min": 180,
+              "max": 340,
+              "step": 20
+            },
+            "l1": {
+              "min": 0.6,
+              "max": 1.1,
+              "step": 0.1
+            },
+            "l2": {
+              "min": 0.8,
+              "max": 1.3,
+              "step": 0.1
+            }
+          },
+          "calc": {
+            "kxx": "k1 + k2",
+            "kxt": "k2*l2 - k1*l1",
+            "ktt": "k1*l1^2 + k2*l2^2",
+            "a11": "kxx*1000/m",
+            "a22": "ktt*1000/JG",
+            "c_term": "(kxt*1000)^2/(m*JG)",
+            "b_quad": "a11 + a22",
+            "disc": "b_quad^2 - 4*(a11*a22 - c_term)",
+            "lam1": "(b_quad - sqrt(disc))/2",
+            "lam2": "(b_quad + sqrt(disc))/2",
+            "w1": "sqrt(lam1)",
+            "w2": "sqrt(lam2)",
+            "f1": "w1/(2*pi)",
+            "f2": "w2/(2*pi)",
+            "ratio1": "-(kxx*1000 - m*lam1)/(kxt*1000)",
+            "s_node1": "-1/ratio1"
+          },
+          "ensure": [
+            "kxt > 25",
+            "disc > 10000",
+            "lam1 > 20",
+            "w2 - w1 > 3",
+            "abs(ratio1) > 0.15",
+            "s_node1 > 0.5",
+            "s_node1 < 10"
+          ],
+          "stem": "A rigid compressor skid has mass $m = {{m}}$ kg and centroidal pitch inertia $J_G = {{JG}}$ $\\text{kg}\\cdot\\text{m}^2$. It rests on a front isolator bank of stiffness $k_1 = {{k1}}$ kN/m at $\\ell_1 = {{l1:2}}$ m ahead of the CG and a rear isolator bank of stiffness $k_2 = {{k2}}$ kN/m at $\\ell_2 = {{l2:2}}$ m behind the CG (positive $x$ upward, positive $\\theta$ lifting the rear end).",
+          "parts": [
+            {
+              "ask": "Find the stiffness matrix entries $k_{xx}$ (kN/m), $k_{x\\theta}$ (kN), and $k_{\\theta\\theta}$ ($\\text{kN}\\cdot\\text{m/rad}$).",
+              "hint": "$k_{xx} = k_1 + k_2$, $k_{x\\theta} = k_2\\ell_2 - k_1\\ell_1$, $k_{\\theta\\theta} = k_1\\ell_1^2 + k_2\\ell_2^2$.",
+              "work": "$k_{xx} = {{k1}} + {{k2}} = {{kxx:1}}\\text{ kN/m}$; $k_{x\\theta} = ({{k2}})({{l2:2}}) - ({{k1}})({{l1:2}}) = {{kxt:1}}\\text{ kN}$; $k_{\\theta\\theta} = ({{k1}})({{l1:2}})^2 + ({{k2}})({{l2:2}})^2 = {{ktt:1}}\\text{ kN}\\cdot\\text{m/rad}$.",
+              "answers": [
+                {
+                  "label": "k_xx",
+                  "value": "kxx",
+                  "unit": "kN/m",
+                  "dp": 1
+                },
+                {
+                  "label": "k_xtheta",
+                  "value": "kxt",
+                  "unit": "kN",
+                  "dp": 1
+                },
+                {
+                  "label": "k_thetatheta",
+                  "value": "ktt",
+                  "unit": "kN*m/rad",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the two natural frequencies $\\omega_1$ and $\\omega_2$ in rad/s.",
+              "hint": "Solve $\\lambda^2 - (k_{xx}/m + k_{\\theta\\theta}/J_G)\\lambda + (k_{xx}k_{\\theta\\theta} - k_{x\\theta}^2)/(m J_G) = 0$ in SI units, then take $\\omega = \\sqrt{\\lambda}$.",
+              "work": "$\\lambda_1 = {{lam1:2}}\\text{ rad}^2/\\text{s}^2 \\Rightarrow \\omega_1 = {{w1:2}}\\text{ rad/s}$; $\\lambda_2 = {{lam2:2}}\\text{ rad}^2/\\text{s}^2 \\Rightarrow \\omega_2 = {{w2:2}}\\text{ rad/s}$.",
+              "answers": [
+                {
+                  "label": "omega_1",
+                  "value": "w1",
+                  "unit": "rad/s",
+                  "dp": 2
+                },
+                {
+                  "label": "omega_2",
+                  "value": "w2",
+                  "unit": "rad/s",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "For Mode 1, find the pitch-to-bounce ratio $\\Theta_1/X_1$ (rad/m) and the nodal point position $s_{\\text{node},1} = -X_1/\\Theta_1$ (m behind CG).",
+              "hint": "From row 1: $\\Theta_1/X_1 = -(k_{xx} - m\\omega_1^2)/k_{x\\theta}$ (using N and m), and $s_{\\text{node},1} = -X_1/\\Theta_1$.",
+              "work": "$\\Theta_1/X_1 = -({{kxx:1}}\\times 10^3 - {{m}}\\cdot{{lam1:2}})/({{kxt:1}}\\times 10^3) = {{ratio1:3}}\\text{ rad/m}$; $s_{\\text{node},1} = -1/({{ratio1:3}}) = {{s_node1:2}}\\text{ m}$.",
+              "answers": [
+                {
+                  "label": "Theta_1/X_1",
+                  "value": "ratio1",
+                  "unit": "rad/m",
+                  "dp": 3,
+                  "neg": true
+                },
+                {
+                  "label": "s_node,1",
+                  "value": "s_node1",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MD1P2",
+          "type": "numeric",
+          "vars": {
+            "m1": {
+              "min": 1.5,
+              "max": 4.0,
+              "step": 0.5
+            },
+            "m2": {
+              "min": 3.0,
+              "max": 7.0,
+              "step": 0.5
+            },
+            "k1": {
+              "min": 8,
+              "max": 24,
+              "step": 2
+            },
+            "k2": {
+              "min": 14,
+              "max": 36,
+              "step": 2
+            },
+            "k3": {
+              "min": 4,
+              "max": 16,
+              "step": 2
+            },
+            "x10": {
+              "min": 0.05,
+              "max": 0.25,
+              "step": 0.05
+            },
+            "v20": {
+              "min": 2.0,
+              "max": 8.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "K11": "k1 + k2",
+            "K22": "k2 + k3",
+            "a11": "K11/m1",
+            "a22": "K22/m2",
+            "b_quad": "a11 + a22",
+            "c_quad": "(K11*K22 - k2^2)/(m1*m2)",
+            "disc": "b_quad^2 - 4*c_quad",
+            "lam1": "(b_quad - sqrt(disc))/2",
+            "lam2": "(b_quad + sqrt(disc))/2",
+            "w1": "sqrt(lam1)",
+            "w2": "sqrt(lam2)",
+            "r1": "(K11 - m1*lam1)/k2",
+            "M1": "m1 + m2*r1^2",
+            "P11": "1/sqrt(M1)",
+            "P21": "r1/sqrt(M1)",
+            "q10": "P11*m1*x10",
+            "qd10": "P21*m2*v20"
+          },
+          "ensure": [
+            "disc > 25",
+            "lam1 > 0.5",
+            "w2 - w1 > 1.0",
+            "r1 > 0.2"
+          ],
+          "stem": "Two masses $m_1 = {{m1:1}}$ kg and $m_2 = {{m2:1}}$ kg are connected in series between fixed walls by springs $k_1 = {{k1}}$ N/m (wall to $m_1$), $k_2 = {{k2}}$ N/m (between $m_1$ and $m_2$), and $k_3 = {{k3}}$ N/m ($m_2$ to wall). Initial conditions are $x_1(0) = {{x10:2}}$ m, $x_2(0) = 0$, $\\dot{x}_1(0) = 0$, and $\\dot{x}_2(0) = {{v20:1}}$ m/s.",
+          "parts": [
+            {
+              "ask": "Find the two natural frequencies $\\omega_1$ and $\\omega_2$ in rad/s.",
+              "hint": "$K_{11} = k_1 + k_2$, $K_{22} = k_2 + k_3$, $K_{12} = -k_2$. Solve $\\det([K] - \\omega^2[M]) = 0$.",
+              "work": "$K_{11} = {{K11}}$, $K_{22} = {{K22}}$; $\\omega_1^2 = {{lam1:4}} \\Rightarrow \\omega_1 = {{w1:3}}\\text{ rad/s}$; $\\omega_2^2 = {{lam2:4}} \\Rightarrow \\omega_2 = {{w2:3}}\\text{ rad/s}$.",
+              "answers": [
+                {
+                  "label": "omega_1",
+                  "value": "w1",
+                  "unit": "rad/s",
+                  "dp": 3
+                },
+                {
+                  "label": "omega_2",
+                  "value": "w2",
+                  "unit": "rad/s",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the Mode 1 amplitude ratio $r_1 = X_2^{(1)}/X_1^{(1)}$ and the first $M$-orthonormal mode vector entries $P_{11}$ and $P_{21}$ (in $\\text{kg}^{-1/2}$, with $P_{11} > 0$).",
+              "hint": "$r_1 = (K_{11} - m_1\\omega_1^2)/k_2$, generalized mass $M_1 = m_1 + m_2 r_1^2$, and $\\mathbf{P}^{(1)} = \\{1, r_1\\}^T / \\sqrt{M_1}$.",
+              "work": "$r_1 = ({{K11}} - {{m1:1}}\\cdot{{lam1:4}})/{{k2}} = {{r1:4}}$; $M_1 = {{M1:4}}\\text{ kg}$; $P_{11} = {{P11:4}}$, $P_{21} = {{P21:4}}\\text{ kg}^{-1/2}$.",
+              "answers": [
+                {
+                  "label": "r_1",
+                  "value": "r1",
+                  "unit": "",
+                  "dp": 4
+                },
+                {
+                  "label": "P_11",
+                  "value": "P11",
+                  "unit": "kg^(-1/2)",
+                  "dp": 4
+                },
+                {
+                  "label": "P_21",
+                  "value": "P21",
+                  "unit": "kg^(-1/2)",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Using $\\mathbf{q}(0) = [P]^T[M]\\mathbf{x}(0)$ and $\\dot{\\mathbf{q}}(0) = [P]^T[M]\\dot{\\mathbf{x}}(0)$, find Mode 1 initial modal displacement $q_1(0)$ and initial modal velocity $\\dot{q}_1(0)$.",
+              "hint": "$q_1(0) = P_{11} m_1 x_1(0)$ and $\\dot{q}_1(0) = P_{21} m_2 \\dot{x}_2(0)$ since $x_2(0) = 0$ and $\\dot{x}_1(0) = 0$.",
+              "work": "$q_1(0) = ({{P11:4}})({{m1:1}})({{x10:2}}) = {{q10:4}}\\text{ kg}^{1/2}\\cdot\\text{m}$; $\\dot{q}_1(0) = ({{P21:4}})({{m2:1}})({{v20:1}}) = {{qd10:3}}\\text{ kg}^{1/2}\\cdot\\text{m/s}$.",
+              "answers": [
+                {
+                  "label": "q_1(0)",
+                  "value": "q10",
+                  "unit": "kg^(1/2)*m",
+                  "dp": 4
+                },
+                {
+                  "label": "q_dot_1(0)",
+                  "value": "qd10",
+                  "unit": "kg^(1/2)*m/s",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MD1P3",
+          "type": "numeric",
+          "vars": {
+            "w1": {
+              "min": 12,
+              "max": 32,
+              "step": 2
+            },
+            "w2": {
+              "min": 45,
+              "max": 90,
+              "step": 5
+            },
+            "w3": {
+              "min": 100,
+              "max": 160,
+              "step": 10
+            },
+            "z1_pct": {
+              "min": 2.0,
+              "max": 4.5,
+              "step": 0.5
+            },
+            "z2_pct": {
+              "min": 4.0,
+              "max": 7.5,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "z1": "z1_pct/100",
+            "z2": "z2_pct/100",
+            "beta": "2*(z2*w2 - z1*w1)/(w2^2 - w1^2)",
+            "alpha": "2*w1*z1 - beta*w1^2",
+            "z3_pct": "100*(alpha/(2*w3) + beta*w3/2)",
+            "zmin_pct": "100*sqrt(alpha*beta)"
+          },
+          "ensure": [
+            "w2 > 1.8*w1",
+            "w3 > w2 + 25",
+            "alpha > 0.1",
+            "beta > 0.0003",
+            "z3_pct < 25"
+          ],
+          "stem": "A 3-DOF compressor frame has natural frequencies $\\omega_1 = {{w1}}$ rad/s, $\\omega_2 = {{w2}}$ rad/s, and $\\omega_3 = {{w3}}$ rad/s. You calibrate Rayleigh proportional damping $[C] = \\alpha[M] + \\beta[K]$ to assign $\\zeta_1 = {{z1_pct:1}}\\%$ at $\\omega_1$ and $\\zeta_2 = {{z2_pct:1}}\\%$ at $\\omega_2$.",
+          "parts": [
+            {
+              "ask": "Find the Rayleigh damping constants $\\alpha$ (in $\\text{s}^{-1}$) and $\\beta$ (in s).",
+              "hint": "$\\beta = \\frac{2(\\zeta_2\\omega_2 - \\zeta_1\\omega_1)}{\\omega_2^2 - \\omega_1^2}$ and $\\alpha = 2\\omega_1\\zeta_1 - \\beta\\omega_1^2$.",
+              "work": "$\\beta = \\frac{2({{z2:3}}\\cdot{{w2}} - {{z1:3}}\\cdot{{w1}})}{{{w2}}^2 - {{w1}}^2} = {{beta:5}}\\text{ s}$; $\\alpha = 2({{w1}})({{z1:3}}) - ({{beta:5}})({{w1}})^2 = {{alpha:4}}\\text{ s}^{-1}$.",
+              "answers": [
+                {
+                  "label": "alpha",
+                  "value": "alpha",
+                  "unit": "s^-1",
+                  "dp": 3
+                },
+                {
+                  "label": "beta",
+                  "value": "beta",
+                  "unit": "s",
+                  "dp": 5
+                }
+              ]
+            },
+            {
+              "ask": "Find the resulting third-mode damping ratio $\\zeta_3$ (in %) at $\\omega_3$ and the minimum damping ratio $\\zeta_{\\min}$ (in %) along the Rayleigh curve.",
+              "hint": "$\\zeta_3 = \\frac{\\alpha}{2\\omega_3} + \\frac{\\beta\\omega_3}{2}$ and $\\zeta_{\\min} = \\sqrt{\\alpha\\beta}$.",
+              "work": "$\\zeta_3 = \\frac{{{alpha:4}}}{2({{w3}})} + \\frac{({{beta:5}})({{w3}})}{2} = {{z3_pct:2}}\\%$; $\\zeta_{\\min} = \\sqrt{({{alpha:4}})({{beta:5}})} = {{zmin_pct:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "zeta_3",
+                  "value": "z3_pct",
+                  "unit": "%",
+                  "dp": 2
+                },
+                {
+                  "label": "zeta_min",
+                  "value": "zmin_pct",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MD1P4",
+          "type": "numeric",
+          "vars": {
+            "J1": {
+              "min": 1.5,
+              "max": 4.5,
+              "step": 0.5
+            },
+            "J2": {
+              "min": 3.0,
+              "max": 8.0,
+              "step": 0.5
+            },
+            "kt": {
+              "min": 4000,
+              "max": 16000,
+              "step": 1000
+            },
+            "w_frac": {
+              "pick": [
+                0.9,
+                0.92,
+                0.94,
+                0.95,
+                0.96,
+                1.04,
+                1.05,
+                1.06,
+                1.08
+              ]
+            }
+          },
+          "calc": {
+            "J3": "J1",
+            "w_exact": "sqrt(kt/J1)",
+            "w_trial": "round(w_frac*w_exact, 1)",
+            "w2": "w_trial^2",
+            "T1": "J1*w2",
+            "th2": "1 - T1/kt",
+            "T2": "T1 + J2*w2*th2",
+            "th3": "th2 - T2/kt",
+            "T3": "T2 + J3*w2*th3"
+          },
+          "ensure": [
+            "abs(w_trial - w_exact) > 1.5",
+            "abs(T3) > 100"
+          ],
+          "stem": "A symmetric free-free 3-rotor diesel-generator shaft has disk inertias $J_1 = J_3 = {{J1:1}}$ $\\text{kg}\\cdot\\text{m}^2$ and center flywheel $J_2 = {{J2:1}}$ $\\text{kg}\\cdot\\text{m}^2$, connected by two identical shaft segments of torsional stiffness $k_{t1} = k_{t2} = {{kt}}$ $\\text{N}\\cdot\\text{m/rad}$. You run a Holzer tabulation starting with $\\theta_1 = +1.000$ rad at trial frequency $\\omega = {{w_trial:1}}$ rad/s.",
+          "parts": [
+            {
+              "ask": "Compute the disk-2 twist amplitude $\\theta_2$ (rad) and the cumulative shaft torque $T_2$ ($\\text{N}\\cdot\\text{m}$) after disk 2.",
+              "hint": "$T_1 = J_1\\omega^2(1)$, $\\theta_2 = 1 - T_1/k_{t1}$, and $T_2 = T_1 + J_2\\omega^2\\theta_2$.",
+              "work": "$T_1 = ({{J1:1}})({{w_trial:1}})^2 = {{T1:1}}\\text{ N}\\cdot\\text{m}$; $\\theta_2 = 1 - {{T1:1}}/{{kt}} = {{th2:4}}\\text{ rad}$; $T_2 = {{T1:1}} + ({{J2:1}})({{w_trial:1}})^2({{th2:4}}) = {{T2:1}}\\text{ N}\\cdot\\text{m}$.",
+              "answers": [
+                {
+                  "label": "theta_2",
+                  "value": "th2",
+                  "unit": "rad",
+                  "dp": 4,
+                  "neg": true
+                },
+                {
+                  "label": "T_2",
+                  "value": "T2",
+                  "unit": "N*m",
+                  "dp": 1,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Compute the disk-3 twist amplitude $\\theta_3$ (rad) and the final residual torque $T_3$ ($\\text{N}\\cdot\\text{m}$), plus the exact first elastic natural frequency $\\omega_{\\text{exact}}$ (rad/s) where $\\theta_2 = 0$ and $T_3 = 0$.",
+              "hint": "$\\theta_3 = \\theta_2 - T_2/k_{t2}$, $T_3 = T_2 + J_3\\omega^2\\theta_3$; for a symmetric 3-disk shaft, the first elastic mode has a node at disk 2, giving $\\omega_{\\text{exact}} = \\sqrt{k_t/J_1}$.",
+              "work": "$\\theta_3 = {{th2:4}} - {{T2:1}}/{{kt}} = {{th3:4}}\\text{ rad}$; $T_3 = {{T2:1}} + ({{J1:1}})({{w_trial:1}})^2({{th3:4}}) = {{T3:1}}\\text{ N}\\cdot\\text{m}$; $\\omega_{\\text{exact}} = \\sqrt{{{kt}}/{{J1:1}}} = {{w_exact:2}}\\text{ rad/s}$.",
+              "answers": [
+                {
+                  "label": "theta_3",
+                  "value": "th3",
+                  "unit": "rad",
+                  "dp": 4,
+                  "neg": true
+                },
+                {
+                  "label": "T_3",
+                  "value": "T3",
+                  "unit": "N*m",
+                  "dp": 1,
+                  "neg": true
+                },
+                {
+                  "label": "omega_exact",
+                  "value": "w_exact",
+                  "unit": "rad/s",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MD1P5",
+          "type": "numeric",
+          "vars": {
+            "m1": {
+              "min": 200,
+              "max": 600,
+              "step": 50
+            },
+            "N": {
+              "pick": [
+                1200,
+                1500,
+                1800,
+                2400,
+                3000
+              ]
+            },
+            "F0": {
+              "min": 600,
+              "max": 2000,
+              "step": 100
+            },
+            "mu": {
+              "min": 0.05,
+              "max": 0.25,
+              "step": 0.01
+            }
+          },
+          "calc": {
+            "f_op": "N/60",
+            "w_op": "2*pi*f_op",
+            "ma": "mu*m1",
+            "ka_kN": "ma*w_op^2/1000",
+            "Xa_mm": "F0/(ka_kN)",
+            "Xpp_mm": "2*Xa_mm",
+            "r1": "sqrt((1 + mu/2) - sqrt(mu + mu^2/4))",
+            "r2": "sqrt((1 + mu/2) + sqrt(mu + mu^2/4))",
+            "N1": "r1*N",
+            "N2": "r2*N"
+          },
+          "ensure": [
+            "Xa_mm > 0.15",
+            "Xa_mm < 15.0"
+          ],
+          "stem": "A constant-speed reciprocating compressor of effective mass $m_1 = {{m1}}$ kg runs at $N = {{N}}$ rpm, coinciding with its vertical support natural frequency ($\\omega_1 = \\omega_{\\text{op}}$). The harmonic shaking force amplitude is $F_0 = {{F0}}$ N. You add an undamped Frahm dynamic vibration absorber with mass ratio $\\mu = {{mu:2}}$ tuned to $\\omega_a = \\omega_{\\text{op}}$.",
+          "parts": [
+            {
+              "ask": "Find the absorber mass $m_a$ (kg) and required spring stiffness $k_a$ (kN/m).",
+              "hint": "$m_a = \\mu m_1$, $\\omega_{\\text{op}} = 2\\pi N/60$, and $k_a = m_a\\omega_{\\text{op}}^2$.",
+              "work": "$\\omega_{\\text{op}} = 2\\pi({{N}})/60 = {{w_op:2}}\\text{ rad/s}$; $m_a = ({{mu:2}})({{m1}}) = {{ma:1}}\\text{ kg}$; $k_a = ({{ma:1}})({{w_op:2}})^2/1000 = {{ka_kN:1}}\\text{ kN/m}$.",
+              "answers": [
+                {
+                  "label": "m_a",
+                  "value": "ma",
+                  "unit": "kg",
+                  "dp": 1
+                },
+                {
+                  "label": "k_a",
+                  "value": "ka_kN",
+                  "unit": "kN/m",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the steady-state absorber amplitude $|X_a|$ (mm) and minimum peak-to-peak spring clearance $2|X_a|$ (mm).",
+              "hint": "At exact tuning ($\\omega = \\omega_a$), $X_1 = 0$ and $|X_a| = F_0 / k_a$.",
+              "work": "$|X_a| = {{F0}} / ({{ka_kN:1}}\\times 10^3) = {{Xa_mm:3}}\\text{ mm}$; peak-to-peak travel $= 2({{Xa_mm:3}}) = {{Xpp_mm:3}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "|X_a|",
+                  "value": "Xa_mm",
+                  "unit": "mm",
+                  "dp": 3
+                },
+                {
+                  "label": "2|X_a|",
+                  "value": "Xpp_mm",
+                  "unit": "mm",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the two new split resonant speeds $N_1$ and $N_2$ in rpm.",
+              "hint": "$r_{1,2}^2 = (1 + \\mu/2) \\mp \\sqrt{\\mu + \\mu^2/4}$, then $N_{1,2} = r_{1,2} N$.",
+              "work": "$r_1 = {{r1:4}} \\Rightarrow N_1 = {{N1:1}}\\text{ rpm}$; $r_2 = {{r2:4}} \\Rightarrow N_2 = {{N2:1}}\\text{ rpm}$.",
+              "answers": [
+                {
+                  "label": "N_1",
+                  "value": "N1",
+                  "unit": "rpm",
+                  "dp": 1
+                },
+                {
+                  "label": "N_2",
+                  "value": "N2",
+                  "unit": "rpm",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MD1P6",
+          "type": "numeric",
+          "vars": {
+            "m1": {
+              "min": 250,
+              "max": 700,
+              "step": 50
+            },
+            "f1": {
+              "min": 18,
+              "max": 36,
+              "step": 2
+            },
+            "F0": {
+              "min": 800,
+              "max": 2400,
+              "step": 100
+            },
+            "mu": {
+              "min": 0.05,
+              "max": 0.25,
+              "step": 0.01
+            }
+          },
+          "calc": {
+            "w1": "2*pi*f1",
+            "k1": "m1*w1^2",
+            "dst_mm": "1000*F0/k1",
+            "ma": "mu*m1",
+            "f_opt": "1/(1 + mu)",
+            "fa_opt": "f_opt*f1",
+            "wa_opt": "f_opt*w1",
+            "ka_kN": "ma*wa_opt^2/1000",
+            "zeta_opt": "sqrt(3*mu/(8*(1 + mu)^3))",
+            "ca_opt": "2*zeta_opt*ma*w1",
+            "amp_max": "sqrt(1 + 2/mu)",
+            "X1_max_mm": "amp_max*dst_mm"
+          },
+          "ensure": [
+            "X1_max_mm > 0.1",
+            "X1_max_mm < 10.0"
+          ],
+          "stem": "A variable-speed compressor skid of mass $m_1 = {{m1}}$ kg has undamped vertical natural frequency $f_1 = {{f1}}$ Hz and is excited by a constant-amplitude harmonic force $F_0 = {{F0}}$ N across its operating speed sweep. You design an optimally tuned Den Hartog damped absorber with mass ratio $\\mu = {{mu:2}}$ ($m_a = {{ma:1}}$ kg).",
+          "parts": [
+            {
+              "ask": "Find the optimal absorber natural frequency $f_{a,\\text{opt}}$ (Hz) and optimal spring stiffness $k_{a,\\text{opt}}$ (kN/m).",
+              "hint": "$f_{\\text{opt}} = 1/(1+\\mu)$, $f_{a,\\text{opt}} = f_{\\text{opt}} f_1$, and $k_{a,\\text{opt}} = m_a (2\\pi f_{a,\\text{opt}})^2$.",
+              "work": "$f_{\\text{opt}} = 1/(1+{{mu:2}}) = {{f_opt:4}}$; $f_{a,\\text{opt}} = {{fa_opt:2}}\\text{ Hz}$; $k_{a,\\text{opt}} = ({{ma:1}})({{wa_opt:2}})^2/1000 = {{ka_kN:1}}\\text{ kN/m}$.",
+              "answers": [
+                {
+                  "label": "f_a,opt",
+                  "value": "fa_opt",
+                  "unit": "Hz",
+                  "dp": 2
+                },
+                {
+                  "label": "k_a,opt",
+                  "value": "ka_kN",
+                  "unit": "kN/m",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Using Den Hartog's primary-referenced convention ($\\zeta = c_a/(2 m_a \\omega_1)$), find $\\zeta_{\\text{opt}}$ and the viscous damping coefficient $c_{a,\\text{opt}}$ ($\\text{N}\\cdot\\text{s/m}$).",
+              "hint": "$\\zeta_{\\text{opt}} = \\sqrt{3\\mu/[8(1+\\mu)^3]}$ and $c_{a,\\text{opt}} = 2\\zeta_{\\text{opt}} m_a \\omega_1$.",
+              "work": "$\\zeta_{\\text{opt}} = \\sqrt{3({{mu:2}})/[8(1+{{mu:2}})^3]} = {{zeta_opt:4}}$; $c_{a,\\text{opt}} = 2({{zeta_opt:4}})({{ma:1}})({{w1:2}}) = {{ca_opt:1}}\\text{ N}\\cdot\\text{s/m}$.",
+              "answers": [
+                {
+                  "label": "zeta_opt",
+                  "value": "zeta_opt",
+                  "unit": "",
+                  "dp": 4
+                },
+                {
+                  "label": "c_a,opt",
+                  "value": "ca_opt",
+                  "unit": "N*s/m",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the worst-case primary mass displacement amplitude $X_{1,\\max}$ (mm) at the Den Hartog fixed points.",
+              "hint": "$\\delta_{\\text{st}} = F_0 / (m_1\\omega_1^2)$ and $X_{1,\\max} = \\delta_{\\text{st}}\\sqrt{1 + 2/\\mu}$.",
+              "work": "$\\delta_{\\text{st}} = {{dst_mm:4}}\\text{ mm}$, $|X_1/\\delta_{\\text{st}}|_{P,Q} = \\sqrt{1 + 2/{{mu:2}}} = {{amp_max:3}}$; $X_{1,\\max} = {{X1_max_mm:3}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "X_1,max",
+                  "value": "X1_max_mm",
+                  "unit": "mm",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MD1P7",
+          "type": "numeric",
+          "vars": {
+            "N_rpm": {
+              "min": 1460,
+              "max": 3560,
+              "step": 20
+            },
+            "Fmax": {
+              "min": 400,
+              "max": 2000,
+              "step": 100
+            },
+            "Nlines": {
+              "pick": [
+                400,
+                800,
+                1600,
+                3200
+              ]
+            },
+            "v1_pk": {
+              "min": 1.8,
+              "max": 5.4,
+              "step": 0.2
+            },
+            "v2_pk": {
+              "min": 0.8,
+              "max": 3.0,
+              "step": 0.2
+            },
+            "v3_pk": {
+              "min": 0.8,
+              "max": 3.2,
+              "step": 0.2
+            }
+          },
+          "calc": {
+            "df": "Fmax/Nlines",
+            "T_cap": "1/df",
+            "fs": "2.56*Fmax",
+            "N_samp": "2.56*Nlines",
+            "v_rms": "sqrt((v1_pk^2 + v2_pk^2 + v3_pk^2)/2)",
+            "f1x": "N_rpm/60",
+            "w1x": "2*pi*f1x",
+            "xpp_um": "2*(v1_pk/w1x)*1000"
+          },
+          "ensure": [
+            "T_cap >= 0.2",
+            "T_cap <= 10.0",
+            "v_rms > 1.2",
+            "v_rms < 7.0"
+          ],
+          "stem": "A horizontal centrifugal pump runs at $N = {{N_rpm}}$ rpm. An FFT analyzer is set to $F_{\\max} = {{Fmax}}$ Hz and $N_{\\text{lines}} = {{Nlines}}$ spectral lines (using the industrial $2.56$ anti-aliasing factor). The bearing-housing velocity spectrum shows three dominant zero-to-peak lines: $1\\times$ at ${{v1_pk:2}}$ mm/s pk, $2\\times$ at ${{v2_pk:2}}$ mm/s pk, and vane-pass at ${{v3_pk:2}}$ mm/s pk (all other bins negligible).",
+          "parts": [
+            {
+              "ask": "Find the frequency resolution $\\Delta f$ (Hz), capture time $T$ (s), and sampling rate $f_s$ (Hz).",
+              "hint": "$\\Delta f = F_{\\max}/N_{\\text{lines}}$, $T = 1/\\Delta f$, and $f_s = 2.56 F_{\\max}$.",
+              "work": "$\\Delta f = {{Fmax}}/{{Nlines}} = {{df:3}}\\text{ Hz}$; $T = 1/{{df:3}} = {{T_cap:2}}\\text{ s}$; $f_s = 2.56({{Fmax}}) = {{fs:1}}\\text{ Hz}$.",
+              "answers": [
+                {
+                  "label": "Delta f",
+                  "value": "df",
+                  "unit": "Hz",
+                  "dp": 3
+                },
+                {
+                  "label": "T",
+                  "value": "T_cap",
+                  "unit": "s",
+                  "dp": 2
+                },
+                {
+                  "label": "f_s",
+                  "value": "fs",
+                  "unit": "Hz",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the overall broadband RMS velocity $v_{\\text{rms}}$ (mm/s) for ISO 20816-3 grading and the $1\\times$ peak-to-peak displacement $x_{\\text{pp}}$ ($\\mu\\text{m}$).",
+              "hint": "$v_{\\text{rms}} = \\sqrt{\\frac{1}{2}(v_{\\text{pk},1}^2 + v_{\\text{pk},2}^2 + v_{\\text{pk},3}^2)}$ and $x_{\\text{pp}} = \\frac{2 v_{\\text{pk},1\\times}}{\\omega_{1\\times}}\\times 1000$ (with $v$ in mm/s giving $\\mu\\text{m}$).",
+              "work": "$v_{\\text{rms}} = \\sqrt{({{v1_pk:2}}^2 + {{v2_pk:2}}^2 + {{v3_pk:2}}^2)/2} = {{v_rms:2}}\\text{ mm/s}$; $\\omega_{1\\times} = 2\\pi({{N_rpm}}/60) = {{w1x:2}}\\text{ rad/s} \\Rightarrow x_{\\text{pp}} = 2({{v1_pk:2}}/{{w1x:2}})(1000) = {{xpp_um:1}}\\,\\mu\\text{m}$.",
+              "answers": [
+                {
+                  "label": "v_rms",
+                  "value": "v_rms",
+                  "unit": "mm/s",
+                  "dp": 2
+                },
+                {
+                  "label": "x_pp",
+                  "value": "xpp_um",
+                  "unit": "um",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MD1P8",
+          "type": "numeric",
+          "vars": {
+            "N_in": {
+              "min": 1735,
+              "max": 1785,
+              "step": 2
+            },
+            "Z1": {
+              "pick": [
+                19,
+                23,
+                29,
+                31
+              ]
+            },
+            "Z2": {
+              "pick": [
+                53,
+                59,
+                61,
+                67,
+                71,
+                73
+              ]
+            },
+            "nb": {
+              "pick": [
+                8,
+                9,
+                10,
+                11,
+                12
+              ]
+            },
+            "db": {
+              "pick": [
+                15.88,
+                17.46,
+                19.05,
+                20.64
+              ]
+            },
+            "Dp": {
+              "pick": [
+                72.0,
+                76.0,
+                80.0,
+                85.0,
+                90.0
+              ]
+            }
+          },
+          "calc": {
+            "fin": "N_in/60",
+            "s": "(1800 - N_in)/1800",
+            "fpp": "4*s*60",
+            "fout": "fin*Z1/Z2",
+            "GMF": "Z1*fin",
+            "fHT": "GMF/(Z1*Z2)",
+            "gam": "db/Dp",
+            "FTF": "(fin/2)*(1 - gam)",
+            "BPFO": "nb*FTF",
+            "BPFI": "(nb*fin/2)*(1 + gam)",
+            "BSF": "(Dp*fin/(2*db))*(1 - gam^2)"
+          },
+          "ensure": [
+            "gam > 0.15",
+            "gam < 0.30",
+            "GMF > 500",
+            "GMF < 1100"
+          ],
+          "stem": "A 4-pole, $60$ Hz AC induction motor ($N_s = 1800$ rpm) drives a single-stage spur gearbox (coprime tooth counts $Z_1 = {{Z1}}$ on input pinion, $Z_2 = {{Z2}}$ on output gear) at measured input speed $N_{\\text{in}} = {{N_in}}$ rpm. The input pinion rides on a deep-groove ball bearing ($n_b = {{nb}}$ balls, $d_b = {{db:2}}$ mm, $D_p = {{Dp:1}}$ mm, contact angle $\\phi = 0^\\circ$, stationary outer race).",
+          "parts": [
+            {
+              "ask": "Find the motor pole-pass frequency $f_{pp}$ (Hz), gear mesh frequency $\\text{GMF}$ (Hz), and output shaft frequency $f_{\\text{out}}$ (Hz).",
+              "hint": "$f_{\\text{in}} = N_{\\text{in}}/60$, $s = (1800 - N_{\\text{in}})/1800$, $f_{pp} = p s f_L$, $\\text{GMF} = Z_1 f_{\\text{in}}$, and $f_{\\text{out}} = f_{\\text{in}} Z_1 / Z_2$.",
+              "work": "$f_{\\text{in}} = {{fin:3}}\\text{ Hz}$, $s = {{s:5}}$, $f_{pp} = 4({{s:5}})(60) = {{fpp:2}}\\text{ Hz}$; $\\text{GMF} = ({{Z1}})({{fin:3}}) = {{GMF:2}}\\text{ Hz}$; $f_{\\text{out}} = {{fin:3}}({{Z1}}/{{Z2}}) = {{fout:2}}\\text{ Hz}$.",
+              "answers": [
+                {
+                  "label": "f_pp",
+                  "value": "fpp",
+                  "unit": "Hz",
+                  "dp": 2
+                },
+                {
+                  "label": "GMF",
+                  "value": "GMF",
+                  "unit": "Hz",
+                  "dp": 2
+                },
+                {
+                  "label": "f_out",
+                  "value": "fout",
+                  "unit": "Hz",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the bearing outer-race defect frequency $\\text{BPFO}$ (Hz), inner-race defect frequency $\\text{BPFI}$ (Hz), and ball spin frequency $\\text{BSF}$ (Hz).",
+              "hint": "$\\gamma = d_b/D_p$; $\\text{BPFO} = \\frac{n_b f_{\\text{in}}}{2}(1-\\gamma)$, $\\text{BPFI} = \\frac{n_b f_{\\text{in}}}{2}(1+\\gamma)$, $\\text{BSF} = \\frac{D_p f_{\\text{in}}}{2 d_b}(1-\\gamma^2)$.",
+              "work": "$\\gamma = {{db:2}}/{{Dp:1}} = {{gam:5}}$; $\\text{BPFO} = {{BPFO:2}}\\text{ Hz}$, $\\text{BPFI} = {{BPFI:2}}\\text{ Hz}$, $\\text{BSF} = {{BSF:2}}\\text{ Hz}$. (Check: $\\text{BPFO} + \\text{BPFI} = n_b f_{\\text{in}}$.)",
+              "answers": [
+                {
+                  "label": "BPFO",
+                  "value": "BPFO",
+                  "unit": "Hz",
+                  "dp": 2
+                },
+                {
+                  "label": "BPFI",
+                  "value": "BPFI",
+                  "unit": "Hz",
+                  "dp": 2
+                },
+                {
+                  "label": "BSF",
+                  "value": "BSF",
+                  "unit": "Hz",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "MD1T1",
+          "type": "recall",
+          "ask": "Stiffness influence coefficient $k_{ij}$ vs. flexibility influence coefficient $a_{ij}$",
+          "reveal": "$k_{ij}$ is the static force required at station $i$ to hold a unit displacement $x_j = 1$ with all other coordinates locked; $a_{ij}$ is the static deflection at station $i$ caused by a unit force $F_j = 1$ with all other forces zero. When $[K]$ is nonsingular, $[A] = [K]^{-1}$."
+        },
+        {
+          "id": "MD1T2",
+          "type": "recall",
+          "ask": "Static (elastic) coupling vs. dynamic (inertial) coupling",
+          "reveal": "Static coupling appears as off-diagonal entries in $[K]$ ($k_{ij} \\neq 0$) with diagonal $[M]$, meaning a static force along one coordinate deflects another; dynamic coupling appears as off-diagonal entries in $[M]$ ($m_{ij} \\neq 0$) with diagonal $[K]$, meaning acceleration along one coordinate induces inertia along another."
+        },
+        {
+          "id": "MD1T3",
+          "type": "recall",
+          "ask": "Principal (modal) coordinates $q_i(t)$",
+          "reveal": "Coordinates obtained via $\\mathbf{x}(t) = [P]\\mathbf{q}(t)$ in which both $[M]$ and $[K]$ are strictly diagonal, decoupling an $n$-DOF undamped system into $n$ independent SDOF oscillators."
+        },
+        {
+          "id": "MD1T4",
+          "type": "recall",
+          "ask": "Semidefinite (unrestrained) MDOF system",
+          "reveal": "An unanchored system (such as a free-free torsional rotor shaft or coupled rail cars) with a singular stiffness matrix ($\\det[K] = 0$), yielding at least one zero natural frequency $\\omega_1 = 0$ corresponding to a rigid-body mode."
+        },
+        {
+          "id": "MD1T5",
+          "type": "recall",
+          "ask": "Driving-point FRF vs. transfer (cross-point) FRF",
+          "reveal": "A driving-point FRF $H_{rr}(\\omega)$ places the force and sensor at the same station and strictly alternates resonances and antiresonances; a transfer FRF $H_{rs}(\\omega)$ ($r \\neq s$) separates force and sensor and can skip antiresonances whenever a nodal point lies between them."
+        },
+        {
+          "id": "MD1T6",
+          "type": "recall",
+          "ask": "Rayleigh (proportional) damping vs. general viscous damping",
+          "reveal": "Rayleigh damping sets $[C] = \\alpha[M] + \\beta[K]$ so the undamped modal matrix $[P]$ diagonalizes $[C]$ directly; general non-proportional viscous damping ($[C][M]^{-1}[K] \\neq [K][M]^{-1}[C]$) requires a $2n$ state-space (Duncan) formulation yielding complex eigenvalues and complex mode shapes."
+        },
+        {
+          "id": "MD1T7",
+          "type": "recall",
+          "ask": "Undamped Frahm dynamic vibration absorber (DVA)",
+          "reveal": "An auxiliary undamped mass-spring unit ($m_a, k_a$) bolted to a constant-speed machine and tuned to $\\omega_a = \\omega_{\\text{op}}$ so its spring exerts an equal and opposite counter-force $-F_0\\cos(\\omega t)$, holding primary motion $X_1 = 0$ while creating two split resonant peaks $\\Omega_1 < \\omega_1 < \\Omega_2$."
+        },
+        {
+          "id": "MD1T8",
+          "type": "recall",
+          "ask": "Den Hartog fixed points $P$ and $Q$",
+          "reveal": "Two frequencies $g_P$ and $g_Q$ on the primary mass FRF $|X_1/\\delta_{\\text{st}}|$ through which every damped absorber curve passes identically for all damping ratios from $\\zeta = 0$ to $\\zeta = \\infty$; optimal tuning $f_{\\text{opt}} = 1/(1+\\mu)$ levels both points to height $\\sqrt{1 + 2/\\mu}$."
+        },
+        {
+          "id": "MD1T9",
+          "type": "recall",
+          "ask": "Centrifugal pendulum vibration absorber (CPVA)",
+          "reveal": "A pendulum of length $L$ hinged at radius $R$ on a rotating crankweb or flywheel whose centrifugal restoring field gives $\\omega_p = \\Omega\\sqrt{R/L}$, canceling a fixed torsional engine order $n = \\sqrt{R/L}$ across all shaft speeds."
+        },
+        {
+          "id": "MD1T10",
+          "type": "recall",
+          "ask": "Eddy-current proximity probe, velocity pickup, and piezoelectric accelerometer (IEPE)",
+          "reveal": "Proximity probes measure non-contact relative shaft displacement ($0\\text{ to }10\\text{ kHz}$, journal-bearing orbits); velocity pickups measure casing RMS velocity ($10\\text{ to }1000\\text{ Hz}$, ISO severity); IEPE accelerometers measure casing acceleration ($1\\text{ Hz}$ to $15\\text{ kHz}+$, gearboxes and rolling bearings)."
+        },
+        {
+          "id": "MD1T11",
+          "type": "recall",
+          "ask": "Aliasing and spectral leakage in FFT analysis",
+          "reveal": "Aliasing occurs when high-frequency energy above $f_s/2$ folds back into the spectrum as a false low-frequency peak (prevented by anti-aliasing filters and $f_s = 2.56 F_{\\max}$); spectral leakage smears energy into adjacent bins when a sinusoid is non-periodic inside capture window $T$ (suppressed using a Hanning window)."
+        },
+        {
+          "id": "MD1T12",
+          "type": "recall",
+          "ask": "ISO 20816-3:2022 vibration severity zones (Zones A, B, C, and D)",
+          "reveal": "Broadband casing RMS velocity ($10\\text{ to }1000\\text{ Hz}$) classification for industrial machines $> 15\\text{ kW}$: Zone A (newly commissioned), Zone B (unrestricted long-term operation), Zone C (restricted operation; plan repair), and Zone D (damage imminent; shut down)."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "MD1C1",
+          "type": "recall",
+          "ask": "Why does a free-free 2-rotor torsional shaft have $\\omega_1 = 0$, and how do the two disks move in its elastic mode $\\omega_2$?",
+          "reveal": "Because neither end is fixed to ground, $[K]$ is singular ($\\det[K] = 0$), giving a rigid-body spin mode $\\omega_1 = 0$ with $\\{1, 1\\}^T$ (zero twist). In the elastic mode $\\omega_2$, the two disks twist in opposite directions with $J_1\\Theta_1 + J_2\\Theta_2 = 0$ ($\\Theta_2/\\Theta_1 = -J_1/J_2$), creating a stationary node between them."
+        },
+        {
+          "id": "MD1C2",
+          "type": "recall",
+          "ask": "Why are two distinct normal mode shapes $\\mathbf{X}^{(1)}$ and $\\mathbf{X}^{(2)}$ generally not geometrically perpendicular ($\\mathbf{X}^{(1)}\\cdot\\mathbf{X}^{(2)} \\neq 0$)?",
+          "reveal": "Normal modes are weighted-orthogonal through the mass and stiffness matrices, satisfying $(\\mathbf{X}^{(1)})^T[M]\\mathbf{X}^{(2)} = 0$ and $(\\mathbf{X}^{(1)})^T[K]\\mathbf{X}^{(2)} = 0$; ordinary geometric orthogonality holds only when $[M]$ is a scalar multiple of the identity matrix $[I]$."
+        },
+        {
+          "id": "MD1C3",
+          "type": "recall",
+          "ask": "What happens if a harmonic external force is applied directly at a nodal point of mode $k$?",
+          "reveal": "Because the mode shape entry at the node is zero ($P_{jk} = 0$), the modal generalized force $Q_k(t) = (\\mathbf{P}^{(k)})^T\\mathbf{F}(t)$ vanishes identically, so mode $k$ cannot be excited even when the forcing frequency matches $\\omega_k$."
+        },
+        {
+          "id": "MD1C4",
+          "type": "recall",
+          "ask": "Why does a driving-point FRF $H_{rr}(\\omega)$ always show an antiresonance valley between consecutive modes, whereas a transfer FRF $H_{rs}(\\omega)$ can skip it?",
+          "reveal": "In $H_{rr}(\\omega)$, every modal numerator $P_{ri}^2 \\ge 0$ is positive, so the real parts of adjacent modes have opposite signs between $\\omega_i$ and $\\omega_{i+1}$ and must cancel to zero; in $H_{rs}(\\omega)$, $P_{ri} P_{si}$ can flip sign across a node so adjacent modes add instead of canceling."
+        },
+        {
+          "id": "MD1C5",
+          "type": "recall",
+          "ask": "Why does Stodola-Vianello matrix iteration with the dynamical matrix $[D] = [A][M]$ converge to the fundamental mode $\\omega_1$?",
+          "reveal": "Rewriting $[K]\\mathbf{X} = \\omega^2[M]\\mathbf{X}$ as $[D]\\mathbf{X} = (1/\\omega^2)\\mathbf{X}$ makes the lowest natural frequency $\\omega_1$ correspond to the largest eigenvalue $1/\\omega_1^2$, which dominates repeated matrix multiplications $\\mathbf{X}_{k+1} = [D]\\mathbf{X}_k$."
+        },
+        {
+          "id": "MD1C6",
+          "type": "recall",
+          "ask": "Why is an undamped Frahm absorber limited to constant-speed machines, and why is a Den Hartog damped absorber detuned below $\\omega_1$ ($f_{\\text{opt}} = 1/(1+\\mu) < 1$)?",
+          "reveal": "A Frahm absorber creates two undamped split peaks $\\Omega_1 < \\omega_1 < \\Omega_2$, so speed drifts beyond roughly $\\pm 5\\%$ to $\\pm 10\\%$ hit resonance. In a Den Hartog absorber, infinite damping locks $m_a$ onto $m_1$ and lowers the resonance to $\\omega_1/\\sqrt{1+\\mu}$; detuning to $f_{\\text{opt}} = 1/(1+\\mu)$ balances fixed points $P$ and $Q$ at the same minimum height."
+        },
+        {
+          "id": "MD1C7",
+          "type": "recall",
+          "ask": "How do you distinguish an AC motor electrical fault at $2f_L$ ($120\\text{ Hz}$) from mechanical misalignment at $2\\times$ ($\\approx 119\\text{ Hz}$) on a 2-pole induction motor?",
+          "reveal": "Run a power-off coast-down test: an electrical $2f_L$ peak vanishes instantaneously the moment the breaker opens, whereas a mechanical $2\\times$ peak decays gradually as the rotor coasts down. (High-resolution FFT with $\\Delta f \\le 0.3\\text{ Hz}$ also separates the two lines and reveals $\\pm f_{pp}$ sidebands.)"
+        },
+        {
+          "id": "MD1C8",
+          "type": "recall",
+          "ask": "How do FFT peaks and phase separate mass unbalance, angular misalignment, parallel misalignment, and mechanical looseness?",
+          "reveal": "Unbalance gives pure radial $1\\times$ ($90^\\circ$ H-to-V phase shift, scales as $N^2$); angular misalignment gives high axial $1\\times, 2\\times$ ($180^\\circ$ axial phase across coupling); parallel misalignment gives dominant radial $2\\times$ ($180^\\circ$ radial phase across coupling); looseness produces a long harmonic comb ($1\\times$ to $10\\times$) with $0.5\\times, 1.5\\times$ sub-harmonics and erratic phase."
+        },
+        {
+          "id": "MD1C9",
+          "type": "recall",
+          "ask": "What distinguishes oil whirl from oil whip in a fluid-film journal bearing?",
+          "reveal": "Oil whirl is a sub-synchronous forward-precessing instability at $0.42\\times$ to $0.48\\times$ that tracks shaft speed as rpm rises; once shaft speed exceeds twice the first critical speed ($N > 2 N_{cr,1}$), the instability locks onto $\\omega_{cr,1}$ and grows violently as destructive oil whip."
+        },
+        {
+          "id": "MD1C10",
+          "type": "recall",
+          "ask": "How do sidebands separate outer-race (BPFO) from inner-race (BPFI) bearing defects, and why do discrete peaks drop in Stage 4 bearing failure?",
+          "reveal": "A stationary outer-race defect (BPFO) stays fixed in the load zone and shows clean harmonics without $1\\times$ sidebands, while a rotating inner-race defect (BPFI) sweeps through the load zone every revolution and produces $\\pm 1\\times$ sidebands. In Stage 4, severe raceway flaking replaces crisp periodic impacts with broadband random noise (a raised haystack floor) while overall vibration and temperature spike."
+        }
+      ]
+    }
+  ]
+}

@@ -3,6 +3,7 @@ type: reviewer
 area: Power and Industrial Plant Engineering
 subject: Thermodynamics 2
 topic: "Vapor power cycles"
+drill: thermo2-cogeneration-binary-vapor-stirling
 board-subject: PIPE
 tags:
   - thermodynamics-2

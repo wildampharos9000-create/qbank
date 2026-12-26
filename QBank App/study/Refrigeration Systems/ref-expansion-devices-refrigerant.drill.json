@@ -1,0 +1,699 @@
+{
+  "id": "ref-expansion-devices-refrigerant",
+  "title": "Expansion Devices, Refrigerant Controls, Valves, and System Servicing",
+  "lesson": "Expansion Devices, Refrigerant Controls, Valves, and System Servicing",
+  "subject": "Refrigeration Systems",
+  "reviewer": "Expansion Devices, Refrigerant Controls, Valves, and System Servicing - Reviewer",
+  "solvingGuide": "## Spot it\n- Flash-gas quality after throttling, TXV superheat shift with coil pressure drop, gas-charged MOP fade-out mass, capillary section length, hermetic motor starting torque, ASHRAE 15 relief capacity, liquid-line lift subcooling, or field fault diagnosis.\n\n## 3-Minute Steps\n1. **Flash gas:** Set $h_4 = h_3 = h_{f3}$ (isenthalpic), find $h_{fg4} = h_{g4} - h_{f4}$, and compute $x_4 = (h_3 - h_{f4})/h_{fg4}$.\n2. **TXV balance:** Find $f_{14} = p_{\\text{sat}}(t_0 + \\Delta T_{\\text{set}}) - p_{\\text{sat}}(t_0)$ at factory calibration. Use $p_0' = p_{01} + f_{14}$ (internal) or $p_0' = p_{02} + f_{14}$ (external), then $\\Delta T_{\\text{sh}} = t_0' - t_{02}$.\n3. **MOP fade-out or capillary:** For MOP mass, $m = V/v_g$ with $V$ in $\\text{m}^3$. For a capillary step, find $A = \\pi D^2/4$, $G = \\dot{m}/A$, $\\Delta p_A = G(u_2 - u_1)$, $\\Delta p_F = \\Delta p - \\Delta p_A$, and $\\Delta L = 2D\\Delta p_F/(G f_m u_m)$ with $\\Delta p$ in Pa.\n4. **Relief and lift:** Convert receiver $D$ and $L$ to meters for $C = fDL$ ($\\text{kg/s}$ air). For liquid-line lift, sum $\\Delta p_{\\text{tot}} = \\Delta p_{\\text{static}} + \\Delta p_{\\text{fric}}$ and multiply by $(dT/dp)_{\\text{sat}}$.\n5. **Controls and faults:** Map suction and head pressures into the four gauge quadrants, then verify with superheat, subcooling, and sight glass.\n\n## Traps\n- Never treat throttling as isentropic ($s_4 > s_3$, $h_4 = h_3$).\n- An AEV opens when load drops (floodback risk); a TXV closes when load drops.\n- Tap a TXV external equalizer downstream of the sensing bulb, never upstream.\n- EPR senses upstream pressure (keeps evaporator pressure up); SPR/CPR senses downstream pressure (caps compressor suction).\n- Never pressure-test with oxygen (oil explosion hazard), never use copper on ammonia, close the vacuum isolation valve before switching off the vacuum pump, and stop manual pump-down at $+1$ to $+2\\text{ psig}$ (never into a vacuum).\n\n## Sanity check\n- Flash gas is roughly $8\\%$ to $15\\%$ for NH$_3$ and $20\\%$ to $38\\%$ for halocarbons.\n- Gas-charged TXV bulb charge is well under $1\\text{ g}$.\n- A $10\\text{ m}$ halocarbon liquid riser needs roughly $1.1$ to $1.2\\text{ bar}$ ($5^\\circ\\text{C}$ to $6^\\circ\\text{C}$ subcooling).",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "ED1F1",
+          "type": "recall",
+          "ask": "Isenthalpic throttling relation across an expansion valve or capillary tube",
+          "reveal": "$$h_4 = h_3 = h_{f3}$$ in $\\text{kJ/kg}$. Throttling is adiabatic with zero shaft work and is irreversible ($s_4 > s_3$, never isentropic)."
+        },
+        {
+          "id": "ED1F2",
+          "type": "recall",
+          "ask": "Flash-gas vapor quality $x_4$ entering the evaporator after throttling",
+          "reveal": "$$x_4 = \\frac{h_3 - h_{f4}}{h_{g4} - h_{f4}} = \\frac{h_3 - h_{f4}}{h_{fg4}}$$ Dimensionless ($0 < x_4 < 1$); subcooling lowers $h_3$ and cuts $x_4$."
+        },
+        {
+          "id": "ED1F3",
+          "type": "recall",
+          "ask": "Automatic expansion valve (AEV) diaphragm equilibrium force balance",
+          "reveal": "$$F_7 + F_5 = F_0 + F_{14}$$ Opening forces (atmospheric $F_7$ + adjustable spring $F_5$) balance closing forces (evaporator pressure $F_0$ + closing spring $F_{14}$), holding $p_0$ constant."
+        },
+        {
+          "id": "ED1F4",
+          "type": "recall",
+          "ask": "Externally equalized TXV diaphragm pressure balance",
+          "reveal": "$$p_0' = p_{02} + f_{14}$$ where $p_0'$ is sensing-bulb pressure, $p_{02}$ is evaporator outlet pressure, and $f_{14} = F_{14}/A_d$ is the superheat spring pressure equivalent."
+        },
+        {
+          "id": "ED1F5",
+          "type": "recall",
+          "ask": "Internally equalized TXV pressure balance on an evaporator with coil pressure drop $\\Delta p_{\\text{coil}}$",
+          "reveal": "$$p_0' = p_{01} + f_{14} = p_{02} + \\Delta p_{\\text{coil}} + f_{14}$$ Because the diaphragm senses inlet pressure $p_{01}$, the coil drop $\\Delta p_{\\text{coil}}$ inflates actual exit superheat."
+        },
+        {
+          "id": "ED1F6",
+          "type": "recall",
+          "ask": "Required refrigerant charge mass $m$ in a gas-charged (MOP) TXV power element of volume $V$",
+          "reveal": "$$m = \\frac{V}{v_g(p_{\\text{fade}})}$$ in $\\text{kg}$, where $V$ is total internal power-element volume ($\\text{m}^3$) and $v_g$ is saturated vapor specific volume ($\\text{m}^3/\\text{kg}$) at fade-out pressure."
+        },
+        {
+          "id": "ED1F7",
+          "type": "recall",
+          "ask": "Capillary tube finite-difference momentum balance and section length $\\Delta L$",
+          "reveal": "$$\\Delta p = G(u_2 - u_1) + \\frac{G}{2D} f_m u_m \\Delta L, \\qquad \\Delta L = \\frac{2D[\\Delta p - G(u_2 - u_1)]}{G f_m u_m}$$ with $G = \\dot{m}/(\\pi D^2/4)$, $\\Delta p$ in Pa, $D$ in m, and $u_m = (u_1 + u_2)/2$ in m/s."
+        },
+        {
+          "id": "ED1F8",
+          "type": "recall",
+          "ask": "Control differential of an on-off thermostat or pressure switch",
+          "reveal": "$$\\text{Differential} = |\\text{Cut-in} - \\text{Cut-out}|$$ Setting the differential too narrow causes compressor short-cycling."
+        },
+        {
+          "id": "ED1F9",
+          "type": "recall",
+          "ask": "Net oil pressure monitored by a differential oil-pressure safety switch",
+          "reveal": "$$\\Delta p_{\\text{oil}} = p_{\\text{oil}} - p_{\\text{suct}}$$ Must exceed the cutout minimum (typically $1.0$ to $2.0\\text{ bar}$) after the $30$ to $120\\text{ s}$ startup time delay."
+        },
+        {
+          "id": "ED1F10",
+          "type": "recall",
+          "ask": "Single-phase hermetic motor starting torque proportionality and approximate compressor torque demand",
+          "reveal": "$$T \\propto I_m I_a \\sin\\phi, \\qquad T_{\\text{req}} \\approx \\frac{1}{2} V_p (p_k - p_0)$$ in $\\text{N}\\cdot\\text{m}$, with swept volume $V_p$ in $\\text{m}^3$ and pressures in Pa."
+        },
+        {
+          "id": "ED1F11",
+          "type": "recall",
+          "ask": "ASHRAE Standard 15 / PSME Code minimum pressure-relief valve discharge capacity $C$",
+          "reveal": "$$C = f D L$$ in $\\text{kg/s}$ of air, with vessel $D$ and $L$ in m; $f = 0.041$ (NH$_3$), $f = 0.131$ (R-22, R-134a, R-404A), and $f = 0.204$ (R-410A, CO$_2$) in $\\text{kg/(s}\\cdot\\text{m}^2)$."
+        },
+        {
+          "id": "ED1F12",
+          "type": "recall",
+          "ask": "Minimum condenser subcooling needed to prevent flashing in a vertical liquid-line riser",
+          "reveal": "$$\\Delta T_{\\text{sub,min}} = (\\Delta p_{\\text{static}} + \\Delta p_{\\text{fric}})\\left(\\frac{dT}{dp}\\right)_{\\text{sat}}$$ where $\\Delta p_{\\text{static}} = \\rho_l g \\Delta z$ and $(dT/dp)_{\\text{sat}}$ is evaluated at condensing temperature."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "ED1P1",
+          "type": "numeric",
+          "vars": {
+            "hf4": {
+              "min": 32.0,
+              "max": 44.0,
+              "step": 2.0
+            },
+            "hfg4": {
+              "min": 196.0,
+              "max": 214.0,
+              "step": 3.0
+            },
+            "h3_sat": {
+              "min": 100.0,
+              "max": 116.0,
+              "step": 2.0
+            },
+            "dh_sub": {
+              "min": 8.0,
+              "max": 16.0,
+              "step": 2.0
+            }
+          },
+          "calc": {
+            "hg4": "hf4 + hfg4",
+            "h3_sub": "h3_sat - dh_sub",
+            "x_sat": "(h3_sat - hf4) / (hg4 - hf4) * 100",
+            "x_sub": "(h3_sub - hf4) / (hg4 - hf4) * 100",
+            "red_pct": "(x_sat - x_sub) / x_sat * 100"
+          },
+          "ensure": [
+            "x_sat > 20",
+            "x_sat < 45",
+            "x_sub > 12",
+            "red_pct > 8",
+            "red_pct < 35"
+          ],
+          "stem": "Liquid R-134a enters a throttling valve from a condenser where saturated liquid has $h_{f,\\text{sat}} = {{h3_sat:1}}\\text{ kJ/kg}$ and expands isenthalpically into an evaporator where $h_{f4} = {{hf4:1}}\\text{ kJ/kg}$ and $h_{g4} = {{hg4:1}}\\text{ kJ/kg}$. A subcooler lowers the entering liquid enthalpy to $h_{3,\\text{sub}} = {{h3_sub:1}}\\text{ kJ/kg}$.",
+          "parts": [
+            {
+              "ask": "Find the flash-gas percentage without subcooling (saturated liquid entering).",
+              "hint": "$x_{\\text{sat}} = (h_{3,\\text{sat}} - h_{f4})/(h_{g4} - h_{f4}) \\times 100\\%$",
+              "work": "$h_{fg4} = {{hg4:1}} - {{hf4:1}} = {{hfg4:1}}\\text{ kJ/kg}$; $x_{\\text{sat}} = ({{h3_sat:1}} - {{hf4:1}})/{{hfg4:1}} \\times 100\\% = {{x_sat:2}}\\%$",
+              "answers": [
+                {
+                  "label": "x_sat",
+                  "value": "x_sat",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the flash-gas percentage with subcooling and the relative percentage reduction in flash gas.",
+              "hint": "$x_{\\text{sub}} = (h_{3,\\text{sub}} - h_{f4})/h_{fg4} \\times 100\\%$; reduction $= (x_{\\text{sat}} - x_{\\text{sub}})/x_{\\text{sat}} \\times 100\\%$",
+              "work": "$x_{\\text{sub}} = ({{h3_sub:1}} - {{hf4:1}})/{{hfg4:1}} \\times 100\\% = {{x_sub:2}}\\%$; reduction $= ({{x_sat:2}} - {{x_sub:2}})/{{x_sat:2}} \\times 100\\% = {{red_pct:2}}\\%$",
+              "answers": [
+                {
+                  "label": "x_sub",
+                  "value": "x_sub",
+                  "unit": "%",
+                  "dp": 2
+                },
+                {
+                  "label": "Reduction",
+                  "value": "red_pct",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ED1P2",
+          "type": "numeric",
+          "vars": {
+            "p0_cal": {
+              "min": 2.7,
+              "max": 3.1,
+              "step": 0.1
+            },
+            "dT_set": {
+              "min": 5.5,
+              "max": 8.0,
+              "step": 0.5
+            },
+            "slope": {
+              "min": 0.11,
+              "max": 0.125,
+              "step": 0.005
+            },
+            "p01": {
+              "min": 2.25,
+              "max": 2.65,
+              "step": 0.05
+            },
+            "dp_coil": {
+              "min": 0.2,
+              "max": 0.45,
+              "step": 0.05
+            },
+            "t02_mag": {
+              "min": 6.5,
+              "max": 10.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "f14": "slope * dT_set",
+            "p_cal_bulb": "p0_cal + f14",
+            "p02": "p01 - dp_coil",
+            "p_bulb_int": "p01 + f14",
+            "p_bulb_ext": "p02 + f14",
+            "t_bulb_ext": "(p_bulb_ext - p0_cal) / slope",
+            "dT_sh_ext": "t_bulb_ext + t02_mag"
+          },
+          "ensure": [
+            "p02 > 1.7",
+            "p_bulb_ext > p0_cal - 0.15",
+            "p_bulb_ext < p_cal_bulb",
+            "dT_sh_ext > 4.5",
+            "dT_sh_ext < 13.0"
+          ],
+          "stem": "A straight-charged TXV is factory-set for ${{dT_set:1}}^\\circ\\text{C}$ superheat at $t_0 = 0^\\circ\\text{C}$ ($p_{\\text{sat}}(0^\\circ\\text{C}) = {{p0_cal:3}}\\text{ bar}$, $p_{\\text{sat}}({{dT_set:1}}^\\circ\\text{C}) = {{p_cal_bulb:3}}\\text{ bar}$, giving a local saturation slope of ${{slope:3}}\\text{ bar}/^\\circ\\text{C}$ near $0^\\circ\\text{C}$). It is installed on an evaporator with inlet pressure $p_{01} = {{p01:3}}\\text{ bar}$ and coil pressure drop $\\Delta p_{\\text{coil}} = {{dp_coil:3}}\\text{ bar}$, where the exit saturation temperature is $t_{02} = -{{t02_mag:1}}^\\circ\\text{C}$.",
+          "parts": [
+            {
+              "ask": "Find the superheat spring pressure equivalent $f_{14}$ and the required bulb pressure $p_0'$ if the TXV is internally equalized (in bar).",
+              "hint": "$f_{14} = p_{\\text{sat}}(t_0 + \\Delta T_{\\text{set}}) - p_{\\text{sat}}(t_0)$; internally equalized: $p_0' = p_{01} + f_{14}$.",
+              "work": "$f_{14} = {{p_cal_bulb:3}} - {{p0_cal:3}} = {{f14:3}}\\text{ bar}$; $p_{0,\\text{int}}' = {{p01:3}} + {{f14:3}} = {{p_bulb_int:3}}\\text{ bar}$",
+              "answers": [
+                {
+                  "label": "f_14",
+                  "value": "f14",
+                  "unit": "bar",
+                  "dp": 3
+                },
+                {
+                  "label": "p'_0 (int)",
+                  "value": "p_bulb_int",
+                  "unit": "bar",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "If an external equalizer is fitted, find the exit superheat $\\Delta T_{\\text{sh,ext}}$ in $^\\circ\\text{C}$ using the local saturation slope near $0^\\circ\\text{C}$.",
+              "hint": "$p_{02} = p_{01} - \\Delta p_{\\text{coil}}$, $p_0' = p_{02} + f_{14}$, $t_0' = (p_0' - p_{\\text{sat}}(0^\\circ\\text{C}))/(\\Delta p/\\Delta T)$, and $\\Delta T_{\\text{sh,ext}} = t_0' - t_{02}$.",
+              "work": "$p_{02} = {{p01:3}} - {{dp_coil:3}} = {{p02:3}}\\text{ bar}$; $p_{0,\\text{ext}}' = {{p02:3}} + {{f14:3}} = {{p_bulb_ext:3}}\\text{ bar}$; $t_0' = ({{p_bulb_ext:3}} - {{p0_cal:3}})/{{slope:3}} = {{t_bulb_ext:2}}^\\circ\\text{C}$; $\\Delta T_{\\text{sh,ext}} = {{t_bulb_ext:2}} - (-{{t02_mag:1}}) = {{dT_sh_ext:2}}^\\circ\\text{C}$",
+              "answers": [
+                {
+                  "label": "dT_sh,ext",
+                  "value": "dT_sh_ext",
+                  "unit": "degC",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ED1P3",
+          "type": "numeric",
+          "vars": {
+            "V_cm3": {
+              "min": 10,
+              "max": 26,
+              "step": 1
+            },
+            "vg": {
+              "min": 0.038,
+              "max": 0.072,
+              "step": 0.002
+            }
+          },
+          "calc": {
+            "V_m3": "V_cm3 / 1000000",
+            "m_kg": "V_m3 / vg",
+            "m_g": "m_kg * 1000"
+          },
+          "ensure": [
+            "m_g > 0.12",
+            "m_g < 0.75"
+          ],
+          "stem": "A gas-charged R-134a TXV has a total internal power-element volume (bulb, capillary, and diaphragm chamber) of $V = {{V_cm3}}\\text{ cm}^3$. At its maximum operating pressure (MOP) fade-out point, the saturated vapor specific volume is $v_g = {{vg:4}}\\text{ m}^3/\\text{kg}$.",
+          "parts": [
+            {
+              "ask": "Calculate the required refrigerant charge mass inside the power element in grams.",
+              "hint": "Convert $V$ to $\\text{m}^3$ ($1\\text{ cm}^3 = 10^{-6}\\text{ m}^3$), then $m = V/v_g$ and multiply by $1000$ for grams.",
+              "work": "$m = ({{V_cm3}} / 10^6) / {{vg:4}} \\times 1000 = {{m_g:4}}\\text{ g}$",
+              "answers": [
+                {
+                  "label": "m",
+                  "value": "m_g",
+                  "unit": "g",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ED1P4",
+          "type": "numeric",
+          "vars": {
+            "D_mm": {
+              "min": 1.6,
+              "max": 2.4,
+              "step": 0.1
+            },
+            "mdot": {
+              "min": 0.016,
+              "max": 0.03,
+              "step": 0.002
+            },
+            "dp_bar": {
+              "min": 2.4,
+              "max": 3.8,
+              "step": 0.2
+            },
+            "u1": {
+              "min": 4.5,
+              "max": 10.5,
+              "step": 0.5
+            },
+            "du": {
+              "min": 3.5,
+              "max": 7.5,
+              "step": 0.5
+            },
+            "fm": {
+              "pick": [
+                0.0195,
+                0.02,
+                0.0205,
+                0.021
+              ]
+            }
+          },
+          "calc": {
+            "D": "D_mm / 1000",
+            "A": "pi * D^2 / 4",
+            "G": "mdot / A",
+            "u2": "u1 + du",
+            "um": "(u1 + u2) / 2",
+            "dp_A_bar": "G * (u2 - u1) / 100000",
+            "dp_F_bar": "dp_bar - dp_A_bar",
+            "Y": "G / (2 * D)",
+            "dL": "(dp_F_bar * 100000) / (Y * fm * um)"
+          },
+          "ensure": [
+            "G > 3000",
+            "G < 11000",
+            "dp_F_bar > 0.8",
+            "dL > 0.2",
+            "dL < 4.5"
+          ],
+          "stem": "An R-22 capillary tube of bore diameter $D = {{D_mm:1}}\\text{ mm}$ carries mass flow rate $\\dot{m} = {{mdot:4}}\\text{ kg/s}$. Across an upstream finite-difference section, total pressure drop is $\\Delta p = {{dp_bar:2}}\\text{ bar}$, velocity rises from $u_1 = {{u1:2}}\\text{ m/s}$ to $u_2 = {{u2:2}}\\text{ m/s}$, and the mean Darcy friction factor is $f_m = {{fm:4}}$.",
+          "parts": [
+            {
+              "ask": "Find the mass flux $G$ in $\\text{kg/(s}\\cdot\\text{m}^2)$ and the momentum acceleration pressure drop $\\Delta p_A$ in bar.",
+              "hint": "$A = \\pi D^2/4$, $G = \\dot{m}/A$, and $\\Delta p_A = G(u_2 - u_1)$ (divide Pa by $10^5$ for bar).",
+              "work": "$G = {{mdot:4}} / (\\pi ({{D:4}})^2 / 4) = {{G:1}}\\text{ kg/(s}\\cdot\\text{m}^2)$; $\\Delta p_A = {{G:1}}({{u2:2}} - {{u1:2}})/10^5 = {{dp_A_bar:3}}\\text{ bar}$",
+              "answers": [
+                {
+                  "label": "G",
+                  "value": "G",
+                  "unit": "kg/(s*m^2)",
+                  "dp": 1
+                },
+                {
+                  "label": "dp_A",
+                  "value": "dp_A_bar",
+                  "unit": "bar",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the required section length $\\Delta L$ in meters.",
+              "hint": "$\\Delta p_F = \\Delta p - \\Delta p_A$, $u_m = (u_1 + u_2)/2$, and $\\Delta L = 2D\\Delta p_F / (G f_m u_m)$ with $\\Delta p_F$ in Pa.",
+              "work": "$\\Delta p_F = {{dp_bar:2}} - {{dp_A_bar:3}} = {{dp_F_bar:3}}\\text{ bar}$; $u_m = {{um:3}}\\text{ m/s}$; $\\Delta L = 2({{D:4}})({{dp_F_bar:3}} \\times 10^5)/({{G:1}} \\times {{fm:4}} \\times {{um:3}}) = {{dL:3}}\\text{ m}$",
+              "answers": [
+                {
+                  "label": "dL",
+                  "value": "dL",
+                  "unit": "m",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ED1P5",
+          "type": "numeric",
+          "vars": {
+            "Vp_cm3": {
+              "min": 4.0,
+              "max": 8.5,
+              "step": 0.5
+            },
+            "pk1": {
+              "min": 12.0,
+              "max": 14.5,
+              "step": 0.5
+            },
+            "p01": {
+              "min": 1.0,
+              "max": 1.8,
+              "step": 0.2
+            },
+            "phi0": {
+              "min": 29,
+              "max": 36,
+              "step": 1
+            },
+            "pk2": {
+              "min": 13.5,
+              "max": 17.0,
+              "step": 0.5
+            },
+            "p02": {
+              "min": 0.9,
+              "max": 1.5,
+              "step": 0.2
+            }
+          },
+          "calc": {
+            "T_orig": "0.5 * (Vp_cm3 / 1000000) * (pk1 - p01) * 100000",
+            "T_new": "T_orig * sind(90) / sind(phi0)",
+            "T_req": "0.5 * (Vp_cm3 / 1000000) * (pk2 - p02) * 100000"
+          },
+          "ensure": [
+            "T_new > T_req + 0.5",
+            "T_orig > 1.5"
+          ],
+          "stem": "A hermetic reciprocating compressor with swept volume $V_p = {{Vp_cm3:2}}\\text{ cm}^3$ originally started against $p_k = {{pk1:2}}\\text{ bar}$ and $p_0 = {{p01:2}}\\text{ bar}$ using a split-phase motor with phase angle $\\phi_0 = {{phi0}}^\\circ$. It is upgraded to a capacitor-start motor ($\\phi = 90^\\circ$ at the same winding currents) for a replacement refrigerant with $p_k = {{pk2:2}}\\text{ bar}$ and $p_0 = {{p02:2}}\\text{ bar}$. Use $T_{\\text{req}} = \\frac{1}{2} V_p (p_k - p_0)$.",
+          "parts": [
+            {
+              "ask": "Find the upgraded capacitor-start motor starting torque $T_{\\text{new}}$ in $\\text{N}\\cdot\\text{m}$.",
+              "hint": "$T_0 = \\frac{1}{2} V_p (p_{k1} - p_{01})$ with $V_p$ in $\\text{m}^3$ and $p$ in Pa; $T_{\\text{new}} = T_0 (\\sin 90^\\circ / \\sin\\phi_0)$.",
+              "work": "$T_0 = 0.5({{Vp_cm3:2}}/10^6)({{pk1:2}} - {{p01:2}})(10^5) = {{T_orig:3}}\\text{ N}\\cdot\\text{m}$; $T_{\\text{new}} = {{T_orig:3}} / \\sin({{phi0}}^\\circ) = {{T_new:3}}\\text{ N}\\cdot\\text{m}$",
+              "answers": [
+                {
+                  "label": "T_new",
+                  "value": "T_new",
+                  "unit": "N*m",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the starting torque required by the replacement refrigerant $T_{\\text{req}}$ in $\\text{N}\\cdot\\text{m}$.",
+              "hint": "$T_{\\text{req}} = \\frac{1}{2} V_p (p_{k2} - p_{02})$ with $p$ in Pa.",
+              "work": "$T_{\\text{req}} = 0.5({{Vp_cm3:2}}/10^6)({{pk2:2}} - {{p02:2}})(10^5) = {{T_req:3}}\\text{ N}\\cdot\\text{m}$",
+              "answers": [
+                {
+                  "label": "T_req",
+                  "value": "T_req",
+                  "unit": "N*m",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ED1P6",
+          "type": "numeric",
+          "vars": {
+            "D_in": {
+              "min": 18,
+              "max": 36,
+              "step": 2
+            },
+            "L_in": {
+              "min": 30,
+              "max": 72,
+              "step": 3
+            },
+            "f_fac": {
+              "pick": [
+                0.041,
+                0.131,
+                0.204
+              ]
+            }
+          },
+          "calc": {
+            "D_m": "D_in * 0.0254",
+            "L_m": "L_in * 0.0254",
+            "C_kgs": "f_fac * D_m * L_m",
+            "C_kgh": "C_kgs * 3600"
+          },
+          "ensure": [
+            "C_kgs > 0.01",
+            "C_kgh < 1500"
+          ],
+          "stem": "A cylindrical liquid receiver has an outside diameter of $D = {{D_in}}\\text{ in}$ and an overall length of $L = {{L_in}}\\text{ in}$. The ASHRAE Standard 15 / PSME refrigerant factor is $f = {{f_fac:3}}\\text{ kg/(s}\\cdot\\text{m}^2)$.",
+          "parts": [
+            {
+              "ask": "Calculate the minimum required pressure-relief valve discharge capacity in $\\text{kg/s}$ and $\\text{kg/h}$ of air.",
+              "hint": "Convert $D$ and $L$ to meters ($1\\text{ in} = 0.0254\\text{ m}$), compute $C = fDL$, and multiply by $3600$ for $\\text{kg/h}$.",
+              "work": "$D = {{D_m:4}}\\text{ m}$, $L = {{L_m:4}}\\text{ m}$; $C = ({{f_fac:3}})({{D_m:4}})({{L_m:4}}) = {{C_kgs:4}}\\text{ kg/s} = {{C_kgh:2}}\\text{ kg/h}$",
+              "answers": [
+                {
+                  "label": "C (kg/s)",
+                  "value": "C_kgs",
+                  "unit": "kg/s",
+                  "dp": 4
+                },
+                {
+                  "label": "C (kg/h)",
+                  "value": "C_kgh",
+                  "unit": "kg/h",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ED1P7",
+          "type": "numeric",
+          "vars": {
+            "H": {
+              "min": 6,
+              "max": 18,
+              "step": 1
+            },
+            "L_eq": {
+              "min": 25,
+              "max": 75,
+              "step": 5
+            },
+            "fric_100": {
+              "min": 0.04,
+              "max": 0.1,
+              "step": 0.01
+            },
+            "dT_dp": {
+              "min": 4.0,
+              "max": 5.0,
+              "step": 0.25
+            }
+          },
+          "calc": {
+            "dp_static": "H * 0.1275 / 1.11",
+            "dp_fric": "(L_eq / 100) * fric_100",
+            "dp_tot": "dp_static + dp_fric",
+            "dT_sub_min": "dp_tot * dT_dp"
+          },
+          "ensure": [
+            "dp_tot > 0.5",
+            "dT_sub_min > 2.5",
+            "dT_sub_min < 12.0"
+          ],
+          "stem": "An R-22 liquid line rises $H = {{H}}\\text{ m}$ vertically from a basement receiver to a rooftop TXV through $L_{\\text{eq}} = {{L_eq}}\\text{ m}$ of equivalent pipe length with a friction drop of ${{fric_100:2}}\\text{ bar per }100\\text{ m}$. Use the R-22 static-head gradient of $0.1275\\text{ bar per }1.11\\text{ m}$ lift and a local saturation slope of $(dT/dp)_{\\text{sat}} = {{dT_dp:2}}^\\circ\\text{C/bar}$.",
+          "parts": [
+            {
+              "ask": "Find the total liquid-line pressure drop $\\Delta p_{\\text{tot}}$ in bar and the minimum condenser subcooling $\\Delta T_{\\text{sub,min}}$ in $^\\circ\\text{C}$ needed to prevent flashing.",
+              "hint": "$\\Delta p_{\\text{static}} = (H/1.11)(0.1275)$, $\\Delta p_{\\text{fric}} = (L_{\\text{eq}}/100)(\\text{rate})$, $\\Delta T_{\\text{sub,min}} = \\Delta p_{\\text{tot}}(dT/dp)_{\\text{sat}}$.",
+              "work": "$\\Delta p_{\\text{static}} = {{dp_static:3}}\\text{ bar}$, $\\Delta p_{\\text{fric}} = {{dp_fric:3}}\\text{ bar}$, $\\Delta p_{\\text{tot}} = {{dp_tot:3}}\\text{ bar}$; $\\Delta T_{\\text{sub,min}} = {{dp_tot:3}} \\times {{dT_dp:2}} = {{dT_sub_min:2}}^\\circ\\text{C}$",
+              "answers": [
+                {
+                  "label": "dp_tot",
+                  "value": "dp_tot",
+                  "unit": "bar",
+                  "dp": 3
+                },
+                {
+                  "label": "dT_sub,min",
+                  "value": "dT_sub_min",
+                  "unit": "degC",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "ED1T1",
+          "type": "recall",
+          "ask": "Flash gas",
+          "reveal": "Vapor formed instantaneously during isenthalpic throttling ($h_4 = h_3$) because $h_{f3} > h_{f4}$. It provides zero cooling in the evaporator while increasing specific volume and coil pressure drop."
+        },
+        {
+          "id": "ED1T2",
+          "type": "recall",
+          "ask": "Automatic expansion valve (AEV)",
+          "reveal": "Constant-pressure expansion valve that holds evaporator pressure $p_0$ fixed. It opens wider when cooling load drops, so it fits only small, constant-load, critically charged DX units."
+        },
+        {
+          "id": "ED1T3",
+          "type": "recall",
+          "ask": "Thermostatic expansion valve (TXV)",
+          "reveal": "Metering valve that uses a suction-line sensing bulb to hold constant evaporator outlet superheat (typically $4^\\circ\\text{C}$ to $7^\\circ\\text{C}$), keeping DX coils active while preventing liquid floodback."
+        },
+        {
+          "id": "ED1T4",
+          "type": "recall",
+          "ask": "External equalizer (TXV)",
+          "reveal": "A $1/4\\text{-in}$ copper line connecting the underside of the TXV diaphragm to the suction line immediately downstream of the sensing bulb, required whenever coil pressure drop exceeds about $0.14\\text{ bar}$ ($2\\text{ psi}$) or a distributor is installed."
+        },
+        {
+          "id": "ED1T5",
+          "type": "recall",
+          "ask": "Gas-charged (MOP) bulb and fade-out point",
+          "reveal": "A TXV bulb with a tiny liquid charge that completely vaporizes at a set maximum operating pressure (MOP, the fade-out point), capping suction pressure to protect the compressor motor during hot pull-down."
+        },
+        {
+          "id": "ED1T6",
+          "type": "recall",
+          "ask": "Capillary tube",
+          "reveal": "Fixed-bore copper restrictor ($0.5$ to $2.25\\text{ mm}$ ID, $0.5$ to $5\\text{ m}$ long) used in small DX systems ($\\le 10\\text{ kW}$ or $3\\text{ TR}$). It follows Fanno-line two-phase flow, equalizes pressures off-cycle, and requires a critical charge."
+        },
+        {
+          "id": "ED1T7",
+          "type": "recall",
+          "ask": "Automatic pump-down cycle",
+          "reveal": "Control sequence where the thermostat closes an upright liquid-line solenoid valve and the compressor evacuates the evaporator to $0.05$ to $0.2\\text{ bar g}$ until the LP cutout stops it, preventing off-cycle refrigerant migration and startup slugging."
+        },
+        {
+          "id": "ED1T8",
+          "type": "recall",
+          "ask": "Evaporator pressure regulator (EPR) vs. suction pressure regulator (SPR/CPR)",
+          "reveal": "An EPR sits at the evaporator outlet and senses upstream pressure to keep evaporator pressure from falling too low (preventing freeze-up); an SPR/CPR sits near the compressor and senses downstream pressure to cap suction pressure during pull-down."
+        },
+        {
+          "id": "ED1T9",
+          "type": "recall",
+          "ask": "King valve and compressor service valve positions",
+          "reveal": "The king valve is the master shutoff at the liquid receiver outlet. Three-port compressor service valves are back-seated (normal run, gauge isolated), mid-seated (gauge/charging), or front-seated (compressor isolated)."
+        },
+        {
+          "id": "ED1T10",
+          "type": "recall",
+          "ask": "Discharge oil separator and suction accumulator",
+          "reveal": "An oil separator sits in the discharge line to coalesce oil mist and return it to the crankcase (mandatory on NH$_3$ plants). A suction accumulator sits ahead of the compressor to trap liquid slugs and bleed oil back slowly."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "ED1C1",
+          "type": "recall",
+          "ask": "Why does an AEV perform poorly on variable-load evaporators?",
+          "reveal": "When cooling load drops, boiling slows and $p_0$ falls, so the fixed opening spring pushes the AEV wider open and feeds more liquid into a coil that needs less, risking floodback and slugging; at high load, $p_0$ rises and the AEV closes down to starve the coil."
+        },
+        {
+          "id": "ED1C2",
+          "type": "recall",
+          "ask": "Why must a TXV external equalizer be tapped downstream of the sensing bulb rather than upstream?",
+          "reveal": "If tapped upstream, any tiny internal refrigerant bleed past the TXV pushrod packing flashes inside the equalizer line, chills the suction pipe under the bulb, and tricks the TXV into throttling shut and starving the evaporator."
+        },
+        {
+          "id": "ED1C3",
+          "type": "recall",
+          "ask": "How do low-side and high-side float valves differ in receiver use, charge sensitivity, and number of evaporators?",
+          "reveal": "A low-side float maintains evaporator level, allows a liquid receiver (non-critical charge), and can serve multiple parallel evaporators. A high-side float drains the condenser continuously with no receiver, requires a critical charge, and serves only one evaporator."
+        },
+        {
+          "id": "ED1C4",
+          "type": "recall",
+          "ask": "Why is a capacitor-start (CSIR) motor needed on TXV systems whereas a split-phase (RSIR) motor works on capillary-tube units?",
+          "reveal": "A capillary tube equalizes high- and low-side pressures during the off-cycle, so low starting torque ($\\phi \\approx 30^\\circ$ to $35^\\circ$) suffices. A TXV closes off-cycle and holds a pressure difference, requiring the high starting torque of a capacitor-start motor ($\\phi \\approx 90^\\circ$)."
+        },
+        {
+          "id": "ED1C5",
+          "type": "recall",
+          "ask": "Why must ammonia plants use steel piping and oil separators, while halocarbon plants use copper piping and minimum suction velocities?",
+          "reveal": "Ammonia corrodes copper and brass in the presence of moisture, and mineral oil is immiscible with NH$_3$ so an oil separator is mandatory. Halocarbons are copper-compatible and carry matched oil (mineral for R-22, hygroscopic POE for HFCs), relying on suction velocities $\\ge 3.8\\text{ m/s}$ horizontal and $\\ge 7.6\\text{ m/s}$ in risers for oil return."
+        },
+        {
+          "id": "ED1C6",
+          "type": "recall",
+          "ask": "What is the ASHRAE 15 maximum liquid fill rule for a liquid receiver, and why does it exist?",
+          "reveal": "A receiver must never be filled above $90\\%$ of its internal volume at $90^\\circ\\text{F}$ ($32.2^\\circ\\text{C}$) so liquid thermal expansion during warm ambient conditions cannot hydraulically rupture the vessel."
+        },
+        {
+          "id": "ED1C7",
+          "type": "recall",
+          "ask": "Why must you pressure-test only with dry nitrogen, close the vacuum isolation valve before stopping the vacuum pump, and stop manual pump-down at $+1$ to $+2\\text{ psig}$?",
+          "reveal": "Oxygen explodes with compressor oil under pressure. Stopping a vacuum pump while open lets atmospheric pressure suck pump oil into the circuit. Stopping pump-down slightly above $0\\text{ psig}$ prevents moist air from rushing in when fittings are opened."
+        },
+        {
+          "id": "ED1C8",
+          "type": "recall",
+          "ask": "How do you distinguish a halide torch leak test from an ammonia sulfur-candle test, and why does a halide torch fail on R-134a?",
+          "reveal": "A halide torch flame turns green to blue-purple on chlorinated refrigerants (CFCs/HCFCs) and fails on chlorine-free HFCs like R-134a. A burning sulfur candle forms dense white ammonium sulfite smoke at an ammonia leak (and NH$_3$ turns moist red litmus paper blue)."
+        },
+        {
+          "id": "ED1C9",
+          "type": "recall",
+          "ask": "A running system shows low suction pressure, normal-to-high head pressure, high superheat, bubbles in the sight glass, and frost at the outlet of the liquid-line filter-drier. What is the fault?",
+          "reveal": "A clogged liquid-line filter-drier is acting as a premature expansion valve, flashing liquid across the restriction (causing frost at the drier outlet) and starving the TXV and evaporator."
+        }
+      ]
+    }
+  ]
+}

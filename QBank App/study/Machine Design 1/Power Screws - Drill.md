@@ -2,7 +2,9 @@
 type: drill-set
 generated: drill_to_md
 drill: md1-power-screws
+area: Machine Design, Materials and Shop Practice (MDSP)
 subject: Machine Design 1
+semester: 4th Year - 1st Semester
 topic: "Lesson 06 Power Screws"
 companion: "[[Power Screws]]"
 tags:

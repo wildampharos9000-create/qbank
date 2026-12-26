@@ -1,0 +1,950 @@
+{
+  "id": "de-applications-of-higher-order-odes",
+  "title": "Applications of Higher-Order ODEs",
+  "lesson": "Applications of Higher-Order ODEs",
+  "subject": "Differential Equations",
+  "reviewer": "Applications of Higher-Order ODEs - Reviewer",
+  "solvingGuide": "## Spot it\nLook for a physical law translated into a 2nd-order or 4th-order linear ODE: vertical or horizontal spring-mass vibrations (free or forced), series or parallel RLC circuits, Euler-Bernoulli beam deflection ($EI y^{(4)} = w(x)$), Euler column buckling ($EI y'' + Py = 0$), or small-angle pendulum oscillations.\n\n## 3-Minute Steps\n1. Standardize units first: in US customary vibration problems, set $m = W/32$ (slugs), convert inches to feet, and find $k = W/\\ell$; in RLC circuits, convert $\\mu\\text{F} \\to 10^{-6}\\text{ F}$ and $\\text{mH} \\to 10^{-3}\\text{ H}$; in structures, convert $\\text{GPa} \\to 10^9\\text{ Pa}$ and $\\text{mm} \\to 10^{-3}\\text{ m}$.\n2. Assemble the governing ODE: $m y'' + \\gamma y' + k y = f(t)$ (gravity already canceled), $L q'' + R q' + (1/C)q = E(t)$ (series RLC), $C v'' + (1/R)v' + (1/L)v = I_S'(t)$ (parallel RLC), $EI y^{(4)} = w(x)$ (beam), or $I_O \\theta'' + mgd\\,\\theta = 0$ (physical pendulum).\n3. Use direct formulas when full time-domain integration is unnecessary: $\\zeta = \\gamma/(2\\sqrt{mk})$, $R_{\\text{ss}} = (F_0/k)/\\sqrt{(1-r^2)^2 + (2\\zeta r)^2}$, $Z = \\sqrt{R^2 + (\\omega L - 1/(\\omega C))^2}$, $P_{\\text{cr}} = \\pi^2 E I_{\\min}/(KL)^2$, and $l_{\\text{eq}} = I_O/(md)$.\n4. Apply initial or boundary conditions carefully (fixed: $y = y' = 0$; pinned: $y = y'' = 0$; free tip: $y'' = y''' = 0$), and convert initial pendulum angles from degrees to radians.\n\n## Traps\n- Using weight $W$ (lb) directly as mass $m$ in US units instead of $m = W/32$ slugs, or pairing $\\text{lb/in.}$ with slugs.\n- Keeping $+mg$ in a vertical spring ODE after measuring $y(t)$ from static equilibrium.\n- Confusing $\\omega_0$, $\\omega_d$, and $\\omega_r$, or claiming a practical resonance peak exists when $\\zeta \\ge 1/\\sqrt{2}$.\n- Writing $C q$ instead of $q/C$ in series RLC, or mixing up charge $q(t)$ and current $i(t) = q'(t)$.\n- Setting $y'(L) = 0$ at a free cantilever tip, using $I_{\\max}$ instead of $I_{\\min}$ in Euler buckling, or forgetting to square $K$.\n\n## Sanity check\n- For lightly damped oscillators ($0 < \\zeta < 1/\\sqrt{2}$), verify $\\omega_r < \\omega_d < \\omega_0$ and $T_d > T_0$.\n- At $r = 1$, $M(1) = 1/(2\\zeta)$ and $\\phi = 90^\\circ$; at RLC resonance $\\omega_0 = 1/\\sqrt{LC}$, $Z = R$ and $I_{\\max} = E_0/R$.\n- For Euler buckling, verify $\\sigma_{\\text{cr}} < \\sigma_y$; for any physical pendulum, verify $l_{\\text{eq}} > d$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "AHOF1",
+          "type": "recall",
+          "ask": "Undamped natural frequency $\\omega_0$, natural period $T_0$, and amplitude-phase form for a vertical spring-mass system",
+          "reveal": "$$\\omega_0 = \\sqrt{\\frac{k}{m}} = \\sqrt{\\frac{g}{\\ell}}, \\qquad T_0 = \\frac{2\\pi}{\\omega_0} = 2\\pi\\sqrt{\\frac{m}{k}}, \\qquad y(t) = R\\cos(\\omega_0 t - \\delta)$$ with $k = W/\\ell$, $R = \\sqrt{c_1^2 + c_2^2}$, $\\cos\\delta = c_1/R$, and $\\sin\\delta = c_2/R$."
+        },
+        {
+          "id": "AHOF2",
+          "type": "recall",
+          "ask": "Free damped spring-mass ODE, critical damping coefficient $\\gamma_c$, and damping ratio $\\zeta$",
+          "reveal": "$$m y'' + \\gamma y' + k y = 0, \\qquad \\gamma_c = 2\\sqrt{mk} = 2m\\omega_0, \\qquad \\zeta = \\frac{\\gamma}{\\gamma_c} = \\frac{\\gamma}{2\\sqrt{mk}}$$ Overdamped if $\\zeta > 1$, critically damped if $\\zeta = 1$, and underdamped if $0 < \\zeta < 1$."
+        },
+        {
+          "id": "AHOF3",
+          "type": "recall",
+          "ask": "Damped circular frequency $\\omega_d$ and quasi-period $T_d$ for an underdamped oscillator ($0 < \\zeta < 1$)",
+          "reveal": "$$\\omega_d = \\frac{\\sqrt{4mk - \\gamma^2}}{2m} = \\omega_0\\sqrt{1 - \\zeta^2}, \\qquad T_d = \\frac{2\\pi}{\\omega_d} = \\frac{T_0}{\\sqrt{1 - \\zeta^2}}$$ with $\\omega_d < \\omega_0$ and $T_d > T_0$."
+        },
+        {
+          "id": "AHOF4",
+          "type": "recall",
+          "ask": "Logarithmic decrement $\\delta_{\\text{log}}$ over $n$ cycles and its inverse formula for the damping ratio $\\zeta$",
+          "reveal": "$$\\delta_{\\text{log}} = \\frac{1}{n}\\ln\\left(\\frac{y_0}{y_n}\\right) = \\frac{2\\pi\\zeta}{\\sqrt{1 - \\zeta^2}}, \\qquad \\zeta = \\frac{\\delta_{\\text{log}}}{\\sqrt{4\\pi^2 + \\delta_{\\text{log}}^2}}$$"
+        },
+        {
+          "id": "AHOF5",
+          "type": "recall",
+          "ask": "Undamped forced beats solution ($y(0) = y'(0) = 0$), beat period $T_{\\text{beat}}$, and pure resonance solution ($\\omega_1 = \\omega_0$)",
+          "reveal": "Beats ($\\omega_1 \\neq \\omega_0$): $$y(t) = \\frac{F}{2\\bar{\\omega}\\beta}\\sin(\\beta t)\\sin(\\bar{\\omega} t), \\qquad T_{\\text{beat}} = \\frac{\\pi}{|\\beta|} = \\frac{2\\pi}{|\\omega_1 - \\omega_0|}$$ with $F = F_0/m$, $\\bar{\\omega} = (\\omega_1+\\omega_0)/2$, $\\beta = (\\omega_1-\\omega_0)/2$. Pure resonance ($\\omega_1 = \\omega_0$): $$y(t) = \\frac{F}{2\\omega_0} t \\sin(\\omega_0 t)$$"
+        },
+        {
+          "id": "AHOF6",
+          "type": "recall",
+          "ask": "Damped forced steady-state amplitude $R_{\\text{ss}}$, dynamic magnification factor $M(r)$, and phase lag $\\phi$",
+          "reveal": "$$R_{\\text{ss}} = \\frac{F_0}{k}\\,M(r), \\qquad M(r) = \\frac{1}{\\sqrt{(1 - r^2)^2 + (2\\zeta r)^2}}, \\qquad \\tan\\phi = \\frac{2\\zeta r}{1 - r^2}$$ where $r = \\omega_1/\\omega_0$ and $y_{\\text{st}} = F_0/k$."
+        },
+        {
+          "id": "AHOF7",
+          "type": "recall",
+          "ask": "Practical resonance frequency $\\omega_r$, existence condition on $\\zeta$, and peak magnification factor $M_{\\max}$",
+          "reveal": "$$\\omega_r = \\omega_0\\sqrt{1 - 2\\zeta^2}, \\qquad M_{\\max} = \\frac{1}{2\\zeta\\sqrt{1 - \\zeta^2}}$$ Exists only for $0 < \\zeta < \\dfrac{1}{\\sqrt{2}} \\approx 0.7071$; otherwise $M(r)$ decreases monotonically from $M(0) = 1$."
+        },
+        {
+          "id": "AHOF8",
+          "type": "recall",
+          "ask": "Series RLC circuit ODE (KVL) in charge $q(t)$ and current $i(t)$, resonant frequency $\\omega_0$, and critical resistance $R_c$",
+          "reveal": "$$L q'' + R q' + \\frac{1}{C} q = E(t), \\qquad L i'' + R i' + \\frac{1}{C} i = E'(t)$$ $$\\omega_0 = \\frac{1}{\\sqrt{LC}}, \\qquad R_c = 2\\sqrt{\\frac{L}{C}}, \\qquad \\zeta = \\frac{R}{2}\\sqrt{\\frac{C}{L}}$$"
+        },
+        {
+          "id": "AHOF9",
+          "type": "recall",
+          "ask": "Series RLC AC steady-state impedance $Z$, current amplitude $I_{\\max}$, and phase lag $\\phi$ for $E(t) = E_0\\cos(\\omega t)$",
+          "reveal": "$$Z = \\sqrt{R^2 + \\left(\\omega L - \\frac{1}{\\omega C}\\right)^2}, \\qquad I_{\\max} = \\frac{E_0}{Z}, \\qquad \\tan\\phi = \\frac{\\omega L - 1/(\\omega C)}{R}$$ where $X_L = \\omega L$ and $X_C = 1/(\\omega C)$."
+        },
+        {
+          "id": "AHOF10",
+          "type": "recall",
+          "ask": "Parallel RLC circuit ODE (KCL) in node voltage $v(t)$, parallel critical resistance $R_{c,\\text{par}}$, and damping ratio $\\zeta_{\\text{par}}$",
+          "reveal": "$$C v'' + \\frac{1}{R} v' + \\frac{1}{L} v = I_S'(t), \\qquad R_{c,\\text{par}} = \\frac{1}{2}\\sqrt{\\frac{L}{C}}, \\qquad \\zeta_{\\text{par}} = \\frac{1}{2R}\\sqrt{\\frac{L}{C}}$$"
+        },
+        {
+          "id": "AHOF11",
+          "type": "recall",
+          "ask": "Euler-Bernoulli beam equation ($y, w$ downward positive) and Euler critical buckling load $P_{\\text{cr}}$ and stress $\\sigma_{\\text{cr}}$",
+          "reveal": "$$EI y^{(4)} = w(x) \\quad (EI y'' = -M(x),\\; EI y''' = -V(x))$$ $$P_{\\text{cr}} = \\frac{\\pi^2 E I_{\\min}}{(KL)^2}, \\qquad \\sigma_{\\text{cr}} = \\frac{\\pi^2 E}{(KL/r_g)^2}$$ with $K \\in \\{1.0,\\, 0.5,\\, 0.7,\\, 2.0\\}$ and $r_g = \\sqrt{I/A}$."
+        },
+        {
+          "id": "AHOF12",
+          "type": "recall",
+          "ask": "Small-angle natural frequency and period for a simple pendulum, physical pendulum, and torsional pendulum",
+          "reveal": "Simple: $\\omega_0 = \\sqrt{g/l}$, $T_0 = 2\\pi\\sqrt{l/g}$. Physical: $\\omega_0 = \\sqrt{mgd/I_O}$, $T_0 = 2\\pi\\sqrt{l_{\\text{eq}}/g}$ with $l_{\\text{eq}} = I_O/(md) = d + k_G^2/d$. Torsional: $\\omega_0 = \\sqrt{\\kappa/I}$, $T_0 = 2\\pi\\sqrt{I/\\kappa}$."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "AHOP1",
+          "type": "numeric",
+          "vars": {
+            "m": {
+              "pick": [
+                1.5,
+                2.0,
+                2.5,
+                3.0,
+                4.0,
+                5.0
+              ]
+            },
+            "k": {
+              "pick": [
+                150,
+                200,
+                250,
+                300,
+                400,
+                500,
+                600
+              ]
+            },
+            "y0_cm": {
+              "min": 4,
+              "max": 16,
+              "step": 2
+            },
+            "v0_cms": {
+              "min": 40,
+              "max": 160,
+              "step": 10
+            }
+          },
+          "calc": {
+            "w0": "sqrt(k/m)",
+            "T0": "2*pi/w0",
+            "c1": "y0_cm",
+            "c2": "v0_cms/w0",
+            "R_cm": "sqrt(c1^2 + c2^2)",
+            "delta": "atan(c2/c1)",
+            "tmax": "delta/w0"
+          },
+          "ensure": [
+            "w0 >= 5",
+            "w0 <= 25",
+            "R_cm >= 5",
+            "R_cm <= 40",
+            "tmax >= 0.02"
+          ],
+          "stem": "A {{m:1}} kg mass is attached to an undamped spring with stiffness $k = {{k}}$ N/m. At $t = 0$, the mass is pulled downward ${{y0_cm}}$ cm from static equilibrium and released with a downward velocity of ${{v0_cms}}$ cm/s.",
+          "parts": [
+            {
+              "ask": "Find the natural circular frequency $\\omega_0$ (in rad/s) and natural period $T_0$ (in s).",
+              "hint": "$\\omega_0 = \\sqrt{k/m}$ and $T_0 = 2\\pi/\\omega_0$.",
+              "work": "$\\omega_0 = \\sqrt{{{k}}/{{m:1}}} = {{w0:3}}\\text{ rad/s}$, $T_0 = 2\\pi/{{w0:3}} = {{T0:4}}\\text{ s}$.",
+              "answers": [
+                {
+                  "label": "w_0",
+                  "value": "w0",
+                  "unit": "rad/s",
+                  "dp": 3
+                },
+                {
+                  "label": "T_0",
+                  "value": "T0",
+                  "unit": "s",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find the maximum downward displacement $R$ (in cm) and the first positive time $t_{\\max}$ (in s) at which it occurs.",
+              "hint": "Set $c_1 = y_0$, $c_2 = v_0/\\omega_0$, $R = \\sqrt{c_1^2 + c_2^2}$, and $\\delta = \\arctan(c_2/c_1)$ in Quadrant I; peak occurs at $\\omega_0 t_{\\max} = \\delta$.",
+              "work": "$c_1 = {{c1}}\\text{ cm}$, $c_2 = {{v0_cms}}/{{w0:3}} = {{c2:3}}\\text{ cm}$, $R = \\sqrt{{{c1}}^2 + {{c2:3}}^2} = {{R_cm:2}}\\text{ cm}$, $\\delta = \\arctan({{c2:3}}/{{c1}}) = {{delta:4}}\\text{ rad}$, $t_{\\max} = {{delta:4}}/{{w0:3}} = {{tmax:4}}\\text{ s}$.",
+              "answers": [
+                {
+                  "label": "R",
+                  "value": "R_cm",
+                  "unit": "cm",
+                  "dp": 2
+                },
+                {
+                  "label": "t_max",
+                  "value": "tmax",
+                  "unit": "s",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "AHOP2",
+          "type": "numeric",
+          "vars": {
+            "W": {
+              "pick": [
+                4,
+                8,
+                12,
+                16,
+                20,
+                24
+              ]
+            },
+            "l_in": {
+              "pick": [
+                3,
+                4,
+                6,
+                8,
+                9,
+                12
+              ]
+            },
+            "gamma": {
+              "min": 0.5,
+              "max": 4.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "g": "32",
+            "m": "W/g",
+            "l_ft": "l_in/12",
+            "k": "W/l_ft",
+            "w0": "sqrt(k/m)",
+            "gc": "2*sqrt(m*k)",
+            "zeta": "gamma/gc",
+            "wd": "w0*sqrt(max(0.0001, 1 - zeta^2))",
+            "Td": "2*pi/wd",
+            "dlog": "2*pi*zeta/sqrt(max(0.0001, 1 - zeta^2))"
+          },
+          "ensure": [
+            "zeta >= 0.08",
+            "zeta <= 0.80",
+            "wd >= 2"
+          ],
+          "stem": "A block weighing {{W}} lb stretches a vertical spring {{l_in}} in. beyond its natural length and is connected to a viscous damper with $\\gamma = {{gamma:1}}$ lb·s/ft. Use $g = 32\\text{ ft/s}^2$.",
+          "parts": [
+            {
+              "ask": "Find the critical damping coefficient $\\gamma_c$ (in lb·s/ft) and the damping ratio $\\zeta$.",
+              "hint": "Convert $m = W/32$ (slugs), $\\ell = \\ell_{\\text{in}}/12$ (ft), $k = W/\\ell$ (lb/ft), then $\\gamma_c = 2\\sqrt{mk}$ and $\\zeta = \\gamma/\\gamma_c$.",
+              "work": "$m = {{W}}/32 = {{m:4}}\\text{ slug}$, $k = {{W}}/({{l_in}}/12) = {{k:2}}\\text{ lb/ft}$, $\\gamma_c = 2\\sqrt{({{m:4}})({{k:2}})} = {{gc:3}}\\text{ lb}\\cdot\\text{s/ft}$, $\\zeta = {{gamma:1}}/{{gc:3}} = {{zeta:4}}$.",
+              "answers": [
+                {
+                  "label": "gamma_c",
+                  "value": "gc",
+                  "unit": "lb*s/ft",
+                  "dp": 3
+                },
+                {
+                  "label": "zeta",
+                  "value": "zeta",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find the damped frequency $\\omega_d$ (in rad/s), quasi-period $T_d$ (in s), and logarithmic decrement $\\delta_{\\text{log}}$.",
+              "hint": "$\\omega_0 = \\sqrt{k/m}$, $\\omega_d = \\omega_0\\sqrt{1-\\zeta^2}$, $T_d = 2\\pi/\\omega_d$, and $\\delta_{\\text{log}} = 2\\pi\\zeta/\\sqrt{1-\\zeta^2}$.",
+              "work": "$\\omega_0 = {{w0:3}}\\text{ rad/s}$, $\\omega_d = {{w0:3}}\\sqrt{1 - {{zeta:4}}^2} = {{wd:3}}\\text{ rad/s}$, $T_d = 2\\pi/{{wd:3}} = {{Td:4}}\\text{ s}$, $\\delta_{\\text{log}} = {{dlog:3}}$.",
+              "answers": [
+                {
+                  "label": "w_d",
+                  "value": "wd",
+                  "unit": "rad/s",
+                  "dp": 3
+                },
+                {
+                  "label": "T_d",
+                  "value": "Td",
+                  "unit": "s",
+                  "dp": 4
+                },
+                {
+                  "label": "delta_log",
+                  "value": "dlog",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "AHOP3",
+          "type": "numeric",
+          "vars": {
+            "m": {
+              "pick": [
+                1.5,
+                2.0,
+                2.5,
+                3.0,
+                4.0
+              ]
+            },
+            "w0": {
+              "pick": [
+                4,
+                5,
+                6,
+                8,
+                10
+              ]
+            },
+            "y0": {
+              "min": 0.08,
+              "max": 0.2,
+              "step": 0.02
+            },
+            "v0_mag": {
+              "min": 0.8,
+              "max": 2.4,
+              "step": 0.2
+            }
+          },
+          "calc": {
+            "k": "m*w0^2",
+            "gc": "2*m*w0",
+            "v0": "-v0_mag",
+            "c1": "y0",
+            "c2": "v0 + w0*y0",
+            "t0": "-c1/min(-0.0001, c2)",
+            "tmin": "t0 + 1/w0",
+            "ymin_mm": "1000*(c1 + c2*tmin)*exp(-w0*tmin)"
+          },
+          "ensure": [
+            "c2 < -0.15",
+            "t0 >= 0.05",
+            "t0 <= 1.5",
+            "ymin_mm <= -0.5"
+          ],
+          "stem": "A {{m:1}} kg instrument carriage is mounted on a spring of stiffness $k = {{k:1}}$ N/m and fitted with a critical damper ($\\gamma = \\gamma_c$). It starts at $y(0) = {{y0:2}}$ m and is struck toward equilibrium with initial velocity $y'(0) = -{{v0_mag:1}}$ m/s.",
+          "parts": [
+            {
+              "ask": "Find the critical damping coefficient $\\gamma_c$ (in N·s/m) and the coefficient $c_2$ (in m/s) in $y(t) = (c_1 + c_2 t)e^{-\\omega_0 t}$.",
+              "hint": "$\\gamma_c = 2\\sqrt{mk} = 2m\\omega_0$, $c_1 = y(0)$, and $y'(0) = c_2 - \\omega_0 c_1$ gives $c_2 = y'(0) + \\omega_0 y(0)$.",
+              "work": "$\\omega_0 = \\sqrt{{{k:1}}/{{m:1}}} = {{w0}}\\text{ rad/s}$, $\\gamma_c = 2({{m:1}})({{w0}}) = {{gc:2}}\\text{ N}\\cdot\\text{s/m}$, $c_2 = -{{v0_mag:1}} + ({{w0}})({{y0:2}}) = {{c2:3}}\\text{ m/s}$.",
+              "answers": [
+                {
+                  "label": "gamma_c",
+                  "value": "gc",
+                  "unit": "N*s/m",
+                  "dp": 2
+                },
+                {
+                  "label": "c_2",
+                  "value": "c2",
+                  "unit": "m/s",
+                  "dp": 3,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the equilibrium crossing time $t_0$ (in s) and the peak overshoot $y(t_{\\min})$ (in mm, negative).",
+              "hint": "Set $c_1 + c_2 t_0 = 0$ for $t_0 = -c_1/c_2$; setting $y'(t) = 0$ gives $t_{\\min} = t_0 + 1/\\omega_0$.",
+              "work": "$t_0 = -{{c1:2}}/({{c2:3}}) = {{t0:4}}\\text{ s}$, $t_{\\min} = {{t0:4}} + 1/{{w0}} = {{tmin:4}}\\text{ s}$, $y(t_{\\min}) = ({{c1:2}} + ({{c2:3}})({{tmin:4}}))e^{-({{w0}})({{tmin:4}})} = {{ymin_mm:2}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "t_0",
+                  "value": "t0",
+                  "unit": "s",
+                  "dp": 4
+                },
+                {
+                  "label": "y_min",
+                  "value": "ymin_mm",
+                  "unit": "mm",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "AHOP4",
+          "type": "numeric",
+          "vars": {
+            "m": {
+              "pick": [
+                10,
+                15,
+                20,
+                25,
+                30,
+                40
+              ]
+            },
+            "w0": {
+              "pick": [
+                15,
+                20,
+                25,
+                30
+              ]
+            },
+            "zeta": {
+              "pick": [
+                0.15,
+                0.2,
+                0.25,
+                0.3,
+                0.35,
+                0.4
+              ]
+            },
+            "F0": {
+              "min": 80,
+              "max": 240,
+              "step": 20
+            },
+            "r": {
+              "pick": [
+                0.6,
+                0.7,
+                0.75,
+                0.8,
+                0.85,
+                0.9
+              ]
+            }
+          },
+          "calc": {
+            "k": "m*w0^2",
+            "gamma": "2*zeta*m*w0",
+            "w1": "r*w0",
+            "yst_mm": "1000*F0/k",
+            "M": "1/sqrt((1 - r^2)^2 + (2*zeta*r)^2)",
+            "Rss_mm": "yst_mm*M",
+            "phi_deg": "atan(2*zeta*r/(1 - r^2))*180/pi",
+            "wr": "w0*sqrt(1 - 2*zeta^2)",
+            "Mmax": "1/(2*zeta*sqrt(1 - zeta^2))",
+            "Rmax_mm": "yst_mm*Mmax"
+          },
+          "ensure": [
+            "Rss_mm >= 1.5",
+            "Rss_mm <= 120",
+            "phi_deg >= 5",
+            "phi_deg <= 88"
+          ],
+          "stem": "A rotating machine of mass $m = {{m}}$ kg rests on mounts with total stiffness $k = {{k:0}}$ N/m and viscous damping $\\gamma = {{gamma:1}}$ N·s/m. An unbalanced rotor applies a vertical harmonic force $f(t) = {{F0}}\\cos({{w1:1}} t)$ N.",
+          "parts": [
+            {
+              "ask": "Find the steady-state vibration amplitude $R_{\\text{ss}}$ (in mm) and phase lag $\\phi$ (in degrees).",
+              "hint": "Compute $\\omega_0 = \\sqrt{k/m}$, $\\zeta = \\gamma/(2\\sqrt{mk})$, $r = \\omega_1/\\omega_0$, $M(r) = 1/\\sqrt{(1-r^2)^2 + (2\\zeta r)^2}$, $R_{\\text{ss}} = (F_0/k)M(r)$, and $\\phi = \\arctan(2\\zeta r/(1-r^2))$.",
+              "work": "$\\omega_0 = {{w0}}\\text{ rad/s}$, $\\zeta = {{zeta:2}}$, $r = {{r:2}}$, $y_{\\text{st}} = {{yst_mm:2}}\\text{ mm}$, $M = {{M:4}}$, $R_{\\text{ss}} = {{Rss_mm:2}}\\text{ mm}$, $\\phi = {{phi_deg:2}}^\\circ$.",
+              "answers": [
+                {
+                  "label": "R_ss",
+                  "value": "Rss_mm",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "phi",
+                  "value": "phi_deg",
+                  "unit": "deg",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the practical resonance frequency $\\omega_r$ (in rad/s) and the peak steady-state amplitude $R_{\\max}$ (in mm).",
+              "hint": "Since $\\zeta < 1/\\sqrt{2}$, $\\omega_r = \\omega_0\\sqrt{1 - 2\\zeta^2}$ and $M_{\\max} = 1/(2\\zeta\\sqrt{1 - \\zeta^2})$.",
+              "work": "$\\omega_r = {{w0}}\\sqrt{1 - 2({{zeta:2}})^2} = {{wr:2}}\\text{ rad/s}$, $M_{\\max} = {{Mmax:4}}$, $R_{\\max} = ({{yst_mm:2}})({{Mmax:4}}) = {{Rmax_mm:2}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "w_r",
+                  "value": "wr",
+                  "unit": "rad/s",
+                  "dp": 2
+                },
+                {
+                  "label": "R_max",
+                  "value": "Rmax_mm",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "AHOP5",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "pick": [
+                0.2,
+                0.4,
+                0.5,
+                0.8,
+                1.0
+              ]
+            },
+            "R": {
+              "min": 10,
+              "max": 40,
+              "step": 5
+            },
+            "C_uF": {
+              "pick": [
+                1000,
+                2000,
+                2500,
+                4000,
+                5000
+              ]
+            },
+            "E0": {
+              "pick": [
+                60,
+                80,
+                100,
+                120,
+                150
+              ]
+            },
+            "w": {
+              "pick": [
+                15,
+                20,
+                25,
+                30,
+                40,
+                50
+              ]
+            }
+          },
+          "calc": {
+            "C": "C_uF*0.000001",
+            "Rc": "2*sqrt(L/C)",
+            "w0": "1/sqrt(L*C)",
+            "XL": "w*L",
+            "XC": "1/(w*C)",
+            "X": "XL - XC",
+            "Z": "sqrt(R^2 + X^2)",
+            "Imax": "E0/Z"
+          },
+          "ensure": [
+            "abs(X) >= 1.0",
+            "Imax >= 0.5",
+            "Imax <= 30"
+          ],
+          "stem": "A series RLC circuit has $L = {{L:1}}$ H, $R = {{R}}$ $\\Omega$, and $C = {{C_uF}}$ $\\mu\\text{F}$, driven by an AC voltage source $E(t) = {{E0}}\\cos({{w}} t)$ V.",
+          "parts": [
+            {
+              "ask": "Find the critical resistance $R_c$ (in $\\Omega$) and the electrical resonant frequency $\\omega_0$ (in rad/s).",
+              "hint": "Convert $C$ to farads ($\\times 10^{-6}$), then $R_c = 2\\sqrt{L/C}$ and $\\omega_0 = 1/\\sqrt{LC}$.",
+              "work": "$R_c = 2\\sqrt{{{L:1}}/({{C_uF}}\\times 10^{-6})} = {{Rc:2}}\\ \\Omega$, $\\omega_0 = 1/\\sqrt{({{L:1}})({{C_uF}}\\times 10^{-6})} = {{w0:2}}\\text{ rad/s}$.",
+              "answers": [
+                {
+                  "label": "R_c",
+                  "value": "Rc",
+                  "unit": "ohm",
+                  "dp": 2
+                },
+                {
+                  "label": "w_0",
+                  "value": "w0",
+                  "unit": "rad/s",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the net reactance $X = X_L - X_C$ (in $\\Omega$), impedance $Z$ (in $\\Omega$), and steady-state current amplitude $I_{\\max}$ (in A).",
+              "hint": "$X_L = \\omega L$, $X_C = 1/(\\omega C)$, $Z = \\sqrt{R^2 + X^2}$, and $I_{\\max} = E_0/Z$.",
+              "work": "$X_L = {{XL:2}}\\ \\Omega$, $X_C = {{XC:2}}\\ \\Omega$, $X = {{X:2}}\\ \\Omega$, $Z = \\sqrt{{{R}}^2 + ({{X:2}})^2} = {{Z:2}}\\ \\Omega$, $I_{\\max} = {{E0}}/{{Z:2}} = {{Imax:3}}\\text{ A}$.",
+              "answers": [
+                {
+                  "label": "X",
+                  "value": "X",
+                  "unit": "ohm",
+                  "dp": 2,
+                  "neg": true
+                },
+                {
+                  "label": "Z",
+                  "value": "Z",
+                  "unit": "ohm",
+                  "dp": 2
+                },
+                {
+                  "label": "I_max",
+                  "value": "Imax",
+                  "unit": "A",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "AHOP6",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "min": 2.0,
+              "max": 4.5,
+              "step": 0.5
+            },
+            "E_GPa": {
+              "pick": [
+                70,
+                100,
+                190,
+                200,
+                210
+              ]
+            },
+            "I_e5": {
+              "min": 2.5,
+              "max": 8.0,
+              "step": 0.5
+            },
+            "w0_kNm": {
+              "min": 3.0,
+              "max": 12.0,
+              "step": 1.0
+            }
+          },
+          "calc": {
+            "EI": "E_GPa*I_e5*10000",
+            "V0_kN": "w0_kNm*L",
+            "M0_kNm": "-0.5*w0_kNm*L^2",
+            "thetaL": "(w0_kNm*1000*L^3)/(6*EI)",
+            "yL_mm": "1000*(w0_kNm*1000*L^4)/(8*EI)"
+          },
+          "ensure": [
+            "thetaL >= 0.0005",
+            "thetaL <= 0.04",
+            "yL_mm >= 1.0",
+            "yL_mm <= 80.0"
+          ],
+          "stem": "A cantilever beam of length $L = {{L:1}}$ m is fixed at $x = 0$ and free at $x = L$. It has $E = {{E_GPa}}$ GPa, $I = {{I_e5:1}} \\times 10^{-5}\\text{ m}^4$, and carries a uniform downward load $w_0 = {{w0_kNm:1}}$ kN/m. Take $y(x)$ downward positive in $EI y^{(4)} = w_0$.",
+          "parts": [
+            {
+              "ask": "Find the wall shear $V(0)$ (in kN) and wall bending moment $M(0)$ (in kN·m, negative for hogging).",
+              "hint": "Integrating $EI y^{(4)} = w_0$ with $y''(L) = y'''(L) = 0$ gives $V(0) = w_0 L$ and $M(0) = -\\frac{1}{2}w_0 L^2$.",
+              "work": "$V(0) = ({{w0_kNm:1}})({{L:1}}) = {{V0_kN:2}}\\text{ kN}$, $M(0) = -0.5({{w0_kNm:1}})({{L:1}})^2 = {{M0_kNm:2}}\\text{ kN}\\cdot\\text{m}$.",
+              "answers": [
+                {
+                  "label": "V(0)",
+                  "value": "V0_kN",
+                  "unit": "kN",
+                  "dp": 2
+                },
+                {
+                  "label": "M(0)",
+                  "value": "M0_kNm",
+                  "unit": "kN*m",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the free-tip slope $\\theta(L)$ (in rad) and maximum tip deflection $y(L)$ (in mm).",
+              "hint": "$EI = E I$ in $\\text{N}\\cdot\\text{m}^2$, $\\theta(L) = w_0 L^3/(6EI)$, and $y(L) = w_0 L^4/(8EI)$.",
+              "work": "$EI = {{EI:0}}\\text{ N}\\cdot\\text{m}^2$, $\\theta(L) = ({{w0_kNm:1}}\\times 10^3)({{L:1}})^3/(6\\,EI) = {{thetaL:5}}\\text{ rad}$, $y(L) = ({{w0_kNm:1}}\\times 10^3)({{L:1}})^4/(8\\,EI) = {{yL_mm:2}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "theta(L)",
+                  "value": "thetaL",
+                  "unit": "rad",
+                  "dp": 5
+                },
+                {
+                  "label": "y(L)",
+                  "value": "yL_mm",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "AHOP7",
+          "type": "numeric",
+          "vars": {
+            "d_mm": {
+              "pick": [
+                40,
+                50,
+                60,
+                70,
+                80
+              ]
+            },
+            "L": {
+              "min": 2.5,
+              "max": 5.5,
+              "step": 0.5
+            },
+            "E_GPa": {
+              "pick": [
+                70,
+                190,
+                200,
+                210
+              ]
+            },
+            "K": {
+              "pick": [
+                0.5,
+                1.0,
+                2.0
+              ]
+            }
+          },
+          "calc": {
+            "d": "d_mm/1000",
+            "A": "pi*d^2/4",
+            "I": "pi*d^4/64",
+            "rg_mm": "d_mm/4",
+            "Le": "K*L",
+            "slend": "(Le*1000)/rg_mm",
+            "Pcr_kN": "(pi^2*(E_GPa*1000000000)*I/(Le^2))/1000",
+            "sigma_MPa": "(Pcr_kN*1000/A)/1000000"
+          },
+          "ensure": [
+            "sigma_MPa >= 3.0",
+            "sigma_MPa <= 230.0",
+            "Pcr_kN >= 5.0",
+            "Pcr_kN <= 1200.0"
+          ],
+          "stem": "A solid circular column of diameter $d = {{d_mm}}$ mm, length $L = {{L:1}}$ m, and Young's modulus $E = {{E_GPa}}$ GPa ($\\sigma_y = 250$ MPa) has an end-support effective-length factor $K = {{K:1}}$.",
+          "parts": [
+            {
+              "ask": "Find the effective slenderness ratio $L_e / r_g$.",
+              "hint": "For a solid circular section, $r_g = d/4$ and $L_e = KL$.",
+              "work": "$r_g = {{d_mm}}/4 = {{rg_mm:2}}\\text{ mm}$, $L_e = ({{K:1}})({{L:1}}) = {{Le:2}}\\text{ m}$, $L_e/r_g = {{Le:2}}\\times 1000/{{rg_mm:2}} = {{slend:1}}$.",
+              "answers": [
+                {
+                  "label": "L_e/r_g",
+                  "value": "slend",
+                  "unit": "",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the Euler critical buckling load $P_{\\text{cr}}$ (in kN) and critical buckling stress $\\sigma_{\\text{cr}}$ (in MPa).",
+              "hint": "$I = \\pi d^4/64$, $A = \\pi d^2/4$, $P_{\\text{cr}} = \\pi^2 EI/(KL)^2$, and $\\sigma_{\\text{cr}} = P_{\\text{cr}}/A$.",
+              "work": "$P_{\\text{cr}} = \\pi^2({{E_GPa}}\\times 10^9)(\\pi d^4/64)/({{Le:2}})^2 = {{Pcr_kN:2}}\\text{ kN}$, $\\sigma_{\\text{cr}} = P_{\\text{cr}}/A = {{sigma_MPa:2}}\\text{ MPa}$.",
+              "answers": [
+                {
+                  "label": "P_cr",
+                  "value": "Pcr_kN",
+                  "unit": "kN",
+                  "dp": 2
+                },
+                {
+                  "label": "sigma_cr",
+                  "value": "sigma_MPa",
+                  "unit": "MPa",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "AHOP8",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "min": 0.6,
+              "max": 2.4,
+              "step": 0.15
+            },
+            "theta_deg": {
+              "min": 5,
+              "max": 15,
+              "step": 1
+            }
+          },
+          "calc": {
+            "g": "9.81",
+            "leq": "2*L/3",
+            "wrod": "sqrt(g/leq)",
+            "Trod": "2*pi/wrod",
+            "theta0": "theta_deg*pi/180"
+          },
+          "ensure": [
+            "Trod >= 0.8",
+            "Trod <= 4.0"
+          ],
+          "stem": "A uniform slender rod of length $L = {{L:2}}$ m is pivoted at one end and released from rest at a small angle $\\theta(0) = {{theta_deg}}^\\circ$ from the downward vertical. Use $g = 9.81\\text{ m/s}^2$ (for a rod pivoted at one end, $I_O = \\frac{1}{3}mL^2$ and $d = L/2$).",
+          "parts": [
+            {
+              "ask": "Find the equivalent simple-pendulum length $l_{\\text{eq}}$ (in m) and the small-angle natural frequency $\\omega_{\\text{rod}}$ (in rad/s).",
+              "hint": "$l_{\\text{eq}} = I_O/(md) = \\frac{2}{3}L$ and $\\omega_{\\text{rod}} = \\sqrt{g/l_{\\text{eq}}}$.",
+              "work": "$l_{\\text{eq}} = \\frac{2}{3}({{L:2}}) = {{leq:3}}\\text{ m}$, $\\omega_{\\text{rod}} = \\sqrt{9.81/{{leq:3}}} = {{wrod:3}}\\text{ rad/s}$.",
+              "answers": [
+                {
+                  "label": "l_eq",
+                  "value": "leq",
+                  "unit": "m",
+                  "dp": 3
+                },
+                {
+                  "label": "w_rod",
+                  "value": "wrod",
+                  "unit": "rad/s",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the small-angle period $T_{\\text{rod}}$ (in s) and the initial amplitude $\\theta_0$ (in rad).",
+              "hint": "$T_{\\text{rod}} = 2\\pi/\\omega_{\\text{rod}}$ and $\\theta_0 = \\theta_{\\text{deg}}\\cdot(\\pi/180)$.",
+              "work": "$T_{\\text{rod}} = 2\\pi/{{wrod:3}} = {{Trod:3}}\\text{ s}$, $\\theta_0 = {{theta_deg}}(\\pi/180) = {{theta0:4}}\\text{ rad}$.",
+              "answers": [
+                {
+                  "label": "T_rod",
+                  "value": "Trod",
+                  "unit": "s",
+                  "dp": 3
+                },
+                {
+                  "label": "theta_0",
+                  "value": "theta0",
+                  "unit": "rad",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "AHOT1",
+          "type": "recall",
+          "ask": "Static equilibrium cancellation",
+          "reveal": "When a hanging mass $m$ stretches a vertical spring by $\\ell = mg/k$ and displacement $y(t)$ is measured from that equilibrium position, the constant weight $mg$ and static spring pull $k\\ell$ cancel out ($mg - k\\ell = 0$), leaving $m y'' + ky = 0$."
+        },
+        {
+          "id": "AHOT2",
+          "type": "recall",
+          "ask": "Simple harmonic motion (SHM)",
+          "reveal": "Free undamped oscillation governed by $y'' + \\omega_0^2 y = 0$, executing pure sinusoidal motion $y(t) = R\\cos(\\omega_0 t - \\delta)$ with constant amplitude $R$ and natural period $T_0 = 2\\pi/\\omega_0$."
+        },
+        {
+          "id": "AHOT3",
+          "type": "recall",
+          "ask": "Critical damping coefficient ($\\gamma_c$) and damping ratio ($\\zeta$)",
+          "reveal": "$\\gamma_c = 2\\sqrt{mk}$ is the exact damping that makes the discriminant $\\gamma^2 - 4mk = 0$, separating oscillatory from non-oscillatory decay; $\\zeta = \\gamma/\\gamma_c$ is the dimensionless ratio that classifies the regime."
+        },
+        {
+          "id": "AHOT4",
+          "type": "recall",
+          "ask": "Quasi-period ($T_d$) and logarithmic decrement ($\\delta_{\\text{log}}$)",
+          "reveal": "$T_d = 2\\pi/\\omega_d$ is the constant time between consecutive positive peaks of an underdamped oscillation; $\\delta_{\\text{log}} = \\ln(y_0/y_1)$ measures the per-cycle exponential decay of peak amplitude."
+        },
+        {
+          "id": "AHOT5",
+          "type": "recall",
+          "ask": "Transient response vs. steady-state response",
+          "reveal": "In a damped forced system ($y = y_c + y_p$, $\\gamma > 0$), the transient response $y_c(t)$ depends on initial conditions and decays to zero exponentially, while the steady-state response $y_p(t)$ persists at the forcing frequency $\\omega_1$."
+        },
+        {
+          "id": "AHOT6",
+          "type": "recall",
+          "ask": "Beats vs. pure resonance",
+          "reveal": "In an undamped forced oscillator, beats occur when $\\omega_1$ is close to $\\omega_0$ (producing a slowly pulsing amplitude envelope), whereas pure resonance occurs at $\\omega_1 = \\omega_0$ (producing linear unbounded growth $t\\sin(\\omega_0 t)$)."
+        },
+        {
+          "id": "AHOT7",
+          "type": "recall",
+          "ask": "Dynamic magnification factor ($M(r)$) and practical resonance",
+          "reveal": "$M(r) = R_{\\text{ss}}/(F_0/k)$ is the ratio of steady-state dynamic amplitude to static deflection; practical resonance is the finite amplitude peak at $\\omega_r = \\omega_0\\sqrt{1 - 2\\zeta^2}$ that exists only when $0 < \\zeta < 1/\\sqrt{2}$."
+        },
+        {
+          "id": "AHOT8",
+          "type": "recall",
+          "ask": "Force-voltage vs. force-current electromechanical analogies",
+          "reveal": "Force-voltage maps $(m, \\gamma, k, y, y', f)$ to $(L, R, 1/C, q, i, E)$ in a series RLC loop; force-current maps them to $(C, 1/R, 1/L, \\int v\\,dt, v, I_S)$ in a parallel RLC node."
+        },
+        {
+          "id": "AHOT9",
+          "type": "recall",
+          "ask": "Flexural rigidity ($EI$) and Euler-Bernoulli elastic curve",
+          "reveal": "$EI$ is the product of Young's modulus $E$ and cross-sectional area moment of inertia $I$ measuring bending stiffness; the elastic curve $y(x)$ is the deflected shape of the beam's neutral axis governed by $EI y^{(4)} = w(x)$."
+        },
+        {
+          "id": "AHOT10",
+          "type": "recall",
+          "ask": "Equivalent length ($l_{\\text{eq}}$) and center of oscillation",
+          "reveal": "For a physical pendulum pivoted at $O$, $l_{\\text{eq}} = I_O/(md) = d + k_G^2/d$ is the length of a simple pendulum having the same small-angle period; the point at distance $l_{\\text{eq}}$ from $O$ is the center of oscillation."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "AHOC1",
+          "type": "recall",
+          "ask": "Why does gravity ($mg$) disappear from the vertical spring-mass ODE, and how does this let you find $\\omega_0$ without knowing $m$ or $k$?",
+          "reveal": "At static equilibrium $mg = k\\ell$, so measuring $y(t)$ from equilibrium cancels $mg - k\\ell = 0$ from Newton's second law. Because $k/m = (mg/\\ell)/m = g/\\ell$, knowing only the static stretch $\\ell$ gives $\\omega_0 = \\sqrt{g/\\ell}$ directly."
+        },
+        {
+          "id": "AHOC2",
+          "type": "recall",
+          "ask": "Can an overdamped ($\\zeta > 1$) or critically damped ($\\zeta = 1$) free system ever cross equilibrium $y = 0$?",
+          "reveal": "Yes, at most once. If the initial velocity is directed strongly enough toward equilibrium (for example, $v_0/y_0 < -\\omega_0$ in critical damping), $c_1$ and $c_2$ have opposite signs and the mass overshoots $y = 0$ once before decaying monotonically back to zero."
+        },
+        {
+          "id": "AHOC3",
+          "type": "recall",
+          "ask": "How are $\\omega_r$, $\\omega_d$, and $\\omega_0$ ordered for a lightly damped oscillator, and what happens to the magnification curve when $\\zeta \\ge 1/\\sqrt{2}$?",
+          "reveal": "For $0 < \\zeta < 1/\\sqrt{2}$, the strict ordering is $\\omega_r < \\omega_d < \\omega_0$. When $\\zeta \\ge 1/\\sqrt{2} \\approx 0.7071$, no resonant peak exists at all and $M(r)$ decreases monotonically from $M(0) = 1$."
+        },
+        {
+          "id": "AHOC4",
+          "type": "recall",
+          "ask": "What are the steady-state phase lag $\\phi$ and magnification factor $M(r)$ at $r = 1$ ($\\omega_1 = \\omega_0$), and what happens as $r \\gg 1$?",
+          "reveal": "At $r = 1$, $\\phi = 90^\\circ$ ($\\pi/2\\text{ rad}$) for every $\\zeta > 0$ and $M(1) = 1/(2\\zeta)$. As $r \\gg 1$, $M(r) \\approx 1/r^2 \\to 0$ and $\\phi \\to 180^\\circ$, which is the basis of vibration isolation mounts."
+        },
+        {
+          "id": "AHOC5",
+          "type": "recall",
+          "ask": "How does the resistor's damping limit reverse between a series RLC circuit and a parallel RLC circuit?",
+          "reveal": "In series RLC ($L q'' + R q' + q/C = E$), damping is proportional to $R$, so shorting the resistor ($R \\to 0$) removes damping. In parallel RLC ($C v'' + (1/R)v' + v/L = I_S'$), damping is proportional to $1/R$, so opening the resistor ($R \\to \\infty$) removes damping."
+        },
+        {
+          "id": "AHOC6",
+          "type": "recall",
+          "ask": "What are the four boundary conditions for a cantilever beam fixed at $x = 0$ and free at $x = L$, and why is $y'(L) = 0$ wrong?",
+          "reveal": "Fixed end at $x = 0$: $y(0) = 0$ and $y'(0) = 0$. Free tip at $x = L$: $y''(L) = 0$ (zero moment) and $y'''(L) = 0$ (zero shear). Setting $y'(L) = 0$ is wrong because the free tip deflects and rotates freely with a nonzero slope."
+        },
+        {
+          "id": "AHOC7",
+          "type": "recall",
+          "ask": "Why is Euler column buckling an eigenvalue problem, which moment of inertia governs $P_{\\text{cr}}$, and when is Euler's formula invalid?",
+          "reveal": "The homogeneous BVP $EI y'' + Py = 0$ with $y(0) = y(L) = 0$ has only the trivial straight solution except at discrete eigenvalues $P_n = n^2\\pi^2 EI/L^2$, with $n = 1$ giving $P_{\\text{cr}}$. A column always buckles about its weakest axis ($I_{\\min}$), and Euler's formula is invalid if $\\sigma_{\\text{cr}} \\ge \\sigma_y$ (inelastic yielding)."
+        },
+        {
+          "id": "AHOC8",
+          "type": "recall",
+          "ask": "Why is $l_{\\text{eq}}$ always greater than $d$ for a physical pendulum, and how does small-angle linearization compare to the exact nonlinear period at large release angles?",
+          "reveal": "Because $l_{\\text{eq}} = d + k_G^2/d$ and $k_G^2/d > 0$ for any extended rigid body, the center of oscillation always lies farther from the pivot than the center of mass $G$. Small-angle linearization ($\\sin\\theta \\approx \\theta$) underpredicts the true period at large angles (about $0.19\\%$ low at $10^\\circ$ and $6.82\\%$ low at $60^\\circ$)."
+        }
+      ]
+    }
+  ]
+}

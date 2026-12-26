@@ -1,0 +1,686 @@
+{
+  "id": "de-series-solutions-and-special",
+  "title": "Series Solutions and Special Functions",
+  "lesson": "Series Solutions and Special Functions",
+  "subject": "Differential Equations",
+  "reviewer": "Series Solutions and Special Functions - Reviewer",
+  "solvingGuide": "## Spot it\n- Classify $x_0$ (ordinary, regular singular, irregular singular) or find guaranteed convergence radius $R$.\n- Build a power series recurrence near $x_0 = 0$ or $x_0 \\ne 0$, or solve a Frobenius indicial equation $F(r) = 0$.\n- Recognize and scale Bessel ($J_\\nu, Y_\\nu$), modified Bessel ($I_\\nu, K_\\nu$), or orthogonal polynomial ODEs ($P_n, T_n, H_n, L_n$).\n- Convert a second-order linear ODE to Sturm-Liouville form $[p(x)y']' + [q(x) + \\lambda w(x)]y = 0$ and find $w(x)$ or eigenvalues.\n\n## 3-Minute Steps\n1. Normalize to monic form $y'' + p(x)y' + q(x)y = 0$ by dividing by $a_2(x)$ before testing points.\n2. For an ordinary point $x_0$, compute $R \\ge \\min(|x_0 - z_j|)$ over all real and complex poles $z_j$; shift $u = x - x_0$ if $x_0 \\ne 0$.\n3. For a regular singular point $x_0 = 0$, find $p_0 = \\lim_{x\\to 0} x p(x)$ and $q_0 = \\lim_{x\\to 0} x^2 q(x)$, solve $r(r - 1) + p_0 r + q_0 = 0$ with $r_1 \\ge r_2$, and classify by $r_1 - r_2$.\n4. For parametric Bessel ($+\\alpha^2 x^2$) or modified Bessel ($-\\alpha^2 x^2$), read off $\\alpha$ and $\\nu$; for Legendre/Chebyshev, use Bonnet's recurrence or Rodrigues' formula.\n5. For Sturm-Liouville form, compute $p(x) = \\exp(\\int a_1/a_2\\,dx)$, integrating factor $\\mu(x) = p(x)/a_2(x)$, and weight $w(x) = \\mu(x)b(x)$.\n\n## Traps\n- Ignoring complex conjugate roots of $x^2 + c^2 = 0$ when computing $R$.\n- Dropping the $-r$ term in the indicial equation $r(r - 1) + p_0 r + q_0 = 0$.\n- Using $J_n$ and $J_{-n}$ for integer $n$ (they are linearly dependent; pair $J_n$ with $Y_n$).\n- Sign errors on derivatives: $J_0'(x) = -J_1(x)$ and $K_0'(x) = -K_1(x)$, whereas $I_0'(x) = +I_1(x)$.\n- Dropping $1/a_2(x)$ in $\\mu(x)$ when finding $w(x)$, or forgetting $w(r) = r$ in Bessel orthogonality.\n\n## Sanity check\n- Ordinary-point basis satisfies $y_1(x_0) = 1, y_1'(x_0) = 0$ and $y_2(x_0) = 0, y_2'(x_0) = 1$.\n- Legendre and Chebyshev polynomials satisfy $P_n(1) = 1$ and $T_n(1) = 1$.\n- Solid centerline domains ($r = 0$ included) must discard $Y_\\nu$ and $K_\\nu$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "SF1F1",
+          "type": "recall",
+          "ask": "Standard monic ODE and guaranteed radius of convergence $R$ near an ordinary point $x_0$",
+          "reveal": "$$y'' + p(x)y' + q(x)y = 0, \\qquad R \\ge \\min(R_p, R_q)$$ where $p = a_1/a_2$, $q = a_0/a_2$, and $R_p, R_q$ are the complex-plane distances from $x_0$ to the nearest singularities of $p$ and $q$."
+        },
+        {
+          "id": "SF1F2",
+          "type": "recall",
+          "ask": "Regular singular point conditions and limits $p_0, q_0$ at $x_0$",
+          "reveal": "Both $(x - x_0)p(x)$ and $(x - x_0)^2 q(x)$ must be analytic at $x_0$, with $$p_0 = \\lim_{x \\to x_0}(x - x_0)p(x), \\qquad q_0 = \\lim_{x \\to x_0}(x - x_0)^2 q(x)$$"
+        },
+        {
+          "id": "SF1F3",
+          "type": "recall",
+          "ask": "Frobenius trial solution ($x > 0$) and indicial equation $F(r) = 0$",
+          "reveal": "$$y(x) = \\sum_{n=0}^{\\infty} a_n x^{r+n} \\quad (a_0 \\ne 0), \\qquad F(r) = r(r - 1) + p_0 r + q_0 = r^2 + (p_0 - 1)r + q_0 = 0$$ with roots ordered $\\text{Re}(r_1) \\ge \\text{Re}(r_2)$."
+        },
+        {
+          "id": "SF1F4",
+          "type": "recall",
+          "ask": "Gamma function definition, recursion, $\\Gamma(1/2)$, and Euler's reflection formula",
+          "reveal": "$$\\Gamma(z) = \\int_0^{\\infty} t^{z-1}e^{-t}\\,dt \\ (z > 0), \\quad \\Gamma(z+1) = z\\Gamma(z), \\quad \\Gamma(1/2) = \\sqrt{\\pi}, \\quad \\Gamma(z)\\Gamma(1-z) = \\frac{\\pi}{\\sin(\\pi z)}$$"
+        },
+        {
+          "id": "SF1F5",
+          "type": "recall",
+          "ask": "Parametric Bessel differential equation of order $\\nu$ and its general solution",
+          "reveal": "$$x^2 y'' + x y' + (\\alpha^2 x^2 - \\nu^2)y = 0 \\implies y(x) = c_1 J_\\nu(\\alpha x) + c_2 Y_\\nu(\\alpha x)$$ (or $c_1 J_\\nu(\\alpha x) + c_2 J_{-\\nu}(\\alpha x)$ when $\\nu \\notin \\mathbb{Z}$)."
+        },
+        {
+          "id": "SF1F6",
+          "type": "recall",
+          "ask": "Frobenius series for $J_\\nu(x)$ and the negative integer-order identity $J_{-n}(x)$",
+          "reveal": "$$J_\\nu(x) = \\sum_{k=0}^{\\infty} \\frac{(-1)^k}{k!\\,\\Gamma(k + \\nu + 1)}\\left(\\frac{x}{2}\\right)^{2k + \\nu}, \\qquad J_{-n}(x) = (-1)^n J_n(x) \\ (n \\in \\mathbb{Z})$$"
+        },
+        {
+          "id": "SF1F7",
+          "type": "recall",
+          "ask": "Elementary closed forms for half-integer Bessel functions $J_{1/2}(x)$ and $J_{-1/2}(x)$",
+          "reveal": "$$J_{1/2}(x) = \\sqrt{\\frac{2}{\\pi x}}\\,\\sin x, \\qquad J_{-1/2}(x) = \\sqrt{\\frac{2}{\\pi x}}\\,\\cos x$$"
+        },
+        {
+          "id": "SF1F8",
+          "type": "recall",
+          "ask": "Bessel derivative identities, $J_0'(x)$, and algebraic recurrence relations",
+          "reveal": "$$\\frac{d}{dx}[x^\\nu J_\\nu] = x^\\nu J_{\\nu-1}, \\quad \\frac{d}{dx}[x^{-\\nu} J_\\nu] = -x^{-\\nu} J_{\\nu+1}, \\quad J_0'(x) = -J_1(x)$$ $$J_{\\nu-1} + J_{\\nu+1} = \\frac{2\\nu}{x}J_\\nu, \\quad J_{\\nu-1} - J_{\\nu+1} = 2J_\\nu'$$"
+        },
+        {
+          "id": "SF1F9",
+          "type": "recall",
+          "ask": "Parametric modified Bessel ODE, general solution, and derivatives $I_0'(x), K_0'(x)$",
+          "reveal": "$$x^2 y'' + x y' - (\\alpha^2 x^2 + \\nu^2)y = 0 \\implies y(x) = c_1 I_\\nu(\\alpha x) + c_2 K_\\nu(\\alpha x)$$ with $I_0'(x) = +I_1(x)$ and $K_0'(x) = -K_1(x)$."
+        },
+        {
+          "id": "SF1F10",
+          "type": "recall",
+          "ask": "Legendre's ODE, Rodrigues' formula, and Bonnet's three-term recurrence for $P_n(x)$",
+          "reveal": "$$(1-x^2)y'' - 2xy' + n(n+1)y = 0, \\qquad P_n(x) = \\frac{1}{2^n n!}\\frac{d^n}{dx^n}[(x^2-1)^n]$$ $$(n+1)P_{n+1}(x) = (2n+1)x P_n(x) - n P_{n-1}(x) \\quad (P_0 = 1, P_1 = x)$$"
+        },
+        {
+          "id": "SF1F11",
+          "type": "recall",
+          "ask": "Legendre orthogonality integral on $[-1, 1]$ and Fourier-Legendre coefficient $c_n$",
+          "reveal": "$$\\int_{-1}^{1} P_m(x) P_n(x)\\,dx = \\frac{2}{2n+1}\\delta_{mn}, \\qquad c_n = \\frac{2n+1}{2}\\int_{-1}^{1} f(x) P_n(x)\\,dx$$"
+        },
+        {
+          "id": "SF1F12",
+          "type": "recall",
+          "ask": "Sturm-Liouville self-adjoint form, integrating factor $\\mu(x)$, and weight function $w(x)$",
+          "reveal": "$$\\frac{d}{dx}[p(x)y'] + [q(x) + \\lambda w(x)]y = 0$$ For $a_2 y'' + a_1 y' + (a_0 + \\lambda b)y = 0$: $$p(x) = \\exp\\left(\\int \\frac{a_1}{a_2}\\,dx\\right), \\quad \\mu(x) = \\frac{p(x)}{a_2(x)}, \\quad w(x) = \\mu(x)b(x)$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "SF1P1",
+          "type": "numeric",
+          "vars": {
+            "x0": {
+              "min": 1,
+              "max": 5,
+              "step": 0.5
+            },
+            "a": {
+              "min": 1,
+              "max": 5,
+              "step": 1
+            },
+            "h": {
+              "min": 1,
+              "max": 5,
+              "step": 1
+            },
+            "k": {
+              "min": 1,
+              "max": 4,
+              "step": 1
+            }
+          },
+          "calc": {
+            "a2": "a^2",
+            "k2": "k^2",
+            "Rp": "sqrt(x0^2 + a^2)",
+            "Rq": "sqrt((x0 - h)^2 + k^2)",
+            "R": "min(Rp, Rq)"
+          },
+          "ensure": [
+            "Rp > 0.5",
+            "Rq > 0.5",
+            "abs(Rp - Rq) > 0.05"
+          ],
+          "stem": "Consider the monic second-order ODE $y'' + \\dfrac{x}{x^2 + {{a2}} }y' + \\dfrac{1}{(x - {{h}})^2 + {{k2}} }y = 0$, expanded in a power series about the ordinary point $x_0 = {{x0:1}}$.",
+          "parts": [
+            {
+              "ask": "Find the radii of convergence $R_p$ and $R_q$ of $p(x)$ and $q(x)$ about $x_0$.",
+              "hint": "Poles of $p$ are at $\\pm {{a}}i$ and poles of $q$ are at ${{h}} \\pm {{k}}i$. Compute complex-plane distances from $x_0$.",
+              "work": "$R_p = |{{x0:1}} - (\\pm {{a}}i)| = \\sqrt{ {{x0:1}}^2 + {{a}}^2} = {{Rp:3}}$, and $R_q = |{{x0:1}} - ({{h}} \\pm {{k}}i)| = \\sqrt{({{x0:1}} - {{h}})^2 + {{k}}^2} = {{Rq:3}}$.",
+              "answers": [
+                {
+                  "label": "R_p",
+                  "value": "Rp",
+                  "unit": "",
+                  "dp": 3
+                },
+                {
+                  "label": "R_q",
+                  "value": "Rq",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the guaranteed lower bound $R$ on the radius of convergence of the series solution.",
+              "hint": "By Theorem 8.1, $R = \\min(R_p, R_q)$.",
+              "work": "$R = \\min({{Rp:3}}, {{Rq:3}}) = {{R:3}}$.",
+              "answers": [
+                {
+                  "label": "R",
+                  "value": "R",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SF1P2",
+          "type": "numeric",
+          "vars": {
+            "c": {
+              "pick": [
+                1,
+                2,
+                3
+              ]
+            },
+            "a0": {
+              "min": -3,
+              "max": 4,
+              "step": 1
+            },
+            "a1": {
+              "min": -3,
+              "max": 4,
+              "step": 1
+            },
+            "x": {
+              "min": 0.2,
+              "max": 0.8,
+              "step": 0.1
+            }
+          },
+          "calc": {
+            "a3": "c*a0/6",
+            "a4": "c*a1/12",
+            "a6": "c^2*a0/180",
+            "a7": "c^2*a1/504",
+            "a9": "c^3*a0/12960",
+            "a10": "c^3*a1/45360",
+            "y1": "1 + c*x^3/6 + c^2*x^6/180 + c^3*x^9/12960",
+            "y2": "x + c*x^4/12 + c^2*x^7/504 + c^3*x^10/45360",
+            "yx": "a0*y1 + a1*y2"
+          },
+          "ensure": [
+            "abs((a0) - (0)) > 1e-9",
+            "abs((a1) - (0)) > 1e-9",
+            "abs(yx) > 0.1"
+          ],
+          "stem": "Consider the scaled Airy initial value problem $y'' - {{c}}xy = 0$ with $y(0) = {{a0}}$ and $y'(0) = {{a1}}$. Its Maclaurin recurrence is $a_2 = 0$ and $a_{k+2} = \\dfrac{ {{c}} a_{k-1}}{(k+2)(k+1)}$ for $k \\ge 1$.",
+          "parts": [
+            {
+              "ask": "Compute the power series coefficients $a_3$ and $a_4$.",
+              "hint": "Set $k = 1$ for $a_3$ (using $a_0 = y(0)$) and $k = 2$ for $a_4$ (using $a_1 = y'(0)$).",
+              "work": "$a_3 = \\dfrac{ {{c}}({{a0}})}{3 \\cdot 2} = {{a3:4}}$ and $a_4 = \\dfrac{ {{c}}({{a1}})}{4 \\cdot 3} = {{a4:4}}$.",
+              "answers": [
+                {
+                  "label": "a_3",
+                  "value": "a3",
+                  "unit": "",
+                  "dp": 4,
+                  "neg": true
+                },
+                {
+                  "label": "a_4",
+                  "value": "a4",
+                  "unit": "",
+                  "dp": 4,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Using the first four nonzero terms of each basis series ($y_1$ through $x^9$ and $y_2$ through $x^{10}$), approximate $y({{x:1}})$.",
+              "hint": "$y(x) = a_0 y_1(x) + a_1 y_2(x)$ where $a_6 = c^2 a_0/180$, $a_9 = c^3 a_0/12960$, $a_7 = c^2 a_1/504$, $a_{10} = c^3 a_1/45360$.",
+              "work": "$y_1({{x:1}}) \\approx {{y1:6}}$, $y_2({{x:1}}) \\approx {{y2:6}}$, so $y({{x:1}}) = ({{a0}})({{y1:6}}) + ({{a1}})({{y2:6}}) = {{yx:5}}$.",
+              "answers": [
+                {
+                  "label": "y(x)",
+                  "value": "yx",
+                  "unit": "",
+                  "dp": 5,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SF1P3",
+          "type": "numeric",
+          "vars": {
+            "r1": {
+              "pick": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            "r2": {
+              "pick": [
+                0.5,
+                1.5,
+                2.5,
+                3.5
+              ]
+            },
+            "D": {
+              "pick": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          },
+          "calc": {
+            "Bneg": "2*(r1 + r2) - 2",
+            "C": "2*r1*r2",
+            "F_r1_2": "2*(r1 + 2 - r1)*(r1 + 2 - r2)",
+            "a2": "-D/F_r1_2"
+          },
+          "ensure": [
+            "r1 > r2",
+            "Bneg > 0"
+          ],
+          "stem": "Apply the method of Frobenius at the regular singular point $x = 0$ to $2x^2 y'' - {{Bneg}}x y' + ({{C}} + {{D}}x^2)y = 0$ for $x > 0$.",
+          "parts": [
+            {
+              "ask": "Find the two indicial roots $r_1$ and $r_2$ ordered with $r_1 > r_2$.",
+              "hint": "Solve $F(r) = 2r(r - 1) - {{Bneg}}r + {{C}} = 0$.",
+              "work": "$F(r) = 2r^2 - (2 + {{Bneg}})r + {{C}} = 2(r - {{r1}})(r - {{r2:1}}) = 0$, giving $r_1 = {{r1:1}}$ and $r_2 = {{r2:1}}$ (Case 1, since $r_1 - r_2 \\notin \\mathbb{Z}$).",
+              "answers": [
+                {
+                  "label": "r_1",
+                  "value": "r1",
+                  "unit": "",
+                  "dp": 1
+                },
+                {
+                  "label": "r_2",
+                  "value": "r2",
+                  "unit": "",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "For the larger root $r_1$ with $a_0 = 1$, find the coefficient $a_2$ of $x^{r_1 + 2}$.",
+              "hint": "From $F(r + n)a_n + {{D}}a_{n-2} = 0$, set $r = r_1$ and $n = 2$.",
+              "work": "$F(r_1 + 2) = 2(2)({{r1}} + 2 - {{r2:1}}) = {{F_r1_2:2}}$, so $a_2 = -\\dfrac{ {{D}} }{ {{F_r1_2:2}} } = {{a2:4}}$.",
+              "answers": [
+                {
+                  "label": "a_2",
+                  "value": "a2",
+                  "unit": "",
+                  "dp": 4,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SF1P4",
+          "type": "numeric",
+          "vars": {
+            "x": {
+              "min": 0.4,
+              "max": 2.0,
+              "step": 0.1
+            }
+          },
+          "calc": {
+            "J0_approx": "1 - x^2/4 + x^4/64 - x^6/2304",
+            "J_half": "sqrt(2/(pi*x))*sin(x)"
+          },
+          "ensure": [
+            "x > 0.3",
+            "J_half > 0.1"
+          ],
+          "stem": "Evaluate Bessel functions of the first kind at $x = {{x:1}}$ (in radians).",
+          "parts": [
+            {
+              "ask": "Approximate $J_0({{x:1}})$ using the first four nonzero terms of its Frobenius series.",
+              "hint": "$J_0(x) \\approx 1 - \\dfrac{x^2}{4} + \\dfrac{x^4}{64} - \\dfrac{x^6}{2304}$.",
+              "work": "$J_0({{x:1}}) \\approx 1 - \\dfrac{ {{x:1}}^2}{4} + \\dfrac{ {{x:1}}^4}{64} - \\dfrac{ {{x:1}}^6}{2304} = {{J0_approx:5}}$.",
+              "answers": [
+                {
+                  "label": "J_0(x)",
+                  "value": "J0_approx",
+                  "unit": "",
+                  "dp": 5
+                }
+              ]
+            },
+            {
+              "ask": "Compute the exact value of $J_{1/2}({{x:1}})$ using its elementary closed form.",
+              "hint": "$J_{1/2}(x) = \\sqrt{\\dfrac{2}{\\pi x}}\\sin x$ with $x$ in radians.",
+              "work": "$J_{1/2}({{x:1}}) = \\sqrt{\\dfrac{2}{\\pi({{x:1}})}} \\sin({{x:1}}) = {{J_half:5}}$.",
+              "answers": [
+                {
+                  "label": "J_{1/2}(x)",
+                  "value": "J_half",
+                  "unit": "",
+                  "dp": 5
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SF1P5",
+          "type": "numeric",
+          "vars": {
+            "r1": {
+              "pick": [
+                0.01,
+                0.02,
+                0.025,
+                0.04,
+                0.05
+              ]
+            },
+            "theta_b": {
+              "min": 40,
+              "max": 140,
+              "step": 5
+            }
+          },
+          "calc": {
+            "r2": "3*r1",
+            "m": "0.5/r1",
+            "I0_1": "1.063483",
+            "K0_1": "0.924419",
+            "I0_2": "1.646723",
+            "K0_2": "0.213806",
+            "I1_2": "0.981666",
+            "K1_2": "0.277388",
+            "ratio": "K1_2/I1_2",
+            "C2": "theta_b/(ratio*I0_1 + K0_1)",
+            "C1": "ratio*C2",
+            "theta_tip": "C1*I0_2 + C2*K0_2"
+          },
+          "ensure": [
+            "theta_tip > 10",
+            "theta_tip < theta_b"
+          ],
+          "stem": "A uniform-thickness annular fin extends from base radius $r_1 = {{r1:3}}\\text{ m}$ to insulated tip radius $r_2 = {{r2:3}}\\text{ m}$ with fin parameter $m = {{m:1}}\\text{ m}^{-1}$ (so $m r_1 = 0.5$ and $m r_2 = 1.5$). Its excess temperature satisfies $r^2\\theta'' + r\\theta' - m^2 r^2\\theta = 0$ with $\\theta(r_1) = {{theta_b}}\\text{ K}$ and $\\theta'(r_2) = 0$. Given $I_0(0.5) = 1.063483$, $K_0(0.5) = 0.924419$, $I_0(1.5) = 1.646723$, $K_0(1.5) = 0.213806$, $I_1(1.5) = 0.981666$, and $K_1(1.5) = 0.277388$:",
+          "parts": [
+            {
+              "ask": "Determine the integration constants $C_1$ and $C_2$ in $\\theta(r) = C_1 I_0(mr) + C_2 K_0(mr)$ (in K).",
+              "hint": "Use $\\theta'(r_2) = m[C_1 I_1(1.5) - C_2 K_1(1.5)] = 0$ to get $C_1/C_2$, then apply $\\theta(r_1) = {{theta_b}}$.",
+              "work": "$C_1/C_2 = K_1(1.5)/I_1(1.5) = {{ratio:6}}$. Then $C_2[({{ratio:6}})(1.063483) + 0.924419] = {{theta_b}} \\implies C_2 = {{C2:2}}\\text{ K}$ and $C_1 = {{C1:2}}\\text{ K}$.",
+              "answers": [
+                {
+                  "label": "C_1",
+                  "value": "C1",
+                  "unit": "K",
+                  "dp": 2
+                },
+                {
+                  "label": "C_2",
+                  "value": "C2",
+                  "unit": "K",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the insulated fin tip excess temperature $\\theta(r_2)$ in K.",
+              "hint": "$\\theta(r_2) = C_1 I_0(1.5) + C_2 K_0(1.5)$.",
+              "work": "$\\theta(r_2) = ({{C1:2}})(1.646723) + ({{C2:2}})(0.213806) = {{theta_tip:2}}\\text{ K}$.",
+              "answers": [
+                {
+                  "label": "\\theta(r_2)",
+                  "value": "theta_tip",
+                  "unit": "K",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SF1P6",
+          "type": "numeric",
+          "vars": {
+            "x": {
+              "min": -0.95,
+              "max": 0.95,
+              "step": 0.05
+            },
+            "ca": {
+              "min": 1,
+              "max": 6,
+              "step": 1
+            },
+            "cb": {
+              "min": 1,
+              "max": 6,
+              "step": 1
+            }
+          },
+          "calc": {
+            "P2": "0.5*(3*x^2 - 1)",
+            "P3": "0.5*(5*x^3 - 3*x)",
+            "P4": "(7*x*P3 - 3*P2)/4",
+            "I_sq": "ca^2*(2/5) + cb^2*(2/7)"
+          },
+          "ensure": [
+            "abs(x) > 0.05"
+          ],
+          "stem": "Use the Legendre polynomials $P_2(x) = \\frac{1}{2}(3x^2 - 1)$ and $P_3(x) = \\frac{1}{2}(5x^3 - 3x)$, Bonnet's recurrence $(n+1)P_{n+1}(x) = (2n+1)x P_n(x) - n P_{n-1}(x)$, and orthogonality on $[-1, 1]$.",
+          "parts": [
+            {
+              "ask": "Evaluate $P_3({{x:2}})$ and $P_4({{x:2}})$.",
+              "hint": "Compute $P_2({{x:2}})$ and $P_3({{x:2}})$, then use $4 P_4(x) = 7x P_3(x) - 3 P_2(x)$.",
+              "work": "$P_2({{x:2}}) = {{P2:4}}$, $P_3({{x:2}}) = {{P3:4}}$, and $P_4({{x:2}}) = \\dfrac{7({{x:2}})({{P3:4}}) - 3({{P2:4}})}{4} = {{P4:4}}$.",
+              "answers": [
+                {
+                  "label": "P_3(x)",
+                  "value": "P3",
+                  "unit": "",
+                  "dp": 4,
+                  "neg": true
+                },
+                {
+                  "label": "P_4(x)",
+                  "value": "P4",
+                  "unit": "",
+                  "dp": 4,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Without integrating term by term, evaluate $\\int_{-1}^{1} [{{ca}} P_2(x) + {{cb}} P_3(x)]^2\\,dx$.",
+              "hint": "The cross-term vanishes by orthogonality, and $\\int_{-1}^{1} [P_n(x)]^2\\,dx = \\dfrac{2}{2n+1}$.",
+              "work": "$\\int_{-1}^{1} [{{ca}} P_2 + {{cb}} P_3]^2\\,dx = {{ca}}^2\\left(\\frac{2}{5}\\right) + {{cb}}^2\\left(\\frac{2}{7}\\right) = {{I_sq:4}}$.",
+              "answers": [
+                {
+                  "label": "I",
+                  "value": "I_sq",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SF1P7",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "min": 0.5,
+              "max": 4.0,
+              "step": 0.25
+            },
+            "n": {
+              "pick": [
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          },
+          "calc": {
+            "mu_n": "(2*n - 1)*pi/(2*L)",
+            "lam_n": "mu_n^2",
+            "norm2": "L/2"
+          },
+          "ensure": [
+            "lam_n > 0.1"
+          ],
+          "stem": "Consider the regular Sturm-Liouville boundary value problem $y'' + \\lambda y = 0$ on $0 \\le x \\le {{L:2}}$ with boundary conditions $y(0) = 0$ and $y'({{L:2}}) = 0$.",
+          "parts": [
+            {
+              "ask": "Find the eigenvalue $\\lambda_{{n}}$ for mode $n = {{n}}$.",
+              "hint": "$y_n(x) = \\sin(\\mu_n x)$ where $\\cos(\\mu_n L) = 0 \\implies \\mu_n = \\dfrac{(2n-1)\\pi}{2L}$ and $\\lambda_n = \\mu_n^2$.",
+              "work": "$\\mu_{{n}} = \\dfrac{(2({{n}}) - 1)\\pi}{2({{L:2}})} = {{mu_n:4}}$, so $\\lambda_{{n}} = \\mu_{{n}}^2 = {{lam_n:4}}$.",
+              "answers": [
+                {
+                  "label": "\\lambda_n",
+                  "value": "lam_n",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find the squared norm $\\|y_{{n}}\\|^2 = \\int_0^{ {{L:2}} } [\\sin(\\mu_{{n}} x)]^2\\,dx$ (with weight $w(x) = 1$).",
+              "hint": "Use $\\sin^2\\theta = \\frac{1}{2}(1 - \\cos 2\\theta)$ and note that $\\sin(2\\mu_n L) = \\sin((2n-1)\\pi) = 0$.",
+              "work": "$\\|y_{{n}}\\|^2 = \\dfrac{1}{2}\\left[x - \\dfrac{\\sin(2\\mu_{{n}} x)}{2\\mu_{{n}} }\\right]_0^{ {{L:2}} } = \\dfrac{ {{L:2}} }{2} = {{norm2:3}}$.",
+              "answers": [
+                {
+                  "label": "\\|y_n\\|^2",
+                  "value": "norm2",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "SF1T1",
+          "type": "recall",
+          "ask": "Analytic function at $x_0$",
+          "reveal": "A function equal to the sum of its Taylor series $\\sum_{n=0}^{\\infty} \\frac{f^{(n)}(x_0)}{n!}(x - x_0)^n$ on some open interval $|x - x_0| < R$ with $R > 0$. Polynomials are analytic everywhere; reduced rational functions fail only at real or complex denominator zeros."
+        },
+        {
+          "id": "SF1T2",
+          "type": "recall",
+          "ask": "Ordinary point vs. singular point",
+          "reveal": "In monic form $y'' + p(x)y' + q(x)y = 0$, $x_0$ is an ordinary point if both $p(x)$ and $q(x)$ are analytic at $x_0$; it is a singular point if at least one fails to be analytic at $x_0$."
+        },
+        {
+          "id": "SF1T3",
+          "type": "recall",
+          "ask": "Regular singular point vs. irregular singular point",
+          "reveal": "A singular point $x_0$ is regular if both $(x - x_0)p(x)$ and $(x - x_0)^2 q(x)$ are analytic at $x_0$ (a pole no worse than first order in $p$ and second order in $q$); otherwise $x_0$ is irregular singular."
+        },
+        {
+          "id": "SF1T4",
+          "type": "recall",
+          "ask": "Identity principle (uniqueness of power series)",
+          "reveal": "If $\\sum_{n=0}^{\\infty} c_n (x - x_0)^n = 0$ for all $x$ on an open interval $|x - x_0| < R$, then every coefficient vanishes individually ($c_n = 0$ for all $n \\ge 0$), yielding the recurrence relation."
+        },
+        {
+          "id": "SF1T5",
+          "type": "recall",
+          "ask": "Indicial equation and indicial roots",
+          "reveal": "The quadratic equation $F(r) = r(r - 1) + p_0 r + q_0 = 0$ obtained from the lowest power $x^r$ in a Frobenius substitution. Its roots $r_1, r_2$ (exponents at the singularity) determine the structure of $y_1$ and $y_2$."
+        },
+        {
+          "id": "SF1T6",
+          "type": "recall",
+          "ask": "Gamma function $\\Gamma(z)$",
+          "reveal": "The generalized factorial $\\Gamma(z) = \\int_0^{\\infty} t^{z-1}e^{-t}\\,dt$ ($z > 0$) satisfying $\\Gamma(n+1) = n!$, extended to negative non-integers via $\\Gamma(z) = \\Gamma(z+1)/z$, with simple poles at $z = 0, -1, -2, \\dots$."
+        },
+        {
+          "id": "SF1T7",
+          "type": "recall",
+          "ask": "Bessel functions $J_\\nu(x)$ and $Y_\\nu(x)$",
+          "reveal": "Linearly independent solutions of Bessel's equation $x^2 y'' + x y' + (x^2 - \\nu^2)y = 0$ for any real order $\\nu$. $J_\\nu$ (first kind) is finite at $x = 0$ for $\\nu \\ge 0$ and oscillates with $x^{-1/2}$ decay; $Y_\\nu$ (second kind, Weber/Neumann) diverges as $x \\to 0^+$."
+        },
+        {
+          "id": "SF1T8",
+          "type": "recall",
+          "ask": "Modified Bessel functions $I_\\nu(x)$ and $K_\\nu(x)$",
+          "reveal": "Non-oscillatory solutions of $x^2 y'' + x y' - (x^2 + \\nu^2)y = 0$. $I_\\nu$ (first kind) is finite at $x = 0$ ($\\nu \\ge 0$) and grows exponentially; $K_\\nu$ (second kind) diverges at $x \\to 0^+$ and decays exponentially to zero as $x \\to \\infty$."
+        },
+        {
+          "id": "SF1T9",
+          "type": "recall",
+          "ask": "Classical orthogonal polynomials ($P_n, T_n, H_n, L_n$)",
+          "reveal": "Terminating polynomial solutions of singular Sturm-Liouville ODEs: Legendre $P_n$ on $[-1, 1]$ ($w = 1$), Chebyshev $T_n$ on $[-1, 1]$ ($w = (1-x^2)^{-1/2}$), Hermite $H_n$ on $(-\\infty, \\infty)$ ($w = e^{-x^2}$), and Laguerre $L_n$ on $[0, \\infty)$ ($w = e^{-x}$)."
+        },
+        {
+          "id": "SF1T10",
+          "type": "recall",
+          "ask": "Regular vs. singular Sturm-Liouville problem",
+          "reveal": "A regular problem has a finite interval $[a, b]$, $p(x) > 0$ and $w(x) > 0$ on all of $[a, b]$, and separated homogeneous BCs at both ends. A singular problem has an infinite interval or $p(x) = 0$ at an endpoint, where boundedness replaces the BC."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "SF1C1",
+          "type": "recall",
+          "ask": "Why does $(x^2 + 4)y'' + xy' + y = 0$ have a finite guaranteed convergence radius about $x_0 = 0$ even though $x^2 + 4$ never vanishes on the real line?",
+          "reveal": "Complex singularities restrict real power series. The denominator $x^2 + 4$ has complex conjugate roots at $x = \\pm 2i$, which lie at distance $2$ from $x_0 = 0$ in the complex plane, limiting the guaranteed radius to $R = 2$."
+        },
+        {
+          "id": "SF1C2",
+          "type": "recall",
+          "ask": "Why can a Legendre polynomial $P_n(x)$ converge for all real $x$ ($R = \\infty$) even though Legendre's equation has singular points at $x = \\pm 1$?",
+          "reveal": "Theorem 8.1 gives only a guaranteed lower bound ($R \\ge 1$). When $\\alpha = n$ is a non-negative integer, the recurrence terminates into a finite-degree polynomial that is analytic everywhere (while the second solution $Q_n(x)$ still diverges at $x = \\pm 1$)."
+        },
+        {
+          "id": "SF1C3",
+          "type": "recall",
+          "ask": "When does Theorem 8.2 guarantee one purely even series solution and one purely odd series solution about $x = 0$?",
+          "reveal": "When $p(x)$ and $q(x)$ are analytic at $x = 0$ with $p(x)$ an odd function ($p(-x) = -p(x)$) and $q(x)$ an even function ($q(-x) = q(x)$), as in Legendre's equation (unlike Airy's equation where $q(x) = -x$ is odd)."
+        },
+        {
+          "id": "SF1C4",
+          "type": "recall",
+          "ask": "Why is checking finite limits $\\lim_{x\\to 0} x p(x)$ and $\\lim_{x\\to 0} x^2 q(x)$ not enough to classify $x = 0$ as a regular singular point when $q(x)$ contains $x^{5/3}$?",
+          "reveal": "The finite-limit test is sufficient only for quotients of analytic functions (like rational functions). Even though $x^2 \\cdot x^{5/3} = x^{11/3} \\to 0$, $x^{11/3}$ is still not analytic at $x = 0$ (its fourth derivative blows up), making $x = 0$ an irregular singular point."
+        },
+        {
+          "id": "SF1C5",
+          "type": "recall",
+          "ask": "How do the three Frobenius indicial-root cases determine whether $y_2(x)$ contains a $\\ln x$ term?",
+          "reveal": "Case 1 ($r_1 - r_2 \\notin \\mathbb{Z}$): never has $\\ln x$. Case 2 ($r_1 = r_2$): always has $y_1 \\ln x$. Case 3 ($r_1 - r_2 = N \\in \\mathbb{Z}^+$): maybe ($C y_1 \\ln x$), where $C = 0$ if $r = r_2$ gives $0 \\cdot b_N = 0$ (as in Bessel $\\nu = 1/2$) and $C \\ne 0$ if $0 \\cdot b_N \\ne 0$ (as in integer Bessel $\\nu = M \\ge 1$)."
+        },
+        {
+          "id": "SF1C6",
+          "type": "recall",
+          "ask": "Why does a solid cylindrical rod discard $Y_0$ or $K_0$, whereas a hollow annular fin between $r_1 > 0$ and $r_2 > r_1$ keeps both $I_0$ and $K_0$?",
+          "reveal": "Both $Y_0(z)$ and $K_0(z)$ diverge logarithmically as $z \\to 0^+$. A solid rod includes $r = 0$, so physical boundedness forces $c_2 = 0$; an annular fin excludes $r = 0$, so both functions stay finite and are needed to satisfy the two radial boundary conditions."
+        },
+        {
+          "id": "SF1C7",
+          "type": "recall",
+          "ask": "What physical requirement in spherical problems forces the parameter $\\alpha$ in Legendre's equation to be a non-negative integer $n$?",
+          "reveal": "For non-integer $\\alpha$, both infinite series solutions diverge at the north and south poles $x = \\cos\\phi = \\pm 1$. Requiring a finite physical solution at the poles forces the recurrence to terminate into a polynomial, which occurs only when $\\alpha = n \\in \\{0, 1, 2, \\dots\\}$."
+        },
+        {
+          "id": "SF1C8",
+          "type": "recall",
+          "ask": "What are the key spectral properties guaranteed by the Fundamental Sturm-Liouville Theorem, and what weight $w(r)$ applies to radial Bessel modes on $[0, R]$?",
+          "reveal": "Eigenvalues $\\lambda_1 < \\lambda_2 < \\dots$ are real, simple, and tend to $+\\infty$; the $n$-th eigenfunction has $n - 1$ interior zeros; eigenfunctions for distinct eigenvalues satisfy $\\int_a^b y_m y_n w(x)\\,dx = 0$. Radial Bessel modes $J_\\nu(\\alpha_{\\nu,n}r/R)$ are orthogonal with weight $w(r) = r$."
+        }
+      ]
+    }
+  ]
+}

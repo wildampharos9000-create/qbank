@@ -1,0 +1,948 @@
+{
+  "id": "def-transverse-shear",
+  "title": "Transverse Shear",
+  "lesson": "Transverse Shear",
+  "subject": "Mechanics of Deformable Bodies",
+  "reviewer": "Transverse Shear - Reviewer",
+  "solvingGuide": "## Spot it\n- Ratio of maximum to average shear stress, distribution across beam depth, or zero shear at extreme fibers.\n- Shear stress at the neutral axis or at a web-flange junction for rectangular, circular, I, or T sections.\n- Nail, bolt, rivet, glue, or fillet-weld spacing in a built-up beam, shear center of a channel, or short timber beam where shear governs over bending.\n\n## 3-Minute Steps\n1. **Standard sections:** Use $\\tau_{\\max} = 3V/(2bh)$ for a rectangle, $\\tau_{\\max} = 16V/(3\\pi d^2) = 4V/(3A)$ for a solid circle, and $\\tau_{\\max} \\approx 2V/A$ for a thin-walled tube.\n2. **General or unsymmetric sections (I, T):** Find the centroid (neutral axis) and full-section moment of inertia $I$. Compute $Q = A'\\bar{y}'$ for the area beyond the cut about the whole-section neutral axis, then $\\tau = VQ/(It)$ using the width $t$ at the cut (compute both widths at a junction).\n3. **Built-up beams:** Compute $I$ of the assembled section and $Q$ of the attached part only. Find shear flow $q = VQ/I$, then spacing $s = nF/q$ (round down), glue stress $\\tau = q/b_{\\text{glue}}$, or fillet weld load $q/2$ per side with throat $0.707a$.\n4. **Shear vs. bending (timber/short beams):** Compute allowable load from bending ($M_{\\text{allow}} = \\sigma Z$) and from shear ($V_{\\text{allow}} = \\frac{2}{3}\\tau A$ for a rectangle); take the smaller.\n5. **Channel shear center:** For uniform thickness and centerline dimensions, $e = 3b^2/(h + 6b)$ outside the web centerline.\n\n## Traps\n- Reading \"average over maximum\" instead of \"maximum over average\": rectangle is $2/3$ vs. $3/2$, circle is $3/4$ vs. $4/3$.\n- Using $3/2$ for a solid circle (the circle ratio is $4/3$, not $3/2$).\n- Using the part's own $I$ instead of the entire section's $I$, or measuring $\\bar{y}'$ from the cut instead of the neutral axis.\n- Using the half-section $Q$ instead of the flange-only $Q$ at a flange-web weld or nail interface.\n- Forgetting to round fastener spacing down, or evaluating maximum $V$ at midspan instead of the supports.\n\n## Sanity check\n- $\\tau_{\\max}/\\tau_{\\text{avg}}$ is always greater than 1 (rectangle 1.5, circle 1.33, thin tube 2.0).\n- For an I-beam, $\\tau_{\\max}$ is typically 4% to 10% above $V/A_{\\text{web}}$, and the web carries 90% to 98% of $V$.\n- For a simply supported rectangular beam with uniform load, bending governs when $L/h > \\sigma_{\\text{allow}}/\\tau_{\\text{allow}}$.\n- For an ordinary channel, shear center distance $e$ lies between $0$ and $b/2$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "TSF1",
+          "type": "recall",
+          "ask": "General transverse shear stress formula in a beam",
+          "reveal": "$$\\tau = \\frac{VQ}{It}$$ where $V$ is internal shear force, $Q$ is first moment of area beyond the cut about the neutral axis, $I$ is whole-section moment of inertia, and $t$ is width at the cut."
+        },
+        {
+          "id": "TSF2",
+          "type": "recall",
+          "ask": "First moment of area $Q$ for a section cut",
+          "reveal": "$$Q = A'\\bar{y}'$$ where $A'$ is the area lying on one side beyond the cut and $\\bar{y}'$ is the distance from the whole-section neutral axis to the centroid of $A'$."
+        },
+        {
+          "id": "TSF3",
+          "type": "recall",
+          "ask": "Shear stress distribution at height $y$ from the neutral axis in a rectangular beam ($b \\times h$)",
+          "reveal": "$$\\tau = \\frac{V}{2I}\\left(\\frac{h^2}{4} - y^2\\right)$$ which is parabolic, zero at $y = \\pm h/2$, and maximum at $y = 0$."
+        },
+        {
+          "id": "TSF4",
+          "type": "recall",
+          "ask": "Maximum shear stress in a rectangular cross-section ($b \\times h$)",
+          "reveal": "$$\\tau_{\\max} = \\frac{3V}{2bh} = \\frac{3}{2}\\tau_{\\text{avg}}$$ occurring at the neutral axis."
+        },
+        {
+          "id": "TSF5",
+          "type": "recall",
+          "ask": "Maximum shear stress in a solid circular cross-section of diameter $d$",
+          "reveal": "$$\\tau_{\\max} = \\frac{16V}{3\\pi d^2} = \\frac{4}{3}\\tau_{\\text{avg}}$$ occurring at the neutral axis."
+        },
+        {
+          "id": "TSF6",
+          "type": "recall",
+          "ask": "Maximum shear stress in a thin-walled circular tube and in a thick-walled tube ($r_o, r_i$)",
+          "reveal": "Thin-walled tube: $$\\tau_{\\max} \\approx \\frac{2V}{A}$$ Thick-walled tube: $$\\tau_{\\max} = \\frac{4}{3}\\frac{V}{A}\\cdot\\frac{r_o^2 + r_o r_i + r_i^2}{r_o^2 + r_i^2}$$"
+        },
+        {
+          "id": "TSF7",
+          "type": "recall",
+          "ask": "Web-to-flange shear stress jump ratio at the junction of an I-section (flange width $B$, web thickness $b$)",
+          "reveal": "$$\\frac{\\tau_{\\text{web}}}{\\tau_{\\text{flange}}} = \\frac{B}{b}$$ since $V$, $Q$, and $I$ are identical on both sides of the junction and only width $t$ changes."
+        },
+        {
+          "id": "TSF8",
+          "type": "recall",
+          "ask": "Shear flow $q$ along a longitudinal joint or thin-walled section",
+          "reveal": "$$q = \\tau t = \\frac{VQ}{I}$$ with units of force per unit length (N/mm, kN/m, or lb/in.)."
+        },
+        {
+          "id": "TSF9",
+          "type": "recall",
+          "ask": "Allowable fastener spacing $s$ in a built-up beam ($n$ fasteners per row, allowable load $F$ each)",
+          "reveal": "$$s \\le \\frac{nF}{q} = \\frac{nFI}{VQ}$$ Always round the spacing down to a practical value."
+        },
+        {
+          "id": "TSF10",
+          "type": "recall",
+          "ask": "Fillet weld throat thickness and required leg size $a$ for a flange-web joint welded on both sides",
+          "reveal": "Each weld carries $q_{\\text{weld}} = q/2$. Throat thickness is $t_e = 0.707a = q_{\\text{weld}}/\\tau_{\\text{allow}}$, so $$a = \\frac{q}{2(0.707)\\tau_{\\text{allow}}}$$"
+        },
+        {
+          "id": "TSF11",
+          "type": "recall",
+          "ask": "Shear center distance $e$ from the web centerline for a uniform-thickness channel (centerline flange width $b$, web depth $h$)",
+          "reveal": "$$e = \\frac{b^2 h^2 t}{4I} = \\frac{3b^2}{h + 6b}$$ measured outside the section on the side of the web away from the flanges."
+        },
+        {
+          "id": "TSF12",
+          "type": "recall",
+          "ask": "Ratio $\\sigma_{\\max}/\\tau_{\\max}$ for a rectangular beam under uniform load, midspan point load, and cantilever end load",
+          "reveal": "Simply supported uniform load: $L/h$. Simply supported midspan point load: $2L/h$. Cantilever with end point load: $4L/h$."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "TSP1",
+          "type": "numeric",
+          "vars": {
+            "b": {
+              "pick": [
+                80,
+                100,
+                120,
+                150
+              ]
+            },
+            "h": {
+              "pick": [
+                160,
+                200,
+                240,
+                280,
+                300
+              ]
+            },
+            "V_kN": {
+              "min": 30,
+              "max": 120,
+              "step": 5
+            },
+            "y_frac": {
+              "pick": [
+                0.125,
+                0.25,
+                0.375
+              ]
+            }
+          },
+          "calc": {
+            "V": "V_kN * 1000",
+            "y": "h * y_frac",
+            "A": "b * h",
+            "I": "b * h^3 / 12",
+            "Q_na": "b * (h/2) * (h/4)",
+            "tau_max": "3 * V / (2 * A)",
+            "Q_y": "(b / 2) * (h^2 / 4 - y^2)",
+            "tau_y": "V * Q_y / (I * b)"
+          },
+          "ensure": [
+            "h >= 1.5 * b",
+            "tau_max > 0.5",
+            "tau_max < 40"
+          ],
+          "stem": "A rectangular beam with width $b = {{b}}$ mm and depth $h = {{h}}$ mm carries a transverse shear force $V = {{V_kN}}$ kN.",
+          "parts": [
+            {
+              "ask": "Find the maximum shear stress $\\tau_{\\max}$ at the neutral axis in MPa.",
+              "hint": "For a rectangle, $\\tau_{\\max} = 3V/(2bh)$.",
+              "work": "$\\tau_{\\max} = \\frac{3({{V}})}{2({{b}})({{h}})} = {{tau_max:2}}\\text{ MPa}$",
+              "answers": [
+                {
+                  "label": "tau_max",
+                  "value": "tau_max",
+                  "unit": "MPa",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the shear stress $\\tau$ at $y = {{y:1}}$ mm above the neutral axis in MPa.",
+              "hint": "Use $Q = \\frac{b}{2}(h^2/4 - y^2)$ and $\\tau = VQ/(Ib)$.",
+              "work": "$I = \\frac{({{b}})({{h}})^3}{12} = {{I:0}}\\text{ mm}^4$, $Q = \\frac{{{b}}}{2}\\left(\\frac{{{h}}^2}{4} - {{y:1}}^2\\right) = {{Q_y:0}}\\text{ mm}^3$, $\\tau = \\frac{({{V}})({{Q_y:0}})}{({{I:0}})({{b}})} = {{tau_y:2}}\\text{ MPa}$",
+              "answers": [
+                {
+                  "label": "tau_y",
+                  "value": "tau_y",
+                  "unit": "MPa",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TSP2",
+          "type": "numeric",
+          "vars": {
+            "d": {
+              "min": 50,
+              "max": 120,
+              "step": 5
+            },
+            "V1_kN": {
+              "min": 20,
+              "max": 80,
+              "step": 5
+            },
+            "do": {
+              "pick": [
+                80,
+                90,
+                100,
+                110,
+                120,
+                140
+              ]
+            },
+            "tw": {
+              "pick": [
+                4,
+                5,
+                6,
+                8
+              ]
+            },
+            "V2_kN": {
+              "min": 15,
+              "max": 60,
+              "step": 5
+            }
+          },
+          "calc": {
+            "V1": "V1_kN * 1000",
+            "tau_solid": "16 * V1 / (3 * pi * d^2)",
+            "di": "do - 2 * tw",
+            "V2": "V2_kN * 1000",
+            "I_tube": "pi * (do^4 - di^4) / 64",
+            "Q_tube": "(do^3 - di^3) / 12",
+            "t_tube": "2 * tw",
+            "tau_tube": "V2 * Q_tube / (I_tube * t_tube)"
+          },
+          "ensure": [
+            "di >= 0.75 * do",
+            "tau_solid > 1",
+            "tau_tube > 2",
+            "tau_tube < 120"
+          ],
+          "stem": "Consider two circular members in transverse shear: (a) a solid round bar of diameter $d = {{d}}$ mm carrying $V_1 = {{V1_kN}}$ kN, and (b) a hollow tube of outside diameter $d_o = {{do}}$ mm and wall thickness $t_w = {{tw}}$ mm carrying $V_2 = {{V2_kN}}$ kN.",
+          "parts": [
+            {
+              "ask": "Find the maximum shear stress in the solid round bar in MPa.",
+              "hint": "For a solid circle, $\\tau_{\\max} = 16V/(3\\pi d^2) = 4V/(3A)$.",
+              "work": "$\\tau_{\\max} = \\frac{16({{V1}})}{3\\pi({{d}})^2} = {{tau_solid:2}}\\text{ MPa}$",
+              "answers": [
+                {
+                  "label": "tau_solid",
+                  "value": "tau_solid",
+                  "unit": "MPa",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the exact maximum shear stress at the neutral axis of the hollow tube in MPa using $\\tau = VQ/(It)$.",
+              "hint": "$d_i = d_o - 2t_w$, $I = \\frac{\\pi}{64}(d_o^4 - d_i^4)$, $Q = (d_o^3 - d_i^3)/12$, and $t = 2t_w$.",
+              "work": "$d_i = {{di}}\\text{ mm}$, $I = {{I_tube:0}}\\text{ mm}^4$, $Q = {{Q_tube:0}}\\text{ mm}^3$, $t = {{t_tube}}\\text{ mm}$, $\\tau_{\\max} = \\frac{({{V2}})({{Q_tube:0}})}{({{I_tube:0}})({{t_tube}})} = {{tau_tube:2}}\\text{ MPa}$",
+              "answers": [
+                {
+                  "label": "tau_tube",
+                  "value": "tau_tube",
+                  "unit": "MPa",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TSP3",
+          "type": "numeric",
+          "vars": {
+            "H": {
+              "pick": [
+                300,
+                350,
+                400,
+                450,
+                500
+              ]
+            },
+            "B": {
+              "pick": [
+                150,
+                180,
+                200,
+                220
+              ]
+            },
+            "tf": {
+              "pick": [
+                15,
+                20,
+                25
+              ]
+            },
+            "tw": {
+              "pick": [
+                10,
+                12,
+                15,
+                18
+              ]
+            },
+            "V_kN": {
+              "min": 150,
+              "max": 450,
+              "step": 25
+            }
+          },
+          "calc": {
+            "h": "H - 2 * tf",
+            "V": "V_kN * 1000",
+            "I": "(B * H^3 - (B - tw) * h^3) / 12",
+            "Q_j": "(B / 8) * (H^2 - h^2)",
+            "Q_na": "Q_j + tw * h^2 / 8",
+            "tau_max": "V * Q_na / (I * tw)",
+            "tau_web_j": "V * Q_j / (I * tw)",
+            "tau_flange_j": "V * Q_j / (I * B)"
+          },
+          "ensure": [
+            "h > 200",
+            "B >= 6 * tw",
+            "tau_max > 10",
+            "tau_max < 120"
+          ],
+          "stem": "A symmetric I-beam has overall depth $H = {{H}}$ mm, flange width $B = {{B}}$ mm, flange thickness $t_f = {{tf}}$ mm, and web thickness $b = {{tw}}$ mm. It carries a shear force $V = {{V_kN}}$ kN.",
+          "parts": [
+            {
+              "ask": "Find the maximum shear stress at the neutral axis in MPa (using the exact moment of inertia $I$).",
+              "hint": "Compute $h = H - 2t_f$, $I = [BH^3 - (B - b)h^3]/12$, and $Q_{\\text{NA}} = \\frac{B}{8}(H^2 - h^2) + \\frac{bh^2}{8}$.",
+              "work": "$h = {{h}}\\text{ mm}$, $I = {{I:0}}\\text{ mm}^4$, $Q_{\\text{NA}} = {{Q_na:0}}\\text{ mm}^3$, $\\tau_{\\max} = \\frac{({{V}})({{Q_na:0}})}{({{I:0}})({{tw}})} = {{tau_max:2}}\\text{ MPa}$",
+              "answers": [
+                {
+                  "label": "tau_max",
+                  "value": "tau_max",
+                  "unit": "MPa",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the shear stress at the web-flange junction in the web and in the flange, in MPa.",
+              "hint": "Use $Q_j = \\frac{B}{8}(H^2 - h^2)$, with $t = b$ for the web and $t = B$ for the flange.",
+              "work": "$Q_j = {{Q_j:0}}\\text{ mm}^3$, $\\tau_{\\text{web}} = {{tau_web_j:2}}\\text{ MPa}$, $\\tau_{\\text{flange}} = {{tau_flange_j:2}}\\text{ MPa}$",
+              "answers": [
+                {
+                  "label": "tau_web",
+                  "value": "tau_web_j",
+                  "unit": "MPa",
+                  "dp": 2
+                },
+                {
+                  "label": "tau_flange",
+                  "value": "tau_flange_j",
+                  "unit": "MPa",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TSP4",
+          "type": "numeric",
+          "vars": {
+            "bf": {
+              "pick": [
+                160,
+                180,
+                200,
+                220,
+                240
+              ]
+            },
+            "tf": {
+              "pick": [
+                20,
+                25,
+                30,
+                35
+              ]
+            },
+            "bw": {
+              "pick": [
+                20,
+                25,
+                30,
+                35
+              ]
+            },
+            "hw": {
+              "pick": [
+                140,
+                160,
+                170,
+                180,
+                200
+              ]
+            },
+            "V_kN": {
+              "min": 30,
+              "max": 90,
+              "step": 5
+            }
+          },
+          "calc": {
+            "V": "V_kN * 1000",
+            "Af": "bf * tf",
+            "Aw": "bw * hw",
+            "A": "Af + Aw",
+            "yf": "hw + tf / 2",
+            "yw": "hw / 2",
+            "ybar": "(Af * yf + Aw * yw) / A",
+            "I": "bf * tf^3 / 12 + Af * (yf - ybar)^2 + bw * hw^3 / 12 + Aw * (yw - ybar)^2",
+            "Q_na": "bw * ybar * (ybar / 2)",
+            "tau_na": "V * Q_na / (I * bw)",
+            "Q_j": "Af * (yf - ybar)",
+            "tau_web_j": "V * Q_j / (I * bw)",
+            "tau_flange_j": "V * Q_j / (I * bf)"
+          },
+          "ensure": [
+            "ybar < hw",
+            "bf >= 4 * bw",
+            "tau_na > 2",
+            "tau_na < 50"
+          ],
+          "stem": "A T-section beam has a top flange of width $b_f = {{bf}}$ mm and thickness $t_f = {{tf}}$ mm on top of a web of width $b_w = {{bw}}$ mm and height $h_w = {{hw}}$ mm. It carries a shear force $V = {{V_kN}}$ kN.",
+          "parts": [
+            {
+              "ask": "Find the maximum shear stress at the neutral axis in MPa.",
+              "hint": "Locate $\\bar{y}$ from the bottom, find $I$ about the neutral axis, and take $Q_{\\text{NA}} = b_w \\bar{y}(\\bar{y}/2)$ from the web below the neutral axis.",
+              "work": "$\\bar{y} = {{ybar:2}}\\text{ mm}$, $I = {{I:0}}\\text{ mm}^4$, $Q_{\\text{NA}} = {{Q_na:0}}\\text{ mm}^3$, $\\tau_{\\text{NA}} = \\frac{({{V}})({{Q_na:0}})}{({{I:0}})({{bw}})} = {{tau_na:2}}\\text{ MPa}$",
+              "answers": [
+                {
+                  "label": "tau_NA",
+                  "value": "tau_na",
+                  "unit": "MPa",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the shear stress in the web just below the flange and in the flange just above the web, in MPa.",
+              "hint": "Use $Q_j = b_f t_f (y_f - \\bar{y})$ with $t = b_w$ in the web and $t = b_f$ in the flange.",
+              "work": "$Q_j = {{Q_j:0}}\\text{ mm}^3$, $\\tau_{\\text{web}} = {{tau_web_j:2}}\\text{ MPa}$, $\\tau_{\\text{flange}} = {{tau_flange_j:2}}\\text{ MPa}$",
+              "answers": [
+                {
+                  "label": "tau_web",
+                  "value": "tau_web_j",
+                  "unit": "MPa",
+                  "dp": 2
+                },
+                {
+                  "label": "tau_flange",
+                  "value": "tau_flange_j",
+                  "unit": "MPa",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TSP5",
+          "type": "numeric",
+          "vars": {
+            "bw": {
+              "pick": [
+                1.5,
+                2.0
+              ]
+            },
+            "hw": {
+              "pick": [
+                6,
+                8,
+                10
+              ]
+            },
+            "bf": {
+              "pick": [
+                5,
+                6,
+                7,
+                8
+              ]
+            },
+            "tf": {
+              "pick": [
+                1.0,
+                1.5,
+                2.0
+              ]
+            },
+            "V": {
+              "min": 800,
+              "max": 2400,
+              "step": 100
+            },
+            "F_nail": {
+              "pick": [
+                120,
+                150,
+                180,
+                200,
+                250
+              ]
+            }
+          },
+          "calc": {
+            "H": "hw + 2 * tf",
+            "I": "(bf * H^3 - (bf - bw) * hw^3) / 12",
+            "Qf": "bf * tf * (hw / 2 + tf / 2)",
+            "q": "V * Qf / I",
+            "s": "F_nail / q",
+            "tau_glue": "q / bf"
+          },
+          "ensure": [
+            "bf >= 3 * bw",
+            "s >= 0.5",
+            "s <= 8.0"
+          ],
+          "stem": "A wooden I-beam is built from three boards: a web {{bw:1}} in. thick and {{hw}} in. deep, with top and bottom flanges each {{bf}} in. wide and {{tf:1}} in. thick, nailed to the web with one row of nails per flange. The shear force is $V = {{V}}$ lb, and each nail can carry $F = {{F_nail}}$ lb.",
+          "parts": [
+            {
+              "ask": "Find the shear flow $q$ at the flange-web interface in lb/in.",
+              "hint": "Compute $I$ of the assembled I-section and $Q_f$ of one flange alone, then $q = VQ_f/I$.",
+              "work": "$H = {{H:1}}\\text{ in.}$, $I = {{I:2}}\\text{ in.}^4$, $Q_f = {{Qf:2}}\\text{ in.}^3$, $q = \\frac{({{V}})({{Qf:2}})}{{{I:2}}} = {{q:2}}\\text{ lb/in.}$",
+              "answers": [
+                {
+                  "label": "q",
+                  "value": "q",
+                  "unit": "lb/in.",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the maximum allowable nail spacing $s$ in inches and the shear stress if the flange were glued across its full width (in psi).",
+              "hint": "Use $s = F/q$ and $\\tau_{\\text{glue}} = q/b_f$.",
+              "work": "$s = \\frac{{{F_nail}}}{{{q:2}}} = {{s:2}}\\text{ in.}$, $\\tau_{\\text{glue}} = \\frac{{{q:2}}}{{{bf}}} = {{tau_glue:2}}\\text{ psi}$",
+              "answers": [
+                {
+                  "label": "s",
+                  "value": "s",
+                  "unit": "in.",
+                  "dp": 2
+                },
+                {
+                  "label": "tau_glue",
+                  "value": "tau_glue",
+                  "unit": "psi",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TSP6",
+          "type": "numeric",
+          "vars": {
+            "bf": {
+              "pick": [
+                180,
+                200,
+                220,
+                250
+              ]
+            },
+            "tf": {
+              "pick": [
+                16,
+                20,
+                24,
+                25
+              ]
+            },
+            "tw": {
+              "pick": [
+                8,
+                10,
+                12
+              ]
+            },
+            "hw": {
+              "pick": [
+                500,
+                600,
+                700,
+                800
+              ]
+            },
+            "V_kN": {
+              "min": 200,
+              "max": 500,
+              "step": 25
+            },
+            "tau_w": {
+              "pick": [
+                80,
+                90,
+                100,
+                110,
+                120
+              ]
+            }
+          },
+          "calc": {
+            "V": "V_kN * 1000",
+            "H": "hw + 2 * tf",
+            "I": "(bf * H^3 - (bf - tw) * hw^3) / 12",
+            "Qf": "bf * tf * (hw / 2 + tf / 2)",
+            "q": "V * Qf / I",
+            "q_weld": "q / 2",
+            "throat": "q_weld / tau_w",
+            "a": "throat / 0.707"
+          },
+          "ensure": [
+            "a >= 1.2",
+            "a <= 12.0"
+          ],
+          "stem": "A welded plate girder has two flanges {{bf}} mm wide by {{tf}} mm thick and a web {{tw}} mm thick by {{hw}} mm deep. Each flange is joined to the web by two continuous fillet welds (one on each side of the web). The shear force is $V = {{V_kN}}$ kN and the allowable shear stress on the weld throat is {{tau_w}} MPa.",
+          "parts": [
+            {
+              "ask": "Find the total shear flow $q$ at the flange-web joint in N/mm.",
+              "hint": "Find $I$ of the assembled girder and $Q_f$ of one flange, then $q = VQ_f/I$.",
+              "work": "$H = {{H}}\\text{ mm}$, $I = {{I:0}}\\text{ mm}^4$, $Q_f = {{Qf:0}}\\text{ mm}^3$, $q = \\frac{({{V}})({{Qf:0}})}{{{I:0}}} = {{q:2}}\\text{ N/mm}$",
+              "answers": [
+                {
+                  "label": "q",
+                  "value": "q",
+                  "unit": "N/mm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the required fillet weld leg size $a$ in mm (taking throat $= 0.707a$).",
+              "hint": "Each of the two welds carries $q/2$, so throat $= (q/2)/\\tau_{\\text{allow}}$ and $a = \\text{throat}/0.707$.",
+              "work": "$q_{\\text{weld}} = {{q_weld:2}}\\text{ N/mm}$, $\\text{throat} = \\frac{{{q_weld:2}}}{{{tau_w}}} = {{throat:3}}\\text{ mm}$, $a = \\frac{{{throat:3}}}{0.707} = {{a:2}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "a",
+                  "value": "a",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TSP7",
+          "type": "numeric",
+          "vars": {
+            "b": {
+              "pick": [
+                40,
+                50,
+                60,
+                70,
+                80
+              ]
+            },
+            "h": {
+              "pick": [
+                100,
+                120,
+                140,
+                160,
+                180
+              ]
+            },
+            "t": {
+              "pick": [
+                3,
+                4,
+                5,
+                6
+              ]
+            },
+            "V_kN": {
+              "min": 6,
+              "max": 24,
+              "step": 2
+            }
+          },
+          "calc": {
+            "V": "V_kN * 1000",
+            "I": "t * h^3 / 12 + 2 * b * t * (h / 2)^2",
+            "q_corner": "V * b * t * h / (2 * I)",
+            "Ff": "0.5 * q_corner * b",
+            "Q_na": "b * t * (h / 2) + t * (h / 2)^2 / 2",
+            "q_na": "V * Q_na / I",
+            "e": "3 * b^2 / (h + 6 * b)"
+          },
+          "ensure": [
+            "h >= 1.5 * b",
+            "t <= b / 8",
+            "q_na > 10"
+          ],
+          "stem": "A thin-walled channel has uniform wall thickness $t = {{t}}$ mm, centerline flange width $b = {{b}}$ mm, and centerline web depth $h = {{h}}$ mm. It carries a vertical shear force $V = {{V_kN}}$ kN through its shear center.",
+          "parts": [
+            {
+              "ask": "Find the shear flow at the flange-web corner $q_{\\text{corner}}$ and at the neutral axis of the web $q_{\\text{NA}}$, in N/mm.",
+              "hint": "Use $I = th^3/12 + 2bt(h/2)^2$, $q_{\\text{corner}} = Vbth/(2I)$, and $Q_{\\text{NA}} = bt(h/2) + t(h/2)^2/2$.",
+              "work": "$I = {{I:0}}\\text{ mm}^4$, $q_{\\text{corner}} = {{q_corner:2}}\\text{ N/mm}$, $Q_{\\text{NA}} = {{Q_na:0}}\\text{ mm}^3$, $q_{\\text{NA}} = {{q_na:2}}\\text{ N/mm}$",
+              "answers": [
+                {
+                  "label": "q_corner",
+                  "value": "q_corner",
+                  "unit": "N/mm",
+                  "dp": 2
+                },
+                {
+                  "label": "q_NA",
+                  "value": "q_na",
+                  "unit": "N/mm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the distance $e$ of the shear center from the web centerline in mm.",
+              "hint": "For a uniform-thickness channel, $e = 3b^2/(h + 6b)$.",
+              "work": "$e = \\frac{3({{b}})^2}{{{h}} + 6({{b}})} = {{e:2}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "e",
+                  "value": "e",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TSP8",
+          "type": "numeric",
+          "vars": {
+            "b": {
+              "pick": [
+                80,
+                100,
+                120,
+                140,
+                150
+              ]
+            },
+            "h": {
+              "pick": [
+                200,
+                220,
+                240,
+                250,
+                280,
+                300
+              ]
+            },
+            "L_m": {
+              "min": 2.0,
+              "max": 4.5,
+              "step": 0.25
+            },
+            "sig_a": {
+              "pick": [
+                8,
+                9,
+                10,
+                11,
+                12
+              ]
+            },
+            "tau_a": {
+              "pick": [
+                0.7,
+                0.8,
+                0.9,
+                1.0,
+                1.2
+              ]
+            }
+          },
+          "calc": {
+            "L": "L_m * 1000",
+            "Z": "b * h^2 / 6",
+            "M_allow": "sig_a * Z",
+            "w_bend": "8 * M_allow / L^2",
+            "A": "b * h",
+            "V_allow": "(2 / 3) * tau_a * A",
+            "w_shear": "2 * V_allow / L",
+            "w_max": "min(w_bend, w_shear)"
+          },
+          "ensure": [
+            "h >= 1.5 * b",
+            "L / h >= 6",
+            "L / h <= 20"
+          ],
+          "stem": "A simply supported rectangular timber beam of width $b = {{b}}$ mm and depth $h = {{h}}$ mm spans $L = {{L_m:2}}$ m under a uniform load $w$. The allowable bending stress is $\\sigma_{\\text{allow}} = {{sig_a}}$ MPa and the allowable shear stress parallel to the grain is $\\tau_{\\text{allow}} = {{tau_a:1}}$ MPa.",
+          "parts": [
+            {
+              "ask": "Find the allowable uniform load from bending ($w_{\\text{bend}}$) and from shear ($w_{\\text{shear}}$), both in kN/m.",
+              "hint": "With $Z = bh^2/6$, $w_{\\text{bend}} = 8\\sigma_{\\text{allow}}Z/L^2$. With $V_{\\text{allow}} = \\frac{2}{3}\\tau_{\\text{allow}}bh$, $w_{\\text{shear}} = 2V_{\\text{allow}}/L$. (1 N/mm = 1 kN/m.)",
+              "work": "$Z = {{Z:0}}\\text{ mm}^3$, $w_{\\text{bend}} = {{w_bend:2}}\\text{ kN/m}$; $V_{\\text{allow}} = {{V_allow:0}}\\text{ N}$, $w_{\\text{shear}} = {{w_shear:2}}\\text{ kN/m}$",
+              "answers": [
+                {
+                  "label": "w_bend",
+                  "value": "w_bend",
+                  "unit": "kN/m",
+                  "dp": 2
+                },
+                {
+                  "label": "w_shear",
+                  "value": "w_shear",
+                  "unit": "kN/m",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "State the governing maximum uniform load $w_{\\max}$ in kN/m.",
+              "hint": "The smaller of the two limits controls.",
+              "work": "$w_{\\max} = \\min({{w_bend:2}}, {{w_shear:2}}) = {{w_max:2}}\\text{ kN/m}$",
+              "answers": [
+                {
+                  "label": "w_max",
+                  "value": "w_max",
+                  "unit": "kN/m",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "TST1",
+          "type": "recall",
+          "ask": "Transverse shear stress",
+          "reveal": "Shear stress acting on a beam cross-section (and equally on horizontal longitudinal planes) to resist the internal transverse shear force $V$."
+        },
+        {
+          "id": "TST2",
+          "type": "recall",
+          "ask": "Complementary shear stress",
+          "reveal": "The equal-magnitude shear stresses acting on perpendicular faces of a stress element ($\\tau_{xy} = \\tau_{yx}$), which makes horizontal shear stress in a beam equal to vertical shear stress at the same point."
+        },
+        {
+          "id": "TST3",
+          "type": "recall",
+          "ask": "First moment of area ($Q$)",
+          "reveal": "The product $A'\\bar{y}'$ of the cross-sectional area lying beyond the cut plane and the distance from the whole-section neutral axis to that area's centroid."
+        },
+        {
+          "id": "TST4",
+          "type": "recall",
+          "ask": "Shear flow ($q$)",
+          "reveal": "The longitudinal shear force transmitted per unit length of a beam across a cut or joint, equal to $q = \\tau t = VQ/I$ (units: N/mm or lb/in.)."
+        },
+        {
+          "id": "TST5",
+          "type": "recall",
+          "ask": "Built-up member",
+          "reveal": "A beam assembled from separate boards, plates, or rolled shapes joined by nails, bolts, rivets, glue, or welds so they act together against longitudinal sliding."
+        },
+        {
+          "id": "TST6",
+          "type": "recall",
+          "ask": "Fastener pitch (spacing $s$)",
+          "reveal": "The center-to-center distance along the length of a built-up beam between consecutive rows of nails, bolts, or rivets resisting shear flow."
+        },
+        {
+          "id": "TST7",
+          "type": "recall",
+          "ask": "Thin-walled open section",
+          "reveal": "A cross-section (such as a channel, angle, tee, or Z-section) whose wall thickness is small compared with its other dimensions and whose centerline does not form a closed loop."
+        },
+        {
+          "id": "TST8",
+          "type": "recall",
+          "ask": "Shear center ($S$)",
+          "reveal": "The point in or near a beam cross-section through which a transverse load must pass so that the beam bends without twisting."
+        },
+        {
+          "id": "TST9",
+          "type": "recall",
+          "ask": "Web-flange junction jump",
+          "reveal": "The abrupt change in shear stress where section width $t$ steps from flange width $B$ to web thickness $b$ at the same $Q$, scaling $\\tau$ by the ratio $B/b$."
+        },
+        {
+          "id": "TST10",
+          "type": "recall",
+          "ask": "Pure shear at the neutral axis",
+          "reveal": "The stress state at the neutral axis of a beam under bending and shear, where bending stress $\\sigma = 0$ and shear stress $\\tau$ is maximum, producing principal stresses $\\pm\\tau$ at $45^\\circ$."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "TSC1",
+          "type": "recall",
+          "ask": "Why is the transverse shear stress always zero at the top and bottom surfaces of a beam?",
+          "reveal": "No area lies beyond the top or bottom edge so $Q = 0$, and the top and bottom faces are free surfaces that cannot carry horizontal shear stress (so complementary vertical shear is also zero)."
+        },
+        {
+          "id": "TSC2",
+          "type": "recall",
+          "ask": "A rectangular beam and a solid circular beam have the same cross-sectional area $A$ and carry the same shear force $V$. Which has the higher $\\tau_{\\max}$, and by what ratio?",
+          "reveal": "The rectangle has the higher maximum shear stress: $1.5V/A$ versus $(4/3)V/A$ for the circle, a ratio of $1.5 / (4/3) = 9/8 = 1.125$."
+        },
+        {
+          "id": "TSC3",
+          "type": "recall",
+          "ask": "In a rectangular beam of depth $h$, what fraction of $\\tau_{\\max}$ acts at $y = h/4$ (halfway from the neutral axis to the top edge)?",
+          "reveal": "Three-fourths ($3/4$, or 75%) of $\\tau_{\\max}$, not one-half, because the distribution is parabolic: $1 - (y/(h/2))^2 = 1 - (1/2)^2 = 3/4$."
+        },
+        {
+          "id": "TSC4",
+          "type": "recall",
+          "ask": "In an I-beam, which part carries most of the transverse shear force and which part carries most of the bending moment?",
+          "reveal": "The web carries about 90% to 98% of the transverse shear force (making $\\tau_{\\max} \\approx V/A_{\\text{web}}$ a good shortcut), while the flanges carry most of the bending moment."
+        },
+        {
+          "id": "TSC5",
+          "type": "recall",
+          "ask": "For a built-up beam with a flange nailed to a web, which area enters $Q$ when computing the nail spacing, and how does spacing vary along a uniformly loaded simple beam?",
+          "reveal": "Only the attached flange area beyond the nailed interface enters $Q$ (not the entire upper half). Under a uniform load, $V$ drops linearly from the supports to zero at midspan, so spacing is tightest at the supports and can widen toward midspan."
+        },
+        {
+          "id": "TSC6",
+          "type": "recall",
+          "ask": "Where does the shear center lie for (a) a doubly symmetric section, (b) a channel, and (c) an angle or T-section?",
+          "reveal": "(a) At the centroid; (b) on the axis of symmetry outside the section, on the side of the web away from the flanges; (c) at the intersection point of the centerlines of the two legs."
+        },
+        {
+          "id": "TSC7",
+          "type": "recall",
+          "ask": "What happens if a vertical load is applied through the centroid of a thin-walled channel section?",
+          "reveal": "The channel both bends and twists, because the centroid is not the shear center; the load is equivalent to the same load through $S$ plus a torque equal to $V$ times the distance from $S$ to the centroid."
+        },
+        {
+          "id": "TSC8",
+          "type": "recall",
+          "ask": "Why does horizontal shear often govern the design of short timber beams even though bending governs most long steel beams?",
+          "reveal": "For a rectangular beam, $\\sigma_{\\max}/\\tau_{\\max}$ scales with $L/h$, so short beams have high shear relative to bending, and timber's allowable shear parallel to the grain is a very small fraction of its allowable bending stress."
+        },
+        {
+          "id": "TSC9",
+          "type": "recall",
+          "ask": "Name two situations where the shear formula $\\tau = VQ/(It)$ becomes unreliable.",
+          "reveal": "Wide, shallow sections (where shear stress is not uniform across the width) and outstanding flange tips or re-entrant corners (where flow is horizontal or stress concentrations dominate)."
+        }
+      ]
+    }
+  ]
+}

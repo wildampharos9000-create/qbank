@@ -3,6 +3,7 @@ type: reviewer
 area: "Mathematics, Engineering Economics and Basic Engineering Sciences"
 subject: General Mathematics
 topic: "Algebra & equations"
+drill: gmath-logarithms-exponents-binomial
 board-subject: MESL
 tags:
   - general-mathematics

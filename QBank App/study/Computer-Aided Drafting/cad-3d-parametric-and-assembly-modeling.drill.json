@@ -1,0 +1,754 @@
+{
+  "id": "cad-3d-parametric-and-assembly-modeling",
+  "title": "3D parametric & assembly modeling",
+  "lesson": "3D parametric & assembly modeling",
+  "subject": "Computer-Aided Drafting",
+  "reviewer": "3D parametric & assembly modeling - Reviewer",
+  "solvingGuide": "## Spot it\n- B-Rep topology & CSG mass: Euler-Poincare ($V, E, F, R, S, G$), through-holes vs. blind pockets, or net machined block mass.\n- Sketch DOF, revolve & draft: 2D entity DOF counts, equation-driven design intent, Pappus-Guldinus revolved hubs, or casting/molding draft taper.\n- Assembly DOF & mechanical mates: 6 DOF ($3T + 3R$), Concentric + Coincident shafts, Gear mates, Rack-and-Pinion, or multi-start Screw mates.\n- Digital verification: radial clearance vs. static interference overlap volume, or multi-material composite assembly CG.\n\n## 3-Minute Steps\n1. Topology & CSG: start from base cuboid ($V=8, E=12, F=6, R=0, S=1, G=0$); add $(+8, +12, +4, +2, +1)$ per rectangular through-hole and $(+8, +12, +5, +1, +0)$ per blind pocket; check $V - E + F - R = 2(S - G)$; compute $m = \\rho V_{\\text{net}} \\times 10^{-9}$ for $V_{\\text{net}}$ in $\\text{mm}^3$.\n2. Sketch, revolve & draft: count initial 2D DOF ($2$/point, $4$/line, $3$/circle, $5$/arc) and subtract relations and driving dimensions; for revolved solids use $V = 2\\pi \\bar{r} A$; for draft taper use $\\Delta r = h\\tan\\alpha$ and $D_{\\text{top}} = D_{\\text{base}} - 2\\Delta r$.\n3. Assembly kinematics: Fixed base $= 0$ DOF, floating parts $= 6$ DOF; Concentric ($-4$) + planar Coincident ($-1$ axial) leaves $1$ rotation DOF; each Gear/Rack/Screw coupling removes $1$ DOF; compute $N_2 = N_1(Z_1/Z_2)$, $s_{\\text{rack}} = \\pi D_p N$, and $s_{\\text{screw}} = N_2(n_{\\text{starts}} p)$.\n4. Fit, overlap & CG: $c_r = (D_{\\text{bore}} - d_{\\text{shaft}})/2$; $V_{\\text{interf}} = (\\pi/4)(d_{\\text{shaft}}^2 - d_{\\text{bore}}^2)w$; weight assembly CG by mass $\\bar{x} = (\\sum m_i x_i)/(\\sum m_i)$.\n\n## Traps\n- Blind pockets add $1$ inner loop ($R$) and $0$ genus ($G$); through-holes add $2$ inner loops ($R$) and $1$ genus ($G$).\n- Convert $\\text{mm}^3$ to $\\text{m}^3$ using $10^{-9}$, not $10^{-6}$.\n- Multiply radial draft runout $\\Delta r = h\\tan\\alpha$ by $2$ for the drafted diameter change.\n- Do not double-subtract $R_x, R_y$ when a planar Coincident mate follows a Concentric mate; it removes only $1$ additional DOF ($T_z$).\n- Confusing thread pitch $p$ with lead $L = n_{\\text{starts}} p$ on multi-start screws, or weighting multi-material CG by volume instead of mass.\n\n## Sanity check\n- A fist-sized steel block ($\\approx 300\\text{ cm}^3$) weighs roughly $2.3$ to $2.6\\text{ kg}$.\n- A $2^{\\circ}$ draft over $40$ to $50\\text{ mm}$ height tapers each side by about $1.5\\text{ mm}$ ($\\approx 3\\text{ mm}$ on diameter).\n- Speed-reducing gears ($Z_2 > Z_1$) always give $N_2 < N_1$, and composite CG $\\bar{x}$ always lies strictly between $x_1$ and $x_2$, pulled toward the heavier part.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "CAD5F1",
+          "type": "recall",
+          "ask": "Euler-Poincare topological validity equation for a 2-manifold B-Rep polyhedron (and its simplified form with no holes)",
+          "reveal": "$$V - E + F - R = 2(S - G)$$ where $V$ = vertices, $E$ = edges, $F$ = faces, $R$ = inner loops (rings), $S$ = shells, and $G$ = genus (through-holes). For $S = 1, G = 0, R = 0$, it reduces to $V - E + F = 2$."
+        },
+        {
+          "id": "CAD5F2",
+          "type": "recall",
+          "ask": "Topological entity increments ($\\Delta V, \\Delta E, \\Delta F, \\Delta R, \\Delta G$) for a rectangular through-hole vs. a rectangular blind pocket",
+          "reveal": "Rectangular **through-hole**: $+8V, +12E, +4F, +2R, +1G$. Rectangular **blind pocket**: $+8V, +12E, +5F, +1R, +0G$ (blind pockets never change genus $G$)."
+        },
+        {
+          "id": "CAD5F3",
+          "type": "recall",
+          "ask": "CSG net solid volume $V_{\\text{net}}$ and part mass $m$ with $\\text{mm}^3$ to $\\text{m}^3$ conversion",
+          "reveal": "$$V_{\\text{net}} = V_{\\text{base}} + \\sum V_{\\text{add}} - \\sum V_{\\text{cut}}, \\qquad m = \\rho V_{\\text{net}}$$ with $1\\text{ m}^3 = 10^9\\text{ mm}^3$ (so $V_{\\text{m}^3} = V_{\\text{mm}^3} \\times 10^{-9}$) and $\\rho$ in $\\text{kg/m}^3$."
+        },
+        {
+          "id": "CAD5F4",
+          "type": "recall",
+          "ask": "Unconstrained 2D sketch Degrees of Freedom (DOF) for a point, line segment, circle, and circular arc",
+          "reveal": "**Point**: $2\\text{ DOF}$ ($x, y$); **Line segment**: $4\\text{ DOF}$ ($x_1, y_1, x_2, y_2$); **Circle**: $3\\text{ DOF}$ ($x_c, y_c, r$); **Circular arc**: $5\\text{ DOF}$ ($x_c, y_c, r, \\theta_1, \\theta_2$)."
+        },
+        {
+          "id": "CAD5F5",
+          "type": "recall",
+          "ask": "Second Theorem of Pappus-Guldinus for the volume $V$ of a full $360^{\\circ}$ revolved solid",
+          "reveal": "$$V = 2\\pi \\bar{r} A$$ where $A$ is the closed half-profile cross-sectional area ($\\text{mm}^2$) lying strictly on one side of the axis, and $\\bar{r}$ is the centroid distance from the revolution axis ($\\text{mm}$)."
+        },
+        {
+          "id": "CAD5F6",
+          "type": "recall",
+          "ask": "Mold/casting draft radial runout $\\Delta r$ and resulting top diameter $D_{\\text{top}}$ of a drafted cylindrical boss of height $h$ and draft angle $\\alpha$",
+          "reveal": "$$\\Delta r = h\\tan\\alpha, \\qquad D_{\\text{top}} = D_{\\text{base}} - 2\\Delta r = D_{\\text{base}} - 2h\\tan\\alpha$$ (taper applies to both sides of the diameter)."
+        },
+        {
+          "id": "CAD5F7",
+          "type": "recall",
+          "ask": "Circular pattern equal-spacing angle $\\Delta\\theta$ for $n$ instances, and concentric inner fillet radius $R_{\\text{in}}$ produced by Fillet before Shell",
+          "reveal": "$$\\Delta\\theta = \\frac{360^{\\circ}}{n}, \\qquad R_{\\text{in}} = R_{\\text{out}} - t$$ (valid when $R_{\\text{out}} > t$, maintaining uniform wall thickness $t$)."
+        },
+        {
+          "id": "CAD5F8",
+          "type": "recall",
+          "ask": "Gear mate angular velocity ratio and output revolutions $N_2$ in terms of input revolutions $N_1$ and tooth counts $Z_1, Z_2$",
+          "reveal": "$$\\frac{\\omega_2}{\\omega_1} = -\\frac{Z_1}{Z_2}, \\qquad N_2 = N_1\\left(\\frac{Z_1}{Z_2}\\right)$$ (negative sign for external meshing gears, positive for internal gears)."
+        },
+        {
+          "id": "CAD5F9",
+          "type": "recall",
+          "ask": "Rack-and-Pinion mate linear rack travel $s$ from pinion pitch diameter $D_p$ and pinion revolutions $N$",
+          "reveal": "$$s = \\pi D_p N$$ with $D_p$ and $s$ in $\\text{mm}$ and $N$ in complete revolutions."
+        },
+        {
+          "id": "CAD5F10",
+          "type": "recall",
+          "ask": "Screw mate thread lead $L$ and axial nut travel $s$ for $N$ screw revolutions, thread pitch $p$, and $n_{\\text{starts}}$ starts",
+          "reveal": "$$L = n_{\\text{starts}} \\cdot p, \\qquad s = N L = N(n_{\\text{starts}} p)$$ with $p$ and $L$ in $\\text{mm}$ (or $\\text{mm/rev}$) and $s$ in $\\text{mm}$."
+        },
+        {
+          "id": "CAD5F11",
+          "type": "recall",
+          "ask": "Radial clearance $c_r$ between a bore $D_{\\text{bore}}$ and shaft $d_{\\text{shaft}}$, and static annular interference overlap volume $V_{\\text{interf}}$ over axial width $w$",
+          "reveal": "$$c_r = \\frac{D_{\\text{bore}} - d_{\\text{shaft}}}{2} \\quad (c_r > 0\\text{ clearance},\\; c_r < 0\\text{ interference})$$ $$V_{\\text{interf}} = \\frac{\\pi}{4}\\left(d_{\\text{shaft}}^2 - d_{\\text{bore}}^2\\right) w \\quad (d_{\\text{shaft}} > d_{\\text{bore}})$$"
+        },
+        {
+          "id": "CAD5F12",
+          "type": "recall",
+          "ask": "Composite assembly Center of Gravity coordinates $(\\bar{x}, \\bar{y}, \\bar{z})$ for multi-material components",
+          "reveal": "$$\\bar{x} = \\frac{\\sum m_i x_i}{\\sum m_i}, \\qquad \\bar{y} = \\frac{\\sum m_i y_i}{\\sum m_i}, \\qquad \\bar{z} = \\frac{\\sum m_i z_i}{\\sum m_i}$$ where $m_i = \\rho_i V_i$ is each component's mass."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "CAD5P1",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "min": 100,
+              "max": 160,
+              "step": 10
+            },
+            "W": {
+              "min": 60,
+              "max": 100,
+              "step": 10
+            },
+            "H": {
+              "min": 30,
+              "max": 50,
+              "step": 5
+            },
+            "a": {
+              "min": 20,
+              "max": 40,
+              "step": 5
+            },
+            "bpl": {
+              "min": 30,
+              "max": 50,
+              "step": 5
+            },
+            "bpw": {
+              "min": 20,
+              "max": 30,
+              "step": 5
+            },
+            "bpd": {
+              "min": 10,
+              "max": 20,
+              "step": 5
+            },
+            "rho": {
+              "pick": [
+                2700,
+                7150,
+                7850,
+                7870,
+                8400
+              ]
+            }
+          },
+          "calc": {
+            "Va": "L*W*H",
+            "Vb": "a*a*H",
+            "Vc": "bpl*bpw*bpd",
+            "Vnet_mm3": "Va - Vb - Vc",
+            "Vnet_cm3": "Vnet_mm3 / 1000",
+            "mass": "rho * Vnet_mm3 / 10^9"
+          },
+          "ensure": [
+            "bpd <= H - 10",
+            "a <= W - 25",
+            "bpw <= W - 25",
+            "a + bpl <= L - 25",
+            "Vnet_cm3 > 80"
+          ],
+          "stem": "A machined mounting block ($\\rho = {{rho}}\\text{ kg/m}^3$) starts as a solid cuboid measuring ${{L}}\\text{ mm} \\times {{W}}\\text{ mm} \\times {{H}}\\text{ mm}$. Two isolated subtractive CSG operations are cut into it: (1) a ${{a}}\\text{ mm} \\times {{a}}\\text{ mm}$ square through-hole passing through the ${{H}}\\text{ mm}$ thickness, and (2) a ${{bpl}}\\text{ mm} \\times {{bpw}}\\text{ mm}$ rectangular blind pocket cut ${{bpd}}\\text{ mm}$ deep into the top face (giving valid B-Rep topology $V=24, E=36, F=15, R=3, S=1, G=1$).",
+          "parts": [
+            {
+              "ask": "Compute the net CSG volume $V_{\\text{net}}$ in $\\text{cm}^3$.",
+              "hint": "$V_{\\text{net}} = LWH - a^2 H - L_p W_p d_p$, then divide $\\text{mm}^3$ by $1000$ to get $\\text{cm}^3$.",
+              "work": "$V_A = ({{L}})({{W}})({{H}}) = {{Va:0}}\\text{ mm}^3$, $V_B = ({{a}})^2({{H}}) = {{Vb:0}}\\text{ mm}^3$, $V_C = ({{bpl}})({{bpw}})({{bpd}}) = {{Vc:0}}\\text{ mm}^3$, so $V_{\\text{net}} = {{Vnet_mm3:0}}\\text{ mm}^3 = {{Vnet_cm3:1}}\\text{ cm}^3$.",
+              "answers": [
+                {
+                  "label": "V_net",
+                  "value": "Vnet_cm3",
+                  "unit": "cm^3",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Compute the finished mass $m$ in $\\text{kg}$.",
+              "hint": "$m = \\rho V_{\\text{net}} \\times 10^{-9}$ when $V_{\\text{net}}$ is in $\\text{mm}^3$.",
+              "work": "$m = ({{rho}})({{Vnet_mm3:0}} \\times 10^{-9}) = {{mass:2}}\\text{ kg}$.",
+              "answers": [
+                {
+                  "label": "m",
+                  "value": "mass",
+                  "unit": "kg",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CAD5P2",
+          "type": "numeric",
+          "vars": {
+            "W": {
+              "min": 100,
+              "max": 220,
+              "step": 5
+            },
+            "H": {
+              "min": 60,
+              "max": 140,
+              "step": 4
+            },
+            "k": {
+              "pick": [
+                0.2,
+                0.25,
+                0.3,
+                0.35
+              ]
+            }
+          },
+          "calc": {
+            "xc": "W / 2",
+            "yc": "H / 2",
+            "D": "k * H"
+          },
+          "ensure": [
+            "W > H",
+            "D < H - 10"
+          ],
+          "stem": "A fully defined rectangular plate sketch ($4$ lines + $1$ interior circle, $\\text{DOF} = 19 - 14 - 5 = 0$) is anchored at its bottom-left corner $(0, 0)$ with design-intent equations $x_c = W/2$, $y_c = H/2$, and $D = {{k:2}}H$. A design revision updates the driving dimensions to $W = {{W}}\\text{ mm}$ and $H = {{H}}\\text{ mm}$.",
+          "parts": [
+            {
+              "ask": "Find the updated hole center coordinates $x_c$ and $y_c$ in $\\text{mm}$.",
+              "hint": "Evaluate $x_c = W/2$ and $y_c = H/2$ directly from the revised plate dimensions.",
+              "work": "$x_c = {{W}}/2 = {{xc:1}}\\text{ mm}$, $y_c = {{H}}/2 = {{yc:1}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "x_c",
+                  "value": "xc",
+                  "unit": "mm",
+                  "dp": 1
+                },
+                {
+                  "label": "y_c",
+                  "value": "yc",
+                  "unit": "mm",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the updated hole diameter $D$ in $\\text{mm}$.",
+              "hint": "$D = k H$.",
+              "work": "$D = ({{k:2}})({{H}}) = {{D:1}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "D",
+                  "value": "D",
+                  "unit": "mm",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CAD5P3",
+          "type": "numeric",
+          "vars": {
+            "Df": {
+              "min": 100,
+              "max": 150,
+              "step": 5
+            },
+            "tf": {
+              "min": 14,
+              "max": 24,
+              "step": 2
+            },
+            "Db": {
+              "min": 52,
+              "max": 76,
+              "step": 4
+            },
+            "hb": {
+              "min": 34,
+              "max": 54,
+              "step": 2
+            },
+            "Dbore": {
+              "min": 24,
+              "max": 36,
+              "step": 2
+            },
+            "nh": {
+              "pick": [
+                4,
+                6,
+                8
+              ]
+            },
+            "dh": {
+              "pick": [
+                8,
+                10,
+                12
+              ]
+            },
+            "alpha": {
+              "min": 1.0,
+              "max": 3.0,
+              "step": 0.5
+            },
+            "rho": {
+              "pick": [
+                2700,
+                7150,
+                7200,
+                7850
+              ]
+            }
+          },
+          "calc": {
+            "w1": "(Df - Dbore) / 2",
+            "A1": "w1 * tf",
+            "r1": "(Df/2 + Dbore/2) / 2",
+            "w2": "(Db - Dbore) / 2",
+            "A2": "w2 * hb",
+            "r2": "(Db/2 + Dbore/2) / 2",
+            "Atot": "A1 + A2",
+            "rbar": "(A1*r1 + A2*r2) / Atot",
+            "Vrev": "2 * pi * rbar * Atot",
+            "Vholes": "nh * (pi/4) * dh^2 * tf",
+            "Vnet_mm3": "Vrev - Vholes",
+            "Vnet_cm3": "Vnet_mm3 / 1000",
+            "mass": "rho * Vnet_mm3 / 10^9",
+            "dr": "hb * tand(alpha)",
+            "Db_top": "Db - 2 * dr"
+          },
+          "ensure": [
+            "Db >= Dbore + 18",
+            "Df >= Db + 2*dh + 18",
+            "Db_top > Dbore + 10"
+          ],
+          "stem": "A cast flanged shaft hub ($\\rho = {{rho}}\\text{ kg/m}^3$) is created by revolving an L-shaped half-profile $360^{\\circ}$ about the $Z$-axis: flange diameter $D_f = {{Df}}\\text{ mm}$ and thickness $t_f = {{tf}}\\text{ mm}$; cylindrical boss diameter $D_b = {{Db}}\\text{ mm}$ and height $h_b = {{hb}}\\text{ mm}$ above the flange; central through-bore $D_{\\text{bore}} = {{Dbore}}\\text{ mm}$. A circular pattern cuts $n = {{nh}}$ through-bolt holes of diameter $d_h = {{dh}}\\text{ mm}$ through the flange, and a ${{alpha:1}}^{\\circ}$ inward casting draft is applied to the boss starting from its base.",
+          "parts": [
+            {
+              "ask": "Using Pappus-Guldinus ($V = 2\\pi \\bar{r} A$) minus the bolt holes, find the net volume $V_{\\text{net}}$ in $\\text{cm}^3$ and finished mass $m$ in $\\text{kg}$.",
+              "hint": "Split the half-profile into flange ($A_1, r_1$) and boss ($A_2, r_2$) rectangles, find $V_{\\text{rev}} = 2\\pi \\bar{r} A_{\\text{tot}}$, then subtract $n(\\pi/4)d_h^2 t_f$.",
+              "work": "$A_1 = {{A1:1}}\\text{ mm}^2$ ($r_1 = {{r1:1}}\\text{ mm}$), $A_2 = {{A2:1}}\\text{ mm}^2$ ($r_2 = {{r2:1}}\\text{ mm}$), $\\bar{r} = {{rbar:3}}\\text{ mm}$, $V_{\\text{rev}} = {{Vrev:1}}\\text{ mm}^3$, $V_{\\text{holes}} = {{Vholes:1}}\\text{ mm}^3$, $V_{\\text{net}} = {{Vnet_cm3:2}}\\text{ cm}^3$, $m = {{mass:2}}\\text{ kg}$.",
+              "answers": [
+                {
+                  "label": "V_net",
+                  "value": "Vnet_cm3",
+                  "unit": "cm^3",
+                  "dp": 2
+                },
+                {
+                  "label": "m",
+                  "value": "mass",
+                  "unit": "kg",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the radial draft runout $\\Delta r$ and the resulting outer diameter $D_{\\text{boss,top}}$ at the top of the boss in $\\text{mm}$.",
+              "hint": "$\\Delta r = h_b \\tan\\alpha$ and $D_{\\text{boss,top}} = D_b - 2\\Delta r$.",
+              "work": "$\\Delta r = ({{hb}})\\tan({{alpha:1}}^{\\circ}) = {{dr:2}}\\text{ mm}$; $D_{\\text{boss,top}} = {{Db}} - 2({{dr:2}}) = {{Db_top:2}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "Delta r",
+                  "value": "dr",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "D_boss,top",
+                  "value": "Db_top",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CAD5P4",
+          "type": "numeric",
+          "vars": {
+            "Z1": {
+              "min": 14,
+              "max": 24,
+              "step": 2
+            },
+            "Z2": {
+              "min": 36,
+              "max": 72,
+              "step": 3
+            },
+            "N1": {
+              "min": 6,
+              "max": 24,
+              "step": 1
+            },
+            "nstarts": {
+              "pick": [
+                1,
+                2,
+                3
+              ]
+            },
+            "p": {
+              "min": 2.0,
+              "max": 6.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "N2": "N1 * Z1 / Z2",
+            "L": "nstarts * p",
+            "s": "N2 * L"
+          },
+          "ensure": [
+            "Z2 >= Z1 + 12",
+            "s > 5"
+          ],
+          "stem": "In a 1-DOF screw-jack CAD assembly, an input pinion ($Z_1 = {{Z1}}$ teeth) drives an output gear-screw ($Z_2 = {{Z2}}$ teeth) through a Gear Mate. The output screw has a {{nstarts}}-start trapezoidal thread of pitch $p = {{p:1}}\\text{ mm}$ coupled via a Screw Mate to a non-rotating lifting nut. The input pinion turns $N_1 = {{N1}}$ complete revolutions.",
+          "parts": [
+            {
+              "ask": "Find the number of revolutions $N_2$ completed by the output gear-screw.",
+              "hint": "$N_2 = N_1 (Z_1 / Z_2)$.",
+              "work": "$N_2 = ({{N1}})({{Z1}}/{{Z2}}) = {{N2:2}}\\text{ rev}$.",
+              "answers": [
+                {
+                  "label": "N_2",
+                  "value": "N2",
+                  "unit": "rev",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the thread lead $L$ in $\\text{mm/rev}$ and the lifting nut linear travel $s$ in $\\text{mm}$.",
+              "hint": "$L = n_{\\text{starts}} p$ and $s = N_2 L$.",
+              "work": "$L = ({{nstarts}})({{p:1}}) = {{L:1}}\\text{ mm/rev}$; $s = ({{N2:2}})({{L:1}}) = {{s:1}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "L",
+                  "value": "L",
+                  "unit": "mm/rev",
+                  "dp": 1
+                },
+                {
+                  "label": "s",
+                  "value": "s",
+                  "unit": "mm",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CAD5P5",
+          "type": "numeric",
+          "vars": {
+            "Do": {
+              "min": 90,
+              "max": 130,
+              "step": 5
+            },
+            "Db": {
+              "min": 44,
+              "max": 60,
+              "step": 2
+            },
+            "L1": {
+              "min": 60,
+              "max": 100,
+              "step": 5
+            },
+            "L2": {
+              "min": 140,
+              "max": 220,
+              "step": 10
+            },
+            "cdiam": {
+              "min": 0.04,
+              "max": 0.18,
+              "step": 0.01
+            },
+            "interfd": {
+              "min": 0.24,
+              "max": 0.6,
+              "step": 0.04
+            },
+            "wc": {
+              "min": 12,
+              "max": 24,
+              "step": 2
+            },
+            "rho1": {
+              "pick": [
+                2700,
+                7150,
+                7200
+              ]
+            },
+            "rho2": {
+              "pick": [
+                7850,
+                7870,
+                8400
+              ]
+            }
+          },
+          "calc": {
+            "ds": "Db - cdiam",
+            "dc": "ds - interfd",
+            "cr": "cdiam / 2",
+            "x1": "L1 / 2",
+            "x2": "L2 / 2",
+            "V1": "(pi/4) * (Do^2 - Db^2) * L1",
+            "m1": "rho1 * V1 / 10^9",
+            "V2": "(pi/4) * ds^2 * L2",
+            "m2": "rho2 * V2 / 10^9",
+            "mtot": "m1 + m2",
+            "xbar": "(m1*x1 + m2*x2) / mtot",
+            "Vinterf": "(pi/4) * (ds^2 - dc^2) * wc"
+          },
+          "ensure": [
+            "Do >= Db + 30",
+            "L2 >= L1 + 40"
+          ],
+          "stem": "A coaxial bearing-housing subassembly starts at $x = 0$: Part 1 is a hollow housing ($\\rho_1 = {{rho1}}\\text{ kg/m}^3$) from $x = 0$ to $x = {{L1}}\\text{ mm}$ with $D_o = {{Do}}\\text{ mm}$ and bore $D_b = {{Db:2}}\\text{ mm}$; Part 2 is a solid shaft ($\\rho_2 = {{rho2}}\\text{ kg/m}^3$) from $x = 0$ to $x = {{L2}}\\text{ mm}$ with diameter $d_s = {{ds:2}}\\text{ mm}$. Later, an undersized retaining collar (bore $d_c = {{dc:2}}\\text{ mm}$, width $w_c = {{wc}}\\text{ mm}$) is mistakenly mated concentrically onto the shaft.",
+          "parts": [
+            {
+              "ask": "Find the radial clearance $c_r$ between the housing bore and the shaft in $\\text{mm}$.",
+              "hint": "$c_r = (D_b - d_s)/2$.",
+              "work": "$c_r = ({{Db:2}} - {{ds:2}})/2 = {{cr:3}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "c_r",
+                  "value": "cr",
+                  "unit": "mm",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the total assembly mass $m_{\\text{tot}}$ in $\\text{kg}$ and composite CG coordinate $\\bar{x}$ in $\\text{mm}$ (excluding the mistaken collar).",
+              "hint": "Compute $m_1 = \\rho_1 V_1$, $m_2 = \\rho_2 V_2$, then $\\bar{x} = (m_1 x_1 + m_2 x_2)/(m_1 + m_2)$ with $x_1 = L_1/2$ and $x_2 = L_2/2$.",
+              "work": "$m_1 = {{m1:4}}\\text{ kg}$ at $x_1 = {{x1:1}}\\text{ mm}$, $m_2 = {{m2:4}}\\text{ kg}$ at $x_2 = {{x2:1}}\\text{ mm}$; $m_{\\text{tot}} = {{mtot:2}}\\text{ kg}$, $\\bar{x} = {{xbar:2}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "m_tot",
+                  "value": "mtot",
+                  "unit": "kg",
+                  "dp": 2
+                },
+                {
+                  "label": "x_bar",
+                  "value": "xbar",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the static interference overlap volume $V_{\\text{interf}}$ of the undersized collar on the shaft in $\\text{mm}^3$.",
+              "hint": "$V_{\\text{interf}} = (\\pi/4)(d_s^2 - d_c^2) w_c$.",
+              "work": "$V_{\\text{interf}} = (\\pi/4)({{ds:2}}^2 - {{dc:2}}^2)({{wc}}) = {{Vinterf:1}}\\text{ mm}^3$.",
+              "answers": [
+                {
+                  "label": "V_interf",
+                  "value": "Vinterf",
+                  "unit": "mm^3",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CAD5P6",
+          "type": "numeric",
+          "vars": {
+            "Dp": {
+              "min": 30,
+              "max": 80,
+              "step": 2
+            },
+            "N": {
+              "min": 1.5,
+              "max": 6.0,
+              "step": 0.25
+            },
+            "Db": {
+              "min": 24.96,
+              "max": 25.04,
+              "step": 0.01
+            },
+            "ds": {
+              "min": 24.92,
+              "max": 25.08,
+              "step": 0.01
+            }
+          },
+          "calc": {
+            "s": "pi * Dp * N",
+            "cr": "(Db - ds) / 2"
+          },
+          "ensure": [
+            "abs(cr) >= 0.005"
+          ],
+          "stem": "A linear actuator assembly uses a Rack-and-Pinion mate where a pinion of pitch diameter $D_p = {{Dp}}\\text{ mm}$ rotates $N = {{N:2}}$ revolutions. During static fit verification, its mounting hub bore measures $D_{\\text{bore}} = {{Db:2}}\\text{ mm}$ while the mating shaft measures $d_{\\text{shaft}} = {{ds:2}}\\text{ mm}$.",
+          "parts": [
+            {
+              "ask": "Compute the linear rack travel $s$ in $\\text{mm}$.",
+              "hint": "$s = \\pi D_p N$.",
+              "work": "$s = \\pi({{Dp}})({{N:2}}) = {{s:2}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "s",
+                  "value": "s",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Compute the signed radial clearance $c_r = (D_{\\text{bore}} - d_{\\text{shaft}})/2$ in $\\text{mm}$ (negative indicates static interference).",
+              "hint": "$c_r = (D_{\\text{bore}} - d_{\\text{shaft}})/2$. Keep the sign.",
+              "work": "$c_r = ({{Db:2}} - {{ds:2}})/2 = {{cr:3}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "c_r",
+                  "value": "cr",
+                  "unit": "mm",
+                  "dp": 3,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "CAD5T1",
+          "type": "recall",
+          "ask": "Wireframe vs. Surface vs. Solid CAD models",
+          "reveal": "**Wireframe** stores 3D vertices and edges only (ambiguous, no mass). **Surface** stores zero-thickness mathematical faces (area only unless stitched watertight). **Solid** stores a watertight closed volume with explicit interior/exterior topology for mass, interference, FEA, and CAM."
+        },
+        {
+          "id": "CAD5T2",
+          "type": "recall",
+          "ask": "Constructive Solid Geometry (CSG) and regularized Boolean operations",
+          "reveal": "Represents a 3D part as a binary tree of solid primitives combined by regularized **Union** ($A \\cup B$), **Difference** ($A - B$), and **Intersection** ($A \\cap B$). Regularization discards dangling zero-thickness faces, edges, or isolated vertices."
+        },
+        {
+          "id": "CAD5T3",
+          "type": "recall",
+          "ask": "Boundary Representation (B-Rep)",
+          "reveal": "Defines a 3D solid by explicitly storing its enclosing boundary as a topological hierarchy (**shells, faces, loops, edges, vertices**) tied to underlying surface and curve equations. Modern CAD kernels use a hybrid feature-history / B-Rep architecture."
+        },
+        {
+          "id": "CAD5T4",
+          "type": "recall",
+          "ask": "Driving dimension vs. Driven (reference) dimension",
+          "reveal": "A **driving dimension** actively constrains the sketch solver and reshapes geometry when edited. A **driven (reference) dimension** only displays a calculated value (gray/parentheses) without constraining the solver, preventing over-definition."
+        },
+        {
+          "id": "CAD5T5",
+          "type": "recall",
+          "ask": "Three parametric sketch solver states",
+          "reveal": "**Under-defined** ($\\text{DOF} > 0$, blue, entities can still move or resize), **Fully defined** ($\\text{DOF} = 0$, black, uniquely locked to the Sketch Origin), and **Over-defined / Conflicting** (red/yellow, redundant or contradictory constraints)."
+        },
+        {
+          "id": "CAD5T6",
+          "type": "recall",
+          "ask": "Design intent",
+          "reveal": "The planned way a parametric 3D model updates when its governing dimensions change, controlled through geometric relations, symmetry, end conditions, and equations (such as $x_c = W/2$)."
+        },
+        {
+          "id": "CAD5T7",
+          "type": "recall",
+          "ask": "Feature Tree, Parent-Child relationship, and Rollback Bar",
+          "reveal": "The **Feature Tree** is the top-to-bottom chronological list of modeling operations. A **parent** provides geometry referenced by a downstream **child** (suppressing the parent suppresses or breaks its children). The **Rollback Bar** freezes history to insert upstream features without rebuilding from scratch."
+        },
+        {
+          "id": "CAD5T8",
+          "type": "recall",
+          "ask": "Bottom-up vs. Top-down assembly modeling and Master Skeleton Sketch",
+          "reveal": "**Bottom-up** builds independent part files first and mates them in an assembly (best for standard hardware). **Top-down (in-context)** builds custom parts inside the assembly driven downward by a shared **master skeleton (layout) sketch**."
+        },
+        {
+          "id": "CAD5T9",
+          "type": "recall",
+          "ask": "Interference Detection vs. Clearance Verification vs. Collision Detection",
+          "reveal": "**Interference Detection** finds static overlapping volume ($V_{\\text{overlap}} > 0$). **Clearance Verification** checks whether the static minimum gap between non-touching parts meets a threshold ($d_{\\text{min}} \\ge d_{\\text{req}}$). **Collision Detection** halts moving parts on contact during dynamic motion."
+        },
+        {
+          "id": "CAD5T10",
+          "type": "recall",
+          "ask": "Bidirectional associativity, Exploded View, and Model-Based Definition (MBD)",
+          "reveal": "**Bidirectional associativity** links 3D parts, assemblies, and 2D drawings so Model Items edit both ways. An **Exploded View** separates parts along assembly axes with explode lines without breaking mates. **MBD** (ASME Y14.41, ISO 16792) embeds tolerances and PMI directly on the 3D model."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "CAD5C1",
+          "type": "recall",
+          "ask": "Why can a 3D wireframe model not compute mass properties or static interference, and which CSG Boolean operation is non-commutative?",
+          "reveal": "A wireframe stores only edges and vertices with no closed watertight boundary separating interior solid from exterior air, so volume integration and Boolean overlap are undefined. Among Boolean operators, **Difference** is strictly non-commutative ($A - B \\neq B - A$), while Union and Intersection commute."
+        },
+        {
+          "id": "CAD5C2",
+          "type": "recall",
+          "ask": "A closed rectangle has Horizontal/Vertical relations on all four sides plus driving dimensions $W$ and $H$, yet remains blue (under-defined). How many DOF remain and how do you fix it?",
+          "reveal": "Exactly **2 translational DOF** ($T_x, T_y$) remain because the rectangle can still slide anywhere in the sketch plane. Adding one `Coincident` relation anchoring a corner (or a centered midpoint construction line) to the **Sketch Origin** $(0, 0)$ locks both remaining DOF."
+        },
+        {
+          "id": "CAD5C3",
+          "type": "recall",
+          "ask": "Why must you apply Fillet before Shell for uniform wall thickness, and why do decorative fillets sit at the bottom of the Feature Tree?",
+          "reveal": "**Fillet before Shell** creates concentric outer and inner radii ($R_{\\text{in}} = R_{\\text{out}} - t$) with uniform wall thickness $t$; **Shell before Fillet** leaves a sharp inner corner and thins the corner wall. Placing decorative fillets last prevents downstream sketches and mates from depending on edges that vanish during edits."
+        },
+        {
+          "id": "CAD5C4",
+          "type": "recall",
+          "ask": "What geometric limits govern Revolve and Sweep features, and why prefer Through All or Mid Plane over Blind extrusions?",
+          "reveal": "A **Revolve** profile must lie strictly on one side of the axis without crossing it; a **Sweep** path radius must exceed the profile half-width ($R_{\\text{path}} > r_{\\text{profile}}$) to avoid self-intersection. **Through All** survives wall-thickness changes, and **Mid Plane** keeps primary datum planes centered for mirrors and mates."
+        },
+        {
+          "id": "CAD5C5",
+          "type": "recall",
+          "ask": "How many DOF remain on a shaft after Concentric + planar Coincident mates, and why do two Concentric mates on misaligned holes fail?",
+          "reveal": "**1 DOF** remains (pure axial rotation $R_z$): Concentric removes 4 DOF ($T_x, T_y, R_x, R_y$), and Coincident removes only 1 additional DOF ($T_z$). Two Concentric mates on holes whose center spacing differs even slightly over-constrain the assembly because both mates try to lock $T_x, T_y$ to conflicting positions."
+        },
+        {
+          "id": "CAD5C6",
+          "type": "recall",
+          "ask": "How do you prevent circular external references in a top-down assembly, and when do you switch a subassembly from Rigid to Flexible?",
+          "reveal": "Drive all custom mating parts strictly downward from one **master skeleton sketch** instead of referencing Part A to Part B and Part B back to Part A. Switch a subassembly from **Rigid** (default, saves CPU) to **Flexible** whenever its internal mates must articulate inside the top-level mechanism (such as a hydraulic cylinder)."
+        },
+        {
+          "id": "CAD5C7",
+          "type": "recall",
+          "ask": "How should an engineer interpret CAD Interference Detection flags, and why must multi-material assembly CG use mass instead of volume?",
+          "reveal": "Separate **intentional interference** (press-fit dowel pins, bushings, O-ring squeeze, modeled threads) from **unintended geometric collisions** (bolt shanks piercing ribs). Multi-material CG must weight each centroid by mass $m_i = \\rho_i V_i$ because denser metals pull the CG far more strongly than equal volumes of lighter alloys."
+        },
+        {
+          "id": "CAD5C8",
+          "type": "recall",
+          "ask": "Match Top-Level Only, Parts Only, and Indented BOMs to their users, and explain why manual quantity overrides break associative BOMs.",
+          "reveal": "**Top-Level Only** (subassemblies as single lines) serves final shop assembly; **Parts Only** (flattened summed totals) serves Purchasing/procurement; **Indented** (hierarchical tree `2, 2.1, 2.2`) serves engineering review and ERP. Typing manual overrides breaks the live link to the 3D assembly; always update part counts in the 3D assembly instead."
+        }
+      ]
+    }
+  ]
+}

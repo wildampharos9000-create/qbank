@@ -1,0 +1,901 @@
+{
+  "id": "econ-annuities-perpetuities-capitalized",
+  "title": "Annuities, Perpetuities, Capitalized Cost, and Bond Valuation",
+  "lesson": "Annuities, Perpetuities, Capitalized Cost, and Bond Valuation",
+  "subject": "Engineering Economics",
+  "reviewer": "Annuities, Perpetuities, Capitalized Cost, and Bond Valuation - Reviewer",
+  "solvingGuide": "## Spot it\n- **Equal periodic payments:** keywords 'end of each period' (ordinary), 'beginning / starting today / in advance' (due), or 'first payment after $k$ periods' (deferred).\n- **Compounding mismatch (general annuity):** payment frequency $p$ differs from compounding frequency $m$.\n- **Escalating series:** fixed peso step $G$ (arithmetic gradient) or fixed percent growth $g$ (geometric gradient).\n- **Infinite horizon:** 'forever', 'indefinitely', 'endowment', 'consol', or 'capitalized cost' for bridges, dams, and pipelines.\n- **Bonds:** face value $F$, coupon rate $r$, yield $i$, maturity $n$, redemption $R$ ('at par' or 'at 108%'), or issuer sinking fund at rate $i_s$.\n\n## 3-Minute Steps\n1. **Timeline first:** mark $t = 0$, first payment $t_1$, and payment count $n$. Match $i$ to the payment period using $i_{\\text{pay}} = (1 + r/m)^{m/p} - 1$ whenever $p \\neq m$.\n2. **Anchor $(P/A, i, n)$:** it always lands at $t_1 - 1$. If $t_1 = 1$ (ordinary), done; if $t_1 = 0$ (due), multiply by $(1+i)$; if $t_1 > 1$ (deferred), multiply by $(P/F, i, t_1 - 1)$.\n3. **Perpetuities & capitalized cost:** use $P = A/i$ (ordinary), $A + A/i$ (due), $(A/i)(1+i)^{-m}$ (deferred), $R/[(1+i)^k - 1]$ (every $k$ periods), or $A_1/(i-g)$ ($i > g$). For capitalized cost, sum $FC + OM/i + (RC - SV)/[(1+i)^k - 1]$ and multiply by $i$ for $EUAC$.\n4. **Bonds:** convert $r$, $i$, and $n$ to the coupon period, compute coupon $Fr$ on face value $F$ (never $R$), and price with $P = Fr(P/A,i,n) + R(P/F,i,n)$. For YTM, start with $i_{\\text{approx}} = [Fr + (R-P)/n]/[(R+P)/2]$ and interpolate.\n\n## Traps\n- Setting deferral $m = t_1$ instead of $m = t_1 - 1$.\n- Dividing nominal $r$ by $p$ when $p \\neq m$ (general annuity).\n- Using $k$ instead of remaining payments $n - k$ in unpaid loan balance $B_k = A(P/A, i, n-k)$.\n- Subtracting salvage value $SV$ from first cost $FC$ instead of from replacement cost $RC$.\n- Forgetting to halve $r$ and $i$ (and double years) on semiannual bonds, or computing coupon $Fr$ on $R$ instead of $F$.\n- Mixing bond coupon rate $r$ with sinking-fund rate $i_s$, or confusing current yield $Fr/P$ with YTM.\n\n## Sanity check\n- For $i > 0$: ordinary annuity $P < nA$ and $F > nA$; when $m > p$, $i_{\\text{pay}} > r/p$.\n- Capitalized cost must exceed $FC + OM/i$; lower $CC$ always means lower $EUAC$.\n- On a par bond ($R = F$): $i < r \\implies P > F$ (premium, $\\text{YTM} < i_{\\text{current}} < r$); $i > r \\implies P < F$ (discount, $r < i_{\\text{current}} < \\text{YTM}$).",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "APF1",
+          "type": "recall",
+          "ask": "Effective interest rate per payment period for a general annuity ($r$ nominal/yr, $m$ compoundings/yr, $p$ payments/yr)",
+          "reveal": "$$i_{\\text{pay}} = \\left(1 + \\frac{r}{m}\\right)^{m/p} - 1$$ (or $i_{\\text{pay}} = (1 + i_{\\text{eff}})^{1/p} - 1$ if given an effective annual rate)."
+        },
+        {
+          "id": "APF2",
+          "type": "recall",
+          "ask": "Ordinary annuity present worth $P$ at $t=0$ and future worth $F$ at $t=n$",
+          "reveal": "$$P = A\\,(P/A, i, n) = A\\,\\frac{1 - (1+i)^{-n}}{i}, \\qquad F = A\\,(F/A, i, n) = A\\,\\frac{(1+i)^n - 1}{i}$$ with $P, F$ in pesos, $A$ in pesos/period, $i$ decimal/period, and $n$ payments."
+        },
+        {
+          "id": "APF3",
+          "type": "recall",
+          "ask": "Capital recovery $(A/P, i, n)$, sinking fund $(A/F, i, n)$, and the identity linking them",
+          "reveal": "$$A = P\\,\\frac{i}{1 - (1+i)^{-n}}, \\qquad A = F\\,\\frac{i}{(1+i)^n - 1}, \\qquad (A/P, i, n) = (A/F, i, n) + i$$"
+        },
+        {
+          "id": "APF4",
+          "type": "recall",
+          "ask": "Unpaid loan balance $B_k$ immediately after the $k$-th equal payment (prospective and retrospective forms)",
+          "reveal": "$$B_k = A\\,(P/A, i, n - k) = A\\,\\frac{1 - (1+i)^{-(n-k)}}{i} = P(1+i)^k - A\\,(F/A, i, k)$$ where $n - k$ is the number of remaining payments."
+        },
+        {
+          "id": "APF5",
+          "type": "recall",
+          "ask": "Annuity due present worth $P_{\\text{due}}$ at $t=0$ and future worth $F_{\\text{due}}$ at $t=n$",
+          "reveal": "$$P_{\\text{due}} = A(P/A, i, n)(1+i) = A[1 + (P/A, i, n-1)], \\qquad F_{\\text{due}} = A(F/A, i, n)(1+i) = A[(F/A, i, n+1) - 1]$$"
+        },
+        {
+          "id": "APF6",
+          "type": "recall",
+          "ask": "Deferred annuity present worth $P$ at $t=0$ when the first of $n$ payments occurs at $t = m + 1$",
+          "reveal": "$$P = A\\,(P/A, i, n)(P/F, i, m) = A\\,\\frac{1 - (1+i)^{-n}}{i}(1+i)^{-m} = A[(P/A, i, m+n) - (P/A, i, m)]$$ where $m = t_1 - 1$."
+        },
+        {
+          "id": "APF7",
+          "type": "recall",
+          "ask": "Arithmetic gradient present worth and equivalent uniform annual series ($A_1$ at $t=1$, rising by $G$ each period)",
+          "reveal": "$$P = A_1(P/A,i,n) + G(P/G,i,n), \\qquad A_{\\text{eq}} = A_1 + G(A/G,i,n)$$ where $(P/G,i,n) = \\frac{1}{i}\\left[\\frac{1-(1+i)^{-n}}{i} - \\frac{n}{(1+i)^n}\\right]$ and $(A/G,i,n) = \\frac{1}{i} - \\frac{n}{(1+i)^n - 1}$."
+        },
+        {
+          "id": "APF8",
+          "type": "recall",
+          "ask": "Geometric gradient present worth $P$ for $A_k = A_1(1+g)^{k-1}$ ($i \\neq g$ and $i = g$)",
+          "reveal": "$$P = A_1\\,\\frac{1 - \\left(\\frac{1+g}{1+i}\\right)^n}{i - g} \\quad (i \\neq g), \\qquad P = \\frac{n A_1}{1 + i} \\quad (i = g)$$"
+        },
+        {
+          "id": "APF9",
+          "type": "recall",
+          "ask": "Five perpetuity present-worth formulas (ordinary, due, deferred, periodic every $k$ periods, and growing)",
+          "reveal": "Ordinary: $P = A/i$; Due: $P = A + A/i$; Deferred (first at $m+1$): $P = (A/i)(1+i)^{-m}$; Periodic ($R$ every $k$ periods): $P = R/[(1+i)^k - 1]$; Growing ($i > g$): $P = A_1/(i - g)$."
+        },
+        {
+          "id": "APF10",
+          "type": "recall",
+          "ask": "Capitalized cost ($CC$) and its relation to Equivalent Uniform Annual Cost ($EUAC$)",
+          "reveal": "$$CC = FC + \\frac{OM}{i} + \\frac{RC - SV}{(1+i)^k - 1}, \\qquad EUAC = CC \\cdot i = FC\\cdot i + OM + (RC - SV)(A/F, i, k)$$"
+        },
+        {
+          "id": "APF11",
+          "type": "recall",
+          "ask": "Bond valuation formula (standard form and Makeham's premium/discount form)",
+          "reveal": "$$P = Fr\\,(P/A, i, n) + R\\,(P/F, i, n) = R + (Fr - Ri)(P/A, i, n)$$ with $F$ face value, $R$ redemption value, and $r, i, n$ per coupon period."
+        },
+        {
+          "id": "APF12",
+          "type": "recall",
+          "ask": "Approximate bond yield ($i_{\\text{approx}}$), current yield ($i_{\\text{current}}$), and bond sinking-fund deposit $D_s$, total outlay, and balance $S_k$",
+          "reveal": "$$i_{\\text{approx}} = \\frac{Fr + (R - P)/n}{(R + P)/2}, \\qquad i_{\\text{current}} = \\frac{Fr}{P}, \\qquad D_s = R(A/F, i_s, n), \\qquad \\text{Outlay} = Fr + D_s, \\qquad S_k = D_s(F/A, i_s, k)$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "APP1",
+          "type": "numeric",
+          "vars": {
+            "A": {
+              "min": 4000,
+              "max": 15000,
+              "step": 1000
+            },
+            "Y": {
+              "min": 3,
+              "max": 8,
+              "step": 1
+            },
+            "r_pct": {
+              "min": 6,
+              "max": 18,
+              "step": 1
+            }
+          },
+          "calc": {
+            "n": "Y * 4",
+            "im": "(r_pct / 100) / 12",
+            "iq": "(1 + im)^3 - 1",
+            "iq_pct": "iq * 100",
+            "FA": "((1 + iq)^n - 1) / iq",
+            "PA": "(1 - (1 + iq)^(-n)) / iq",
+            "F": "A * FA",
+            "P": "A * PA"
+          },
+          "ensure": [
+            "iq > 0.01",
+            "F > A * n",
+            "P < A * n"
+          ],
+          "stem": "An engineer deposits P{{A}} at the end of every quarter for {{Y}} years into an equipment replacement fund paying {{r_pct}}% nominal interest compounded monthly.",
+          "parts": [
+            {
+              "ask": "Find the effective interest rate per quarter in percent.",
+              "hint": "$i_q = (1 + r/12)^{12/4} - 1$",
+              "work": "$i_m = {{r_pct}}\\%/12 = {{im:6}}$, so $i_q = (1 + {{im:6}})^3 - 1 = {{iq_pct:4}}\\%$",
+              "answers": [
+                {
+                  "label": "i_q",
+                  "value": "iq_pct",
+                  "unit": "%",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find the accumulated amount $F$ right after the last deposit (in PHP).",
+              "hint": "$F = A[(1 + i_q)^n - 1] / i_q$ with $n = 4Y$",
+              "work": "$n = {{n}}$ quarters, $(F/A, {{iq_pct:4}}\\%, {{n}}) = {{FA:6}}$, so $F = {{A}}({{FA:6}}) = \\text{P}{{F:2}}$",
+              "answers": [
+                {
+                  "label": "F",
+                  "value": "F",
+                  "unit": "PHP",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the equivalent present worth $P$ at $t = 0$ (in PHP).",
+              "hint": "$P = A[1 - (1 + i_q)^{-n}] / i_q$",
+              "work": "$(P/A, {{iq_pct:4}}\\%, {{n}}) = {{PA:6}}$, so $P = {{A}}({{PA:6}}) = \\text{P}{{P:2}}$",
+              "answers": [
+                {
+                  "label": "P",
+                  "value": "P",
+                  "unit": "PHP",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "APP2",
+          "type": "numeric",
+          "vars": {
+            "P": {
+              "min": 300000,
+              "max": 900000,
+              "step": 50000
+            },
+            "r_pct": {
+              "pick": [
+                6,
+                9,
+                12,
+                15
+              ]
+            },
+            "Y": {
+              "pick": [
+                4,
+                5,
+                6
+              ]
+            },
+            "k": {
+              "pick": [
+                18,
+                24,
+                30,
+                36
+              ]
+            }
+          },
+          "calc": {
+            "n": "Y * 12",
+            "im": "(r_pct / 100) / 12",
+            "AP": "im / (1 - (1 + im)^(-n))",
+            "A": "P * AP",
+            "Itot": "n * A - P",
+            "rem": "n - k",
+            "PA_rem": "(1 - (1 + im)^(-rem)) / im",
+            "Bk": "A * PA_rem"
+          },
+          "ensure": [
+            "rem >= 12",
+            "Bk > 0",
+            "Bk < P",
+            "Itot > 0"
+          ],
+          "stem": "A machine shop borrows P{{P}} at {{r_pct}}% nominal interest compounded monthly, to be repaid in equal end-of-month installments over {{Y}} years.",
+          "parts": [
+            {
+              "ask": "Find the required monthly payment $A$ (in PHP).",
+              "hint": "$A = P(A/P, i_m, n)$ with $i_m = r/12$ and $n = 12Y$",
+              "work": "$i_m = {{im:5}}$, $n = {{n}}$, $(A/P, i_m, {{n}}) = {{AP:7}}$, so $A = {{P}}({{AP:7}}) = \\text{P}{{A:2}}$",
+              "answers": [
+                {
+                  "label": "A",
+                  "value": "A",
+                  "unit": "PHP",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Compute the total interest paid over the full life of the loan (in PHP).",
+              "hint": "$I_{\\text{total}} = nA - P$",
+              "work": "$I_{\\text{total}} = {{n}}({{A:3}}) - {{P}} = \\text{P}{{Itot:2}}$",
+              "answers": [
+                {
+                  "label": "I_total",
+                  "value": "Itot",
+                  "unit": "PHP",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the unpaid loan balance $B_{ {{k}} }$ immediately after payment {{k}} (in PHP).",
+              "hint": "$B_k = A(P/A, i_m, n - k)$ using the remaining $n - k$ payments",
+              "work": "Remaining payments $= {{n}} - {{k}} = {{rem}}$, $(P/A, i_m, {{rem}}) = {{PA_rem:6}}$, so $B_{ {{k}} } = {{A:3}}({{PA_rem:6}}) = \\text{P}{{Bk:2}}$",
+              "answers": [
+                {
+                  "label": "B_k",
+                  "value": "Bk",
+                  "unit": "PHP",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "APP3",
+          "type": "numeric",
+          "vars": {
+            "DP": {
+              "min": 30000,
+              "max": 80000,
+              "step": 10000
+            },
+            "A": {
+              "min": 12000,
+              "max": 28000,
+              "step": 2000
+            },
+            "n": {
+              "min": 8,
+              "max": 14,
+              "step": 2
+            },
+            "Y1": {
+              "pick": [
+                2,
+                3,
+                4
+              ]
+            },
+            "r_pct": {
+              "pick": [
+                8,
+                10,
+                12,
+                14
+              ]
+            }
+          },
+          "calc": {
+            "i": "(r_pct / 100) / 2",
+            "t1": "Y1 * 2",
+            "m": "t1 - 1",
+            "PA": "(1 - (1 + i)^(-n)) / i",
+            "Pm": "A * PA",
+            "PF": "(1 + i)^(-m)",
+            "Pann": "Pm * PF",
+            "Pcash": "DP + Pann"
+          },
+          "ensure": [
+            "m >= 3",
+            "Pann > 0",
+            "Pcash > DP"
+          ],
+          "stem": "A plant buys an industrial air compressor for P{{DP}} down and {{n}} equal semiannual payments of P{{A}}, with the first payment due at the end of year {{Y1}}. Interest is {{r_pct}}% compounded semiannually.",
+          "parts": [
+            {
+              "ask": "Find the equivalent value of the {{n}} payments at $t = {{m}}$ half-years (one period before the first payment, in PHP).",
+              "hint": "First payment is at $t_1 = 2Y_1$, so $m = t_1 - 1$ and $P_m = A(P/A, i, n)$",
+              "work": "$i = {{i:4}}$ per half-year, $t_1 = {{t1}} \\implies m = {{m}}$, $(P/A, i, {{n}}) = {{PA:6}}$, so $P_{ {{m}} } = {{A}}({{PA:6}}) = \\text{P}{{Pm:2}}$",
+              "answers": [
+                {
+                  "label": "P_m",
+                  "value": "Pm",
+                  "unit": "PHP",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the cash-equivalent price of the compressor at $t = 0$ (in PHP).",
+              "hint": "$P_{\\text{cash}} = DP + P_m(1 + i)^{-m}$",
+              "work": "$P_{\\text{ann}} = {{Pm:2}}(1 + {{i:4}})^{-{{m}}} = \\text{P}{{Pann:2}}$, so $P_{\\text{cash}} = {{DP}} + {{Pann:2}} = \\text{P}{{Pcash:2}}$",
+              "answers": [
+                {
+                  "label": "P_cash",
+                  "value": "Pcash",
+                  "unit": "PHP",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "APP4",
+          "type": "numeric",
+          "vars": {
+            "A1": {
+              "min": 15000,
+              "max": 40000,
+              "step": 5000
+            },
+            "G": {
+              "min": 2000,
+              "max": 8000,
+              "step": 1000
+            },
+            "n": {
+              "min": 6,
+              "max": 12,
+              "step": 1
+            },
+            "i_pct": {
+              "pick": [
+                8,
+                10,
+                12,
+                15
+              ]
+            }
+          },
+          "calc": {
+            "i": "i_pct / 100",
+            "PA": "(1 - (1 + i)^(-n)) / i",
+            "PG": "(1 / i) * (PA - n / ((1 + i)^n))",
+            "PW": "A1 * PA + G * PG",
+            "AG": "(1 / i) - n / ((1 + i)^n - 1)",
+            "EUAC": "A1 + G * AG"
+          },
+          "ensure": [
+            "PW > A1",
+            "EUAC > A1"
+          ],
+          "stem": "Annual maintenance on a steam boiler is P{{A1}} at the end of year 1 and increases by P{{G}} each year through year {{n}}. Money is worth {{i_pct}}% effective per year.",
+          "parts": [
+            {
+              "ask": "Find the present worth $PW$ of the maintenance costs at $t = 0$ (in PHP).",
+              "hint": "$PW = A_1(P/A, i, n) + G(P/G, i, n)$ with $0G$ at $t=1$",
+              "work": "$(P/A, {{i_pct}}\\%, {{n}}) = {{PA:6}}$, $(P/G, {{i_pct}}\\%, {{n}}) = {{PG:6}}$, so $PW = {{A1}}({{PA:6}}) + {{G}}({{PG:6}}) = \\text{P}{{PW:2}}$",
+              "answers": [
+                {
+                  "label": "PW",
+                  "value": "PW",
+                  "unit": "PHP",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the equivalent uniform annual cost $EUAC$ over the {{n}}-year horizon (in PHP/yr).",
+              "hint": "$EUAC = A_1 + G(A/G, i, n)$",
+              "work": "$(A/G, {{i_pct}}\\%, {{n}}) = {{AG:6}}$, so $EUAC = {{A1}} + {{G}}({{AG:6}}) = \\text{P}{{EUAC:2}}/\\text{yr}$",
+              "answers": [
+                {
+                  "label": "EUAC",
+                  "value": "EUAC",
+                  "unit": "PHP/yr",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "APP5",
+          "type": "numeric",
+          "vars": {
+            "A": {
+              "min": 25000,
+              "max": 80000,
+              "step": 5000
+            },
+            "i_pct": {
+              "pick": [
+                8,
+                9,
+                10,
+                12
+              ]
+            },
+            "t1": {
+              "pick": [
+                4,
+                5,
+                6,
+                7
+              ]
+            },
+            "g_pct": {
+              "pick": [
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          },
+          "calc": {
+            "i": "i_pct / 100",
+            "g": "g_pct / 100",
+            "m": "t1 - 1",
+            "P_ord": "A / i",
+            "P_def": "(A / i) * (1 + i)^(-m)",
+            "P_grow": "A / (i - g)"
+          },
+          "ensure": [
+            "i > g + 0.02",
+            "P_def > 0",
+            "P_grow > P_ord"
+          ],
+          "stem": "An endowment fund earns {{i_pct}}% effective per year and is sized to support a perpetual annual grant of P{{A}}.",
+          "parts": [
+            {
+              "ask": "Find the present worth if the grant is paid at the end of every year forever (ordinary perpetuity, in PHP).",
+              "hint": "$P = A / i$",
+              "work": "$P_{\\text{ord}} = {{A}} / {{i:4}} = \\text{P}{{P_ord:2}}$",
+              "answers": [
+                {
+                  "label": "P_ord",
+                  "value": "P_ord",
+                  "unit": "PHP",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the present worth if the first P{{A}} grant is deferred until the end of year {{t1}} (in PHP).",
+              "hint": "$P_{\\text{def}} = (A/i)(1+i)^{-m}$ where $m = t_1 - 1$",
+              "work": "$m = {{t1}} - 1 = {{m}}$, so $P_{\\text{def}} = {{P_ord:2}}(1 + {{i:4}})^{-{{m}}} = \\text{P}{{P_def:2}}$",
+              "answers": [
+                {
+                  "label": "P_def",
+                  "value": "P_def",
+                  "unit": "PHP",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the present worth if the first grant of P{{A}} arrives at the end of year 1 and grows by {{g_pct}}% per year forever (in PHP).",
+              "hint": "$P_{\\text{grow}} = A_1 / (i - g)$ for $i > g$",
+              "work": "$P_{\\text{grow}} = {{A}} / ({{i:4}} - {{g:4}}) = \\text{P}{{P_grow:2}}$",
+              "answers": [
+                {
+                  "label": "P_grow",
+                  "value": "P_grow",
+                  "unit": "PHP",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "APP6",
+          "type": "numeric",
+          "vars": {
+            "FC": {
+              "min": 8000000,
+              "max": 18000000,
+              "step": 2000000
+            },
+            "OM": {
+              "min": 150000,
+              "max": 400000,
+              "step": 50000
+            },
+            "RC": {
+              "min": 2000000,
+              "max": 5000000,
+              "step": 500000
+            },
+            "SV": {
+              "min": 100000,
+              "max": 400000,
+              "step": 100000
+            },
+            "k": {
+              "pick": [
+                10,
+                12,
+                15,
+                20
+              ]
+            },
+            "i_pct": {
+              "pick": [
+                6,
+                8,
+                10,
+                12
+              ]
+            }
+          },
+          "calc": {
+            "i": "i_pct / 100",
+            "CC_OM": "OM / i",
+            "CC_ren": "(RC - SV) / ((1 + i)^k - 1)",
+            "CC": "FC + CC_OM + CC_ren",
+            "EUAC": "CC * i"
+          },
+          "ensure": [
+            "RC > SV",
+            "CC > FC + CC_OM"
+          ],
+          "stem": "A municipal concrete bridge has a first cost of P{{FC}}, annual maintenance of P{{OM}}, and requires major deck resurfacing every {{k}} years at a cost of P{{RC}} with P{{SV}} recovered from salvaged deck materials. Money is worth {{i_pct}}% effective per year.",
+          "parts": [
+            {
+              "ask": "Find the capitalized cost $CC$ of the bridge (in PHP).",
+              "hint": "$CC = FC + OM/i + (RC - SV)/[(1+i)^k - 1]$",
+              "work": "$CC_{OM} = {{OM}}/{{i:4}} = \\text{P}{{CC_OM:2}}$, $CC_{\\text{ren}} = ({{RC}} - {{SV}})/[(1 + {{i:4}})^{ {{k}} } - 1] = \\text{P}{{CC_ren:2}}$, so $CC = {{FC}} + {{CC_OM:2}} + {{CC_ren:2}} = \\text{P}{{CC:2}}$",
+              "answers": [
+                {
+                  "label": "CC",
+                  "value": "CC",
+                  "unit": "PHP",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the equivalent uniform annual cost $EUAC$ over an infinite horizon (in PHP/yr).",
+              "hint": "$EUAC = CC \\cdot i$",
+              "work": "$EUAC = {{CC:2}}({{i:4}}) = \\text{P}{{EUAC:2}}/\\text{yr}$",
+              "answers": [
+                {
+                  "label": "EUAC",
+                  "value": "EUAC",
+                  "unit": "PHP/yr",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "APP7",
+          "type": "numeric",
+          "vars": {
+            "F": {
+              "pick": [
+                5000,
+                10000,
+                20000,
+                50000
+              ]
+            },
+            "r_nom": {
+              "pick": [
+                6,
+                8,
+                10,
+                12
+              ]
+            },
+            "i_nom": {
+              "pick": [
+                6,
+                8,
+                10,
+                12
+              ]
+            },
+            "red_pct": {
+              "pick": [
+                100,
+                105,
+                108,
+                110
+              ]
+            },
+            "Y": {
+              "pick": [
+                6,
+                8,
+                10,
+                12
+              ]
+            }
+          },
+          "calc": {
+            "r": "(r_nom / 100) / 2",
+            "i": "(i_nom / 100) / 2",
+            "n": "Y * 2",
+            "R": "F * (red_pct / 100)",
+            "C": "F * r",
+            "PA": "(1 - (1 + i)^(-n)) / i",
+            "PF": "(1 + i)^(-n)",
+            "P": "C * PA + R * PF",
+            "prem_disc": "P - R"
+          },
+          "ensure": [
+            "abs(prem_disc) > 50",
+            "P > 0"
+          ],
+          "stem": "A P{{F}} bond pays {{r_nom}}% nominal interest compounded semiannually and will be redeemed at {{red_pct}}% of face value in {{Y}} years. An investor requires a nominal yield of {{i_nom}}% compounded semiannually.",
+          "parts": [
+            {
+              "ask": "Find the purchase price $P$ of the bond (in PHP).",
+              "hint": "Use semiannual $r = r_{\\text{nom}}/2$, $i = i_{\\text{nom}}/2$, $n = 2Y$, coupon $Fr$ on $F$, and $P = Fr(P/A,i,n) + R(P/F,i,n)$",
+              "work": "$R = \\text{P}{{R:2}}$, $Fr = \\text{P}{{C:2}}$, $n = {{n}}$, $(P/A, i, {{n}}) = {{PA:6}}$, $(P/F, i, {{n}}) = {{PF:6}}$, so $P = {{C:2}}({{PA:6}}) + {{R:2}}({{PF:6}}) = \\text{P}{{P:2}}$",
+              "answers": [
+                {
+                  "label": "P",
+                  "value": "P",
+                  "unit": "PHP",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the signed premium or discount relative to redemption value, $P - R$ (positive for premium, negative for discount, in PHP).",
+              "hint": "Compute $P - R$ (or Makeham's $(Fr - Ri)(P/A,i,n)$)",
+              "work": "$P - R = {{P:2}} - {{R:2}} = \\text{P}{{prem_disc:2}}$",
+              "answers": [
+                {
+                  "label": "P - R",
+                  "value": "prem_disc",
+                  "unit": "PHP",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "APP8",
+          "type": "numeric",
+          "vars": {
+            "F": {
+              "min": 1000000,
+              "max": 5000000,
+              "step": 500000
+            },
+            "r_pct": {
+              "pick": [
+                7,
+                8,
+                9,
+                10,
+                11
+              ]
+            },
+            "is_pct": {
+              "pick": [
+                4,
+                5,
+                6,
+                7
+              ]
+            },
+            "n": {
+              "pick": [
+                10,
+                12,
+                15,
+                20
+              ]
+            },
+            "k": {
+              "pick": [
+                5,
+                6,
+                8,
+                10
+              ]
+            }
+          },
+          "calc": {
+            "r": "r_pct / 100",
+            "is_rate": "is_pct / 100",
+            "AF": "is_rate / ((1 + is_rate)^n - 1)",
+            "Ds": "F * AF",
+            "coupon": "F * r",
+            "outlay": "coupon + Ds",
+            "FA_k": "((1 + is_rate)^k - 1) / is_rate",
+            "Sk": "Ds * FA_k"
+          },
+          "ensure": [
+            "k < n",
+            "n - k >= 3",
+            "abs((r_pct) - (is_pct)) > 1e-9",
+            "Sk < F"
+          ],
+          "stem": "A utility issues P{{F}} of {{r_pct}}% annual-coupon bonds redeemable at par in {{n}} years and establishes a sinking fund earning {{is_pct}}% per year to retire the issue.",
+          "parts": [
+            {
+              "ask": "Find the required annual sinking-fund deposit $D_s$ (in PHP/yr).",
+              "hint": "$D_s = F(A/F, i_s, n)$ using the sinking-fund rate $i_s$",
+              "work": "$(A/F, {{is_pct}}\\%, {{n}}) = {{AF:7}}$, so $D_s = {{F}}({{AF:7}}) = \\text{P}{{Ds:2}}/\\text{yr}$",
+              "answers": [
+                {
+                  "label": "D_s",
+                  "value": "Ds",
+                  "unit": "PHP/yr",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the total annual outlay to the issuer (coupons plus sinking-fund deposit, in PHP/yr).",
+              "hint": "$\\text{Outlay} = Fr + D_s$",
+              "work": "Annual coupon $= {{F}}({{r:4}}) = \\text{P}{{coupon:2}}$, so $\\text{Outlay} = {{coupon:2}} + {{Ds:2}} = \\text{P}{{outlay:2}}/\\text{yr}$",
+              "answers": [
+                {
+                  "label": "Outlay",
+                  "value": "outlay",
+                  "unit": "PHP/yr",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the accumulated balance $S_{ {{k}} }$ in the sinking fund immediately after {{k}} years (in PHP).",
+              "hint": "$S_k = D_s(F/A, i_s, k)$",
+              "work": "$(F/A, {{is_pct}}\\%, {{k}}) = {{FA_k:6}}$, so $S_{ {{k}} } = {{Ds:2}}({{FA_k:6}}) = \\text{P}{{Sk:2}}$",
+              "answers": [
+                {
+                  "label": "S_k",
+                  "value": "Sk",
+                  "unit": "PHP",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "APT1",
+          "type": "recall",
+          "ask": "Annuity, payment interval, and term of an annuity",
+          "reveal": "An **annuity** is a series of equal payments at equal intervals of time. The **payment interval** is the time between successive payments; the **term** spans from the start of the first payment interval to the end of the last."
+        },
+        {
+          "id": "APT2",
+          "type": "recall",
+          "ask": "Annuity certain vs. contingent annuity vs. life annuity",
+          "reveal": "An **annuity certain** has fixed start and end dates; a **contingent annuity** depends on an uncertain event; a **life annuity** is a contingent annuity that stops when the named beneficiary dies."
+        },
+        {
+          "id": "APT3",
+          "type": "recall",
+          "ask": "Ordinary annuity vs. annuity due vs. deferred annuity",
+          "reveal": "An **ordinary annuity** pays at the end of each period; an **annuity due** pays at the beginning of each period; a **deferred annuity** postpones the first payment to the end of period $m + 1$."
+        },
+        {
+          "id": "APT4",
+          "type": "recall",
+          "ask": "Simple annuity vs. general annuity",
+          "reveal": "In a **simple annuity**, the payment interval matches the compounding period. In a **general annuity**, they differ, so you must first convert to the effective interest rate per payment period."
+        },
+        {
+          "id": "APT5",
+          "type": "recall",
+          "ask": "Amortization vs. sinking fund",
+          "reveal": "**Amortization** retires a present debt $P$ in equal periodic payments covering both interest and principal using $(A/P, i, n)$. A **sinking fund** accumulates a future target lump sum $F$ using $(A/F, i, n)$."
+        },
+        {
+          "id": "APT6",
+          "type": "recall",
+          "ask": "Arithmetic gradient vs. geometric gradient",
+          "reveal": "An **arithmetic gradient** changes cash flows by a constant peso amount $G$ each period ($0G$ at $t=1$, $1G$ at $t=2$). A **geometric gradient** escalates cash flows by a constant percentage rate $g$ per period ($A_k = A_1(1+g)^{k-1}$)."
+        },
+        {
+          "id": "APT7",
+          "type": "recall",
+          "ask": "Perpetuity and consol bond",
+          "reveal": "A **perpetuity** is an annuity whose payments continue forever with no finite future worth. A **consol** is a government bond with an indefinite life and no maturity date ($P = Fr/i$)."
+        },
+        {
+          "id": "APT8",
+          "type": "recall",
+          "ask": "Capitalized cost ($CC$)",
+          "reveal": "The present worth of all costs required to acquire, operate, maintain, and perpetually renew an engineering asset over an infinite service horizon."
+        },
+        {
+          "id": "APT9",
+          "type": "recall",
+          "ask": "Five bond security types tested on the Philippine ME board exam",
+          "reveal": "**Mortgage** (physical assets), **collateral trust** (pledged stocks/bonds of other firms), **equipment obligation/lien** (specific equipment, classically railroad), **debenture** (unsecured, backed only by general credit), and **joint** (issued by two or more corporations)."
+        },
+        {
+          "id": "APT10",
+          "type": "recall",
+          "ask": "Registered bond, coupon bond, and serial bond",
+          "reveal": "**Registered bond:** owner's name is recorded and interest is paid directly without coupons. **Coupon bond:** detachable coupons specify interest due on each coupon date. **Serial bond:** face value is redeemed in installments with interest paid on the unpaid principal."
+        },
+        {
+          "id": "APT11",
+          "type": "recall",
+          "ask": "Flat price vs. quoted ('and-interest') price of a bond",
+          "reveal": "Between coupon dates, the **flat price** is the actual purchase price paid; the **quoted (and-interest) price** excludes accrued interest, so $\\text{Flat price} = \\text{Quoted price} + \\text{Accrued interest}$."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "APC1",
+          "type": "recall",
+          "ask": "Why is the present worth (and future worth) of an annuity due always $(1+i)$ times that of an ordinary annuity?",
+          "reveal": "Every payment in an annuity due occurs one period earlier ($t = 0, \\dots, n-1$ instead of $t = 1, \\dots, n$), removing one factor of $(1+i)^{-1}$ from each discounted term and earning one extra period of compounding."
+        },
+        {
+          "id": "APC2",
+          "type": "recall",
+          "ask": "Where do $(P/A, i, n)$ and $(F/A, i, n)$ land on the timeline, and how do you count deferral $m$ without an off-by-one error?",
+          "reveal": "$(P/A, i, n)$ always lands one period before the first payment ($t_1 - 1$), and $(F/A, i, n)$ lands on the exact date of the last payment. Therefore set $m = t_1 - 1$ (e.g., first semiannual payment at end of year 3 gives $t_1 = 6$, so $m = 5$)."
+        },
+        {
+          "id": "APC3",
+          "type": "recall",
+          "ask": "What is the financial meaning of the identity $(A/P, i, n) = (A/F, i, n) + i$?",
+          "reveal": "To recover a principal $P$ over $n$ periods at rate $i$, each periodic payment must both pay periodic interest $Pi$ on the borrowed capital and deposit $P(A/F, i, n)$ into an equivalent sinking fund that rebuilds $P$ by $t = n$."
+        },
+        {
+          "id": "APC4",
+          "type": "recall",
+          "ask": "In an amortized loan, how do the interest and principal portions change over time, and why does $B_k$ use $n - k$?",
+          "reveal": "Because unpaid principal $B_k$ falls after every payment, the interest charge $I_k = B_{k-1} i$ shrinks while principal reduction $A - I_k$ grows. Prospectively, the unpaid balance $B_k$ equals the present worth of the remaining $(n - k)$ payments, not the $k$ payments already made."
+        },
+        {
+          "id": "APC5",
+          "type": "recall",
+          "ask": "When does a growing perpetuity $P = A_1 / (i - g)$ converge, and why does any perpetuity have no finite future worth?",
+          "reveal": "A growing perpetuity converges only when $i > g$; if $g \\ge i$, present worth is infinite. Any perpetuity has no finite future worth because payments never terminate."
+        },
+        {
+          "id": "APC6",
+          "type": "recall",
+          "ask": "Where does salvage value $SV$ enter the capitalized cost formula, and why do $CC$ and $EUAC$ always pick the same infinite-life winner?",
+          "reveal": "$SV$ is an inflow at each replacement ($t = k, 2k, \\dots$), so it reduces the renewal term to $(RC - SV)/[(1+i)^k - 1]$ and is never subtracted from $FC$. Because $EUAC = CC \\cdot i$ for a shared positive MARR $i$, the lower $CC$ always has the lower $EUAC$."
+        },
+        {
+          "id": "APC7",
+          "type": "recall",
+          "ask": "How do coupon rate $r$ and yield $i$ determine premium vs. discount on a par bond, and what are price-yield convexity and pull-to-par?",
+          "reveal": "On a par bond ($R = F$), $i < r \\implies P > F$ (premium), $i = r \\implies P = F$ (par), and $i > r \\implies P < F$ (discount). Bond price moves inversely and convexly with yield (a 1% yield drop raises price more than a 1% rise lowers it), and both premium and discount prices converge toward $R$ as maturity approaches (pull-to-par)."
+        },
+        {
+          "id": "APC8",
+          "type": "recall",
+          "ask": "How do coupon rate $r$, current yield $Fr/P$, and YTM rank for discount vs. premium bonds, and what is the Philippine board convention split?",
+          "reveal": "For a discount bond, $r < i_{\\text{current}} < \\text{YTM}$; for a premium bond, $\\text{YTM} < i_{\\text{current}} < r$, because current yield omits the redemption gain or loss $(R - P)$. Some older board stems asking 'rate of interest of this investment' without 'to maturity' key current yield $Fr/P$ instead of YTM."
+        }
+      ]
+    }
+  ]
+}

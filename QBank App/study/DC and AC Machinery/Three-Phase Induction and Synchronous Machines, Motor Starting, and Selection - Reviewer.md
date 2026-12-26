@@ -3,6 +3,7 @@ type: reviewer
 area: "Mathematics, Engineering Economics and Basic Engineering Sciences"
 subject: DC and AC Machinery
 topic: "DC & AC machinery"
+drill: dcm-three-phase-induction-and
 board-subject: MESL
 tags:
   - dc-and-ac-machinery

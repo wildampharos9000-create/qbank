@@ -3,6 +3,7 @@ type: reviewer
 area: "Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)"
 subject: Physics for Engineers
 topic: "Newton's laws & particle dynamics"
+drill: phys-newton-s-laws-of-motion-and
 board-subject: MESL
 tags:
   - physics-for-engineers

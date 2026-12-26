@@ -3,6 +3,7 @@ type: reviewer
 area: Power and Industrial Plant Engineering
 subject: Thermodynamics 2
 topic: "Vapor-compression cycle"
+drill: thermo2-refrigeration-and-heat-pump-cycles
 board-subject: PIPE
 tags:
   - thermodynamics-2

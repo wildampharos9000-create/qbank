@@ -1,0 +1,951 @@
+{
+  "id": "def-bending",
+  "title": "Bending",
+  "lesson": "Bending",
+  "subject": "Mechanics of Deformable Bodies",
+  "reviewer": "Bending - Reviewer",
+  "solvingGuide": "## Spot it\n- Maximum bending moment, shear/moment diagrams, or inflection points on simple, cantilever, or overhanging beams.\n- Flexural stress $\\sigma = Mc/I = M/S$, section sizing, or ratio comparisons (depth, width, orientation, end fixity).\n- Unsymmetric sections (T-beam with unequal tension/compression limits), composite beams (modular ratio $n$), unsymmetric bending, curved beams (Winkler-Bach), or plastic moment.\n\n## 3-Minute Steps\n1. Match units first: convert $M$ to $\\text{N}\\cdot\\text{mm}$ (with $S$ in $\\text{mm}^3$ for MPa) or $\\text{lb}\\cdot\\text{in.}$ (multiply $\\text{lb}\\cdot\\text{ft}$ by 12).\n2. Find reactions, locate where $V = 0$, and compute $M_{\\max}$ (or use $PL/4$, $wL^2/8$, $PL$, $wL^2/2$). Add self-weight $w = \\gamma A$ when unit weight is given.\n3. For symmetric straight beams, compute $S$ ($bh^2/6$, $\\pi d^3/32$, $\\pi(D^4-d^4)/(32D)$) and apply $\\sigma = M/S$ or $S_{\\text{req}} = M/\\sigma_{\\text{allow}}$.\n4. For T-sections or composite beams, transform width by $n = E_2/E_1$ (depth unchanged), find $\\bar y$ and $I$ by parallel-axis theorem, then check both tension and compression fibers (multiply transformed-material stress by $n$).\n5. For curved beams, compute $A$, $R$, $R_n$, and $e = R - R_n$ (keep 4+ significant digits), take $M$ about the centroidal axis, evaluate $\\sigma_{bi} = My_i/(AeR_i)$ and $\\sigma_{bo} = My_o/(AeR_o)$, and add $W/A$ if axial load acts.\n\n## Traps\n- Overhangs often put the largest $|M|$ at the support rather than midspan; always check both positive and negative peaks.\n- A concentrated couple jumps $M$ by its value but does not change $V$.\n- In $S = bh^2/6$, $h$ is the dimension in the plane of bending. Doubling $h$ multiplies $S$ by 4; rotating a square 45 degrees lowers $S$ by $1/\\sqrt{2}$.\n- Tension and compression sides flip when the sign of $M$ changes; check both limits on cast-iron T-beams.\n- In curved beams, $e = R - R_n$ is a small difference of large radii; rounding early ruins the stress.\n\n## Sanity check\n- For a simply supported beam, $M_{\\max}$ cannot exceed $(\\text{total load}) \\times (L/4)$.\n- Ordinary steel beams run near 100 MPa (15 ksi); a $10^3$ MPa answer signals a unit slip.\n- Curved-beam inside stress must exceed straight-beam $Mc/I$, while outside stress must be smaller.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "BDF1",
+          "type": "recall",
+          "ask": "Differential and integral relations between distributed load $w$, shear force $V$, and bending moment $M$ (with $w$ positive downward)",
+          "reveal": "$$\\frac{dV}{dx} = -w, \\qquad \\frac{dM}{dx} = V, \\qquad \\Delta V = -\\int_{x_1}^{x_2} w\\,dx, \\qquad \\Delta M = \\int_{x_1}^{x_2} V\\,dx$$"
+        },
+        {
+          "id": "BDF2",
+          "type": "recall",
+          "ask": "Standard maximum bending moments for simply supported, cantilever, and fixed-fixed beams of span $L$ under a central/end point load $P$ or full uniform load $w$",
+          "reveal": "Simply supported: $PL/4$ (central $P$) and $wL^2/8$ (uniform $w$). Cantilever: $PL$ (end $P$) and $wL^2/2$ (uniform $w$). Fixed-fixed: $PL/8$ (central $P$) and $wL^2/12$ (uniform $w$)."
+        },
+        {
+          "id": "BDF3",
+          "type": "recall",
+          "ask": "Flexure formula linking bending moment $M$, second moment of area $I$, stress $\\sigma$, distance $y$, modulus $E$, radius of curvature $\\rho$, and section modulus $S$",
+          "reveal": "$$\\frac{M}{I} = \\frac{\\sigma}{y} = \\frac{E}{\\rho}, \\qquad \\sigma = -\\frac{My}{I}, \\qquad \\sigma_{\\max} = \\frac{Mc}{I} = \\frac{M}{S}, \\qquad S = \\frac{I}{c}$$"
+        },
+        {
+          "id": "BDF4",
+          "type": "recall",
+          "ask": "Section modulus $S = I/c$ for a rectangle ($b \\times h$), solid circle ($d$), hollow circle ($D, d$), and ellipse (semi-axes $a$ in depth, $b$ in width)",
+          "reveal": "$$S_{\\text{rect}} = \\frac{bh^2}{6}, \\qquad S_{\\text{circ}} = \\frac{\\pi d^3}{32}, \\qquad S_{\\text{tube}} = \\frac{\\pi(D^4 - d^4)}{32D}, \\qquad S_{\\text{ellipse}} = \\frac{\\pi a^2 b}{4}$$"
+        },
+        {
+          "id": "BDF5",
+          "type": "recall",
+          "ask": "Section modulus of a square of side $a$ with sides horizontal vs. rotated 45 degrees (diagonal vertical)",
+          "reveal": "Sides horizontal: $S = a^3/6$. Rotated 45 degrees (diagonal vertical): $S = \\dfrac{a^3}{6\\sqrt{2}} \\approx 0.1179a^3$ (weaker by $1/\\sqrt{2}$)."
+        },
+        {
+          "id": "BDF6",
+          "type": "recall",
+          "ask": "Parallel-axis theorem for second moment of area $I$ and centroid formula $\\bar y$ for a built-up section",
+          "reveal": "$$I = \\bar I + A d^2, \\qquad \\bar y = \\frac{\\sum A_i y_i}{\\sum A_i}$$ where $\\bar I$ is the part's centroidal second moment of area and $d$ is the distance between parallel axes."
+        },
+        {
+          "id": "BDF7",
+          "type": "recall",
+          "ask": "Cantilever beam of uniform strength under end load $P$ at distance $x$ from the free end: depth $h(x)$ for constant width $b$, and width $b(x)$ for constant depth $h$",
+          "reveal": "Constant width $b$: $$h(x) = \\sqrt{\\frac{6Px}{b\\sigma_{\\text{allow}}}}$$ (parabolic). Constant depth $h$: $$b(x) = \\frac{6Px}{h^2\\sigma_{\\text{allow}}}$$ (triangular plan)."
+        },
+        {
+          "id": "BDF8",
+          "type": "recall",
+          "ask": "Transformed-section modular ratio $n$ and bending stresses $\\sigma_1$ (base material $E_1$) and $\\sigma_2$ (transformed material $E_2$)",
+          "reveal": "$$n = \\frac{E_2}{E_1}, \\qquad \\sigma_1 = -\\frac{My}{I_{\\text{tr}}}, \\qquad \\sigma_2 = -n\\frac{My}{I_{\\text{tr}}}$$ with the width of material 2 multiplied by $n$ and its depth unchanged."
+        },
+        {
+          "id": "BDF9",
+          "type": "recall",
+          "ask": "Unsymmetric bending stress $\\sigma$ and neutral-axis angle $\\alpha$ about principal axes $z$ and $y$ for moment $M$ at angle $\\theta$ from the $z$ axis",
+          "reveal": "$$\\sigma = -\\frac{M_z y}{I_z} + \\frac{M_y z}{I_y}, \\qquad \\tan\\alpha = \\frac{I_z}{I_y}\\tan\\theta$$ where $M_z = M\\cos\\theta$ and $M_y = M\\sin\\theta$."
+        },
+        {
+          "id": "BDF10",
+          "type": "recall",
+          "ask": "Winkler-Bach curved-beam bending stress at radius $r = R_n - y$, plus the inside and outside extreme-fiber forms",
+          "reveal": "$$e = R - R_n, \\qquad \\sigma_b = \\frac{My}{Ae(R_n - y)}, \\qquad \\sigma_{bi} = \\frac{M y_i}{A e R_i}, \\qquad \\sigma_{bo} = \\frac{M y_o}{A e R_o}$$ with $M$ taken about the centroidal axis, $y_i = R_n - R_i$, and $y_o = R_o - R_n$."
+        },
+        {
+          "id": "BDF11",
+          "type": "recall",
+          "ask": "Neutral-axis radius $R_n$ of a curved beam for a rectangular section (depth $h$) and a solid circular section (diameter $d$)",
+          "reveal": "Rectangle: $$R_n = \\frac{h}{\\ln(R_o / R_i)}$$ Circle: $$R_n = \\frac{(\\sqrt{R_o} + \\sqrt{R_i})^2}{4}$$"
+        },
+        {
+          "id": "BDF12",
+          "type": "recall",
+          "ask": "Yield moment $M_Y$, plastic moment $M_p$, shape factor $f$, and partial-yield moment for a rectangular section (elastic core half-depth $y_Y$)",
+          "reveal": "$$M_Y = \\sigma_Y S, \\qquad M_p = \\sigma_Y Z, \\qquad f = \\frac{M_p}{M_Y} = \\frac{Z}{S}, \\qquad M = M_Y\\left[\\frac{3}{2} - \\frac{1}{2}\\left(\\frac{y_Y}{c}\\right)^2\\right]$$ with $f = 1.5$ for a rectangle and $f = 16/(3\\pi) \\approx 1.70$ for a solid circle."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "BDP1",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "pick": [
+                5,
+                6,
+                7,
+                8
+              ]
+            },
+            "a": {
+              "pick": [
+                2,
+                2.5,
+                3,
+                3.5
+              ]
+            },
+            "w": {
+              "min": 6,
+              "max": 18,
+              "step": 2
+            },
+            "P": {
+              "min": 10,
+              "max": 30,
+              "step": 5
+            }
+          },
+          "calc": {
+            "RB": "(w*L*(L/2) + P*(L + a)) / L",
+            "RA": "w*L + P - RB",
+            "x_v0": "RA / w",
+            "M_pos": "RA*x_v0 - 0.5*w*x_v0^2",
+            "M_neg": "-P*a",
+            "x_inf": "2*RA / w"
+          },
+          "ensure": [
+            "RA > 4",
+            "x_v0 > 0.5",
+            "x_v0 < L - 0.5",
+            "x_inf < L"
+          ],
+          "stem": "An overhanging beam has pin support A at $x = 0$ and roller support B at $x = {{L}}$ m, with an overhang extending {{a:1}} m past B to the free tip. A downward uniform load of $w = {{w}}$ kN/m covers the main span from $x = 0$ to $x = {{L}}$ m, and a downward point load $P = {{P}}$ kN acts at the free tip.",
+          "parts": [
+            {
+              "ask": "Find the maximum positive bending moment $M_{\\max}^+$ between A and B (in $\\text{kN}\\cdot\\text{m}$).",
+              "hint": "Find $R_B$ from $\\Sigma M_A = 0$, then $R_A = wL + P - R_B$. Zero shear occurs at $x = R_A / w$, where $M_{\\max}^+ = R_A x - \\frac{1}{2}wx^2$.",
+              "work": "$R_B = \\frac{({{w}})({{L}})^2/2 + ({{P}})({{L}} + {{a:1}})}{ {{L}} } = {{RB:2}}\\text{ kN}$, $R_A = {{RA:2}}\\text{ kN}$. $V = 0$ at $x = {{RA:2}}/{{w}} = {{x_v0:3}}\\text{ m}$, so $M_{\\max}^+ = ({{RA:2}})({{x_v0:3}}) - 0.5({{w}})({{x_v0:3}})^2 = {{M_pos:2}}\\text{ kN}\\cdot\\text{m}$.",
+              "answers": [
+                {
+                  "label": "M_max+",
+                  "value": "M_pos",
+                  "unit": "kN*m",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the bending moment $M_B$ at support B (in $\\text{kN}\\cdot\\text{m}$, including its sign) and the inflection point $x_0$ from A where $M = 0$ (in m).",
+              "hint": "Take the overhang from the free tip: $M_B = -Pa$. For $0 < x < L$, set $R_A x - \\frac{1}{2}wx^2 = 0$ to get $x_0 = 2R_A / w$.",
+              "work": "$M_B = -({{P}})({{a:1}}) = {{M_neg:2}}\\text{ kN}\\cdot\\text{m}$. Setting $M(x) = {{RA:2}}x - 0.5({{w}})x^2 = 0$ gives $x_0 = 2({{RA:2}})/{{w}} = {{x_inf:2}}\\text{ m}$.",
+              "answers": [
+                {
+                  "label": "M_B",
+                  "value": "M_neg",
+                  "unit": "kN*m",
+                  "dp": 2,
+                  "neg": true
+                },
+                {
+                  "label": "x_0",
+                  "value": "x_inf",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "BDP2",
+          "type": "numeric",
+          "vars": {
+            "b": {
+              "pick": [
+                100,
+                120,
+                150,
+                180,
+                200
+              ]
+            },
+            "h": {
+              "pick": [
+                200,
+                250,
+                300,
+                350
+              ]
+            },
+            "L": {
+              "pick": [
+                4,
+                4.5,
+                5,
+                5.5,
+                6
+              ]
+            },
+            "P": {
+              "min": 8,
+              "max": 24,
+              "step": 2
+            },
+            "gam": {
+              "pick": [
+                6.5,
+                7.0,
+                7.5,
+                8.0,
+                8.5
+              ]
+            }
+          },
+          "calc": {
+            "A": "(b/1000)*(h/1000)",
+            "w": "gam*A",
+            "M_kNm": "P*L/4 + w*L^2/8",
+            "S": "b*h^2/6",
+            "sig": "M_kNm*10^6 / S"
+          },
+          "ensure": [
+            "h > b",
+            "sig > 2",
+            "sig < 30"
+          ],
+          "stem": "A rectangular timber beam ${{b}}$ mm wide by ${{h}}$ mm deep spans ${{L:1}}$ m between simple supports and carries a concentrated load $P = {{P}}$ kN at midspan. The timber has unit weight $\\gamma = {{gam:1}}\\text{ kN/m}^3$.",
+          "parts": [
+            {
+              "ask": "Find the maximum bending moment at midspan including self-weight (in $\\text{kN}\\cdot\\text{m}$).",
+              "hint": "Compute self-weight per meter $w = \\gamma A$ (with $A$ in $\\text{m}^2$), then add $M = PL/4 + wL^2/8$.",
+              "work": "$w = ({{gam:1}})({{b}}/1000)({{h}}/1000) = {{w:4}}\\text{ kN/m}$. $M = \\frac{({{P}})({{L:1}})}{4} + \\frac{({{w:4}})({{L:1}})^2}{8} = {{M_kNm:2}}\\text{ kN}\\cdot\\text{m}$.",
+              "answers": [
+                {
+                  "label": "M_max",
+                  "value": "M_kNm",
+                  "unit": "kN*m",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the maximum bending stress $\\sigma_{\\max}$ (in MPa).",
+              "hint": "Use $S = bh^2/6$ in $\\text{mm}^3$ and convert $M$ to $\\text{N}\\cdot\\text{mm}$ by multiplying $\\text{kN}\\cdot\\text{m}$ by $10^6$.",
+              "work": "$S = \\frac{({{b}})({{h}})^2}{6} = {{S:0}}\\text{ mm}^3$. $\\sigma_{\\max} = \\frac{{{M_kNm:2}} \\times 10^6}{ {{S:0}} } = {{sig:2}}\\text{ MPa}$.",
+              "answers": [
+                {
+                  "label": "sigma_max",
+                  "value": "sig",
+                  "unit": "MPa",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "BDP3",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "pick": [
+                800,
+                900,
+                950,
+                1000,
+                1200
+              ]
+            },
+            "a": {
+              "pick": [
+                150,
+                180,
+                200,
+                220
+              ]
+            },
+            "b": {
+              "pick": [
+                180,
+                200,
+                240,
+                250
+              ]
+            },
+            "P1": {
+              "min": 15,
+              "max": 35,
+              "step": 5
+            },
+            "P2": {
+              "min": 20,
+              "max": 45,
+              "step": 5
+            },
+            "sig_all": {
+              "pick": [
+                80,
+                90,
+                100,
+                110,
+                120
+              ]
+            }
+          },
+          "calc": {
+            "RB": "(P1*a + P2*(L - b)) / L",
+            "RA": "P1 + P2 - RB",
+            "MC": "RA*a / 1000",
+            "MD": "RB*b / 1000",
+            "Mmax_kNm": "max(MC, MD)",
+            "Mmax_Nmm": "Mmax_kNm * 10^6",
+            "d": "(32*Mmax_Nmm / (pi*sig_all))^(1/3)"
+          },
+          "ensure": [
+            "a + b < L - 200",
+            "d > 40",
+            "d < 150"
+          ],
+          "stem": "A solid circular rocking shaft is simply supported by bearings A and B spaced ${{L}}$ mm apart. It carries downward forces $P_1 = {{P1}}$ kN at ${{a}}$ mm from left bearing A and $P_2 = {{P2}}$ kN at ${{b}}$ mm from right bearing B. The allowable bending stress is $\\sigma_{\\text{allow}} = {{sig_all}}$ MPa.",
+          "parts": [
+            {
+              "ask": "Find the governing maximum bending moment in the shaft (in $\\text{kN}\\cdot\\text{m}$).",
+              "hint": "Compute reactions $R_A$ and $R_B$, then compare $M_C = R_A a$ and $M_D = R_B b$ (convert $\\text{kN}\\cdot\\text{mm}$ to $\\text{kN}\\cdot\\text{m}$ by dividing by 1000).",
+              "work": "$R_B = \\frac{({{P1}})({{a}}) + ({{P2}})({{L}} - {{b}})}{ {{L}} } = {{RB:2}}\\text{ kN}$, $R_A = {{RA:2}}\\text{ kN}$. $M_C = {{MC:3}}\\text{ kN}\\cdot\\text{m}$, $M_D = {{MD:3}}\\text{ kN}\\cdot\\text{m}$, so $M_{\\max} = {{Mmax_kNm:3}}\\text{ kN}\\cdot\\text{m}$.",
+              "answers": [
+                {
+                  "label": "M_max",
+                  "value": "Mmax_kNm",
+                  "unit": "kN*m",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the minimum required shaft diameter $d$ (in mm).",
+              "hint": "For a solid circular shaft, $S = \\pi d^3 / 32$, so $d = \\left(\\frac{32 M_{\\max}}{\\pi \\sigma_{\\text{allow}}}\\right)^{1/3}$ with $M_{\\max}$ in $\\text{N}\\cdot\\text{mm}$.",
+              "work": "$d = \\left(\\frac{32({{Mmax_Nmm:0}})}{\\pi({{sig_all}})}\\right)^{1/3} = {{d:1}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "d",
+                  "value": "d",
+                  "unit": "mm",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "BDP4",
+          "type": "numeric",
+          "vars": {
+            "bf": {
+              "pick": [
+                100,
+                120,
+                140,
+                150
+              ]
+            },
+            "tf": {
+              "pick": [
+                16,
+                20,
+                24
+              ]
+            },
+            "tw": {
+              "pick": [
+                16,
+                20,
+                24
+              ]
+            },
+            "hw": {
+              "pick": [
+                120,
+                140,
+                160,
+                180
+              ]
+            },
+            "sig_t": {
+              "pick": [
+                30,
+                35,
+                40,
+                45
+              ]
+            },
+            "sig_c": {
+              "pick": [
+                100,
+                120,
+                140
+              ]
+            }
+          },
+          "calc": {
+            "H": "hw + tf",
+            "A1": "bf*tf",
+            "y1": "hw + tf/2",
+            "A2": "tw*hw",
+            "y2": "hw/2",
+            "ybar": "(A1*y1 + A2*y2) / (A1 + A2)",
+            "ctop": "H - ybar",
+            "I": "bf*tf^3/12 + A1*(y1 - ybar)^2 + tw*hw^3/12 + A2*(ybar - y2)^2",
+            "I_e6": "I / 10^6",
+            "Mpos": "min(sig_t*I/ybar, sig_c*I/ctop) / 10^6",
+            "Mneg": "min(sig_t*I/ctop, sig_c*I/ybar) / 10^6"
+          },
+          "ensure": [
+            "bf > 3*tw",
+            "I_e6 > 5",
+            "Mpos > 1",
+            "Mneg > Mpos"
+          ],
+          "stem": "A cast-iron T-section has a top flange ${{bf}}$ mm wide by ${{tf}}$ mm thick resting on a vertical stem ${{tw}}$ mm wide by ${{hw}}$ mm deep. Allowable stresses are $\\sigma_t = {{sig_t}}$ MPa in tension and $\\sigma_c = {{sig_c}}$ MPa in compression.",
+          "parts": [
+            {
+              "ask": "Find the centroidal second moment of area $I$ about the horizontal neutral axis (in $10^6\\text{ mm}^4$).",
+              "hint": "Measure $\\bar y$ from the bottom of the stem, then apply $I = \\sum(\\bar I_i + A_i d_i^2)$.",
+              "work": "$\\bar y = {{ybar:2}}\\text{ mm}$, $c_{\\text{top}} = {{ctop:2}}\\text{ mm}$. $I = {{I_e6:2}} \\times 10^6\\text{ mm}^4$.",
+              "answers": [
+                {
+                  "label": "I",
+                  "value": "I_e6",
+                  "unit": "10^6 mm^4",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the maximum allowable positive (sagging) moment $M^+$ and negative (hogging) moment $M^-$ (both as positive magnitudes in $\\text{kN}\\cdot\\text{m}$).",
+              "hint": "Sagging puts the bottom stem tip ($c = \\bar y$) in tension and top flange ($c = c_{\\text{top}}$) in compression; hogging reverses them. Take the smaller of the tension and compression limits for each sign.",
+              "work": "Sagging: $M^+ = \\min(\\sigma_t I / \\bar y, \\sigma_c I / c_{\\text{top}}) = {{Mpos:2}}\\text{ kN}\\cdot\\text{m}$. Hogging: $M^- = \\min(\\sigma_t I / c_{\\text{top}}, \\sigma_c I / \\bar y) = {{Mneg:2}}\\text{ kN}\\cdot\\text{m}$.",
+              "answers": [
+                {
+                  "label": "M+",
+                  "value": "Mpos",
+                  "unit": "kN*m",
+                  "dp": 2
+                },
+                {
+                  "label": "M-",
+                  "value": "Mneg",
+                  "unit": "kN*m",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "BDP5",
+          "type": "numeric",
+          "vars": {
+            "bw": {
+              "pick": [
+                100,
+                120,
+                140,
+                150
+              ]
+            },
+            "hw": {
+              "pick": [
+                180,
+                200,
+                220,
+                240
+              ]
+            },
+            "bs": {
+              "pick": [
+                60,
+                80,
+                100
+              ]
+            },
+            "ts": {
+              "pick": [
+                8,
+                10,
+                12
+              ]
+            },
+            "Ew": {
+              "pick": [
+                8,
+                10,
+                12
+              ]
+            },
+            "M": {
+              "min": 8,
+              "max": 20,
+              "step": 2
+            }
+          },
+          "calc": {
+            "Es": "200",
+            "n": "Es / Ew",
+            "bs_tr": "n*bs",
+            "As": "bs_tr*ts",
+            "ys": "ts/2",
+            "Aw": "bw*hw",
+            "yw": "ts + hw/2",
+            "ybar": "(As*ys + Aw*yw) / (As + Aw)",
+            "Itr": "bs_tr*ts^3/12 + As*(ybar - ys)^2 + bw*hw^3/12 + Aw*(yw - ybar)^2",
+            "ctop": "ts + hw - ybar",
+            "sig_w": "(M*10^6)*ctop / Itr",
+            "sig_s": "n*(M*10^6)*ybar / Itr"
+          },
+          "ensure": [
+            "bs <= bw",
+            "sig_w > 3",
+            "sig_w < 25",
+            "sig_s < 220"
+          ],
+          "stem": "A timber beam ${{bw}}$ mm wide by ${{hw}}$ mm deep has a steel plate ${{bs}}$ mm wide by ${{ts}}$ mm thick bonded to its underside. Take $E_{\\text{timber}} = {{Ew}}$ GPa and $E_{\\text{steel}} = 200$ GPa. The composite beam carries a positive bending moment $M = {{M}}\\text{ kN}\\cdot\\text{m}$.",
+          "parts": [
+            {
+              "ask": "Find the neutral-axis height $\\bar y$ measured from the bottom of the steel plate (in mm).",
+              "hint": "Use timber as the base material: $n = E_{\\text{steel}}/E_{\\text{timber}}$, widen the steel strip to $n b_s$ (keeping thickness $t_s$ unchanged), and find the centroid $\\bar y$.",
+              "work": "$n = 200/{{Ew}} = {{n:2}}$, $b_{s,\\text{tr}} = {{bs_tr:1}}\\text{ mm}$. $\\bar y = \\frac{A_s({{ys:1}}) + A_w({{yw:1}})}{A_s + A_w} = {{ybar:2}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "y_bar",
+                  "value": "ybar",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the maximum compressive stress in the timber and maximum tensile stress in the steel (in MPa).",
+              "hint": "Compute $I_{\\text{tr}}$ about $\\bar y$, then $\\sigma_{\\text{timber,max}} = M c_{\\text{top}} / I_{\\text{tr}}$ and $\\sigma_{\\text{steel,max}} = n M \\bar y / I_{\\text{tr}}$.",
+              "work": "$I_{\\text{tr}} = {{Itr:0}}\\text{ mm}^4$. $\\sigma_{\\text{timber,max}} = \\frac{({{M}} \\times 10^6)({{ctop:2}})}{ {{Itr:0}} } = {{sig_w:2}}\\text{ MPa}$; $\\sigma_{\\text{steel,max}} = {{n:2}}\\frac{({{M}} \\times 10^6)({{ybar:2}})}{ {{Itr:0}} } = {{sig_s:1}}\\text{ MPa}$.",
+              "answers": [
+                {
+                  "label": "sigma_timber",
+                  "value": "sig_w",
+                  "unit": "MPa",
+                  "dp": 2
+                },
+                {
+                  "label": "sigma_steel",
+                  "value": "sig_s",
+                  "unit": "MPa",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "BDP6",
+          "type": "numeric",
+          "vars": {
+            "b": {
+              "pick": [
+                80,
+                100,
+                120,
+                150
+              ]
+            },
+            "h": {
+              "pick": [
+                160,
+                200,
+                240,
+                250
+              ]
+            },
+            "M": {
+              "min": 10,
+              "max": 30,
+              "step": 2.5
+            },
+            "theta": {
+              "pick": [
+                10,
+                15,
+                20,
+                25,
+                30
+              ]
+            }
+          },
+          "calc": {
+            "Iz": "b*h^3/12",
+            "Iy": "h*b^3/12",
+            "Mz": "M*cosd(theta)",
+            "My": "M*sind(theta)",
+            "alpha": "atan((Iz/Iy)*tand(theta))*180/pi",
+            "sig_max": "(Mz*10^6)*(h/2)/Iz + (My*10^6)*(b/2)/Iy"
+          },
+          "ensure": [
+            "h >= 1.5*b",
+            "sig_max > 10",
+            "sig_max < 150"
+          ],
+          "stem": "A rectangular beam ${{b}}$ mm wide by ${{h}}$ mm deep carries a bending moment $M = {{M:1}}\\text{ kN}\\cdot\\text{m}$ whose moment vector is inclined at $\\theta = {{theta}}^\\circ$ from the horizontal strong axis $z$.",
+          "parts": [
+            {
+              "ask": "Find the angle $\\alpha$ of the neutral axis from the horizontal $z$ axis (in degrees).",
+              "hint": "Use $\\tan\\alpha = (I_z / I_y)\\tan\\theta$, where $I_z = bh^3/12$ and $I_y = hb^3/12$.",
+              "work": "$I_z / I_y = ({{h}}/{{b}})^2$. $\\alpha = \\arctan\\left(\\frac{I_z}{I_y}\\tan {{theta}}^\\circ\\right) = {{alpha:2}}^\\circ$.",
+              "answers": [
+                {
+                  "label": "alpha",
+                  "value": "alpha",
+                  "unit": "deg",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the maximum bending stress $\\sigma_{\\max}$ at the extreme corner (in MPa).",
+              "hint": "Resolve $M_z = M\\cos\\theta$ and $M_y = M\\sin\\theta$, then add the two corner magnitudes: $\\sigma_{\\max} = \\frac{M_z(h/2)}{I_z} + \\frac{M_y(b/2)}{I_y}$.",
+              "work": "$M_z = {{Mz:3}}\\text{ kN}\\cdot\\text{m}$, $M_y = {{My:3}}\\text{ kN}\\cdot\\text{m}$. $\\sigma_{\\max} = \\frac{({{Mz:3}}\\times 10^6)({{h}}/2)}{ {{Iz:0}} } + \\frac{({{My:3}}\\times 10^6)({{b}}/2)}{ {{Iy:0}} } = {{sig_max:2}}\\text{ MPa}$.",
+              "answers": [
+                {
+                  "label": "sigma_max",
+                  "value": "sig_max",
+                  "unit": "MPa",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "BDP7",
+          "type": "numeric",
+          "vars": {
+            "bi": {
+              "pick": [
+                16,
+                18,
+                20,
+                24
+              ]
+            },
+            "bo": {
+              "pick": [
+                6,
+                8,
+                10
+              ]
+            },
+            "h": {
+              "pick": [
+                35,
+                40,
+                45,
+                50
+              ]
+            },
+            "Ri": {
+              "pick": [
+                20,
+                25,
+                30,
+                35
+              ]
+            },
+            "W": {
+              "min": 4000,
+              "max": 9000,
+              "step": 1000
+            },
+            "d0": {
+              "pick": [
+                80,
+                100,
+                120
+              ]
+            }
+          },
+          "calc": {
+            "Ro": "Ri + h",
+            "A": "(bi + bo)*h/2",
+            "R": "Ri + h*(bi + 2*bo)/(3*(bi + bo))",
+            "Rn": "A / (((bi*Ro - bo*Ri)/h)*ln(Ro/Ri) - (bi - bo))",
+            "e": "R - Rn",
+            "M": "W*(d0 + R)",
+            "sig_d": "W / A",
+            "yi": "Rn - Ri",
+            "yo": "Ro - Rn",
+            "sig_bi": "M*yi / (A*e*Ri)",
+            "sig_bo": "M*yo / (A*e*Ro)",
+            "sig_in": "sig_d + sig_bi",
+            "sig_out": "sig_d - sig_bo"
+          },
+          "ensure": [
+            "bi > bo + 4",
+            "e > 1",
+            "sig_in > 50",
+            "sig_in < 600",
+            "sig_out < -20"
+          ],
+          "stem": "A curved punch-press frame has a trapezoidal cross-section ${{bi}}$ mm wide on the inside, ${{bo}}$ mm wide on the outside, and ${{h}}$ mm deep, with inside radius $R_i = {{Ri}}$ mm. A tensile opening load $W = {{W}}$ N acts at a distance $x = {{d0}} + R$ mm from the centroidal axis (where $R$ is the centroidal radius).",
+          "parts": [
+            {
+              "ask": "Find the eccentricity $e = R - R_n$ between the centroidal and neutral axes (in mm).",
+              "hint": "Compute $R_o = R_i + h$, $A = \\frac{b_i + b_o}{2}h$, $R = R_i + \\frac{h(b_i + 2b_o)}{3(b_i + b_o)}$, and $R_n = \\frac{A}{\\frac{b_i R_o - b_o R_i}{h}\\ln(R_o/R_i) - (b_i - b_o)}$.",
+              "work": "$A = {{A:1}}\\text{ mm}^2$, $R = {{R:2}}\\text{ mm}$, $R_n = {{Rn:2}}\\text{ mm}$, so $e = R - R_n = {{e:3}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "e",
+                  "value": "e",
+                  "unit": "mm",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the resultant normal stresses at the inner surface $\\sigma_i$ and outer surface $\\sigma_o$ (in MPa, positive for tension and negative for compression).",
+              "hint": "Add direct stress $\\sigma_d = W/A$ to Winkler-Bach bending stresses: $\\sigma_i = \\sigma_d + \\frac{My_i}{AeR_i}$ and $\\sigma_o = \\sigma_d - \\frac{My_o}{AeR_o}$, with $M = W({{d0}} + R)$.",
+              "work": "$\\sigma_d = {{sig_d:2}}\\text{ MPa}$, $\\sigma_{bi} = {{sig_bi:1}}\\text{ MPa}$, $\\sigma_{bo} = {{sig_bo:1}}\\text{ MPa}$. Thus $\\sigma_i = {{sig_in:1}}\\text{ MPa}$ and $\\sigma_o = {{sig_out:1}}\\text{ MPa}$.",
+              "answers": [
+                {
+                  "label": "sigma_i",
+                  "value": "sig_in",
+                  "unit": "MPa",
+                  "dp": 1
+                },
+                {
+                  "label": "sigma_o",
+                  "value": "sig_out",
+                  "unit": "MPa",
+                  "dp": 1,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "BDP8",
+          "type": "numeric",
+          "vars": {
+            "b": {
+              "pick": [
+                80,
+                100,
+                120,
+                150
+              ]
+            },
+            "h": {
+              "pick": [
+                160,
+                180,
+                200,
+                240
+              ]
+            },
+            "sigY": {
+              "pick": [
+                220,
+                240,
+                250,
+                280,
+                300
+              ]
+            },
+            "rc": {
+              "pick": [
+                0.25,
+                0.4,
+                0.5,
+                0.6,
+                0.75
+              ]
+            }
+          },
+          "calc": {
+            "S": "b*h^2/6",
+            "Z": "b*h^2/4",
+            "MY": "sigY*S / 10^6",
+            "Mp": "sigY*Z / 10^6",
+            "Mpart": "MY*(1.5 - 0.5*rc^2)"
+          },
+          "ensure": [
+            "h > b",
+            "MY > 30"
+          ],
+          "stem": "A ductile rectangular beam ${{b}}$ mm wide by ${{h}}$ mm deep is made of elastic-perfectly plastic steel with yield strength $\\sigma_Y = {{sigY}}$ MPa.",
+          "parts": [
+            {
+              "ask": "Find the yield moment $M_Y$ and the fully plastic moment $M_p$ (in $\\text{kN}\\cdot\\text{m}$).",
+              "hint": "For a rectangle, $S = bh^2/6$ and $Z = bh^2/4$ (so $M_p = 1.5 M_Y$). Divide $\\text{N}\\cdot\\text{mm}$ by $10^6$ for $\\text{kN}\\cdot\\text{m}$.",
+              "work": "$S = {{S:0}}\\text{ mm}^3$, $M_Y = {{sigY}}({{S:0}})/10^6 = {{MY:1}}\\text{ kN}\\cdot\\text{m}$. $Z = {{Z:0}}\\text{ mm}^3$, $M_p = {{sigY}}({{Z:0}})/10^6 = {{Mp:1}}\\text{ kN}\\cdot\\text{m}$.",
+              "answers": [
+                {
+                  "label": "M_Y",
+                  "value": "MY",
+                  "unit": "kN*m",
+                  "dp": 1
+                },
+                {
+                  "label": "M_p",
+                  "value": "Mp",
+                  "unit": "kN*m",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the bending moment $M$ when the elastic core occupies a fraction $y_Y / c = {{rc:2}}$ of the section depth (in $\\text{kN}\\cdot\\text{m}$).",
+              "hint": "Use $M = M_Y \\left[\\frac{3}{2} - \\frac{1}{2}\\left(\\frac{y_Y}{c}\\right)^2\\right]$.",
+              "work": "$M = {{MY:1}}[1.5 - 0.5({{rc:2}})^2] = {{Mpart:1}}\\text{ kN}\\cdot\\text{m}$.",
+              "answers": [
+                {
+                  "label": "M",
+                  "value": "Mpart",
+                  "unit": "kN*m",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "BDT1",
+          "type": "recall",
+          "ask": "Neutral axis (NA)",
+          "reveal": "The line across a beam's cross-section where longitudinal bending strain and bending stress are zero. For a straight, homogeneous, elastic beam in pure bending, it passes through the centroid."
+        },
+        {
+          "id": "BDT2",
+          "type": "recall",
+          "ask": "Section modulus ($S$ or $Z$)",
+          "reveal": "The geometric bending-strength measure $S = I/c$ (units $\\text{mm}^3$ or $\\text{in.}^3$), giving the moment capacity $M = \\sigma S$ for a given extreme-fiber stress."
+        },
+        {
+          "id": "BDT3",
+          "type": "recall",
+          "ask": "Flexural rigidity ($EI$)",
+          "reveal": "The product of elastic modulus $E$ and second moment of area $I$, measuring a beam's resistance to bending curvature ($1/\\rho = M/(EI)$)."
+        },
+        {
+          "id": "BDT4",
+          "type": "recall",
+          "ask": "Inflection point (point of contraflexure)",
+          "reveal": "A section along a beam where the bending moment $M$ is zero and changes sign, reversing the curvature between sagging and hogging."
+        },
+        {
+          "id": "BDT5",
+          "type": "recall",
+          "ask": "Pure bending",
+          "reveal": "A beam region where the bending moment $M$ is constant and the transverse shear force $V = 0$, making the plane-sections flexure formula exact."
+        },
+        {
+          "id": "BDT6",
+          "type": "recall",
+          "ask": "Beam of uniform strength",
+          "reveal": "A beam whose cross-section varies along its length so that the extreme-fiber bending stress $\\sigma = M(x)/S(x)$ equals the allowable stress at every section."
+        },
+        {
+          "id": "BDT7",
+          "type": "recall",
+          "ask": "Modular ratio ($n$)",
+          "reveal": "The ratio of elastic moduli $n = E_2/E_1$ used to transform the width of material 2 into an equivalent width of base material 1 in a composite beam."
+        },
+        {
+          "id": "BDT8",
+          "type": "recall",
+          "ask": "Transformed section",
+          "reveal": "An equivalent homogeneous cross-section formed by scaling the width (never the depth) of secondary materials by their modular ratio $n = E_2/E_1$ so the ordinary flexure formula can be applied."
+        },
+        {
+          "id": "BDT9",
+          "type": "recall",
+          "ask": "Eccentricity ($e$) in a curved beam",
+          "reveal": "The radial shift $e = R - R_n$ of the neutral axis from the centroidal axis toward the center of curvature in an initially curved beam."
+        },
+        {
+          "id": "BDT10",
+          "type": "recall",
+          "ask": "Plastic hinge and shape factor ($f$)",
+          "reveal": "A plastic hinge forms when a cross-section reaches its fully plastic moment $M_p = \\sigma_Y Z$ and rotates at constant moment. The shape factor $f = M_p/M_Y = Z/S$ measures reserve bending capacity beyond first yield."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "BDC1",
+          "type": "recall",
+          "ask": "In the standard beam sign convention, what does positive $M$ do to the top and bottom fibers, and where can $M_{\\max}$ occur?",
+          "reveal": "Positive $M$ bends the beam concave upward (sagging), putting top fibers in compression and bottom fibers in tension. Extreme moments occur where $V$ passes through zero, at a concentrated load, or at a support (such as a cantilever wall or overhang support)."
+        },
+        {
+          "id": "BDC2",
+          "type": "recall",
+          "ask": "Why must the neutral axis pass through the centroid of a straight homogeneous elastic beam, and name two cases where it does not.",
+          "reveal": "Zero net axial force requires $\\int \\sigma\\,dA = 0$; with $\\sigma \\propto y$, this gives $\\int y\\,dA = 0$, the definition of the centroid. It does not hold for a composite beam (centroid of the transformed section) or a curved beam ($R_n < R$, shifted toward the center of curvature)."
+        },
+        {
+          "id": "BDC3",
+          "type": "recall",
+          "ask": "A square beam is rotated 45 degrees so a diagonal is vertical. Does its bending strength rise or fall, and by what factor?",
+          "reveal": "It falls by $1/\\sqrt{2}$ (stress rises by $\\sqrt{2} \\approx 1.414$, or 41%). Although $I = a^4/12$ is unchanged, $c$ increases by $\\sqrt{2}$, so $S = I/c$ drops from $a^3/6$ to $a^3/(6\\sqrt{2})$."
+        },
+        {
+          "id": "BDC4",
+          "type": "recall",
+          "ask": "Why cannot the theoretical depth of a constant-width cantilever of uniform strength be allowed to go to zero at the free end?",
+          "reveal": "The transverse shear force $V = P$ at the free end is nonzero and still requires cross-sectional area to carry shear stress ($\\tau = 1.5V/(bh)$). A minimum tip depth is set by shear and deflection checks."
+        },
+        {
+          "id": "BDC5",
+          "type": "recall",
+          "ask": "In a bonded steel-timber composite beam, why does the bending stress jump at the interface even though the strain is continuous?",
+          "reveal": "Because plane sections remain plane and the bond prevents slip, strain $\\varepsilon$ is continuous across the interface, but $\\sigma = E\\varepsilon$ jumps by the modular ratio $n = E_s/E_t$, so the stiffer steel carries $n$ times the stress of the adjacent timber."
+        },
+        {
+          "id": "BDC6",
+          "type": "recall",
+          "ask": "Why is the bending stress at the inside fiber of a curved beam (like a crane hook) larger than the straight-beam formula $Mc/I$ predicts?",
+          "reveal": "Inside fibers are shorter than outside fibers, so the same angular rotation produces a larger strain on the inside. Equilibrium shifts the neutral axis toward the center of curvature, producing a hyperbolic stress distribution that exceeds $Mc/I$ at the inside and falls below it at the outside."
+        },
+        {
+          "id": "BDC7",
+          "type": "recall",
+          "ask": "In unsymmetric bending of a rectangular beam with $I_z > I_y$, how does the neutral-axis angle $\\alpha$ compare with the moment-vector angle $\\theta$?",
+          "reveal": "Because $\\tan\\alpha = (I_z/I_y)\\tan\\theta$ and $I_z > I_y$, we have $\\alpha > \\theta$: the neutral axis rotates farther from the strong axis than the moment vector does, and even a small load tilt significantly increases corner stress."
+        },
+        {
+          "id": "BDC8",
+          "type": "recall",
+          "ask": "How should a cast-iron T-beam be oriented under bending, and why?",
+          "reveal": "Place the wide flange on the tension side. Cast iron is much weaker in tension than in compression, and putting the flange in tension keeps the neutral axis closer to the tension extreme fiber (smaller $c_t$), allowing a much larger bending moment before tensile failure."
+        }
+      ]
+    }
+  ]
+}

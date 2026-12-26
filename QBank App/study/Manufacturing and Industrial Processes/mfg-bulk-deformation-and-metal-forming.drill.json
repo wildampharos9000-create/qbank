@@ -1,0 +1,867 @@
+{
+  "id": "mfg-bulk-deformation-and-metal-forming",
+  "title": "Bulk Deformation and Metal Forming",
+  "lesson": "Bulk Deformation and Metal Forming",
+  "subject": "Manufacturing and Industrial Processes",
+  "reviewer": "Bulk Deformation and Metal Forming - Reviewer",
+  "solvingGuide": "## Spot it\n- Melting point given to classify cold, warm, or hot working, or $K, n, h_0, h_f$ given for flow stress and plastic work.\n- Flat rolling strip ($t_0 \\to t_f$, width $w$, roll diameter $D$ or radius $R$, speed $N$, $\\mu$, $K, n$).\n- Cylindrical open-die upsetting ($D_0, h_0 \\to h_f$, $\\mu$, $K, n$).\n- Extrusion ($D_0 \\to D_f$) with either extrusion constant $K_e$ or Hollomon $K, n$ plus Johnson $a, b, L$.\n- Wire or rod drawing ($D_0 \\to D_f$, die half-angle $\\alpha$, $\\mu$, exit speed $v_f$, $K, n$).\n\n## 3-Minute Steps\n1. Temperature & flow stress: convert $T$ and $T_m$ to K ($T_R \\approx 0.4 T_m$); compute $\\epsilon = \\ln(h_0/h_f)$, $Y_f = K\\epsilon^n$, $\\bar{Y}_f = Y_f/(1+n)$, and $u = \\bar{Y}_f \\epsilon$.\n2. Flat rolling: check $d = t_0 - t_f \\le d_{\\max} = \\mu^2 R$; find $L = \\sqrt{R d}$, $\\bar{Y}_f$ at $\\epsilon = \\ln(t_0/t_f)$, $F = \\bar{Y}_f w L$, $T = 0.5 F L$ (per roll), and $P = 2\\pi(N/60) F L$ (total W for $N$ in rpm).\n3. Open-die forging: $V = \\frac{\\pi}{4}D_0^2 h_0$, $A_f = V/h_f$, $D_f = \\sqrt{4A_f/\\pi}$, instantaneous $Y_f = K[\\ln(h_0/h_f)]^n$, $K_f = 1 + 0.4\\mu D_f/h_f$, and $F = K_f Y_f A_f$.\n4. Extrusion: $A_0 = \\frac{\\pi}{4}D_0^2$, $r_x = (D_0/D_f)^2$. With $K_e$: $p = K_e \\ln r_x$, $F = p A_0$. With Johnson $a, b$: $\\epsilon_x = a + b\\ln r_x$, $p_{\\text{ind}} = \\bar{Y}_f \\epsilon_x$, $p_{\\text{dir}} = \\bar{Y}_f(\\epsilon_x + 2L/D_0)$, $F = p A_0$.\n5. Wire drawing: $r = 1 - (D_f/D_0)^2$, $\\epsilon = \\ln(A_0/A_f)$, $D = (D_0+D_f)/2$, $L_c = (D_0-D_f)/(2\\sin\\alpha)$, $\\phi = \\max(1, 0.88 + 0.12 D/L_c)$, $\\sigma_d = \\bar{Y}_f(1 + \\mu/\\tan\\alpha)\\phi\\epsilon < Y_f$, $F = \\sigma_d A_f$, $P = F v_f$.\n\n## Traps\n- Never use Celsius or Fahrenheit in $T_R \\approx 0.4 T_m$; convert to kelvin or Rankine first.\n- Use average $\\bar{Y}_f$ for rolling, extrusion, and drawing, but instantaneous $Y_f$ for peak open-die forging force.\n- Use roll radius $R = D/2$ (not diameter $D$) in $d_{\\max} = \\mu^2 R$ and $L = \\sqrt{R d}$.\n- Do not double $P = 2\\pi N F L$ for two rolls; it already sums both rolls. Divide rpm by 60 in SI.\n- Extrusion force acts on billet area $A_0$ ($F = p A_0$); drawing force acts on exit wire area $A_f$ ($F = \\sigma_d A_f$).\n- Die angle $\\alpha$ in wire drawing is the half-angle (halve an included cone angle).\n\n## Sanity check\n- $\\bar{Y}_f < Y_f$ always since $1 + n > 1$; cold-forming flow stresses for steel and copper are hundreds of MPa.\n- Flat rolling contact length $L$ is typically 10 to 60 mm; roll force is hundreds of kN to a few MN.\n- Open-die upsetting gives $D_f > D_0$ and $K_f$ around 1.05 to 1.5; industrial extrusion forces are in the MN range.\n- Single-pass wire drawing reduction is normally 15% to 45% (ideal limit 63.2%), with $\\sigma_d < Y_f$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "BD1F1",
+          "type": "recall",
+          "ask": "Approximate recrystallization temperature $T_R$ in terms of absolute melting temperature $T_m$, and the three homologous working bands",
+          "reveal": "$$T_R \\approx 0.4\\,T_m$$ (range $0.3\\,T_m$ for pure metals to $0.4\\text{--}0.5\\,T_m$ for alloys, with $T_m$ in K or $^\\circ\\text{R}$). Cold working: $T < 0.3\\,T_m$; warm working: $0.3\\,T_m \\le T < 0.5\\,T_m$; hot working: $T > 0.5\\,T_m$ (above $T_R$)."
+        },
+        {
+          "id": "BD1F2",
+          "type": "recall",
+          "ask": "Hollomon instantaneous flow stress $Y_f$ and average flow stress $\\bar{Y}_f$ in cold working",
+          "reveal": "$$Y_f = K\\epsilon^n, \\qquad \\bar{Y}_f = \\frac{K\\epsilon^n}{1 + n} = \\frac{Y_f}{1 + n}$$ with $Y_f, \\bar{Y}_f, K$ in MPa (or psi) and dimensionless strain-hardening exponent $n$."
+        },
+        {
+          "id": "BD1F3",
+          "type": "recall",
+          "ask": "Hot-working flow stress as a function of strain rate $\\dot{\\epsilon}$",
+          "reveal": "$$Y_f = C\\dot{\\epsilon}^m$$ where $C$ is the strength constant ($\\text{MPa}\\cdot\\text{s}^m$), $\\dot{\\epsilon}$ is strain rate ($\\text{s}^{-1}$), and $m$ is the strain-rate sensitivity exponent."
+        },
+        {
+          "id": "BD1F4",
+          "type": "recall",
+          "ask": "Ideal plastic deformation work per unit volume $u$",
+          "reveal": "$$u = \\bar{Y}_f \\epsilon$$ in $\\text{MJ/m}^3$ when $\\bar{Y}_f$ is in MPa (since $1\\text{ MPa} = 1\\text{ MJ/m}^3$)."
+        },
+        {
+          "id": "BD1F5",
+          "type": "recall",
+          "ask": "Flat rolling draft $d$, maximum possible draft $d_{\\max}$, and projected contact length $L$",
+          "reveal": "$$d = t_0 - t_f, \\qquad d_{\\max} = \\mu^2 R, \\qquad L \\approx \\sqrt{R\\,d} = \\sqrt{R(t_0 - t_f)}$$ where $R = D/2$ is roll radius and $\\mu$ is the roll-strip friction coefficient."
+        },
+        {
+          "id": "BD1F6",
+          "type": "recall",
+          "ask": "Flat rolling volume-constancy speed relation (no spread) and forward slip $s$",
+          "reveal": "$$t_0 v_0 = t_f v_f, \\qquad s = \\frac{v_f - v_r}{v_r}$$ where $v_0$ is entry speed, $v_f$ is exit speed, and $v_r$ is roll surface speed."
+        },
+        {
+          "id": "BD1F7",
+          "type": "recall",
+          "ask": "Flat rolling force $F$, torque per roll $T$, and total rolling power $P$ (SI and US customary)",
+          "reveal": "$$F = \\bar{Y}_f w L, \\qquad T = 0.5\\,F\\,L, \\qquad P = 2\\pi N F L$$ In SI: $P$ in W for $N$ in rev/s ($N_{\\text{rpm}}/60$), $F$ in N, $L$ in m. In US customary: $\\text{hp} = 2\\pi N F L / 33{,}000$ for $N$ in rpm, $F$ in lbf, $L$ in ft."
+        },
+        {
+          "id": "BD1F8",
+          "type": "recall",
+          "ask": "Open-die cylindrical upsetting force $F$ and forging shape factor $K_f$",
+          "reveal": "$$F = K_f Y_f A, \\qquad K_f = 1 + \\frac{0.4\\,\\mu\\,D}{h}$$ using instantaneous flow stress $Y_f = K\\epsilon^n$ at final height $h_f$ and current area $A = V/h$."
+        },
+        {
+          "id": "BD1F9",
+          "type": "recall",
+          "ask": "Extrusion ratio $r_x$ and the Philippine board hot-extrusion pressure and force equations (using extrusion constant $K_e$)",
+          "reveal": "$$r_x = \\frac{A_0}{A_f} = \\left(\\frac{D_0}{D_f}\\right)^2, \\qquad p = K_e \\ln r_x, \\qquad F = p A_0$$ where $A_0$ is the billet cross-sectional area and $K_e$ is in MPa or psi."
+        },
+        {
+          "id": "BD1F10",
+          "type": "recall",
+          "ask": "Groover's Johnson extrusion strain $\\epsilon_x$, indirect extrusion pressure, and direct extrusion breakthrough pressure",
+          "reveal": "$$\\epsilon_x = a + b\\ln r_x, \\qquad p_{\\text{indirect}} = \\bar{Y}_f \\epsilon_x, \\qquad p_{\\text{direct}} = \\bar{Y}_f\\left(\\epsilon_x + \\frac{2L}{D_0}\\right)$$ with $F = p A_0$ and remaining billet length $L$."
+        },
+        {
+          "id": "BD1F11",
+          "type": "recall",
+          "ask": "Wire drawing area reduction $r$, true strain $\\epsilon$, and ideal frictionless perfectly plastic maximum reduction $r_{\\max}$",
+          "reveal": "$$r = \\frac{A_0 - A_f}{A_0} = 1 - \\left(\\frac{D_f}{D_0}\\right)^2, \\qquad \\epsilon = \\ln\\left(\\frac{A_0}{A_f}\\right) = \\ln\\left(\\frac{1}{1 - r}\\right)$$ Ideal limit: $\\epsilon_{\\max} = 1 \\implies r_{\\max} = 1 - e^{-1} = 0.632 = 63.2\\%$."
+        },
+        {
+          "id": "BD1F12",
+          "type": "recall",
+          "ask": "Schey's wire-drawing stress $\\sigma_d$, redundant work factor $\\phi$, die contact length $L_c$, drawing force $F$, and power $P$",
+          "reveal": "$$\\sigma_d = \\bar{Y}_f\\left(1 + \\frac{\\mu}{\\tan\\alpha}\\right)\\phi\\,\\ln\\left(\\frac{A_0}{A_f}\\right), \\qquad \\phi = \\max\\left(1,\\; 0.88 + 0.12\\frac{D}{L_c}\\right)$$ with $D = (D_0 + D_f)/2$, $L_c = (D_0 - D_f)/(2\\sin\\alpha)$ ($\\alpha$ = die half-angle), $F = \\sigma_d A_f$, and $P = F v_f$."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "BD1P1",
+          "type": "numeric",
+          "vars": {
+            "h0": {
+              "min": 50,
+              "max": 90,
+              "step": 5
+            },
+            "hf": {
+              "min": 28,
+              "max": 55,
+              "step": 2
+            },
+            "K": {
+              "pick": [
+                180,
+                315,
+                530,
+                600,
+                1275
+              ]
+            },
+            "n": {
+              "pick": [
+                0.2,
+                0.26,
+                0.35,
+                0.45,
+                0.54
+              ]
+            }
+          },
+          "calc": {
+            "eps": "ln(h0 / hf)",
+            "pcw": "((h0 - hf) / h0) * 100",
+            "Yf": "K * (eps ^ n)",
+            "Yf_bar": "Yf / (1 + n)",
+            "u": "Yf_bar * eps"
+          },
+          "ensure": [
+            "h0 - hf >= 12",
+            "pcw >= 20",
+            "pcw <= 55",
+            "Yf > 50"
+          ],
+          "stem": "A cylindrical metal specimen of initial height $h_0 = {{h0}}$ mm is compressed cold in frictionless dies to $h_f = {{hf}}$ mm. Its Hollomon parameters are $K = {{K}}$ MPa and $n = {{n:2}}$.",
+          "parts": [
+            {
+              "ask": "Find the true strain magnitude $\\epsilon$ and the percent height reduction ($\\%\\text{CW}$).",
+              "hint": "$\\epsilon = \\ln(h_0/h_f)$ and $\\%\\text{CW} = \\frac{h_0 - h_f}{h_0} \\times 100$",
+              "work": "$\\epsilon = \\ln({{h0}}/{{hf}}) = {{eps:4}}$; $\\%\\text{CW} = \\frac{{{h0}} - {{hf}}}{{{h0}}} \\times 100 = {{pcw:2}}\\%$",
+              "answers": [
+                {
+                  "label": "eps",
+                  "value": "eps",
+                  "unit": "",
+                  "dp": 3
+                },
+                {
+                  "label": "%CW",
+                  "value": "pcw",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the instantaneous flow stress $Y_f$ at $h_f$ and the average flow stress $\\bar{Y}_f$ over the stroke, both in MPa.",
+              "hint": "$Y_f = K\\epsilon^n$ and $\\bar{Y}_f = Y_f / (1 + n)$",
+              "work": "$Y_f = ({{K}})({{eps:4}})^{{{n:2}}} = {{Yf:2}}\\text{ MPa}$; $\\bar{Y}_f = {{Yf:2}} / (1 + {{n:2}}) = {{Yf_bar:2}}\\text{ MPa}$",
+              "answers": [
+                {
+                  "label": "Yf",
+                  "value": "Yf",
+                  "unit": "MPa",
+                  "dp": 1
+                },
+                {
+                  "label": "Yf_bar",
+                  "value": "Yf_bar",
+                  "unit": "MPa",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the ideal plastic work per unit volume $u$ in $\\text{MJ/m}^3$.",
+              "hint": "$u = \\bar{Y}_f \\epsilon$ (with $\\bar{Y}_f$ in MPa)",
+              "work": "$u = ({{Yf_bar:2}}\\text{ MPa})({{eps:4}}) = {{u:2}}\\text{ MJ/m}^3$",
+              "answers": [
+                {
+                  "label": "u",
+                  "value": "u",
+                  "unit": "MJ/m^3",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "BD1P2",
+          "type": "numeric",
+          "vars": {
+            "w": {
+              "pick": [
+                200,
+                250,
+                300,
+                350,
+                400
+              ]
+            },
+            "t0": {
+              "min": 20,
+              "max": 32,
+              "step": 2
+            },
+            "d": {
+              "min": 2.5,
+              "max": 5.0,
+              "step": 0.5
+            },
+            "D": {
+              "pick": [
+                400,
+                500,
+                600,
+                700
+              ]
+            },
+            "N": {
+              "pick": [
+                20,
+                25,
+                30,
+                40,
+                50
+              ]
+            },
+            "mu": {
+              "pick": [
+                0.12,
+                0.14,
+                0.16,
+                0.18
+              ]
+            },
+            "K": {
+              "pick": [
+                315,
+                450,
+                530,
+                600
+              ]
+            },
+            "n": {
+              "pick": [
+                0.2,
+                0.24,
+                0.26,
+                0.3
+              ]
+            }
+          },
+          "calc": {
+            "tf": "t0 - d",
+            "R": "D / 2",
+            "dmax": "(mu ^ 2) * R",
+            "L": "sqrt(R * d)",
+            "eps": "ln(t0 / tf)",
+            "Yf_bar": "(K * (eps ^ n)) / (1 + n)",
+            "F_N": "Yf_bar * w * L",
+            "F_kN": "F_N / 1000",
+            "T_kNm": "(0.5 * F_N * (L / 1000)) / 1000",
+            "P_kW": "(2 * pi * (N / 60) * F_N * (L / 1000)) / 1000"
+          },
+          "ensure": [
+            "d <= dmax - 0.3",
+            "tf >= 12",
+            "F_kN >= 300",
+            "P_kW >= 20"
+          ],
+          "stem": "A {{w}} mm wide metal strip ($K = {{K}}$ MPa, $n = {{n:2}}$) is cold rolled in one pass from $t_0 = {{t0}}$ mm to $t_f = {{tf:1}}$ mm on a mill with roll diameter $D = {{D}}$ mm turning at $N = {{N}}$ rpm. The roll-strip friction coefficient is $\\mu = {{mu:2}}$.",
+          "parts": [
+            {
+              "ask": "Find the maximum possible draft $d_{\\max}$ and the projected contact length $L$, both in mm.",
+              "hint": "Use radius $R = D/2$: $d_{\\max} = \\mu^2 R$ and $L = \\sqrt{R d}$.",
+              "work": "$R = {{D}}/2 = {{R:0}}\\text{ mm}$, $d = {{t0}} - {{tf:1}} = {{d:1}}\\text{ mm}$; $d_{\\max} = ({{mu:2}})^2({{R:0}}) = {{dmax:2}}\\text{ mm}$ ($\\ge d$); $L = \\sqrt{({{R:0}})({{d:1}})} = {{L:2}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "d_max",
+                  "value": "dmax",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "L",
+                  "value": "L",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the average flow stress $\\bar{Y}_f$ (MPa) and the roll force $F$ (kN).",
+              "hint": "$\\epsilon = \\ln(t_0/t_f)$, $\\bar{Y}_f = K\\epsilon^n/(1+n)$, and $F = \\bar{Y}_f w L$.",
+              "work": "$\\epsilon = \\ln({{t0}}/{{tf:1}}) = {{eps:4}}$, $\\bar{Y}_f = ({{K}})({{eps:4}})^{{{n:2}}}/(1+{{n:2}}) = {{Yf_bar:2}}\\text{ MPa}$; $F = ({{Yf_bar:2}})({{w}})({{L:2}})/1000 = {{F_kN:1}}\\text{ kN}$",
+              "answers": [
+                {
+                  "label": "Yf_bar",
+                  "value": "Yf_bar",
+                  "unit": "MPa",
+                  "dp": 1
+                },
+                {
+                  "label": "F",
+                  "value": "F_kN",
+                  "unit": "kN",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the torque per roll $T$ ($\\text{kN}\\cdot\\text{m}$) and total rolling power $P$ (kW) for both driven rolls.",
+              "hint": "$T = 0.5 F L$ (with $L$ in m) and $P = 2\\pi(N/60) F L$ (already includes both rolls).",
+              "work": "$T = 0.5({{F_kN:1}}\\text{ kN})({{L:2}}/1000\\text{ m}) = {{T_kNm:2}}\\text{ kN}\\cdot\\text{m}$; $P = 2\\pi({{N}}/60)({{F_kN:1}})({{L:2}}/1000) = {{P_kW:1}}\\text{ kW}$",
+              "answers": [
+                {
+                  "label": "T",
+                  "value": "T_kNm",
+                  "unit": "kN*m",
+                  "dp": 2
+                },
+                {
+                  "label": "P",
+                  "value": "P_kW",
+                  "unit": "kW",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "BD1P3",
+          "type": "numeric",
+          "vars": {
+            "D0": {
+              "min": 40,
+              "max": 70,
+              "step": 5
+            },
+            "h0": {
+              "min": 60,
+              "max": 100,
+              "step": 5
+            },
+            "hf": {
+              "min": 30,
+              "max": 55,
+              "step": 3
+            },
+            "K": {
+              "pick": [
+                315,
+                530,
+                600,
+                750
+              ]
+            },
+            "n": {
+              "pick": [
+                0.2,
+                0.22,
+                0.26,
+                0.3
+              ]
+            },
+            "mu": {
+              "pick": [
+                0.1,
+                0.12,
+                0.15,
+                0.2
+              ]
+            }
+          },
+          "calc": {
+            "V": "(pi / 4) * (D0 ^ 2) * h0",
+            "Af": "V / hf",
+            "Df": "sqrt((4 * Af) / pi)",
+            "eps": "ln(h0 / hf)",
+            "Yf": "K * (eps ^ n)",
+            "Kf": "1 + (0.4 * mu * Df) / hf",
+            "F_kN": "(Kf * Yf * Af) / 1000"
+          },
+          "ensure": [
+            "h0 / D0 <= 2.5",
+            "h0 - hf >= 20",
+            "h0 / hf <= 2.4",
+            "h0 / hf >= 1.4"
+          ],
+          "stem": "A cylindrical billet of initial diameter $D_0 = {{D0}}$ mm and height $h_0 = {{h0}}$ mm is cold upset in open dies to a final height $h_f = {{hf}}$ mm. The metal has $K = {{K}}$ MPa and $n = {{n:2}}$, with die-workpiece friction $\\mu = {{mu:2}}$.",
+          "parts": [
+            {
+              "ask": "Assuming constant volume and neglecting barreling curvature, find the final diameter $D_f$ (mm) and the forging shape factor $K_f$ at $h_f$.",
+              "hint": "$A_f = V/h_f = \\frac{\\pi}{4}D_0^2(h_0/h_f)$, $D_f = \\sqrt{4A_f/\\pi}$, and $K_f = 1 + 0.4\\mu D_f/h_f$.",
+              "work": "$V = \\frac{\\pi}{4}({{D0}})^2({{h0}}) = {{V:1}}\\text{ mm}^3$, $A_f = {{Af:1}}\\text{ mm}^2$, $D_f = {{Df:2}}\\text{ mm}$; $K_f = 1 + 0.4({{mu:2}})({{Df:2}})/{{hf}} = {{Kf:3}}$",
+              "answers": [
+                {
+                  "label": "Df",
+                  "value": "Df",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "Kf",
+                  "value": "Kf",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the instantaneous flow stress $Y_f$ (MPa) and the peak forging force $F$ (kN) at the end of the stroke.",
+              "hint": "Peak open-die forging uses instantaneous $Y_f = K[\\ln(h_0/h_f)]^n$ and $F = K_f Y_f A_f$.",
+              "work": "$\\epsilon = \\ln({{h0}}/{{hf}}) = {{eps:4}}$, $Y_f = ({{K}})({{eps:4}})^{{{n:2}}} = {{Yf:2}}\\text{ MPa}$; $F = ({{Kf:3}})({{Yf:2}})({{Af:1}})/1000 = {{F_kN:1}}\\text{ kN}$",
+              "answers": [
+                {
+                  "label": "Yf",
+                  "value": "Yf",
+                  "unit": "MPa",
+                  "dp": 1
+                },
+                {
+                  "label": "F",
+                  "value": "F_kN",
+                  "unit": "kN",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "BD1P4",
+          "type": "numeric",
+          "vars": {
+            "D0": {
+              "min": 100,
+              "max": 180,
+              "step": 10
+            },
+            "Df": {
+              "min": 30,
+              "max": 65,
+              "step": 5
+            },
+            "Ke": {
+              "pick": [
+                170,
+                200,
+                220,
+                240,
+                260
+              ]
+            }
+          },
+          "calc": {
+            "A0": "(pi / 4) * (D0 ^ 2)",
+            "rx": "(D0 / Df) ^ 2",
+            "p": "Ke * ln(rx)",
+            "F_MN": "(p * A0) / 1000000"
+          },
+          "ensure": [
+            "rx >= 3.0",
+            "rx <= 25.0"
+          ],
+          "stem": "A round metal billet of diameter $D_0 = {{D0}}$ mm is hot extruded to a round bar of diameter $D_f = {{Df}}$ mm. At the working temperature, the empirical extrusion constant is $K_e = {{Ke}}$ MPa.",
+          "parts": [
+            {
+              "ask": "Find the extrusion ratio $r_x$ and the extrusion pressure $p$ (MPa).",
+              "hint": "$r_x = (D_0/D_f)^2$ and $p = K_e \\ln r_x$.",
+              "work": "$r_x = ({{D0}}/{{Df}})^2 = {{rx:3}}$; $p = ({{Ke}})\\ln({{rx:3}}) = {{p:2}}\\text{ MPa}$",
+              "answers": [
+                {
+                  "label": "rx",
+                  "value": "rx",
+                  "unit": "",
+                  "dp": 2
+                },
+                {
+                  "label": "p",
+                  "value": "p",
+                  "unit": "MPa",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the required ram force $F$ in MN.",
+              "hint": "Extrusion ram force acts on the initial billet area $A_0 = \\frac{\\pi}{4}D_0^2$: $F = p A_0$.",
+              "work": "$A_0 = \\frac{\\pi}{4}({{D0}})^2 = {{A0:1}}\\text{ mm}^2$; $F = ({{p:2}}\\text{ N/mm}^2)({{A0:1}}\\text{ mm}^2) / 10^6 = {{F_MN:3}}\\text{ MN}$",
+              "answers": [
+                {
+                  "label": "F",
+                  "value": "F_MN",
+                  "unit": "MN",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "BD1P5",
+          "type": "numeric",
+          "vars": {
+            "D0": {
+              "min": 60,
+              "max": 100,
+              "step": 5
+            },
+            "Df": {
+              "min": 20,
+              "max": 40,
+              "step": 5
+            },
+            "L": {
+              "min": 100,
+              "max": 200,
+              "step": 25
+            },
+            "K": {
+              "pick": [
+                180,
+                250,
+                315,
+                420
+              ]
+            },
+            "n": {
+              "pick": [
+                0.18,
+                0.2,
+                0.25,
+                0.3
+              ]
+            },
+            "a": {
+              "pick": [
+                0.8
+              ]
+            },
+            "b": {
+              "pick": [
+                1.2,
+                1.3,
+                1.4,
+                1.5
+              ]
+            }
+          },
+          "calc": {
+            "A0": "(pi / 4) * (D0 ^ 2)",
+            "rx": "(D0 / Df) ^ 2",
+            "eps": "ln(rx)",
+            "Yf_bar": "(K * (eps ^ n)) / (1 + n)",
+            "eps_x": "a + b * eps",
+            "p_ind": "Yf_bar * eps_x",
+            "p_dir": "Yf_bar * (eps_x + (2 * L) / D0)",
+            "F_ind_MN": "(p_ind * A0) / 1000000",
+            "F_dir_MN": "(p_dir * A0) / 1000000"
+          },
+          "ensure": [
+            "rx >= 4.0",
+            "rx <= 16.0",
+            "L / D0 >= 1.2",
+            "L / D0 <= 3.0"
+          ],
+          "stem": "A cold cylindrical billet ($K = {{K}}$ MPa, $n = {{n:2}}$) of diameter $D_0 = {{D0}}$ mm and length $L = {{L}}$ mm is extruded to $D_f = {{Df}}$ mm. Use Groover's Johnson extrusion strain constants $a = {{a:1}}$ and $b = {{b:1}}$.",
+          "parts": [
+            {
+              "ask": "Find the average flow stress $\\bar{Y}_f$ (MPa) and the Johnson extrusion strain $\\epsilon_x$.",
+              "hint": "$r_x = (D_0/D_f)^2$, $\\epsilon = \\ln r_x$, $\\bar{Y}_f = K\\epsilon^n/(1+n)$, and $\\epsilon_x = a + b\\ln r_x$.",
+              "work": "$r_x = ({{D0}}/{{Df}})^2 = {{rx:2}}$, $\\epsilon = {{eps:4}}$, $\\bar{Y}_f = ({{K}})({{eps:4}})^{{{n:2}}}/(1+{{n:2}}) = {{Yf_bar:2}}\\text{ MPa}$; $\\epsilon_x = {{a:1}} + {{b:1}}({{eps:4}}) = {{eps_x:3}}$",
+              "answers": [
+                {
+                  "label": "Yf_bar",
+                  "value": "Yf_bar",
+                  "unit": "MPa",
+                  "dp": 1
+                },
+                {
+                  "label": "eps_x",
+                  "value": "eps_x",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the breakthrough ram force for direct extrusion $F_{\\text{dir}}$ and indirect extrusion $F_{\\text{ind}}$, both in MN.",
+              "hint": "$p_{\\text{dir}} = \\bar{Y}_f(\\epsilon_x + 2L/D_0)$, $p_{\\text{ind}} = \\bar{Y}_f\\epsilon_x$, and $F = p A_0$.",
+              "work": "$A_0 = {{A0:1}}\\text{ mm}^2$; $p_{\\text{dir}} = {{p_dir:1}}\\text{ MPa} \\implies F_{\\text{dir}} = {{F_dir_MN:3}}\\text{ MN}$; $p_{\\text{ind}} = {{p_ind:1}}\\text{ MPa} \\implies F_{\\text{ind}} = {{F_ind_MN:3}}\\text{ MN}$",
+              "answers": [
+                {
+                  "label": "F_dir",
+                  "value": "F_dir_MN",
+                  "unit": "MN",
+                  "dp": 3
+                },
+                {
+                  "label": "F_ind",
+                  "value": "F_ind_MN",
+                  "unit": "MN",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "BD1P6",
+          "type": "numeric",
+          "vars": {
+            "D0": {
+              "min": 3.5,
+              "max": 6.5,
+              "step": 0.5
+            },
+            "Df": {
+              "min": 2.6,
+              "max": 5.2,
+              "step": 0.2
+            },
+            "alpha": {
+              "pick": [
+                6,
+                8,
+                10,
+                12
+              ]
+            },
+            "mu": {
+              "pick": [
+                0.06,
+                0.07,
+                0.08,
+                0.09
+              ]
+            },
+            "vf": {
+              "min": 1.5,
+              "max": 4.0,
+              "step": 0.5
+            },
+            "K": {
+              "pick": [
+                315,
+                450,
+                500,
+                550
+              ]
+            },
+            "n": {
+              "pick": [
+                0.22,
+                0.25,
+                0.28,
+                0.3
+              ]
+            }
+          },
+          "calc": {
+            "A0": "(pi / 4) * (D0 ^ 2)",
+            "Af": "(pi / 4) * (Df ^ 2)",
+            "r_pct": "((A0 - Af) / A0) * 100",
+            "eps": "ln(A0 / Af)",
+            "Yf": "K * (eps ^ n)",
+            "Yf_bar": "Yf / (1 + n)",
+            "D_mean": "(D0 + Df) / 2",
+            "Lc": "(D0 - Df) / (2 * sind(alpha))",
+            "phi": "max(1, 0.88 + 0.12 * (D_mean / Lc))",
+            "sigma_d": "Yf_bar * (1 + mu / tand(alpha)) * phi * eps",
+            "F_kN": "(sigma_d * Af) / 1000",
+            "P_kW": "F_kN * vf"
+          },
+          "ensure": [
+            "r_pct >= 18",
+            "r_pct <= 42",
+            "sigma_d < 0.85 * Yf",
+            "D0 > Df"
+          ],
+          "stem": "Annealed wire ($K = {{K}}$ MPa, $n = {{n:2}}$) is drawn from $D_0 = {{D0:1}}$ mm to $D_f = {{Df:1}}$ mm through a conical die with half-angle $\\alpha = {{alpha}}^\\circ$ at exit speed $v_f = {{vf:1}}$ m/s. Take die friction $\\mu = {{mu:2}}$.",
+          "parts": [
+            {
+              "ask": "Find the percent area reduction $r$ (%) and the true strain $\\epsilon$.",
+              "hint": "$r = [1 - (D_f/D_0)^2] \\times 100\\%$ and $\\epsilon = \\ln(A_0/A_f)$.",
+              "work": "$A_0 = {{A0:3}}\\text{ mm}^2$, $A_f = {{Af:3}}\\text{ mm}^2$; $r = {{r_pct:1}}\\%$, $\\epsilon = \\ln({{A0:3}}/{{Af:3}}) = {{eps:4}}$",
+              "answers": [
+                {
+                  "label": "r",
+                  "value": "r_pct",
+                  "unit": "%",
+                  "dp": 1
+                },
+                {
+                  "label": "eps",
+                  "value": "eps",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Using Schey's equation, find the redundant work factor $\\phi$ and the drawing stress $\\sigma_d$ (MPa).",
+              "hint": "$D = (D_0+D_f)/2$, $L_c = (D_0-D_f)/(2\\sin\\alpha)$, $\\phi = \\max(1, 0.88 + 0.12 D/L_c)$, and $\\sigma_d = \\bar{Y}_f(1 + \\mu/\\tan\\alpha)\\phi\\epsilon$.",
+              "work": "$\\bar{Y}_f = {{Yf_bar:2}}\\text{ MPa}$, $D = {{D_mean:2}}\\text{ mm}$, $L_c = {{Lc:3}}\\text{ mm}$, $\\phi = {{phi:4}}$; $\\sigma_d = {{sigma_d:2}}\\text{ MPa}$ ($< Y_f = {{Yf:1}}\\text{ MPa}$, safe)",
+              "answers": [
+                {
+                  "label": "phi",
+                  "value": "phi",
+                  "unit": "",
+                  "dp": 3
+                },
+                {
+                  "label": "sigma_d",
+                  "value": "sigma_d",
+                  "unit": "MPa",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the drawing force $F$ (kN) and drawing power $P$ (kW).",
+              "hint": "Drawing force acts on the exit area $A_f$: $F = \\sigma_d A_f$ and $P = F v_f$.",
+              "work": "$F = ({{sigma_d:2}}\\text{ N/mm}^2)({{Af:3}}\\text{ mm}^2)/1000 = {{F_kN:2}}\\text{ kN}$; $P = ({{F_kN:2}}\\text{ kN})({{vf:1}}\\text{ m/s}) = {{P_kW:2}}\\text{ kW}$",
+              "answers": [
+                {
+                  "label": "F",
+                  "value": "F_kN",
+                  "unit": "kN",
+                  "dp": 2
+                },
+                {
+                  "label": "P",
+                  "value": "P_kW",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "BD1T1",
+          "type": "recall",
+          "ask": "Bulk deformation",
+          "reveal": "Plastic metalworking applied to low surface-area-to-volume stock (billets, bars, slabs, blooms, rods) that produces large cross-sectional area or thickness changes via rolling, forging, extrusion, or drawing."
+        },
+        {
+          "id": "BD1T2",
+          "type": "recall",
+          "ask": "Sticking friction",
+          "reveal": "The high-pressure forming condition where Coulomb shear $\\mu p$ reaches or exceeds the metal's shear flow strength $k$ ($Y_f/2$ Tresca or $Y_f/\\sqrt{3}$ von Mises), causing the surface to adhere to the die and shear internally just beneath the interface at $\\tau_f = k$."
+        },
+        {
+          "id": "BD1T3",
+          "type": "recall",
+          "ask": "Bloom, billet, and slab (primary rolled shapes)",
+          "reveal": "A bloom is a square section larger than $150 \\times 150$ mm (for beams/rails); a billet is square from $40 \\times 40$ mm to $150 \\times 150$ mm (for bars/rods/forging stock); a slab is rectangular with width at least twice its thickness (rolled into plate $> 6$ mm or sheet/strip $\\le 6$ mm)."
+        },
+        {
+          "id": "BD1T4",
+          "type": "recall",
+          "ask": "Neutral point (no-slip point) in flat rolling",
+          "reveal": "The point along the roll-strip contact arc where strip velocity equals roll surface velocity $v_r$. Ahead of it ($v < v_r$), friction pulls the strip into the bite; past it ($v > v_r$), friction opposes exit."
+        },
+        {
+          "id": "BD1T5",
+          "type": "recall",
+          "ask": "Roll piercing (Mannesmann process)",
+          "reveal": "A specialty rolling process that forces a heated round billet between two skewed, barrel-shaped rolls rotating in the same direction, opening a central cavity smoothed over an internal mandrel to make seamless tubing."
+        },
+        {
+          "id": "BD1T6",
+          "type": "recall",
+          "ask": "Barreling in open-die forging",
+          "reveal": "Outward bulging at the mid-height of an upset cylinder caused by friction at the top and bottom die faces restricting outward radial flow at the ends (amplified in hot forging by die chilling)."
+        },
+        {
+          "id": "BD1T7",
+          "type": "recall",
+          "ask": "Flash and trimming in impression-die forging",
+          "reveal": "Flash is excess metal squeezed into a thin gutter along the parting line to build cavity back-pressure; trimming is the subsequent shearing operation that cuts the flash away."
+        },
+        {
+          "id": "BD1T8",
+          "type": "recall",
+          "ask": "Heading (upset forging) and its buckling rule",
+          "reveal": "A forging operation (usually cold working) that gathers or upsets the unsupported end of a bar, rod, or wire to form bolt heads, rivets, or nails. Unsupported length must satisfy $L_0 \\le 3 D_0$ to prevent buckling."
+        },
+        {
+          "id": "BD1T9",
+          "type": "recall",
+          "ask": "Drawing out (cogging), fullering, and edging",
+          "reveal": "Drawing out lengthens stock while reducing cross-sectional area via repeated blows along rotating stock; fullering uses convex dies to thin a localized section and push metal outward; edging uses concave dies to gather metal into a thicker region."
+        },
+        {
+          "id": "BD1T10",
+          "type": "recall",
+          "ask": "Centerburst, piping, and hot shortness (extrusion defects)",
+          "reveal": "Centerburst (chevron cracking) is internal arrowhead cracking from centerline hydrostatic tension; piping (tailpipe) draws surface oxides inward near the end of direct extrusion; hot shortness is transverse surface cracking from excessive ram speed and frictional heating."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "BD1C1",
+          "type": "recall",
+          "ask": "Why is rolling pure lead ($T_m = 327\\ ^\\circ\\text{C}$) at room temperature ($25\\ ^\\circ\\text{C}$) classified as hot working, whereas forming tungsten at $1000\\ ^\\circ\\text{C}$ is cold working?",
+          "reveal": "Always evaluate $T_R \\approx 0.4\\,T_m$ on the absolute scale: for lead, $T_m = 600$ K gives $T_R \\approx 240$ K ($-33\\ ^\\circ\\text{C}$), so $25\\ ^\\circ\\text{C}$ ($298$ K) is above $T_R$ and dynamically recrystallizes. For tungsten ($T_m = 3695$ K, $T_R \\approx 1200\\ ^\\circ\\text{C}$), $1000\\ ^\\circ\\text{C}$ is still below $T_R$."
+        },
+        {
+          "id": "BD1C2",
+          "type": "recall",
+          "ask": "When should you use average flow stress $\\bar{Y}_f$ versus instantaneous flow stress $Y_f$ in bulk deformation calculations?",
+          "reveal": "Use $\\bar{Y}_f = K\\epsilon^n/(1+n)$ for continuous deformation zones spanning strains from $0$ to $\\epsilon$ (flat rolling, extrusion, wire drawing). Use instantaneous $Y_f = K\\epsilon^n$ for peak open-die forging force at the end of the stroke, where the entire workpiece reaches final strain simultaneously."
+        },
+        {
+          "id": "BD1C3",
+          "type": "recall",
+          "ask": "How does the role of friction in flat rolling differ from its role in forging, extrusion, and wire drawing?",
+          "reveal": "In forging, extrusion, and drawing, lower friction is always desirable. In flat rolling, entry friction is required to pinch and pull the strip into the roll gap ($\\mu \\ge \\tan\\alpha$, $d_{\\max} = \\mu^2 R$); without enough friction, the rolls skid."
+        },
+        {
+          "id": "BD1C4",
+          "type": "recall",
+          "ask": "Why do 4-high and cluster (Sendzimir) rolling mills use small-diameter work rolls backed by large backup rolls?",
+          "reveal": "Small work-roll radius $R$ reduces contact length $L = \\sqrt{R d}$ and roll force $F = \\bar{Y}_f w L$, cutting roll flattening and drive power. The large backup rolls supply bending stiffness so the slender work rolls do not bow across wide thin sheet."
+        },
+        {
+          "id": "BD1C5",
+          "type": "recall",
+          "ask": "Why do rolled screw threads have higher fatigue and tensile strength than cut threads?",
+          "reveal": "Thread rolling is a chipless cold-forming process that strain-hardens the metal, keeps continuous contoured grain flow along the thread roots (instead of cutting across fibers), and leaves beneficial compressive residual stresses at the roots."
+        },
+        {
+          "id": "BD1C6",
+          "type": "recall",
+          "ask": "Why does impression-die forging deliberately allow flash to form, and what strict requirement replaces flash in flashless forging?",
+          "reveal": "Thin flash cools rapidly against the die lands and creates high friction, choking radial outflow and building hydrostatic back-pressure to fill intricate die cavities. Flashless forging traps the billet with no gutter, so starting billet volume must be controlled within roughly $\\pm 1\\%$ to avoid underfilling or die fracture."
+        },
+        {
+          "id": "BD1C7",
+          "type": "recall",
+          "ask": "Compare direct, indirect, and hydrostatic extrusion in terms of container friction and material capability.",
+          "reveal": "Direct extrusion slides the billet along the container wall, creating high breakthrough friction pressure ($+2L/D_0$ term). Indirect extrusion keeps the billet stationary to eliminate wall friction ($25\\%$ to $30\\%$ lower pressure) at the cost of a less rigid hollow ram. Hydrostatic extrusion surrounds the billet with pressurized fluid, eliminating wall friction and suppressing cracking in brittle materials."
+        },
+        {
+          "id": "BD1C8",
+          "type": "recall",
+          "ask": "Why is ideal frictionless wire drawing of a perfectly plastic metal limited to $63.2\\%$ area reduction per pass, and why is drawing force computed on $A_f$ instead of $A_0$?",
+          "reveal": "Because the exiting wire is pulled in tension through area $A_f$ ($F = \\sigma_d A_f$), drawing stress $\\sigma_d$ cannot exceed the exit yield strength $Y$. Setting $\\sigma_d = Y\\ln(A_0/A_f) = Y$ gives $\\ln(A_0/A_f) = 1$, so $r_{\\max} = 1 - e^{-1} = 63.2\\%$; any larger reduction necks and snaps the wire."
+        }
+      ]
+    }
+  ]
+}

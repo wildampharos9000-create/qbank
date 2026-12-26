@@ -1,0 +1,884 @@
+{
+  "id": "de-systems-of-odes",
+  "title": "Systems of ODEs",
+  "lesson": "Systems of ODEs",
+  "subject": "Differential Equations",
+  "reviewer": "Systems of ODEs - Reviewer",
+  "solvingGuide": "## Spot it\n- Coupled first-order linear ODEs $\\mathbf{y}' = A\\mathbf{y} + \\mathbf{g}(t)$, 2D phase-plane stability checks, nonlinear critical-point linearization, or 2-DOF undamped spring-mass normal modes.\n\n## 3-Minute Steps\n1. **$2 \\times 2$ homogeneous $\\mathbf{y}' = A\\mathbf{y}$:** Compute $\\tau = a_{11} + a_{22}$ and $\\Delta = a_{11}a_{22} - a_{12}a_{21}$, solve $\\lambda^2 - \\tau\\lambda + \\Delta = 0$, then build real, complex ($\\text{Re}/\\text{Im}$ of one pair), or defective generalized-eigenvector ($(A - \\alpha I)\\mathbf{v}_2 = \\mathbf{v}_1$) basis solutions.\n2. **2D stability & phase type:** Check $\\Delta < 0$ (unstable saddle) first. For $\\Delta > 0$, sign of $\\tau$ sets stability ($\\tau < 0$ asympt. stable, $\\tau = 0$ center, $\\tau > 0$ unstable) and $\\tau^2 - 4\\Delta$ splits nodes ($>0$) from spirals ($<0$); test $a_{21}$ for rotation ($>0$ CCW, $<0$ CW).\n3. **Forced IVP with $\\mathbf{y}(0) = \\mathbf{y}_0$:** Use Laplace transforms $\\mathbf{Y}(s) = (sI - A)^{-1}[\\mathbf{y}_0 + \\mathbf{G}(s)]$ or variation of parameters with $\\Phi(t)$.\n4. **Nonlinear autonomous $x' = f, y' = g$:** Factor $f = 0, g = 0$ for all equilibria (including boundary axes), evaluate $J(x_e, y_e)$, apply $(\\tau, \\Delta)$, and test $H(x, y)$ or Lyapunov $V$ on borderline centers ($\\tau = 0, \\Delta > 0$).\n5. **2-DOF spring-mass modes:** Form $M = \\text{diag}(m_1, m_2)$ and $K = \\begin{bmatrix} k_1 + k_2 & -k_2 \\\\ -k_2 & k_2 + k_3 \\end{bmatrix}$, solve $\\det(K - \\omega^2 M) = 0$ for $\\omega_1, \\omega_2$, and read mode ratios from row 1.\n\n## Traps\n- Keeping $2n$ redundant constants in $D$-operator elimination instead of pruning back to $\\deg(\\Delta(D))$.\n- Dropping $\\mathbf{v}_2 e^{\\alpha t}$ in a defective repeated-eigenvalue solution or assuming every repeated eigenvalue is defective (scalar $A = \\alpha I$ and symmetric matrices are complete).\n- Assuming $e^{At}e^{Bt} = e^{(A+B)t}$ when $AB \\ne BA$, or flipping off-diagonal signs in $sI - A$.\n- Trusting Jacobian linearization on a non-hyperbolic center ($\\tau = 0, \\Delta > 0$) or reading spiral rotation from $a_{12}$ instead of $a_{21}$.\n\n## Sanity check\n- Confirm $\\lambda_1 + \\lambda_2 = \\tau$, $\\lambda_1\\lambda_2 = \\Delta$, and $\\mathbf{y}(t_0) = \\mathbf{y}_0$.\n- Passive RL/RLC networks and damped mechanical systems must have $\\text{Re}(\\lambda) \\le 0$; 2-DOF undamped modes must yield real positive $\\omega_1^2, \\omega_2^2$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "SODEF1",
+          "type": "recall",
+          "ask": "Normal matrix form of a first-order linear ODE system and matrix product rule",
+          "reveal": "$$\\mathbf{y}'(t) = P(t)\\mathbf{y}(t) + \\mathbf{g}(t), \\qquad \\frac{d}{dt}[A(t)B(t)] = A'(t)B(t) + A(t)B'(t)$$ Keep matrix multiplication order fixed because $AB \\ne BA$ in general."
+        },
+        {
+          "id": "SODEF2",
+          "type": "recall",
+          "ask": "Abel's identity for the matrix Wronskian $W(t) = \\det\\Phi(t)$",
+          "reveal": "$$W(t) = W(t_0)\\exp\\!\\left(\\int_{t_0}^{t} \\text{tr}\\,P(s)\\,ds\\right)$$ where $\\text{tr}\\,P(s) = \\sum_{i=1}^{n} p_{ii}(s)$. For constant $A$, $W(t) = W(0)e^{\\text{tr}(A)\\,t}$."
+        },
+        {
+          "id": "SODEF3",
+          "type": "recall",
+          "ask": "Eliminated scalar ODE for $x(t)$ in a $2 \\times 2$ $D$-operator system $L_1(D)x + L_2(D)y = g_1$, $L_3(D)x + L_4(D)y = g_2$",
+          "reveal": "$$[L_1(D)L_4(D) - L_2(D)L_3(D)]x = L_4(D)g_1(t) - L_2(D)g_2(t)$$ The number of independent arbitrary constants equals $\\deg(L_1 L_4 - L_2 L_3)$."
+        },
+        {
+          "id": "SODEF4",
+          "type": "recall",
+          "ask": "Laplace transform solution of the constant-coefficient IVP $\\mathbf{y}' = A\\mathbf{y} + \\mathbf{g}(t)$, $\\mathbf{y}(0) = \\mathbf{y}_0$",
+          "reveal": "$$\\mathbf{Y}(s) = (sI - A)^{-1}[\\mathbf{y}_0 + \\mathbf{G}(s)]$$ with system transfer (resolvent) matrix $(sI - A)^{-1} = \\mathcal{L}\\{e^{At}\\}$."
+        },
+        {
+          "id": "SODEF5",
+          "type": "recall",
+          "ask": "Trace-determinant characteristic equation and eigenvalues of a $2 \\times 2$ matrix $A$",
+          "reveal": "$$\\lambda^2 - \\tau\\lambda + \\Delta = 0, \\qquad \\lambda_{1,2} = \\frac{\\tau \\pm \\sqrt{\\tau^2 - 4\\Delta}}{2}$$ where $\\tau = \\text{tr}(A) = a_{11} + a_{22}$ and $\\Delta = \\det(A) = a_{11}a_{22} - a_{12}a_{21}$."
+        },
+        {
+          "id": "SODEF6",
+          "type": "recall",
+          "ask": "Two real basis solutions $\\mathbf{u}(t), \\mathbf{v}(t)$ from a complex eigenpair $(\\alpha + i\\beta, \\mathbf{a} + i\\mathbf{b})$",
+          "reveal": "$$\\mathbf{u}(t) = e^{\\alpha t}(\\mathbf{a}\\cos\\beta t - \\mathbf{b}\\sin\\beta t), \\qquad \\mathbf{v}(t) = e^{\\alpha t}(\\mathbf{a}\\sin\\beta t + \\mathbf{b}\\cos\\beta t)$$"
+        },
+        {
+          "id": "SODEF7",
+          "type": "recall",
+          "ask": "Second independent solution and generalized eigenvector chain for a $2 \\times 2$ defective repeated eigenvalue $\\lambda = \\alpha$",
+          "reveal": "$$\\mathbf{y}_1(t) = e^{\\alpha t}\\mathbf{v}_1, \\qquad \\mathbf{y}_2(t) = e^{\\alpha t}(t\\mathbf{v}_1 + \\mathbf{v}_2)$$ where $(A - \\alpha I)\\mathbf{v}_1 = \\mathbf{0}$ and $(A - \\alpha I)\\mathbf{v}_2 = \\mathbf{v}_1$."
+        },
+        {
+          "id": "SODEF8",
+          "type": "recall",
+          "ask": "Matrix exponential $e^{At}$ via power series, fundamental matrix $\\Phi(t)$, diagonalization, and $2 \\times 2$ nilpotent splitting",
+          "reveal": "$$e^{At} = \\sum_{m=0}^{\\infty} \\frac{t^m}{m!}A^m = \\Phi(t)\\Phi^{-1}(0) = T e^{Dt} T^{-1}$$ For a $2 \\times 2$ defective matrix with $N = A - \\alpha I$ ($N^2 = 0$), $e^{At} = e^{\\alpha t}(I + tN)$."
+        },
+        {
+          "id": "SODEF9",
+          "type": "recall",
+          "ask": "Variation of parameters IVP formula for $\\mathbf{y}' = P(t)\\mathbf{y} + \\mathbf{g}(t)$, $\\mathbf{y}(t_0) = \\mathbf{y}_0$",
+          "reveal": "$$\\mathbf{y}(t) = \\Phi(t)\\Phi^{-1}(t_0)\\mathbf{y}_0 + \\Phi(t)\\int_{t_0}^{t} \\Phi^{-1}(s)\\mathbf{g}(s)\\,ds$$ For constant $A$, $\\mathbf{y}(t) = e^{A(t - t_0)}\\mathbf{y}_0 + \\int_{t_0}^{t} e^{A(t - s)}\\mathbf{g}(s)\\,ds$."
+        },
+        {
+          "id": "SODEF10",
+          "type": "recall",
+          "ask": "Jacobian matrix $J(x, y)$ and 2D linear asymptotic stability criterion",
+          "reveal": "$$J(x, y) = \\begin{bmatrix} f_x & f_y \\\\ g_x & g_y \\end{bmatrix}$$ A $2 \\times 2$ linear equilibrium is asymptotically stable if and only if $\\tau = \\text{tr}(A) < 0$ and $\\Delta = \\det(A) > 0$."
+        },
+        {
+          "id": "SODEF11",
+          "type": "recall",
+          "ask": "Hamiltonian system equations, divergence test, and Lyapunov orbital derivative $\\dot{V}$",
+          "reveal": "Hamiltonian: $x' = H_y$, $y' = -H_x$, exact iff $f_x + g_y = 0$. Lyapunov orbital derivative: $$\\dot{V}(\\mathbf{y}) = \\nabla V(\\mathbf{y}) \\cdot \\mathbf{f}(\\mathbf{y}) = \\sum_{i=1}^{n} \\frac{\\partial V}{\\partial y_i} f_i$$"
+        },
+        {
+          "id": "SODEF12",
+          "type": "recall",
+          "ask": "Normal-mode eigenvalue equation for an undamped 2-DOF spring-mass system $M\\mathbf{x}'' + K\\mathbf{x} = \\mathbf{0}$",
+          "reveal": "$$\\det(K - \\omega^2 M) = 0, \\qquad (K - \\omega_j^2 M)\\mathbf{v}_j = \\mathbf{0}$$ with $M = \\text{diag}(m_1, m_2)$ and $K = \\begin{bmatrix} k_1 + k_2 & -k_2 \\\\ -k_2 & k_2 + k_3 \\end{bmatrix}$."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "SODEP1",
+          "type": "numeric",
+          "vars": {
+            "C1": {
+              "pick": [
+                400,
+                500,
+                600,
+                700,
+                800
+              ]
+            },
+            "V10": {
+              "min": 120,
+              "max": 260,
+              "step": 20
+            },
+            "r_in1": {
+              "min": 6,
+              "max": 16,
+              "step": 2
+            },
+            "c_in1": {
+              "min": 0.3,
+              "max": 1.2,
+              "step": 0.1
+            },
+            "r21": {
+              "min": 4,
+              "max": 10,
+              "step": 2
+            },
+            "r12": {
+              "min": 2,
+              "max": 6,
+              "step": 2
+            },
+            "r_out1": {
+              "min": 2,
+              "max": 6,
+              "step": 2
+            },
+            "V20": {
+              "pick": [
+                200,
+                250,
+                300,
+                400
+              ]
+            },
+            "Q20": {
+              "min": 30,
+              "max": 90,
+              "step": 10
+            }
+          },
+          "calc": {
+            "net1": "r_in1 + r21 - r12 - r_out1",
+            "t_max": "(C1 - V10) / net1",
+            "dQ1_0": "r_in1 * c_in1 + r21 * (Q20 / V20)"
+          },
+          "ensure": [
+            "net1 >= 4",
+            "C1 > V10 + 40",
+            "t_max >= 5",
+            "t_max <= 120"
+          ],
+          "stem": "Two interconnected mixing tanks operate in a loop. Tank 1 (capacity {{C1}} gal) starts with {{V10}} gal of fresh water ($Q_1(0) = 0$ lb). Brine enters Tank 1 from outside at {{r_in1}} gal/min with concentration {{c_in1:1}} lb/gal, an interconnecting pipe pumps {{r21}} gal/min from Tank 2 into Tank 1, a return pipe pumps {{r12}} gal/min from Tank 1 to Tank 2, and an external drain removes {{r_out1}} gal/min from Tank 1. Tank 2 holds a constant {{V20}} gal and starts with $Q_2(0) = {{Q20}}$ lb of salt.",
+          "parts": [
+            {
+              "ask": "Find the valid operating time $t_{\\max}$ before Tank 1 overflows, in min.",
+              "hint": "$V_1(t) = V_{1,0} + (r_{\\text{in},1} + r_{21} - r_{12} - r_{\\text{out},1})t = C_1$",
+              "work": "Net inflow to Tank 1 is $r_{\\text{net}} = {{r_in1}} + {{r21}} - {{r12}} - {{r_out1}} = {{net1}}$ gal/min. Setting ${{V10}} + {{net1}}t_{\\max} = {{C1}}$ gives $t_{\\max} = ({{C1}} - {{V10}})/{{net1}} = {{t_max:2}}\\text{ min}$.",
+              "answers": [
+                {
+                  "label": "t_max",
+                  "value": "t_max",
+                  "unit": "min",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the initial salt accumulation rate $Q_1'(0)$ in Tank 1, in lb/min.",
+              "hint": "At $t = 0$, $Q_1(0) = 0$, so $Q_1'(0) = r_{\\text{in},1} c_{\\text{in},1} + r_{21}(Q_2(0)/V_{2,0})$.",
+              "work": "$Q_1'(0) = ({{r_in1}})({{c_in1:1}}) + ({{r21}})({{Q20}}/{{V20}}) = {{dQ1_0:2}}\\text{ lb/min}$.",
+              "answers": [
+                {
+                  "label": "Q1'(0)",
+                  "value": "dQ1_0",
+                  "unit": "lb/min",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SODEP2",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "min": -5,
+              "max": 4,
+              "step": 1
+            },
+            "b": {
+              "pick": [
+                -6,
+                -4,
+                -2,
+                3,
+                5,
+                7
+              ]
+            },
+            "c": {
+              "pick": [
+                -5,
+                -3,
+                -2,
+                2,
+                4,
+                6
+              ]
+            },
+            "d": {
+              "min": -6,
+              "max": 3,
+              "step": 1
+            },
+            "W0": {
+              "min": 2,
+              "max": 12,
+              "step": 1
+            },
+            "t1": {
+              "pick": [
+                0.2,
+                0.4,
+                0.5,
+                0.8,
+                1.0,
+                1.2
+              ]
+            }
+          },
+          "calc": {
+            "tau": "a + d",
+            "Wt": "W0 * exp(tau * t1)"
+          },
+          "ensure": [
+            "abs((tau) - (0)) > 1e-9",
+            "abs(tau * t1) <= 3.5",
+            "Wt >= 0.05",
+            "Wt <= 500"
+          ],
+          "stem": "A $2 \\times 2$ homogeneous linear system $\\mathbf{y}' = A\\mathbf{y}$ has constant coefficient matrix $A = \\begin{bmatrix} {{a}} & {{b}} \\\\ {{c}} & {{d}} \\end{bmatrix}$ and Wronskian $W(0) = {{W0}}$ at $t = 0$.",
+          "parts": [
+            {
+              "ask": "Find the trace $\\tau = \\text{tr}(A)$ in Abel's identity.",
+              "hint": "$\\tau = a_{11} + a_{22}$",
+              "work": "$\\tau = {{a}} + ({{d}}) = {{tau}}$",
+              "answers": [
+                {
+                  "label": "tau",
+                  "value": "tau",
+                  "unit": "",
+                  "dp": 0,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Evaluate the Wronskian $W({{t1:1}})$ without solving the ODE system.",
+              "hint": "$W(t) = W(0)e^{\\tau t}$",
+              "work": "$W({{t1:1}}) = {{W0}}e^{({{tau}})({{t1:1}})} = {{Wt:3}}$",
+              "answers": [
+                {
+                  "label": "W(t)",
+                  "value": "Wt",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SODEP3",
+          "type": "numeric",
+          "vars": {
+            "l1": {
+              "min": -5,
+              "max": 7,
+              "step": 1
+            },
+            "l2": {
+              "min": -7,
+              "max": 5,
+              "step": 1
+            },
+            "k": {
+              "pick": [
+                2,
+                3
+              ]
+            },
+            "y10": {
+              "min": -3,
+              "max": 4,
+              "step": 1
+            },
+            "y20": {
+              "min": -3,
+              "max": 4,
+              "step": 1
+            },
+            "t1": {
+              "pick": [
+                0.2,
+                0.3,
+                0.4,
+                0.5
+              ]
+            }
+          },
+          "calc": {
+            "a11": "(-l1 + k * l2) / (k - 1)",
+            "a12": "-k * (l1 - l2) / (k - 1)",
+            "a21": "(l1 - l2) / (k - 1)",
+            "a22": "(k * l1 - l2) / (k - 1)",
+            "c1": "(y10 + k * y20) / (k - 1)",
+            "c2": "-(y10 + y20) / (k - 1)",
+            "y1t": "-c1 * exp(l1 * t1) - k * c2 * exp(l2 * t1)",
+            "y2t": "c1 * exp(l1 * t1) + c2 * exp(l2 * t1)"
+          },
+          "ensure": [
+            "l1 > l2",
+            "abs((l1) - (0)) > 1e-9",
+            "abs((l2) - (0)) > 1e-9",
+            "abs((a11) - (round(a11, 0))) < 1e-9",
+            "abs((a12) - (round(a12, 0))) < 1e-9",
+            "abs((a21) - (round(a21, 0))) < 1e-9",
+            "abs((a22) - (round(a22, 0))) < 1e-9",
+            "abs(y10) + abs(y20) > 0",
+            "abs(y1t) < 200",
+            "abs(y2t) < 200"
+          ],
+          "stem": "Consider the homogeneous initial value problem $\\mathbf{y}' = \\begin{bmatrix} {{a11}} & {{a12}} \\\\ {{a21}} & {{a22}} \\end{bmatrix}\\mathbf{y}$ with initial condition $y_1(0) = {{y10}}$ and $y_2(0) = {{y20}}$.",
+          "parts": [
+            {
+              "ask": "Find the larger eigenvalue $\\lambda_1$ and smaller eigenvalue $\\lambda_2$.",
+              "hint": "Solve $\\lambda^2 - \\tau\\lambda + \\Delta = 0$ with $\\tau = a_{11} + a_{22}$ and $\\Delta = a_{11}a_{22} - a_{12}a_{21}$.",
+              "work": "The characteristic roots are $\\lambda_1 = {{l1}}$ and $\\lambda_2 = {{l2}}$ (eigenvectors $[-1, 1]^T$ and $[-{{k}}, 1]^T$).",
+              "answers": [
+                {
+                  "label": "lambda_1",
+                  "value": "l1",
+                  "unit": "",
+                  "dp": 0,
+                  "neg": true
+                },
+                {
+                  "label": "lambda_2",
+                  "value": "l2",
+                  "unit": "",
+                  "dp": 0,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Solve the IVP and evaluate $y_1({{t1:1}})$ and $y_2({{t1:1}})$.",
+              "hint": "Form $\\mathbf{y}(t) = c_1 e^{\\lambda_1 t}\\mathbf{x}_1 + c_2 e^{\\lambda_2 t}\\mathbf{x}_2$, solve for $c_1, c_2$ at $t = 0$, then plug in $t = {{t1:1}}$.",
+              "work": "From $\\mathbf{y}(0) = [{{y10}}, {{y20}}]^T$, $c_1 = {{c1:3}}$ and $c_2 = {{c2:3}}$. At $t = {{t1:1}}$, $y_1({{t1:1}}) = {{y1t:3}}$ and $y_2({{t1:1}}) = {{y2t:3}}$.",
+              "answers": [
+                {
+                  "label": "y_1(t)",
+                  "value": "y1t",
+                  "unit": "",
+                  "dp": 3,
+                  "neg": true
+                },
+                {
+                  "label": "y_2(t)",
+                  "value": "y2t",
+                  "unit": "",
+                  "dp": 3,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SODEP4",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "min": -6,
+              "max": 4,
+              "step": 1
+            },
+            "d": {
+              "min": -5,
+              "max": 5,
+              "step": 1
+            },
+            "b": {
+              "pick": [
+                2,
+                3,
+                4,
+                5,
+                6,
+                8
+              ]
+            },
+            "c": {
+              "pick": [
+                -8,
+                -6,
+                -5,
+                -4,
+                -3,
+                -2
+              ]
+            }
+          },
+          "calc": {
+            "tau": "a + d",
+            "detA": "a * d - b * c",
+            "disc": "tau^2 - 4 * detA",
+            "alpha": "tau / 2",
+            "beta": "sqrt(4 * detA - tau^2) / 2"
+          },
+          "ensure": [
+            "detA > 0",
+            "disc < -1",
+            "abs((tau) - (0)) > 1e-9"
+          ],
+          "stem": "A $2 \\times 2$ autonomous linear system $\\mathbf{y}' = A\\mathbf{y}$ has coefficient matrix $A = \\begin{bmatrix} {{a}} & {{b}} \\\\ {{c}} & {{d}} \\end{bmatrix}$.",
+          "parts": [
+            {
+              "ask": "Compute the trace $\\tau$ and determinant $\\Delta$ to classify the equilibrium at $(0, 0)$.",
+              "hint": "$\\tau = a_{11} + a_{22}$ and $\\Delta = a_{11}a_{22} - a_{12}a_{21}$.",
+              "work": "$\\tau = {{a}} + ({{d}}) = {{tau}}$ and $\\Delta = ({{a}})({{d}}) - ({{b}})({{c}}) = {{detA}}$. Because $\\Delta > 0$ and $\\tau^2 - 4\\Delta = {{disc}} < 0$, the origin is a spiral.",
+              "answers": [
+                {
+                  "label": "tau",
+                  "value": "tau",
+                  "unit": "",
+                  "dp": 0,
+                  "neg": true
+                },
+                {
+                  "label": "Delta",
+                  "value": "detA",
+                  "unit": "",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Find the real part $\\alpha$ and positive angular frequency $\\beta$ of the eigenvalues $\\lambda = \\alpha \\pm i\\beta$.",
+              "hint": "$\\alpha = \\tau / 2$ and $\\beta = \\sqrt{4\\Delta - \\tau^2} / 2$.",
+              "work": "$\\alpha = {{tau}}/2 = {{alpha:3}}$ and $\\beta = \\sqrt{4({{detA}}) - ({{tau}})^2}/2 = {{beta:3}}$.",
+              "answers": [
+                {
+                  "label": "alpha",
+                  "value": "alpha",
+                  "unit": "",
+                  "dp": 3,
+                  "neg": true
+                },
+                {
+                  "label": "beta",
+                  "value": "beta",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SODEP5",
+          "type": "numeric",
+          "vars": {
+            "alpha": {
+              "min": -6,
+              "max": 6,
+              "step": 1
+            },
+            "h": {
+              "pick": [
+                1,
+                2,
+                3
+              ]
+            },
+            "t0": {
+              "pick": [
+                0,
+                1
+              ]
+            },
+            "dt": {
+              "pick": [
+                0.2,
+                0.3,
+                0.4,
+                0.5
+              ]
+            },
+            "y10": {
+              "min": -3,
+              "max": 4,
+              "step": 1
+            },
+            "y20": {
+              "min": -3,
+              "max": 4,
+              "step": 1
+            }
+          },
+          "calc": {
+            "a11": "alpha - h",
+            "a12": "-h",
+            "a21": "h",
+            "a22": "alpha + h",
+            "t1": "t0 + dt",
+            "y1t": "exp(alpha * dt) * ((1 - h * dt) * y10 - h * dt * y20)",
+            "y2t": "exp(alpha * dt) * (h * dt * y10 + (1 + h * dt) * y20)"
+          },
+          "ensure": [
+            "abs(y10) + abs(y20) > 0",
+            "abs((alpha) - (0)) > 1e-9",
+            "abs(alpha * dt) <= 2.5",
+            "abs(y1t) < 200",
+            "abs(y2t) < 200"
+          ],
+          "stem": "Solve the defective repeated-eigenvalue initial value problem $\\mathbf{y}' = \\begin{bmatrix} {{a11}} & {{a12}} \\\\ {{a21}} & {{a22}} \\end{bmatrix}\\mathbf{y}$ with $\\mathbf{y}({{t0}}) = \\begin{bmatrix} {{y10}} \\\\ {{y20}} \\end{bmatrix}$.",
+          "parts": [
+            {
+              "ask": "Find the repeated eigenvalue $\\alpha$.",
+              "hint": "For a repeated root, $\\tau^2 = 4\\Delta$ and $\\alpha = \\tau / 2$.",
+              "work": "$\\tau = {{a11}} + {{a22}} = {{alpha}} \\times 2$, so $\\alpha = {{alpha}}$.",
+              "answers": [
+                {
+                  "label": "alpha",
+                  "value": "alpha",
+                  "unit": "",
+                  "dp": 0,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Evaluate $y_1({{t1:1}})$ and $y_2({{t1:1}})$ using generalized eigenvectors or nilpotent splitting $e^{A(t-t_0)} = e^{\\alpha(t-t_0)}(I + (t-t_0)N)$.",
+              "hint": "Set $N = A - \\alpha I$ and $\\Delta t = t - t_0 = {{dt:1}}$; compute $\\mathbf{y}(t) = e^{\\alpha \\Delta t}(I + \\Delta t\\,N)\\mathbf{y}(t_0)$.",
+              "work": "With $\\Delta t = {{dt:1}}$ and $N = \\begin{bmatrix} -{{h}} & -{{h}} \\\\ {{h}} & {{h}} \\end{bmatrix}$, $y_1({{t1:1}}) = {{y1t:3}}$ and $y_2({{t1:1}}) = {{y2t:3}}$.",
+              "answers": [
+                {
+                  "label": "y_1(t)",
+                  "value": "y1t",
+                  "unit": "",
+                  "dp": 3,
+                  "neg": true
+                },
+                {
+                  "label": "y_2(t)",
+                  "value": "y2t",
+                  "unit": "",
+                  "dp": 3,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SODEP6",
+          "type": "numeric",
+          "vars": {
+            "wn2": {
+              "min": 1.0,
+              "max": 20.0,
+              "step": 0.5
+            },
+            "w0": {
+              "min": 1.0,
+              "max": 10.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "H0": "0.5 * w0^2 - wn2",
+            "w_crit": "2 * sqrt(wn2)"
+          },
+          "ensure": [
+            "abs(w0 - w_crit) > 0.2"
+          ],
+          "stem": "An undamped nonlinear pendulum obeys $x' = y$, $y' = -\\omega_n^2 \\sin x$ with parameter $\\omega_n^2 = g/\\ell = {{wn2:1}}\\text{ s}^{-2}$. Its conserved Hamiltonian is $H(x, y) = \\frac{1}{2}y^2 - \\omega_n^2 \\cos x$. The pendulum is launched from the bottom equilibrium $x(0) = 0$ with initial angular speed $y(0) = \\omega_0 = {{w0:1}}\\text{ rad/s}$.",
+          "parts": [
+            {
+              "ask": "Compute the initial Hamiltonian energy $H(0, \\omega_0)$ in $\\text{rad}^2/\\text{s}^2$.",
+              "hint": "$H(0, \\omega_0) = \\frac{1}{2}\\omega_0^2 - \\omega_n^2\\cos(0)$",
+              "work": "$H(0, {{w0:1}}) = 0.5({{w0:1}})^2 - {{wn2:1}}(1) = {{H0:3}}\\text{ rad}^2/\\text{s}^2$",
+              "answers": [
+                {
+                  "label": "H(0, w_0)",
+                  "value": "H0",
+                  "unit": "rad^2/s^2",
+                  "dp": 3,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the minimum initial angular speed $\\omega_{\\text{crit}}$ at $x = 0$ required to swing over the upright saddle $(\\pi, 0)$, in rad/s.",
+              "hint": "Set $H(0, \\omega_{\\text{crit}}) = H(\\pi, 0) = \\omega_n^2$ and solve for $\\omega_{\\text{crit}}$.",
+              "work": "$\\frac{1}{2}\\omega_{\\text{crit}}^2 - {{wn2:1}} = {{wn2:1}} \\Rightarrow \\omega_{\\text{crit}} = 2\\sqrt{{{wn2:1}}} = {{w_crit:3}}\\text{ rad/s}$",
+              "answers": [
+                {
+                  "label": "omega_crit",
+                  "value": "w_crit",
+                  "unit": "rad/s",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SODEP7",
+          "type": "numeric",
+          "vars": {
+            "m": {
+              "pick": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            },
+            "k1": {
+              "min": 2,
+              "max": 12,
+              "step": 2
+            },
+            "k2": {
+              "min": 2,
+              "max": 12,
+              "step": 1
+            },
+            "k3": {
+              "min": 2,
+              "max": 12,
+              "step": 2
+            }
+          },
+          "calc": {
+            "tauK": "(k1 + 2 * k2 + k3) / m",
+            "detK": "(k1 * k2 + k2 * k3 + k1 * k3) / (m^2)",
+            "discK": "tauK^2 - 4 * detK",
+            "mu1": "(tauK - sqrt(discK)) / 2",
+            "mu2": "(tauK + sqrt(discK)) / 2",
+            "w1": "sqrt(mu1)",
+            "w2": "sqrt(mu2)"
+          },
+          "ensure": [
+            "discK > 0.01",
+            "mu1 > 0",
+            "mu2 > mu1"
+          ],
+          "stem": "Two equal blocks of mass $m_1 = m_2 = {{m}}$ kg slide on a frictionless horizontal surface. Block 1 is tied to the left wall by spring $k_1 = {{k1}}$ N/m, Block 2 is tied to the right wall by spring $k_3 = {{k3}}$ N/m, and a coupling spring $k_2 = {{k2}}$ N/m links the two blocks.",
+          "parts": [
+            {
+              "ask": "Find the lower natural circular frequency $\\omega_1$ in rad/s.",
+              "hint": "Solve $\\det(K - \\mu M) = 0$ where $K = \\begin{bmatrix} k_1 + k_2 & -k_2 \\\\ -k_2 & k_2 + k_3 \\end{bmatrix}$, then take $\\omega_1 = \\sqrt{\\mu_1}$.",
+              "work": "Trace of $M^{-1}K$ is $\\tau_K = {{tauK:3}}\\text{ s}^{-2}$ and $\\Delta_K = {{detK:3}}\\text{ s}^{-4}$, giving $\\mu_1 = {{mu1:3}}\\text{ s}^{-2}$ and $\\omega_1 = \\sqrt{{{mu1:3}}} = {{w1:3}}\\text{ rad/s}$.",
+              "answers": [
+                {
+                  "label": "omega_1",
+                  "value": "w1",
+                  "unit": "rad/s",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the higher natural circular frequency $\\omega_2$ in rad/s.",
+              "hint": "$\\omega_2 = \\sqrt{\\mu_2}$ from the larger root of $\\det(K - \\mu M) = 0$.",
+              "work": "$\\mu_2 = {{mu2:3}}\\text{ s}^{-2}$, so $\\omega_2 = \\sqrt{{{mu2:3}}} = {{w2:3}}\\text{ rad/s}$.",
+              "answers": [
+                {
+                  "label": "omega_2",
+                  "value": "w2",
+                  "unit": "rad/s",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SODEP8",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "min": 1.0,
+              "max": 4.0,
+              "step": 0.5
+            },
+            "c": {
+              "min": 1.0,
+              "max": 5.0,
+              "step": 0.5
+            },
+            "a2": {
+              "min": 0.05,
+              "max": 0.6,
+              "step": 0.05
+            }
+          },
+          "calc": {
+            "a2_crit": "c / a",
+            "P1e": "(c - a * a2) / (1 + a2)",
+            "P2e": "(a + c) / (1 + a2)"
+          },
+          "ensure": [
+            "a2 < a2_crit - 0.04",
+            "P1e > 0.05"
+          ],
+          "stem": "A harvested predator population $P_1(t)$ and resource-limited prey population $P_2(t)$ obey $P_1' = (-{{a:1}} - P_1 + P_2)P_1$ and $P_2' = ({{c:1}} - P_1 - \\alpha_2 P_2)P_2$ in the first quadrant ($P_1 \\ge 0, P_2 \\ge 0$), with prey limitation parameter $\\alpha_2 = {{a2:2}}$.",
+          "parts": [
+            {
+              "ask": "Find the critical prey-limitation threshold $\\alpha_{2,\\text{crit}}$ below which positive coexistence ($P_{1e} > 0, P_{2e} > 0$) exists.",
+              "hint": "Set $-a - P_{1e} + P_{2e} = 0$ and $c - P_{1e} - \\alpha_2 P_{2e} = 0$, then require $P_{1e} > 0$.",
+              "work": "$P_{1e} = ({{c:1}} - {{a:1}}\\alpha_2)/(1 + \\alpha_2) > 0 \\Rightarrow \\alpha_2 < {{c:1}}/{{a:1}} = {{a2_crit:3}}$.",
+              "answers": [
+                {
+                  "label": "alpha_2,crit",
+                  "value": "a2_crit",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Compute the positive coexistence equilibrium $(P_{1e}, P_{2e})$ at $\\alpha_2 = {{a2:2}}$.",
+              "hint": "$P_{1e} = (c - a\\alpha_2)/(1 + \\alpha_2)$ and $P_{2e} = (a + c)/(1 + \\alpha_2)$.",
+              "work": "$P_{1e} = ({{c:1}} - {{a:1}}({{a2:2}}))/(1 + {{a2:2}}) = {{P1e:3}}$ and $P_{2e} = ({{a:1}} + {{c:1}})/(1 + {{a2:2}}) = {{P2e:3}}$.",
+              "answers": [
+                {
+                  "label": "P_1e",
+                  "value": "P1e",
+                  "unit": "",
+                  "dp": 3
+                },
+                {
+                  "label": "P_2e",
+                  "value": "P2e",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "SODET1",
+          "type": "recall",
+          "ask": "Companion matrix",
+          "reveal": "The $n \\times n$ coefficient matrix formed by converting an $n$-th order scalar ODE into a first-order system via $y_1 = y, y_2 = y', \\dots, y_n = y^{(n-1)}$; it has ones on the superdiagonal and $[-a_0, -a_1, \\dots, -a_{n-1}]$ across the bottom row."
+        },
+        {
+          "id": "SODET2",
+          "type": "recall",
+          "ask": "Fundamental matrix $\\Phi(t)$",
+          "reveal": "An $n \\times n$ matrix whose columns are $n$ linearly independent solutions of $\\mathbf{y}' = P(t)\\mathbf{y}$ on $(a, b)$, satisfying $\\Phi'(t) = P(t)\\Phi(t)$ and $W(t) = \\det\\Phi(t) \\ne 0$."
+        },
+        {
+          "id": "SODET3",
+          "type": "recall",
+          "ask": "Eigenpair $(\\lambda, \\mathbf{x})$",
+          "reveal": "A root $\\lambda$ of $\\det(A - \\lambda I) = 0$ paired with a nonzero vector $\\mathbf{x}$ solving $(A - \\lambda I)\\mathbf{x} = \\mathbf{0}$; physically, $\\mathbf{x}$ defines an invariant ray in state space along which solutions scale as $e^{\\lambda t}$."
+        },
+        {
+          "id": "SODET4",
+          "type": "recall",
+          "ask": "Defective eigenvalue and generalized eigenvector",
+          "reveal": "A repeated eigenvalue whose geometric multiplicity $k = n - \\text{rank}(A - \\alpha I)$ is strictly smaller than its algebraic multiplicity $m$; missing solutions require generalized eigenvectors solving $(A - \\alpha I)\\mathbf{v}_2 = \\mathbf{v}_1$."
+        },
+        {
+          "id": "SODET5",
+          "type": "recall",
+          "ask": "System transfer (resolvent) matrix $(sI - A)^{-1}$",
+          "reveal": "The Laplace transform $\\mathcal{L}\\{e^{At}\\} = (sI - A)^{-1}$ that maps initial states and transformed inputs into $\\mathbf{Y}(s)$; its poles in the $s$-plane are the eigenvalues of $A$."
+        },
+        {
+          "id": "SODET6",
+          "type": "recall",
+          "ask": "Autonomous system and nullclines",
+          "reveal": "A system $\\mathbf{y}' = \\mathbf{f}(\\mathbf{y})$ with no explicit time $t$. For $x' = f(x, y), y' = g(x, y)$, the $x$-nullcline ($f = 0$, vertical flow) and $y$-nullcline ($g = 0$, horizontal flow) intersect at equilibrium points."
+        },
+        {
+          "id": "SODET7",
+          "type": "recall",
+          "ask": "Lyapunov (neutral) stability vs. asymptotic stability",
+          "reveal": "Lyapunov stable means trajectories starting sufficiently close to $\\mathbf{y}_e$ stay within any chosen tolerance for all $t \\ge 0$ (as in a center). Asymptotically stable adds convergence: $\\lim_{t \\to \\infty} \\mathbf{y}(t) = \\mathbf{y}_e$."
+        },
+        {
+          "id": "SODET8",
+          "type": "recall",
+          "ask": "Hyperbolic equilibrium",
+          "reveal": "An equilibrium point whose Jacobian eigenvalues all have nonzero real parts ($\\text{Re}(\\lambda_i) \\ne 0$), guaranteeing that local nonlinear flow matches the linearized system by the Hartman-Grobman theorem."
+        },
+        {
+          "id": "SODET9",
+          "type": "recall",
+          "ask": "Hamiltonian system and separatrix",
+          "reveal": "A conservative planar system ($f_x + g_y = 0$) whose trajectories lie on level curves $H(x, y) = C$. A separatrix is a trajectory linking saddles that separates closed oscillations from unbounded motion."
+        },
+        {
+          "id": "SODET10",
+          "type": "recall",
+          "ask": "Limit cycle and normal mode",
+          "reveal": "A limit cycle is an isolated closed periodic orbit of a nonlinear autonomous system (trapped by the Poincare-Bendixson theorem). A normal mode is a synchronous harmonic oscillation of a multi-DOF undamped system at one natural frequency $\\omega_j$ with fixed amplitude ratio $\\mathbf{v}_j$."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "SODEC1",
+          "type": "recall",
+          "ask": "Why does $D$-operator elimination often produce redundant arbitrary constants, and how do you avoid them cleanly?",
+          "reveal": "Solving both eliminated scalar ODEs independently introduces $2n$ constants, whereas only $\\deg(L_1 L_4 - L_2 L_3)$ constants are independent. Substitute back into an original ODE (or solve algebraically for $y$ from $x$ and $x'$) to eliminate excess constants."
+        },
+        {
+          "id": "SODEC2",
+          "type": "recall",
+          "ask": "True or False: Every $2 \\times 2$ matrix with a repeated eigenvalue $\\lambda = \\alpha$ requires a $t e^{\\alpha t}$ term in its general solution.",
+          "reveal": "False. Only defective matrices ($k = 1 < m = 2$) require $t e^{\\alpha t}$. A scalar matrix $A = \\alpha I$ or any real symmetric matrix has a complete set of eigenvectors ($k = m$) and no $t$-multiplier."
+        },
+        {
+          "id": "SODEC3",
+          "type": "recall",
+          "ask": "When does the matrix exponential product rule $e^{At}e^{Bt} = e^{(A + B)t}$ hold?",
+          "reveal": "It holds if and only if $A$ and $B$ commute ($AB = BA$). In general, $e^{At}e^{Bt} \\ne e^{(A + B)t}$ for non-commuting matrices."
+        },
+        {
+          "id": "SODEC4",
+          "type": "recall",
+          "ask": "In resonant undetermined coefficients for $\\mathbf{y}' = A\\mathbf{y} + \\mathbf{g}_0 e^{\\lambda t}$ where $\\lambda$ is an eigenvalue of $A$, why is $\\mathbf{y}_p = t\\mathbf{a}e^{\\lambda t}$ alone insufficient?",
+          "reveal": "Substituting $\\mathbf{y}_p = (t\\mathbf{a} + \\mathbf{b})e^{\\lambda t}$ yields $(A - \\lambda I)\\mathbf{b} = \\mathbf{a} - \\mathbf{g}_0$; omitting the $\\mathbf{b}e^{\\lambda t}$ vector generally leaves an inconsistent system."
+        },
+        {
+          "id": "SODEC5",
+          "type": "recall",
+          "ask": "How do you determine whether a 2D linear spiral or center rotates clockwise or counterclockwise without solving the ODE?",
+          "reveal": "Evaluate the vertical velocity $y_2' = a_{21}$ at the test point $(1, 0)$: $a_{21} > 0$ gives upward crossing (counterclockwise), while $a_{21} < 0$ gives downward crossing (clockwise)."
+        },
+        {
+          "id": "SODEC6",
+          "type": "recall",
+          "ask": "If the Jacobian at a nonlinear equilibrium has $\\tau = 0$ and $\\Delta > 0$, does the nonlinear system necessarily have a center there?",
+          "reveal": "No. Purely imaginary eigenvalues ($\\text{Re}(\\lambda) = 0$) are non-hyperbolic, so higher-order nonlinear terms can turn the linear center into a stable spiral, an unstable spiral, or a true center. Use a conserved Hamiltonian $H$ or a Lyapunov function $V$ to settle it."
+        },
+        {
+          "id": "SODEC7",
+          "type": "recall",
+          "ask": "Why can a Hamiltonian system never have an asymptotically stable equilibrium or a limit cycle?",
+          "reveal": "Because $dH/dt = 0$ along every trajectory, all orbits stay locked on constant energy level curves $H(x, y) = C$ and cannot spiral inward toward an equilibrium or an isolated limit cycle."
+        },
+        {
+          "id": "SODEC8",
+          "type": "recall",
+          "ask": "What conditions in Lyapunov's direct method prove asymptotic stability of $\\mathbf{y}_e = \\mathbf{0}$, and what conditions in Poincare-Bendixson guarantee a planar limit cycle?",
+          "reveal": "Lyapunov: a positive definite $V(\\mathbf{y})$ ($V(\\mathbf{0}) = 0, V > 0$) with strictly negative definite orbital derivative $\\dot{V} = \\nabla V \\cdot \\mathbf{f} < 0$. Poincare-Bendixson: a closed, bounded, positively invariant trapping region in $\\mathbb{R}^2$ containing no equilibrium points."
+        }
+      ]
+    }
+  ]
+}

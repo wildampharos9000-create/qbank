@@ -3,6 +3,7 @@ type: reviewer
 area: Power and Industrial Plant Engineering
 subject: Thermodynamics 1
 topic: "First law & energy analysis"
+drill: thermo1-first-law-for-open-systems-control
 board-subject: PIPE
 tags:
   - thermodynamics-1

@@ -3,6 +3,7 @@ type: reviewer
 area: Power and Industrial Plant Engineering
 subject: Thermodynamics 1
 topic: "Thermodynamic fundamentals & properties"
+drill: thermo1-introduction-systems-and-basic
 board-subject: PIPE
 tags:
   - thermodynamics-1

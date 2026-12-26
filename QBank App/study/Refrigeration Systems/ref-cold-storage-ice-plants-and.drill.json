@@ -1,0 +1,921 @@
+{
+  "id": "ref-cold-storage-ice-plants-and",
+  "title": "Cold Storage, Ice Plants, and Refrigeration Load Estimation",
+  "lesson": "Cold Storage, Ice Plants, and Refrigeration Load Estimation",
+  "subject": "Refrigeration Systems",
+  "reviewer": "Cold Storage, Ice Plants, and Refrigeration Load Estimation - Reviewer",
+  "solvingGuide": "## Spot it\n- Product chilling/freezing: check if $t_2 < t_f$ (3 stages) or $t_2 > t_f$ (sensible only).\n- Ice plant: water at $t_w$ to subcooled ice at $t_{\\text{ice}} < 0$, plus $15\\%$ to $25\\%$ losses; check metric ton ($1,000\\text{ kg}$) vs. short ton ($907.18\\text{ kg}$).\n- Full cold room: 24-hour budget ($Q_{\\text{tr}} + Q_{\\text{inf}} + Q_{\\text{prod}} + Q_{\\text{resp}} + Q_{\\text{int}}$) scaled by safety factor and daily runtime $N_{\\text{op}}$.\n- Brine loop: single-phase sensible load $\\dot{Q}_b = \\dot{m}_b c_b \\Delta t_b$ with $\\rho_b = \\text{SG} \\times 1,000\\text{ kg/m}^3$.\n\n## 3-Minute Steps\n1. Identify the load family and list every heat path (watch for intermediate stages like meltwater warming or fan motor efficiency).\n2. Convert volumes to masses using $\\rho = \\text{SG} \\times 1.0\\text{ kg/L}$ (or $1,000\\text{ kg/m}^3$) before multiplying by $c_p$.\n3. Apply the right time denominator: $86,400\\text{ s}$ for 24-hour continuous loads, $N_{\\text{op}} \\times 3,600\\text{ s}$ for sized compressor runtime, or $\\tau \\times 3,600\\text{ s}$ for batch chilling.\n4. Multiply by $(1 + f_{\\text{loss}})$ or $(1 + f_{\\text{SF}})$ and divide $\\text{kW}$ by $3.516\\text{ kW/TR}$ for tonnage.\n\n## Traps\n- Metric ton ($1,000\\text{ kg}$) vs. short ton ($907.18\\text{ kg}$) shifts ice-plant load by $10.2\\%$.\n- Dividing a 24-hour cold-room load by $24\\text{ h}$ instead of $N_{\\text{op}}$ ($16$ to $20\\text{ h}$) undersizes the plant.\n- Sign errors on negative temperatures: $[-2.2 - (-18)] = +15.8\\text{ K}$.\n- Forgetting $\\text{SG}$ on milk or brine, or stopping at $\\text{kg/s}$ when asked for $\\text{L/s}$.\n- Forgetting $\\eta_m$ on an evaporator fan motor mounted inside the cold space ($\\dot{Q}_{\\text{fan}} = P_{\\text{shaft}}/\\eta_m$).\n\n## Sanity check\n- Commercial ice plants always need $1.4$ to $2.0\\text{ TR}$ per ton of ice per day (never under $1.0\\text{ TR/ton}$).\n- In three-stage freezing, latent heat $Q_2$ is typically $65\\%$ to $75\\%$ of the total load.\n- For brines ($\\text{SG} > 1.0$), volumetric flow in $\\text{L/s}$ is slightly smaller numerically than mass flow in $\\text{kg/s}$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "CS1F1",
+          "type": "recall",
+          "ask": "Composite plane-wall transmission heat gain $\\dot{Q}_{\\text{tr}}$ and overall heat transfer coefficient $U$",
+          "reveal": "$$\\dot{Q}_{\\text{tr}} = U A (t_o - t_i), \\quad U = \\left(\\frac{1}{h_o} + \\sum_j \\frac{x_j}{k_j} + \\frac{1}{h_i}\\right)^{-1}$$ with $\\dot{Q}_{\\text{tr}}$ in W, $U$ in $\\text{W/(m}^2\\cdot\\text{K)}$, $A$ in $\\text{m}^2$, $x_j$ in m, and $k_j$ in $\\text{W/(m}\\cdot\\text{K)}$."
+        },
+        {
+          "id": "CS1F2",
+          "type": "recall",
+          "ask": "24-hour cold-room infiltration load $Q_{\\text{inf,24h}}$ by the air-change method",
+          "reveal": "$$Q_{\\text{inf,24h}} = V_{\\text{room}} \\cdot N_{\\text{ac}} \\cdot \\Delta h_{\\text{vol}}$$ where $V_{\\text{room}}$ is internal volume ($\\text{m}^3$), $N_{\\text{ac}}$ is air changes per 24 hours, and $\\Delta h_{\\text{vol}} = (h_o - h_i)/v_i$ ($\\text{kJ/m}^3$)."
+        },
+        {
+          "id": "CS1F3",
+          "type": "recall",
+          "ask": "ASHRAE correlation for average occupant heat gain $q_p$ inside a cold storage room at $t_i$ ($^\\circ\\text{C}$)",
+          "reveal": "$$q_p = 272 - 6\\,t_i \\quad (\\text{W/person})$$ Active workers release more heat as room temperature drops (e.g., $260\\text{ W}$ at $2\\,^\\circ\\text{C}$ and $392\\text{ W}$ at $-20\\,^\\circ\\text{C}$)."
+        },
+        {
+          "id": "CS1F4",
+          "type": "recall",
+          "ask": "Heat gain $\\dot{Q}_{\\text{motor}}$ from an evaporator fan motor located inside the refrigerated space vs. outside",
+          "reveal": "Motor and fan inside space: $$\\dot{Q}_{\\text{motor}} = \\frac{P_{\\text{shaft}}}{\\eta_m}$$ Motor outside wall (only shaft/fan inside): $\\dot{Q}_{\\text{motor}} = P_{\\text{shaft}}$."
+        },
+        {
+          "id": "CS1F5",
+          "type": "recall",
+          "ask": "Required refrigeration equipment capacity $\\dot{Q}_{\\text{equip}}$ (kW) from a 24-hour load $Q_{24\\text{h}}$ with safety factor $f_{\\text{SF}}$ and compressor runtime $N_{\\text{op}}$",
+          "reveal": "$$\\dot{Q}_{\\text{equip}} = \\frac{Q_{24\\text{h}} (1 + f_{\\text{SF}})}{N_{\\text{op}} \\times 3,600}$$ with $Q_{24\\text{h}}$ in kJ/day, $f_{\\text{SF}} \\approx 0.10$, and $N_{\\text{op}} = 16$ to $20\\text{ h/day}$."
+        },
+        {
+          "id": "CS1F6",
+          "type": "recall",
+          "ask": "Three-stage food product freezing heat removal $Q_{\\text{prod}}$ from $t_1 > t_f$ down to $t_2 < t_f$",
+          "reveal": "$$Q_{\\text{prod}} = m\\left[c_1(t_1 - t_f) + L + c_2(t_f - t_2)\\right]$$ where $c_1$ is specific heat above freezing, $L$ is latent heat of fusion, and $c_2$ is specific heat below freezing. Omit $L$ and $c_2$ if $t_2 > t_f$."
+        },
+        {
+          "id": "CS1F7",
+          "type": "recall",
+          "ask": "Heat absorbed per kilogram of ice $q_{\\text{ice}}$ in an ice bunker (ice at $t_{\\text{ice}} < 0\\,^\\circ\\text{C}$ draining as meltwater at $t_b > 0\\,^\\circ\\text{C}$)",
+          "reveal": "$$q_{\\text{ice}} = c_{\\text{ice}}(0 - t_{\\text{ice}}) + L_f + c_w(t_b - 0)$$ Setting $m_{\\text{ice}} q_{\\text{ice}} = Q_{\\text{load}}$ gives the required mass of ice."
+        },
+        {
+          "id": "CS1F8",
+          "type": "recall",
+          "ask": "Specific heat removed to manufacture subcooled ice at $t_{\\text{ice}} < 0\\,^\\circ\\text{C}$ from makeup water at $t_w > 0\\,^\\circ\\text{C}$",
+          "reveal": "$$q_{\\text{ice}} = 4.187(t_w - 0) + 335 + 2.093(0 - t_{\\text{ice}}) \\quad (\\text{kJ/kg})$$ Multiply by $(1 + f_{\\text{loss}})$ for tank and harvesting losses ($15\\%$ to $25\\%$)."
+        },
+        {
+          "id": "CS1F9",
+          "type": "recall",
+          "ask": "Sensible cooling load $\\dot{Q}_b$ of a circulating brine loop in SI units using volumetric flow $\\dot{V}_b$ and specific gravity $\\text{SG}$",
+          "reveal": "$$\\dot{Q}_b = \\dot{m}_b c_b (t_{b,\\text{in}} - t_{b,\\text{out}}) = (\\rho_b \\dot{V}_b)\\, c_b\\, \\Delta t_b$$ where $\\rho_b = \\text{SG} \\times 1,000\\text{ kg/m}^3 = \\text{SG} \\times 1.0\\text{ kg/L}$."
+        },
+        {
+          "id": "CS1F10",
+          "type": "recall",
+          "ask": "Tons of refrigeration (TR) conversion and ammonia mass flow rate $\\dot{m}_{\\text{ref}}$ for a combined cold storage and ice plant",
+          "reveal": "$$\\text{TR} = \\frac{\\dot{Q}\\text{ (kW)}}{3.516}, \\quad \\dot{m}_{\\text{ref}} = \\frac{\\dot{Q}_{\\text{cs}} + \\dot{Q}_{\\text{ice}}}{h_1 - h_4}$$ with $1\\text{ TR} = 3.516\\text{ kW} = 12,000\\text{ Btu/h}$ and $h_1 - h_4$ in kJ/kg."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "CS1P1",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "min": 6,
+              "max": 12,
+              "step": 1
+            },
+            "W": {
+              "min": 5,
+              "max": 9,
+              "step": 1
+            },
+            "H": {
+              "pick": [
+                3.0,
+                3.5,
+                4.0
+              ]
+            },
+            "ti": {
+              "pick": [
+                -18,
+                -20,
+                -22,
+                -25
+              ]
+            },
+            "tamb": {
+              "min": 30,
+              "max": 35,
+              "step": 1
+            },
+            "tattic": {
+              "min": 36,
+              "max": 42,
+              "step": 2
+            },
+            "tground": {
+              "min": 22,
+              "max": 26,
+              "step": 1
+            },
+            "xins": {
+              "min": 120,
+              "max": 220,
+              "step": 10
+            },
+            "k2": {
+              "pick": [
+                0.022,
+                0.024,
+                0.026
+              ]
+            }
+          },
+          "calc": {
+            "x1": "0.150",
+            "k1": "1.4",
+            "x2": "xins/1000",
+            "x3": "0.015",
+            "k3": "0.72",
+            "ho": "22",
+            "hi": "8",
+            "Rtot": "1/ho + x1/k1 + x2/k2 + x3/k3 + 1/hi",
+            "U": "1/Rtot",
+            "Awalls": "2*(L + W)*H",
+            "Aceil": "L*W",
+            "Qwalls": "U*Awalls*(tamb - ti)",
+            "Qceil": "U*Aceil*(tattic - ti)",
+            "Qfloor": "U*Aceil*(tground - ti)",
+            "Qtr_kW": "(Qwalls + Qceil + Qfloor)/1000"
+          },
+          "ensure": [
+            "L >= W",
+            "tattic > tamb",
+            "Qtr_kW > 0.5",
+            "Qtr_kW < 10"
+          ],
+          "stem": "A freezer room measuring {{L}} m by {{W}} m by {{H:1}} m high is held at {{ti}} $^\\circ\\text{C}$. Ambient air outside the walls is {{tamb}} $^\\circ\\text{C}$, the sunlit attic above the ceiling is {{tattic}} $^\\circ\\text{C}$, and the ground beneath the floor is {{tground}} $^\\circ\\text{C}$. Every surface has 150 mm concrete ($k_1 = 1.4\\text{ W/(m}\\cdot\\text{K)}$), {{xins}} mm polyurethane foam ($k_2 = {{k2:3}}\\text{ W/(m}\\cdot\\text{K)}$), and 15 mm interior cement plaster ($k_3 = 0.72\\text{ W/(m}\\cdot\\text{K)}$), with $h_o = 22\\text{ W/(m}^2\\cdot\\text{K)}$ and $h_i = 8\\text{ W/(m}^2\\cdot\\text{K)}$.",
+          "parts": [
+            {
+              "ask": "Find the overall heat transfer coefficient $U$ in $\\text{W/(m}^2\\cdot\\text{K)}$.",
+              "hint": "$R_{\\text{tot}} = 1/h_o + x_1/k_1 + x_2/k_2 + x_3/k_3 + 1/h_i$ and $U = 1/R_{\\text{tot}}$.",
+              "work": "$R_{\\text{tot}} = 1/22 + 0.150/1.4 + {{x2:3}}/{{k2:3}} + 0.015/0.72 + 1/8 = {{Rtot:4}}\\text{ m}^2\\cdot\\text{K/W}$, so $U = 1/{{Rtot:4}} = {{U:4}}\\text{ W/(m}^2\\cdot\\text{K)}$.",
+              "answers": [
+                {
+                  "label": "U",
+                  "value": "U",
+                  "unit": "W/(m^2*K)",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find the total transmission heat gain $\\dot{Q}_{\\text{tr}}$ in kW across all six surfaces.",
+              "hint": "Sum $\\dot{Q} = U A \\Delta t$ for the four walls ($A = 2(L+W)H$), ceiling ($LW$), and floor ($LW$), then divide by 1,000.",
+              "work": "$A_{\\text{walls}} = {{Awalls:1}}\\text{ m}^2$, $A_{\\text{ceil}} = A_{\\text{floor}} = {{Aceil:1}}\\text{ m}^2$; $\\dot{Q}_{\\text{tr}} = ({{Qwalls:1}} + {{Qceil:1}} + {{Qfloor:1}})/1000 = {{Qtr_kW:3}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "Q_tr",
+                  "value": "Qtr_kW",
+                  "unit": "kW",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CS1P2",
+          "type": "numeric",
+          "vars": {
+            "V": {
+              "min": 70,
+              "max": 160,
+              "step": 10
+            },
+            "A": {
+              "min": 110,
+              "max": 200,
+              "step": 10
+            },
+            "ti": {
+              "pick": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            "to": {
+              "min": 30,
+              "max": 34,
+              "step": 1
+            },
+            "U": {
+              "pick": [
+                0.22,
+                0.24,
+                0.26,
+                0.28
+              ]
+            },
+            "Nac": {
+              "min": 10,
+              "max": 14,
+              "step": 1
+            },
+            "dhv": {
+              "pick": [
+                78,
+                80,
+                82,
+                85
+              ]
+            },
+            "mprod": {
+              "min": 2000,
+              "max": 4500,
+              "step": 500
+            },
+            "t1": {
+              "min": 20,
+              "max": 26,
+              "step": 2
+            },
+            "Pfan": {
+              "pick": [
+                0.6,
+                0.75,
+                0.9,
+                1.1
+              ]
+            },
+            "Nop": {
+              "pick": [
+                16,
+                18,
+                20
+              ]
+            }
+          },
+          "calc": {
+            "Qtr24": "U*A*(to - ti)*86.4",
+            "Qinf24": "V*Nac*dhv",
+            "Qprod24": "mprod*3.65*(t1 - ti)",
+            "Qresp24": "12000*0.015*86.4",
+            "Qlight24": "0.400*8*3600",
+            "qp": "272 - 6*ti",
+            "Qpeople24": "2*(qp/1000)*4*3600",
+            "Qfan24": "(Pfan/0.80)*24*3600",
+            "Qsub24": "Qtr24 + Qinf24 + Qprod24 + Qresp24 + Qlight24 + Qpeople24 + Qfan24",
+            "Qdes24": "1.10*Qsub24",
+            "Qequip": "Qdes24/(Nop*3600)",
+            "TR": "Qequip/3.516"
+          },
+          "ensure": [
+            "Qequip > 3",
+            "Qequip < 25"
+          ],
+          "stem": "A walk-in apple cooler ($V = {{V}}\\text{ m}^3$, total surface area $A = {{A}}\\text{ m}^2$, $U = {{U:2}}\\text{ W/(m}^2\\cdot\\text{K)}$) is held at {{ti}} $^\\circ\\text{C}$ against {{to}} $^\\circ\\text{C}$ ambient air. Daily infiltration is {{Nac}} air changes/day with $\\Delta h_{\\text{vol}} = {{dhv}}\\text{ kJ/m}^3$. Incoming apples are {{mprod}} kg/day cooled from {{t1}} $^\\circ\\text{C}$ to {{ti}} $^\\circ\\text{C}$ ($c_p = 3.65\\text{ kJ/(kg}\\cdot\\text{K)}$), and 12,000 kg of stored apples respire at $0.015\\text{ W/kg}$. Internal loads are 400 W of LED lights on 8 h/day, 2 workers inside 4 h/day ($q_p = 272 - 6\\,t_i\\text{ W/person}$), and an inside evaporator fan motor with {{Pfan:2}} kW shaft power ($\\eta_m = 0.80$) running 24 h/day. Size the plant for {{Nop}} h/day operation with a 10% safety factor.",
+          "parts": [
+            {
+              "ask": "Find the 24-hour design heat load $Q_{\\text{design,24h}}$ (including the 10% safety factor) in kJ/day.",
+              "hint": "Convert transmission W to kJ/day by multiplying by 86.4, add infiltration, product chilling, respiration, lights, workers, and fan motor ($P_{\\text{shaft}}/\\eta_m$), then multiply by 1.10.",
+              "work": "$Q_{\\text{sub,24h}} = {{Qtr24:0}} + {{Qinf24:0}} + {{Qprod24:0}} + {{Qresp24:0}} + {{Qlight24:0}} + {{Qpeople24:0}} + {{Qfan24:0}} = {{Qsub24:0}}\\text{ kJ/day}$; $Q_{\\text{design,24h}} = 1.10({{Qsub24:0}}) = {{Qdes24:0}}\\text{ kJ/day}$.",
+              "answers": [
+                {
+                  "label": "Q_design,24h",
+                  "value": "Qdes24",
+                  "unit": "kJ/day",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Find the required equipment capacity in kW and TR.",
+              "hint": "$\\dot{Q}_{\\text{equip}} = Q_{\\text{design,24h}} / (N_{\\text{op}} \\times 3,600)$ and $\\text{TR} = \\dot{Q}_{\\text{equip}} / 3.516$.",
+              "work": "$\\dot{Q}_{\\text{equip}} = {{Qdes24:0}}/({{Nop}} \\times 3600) = {{Qequip:2}}\\text{ kW}$; $\\text{TR} = {{Qequip:2}}/3.516 = {{TR:2}}\\text{ TR}$.",
+              "answers": [
+                {
+                  "label": "Q_equip",
+                  "value": "Qequip",
+                  "unit": "kW",
+                  "dp": 2
+                },
+                {
+                  "label": "Capacity",
+                  "value": "TR",
+                  "unit": "TR",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CS1P3",
+          "type": "numeric",
+          "vars": {
+            "m": {
+              "min": 100,
+              "max": 600,
+              "step": 25
+            },
+            "t1": {
+              "min": 6,
+              "max": 22,
+              "step": 2
+            },
+            "t2": {
+              "pick": [
+                -15,
+                -16,
+                -18,
+                -20,
+                -22
+              ]
+            },
+            "tau": {
+              "pick": [
+                8,
+                10,
+                12,
+                16
+              ]
+            }
+          },
+          "calc": {
+            "tf": "-2.2",
+            "c1": "3.23",
+            "c2": "1.68",
+            "L": "233",
+            "Q1": "m*c1*(t1 - tf)",
+            "Q2": "m*L",
+            "Q3": "m*c2*(tf - t2)",
+            "Qtot": "Q1 + Q2 + Q3",
+            "Qrate": "Qtot/(tau*3600)"
+          },
+          "ensure": [
+            "Qtot > 20000",
+            "Qrate > 0.5"
+          ],
+          "stem": "A blast freezer cools and freezes {{m}} kg of lean beef from {{t1}} $^\\circ\\text{C}$ down to {{t2}} $^\\circ\\text{C}$ in {{tau}} hours. Use $t_f = -2.2\\,^\\circ\\text{C}$, $c_1 = 3.23\\text{ kJ/(kg}\\cdot\\text{K)}$, $c_2 = 1.68\\text{ kJ/(kg}\\cdot\\text{K)}$, and $L = 233\\text{ kJ/kg}$.",
+          "parts": [
+            {
+              "ask": "Find the total heat removed $Q$ in kJ.",
+              "hint": "$Q = m[c_1(t_1 - t_f) + L + c_2(t_f - t_2)]$. Watch the minus signs on $t_f$ and $t_2$.",
+              "work": "$Q_1 = {{Q1:1}}\\text{ kJ}$, $Q_2 = {{Q2:1}}\\text{ kJ}$, $Q_3 = {{Q3:1}}\\text{ kJ}$, so $Q = {{Qtot:1}}\\text{ kJ}$.",
+              "answers": [
+                {
+                  "label": "Q",
+                  "value": "Qtot",
+                  "unit": "kJ",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the average product cooling load $\\dot{Q}$ in kW.",
+              "hint": "$\\dot{Q} = Q / (\\tau \\times 3,600)$.",
+              "work": "$\\dot{Q} = {{Qtot:1}}/({{tau}} \\times 3600) = {{Qrate:2}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "Q_dot",
+                  "value": "Qrate",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CS1P4",
+          "type": "numeric",
+          "vars": {
+            "V": {
+              "min": 10000,
+              "max": 35000,
+              "step": 2500
+            },
+            "t1": {
+              "min": 24,
+              "max": 32,
+              "step": 1
+            },
+            "t2": {
+              "pick": [
+                2,
+                3,
+                4
+              ]
+            },
+            "tau": {
+              "pick": [
+                4,
+                5,
+                6,
+                8
+              ]
+            },
+            "SG": {
+              "pick": [
+                1.03,
+                1.04,
+                1.05
+              ]
+            },
+            "lossPct": {
+              "pick": [
+                10,
+                12,
+                15
+              ]
+            }
+          },
+          "calc": {
+            "cp": "3.9",
+            "m": "V*SG",
+            "Qnet": "m*cp*(t1 - t2)/(tau*3600)",
+            "Qtot": "Qnet*(1 + lossPct/100)",
+            "TR": "Qtot/3.516"
+          },
+          "ensure": [
+            "Qtot > 20",
+            "TR < 150"
+          ],
+          "stem": "A dairy plant chills {{V}} L of milk ($\\text{SG} = {{SG:2}}$, $c_p = 3.9\\text{ kJ/(kg}\\cdot\\text{K)}$) from {{t1}} $^\\circ\\text{C}$ to {{t2}} $^\\circ\\text{C}$ in {{tau}} hours, allowing {{lossPct}}% for miscellaneous losses.",
+          "parts": [
+            {
+              "ask": "Find the total required refrigeration load $\\dot{Q}_{\\text{tot}}$ in kW.",
+              "hint": "First find mass $m = V \\times \\text{SG}$ (kg), compute sensible cooling rate $\\dot{Q}_{\\text{net}} = m c_p (t_1 - t_2)/(\\tau \\times 3,600)$, then multiply by $(1 + \\text{loss fraction})$.",
+              "work": "$m = {{V}}({{SG:2}}) = {{m:0}}\\text{ kg}$; $\\dot{Q}_{\\text{net}} = {{Qnet:2}}\\text{ kW}$; $\\dot{Q}_{\\text{tot}} = (1 + {{lossPct}}/100)({{Qnet:2}}) = {{Qtot:2}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "Q_tot",
+                  "value": "Qtot",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Convert the required capacity to tons of refrigeration (TR).",
+              "hint": "$\\text{TR} = \\dot{Q}_{\\text{tot}} / 3.516$.",
+              "work": "$\\text{TR} = {{Qtot:2}}/3.516 = {{TR:2}}\\text{ TR}$.",
+              "answers": [
+                {
+                  "label": "Capacity",
+                  "value": "TR",
+                  "unit": "TR",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CS1P5",
+          "type": "numeric",
+          "vars": {
+            "mveg": {
+              "min": 80,
+              "max": 240,
+              "step": 10
+            },
+            "t1": {
+              "min": 24,
+              "max": 32,
+              "step": 1
+            },
+            "tb": {
+              "min": 5,
+              "max": 9,
+              "step": 1
+            },
+            "tice": {
+              "pick": [
+                -2,
+                -4,
+                -6,
+                -8
+              ]
+            },
+            "wallPct": {
+              "pick": [
+                20,
+                25,
+                30,
+                35
+              ]
+            }
+          },
+          "calc": {
+            "cveg": "3.35",
+            "cice": "1.9387",
+            "Lf": "335",
+            "cw": "4.2292",
+            "qice": "cice*(0 - tice) + Lf + cw*(tb - 0)",
+            "Qload": "(1 + wallPct/100)*mveg*cveg*(t1 - tb)",
+            "mice": "Qload/qice"
+          },
+          "ensure": [
+            "mice > 10",
+            "mice < 150"
+          ],
+          "stem": "Ice entering at {{tice}} $^\\circ\\text{C}$ cools {{mveg}} kg of vegetables ($c_{\\text{veg}} = 3.35\\text{ kJ/(kg}\\cdot\\text{K)}$) from {{t1}} $^\\circ\\text{C}$ to an average ice-bunker temperature of {{tb}} $^\\circ\\text{C}$ (also the meltwater drain temperature). Wall heat gain equals {{wallPct}}% of the vegetable cooling load. Use $c_{\\text{ice}} = 1.9387\\text{ kJ/(kg}\\cdot\\text{K)}$, $L_f = 335\\text{ kJ/kg}$, and $c_w = 4.2292\\text{ kJ/(kg}\\cdot\\text{K)}$.",
+          "parts": [
+            {
+              "ask": "Find the heat absorbed per kilogram of ice $q_{\\text{ice}}$ in kJ/kg.",
+              "hint": "$q_{\\text{ice}} = c_{\\text{ice}}(0 - t_{\\text{ice}}) + L_f + c_w(t_b - 0)$.",
+              "work": "$q_{\\text{ice}} = 1.9387(0 - ({{tice}})) + 335 + 4.2292({{tb}}) = {{qice:2}}\\text{ kJ/kg}$.",
+              "answers": [
+                {
+                  "label": "q_ice",
+                  "value": "qice",
+                  "unit": "kJ/kg",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the required mass of ice $m_{\\text{ice}}$ in kg.",
+              "hint": "$Q_{\\text{load}} = (1 + \\text{wall fraction}) m_{\\text{veg}} c_{\\text{veg}} (t_1 - t_b)$ and $m_{\\text{ice}} = Q_{\\text{load}} / q_{\\text{ice}}$.",
+              "work": "$Q_{\\text{load}} = {{Qload:1}}\\text{ kJ}$, so $m_{\\text{ice}} = {{Qload:1}}/{{qice:2}} = {{mice:2}}\\text{ kg}$.",
+              "answers": [
+                {
+                  "label": "m_ice",
+                  "value": "mice",
+                  "unit": "kg",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CS1P6",
+          "type": "numeric",
+          "vars": {
+            "mice": {
+              "min": 4000,
+              "max": 12000,
+              "step": 1000
+            },
+            "tw": {
+              "min": 22,
+              "max": 30,
+              "step": 1
+            },
+            "tice": {
+              "pick": [
+                -8,
+                -10,
+                -12
+              ]
+            },
+            "tau": {
+              "pick": [
+                18,
+                20,
+                24
+              ]
+            },
+            "lossPct": {
+              "pick": [
+                15,
+                20,
+                25
+              ]
+            }
+          },
+          "calc": {
+            "h1": "1437.2",
+            "h2": "1735.0",
+            "h4": "366.1",
+            "qtheo": "4.187*tw + 335 + 2.094*(0 - tice)",
+            "qact": "qtheo*(1 + lossPct/100)",
+            "Qe": "mice*qact/(tau*3600)",
+            "TR": "Qe/3.516",
+            "mref": "Qe/(h1 - h4)",
+            "Wc": "mref*(h2 - h1)"
+          },
+          "ensure": [
+            "Qe > 20",
+            "Qe < 150"
+          ],
+          "stem": "An ammonia simple saturation cycle ($h_1 = 1,437.2\\text{ kJ/kg}$, $h_2 = 1,735.0\\text{ kJ/kg}$, $h_3 = h_4 = 366.1\\text{ kJ/kg}$) drives a commercial ice plant that manufactures {{mice}} kg of ice at {{tice}} $^\\circ\\text{C}$ from {{tw}} $^\\circ\\text{C}$ water in {{tau}} hours, with {{lossPct}}% miscellaneous losses. Use $c_w = 4.187\\text{ kJ/(kg}\\cdot\\text{K)}$, $L_f = 335\\text{ kJ/kg}$, and $c_{\\text{ice}} = 2.094\\text{ kJ/(kg}\\cdot\\text{K)}$.",
+          "parts": [
+            {
+              "ask": "Find the required evaporator load $\\dot{Q}_e$ in kW and TR.",
+              "hint": "$q_{\\text{act}} = (1 + f_{\\text{loss}})[4.187 t_w + 335 + 2.094(0 - t_{\\text{ice}})]$, then $\\dot{Q}_e = m_{\\text{ice}} q_{\\text{act}}/(\\tau \\times 3,600)$.",
+              "work": "$q_{\\text{theo}} = {{qtheo:2}}\\text{ kJ/kg}$, $q_{\\text{act}} = {{qact:2}}\\text{ kJ/kg}$; $\\dot{Q}_e = {{Qe:2}}\\text{ kW} = {{TR:2}}\\text{ TR}$.",
+              "answers": [
+                {
+                  "label": "Q_e",
+                  "value": "Qe",
+                  "unit": "kW",
+                  "dp": 2
+                },
+                {
+                  "label": "Capacity",
+                  "value": "TR",
+                  "unit": "TR",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the ammonia mass flow rate $\\dot{m}$ (kg/s) and isentropic compressor power $W_c$ (kW).",
+              "hint": "$\\dot{m} = \\dot{Q}_e / (h_1 - h_4)$ and $W_c = \\dot{m}(h_2 - h_1)$.",
+              "work": "$\\dot{m} = {{Qe:2}}/(1437.2 - 366.1) = {{mref:4}}\\text{ kg/s}$; $W_c = {{mref:4}}(1735.0 - 1437.2) = {{Wc:2}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "m_dot",
+                  "value": "mref",
+                  "unit": "kg/s",
+                  "dp": 4
+                },
+                {
+                  "label": "W_c",
+                  "value": "Wc",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CS1P7",
+          "type": "numeric",
+          "vars": {
+            "mtons": {
+              "min": 100,
+              "max": 300,
+              "step": 25
+            },
+            "t1": {
+              "min": 34,
+              "max": 42,
+              "step": 2
+            },
+            "t2": {
+              "pick": [
+                3,
+                4,
+                5,
+                6
+              ]
+            },
+            "tau": {
+              "pick": [
+                12,
+                16,
+                18,
+                20
+              ]
+            },
+            "dtb": {
+              "pick": [
+                2.5,
+                3.0,
+                3.5,
+                4.0
+              ]
+            },
+            "SGb": {
+              "pick": [
+                1.05,
+                1.08,
+                1.1,
+                1.15
+              ]
+            }
+          },
+          "calc": {
+            "cbeef": "3.14",
+            "cb": "3.76",
+            "Qbeef": "(mtons*1000)*cbeef*(t1 - t2)/(tau*3600)",
+            "mb": "Qbeef/(cb*dtb)",
+            "Vb": "mb/SGb"
+          },
+          "ensure": [
+            "Qbeef > 100",
+            "mb > 5"
+          ],
+          "stem": "A meat-packing plant uses cold salt brine ($c_b = 3.76\\text{ kJ/(kg}\\cdot\\text{K)}$, $\\text{SG}_b = {{SGb:2}}$) with a {{dtb:1}} K temperature rise to chill {{mtons}} metric tons of beef ($c_{\\text{beef}} = 3.14\\text{ kJ/(kg}\\cdot\\text{K)}$) from {{t1}} $^\\circ\\text{C}$ to {{t2}} $^\\circ\\text{C}$ in {{tau}} hours.",
+          "parts": [
+            {
+              "ask": "Find the beef chilling load $\\dot{Q}_{\\text{beef}}$ in kW.",
+              "hint": "Convert metric tons to kg ($\\times 1,000$), then $\\dot{Q}_{\\text{beef}} = m c_{\\text{beef}} (t_1 - t_2)/(\\tau \\times 3,600)$.",
+              "work": "$\\dot{Q}_{\\text{beef}} = ({{mtons}} \\times 1000)(3.14)({{t1}} - {{t2}})/({{tau}} \\times 3600) = {{Qbeef:2}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "Q_beef",
+                  "value": "Qbeef",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the required brine mass flow rate $\\dot{m}_b$ (kg/s) and volumetric flow rate $\\dot{V}_b$ (L/s).",
+              "hint": "$\\dot{m}_b = \\dot{Q}_{\\text{beef}}/(c_b \\Delta t_b)$ and $\\dot{V}_b = \\dot{m}_b / \\rho_b$ where $\\rho_b = \\text{SG}_b \\times 1.0\\text{ kg/L}$.",
+              "work": "$\\dot{m}_b = {{Qbeef:2}}/(3.76 \\times {{dtb:1}}) = {{mb:2}}\\text{ kg/s}$; $\\dot{V}_b = {{mb:2}}/{{SGb:2}} = {{Vb:2}}\\text{ L/s}$.",
+              "answers": [
+                {
+                  "label": "m_b",
+                  "value": "mb",
+                  "unit": "kg/s",
+                  "dp": 2
+                },
+                {
+                  "label": "V_b",
+                  "value": "Vb",
+                  "unit": "L/s",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CS1P8",
+          "type": "numeric",
+          "vars": {
+            "m": {
+              "min": 80,
+              "max": 200,
+              "step": 10
+            },
+            "t1": {
+              "min": 16,
+              "max": 26,
+              "step": 2
+            },
+            "t2": {
+              "pick": [
+                -16,
+                -18,
+                -20,
+                -22
+              ]
+            },
+            "tf_true": {
+              "min": -3.2,
+              "max": -1.0,
+              "step": 0.2
+            }
+          },
+          "calc": {
+            "c1": "3.23",
+            "c2": "1.68",
+            "L": "233",
+            "Qgiven": "round(m*(c1*(t1 - tf_true) + L + c2*(tf_true - t2)), 0)",
+            "tf": "(c1*t1 + L - c2*t2 - Qgiven/m)/(c1 - c2)"
+          },
+          "ensure": [
+            "tf < -0.5",
+            "tf > -5.0"
+          ],
+          "stem": "In a freezing test, removing {{Qgiven:0}} kJ of total heat cools and freezes {{m}} kg of meat from {{t1}} $^\\circ\\text{C}$ down to {{t2}} $^\\circ\\text{C}$. Given $c_1 = 3.23\\text{ kJ/(kg}\\cdot\\text{K)}$ above freezing, $c_2 = 1.68\\text{ kJ/(kg}\\cdot\\text{K)}$ below freezing, and $L = 233\\text{ kJ/kg}$.",
+          "parts": [
+            {
+              "ask": "Solve for the freezing temperature $t_f$ in $^\\circ\\text{C}$ (include the minus sign).",
+              "hint": "Expand $Q/m = c_1(t_1 - t_f) + L + c_2(t_f - t_2)$ and isolate $t_f$: $t_f = (c_1 t_1 + L - c_2 t_2 - Q/m)/(c_1 - c_2)$.",
+              "work": "$t_f = [3.23({{t1}}) + 233 - 1.68({{t2}}) - {{Qgiven:0}}/{{m}}]/(3.23 - 1.68) = {{tf:2}}\\,^\\circ\\text{C}$.",
+              "answers": [
+                {
+                  "label": "t_f",
+                  "value": "tf",
+                  "unit": "degC",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "CS1T1",
+          "type": "recall",
+          "ask": "Transmission load ($Q_{\\text{tr}}$) and sun-effect temperature allowance",
+          "reveal": "Steady conduction and convection heat gain across walls, ceiling, and floor ($\\dot{Q}_{\\text{tr}} = UA\\Delta t$). Direct sunlight adds roughly $4$ to $6\\,^\\circ\\text{C}$ to $t_o$ for dark walls and $8$ to $11\\,^\\circ\\text{C}$ for flat dark roofs."
+        },
+        {
+          "id": "CS1T2",
+          "type": "recall",
+          "ask": "Closed-cell cold-storage insulation materials and typical thicknesses for coolers vs. freezers",
+          "reveal": "Rigid polyurethane foam (PUF, $k = 0.022$ to $0.026\\text{ W/(m}\\cdot\\text{K)}$), XPS ($0.028$ to $0.034$), EPS ($0.035$ to $0.040$), and corkboard ($0.040$ to $0.045$). Coolers ($0$ to $4\\,^\\circ\\text{C}$) use $75$ to $100\\text{ mm}$ PUF; freezers ($-18$ to $-25\\,^\\circ\\text{C}$) use $150$ to $200\\text{ mm}$."
+        },
+        {
+          "id": "CS1T3",
+          "type": "recall",
+          "ask": "Vapor barrier (purpose and placement rule)",
+          "reveal": "An impermeable layer (metal facing, polyethylene sheet, or bituminous mastic) installed on the warm (exterior) side of cold-storage insulation so humid outdoor air cannot diffuse in, condense at the dew point, and freeze."
+        },
+        {
+          "id": "CS1T4",
+          "type": "recall",
+          "ask": "Frost heave (cause and prevention)",
+          "reveal": "Lifting and cracking of freezer floor slabs caused by subsoil groundwater freezing into expanding ice lenses beneath the floor. Prevented by under-floor warm glycol or electric heating pipes, ventilated air ducts, or a raised crawl space."
+        },
+        {
+          "id": "CS1T5",
+          "type": "recall",
+          "ask": "Infiltration (air-change) load and doorway mitigation devices",
+          "reveal": "Sensible and latent heat carried into a cold room by warm, humid air rushing through open doors and cracks. Reduced using PVC strip curtains, high-speed doors, air curtains, or a refrigerated anteroom (vestibule)."
+        },
+        {
+          "id": "CS1T6",
+          "type": "recall",
+          "ask": "Heat of respiration",
+          "reveal": "Metabolic heat released by living fresh fruits and vegetables as they consume oxygen and oxidize stored sugars into $\\text{CO}_2$ and water; it rises steeply with temperature. Meat, dairy, and frozen foods have zero respiration heat."
+        },
+        {
+          "id": "CS1T7",
+          "type": "recall",
+          "ask": "Freezer burn and chilled-produce humidity target",
+          "reveal": "Freezer burn is surface dehydration and discoloration of frozen food when surface ice sublimes into dry room air. Chilled produce and unpackaged meat are held at $85\\%$ to $95\\%$ RH to prevent moisture loss and shrinkage."
+        },
+        {
+          "id": "CS1T8",
+          "type": "recall",
+          "ask": "Three industrial commercial ice-making systems",
+          "reveal": "Can (block) ice plant (galvanized cans in $-10$ to $-12\\,^\\circ\\text{C}$ brine, $24$ to $48\\text{ h}$ freeze, warm-water dip tank), flake ice machine (water sprayed on a refrigerated rotating drum and scraped at $1.5$ to $3\\text{ mm}$), and tube/plate ice maker (water frozen on vertical evaporator tubes/plates and harvested by hot-gas defrost)."
+        },
+        {
+          "id": "CS1T9",
+          "type": "recall",
+          "ask": "Indirect refrigeration system (brine loop)",
+          "reveal": "A system where the primary refrigerant stays in the machine room to chill a liquid secondary refrigerant (brine) pumped to cold rooms or tanks. It isolates toxic $\\text{NH}_3$ from occupied areas at the cost of a $5$ to $8\\,^\\circ\\text{C}$ approach (lower COP) and pump heat load."
+        },
+        {
+          "id": "CS1T10",
+          "type": "recall",
+          "ask": "Eutectic point and eutectic limits of $\\text{NaCl}$ and $\\text{CaCl}_2$ brines",
+          "reveal": "The unique salt concentration giving the lowest freezing temperature. $\\text{NaCl}$ reaches its eutectic at $23.3\\%$ mass ($-21.1\\,^\\circ\\text{C}$); $\\text{CaCl}_2$ reaches its eutectic at $29.9\\%$ mass ($-55.0\\,^\\circ\\text{C}$)."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "CS1C1",
+          "type": "recall",
+          "ask": "Why do designers divide a cold room's 24-hour design load by $16$ to $20\\text{ h/day}$ instead of $24\\text{ h/day}$ when sizing the compressor?",
+          "reveal": "Compressors need off-cycle time for coil defrosting, maintenance, and peak pull-down margin. Dividing by 24 hours undersizes the refrigeration plant."
+        },
+        {
+          "id": "CS1C2",
+          "type": "recall",
+          "ask": "What happens over time if a contractor installs the vapor barrier on the cold interior side of a freezer wall instead of the warm exterior side?",
+          "reveal": "Humid outside air diffuses into the insulation, condenses at the dew point, and freezes inside the wall because the interior barrier traps it. Waterlogged and iced foam loses thermal resistance and can buckle the panels."
+        },
+        {
+          "id": "CS1C3",
+          "type": "recall",
+          "ask": "Why does a commercial ice plant require $1.5$ to $2.0\\text{ TR}$ per ton of ice per day instead of $1.0\\text{ TR}$?",
+          "reveal": "One TR only covers latent freezing of 1 short ton of $0\\,^\\circ\\text{C}$ water to $0\\,^\\circ\\text{C}$ ice in 24 hours. Real plants must also cool warm makeup water ($22$ to $30\\,^\\circ\\text{C}$), subcool ice to $-8$ to $-12\\,^\\circ\\text{C}$, and absorb $15\\%$ to $25\\%$ tank and harvesting losses."
+        },
+        {
+          "id": "CS1C4",
+          "type": "recall",
+          "ask": "How does a metric ton compare to a short ton in ice-plant board problems?",
+          "reveal": "A metric ton (tonne) is $1,000\\text{ kg}$, while a short ton is $2,000\\text{ lb} = 907.18\\text{ kg}$. For the same nominal tonnage, a metric-ton ice plant requires about $10.2\\%$ higher refrigeration capacity."
+        },
+        {
+          "id": "CS1C5",
+          "type": "recall",
+          "ask": "What is the purpose of bubbling low-pressure oil-free air into galvanized ice cans during block-ice freezing?",
+          "reveal": "Air agitation sweeps dissolved air bubbles and concentrated mineral impurities away from the inward-advancing freezing front, preventing an opaque, brittle white core and producing clear, dense crystal ice."
+        },
+        {
+          "id": "CS1C6",
+          "type": "recall",
+          "ask": "Why does mixing a $\\text{CaCl}_2$ brine above $29.9\\%$ concentration backfire in a brine cooler?",
+          "reveal": "Past the $29.9\\%$ eutectic point, the crystallization temperature rises steeply and solid salt precipitates out first, risking plugged evaporator tubes while also lowering specific heat $c_b$ and raising viscosity and pump power."
+        },
+        {
+          "id": "CS1C7",
+          "type": "recall",
+          "ask": "Why is $\\text{CaCl}_2$ brine never used in direct-contact food chilling, and what secondary refrigerants are used instead?",
+          "reveal": "$\\text{CaCl}_2$ is bitter and inedible, so it is restricted to indirect tanks and coils. Direct-contact or food-zone loops use food-grade $\\text{NaCl}$ brine (down to about $-18\\,^\\circ\\text{C}$) or propylene glycol."
+        },
+        {
+          "id": "CS1C8",
+          "type": "recall",
+          "ask": "Why must evaporator fan shaft power be divided by motor efficiency ($P_{\\text{shaft}}/\\eta_m$) when calculating internal room heat load?",
+          "reveal": "When the electric motor sits inside the refrigerated airstream, both the shaft work (dissipated as air friction) and the motor's electrical heat losses enter the cold space, so total electrical input becomes cooling load."
+        }
+      ]
+    }
+  ]
+}

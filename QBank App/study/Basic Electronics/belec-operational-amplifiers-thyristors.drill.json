@@ -1,0 +1,994 @@
+{
+  "id": "belec-operational-amplifiers-thyristors",
+  "title": "Operational Amplifiers, Thyristors (SCR and TRIAC), and Digital Logic Gates",
+  "lesson": "Operational Amplifiers, Thyristors (SCR and TRIAC), and Digital Logic Gates",
+  "subject": "Basic Electronics",
+  "reviewer": "Operational Amplifiers, Thyristors (SCR and TRIAC), and Digital Logic Gates - Reviewer",
+  "solvingGuide": "## Spot it\n- Op-amp triangle with feedback to $-$ (linear gain, summer, INA, integrator) or $+$ (Schmitt trigger), plus optional $\\pm V_{\\text{sat}}$, GBW, slew rate, or CMRR.\n- SCR, TRIAC, DIAC, or UJT with DC latching/holding limits ($I_L, I_H$) or AC phase-angle firing ($\\alpha, \\theta$).\n- Digital logic gates, TTL/CMOS voltage levels, Boolean/K-map reduction, adders, flip-flops, or MOD-$N$ counters.\n\n## 3-Minute Steps\n1. **Op-amp circuits:** Confirm negative feedback ($v_- = v_+$, $i_- = 0$), compute gain ($-R_f/R_1$, $1+R_f/R_1$, or $-R_f\\sum v_i/R_i$), and check $|v_{\\text{out}}| \\le V_{\\text{sat}}$. For limits, use $f_{3\\text{dB}} = \\text{GBW}/|A_{CL}|$, $f_{\\max} = \\text{SR}/(2\\pi V_p)$, and $\\text{CMRR}_{\\text{dB}} = 20\\log_{10}(A_d/A_{cm})$.\n2. **Thyristors and UJT:** For DC SCR, find $I_A = (V_S - V_{AK})/R_L$ and check $I_A \\ge I_L$ (latch) and $I_A \\ge I_H$ (hold). For AC phase control, convert $V_m = \\sqrt{2}V_{\\text{rms}}$ and $\\alpha = 180^\\circ - \\theta$, then compute $V_{\\text{dc}}$ and $V_{\\text{rms}}$ (with $\\alpha$ in radians inside the radical). For UJT, compute $V_P = \\eta V_{BB} + 0.7\\text{ V}$ and $T = R_E C \\ln(1/(1-\\eta))$.\n3. **Digital logic and counters:** Apply De Morgan (break the bar, change the sign), use Gray code ($00, 01, 11, 10$) on K-maps, pick smallest $n$ with $2^n \\ge N$ for MOD-$N$ counters, decode state $N$ for reset, and set $f_{\\text{out}} = f_{\\text{clk}}/N$.\n\n## Traps\n- Never use virtual short when feedback goes to the $+$ pin (Schmitt trigger) or when the output clips at $\\pm V_{\\text{sat}}$.\n- Never drop $+1$ in non-inverting gain $1 + R_f/R_1$, and never use $10\\log_{10}$ instead of $20\\log_{10}$ for CMRR.\n- In $f_{\\max} = \\text{SR}/(2\\pi V_p)$, use peak voltage $V_p$ (not $V_{\\text{pp}}$ or $V_{\\text{rms}}$) and convert $\\text{SR}$ to $\\text{V/s}$.\n- Always remember $I_L > I_H$, use radians for $(\\pi - \\alpha)$ in phase-control $V_{\\text{rms}}$, and decode state $N$ (not $N-1$) to reset a MOD-$N$ counter.\n\n## Sanity check\n- Non-inverting gain is always $\\ge +1$; at $\\alpha = 90^\\circ$, TRIAC power is $50\\%$ of full AC power; every added flip-flop doubles the maximum modulus and halves the MSB frequency.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "OTD1F1",
+          "type": "recall",
+          "ask": "Exact closed-loop voltage gain $A_{CL}$ of a negative-feedback op-amp with open-loop gain $A_{OL}$ and feedback factor $\\beta$",
+          "reveal": "$$A_{CL} = \\frac{A_{OL}}{1 + A_{OL}\\beta}$$ When $A_{OL}\\beta \\gg 1$, this simplifies to $A_{CL} \\approx 1/\\beta$."
+        },
+        {
+          "id": "OTD1F2",
+          "type": "recall",
+          "ask": "Ideal inverting amplifier voltage gain $A_v$, output voltage $v_{\\text{out}}$, and input resistance $R_{\\text{in}}$",
+          "reveal": "$$A_v = -\\frac{R_f}{R_1}, \\qquad v_{\\text{out}} = -\\frac{R_f}{R_1}\\,v_{\\text{in}}, \\qquad R_{\\text{in}} = R_1$$ The minus sign indicates a $180^\\circ$ phase inversion."
+        },
+        {
+          "id": "OTD1F3",
+          "type": "recall",
+          "ask": "Ideal non-inverting amplifier voltage gain $A_v$, input resistance $R_{\\text{in}}$, and voltage follower output",
+          "reveal": "$$A_v = 1 + \\frac{R_f}{R_1}, \\qquad R_{\\text{in}} \\to \\infty$$ Setting $R_f = 0$ and $R_1 \\to \\infty$ gives the unity-gain voltage follower $v_{\\text{out}} = v_{\\text{in}}$ ($A_v = +1$)."
+        },
+        {
+          "id": "OTD1F4",
+          "type": "recall",
+          "ask": "Inverting summing amplifier output voltage and matched difference amplifier output voltage",
+          "reveal": "Summer: $$v_{\\text{out}} = -R_f\\left(\\frac{v_1}{R_1} + \\frac{v_2}{R_2} + \\dots + \\frac{v_n}{R_n}\\right)$$ Matched difference amplifier ($R_2/R_1 = R_4/R_3$): $$v_{\\text{out}} = \\frac{R_2}{R_1}(v_2 - v_1)$$"
+        },
+        {
+          "id": "OTD1F5",
+          "type": "recall",
+          "ask": "Overall differential voltage gain $A_v$ of a three-op-amp instrumentation amplifier (INA)",
+          "reveal": "$$A_v = \\left(1 + \\frac{2R_1}{R_{\\text{gain}}}\\right)\\left(\\frac{R_3}{R_2}\\right)$$ where $R_1$ is the matched input-stage feedback resistor, $R_{\\text{gain}}$ sets the gain, and $R_3/R_2$ is the subtractor ratio."
+        },
+        {
+          "id": "OTD1F6",
+          "type": "recall",
+          "ask": "Ideal inverting op-amp integrator and inverting differentiator output voltage equations",
+          "reveal": "Integrator: $$v_{\\text{out}}(t) = -\\frac{1}{R_1 C}\\int_0^t v_{\\text{in}}(\\tau)\\,d\\tau + v_{\\text{out}}(0)$$ Differentiator: $$v_{\\text{out}}(t) = -R_f C\\,\\frac{dv_{\\text{in}}(t)}{dt}$$"
+        },
+        {
+          "id": "OTD1F7",
+          "type": "recall",
+          "ask": "Symmetric Schmitt trigger thresholds ($V_{\\text{UTP}}, V_{\\text{LTP}}$) and hysteresis width ($V_H$) for inverting and non-inverting forms",
+          "reveal": "Inverting: $$V_{\\text{UTP}} = +\\frac{R_1}{R_1 + R_2}V_{\\text{sat}}, \\qquad V_{\\text{LTP}} = -V_{\\text{UTP}}$$ Non-inverting ($R_2 > R_1$): $$V_{\\text{UTP}} = +\\frac{R_1}{R_2}V_{\\text{sat}}, \\qquad V_{\\text{LTP}} = -V_{\\text{UTP}}$$ Hysteresis width in both: $V_H = V_{\\text{UTP}} - V_{\\text{LTP}}$."
+        },
+        {
+          "id": "OTD1F8",
+          "type": "recall",
+          "ask": "Practical op-amp CMRR (linear and dB), gain-bandwidth product (GBW), and slew-rate full-power bandwidth ($f_{\\max}$)",
+          "reveal": "$$\\text{CMRR} = \\frac{A_d}{A_{cm}}, \\qquad \\text{CMRR}_{\\text{dB}} = 20\\log_{10}\\left(\\frac{A_d}{A_{cm}}\\right)$$ $$|A_{CL}|\\cdot f_{3\\text{dB}} = \\text{GBW}, \\qquad f_{\\max} = \\frac{\\text{SR}}{2\\pi V_p}$$ with $\\text{SR}$ in $\\text{V/s}$ and $V_p$ as peak output voltage."
+        },
+        {
+          "id": "OTD1F9",
+          "type": "recall",
+          "ask": "Op-amp DC output offset voltage due to $V_{IO}$ and ideal bias-compensation resistor $R_{\\text{comp}}$",
+          "reveal": "$$V_{\\text{out(offset)}} = \\left(1 + \\frac{R_f}{R_1}\\right)V_{IO}, \\qquad R_{\\text{comp}} = R_1 \\parallel R_f = \\frac{R_1 R_f}{R_1 + R_f}$$"
+        },
+        {
+          "id": "OTD1F10",
+          "type": "recall",
+          "ask": "SCR two-transistor anode current equation and the regenerative latching condition",
+          "reveal": "$$I_A = \\frac{\\alpha_2 I_G + I_{CBO1} + I_{CBO2}}{1 - (\\alpha_1 + \\alpha_2)}$$ The SCR latches ON regeneratively as $\\alpha_1 + \\alpha_2 \\to 1$, and physically $I_L > I_H$."
+        },
+        {
+          "id": "OTD1F11",
+          "type": "recall",
+          "ask": "Half-wave SCR and full-wave/TRIAC phase-controlled $V_{\\text{dc}}$ and $V_{\\text{rms}}$ equations for firing angle $\\alpha$",
+          "reveal": "Half-wave SCR: $$V_{\\text{dc,HW}} = \\frac{V_m}{2\\pi}(1 + \\cos\\alpha), \\qquad V_{\\text{rms,HW}} = V_m\\sqrt{\\frac{1}{4\\pi}\\left[(\\pi - \\alpha) + \\frac{\\sin 2\\alpha}{2}\\right]}$$ Full-wave SCR / TRIAC: $$V_{\\text{dc,FW}} = \\frac{V_m}{\\pi}(1 + \\cos\\alpha), \\qquad V_{\\text{rms,FW}} = V_m\\sqrt{\\frac{1}{2\\pi}\\left[(\\pi - \\alpha) + \\frac{\\sin 2\\alpha}{2}\\right]}$$ with $V_m = \\sqrt{2}V_{\\text{rms,in}}$ and $\\alpha$ in radians inside $(\\pi - \\alpha)$."
+        },
+        {
+          "id": "OTD1F12",
+          "type": "recall",
+          "ask": "UJT intrinsic stand-off ratio ($\\eta$), peak firing voltage ($V_P$), and relaxation oscillator period ($T$)",
+          "reveal": "$$\\eta = \\frac{R_{B1}}{R_{B1} + R_{B2}}, \\qquad V_P = \\eta V_{BB} + V_D, \\qquad T \\approx R_E C \\ln\\left(\\frac{1}{1 - \\eta}\\right)$$ with $V_D \\approx 0.7\\text{ V}$."
+        },
+        {
+          "id": "OTD1F13",
+          "type": "recall",
+          "ask": "Digital logic noise margins, De Morgan's theorems, and MOD-$N$ counter flip-flop count and output frequency",
+          "reveal": "Noise margins: $\\text{NM}_H = V_{OH} - V_{IH}$ and $\\text{NM}_L = V_{IL} - V_{OL}$. De Morgan: $\\overline{A + B} = \\overline{A}\\cdot\\overline{B}$ and $\\overline{A\\cdot B} = \\overline{A} + \\overline{B}$. Counter: $2^{n-1} < N \\le 2^n$ (so $n = \\lceil\\log_2 N\\rceil$) and $f_{\\text{out}} = f_{\\text{clk}}/N$."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "OTD1P1",
+          "type": "numeric",
+          "vars": {
+            "R1": {
+              "pick": [
+                2.0,
+                2.5,
+                4.0,
+                4.7,
+                5.0,
+                10.0
+              ]
+            },
+            "Rf": {
+              "pick": [
+                20.0,
+                25.0,
+                30.0,
+                40.0,
+                47.0,
+                50.0,
+                60.0
+              ]
+            },
+            "vin": {
+              "min": 0.4,
+              "max": 1.2,
+              "step": 0.05
+            },
+            "Rfs": {
+              "pick": [
+                50,
+                80,
+                100,
+                120
+              ]
+            },
+            "v1": {
+              "min": 0.8,
+              "max": 2.0,
+              "step": 0.2
+            },
+            "v2": {
+              "min": -2.4,
+              "max": -0.8,
+              "step": 0.2
+            },
+            "v3": {
+              "min": 0.4,
+              "max": 1.2,
+              "step": 0.2
+            }
+          },
+          "calc": {
+            "Av": "-Rf/R1",
+            "vout1": "Av*vin",
+            "if_uA": "(v1/20 + v2/50 + v3/100)*1000",
+            "vout_sum": "-Rfs*if_uA/1000"
+          },
+          "ensure": [
+            "abs(Av) >= 3",
+            "abs(Av) <= 15",
+            "abs(vout1) <= 10.0",
+            "abs(vout1) >= 1.5",
+            "abs(vout_sum) >= 0.5",
+            "abs(vout_sum) <= 10.0"
+          ],
+          "stem": "An ideal op-amp operates from $\\pm 12\\text{ V}$ rails with saturation limits $\\pm V_{\\text{sat}} = \\pm 10.5\\text{ V}$. First, it is wired as an inverting amplifier with $R_1 = {{R1:1}}\\text{ k}\\Omega$, $R_f = {{Rf:1}}\\text{ k}\\Omega$, and $v_{\\text{in}} = +{{vin:2}}\\text{ V}$. Second, a separate three-input inverting summing amplifier uses $R_f = {{Rfs}}\\text{ k}\\Omega$ with $R_1 = 20\\text{ k}\\Omega$ ($v_1 = {{v1:1}}\\text{ V}$), $R_2 = 50\\text{ k}\\Omega$ ($v_2 = {{v2:1}}\\text{ V}$), and $R_3 = 100\\text{ k}\\Omega$ ($v_3 = {{v3:1}}\\text{ V}$).",
+          "parts": [
+            {
+              "ask": "Find the ideal inverting voltage gain $A_v$ and output voltage $v_{\\text{out}}$ (in V) of the first amplifier.",
+              "hint": "$A_v = -R_f/R_1$ and $v_{\\text{out}} = A_v v_{\\text{in}}$; confirm $|v_{\\text{out}}| \\le 10.5\\text{ V}$.",
+              "work": "$A_v = -{{Rf:1}}/{{R1:1}} = {{Av:2}}$; $v_{\\text{out}} = ({{Av:2}})({{vin:2}}) = {{vout1:2}}\\text{ V}$ (within $\\pm 10.5\\text{ V}$).",
+              "answers": [
+                {
+                  "label": "Av",
+                  "value": "Av",
+                  "unit": "",
+                  "dp": 2,
+                  "neg": true
+                },
+                {
+                  "label": "vout",
+                  "value": "vout1",
+                  "unit": "V",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the feedback current $i_f$ (in $\\mu\\text{A}$) and output voltage $v_{\\text{out,sum}}$ (in V) of the three-input summing amplifier.",
+              "hint": "$i_f = v_1/R_1 + v_2/R_2 + v_3/R_3$ and $v_{\\text{out,sum}} = -R_f i_f$.",
+              "work": "$i_f = \\frac{ {{v1:1}} }{20\\text{ k}\\Omega} + \\frac{ {{v2:1}} }{50\\text{ k}\\Omega} + \\frac{ {{v3:1}} }{100\\text{ k}\\Omega} = {{if_uA:1}}\\ \\mu\\text{A}$; $v_{\\text{out,sum}} = -({{Rfs}}\\text{ k}\\Omega)({{if_uA:1}}\\ \\mu\\text{A}) = {{vout_sum:2}}\\text{ V}$.",
+              "answers": [
+                {
+                  "label": "if",
+                  "value": "if_uA",
+                  "unit": "uA",
+                  "dp": 1,
+                  "neg": true
+                },
+                {
+                  "label": "vout_sum",
+                  "value": "vout_sum",
+                  "unit": "V",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "OTD1P2",
+          "type": "numeric",
+          "vars": {
+            "R1": {
+              "pick": [
+                10,
+                15,
+                20,
+                25,
+                30
+              ]
+            },
+            "Rgain": {
+              "pick": [
+                5,
+                10,
+                15,
+                20
+              ]
+            },
+            "R2": {
+              "pick": [
+                10,
+                20
+              ]
+            },
+            "R3": {
+              "pick": [
+                20,
+                30,
+                40,
+                50,
+                60
+              ]
+            },
+            "vd_mV": {
+              "min": 6,
+              "max": 24,
+              "step": 2
+            },
+            "Vsat": {
+              "pick": [
+                10,
+                12,
+                13.5,
+                14
+              ]
+            },
+            "Rs1": {
+              "pick": [
+                5,
+                10,
+                12,
+                15
+              ]
+            },
+            "Rs2": {
+              "pick": [
+                25,
+                30,
+                40,
+                50,
+                60
+              ]
+            }
+          },
+          "calc": {
+            "Av_ina": "(1 + 2*R1/Rgain)*(R3/R2)",
+            "vout_ina": "Av_ina * vd_mV / 1000",
+            "Vutp": "(Rs1/Rs2)*Vsat",
+            "Vh": "2*Vutp"
+          },
+          "ensure": [
+            "Av_ina >= 8",
+            "Av_ina <= 80",
+            "vout_ina <= 8.0",
+            "Rs2 >= 2*Rs1",
+            "Vutp >= 1.0",
+            "Vutp <= 6.5"
+          ],
+          "stem": "A three-op-amp instrumentation amplifier has input-stage resistors $R_1 = {{R1}}\\text{ k}\\Omega$ and $R_{\\text{gain}} = {{Rgain}}\\text{ k}\\Omega$, followed by a matched subtractor with $R_2 = {{R2}}\\text{ k}\\Omega$ and $R_3 = {{R3}}\\text{ k}\\Omega$, amplifying a $v_d = {{vd_mV}}\\text{ mV}$ bridge signal. Separately, a non-inverting Schmitt trigger with $\\pm V_{\\text{sat}} = \\pm {{Vsat:1}}\\text{ V}$ uses $R_1 = {{Rs1}}\\text{ k}\\Omega$ from $v_{\\text{in}}$ to the $+$ pin and $R_2 = {{Rs2}}\\text{ k}\\Omega$ from $v_{\\text{out}}$ to the $+$ pin (with the $-$ pin grounded).",
+          "parts": [
+            {
+              "ask": "Find the instrumentation amplifier differential gain $A_v$ and output voltage $v_{\\text{out}}$ (in V).",
+              "hint": "$A_v = (1 + 2R_1/R_{\\text{gain}})(R_3/R_2)$ and $v_{\\text{out}} = A_v v_d$.",
+              "work": "$A_v = (1 + 2({{R1}})/{{Rgain}})({{R3}}/{{R2}}) = {{Av_ina:2}}$; $v_{\\text{out}} = ({{Av_ina:2}})({{vd_mV}}\\times 10^{-3}) = {{vout_ina:3}}\\text{ V}$.",
+              "answers": [
+                {
+                  "label": "Av",
+                  "value": "Av_ina",
+                  "unit": "",
+                  "dp": 2
+                },
+                {
+                  "label": "vout",
+                  "value": "vout_ina",
+                  "unit": "V",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the Schmitt trigger upper trigger point $V_{\\text{UTP}}$ (in V) and hysteresis width $V_H$ (in V).",
+              "hint": "For a non-inverting Schmitt trigger, $V_{\\text{UTP}} = (R_1/R_2)V_{\\text{sat}}$ and $V_H = 2 V_{\\text{UTP}}$.",
+              "work": "$V_{\\text{UTP}} = ({{Rs1}}/{{Rs2}})({{Vsat:1}}) = {{Vutp:2}}\\text{ V}$; $V_H = 2({{Vutp:2}}) = {{Vh:2}}\\text{ V}$.",
+              "answers": [
+                {
+                  "label": "V_UTP",
+                  "value": "Vutp",
+                  "unit": "V",
+                  "dp": 2
+                },
+                {
+                  "label": "V_H",
+                  "value": "Vh",
+                  "unit": "V",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "OTD1P3",
+          "type": "numeric",
+          "vars": {
+            "R1": {
+              "pick": [
+                1.0,
+                2.0,
+                2.5,
+                4.0,
+                5.0
+              ]
+            },
+            "Rf": {
+              "pick": [
+                19.0,
+                24.0,
+                38.0,
+                45.0,
+                48.0,
+                75.0,
+                95.0
+              ]
+            },
+            "GBW_MHz": {
+              "pick": [
+                1.0,
+                1.5,
+                2.0,
+                3.0,
+                4.0
+              ]
+            },
+            "SR_Vus": {
+              "pick": [
+                0.5,
+                0.8,
+                1.0,
+                1.5,
+                2.0,
+                3.0
+              ]
+            },
+            "Vp": {
+              "min": 4.0,
+              "max": 10.0,
+              "step": 1.0
+            },
+            "CMRR_dB": {
+              "pick": [
+                70,
+                76,
+                80,
+                86,
+                90,
+                96
+              ]
+            },
+            "vcm_in": {
+              "min": 1.0,
+              "max": 3.0,
+              "step": 0.5
+            },
+            "VIO_mV": {
+              "min": 1.0,
+              "max": 4.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "ACL": "1 + Rf/R1",
+            "f3dB_kHz": "(GBW_MHz * 1000) / ACL",
+            "fmax_kHz": "(SR_Vus * 1000) / (2 * pi * Vp)",
+            "CMRR_lin": "10^(CMRR_dB / 20)",
+            "vcm_out_mV": "(ACL / CMRR_lin) * vcm_in * 1000",
+            "Vout_off_mV": "ACL * VIO_mV"
+          },
+          "ensure": [
+            "ACL >= 10",
+            "ACL <= 60",
+            "f3dB_kHz >= 15",
+            "fmax_kHz >= 5",
+            "vcm_out_mV >= 0.2",
+            "vcm_out_mV <= 80"
+          ],
+          "stem": "A non-inverting amplifier uses $R_1 = {{R1:1}}\\text{ k}\\Omega$ and $R_f = {{Rf:1}}\\text{ k}\\Omega$ with an op-amp rated at $\\text{GBW} = {{GBW_MHz:1}}\\text{ MHz}$, $\\text{SR} = {{SR_Vus:1}}\\text{ V}/\\mu\\text{s}$, $\\text{CMRR}_{\\text{dB}} = {{CMRR_dB}}\\text{ dB}$, and input offset voltage $V_{IO} = {{VIO_mV:1}}\\text{ mV}$. The output drives a sinusoidal signal of peak amplitude $V_p = {{Vp:1}}\\text{ V}$, and $60\\text{ Hz}$ common-mode noise of $v_{cm,\\text{in}} = {{vcm_in:1}}\\text{ V}_{\\text{rms}}$ appears on both inputs.",
+          "parts": [
+            {
+              "ask": "Find the small-signal $-3\\text{ dB}$ bandwidth $f_{3\\text{dB}}$ (in kHz) and the slew-rate full-power bandwidth $f_{\\max}$ (in kHz).",
+              "hint": "$A_{CL} = 1 + R_f/R_1$, $f_{3\\text{dB}} = \\text{GBW}/A_{CL}$, and $f_{\\max} = \\text{SR}/(2\\pi V_p)$.",
+              "work": "$A_{CL} = 1 + {{Rf:1}}/{{R1:1}} = {{ACL:2}}$; $f_{3\\text{dB}} = {{GBW_MHz:1}}\\times 10^3 / {{ACL:2}} = {{f3dB_kHz:2}}\\text{ kHz}$; $f_{\\max} = ({{SR_Vus:1}}\\times 10^6)/(2\\pi \\cdot {{Vp:1}}) = {{fmax_kHz:2}}\\text{ kHz}$.",
+              "answers": [
+                {
+                  "label": "f_3dB",
+                  "value": "f3dB_kHz",
+                  "unit": "kHz",
+                  "dp": 2
+                },
+                {
+                  "label": "f_max",
+                  "value": "fmax_kHz",
+                  "unit": "kHz",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the common-mode output hum voltage $v_{cm,\\text{out}}$ (in $\\text{mV}_{\\text{rms}}$) and worst-case DC output offset $V_{\\text{out(offset)}}$ (in mV).",
+              "hint": "$\\text{CMRR} = 10^{\\text{CMRR}_{\\text{dB}}/20}$, $v_{cm,\\text{out}} = (A_{CL}/\\text{CMRR})v_{cm,\\text{in}}$, and $V_{\\text{out(offset)}} = A_{CL} V_{IO}$.",
+              "work": "$\\text{CMRR} = 10^{ {{CMRR_dB}}/20 } = {{CMRR_lin:1}}$; $v_{cm,\\text{out}} = ({{ACL:2}}/{{CMRR_lin:1}})({{vcm_in:1}}\\times 10^3) = {{vcm_out_mV:2}}\\text{ mV}_{\\text{rms}}$; $V_{\\text{out(offset)}} = ({{ACL:2}})({{VIO_mV:1}}) = {{Vout_off_mV:1}}\\text{ mV}$.",
+              "answers": [
+                {
+                  "label": "v_cm,out",
+                  "value": "vcm_out_mV",
+                  "unit": "mV_rms",
+                  "dp": 2
+                },
+                {
+                  "label": "V_out(offset)",
+                  "value": "Vout_off_mV",
+                  "unit": "mV",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "OTD1P4",
+          "type": "numeric",
+          "vars": {
+            "Vs": {
+              "pick": [
+                24,
+                36,
+                48,
+                60,
+                72
+              ]
+            },
+            "Vak": {
+              "pick": [
+                1.0,
+                1.2,
+                1.4,
+                1.5
+              ]
+            },
+            "RL": {
+              "pick": [
+                60,
+                80,
+                100,
+                120,
+                150,
+                180
+              ]
+            },
+            "IL_mA": {
+              "pick": [
+                30,
+                40,
+                50,
+                60
+              ]
+            },
+            "IH_mA": {
+              "pick": [
+                10,
+                15,
+                20,
+                25
+              ]
+            },
+            "VG_src": {
+              "pick": [
+                9,
+                10,
+                12,
+                15
+              ]
+            },
+            "VGT": {
+              "pick": [
+                0.7,
+                0.8,
+                1.0
+              ]
+            },
+            "IG_mA": {
+              "pick": [
+                30,
+                40,
+                50,
+                60,
+                80
+              ]
+            }
+          },
+          "calc": {
+            "IA_A": "(Vs - Vak) / RL",
+            "IA_mA": "IA_A * 1000",
+            "PL": "IA_A^2 * RL",
+            "RL_max_latch": "(Vs - Vak) / (IL_mA / 1000)",
+            "RG": "(VG_src - VGT) / (IG_mA / 1000)"
+          },
+          "ensure": [
+            "IL_mA >= 2 * IH_mA",
+            "IA_mA > 2 * IL_mA",
+            "RG >= 80",
+            "RG <= 600"
+          ],
+          "stem": "An SCR switches a DC resistive load $R_L = {{RL}}\\,\\Omega$ from a $V_S = {{Vs}}\\text{ V}$ DC supply. Its ratings are on-state drop $V_{AK(\\text{on})} = {{Vak:1}}\\text{ V}$, latching current $I_L = {{IL_mA}}\\text{ mA}$, holding current $I_H = {{IH_mA}}\\text{ mA}$, and gate trigger voltage $V_{GT} = {{VGT:1}}\\text{ V}$. A $V_{G,\\text{src}} = {{VG_src}}\\text{ V}$ trigger pulse drives a gate current of $I_G = {{IG_mA}}\\text{ mA}$.",
+          "parts": [
+            {
+              "ask": "After firing, find the steady-state anode current $I_A$ (in mA) and load power $P_L$ (in W).",
+              "hint": "$I_A = (V_S - V_{AK(\\text{on})})/R_L$ and $P_L = I_A^2 R_L$.",
+              "work": "$I_A = ({{Vs}} - {{Vak:1}})/{{RL}} = {{IA_A:3}}\\text{ A} = {{IA_mA:1}}\\text{ mA}$; $P_L = ({{IA_A:3}})^2({{RL}}) = {{PL:2}}\\text{ W}$.",
+              "answers": [
+                {
+                  "label": "I_A",
+                  "value": "IA_mA",
+                  "unit": "mA",
+                  "dp": 1
+                },
+                {
+                  "label": "P_L",
+                  "value": "PL",
+                  "unit": "W",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the maximum load resistance $R_{L,\\max(\\text{latch})}$ (in $\\Omega$) that still permits latching, and the required series gate resistor $R_G$ (in $\\Omega$).",
+              "hint": "$R_{L,\\max(\\text{latch})} = (V_S - V_{AK(\\text{on})})/I_L$ and $R_G = (V_{G,\\text{src}} - V_{GT})/I_G$.",
+              "work": "$R_{L,\\max(\\text{latch})} = ({{Vs}} - {{Vak:1}})/({{IL_mA}}\\times 10^{-3}) = {{RL_max_latch:1}}\\,\\Omega$; $R_G = ({{VG_src}} - {{VGT:1}})/({{IG_mA}}\\times 10^{-3}) = {{RG:1}}\\,\\Omega$.",
+              "answers": [
+                {
+                  "label": "R_L,max(latch)",
+                  "value": "RL_max_latch",
+                  "unit": "ohm",
+                  "dp": 1
+                },
+                {
+                  "label": "R_G",
+                  "value": "RG",
+                  "unit": "ohm",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "OTD1P5",
+          "type": "numeric",
+          "vars": {
+            "Vrms_in": {
+              "pick": [
+                110,
+                120,
+                220,
+                230,
+                240
+              ]
+            },
+            "RL": {
+              "pick": [
+                20,
+                25,
+                30,
+                40,
+                44,
+                50,
+                60
+              ]
+            },
+            "alpha": {
+              "min": 30,
+              "max": 135,
+              "step": 15
+            }
+          },
+          "calc": {
+            "Vm": "sqrt(2) * Vrms_in",
+            "a_rad": "alpha * pi / 180",
+            "Vdc_HW": "(Vm / (2 * pi)) * (1 + cosd(alpha))",
+            "Vrms_HW": "Vm * sqrt((1 / (4 * pi)) * ((pi - a_rad) + sind(2 * alpha) / 2))",
+            "Vrms_TRIAC": "Vm * sqrt((1 / (2 * pi)) * ((pi - a_rad) + sind(2 * alpha) / 2))",
+            "P_TRIAC": "Vrms_TRIAC^2 / RL"
+          },
+          "ensure": [
+            "Vrms_HW > 15",
+            "P_TRIAC > 40"
+          ],
+          "stem": "A resistive industrial heater ($R_L = {{RL}}\\,\\Omega$) connects to a ${{Vrms_in}}\\text{ V}_{\\text{rms}}$, $60\\text{ Hz}$ AC mains supply through an ideal phase-angle controller set to firing angle $\\alpha = {{alpha}}^\\circ$.",
+          "parts": [
+            {
+              "ask": "If controlled by a half-wave SCR, find the average DC load voltage $V_{\\text{dc,HW}}$ (in V) and RMS load voltage $V_{\\text{rms,HW}}$ (in V).",
+              "hint": "$V_m = \\sqrt{2}V_{\\text{rms,in}}$, $V_{\\text{dc,HW}} = \\frac{V_m}{2\\pi}(1+\\cos\\alpha)$, and $V_{\\text{rms,HW}} = V_m\\sqrt{\\frac{1}{4\\pi}[(\\pi - \\alpha) + \\frac{1}{2}\\sin 2\\alpha]}$ with $\\alpha$ in radians.",
+              "work": "$V_m = \\sqrt{2}({{Vrms_in}}) = {{Vm:2}}\\text{ V}$; $V_{\\text{dc,HW}} = {{Vdc_HW:2}}\\text{ V}$; $V_{\\text{rms,HW}} = {{Vrms_HW:2}}\\text{ V}$.",
+              "answers": [
+                {
+                  "label": "V_dc,HW",
+                  "value": "Vdc_HW",
+                  "unit": "V",
+                  "dp": 2
+                },
+                {
+                  "label": "V_rms,HW",
+                  "value": "Vrms_HW",
+                  "unit": "V",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "If controlled by a symmetrical TRIAC, find the RMS load voltage $V_{\\text{rms,TRIAC}}$ (in V) and average heater power $P_{\\text{TRIAC}}$ (in W).",
+              "hint": "$V_{\\text{rms,TRIAC}} = \\sqrt{2}\\,V_{\\text{rms,HW}}$ and $P_{\\text{TRIAC}} = V_{\\text{rms,TRIAC}}^2 / R_L$.",
+              "work": "$V_{\\text{rms,TRIAC}} = {{Vrms_TRIAC:2}}\\text{ V}$; $P_{\\text{TRIAC}} = ({{Vrms_TRIAC:2}})^2/{{RL}} = {{P_TRIAC:1}}\\text{ W}$.",
+              "answers": [
+                {
+                  "label": "V_rms,TRIAC",
+                  "value": "Vrms_TRIAC",
+                  "unit": "V",
+                  "dp": 2
+                },
+                {
+                  "label": "P_TRIAC",
+                  "value": "P_TRIAC",
+                  "unit": "W",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "OTD1P6",
+          "type": "numeric",
+          "vars": {
+            "VBB": {
+              "pick": [
+                12,
+                15,
+                18,
+                20,
+                24,
+                30
+              ]
+            },
+            "eta": {
+              "min": 0.55,
+              "max": 0.75,
+              "step": 0.05
+            },
+            "RE_k": {
+              "pick": [
+                4.7,
+                6.8,
+                10.0,
+                15.0,
+                22.0,
+                33.0
+              ]
+            },
+            "C_uF": {
+              "pick": [
+                0.1,
+                0.15,
+                0.22,
+                0.33,
+                0.47
+              ]
+            }
+          },
+          "calc": {
+            "VD": "0.7",
+            "VP": "eta * VBB + VD",
+            "T_ms": "RE_k * C_uF * ln(1 / (1 - eta))",
+            "f_Hz": "1000 / T_ms"
+          },
+          "ensure": [
+            "T_ms >= 0.4",
+            "T_ms <= 25.0"
+          ],
+          "stem": "A UJT relaxation oscillator used to fire an SCR gate operates from $V_{BB} = {{VBB}}\\text{ V}$ with intrinsic stand-off ratio $\\eta = {{eta:2}}$, emitter diode drop $V_D = 0.7\\text{ V}$, timing resistor $R_E = {{RE_k:1}}\\text{ k}\\Omega$, and timing capacitor $C = {{C_uF:2}}\\ \\mu\\text{F}$.",
+          "parts": [
+            {
+              "ask": "Find the peak-point firing voltage $V_P$ (in V).",
+              "hint": "$V_P = \\eta V_{BB} + V_D$.",
+              "work": "$V_P = ({{eta:2}})({{VBB}}) + 0.7 = {{VP:2}}\\text{ V}$.",
+              "answers": [
+                {
+                  "label": "V_P",
+                  "value": "VP",
+                  "unit": "V",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the relaxation-oscillator pulse period $T$ (in ms) and firing frequency $f$ (in Hz).",
+              "hint": "$T \\approx R_E C \\ln(1/(1-\\eta))$ and $f = 1/T$.",
+              "work": "$T = ({{RE_k:1}}\\text{ k}\\Omega)({{C_uF:2}}\\ \\mu\\text{F})\\ln(1/(1-{{eta:2}})) = {{T_ms:2}}\\text{ ms}$; $f = 1000/{{T_ms:2}} = {{f_Hz:1}}\\text{ Hz}$.",
+              "answers": [
+                {
+                  "label": "T",
+                  "value": "T_ms",
+                  "unit": "ms",
+                  "dp": 2
+                },
+                {
+                  "label": "f",
+                  "value": "f_Hz",
+                  "unit": "Hz",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "OTD1P7",
+          "type": "numeric",
+          "vars": {
+            "n": {
+              "pick": [
+                4,
+                5,
+                6,
+                7
+              ]
+            },
+            "fclk_kHz": {
+              "pick": [
+                12,
+                16,
+                24,
+                32,
+                48,
+                60,
+                64,
+                96,
+                120
+              ]
+            },
+            "N_mod": {
+              "pick": [
+                10,
+                12,
+                14,
+                20,
+                24,
+                30,
+                48,
+                50,
+                60,
+                100
+              ]
+            }
+          },
+          "calc": {
+            "mod_nat": "2^n",
+            "max_cnt": "2^n - 1",
+            "f_msb_kHz": "fclk_kHz / mod_nat",
+            "skipped": "mod_nat - N_mod",
+            "f_mod_kHz": "fclk_kHz / N_mod"
+          },
+          "ensure": [
+            "N_mod > 2^(n - 1)",
+            "N_mod < 2^n",
+            "skipped >= 1"
+          ],
+          "stem": "An asynchronous binary ripple counter with $n = {{n}}$ edge-triggered toggle flip-flops is driven by a clock frequency $f_{\\text{clk}} = {{fclk_kHz}}\\text{ kHz}$. In a second configuration, an asynchronous NAND reset truncates the same $n$-flip-flop counter into a MOD-${{N_mod}}$ frequency divider.",
+          "parts": [
+            {
+              "ask": "For the natural ${{n}}$-bit binary counter, find the modulus, maximum decimal count, and MSB output frequency $f_{\\text{MSB}}$ (in kHz).",
+              "hint": "$\\text{MOD} = 2^n$, max count $= 2^n - 1$, and $f_{\\text{MSB}} = f_{\\text{clk}}/2^n$.",
+              "work": "$\\text{MOD} = 2^{ {{n}} } = {{mod_nat}}$; max count $= {{mod_nat}} - 1 = {{max_cnt}}$; $f_{\\text{MSB}} = {{fclk_kHz}}/{{mod_nat}} = {{f_msb_kHz:3}}\\text{ kHz}$.",
+              "answers": [
+                {
+                  "label": "MOD",
+                  "value": "mod_nat",
+                  "unit": "",
+                  "dp": 0
+                },
+                {
+                  "label": "Max count",
+                  "value": "max_cnt",
+                  "unit": "",
+                  "dp": 0
+                },
+                {
+                  "label": "f_MSB",
+                  "value": "f_msb_kHz",
+                  "unit": "kHz",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "For the truncated MOD-${{N_mod}}$ counter, find the number of unused (skipped) states and the output frequency $f_{\\text{out}}$ (in kHz).",
+              "hint": "Skipped states $= 2^n - N$ and $f_{\\text{out}} = f_{\\text{clk}}/N$.",
+              "work": "Skipped states $= {{mod_nat}} - {{N_mod}} = {{skipped}}$; $f_{\\text{out}} = {{fclk_kHz}}/{{N_mod}} = {{f_mod_kHz:3}}\\text{ kHz}$.",
+              "answers": [
+                {
+                  "label": "Skipped states",
+                  "value": "skipped",
+                  "unit": "",
+                  "dp": 0
+                },
+                {
+                  "label": "f_out",
+                  "value": "f_mod_kHz",
+                  "unit": "kHz",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "OTD1T1",
+          "type": "recall",
+          "ask": "Operational amplifier (op-amp)",
+          "reveal": "A high-gain differential integrated-circuit amplifier containing a differential input stage, an intermediate high-gain voltage stage, and a low-impedance class-AB push-pull output stage."
+        },
+        {
+          "id": "OTD1T2",
+          "type": "recall",
+          "ask": "Virtual short and virtual ground",
+          "reveal": "Under negative feedback in the linear region ($|v_{\\text{out}}| < V_{\\text{sat}}$), $v_+ = v_-$ and $i_+ = i_- = 0$. When the $+$ pin is grounded ($v_+ = 0$), the $-$ pin sits at $0\\text{ V}$ (virtual ground) without drawing pin current."
+        },
+        {
+          "id": "OTD1T3",
+          "type": "recall",
+          "ask": "Voltage follower (unity-gain buffer)",
+          "reveal": "A non-inverting op-amp with $A_v = +1$ ($v_{\\text{out}} = v_{\\text{in}}$) that converts a high source impedance into a near-zero output impedance so the load does not pull down the sensor voltage."
+        },
+        {
+          "id": "OTD1T4",
+          "type": "recall",
+          "ask": "Schmitt trigger",
+          "reveal": "A comparator with positive feedback to the non-inverting ($+$) pin that splits the switching threshold into $V_{\\text{UTP}}$ and $V_{\\text{LTP}}$ (hysteresis $V_H$) to prevent output chatter on noisy signals."
+        },
+        {
+          "id": "OTD1T5",
+          "type": "recall",
+          "ask": "Common-Mode Rejection Ratio (CMRR)",
+          "reveal": "The ratio of differential voltage gain $A_d$ to common-mode gain $A_{cm}$, measuring how strongly an op-amp rejects noise shared equally by both inputs."
+        },
+        {
+          "id": "OTD1T6",
+          "type": "recall",
+          "ask": "Slew rate (SR)",
+          "reveal": "The maximum rate of change of an op-amp output voltage ($dv_{\\text{out}}/dt|_{\\max}$, typically in $\\text{V}/\\mu\\text{s}$), imposed by the internal current charging the compensating capacitor."
+        },
+        {
+          "id": "OTD1T7",
+          "type": "recall",
+          "ask": "Silicon-Controlled Rectifier (SCR)",
+          "reveal": "A four-layer ($p$-$n$-$p$-$n$), three-junction, unidirectional latching thyristor (Anode, Cathode, Gate) triggered ON by a brief gate pulse and turned OFF only when external commutation drops $I_A < I_H$."
+        },
+        {
+          "id": "OTD1T8",
+          "type": "recall",
+          "ask": "Latching current ($I_L$) vs. holding current ($I_H$)",
+          "reveal": "$I_L$ is the minimum anode current needed during turn-on to stay latched after the gate pulse ends; $I_H$ is the minimum anode current needed during conduction to stay ON. Always $I_L > I_H$."
+        },
+        {
+          "id": "OTD1T9",
+          "type": "recall",
+          "ask": "Commutation (natural vs. forced)",
+          "reveal": "Turning a conducting SCR OFF by forcing $I_A < I_H$ for at least turn-off time $t_q$: natural (line) commutation happens automatically at AC zero crossings, whereas DC circuits require forced commutation."
+        },
+        {
+          "id": "OTD1T10",
+          "type": "recall",
+          "ask": "Unijunction Transistor (UJT)",
+          "reveal": "A single-junction, three-terminal ($E, B_1, B_2$) negative-resistance trigger device used in relaxation oscillators to fire sharp, steep-edged pulses into an SCR gate."
+        },
+        {
+          "id": "OTD1T11",
+          "type": "recall",
+          "ask": "DIAC and TRIAC",
+          "reveal": "A DIAC is a two-terminal bidirectional breakover diode ($V_{BO} \\approx 28\\text{ to }36\\text{ V}$) with no gate lead; a TRIAC is a three-terminal bidirectional AC switch (MT1, MT2, G) equivalent to two anti-parallel SCRs."
+        },
+        {
+          "id": "OTD1T12",
+          "type": "recall",
+          "ask": "Flip-flop vs. latch",
+          "reveal": "A latch is level-sensitive (output responds whenever enable is active), whereas a flip-flop is edge-triggered (output $Q$ updates only on the rising or falling clock transition)."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "OTD1C1",
+          "type": "recall",
+          "ask": "Why does the ideal op-amp virtual-short rule ($v_+ = v_-$) fail in a Schmitt trigger or a rail-clipped amplifier?",
+          "reveal": "Virtual short relies on active negative feedback keeping $v_{\\text{out}}$ between $\\pm V_{\\text{sat}}$. Positive feedback (Schmitt trigger) drives regenerative latching to the rails, and saturation breaks the feedback loop."
+        },
+        {
+          "id": "OTD1C2",
+          "type": "recall",
+          "ask": "Why is a three-op-amp instrumentation amplifier preferred over a single-op-amp difference amplifier for a Wheatstone bridge?",
+          "reveal": "Its two input buffer-gain op-amps provide near-infinite input impedance on both bridge leads (preventing bridge loading), and a single resistor $R_{\\text{gain}}$ adjusts differential gain without re-matching multiple resistors."
+        },
+        {
+          "id": "OTD1C3",
+          "type": "recall",
+          "ask": "Why do practical op-amp integrators add a large parallel resistor $R_p$ across $C$, while practical differentiators add a small series resistor $R_s$ in front of $C$?",
+          "reveal": "Parallel $R_p$ caps DC gain so tiny input offset voltages do not integrate the output into rail saturation. Series $R_s$ caps high-frequency gain so high-frequency electrical noise is not amplified sharply."
+        },
+        {
+          "id": "OTD1C4",
+          "type": "recall",
+          "ask": "If an op-amp stage has $f_{3\\text{dB}} = 40\\text{ kHz}$ and slew-rate limit $f_{\\max} = 9.95\\text{ kHz}$ at $V_p = 8\\text{ V}$, what happens to an $8\\text{ V}_{\\text{pk}}$, $25\\text{ kHz}$ sine wave?",
+          "reveal": "It suffers slew-rate distortion and flattens toward a triangular wave. The true undistorted frequency limit is always the lower of $f_{3\\text{dB}}$ (gain-limited) and $f_{\\max}$ (amplitude-limited)."
+        },
+        {
+          "id": "OTD1C5",
+          "type": "recall",
+          "ask": "What happens if gate current is removed from a latched DC SCR, and what circuit prevents false $dv/dt$ firing?",
+          "reveal": "Removing gate current has no effect; the SCR stays ON until external commutation drops $I_A < I_H$. A series $RC$ snubber network connected across anode and cathode limits $dv/dt$ to prevent false firing."
+        },
+        {
+          "id": "OTD1C6",
+          "type": "recall",
+          "ask": "Why is a DIAC placed in series with a TRIAC gate in AC dimmer and heater controls?",
+          "reveal": "A DIAC breaks over symmetrically at about $\\pm 30\\text{ V}$ on both positive and negative AC half-cycles, firing equal gate pulses in both directions and preventing asymmetric DC offset in inductive loads."
+        },
+        {
+          "id": "OTD1C7",
+          "type": "recall",
+          "ask": "How do 5 V TTL and 5 V CMOS compare in noise margin and static power consumption?",
+          "reveal": "Standard 5 V CMOS has much wider noise margins ($1.45\\text{ V}$ vs. $0.4\\text{ V}$ for TTL) and near-zero static power because its complementary MOSFETs draw negligible steady-state DC current."
+        },
+        {
+          "id": "OTD1C8",
+          "type": "recall",
+          "ask": "Which logic gates are universal, and why must Karnaugh map headers follow Gray code ($00, 01, 11, 10$)?",
+          "reveal": "Only NAND and NOR are individually universal gates. Gray-code headers ensure any two physically adjacent K-map cells (including wrap-around edges) differ in exactly one variable so grouping eliminates that variable."
+        },
+        {
+          "id": "OTD1C9",
+          "type": "recall",
+          "ask": "How does $J=K=1$ in a JK flip-flop differ from $S=R=1$ in an SR flip-flop, and which state is decoded to reset a MOD-$N$ counter?",
+          "reveal": "$S=R=1$ is invalid (ambiguous) in an SR flip-flop, whereas $J=K=1$ is a valid toggle state ($Q_{n+1} = \\overline{Q}_n$) in a JK flip-flop. A truncated MOD-$N$ counter decodes state $N$ (not $N-1$) to reset immediately after displaying $0$ through $N-1$."
+        }
+      ]
+    }
+  ]
+}

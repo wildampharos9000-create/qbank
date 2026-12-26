@@ -1,0 +1,737 @@
+{
+  "id": "stat-force-system-resultants",
+  "title": "Force System Resultants",
+  "lesson": "Force System Resultants",
+  "subject": "Statics of Rigid Bodies",
+  "reviewer": "Force System Resultants - Reviewer",
+  "solvingGuide": "## Spot it\nProblems asking for a 2D or 3D moment about a point or hinge axis, a couple moment, an equivalent force-couple system at a pin, a single resultant intercept or wrench offset, or the resultant and centroid of a distributed load $w(x)$ or surface pressure $p(x)$.\n\n## 3-Minute Steps\n1. **2D moments & Varignon:** Fix $\\text{CCW} = +$, resolve angled forces into $F_x, F_y$ at $(x, y)$, and sum $M_O = \\sum (F_y x - F_x y)$.\n2. **3D point & axis moments:** Pick the simplest point on the line of action for $\\mathbf{r}$, build $\\mathbf{F} = F\\mathbf{u}_{AB}$, and expand $\\mathbf{M}_O = \\mathbf{r} \\times \\mathbf{F}$ (or $M_a = \\mathbf{u}_a \\cdot (\\mathbf{r} \\times \\mathbf{F})$ with normalized Row 1).\n3. **Force-couple & single resultant:** Sum $\\mathbf{F}_R = \\sum \\mathbf{F}$ (excluding balanced couples) and $(\\mathbf{M}_R)_O = \\sum M_O + \\sum M_{\\text{couple}}$. For a beam intercept along $x$, use $d = (M_R)_O / (F_R)_y$; for a 3D slab, equate moments about $x$ and $y$; for a wrench, project $M_\\parallel = (\\mathbf{M}_R)_O \\cdot \\mathbf{u}_{F_R}$ and $d = \\|\\mathbf{M}_\\perp\\| / F_R$.\n4. **Distributed loads:** Convert pressure first via $w(x) = p(x)b$, take $F_R = \\text{Area}$, and place $F_R$ at the area centroid $\\bar{x}$ (split trapezoids into a rectangle plus a triangle).\n\n## Traps\n- Reversing $\\mathbf{r} \\times \\mathbf{F}$ into $\\mathbf{F} \\times \\mathbf{r}$ or dropping the minus sign on the $\\mathbf{j}$ cofactor.\n- Using unnormalized $\\mathbf{r}_{AB}$ instead of unit vector $\\mathbf{u}_{AB}$ in Row 1 of $M_a$.\n- Counting a couple's equal-opposite forces in $\\sum \\mathbf{F}$, or mixing $\\text{cm}$ moment arms with $\\text{N}\\cdot\\text{m}$ couples.\n- Dividing $(M_R)_O$ by total $F_R$ instead of $(F_R)_y$ for a horizontal beam $x$-intercept.\n- Measuring a triangular load centroid $\\frac{1}{3}L$ from the pointed tip instead of the tall end.\n\n## Sanity check\n- In 3D, check $\\mathbf{M}_O \\cdot \\mathbf{F} = 0$ and $|M_a| \\le |\\mathbf{M}_O|$.\n- On a beam or slab with all downward loads, the resultant $(x, y)$ must sit inside the load span, and a trapezoidal $F_R$ must lie strictly between $w_{\\min} L$ and $w_{\\max} L$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "FSR1F1",
+          "type": "recall",
+          "ask": "Scalar moment of a force about a point $O$ (using moment arm $d$ and using $r, \\theta$)",
+          "reveal": "$$M_O = F\\,d = F(r\\sin\\theta)$$ with $M_O$ in $\\text{N}\\cdot\\text{m}$ or $\\text{lb}_f\\cdot\\text{ft}$, $F$ in $\\text{N}$ or $\\text{lb}_f$, and perpendicular distance $d$ in $\\text{m}$ or $\\text{ft}$ (CCW positive)."
+        },
+        {
+          "id": "FSR1F2",
+          "type": "recall",
+          "ask": "Varignon's Theorem (Principle of Moments) in 2D scalar form (CCW positive)",
+          "reveal": "$$M_O = F_y x - F_x y$$ where $(x, y)$ is the point of application relative to $O$ and $F_x, F_y$ are the rectangular force components."
+        },
+        {
+          "id": "FSR1F3",
+          "type": "recall",
+          "ask": "3D moment vector about point $O$ expanded in Cartesian components",
+          "reveal": "$$\\mathbf{M}_O = \\mathbf{r} \\times \\mathbf{F} = (r_y F_z - r_z F_y)\\mathbf{i} - (r_x F_z - r_z F_x)\\mathbf{j} + (r_x F_y - r_y F_x)\\mathbf{k}$$ with $\\mathbf{r}$ directed from $O$ to any point on the line of action of $\\mathbf{F}$."
+        },
+        {
+          "id": "FSR1F4",
+          "type": "recall",
+          "ask": "Scalar and Cartesian vector moment of a force about a specified axis $a$",
+          "reveal": "$$M_a = \\mathbf{u}_a \\cdot (\\mathbf{r} \\times \\mathbf{F}), \\qquad \\mathbf{M}_a = M_a\\,\\mathbf{u}_a$$ where $\\mathbf{u}_a$ is the dimensionless unit vector along axis $a$ and $\\mathbf{r}$ runs from any point on axis $a$ to any point on $\\mathbf{F}$."
+        },
+        {
+          "id": "FSR1F5",
+          "type": "recall",
+          "ask": "Scalar and vector formulas for the moment of a couple",
+          "reveal": "$$M = F\\,d \\quad (\\text{scalar}), \\qquad \\mathbf{M} = \\mathbf{r} \\times \\mathbf{F} \\quad (\\text{vector})$$ where $d$ is the perpendicular spacing between the equal, opposite forces and $\\mathbf{r}$ points from $-\\mathbf{F}$ to $+\\mathbf{F}$."
+        },
+        {
+          "id": "FSR1F6",
+          "type": "recall",
+          "ask": "Equivalent force-couple system at a reference point $O$",
+          "reveal": "$$\\mathbf{F}_R = \\sum \\mathbf{F}, \\qquad (\\mathbf{M}_R)_O = \\sum (\\mathbf{r} \\times \\mathbf{F}) + \\sum \\mathbf{M}$$ where $\\sum \\mathbf{M}$ includes all free couple moments."
+        },
+        {
+          "id": "FSR1F7",
+          "type": "recall",
+          "ask": "Magnitude and 2D direction angle of a coplanar resultant force",
+          "reveal": "$$R = \\sqrt{\\left(\\sum F_x\\right)^2 + \\left(\\sum F_y\\right)^2}, \\qquad \\tan\\theta = \\frac{\\sum F_y}{\\sum F_x}$$ adjusting $\\theta$ to the proper quadrant from the signs of $\\sum F_x$ and $\\sum F_y$."
+        },
+        {
+          "id": "FSR1F8",
+          "type": "recall",
+          "ask": "Perpendicular offset $d$ and horizontal beam $x$-intercept for a single coplanar resultant",
+          "reveal": "$$d = \\frac{|(M_R)_O|}{F_R} \\quad (\\text{perpendicular distance from } O), \\qquad x = \\frac{(M_R)_O}{(F_R)_y} \\quad (\\text{intercept along } x\\text{-axis})$$"
+        },
+        {
+          "id": "FSR1F9",
+          "type": "recall",
+          "ask": "Wrench reduction formulas for a general 3D force-couple system",
+          "reveal": "$$M_\\parallel = (\\mathbf{M}_R)_O \\cdot \\mathbf{u}_{F_R}, \\qquad \\mathbf{M}_\\perp = (\\mathbf{M}_R)_O - M_\\parallel \\mathbf{u}_{F_R}, \\qquad d = \\frac{\\|\\mathbf{M}_\\perp\\|}{F_R}$$ where $M_\\parallel$ is the collinear wrench couple and $d$ is the perpendicular shift of the line of action."
+        },
+        {
+          "id": "FSR1F10",
+          "type": "recall",
+          "ask": "Line-load intensity from surface pressure, and general integral formulas for a distributed load resultant and centroid",
+          "reveal": "$$w(x) = p(x)\\,b, \\qquad F_R = \\int_0^L w(x)\\,dx, \\qquad \\bar{x} = \\frac{\\int_0^L x\\,w(x)\\,dx}{F_R}$$ with $w(x)$ in $\\text{N/m}$ or $\\text{lb}_f/\\text{ft}$."
+        },
+        {
+          "id": "FSR1F11",
+          "type": "recall",
+          "ask": "Resultant $F_R$ and centroid $\\bar{x}$ of a triangular distributed load ($w = 0$ at $x = 0$, $w_0$ at $x = L$)",
+          "reveal": "$$F_R = \\frac{1}{2} w_0 L, \\qquad \\bar{x} = \\frac{2}{3} L \\quad \\left(\\frac{1}{3} L \\text{ from the tall end}\\right)$$"
+        },
+        {
+          "id": "FSR1F12",
+          "type": "recall",
+          "ask": "Resultant $F_R$ and centroid $\\bar{x}$ of a trapezoidal load ($w_1$ at $x=0$, $w_2$ at $x=L$) and a parabolic spandrel ($w = w_{\\max}(x/L)^2$)",
+          "reveal": "Trapezoid: $$F_R = \\frac{w_1 + w_2}{2} L, \\qquad \\bar{x} = \\frac{L}{3}\\left(\\frac{w_1 + 2w_2}{w_1 + w_2}\\right)$$ Parabolic spandrel: $$F_R = \\frac{1}{3} w_{\\max} L, \\qquad \\bar{x} = \\frac{3}{4} L$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "FSR1P1",
+          "type": "numeric",
+          "vars": {
+            "F": {
+              "min": 250,
+              "max": 650,
+              "step": 25
+            },
+            "theta": {
+              "pick": [
+                20,
+                25,
+                30,
+                35,
+                40,
+                45,
+                50
+              ]
+            },
+            "x": {
+              "min": 0.3,
+              "max": 0.8,
+              "step": 0.05
+            },
+            "y": {
+              "min": 0.15,
+              "max": 0.45,
+              "step": 0.05
+            }
+          },
+          "calc": {
+            "Fx": "F * sind(theta)",
+            "Fy": "-F * cosd(theta)",
+            "Mo": "Fy * x - Fx * (-y)"
+          },
+          "ensure": [
+            "abs(Mo) > 10"
+          ],
+          "stem": "A force of {{F}} N acts downward and to the right at {{theta}}$^\\circ$ from the vertical at the tip of an angle bracket located {{x:2}} m to the right of pin $O$ and {{y:2}} m below $O$ (coordinates $({{x:2}}, -{{y:2}})$ m). Take $+x$ right, $+y$ up, and CCW moments positive.",
+          "parts": [
+            {
+              "ask": "Find the rectangular force components $F_x$ and $F_y$ (include sign).",
+              "hint": "$F_x = +F\\sin\\theta$ and $F_y = -F\\cos\\theta$.",
+              "work": "$F_x = {{F}}\\sin({{theta}}^\\circ) = {{Fx:2}}\\text{ N}$, $F_y = -{{F}}\\cos({{theta}}^\\circ) = {{Fy:2}}\\text{ N}$.",
+              "answers": [
+                {
+                  "label": "F_x",
+                  "value": "Fx",
+                  "unit": "N",
+                  "dp": 1
+                },
+                {
+                  "label": "F_y",
+                  "value": "Fy",
+                  "unit": "N",
+                  "dp": 1,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Using Varignon's Theorem, find the signed moment $M_O$ about pin $O$ (CCW positive).",
+              "hint": "$M_O = F_y x - F_x y_{\\text{coord}}$ with $y_{\\text{coord}} = -y$.",
+              "work": "$M_O = ({{Fy:2}})({{x:2}}) - ({{Fx:2}})(-{{y:2}}) = {{Mo:2}}\\text{ N}\\cdot\\text{m}$.",
+              "answers": [
+                {
+                  "label": "M_O",
+                  "value": "Mo",
+                  "unit": "N*m",
+                  "dp": 1,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FSR1P2",
+          "type": "numeric",
+          "vars": {
+            "bx": {
+              "min": 0.3,
+              "max": 0.8,
+              "step": 0.1
+            },
+            "by": {
+              "min": 0.2,
+              "max": 0.6,
+              "step": 0.1
+            },
+            "dx": {
+              "min": 0.4,
+              "max": 1.0,
+              "step": 0.1
+            },
+            "F": {
+              "min": 200,
+              "max": 500,
+              "step": 25
+            }
+          },
+          "calc": {
+            "rB": "sqrt(bx^2 + by^2)",
+            "uBx": "bx / rB",
+            "uBy": "by / rB",
+            "Mab": "uBy * dx * F",
+            "Mabx": "Mab * uBx",
+            "Maby": "Mab * uBy"
+          },
+          "ensure": [
+            "Mab > 15",
+            "Mab < 500"
+          ],
+          "stem": "A bent pipe assembly is hinged along axis $AB$ from $A(0, 0, 0)$ to $B({{bx:1}}\\text{ m}, {{by:1}}\\text{ m}, 0)$. A vertical downward force $\\mathbf{F} = \\{-{{F}}\\mathbf{k}\\}\\text{ N}$ acts along a vertical line passing through $D({{dx:1}}\\text{ m}, 0, 0)$.",
+          "parts": [
+            {
+              "ask": "Determine the scalar moment $M_{AB}$ of the force about axis $AB$ (directed from $A$ toward $B$).",
+              "hint": "Normalize $\\mathbf{u}_B = \\mathbf{r}_B / r_B$, then evaluate $M_{AB} = \\mathbf{u}_B \\cdot (\\mathbf{r}_D \\times \\mathbf{F}) = u_{By} d_x F$.",
+              "work": "$r_B = \\sqrt{ {{bx:1}}^2 + {{by:1}}^2} = {{rB:4}}\\text{ m}$, $u_{By} = {{by:1}}/{{rB:4}} = {{uBy:4}}$, so $M_{AB} = ({{uBy:4}})({{dx:1}})({{F}}) = {{Mab:2}}\\text{ N}\\cdot\\text{m}$.",
+              "answers": [
+                {
+                  "label": "M_{AB}",
+                  "value": "Mab",
+                  "unit": "N*m",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the $x$ and $y$ components of the Cartesian moment vector $\\mathbf{M}_{AB} = M_{AB}\\mathbf{u}_B$.",
+              "hint": "Multiply the scalar $M_{AB}$ by $u_{Bx}$ and $u_{By}$.",
+              "work": "$M_{AB,x} = ({{Mab:2}})({{uBx:4}}) = {{Mabx:2}}\\text{ N}\\cdot\\text{m}$, $M_{AB,y} = ({{Mab:2}})({{uBy:4}}) = {{Maby:2}}\\text{ N}\\cdot\\text{m}$.",
+              "answers": [
+                {
+                  "label": "M_{AB,x}",
+                  "value": "Mabx",
+                  "unit": "N*m",
+                  "dp": 2
+                },
+                {
+                  "label": "M_{AB,y}",
+                  "value": "Maby",
+                  "unit": "N*m",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FSR1P3",
+          "type": "numeric",
+          "vars": {
+            "r": {
+              "min": 4,
+              "max": 12,
+              "step": 1
+            },
+            "F": {
+              "min": 200,
+              "max": 500,
+              "step": 20
+            },
+            "Fc": {
+              "min": 25,
+              "max": 95,
+              "step": 5
+            }
+          },
+          "calc": {
+            "Mc": "Fc * (2 * r / 100)",
+            "sinT": "(2 * Fc) / F",
+            "theta": "asin(sinT) * 180 / pi"
+          },
+          "ensure": [
+            "sinT >= 0.12",
+            "sinT <= 0.85"
+          ],
+          "stem": "A circular disk of radius $r = {{r}}\\text{ cm}$ carries a force $F = {{F}}\\text{ N}$ through its center $O$ at an unknown angle $\\theta$ above the horizontal axis, plus a counterclockwise couple formed by two opposite horizontal forces of $F_c = {{Fc}}\\text{ N}$ at the top and bottom edges $(0, \\pm {{r}}\\text{ cm})$. The entire loading is replaced by a single ${{F}}\\text{ N}$ force acting at the right edge $B({{r}}\\text{ cm}, 0)$ parallel to the original central force.",
+          "parts": [
+            {
+              "ask": "Find the magnitude of the couple moment $M_c$ in $\\text{N}\\cdot\\text{m}$.",
+              "hint": "The two couple forces are separated by the disk diameter $d = 2r$ (convert cm to m).",
+              "work": "$M_c = ({{Fc}}\\text{ N})(2 \\times {{r}} / 100\\text{ m}) = {{Mc:3}}\\text{ N}\\cdot\\text{m}$.",
+              "answers": [
+                {
+                  "label": "M_c",
+                  "value": "Mc",
+                  "unit": "N*m",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Determine the angle $\\theta$ in degrees.",
+              "hint": "Equate moments about $O$: $(F\\sin\\theta)\\,r = F_c (2r)$, so $\\sin\\theta = 2F_c / F$.",
+              "work": "$\\sin\\theta = 2({{Fc}})/{{F}} = {{sinT:4}} \\implies \\theta = \\arcsin({{sinT:4}}) = {{theta:2}}^\\circ$.",
+              "answers": [
+                {
+                  "label": "\\theta",
+                  "value": "theta",
+                  "unit": "deg",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FSR1P4",
+          "type": "numeric",
+          "vars": {
+            "F1": {
+              "min": 150,
+              "max": 350,
+              "step": 25
+            },
+            "y1": {
+              "min": 10,
+              "max": 22,
+              "step": 1
+            },
+            "F2": {
+              "min": 100,
+              "max": 250,
+              "step": 25
+            },
+            "x2": {
+              "min": 12,
+              "max": 24,
+              "step": 3
+            },
+            "F3": {
+              "min": 120,
+              "max": 300,
+              "step": 15
+            },
+            "x3": {
+              "min": 25,
+              "max": 45,
+              "step": 5
+            },
+            "Mc": {
+              "min": 30,
+              "max": 90,
+              "step": 10
+            }
+          },
+          "calc": {
+            "Rx": "-F1 - (3/5) * F2",
+            "Ry": "-(4/5) * F2 + F3",
+            "FR": "sqrt(Rx^2 + Ry^2)",
+            "theta": "180 - atan(Ry / (-Rx)) * 180 / pi",
+            "MA": "F1 * (y1 / 100) - (4/5) * F2 * (x2 / 100) + F3 * (x3 / 100) + Mc"
+          },
+          "ensure": [
+            "Ry > 10",
+            "Rx < -100",
+            "MA > 10"
+          ],
+          "stem": "An angle bracket pinned at $A(0, 0)$ carries three forces and a counterclockwise free couple $M_c = {{Mc}}\\text{ N}\\cdot\\text{m}$: $F_1 = {{F1}}\\text{ N}$ pointing left at $(0, {{y1}}\\text{ cm})$; $F_2 = {{F2}}\\text{ N}$ acting downward-left along a 3-4-5 slope (3 left, 4 down) at $({{x2}}\\text{ cm}, 0)$; and $F_3 = {{F3}}\\text{ N}$ pointing upward at $({{x3}}\\text{ cm}, 6\\text{ cm})$.",
+          "parts": [
+            {
+              "ask": "Find the resultant force magnitude $F_R$ and its direction angle $\\theta$ measured CCW from $+x$.",
+              "hint": "Sum $R_x = -F_1 - \\frac{3}{5}F_2$ and $R_y = -\\frac{4}{5}F_2 + F_3$. Since $R_x < 0$ and $R_y > 0$, $\\theta$ is in Quadrant II.",
+              "work": "$R_x = {{Rx:1}}\\text{ N}$, $R_y = {{Ry:1}}\\text{ N}$, $F_R = \\sqrt{({{Rx:1}})^2 + ({{Ry:1}})^2} = {{FR:2}}\\text{ N}$, $\\theta = 180^\\circ - \\tan^{-1}({{Ry:1}}/|{{Rx:1}}|) = {{theta:2}}^\\circ$.",
+              "answers": [
+                {
+                  "label": "F_R",
+                  "value": "FR",
+                  "unit": "N",
+                  "dp": 1
+                },
+                {
+                  "label": "\\theta",
+                  "value": "theta",
+                  "unit": "deg",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Determine the equivalent resultant moment $(M_R)_A$ about pin $A$ in $\\text{N}\\cdot\\text{m}$ (CCW positive).",
+              "hint": "Convert all cm moment arms to meters before adding $M_c$: $(M_R)_A = F_1(y_1/100) - (\\frac{4}{5}F_2)(x_2/100) + F_3(x_3/100) + M_c$.",
+              "work": "$(M_R)_A = ({{F1}})({{y1}}/100) - (0.8 \\times {{F2}})({{x2}}/100) + ({{F3}})({{x3}}/100) + {{Mc}} = {{MA:2}}\\text{ N}\\cdot\\text{m}$.",
+              "answers": [
+                {
+                  "label": "(M_R)_A",
+                  "value": "MA",
+                  "unit": "N*m",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FSR1P5",
+          "type": "numeric",
+          "vars": {
+            "F1": {
+              "min": 2,
+              "max": 6,
+              "step": 0.5
+            },
+            "x1": {
+              "min": 1.0,
+              "max": 2.5,
+              "step": 0.25
+            },
+            "Mc": {
+              "min": 8,
+              "max": 22,
+              "step": 1
+            },
+            "F2": {
+              "min": 6,
+              "max": 14,
+              "step": 0.5
+            },
+            "x2": {
+              "min": 4.0,
+              "max": 6.5,
+              "step": 0.5
+            },
+            "h": {
+              "min": 0.4,
+              "max": 1.0,
+              "step": 0.1
+            }
+          },
+          "calc": {
+            "FRx": "(3/5) * F2",
+            "FRy": "-F1 + (4/5) * F2",
+            "FR": "sqrt(FRx^2 + FRy^2)",
+            "MO": "-F1 * x1 - Mc - FRx * h + (4/5) * F2 * x2",
+            "d": "MO / FRy"
+          },
+          "ensure": [
+            "FRy >= 1.0",
+            "MO > 1.0",
+            "d >= 0.5",
+            "d <= 9.0"
+          ],
+          "stem": "A horizontal beam anchored at $O(0, 0)$ carries a downward force $F_1 = {{F1:1}}\\text{ kN}$ at $x = {{x1:2}}\\text{ m}$, a clockwise free couple $M_c = {{Mc}}\\text{ kN}\\cdot\\text{m}$, and an upward-right force $F_2 = {{F2:1}}\\text{ kN}$ at a 3-4-5 slope (3 right, 4 up) applied {{h:1}} m above the beam centerline at $x = {{x2:1}}\\text{ m}$.",
+          "parts": [
+            {
+              "ask": "Find the magnitude of the equivalent single resultant force $F_R$ in kN.",
+              "hint": "$(F_R)_x = \\frac{3}{5}F_2$ and $(F_R)_y = -F_1 + \\frac{4}{5}F_2$.",
+              "work": "$(F_R)_x = {{FRx:2}}\\text{ kN}$, $(F_R)_y = {{FRy:2}}\\text{ kN}$, $F_R = \\sqrt{ {{FRx:2}}^2 + {{FRy:2}}^2} = {{FR:3}}\\text{ kN}$.",
+              "answers": [
+                {
+                  "label": "F_R",
+                  "value": "FR",
+                  "unit": "kN",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the distance $d$ to the right of $O$ where the resultant line of action crosses the beam centerline.",
+              "hint": "Only $(F_R)_y$ produces a moment about $O$ when acting on the $x$-axis: $d = (M_R)_O / (F_R)_y$.",
+              "work": "$(M_R)_O = -({{F1:1}})({{x1:2}}) - {{Mc}} - ({{FRx:2}})({{h:1}}) + (0.8 \\times {{F2:1}})({{x2:1}}) = {{MO:2}}\\text{ kN}\\cdot\\text{m}$; $d = {{MO:2}} / {{FRy:2}} = {{d:2}}\\text{ m}$.",
+              "answers": [
+                {
+                  "label": "d",
+                  "value": "d",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FSR1P6",
+          "type": "numeric",
+          "vars": {
+            "F1": {
+              "min": 300,
+              "max": 700,
+              "step": 50
+            },
+            "F2": {
+              "min": 400,
+              "max": 900,
+              "step": 50
+            },
+            "F3": {
+              "min": 100,
+              "max": 250,
+              "step": 50
+            },
+            "F4": {
+              "min": 300,
+              "max": 700,
+              "step": 50
+            },
+            "x2": {
+              "min": 6,
+              "max": 12,
+              "step": 1
+            },
+            "x3": {
+              "min": 3,
+              "max": 7,
+              "step": 1
+            },
+            "y3": {
+              "min": 3,
+              "max": 6,
+              "step": 1
+            },
+            "y4": {
+              "min": 8,
+              "max": 14,
+              "step": 1
+            }
+          },
+          "calc": {
+            "FR": "F1 + F2 - F3 + F4",
+            "xbar": "(F2 * x2 - F3 * x3) / FR",
+            "ybar": "(F4 * y4 - F3 * y3) / FR"
+          },
+          "ensure": [
+            "FR >= 500",
+            "xbar >= 0.5",
+            "ybar >= 0.5",
+            "xbar < x2",
+            "ybar < y4"
+          ],
+          "stem": "A horizontal slab in the $x$-$y$ plane carries four vertical forces: ${{F1}}\\text{ N}$ downward at $(0, 0)$, ${{F2}}\\text{ N}$ downward at $({{x2}}\\text{ m}, 0)$, ${{F3}}\\text{ N}$ upward at $({{x3}}\\text{ m}, {{y3}}\\text{ m})$, and ${{F4}}\\text{ N}$ downward at $(0, {{y4}}\\text{ m})$.",
+          "parts": [
+            {
+              "ask": "Find the magnitude of the downward resultant force $F_R$ in N.",
+              "hint": "Sum downward forces positively and subtract the upward force: $F_R = F_1 + F_2 - F_3 + F_4$.",
+              "work": "$F_R = {{F1}} + {{F2}} - {{F3}} + {{F4}} = {{FR:1}}\\text{ N}$ downward.",
+              "answers": [
+                {
+                  "label": "F_R",
+                  "value": "FR",
+                  "unit": "N",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Locate the $(x, y)$ point of application of the single resultant force on the slab.",
+              "hint": "Equate moments about the $y$-axis for $x = (F_2 x_2 - F_3 x_3)/F_R$, and about the $x$-axis for $y = (F_4 y_4 - F_3 y_3)/F_R$.",
+              "work": "$x = [({{F2}})({{x2}}) - ({{F3}})({{x3}})] / {{FR:0}} = {{xbar:2}}\\text{ m}$; $y = [({{F4}})({{y4}}) - ({{F3}})({{y3}})] / {{FR:0}} = {{ybar:2}}\\text{ m}$.",
+              "answers": [
+                {
+                  "label": "x",
+                  "value": "xbar",
+                  "unit": "m",
+                  "dp": 2
+                },
+                {
+                  "label": "y",
+                  "value": "ybar",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FSR1P7",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "min": 6,
+              "max": 15,
+              "step": 1
+            },
+            "w1": {
+              "min": 80,
+              "max": 200,
+              "step": 10
+            },
+            "w2": {
+              "min": 30,
+              "max": 90,
+              "step": 10
+            }
+          },
+          "calc": {
+            "Frect": "w2 * L",
+            "Ftri": "0.5 * (w1 - w2) * L",
+            "FR": "Frect + Ftri",
+            "xbar": "(L / 3) * (w1 + 2 * w2) / (w1 + w2)"
+          },
+          "ensure": [
+            "w1 >= w2 + 20"
+          ],
+          "stem": "A cantilever beam of length $L = {{L}}\\text{ ft}$ carries a downward trapezoidal distributed load varying linearly from $w_1 = {{w1}}\\text{ lb/ft}$ at the fixed wall $A$ ($x = 0$) to $w_2 = {{w2}}\\text{ lb/ft}$ at the free tip $B$ ($x = {{L}}\\text{ ft}$).",
+          "parts": [
+            {
+              "ask": "Determine the magnitude of the equivalent resultant force $F_R$ in lb.",
+              "hint": "The resultant equals the area of the trapezoid: $F_R = \\frac{1}{2}(w_1 + w_2)L$.",
+              "work": "$F_R = \\frac{1}{2}({{w1}} + {{w2}})({{L}}) = {{FR:1}}\\text{ lb}$.",
+              "answers": [
+                {
+                  "label": "F_R",
+                  "value": "FR",
+                  "unit": "lb",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the centroid distance $\\bar{x}$ of the resultant force measured from wall $A$.",
+              "hint": "Split into rectangle ($F_2 = w_2 L$ at $L/2$) and triangle ($F_1 = \\frac{1}{2}(w_1 - w_2)L$ at $L/3$), or use $\\bar{x} = \\frac{L}{3}\\frac{w_1 + 2w_2}{w_1 + w_2}$.",
+              "work": "$\\bar{x} = \\frac{ {{L}} }{3}\\left(\\frac{ {{w1}} + 2({{w2}}) }{ {{w1}} + {{w2}} }\\right) = {{xbar:2}}\\text{ ft}$.",
+              "answers": [
+                {
+                  "label": "\\bar{x}",
+                  "value": "xbar",
+                  "unit": "ft",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "FSR1T1",
+          "type": "recall",
+          "ask": "Moment of a force",
+          "reveal": "The tendency of a force to rotate a rigid body about a point or axis that does not lie on the force's line of action."
+        },
+        {
+          "id": "FSR1T2",
+          "type": "recall",
+          "ask": "Moment arm ($d$)",
+          "reveal": "The shortest (perpendicular) distance from the moment center $O$ to the extended line of action of a force."
+        },
+        {
+          "id": "FSR1T3",
+          "type": "recall",
+          "ask": "Principle of Transmissibility",
+          "reveal": "A force acting on a rigid body is a sliding vector: it may be applied at any point along its infinite line of action without changing its external effect or its moment about any point."
+        },
+        {
+          "id": "FSR1T4",
+          "type": "recall",
+          "ask": "Principle of Moments (Varignon's Theorem)",
+          "reveal": "The moment of a force about a point equals the sum of the moments of the force's rectangular components about that same point."
+        },
+        {
+          "id": "FSR1T5",
+          "type": "recall",
+          "ask": "Scalar triple product (in statics)",
+          "reveal": "The $3\\times 3$ determinant $\\mathbf{u}_a \\cdot (\\mathbf{r} \\times \\mathbf{F})$ that projects a point moment $\\mathbf{M}_O$ orthogonally onto a specified axis $a$ defined by unit vector $\\mathbf{u}_a$."
+        },
+        {
+          "id": "FSR1T6",
+          "type": "recall",
+          "ask": "Couple",
+          "reveal": "Two parallel forces that have the same magnitude, opposite directions, and non-collinear lines of action, producing pure rotation with zero net resultant force."
+        },
+        {
+          "id": "FSR1T7",
+          "type": "recall",
+          "ask": "Free vector",
+          "reveal": "A vector (such as a couple moment $\\mathbf{M}$) whose external effect on a rigid body does not depend on its point of application, so it may be moved anywhere on the body unchanged."
+        },
+        {
+          "id": "FSR1T8",
+          "type": "recall",
+          "ask": "Equivalent force-couple system",
+          "reveal": "A single resultant force $\\mathbf{F}_R$ applied at a chosen point $O$ together with a single resultant couple moment $(\\mathbf{M}_R)_O$ that produce the exact same external translation, rotation, and support reactions as the original loading."
+        },
+        {
+          "id": "FSR1T9",
+          "type": "recall",
+          "ask": "Wrench (or screw)",
+          "reveal": "The simplest equivalent reduction of a general 3D force-couple system: a single resultant force $\\mathbf{F}_R$ and a collinear couple moment $\\mathbf{M}_\\parallel$ acting along the same line of action."
+        },
+        {
+          "id": "FSR1T10",
+          "type": "recall",
+          "ask": "Line-load intensity $w(x)$",
+          "reveal": "Force per unit length along a beam (in $\\text{N/m}$ or $\\text{lb}_f/\\text{ft}$), obtained from a surface pressure $p(x)$ over constant beam width $b$ by $w(x) = p(x)\\,b$."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "FSR1C1",
+          "type": "recall",
+          "ask": "In $\\mathbf{M}_O = \\mathbf{r} \\times \\mathbf{F}$, why can $\\mathbf{r}$ point from $O$ to any point along the infinite line of action of $\\mathbf{F}$ without changing $\\mathbf{M}_O$?",
+          "reveal": "Any two points $A$ and $B$ on the line of action differ by a vector $c\\mathbf{F}$ parallel to $\\mathbf{F}$. Since $\\mathbf{F} \\times \\mathbf{F} = \\mathbf{0}$, $(\\mathbf{r}_A + c\\mathbf{F}) \\times \\mathbf{F} = \\mathbf{r}_A \\times \\mathbf{F}$ (Principle of Transmissibility)."
+        },
+        {
+          "id": "FSR1C2",
+          "type": "recall",
+          "ask": "What happens if you put the unnormalized vector $\\mathbf{r}_{AB}$ instead of the unit vector $\\mathbf{u}_{AB}$ in Row 1 of the scalar triple product for $M_{AB}$?",
+          "reveal": "The determinant scales linearly with Row 1, so the computed moment is inflated by a factor of the axis length $L_{AB}$ (and has wrong units of $\\text{N}\\cdot\\text{m}^2$ instead of $\\text{N}\\cdot\\text{m}$)."
+        },
+        {
+          "id": "FSR1C3",
+          "type": "recall",
+          "ask": "Under what two geometric conditions does a force produce zero moment about a specified axis $a$?",
+          "reveal": "When the force is parallel to axis $a$ (Row 1 and Row 3 are parallel) or when its line of action intersects axis $a$ ($\\mathbf{r}$ and $\\mathbf{F}$ are collinear)."
+        },
+        {
+          "id": "FSR1C4",
+          "type": "recall",
+          "ask": "If $\\sum \\mathbf{F} = \\mathbf{0}$ for a set of coplanar forces but $(\\mathbf{M}_R)_O = +50\\text{ N}\\cdot\\text{m}$, can you replace the system by a single resultant force?",
+          "reveal": "No. Because $F_R = 0$, $d = M_O / F_R$ is undefined; the system is a pure couple with moment $+50\\text{ N}\\cdot\\text{m}$ about every point in the plane, and no single force can replace a couple."
+        },
+        {
+          "id": "FSR1C5",
+          "type": "recall",
+          "ask": "When moving an equivalent force-couple system from point $O$ to a new point $P$, which quantities stay invariant and which change?",
+          "reveal": "The resultant force $\\mathbf{F}_R = \\sum \\mathbf{F}$ and all free couple vectors stay invariant, while the resultant moment changes to $(\\mathbf{M}_R)_P = (\\mathbf{M}_R)_O + \\mathbf{r}_{PO} \\times \\mathbf{F}_R$."
+        },
+        {
+          "id": "FSR1C6",
+          "type": "recall",
+          "ask": "When does a 3D force-couple system $(\\mathbf{F}_R, (\\mathbf{M}_R)_O)$ reduce to a single resultant force instead of a wrench?",
+          "reveal": "If and only if $\\mathbf{F}_R$ and $(\\mathbf{M}_R)_O$ are mutually perpendicular ($\\mathbf{F}_R \\cdot (\\mathbf{M}_R)_O = 0$, so $M_\\parallel = 0$), which always holds for concurrent, coplanar, and parallel force systems."
+        },
+        {
+          "id": "FSR1C7",
+          "type": "recall",
+          "ask": "When finding where a coplanar resultant crosses a horizontal beam along the $x$-axis, why do you divide $(M_R)_O$ by $(F_R)_y$ instead of total $F_R$?",
+          "reveal": "Because at the $x$-axis intercept $(d, 0)$, the horizontal component $(F_R)_x$ passes directly through $O$ and creates zero moment; only $(F_R)_y$ creates a moment $(F_R)_y d = (M_R)_O$."
+        },
+        {
+          "id": "FSR1C8",
+          "type": "recall",
+          "ask": "For the same peak intensity $w_0$ and span $L$, compare a triangular load $w = w_0(x/L)$ and a parabolic spandrel $w = w_0(x/L)^2$: which has the larger resultant force, and whose resultant acts closer to $x = L$?",
+          "reveal": "The triangular load has the larger resultant ($\\frac{1}{2}w_0 L$ vs. $\\frac{1}{3}w_0 L$), whereas the parabolic spandrel's resultant acts closer to $x = L$ ($\\bar{x} = \\frac{3}{4}L$ vs. $\\frac{2}{3}L$)."
+        }
+      ]
+    }
+  ]
+}

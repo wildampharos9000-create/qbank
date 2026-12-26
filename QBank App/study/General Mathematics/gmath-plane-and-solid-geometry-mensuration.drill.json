@@ -1,0 +1,782 @@
+{
+  "id": "gmath-plane-and-solid-geometry-mensuration",
+  "title": "Plane and Solid Geometry (Mensuration)",
+  "lesson": "Plane and Solid Geometry (Mensuration)",
+  "subject": "General Mathematics",
+  "reviewer": "Plane and Solid Geometry (Mensuration) - Reviewer",
+  "solvingGuide": "## Spot it\n- Triangle with three sides $a, b, c$ asking for inradius $r$, circumradius $R$, altitude, median, or angle bisector.\n- Four consecutive sides asking for cyclic or bicentric area, inscribed diameter, circumradius, or diagonals.\n- Regular polygon given interior/exterior angle, side, or circumradius/apothem.\n- Partially filled horizontal pipe (circular segment) or tethered-animal sweep (composite sectors).\n- Sector rolled into a cone, truncated prism, frustum/prismatoid, similar-solid scaling, spherical section, or torus.\n\n## 3-Minute Steps\n1. Triangles: find $s = (a+b+c)/2$ and $A_T = \\sqrt{s(s-a)(s-b)(s-c)}$, then $r = A_T/s$ and $R = abc/(4A_T)$.\n2. Cyclic/bicentric quads: check $a+c = b+d$ before using $A = \\sqrt{abcd}$; otherwise use Brahmagupta $A = \\sqrt{(s-a)(s-b)(s-c)(s-d)}$ and Ptolemy $d_1 d_2 = ac + bd$.\n3. Regular $n$-gon: from interior angle $\\theta$, find $\\beta = 180^\\circ - \\theta$ and $n = 360^\\circ/\\beta$. Inscribed uses $\\sin$; circumscribed uses $\\tan$.\n4. Horizontal pipe: use radians in $A_{\\text{seg}} = \\frac{1}{2}r^2(\\theta - \\sin\\theta)$. If $h > r$, compute the dry minor segment with $h_{\\text{dry}} = 2r - h$ and subtract from $\\pi r^2$.\n5. Sector-rolled cone: set $L = R_s$, $r = R_s(\\theta^\\circ/360^\\circ)$, $h = \\sqrt{L^2 - r^2}$. For frustums, use $V = \\frac{h}{3}(A_1 + A_2 + \\sqrt{A_1 A_2})$; for prismatoids, average linear dimensions first to get $A_m$.\n6. Torus and Pappus-Guldinus: halve diameters to get $R$ and $r$, then $A_s = 4\\pi^2 R r$ and $V = 2\\pi^2 R r^2$.\n\n## Traps\n- Calculator must be in radian mode for the standalone $\\theta$ in $A_{\\text{seg}} = \\frac{1}{2}r^2(\\theta - \\sin\\theta)$.\n- Never apply $A = \\sqrt{abcd}$ unless the quadrilateral is both cyclic and tangential ($a+c = b+d$).\n- Never average $A_1$ and $A_2$ to get $A_m$ in the prismatoidal formula; average the linear dimensions first, then square.\n- Sector radius becomes the cone slant height $L$, never the vertical height $h$.\n- Watch diameter vs. radius in spheres, horizontal pipes, and tori, and use right cross-section $A_\\perp$ with slant edge $L$ for oblique prisms.\n\n## Sanity check\n- Triangle: $R \\ge 2r$ and $h_a \\le l_a \\le m_a$.\n- Regular $n$-gon: inscribed area is strictly less than $\\pi R^2$; circumscribed area is strictly greater than $\\pi r^2$.\n- Horizontal pipe: $h < r$ gives area less than $\\frac{1}{2}\\pi r^2$; $h > r$ gives area greater than $\\frac{1}{2}\\pi r^2$.\n- Right cone: slant height $L$ must be strictly greater than both $r$ and $h$. Frustum volume lies between $h A_1$ and $h A_2$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "GM1F1",
+          "type": "recall",
+          "ask": "Heron's formula for triangle area $A_T$, plus the incircle ($r$), circumcircle ($R$), and excircle ($r_a$) radii",
+          "reveal": "$$A_T = \\sqrt{s(s-a)(s-b)(s-c)}, \\qquad r = \\frac{A_T}{s}, \\qquad R = \\frac{abc}{4A_T}, \\qquad r_a = \\frac{A_T}{s-a}$$ with semiperimeter $s = \\frac{a+b+c}{2}$."
+        },
+        {
+          "id": "GM1F2",
+          "type": "recall",
+          "ask": "Lengths of the median $m_a$, interior angle bisector $l_a$, and altitude $h_a$ drawn to side $a$ of a triangle",
+          "reveal": "$$m_a = \\frac{1}{2}\\sqrt{2b^2 + 2c^2 - a^2}, \\qquad l_a = \\frac{2}{b+c}\\sqrt{bcs(s-a)}, \\qquad h_a = \\frac{2A_T}{a}$$ Always ordered $h_a \\le l_a \\le m_a$."
+        },
+        {
+          "id": "GM1F3",
+          "type": "recall",
+          "ask": "Bretschneider's formula (general quadrilateral), Brahmagupta's formula (cyclic), and bicentric quadrilateral area",
+          "reveal": "$$A_q = \\sqrt{(s-a)(s-b)(s-c)(s-d) - abcd\\cos^2\\theta}, \\qquad \\theta = \\frac{A+C}{2}$$ Cyclic ($A+C=180^\\circ$): $A = \\sqrt{(s-a)(s-b)(s-c)(s-d)}$. Bicentric (cyclic and $a+c=b+d$): $A = rs = \\sqrt{abcd}$."
+        },
+        {
+          "id": "GM1F4",
+          "type": "recall",
+          "ask": "Ptolemy's theorem and Parameshvara's circumradius formula for a cyclic quadrilateral with consecutive sides $a, b, c, d$",
+          "reveal": "$$d_1 d_2 = ac + bd, \\qquad R = \\frac{\\sqrt{(ab+cd)(ac+bd)(ad+bc)}}{4A}$$"
+        },
+        {
+          "id": "GM1F5",
+          "type": "recall",
+          "ask": "Regular $n$-gon interior angle sum $S_i$, exterior angle sum $S_e$, one exterior angle $\\beta$, and total diagonals $N$",
+          "reveal": "$$S_i = (n-2)180^\\circ, \\qquad S_e = 360^\\circ, \\qquad \\beta = \\frac{360^\\circ}{n}, \\qquad N = \\frac{n(n-3)}{2}$$"
+        },
+        {
+          "id": "GM1F6",
+          "type": "recall",
+          "ask": "Area of a regular $n$-gon in terms of side length $b$, circumradius $R$ (inscribed), and apothem $r$ (circumscribed)",
+          "reveal": "$$A = \\frac{1}{4}nb^2\\cot\\left(\\frac{180^\\circ}{n}\\right) = \\frac{1}{2}nR^2\\sin\\left(\\frac{360^\\circ}{n}\\right) = nr^2\\tan\\left(\\frac{180^\\circ}{n}\\right)$$"
+        },
+        {
+          "id": "GM1F7",
+          "type": "recall",
+          "ask": "Circular arc length $s_{\\text{arc}}$, sector area $A_{\\text{sec}}$, and segment area $A_{\\text{seg}}$ (central angle $\\theta$ in radians)",
+          "reveal": "$$s_{\\text{arc}} = r\\theta, \\qquad A_{\\text{sec}} = \\frac{1}{2}r^2\\theta = \\frac{1}{2}rs_{\\text{arc}}, \\qquad A_{\\text{seg}} = \\frac{1}{2}r^2(\\theta - \\sin\\theta)$$ Valid for any $\\theta \\in [0, 2\\pi]$ in radians."
+        },
+        {
+          "id": "GM1F8",
+          "type": "recall",
+          "ask": "Ellipse area, common engineering approximation for ellipse perimeter, and parabolic segment area",
+          "reveal": "$$A_{\\text{ell}} = \\pi ab, \\qquad P_{\\text{ell}} \\approx 2\\pi\\sqrt{\\frac{a^2+b^2}{2}}, \\qquad A_{\\text{par}} = \\frac{2}{3}ab$$ where $a, b$ are semi-axes for the ellipse, or sagitta and chord base for the parabolic segment."
+        },
+        {
+          "id": "GM1F9",
+          "type": "recall",
+          "ask": "Volume and lateral area of a general prism, plus volume of a truncated triangular or right rectangular prism",
+          "reveal": "$$V = A_b h = A_\\perp L, \\qquad A_L = P_k L$$ Truncated triangular prism: $V = \\frac{A_\\perp}{3}(h_1 + h_2 + h_3)$. Truncated right rectangular prism: $V = \\frac{A_b}{4}(h_1 + h_2 + h_3 + h_4)$."
+        },
+        {
+          "id": "GM1F10",
+          "type": "recall",
+          "ask": "Volume and lateral surface area of a frustum of a regular pyramid or right circular cone",
+          "reveal": "$$V = \\frac{h}{3}\\left(A_1 + A_2 + \\sqrt{A_1 A_2}\\right)$$ Lateral area: $A_L = \\frac{P_1+P_2}{2}L$ (pyramid frustum) or $A_L = \\pi(r_1+r_2)L$ with $L = \\sqrt{h^2 + (r_2 - r_1)^2}$ (cone frustum)."
+        },
+        {
+          "id": "GM1F11",
+          "type": "recall",
+          "ask": "Prismatoidal volume formula and the area and volume scaling laws for similar solids",
+          "reveal": "$$V = \\frac{h}{6}(A_1 + A_2 + 4A_m), \\qquad \\frac{A_2}{A_1} = \\left(\\frac{L_2}{L_1}\\right)^2, \\qquad \\frac{V_2}{V_1} = \\left(\\frac{L_2}{L_1}\\right)^3$$ where $A_m$ is the mid-section area at $h/2$."
+        },
+        {
+          "id": "GM1F12",
+          "type": "recall",
+          "ask": "Curved area of a spherical zone and volumes of a one-base spherical segment, two-base spherical segment, and spherical sector",
+          "reveal": "$$A_{\\text{zone}} = 2\\pi r h, \\qquad V_{\\text{1-base}} = \\frac{\\pi h^2}{3}(3r - h), \\qquad V_{\\text{2-base}} = \\frac{\\pi h}{6}\\left[3(a^2+b^2)+h^2\\right], \\qquad V_{\\text{sector}} = \\frac{2}{3}\\pi r^2 h$$"
+        },
+        {
+          "id": "GM1F13",
+          "type": "recall",
+          "ask": "Spherical lune area, spherical wedge volume, and spherical polygon area and pyramid volume (angles in degrees)",
+          "reveal": "$$A_{\\text{lune}} = \\frac{\\pi r^2 \\theta}{90}, \\qquad V_{\\text{wedge}} = \\frac{\\pi r^3 \\theta}{270}, \\qquad A_{\\text{poly}} = \\frac{\\pi r^2 E}{180}, \\qquad V_{\\text{pyr}} = \\frac{\\pi r^3 E}{540}$$ with dihedral angle $\\theta$ and spherical excess $E = \\sum \\text{angles} - 180^\\circ(n-2)$ in degrees."
+        },
+        {
+          "id": "GM1F14",
+          "type": "recall",
+          "ask": "Theorems of Pappus-Guldinus and the resulting surface area and volume of a torus",
+          "reveal": "$$A_s = 2\\pi \\bar{r} L, \\qquad V = 2\\pi \\bar{r} A$$ For a torus (centroid radius $R$, tube radius $r$, inner radius $a$, outer radius $b$): $A_s = 4\\pi^2 R r = \\pi^2(b^2 - a^2)$ and $V = 2\\pi^2 R r^2 = \\frac{\\pi^2}{4}(a+b)(b-a)^2$."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "GM1P1",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "min": 8,
+              "max": 20,
+              "step": 1
+            },
+            "b": {
+              "min": 10,
+              "max": 24,
+              "step": 1
+            },
+            "c": {
+              "min": 9,
+              "max": 22,
+              "step": 1
+            }
+          },
+          "calc": {
+            "s": "(a + b + c) / 2",
+            "AT": "sqrt(s * (s - a) * (s - b) * (s - c))",
+            "r": "AT / s",
+            "R": "(a * b * c) / (4 * AT)",
+            "mb": "0.5 * sqrt(2 * a^2 + 2 * c^2 - b^2)"
+          },
+          "ensure": [
+            "a + b > c + 2",
+            "a + c > b + 2",
+            "b + c > a + 2",
+            "AT > 15"
+          ],
+          "stem": "A triangle has sides $a = {{a}}\\text{ cm}$, $b = {{b}}\\text{ cm}$, and $c = {{c}}\\text{ cm}$.",
+          "parts": [
+            {
+              "ask": "Find the area $A_T$ of the triangle in $\\text{cm}^2$.",
+              "hint": "$s = (a+b+c)/2$ and $A_T = \\sqrt{s(s-a)(s-b)(s-c)}$",
+              "work": "$s = ({{a}} + {{b}} + {{c}})/2 = {{s:2}}\\text{ cm}$, so $A_T = \\sqrt{({{s:2}})({{s:2}}-{{a}})({{s:2}}-{{b}})({{s:2}}-{{c}})} = {{AT:2}}\\text{ cm}^2$.",
+              "answers": [
+                {
+                  "label": "A_T",
+                  "value": "AT",
+                  "unit": "cm^2",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the inscribed circle radius $r$ and circumscribed circle radius $R$ in cm.",
+              "hint": "$r = A_T / s$ and $R = abc / (4 A_T)$",
+              "work": "$r = {{AT:2}} / {{s:2}} = {{r:3}}\\text{ cm}$; $R = ({{a}})({{b}})({{c}}) / (4 \\cdot {{AT:2}}) = {{R:3}}\\text{ cm}$.",
+              "answers": [
+                {
+                  "label": "r",
+                  "value": "r",
+                  "unit": "cm",
+                  "dp": 3
+                },
+                {
+                  "label": "R",
+                  "value": "R",
+                  "unit": "cm",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the length of the median $m_b$ drawn to side $b$ in cm.",
+              "hint": "$m_b = \\frac{1}{2}\\sqrt{2a^2 + 2c^2 - b^2}$",
+              "work": "$m_b = \\frac{1}{2}\\sqrt{2({{a}})^2 + 2({{c}})^2 - ({{b}})^2} = {{mb:2}}\\text{ cm}$.",
+              "answers": [
+                {
+                  "label": "m_b",
+                  "value": "mb",
+                  "unit": "cm",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "GM1P2",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "min": 6,
+              "max": 16,
+              "step": 1
+            },
+            "b": {
+              "min": 7,
+              "max": 18,
+              "step": 1
+            },
+            "c": {
+              "min": 8,
+              "max": 20,
+              "step": 1
+            }
+          },
+          "calc": {
+            "d": "a + c - b",
+            "s": "a + c",
+            "A": "sqrt(a * b * c * d)",
+            "r": "A / s",
+            "din": "2 * r",
+            "R": "sqrt((a*b + c*d) * (a*c + b*d) * (a*d + b*c)) / (4 * A)"
+          },
+          "ensure": [
+            "d >= 5",
+            "d <= 22",
+            "abs((a) - (b)) > 1e-9",
+            "abs((c) - (d)) > 1e-9",
+            "A > 30"
+          ],
+          "stem": "A quadrilateral with consecutive sides $a = {{a}}\\text{ in}$, $b = {{b}}\\text{ in}$, $c = {{c}}\\text{ in}$, and $d = {{d}}\\text{ in}$ is inscribed in a circle, and a second circle is inscribed inside it tangent to all four sides.",
+          "parts": [
+            {
+              "ask": "Find the area $A$ of the bicentric quadrilateral in $\\text{in}^2$.",
+              "hint": "Check $a + c = b + d$, then $A = \\sqrt{abcd}$",
+              "work": "Since $a + c = {{s}}$ and $b + d = {{s}}$, the figure is bicentric: $A = \\sqrt{({{a}})({{b}})({{c}})({{d}})} = {{A:2}}\\text{ in}^2$.",
+              "answers": [
+                {
+                  "label": "A",
+                  "value": "A",
+                  "unit": "in^2",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the diameter $d_{\\text{in}}$ of the inscribed circle in in.",
+              "hint": "$r = A / s$ and $d_{\\text{in}} = 2r$",
+              "work": "$r = {{A:2}} / {{s}} = {{r:3}}\\text{ in}$, so $d_{\\text{in}} = 2({{r:3}}) = {{din:2}}\\text{ in}$.",
+              "answers": [
+                {
+                  "label": "d_in",
+                  "value": "din",
+                  "unit": "in",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the radius $R$ of the circumscribing circle in in.",
+              "hint": "$R = \\frac{\\sqrt{(ab+cd)(ac+bd)(ad+bc)}}{4A}$",
+              "work": "$R = \\frac{\\sqrt{({{a}}\\cdot{{b}}+{{c}}\\cdot{{d}})({{a}}\\cdot{{c}}+{{b}}\\cdot{{d}})({{a}}\\cdot{{d}}+{{b}}\\cdot{{c}})}}{4({{A:2}})} = {{R:2}}\\text{ in}$.",
+              "answers": [
+                {
+                  "label": "R",
+                  "value": "R",
+                  "unit": "in",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "GM1P3",
+          "type": "numeric",
+          "vars": {
+            "n": {
+              "pick": [
+                5,
+                6,
+                8,
+                9,
+                10,
+                12,
+                14,
+                15,
+                16,
+                18,
+                20,
+                24
+              ]
+            },
+            "R": {
+              "min": 8,
+              "max": 30,
+              "step": 1
+            }
+          },
+          "calc": {
+            "theta": "(n - 2) * 180 / n",
+            "N": "n * (n - 3) / 2",
+            "P": "2 * n * R * sind(180 / n)",
+            "A": "0.5 * n * R^2 * sind(360 / n)"
+          },
+          "ensure": [
+            "A > 50"
+          ],
+          "stem": "A regular {{n}}-sided polygon is inscribed in a circle of radius $R = {{R}}\\text{ cm}$.",
+          "parts": [
+            {
+              "ask": "Find each interior angle $\\theta$ (in degrees) and the total number of diagonals $N$.",
+              "hint": "$\\theta = (n-2)180^\\circ / n$ and $N = n(n-3)/2$",
+              "work": "$\\theta = ({{n}} - 2)(180^\\circ)/{{n}} = {{theta:1}}^\\circ$; $N = {{n}}({{n}} - 3)/2 = {{N:0}}$.",
+              "answers": [
+                {
+                  "label": "theta",
+                  "value": "theta",
+                  "unit": "deg",
+                  "dp": 1
+                },
+                {
+                  "label": "N",
+                  "value": "N",
+                  "unit": "diagonals",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Find the perimeter $P$ of the polygon in cm.",
+              "hint": "$P = 2nR\\sin(180^\\circ / n)$",
+              "work": "$P = 2({{n}})({{R}})\\sin(180^\\circ/{{n}}) = {{P:2}}\\text{ cm}$.",
+              "answers": [
+                {
+                  "label": "P",
+                  "value": "P",
+                  "unit": "cm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the area $A$ of the polygon in $\\text{cm}^2$.",
+              "hint": "$A = \\frac{1}{2}nR^2\\sin(360^\\circ / n)$",
+              "work": "$A = \\frac{1}{2}({{n}})({{R}})^2\\sin(360^\\circ/{{n}}) = {{A:2}}\\text{ cm}^2$.",
+              "answers": [
+                {
+                  "label": "A",
+                  "value": "A",
+                  "unit": "cm^2",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "GM1P4",
+          "type": "numeric",
+          "vars": {
+            "D": {
+              "min": 20,
+              "max": 60,
+              "step": 2
+            },
+            "h1": {
+              "min": 4,
+              "max": 24,
+              "step": 1
+            },
+            "h2": {
+              "min": 14,
+              "max": 54,
+              "step": 1
+            }
+          },
+          "calc": {
+            "r": "D / 2",
+            "th1": "2 * acos((r - h1) / r)",
+            "A1": "0.5 * r^2 * (th1 - sin(th1))",
+            "hdry": "2 * r - h2",
+            "thdry": "2 * acos((r - hdry) / r)",
+            "Adry": "0.5 * r^2 * (thdry - sin(thdry))",
+            "A2": "pi * r^2 - Adry"
+          },
+          "ensure": [
+            "h1 > 0.2 * r",
+            "h1 < 0.85 * r",
+            "h2 > 1.15 * r",
+            "h2 < 1.85 * r"
+          ],
+          "stem": "A horizontal cylindrical pipe has an inside diameter of $D = {{D}}\\text{ cm}$ ($r = {{r:1}}\\text{ cm}$).",
+          "parts": [
+            {
+              "ask": "Find the wetted cross-sectional area $A_1$ (in $\\text{cm}^2$) when the water depth is $h_1 = {{h1}}\\text{ cm}$.",
+              "hint": "$\\theta_1 = 2\\arccos((r - h_1)/r)$ in radians, then $A_1 = \\frac{1}{2}r^2(\\theta_1 - \\sin\\theta_1)$",
+              "work": "$\\theta_1 = 2\\arccos(({{r:1}} - {{h1}})/{{r:1}}) = {{th1:4}}\\text{ rad}$, so $A_1 = \\frac{1}{2}({{r:1}})^2({{th1:4}} - \\sin {{th1:4}}) = {{A1:2}}\\text{ cm}^2$.",
+              "answers": [
+                {
+                  "label": "A_1",
+                  "value": "A1",
+                  "unit": "cm^2",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the wetted cross-sectional area $A_2$ (in $\\text{cm}^2$) when the water depth is $h_2 = {{h2}}\\text{ cm}$.",
+              "hint": "Find the dry minor segment with $h_{\\text{dry}} = 2r - h_2$, then $A_2 = \\pi r^2 - A_{\\text{dry}}$",
+              "work": "$h_{\\text{dry}} = {{D}} - {{h2}} = {{hdry:1}}\\text{ cm}$, $\\theta_{\\text{dry}} = {{thdry:4}}\\text{ rad}$, $A_{\\text{dry}} = {{Adry:2}}\\text{ cm}^2$, so $A_2 = \\pi({{r:1}})^2 - {{Adry:2}} = {{A2:2}}\\text{ cm}^2$.",
+              "answers": [
+                {
+                  "label": "A_2",
+                  "value": "A2",
+                  "unit": "cm^2",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "GM1P5",
+          "type": "numeric",
+          "vars": {
+            "s": {
+              "min": 5,
+              "max": 14,
+              "step": 1
+            },
+            "L": {
+              "min": 7,
+              "max": 24,
+              "step": 1
+            }
+          },
+          "calc": {
+            "rex": "L - s",
+            "A1": "0.5 * L^2 * (5 * pi / 3)",
+            "Awrap": "rex^2 * (2 * pi / 3)",
+            "Atot": "A1 + Awrap"
+          },
+          "ensure": [
+            "L > s + 1",
+            "L < 1.9 * s"
+          ],
+          "stem": "A goat is tethered by a rope of length $L = {{L}}\\text{ m}$ to one corner of an equilateral triangular platform whose sides are each $s = {{s}}\\text{ m}$ long on an open lawn.",
+          "parts": [
+            {
+              "ask": "Find the primary sweep area $A_1$ around the tethered $60^\\circ$ corner in $\\text{m}^2$.",
+              "hint": "Exterior sweep angle is $360^\\circ - 60^\\circ = 300^\\circ = 5\\pi/3\\text{ rad}$",
+              "work": "$A_1 = \\frac{1}{2}({{L}})^2(5\\pi/3) = {{A1:2}}\\text{ m}^2$.",
+              "answers": [
+                {
+                  "label": "A_1",
+                  "value": "A1",
+                  "unit": "m^2",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the total maximum grazing area $A_{\\text{total}}$ including both wrap-around sectors in $\\text{m}^2$.",
+              "hint": "Excess rope $r_{\\text{ex}} = L - s$ sweeps $120^\\circ = 2\\pi/3\\text{ rad}$ at each adjacent corner",
+              "work": "$r_{\\text{ex}} = {{L}} - {{s}} = {{rex}}\\text{ m}$; $A_{\\text{wrap}} = 2 \\cdot \\frac{1}{2}({{rex}})^2(2\\pi/3) = {{Awrap:2}}\\text{ m}^2$; $A_{\\text{total}} = {{A1:2}} + {{Awrap:2}} = {{Atot:2}}\\text{ m}^2$.",
+              "answers": [
+                {
+                  "label": "A_total",
+                  "value": "Atot",
+                  "unit": "m^2",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "GM1P6",
+          "type": "numeric",
+          "vars": {
+            "Ds": {
+              "min": 30,
+              "max": 80,
+              "step": 4
+            },
+            "theta_deg": {
+              "min": 120,
+              "max": 300,
+              "step": 12
+            }
+          },
+          "calc": {
+            "Rs": "Ds / 2",
+            "r": "Rs * theta_deg / 360",
+            "h": "sqrt(Rs^2 - r^2)",
+            "AL": "pi * r * Rs",
+            "V": "(1 / 3) * pi * r^2 * h"
+          },
+          "ensure": [
+            "r > 3",
+            "h > 3"
+          ],
+          "stem": "A thin metal sheet in the shape of a circular sector of diameter $D_s = {{Ds}}\\text{ cm}$ ($R_s = {{Rs:1}}\\text{ cm}$) and central angle $\\theta = {{theta_deg}}^\\circ$ is rolled to form a right circular cone.",
+          "parts": [
+            {
+              "ask": "Find the base radius $r$ and vertical altitude $h$ of the cone in cm.",
+              "hint": "$L = R_s$, $r = R_s(\\theta^\\circ / 360^\\circ)$, and $h = \\sqrt{L^2 - r^2}$",
+              "work": "$r = ({{Rs:1}})({{theta_deg}}/360) = {{r:2}}\\text{ cm}$; $h = \\sqrt{({{Rs:1}})^2 - ({{r:2}})^2} = {{h:2}}\\text{ cm}$.",
+              "answers": [
+                {
+                  "label": "r",
+                  "value": "r",
+                  "unit": "cm",
+                  "dp": 2
+                },
+                {
+                  "label": "h",
+                  "value": "h",
+                  "unit": "cm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the lateral surface area $A_L$ of the cone in $\\text{cm}^2$.",
+              "hint": "$A_L = \\pi r L$",
+              "work": "$A_L = \\pi({{r:2}})({{Rs:1}}) = {{AL:2}}\\text{ cm}^2$.",
+              "answers": [
+                {
+                  "label": "A_L",
+                  "value": "AL",
+                  "unit": "cm^2",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the volume $V$ of the cone in $\\text{cm}^3$.",
+              "hint": "$V = \\frac{1}{3}\\pi r^2 h$",
+              "work": "$V = \\frac{1}{3}\\pi({{r:2}})^2({{h:2}}) = {{V:2}}\\text{ cm}^3$.",
+              "answers": [
+                {
+                  "label": "V",
+                  "value": "V",
+                  "unit": "cm^3",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "GM1P7",
+          "type": "numeric",
+          "vars": {
+            "b1": {
+              "min": 4,
+              "max": 12,
+              "step": 1
+            },
+            "b2": {
+              "min": 8,
+              "max": 22,
+              "step": 1
+            },
+            "h": {
+              "min": 5,
+              "max": 16,
+              "step": 1
+            }
+          },
+          "calc": {
+            "A1": "b1^2",
+            "A2": "b2^2",
+            "V": "(h / 3) * (A1 + A2 + sqrt(A1 * A2))",
+            "L": "sqrt(h^2 + ((b2 - b1) / 2)^2)",
+            "AL": "((4 * b1 + 4 * b2) / 2) * L"
+          },
+          "ensure": [
+            "b2 >= b1 + 3",
+            "b2 <= b1 + 12"
+          ],
+          "stem": "A frustum of a regular square pyramid has an upper base edge $b_1 = {{b1}}\\text{ cm}$, a lower base edge $b_2 = {{b2}}\\text{ cm}$, and a perpendicular altitude $h = {{h}}\\text{ cm}$.",
+          "parts": [
+            {
+              "ask": "Find the volume $V$ of the frustum in $\\text{cm}^3$.",
+              "hint": "$V = \\frac{h}{3}(A_1 + A_2 + \\sqrt{A_1 A_2})$ with $A_1 = b_1^2$ and $A_2 = b_2^2$",
+              "work": "$A_1 = {{A1}}\\text{ cm}^2$, $A_2 = {{A2}}\\text{ cm}^2$, so $V = \\frac{ {{h}} }{3}({{A1}} + {{A2}} + \\sqrt{ {{A1}} \\cdot {{A2}} }) = {{V:2}}\\text{ cm}^3$.",
+              "answers": [
+                {
+                  "label": "V",
+                  "value": "V",
+                  "unit": "cm^3",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the slant height $L$ (in cm) and lateral surface area $A_L$ (in $\\text{cm}^2$).",
+              "hint": "$L = \\sqrt{h^2 + ((b_2 - b_1)/2)^2}$ and $A_L = \\frac{P_1 + P_2}{2} L$",
+              "work": "$L = \\sqrt{ {{h}}^2 + (({{b2}} - {{b1}})/2)^2} = {{L:3}}\\text{ cm}$; $A_L = \\frac{4({{b1}}) + 4({{b2}})}{2}({{L:3}}) = {{AL:2}}\\text{ cm}^2$.",
+              "answers": [
+                {
+                  "label": "L",
+                  "value": "L",
+                  "unit": "cm",
+                  "dp": 3
+                },
+                {
+                  "label": "A_L",
+                  "value": "AL",
+                  "unit": "cm^2",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "GM1P8",
+          "type": "numeric",
+          "vars": {
+            "Dm": {
+              "min": 14,
+              "max": 40,
+              "step": 2
+            },
+            "dt": {
+              "min": 4,
+              "max": 14,
+              "step": 1
+            }
+          },
+          "calc": {
+            "R": "Dm / 2",
+            "r": "dt / 2",
+            "As": "4 * pi^2 * R * r",
+            "V": "2 * pi^2 * R * r^2"
+          },
+          "ensure": [
+            "R > r + 2"
+          ],
+          "stem": "A torus has a mean diameter of $D_m = {{Dm}}\\text{ cm}$ and a circular cross-section (tube) diameter of $d_t = {{dt}}\\text{ cm}$.",
+          "parts": [
+            {
+              "ask": "Find the surface area $A_s$ of the torus in $\\text{cm}^2$.",
+              "hint": "Halve both diameters to get $R$ and $r$, then $A_s = 4\\pi^2 R r$",
+              "work": "$R = {{R:1}}\\text{ cm}$, $r = {{r:1}}\\text{ cm}$, so $A_s = 4\\pi^2({{R:1}})({{r:1}}) = {{As:2}}\\text{ cm}^2$.",
+              "answers": [
+                {
+                  "label": "A_s",
+                  "value": "As",
+                  "unit": "cm^2",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the volume $V$ of the torus in $\\text{cm}^3$.",
+              "hint": "$V = 2\\pi^2 R r^2$",
+              "work": "$V = 2\\pi^2({{R:1}})({{r:1}})^2 = {{V:2}}\\text{ cm}^3$.",
+              "answers": [
+                {
+                  "label": "V",
+                  "value": "V",
+                  "unit": "cm^3",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "GM1T1",
+          "type": "recall",
+          "ask": "Triangle centers: centroid ($G$), orthocenter ($H$), incenter ($I$), and circumcenter ($O$)",
+          "reveal": "Centroid $G$ is the intersection of the medians (dividing each $2:1$ from the vertex); orthocenter $H$ is the intersection of the altitudes; incenter $I$ is the intersection of the interior angle bisectors (incircle center); circumcenter $O$ is the intersection of the perpendicular bisectors (circumcircle center)."
+        },
+        {
+          "id": "GM1T2",
+          "type": "recall",
+          "ask": "Cyclic, tangential, and bicentric quadrilaterals",
+          "reveal": "A cyclic quadrilateral has all four vertices on one circle ($A+C = 180^\\circ$). A tangential quadrilateral has one circle tangent to all four sides ($a+c = b+d = s$). A bicentric quadrilateral is both cyclic and tangential."
+        },
+        {
+          "id": "GM1T3",
+          "type": "recall",
+          "ask": "Apothem ($r$) of a regular polygon",
+          "reveal": "The perpendicular distance from the center of a regular polygon to any of its sides; it equals the radius of the polygon's inscribed circle."
+        },
+        {
+          "id": "GM1T4",
+          "type": "recall",
+          "ask": "Standard names for regular polygons with 7, 9, 10, 11, 12, 15, and 20 sides",
+          "reveal": "Heptagon (7), nonagon or enneagon (9), decagon (10), undecagon (11), dodecagon (12), pentadecagon (15), and icosagon (20)."
+        },
+        {
+          "id": "GM1T5",
+          "type": "recall",
+          "ask": "Circular sector vs. circular segment (and sagitta $h$)",
+          "reveal": "A circular sector is bounded by two radii and an intercepted arc; a circular segment is bounded by a chord and its subtended arc, whose perpendicular height from the chord midpoint to the arc is the sagitta $h$."
+        },
+        {
+          "id": "GM1T6",
+          "type": "recall",
+          "ask": "Power-of-a-point segment relations for intersecting chords, two secants, and a tangent with a secant",
+          "reveal": "Intersecting chords inside: $ab = cd$. Two secants from outside point $P$: $(PC)(PB) = (PD)(PA)$. Tangent $PA$ and secant $PBC$ from outside point $P$: $(PA)^2 = (PC)(PB)$."
+        },
+        {
+          "id": "GM1T7",
+          "type": "recall",
+          "ask": "Convex polyhedron, Euler's formula, and the five Platonic solids",
+          "reveal": "A convex polyhedron is a 3D solid with flat polygonal faces satisfying $V - E + F = 2$. The five regular (Platonic) solids are the tetrahedron ($F=4$), hexahedron/cube ($6$), octahedron ($8$), dodecahedron ($12$), and icosahedron ($20$)."
+        },
+        {
+          "id": "GM1T8",
+          "type": "recall",
+          "ask": "Truncated prism and cylindroid",
+          "reveal": "A truncated prism is a prism cut by an inclined plane non-parallel to its base (volume equals right cross-section $A_\\perp$ times average edge length). A cylindroid is a cylinder with an elliptical cross-section."
+        },
+        {
+          "id": "GM1T9",
+          "type": "recall",
+          "ask": "Prismatoid and frustum",
+          "reveal": "A prismatoid is a solid whose vertices lie in two parallel planes separated by $h$, with end areas $A_1, A_2$ and mid-section $A_m$ at $h/2$. A frustum is the portion of a pyramid or cone between its base and a parallel cutting plane."
+        },
+        {
+          "id": "GM1T10",
+          "type": "recall",
+          "ask": "Spherical zone, spherical segment, spherical sector, lune, and wedge",
+          "reveal": "A spherical zone is the curved surface band between parallel planes; a spherical segment is the solid slice with its circular base(s); a spherical sector adds the inner cone to the sphere center; a lune is the surface between two great semicircles; a wedge is the solid enclosed by a lune."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "GM1C1",
+          "type": "recall",
+          "ask": "Why can you not apply $A = \\sqrt{abcd}$ to any four given quadrilateral side lengths?",
+          "reveal": "Four side lengths alone do not fix a quadrilateral's shape or area. The formula $A = \\sqrt{abcd}$ holds only when the quadrilateral is both cyclic ($A+C = 180^\\circ$) and tangential ($a+c = b+d$)."
+        },
+        {
+          "id": "GM1C2",
+          "type": "recall",
+          "ask": "What is the fixed size ordering among altitude $h_a$, angle bisector $l_a$, and median $m_a$ to the same side, and how do $R$ and $r$ compare?",
+          "reveal": "For any triangle, $h_a \\le l_a \\le m_a$ (equality holds when $b = c$), and the circumradius is always at least twice the inradius: $R \\ge 2r$."
+        },
+        {
+          "id": "GM1C3",
+          "type": "recall",
+          "ask": "What is the safest way to compute the wetted area of a horizontal pipe when the water depth exceeds the radius ($h > r$)?",
+          "reveal": "Compute the complementary dry minor segment at the top using $h_{\\text{dry}} = 2r - h$ and subtract it from the full circle area ($A_{\\text{wet}} = \\pi r^2 - A_{\\text{dry}}$), avoiding sign errors in the chord-height formula."
+        },
+        {
+          "id": "GM1C4",
+          "type": "recall",
+          "ask": "When a circular sector of radius $R_s$ is rolled into a right circular cone, why is $R_s$ the slant height $L$ instead of vertical height $h$, and why is $L \\le r$ impossible?",
+          "reveal": "Rolling bends the sector's straight boundary radii along the cone's slanted generators, so $L = R_s$. Because $L^2 = r^2 + h^2$ in a right triangle, $L$ is the hypotenuse and must strictly exceed both $r$ and $h$."
+        },
+        {
+          "id": "GM1C5",
+          "type": "recall",
+          "ask": "In the prismatoidal formula $V = \\frac{h}{6}(A_1 + A_2 + 4A_m)$, why is $A_m$ NOT the arithmetic average $\\frac{A_1 + A_2}{2}$?",
+          "reveal": "Linear dimensions vary linearly with height, so cross-sectional area varies quadratically. You must average the linear dimensions (such as side length or radius) at $h/2$ first, then compute the area $A_m$."
+        },
+        {
+          "id": "GM1C6",
+          "type": "recall",
+          "ask": "If a right circular cone's radius increases by $20\\%$ and its vertical height decreases by $10\\%$, by what percentage does its volume change?",
+          "reveal": "Since $V \\propto r^2 h$, the volume ratio is $(1.20)^2(0.90) = 1.44 \\times 0.90 = 1.296$, which is a $29.6\\%$ increase."
+        },
+        {
+          "id": "GM1C7",
+          "type": "recall",
+          "ask": "For an oblique prism, why does multiplying the base area $A_b$ by the slant edge length $L$ overstate the volume?",
+          "reveal": "The slant edge $L$ is longer than the perpendicular altitude $h = L\\sin\\alpha$. True volume is $V = A_b h = A_\\perp L$, using either perpendicular altitude with base area or right cross-section with slant edge."
+        },
+        {
+          "id": "GM1C8",
+          "type": "recall",
+          "ask": "As the number of sides $n$ of a regular polygon grows, how do its inscribed and circumscribed areas approach $\\pi r^2$, and which trig function belongs to each?",
+          "reveal": "The inscribed area $\\frac{1}{2}nR^2\\sin(360^\\circ/n)$ approaches $\\pi R^2$ from below (uses $\\sin$), while the circumscribed area $nr^2\\tan(180^\\circ/n)$ approaches $\\pi r^2$ from above (uses $\\tan$)."
+        }
+      ]
+    }
+  ]
+}

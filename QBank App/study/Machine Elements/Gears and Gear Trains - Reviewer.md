@@ -3,6 +3,7 @@ type: reviewer
 area: Machine Design, Materials and Shop Practice
 subject: Machine Elements
 topic: "Mechanisms & kinematics of machinery"
+drill: melem-gears-and-gear-trains
 board-subject: MD
 tags:
   - machine-elements

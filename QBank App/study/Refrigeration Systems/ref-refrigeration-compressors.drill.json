@@ -1,0 +1,1155 @@
+{
+  "id": "ref-refrigeration-compressors",
+  "title": "Refrigeration Compressors, Condensers, and Evaporators",
+  "lesson": "Refrigeration Compressors, Condensers, and Evaporators",
+  "subject": "Refrigeration Systems",
+  "reviewer": "Refrigeration Compressors, Condensers, and Evaporators - Reviewer",
+  "solvingGuide": "## Spot it\n- Reciprocating compressor sizing, clearance or actual volumetric efficiency with valve drops and suction heating, polytropic brake power, condenser HRF and water/air flow, LMTD sizing with fouling, reverse-LMTD max inlet temperature, DX vs. flooded chiller area, or system-balance shifts.\n\n## 3-Minute Steps\n1. **Volumetric efficiency and sizing:** Convert pressures to absolute ($p_1' = p_1 - \\Delta p_s$, $p_2' = p_2 + \\Delta p_d$) and temperatures to K. Compute $\\eta_v = (p_1'/p_1)(T_1/T_1')[1 + C - C(p_2'/p_1')^{1/n}]$, then $\\dot{V}_1 = \\eta_v \\dot{V}_p$ and $\\dot{m} = \\dot{V}_1/v_1$.\n2. **Condenser load and fluid flow:** Use $\\dot{Q}_k = \\dot{Q}_0 \\times \\text{HRF} = \\dot{Q}_0(1 + 1/\\text{COP})$. For water: $\\dot{m}_w = \\dot{Q}_k/(4.187\\Delta t_w)$ in SI or $\\text{gpm} = \\dot{Q}_k/(500\\Delta t_w)$ in USCS. For air: $\\dot{m}_a = \\dot{Q}_k/(1.005\\Delta t_a)$ in SI or $\\text{cfm} = \\dot{Q}_k/(1.08\\Delta t_a)$ in USCS.\n3. **Heat-exchanger LMTD and fouling:** Find exit fluid temperature if needed, compute $\\Delta T_{\\text{lm}} = (\\Delta T_{\\max} - \\Delta T_{\\min})/\\ln(\\Delta T_{\\max}/\\Delta T_{\\min})$, combine $1/U_o = 1/h_o + (D_o/D_i)(1/h_i + R_{f,i})$, and solve $A_o = \\dot{Q}/(U_o \\Delta T_{\\text{lm}})$ and $L = A_o/(N_{\\text{tubes}}\\pi D_o)$.\n4. **Reverse LMTD inlet limit:** Compute $\\Delta T_{\\text{lm}} = \\dot{Q}/(UA)$, $\\Delta t = \\dot{Q}/(\\dot{m}c_p)$, $R = \\exp(\\Delta t/\\Delta T_{\\text{lm}})$, $\\Delta T_{\\max} = R\\Delta t/(R - 1)$, and $t_{\\text{in}} = t_k - \\Delta T_{\\max}$.\n5. **System balance:** Set $\\dot{Q}_{\\text{cu}}(t_0) = U_e A_e(t_{\\text{room}} - t_0)$ to solve directly for equilibrium $t_0$ and $\\dot{Q}_0$.\n\n## Traps\n- Always use absolute pressures and absolute temperatures (K) in volumetric efficiency formulas.\n- Include both the density factor $(p_1'/p_1)$ and the raised pressure ratio $(p_2'/p_1')$ when suction valve drop $\\Delta p_s$ is given.\n- Watch bore-to-stroke ($D/L$) vs. stroke-to-bore ($L/D$), single-acting vs. double-acting, and W vs. kW units in $\\dot{Q} = UA\\Delta T_{\\text{lm}}$.\n- Subtract compressor heat loss $\\dot{Q}_{\\text{loss}}$ from $\\dot{Q}_0 + \\dot{W}$ when jacket or friction heat rejection to the room is specified.\n\n## Sanity check\n- Typical $\\eta_v$ is $65\\%$ to $92\\%$; mean piston speed $C_m = 2LN/60$ sits near $1.5$ to $4.0\\text{ m/s}$.\n- Water-cooled condensers run roughly $2.5$ to $3.5\\text{ gpm/TR}$ at $10^\\circ\\text{F}$ rise and $1$ to $3\\text{ m/s}$ tube velocity.\n- $\\Delta T_{\\text{lm}}$ must always lie strictly between $\\Delta T_{\\min}$ and $\\Delta T_{\\max}$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "RC1F1",
+          "type": "recall",
+          "ask": "Piston displacement rate $\\dot{V}_p$ of a single-acting reciprocating compressor with $z$ cylinders, bore $D$, stroke $L$, and speed $N$ (rpm)",
+          "reveal": "$$\\dot{V}_p = z\\left(\\frac{\\pi}{4} D^2 L\\right)\\frac{N}{60}$$ in $\\text{m}^3/\\text{s}$ ($D, L$ in m, $N$ in rpm). Multiply by 2 for double-acting cylinders."
+        },
+        {
+          "id": "RC1F2",
+          "type": "recall",
+          "ask": "Geometric displacement per revolution $V_p$ of a rolling-piston rotary compressor (cylinder ID $A$, roller OD $B$, height $H$)",
+          "reveal": "$$V_p = \\frac{\\pi}{4} H (A^2 - B^2)$$ in $\\text{m}^3/\\text{rev}$ when $A, B, H$ are in meters."
+        },
+        {
+          "id": "RC1F3",
+          "type": "recall",
+          "ask": "Mean piston speed $C_m$ and its typical upper design limit for refrigeration compressors",
+          "reveal": "$$C_m = \\frac{2 L N}{60}$$ in $\\text{m/s}$ ($L$ in m, $N$ in rpm). Typical refrigeration design limit is roughly $3\\text{ m/s}$ to limit valve impact and wear."
+        },
+        {
+          "id": "RC1F4",
+          "type": "recall",
+          "ask": "Ideal clearance volumetric efficiency $\\eta_{cv}$ in terms of clearance factor $C$, pressures $p_1, p_2$, and polytropic exponent $n$",
+          "reveal": "$$\\eta_{cv} = 1 + C - C\\left(\\frac{p_2}{p_1}\\right)^{1/n} = 1 + C - C\\left(\\frac{v_1}{v_2}\\right)$$ where $p_1$ and $p_2$ are absolute pressures and $C = V_c / V_p$."
+        },
+        {
+          "id": "RC1F5",
+          "type": "recall",
+          "ask": "Minimum possible suction pressure $p_{1,\\min}$ where ideal clearance volumetric efficiency drops to zero",
+          "reveal": "$$p_{1,\\min} = \\frac{p_2}{(1 + 1/C)^n}$$ in the same absolute pressure units as $p_2$."
+        },
+        {
+          "id": "RC1F6",
+          "type": "recall",
+          "ask": "Actual volumetric efficiency $\\eta_v$ accounting for suction/discharge valve pressure drops and cylinder suction heating (neglecting leakage)",
+          "reveal": "$$\\eta_v = \\left(\\frac{p_1'}{p_1}\\right)\\left(\\frac{T_1}{T_1'}\\right)\\left[1 + C - C\\left(\\frac{p_2'}{p_1'}\\right)^{1/n}\\right]$$ with $p_1' = p_1 - \\Delta p_s$, $p_2' = p_2 + \\Delta p_d$, and $T_1, T_1'$ in K."
+        },
+        {
+          "id": "RC1F7",
+          "type": "recall",
+          "ask": "Piston displacement per ton of refrigeration $\\dot{V}^*$ in $\\text{m}^3/(\\text{min}\\cdot\\text{TR})$",
+          "reveal": "$$\\dot{V}^* = \\frac{211\\, v_1}{q_0\\, \\eta_v}$$ using $1\\text{ TR} = 211\\text{ kJ/min}$, suction specific volume $v_1$ ($\\text{m}^3/\\text{kg}$), and refrigerating effect $q_0$ ($\\text{kJ/kg}$)."
+        },
+        {
+          "id": "RC1F8",
+          "type": "recall",
+          "ask": "Polytropic indicated compression power $\\dot{W}_{\\text{ind}}$ and brake power $\\dot{W}_{\\text{brake}}$ with mechanical efficiency $\\eta_m$",
+          "reveal": "$$\\dot{W}_{\\text{ind}} = \\frac{n}{n-1}\\, p_1 \\dot{V}_1 \\left[\\left(\\frac{p_2}{p_1}\\right)^{(n-1)/n} - 1\\right], \\qquad \\dot{W}_{\\text{brake}} = \\frac{\\dot{W}_{\\text{ind}}}{\\eta_m}$$ in kW when $p_1$ is in kPa and $\\dot{V}_1$ is in $\\text{m}^3/\\text{s}$."
+        },
+        {
+          "id": "RC1F9",
+          "type": "recall",
+          "ask": "Heat rejection ratio (HRR or HRF) of a refrigeration condenser in terms of $\\dot{Q}_k$, $\\dot{Q}_0$, and $\\text{COP}$",
+          "reveal": "$$\\text{HRR} = \\frac{\\dot{Q}_k}{\\dot{Q}_0} = \\frac{\\dot{Q}_0 + \\dot{W}}{\\dot{Q}_0} = 1 + \\frac{1}{\\text{COP}}$$ Typical values are $1.25$ to $1.35$ for open-type AC units and $1.30$ to $1.45$ for hermetic units."
+        },
+        {
+          "id": "RC1F10",
+          "type": "recall",
+          "ask": "USCS cooling-water (gpm) and cooling-air (cfm) condenser heat-balance shortcuts",
+          "reveal": "Water: $$\\dot{Q}_k\\ (\\text{Btu/h}) = 500 \\times \\text{gpm} \\times \\Delta t_w\\ (^\\circ\\text{F})$$ Air: $$\\dot{Q}_k\\ (\\text{Btu/h}) = 1.08 \\times \\text{cfm} \\times \\Delta t_a\\ (^\\circ\\text{F})$$"
+        },
+        {
+          "id": "RC1F11",
+          "type": "recall",
+          "ask": "Condenser/evaporator LMTD equation and overall heat-transfer coefficient $U_o$ based on outside tube area (with fouling)",
+          "reveal": "$$\\dot{Q} = U_o A_o \\Delta T_{\\text{lm}}, \\qquad \\Delta T_{\\text{lm}} = \\frac{\\Delta T_{\\max} - \\Delta T_{\\min}}{\\ln(\\Delta T_{\\max}/\\Delta T_{\\min})}$$ $$\\frac{1}{U_o} = \\frac{1}{h_o} + R_{f,o} + \\frac{D_o \\ln(D_o/D_i)}{2k_w} + \\frac{D_o}{D_i}\\left(\\frac{1}{h_i} + R_{f,i}\\right)$$"
+        },
+        {
+          "id": "RC1F12",
+          "type": "recall",
+          "ask": "Steady-state thermal balance equation between a condensing unit and an evaporator",
+          "reveal": "$$\\dot{Q}_{\\text{cu}}(t_0) = \\dot{Q}_{\\text{evap}}(t_0) = U_e A_e (t_{\\text{room}} - t_0)$$ Solving this intersection gives the equilibrium evaporating temperature $t_0$ and actual plant capacity $\\dot{Q}_0$."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "RC1P1",
+          "type": "numeric",
+          "vars": {
+            "gam": {
+              "pick": [
+                1.18,
+                1.24,
+                1.28,
+                1.31
+              ]
+            },
+            "C": {
+              "min": 0.04,
+              "max": 0.08,
+              "step": 0.01
+            },
+            "p1": {
+              "min": 2.0,
+              "max": 3.4,
+              "step": 0.2
+            },
+            "p2": {
+              "min": 11.0,
+              "max": 16.0,
+              "step": 0.5
+            },
+            "dps": {
+              "min": 0.1,
+              "max": 0.25,
+              "step": 0.05
+            },
+            "dpd": {
+              "min": 0.2,
+              "max": 0.45,
+              "step": 0.05
+            },
+            "t1": {
+              "min": 2,
+              "max": 14,
+              "step": 2
+            },
+            "etav_pct": {
+              "min": 56,
+              "max": 72,
+              "step": 2
+            }
+          },
+          "calc": {
+            "rp": "p2/p1",
+            "etacv": "1 + C - C*(rp^(1/gam))",
+            "etacv_pct": "etacv*100",
+            "p1_min": "p2/((1 + 1/C)^gam)",
+            "p1p": "p1 - dps",
+            "p2p": "p2 + dpd",
+            "rpp": "p2p/p1p",
+            "etav_th": "(p1p/p1)*(1 + C - C*(rpp^(1/gam)))",
+            "etav_th_pct": "etav_th*100",
+            "T1": "t1 + 273.15",
+            "T1p": "T1*(etav_th/(etav_pct/100))",
+            "t1p": "T1p - 273.15"
+          },
+          "ensure": [
+            "etacv > 0.55",
+            "etav_th > 0.50",
+            "etav_pct < etav_th_pct - 3",
+            "t1p > t1 + 5",
+            "t1p < 95"
+          ],
+          "stem": "An ammonia reciprocating compressor ($\\gamma = {{gam:2}}$, clearance factor $C = {{C:2}}$) operates between condensing pressure $p_2 = {{p2:3}}\\text{ bar}$ and evaporating pressure $p_1 = {{p1:3}}\\text{ bar}$. Valve pressure drops are $\\Delta p_s = {{dps:2}}\\text{ bar}$ (suction) and $\\Delta p_d = {{dpd:2}}\\text{ bar}$ (discharge). Test measurements give an overall volumetric efficiency of ${{etav_pct}}\\%$ at a suction-flange temperature of ${{t1}}^\\circ\\text{C}$.",
+          "parts": [
+            {
+              "ask": "Find the ideal clearance volumetric efficiency $\\eta_{cv}$ (in %) and the minimum suction pressure $p_{1,\\min}$ (in bar).",
+              "hint": "$\\eta_{cv} = 1 + C - C(p_2/p_1)^{1/\\gamma}$ and $p_{1,\\min} = p_2/(1 + 1/C)^\\gamma$.",
+              "work": "$\\eta_{cv} = 1 + {{C:2}} - {{C:2}}({{p2:3}}/{{p1:3}})^{1/{{gam:2}}} = {{etacv_pct:2}}\\%$; $p_{1,\\min} = {{p2:3}}/(1 + 1/{{C:2}})^{ {{gam:2}} } = {{p1_min:3}}\\text{ bar}$.",
+              "answers": [
+                {
+                  "label": "eta_cv",
+                  "value": "etacv_pct",
+                  "unit": "%",
+                  "dp": 2
+                },
+                {
+                  "label": "p_1,min",
+                  "value": "p1_min",
+                  "unit": "bar",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Calculate the volumetric efficiency accounting for suction and discharge valve throttling (in %).",
+              "hint": "Set $p_1' = p_1 - \\Delta p_s$, $p_2' = p_2 + \\Delta p_d$, and include $(p_1'/p_1)$.",
+              "work": "$p_1' = {{p1p:3}}\\text{ bar}$, $p_2' = {{p2p:3}}\\text{ bar}$; $\\eta_{v,\\text{throttle}} = ({{p1p:3}}/{{p1:3}})[1 + {{C:2}} - {{C:2}}({{p2p:3}}/{{p1p:3}})^{1/{{gam:2}}}] = {{etav_th_pct:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "eta_v,throttle",
+                  "value": "etav_th_pct",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Neglecting leakage, estimate the gas temperature $t_1'$ inside the cylinder at the start of compression (in $^\\circ\\text{C}$).",
+              "hint": "Use $T_1' = T_1 (\\eta_{v,\\text{throttle}}/\\eta_v)$ in K, then subtract $273.15$.",
+              "work": "$T_1 = {{T1:2}}\\text{ K}$; $T_1' = {{T1:2}}({{etav_th_pct:2}}/{{etav_pct}}) = {{T1p:2}}\\text{ K} = {{t1p:1}}^\\circ\\text{C}$.",
+              "answers": [
+                {
+                  "label": "t_1'",
+                  "value": "t1p",
+                  "unit": "degC",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "RC1P2",
+          "type": "numeric",
+          "vars": {
+            "TR": {
+              "min": 5.0,
+              "max": 20.0,
+              "step": 0.5
+            },
+            "h1": {
+              "min": 400.0,
+              "max": 412.0,
+              "step": 2.0
+            },
+            "h3": {
+              "min": 240.0,
+              "max": 260.0,
+              "step": 2.0
+            },
+            "v1": {
+              "min": 0.036,
+              "max": 0.056,
+              "step": 0.004
+            },
+            "p1": {
+              "min": 4.6,
+              "max": 6.4,
+              "step": 0.2
+            },
+            "p2": {
+              "min": 13.5,
+              "max": 17.5,
+              "step": 0.5
+            },
+            "dps": {
+              "min": 0.15,
+              "max": 0.3,
+              "step": 0.05
+            },
+            "dpd": {
+              "min": 0.3,
+              "max": 0.5,
+              "step": 0.05
+            },
+            "C": {
+              "pick": [
+                0.03,
+                0.04,
+                0.05
+              ]
+            },
+            "n": {
+              "pick": [
+                1.12,
+                1.15,
+                1.18
+              ]
+            },
+            "z": {
+              "pick": [
+                2,
+                4
+              ]
+            },
+            "LD": {
+              "pick": [
+                0.8,
+                0.9,
+                1.0
+              ]
+            },
+            "N": {
+              "pick": [
+                1150,
+                1400,
+                1450,
+                1750
+              ]
+            }
+          },
+          "calc": {
+            "Q0": "TR*3.5167",
+            "q0": "h1 - h3",
+            "m_dot": "Q0/q0",
+            "p1p": "p1 - dps",
+            "p2p": "p2 + dpd",
+            "etav": "(p1p/p1)*(1 + C - C*((p2p/p1p)^(1/n)))",
+            "etav_pct": "etav*100",
+            "V1_dot": "m_dot*v1",
+            "Vp_dot": "V1_dot/etav",
+            "D_m": "(Vp_dot/(z*(pi/4)*LD*(N/60)))^(1/3)",
+            "D_mm": "D_m*1000",
+            "L_m": "LD*D_m",
+            "L_mm": "L_m*1000",
+            "Cm": "2*L_m*N/60"
+          },
+          "ensure": [
+            "etav > 0.70",
+            "etav < 0.96",
+            "Cm > 1.2",
+            "Cm < 4.5"
+          ],
+          "stem": "A {{z}}-cylinder, single-acting R-22 hermetic reciprocating compressor ($C = {{C:2}}$, $n = {{n:2}}$, $L/D = {{LD:1}}$, $N = {{N}}\\text{ rpm}$) is designed for ${{TR:1}}\\text{ TR}$ ($1\\text{ TR} = 3.5167\\text{ kW}$). Suction properties are $p_1 = {{p1:3}}\\text{ bar}$, $h_1 = {{h1:1}}\\text{ kJ/kg}$, $v_1 = {{v1:4}}\\text{ m}^3/\\text{kg}$; condensing properties are $p_2 = {{p2:3}}\\text{ bar}$ and $h_3 = {{h3:1}}\\text{ kJ/kg}$. Valve pressure drops are $\\Delta p_s = {{dps:2}}\\text{ bar}$ and $\\Delta p_d = {{dpd:2}}\\text{ bar}$.",
+          "parts": [
+            {
+              "ask": "Find the refrigerant mass flow rate $\\dot{m}$ (in kg/s) and volumetric efficiency $\\eta_v$ (in %).",
+              "hint": "$\\dot{m} = \\dot{Q}_0/(h_1 - h_3)$ and $\\eta_v = (p_1'/p_1)[1 + C - C(p_2'/p_1')^{1/n}]$.",
+              "work": "$\\dot{Q}_0 = {{Q0:2}}\\text{ kW}$, $q_0 = {{q0:2}}\\text{ kJ/kg}$, $\\dot{m} = {{m_dot:4}}\\text{ kg/s}$; $\\eta_v = ({{p1p:3}}/{{p1:3}})[1 + {{C:2}} - {{C:2}}({{p2p:3}}/{{p1p:3}})^{1/{{n:2}}}] = {{etav_pct:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "m_dot",
+                  "value": "m_dot",
+                  "unit": "kg/s",
+                  "dp": 4
+                },
+                {
+                  "label": "eta_v",
+                  "value": "etav_pct",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Determine the cylinder bore $D$ (in mm), stroke $L$ (in mm), and mean piston speed $C_m$ (in m/s).",
+              "hint": "$\\dot{V}_p = \\dot{m}v_1/\\eta_v = z(\\pi/4)D^2(L/D \\cdot D)(N/60)$, and $C_m = 2LN/60$.",
+              "work": "$\\dot{V}_p = {{Vp_dot:5}}\\text{ m}^3/\\text{s}$; $D = {{D_mm:1}}\\text{ mm}$, $L = {{LD:1}}D = {{L_mm:1}}\\text{ mm}$, $C_m = 2({{L_m:4}})({{N}})/60 = {{Cm:2}}\\text{ m/s}$.",
+              "answers": [
+                {
+                  "label": "D",
+                  "value": "D_mm",
+                  "unit": "mm",
+                  "dp": 1
+                },
+                {
+                  "label": "L",
+                  "value": "L_mm",
+                  "unit": "mm",
+                  "dp": 1
+                },
+                {
+                  "label": "C_m",
+                  "value": "Cm",
+                  "unit": "m/s",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "RC1P3",
+          "type": "numeric",
+          "vars": {
+            "z": {
+              "pick": [
+                2,
+                4
+              ]
+            },
+            "D_cm": {
+              "min": 18,
+              "max": 34,
+              "step": 2
+            },
+            "L_cm": {
+              "min": 20,
+              "max": 38,
+              "step": 2
+            },
+            "N": {
+              "min": 300,
+              "max": 600,
+              "step": 25
+            },
+            "p1": {
+              "min": 180,
+              "max": 300,
+              "step": 15
+            },
+            "p2": {
+              "min": 1000,
+              "max": 1500,
+              "step": 50
+            },
+            "v1": {
+              "min": 0.4,
+              "max": 0.6,
+              "step": 0.025
+            },
+            "C": {
+              "pick": [
+                0.03,
+                0.04,
+                0.05,
+                0.06
+              ]
+            },
+            "n": {
+              "pick": [
+                1.18,
+                1.2,
+                1.25,
+                1.3
+              ]
+            },
+            "etam_pct": {
+              "pick": [
+                80,
+                82,
+                85,
+                88
+              ]
+            }
+          },
+          "calc": {
+            "D_m": "D_cm/100",
+            "L_m": "L_cm/100",
+            "Vp_s": "z*(pi/4)*(D_m^2)*L_m*(N/60)",
+            "Vp_min": "Vp_s*60",
+            "etacv": "1 + C - C*((p2/p1)^(1/n))",
+            "etacv_pct": "etacv*100",
+            "V1_s": "etacv*Vp_s",
+            "m_dot": "V1_s/v1",
+            "W_ind": "(n/(n - 1))*p1*V1_s*((p2/p1)^((n - 1)/n) - 1)",
+            "W_brake": "W_ind/(etam_pct/100)"
+          },
+          "ensure": [
+            "L_cm >= D_cm - 4",
+            "L_cm <= D_cm + 10",
+            "etacv > 0.65",
+            "etacv < 0.96",
+            "W_ind > 15",
+            "W_ind < 600"
+          ],
+          "stem": "A {{z}}-cylinder, single-acting ammonia compressor with ${{D_cm}}\\text{ cm}$ bore and ${{L_cm}}\\text{ cm}$ stroke runs at ${{N}}\\text{ rpm}$ between an evaporator pressure of ${{p1}}\\text{ kPa}$ ($v_1 = {{v1:3}}\\text{ m}^3/\\text{kg}$) and a condenser pressure of ${{p2}}\\text{ kPa}$. Clearance is $C = {{C:2}}$, polytropic compression exponent is $n = {{n:2}}$, and mechanical efficiency is ${{etam_pct}}\\%$.",
+          "parts": [
+            {
+              "ask": "Find the piston displacement rate $\\dot{V}_p$ (in $\\text{m}^3/\\text{min}$) and clearance volumetric efficiency $\\eta_{cv}$ (in %).",
+              "hint": "$\\dot{V}_p = z(\\pi/4)D^2 L N$ in $\\text{m}^3/\\text{min}$, and $\\eta_{cv} = 1 + C - C(p_2/p_1)^{1/n}$.",
+              "work": "$\\dot{V}_p = {{z}}(\\pi/4)({{D_m:2}})^2({{L_m:2}})({{N}}) = {{Vp_min:2}}\\text{ m}^3/\\text{min}$ (${{Vp_s:4}}\\text{ m}^3/\\text{s}$); $\\eta_{cv} = {{etacv_pct:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "V_p",
+                  "value": "Vp_min",
+                  "unit": "m^3/min",
+                  "dp": 2
+                },
+                {
+                  "label": "eta_cv",
+                  "value": "etacv_pct",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the ammonia mass flow rate $\\dot{m}$ (in kg/s).",
+              "hint": "$\\dot{V}_1 = \\eta_{cv} \\dot{V}_p$ (in $\\text{m}^3/\\text{s}$) and $\\dot{m} = \\dot{V}_1 / v_1$.",
+              "work": "$\\dot{V}_1 = ({{etacv:4}})({{Vp_s:4}}) = {{V1_s:4}}\\text{ m}^3/\\text{s}$; $\\dot{m} = {{V1_s:4}}/{{v1:3}} = {{m_dot:4}}\\text{ kg/s}$.",
+              "answers": [
+                {
+                  "label": "m_dot",
+                  "value": "m_dot",
+                  "unit": "kg/s",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Determine the polytropic indicated power $\\dot{W}_{\\text{ind}}$ (in kW) and brake power $\\dot{W}_{\\text{brake}}$ (in kW).",
+              "hint": "$\\dot{W}_{\\text{ind}} = \\frac{n}{n-1}p_1\\dot{V}_1[(p_2/p_1)^{(n-1)/n} - 1]$ and $\\dot{W}_{\\text{brake}} = \\dot{W}_{\\text{ind}}/\\eta_m$.",
+              "work": "$\\dot{W}_{\\text{ind}} = ({{n:2}}/({{n:2}}-1))({{p1}})({{V1_s:4}})[({{p2}}/{{p1}})^{({{n:2}}-1)/{{n:2}}} - 1] = {{W_ind:2}}\\text{ kW}$; $\\dot{W}_{\\text{brake}} = {{W_ind:2}}/({{etam_pct}}/100) = {{W_brake:2}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "W_ind",
+                  "value": "W_ind",
+                  "unit": "kW",
+                  "dp": 2
+                },
+                {
+                  "label": "W_brake",
+                  "value": "W_brake",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "RC1P4",
+          "type": "numeric",
+          "vars": {
+            "Q0_btu": {
+              "min": 12000,
+              "max": 60000,
+              "step": 1500
+            },
+            "HRF": {
+              "min": 1.24,
+              "max": 1.4,
+              "step": 0.02
+            },
+            "Qk_w": {
+              "min": 90000,
+              "max": 240000,
+              "step": 15000
+            },
+            "dtw": {
+              "min": 8,
+              "max": 15,
+              "step": 1
+            },
+            "Qk_a": {
+              "min": 72000,
+              "max": 180000,
+              "step": 9000
+            },
+            "dta": {
+              "min": 18,
+              "max": 30,
+              "step": 1
+            }
+          },
+          "calc": {
+            "Qk_hrf": "Q0_btu*HRF",
+            "gpm": "Qk_w/(500*dtw)",
+            "cfm": "Qk_a/(1.08*dta)"
+          },
+          "ensure": [
+            "gpm > 10",
+            "cfm > 1500"
+          ],
+          "stem": "Three USCS condenser sizing checks are required: (a) an open-type unit has cooling capacity ${{Q0_btu}}\\text{ Btu/h}$ with $\\text{HRF} = {{HRF:2}}$; (b) a water-cooled condenser rejects ${{Qk_w}}\\text{ Btu/h}$ with a ${{dtw}}^\\circ\\text{F}$ water temperature rise; (c) an air-cooled condenser rejects ${{Qk_a}}\\text{ Btu/h}$ with a ${{dta}}^\\circ\\text{F}$ air temperature rise.",
+          "parts": [
+            {
+              "ask": "Find the condenser load $\\dot{Q}_k$ for unit (a) in Btu/h.",
+              "hint": "$\\dot{Q}_k = \\dot{Q}_0 \\times \\text{HRF}$.",
+              "work": "$\\dot{Q}_k = ({{Q0_btu}})({{HRF:2}}) = {{Qk_hrf:0}}\\text{ Btu/h}$.",
+              "answers": [
+                {
+                  "label": "Q_k",
+                  "value": "Qk_hrf",
+                  "unit": "Btu/h",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Find the required cooling-water flow rate for unit (b) in gpm (using the standard 500 shortcut).",
+              "hint": "$\\text{gpm} = \\dot{Q}_k / (500\\,\\Delta t_w)$.",
+              "work": "$\\text{gpm} = {{Qk_w}} / (500 \\times {{dtw}}) = {{gpm:1}}\\text{ gpm}$.",
+              "answers": [
+                {
+                  "label": "V_w",
+                  "value": "gpm",
+                  "unit": "gpm",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the required cooling-air flow rate for unit (c) in cfm (using the standard 1.08 shortcut).",
+              "hint": "$\\text{cfm} = \\dot{Q}_k / (1.08\\,\\Delta t_a)$.",
+              "work": "$\\text{cfm} = {{Qk_a}} / (1.08 \\times {{dta}}) = {{cfm:0}}\\text{ cfm}$.",
+              "answers": [
+                {
+                  "label": "V_a",
+                  "value": "cfm",
+                  "unit": "cfm",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "RC1P5",
+          "type": "numeric",
+          "vars": {
+            "Qk1": {
+              "min": 45,
+              "max": 90,
+              "step": 5
+            },
+            "tk1": {
+              "min": 44,
+              "max": 54,
+              "step": 1
+            },
+            "ma1": {
+              "min": 10,
+              "max": 20,
+              "step": 1
+            },
+            "ta1": {
+              "min": 30,
+              "max": 37,
+              "step": 1
+            },
+            "U1": {
+              "min": 25,
+              "max": 45,
+              "step": 5
+            },
+            "Qk2": {
+              "min": 50,
+              "max": 100,
+              "step": 5
+            },
+            "A2": {
+              "min": 160,
+              "max": 260,
+              "step": 10
+            },
+            "U2": {
+              "min": 0.032,
+              "max": 0.044,
+              "step": 0.002
+            },
+            "Va2": {
+              "min": 5.0,
+              "max": 9.0,
+              "step": 0.4
+            },
+            "tk2": {
+              "min": 50,
+              "max": 60,
+              "step": 1
+            }
+          },
+          "calc": {
+            "cpa1": "1.0",
+            "dta1": "Qk1/(ma1*cpa1)",
+            "ta2_1": "ta1 + dta1",
+            "dTmax1": "tk1 - ta1",
+            "dTmin1": "tk1 - ta2_1",
+            "LMTD1": "(dTmax1 - dTmin1)/ln(dTmax1/dTmin1)",
+            "A1": "(Qk1*1000)/(U1*LMTD1)",
+            "rhoa2": "1.15",
+            "cpa2": "1.02",
+            "LMTD2": "Qk2/(U2*A2)",
+            "ma2": "rhoa2*Va2",
+            "dta2": "Qk2/(ma2*cpa2)",
+            "R_exp": "exp(dta2/LMTD2)",
+            "dTmax2": "R_exp*dta2/(R_exp - 1)",
+            "ta1_max": "tk2 - dTmax2"
+          },
+          "ensure": [
+            "dTmin1 > 4.0",
+            "dTmax1 > dTmin1 + 1.5",
+            "ta1_max > 20",
+            "ta1_max < tk2 - dta2 - 1.5",
+            "dta2/LMTD2 > 0.25",
+            "dta2/LMTD2 < 2.2"
+          ],
+          "stem": "(a) An air-cooled condenser rejects ${{Qk1}}\\text{ kW}$ at $t_k = {{tk1}}^\\circ\\text{C}$ to ${{ma1}}\\text{ kg/s}$ of air entering at ${{ta1}}^\\circ\\text{C}$ ($c_{pa} = 1.0\\text{ kJ/(kg}\\cdot\\text{K)}$, $U = {{U1}}\\text{ W/(m}^2\\cdot\\text{K)}$). (b) A second air-cooled condenser rejects ${{Qk2}}\\text{ kW}$ with $A = {{A2}}\\text{ m}^2$, $U = {{U2:3}}\\text{ kW/(m}^2\\cdot\\text{K)}$, and ${{Va2:1}}\\text{ m}^3/\\text{s}$ of air ($\\rho_a = 1.15\\text{ kg/m}^3$, $c_{pa} = 1.02\\text{ kJ/(kg}\\cdot\\text{K)}$) at a maximum condensing temperature of ${{tk2}}^\\circ\\text{C}$.",
+          "parts": [
+            {
+              "ask": "For condenser (a), find the LMTD (in K) and required air-side surface area $A$ (in $\\text{m}^2$).",
+              "hint": "Find $t_{a2} = t_{a1} + \\dot{Q}_k/(\\dot{m}_a c_{pa})$, then $\\Delta T_{\\text{lm}}$ and $A = 1000\\dot{Q}_k/(U\\Delta T_{\\text{lm}})$.",
+              "work": "$t_{a2} = {{ta2_1:2}}^\\circ\\text{C}$, $\\Delta T_{\\max} = {{dTmax1:2}}\\text{ K}$, $\\Delta T_{\\min} = {{dTmin1:2}}\\text{ K}$; $\\Delta T_{\\text{lm}} = {{LMTD1:2}}\\text{ K}$, $A = {{A1:1}}\\text{ m}^2$.",
+              "answers": [
+                {
+                  "label": "LMTD",
+                  "value": "LMTD1",
+                  "unit": "K",
+                  "dp": 2
+                },
+                {
+                  "label": "A",
+                  "value": "A1",
+                  "unit": "m^2",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "For condenser (b), find the maximum allowable inlet air temperature $t_{a1}$ (in $^\\circ\\text{C}$).",
+              "hint": "Compute $\\Delta T_{\\text{lm}} = \\dot{Q}_k/(UA)$, $\\Delta t_a = \\dot{Q}_k/(\\dot{m}_a c_{pa})$, $R = \\exp(\\Delta t_a/\\Delta T_{\\text{lm}})$, and $t_{a1} = t_k - R\\Delta t_a/(R - 1)$.",
+              "work": "$\\Delta T_{\\text{lm}} = {{LMTD2:3}}\\text{ K}$, $\\Delta t_a = {{dta2:3}}\\text{ K}$, $R = {{R_exp:4}}$; $\\Delta T_{\\max} = {{dTmax2:2}}\\text{ K}$, $t_{a1} = {{tk2}} - {{dTmax2:2}} = {{ta1_max:1}}^\\circ\\text{C}$.",
+              "answers": [
+                {
+                  "label": "t_a1,max",
+                  "value": "ta1_max",
+                  "unit": "degC",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "RC1P6",
+          "type": "numeric",
+          "vars": {
+            "TR": {
+              "min": 25,
+              "max": 75,
+              "step": 5
+            },
+            "HRR": {
+              "min": 1.22,
+              "max": 1.34,
+              "step": 0.02
+            },
+            "tk": {
+              "min": 39,
+              "max": 46,
+              "step": 1
+            },
+            "tw1": {
+              "min": 26,
+              "max": 31,
+              "step": 1
+            },
+            "dtw": {
+              "min": 4.0,
+              "max": 6.4,
+              "step": 0.4
+            },
+            "Nt": {
+              "pick": [
+                72,
+                96,
+                108,
+                120,
+                144
+              ]
+            },
+            "Np": {
+              "pick": [
+                2,
+                3,
+                4
+              ]
+            },
+            "Do_mm": {
+              "pick": [
+                15.9,
+                19.0
+              ]
+            },
+            "ho": {
+              "min": 1000,
+              "max": 1500,
+              "step": 50
+            },
+            "hi": {
+              "min": 5000,
+              "max": 7500,
+              "step": 250
+            },
+            "Rfi": {
+              "pick": [
+                9e-05,
+                0.00012,
+                0.00015,
+                0.00018
+              ]
+            }
+          },
+          "calc": {
+            "Di_mm": "Do_mm - 2.2",
+            "Do_m": "Do_mm/1000",
+            "Di_m": "Di_mm/1000",
+            "tw2": "tw1 + dtw",
+            "Qk_kW": "TR*3.5167*HRR",
+            "mw": "Qk_kW/(4.187*dtw)",
+            "uw": "(mw/1000)/((Nt/Np)*(pi/4)*(Di_m^2))",
+            "dTmax": "tk - tw1",
+            "dTmin": "tk - tw2",
+            "LMTD": "(dTmax - dTmin)/ln(dTmax/dTmin)",
+            "inv_U_clean": "1/ho + (Do_mm/Di_mm)*(1/hi)",
+            "inv_U_foul": "inv_U_clean + (Do_mm/Di_mm)*Rfi",
+            "U_foul": "1/inv_U_foul",
+            "A_foul": "(Qk_kW*1000)/(U_foul*LMTD)",
+            "L_foul": "A_foul/(Nt*pi*Do_m)"
+          },
+          "ensure": [
+            "dTmin > 4.0",
+            "uw > 0.8",
+            "uw < 3.2",
+            "L_foul > 1.5",
+            "L_foul < 7.0"
+          ],
+          "stem": "A {{Np}}-pass shell-and-tube R-22 condenser with {{Nt}} plain copper tubes ($D_o = {{Do_mm:1}}\\text{ mm}$, $D_i = {{Di_mm:1}}\\text{ mm}$) serves a ${{TR}}\\text{ TR}$ chiller ($1\\text{ TR} = 3.5167\\text{ kW}$, $\\text{HRR} = {{HRR:2}}$, $t_k = {{tk}}^\\circ\\text{C}$). Cooling water ($c_{pw} = 4.187\\text{ kJ/(kg}\\cdot\\text{K)}$, $\\rho_w = 1000\\text{ kg/m}^3$) enters at ${{tw1}}^\\circ\\text{C}$ and leaves at ${{tw2:1}}^\\circ\\text{C}$. Film coefficients are $h_o = {{ho}}\\text{ W/(m}^2\\cdot\\text{K)}$ and $h_i = {{hi}}\\text{ W/(m}^2\\cdot\\text{K)}$, with water-side fouling resistance $R_{f,i} = {{Rfi:5}}\\text{ m}^2\\cdot\\text{K/W}$ (neglect copper wall resistance).",
+          "parts": [
+            {
+              "ask": "Find the cooling-water mass flow rate $\\dot{m}_w$ (in kg/s), water velocity inside the tubes $u_w$ (in m/s), and $\\Delta T_{\\text{lm}}$ (in K).",
+              "hint": "$\\dot{Q}_k = 3.5167\\,\\text{TR}\\,\\text{HRR}$, $\\dot{m}_w = \\dot{Q}_k/(4.187\\Delta t_w)$, and tubes per pass $= N_{\\text{tubes}}/N_{\\text{pass}}$.",
+              "work": "$\\dot{Q}_k = {{Qk_kW:2}}\\text{ kW}$, $\\dot{m}_w = {{mw:2}}\\text{ kg/s}$, $u_w = {{uw:2}}\\text{ m/s}$, $\\Delta T_{\\text{lm}} = {{LMTD:2}}\\text{ K}$.",
+              "answers": [
+                {
+                  "label": "m_w",
+                  "value": "mw",
+                  "unit": "kg/s",
+                  "dp": 2
+                },
+                {
+                  "label": "u_w",
+                  "value": "uw",
+                  "unit": "m/s",
+                  "dp": 2
+                },
+                {
+                  "label": "LMTD",
+                  "value": "LMTD",
+                  "unit": "K",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Calculate the fouled overall heat-transfer coefficient $U_{o,\\text{fouled}}$ (in $\\text{W/(m}^2\\cdot\\text{K)}$) and the required fouled tube length $L_{\\text{fouled}}$ (in m).",
+              "hint": "$1/U_o = 1/h_o + (D_o/D_i)(1/h_i + R_{f,i})$ and $L = A_o/(N_{\\text{tubes}}\\pi D_o)$.",
+              "work": "$U_{o,\\text{fouled}} = {{U_foul:1}}\\text{ W/(m}^2\\cdot\\text{K)}$, $A_{o,\\text{fouled}} = {{A_foul:2}}\\text{ m}^2$, $L_{\\text{fouled}} = {{L_foul:2}}\\text{ m}$.",
+              "answers": [
+                {
+                  "label": "U_o,fouled",
+                  "value": "U_foul",
+                  "unit": "W/(m^2*K)",
+                  "dp": 1
+                },
+                {
+                  "label": "L_fouled",
+                  "value": "L_foul",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "RC1P7",
+          "type": "numeric",
+          "vars": {
+            "TR": {
+              "min": 30,
+              "max": 120,
+              "step": 5
+            },
+            "tin": {
+              "min": 11.0,
+              "max": 15.0,
+              "step": 0.5
+            },
+            "tout": {
+              "min": 5.0,
+              "max": 8.0,
+              "step": 0.5
+            },
+            "t0": {
+              "min": 0.0,
+              "max": 3.5,
+              "step": 0.5
+            },
+            "U_flood": {
+              "min": 850,
+              "max": 1150,
+              "step": 50
+            },
+            "U_dx": {
+              "min": 520,
+              "max": 720,
+              "step": 20
+            }
+          },
+          "calc": {
+            "Q0_kW": "TR*3.5167",
+            "mcw": "Q0_kW/(4.187*(tin - tout))",
+            "dTmax": "tin - t0",
+            "dTmin": "tout - t0",
+            "LMTD": "(dTmax - dTmin)/ln(dTmax/dTmin)",
+            "A_flood": "(Q0_kW*1000)/(U_flood*LMTD)",
+            "A_dx": "(Q0_kW*1000)/(U_dx*LMTD)"
+          },
+          "ensure": [
+            "tin - tout >= 3.5",
+            "tout - t0 >= 2.5",
+            "U_flood - U_dx >= 200"
+          ],
+          "stem": "A ${{TR}}\\text{ TR}$ chilled-water plant ($1\\text{ TR} = 3.5167\\text{ kW}$, $c_{pw} = 4.187\\text{ kJ/(kg}\\cdot\\text{K)}$) cools water from ${{tin:1}}^\\circ\\text{C}$ to ${{tout:1}}^\\circ\\text{C}$ using an evaporating temperature of $t_0 = {{t0:1}}^\\circ\\text{C}$. Compare a flooded shell-and-tube chiller ($U_{\\text{flood}} = {{U_flood}}\\text{ W/(m}^2\\cdot\\text{K)}$) with a direct-expansion (DX) chiller ($U_{\\text{dx}} = {{U_dx}}\\text{ W/(m}^2\\cdot\\text{K)}$).",
+          "parts": [
+            {
+              "ask": "Find the chilled-water mass flow rate $\\dot{m}_{cw}$ (in kg/s) and the evaporator $\\Delta T_{\\text{lm}}$ (in K).",
+              "hint": "$\\dot{m}_{cw} = \\dot{Q}_0/[4.187(t_{\\text{in}} - t_{\\text{out}})]$, with $\\Delta T_{\\max} = t_{\\text{in}} - t_0$ and $\\Delta T_{\\min} = t_{\\text{out}} - t_0$.",
+              "work": "$\\dot{Q}_0 = {{Q0_kW:2}}\\text{ kW}$, $\\dot{m}_{cw} = {{mcw:2}}\\text{ kg/s}$; $\\Delta T_{\\max} = {{dTmax:1}}\\text{ K}$, $\\Delta T_{\\min} = {{dTmin:1}}\\text{ K}$, $\\Delta T_{\\text{lm}} = {{LMTD:2}}\\text{ K}$.",
+              "answers": [
+                {
+                  "label": "m_cw",
+                  "value": "mcw",
+                  "unit": "kg/s",
+                  "dp": 2
+                },
+                {
+                  "label": "LMTD",
+                  "value": "LMTD",
+                  "unit": "K",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Determine the required heat-transfer surface area for the flooded chiller $A_{\\text{flood}}$ and the DX chiller $A_{\\text{dx}}$ (both in $\\text{m}^2$).",
+              "hint": "$A = 1000\\dot{Q}_0/(U\\Delta T_{\\text{lm}})$.",
+              "work": "$A_{\\text{flood}} = {{A_flood:1}}\\text{ m}^2$; $A_{\\text{dx}} = {{A_dx:1}}\\text{ m}^2$.",
+              "answers": [
+                {
+                  "label": "A_flood",
+                  "value": "A_flood",
+                  "unit": "m^2",
+                  "dp": 1
+                },
+                {
+                  "label": "A_dx",
+                  "value": "A_dx",
+                  "unit": "m^2",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "RC1P8",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "min": 18.0,
+              "max": 34.0,
+              "step": 2.0
+            },
+            "b": {
+              "min": 0.85,
+              "max": 1.45,
+              "step": 0.1
+            },
+            "UA": {
+              "min": 2.0,
+              "max": 3.4,
+              "step": 0.2
+            },
+            "t_room": {
+              "min": 4.0,
+              "max": 14.0,
+              "step": 1.0
+            },
+            "UA_f": {
+              "min": 1.2,
+              "max": 2.2,
+              "step": 0.1
+            }
+          },
+          "calc": {
+            "t0": "(UA*t_room - a)/(b + UA)",
+            "Q0": "a + b*t0",
+            "t0_f": "(UA_f*t_room - a)/(b + UA_f)",
+            "Q0_f": "a + b*t0_f"
+          },
+          "ensure": [
+            "UA_f <= UA - 0.5",
+            "UA_f >= 0.5*UA",
+            "t0 > -10",
+            "t0 < t_room - 2.0",
+            "Q0 > 8.0",
+            "Q0_f > 6.0",
+            "t0_f < t0 - 1.0"
+          ],
+          "stem": "A packaged condensing unit has capacity $\\dot{Q}_{\\text{cu}} = {{a:1}} + {{b:2}}\\,t_0$ (in kW, with $t_0$ in $^\\circ\\text{C}$). It serves a cold-room evaporator with $U_e A_e = {{UA:1}}\\text{ kW/K}$ at a design room temperature of $t_{\\text{room}} = {{t_room:1}}^\\circ\\text{C}$. Later, frost buildup reduces $U_e A_e$ to ${{UA_f:1}}\\text{ kW/K}$ at the same room temperature.",
+          "parts": [
+            {
+              "ask": "Find the design equilibrium evaporating temperature $t_0$ (in $^\\circ\\text{C}$) and plant capacity $\\dot{Q}_0$ (in kW).",
+              "hint": "Set $a + b\\,t_0 = U_e A_e(t_{\\text{room}} - t_0)$ and solve for $t_0$.",
+              "work": "$t_0 = [({{UA:1}})({{t_room:1}}) - {{a:1}}]/({{b:2}} + {{UA:1}}) = {{t0:2}}^\\circ\\text{C}$; $\\dot{Q}_0 = {{a:1}} + {{b:2}}({{t0:2}}) = {{Q0:2}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "t_0",
+                  "value": "t0",
+                  "unit": "degC",
+                  "dp": 2,
+                  "neg": true
+                },
+                {
+                  "label": "Q_0",
+                  "value": "Q0",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the frosted-coil evaporating temperature $t_{0,\\text{frost}}$ (in $^\\circ\\text{C}$) and plant capacity $\\dot{Q}_{0,\\text{frost}}$ (in kW).",
+              "hint": "Repeat the balance with $U_e A_e = {{UA_f:1}}\\text{ kW/K}$.",
+              "work": "$t_{0,\\text{frost}} = [({{UA_f:1}})({{t_room:1}}) - {{a:1}}]/({{b:2}} + {{UA_f:1}}) = {{t0_f:2}}^\\circ\\text{C}$; $\\dot{Q}_{0,\\text{frost}} = {{a:1}} + {{b:2}}({{t0_f:2}}) = {{Q0_f:2}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "t_0,frost",
+                  "value": "t0_f",
+                  "unit": "degC",
+                  "dp": 2,
+                  "neg": true
+                },
+                {
+                  "label": "Q_0,frost",
+                  "value": "Q0_f",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "RC1T1",
+          "type": "recall",
+          "ask": "Welded hermetic compressor",
+          "reveal": "Motor and compressor share one shaft inside a welded steel dome cooled by incoming suction vapor, with no shaft seal; used up to about 10 to 15 TR and replaced as a whole unit on burnout."
+        },
+        {
+          "id": "RC1T2",
+          "type": "recall",
+          "ask": "Semi-hermetic (accessible hermetic) compressor",
+          "reveal": "Suction-cooled motor and compressor inside a bolted cast housing with no shaft seal, allowing field overhaul of valves, pistons, and windings; typical range is 5 to 150 TR."
+        },
+        {
+          "id": "RC1T3",
+          "type": "recall",
+          "ask": "Open-type refrigeration compressor",
+          "reveal": "External motor or engine drives the crankshaft through a mechanical shaft seal. Mandatory for ammonia (R-717) because ammonia corrodes copper motor windings in the presence of moisture."
+        },
+        {
+          "id": "RC1T4",
+          "type": "recall",
+          "ask": "Safety head (in a reciprocating refrigeration compressor)",
+          "reveal": "A spring-loaded discharge-valve assembly that lifts off its seat during liquid slugging so incompressible liquid escapes without shattering the piston or connecting rods."
+        },
+        {
+          "id": "RC1T5",
+          "type": "recall",
+          "ask": "Crankcase heater",
+          "reveal": "An electric heater that warms the compressor oil sump during shutdown so dissolved liquid refrigerant boils out before startup, preventing violent oil foaming and oil carryover."
+        },
+        {
+          "id": "RC1T6",
+          "type": "recall",
+          "ask": "Pull-down power peak",
+          "reveal": "The maximum power drawn by a reciprocating compressor during warm startup, when high evaporator pressure increases mass flow faster than specific compression work decreases."
+        },
+        {
+          "id": "RC1T7",
+          "type": "recall",
+          "ask": "Non-overloading characteristic (centrifugal compressor)",
+          "reveal": "Behavior where centrifugal compressor power decreases as condensing temperature rises because higher head cuts mass flow faster than specific work rises, while capacity falls toward surge."
+        },
+        {
+          "id": "RC1T8",
+          "type": "recall",
+          "ask": "Three internal condenser heat-transfer zones (with typical share of $\\dot{Q}_k$)",
+          "reveal": "Desuperheating zone (10 to 15% of $\\dot{Q}_k$), isothermal condensation zone (80 to 85% of $\\dot{Q}_k$), and liquid subcooling zone (2 to 5% of $\\dot{Q}_k$, preventing flash gas ahead of the expansion valve)."
+        },
+        {
+          "id": "RC1T9",
+          "type": "recall",
+          "ask": "Evaporative condenser",
+          "reveal": "A single casing combining a bare refrigerant condenser coil with sprayed water and an induced/forced-draft fan, rejecting heat near ambient wet-bulb temperature; widely used in large ammonia plants."
+        },
+        {
+          "id": "RC1T10",
+          "type": "recall",
+          "ask": "Direct-expansion (DX) vs. flooded evaporator",
+          "reveal": "A DX evaporator boils refrigerant inside tubes (fed by TXV or capillary) with 4 to $8^\\circ\\text{C}$ exit superheat, small charge, and positive oil return. A flooded evaporator submerges the tube bundle in float-controlled liquid for higher $U$, but needs a large charge, eliminator plates, and an oil-return bleed or oil still."
+        },
+        {
+          "id": "RC1T11",
+          "type": "recall",
+          "ask": "Baudelot cooler and cracking-off",
+          "reveal": "A Baudelot cooler cascades milk, wort, or process water in an open thin film over vertical banks of bare horizontal evaporator tubes to cool near $0^\\circ\\text{C}$ without freeze rupture. Cracking-off is thermal-shock scale removal performed on saline/brine evaporator coils while operating."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "RC1C1",
+          "type": "recall",
+          "ask": "Why must ammonia (R-717) plants use open-type compressors and steel condenser tubes instead of hermetic compressors and copper tubes?",
+          "reveal": "With trace moisture, ammonia chemically corrodes copper and copper alloys (brass, bronze). Open-type compressors isolate copper stator windings from the refrigerant, and steel tubes prevent condenser corrosion."
+        },
+        {
+          "id": "RC1C2",
+          "type": "recall",
+          "ask": "At the same cooling capacity and cycle COP, why does a suction-cooled hermetic chiller need a larger condenser than an open-type chiller?",
+          "reveal": "A hermetic compressor rejects its motor electrical losses (roughly 10 to 15% of input power) directly into the suction refrigerant, raising the condenser heat rejection factor (HRF) above that of an open-type compressor whose motor rejects heat to room air."
+        },
+        {
+          "id": "RC1C3",
+          "type": "recall",
+          "ask": "How do reciprocating and centrifugal compressors compare in power and capacity when condensing temperature $t_k$ rises on a hot day?",
+          "reveal": "Reciprocating power increases slightly (overload risk) while capacity drops modestly. Centrifugal power decreases (non-overloading characteristic) because higher head sharply cuts mass flow, while capacity drops steeply toward surge."
+        },
+        {
+          "id": "RC1C4",
+          "type": "recall",
+          "ask": "Compare the part-load efficiency of hot-gas bypass, suction-valve unloading, screw slide valves, and variable-frequency drives (VFDs).",
+          "reveal": "Hot-gas bypass has poor efficiency because compressor power stays near full load while discharge gas recirculates. Suction-valve unloading and screw slide valves cut power in steps or steplessly, and a VFD gives the highest part-load COP because pressure ratio drops alongside speed."
+        },
+        {
+          "id": "RC1C5",
+          "type": "recall",
+          "ask": "Why does just 1% non-condensable air in a condenser raise head pressure by far more than 1%, and how do you tell when ammonia purging into water is finished?",
+          "reveal": "Stagnant air blankets the tube surface and cuts the condensing film coefficient $h_o$ by up to 50% (forcing $t_k$ and $p_k$ upward), while Dalton's law adds air's partial pressure on top. Purging ammonia into water shifts from dull bubbling (air) to a sharp cracking sound once pure ammonia dissolves."
+        },
+        {
+          "id": "RC1C6",
+          "type": "recall",
+          "ask": "Why does a direct-expansion (DX) water chiller require roughly 40 to 55% more tube area than a flooded chiller at the same tonnage and LMTD?",
+          "reveal": "A flooded chiller keeps 100% of the tube surface wetted with high-$h$ boiling liquid, whereas the final 10 to 20% of a DX tube carries low-$h$ dry superheated vapor that lowers the average overall $U$."
+        },
+        {
+          "id": "RC1C7",
+          "type": "recall",
+          "ask": "How does the evaporator temperature difference ($\\text{TD} = t_{\\text{room}} - t_0$) affect relative humidity in a cold-storage room?",
+          "reveal": "A smaller TD (4 to $6^\\circ\\text{C}$, requiring a larger coil) maintains high relative humidity (85 to 95%) for fresh produce, whereas a larger TD (8 to $12^\\circ\\text{C}$) condenses more moisture and dehumidifies the space more strongly."
+        },
+        {
+          "id": "RC1C8",
+          "type": "recall",
+          "ask": "On the condensing-unit and evaporator balance chart, what happens to evaporating temperature $t_0$ and capacity $\\dot{Q}_0$ when heavy frost builds up on the evaporator coil?",
+          "reveal": "Both $t_0$ and $\\dot{Q}_0$ drop. Frost reduces $U_e A_e$ and flattens the evaporator line, sliding the equilibrium intersection down the condensing-unit curve to a lower suction pressure (which accelerates further frosting) and lower capacity."
+        },
+        {
+          "id": "RC1C9",
+          "type": "recall",
+          "ask": "What faults cause a compressor to short-cycle on the low-pressure cutout versus the high-pressure cutout?",
+          "reveal": "Low-pressure cutout trips come from low $t_0$: frosted or dirty evaporator coil, failed evaporator fan, undercharge, or clogged expansion strainer. High-pressure cutout trips come from high $t_k$: fouled condenser tubes, failed condenser fan/water pump, non-condensable air, or refrigerant overcharge."
+        }
+      ]
+    }
+  ]
+}

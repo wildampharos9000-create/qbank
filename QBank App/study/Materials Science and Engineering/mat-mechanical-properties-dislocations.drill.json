@@ -1,0 +1,865 @@
+{
+  "id": "mat-mechanical-properties-dislocations",
+  "title": "Mechanical Properties, Dislocations and Strengthening",
+  "lesson": "Mechanical Properties, Dislocations and Strengthening",
+  "subject": "Materials Science and Engineering",
+  "reviewer": "Mechanical Properties, Dislocations and Strengthening - Reviewer",
+  "solvingGuide": "## Spot it\n- Tensile test with $F, A_0, L_0, L$ or $K, n$: true stress-strain, necking, ductility, resilience.\n- Indenter load $P$ with $D, d, L,$ or depth $t$: Brinell, Vickers, Knoop, Rockwell, or steel UTS from $HB$.\n- Pendulum angles $\\alpha, \\beta$ or impact energy vs. $T$: Charpy energy and DBTT interpolation.\n- Flaw size $a$, $K_{Ic}$, $Y$, $\\gamma_s$, or $\\rho_t$: Griffith, stress concentration, or LEFM critical crack length.\n- Cyclic $\\sigma_{\\max}, \\sigma_{\\min}$ with $S_e, S_{ut}, S_y$: Goodman, Gerber, Soderberg, Basquin, or Paris life.\n- High-temperature $\\dot{\\varepsilon}_s$, $T$, $t_r$: Arrhenius creep rate or Larson-Miller parameter.\n- Angles $\\phi, \\lambda$, grain size $d$, area reduction, or $T_m$: Schmid's law, Hall-Petch, cold work, or annealing.\n\n## 3-Minute Steps\n1. Lock units first: mm and kgf for hardness, metres for LEFM cracks and Hall-Petch grain diameter $d$, kelvin for creep, Larson-Miller, and $T_R$, and hours for $t_r$.\n2. Check regime validity: use $\\sigma_T = \\sigma(1+e)$ only before necking ($\\varepsilon_T \\le n$); verify $0.25 \\le d/D \\le 0.50$ for Brinell.\n3. Apply the governing equation directly and check signs (negative $R$, negative $T_{\\text{DBTT}}$, negative $b$ in Basquin).\n4. Compare the result against textbook magnitudes before boxing the answer.\n\n## Traps\n- Heat treatment changes strength and hardness, never steel's elastic modulus ($E \\approx 207$ GPa).\n- Charpy and Izod are impact tests, never hardness tests.\n- In LEFM, $a$ is half-length for an internal crack and full length for an edge crack, always in metres.\n- Gerber squares only $(\\sigma_m/S_{ut})$ and keeps $(\\sigma_a/S_e)$ linear; Soderberg uses $S_y$.\n- Grain refinement raises room-temperature strength and lowers DBTT, but harms creep resistance.\n- Convert Celsius to kelvin in creep, Larson-Miller, and $T_R \\approx 0.4\\,T_m$.\n\n## Sanity check\n- In tension before necking, $\\sigma_T > \\sigma$ and $\\varepsilon_T < e$.\n- Steel $\\text{UTS (MPa)} \\approx 3.45\\,HB$; Schmid factor $m \\le 0.5$; BCC steel has a sharp DBTT while FCC stays ductile.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "MPD1F1",
+          "type": "recall",
+          "ask": "True stress $\\sigma_T$, true strain $\\varepsilon_T$ (before necking), Hollomon's power law, and the necking condition",
+          "reveal": "$$\\sigma_T = \\frac{F}{A} = \\sigma(1+e), \\qquad \\varepsilon_T = \\ln\\frac{L}{L_0} = \\ln(1+e)$$ Before necking, $\\sigma_T = K\\varepsilon_T^n$, and necking begins at $\\varepsilon_T = n$ (giving $\\sigma_{\\text{UTS}} = K n^n / e^n$)."
+        },
+        {
+          "id": "MPD1F2",
+          "type": "recall",
+          "ask": "Percent elongation ($\\%EL$), percent reduction of area ($\\%RA$), and modulus of resilience ($U_r$)",
+          "reveal": "$$\\%EL = \\frac{L_f - L_0}{L_0}\\times 100, \\qquad \\%RA = \\frac{A_0 - A_f}{A_0}\\times 100, \\qquad U_r = \\frac{\\sigma_y^2}{2E}$$ with $U_r$ in $\\text{MJ/m}^3$ when $\\sigma_y$ and $E$ are in MPa."
+        },
+        {
+          "id": "MPD1F3",
+          "type": "recall",
+          "ask": "Brinell hardness number ($HB$) and the empirical steel tensile strength relation",
+          "reveal": "$$HB = \\frac{2P}{\\pi D\\left(D - \\sqrt{D^2 - d^2}\\right)}$$ with $P$ in kgf, $D$ and $d$ in mm ($0.25 \\le d/D \\le 0.50$). For steels, $\\text{UTS (MPa)} \\approx 3.45\\,HB$ and $\\text{UTS (psi)} \\approx 500\\,HB$."
+        },
+        {
+          "id": "MPD1F4",
+          "type": "recall",
+          "ask": "Vickers ($HV$), Knoop ($HK$), and Rockwell ($HRC$, $HRB$) hardness formulas",
+          "reveal": "$$HV = \\frac{1.854\\,P}{d^2}, \\qquad HK = \\frac{14.229\\,P}{L^2}, \\qquad HRC = 100 - \\frac{t}{0.002}, \\qquad HRB = 130 - \\frac{t}{0.002}$$ with $P$ in kgf and $d, L, t$ in mm."
+        },
+        {
+          "id": "MPD1F5",
+          "type": "recall",
+          "ask": "Absorbed impact energy ($E_{\\text{abs}}$) of a Charpy or Izod swinging pendulum",
+          "reveal": "$$E_{\\text{abs}} = m g L (\\cos\\beta - \\cos\\alpha)$$ with $m$ in kg, $g = 9.81\\text{ m/s}^2$, $L$ in m, release angle $\\alpha$, and follow-through angle $\\beta$."
+        },
+        {
+          "id": "MPD1F6",
+          "type": "recall",
+          "ask": "Elliptical flaw stress concentration factor ($K_t$) and Griffith brittle fracture stress ($\\sigma_f$)",
+          "reveal": "$$K_t = 1 + 2\\sqrt{\\frac{a}{\\rho_t}}, \\qquad \\sigma_f = \\sqrt{\\frac{2E\\gamma_s}{\\pi a}}$$ where $a$ is crack half-length (or edge length), $\\rho_t$ is tip radius, and $\\gamma_s$ is specific surface energy."
+        },
+        {
+          "id": "MPD1F7",
+          "type": "recall",
+          "ask": "Mode I stress intensity factor ($K_I$), critical crack length ($a_c$), and plane-strain thickness criterion ($B$)",
+          "reveal": "$$K_I = Y\\sigma\\sqrt{\\pi a}, \\qquad a_c = \\frac{1}{\\pi}\\left(\\frac{K_{Ic}}{Y\\sigma}\\right)^2, \\qquad B \\ge 2.5\\left(\\frac{K_{Ic}}{\\sigma_y}\\right)^2$$ with $a$ in m, $\\sigma$ in MPa, and $K_{Ic}$ in $\\text{MPa}\\sqrt{\\text{m}}$."
+        },
+        {
+          "id": "MPD1F8",
+          "type": "recall",
+          "ask": "Cyclic fatigue stress parameters ($\\sigma_m, \\sigma_a, R$) and the Modified Goodman, Soderberg, and Gerber equations",
+          "reveal": "$$\\sigma_m = \\frac{\\sigma_{\\max}+\\sigma_{\\min}}{2}, \\quad \\sigma_a = \\frac{\\sigma_{\\max}-\\sigma_{\\min}}{2}, \\quad R = \\frac{\\sigma_{\\min}}{\\sigma_{\\max}}$$ Goodman: $\\frac{\\sigma_a}{S_e} + \\frac{\\sigma_m}{S_{ut}} = \\frac{1}{n}$; Soderberg: $\\frac{\\sigma_a}{S_e} + \\frac{\\sigma_m}{S_y} = \\frac{1}{n}$; Gerber: $\\frac{n\\sigma_a}{S_e} + \\left(\\frac{n\\sigma_m}{S_{ut}}\\right)^2 = 1$."
+        },
+        {
+          "id": "MPD1F9",
+          "type": "recall",
+          "ask": "Paris's law for fatigue crack propagation rate and integrated fatigue life $N_f$ (constant $Y$, $m \\ne 2$)",
+          "reveal": "$$\\frac{da}{dN} = A(\\Delta K)^m, \\qquad N_f = \\frac{a_f^{1-m/2} - a_0^{1-m/2}}{(1 - m/2)\\,A\\,(Y\\Delta\\sigma\\sqrt{\\pi})^m}$$ where $\\Delta K = Y\\Delta\\sigma\\sqrt{\\pi a}$."
+        },
+        {
+          "id": "MPD1F10",
+          "type": "recall",
+          "ask": "Steady-state creep rate ($\\dot{\\varepsilon}_s$) and the Larson-Miller parameter ($\\text{LMP}$)",
+          "reveal": "$$\\dot{\\varepsilon}_s = K_2\\,\\sigma^n\\exp\\left(-\\frac{Q_c}{RT}\\right), \\qquad \\text{LMP} = T(C + \\log_{10} t_r)$$ with $R = 8.314\\text{ J/(mol}\\cdot\\text{K)}$, $T$ in K, $t_r$ in hours, and $C \\approx 20$."
+        },
+        {
+          "id": "MPD1F11",
+          "type": "recall",
+          "ask": "Schmid's law for resolved shear stress ($\\tau_R$) and single-crystal yield stress ($\\sigma_y$)",
+          "reveal": "$$\\tau_R = \\sigma\\cos\\phi\\cos\\lambda = m\\sigma, \\qquad \\sigma_y = \\frac{\\tau_{\\text{crss}} }{(\\cos\\phi\\cos\\lambda)_{\\max}}$$ with maximum Schmid factor $m_{\\max} = 0.5$ at $\\phi = \\lambda = 45^\\circ$."
+        },
+        {
+          "id": "MPD1F12",
+          "type": "recall",
+          "ask": "Hall-Petch grain-size relation, percent cold work to true strain, and parabolic grain growth law",
+          "reveal": "$$\\sigma_y = \\sigma_0 + k_y d^{-1/2}, \\qquad \\%CW = \\frac{A_0 - A_d}{A_0}\\times 100, \\qquad \\varepsilon_T = \\ln\\left(\\frac{1}{1 - CW}\\right), \\qquad d^n - d_0^n = Kt$$ with $d$ in m for Hall-Petch and $n \\approx 2$ for ideal pure metals."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "MPD1P1",
+          "type": "numeric",
+          "vars": {
+            "d0": {
+              "pick": [
+                10.0,
+                12.0,
+                12.8,
+                14.0,
+                16.0
+              ]
+            },
+            "L0": {
+              "pick": [
+                50.0,
+                50.8,
+                60.0
+              ]
+            },
+            "F": {
+              "min": 45,
+              "max": 95,
+              "step": 5
+            },
+            "dL": {
+              "min": 1.5,
+              "max": 4.5,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "E": "207000",
+            "L": "L0 + dL",
+            "A0": "pi*(d0^2)/4",
+            "sig": "F*1000/A0",
+            "e": "dL/L0",
+            "sigT": "sig*(1 + e)",
+            "epsT": "ln(1 + e)",
+            "epsElPct": "(sig/E)*100"
+          },
+          "ensure": [
+            "sig >= 250",
+            "sig <= 850",
+            "e >= 0.025",
+            "e <= 0.12"
+          ],
+          "stem": "A round steel bar ($E = 207$ GPa) of diameter {{d0:1}} mm and gauge length {{L0:1}} mm carries an axial load of {{F}} kN. The gauge length increases to {{L:1}} mm before necking begins.",
+          "parts": [
+            {
+              "ask": "Find the engineering stress $\\sigma$ (MPa) and engineering strain $e$.",
+              "hint": "$A_0 = (\\pi/4)d_0^2$, $\\sigma = F/A_0$, $e = (L - L_0)/L_0$.",
+              "work": "$A_0 = (\\pi/4)({{d0:1}})^2 = {{A0:2}}\\text{ mm}^2$, $\\sigma = ({{F}}\\times 10^3)/{{A0:2}} = {{sig:1}}\\text{ MPa}$, $e = ({{L:1}} - {{L0:1}})/{{L0:1}} = {{e:4}}$.",
+              "answers": [
+                {
+                  "label": "sigma",
+                  "value": "sig",
+                  "unit": "MPa",
+                  "dp": 1
+                },
+                {
+                  "label": "e",
+                  "value": "e",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find the true stress $\\sigma_T$ (MPa) and true strain $\\varepsilon_T$.",
+              "hint": "Before necking, $\\sigma_T = \\sigma(1+e)$ and $\\varepsilon_T = \\ln(1+e)$.",
+              "work": "$\\sigma_T = {{sig:1}}(1 + {{e:4}}) = {{sigT:1}}\\text{ MPa}$, $\\varepsilon_T = \\ln(1 + {{e:4}}) = {{epsT:4}}$.",
+              "answers": [
+                {
+                  "label": "sigma_T",
+                  "value": "sigT",
+                  "unit": "MPa",
+                  "dp": 1
+                },
+                {
+                  "label": "eps_T",
+                  "value": "epsT",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find the elastic strain recovered on unloading (in %).",
+              "hint": "$\\varepsilon_{el} = \\sigma/E$, then multiply by 100 for percent.",
+              "work": "$\\varepsilon_{el} = ({{sig:1}}/207000)\\times 100 = {{epsElPct:3}}\\%$.",
+              "answers": [
+                {
+                  "label": "eps_el",
+                  "value": "epsElPct",
+                  "unit": "%",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MPD1P2",
+          "type": "numeric",
+          "vars": {
+            "K": {
+              "min": 650,
+              "max": 1150,
+              "step": 50
+            },
+            "n": {
+              "min": 0.14,
+              "max": 0.32,
+              "step": 0.01
+            },
+            "sy": {
+              "min": 250,
+              "max": 550,
+              "step": 25
+            }
+          },
+          "calc": {
+            "E": "207000",
+            "eUTS": "exp(n) - 1",
+            "eUTSPct": "eUTS*100",
+            "sigTUTS": "K*(n^n)",
+            "sigUTS": "sigTUTS/(1 + eUTS)",
+            "Ur": "(sy^2)/(2*E)"
+          },
+          "ensure": [
+            "sigUTS > sy + 50",
+            "eUTSPct >= 15"
+          ],
+          "stem": "A ductile steel ($E = 207$ GPa) obeys Hollomon's law $\\sigma_T = K\\varepsilon_T^n$ with strength coefficient $K = {{K}}$ MPa, strain-hardening exponent $n = {{n:2}}$, and yield strength $\\sigma_y = {{sy}}$ MPa.",
+          "parts": [
+            {
+              "ask": "Find the engineering strain at the onset of necking (in %).",
+              "hint": "Necking starts at $\\varepsilon_T = n$, and $e = e^{\\varepsilon_T} - 1$.",
+              "work": "$e_{\\text{UTS}} = (e^{ {{n:2}} } - 1)\\times 100 = {{eUTSPct:1}}\\%$.",
+              "answers": [
+                {
+                  "label": "e_UTS",
+                  "value": "eUTSPct",
+                  "unit": "%",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the engineering ultimate tensile strength $\\sigma_{\\text{UTS}}$ (MPa).",
+              "hint": "$\\sigma_{T,\\text{UTS}} = K n^n$, then $\\sigma_{\\text{UTS}} = \\sigma_{T,\\text{UTS}}/(1 + e_{\\text{UTS}})$.",
+              "work": "$\\sigma_{T,\\text{UTS}} = {{K}}({{n:2}})^{ {{n:2}} } = {{sigTUTS:1}}\\text{ MPa}$, $\\sigma_{\\text{UTS}} = {{sigTUTS:1}}/(1 + {{eUTS:4}}) = {{sigUTS:1}}\\text{ MPa}$.",
+              "answers": [
+                {
+                  "label": "sigma_UTS",
+                  "value": "sigUTS",
+                  "unit": "MPa",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the modulus of resilience $U_r$ ($\\text{MJ/m}^3$).",
+              "hint": "$U_r = \\sigma_y^2 / (2E)$ with $\\sigma_y$ and $E$ in MPa.",
+              "work": "$U_r = ({{sy}})^2 / (2\\times 207000) = {{Ur:3}}\\text{ MJ/m}^3$.",
+              "answers": [
+                {
+                  "label": "U_r",
+                  "value": "Ur",
+                  "unit": "MJ/m^3",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MPD1P3",
+          "type": "numeric",
+          "vars": {
+            "d": {
+              "min": 2.9,
+              "max": 4.8,
+              "step": 0.1
+            }
+          },
+          "calc": {
+            "D": "10",
+            "P": "3000",
+            "HB": "2*P/(pi*D*(D - sqrt(D^2 - d^2)))",
+            "UTS": "3.45*HB"
+          },
+          "ensure": [
+            "d/D >= 0.25",
+            "d/D <= 0.50",
+            "HB <= 450"
+          ],
+          "stem": "A standard Brinell test uses a 10 mm hardened steel ball under a 3000 kgf load on a carbon steel part, leaving an impression of diameter {{d:2}} mm.",
+          "parts": [
+            {
+              "ask": "Find the Brinell hardness number $HB$.",
+              "hint": "$HB = 2P / [\\pi D(D - \\sqrt{D^2 - d^2})]$ with $P$ in kgf and $D, d$ in mm.",
+              "work": "$HB = 2(3000) / [\\pi(10)(10 - \\sqrt{10^2 - {{d:2}}^2})] = {{HB:1}}$.",
+              "answers": [
+                {
+                  "label": "HB",
+                  "value": "HB",
+                  "unit": "",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Estimate the steel's ultimate tensile strength in MPa.",
+              "hint": "For steels, $\\text{UTS (MPa)} \\approx 3.45\\,HB$.",
+              "work": "$\\text{UTS} \\approx 3.45({{HB:1}}) = {{UTS:1}}\\text{ MPa}$.",
+              "answers": [
+                {
+                  "label": "UTS",
+                  "value": "UTS",
+                  "unit": "MPa",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MPD1P4",
+          "type": "numeric",
+          "vars": {
+            "m": {
+              "pick": [
+                20.0,
+                22.5,
+                25.0,
+                27.5,
+                30.0
+              ]
+            },
+            "L": {
+              "pick": [
+                0.75,
+                0.8,
+                0.85,
+                0.9
+              ]
+            },
+            "alpha": {
+              "pick": [
+                130,
+                135,
+                140,
+                145
+              ]
+            },
+            "beta": {
+              "min": 60,
+              "max": 115,
+              "step": 5
+            },
+            "T1": {
+              "pick": [
+                -40,
+                -30,
+                -20
+              ]
+            },
+            "E1": {
+              "min": 20,
+              "max": 45,
+              "step": 5
+            },
+            "dE": {
+              "min": 24,
+              "max": 48,
+              "step": 4
+            },
+            "frac": {
+              "pick": [
+                0.25,
+                0.375,
+                0.5,
+                0.625,
+                0.75
+              ]
+            }
+          },
+          "calc": {
+            "Eabs": "m*9.81*L*(cosd(beta) - cosd(alpha))",
+            "T2": "T1 + 20",
+            "E2": "E1 + dE",
+            "Etgt": "E1 + frac*dE",
+            "Ttr": "T1 + ((Etgt - E1)/(E2 - E1))*(T2 - T1)"
+          },
+          "ensure": [
+            "beta <= alpha - 20",
+            "Eabs >= 20",
+            "Eabs <= 350"
+          ],
+          "stem": "A Charpy impact pendulum ($m = {{m:1}}$ kg, arm length $L = {{L:2}}$ m) is released from $\\alpha = {{alpha}}^\\circ$ and swings to $\\beta = {{beta}}^\\circ$ after fracturing a notched steel bar. Separately, a steel's transition curve rises linearly from {{E1}} J at {{T1}} deg C to {{E2}} J at {{T2}} deg C.",
+          "parts": [
+            {
+              "ask": "Find the impact energy absorbed by the specimen $E_{\\text{abs}}$ (J).",
+              "hint": "$E_{\\text{abs}} = m g L (\\cos\\beta - \\cos\\alpha)$ with $g = 9.81\\text{ m/s}^2$.",
+              "work": "$E_{\\text{abs}} = ({{m:1}})(9.81)({{L:2}})(\\cos {{beta}}^\\circ - \\cos {{alpha}}^\\circ) = {{Eabs:1}}\\text{ J}$.",
+              "answers": [
+                {
+                  "label": "E_abs",
+                  "value": "Eabs",
+                  "unit": "J",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Interpolate the transition temperature (in deg C) at an absorbed energy of {{Etgt:1}} J.",
+              "hint": "$T = T_1 + \\frac{E - E_1}{E_2 - E_1}(T_2 - T_1)$.",
+              "work": "$T = {{T1}} + \\frac{ {{Etgt:1}} - {{E1}} }{ {{E2}} - {{E1}} }({{T2}} - ({{T1}})) = {{Ttr:2}}\\ ^\\circ\\text{C}$.",
+              "answers": [
+                {
+                  "label": "T_tr",
+                  "value": "Ttr",
+                  "unit": "deg C",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MPD1P5",
+          "type": "numeric",
+          "vars": {
+            "KIc": {
+              "min": 24,
+              "max": 68,
+              "step": 4
+            },
+            "sy": {
+              "min": 450,
+              "max": 1650,
+              "step": 100
+            },
+            "Y": {
+              "pick": [
+                1.0,
+                1.1,
+                1.12
+              ]
+            },
+            "a_mm": {
+              "min": 1.0,
+              "max": 4.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "sig_work": "0.5*sy",
+            "ac_m": "(1/pi)*((KIc/(Y*sig_work))^2)",
+            "ac_mm": "ac_m*1000",
+            "sig_c": "KIc/(Y*sqrt(pi*(a_mm/1000)))"
+          },
+          "ensure": [
+            "ac_mm >= 0.4",
+            "ac_mm <= 25",
+            "sig_c <= sy"
+          ],
+          "stem": "A thick structural alloy plate has plane-strain fracture toughness $K_{Ic} = {{KIc}}\\text{ MPa}\\sqrt{\\text{m}}$, yield strength $\\sigma_y = {{sy}}$ MPa, and crack geometry factor $Y = {{Y:2}}$.",
+          "parts": [
+            {
+              "ask": "Find the critical crack length $a_c$ (mm) when loaded at a working stress of $0.5\\sigma_y$ ({{sig_work:1}} MPa).",
+              "hint": "$a_c = \\frac{1}{\\pi}(K_{Ic}/(Y\\sigma))^2$ in metres, then multiply by 1000 for mm.",
+              "work": "$a_c = \\frac{1}{\\pi}\\left(\\frac{ {{KIc}} }{ {{Y:2}}({{sig_work:1}})}\\right)^2 \\times 1000 = {{ac_mm:2}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "a_c",
+                  "value": "ac_mm",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the critical fracture stress $\\sigma_c$ (MPa) if an existing flaw has length $a = {{a_mm:1}}$ mm.",
+              "hint": "Convert $a$ to metres: $\\sigma_c = K_{Ic} / (Y\\sqrt{\\pi a})$.",
+              "work": "$\\sigma_c = \\frac{ {{KIc}} }{ {{Y:2}}\\sqrt{\\pi({{a_mm:1}}\\times 10^{-3})}} = {{sig_c:1}}\\text{ MPa}$.",
+              "answers": [
+                {
+                  "label": "sigma_c",
+                  "value": "sig_c",
+                  "unit": "MPa",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MPD1P6",
+          "type": "numeric",
+          "vars": {
+            "smax": {
+              "min": 180,
+              "max": 320,
+              "step": 20
+            },
+            "smin_abs": {
+              "min": 40,
+              "max": 140,
+              "step": 20
+            },
+            "Sut": {
+              "pick": [
+                700,
+                800,
+                900,
+                1000
+              ]
+            },
+            "Se": {
+              "pick": [
+                260,
+                300,
+                340,
+                380
+              ]
+            }
+          },
+          "calc": {
+            "smin": "0 - smin_abs",
+            "sm": "(smax + smin)/2",
+            "sa": "(smax - smin)/2",
+            "R": "smin/smax",
+            "nGoodman": "1/(sa/Se + sm/Sut)"
+          },
+          "ensure": [
+            "sm >= 20",
+            "nGoodman >= 0.8",
+            "nGoodman <= 3.0",
+            "Se <= 0.5*Sut"
+          ],
+          "stem": "A steel shaft ($S_{ut} = {{Sut}}$ MPa, $S_e = {{Se}}$ MPa) undergoes cyclic axial stress between $\\sigma_{\\max} = {{smax}}$ MPa and $\\sigma_{\\min} = {{smin}}$ MPa.",
+          "parts": [
+            {
+              "ask": "Find the mean stress $\\sigma_m$ (MPa), alternating stress $\\sigma_a$ (MPa), and stress ratio $R$.",
+              "hint": "$\\sigma_m = (\\sigma_{\\max}+\\sigma_{\\min})/2$, $\\sigma_a = (\\sigma_{\\max}-\\sigma_{\\min})/2$, $R = \\sigma_{\\min}/\\sigma_{\\max}$.",
+              "work": "$\\sigma_m = ({{smax}} + ({{smin}}))/2 = {{sm:1}}\\text{ MPa}$, $\\sigma_a = ({{smax}} - ({{smin}}))/2 = {{sa:1}}\\text{ MPa}$, $R = {{smin}}/{{smax}} = {{R:3}}$.",
+              "answers": [
+                {
+                  "label": "sigma_m",
+                  "value": "sm",
+                  "unit": "MPa",
+                  "dp": 1
+                },
+                {
+                  "label": "sigma_a",
+                  "value": "sa",
+                  "unit": "MPa",
+                  "dp": 1
+                },
+                {
+                  "label": "R",
+                  "value": "R",
+                  "unit": "",
+                  "dp": 3,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the Modified Goodman fatigue factor of safety $n$.",
+              "hint": "$\\frac{1}{n} = \\frac{\\sigma_a}{S_e} + \\frac{\\sigma_m}{S_{ut}}$.",
+              "work": "$n = \\frac{1}{ {{sa:1}}/{{Se}} + {{sm:1}}/{{Sut}} } = {{nGoodman:2}}$.",
+              "answers": [
+                {
+                  "label": "n",
+                  "value": "nGoodman",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MPD1P7",
+          "type": "numeric",
+          "vars": {
+            "T1": {
+              "pick": [
+                750,
+                800,
+                850
+              ]
+            },
+            "dT": {
+              "pick": [
+                50,
+                75,
+                100,
+                125
+              ]
+            },
+            "ratio": {
+              "pick": [
+                10,
+                15,
+                20,
+                25,
+                30,
+                40
+              ]
+            },
+            "tr1": {
+              "pick": [
+                50,
+                100,
+                200,
+                500
+              ]
+            }
+          },
+          "calc": {
+            "T2": "T1 + dT",
+            "Qc": "(8.314*ln(ratio)/(1/T1 - 1/T2))/1000",
+            "LMP": "T2*(20 + ln(tr1)/ln(10))",
+            "Top": "LMP/(20 + 4)"
+          },
+          "ensure": [
+            "Qc >= 100",
+            "Qc <= 450",
+            "Top >= 600"
+          ],
+          "stem": "At constant stress, the steady-state creep rate of a heat-resistant alloy increases by a factor of {{ratio}} when temperature rises from {{T1}} K to {{T2}} K. At {{T2}} K and the same stress, a test specimen ruptures in {{tr1}} h.",
+          "parts": [
+            {
+              "ask": "Find the creep activation energy $Q_c$ (kJ/mol) using $R = 8.314\\text{ J/(mol}\\cdot\\text{K)}$.",
+              "hint": "$Q_c = R\\ln(\\dot{\\varepsilon}_2/\\dot{\\varepsilon}_1) / (1/T_1 - 1/T_2)$, then divide by 1000 for kJ/mol.",
+              "work": "$Q_c = \\frac{8.314\\ln({{ratio}})}{1/{{T1}} - 1/{{T2}} } \\times 10^{-3} = {{Qc:1}}\\text{ kJ/mol}$.",
+              "answers": [
+                {
+                  "label": "Q_c",
+                  "value": "Qc",
+                  "unit": "kJ/mol",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Using the Larson-Miller parameter with $C = 20$, find the operating temperature $T_{\\text{op}}$ (K) for a rupture life of 10,000 h at the same stress.",
+              "hint": "$\\text{LMP} = T_2(20 + \\log_{10} t_{r1})$, and $T_{\\text{op}} = \\text{LMP}/(20 + \\log_{10} 10000)$.",
+              "work": "$\\text{LMP} = {{T2}}(20 + \\log_{10} {{tr1}}) = {{LMP:1}}\\text{ K}$, $T_{\\text{op}} = {{LMP:1}} / (20 + 4) = {{Top:1}}\\text{ K}$.",
+              "answers": [
+                {
+                  "label": "T_op",
+                  "value": "Top",
+                  "unit": "K",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MPD1P8",
+          "type": "numeric",
+          "vars": {
+            "d0": {
+              "min": 12.0,
+              "max": 20.0,
+              "step": 0.8
+            },
+            "redPct": {
+              "min": 15,
+              "max": 45,
+              "step": 5
+            },
+            "sig0": {
+              "pick": [
+                60,
+                70,
+                80,
+                90
+              ]
+            },
+            "ky": {
+              "pick": [
+                0.65,
+                0.7,
+                0.74,
+                0.8
+              ]
+            },
+            "dg_um": {
+              "pick": [
+                10,
+                16,
+                25,
+                36,
+                50,
+                64
+              ]
+            }
+          },
+          "calc": {
+            "df": "round(d0*sqrt(1 - redPct/100), 2)",
+            "CWfrac": "1 - (df/d0)^2",
+            "CWpct": "CWfrac*100",
+            "epsT": "ln(1/(1 - CWfrac))",
+            "syHP": "sig0 + ky/sqrt(dg_um*10^(-6))"
+          },
+          "ensure": [
+            "CWpct >= 12",
+            "CWpct <= 50",
+            "syHP >= 120"
+          ],
+          "stem": "A low-carbon steel rod is cold-drawn from diameter {{d0:1}} mm to {{df:2}} mm. Separately, an annealed grade of this steel has Hall-Petch constants $\\sigma_0 = {{sig0}}$ MPa and $k_y = {{ky:2}}\\text{ MPa}\\cdot\\text{m}^{1/2}$ with an average grain diameter of {{dg_um}} $\\mu\\text{m}$.",
+          "parts": [
+            {
+              "ask": "Find the percent cold work ($\\%CW$) and the corresponding true plastic strain $\\varepsilon_T$ of the drawn rod.",
+              "hint": "For a round rod, $\\%CW = [1 - (d_f/d_0)^2]\\times 100$ and $\\varepsilon_T = \\ln(1/(1 - CW))$.",
+              "work": "$\\%CW = [1 - ({{df:2}}/{{d0:1}})^2]\\times 100 = {{CWpct:1}}\\%$, $\\varepsilon_T = \\ln(1/(1 - {{CWfrac:4}})) = {{epsT:4}}$.",
+              "answers": [
+                {
+                  "label": "%CW",
+                  "value": "CWpct",
+                  "unit": "%",
+                  "dp": 1
+                },
+                {
+                  "label": "eps_T",
+                  "value": "epsT",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find the Hall-Petch yield strength $\\sigma_y$ (MPa) of the annealed steel.",
+              "hint": "Convert $d_g$ from $\\mu\\text{m}$ to metres: $\\sigma_y = \\sigma_0 + k_y / \\sqrt{d_g \\times 10^{-6}}$.",
+              "work": "$\\sigma_y = {{sig0}} + {{ky:2}} / \\sqrt{ {{dg_um}}\\times 10^{-6}} = {{syHP:1}}\\text{ MPa}$.",
+              "answers": [
+                {
+                  "label": "sigma_y",
+                  "value": "syHP",
+                  "unit": "MPa",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "MPD1T1",
+          "type": "recall",
+          "ask": "Stiffness vs. Strength",
+          "reveal": "**Stiffness** is resistance to elastic deformation, governed by elastic modulus $E$ (set by atomic bonding, insensitive to heat treatment). **Strength** is the stress needed to cause plastic flow or fracture, and is structure-sensitive."
+        },
+        {
+          "id": "MPD1T2",
+          "type": "recall",
+          "ask": "Resilience vs. Toughness",
+          "reveal": "**Resilience** is the energy per unit volume absorbed elastically up to yield and recovered on unloading ($U_r = \\sigma_y^2/2E$). **Toughness** is the total energy per unit volume absorbed up to fracture (both strength and ductility)."
+        },
+        {
+          "id": "MPD1T3",
+          "type": "recall",
+          "ask": "Ductility, Malleability, Plasticity, and Brittleness",
+          "reveal": "**Ductility** is plastic strain at fracture (metals with $< 5\\%$ elongation are considered **brittle**). **Malleability** is the ability to be hammered or rolled into thin sheets; **plasticity** is permanent deformation without fracture."
+        },
+        {
+          "id": "MPD1T4",
+          "type": "recall",
+          "ask": "Shore Scleroscope and Mohs Scale (including Mohs number 5)",
+          "reveal": "The **Shore scleroscope** measures hardness by the rebound height of a dropped diamond-tipped hammer. The **Mohs scale** ranks mineral scratch hardness from 1 (talc) to 10 (diamond), with **apatite** at number 5."
+        },
+        {
+          "id": "MPD1T5",
+          "type": "recall",
+          "ask": "Charpy vs. Izod Impact Test",
+          "reveal": "Both are notched-bar pendulum impact tests (not hardness tests). **Charpy** uses a horizontal simply supported 10x10x55 mm bar struck opposite the 45 deg V-notch; **Izod** uses a vertical cantilever bar struck on the notched side."
+        },
+        {
+          "id": "MPD1T6",
+          "type": "recall",
+          "ask": "Ductile-to-Brittle Transition Temperature (DBTT) / Nil-Ductility Temperature (NDT)",
+          "reveal": "The temperature below which a metal's impact energy drops steeply from a ductile fibrous upper shelf to a brittle cleavage lower shelf, often defined at 15 ft-lb (about 20 J), 27 J, or the mid-shelf energy."
+        },
+        {
+          "id": "MPD1T7",
+          "type": "recall",
+          "ask": "Beachmarks vs. Striations in Fatigue Fracture",
+          "reveal": "**Beachmarks** are macroscopic clamshell bands visible to the naked eye from load or operational interruptions. **Striations** are microscopic ridges seen under SEM, each marking the advance of one stress cycle."
+        },
+        {
+          "id": "MPD1T8",
+          "type": "recall",
+          "ask": "Creep vs. Stress Relaxation (and the three creep stages)",
+          "reveal": "**Creep** is time-dependent permanent strain under constant stress above $0.4\\,T_m$ (K), moving through primary (decreasing rate), secondary (steady-state minimum rate), and tertiary (accelerating to rupture) stages. **Stress relaxation** is the drop in stress over time at constant strain."
+        },
+        {
+          "id": "MPD1T9",
+          "type": "recall",
+          "ask": "Slip System vs. Deformation Twinning",
+          "reveal": "A **slip system** is a densest crystal plane paired with a closest-packed direction along which dislocations glide (FCC has 12, BCC up to 48, HCP 3 basal). **Twinning** shears planes by a fraction of an atomic spacing into a mirror-image orientation, aiding further slip in HCP and low-$T$ BCC metals."
+        },
+        {
+          "id": "MPD1T10",
+          "type": "recall",
+          "ask": "Recovery, Recrystallization, Grain Growth, and Strain Aging",
+          "reveal": "**Recovery** relieves residual stresses with little strength drop; **recrystallization** forms new strain-free equiaxed grains (strength drops, ductility rises); **grain growth** coarsens grains above $T_R$. **Strain aging** is low-temperature heating after cold work where C and N pin dislocations, raising strength and lowering ductility."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "MPD1C1",
+          "type": "recall",
+          "ask": "Will replacing annealed 1020 steel with quenched-and-tempered 4340 steel reduce the elastic deflection of a beam?",
+          "reveal": "No. Elastic deflection depends on Young's modulus $E$, which is fixed by atomic bonding. All steel grades share $E \\approx 207$ GPa (30 million psi); heat treatment raises yield strength and hardness only."
+        },
+        {
+          "id": "MPD1C2",
+          "type": "recall",
+          "ask": "Why does engineering stress fall after UTS while true stress continues to rise up to fracture?",
+          "reveal": "Engineering stress divides load by the original area $A_0$. Once necking begins at $\\varepsilon_T = n$, the local cross-sectional area $A$ shrinks faster than strain hardening raises $\\sigma_T$, so total load $F = \\sigma_T A$ drops even though true stress $F/A$ rises."
+        },
+        {
+          "id": "MPD1C3",
+          "type": "recall",
+          "ask": "How do ferritic carbon steel (BCC) and 304 austenitic stainless steel (FCC) differ in a Charpy test at $-75^\\circ\\text{C}$?",
+          "reveal": "Ferritic BCC steel is below its DBTT, where lattice resistance to dislocation glide rises sharply, causing brittle cleavage at low energy. Austenitic FCC 304 stainless steel has close-packed $\\{111\\}$ slip planes with no sharp DBTT and remains ductile at cryogenic temperatures."
+        },
+        {
+          "id": "MPD1C4",
+          "type": "recall",
+          "ask": "If a plate's fracture toughness $K_{Ic}$ drops from 50 to $35\\text{ MPa}\\sqrt{\\text{m}}$ while the applied stress doubles, how does the critical crack length $a_c$ change?",
+          "reveal": "Because $a_c = (K_{Ic}/(Y\\sigma))^2 / \\pi \\propto (K_{Ic}/\\sigma)^2$, $a_c$ drops by $(35/50)^2 / 2^2 = 0.1225$, shrinking to about 12% of its original tolerable flaw size."
+        },
+        {
+          "id": "MPD1C5",
+          "type": "recall",
+          "ask": "How do ferrous and nonferrous $S$-$N$ curves differ, and why do shot peening, carburizing, and nitriding raise fatigue life?",
+          "reveal": "Ferrous alloys (steels) exhibit a horizontal endurance limit $S_e$ near $10^6$ to $10^7$ cycles, whereas nonferrous alloys (Al, Cu, Mg) have no plateau and quote fatigue strength at $5\\times 10^8$ cycles. Shot peening, carburizing, and nitriding induce compressive residual surface stresses that oppose tensile crack opening."
+        },
+        {
+          "id": "MPD1C6",
+          "type": "recall",
+          "ask": "Why is a fine-grained alloy ($G = 12$) a poor choice for a turbine blade operating above $0.4\\,T_m$?",
+          "reveal": "Above $0.4\\,T_m$, grain-boundary sliding and fast boundary diffusion accelerate creep. Although fine grains raise room-temperature yield strength and lower DBTT, coarse-grained or single-crystal alloys resist high-temperature creep best."
+        },
+        {
+          "id": "MPD1C7",
+          "type": "recall",
+          "ask": "Can slip occur when $\\phi = 90^\\circ$ and $\\lambda = 0^\\circ$, and why is the Schmid factor capped at 0.5?",
+          "reveal": "No, because $\\tau_R = \\sigma\\cos 90^\\circ\\cos 0^\\circ = 0$ (the slip plane is parallel to the load axis). Because the slip-plane normal and slip direction are perpendicular, $\\phi + \\lambda \\ge 90^\\circ$ in 3-D, capping $\\cos\\phi\\cos\\lambda$ at $0.5$ when $\\phi = \\lambda = 45^\\circ$."
+        },
+        {
+          "id": "MPD1C8",
+          "type": "recall",
+          "ask": "Is rolling pure lead 40% thinner at $25^\\circ\\text{C}$ cold working or hot working, and how do prior cold work and alloying shift $T_R$?",
+          "reveal": "It is hot working because lead ($T_m = 601$ K) has $T_R \\approx 0.4\\,T_m \\approx -33^\\circ\\text{C}$, below room temperature, so it recrystallizes continuously. Higher prior cold work lowers $T_R$, whereas alloying raises $T_R$."
+        }
+      ]
+    }
+  ]
+}

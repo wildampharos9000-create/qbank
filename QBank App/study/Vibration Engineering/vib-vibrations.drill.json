@@ -1,0 +1,938 @@
+{
+  "id": "vib-vibrations",
+  "title": "Vibrations",
+  "lesson": "Vibrations",
+  "subject": "Vibration Engineering",
+  "reviewer": "Vibrations - Reviewer",
+  "solvingGuide": "## Spot it\n- **SHM kinematics and force:** Given mass $m$, oscillations per minute $N$, and displacement $x$ from mid-travel; asks for period $\\tau$, $\\omega$, or accelerating force $F$.\n- **Spring combinations:** Multiple coils in series or parallel (often mixing $\\text{lbf/in}$ with $\\text{kg}$ mass).\n- **Static-deflection frequency:** A load on a beam or truck suspension causes static sag $\\delta_{\\text{st}}$ (watch for partial cargo $\\Delta W$ vs. full vibrating weight $W_{\\text{total}}$).\n- **Torsional pendulum or recoil:** Circular shaft ($L, d, G$) with disk ($m, R$), or recoiling mass ($m, v_0, x_{\\max}$) with critical-damping return.\n- **Damped free or forced SDOF:** Free-decay peaks ($x_0, x_n$ over $n$ cycles) for $\\delta, \\zeta, c$, or forced harmonic ($m, k, c, F_0, f$) for $X, \\phi, X_{\\text{res}}, \\Delta W_d$.\n- **Shaft critical speed and isolators:** Off-center pulley shaft ($d, E, W, a, b$) for $N_c$, or machine ($m, N$) with target isolation $\\eta_{\\text{iso}}$ for $r, k_{\\text{mount}}, \\delta_{\\text{st}}$.\n\n## 3-Minute Steps\n1. **SHM and springs:** Convert $N$ (cpm/rpm) to $\\omega = 2\\pi N/60$ and $1\\text{ lbf/in} = 175.127\\text{ N/m}$. Parallel: $k_{\\text{eq}} = \\sum k_i$; series: $1/k_{\\text{eq}} = \\sum 1/k_i$. Then $\\omega_n = \\sqrt{k_{\\text{eq}}/m}$, $\\tau_n = 2\\pi/\\omega_n$, and $F = m\\omega^2 x$.\n2. **Static deflection:** If only an added load $\\Delta W$ caused $\\Delta\\delta$, find $k = \\Delta W/\\Delta\\delta$ and full $\\delta_{\\text{st}} = W_{\\text{total}}/k$. Then $f_n = \\frac{1}{2\\pi}\\sqrt{g/\\delta_{\\text{st}}}$ ($15.76/\\sqrt{\\delta_{\\text{st}}[\\text{mm}]}$ or $3.127/\\sqrt{\\delta_{\\text{st}}[\\text{in}]}$).\n3. **Torsional and recoil:** Torsional: $J = \\pi d^4/32$, $k_t = GJ/L$, $I = \\frac{1}{2}mR^2$, $\\omega_n = \\sqrt{k_t/I}$. Recoil: $k = m v_0^2/x_{\\max}^2$, $c_c = 2\\sqrt{km}$.\n4. **Damped free and forced:** $\\delta = \\frac{1}{n}\\ln(x_0/x_n)$, $\\zeta = \\delta/\\sqrt{4\\pi^2 + \\delta^2}$, $c = 2\\zeta\\sqrt{km}$. Forced: $r = \\omega/\\omega_n$, $M = [(1-r^2)^2+(2\\zeta r)^2]^{-1/2}$, $X = (F_0/k)M$, $\\tan\\phi = 2\\zeta r/(1-r^2)$, $\\Delta W_d = \\pi c\\omega X^2$.\n5. **Critical speed and isolation:** Shaft bending uses $I = \\pi d^4/64$, $\\delta_{\\text{st}} = W a^2 b^2/(3EIL)$, $N_c = \\frac{30}{\\pi}\\sqrt{g/\\delta_{\\text{st}}}$. Undamped isolator: $T_r = 1 - \\eta_{\\text{iso}}$, $r = \\sqrt{1 + 1/T_r}$, $\\omega_n = \\omega/r$, $k_{\\text{total}} = m\\omega_n^2$.\n\n## Traps\n- Match $g$ to length units: use $386.088\\text{ in/s}^2$ with inches and $9806.65\\text{ mm/s}^2$ with mm (never $32.2\\text{ ft/s}^2$ with inches).\n- Never plug a partial-load deflection $\\Delta\\delta$ directly into $\\omega_n = \\sqrt{g/\\delta_{\\text{st}}}$.\n- Springs follow capacitor rules: parallel adds directly, series adds reciprocally. Opposite-side springs on a block act in parallel.\n- Shaft bending and critical speed use $I = \\pi d^4/64$, while torsion uses $J = \\pi d^4/32$ (and do not mix $J$ with disk mass inertia $I = \\frac{1}{2}mR^2$).\n- Isolation efficiency $85\\%$ means $T_r = 0.15$ (not $0.85$), and isolation requires softer mounts ($r > \\sqrt{2}$), never stiffer mounts.\n\n## Sanity check\n- Series $k_{\\text{eq}}$ is smaller than the softest spring; parallel $k_{\\text{eq}}$ is larger than the stiffest.\n- A $1\\text{ in}$ ($25.4\\text{ mm}$) static sag always gives $f_n \\approx 3.13\\text{ Hz}$ and $N_c \\approx 188\\text{ rpm}$.\n- At $r = 1$, $\\phi = 90^\\circ$ and $M = 1/(2\\zeta)$; above $r = \\sqrt{2}$, $T_r < 1$ and adding damping raises $T_r$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "VIB1F1",
+          "type": "recall",
+          "ask": "Simple harmonic motion (SHM) differential equation, peak velocity $v_{\\max}$, peak acceleration $a_{\\max}$, and accelerating force $F$ at displacement $x$ from mid-travel",
+          "reveal": "$$\\ddot{x} = -\\omega^2 x, \\qquad v_{\\max} = \\omega X, \\qquad a_{\\max} = \\omega^2 X, \\qquad F = m\\omega^2 x$$ with $\\omega = 2\\pi f = 2\\pi N/60$ in rad/s and $x$ in m."
+        },
+        {
+          "id": "VIB1F2",
+          "type": "recall",
+          "ask": "Equivalent stiffness $k_{\\text{eq}}$ for springs in parallel and springs in series",
+          "reveal": "Parallel: $$k_{\\text{eq}} = \\sum_{i=1}^{n} k_i$$ Series: $$\\frac{1}{k_{\\text{eq}}} = \\sum_{i=1}^{n} \\frac{1}{k_i}$$ (for two series springs, $k_{\\text{eq}} = \\frac{k_1 k_2}{k_1 + k_2}$)."
+        },
+        {
+          "id": "VIB1F3",
+          "type": "recall",
+          "ask": "Structural stiffness $k$ of an axial rod, a cantilever beam with end load, a simply supported beam with off-center load $(a, b)$, and a circular torsional shaft",
+          "reveal": "Axial rod: $k = \\frac{AE}{L}$; cantilever: $k = \\frac{3EI}{L^3}$; off-center simply supported beam: $k = \\frac{3EIL}{a^2 b^2}$; torsional shaft: $k_t = \\frac{GJ}{L}$ with $J = \\frac{\\pi d^4}{32}$."
+        },
+        {
+          "id": "VIB1F4",
+          "type": "recall",
+          "ask": "Effective mass $m_{\\text{eff}}$ of a mass $m$ supported by a helical spring of non-negligible mass $m_s$",
+          "reveal": "$$m_{\\text{eff}} = m + \\frac{1}{3}m_s, \\qquad \\omega_n = \\sqrt{\\frac{k}{m + \\frac{1}{3}m_s}}$$"
+        },
+        {
+          "id": "VIB1F5",
+          "type": "recall",
+          "ask": "Undamped natural frequency $\\omega_n$, $f_n$, and period $\\tau_n$ from full-weight static deflection $\\delta_{\\text{st}}$ (plus the mm and inch shortcuts)",
+          "reveal": "$$\\omega_n = \\sqrt{\\frac{g}{\\delta_{\\text{st}}}}, \\qquad f_n = \\frac{1}{2\\pi}\\sqrt{\\frac{g}{\\delta_{\\text{st}}}} \\approx \\frac{15.76}{\\sqrt{\\delta_{\\text{st}}[\\text{mm}]}} \\approx \\frac{3.127}{\\sqrt{\\delta_{\\text{st}}[\\text{in}]}}\\text{ Hz}, \\qquad \\tau_n = 2\\pi\\sqrt{\\frac{\\delta_{\\text{st}}}{g}}$$"
+        },
+        {
+          "id": "VIB1F6",
+          "type": "recall",
+          "ask": "Natural circular frequency $\\omega_n$ and period $\\tau_n$ of a torsional pendulum (circular shaft of $L, d, G$ and thin disk of mass $m$, radius $R$)",
+          "reveal": "$$\\omega_n = \\sqrt{\\frac{k_t}{I}} = \\sqrt{\\frac{GJ}{IL}}, \\qquad \\tau_n = 2\\pi\\sqrt{\\frac{I}{k_t}}$$ where $J = \\frac{\\pi d^4}{32}$ (shaft) and $I = \\frac{1}{2}mR^2$ (disk)."
+        },
+        {
+          "id": "VIB1F7",
+          "type": "recall",
+          "ask": "Critical damping coefficient $c_c$, damping ratio $\\zeta$, and damped natural frequency $\\omega_d$ for a viscously damped SDOF system",
+          "reveal": "$$c_c = 2m\\omega_n = 2\\sqrt{km}, \\qquad \\zeta = \\frac{c}{c_c} = \\frac{c}{2\\sqrt{km}}, \\qquad \\omega_d = \\omega_n\\sqrt{1 - \\zeta^2}$$ (for $0 < \\zeta < 1$)."
+        },
+        {
+          "id": "VIB1F8",
+          "type": "recall",
+          "ask": "Logarithmic decrement $\\delta$ over $n$ full cycles and exact inversion for damping ratio $\\zeta$",
+          "reveal": "$$\\delta = \\frac{1}{n}\\ln\\left(\\frac{x_0}{x_n}\\right) = \\frac{2\\pi\\zeta}{\\sqrt{1 - \\zeta^2}}, \\qquad \\zeta = \\frac{\\delta}{\\sqrt{4\\pi^2 + \\delta^2}}$$"
+        },
+        {
+          "id": "VIB1F9",
+          "type": "recall",
+          "ask": "Coulomb dry-friction amplitude decay per full cycle and dead-zone stopping band",
+          "reveal": "$$\\Delta X_{\\text{cycle}} = \\frac{4\\mu N}{k}, \\qquad \\text{dead zone: } |x| \\le \\frac{\\mu N}{k}$$ with oscillation frequency unchanged ($\\omega = \\omega_n$)."
+        },
+        {
+          "id": "VIB1F10",
+          "type": "recall",
+          "ask": "Recoil spring rate $k$ and critical return damping coefficient $c_c$ for a mass $m$ with initial recoil speed $v_0$ and maximum stroke $x_{\\max}$",
+          "reveal": "$$k = \\frac{m v_0^2}{x_{\\max}^2}, \\qquad c_c = 2\\sqrt{km} = \\frac{2m v_0}{x_{\\max}}$$"
+        },
+        {
+          "id": "VIB1F11",
+          "type": "recall",
+          "ask": "Forced harmonic magnification factor $M(r)$, phase lag $\\phi(r)$, half-power quality factor $Q$, and viscous energy dissipated per cycle $\\Delta W_d$",
+          "reveal": "$$M(r) = \\frac{Xk}{F_0} = \\frac{1}{\\sqrt{(1-r^2)^2 + (2\\zeta r)^2}}, \\quad \\tan\\phi = \\frac{2\\zeta r}{1-r^2}, \\quad Q = \\frac{1}{2\\zeta} \\approx \\frac{\\omega_n}{\\omega_2 - \\omega_1}, \\quad \\Delta W_d = \\pi c \\omega X^2$$"
+        },
+        {
+          "id": "VIB1F12",
+          "type": "recall",
+          "ask": "Dimensionless steady-state amplitude for a machine of total mass $M$ excited by a rotating unbalance $m_0 e$ at frequency ratio $r$",
+          "reveal": "$$\\frac{M X}{m_0 e} = \\frac{r^2}{\\sqrt{(1 - r^2)^2 + (2\\zeta r)^2}}$$ with $X \\to m_0 e / M$ as $r \\to \\infty$."
+        },
+        {
+          "id": "VIB1F13",
+          "type": "recall",
+          "ask": "Lowest bending critical speed $N_c$ (in rpm) of a rotating shaft from static deflection $\\delta_{\\text{st}}$, and Dunkerley's lower bound for multiple rotors",
+          "reveal": "$$N_c = \\frac{30}{\\pi}\\sqrt{\\frac{g}{\\delta_{\\text{st}}}} = \\frac{945.8}{\\sqrt{\\delta_{\\text{st}}[\\text{mm}]}} = \\frac{187.7}{\\sqrt{\\delta_{\\text{st}}[\\text{in}]}}\\text{ rpm}, \\qquad \\frac{1}{\\omega_1^2} \\approx \\sum \\frac{1}{\\omega_{ii}^2}$$"
+        },
+        {
+          "id": "VIB1F14",
+          "type": "recall",
+          "ask": "Force and base-motion transmissibility $T_r$, undamped isolation shortcut ($r > \\sqrt{2}$), and seismic instrument relative response $Z/Y$",
+          "reveal": "$$T_r = \\frac{F_T}{F_0} = \\frac{X}{Y} = \\sqrt{\\frac{1 + (2\\zeta r)^2}{(1-r^2)^2 + (2\\zeta r)^2}}, \\quad T_{r,\\text{undamped}} = \\frac{1}{r^2 - 1}, \\quad \\frac{Z}{Y} = \\frac{r^2}{\\sqrt{(1-r^2)^2 + (2\\zeta r)^2}}$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "VIB1P1",
+          "type": "numeric",
+          "vars": {
+            "m": {
+              "min": 0.4,
+              "max": 2.5,
+              "step": 0.05
+            },
+            "N": {
+              "min": 90,
+              "max": 300,
+              "step": 5
+            },
+            "xmm": {
+              "min": 20,
+              "max": 90,
+              "step": 5
+            }
+          },
+          "calc": {
+            "f": "N / 60",
+            "tau": "1 / f",
+            "w": "2 * pi * f",
+            "xm": "xmm / 1000",
+            "a": "w^2 * xm",
+            "F": "m * a"
+          },
+          "ensure": [
+            "tau > 0.1",
+            "F > 0.5",
+            "F < 500"
+          ],
+          "stem": "A reciprocating machine component of mass {{m:2}} kg executes simple harmonic motion in a straight line at {{N}} oscillations per minute.",
+          "parts": [
+            {
+              "ask": "Find the period of oscillation $\\tau$ in s and the circular frequency $\\omega$ in rad/s.",
+              "hint": "Convert oscillations per minute to Hz ($f = N/60$), then use $\\tau = 1/f$ and $\\omega = 2\\pi f$.",
+              "work": "$f = {{N}}/60 = {{f:4}}\\text{ Hz}$, $\\tau = 1/{{f:4}} = {{tau:3}}\\text{ s}$, $\\omega = 2\\pi({{f:4}}) = {{w:2}}\\text{ rad/s}$.",
+              "answers": [
+                {
+                  "label": "tau",
+                  "value": "tau",
+                  "unit": "s",
+                  "dp": 3
+                },
+                {
+                  "label": "w",
+                  "value": "w",
+                  "unit": "rad/s",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Compute the magnitude of the accelerating force $F$ in N when the component is {{xmm}} mm from mid-travel.",
+              "hint": "Convert $x$ to meters and use $F = m\\omega^2 x$.",
+              "work": "$x = {{xmm}}/1000 = {{xm:3}}\\text{ m}$, $a = ({{w:2}})^2({{xm:3}}) = {{a:3}}\\text{ m/s}^2$, $F = ({{m:2}})({{a:3}}) = {{F:2}}\\text{ N}$.",
+              "answers": [
+                {
+                  "label": "F",
+                  "value": "F",
+                  "unit": "N",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "VIB1P2",
+          "type": "numeric",
+          "vars": {
+            "kA": {
+              "min": 1.5,
+              "max": 6.0,
+              "step": 0.5
+            },
+            "kB": {
+              "min": 1.0,
+              "max": 4.5,
+              "step": 0.5
+            },
+            "mA": {
+              "min": 20,
+              "max": 100,
+              "step": 5
+            },
+            "nSpr": {
+              "pick": [
+                4,
+                5,
+                6,
+                7,
+                8
+              ]
+            },
+            "klb": {
+              "min": 300,
+              "max": 800,
+              "step": 20
+            },
+            "mB": {
+              "min": 150,
+              "max": 500,
+              "step": 25
+            }
+          },
+          "calc": {
+            "keqA": "(kA * 1000) * (kB * 1000) / (kA * 1000 + kB * 1000)",
+            "wnA": "sqrt(keqA / mA)",
+            "tauA": "2 * pi / wnA",
+            "keach": "klb * 4.44822 / 0.0254",
+            "keqB": "nSpr * keach",
+            "wnB": "sqrt(keqB / mB)",
+            "tauB": "2 * pi / wnB"
+          },
+          "ensure": [
+            "abs((kA) - (kB)) > 1e-9",
+            "tauA > 0.2",
+            "tauB > 0.05"
+          ],
+          "stem": "Consider two undamped vertical spring suspensions: (a) Spring A ($k_A = {{kA:1}}$ kN/m) in series with Spring B ($k_B = {{kB:1}}$ kN/m) supporting a {{mA}} kg mass, and (b) a platform resting on {{nSpr}} identical parallel helical springs each rated at {{klb}} lbf/in carrying a {{mB}} kg mass (use $1\\text{ lbf} = 4.44822\\text{ N}$ and $1\\text{ in} = 0.0254\\text{ m}$).",
+          "parts": [
+            {
+              "ask": "For suspension (a), find the equivalent stiffness $k_{\\text{eq,a}}$ in N/m and the natural period $\\tau_{n,a}$ in s.",
+              "hint": "For two springs in series, $k_{\\text{eq}} = k_A k_B / (k_A + k_B)$ and $\\tau_n = 2\\pi\\sqrt{m/k_{\\text{eq}}}$.",
+              "work": "$k_{\\text{eq,a}} = \\frac{({{kA:1}}\\times 10^3)({{kB:1}}\\times 10^3)}{({{kA:1}} + {{kB:1}})\\times 10^3} = {{keqA:2}}\\text{ N/m}$, $\\omega_{n,a} = \\sqrt{{{keqA:2}}/{{mA}}} = {{wnA:4}}\\text{ rad/s}$, $\\tau_{n,a} = 2\\pi/{{wnA:4}} = {{tauA:3}}\\text{ s}$.",
+              "answers": [
+                {
+                  "label": "k_eq,a",
+                  "value": "keqA",
+                  "unit": "N/m",
+                  "dp": 2
+                },
+                {
+                  "label": "tau_n,a",
+                  "value": "tauA",
+                  "unit": "s",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "For suspension (b), find the natural period $\\tau_{n,b}$ in s.",
+              "hint": "Convert each spring rate to N/m ($\\times 4.44822/0.0254$), multiply by $n$ for parallel springs, then compute $2\\pi\\sqrt{m/k_{\\text{eq}}}$.",
+              "work": "$k_{\\text{each}} = {{klb}}(4.44822/0.0254) = {{keach:1}}\\text{ N/m}$, $k_{\\text{eq,b}} = {{nSpr}}({{keach:1}}) = {{keqB:1}}\\text{ N/m}$, $\\omega_{n,b} = \\sqrt{{{keqB:1}}/{{mB}}} = {{wnB:3}}\\text{ rad/s}$, $\\tau_{n,b} = 2\\pi/{{wnB:3}} = {{tauB:4}}\\text{ s}$.",
+              "answers": [
+                {
+                  "label": "tau_n,b",
+                  "value": "tauB",
+                  "unit": "s",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "VIB1P3",
+          "type": "numeric",
+          "vars": {
+            "dW": {
+              "min": 12000,
+              "max": 36000,
+              "step": 1000
+            },
+            "ddelta": {
+              "min": 2.5,
+              "max": 6.5,
+              "step": 0.5
+            },
+            "Wbody": {
+              "min": 8000,
+              "max": 22000,
+              "step": 1000
+            }
+          },
+          "calc": {
+            "g_in": "386.088",
+            "Wtot": "Wbody + dW",
+            "k": "dW / ddelta",
+            "dst": "Wtot / k",
+            "wn": "sqrt(g_in / dst)",
+            "fn": "wn / (2 * pi)"
+          },
+          "ensure": [
+            "dst > 3.5",
+            "dst < 15.0"
+          ],
+          "stem": "A heavy truck body of empty spring-borne weight {{Wbody}} lb lowers by {{ddelta:1}} in when a cargo load of {{dW}} lb is placed on it (giving a total spring-borne weight of {{Wtot}} lb). Use $g = 386.088\\text{ in/s}^2$.",
+          "parts": [
+            {
+              "ask": "Find the suspension spring rate $k$ in lb/in and the full-weight static deflection $\\delta_{\\text{st}}$ in in.",
+              "hint": "Find $k = \\Delta W / \\Delta\\delta$ from the added cargo, then divide the total vibrating weight $W_{\\text{total}}$ by $k$.",
+              "work": "$k = {{dW}} / {{ddelta:1}} = {{k:1}}\\text{ lb/in}$, $\\delta_{\\text{st}} = {{Wtot}} / {{k:1}} = {{dst:2}}\\text{ in}$.",
+              "answers": [
+                {
+                  "label": "k",
+                  "value": "k",
+                  "unit": "lb/in",
+                  "dp": 1
+                },
+                {
+                  "label": "delta_st",
+                  "value": "dst",
+                  "unit": "in",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Compute the vertical natural frequency $f_n$ of the loaded truck in Hz.",
+              "hint": "Use $f_n = \\frac{1}{2\\pi}\\sqrt{g/\\delta_{\\text{st}}}$ with $g = 386.088\\text{ in/s}^2$ and the full-weight deflection $\\delta_{\\text{st}}$.",
+              "work": "$\\omega_n = \\sqrt{386.088 / {{dst:2}}} = {{wn:3}}\\text{ rad/s}$, $f_n = {{wn:3}} / (2\\pi) = {{fn:3}}\\text{ Hz}$.",
+              "answers": [
+                {
+                  "label": "f_n",
+                  "value": "fn",
+                  "unit": "Hz",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "VIB1P4",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "min": 0.4,
+              "max": 1.2,
+              "step": 0.05
+            },
+            "dmm": {
+              "min": 4.0,
+              "max": 10.0,
+              "step": 0.5
+            },
+            "GGPa": {
+              "pick": [
+                75,
+                78,
+                80,
+                82,
+                84
+              ]
+            },
+            "m": {
+              "min": 1.5,
+              "max": 8.0,
+              "step": 0.5
+            },
+            "Rcm": {
+              "min": 15,
+              "max": 40,
+              "step": 5
+            }
+          },
+          "calc": {
+            "dm": "dmm / 1000",
+            "J": "pi * dm^4 / 32",
+            "kt": "(GGPa * 10^9) * J / L",
+            "Rm": "Rcm / 100",
+            "I": "0.5 * m * Rm^2",
+            "wn": "sqrt(kt / I)",
+            "taun": "2 * pi / wn"
+          },
+          "ensure": [
+            "kt > 2.0",
+            "kt < 500",
+            "taun > 0.05",
+            "taun < 4.0"
+          ],
+          "stem": "A torsional pendulum consists of a solid circular steel shaft of length $L = {{L:2}}$ m, diameter $d = {{dmm:1}}$ mm, and shear modulus $G = {{GGPa}}$ GPa, clamped at the top and carrying a thin uniform disk of mass $m = {{m:1}}$ kg and radius $R = {{Rcm}}$ cm at its lower end.",
+          "parts": [
+            {
+              "ask": "Find the torsional stiffness $k_t$ of the shaft in $\\text{N}\\cdot\\text{m/rad}$ and the disk mass moment of inertia $I$ in $\\text{kg}\\cdot\\text{m}^2$.",
+              "hint": "Use $J = \\pi d^4/32$, $k_t = GJ/L$, and $I = \\frac{1}{2}mR^2$ in SI meters.",
+              "work": "$J = \\pi({{dm:4}})^4/32$, $k_t = ({{GGPa}}\\times 10^9)J/{{L:2}} = {{kt:2}}\\text{ N}\\cdot\\text{m/rad}$; $I = 0.5({{m:1}})({{Rm:2}})^2 = {{I:4}}\\text{ kg}\\cdot\\text{m}^2$.",
+              "answers": [
+                {
+                  "label": "k_t",
+                  "value": "kt",
+                  "unit": "N*m/rad",
+                  "dp": 2
+                },
+                {
+                  "label": "I",
+                  "value": "I",
+                  "unit": "kg*m^2",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Compute the torsional natural circular frequency $\\omega_n$ in rad/s and the natural period $\\tau_n$ in s.",
+              "hint": "Use $\\omega_n = \\sqrt{k_t / I}$ and $\\tau_n = 2\\pi / \\omega_n$.",
+              "work": "$\\omega_n = \\sqrt{{{kt:2}} / {{I:4}}} = {{wn:2}}\\text{ rad/s}$, $\\tau_n = 2\\pi / {{wn:2}} = {{taun:3}}\\text{ s}$.",
+              "answers": [
+                {
+                  "label": "w_n",
+                  "value": "wn",
+                  "unit": "rad/s",
+                  "dp": 2
+                },
+                {
+                  "label": "tau_n",
+                  "value": "taun",
+                  "unit": "s",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "VIB1P5",
+          "type": "numeric",
+          "vars": {
+            "m": {
+              "min": 15,
+              "max": 80,
+              "step": 5
+            },
+            "k": {
+              "min": 6000,
+              "max": 30000,
+              "step": 2000
+            },
+            "x0": {
+              "min": 12.0,
+              "max": 30.0,
+              "step": 2.0
+            },
+            "ratio": {
+              "pick": [
+                2.0,
+                2.5,
+                3.0,
+                4.0,
+                5.0,
+                6.0
+              ]
+            },
+            "nCyc": {
+              "pick": [
+                3,
+                4,
+                5,
+                6,
+                8
+              ]
+            }
+          },
+          "calc": {
+            "xn": "x0 / ratio",
+            "delta": "ln(x0 / xn) / nCyc",
+            "zeta": "delta / sqrt(4 * pi^2 + delta^2)",
+            "wn": "sqrt(k / m)",
+            "wd": "wn * sqrt(1 - zeta^2)",
+            "cc": "2 * sqrt(k * m)",
+            "c": "zeta * cc"
+          },
+          "ensure": [
+            "zeta > 0.01",
+            "zeta < 0.25",
+            "xn >= 2.0"
+          ],
+          "stem": "A {{m}} kg machine frame on springs of total stiffness $k = {{k}}$ N/m is displaced {{x0:1}} mm and released. After {{nCyc}} complete oscillations, the peak amplitude drops to {{xn:2}} mm.",
+          "parts": [
+            {
+              "ask": "Find the logarithmic decrement $\\delta$ and the damping ratio $\\zeta$.",
+              "hint": "Use $\\delta = \\frac{1}{n}\\ln(x_0/x_n)$ and $\\zeta = \\delta / \\sqrt{4\\pi^2 + \\delta^2}$.",
+              "work": "$\\delta = \\frac{1}{{{nCyc}}}\\ln({{x0:1}}/{{xn:2}}) = {{delta:4}}$, $\\zeta = {{delta:4}}/\\sqrt{4\\pi^2 + ({{delta:4}})^2} = {{zeta:4}}$.",
+              "answers": [
+                {
+                  "label": "delta",
+                  "value": "delta",
+                  "unit": "",
+                  "dp": 3
+                },
+                {
+                  "label": "zeta",
+                  "value": "zeta",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Compute the damped natural frequency $\\omega_d$ in rad/s and the viscous damping coefficient $c$ in $\\text{N}\\cdot\\text{s/m}$.",
+              "hint": "Compute $\\omega_n = \\sqrt{k/m}$, $\\omega_d = \\omega_n\\sqrt{1-\\zeta^2}$, $c_c = 2\\sqrt{km}$, and $c = \\zeta c_c$.",
+              "work": "$\\omega_n = \\sqrt{{{k}}/{{m}}} = {{wn:2}}\\text{ rad/s}$, $\\omega_d = {{wn:2}}\\sqrt{1 - ({{zeta:4}})^2} = {{wd:2}}\\text{ rad/s}$, $c_c = 2\\sqrt{({{k}})({{m}})} = {{cc:1}}\\text{ N}\\cdot\\text{s/m}$, $c = ({{zeta:4}})({{cc:1}}) = {{c:2}}\\text{ N}\\cdot\\text{s/m}$.",
+              "answers": [
+                {
+                  "label": "w_d",
+                  "value": "wd",
+                  "unit": "rad/s",
+                  "dp": 2
+                },
+                {
+                  "label": "c",
+                  "value": "c",
+                  "unit": "N*s/m",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "VIB1P6",
+          "type": "numeric",
+          "vars": {
+            "m": {
+              "min": 20,
+              "max": 80,
+              "step": 5
+            },
+            "k": {
+              "min": 10000,
+              "max": 40000,
+              "step": 2000
+            },
+            "c": {
+              "min": 80,
+              "max": 400,
+              "step": 20
+            },
+            "F0": {
+              "min": 120,
+              "max": 500,
+              "step": 20
+            },
+            "f": {
+              "min": 1.5,
+              "max": 4.5,
+              "step": 0.25
+            }
+          },
+          "calc": {
+            "wn": "sqrt(k / m)",
+            "cc": "2 * sqrt(k * m)",
+            "zeta": "c / cc",
+            "w": "2 * pi * f",
+            "r": "w / wn",
+            "dstmm": "(F0 / k) * 1000",
+            "M": "1 / sqrt((1 - r^2)^2 + (2 * zeta * r)^2)",
+            "Xmm": "dstmm * M",
+            "phi": "atan((2 * zeta * r) / (1 - r^2)) * 180 / pi",
+            "Xresmm": "dstmm / (2 * zeta)",
+            "Xm": "Xmm / 1000",
+            "Wd": "pi * c * w * Xm^2"
+          },
+          "ensure": [
+            "zeta >= 0.05",
+            "zeta <= 0.30",
+            "r >= 0.45",
+            "r <= 0.88",
+            "Xmm >= 2.0",
+            "Xmm <= 150.0"
+          ],
+          "stem": "A {{m}} kg electric motor rests on elastic supports with total stiffness $k = {{k}}$ N/m and viscous damping $c = {{c}}$ $\\text{N}\\cdot\\text{s/m}$. A harmonic vertical force of amplitude $F_0 = {{F0}}$ N drives it at $f = {{f:2}}$ Hz.",
+          "parts": [
+            {
+              "ask": "Find the steady-state displacement amplitude $X$ in mm and the phase lag $\\phi$ in degrees.",
+              "hint": "Compute $\\omega_n = \\sqrt{k/m}$, $\\zeta = c/(2\\sqrt{km})$, $r = 2\\pi f/\\omega_n$, $M = [(1-r^2)^2 + (2\\zeta r)^2]^{-1/2}$, $X = (F_0/k)M$, and $\\phi = \\tan^{-1}[2\\zeta r/(1-r^2)]$.",
+              "work": "$\\omega_n = {{wn:2}}\\text{ rad/s}$, $\\zeta = {{zeta:3}}$, $r = {{r:4}}$, $\\delta_{\\text{st}} = {{dstmm:2}}\\text{ mm}$, $M = {{M:3}}$, $X = {{Xmm:2}}\\text{ mm}$, $\\phi = {{phi:1}}^\\circ$.",
+              "answers": [
+                {
+                  "label": "X",
+                  "value": "Xmm",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "phi",
+                  "value": "phi",
+                  "unit": "deg",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Compute the resonant amplitude $X_{\\text{res}}$ (at $r = 1$) in mm and the energy dissipated by the damper per cycle $\\Delta W_d$ (at {{f:2}} Hz) in J.",
+              "hint": "Use $X_{\\text{res}} = (F_0/k)/(2\\zeta)$ and $\\Delta W_d = \\pi c \\omega X^2$ (with $X$ in m).",
+              "work": "$X_{\\text{res}} = {{dstmm:2}} / [2({{zeta:3}})] = {{Xresmm:1}}\\text{ mm}$, $\\Delta W_d = \\pi({{c}})({{w:3}})({{Xm:5}})^2 = {{Wd:2}}\\text{ J}$.",
+              "answers": [
+                {
+                  "label": "X_res",
+                  "value": "Xresmm",
+                  "unit": "mm",
+                  "dp": 1
+                },
+                {
+                  "label": "Delta W_d",
+                  "value": "Wd",
+                  "unit": "J",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "VIB1P7",
+          "type": "numeric",
+          "vars": {
+            "d": {
+              "min": 1.2,
+              "max": 2.4,
+              "step": 0.06
+            },
+            "W": {
+              "min": 300,
+              "max": 1200,
+              "step": 50
+            },
+            "a": {
+              "min": 4.0,
+              "max": 12.0,
+              "step": 1.0
+            },
+            "b": {
+              "min": 8.0,
+              "max": 20.0,
+              "step": 1.0
+            }
+          },
+          "calc": {
+            "E": "30000000",
+            "g_in": "386.088",
+            "L": "a + b",
+            "I": "pi * d^4 / 64",
+            "dst": "W * a^2 * b^2 / (3 * E * I * L)",
+            "wc": "sqrt(g_in / dst)",
+            "Nc": "30 * wc / pi"
+          },
+          "ensure": [
+            "a < b",
+            "dst > 0.0005",
+            "dst < 0.06",
+            "Nc >= 750",
+            "Nc <= 8500"
+          ],
+          "stem": "A solid circular steel shaft ($E = 30 \\times 10^6$ psi) of diameter $d = {{d:2}}$ in carries a pulley imposing a transverse bending load of $W = {{W}}$ lb. Two self-aligning bearings support the shaft at distances $a = {{a:1}}$ in and $b = {{b:1}}$ in from the pulley ($L = {{L:1}}$ in). Neglect shaft weight and use $g = 386.088\\text{ in/s}^2$.",
+          "parts": [
+            {
+              "ask": "Find the static bending deflection $\\delta_{\\text{st}}$ under the pulley in inches.",
+              "hint": "Use bending $I = \\pi d^4/64$ (not $J$) and $\\delta_{\\text{st}} = W a^2 b^2 / (3 E I L)$.",
+              "work": "$I = \\pi({{d:2}})^4/64 = {{I:5}}\\text{ in}^4$, $\\delta_{\\text{st}} = \\frac{({{W}})({{a:1}})^2({{b:1}})^2}{3(30\\times 10^6)({{I:5}})({{L:1}})} = {{dst:6}}\\text{ in}$.",
+              "answers": [
+                {
+                  "label": "delta_st",
+                  "value": "dst",
+                  "unit": "in",
+                  "dp": 5
+                }
+              ]
+            },
+            {
+              "ask": "Compute the lowest critical speed $N_c$ of the shaft in rpm.",
+              "hint": "Use $\\omega_c = \\sqrt{g/\\delta_{\\text{st}}}$ and $N_c = 30\\omega_c / \\pi$ (or $187.7/\\sqrt{\\delta_{\\text{st}}[\\text{in}]}$).",
+              "work": "$\\omega_c = \\sqrt{386.088 / {{dst:6}}} = {{wc:2}}\\text{ rad/s}$, $N_c = 30({{wc:2}})/\\pi = {{Nc:1}}\\text{ rpm}$.",
+              "answers": [
+                {
+                  "label": "N_c",
+                  "value": "Nc",
+                  "unit": "rpm",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "VIB1P8",
+          "type": "numeric",
+          "vars": {
+            "m": {
+              "min": 250,
+              "max": 900,
+              "step": 50
+            },
+            "N": {
+              "pick": [
+                900,
+                1000,
+                1200,
+                1500,
+                1800
+              ]
+            },
+            "nM": {
+              "pick": [
+                4,
+                6,
+                8
+              ]
+            },
+            "etaPct": {
+              "min": 74,
+              "max": 92,
+              "step": 1
+            },
+            "zeta": {
+              "pick": [
+                0.05,
+                0.08,
+                0.1,
+                0.12,
+                0.15
+              ]
+            }
+          },
+          "calc": {
+            "g": "9.80665",
+            "f": "N / 60",
+            "w": "2 * pi * f",
+            "Tr0": "1 - etaPct / 100",
+            "r": "sqrt(1 + 1 / Tr0)",
+            "wn": "w / r",
+            "fn": "wn / (2 * pi)",
+            "ktotkN": "m * wn^2 / 1000",
+            "kmountkN": "ktotkN / nM",
+            "dstmm": "(m * g / (ktotkN * 1000)) * 1000",
+            "TrD": "sqrt((1 + (2 * zeta * r)^2) / ((1 - r^2)^2 + (2 * zeta * r)^2))",
+            "etaDPct": "(1 - TrD) * 100"
+          },
+          "ensure": [
+            "r > 2.0",
+            "dstmm > 1.0",
+            "dstmm < 40.0",
+            "etaDPct > 50.0"
+          ],
+          "stem": "A reciprocating compressor of total mass $m = {{m}}$ kg operates at $N = {{N}}$ rpm on {{nM}} identical parallel spring isolators. Size the mounts for {{etaPct}}% force isolation assuming negligible damping ($\\zeta \\approx 0$), then evaluate the damped isolation if mounts with $\\zeta = {{zeta:2}}$ are used at the same stiffness (use $g = 9.80665\\text{ m/s}^2$).",
+          "parts": [
+            {
+              "ask": "Find the required undamped frequency ratio $r$ and natural frequency $f_n$ in Hz.",
+              "hint": "Set $T_r = 1 - \\eta_{\\text{iso}}$, solve $r = \\sqrt{1 + 1/T_r}$, then $f_n = (N/60)/r$.",
+              "work": "$f = {{N}}/60 = {{f:2}}\\text{ Hz}$, $T_r = {{Tr0:2}}$, $r = \\sqrt{1 + 1/{{Tr0:2}}} = {{r:3}}$, $f_n = {{f:2}}/{{r:3}} = {{fn:2}}\\text{ Hz}$.",
+              "answers": [
+                {
+                  "label": "r",
+                  "value": "r",
+                  "unit": "",
+                  "dp": 3
+                },
+                {
+                  "label": "f_n",
+                  "value": "fn",
+                  "unit": "Hz",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Compute the stiffness per isolator $k_{\\text{mount}}$ in kN/m and the static deflection $\\delta_{\\text{st}}$ in mm.",
+              "hint": "Use $k_{\\text{total}} = m\\omega_n^2$, divide by the number of parallel mounts, and find $\\delta_{\\text{st}} = mg/k_{\\text{total}}$.",
+              "work": "$k_{\\text{total}} = {{m}}({{wn:2}})^2 / 1000 = {{ktotkN:1}}\\text{ kN/m}$, $k_{\\text{mount}} = {{ktotkN:1}}/{{nM}} = {{kmountkN:1}}\\text{ kN/m}$, $\\delta_{\\text{st}} = {{dstmm:2}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "k_mount",
+                  "value": "kmountkN",
+                  "unit": "kN/m",
+                  "dp": 1
+                },
+                {
+                  "label": "delta_st",
+                  "value": "dstmm",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the actual isolation efficiency $\\eta_{\\text{iso,damped}}$ in % if mounts with $\\zeta = {{zeta:2}}$ are installed at the same stiffness.",
+              "hint": "Evaluate $T_r = \\sqrt{\\frac{1+(2\\zeta r)^2}{(1-r^2)^2+(2\\zeta r)^2}}$, then $\\eta_{\\text{iso}} = (1 - T_r)\\times 100\\%$.",
+              "work": "$T_{r,\\text{damped}} = {{TrD:4}}$, $\\eta_{\\text{iso,damped}} = (1 - {{TrD:4}})\\times 100\\% = {{etaDPct:1}}\\%$.",
+              "answers": [
+                {
+                  "label": "eta_iso,damped",
+                  "value": "etaDPct",
+                  "unit": "%",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "VIB1T1",
+          "type": "recall",
+          "ask": "Degrees of freedom (DOF)",
+          "reveal": "The minimum number of independent coordinates required to specify the positions of all masses in a vibrating system at any instant (an $n$-DOF discrete system has $n$ natural frequencies)."
+        },
+        {
+          "id": "VIB1T2",
+          "type": "recall",
+          "ask": "Perturbation",
+          "reveal": "A small nudge or disturbance that temporarily or permanently displaces a mechanical body or dynamical system away from its equilibrium state."
+        },
+        {
+          "id": "VIB1T3",
+          "type": "recall",
+          "ask": "Attractor",
+          "reveal": "A point, closed trajectory, or set of points in phase space toward which nearby orbits converge over time and which is stable against small disturbances (for example, static equilibrium in a damped oscillator)."
+        },
+        {
+          "id": "VIB1T4",
+          "type": "recall",
+          "ask": "Dynamic seal",
+          "reveal": "A sealing element used where relative motion (rotating, reciprocating, or vibratory) occurs between rigid parts of an assembly, unlike a static gasket clamped between stationary flanges."
+        },
+        {
+          "id": "VIB1T5",
+          "type": "recall",
+          "ask": "Amplitude ($X$) vs. peak-to-peak travel",
+          "reveal": "Amplitude $X$ is the largest displacement of an oscillating body measured from its equilibrium (mid-travel) position; peak-to-peak travel is the full excursion between extremes and equals $2X$."
+        },
+        {
+          "id": "VIB1T6",
+          "type": "recall",
+          "ask": "Critical damping ($\\zeta = 1$)",
+          "reveal": "The exact damping boundary at which a disturbed system returns to static equilibrium in the shortest possible time without any oscillation or overshoot."
+        },
+        {
+          "id": "VIB1T7",
+          "type": "recall",
+          "ask": "Logarithmic decrement ($\\delta$)",
+          "reveal": "The natural logarithm of the ratio of any two successive peak amplitudes separated by one damped period in an underdamped free-vibration decay trace ($\\delta = \\frac{1}{n}\\ln(x_0/x_n)$)."
+        },
+        {
+          "id": "VIB1T8",
+          "type": "recall",
+          "ask": "Structural (hysteretic) damping and loss factor ($\\eta$)",
+          "reveal": "Internal material energy dissipation from cyclic stress-strain hysteresis whose energy loss per cycle ($\\Delta W = \\pi\\eta k X^2$) is independent of frequency; $\\eta = h/k$ is the dimensionless loss factor."
+        },
+        {
+          "id": "VIB1T9",
+          "type": "recall",
+          "ask": "Resonance",
+          "reveal": "The condition where the external excitation frequency $\\omega$ coincides with the system's natural frequency $\\omega_n$ ($r = 1$), producing a $90^\\circ$ phase lag and amplification $M = 1/(2\\zeta)$."
+        },
+        {
+          "id": "VIB1T10",
+          "type": "recall",
+          "ask": "Half-power bandwidth ($\\Delta\\omega = \\omega_2 - \\omega_1$)",
+          "reveal": "The frequency span between the two points on either side of resonance where response amplitude falls to $M_{\\max}/\\sqrt{2} \\approx 0.707 M_{\\max}$ (half dissipated power), giving $\\zeta \\approx (\\omega_2 - \\omega_1)/(2\\omega_n)$."
+        },
+        {
+          "id": "VIB1T11",
+          "type": "recall",
+          "ask": "Critical speed ($N_c$) and synchronous whirling",
+          "reveal": "The rotational speed at which centrifugal deflecting force on a shaft equals its elastic bending restoring stiffness (matching the lowest bending natural frequency), causing violent jump-rope bowing."
+        },
+        {
+          "id": "VIB1T12",
+          "type": "recall",
+          "ask": "Static balancing vs. dynamic balancing",
+          "reveal": "Static balancing corrects a thin single-plane rotor so net centrifugal force vanishes ($\\sum m_i \\mathbf{r}_i = \\mathbf{0}$); dynamic balancing uses two axial correction planes to eliminate both net force and the rocking couple ($\\sum m_i \\mathbf{r}_i z_i = \\mathbf{0}$)."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "VIB1C1",
+          "type": "recall",
+          "ask": "In simple harmonic motion, how do the phases of velocity and acceleration compare to displacement, and where are they each maximum?",
+          "reveal": "Velocity leads displacement by $90^\\circ$ and is maximum at equilibrium ($x = 0$); acceleration leads velocity by $90^\\circ$ ($180^\\circ$ out of phase with displacement) and is maximum at peak displacement ($x = \\pm X$)."
+        },
+        {
+          "id": "VIB1C2",
+          "type": "recall",
+          "ask": "Two springs sit on opposite sides of a sliding block, visually end-to-end. Do they act in series or in parallel, and why?",
+          "reveal": "They act in **parallel** ($k_{\\text{eq}} = k_1 + k_2$) because when the block moves by $x$, it compresses one spring by $x$ and stretches the other by the exact same $x$, and both restoring forces add."
+        },
+        {
+          "id": "VIB1C3",
+          "type": "recall",
+          "ask": "Why is it wrong to plug an incremental cargo deflection $\\Delta\\delta$ directly into $\\omega_n = \\sqrt{g/\\delta_{\\text{st}}}$ for a loaded truck?",
+          "reveal": "The shortcut $\\sqrt{g/\\delta_{\\text{st}}}$ holds only when $\\delta_{\\text{st}}$ is the deflection caused by the **full** vibrating weight $W_{\\text{total}}$; using only the cargo sag $\\Delta\\delta$ underestimates $\\delta_{\\text{st}}$ and overestimates $f_n$."
+        },
+        {
+          "id": "VIB1C4",
+          "type": "recall",
+          "ask": "How can you distinguish viscous damping from Coulomb dry-friction damping by looking at a free-vibration decay trace?",
+          "reveal": "Viscous damping decays along a curved exponential envelope approaching zero asymptotically, whereas Coulomb damping decays along a straight-line (linear) envelope dropping by $4\\mu N/k$ per cycle and stops abruptly inside the dead zone $|x| \\le \\mu N/k$."
+        },
+        {
+          "id": "VIB1C5",
+          "type": "recall",
+          "ask": "For a forced viscously damped SDOF system, what governs the steady-state response in the stiffness-controlled ($r \\ll 1$), damping-controlled ($r \\approx 1$), and mass-controlled ($r \\gg 1$) bands?",
+          "reveal": "At $r \\ll 1$, stiffness dominates ($X \\approx F_0/k$, $\\phi \\approx 0^\\circ$); at $r = 1$, spring and inertia cancel so damping alone limits motion ($M = 1/(2\\zeta)$, $\\phi = 90^\\circ$); at $r \\gg 1$, inertia dominates ($X \\approx F_0/(m\\omega^2)$, $\\phi \\to 180^\\circ$)."
+        },
+        {
+          "id": "VIB1C6",
+          "type": "recall",
+          "ask": "When a rotating turbine shaft runs smoothly above its first critical speed ($r > 1$), does its heavy unbalanced side point outward or inward?",
+          "reveal": "**Inward.** Above resonance ($r > 1$), the phase lag $\\phi$ exceeds $90^\\circ$ and approaches $180^\\circ$, pulling the mass center $G$ inward toward the bearing centerline (supercritical self-centering)."
+        },
+        {
+          "id": "VIB1C7",
+          "type": "recall",
+          "ask": "Why do stiffer mounting pads make vibration isolation worse rather than better?",
+          "reveal": "Stiffer pads raise the natural frequency $\\omega_n$, which lowers the frequency ratio $r = \\omega/\\omega_n$ toward resonance ($r = \\sqrt{2}$ crossover) and increases transmissibility $T_r$. Isolation requires softer mounts with $r > \\sqrt{2}$."
+        },
+        {
+          "id": "VIB1C8",
+          "type": "recall",
+          "ask": "How does increasing viscous damping affect transmissibility $T_r$ below and above the $r = \\sqrt{2}$ crossover?",
+          "reveal": "Below $r = \\sqrt{2}$, higher damping lowers the resonant peak; above $r = \\sqrt{2}$ (the isolation region), higher damping raises $T_r$ and degrades isolation because the dashpot transmits force proportional to $c\\omega X$."
+        },
+        {
+          "id": "VIB1C9",
+          "type": "recall",
+          "ask": "How do the natural frequency design and operating band of a seismic vibrometer differ from those of an accelerometer?",
+          "reveal": "A **vibrometer** uses a low natural frequency ($r \\gg 1$, soft spring, heavy mass) so $Z \\approx Y$ measures displacement; an **accelerometer** uses a high natural frequency ($r \\ll 1$, stiff spring, light mass, $\\zeta \\approx 0.7$) so $Z \\approx a_{\\max}/\\omega_n^2$ measures acceleration."
+        },
+        {
+          "id": "VIB1C10",
+          "type": "recall",
+          "ask": "Why does the rule 'balance first, isolate second' apply to rotating machinery?",
+          "reveal": "Isolation mounts only reduce the force transmitted into the floor; they do not reduce internal centrifugal bearing loads inside an unbalanced machine, which can only be cut by balancing the rotor at the source."
+        }
+      ]
+    }
+  ]
+}

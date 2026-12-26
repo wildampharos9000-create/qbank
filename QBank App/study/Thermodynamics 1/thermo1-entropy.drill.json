@@ -1,0 +1,779 @@
+{
+  "id": "thermo1-entropy",
+  "title": "Entropy",
+  "lesson": "Entropy",
+  "subject": "Thermodynamics 1",
+  "reviewer": "Entropy - Reviewer",
+  "solvingGuide": "## Spot it\n- Pure-substance lookups: steam or refrigerant at $(P, s)$ or isentropic expansion/compression, asked for quality $x$, $h$, or work $w$.\n- Ideal-gas entropy or isentropic change: air, helium, or perfect gas with $R$ and $k$, asked for $\\Delta S$ or final $T_2, P_2$.\n- Entropy generation: finite-$\\Delta T$ heat transfer, quenching a hot solid in a lake, throttling, or mixing streams.\n- Steady-flow efficiencies and staging: turbine $\\eta_T$, compressor $\\eta_C$, pump $\\eta_P$, nozzle $\\eta_N$, or multistage intercooling $P_x$.\n- Exergy and Second-Law efficiency: dead state $(T_0, P_0)$, reversible work $W_{\\text{rev}}$, irreversibility $I = T_0 S_{\\text{gen}}$, or $\\eta_{II}$.\n\n## 3-Minute Steps\n1. Convert all temperatures to absolute units ($\\text{K} = {}^\\circ\\text{C} + 273$, ${}^\\circ\\text{R} = {}^\\circ\\text{F} + 460$) and all pressures to absolute.\n2. Identify the substance model: steam/R-134a tables ($s = s_f + x s_{fg}$ or superheated interpolation), incompressible solid/liquid ($\\Delta s = c_{\\text{avg}} \\ln(T_2/T_1)$), or ideal gas (two-term $\\Delta s$ or isentropic $k$-relations).\n3. For steady-flow devices, find isentropic state $2s$ first ($s_{2s} = s_1$), apply $\\eta_T = (h_1 - h_{2a})/(h_1 - h_{2s})$ for turbines/nozzles or $\\eta_C = (h_{2s} - h_1)/(h_{2a} - h_1)$ for compressors/pumps, and compute actual power from $h_{2a}$.\n4. For entropy generation, sum $\\Delta S_i$ across all bodies/streams inside an isolated or extended boundary: $S_{\\text{gen}} = \\Delta S_{\\text{sys}} + \\Delta S_{\\text{surr}} \\ge 0$, then get irreversibility directly via $I = T_0 S_{\\text{gen}}$.\n\n## Traps\n- Treating \"adiabatic\" as \"isentropic\": throttling is adiabatic ($Q = 0$) yet irreversible ($s_2 > s_1$).\n- Plugging ${}^\\circ\\text{C}$ or ${}^\\circ\\text{F}$ into $Q/T$, $\\ln(T_2/T_1)$, or isentropic ratios.\n- Dropping $-R\\ln(P_2/P_1)$ or $+R\\ln(v_2/v_1)$ on general ideal-gas paths.\n- Inverting compressor efficiency ($\\eta_C = w_s/w_a$, not $w_a/w_s$) or forgetting $V_{2a} = \\sqrt{\\eta_N}\\,V_{2s}$ for nozzles.\n- Approximating compressed-liquid entropy at $P$ instead of $T$ ($s \\approx s_{f @ T}$), or using $x = (s - s_f)/s_{fg}$ when $s > s_g$.\n- Confusing waste heat $Q_L$ with irreversibility $I$, or misreading the Third Law temperature as $0{}^\\circ\\text{F}$ instead of $0\\text{ K}$.\n\n## Sanity check\n- $S_{\\text{gen}} \\ge 0$ and $I = T_0 S_{\\text{gen}} \\ge 0$ always (individual $\\Delta S_{\\text{sys}}$ can be negative when cooled).\n- Friction always raises exit enthalpy ($h_{2a} > h_{2s}$) in both turbines and compressors.\n- Compressor work order between fixed $P_1, P_2$: isothermal $<$ 2-stage intercooled $<$ 1-stage polytropic $<$ 1-stage isentropic.\n- $0 \\le \\eta_{II} \\le 100\\%$ always; nonflow exergy $\\phi \\ge 0$ always, whereas flow exergy $\\psi$ can be negative when $P < P_0$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "EN1F1",
+          "type": "recall",
+          "ask": "Clausius inequality, differential definition of entropy, and isothermal internally reversible entropy change",
+          "reveal": "$$\\oint \\frac{\\delta Q}{T} \\le 0, \\qquad dS = \\left(\\frac{\\delta Q}{T}\\right)_{\\text{int rev}}, \\qquad \\Delta S_{\\text{isothermal}} = \\frac{Q}{T_0}$$ with $T$ and $T_0$ in absolute units ($\\text{K}$ or ${}^\\circ\\text{R}$), $S$ in $\\text{kJ/K}$ ($\\text{Btu}/{}^\\circ\\text{R}$)."
+        },
+        {
+          "id": "EN1F2",
+          "type": "recall",
+          "ask": "Increase of Entropy Principle and entropy generation $S_{\\text{gen}}$ criteria",
+          "reveal": "$$S_{\\text{gen}} = \\Delta S_{\\text{total}} = \\Delta S_{\\text{sys}} + \\Delta S_{\\text{surr}} \\ge 0$$ Criteria: $S_{\\text{gen}} > 0$ (irreversible), $S_{\\text{gen}} = 0$ (reversible), $S_{\\text{gen}} < 0$ (impossible)."
+        },
+        {
+          "id": "EN1F3",
+          "type": "recall",
+          "ask": "Specific entropy and quality of a saturated liquid-vapor mixture, plus the compressed-liquid approximation",
+          "reveal": "$$s = s_f + x\\,s_{fg}, \\qquad x = \\frac{s - s_f}{s_{fg}}, \\qquad s_{\\text{comp liq}}(P, T) \\approx s_{f @ T}$$ Always verify $s_f < s < s_g$ before computing $x$, and evaluate compressed-liquid $s_f$ at temperature $T$, never at $P$."
+        },
+        {
+          "id": "EN1F4",
+          "type": "recall",
+          "ask": "First and second $T\\,ds$ (Gibbs) relations",
+          "reveal": "$$T\\,ds = du + P\\,dv \\qquad \\text{and} \\qquad T\\,ds = dh - v\\,dP$$ Valid for all processes (reversible or irreversible) and all simple compressible systems (closed or open) because they contain only properties."
+        },
+        {
+          "id": "EN1F5",
+          "type": "recall",
+          "ask": "Boltzmann microscopic entropy relation and the Third Law of Thermodynamics",
+          "reveal": "$$S = k \\ln W, \\qquad \\lim_{T \\to 0\\ \\text{K}} S_{\\text{perfect crystal}} = 0$$ where $k = 1.3806 \\times 10^{-23}\\text{ J/K}$ and $W$ is the number of microstates."
+        },
+        {
+          "id": "EN1F6",
+          "type": "recall",
+          "ask": "Entropy change of an incompressible solid or liquid with average specific heat $c_{\\text{avg}}$",
+          "reveal": "$$\\Delta s = c_{\\text{avg}} \\ln\\frac{T_2}{T_1}, \\qquad \\Delta S = m c_{\\text{avg}} \\ln\\frac{T_2}{T_1}$$ with $T_1, T_2$ in absolute units. For an isentropic incompressible process ($\\Delta s = 0$), $T_2 = T_1$."
+        },
+        {
+          "id": "EN1F7",
+          "type": "recall",
+          "ask": "Ideal-gas specific entropy change: both constant-specific-heat forms and the variable-specific-heat $s^\\circ$ form",
+          "reveal": "$$\\Delta s = c_{v,\\text{avg}} \\ln\\frac{T_2}{T_1} + R \\ln\\frac{v_2}{v_1} = c_{p,\\text{avg}} \\ln\\frac{T_2}{T_1} - R \\ln\\frac{P_2}{P_1}$$ Variable $c_p$ (Table A-17): $$\\Delta s = s^\\circ_2 - s^\\circ_1 - R \\ln\\frac{P_2}{P_1}$$"
+        },
+        {
+          "id": "EN1F8",
+          "type": "recall",
+          "ask": "Ideal-gas isentropic relations for constant $k$ and variable specific heats ($P_r, v_r$)",
+          "reveal": "Constant $k$: $$\\frac{T_2}{T_1} = \\left(\\frac{v_1}{v_2}\\right)^{k-1} = \\left(\\frac{P_2}{P_1}\\right)^{(k-1)/k}, \\qquad \\frac{P_2}{P_1} = \\left(\\frac{v_1}{v_2}\\right)^k$$ Variable $c_p$: $$\\frac{P_2}{P_1} = \\frac{P_{r2}}{P_{r1}}, \\qquad \\frac{v_2}{v_1} = \\frac{v_{r2}}{v_{r1}}$$"
+        },
+        {
+          "id": "EN1F9",
+          "type": "recall",
+          "ask": "Reversible steady-flow work (general and incompressible pump), ideal-gas polytropic/isothermal compressor work, and optimal two-stage interstage pressure",
+          "reveal": "$$w_{\\text{rev}} = -\\int_1^2 v\\,dP - \\Delta\\text{ke} - \\Delta\\text{pe}, \\qquad w_{\\text{pump,rev}} = v(P_2 - P_1)$$ Polytropic/isothermal compressor: $$w_{\\text{comp,in}} = \\frac{nRT_1}{n-1}\\left[\\left(\\frac{P_2}{P_1}\\right)^{(n-1)/n} - 1\\right], \\quad w_{\\text{iso}} = RT\\ln\\frac{P_2}{P_1}, \\quad P_x = \\sqrt{P_1 P_2}$$"
+        },
+        {
+          "id": "EN1F10",
+          "type": "recall",
+          "ask": "Isentropic efficiencies of a turbine ($\\eta_T$), compressor ($\\eta_C$), pump ($\\eta_P$), and nozzle ($\\eta_N$)",
+          "reveal": "$$\\eta_T = \\frac{h_1 - h_{2a}}{h_1 - h_{2s}}, \\quad \\eta_C = \\frac{h_{2s} - h_1}{h_{2a} - h_1}, \\quad \\eta_P = \\frac{v(P_2 - P_1)}{h_{2a} - h_1}, \\quad \\eta_N = \\frac{V_{2a}^2 / 2}{V_{2s}^2 / 2} \\approx \\frac{h_1 - h_{2a}}{h_1 - h_{2s}}$$"
+        },
+        {
+          "id": "EN1F11",
+          "type": "recall",
+          "ask": "General entropy balance for a closed system and for a steady-flow control volume",
+          "reveal": "Closed system: $$\\sum \\frac{Q_k}{T_k} + S_{\\text{gen}} = (S_2 - S_1)_{\\text{sys}}$$ Steady-flow control volume: $$\\dot{S}_{\\text{gen}} = \\sum \\dot{m}_e s_e - \\sum \\dot{m}_i s_i - \\sum \\frac{\\dot{Q}_k}{T_k}$$"
+        },
+        {
+          "id": "EN1F12",
+          "type": "recall",
+          "ask": "Gouy-Stodola irreversibility theorem, nonflow exergy ($\\phi$), flow exergy ($\\psi$), and Second-Law efficiency ($\\eta_{II}$)",
+          "reveal": "$$I = X_{\\text{destroyed}} = W_{\\text{rev}} - W_u = T_0 S_{\\text{gen}}, \\qquad \\eta_{II} = \\frac{\\eta_{\\text{th}}}{\\eta_{\\text{th,rev}}} = \\frac{W_u}{W_{\\text{rev}}} = \\frac{\\text{COP}}{\\text{COP}_{\\text{rev}}}$$ Exergy: $$\\phi = (u - u_0) + P_0(v - v_0) - T_0(s - s_0) + \\text{ke} + \\text{pe}, \\qquad \\psi = (h - h_0) - T_0(s - s_0) + \\text{ke} + \\text{pe}$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "EN1P1",
+          "type": "numeric",
+          "vars": {
+            "TH": {
+              "min": 700,
+              "max": 1200,
+              "step": 50
+            },
+            "TL": {
+              "min": 350,
+              "max": 650,
+              "step": 25
+            },
+            "Q": {
+              "min": 1000,
+              "max": 4000,
+              "step": 200
+            }
+          },
+          "calc": {
+            "dS_src": "-Q / TH",
+            "dS_sink": "Q / TL",
+            "S_gen": "dS_src + dS_sink"
+          },
+          "ensure": [
+            "TH - TL >= 100",
+            "S_gen > 0.1"
+          ],
+          "stem": "A constant-temperature heat source at {{TH}} K transfers {{Q}} kJ of heat to a constant-temperature heat sink at {{TL}} K.",
+          "parts": [
+            {
+              "ask": "Find the entropy change of the heat source $\\Delta S_{\\text{source}}$ in kJ/K.",
+              "hint": "Heat leaves the source ($Q_{\\text{source}} = -Q$), so $\\Delta S_{\\text{source}} = -Q / T_H$.",
+              "work": "$\\Delta S_{\\text{source}} = \\frac{-{{Q}}\\text{ kJ}}{{{TH}}\\text{ K}} = {{dS_src:3}}\\text{ kJ/K}$",
+              "answers": [
+                {
+                  "label": "dS_source",
+                  "value": "dS_src",
+                  "unit": "kJ/K",
+                  "dp": 3,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the entropy change of the sink $\\Delta S_{\\text{sink}}$ and the total entropy generated $S_{\\text{gen}}$ in kJ/K.",
+              "hint": "$\\Delta S_{\\text{sink}} = +Q / T_L$, and $S_{\\text{gen}} = \\Delta S_{\\text{source}} + \\Delta S_{\\text{sink}}$.",
+              "work": "$\\Delta S_{\\text{sink}} = \\frac{+{{Q}}}{{{TL}}} = {{dS_sink:3}}\\text{ kJ/K}$, $S_{\\text{gen}} = {{dS_src:3}} + {{dS_sink:3}} = {{S_gen:3}}\\text{ kJ/K}$",
+              "answers": [
+                {
+                  "label": "dS_sink",
+                  "value": "dS_sink",
+                  "unit": "kJ/K",
+                  "dp": 3
+                },
+                {
+                  "label": "S_gen",
+                  "value": "S_gen",
+                  "unit": "kJ/K",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EN1P2",
+          "type": "numeric",
+          "vars": {
+            "P1": {
+              "pick": [
+                95,
+                100,
+                110,
+                120,
+                150
+              ]
+            },
+            "P2": {
+              "min": 400,
+              "max": 900,
+              "step": 50
+            },
+            "t1": {
+              "min": 12,
+              "max": 32,
+              "step": 2
+            },
+            "t2": {
+              "min": 45,
+              "max": 125,
+              "step": 5
+            },
+            "cp": {
+              "pick": [
+                1.005,
+                1.006,
+                1.008
+              ]
+            }
+          },
+          "calc": {
+            "R": "0.287",
+            "T1": "t1 + 273",
+            "T2": "t2 + 273",
+            "ds": "cp * ln(T2 / T1) - R * ln(P2 / P1)"
+          },
+          "ensure": [
+            "P2 / P1 >= 2.5",
+            "T2 > T1",
+            "abs(ds) > 0.05"
+          ],
+          "stem": "Air ($R = 0.287\\text{ kJ/(kg}\\cdot\\text{K)}$, $c_{p,\\text{avg}} = {{cp:3}}\\text{ kJ/(kg}\\cdot\\text{K)}$) is compressed from {{P1}} kPa and {{t1}} ${}^\\circ$C to {{P2}} kPa and {{t2}} ${}^\\circ$C. Use $T(\\text{K}) = t({}^\\circ\\text{C}) + 273$.",
+          "parts": [
+            {
+              "ask": "Find the specific entropy change $\\Delta s = s_2 - s_1$ in $\\text{kJ/(kg}\\cdot\\text{K)}$.",
+              "hint": "Convert both temperatures to Kelvin, then use $\\Delta s = c_{p,\\text{avg}}\\ln(T_2/T_1) - R\\ln(P_2/P_1)$.",
+              "work": "$T_1 = {{t1}} + 273 = {{T1}}\\text{ K}$, $T_2 = {{t2}} + 273 = {{T2}}\\text{ K}$; $\\Delta s = ({{cp:3}})\\ln\\left(\\frac{{{T2}}}{{{T1}}}\\right) - (0.287)\\ln\\left(\\frac{{{P2}}}{{{P1}}}\\right) = {{ds:4}}\\text{ kJ/(kg}\\cdot\\text{K)}$",
+              "answers": [
+                {
+                  "label": "ds",
+                  "value": "ds",
+                  "unit": "kJ/(kg·K)",
+                  "dp": 4,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EN1P3",
+          "type": "numeric",
+          "vars": {
+            "P1": {
+              "min": 14,
+              "max": 24,
+              "step": 2
+            },
+            "t1": {
+              "min": 40,
+              "max": 90,
+              "step": 5
+            },
+            "t2": {
+              "min": 240,
+              "max": 440,
+              "step": 20
+            },
+            "k": {
+              "pick": [
+                1.4,
+                1.667
+              ]
+            }
+          },
+          "calc": {
+            "T1": "t1 + 460",
+            "T2": "t2 + 460",
+            "P2": "P1 * (T2 / T1) ^ (k / (k - 1))",
+            "rv": "(T2 / T1) ^ (1 / (k - 1))"
+          },
+          "ensure": [
+            "T2 - T1 >= 150",
+            "P2 < 500"
+          ],
+          "stem": "An ideal gas ($k = {{k}}$) is compressed reversibly and adiabatically from {{P1}} psia and {{t1}} ${}^\\circ$F to {{t2}} ${}^\\circ$F. Use $T({}^\\circ\\text{R}) = t({}^\\circ\\text{F}) + 460$.",
+          "parts": [
+            {
+              "ask": "Find the final pressure $P_2$ in psia.",
+              "hint": "Convert both temperatures to Rankine, then use $P_2 = P_1 (T_2/T_1)^{k/(k-1)}$.",
+              "work": "$T_1 = {{t1}} + 460 = {{T1}}\\ {}^\\circ\\text{R}$, $T_2 = {{t2}} + 460 = {{T2}}\\ {}^\\circ\\text{R}$; $P_2 = ({{P1}})\\left(\\frac{{{T2}}}{{{T1}}}\\right)^{{{k}}/({{k}}-1)} = {{P2:2}}\\text{ psia}$",
+              "answers": [
+                {
+                  "label": "P2",
+                  "value": "P2",
+                  "unit": "psia",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the volume compression ratio $r_v = v_1/v_2$.",
+              "hint": "For an isentropic ideal gas, $v_1/v_2 = (T_2/T_1)^{1/(k-1)}$.",
+              "work": "$r_v = \\left(\\frac{{{T2}}}{{{T1}}}\\right)^{1/({{k}}-1)} = {{rv:3}}$",
+              "answers": [
+                {
+                  "label": "r_v",
+                  "value": "rv",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EN1P4",
+          "type": "numeric",
+          "vars": {
+            "P1": {
+              "pick": [
+                90,
+                100,
+                110,
+                120
+              ]
+            },
+            "P2": {
+              "min": 600,
+              "max": 1600,
+              "step": 100
+            },
+            "T1": {
+              "min": 285,
+              "max": 320,
+              "step": 5
+            },
+            "n": {
+              "pick": [
+                1.25,
+                1.3,
+                1.35
+              ]
+            }
+          },
+          "calc": {
+            "R": "0.287",
+            "Px": "sqrt(P1 * P2)",
+            "w_2st": "2 * (n * R * T1 / (n - 1)) * ((Px / P1) ^ ((n - 1) / n) - 1)",
+            "w_iso": "R * T1 * ln(P2 / P1)"
+          },
+          "ensure": [
+            "P2 / P1 >= 4",
+            "w_2st > w_iso"
+          ],
+          "stem": "Air ($R = 0.287\\text{ kJ/(kg}\\cdot\\text{K)}$) enters a reversible steady-flow compressor at {{P1}} kPa and {{T1}} K and is compressed to {{P2}} kPa.",
+          "parts": [
+            {
+              "ask": "Find the optimal interstage pressure $P_x$ (in kPa) for two-stage compression with perfect intercooling back to {{T1}} K.",
+              "hint": "Minimum two-stage work occurs at equal pressure ratios: $P_x = \\sqrt{P_1 P_2}$.",
+              "work": "$P_x = \\sqrt{({{P1}})({{P2}})} = {{Px:1}}\\text{ kPa}$",
+              "answers": [
+                {
+                  "label": "P_x",
+                  "value": "Px",
+                  "unit": "kPa",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the total work input $w_{\\text{2-stage}}$ for ideal two-stage polytropic compression ($n = {{n}}$) and compare it with reversible isothermal compression work $w_{\\text{iso}}$, both in kJ/kg.",
+              "hint": "$w_{\\text{2-stage}} = 2 \\cdot \\frac{nRT_1}{n-1}[(P_x/P_1)^{(n-1)/n} - 1]$ and $w_{\\text{iso}} = RT_1\\ln(P_2/P_1)$.",
+              "work": "$w_{\\text{2-stage}} = 2 \\cdot \\frac{({{n}})(0.287)({{T1}})}{{{n}}-1}\\left[\\left(\\frac{{{Px:2}}}{{{P1}}}\\right)^{({{n}}-1)/{{n}}} - 1\\right] = {{w_2st:1}}\\text{ kJ/kg}$; $w_{\\text{iso}} = (0.287)({{T1}})\\ln\\left(\\frac{{{P2}}}{{{P1}}}\\right) = {{w_iso:1}}\\text{ kJ/kg}$",
+              "answers": [
+                {
+                  "label": "w_2-stage",
+                  "value": "w_2st",
+                  "unit": "kJ/kg",
+                  "dp": 1
+                },
+                {
+                  "label": "w_iso",
+                  "value": "w_iso",
+                  "unit": "kJ/kg",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EN1P5",
+          "type": "numeric",
+          "vars": {
+            "P1": {
+              "min": 180,
+              "max": 340,
+              "step": 20
+            },
+            "P2": {
+              "min": 100,
+              "max": 140,
+              "step": 10
+            },
+            "T1": {
+              "min": 750,
+              "max": 1050,
+              "step": 25
+            },
+            "etaN": {
+              "min": 86,
+              "max": 96,
+              "step": 2
+            }
+          },
+          "calc": {
+            "cp": "1.11",
+            "k": "1.349",
+            "T2s": "T1 * (P2 / P1) ^ ((k - 1) / k)",
+            "V2s": "sqrt(2000 * cp * (T1 - T2s))",
+            "T2a": "T1 - (etaN / 100) * (T1 - T2s)",
+            "V2a": "sqrt(etaN / 100) * V2s"
+          },
+          "ensure": [
+            "P1 / P2 >= 1.5",
+            "P1 / P2 <= 3.0",
+            "T1 - T2s >= 60"
+          ],
+          "stem": "Air ($c_p = 1.11\\text{ kJ/(kg}\\cdot\\text{K)}$, $k = 1.349$) enters an adiabatic nozzle at {{P1}} kPa and {{T1}} K with negligible velocity and expands to {{P2}} kPa. The nozzle isentropic efficiency is $\\eta_N = {{etaN}}\\%$.",
+          "parts": [
+            {
+              "ask": "Find the isentropic exit temperature $T_{2s}$ (in K) and maximum possible exit velocity $V_{2s}$ (in m/s).",
+              "hint": "$T_{2s} = T_1(P_2/P_1)^{(k-1)/k}$ and $V_{2s} = \\sqrt{2000\\,c_p(T_1 - T_{2s})}$.",
+              "work": "$T_{2s} = ({{T1}})\\left(\\frac{{{P2}}}{{{P1}}}\\right)^{0.349/1.349} = {{T2s:1}}\\text{ K}$; $V_{2s} = \\sqrt{2000(1.11)({{T1}} - {{T2s:1}})} = {{V2s:1}}\\text{ m/s}$",
+              "answers": [
+                {
+                  "label": "T_2s",
+                  "value": "T2s",
+                  "unit": "K",
+                  "dp": 1
+                },
+                {
+                  "label": "V_2s",
+                  "value": "V2s",
+                  "unit": "m/s",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the actual exit temperature $T_{2a}$ (in K) and actual exit velocity $V_{2a}$ (in m/s).",
+              "hint": "$T_{2a} = T_1 - \\eta_N(T_1 - T_{2s})$ and $V_{2a} = \\sqrt{\\eta_N}\\,V_{2s}$ (remember the square root on $\\eta_N$).",
+              "work": "$T_{2a} = {{T1}} - ({{etaN}}/100)({{T1}} - {{T2s:1}}) = {{T2a:1}}\\text{ K}$; $V_{2a} = \\sqrt{{{etaN}}/100}({{V2s:1}}) = {{V2a:1}}\\text{ m/s}$",
+              "answers": [
+                {
+                  "label": "T_2a",
+                  "value": "T2a",
+                  "unit": "K",
+                  "dp": 1
+                },
+                {
+                  "label": "V_2a",
+                  "value": "V2a",
+                  "unit": "m/s",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EN1P6",
+          "type": "numeric",
+          "vars": {
+            "Qdot": {
+              "min": 600,
+              "max": 1800,
+              "step": 75
+            },
+            "tw1": {
+              "min": 18,
+              "max": 24,
+              "step": 1
+            },
+            "tw2": {
+              "min": 2,
+              "max": 10,
+              "step": 1
+            },
+            "tin": {
+              "min": 25,
+              "max": 31,
+              "step": 1
+            },
+            "tout": {
+              "min": -5,
+              "max": 1,
+              "step": 1
+            }
+          },
+          "calc": {
+            "Tw1": "tw1 + 273",
+            "Tw2": "tw2 + 273",
+            "Tin": "tin + 273",
+            "Tout": "tout + 273",
+            "Sgen_wall": "Qdot / Tw2 - Qdot / Tw1",
+            "Sgen_tot": "Qdot / Tout - Qdot / Tin"
+          },
+          "ensure": [
+            "tin - tw1 >= 3",
+            "tw1 - tw2 >= 8",
+            "tw2 - tout >= 3"
+          ],
+          "stem": "Steady heat transfers at $\\dot{Q} = {{Qdot}}\\text{ W}$ through a brick wall whose inner and outer surfaces are at {{tw1}} ${}^\\circ$C and {{tw2}} ${}^\\circ$C, while the room air is at {{tin}} ${}^\\circ$C and outdoor air is at {{tout}} ${}^\\circ$C. Use $T(\\text{K}) = t({}^\\circ\\text{C}) + 273$.",
+          "parts": [
+            {
+              "ask": "Find the rate of entropy generation within the wall alone ($\\dot{S}_{\\text{gen,wall}}$) in W/K.",
+              "hint": "Apply the steady-state entropy balance to the wall boundaries: $\\dot{S}_{\\text{gen,wall}} = \\dot{Q}/T_{w2} - \\dot{Q}/T_{w1}$.",
+              "work": "$\\dot{S}_{\\text{gen,wall}} = \\frac{{{Qdot}}}{{{Tw2}}} - \\frac{{{Qdot}}}{{{Tw1}}} = {{Sgen_wall:4}}\\text{ W/K}$",
+              "answers": [
+                {
+                  "label": "Sdot_gen,wall",
+                  "value": "Sgen_wall",
+                  "unit": "W/K",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find the total rate of entropy generation for the extended system including both air films ($\\dot{S}_{\\text{gen,total}}$) in W/K.",
+              "hint": "Extend the boundary to room and outdoor temperatures: $\\dot{S}_{\\text{gen,total}} = \\dot{Q}/T_{\\text{out}} - \\dot{Q}/T_{\\text{in}}$.",
+              "work": "$\\dot{S}_{\\text{gen,total}} = \\frac{{{Qdot}}}{{{Tout}}} - \\frac{{{Qdot}}}{{{Tin}}} = {{Sgen_tot:4}}\\text{ W/K}$",
+              "answers": [
+                {
+                  "label": "Sdot_gen,total",
+                  "value": "Sgen_tot",
+                  "unit": "W/K",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EN1P7",
+          "type": "numeric",
+          "vars": {
+            "m": {
+              "min": 20,
+              "max": 90,
+              "step": 5
+            },
+            "T1": {
+              "min": 420,
+              "max": 680,
+              "step": 20
+            },
+            "Tlake": {
+              "min": 280,
+              "max": 300,
+              "step": 5
+            }
+          },
+          "calc": {
+            "c": "0.45",
+            "dS_iron": "m * c * ln(Tlake / T1)",
+            "Qout": "m * c * (T1 - Tlake)",
+            "dS_lake": "Qout / Tlake",
+            "Sgen": "dS_iron + dS_lake"
+          },
+          "ensure": [
+            "T1 - Tlake >= 120",
+            "Sgen > 0.5"
+          ],
+          "stem": "An iron casting of mass {{m}} kg ($c_{\\text{avg}} = 0.45\\text{ kJ/(kg}\\cdot\\text{K)}$) initially at {{T1}} K is quenched in a large lake at {{Tlake}} K until it reaches thermal equilibrium.",
+          "parts": [
+            {
+              "ask": "Find the entropy change of the iron casting $\\Delta S_{\\text{iron}}$ in kJ/K.",
+              "hint": "For an incompressible solid, $\\Delta S_{\\text{iron}} = m c_{\\text{avg}}\\ln(T_{\\text{lake}}/T_1)$.",
+              "work": "$\\Delta S_{\\text{iron}} = ({{m}})(0.45)\\ln\\left(\\frac{{{Tlake}}}{{{T1}}}\\right) = {{dS_iron:3}}\\text{ kJ/K}$",
+              "answers": [
+                {
+                  "label": "dS_iron",
+                  "value": "dS_iron",
+                  "unit": "kJ/K",
+                  "dp": 3,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the entropy change of the lake $\\Delta S_{\\text{lake}}$ and the total entropy generated $S_{\\text{gen}}$ in kJ/K.",
+              "hint": "$Q_{\\text{out}} = m c_{\\text{avg}}(T_1 - T_{\\text{lake}})$, $\\Delta S_{\\text{lake}} = Q_{\\text{out}}/T_{\\text{lake}}$, and $S_{\\text{gen}} = \\Delta S_{\\text{iron}} + \\Delta S_{\\text{lake}}$.",
+              "work": "$Q_{\\text{out}} = ({{m}})(0.45)({{T1}} - {{Tlake}}) = {{Qout:1}}\\text{ kJ}$, $\\Delta S_{\\text{lake}} = \\frac{{{Qout:1}}}{{{Tlake}}} = {{dS_lake:3}}\\text{ kJ/K}$, $S_{\\text{gen}} = {{dS_iron:3}} + {{dS_lake:3}} = {{Sgen:3}}\\text{ kJ/K}$",
+              "answers": [
+                {
+                  "label": "dS_lake",
+                  "value": "dS_lake",
+                  "unit": "kJ/K",
+                  "dp": 3
+                },
+                {
+                  "label": "S_gen",
+                  "value": "Sgen",
+                  "unit": "kJ/K",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EN1P8",
+          "type": "numeric",
+          "vars": {
+            "Qin": {
+              "min": 400,
+              "max": 1200,
+              "step": 50
+            },
+            "TH": {
+              "min": 900,
+              "max": 1500,
+              "step": 50
+            },
+            "T0": {
+              "pick": [
+                290,
+                295,
+                300,
+                305
+              ]
+            },
+            "frac": {
+              "min": 36,
+              "max": 78,
+              "step": 2
+            }
+          },
+          "calc": {
+            "Wrev": "(1 - T0 / TH) * Qin",
+            "Wu": "round(Wrev * frac / 100, 1)",
+            "Idot": "Wrev - Wu",
+            "etaII": "(Wu / Wrev) * 100"
+          },
+          "ensure": [
+            "Idot > 20",
+            "etaII > 30",
+            "etaII < 90"
+          ],
+          "stem": "A steady-state heat engine receives {{Qin}} kW of heat from a furnace at {{TH}} K, rejects waste heat to the environment at {{T0}} K, and delivers {{Wu:1}} kW of actual power.",
+          "parts": [
+            {
+              "ask": "Find the reversible power output $\\dot{W}_{\\text{rev}}$ and the irreversibility rate $\\dot{I}$ in kW.",
+              "hint": "$\\dot{W}_{\\text{rev}} = (1 - T_0/T_H)\\dot{Q}_{\\text{in}}$ and $\\dot{I} = \\dot{W}_{\\text{rev}} - \\dot{W}_u$.",
+              "work": "$\\dot{W}_{\\text{rev}} = \\left(1 - \\frac{{{T0}}}{{{TH}}}\\right)({{Qin}}) = {{Wrev:1}}\\text{ kW}$; $\\dot{I} = {{Wrev:1}} - {{Wu:1}} = {{Idot:1}}\\text{ kW}$",
+              "answers": [
+                {
+                  "label": "Wdot_rev",
+                  "value": "Wrev",
+                  "unit": "kW",
+                  "dp": 1
+                },
+                {
+                  "label": "Idot",
+                  "value": "Idot",
+                  "unit": "kW",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the Second-Law efficiency $\\eta_{II}$ in %.",
+              "hint": "$\\eta_{II} = (\\dot{W}_u / \\dot{W}_{\\text{rev}}) \\times 100\\%$.",
+              "work": "$\\eta_{II} = \\frac{{{Wu:1}}}{{{Wrev:1}}} \\times 100\\% = {{etaII:1}}\\%$",
+              "answers": [
+                {
+                  "label": "eta_II",
+                  "value": "etaII",
+                  "unit": "%",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "EN1T1",
+          "type": "recall",
+          "ask": "Clausius inequality",
+          "reveal": "The statement that the cyclic integral $\\oint \\delta Q/T$ around any thermodynamic cycle is always $\\le 0$ (equal to $0$ for internally reversible cycles, $< 0$ for irreversible cycles, and $> 0$ is impossible)."
+        },
+        {
+          "id": "EN1T2",
+          "type": "recall",
+          "ask": "Entropy ($S$, $s$)",
+          "reveal": "An extensive thermodynamic state property defined by $dS = (\\delta Q/T)_{\\text{int rev}}$; microscopically, a measure of molecular disorder or randomness, and macroscopically, a tracker of energy quality degradation."
+        },
+        {
+          "id": "EN1T3",
+          "type": "recall",
+          "ask": "Entropy generation ($S_{\\text{gen}}$)",
+          "reveal": "The entropy created inside a system boundary solely by irreversibilities (friction, unrestrained expansion, mixing, finite-$\\Delta T$ heat transfer); always $\\ge 0$ and not a thermodynamic property."
+        },
+        {
+          "id": "EN1T4",
+          "type": "recall",
+          "ask": "Isentropic process",
+          "reveal": "A constant-entropy process ($s_2 = s_1$, $\\Delta s = 0$); customarily achieved by an internally reversible and adiabatic process, serving as the ideal benchmark for turbines, compressors, pumps, and nozzles."
+        },
+        {
+          "id": "EN1T5",
+          "type": "recall",
+          "ask": "Mollier diagram ($h$-$s$ diagram)",
+          "reveal": "An enthalpy-entropy property chart where vertical distance ($\\Delta h$) directly measures adiabatic steady-flow work and horizontal shift ($\\Delta s$) directly measures irreversibility."
+        },
+        {
+          "id": "EN1T6",
+          "type": "recall",
+          "ask": "Third Law of Thermodynamics (Nernst-Planck statement)",
+          "reveal": "The entropy of a pure perfect crystalline substance approaches zero as the absolute thermodynamic temperature approaches zero ($S \\to 0$ as $T \\to 0\\text{ K}$), establishing an absolute zero reference for entropy."
+        },
+        {
+          "id": "EN1T7",
+          "type": "recall",
+          "ask": "Relative pressure ($P_r$) and relative specific volume ($v_r$)",
+          "reveal": "Dimensionless temperature-only functions tabulated for air in Table A-17 ($P_r = \\exp(s^\\circ/R)$, $v_r = T/P_r$) used strictly for exact variable-specific-heat isentropic processes of ideal gases (not reduced properties $P/P_{\\text{cr}}$)."
+        },
+        {
+          "id": "EN1T8",
+          "type": "recall",
+          "ask": "Dead state",
+          "reveal": "The reference state in which a system is in thermal, mechanical, and chemical equilibrium with its environment ($T_0, P_0$, zero relative velocity and elevation; default $25{}^\\circ\\text{C}, 101.325\\text{ kPa}$), where exergy equals zero."
+        },
+        {
+          "id": "EN1T9",
+          "type": "recall",
+          "ask": "Exergy (availability), nonflow ($\\phi$) vs. flow ($\\psi$)",
+          "reveal": "The maximum useful work obtainable as a system comes into equilibrium with the dead state; nonflow exergy $\\phi$ applies to stored closed-system mass, while flow exergy $\\psi = \\phi + (P - P_0)v$ applies to a flowing stream."
+        },
+        {
+          "id": "EN1T10",
+          "type": "recall",
+          "ask": "Irreversibility ($I$ or $X_{\\text{destroyed}}$)",
+          "reveal": "The wasted work potential caused by irreversibilities during a process, equal to $W_{\\text{rev}} - W_u$ (or $T_0 S_{\\text{gen}}$ by the Gouy-Stodola theorem)."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "EN1C1",
+          "type": "recall",
+          "ask": "Does an adiabatic process ($Q = 0$) automatically mean an isentropic process ($s_2 = s_1$)?",
+          "reveal": "No. Isentropic requires both adiabatic and internally reversible conditions. An adiabatic throttling valve or a real turbine with friction has $Q = 0$ yet generates entropy, so $s_2 > s_1$."
+        },
+        {
+          "id": "EN1C2",
+          "type": "recall",
+          "ask": "Can the entropy of a closed system decrease during a real process without violating the Second Law?",
+          "reveal": "Yes. Cooling a system (rejecting heat) lowers its entropy ($\\Delta S_{\\text{sys}} < 0$). The Second Law requires only that total entropy generation $S_{\\text{gen}} = \\Delta S_{\\text{sys}} + \\Delta S_{\\text{surr}} \\ge 0$."
+        },
+        {
+          "id": "EN1C3",
+          "type": "recall",
+          "ask": "What does the area under a process curve on a $T$-$s$ diagram represent for (a) an internally reversible process and (b) an irreversible process?",
+          "reveal": "(a) For an internally reversible process, $\\int T\\,ds$ equals the heat transfer $q_{\\text{int rev}}$. (b) For an irreversible process, the area has no direct physical meaning as heat transfer because it exceeds actual $q$ by $\\int T\\,\\delta s_{\\text{gen}}$."
+        },
+        {
+          "id": "EN1C4",
+          "type": "recall",
+          "ask": "Why is a constant-volume line steeper than a constant-pressure line passing through the same state on an ideal-gas $T$-$s$ diagram?",
+          "reveal": "From the $T\\,ds$ relations, $(\\partial T/\\partial s)_v = T/c_v$ and $(\\partial T/\\partial s)_P = T/c_p$. Because $c_p = c_v + R > c_v$, we always have $T/c_v > T/c_p$."
+        },
+        {
+          "id": "EN1C5",
+          "type": "recall",
+          "ask": "Why do steam power plants condense steam to liquid before pumping it to boiler pressure instead of compressing vapor directly?",
+          "reveal": "Reversible steady-flow work equals $\\int v\\,dP$, which scales directly with specific volume $v$. Because vapor has roughly $1000\\times$ the specific volume of liquid at low pressure, compressing vapor consumes over $500\\times$ more shaft work."
+        },
+        {
+          "id": "EN1C6",
+          "type": "recall",
+          "ask": "How does entropy cross a control volume boundary, and how much entropy is transferred by shaft or boundary work?",
+          "reveal": "Entropy crosses a boundary only with heat transfer ($Q/T$) and mass flow ($m s$). Work is organized energy transfer and carries zero entropy ($S_{\\text{work}} = 0$)."
+        },
+        {
+          "id": "EN1C7",
+          "type": "recall",
+          "ask": "Why does an electric resistance heater with $100\\%$ First-Law efficiency have a very low Second-Law efficiency (around $3\\text{ to }6\\%$)?",
+          "reveal": "It converts high-grade electrical work (100% exergy) directly into low-temperature room heat, whose exergy fraction is only $1 - T_0/T_H$; a reversible heat pump would deliver $\\text{COP}_{\\text{HP,rev}} = T_H/(T_H - T_0)$ times as much heat per unit work."
+        },
+        {
+          "id": "EN1C8",
+          "type": "recall",
+          "ask": "Why is waste heat $Q_L$ rejected to the environment not the same thing as irreversibility $I$, and can nonflow exergy $\\phi$ ever be negative?",
+          "reveal": "Even a reversible Carnot engine must reject unavailable heat $Q_L = (T_0/T_H)Q_H$ with $I = 0$; irreversibility is only the lost work potential $I = W_{\\text{rev}} - W_u = T_0 S_{\\text{gen}}$. Nonflow exergy $\\phi$ is always $\\ge 0$ (even for cold ice or vacuum), whereas flow exergy $\\psi$ can be negative when $P < P_0$."
+        }
+      ]
+    }
+  ]
+}

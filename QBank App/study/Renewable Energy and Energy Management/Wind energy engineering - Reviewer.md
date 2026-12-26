@@ -3,6 +3,7 @@ type: reviewer
 area: "Power and Industrial Plant Engineering"
 subject: "Renewable Energy and Energy Management"
 topic: "Wind energy engineering"
+drill: re-wind-energy-engineering
 board-subject: PIPE
 tags:
   - renewable-energy-and-energy-management

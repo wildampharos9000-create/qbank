@@ -1,0 +1,726 @@
+{
+  "id": "stat-principle-of-virtual-work-and",
+  "title": "Principle of Virtual Work and Stability",
+  "lesson": "Principle of Virtual Work and Stability",
+  "subject": "Statics of Rigid Bodies",
+  "reviewer": "Principle of Virtual Work and Stability - Reviewer",
+  "solvingGuide": "## Spot it\n- Pin-connected 1-DOF mechanism (linkage, scissors jack, slider-crank, four-bar tray) asking for an unknown force $P$, couple moment $M$, or equilibrium angle $\\theta$.\n- Conservative system (weights and linear springs, no friction) or explicit $V(q)$ asking for equilibrium positions and whether each is stable, unstable, or neutral.\n- Flat-bottomed block or body resting on a fixed rough cylinder or sphere of radius $R$ asking for the critical height for rolling stability.\n\n## 3-Minute Steps\n1. **Virtual work ($\\delta U = 0$):** Draw the FBD of the entire assembled mechanism, drop non-working reactions (fixed pins, smooth normals, internal pin pairs), set a fixed origin, write each working force's position coordinate $s_i(q)$ parallel to its line of action, differentiate $\\delta s_i = (ds_i/dq)\\,\\delta q$, assemble $\\delta U = \\sum F_i\\,\\delta s_i + \\sum M_j\\,\\delta\\theta_j = 0$, cancel $\\delta q$, and solve.\n2. **Scissors / screw jack shortcut:** Write screw span $x = n_x L\\cos\\theta$ and load height $y = n_y L\\sin\\theta$; differentiating gives $F_{\\text{screw}} = (n_y/n_x)P\\cot\\theta$.\n3. **Potential energy and stability:** Set $+y$ upward from a fixed horizontal datum, write $V(q) = \\sum W_i y_i(q) + \\sum \\frac{1}{2}k_j s_j(q)^2$, solve $dV/dq = 0$ for $q_{\\text{eq}}$, and test $d^2V/dq^2$ ($> 0$ stable, $< 0$ unstable; if $= 0$, check higher derivatives).\n4. **Rolling stability on radius $R$:** For a flat-bottomed body with center of gravity at height $h_{\\text{CG}}$ above the contact point, $V''(0) = mg(R - h_{\\text{CG}})$, so stability requires $h_{\\text{CG}} < R$ ($h < 2R$ for a uniform rectangular block).\n\n## Traps\n- Using degrees instead of radians in $M\\,\\delta\\theta$, $s = r\\theta$, or derivatives of trig functions.\n- Double-negating when differentiating $\\cos\\theta$: write $+F\\,\\delta x$ if $\\mathbf{F}$ points along $+x$, and let $\\delta(L\\cos\\theta) = -L\\sin\\theta\\,\\delta\\theta$ supply the minus sign.\n- Forgetting a spring's non-zero unstretched angle $\\theta_0$, or making $V_e = \\frac{1}{2}ks^2$ negative in compression.\n- Declaring equilibrium neutral solely because $d^2V/dq^2 = 0$ without checking higher derivatives.\n- Confusing block height $h$ with center-of-gravity height $h_{\\text{CG}} = h/2$ in curved-surface stability ($h < 2R$, not $h < R$).\n\n## Sanity check\n- Check dead-center limits ($\\theta \\to 0^\\circ$ or $90^\\circ$) to verify your mechanical advantage formula blows up or drops to zero as expected.\n- For a cubic $V(x)$ with two real critical points, one must be a local minimum (stable) and the other a local maximum (unstable).\n- Shifting the horizontal gravitational datum vertically must leave $dV/dq$ and $d^2V/dq^2$ unchanged.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "PVWF1",
+          "type": "recall",
+          "ask": "Differential work $dU$ of a force $\\mathbf{F}$ moving through $d\\mathbf{r}$ at angle $\\theta$",
+          "reveal": "$$dU = \\mathbf{F}\\cdot d\\mathbf{r} = F\\cos\\theta\\,dr$$ with units of $\\text{J}$ ($\\text{N}\\cdot\\text{m}$) in SI or $\\text{ft}\\cdot\\text{lb}$ in FPS."
+        },
+        {
+          "id": "PVWF2",
+          "type": "recall",
+          "ask": "Differential work $dU$ of a couple moment $M$ rotating through $d\\theta$",
+          "reveal": "$$dU = M\\,d\\theta$$ where $M$ is in $\\text{N}\\cdot\\text{m}$ (or $\\text{lb}\\cdot\\text{ft}$) and $d\\theta$ must be in radians."
+        },
+        {
+          "id": "PVWF3",
+          "type": "recall",
+          "ask": "Principle of Virtual Work for a 1-DOF system of connected rigid bodies",
+          "reveal": "$$\\delta U = \\sum F_i\\,\\delta s_i + \\sum M_j\\,\\delta\\theta_j = 0$$ summing only active external forces and couple moments along compatible virtual displacements."
+        },
+        {
+          "id": "PVWF4",
+          "type": "recall",
+          "ask": "Linear elastic spring force $F_s$ in terms of stiffness $k$, current length $l$, and unstretched length $l_0$",
+          "reveal": "$$F_s = k s = k|l - l_0|$$ with $k$ in $\\text{N/m}$ (or $\\text{lb/ft}$) and deformation $s$ in $\\text{m}$ (or $\\text{ft}$)."
+        },
+        {
+          "id": "PVWF5",
+          "type": "recall",
+          "ask": "Screw tension $F_{\\text{screw}}$ for a symmetric scissors jack with $n_x$ horizontal half-spans and $n_y$ vertical tiers supporting load $P$ at link angle $\\theta$",
+          "reveal": "$$F_{\\text{screw}} = \\frac{n_y}{n_x} P\\cot\\theta$$ obtained from $x = n_x L\\cos\\theta$ and $y = n_y L\\sin\\theta$."
+        },
+        {
+          "id": "PVWF6",
+          "type": "recall",
+          "ask": "Work $U_{1\\text{-}2}$ of a body's weight $W$ and of a linear spring ($k$) between positions 1 and 2",
+          "reveal": "Weight ($+y$ upward): $$U_{1\\text{-}2} = -W(y_2 - y_1) = -Wh$$ Linear spring: $$U_{1\\text{-}2} = -\\left(\\frac{1}{2}ks_2^2 - \\frac{1}{2}ks_1^2\\right)$$"
+        },
+        {
+          "id": "PVWF7",
+          "type": "recall",
+          "ask": "Gravitational potential energy $V_g$ and elastic potential energy $V_e$",
+          "reveal": "$$V_g = Wy = mgy \\quad (+y \\text{ upward from datum}), \\qquad V_e = \\frac{1}{2}ks^2 \\ge 0$$"
+        },
+        {
+          "id": "PVWF8",
+          "type": "recall",
+          "ask": "Total potential function $V(q)$ and conservative work-potential relation $U_{1\\text{-}2}$",
+          "reveal": "$$V(q) = V_g(q) + V_e(q), \\qquad U_{1\\text{-}2} = V(q_1) - V(q_2)$$"
+        },
+        {
+          "id": "PVWF9",
+          "type": "recall",
+          "ask": "Potential-energy criterion for static equilibrium of a frictionless 1-DOF conservative system",
+          "reveal": "$$\\frac{dV}{dq} = 0$$ because $\\delta U = -\\delta V = -(dV/dq)\\,\\delta q = 0$ for $\\delta q \\neq 0$."
+        },
+        {
+          "id": "PVWF10",
+          "type": "recall",
+          "ask": "Second-derivative stability criteria at an equilibrium point $q_{\\text{eq}}$",
+          "reveal": "Stable (local minimum): $$\\frac{d^2V}{dq^2} > 0$$ Unstable (local maximum): $$\\frac{d^2V}{dq^2} < 0$$ If $d^2V/dq^2 = 0$, test higher derivatives $d^nV/dq^n$."
+        },
+        {
+          "id": "PVWF11",
+          "type": "recall",
+          "ask": "Higher-order derivative test when $d^2V/dq^2 = 0$ at $q_{\\text{eq}}$",
+          "reveal": "Find the lowest-order nonzero derivative $V^{(n)}(q_{\\text{eq}})$: even $n$ and $V^{(n)} > 0$ is stable; odd $n$, or even $n$ with $V^{(n)} < 0$, is unstable; all derivatives zero ($V = \\text{const}$) is neutral."
+        },
+        {
+          "id": "PVWF12",
+          "type": "recall",
+          "ask": "Rolling stability condition for a flat-bottomed body (center-of-gravity height $h_{\\text{CG}}$ above contact) resting on a fixed rough cylinder or sphere of radius $R$",
+          "reveal": "$$\\left.\\frac{d^2V}{d\\theta^2}\\right|_{\\theta = 0} = mg(R - h_{\\text{CG}}) > 0 \\implies h_{\\text{CG}} < R$$ For a uniform rectangular block of height $h$ ($h_{\\text{CG}} = h/2$), stability requires $h < 2R$."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "PVWP1",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "min": 0.6,
+              "max": 1.6,
+              "step": 0.2
+            },
+            "m": {
+              "min": 5,
+              "max": 25,
+              "step": 1
+            },
+            "F": {
+              "min": 15,
+              "max": 60,
+              "step": 5
+            }
+          },
+          "calc": {
+            "W": "m * 9.81",
+            "tantheta": "W / (2 * F)",
+            "theta": "atan(tantheta) * 180 / pi"
+          },
+          "ensure": [
+            "theta > 15",
+            "theta < 82"
+          ],
+          "stem": "A two-member linkage consists of two identical uniform links $DC$ and $CB$, each of length $L = {{L:1}}\\text{ m}$ and mass $m = {{m}}\\text{ kg}$. Pin $D$ is fixed, pin $C$ joins the two links, and roller $B$ slides on a smooth horizontal guide at the same elevation as $D$ while a rightward horizontal force $F = {{F}}\\text{ N}$ pulls on pin $B$. Let $\\theta$ be the angle of link $DC$ measured clockwise downward from horizontal $DB$ (take $g = 9.81\\text{ m/s}^2$).",
+          "parts": [
+            {
+              "ask": "Find the weight $W$ of each link in $\\text{N}$.",
+              "hint": "$W = mg$",
+              "work": "$W = ({{m}})(9.81) = {{W:2}}\\text{ N}$",
+              "answers": [
+                {
+                  "label": "W",
+                  "value": "W",
+                  "unit": "N",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Using virtual work, find the equilibrium angle $\\theta$ in degrees.",
+              "hint": "$x_B = 2L\\cos\\theta$, $y_w = \\frac{1}{2}L\\sin\\theta$; $\\delta U = 2W\\,\\delta y_w + F\\,\\delta x_B = 0$ gives $\\tan\\theta = W/(2F)$.",
+              "work": "$\\delta U = 2W\\left(\\frac{1}{2}L\\cos\\theta\\,\\delta\\theta\\right) + F(-2L\\sin\\theta\\,\\delta\\theta) = 0 \\implies \\tan\\theta = \\frac{{{W:2}}}{2({{F}})} = {{tantheta:4}} \\implies \\theta = {{theta:2}}^\\circ$",
+              "answers": [
+                {
+                  "label": "theta",
+                  "value": "theta",
+                  "unit": "deg",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PVWP2",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "pick": [
+                0.25,
+                0.3,
+                0.35,
+                0.4,
+                0.45
+              ]
+            },
+            "k": {
+              "min": 3.0,
+              "max": 9.0,
+              "step": 0.5
+            },
+            "theta0": {
+              "pick": [
+                20,
+                25,
+                30,
+                35
+              ]
+            },
+            "theta": {
+              "pick": [
+                45,
+                50,
+                55,
+                60,
+                65,
+                70
+              ]
+            }
+          },
+          "calc": {
+            "s": "a * (sind(theta) - sind(theta0))",
+            "Fs": "k * 1000 * s",
+            "P": "Fs / 3"
+          },
+          "ensure": [
+            "theta > theta0 + 10",
+            "Fs > 50",
+            "P > 20"
+          ],
+          "stem": "In a frictionless scissors linkage with fixed pin $A$ and vertical-shaft collar $G$, each link half-segment has length $a = {{a:2}}\\text{ m}$ so that horizontal coordinates from the vertical shaft are $x_B = a\\sin\\theta$ and $x_D = 3a\\sin\\theta$. A horizontal spring of stiffness $k = {{k:1}}\\text{ kN/m}$ pulls leftward on pin $B$ and is unstretched at $\\theta_0 = {{theta0}}^\\circ$. Link weights are negligible.",
+          "parts": [
+            {
+              "ask": "Find the spring force $F_s$ in $\\text{N}$ when $\\theta = {{theta}}^\\circ$.",
+              "hint": "$s = a(\\sin\\theta - \\sin\\theta_0)$ and $F_s = ks$ with $k$ in $\\text{N/m}$.",
+              "work": "$s = {{a:2}}(\\sin {{theta}}^\\circ - \\sin {{theta0}}^\\circ) = {{s:5}}\\text{ m}$; $F_s = ({{k:1}} \\times 10^3)({{s:5}}) = {{Fs:2}}\\text{ N}$",
+              "answers": [
+                {
+                  "label": "F_s",
+                  "value": "Fs",
+                  "unit": "N",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the rightward horizontal force $P$ at pin $D$ in $\\text{N}$ required for equilibrium at $\\theta = {{theta}}^\\circ$.",
+              "hint": "$\\delta U = -F_s\\,\\delta x_B + P\\,\\delta x_D = 0$ with $\\delta x_D = 3\\,\\delta x_B$.",
+              "work": "$-F_s(a\\cos\\theta\\,\\delta\\theta) + P(3a\\cos\\theta\\,\\delta\\theta) = 0 \\implies P = \\frac{F_s}{3} = \\frac{{{Fs:2}}}{3} = {{P:2}}\\text{ N}$",
+              "answers": [
+                {
+                  "label": "P",
+                  "value": "P",
+                  "unit": "N",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PVWP3",
+          "type": "numeric",
+          "vars": {
+            "m": {
+              "min": 6,
+              "max": 24,
+              "step": 2
+            },
+            "L": {
+              "min": 0.3,
+              "max": 0.8,
+              "step": 0.05
+            },
+            "theta": {
+              "min": 25,
+              "max": 75,
+              "step": 5
+            }
+          },
+          "calc": {
+            "W": "m * 9.81",
+            "M": "W * L * cosd(theta)"
+          },
+          "ensure": [
+            "M > 5"
+          ],
+          "stem": "A box of mass $m = {{m}}\\text{ kg}$ rests on a horizontal tray supported by two parallel equal links $AB$ and $CD$ of length $L = {{L:2}}\\text{ m}$, each pinned to the ground and inclined at $\\theta = {{theta}}^\\circ$ counterclockwise from the horizontal. Neglect link and tray weights (take $g = 9.81\\text{ m/s}^2$).",
+          "parts": [
+            {
+              "ask": "Find the counterclockwise couple moment $M$ in $\\text{N}\\cdot\\text{m}$ applied to link $AB$ needed to hold the tray in equilibrium.",
+              "hint": "The tray translates without rotating, so $y_E = L\\sin\\theta + b$ and $\\delta U = M\\,\\delta\\theta - W\\,\\delta y_E = 0$.",
+              "work": "$W = ({{m}})(9.81) = {{W:2}}\\text{ N}$; $M = WL\\cos\\theta = ({{W:2}})({{L:2}})\\cos {{theta}}^\\circ = {{M:2}}\\text{ N}\\cdot\\text{m}$",
+              "answers": [
+                {
+                  "label": "M",
+                  "value": "M",
+                  "unit": "N*m",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PVWP4",
+          "type": "numeric",
+          "vars": {
+            "r": {
+              "min": 120,
+              "max": 260,
+              "step": 20
+            },
+            "L": {
+              "min": 450,
+              "max": 800,
+              "step": 50
+            },
+            "M": {
+              "min": 40,
+              "max": 120,
+              "step": 5
+            },
+            "theta": {
+              "min": 30,
+              "max": 75,
+              "step": 5
+            }
+          },
+          "calc": {
+            "rm": "r / 1000",
+            "Lm": "L / 1000",
+            "root": "sqrt(Lm^2 - (rm * sind(theta))^2)",
+            "dxdt": "-rm * sind(theta) - (rm^2 * sind(theta) * cosd(theta)) / root",
+            "F": "M / abs(dxdt)"
+          },
+          "ensure": [
+            "L >= 2.2 * r",
+            "abs(dxdt) > 0.05"
+          ],
+          "stem": "A punch press slider-crank mechanism has a flywheel crank $OB$ of radius $r = {{r}}\\text{ mm}$, a connecting rod $AB$ of length $L = {{L}}\\text{ mm}$, and a frictionless horizontally guided ram $R$ at pin $A$ along $+x$ to the right of fixed center $O$. A clockwise torque $M = {{M}}\\text{ N}\\cdot\\text{m}$ acts on the flywheel at crank angle $\\theta = {{theta}}^\\circ$ (measured counterclockwise from $+x$). Neglect member weights.",
+          "parts": [
+            {
+              "ask": "Compute the ram displacement derivative $dx_A/d\\theta$ in $\\text{m/rad}$ (include the sign for $+\\delta\\theta$ counterclockwise).",
+              "hint": "$x_A = r\\cos\\theta + \\sqrt{L^2 - r^2\\sin^2\\theta}$; differentiate with respect to $\\theta$ in meters.",
+              "work": "$\\sqrt{L^2 - r^2\\sin^2\\theta} = {{root:5}}\\text{ m}$; $\\frac{dx_A}{d\\theta} = -({{rm:3}})\\sin {{theta}}^\\circ - \\frac{({{rm:3}})^2\\sin {{theta}}^\\circ\\cos {{theta}}^\\circ}{{{root:5}}} = {{dxdt:5}}\\text{ m/rad}$",
+              "answers": [
+                {
+                  "label": "dx_A/dtheta",
+                  "value": "dxdt",
+                  "unit": "m/rad",
+                  "dp": 5,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Using virtual work, find the leftward horizontal compressive force $F$ in $\\text{N}$ on ram $R$ for equilibrium.",
+              "hint": "$\\delta U = -M\\,\\delta\\theta - F\\,\\delta x_A = 0 \\implies F = M / |dx_A/d\\theta|$.",
+              "work": "$-({{M}})\\,\\delta\\theta - F({{dxdt:5}})\\,\\delta\\theta = 0 \\implies F = \\frac{{{M}}}{|{{dxdt:5}}|} = {{F:2}}\\text{ N}$",
+              "answers": [
+                {
+                  "label": "F",
+                  "value": "F",
+                  "unit": "N",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PVWP5",
+          "type": "numeric",
+          "vars": {
+            "ny": {
+              "pick": [
+                1,
+                2,
+                3
+              ]
+            },
+            "P": {
+              "min": 2.0,
+              "max": 10.0,
+              "step": 0.5
+            },
+            "theta": {
+              "min": 20,
+              "max": 65,
+              "step": 5
+            }
+          },
+          "calc": {
+            "Fscrew": "ny * P / tand(theta)",
+            "MA": "P / Fscrew"
+          },
+          "ensure": [
+            "Fscrew > 0.5"
+          ],
+          "stem": "A symmetric scissors jack has $n_y = {{ny}}$ stacked vertical X-tier(s) of identical links of length $L$ inclined at $\\theta = {{theta}}^\\circ$ to the horizontal. A single horizontal screw spans the base distance $x_B = L\\cos\\theta$ while the top platform at height $y_C = n_y L\\sin\\theta$ carries a vertical downward load $P = {{P:1}}\\text{ kN}$. Neglect link weights and friction.",
+          "parts": [
+            {
+              "ask": "Find the axial tensile force $F_{\\text{screw}}$ in the horizontal screw in $\\text{kN}$.",
+              "hint": "$\\delta U = -F_{\\text{screw}}(-L\\sin\\theta\\,\\delta\\theta) - P(n_y L\\cos\\theta\\,\\delta\\theta) = 0 \\implies F_{\\text{screw}} = n_y P\\cot\\theta$.",
+              "work": "$F_{\\text{screw}} = ({{ny}})({{P:1}})\\cot {{theta}}^\\circ = {{Fscrew:2}}\\text{ kN}$",
+              "answers": [
+                {
+                  "label": "F_screw",
+                  "value": "Fscrew",
+                  "unit": "kN",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the mechanical advantage $P / F_{\\text{screw}}$ at this angle.",
+              "hint": "$\\text{MA} = P / F_{\\text{screw}} = \\tan\\theta / n_y$.",
+              "work": "$\\text{MA} = \\frac{{{P:1}}}{{{Fscrew:2}}} = {{MA:3}}$",
+              "answers": [
+                {
+                  "label": "MA",
+                  "value": "MA",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PVWP6",
+          "type": "numeric",
+          "vars": {
+            "l": {
+              "min": 0.5,
+              "max": 1.2,
+              "step": 0.1
+            },
+            "m": {
+              "min": 6,
+              "max": 18,
+              "step": 2
+            },
+            "k": {
+              "min": 140,
+              "max": 360,
+              "step": 20
+            }
+          },
+          "calc": {
+            "W": "m * 9.81",
+            "cos2": "1 - W / (2 * k * l)",
+            "theta2": "acos(cos2) * 180 / pi",
+            "V2_0": "-W * l / 2",
+            "V2_2": "k * l^2 * (cosd(theta2) - cosd(2 * theta2)) - (W * l / 2) * cosd(theta2)"
+          },
+          "ensure": [
+            "cos2 > 0.15",
+            "cos2 < 0.90",
+            "V2_2 > 2"
+          ],
+          "stem": "A uniform slender link $AB$ of length $l = {{l:1}}\\text{ m}$ and mass $m = {{m}}\\text{ kg}$ has smooth rollers at $A$ (vertical wall) and $B$ (horizontal floor) and is inclined at angle $\\theta$ to the vertical wall. A vertical spring of stiffness $k = {{k}}\\text{ N/m}$ attached to $A$ is unstretched when $\\theta = 0^\\circ$ (link vertical along the wall). Take the datum along the floor and $g = 9.81\\text{ m/s}^2$.",
+          "parts": [
+            {
+              "ask": "Find the non-zero equilibrium angle $\\theta_2$ in degrees on $(0^\\circ, 90^\\circ)$.",
+              "hint": "$V(\\theta) = \\frac{1}{2}kl^2(1 - \\cos\\theta)^2 + W(l/2)\\cos\\theta$; setting $dV/d\\theta = 0$ gives $\\cos\\theta_2 = 1 - W/(2kl)$.",
+              "work": "$W = ({{m}})(9.81) = {{W:2}}\\text{ N}$; $\\cos\\theta_2 = 1 - \\frac{{{W:2}}}{2({{k}})({{l:1}})} = {{cos2:5}} \\implies \\theta_2 = {{theta2:2}}^\\circ$",
+              "answers": [
+                {
+                  "label": "theta_2",
+                  "value": "theta2",
+                  "unit": "deg",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Evaluate $d^2V/d\\theta^2$ in $\\text{J/rad}^2$ at $\\theta_1 = 0^\\circ$ (unstable) and at $\\theta_2$ (stable).",
+              "hint": "$d^2V/d\\theta^2 = kl^2(\\cos\\theta - \\cos 2\\theta) - (Wl/2)\\cos\\theta$.",
+              "work": "At $\\theta_1 = 0^\\circ$: $V''(0) = -\\frac{({{W:2}})({{l:1}})}{2} = {{V2_0:2}}\\text{ J/rad}^2 < 0$. At $\\theta_2 = {{theta2:2}}^\\circ$: $V''(\\theta_2) = {{V2_2:2}}\\text{ J/rad}^2 > 0$.",
+              "answers": [
+                {
+                  "label": "V''(0)",
+                  "value": "V2_0",
+                  "unit": "J/rad^2",
+                  "dp": 2,
+                  "neg": true
+                },
+                {
+                  "label": "V''(theta_2)",
+                  "value": "V2_2",
+                  "unit": "J/rad^2",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PVWP7",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "min": 10,
+              "max": 30,
+              "step": 5
+            },
+            "b": {
+              "min": 5,
+              "max": 25,
+              "step": 5
+            },
+            "c": {
+              "min": 15,
+              "max": 45,
+              "step": 5
+            },
+            "d": {
+              "pick": [
+                5,
+                10,
+                15,
+                20
+              ]
+            }
+          },
+          "calc": {
+            "disc": "4 * b^2 + 12 * a * c",
+            "x1": "(2 * b + sqrt(disc)) / (6 * a)",
+            "x2": "(2 * b - sqrt(disc)) / (6 * a)",
+            "V2_1": "6 * a * x1 - 2 * b",
+            "V2_2": "6 * a * x2 - 2 * b"
+          },
+          "ensure": [
+            "x1 > 0.2",
+            "x2 < -0.15"
+          ],
+          "stem": "The potential energy of a conservative 1-DOF system is $V(x) = ({{a}}x^3 - {{b}}x^2 - {{c}}x - {{d}})\\text{ ft}\\cdot\\text{lb}$, where $x$ is in feet.",
+          "parts": [
+            {
+              "ask": "Find the positive equilibrium position $x_1$ and the negative equilibrium position $x_2$ in $\\text{ft}$.",
+              "hint": "Solve $dV/dx = 3ax^2 - 2bx - c = 0$ with the quadratic formula.",
+              "work": "$dV/dx = 3({{a}})x^2 - 2({{b}})x - {{c}} = 0 \\implies x_1 = {{x1:3}}\\text{ ft}$, $x_2 = {{x2:3}}\\text{ ft}$",
+              "answers": [
+                {
+                  "label": "x_1",
+                  "value": "x1",
+                  "unit": "ft",
+                  "dp": 3
+                },
+                {
+                  "label": "x_2",
+                  "value": "x2",
+                  "unit": "ft",
+                  "dp": 3,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Evaluate $d^2V/dx^2$ in $\\text{lb/ft}$ at $x_1$ (stable) and $x_2$ (unstable).",
+              "hint": "$d^2V/dx^2 = 6ax - 2b$.",
+              "work": "$V''(x_1) = 6({{a}})({{x1:3}}) - 2({{b}}) = {{V2_1:2}}\\text{ lb/ft} > 0$; $V''(x_2) = 6({{a}})({{x2:3}}) - 2({{b}}) = {{V2_2:2}}\\text{ lb/ft} < 0$",
+              "answers": [
+                {
+                  "label": "V''(x_1)",
+                  "value": "V2_1",
+                  "unit": "lb/ft",
+                  "dp": 2
+                },
+                {
+                  "label": "V''(x_2)",
+                  "value": "V2_2",
+                  "unit": "lb/ft",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PVWP8",
+          "type": "numeric",
+          "vars": {
+            "m": {
+              "min": 4,
+              "max": 20,
+              "step": 2
+            },
+            "R": {
+              "min": 0.16,
+              "max": 0.5,
+              "step": 0.02
+            },
+            "h": {
+              "min": 0.2,
+              "max": 1.1,
+              "step": 0.05
+            }
+          },
+          "calc": {
+            "hmax": "2 * R",
+            "V2_0": "m * 9.81 * (R - h / 2)"
+          },
+          "ensure": [
+            "abs(R - h / 2) > 0.03"
+          ],
+          "stem": "A uniform rectangular block of mass $m = {{m}}\\text{ kg}$ and height $h = {{h:2}}\\text{ m}$ rests symmetrically on top of a fixed rough circular half-cylinder of radius $R = {{R:2}}\\text{ m}$ (pure rolling without slipping for small tilt $\\theta$, $g = 9.81\\text{ m/s}^2$).",
+          "parts": [
+            {
+              "ask": "Find the maximum block height $h_{\\max}$ in $\\text{m}$ for stable upright equilibrium.",
+              "hint": "For a uniform block, $h_{\\text{CG}} = h/2 < R \\implies h_{\\max} = 2R$.",
+              "work": "$h_{\\max} = 2R = 2({{R:2}}) = {{hmax:2}}\\text{ m}$",
+              "answers": [
+                {
+                  "label": "h_max",
+                  "value": "hmax",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Evaluate $d^2V/d\\theta^2|_{\\theta = 0}$ in $\\text{J/rad}^2$ for the given block height $h = {{h:2}}\\text{ m}$ (positive means stable, negative means unstable).",
+              "hint": "$V''(0) = mg(R - h/2)$.",
+              "work": "$V''(0) = ({{m}})(9.81)({{R:2}} - {{h:2}}/2) = {{V2_0:2}}\\text{ J/rad}^2$",
+              "answers": [
+                {
+                  "label": "V''(0)",
+                  "value": "V2_0",
+                  "unit": "J/rad^2",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "PVWT1",
+          "type": "recall",
+          "ask": "Work ($dU$)",
+          "reveal": "A scalar equal to the force component along a differential displacement ($F\\cos\\theta\\,dr$) or a couple moment times a differential rotation ($M\\,d\\theta$). Positive when force/moment and displacement share the same sense; negative when they oppose."
+        },
+        {
+          "id": "PVWT2",
+          "type": "recall",
+          "ask": "Virtual displacement ($\\delta\\mathbf{r}$, $\\delta\\theta$)",
+          "reveal": "An imaginary, infinitesimal, geometrically admissible displacement or rotation assumed while a body remains in static equilibrium, taking zero elapsed time."
+        },
+        {
+          "id": "PVWT3",
+          "type": "recall",
+          "ask": "Principle of Virtual Work",
+          "reveal": "A particle, rigid body, or connected system is in static equilibrium when the algebraic sum of virtual work from all external active and reactive forces and couples equals zero ($\\delta U = 0$) for any compatible virtual displacement."
+        },
+        {
+          "id": "PVWT4",
+          "type": "recall",
+          "ask": "Active forces vs. non-working forces",
+          "reveal": "Active forces (weights, external loads, springs) displace along their lines of action and appear in $\\delta U = 0$. Non-working forces (fixed pin reactions, smooth roller/collar normals, frictionless internal pin pairs) do zero net virtual work and drop out."
+        },
+        {
+          "id": "PVWT5",
+          "type": "recall",
+          "ask": "Degree of freedom (DOF) and generalized coordinate ($q$)",
+          "reveal": "DOF is the minimum number of independent generalized coordinates ($q_1, q_2, \\dots$) needed to specify the position of every member in a mechanism uniquely. A 1-DOF mechanism needs only one coordinate $q$."
+        },
+        {
+          "id": "PVWT6",
+          "type": "recall",
+          "ask": "Conservative force",
+          "reveal": "A force whose work between two positions depends only on the initial and final positions, independent of path. Weight and linear elastic springs are conservative; dry friction is non-conservative."
+        },
+        {
+          "id": "PVWT7",
+          "type": "recall",
+          "ask": "Potential function ($V$)",
+          "reveal": "The scalar sum of gravitational potential energy ($V_g$) and elastic potential energy ($V_e$) relative to fixed datums: $V(q) = V_g(q) + V_e(q)$."
+        },
+        {
+          "id": "PVWT8",
+          "type": "recall",
+          "ask": "Stable equilibrium",
+          "reveal": "An equilibrium state at a local minimum of $V(q)$ ($V'' > 0$); a small disturbance raises $V$, and restoring forces tend to return the system toward $q_{\\text{eq}}$."
+        },
+        {
+          "id": "PVWT9",
+          "type": "recall",
+          "ask": "Unstable equilibrium",
+          "reveal": "An equilibrium state at a local maximum (or inflection) of $V(q)$ ($V'' < 0$); a small disturbance lowers $V$, and the system accelerates away from $q_{\\text{eq}}$."
+        },
+        {
+          "id": "PVWT10",
+          "type": "recall",
+          "ask": "Neutral equilibrium",
+          "reveal": "An equilibrium state where $V(q)$ remains constant across a finite neighborhood of $q_{\\text{eq}}$ (all derivatives vanish), so the system stays in equilibrium wherever placed."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "PVWC1",
+          "type": "recall",
+          "ask": "Why do fixed pin reactions, smooth roller normal forces, and internal frictionless pin forces drop out of $\\delta U = 0$?",
+          "reveal": "Fixed pins have $\\delta\\mathbf{r} = \\mathbf{0}$, smooth normals act perpendicular to the allowed displacement ($\\cos 90^\\circ = 0$), and internal pin forces occur in equal, opposite, collinear pairs undergoing identical joint displacement so their virtual works cancel."
+        },
+        {
+          "id": "PVWC2",
+          "type": "recall",
+          "ask": "Why must angular displacements $d\\theta$ and $\\delta\\theta$ always be inserted in radians rather than degrees?",
+          "reveal": "Because arc length $ds = r\\,d\\theta$ and trig derivatives $d(\\sin\\theta)/d\\theta = \\cos\\theta$ hold only in radians; using degrees inflates $M\\,\\delta\\theta$ or $s = r\\theta$ by a factor of $180/\\pi \\approx 57.3$."
+        },
+        {
+          "id": "PVWC3",
+          "type": "recall",
+          "ask": "Why must every position coordinate $s_i$ be measured from a fixed origin rather than a moving pin?",
+          "reveal": "Virtual work uses the absolute displacement of each force's point of application; measuring from a moving pin omits the pin's own virtual displacement and yields the wrong equation."
+        },
+        {
+          "id": "PVWC4",
+          "type": "recall",
+          "ask": "Is elastic potential energy $V_e = \\frac{1}{2}ks^2$ positive or negative when a linear spring is compressed ($s < 0$)?",
+          "reveal": "Always positive ($V_e \\ge 0$): squaring $s$ makes $V_e$ positive for both tension and compression because the restoring force does positive work as the spring returns to $s = 0$."
+        },
+        {
+          "id": "PVWC5",
+          "type": "recall",
+          "ask": "How does moving the horizontal gravitational datum $10\\text{ m}$ downward affect $q_{\\text{eq}}$ and $d^2V/dq^2$?",
+          "reveal": "Neither changes: lowering the datum by $h_0$ adds a constant $+Wh_0$ to $V(q)$, which vanishes when taking $dV/dq$ and $d^2V/dq^2$."
+        },
+        {
+          "id": "PVWC6",
+          "type": "recall",
+          "ask": "If $dV/dq = 0$ and $d^2V/dq^2 = 0$ at $x = 0$ for $V(x) = 3x^4$, is the equilibrium neutral?",
+          "reveal": "No: $V'''(0) = 0$ and $V^{(4)}(0) = 72 > 0$. Because the first nonzero derivative has even order ($n = 4$) and is positive, $x = 0$ is a strict minimum and therefore stable."
+        },
+        {
+          "id": "PVWC7",
+          "type": "recall",
+          "ask": "Can you fold dry sliding friction into a potential function $V(q)$ when analyzing a slider-crank mechanism?",
+          "reveal": "No: dry friction is non-conservative because its work depends on path length and dissipates energy as heat; you must use $\\delta U = 0$ directly with friction included as $-\\mu_s N|\\delta s|$."
+        },
+        {
+          "id": "PVWC8",
+          "type": "recall",
+          "ask": "When a single spring connects two moving pins $D$ and $E$, should you count $\\frac{1}{2}ks^2$ once or twice in $V_e$?",
+          "reveal": "Once: the spring exerts equal and opposite forces $F_s$ on $D$ and $E$ whose combined virtual work equals $-F_s\\,\\delta(x_E - x_D) = -\\delta\\left(\\frac{1}{2}ks^2\\right)$, corresponding to a single $V_e = \\frac{1}{2}k(l - l_0)^2$ term."
+        }
+      ]
+    }
+  ]
+}

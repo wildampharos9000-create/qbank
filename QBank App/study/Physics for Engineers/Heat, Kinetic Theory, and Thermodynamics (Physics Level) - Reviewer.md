@@ -3,6 +3,7 @@ type: reviewer
 area: "Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)"
 subject: Physics for Engineers
 topic: "Heat, kinetic theory & thermodynamics (physics level)"
+drill: phys-heat-kinetic-theory-and
 board-subject: MESL
 tags:
   - physics-for-engineers

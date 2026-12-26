@@ -3,6 +3,7 @@ type: reviewer
 area: "Machine Design, Materials and Shop Practice"
 subject: Mechatronics Engineering
 topic: "Digital logic, microcontrollers & PLCs"
+drill: mech-digital-logic-microcontrollers-and
 board-subject: MD
 tags:
   - mechatronics-engineering

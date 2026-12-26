@@ -3,6 +3,7 @@ type: reviewer
 area: "Machine Design, Materials and Shop Practice"
 subject: Vibration Engineering
 topic: "Vibrations"
+drill: vib-vibrations
 board-subject: MD
 tags:
   - vibration-engineering

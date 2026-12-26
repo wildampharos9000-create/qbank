@@ -1,0 +1,1053 @@
+{
+  "id": "ht-extended-surfaces-fins-and",
+  "title": "Extended Surfaces (Fins) and Transient Conduction (Biot and Heisler)",
+  "lesson": "Extended Surfaces (Fins) and Transient Conduction (Biot and Heisler)",
+  "subject": "Heat Transfer",
+  "reviewer": "Extended Surfaces (Fins) and Transient Conduction (Biot and Heisler) - Reviewer",
+  "solvingGuide": "## Spot it\nClassify the problem into one of four setups: straight/pin/annular fin heat loss and efficiency, lumped-capacitance heating or cooling ($\\text{Bi} \\le 0.1$), spatial transient conduction with one-term equations or Heisler charts ($\\text{Bi} > 0.1, \\text{Fo} > 0.2$), or semi-infinite solid / 2-D product superposition.\n\n## 3-Minute Steps\n1. **Fins:** Convert $L, t, D$ to meters. Compute $m = \\sqrt{2h/(kt)}$ (plate) or $\\sqrt{4h/(kD)}$ (pin), and $L_c = L + t/2$ (plate) or $L + D/4$ (pin). Use $\\dot{Q}_{\\text{fin}} = M\\tanh(mL_c)$ (or $M$ if $mL \\ge 5$) and $\\eta_{\\text{fin}} = \\tanh(mL_c)/(mL_c)$. For arrays, sum $N\\dot{Q}_{\\text{fin}} + h A_{\\text{unfin}}(T_b - T_\\infty)$.\n2. **Lumped capacitance:** Compute $L_c = V/A_s$ ($L$ slab half-thickness, $r_0/2$ cylinder, $r_0/3$ sphere) and check $\\text{Bi} = hL_c/k \\le 0.1$. Keep $c_p$ in $\\text{J/(kg}\\cdot\\text{K)}$ inside $b = h/(\\rho c_p L_c)$, then solve $(T - T_\\infty)/(T_i - T_\\infty) = e^{-bt}$ and $Q = m c_p (T_i - T)$.\n3. **One-term / Heisler:** Switch to half-thickness $L$ (wall) or full outer radius $r_0$ (cylinder/sphere). Check $\\text{Fo} = \\alpha t / L^2 > 0.2$, evaluate $\\theta_0 = A_1 e^{-\\lambda_1^2 \\text{Fo}}$ with $\\lambda_1$ in radians, multiply by $\\cos(\\lambda_1 x/L)$ or $J_0(\\lambda_1 r/r_0)$ for off-center points, and recover $T = T_\\infty + \\theta(T_i - T_\\infty)$.\n4. **Semi-infinite and 2-D products:** Use $(T - T_i)/(T_s - T_i) = \\text{erfc}(\\eta)$ with $x = 2\\eta\\sqrt{\\alpha t}$ for thick media. For short cylinders or bars, multiply dimensionless ratios $\\theta_{\\text{2D}} = \\theta_1 \\theta_2$ and combine heat via $(Q/Q_{\\max})_{\\text{2D}} = (Q/Q_{\\max})_1 + (Q/Q_{\\max})_2[1 - (Q/Q_{\\max})_1]$.\n\n## Traps\n- Mixing $c_p$ in $\\text{kJ/(kg}\\cdot\\text{K)}$ with $h$ in $\\text{W/(m}^2\\cdot\\text{K)}$ (off by $1000$).\n- Using $L_c = V/A_s$ in Heisler charts or using $r_0$ in lumped capacitance; using full slab thickness $2L$ instead of $L$.\n- Entering Heisler charts with $\\text{Bi}$ instead of $1/\\text{Bi}$, or leaving the calculator in degree mode for $\\lambda_1$.\n- Confusing fin efficiency $\\eta_{\\text{fin}}$ (uses $A_{\\text{fin}}$) with effectiveness $\\varepsilon_{\\text{fin}}$ (uses $A_b$), or using $D/2$ instead of $D/4$ for pin-fin $L_c$.\n- Setting $\\theta/\\theta_i = 0.99$ instead of $0.01$ for $99\\%$ temperature response, or multiplying raw $T$ instead of dimensionless $\\theta$ in 2-D problems.\n\n## Sanity check\n- $0 < \\eta_{\\text{fin}} \\le 1$; practical metallic fins in air have $\\varepsilon_{\\text{fin}} \\ge 2$.\n- Every $\\theta$ and $Q/Q_{\\max}$ stays strictly between $0$ and $1$; during cooling, $T_i > T_0 > T_s > T_\\infty$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "FTHF1",
+          "type": "recall",
+          "ask": "One-dimensional steady fin differential equation and fin parameter $m$ for constant cross-section $A_c$ and perimeter $p$",
+          "reveal": "$$\\frac{d^2\\theta}{dx^2} - m^2\\theta = 0, \\qquad m = \\sqrt{\\frac{hp}{k A_c}}$$ where $\\theta(x) = T(x) - T_\\infty$ (${}^\\circ\\text{C}$ or $\\text{K}$) and $m$ has units of $\\text{m}^{-1}$."
+        },
+        {
+          "id": "FTHF2",
+          "type": "recall",
+          "ask": "Fin parameter $m$ and corrected fin length $L_c$ for a thin rectangular plate fin ($w \\gg t$) and a circular pin fin (diameter $D$)",
+          "reveal": "General: $L_c = L + A_c/p$. Plate fin: $$m = \\sqrt{\\frac{2h}{kt}}, \\quad L_c = L + \\frac{t}{2}$$ Pin fin: $$m = \\sqrt{\\frac{4h}{kD}}, \\quad L_c = L + \\frac{D}{4}$$ with $L, t, D$ in m."
+        },
+        {
+          "id": "FTHF3",
+          "type": "recall",
+          "ask": "Temperature profile $\\theta(x)/\\theta_b$ and heat transfer rate $\\dot{Q}_{\\text{fin}}$ for an infinitely long fin ($mL \\ge 5$) and an adiabatic or corrected-tip fin",
+          "reveal": "With $M = \\sqrt{hpkA_c}\\,(T_b - T_\\infty) = kA_c m\\theta_b$: Long fin: $\\theta/\\theta_b = e^{-mx}$, $\\dot{Q}_{\\text{fin}} = M$. Adiabatic / corrected tip: $$\\frac{\\theta(x)}{\\theta_b} = \\frac{\\cosh[m(L_c - x)]}{\\cosh(mL_c)}, \\qquad \\dot{Q}_{\\text{fin}} = M\\tanh(mL_c)$$"
+        },
+        {
+          "id": "FTHF4",
+          "type": "recall",
+          "ask": "Exact heat transfer rate $\\dot{Q}_{\\text{fin}}$ for (a) a convective-tip fin and (b) a specified tip temperature $\\theta_L = T_L - T_\\infty$",
+          "reveal": "Convective tip: $$\\dot{Q}_{\\text{fin}} = M\\,\\frac{\\sinh(mL) + (h/mk)\\cosh(mL)}{\\cosh(mL) + (h/mk)\\sinh(mL)}$$ Specified tip: $$\\dot{Q}_{\\text{fin}} = M\\,\\frac{\\cosh(mL) - \\theta_L/\\theta_b}{\\sinh(mL)}$$"
+        },
+        {
+          "id": "FTHF5",
+          "type": "recall",
+          "ask": "General definition of fin efficiency $\\eta_{\\text{fin}}$ and its closed form for a uniform cross-section fin",
+          "reveal": "$$\\eta_{\\text{fin}} = \\frac{\\dot{Q}_{\\text{fin}}}{h A_{\\text{fin}}(T_b - T_\\infty)} = \\frac{\\tanh(mL_c)}{mL_c}\\text{ (uniform }A_c\\text{)}$$ Dimensionless, with $0 < \\eta_{\\text{fin}} \\le 1$."
+        },
+        {
+          "id": "FTHF6",
+          "type": "recall",
+          "ask": "Fin effectiveness $\\varepsilon_{\\text{fin}}$ in terms of $\\dot{Q}_{\\text{fin}}$, in terms of $\\eta_{\\text{fin}}$, and for an infinitely long fin",
+          "reveal": "$$\\varepsilon_{\\text{fin}} = \\frac{\\dot{Q}_{\\text{fin}}}{h A_b(T_b - T_\\infty)} = \\frac{A_{\\text{fin}}}{A_b}\\eta_{\\text{fin}}, \\qquad \\varepsilon_{\\text{fin,long}} = \\sqrt{\\frac{kp}{h A_c}}$$ where $A_b$ is the bare base area."
+        },
+        {
+          "id": "FTHF7",
+          "type": "recall",
+          "ask": "Overall surface efficiency $\\eta_o$ and equivalent thermal resistance $R_{t,o}$ of a finned array",
+          "reveal": "$$\\eta_o = 1 - \\frac{A_{\\text{fin,total}}}{A_{\\text{total}}}(1 - \\eta_{\\text{fin}}), \\qquad R_{t,o} = \\frac{1}{\\eta_o h A_{\\text{total}}}$$ with $\\dot{Q}_{\\text{total}} = \\eta_o h A_{\\text{total}}(T_b - T_\\infty)$ in W and $R_{t,o}$ in K/W."
+        },
+        {
+          "id": "FTHF8",
+          "type": "recall",
+          "ask": "Thermal diffusivity $\\alpha$ and the transient heat diffusion equation without heat generation",
+          "reveal": "$$\\nabla^2 T = \\frac{1}{\\alpha}\\frac{\\partial T}{\\partial t}, \\qquad \\alpha = \\frac{k}{\\rho c_p}$$ with $\\alpha$ in $\\text{m}^2/\\text{s}$, $k$ in $\\text{W/(m}\\cdot\\text{K)}$, $\\rho$ in $\\text{kg/m}^3$, and $c_p$ in $\\text{J/(kg}\\cdot\\text{K)}$."
+        },
+        {
+          "id": "FTHF9",
+          "type": "recall",
+          "ask": "Biot number $\\text{Bi}$ for lumped capacitance and characteristic length $L_c = V/A_s$ for a plane wall ($2L$), long cylinder ($r_0$), sphere ($r_0$), and cube ($a$)",
+          "reveal": "$$\\text{Bi} = \\frac{h L_c}{k_{\\text{solid}}} \\le 0.1, \\qquad L_c = \\frac{V}{A_s}$$ Plane wall: $L_c = L$; long cylinder: $L_c = r_0/2 = D/4$; sphere: $L_c = r_0/3 = D/6$; cube: $L_c = a/6$."
+        },
+        {
+          "id": "FTHF10",
+          "type": "recall",
+          "ask": "Lumped-capacitance temperature response, decay constant $b$, thermal time constant $\\tau$, and cumulative heat transfer $Q(t)$",
+          "reveal": "$$\\frac{T(t) - T_\\infty}{T_i - T_\\infty} = e^{-bt} = e^{-t/\\tau}, \\qquad b = \\frac{h A_s}{\\rho V c_p} = \\frac{h}{\\rho c_p L_c}, \\qquad \\tau = \\frac{1}{b} = R_{\\text{conv}} C_{\\text{th}}$$ $$Q(t) = m c_p [T(t) - T_i] = Q_{\\max}(1 - e^{-bt})$$"
+        },
+        {
+          "id": "FTHF11",
+          "type": "recall",
+          "ask": "Fourier number $\\text{Fo}$ and one-term transient solution ($\\text{Fo} > 0.2$) for centerline temperature $\\theta_0$, off-center ratio, and $Q/Q_{\\max}$",
+          "reveal": "$$\\text{Fo} = \\frac{\\alpha t}{L^2}\\text{ (wall) or }\\frac{\\alpha t}{r_0^2}\\text{ (cyl/sph)}, \\qquad \\theta_0 = A_1 e^{-\\lambda_1^2 \\text{Fo}}$$ Multiply $\\theta_0$ by $\\cos(\\lambda_1 x/L)$ (wall), $J_0(\\lambda_1 r/r_0)$ (cyl), or $\\sin(\\lambda_1 r/r_0)/(\\lambda_1 r/r_0)$ (sphere), with $\\lambda_1$ in radians. Wall $Q/Q_{\\max} = 1 - \\theta_0(\\sin\\lambda_1)/\\lambda_1$; cylinder $1 - 2\\theta_0 J_1(\\lambda_1)/\\lambda_1$."
+        },
+        {
+          "id": "FTHF12",
+          "type": "recall",
+          "ask": "Semi-infinite solid constant-$T_s$ solution with surface heat flux $q''_s(t)$, plus 2-D product superposition for $\\theta_{\\text{2D}}$ and $(Q/Q_{\\max})_{\\text{2D}}$",
+          "reveal": "Semi-infinite: $$\\frac{T(x,t) - T_s}{T_i - T_s} = \\text{erf}\\!\\left(\\frac{x}{2\\sqrt{\\alpha t}}\\right), \\qquad q''_s(t) = \\frac{k(T_s - T_i)}{\\sqrt{\\pi \\alpha t}}$$ 2-D product: $$\\theta_{\\text{2D}} = \\theta_1 \\theta_2, \\qquad \\left(\\frac{Q}{Q_{\\max}}\\right)_{\\text{2D}} = \\left(\\frac{Q}{Q_{\\max}}\\right)_1 + \\left(\\frac{Q}{Q_{\\max}}\\right)_2\\left[1 - \\left(\\frac{Q}{Q_{\\max}}\\right)_1\\right]$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "FTHP1",
+          "type": "numeric",
+          "vars": {
+            "k": {
+              "pick": [
+                110,
+                160,
+                180,
+                200,
+                237,
+                385
+              ]
+            },
+            "t_mm": {
+              "min": 2.0,
+              "max": 6.0,
+              "step": 0.5
+            },
+            "L_cm": {
+              "min": 5.0,
+              "max": 12.0,
+              "step": 0.5
+            },
+            "Tb": {
+              "min": 160,
+              "max": 320,
+              "step": 10
+            },
+            "Tinf": {
+              "min": 25,
+              "max": 60,
+              "step": 5
+            },
+            "h": {
+              "min": 10,
+              "max": 45,
+              "step": 5
+            }
+          },
+          "calc": {
+            "t": "t_mm / 1000",
+            "L": "L_cm / 100",
+            "Lc": "L + t / 2",
+            "m": "sqrt(2 * h / (k * t))",
+            "mLc": "m * Lc",
+            "tanh_mLc": "(exp(2 * mLc) - 1) / (exp(2 * mLc) + 1)",
+            "M": "k * t * m * (Tb - Tinf)",
+            "Qfin": "M * tanh_mLc",
+            "eta_pct": "100 * tanh_mLc / mLc"
+          },
+          "ensure": [
+            "mLc > 0.15",
+            "mLc < 2.5",
+            "Qfin > 50",
+            "Qfin < 5000"
+          ],
+          "stem": "A straight rectangular metal fin ($k = {{k}}\\text{ W/(m}\\cdot{}^\\circ\\text{C)}$) of thickness $t = {{t_mm:1}}\\text{ mm}$ and length $L = {{L_cm:1}}\\text{ cm}$ protrudes from a wall held at $T_b = {{Tb}}^\\circ\\text{C}$ into air at $T_\\infty = {{Tinf}}^\\circ\\text{C}$ with $h = {{h}}\\text{ W/(m}^2\\cdot{}^\\circ\\text{C)}$. Use the corrected-length method for a unit fin depth ($w = 1.0\\text{ m}$, $w \\gg t$).",
+          "parts": [
+            {
+              "ask": "Find the corrected fin length $L_c$ in m and the fin parameter $m$ in $\\text{m}^{-1}$.",
+              "hint": "$L_c = L + t/2$ and $m = \\sqrt{2h/(kt)}$ with $L$ and $t$ in meters.",
+              "work": "$L_c = {{L:4}} + {{t:4}}/2 = {{Lc:4}}\\text{ m}$; $m = \\sqrt{2({{h}})/(({{k}})({{t:4}}))} = {{m:3}}\\text{ m}^{-1}$",
+              "answers": [
+                {
+                  "label": "Lc",
+                  "value": "Lc",
+                  "unit": "m",
+                  "dp": 4
+                },
+                {
+                  "label": "m",
+                  "value": "m",
+                  "unit": "m^-1",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the steady heat loss per meter of fin depth $\\dot{Q}_{\\text{fin}}$ in W/m and the fin efficiency $\\eta_{\\text{fin}}$ in %.",
+              "hint": "$M = k A_c m (T_b - T_\\infty)$, $\\dot{Q}_{\\text{fin}} = M\\tanh(mL_c)$, and $\\eta_{\\text{fin}} = \\tanh(mL_c)/(mL_c)$.",
+              "work": "$mL_c = {{mLc:4}}$, $M = {{M:2}}\\text{ W/m}$, $\\dot{Q}_{\\text{fin}} = {{M:2}} \\times {{tanh_mLc:5}} = {{Qfin:1}}\\text{ W/m}$, $\\eta_{\\text{fin}} = {{eta_pct:1}}\\%$",
+              "answers": [
+                {
+                  "label": "Q_fin",
+                  "value": "Qfin",
+                  "unit": "W/m",
+                  "dp": 1
+                },
+                {
+                  "label": "eta_fin",
+                  "value": "eta_pct",
+                  "unit": "%",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FTHP2",
+          "type": "numeric",
+          "vars": {
+            "D1_cm": {
+              "min": 2.5,
+              "max": 6.0,
+              "step": 0.5
+            },
+            "D2_add_cm": {
+              "min": 2.0,
+              "max": 5.0,
+              "step": 0.5
+            },
+            "t_mm": {
+              "pick": [
+                1.5,
+                2.0,
+                2.5,
+                3.0
+              ]
+            },
+            "S_mm": {
+              "pick": [
+                2.5,
+                3.0,
+                4.0,
+                5.0
+              ]
+            },
+            "eta_fin": {
+              "min": 0.78,
+              "max": 0.97,
+              "step": 0.01
+            },
+            "Tb": {
+              "min": 100,
+              "max": 180,
+              "step": 10
+            },
+            "Tinf": {
+              "min": 20,
+              "max": 40,
+              "step": 5
+            },
+            "h": {
+              "min": 35,
+              "max": 85,
+              "step": 5
+            }
+          },
+          "calc": {
+            "D1": "D1_cm / 100",
+            "D2_cm": "D1_cm + D2_add_cm",
+            "D2": "D2_cm / 100",
+            "r1": "D1 / 2",
+            "r2": "D2 / 2",
+            "t": "t_mm / 1000",
+            "S": "S_mm / 1000",
+            "r2c": "r2 + t / 2",
+            "n": "1 / (t + S)",
+            "A_bare": "pi * D1",
+            "Q_bare": "h * A_bare * (Tb - Tinf)",
+            "A_fin": "2 * pi * (r2c^2 - r1^2)",
+            "Q_one_fin": "eta_fin * h * A_fin * (Tb - Tinf)",
+            "A_unfin": "pi * D1 * S",
+            "Q_one_unfin": "h * A_unfin * (Tb - Tinf)",
+            "Q_total": "n * (Q_one_fin + Q_one_unfin)",
+            "dQ_inc": "Q_total - Q_bare",
+            "eps_overall": "Q_total / Q_bare"
+          },
+          "ensure": [
+            "eps_overall > 2.5",
+            "eps_overall < 25",
+            "dQ_inc > 500"
+          ],
+          "stem": "A steam pipe of outer diameter $D_1 = {{D1_cm:1}}\\text{ cm}$ has wall temperature $T_b = {{Tb}}^\\circ\\text{C}$ in air at $T_\\infty = {{Tinf}}^\\circ\\text{C}$ ($h = {{h}}\\text{ W/(m}^2\\cdot{}^\\circ\\text{C)}$). Circular annular fins of outer diameter $D_2 = {{D2_cm:1}}\\text{ cm}$ and thickness $t = {{t_mm:1}}\\text{ mm}$ are mounted with clear spacing $S = {{S_mm:1}}\\text{ mm}$ ($n = {{n:1}}\\text{ fins/m}$). From the annular fin chart, $\\eta_{\\text{fin}} = {{eta_fin:2}}$.",
+          "parts": [
+            {
+              "ask": "Find the bare-pipe heat loss $\\dot{Q}_{\\text{no fin}}$ and the total finned-pipe heat loss $\\dot{Q}_{\\text{total}}$ per meter of pipe in W/m.",
+              "hint": "$A_{\\text{fin}} = 2\\pi(r_{2c}^2 - r_1^2)$ with $r_{2c} = r_2 + t/2$, $A_{\\text{unfin}} = \\pi D_1 S$, and $\\dot{Q}_{\\text{total}} = n(\\dot{Q}_{\\text{fin}} + \\dot{Q}_{\\text{unfin}})$.",
+              "work": "$\\dot{Q}_{\\text{no fin}} = {{h}}(\\pi)({{D1:3}})({{Tb}} - {{Tinf}}) = {{Q_bare:1}}\\text{ W/m}$; $\\dot{Q}_{\\text{fin}} = {{Q_one_fin:2}}\\text{ W}$, $\\dot{Q}_{\\text{unfin}} = {{Q_one_unfin:2}}\\text{ W}$, $\\dot{Q}_{\\text{total}} = {{n:1}}({{Q_one_fin:2}} + {{Q_one_unfin:2}}) = {{Q_total:1}}\\text{ W/m}$",
+              "answers": [
+                {
+                  "label": "Q_no_fin",
+                  "value": "Q_bare",
+                  "unit": "W/m",
+                  "dp": 1
+                },
+                {
+                  "label": "Q_total",
+                  "value": "Q_total",
+                  "unit": "W/m",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the heat-transfer increase $\\Delta\\dot{Q}$ in W/m and the overall finned-tube effectiveness $\\varepsilon_{\\text{fin,overall}}$.",
+              "hint": "$\\Delta\\dot{Q} = \\dot{Q}_{\\text{total}} - \\dot{Q}_{\\text{no fin}}$ and $\\varepsilon_{\\text{fin,overall}} = \\dot{Q}_{\\text{total}} / \\dot{Q}_{\\text{no fin}}$.",
+              "work": "$\\Delta\\dot{Q} = {{Q_total:1}} - {{Q_bare:1}} = {{dQ_inc:1}}\\text{ W/m}$; $\\varepsilon_{\\text{fin,overall}} = {{Q_total:1}}/{{Q_bare:1}} = {{eps_overall:2}}$",
+              "answers": [
+                {
+                  "label": "dQ_increase",
+                  "value": "dQ_inc",
+                  "unit": "W/m",
+                  "dp": 1
+                },
+                {
+                  "label": "eps_overall",
+                  "value": "eps_overall",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FTHP3",
+          "type": "numeric",
+          "vars": {
+            "D_mm": {
+              "min": 0.6,
+              "max": 3.0,
+              "step": 0.2
+            },
+            "k": {
+              "pick": [
+                25,
+                35,
+                45,
+                60,
+                80
+              ]
+            },
+            "rho": {
+              "pick": [
+                7800,
+                8200,
+                8500,
+                8900
+              ]
+            },
+            "cp": {
+              "pick": [
+                320,
+                380,
+                420,
+                460
+              ]
+            },
+            "h": {
+              "min": 100,
+              "max": 360,
+              "step": 20
+            },
+            "f_pct": {
+              "pick": [
+                90,
+                95,
+                98,
+                99
+              ]
+            }
+          },
+          "calc": {
+            "D": "D_mm / 1000",
+            "Lc": "D / 6",
+            "Bi": "h * Lc / k",
+            "b": "h / (rho * cp * Lc)",
+            "tau": "1 / b",
+            "rem": "1 - f_pct / 100",
+            "t_resp": "-ln(rem) / b"
+          },
+          "ensure": [
+            "Bi <= 0.05",
+            "tau > 0.3",
+            "t_resp < 200"
+          ],
+          "stem": "A spherical thermocouple junction of diameter $D = {{D_mm:1}}\\text{ mm}$ ($k = {{k}}\\text{ W/(m}\\cdot{}^\\circ\\text{C)}$, $\\rho = {{rho}}\\text{ kg/m}^3$, $c_p = {{cp}}\\text{ J/(kg}\\cdot{}^\\circ\\text{C)}$) measures a gas stream with convection coefficient $h = {{h}}\\text{ W/(m}^2\\cdot{}^\\circ\\text{C)}$.",
+          "parts": [
+            {
+              "ask": "Find the Biot number $\\text{Bi}$ (confirming $\\text{Bi} \\le 0.1$) and the thermal time constant $\\tau$ in s.",
+              "hint": "For a sphere, $L_c = D/6$, $\\text{Bi} = hL_c/k$, and $\\tau = \\rho c_p L_c / h$.",
+              "work": "$L_c = {{D:5}}/6 = {{Lc:6}}\\text{ m}$; $\\text{Bi} = ({{h}})({{Lc:6}})/{{k}} = {{Bi:5}}$; $\\tau = ({{rho}})({{cp}})({{Lc:6}})/{{h}} = {{tau:2}}\\text{ s}$",
+              "answers": [
+                {
+                  "label": "Bi",
+                  "value": "Bi",
+                  "unit": "",
+                  "dp": 5
+                },
+                {
+                  "label": "tau",
+                  "value": "tau",
+                  "unit": "s",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Determine the time $t$ in s required for the thermocouple to register ${{f_pct}}\\%$ of the initial temperature difference.",
+              "hint": "Reaching ${{f_pct}}\\%$ leaves $\\theta/\\theta_i = {{rem:2}}$ remaining, so $t = -\\tau\\ln({{rem:2}})$.",
+              "work": "$t = -({{tau:3}})\\ln({{rem:2}}) = {{t_resp:2}}\\text{ s}$",
+              "answers": [
+                {
+                  "label": "t",
+                  "value": "t_resp",
+                  "unit": "s",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FTHP4",
+          "type": "numeric",
+          "vars": {
+            "D_cm": {
+              "min": 2.5,
+              "max": 8.0,
+              "step": 0.5
+            },
+            "k": {
+              "pick": [
+                35,
+                45,
+                60,
+                110,
+                200
+              ]
+            },
+            "rho": {
+              "pick": [
+                2700,
+                7800,
+                8530,
+                8930
+              ]
+            },
+            "cp": {
+              "pick": [
+                380,
+                460,
+                500,
+                900
+              ]
+            },
+            "Ti": {
+              "min": 300,
+              "max": 600,
+              "step": 25
+            },
+            "Tinf": {
+              "min": 30,
+              "max": 120,
+              "step": 10
+            },
+            "Tf": {
+              "min": 140,
+              "max": 260,
+              "step": 10
+            },
+            "h": {
+              "min": 10,
+              "max": 40,
+              "step": 5
+            }
+          },
+          "calc": {
+            "r0": "D_cm / 200",
+            "Lc": "r0 / 3",
+            "Bi": "h * Lc / k",
+            "b": "h / (rho * cp * Lc)",
+            "theta": "(Tf - Tinf) / (Ti - Tinf)",
+            "t_s": "-ln(theta) / b",
+            "t_min": "t_s / 60",
+            "m": "rho * (4 / 3) * pi * r0^3",
+            "Q_kJ": "m * (cp / 1000) * (Ti - Tf)"
+          },
+          "ensure": [
+            "Bi <= 0.08",
+            "Tf > Tinf + 25",
+            "Ti > Tf + 50",
+            "t_min > 5",
+            "t_min < 300"
+          ],
+          "stem": "A solid metal sphere of diameter $D = {{D_cm:1}}\\text{ cm}$ ($k = {{k}}\\text{ W/(m}\\cdot{}^\\circ\\text{C)}$, $\\rho = {{rho}}\\text{ kg/m}^3$, $c_p = {{cp}}\\text{ J/(kg}\\cdot{}^\\circ\\text{C)}$) initially at $T_i = {{Ti}}^\\circ\\text{C}$ is suddenly placed in an air stream at $T_\\infty = {{Tinf}}^\\circ\\text{C}$ with $h = {{h}}\\text{ W/(m}^2\\cdot{}^\\circ\\text{C)}$.",
+          "parts": [
+            {
+              "ask": "Verify lumped capacitance ($\\text{Bi} \\le 0.1$) and find the cooling time $t$ in minutes required to reach $T = {{Tf}}^\\circ\\text{C}$.",
+              "hint": "$L_c = r_0/3$, $b = h/(\\rho c_p L_c)$ with $c_p$ in $\\text{J/(kg}\\cdot{}^\\circ\\text{C)}$, and $t = -(1/b)\\ln[(T - T_\\infty)/(T_i - T_\\infty)]$.",
+              "work": "$\\text{Bi} = {{Bi:5}} \\le 0.1$; $b = {{b:6}}\\text{ s}^{-1}$; $\\theta = ({{Tf}} - {{Tinf}})/({{Ti}} - {{Tinf}}) = {{theta:5}}$; $t = {{t_s:1}}\\text{ s} = {{t_min:1}}\\text{ min}$",
+              "answers": [
+                {
+                  "label": "t",
+                  "value": "t_min",
+                  "unit": "min",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Calculate the total heat removed $Q$ in kJ during this cooling period.",
+              "hint": "$m = \\rho (4/3)\\pi r_0^3$ and $Q = m c_p (T_i - T)$ (converting J to kJ).",
+              "work": "$m = {{m:4}}\\text{ kg}$; $Q = ({{m:4}})({{cp}}/1000)({{Ti}} - {{Tf}}) = {{Q_kJ:2}}\\text{ kJ}$",
+              "answers": [
+                {
+                  "label": "Q",
+                  "value": "Q_kJ",
+                  "unit": "kJ",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FTHP5",
+          "type": "numeric",
+          "vars": {
+            "twoL_cm": {
+              "min": 3.0,
+              "max": 10.0,
+              "step": 1.0
+            },
+            "alpha_e6": {
+              "pick": [
+                12.0,
+                18.0,
+                25.0,
+                33.9,
+                45.0
+              ]
+            },
+            "Ti": {
+              "min": 15,
+              "max": 35,
+              "step": 5
+            },
+            "Tinf": {
+              "min": 350,
+              "max": 600,
+              "step": 25
+            },
+            "t_min": {
+              "min": 4,
+              "max": 20,
+              "step": 1
+            },
+            "lam1": {
+              "pick": [
+                0.1472,
+                0.3111,
+                0.4328,
+                0.6533,
+                0.8603,
+                1.0769
+              ]
+            }
+          },
+          "calc": {
+            "L": "twoL_cm / 200",
+            "alpha": "alpha_e6 / 1000000",
+            "t_s": "t_min * 60",
+            "Fo": "alpha * t_s / (L^2)",
+            "A1": "4 * sin(lam1) / (2 * lam1 + sin(2 * lam1))",
+            "theta0": "A1 * exp(-lam1^2 * Fo)",
+            "thetas": "theta0 * cos(lam1)",
+            "T0": "Tinf + theta0 * (Ti - Tinf)",
+            "Ts": "Tinf + thetas * (Ti - Tinf)"
+          },
+          "ensure": [
+            "Fo > 0.35",
+            "theta0 > 0.04",
+            "theta0 < 0.90"
+          ],
+          "stem": "Large metal plates of total thickness $2L = {{twoL_cm:1}}\\text{ cm}$ ($\\alpha = {{alpha_e6:1}} \\times 10^{-6}\\text{ m}^2/\\text{s}$) initially at $T_i = {{Ti}}^\\circ\\text{C}$ pass through an oven at $T_\\infty = {{Tinf}}^\\circ\\text{C}$ for $t = {{t_min}}\\text{ min}$ (heated symmetrically from both sides). For the plate's Biot number, the exact one-term plane-wall constants are $\\lambda_1 = {{lam1:4}}\\text{ rad}$ and $A_1 = {{A1:4}}$.",
+          "parts": [
+            {
+              "ask": "Find the Fourier number $\\text{Fo}$ (using half-thickness $L$) and the midplane temperature $T_0$ in ${}^\\circ\\text{C}$.",
+              "hint": "$L = (2L)/2$, $\\text{Fo} = \\alpha t / L^2$, $\\theta_0 = A_1 e^{-\\lambda_1^2 \\text{Fo}}$, and $T_0 = T_\\infty + \\theta_0 (T_i - T_\\infty)$.",
+              "work": "$L = {{L:3}}\\text{ m}$; $\\text{Fo} = {{Fo:2}}$; $\\theta_0 = {{A1:4}} e^{-({{lam1:4}})^2({{Fo:2}})} = {{theta0:4}}$; $T_0 = {{Tinf}} + {{theta0:4}}({{Ti}} - {{Tinf}}) = {{T0:1}}^\\circ\\text{C}$",
+              "answers": [
+                {
+                  "label": "Fo",
+                  "value": "Fo",
+                  "unit": "",
+                  "dp": 2
+                },
+                {
+                  "label": "T0",
+                  "value": "T0",
+                  "unit": "°C",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the surface temperature $T_s$ at $x/L = 1$ in ${}^\\circ\\text{C}$ (use radians for $\\cos\\lambda_1$).",
+              "hint": "$\\theta_s = \\theta_0 \\cos(\\lambda_1)$ with $\\lambda_1$ in radians, then $T_s = T_\\infty + \\theta_s (T_i - T_\\infty)$.",
+              "work": "$\\theta_s = ({{theta0:4}})\\cos({{lam1:4}}\\text{ rad}) = {{thetas:4}}$; $T_s = {{Tinf}} + {{thetas:4}}({{Ti}} - {{Tinf}}) = {{Ts:1}}^\\circ\\text{C}$",
+              "answers": [
+                {
+                  "label": "Ts",
+                  "value": "Ts",
+                  "unit": "°C",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FTHP6",
+          "type": "numeric",
+          "vars": {
+            "D_cm": {
+              "min": 14,
+              "max": 28,
+              "step": 2
+            },
+            "rho": {
+              "pick": [
+                7800,
+                7900,
+                8100
+              ]
+            },
+            "cp": {
+              "pick": [
+                460,
+                477,
+                500
+              ]
+            },
+            "alpha_e6": {
+              "pick": [
+                3.5,
+                3.95,
+                4.5,
+                5.2
+              ]
+            },
+            "Ti": {
+              "min": 500,
+              "max": 750,
+              "step": 50
+            },
+            "Tinf": {
+              "min": 100,
+              "max": 250,
+              "step": 25
+            },
+            "t_min": {
+              "min": 25,
+              "max": 75,
+              "step": 5
+            },
+            "lam1": {
+              "pick": [
+                0.617,
+                0.9408,
+                0.9706,
+                1.2558,
+                1.5994
+              ]
+            }
+          },
+          "calc": {
+            "r0": "D_cm / 200",
+            "alpha": "alpha_e6 / 1000000",
+            "t_s": "t_min * 60",
+            "Fo": "alpha * t_s / (r0^2)",
+            "J0": "1 - lam1^2 / 4 + lam1^4 / 64 - lam1^6 / 2304 + lam1^8 / 147456",
+            "J1": "lam1 / 2 - lam1^3 / 16 + lam1^5 / 384 - lam1^7 / 18432 + lam1^9 / 1474560",
+            "A1": "2 * J1 / (lam1 * (J0^2 + J1^2))",
+            "theta0": "A1 * exp(-lam1^2 * Fo)",
+            "T0": "Tinf + theta0 * (Ti - Tinf)",
+            "Ts": "Tinf + theta0 * J0 * (Ti - Tinf)",
+            "m": "rho * pi * r0^2",
+            "Qmax_MJ": "m * (cp / 1000000) * (Ti - Tinf)",
+            "Q_ratio": "1 - 2 * theta0 * J1 / lam1",
+            "Q_MJ": "Q_ratio * Qmax_MJ"
+          },
+          "ensure": [
+            "Fo > 0.35",
+            "theta0 > 0.05",
+            "theta0 < 0.85",
+            "Q_ratio > 0.15",
+            "Q_ratio < 0.96"
+          ],
+          "stem": "A long cylindrical stainless-steel shaft ($D = {{D_cm}}\\text{ cm}$, $\\rho = {{rho}}\\text{ kg/m}^3$, $c_p = {{cp}}\\text{ J/(kg}\\cdot{}^\\circ\\text{C)}$, $\\alpha = {{alpha_e6:2}} \\times 10^{-6}\\text{ m}^2/\\text{s}$) leaves a furnace at $T_i = {{Ti}}^\\circ\\text{C}$ and cools in a chamber at $T_\\infty = {{Tinf}}^\\circ\\text{C}$ for $t = {{t_min}}\\text{ min}$. For the shaft's Biot number ($\\text{Bi} = hr_0/k$), the one-term cylinder constants are $\\lambda_1 = {{lam1:4}}\\text{ rad}$, $A_1 = {{A1:4}}$, $J_0(\\lambda_1) = {{J0:4}}$, and $J_1(\\lambda_1) = {{J1:4}}$.",
+          "parts": [
+            {
+              "ask": "Find the centerline temperature $T_0$ and outer surface temperature $T_s$ in ${}^\\circ\\text{C}$.",
+              "hint": "$\\text{Fo} = \\alpha t / r_0^2$, $\\theta_0 = A_1 e^{-\\lambda_1^2 \\text{Fo}}$, and $\\theta_s = \\theta_0 J_0(\\lambda_1)$.",
+              "work": "$\\text{Fo} = {{Fo:4}}$, $\\theta_0 = {{theta0:4}}$; $T_0 = {{Tinf}} + {{theta0:4}}({{Ti}} - {{Tinf}}) = {{T0:1}}^\\circ\\text{C}$; $T_s = {{Tinf}} + ({{theta0:4}})({{J0:4}})({{Ti}} - {{Tinf}}) = {{Ts:1}}^\\circ\\text{C}$",
+              "answers": [
+                {
+                  "label": "T0",
+                  "value": "T0",
+                  "unit": "°C",
+                  "dp": 1
+                },
+                {
+                  "label": "Ts",
+                  "value": "Ts",
+                  "unit": "°C",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the total heat removed per meter of shaft length $Q$ in MJ/m.",
+              "hint": "$Q_{\\max} = \\rho(\\pi r_0^2) c_p (T_i - T_\\infty)$ and $Q/Q_{\\max} = 1 - 2\\theta_0 J_1(\\lambda_1)/\\lambda_1$.",
+              "work": "$Q_{\\max} = {{Qmax_MJ:3}}\\text{ MJ/m}$, $Q/Q_{\\max} = {{Q_ratio:4}}$, $Q = {{Q_MJ:2}}\\text{ MJ/m}$",
+              "answers": [
+                {
+                  "label": "Q",
+                  "value": "Q_MJ",
+                  "unit": "MJ/m",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FTHP7",
+          "type": "numeric",
+          "vars": {
+            "Ti": {
+              "min": 10,
+              "max": 24,
+              "step": 2
+            },
+            "k": {
+              "pick": [
+                0.35,
+                0.4,
+                0.5,
+                0.6,
+                0.8
+              ]
+            },
+            "alpha_e6": {
+              "pick": [
+                0.12,
+                0.15,
+                0.2,
+                0.25,
+                0.3
+              ]
+            },
+            "days": {
+              "min": 30,
+              "max": 120,
+              "step": 10
+            },
+            "eta": {
+              "pick": [
+                0.25,
+                0.3,
+                0.3708,
+                0.4,
+                0.45,
+                0.5,
+                0.6
+              ]
+            }
+          },
+          "calc": {
+            "t_ab": "1 / (1 + 0.3275911 * eta)",
+            "erfc_eta": "(0.254829592 * t_ab - 0.284496736 * t_ab^2 + 1.421413741 * t_ab^3 - 1.453152027 * t_ab^4 + 1.061405429 * t_ab^5) * exp(-eta^2)",
+            "Ts": "Ti * (1 - 1 / erfc_eta)",
+            "t_s": "days * 86400",
+            "alpha": "alpha_e6 / 1000000",
+            "x_m": "2 * eta * sqrt(alpha * t_s)",
+            "qs": "k * (Ts - Ti) / sqrt(pi * alpha * t_s)"
+          },
+          "ensure": [
+            "Ts < -3",
+            "Ts > -40",
+            "x_m > 0.30",
+            "x_m < 2.50"
+          ],
+          "stem": "Soil initially at a uniform temperature $T_i = {{Ti}}^\\circ\\text{C}$ ($k = {{k:2}}\\text{ W/(m}\\cdot{}^\\circ\\text{C)}$, $\\alpha = {{alpha_e6:2}} \\times 10^{-6}\\text{ m}^2/\\text{s}$) is held at a constant surface temperature $T_s = {{Ts:1}}^\\circ\\text{C}$ for ${{days}}\\text{ days}$. To keep buried water pipes at or above $0^\\circ\\text{C}$, $\\text{erfc}(\\eta) = (0 - T_i)/(T_s - T_i) = {{erfc_eta:4}}$, which gives $\\eta = {{eta:4}}$ from the error-function table.",
+          "parts": [
+            {
+              "ask": "Find the minimum burial depth $x$ in m to prevent freezing.",
+              "hint": "Convert days to seconds ($t = 86{,}400 \\times \\text{days}$) and solve $x = 2\\eta\\sqrt{\\alpha t}$.",
+              "work": "$t = {{days}} \\times 86{,}400 = {{t_s:0}}\\text{ s}$; $x = 2({{eta:4}})\\sqrt{({{alpha_e6:2}} \\times 10^{-6})({{t_s:0}})} = {{x_m:3}}\\text{ m}$",
+              "answers": [
+                {
+                  "label": "x",
+                  "value": "x_m",
+                  "unit": "m",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the ground-surface heat flux $q''_s$ in $\\text{W/m}^2$ at $t = {{days}}\\text{ days}$ (include the minus sign for heat leaving the soil).",
+              "hint": "$q''_s(t) = k(T_s - T_i) / \\sqrt{\\pi \\alpha t}$.",
+              "work": "$q''_s = ({{k:2}})({{Ts:1}} - {{Ti}}) / \\sqrt{\\pi ({{alpha_e6:2}} \\times 10^{-6})({{t_s:0}})} = {{qs:2}}\\text{ W/m}^2$",
+              "answers": [
+                {
+                  "label": "q''_s",
+                  "value": "qs",
+                  "unit": "W/m^2",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FTHP8",
+          "type": "numeric",
+          "vars": {
+            "D_cm": {
+              "min": 8,
+              "max": 16,
+              "step": 2
+            },
+            "H_cm": {
+              "min": 10,
+              "max": 20,
+              "step": 2
+            },
+            "rho": {
+              "pick": [
+                7800,
+                8530,
+                8930
+              ]
+            },
+            "cp": {
+              "pick": [
+                380,
+                420,
+                460
+              ]
+            },
+            "Ti": {
+              "min": 110,
+              "max": 200,
+              "step": 10
+            },
+            "Tinf": {
+              "min": 20,
+              "max": 35,
+              "step": 5
+            },
+            "theta_w0": {
+              "min": 0.55,
+              "max": 0.85,
+              "step": 0.05
+            },
+            "cos_fac": {
+              "min": 0.92,
+              "max": 0.99,
+              "step": 0.01
+            },
+            "theta_c0": {
+              "min": 0.35,
+              "max": 0.7,
+              "step": 0.05
+            },
+            "Q_w": {
+              "min": 0.15,
+              "max": 0.45,
+              "step": 0.05
+            },
+            "Q_c": {
+              "min": 0.3,
+              "max": 0.65,
+              "step": 0.05
+            }
+          },
+          "calc": {
+            "r0": "D_cm / 200",
+            "H": "H_cm / 100",
+            "theta_wL": "theta_w0 * cos_fac",
+            "theta_center": "theta_w0 * theta_c0",
+            "T_center": "Tinf + theta_center * (Ti - Tinf)",
+            "theta_top": "theta_wL * theta_c0",
+            "T_top": "Tinf + theta_top * (Ti - Tinf)",
+            "m": "rho * pi * r0^2 * H",
+            "Qmax_kJ": "m * (cp / 1000) * (Ti - Tinf)",
+            "Q_frac": "Q_w + Q_c * (1 - Q_w)",
+            "Q_kJ": "Q_frac * Qmax_kJ"
+          },
+          "ensure": [
+            "theta_center > 0.15",
+            "theta_center < 0.70",
+            "Q_frac < 0.95"
+          ],
+          "stem": "A short metal cylinder ($D = {{D_cm}}\\text{ cm}$, $H = {{H_cm}}\\text{ cm}$, $\\rho = {{rho}}\\text{ kg/m}^3$, $c_p = {{cp}}\\text{ J/(kg}\\cdot{}^\\circ\\text{C)}$) initially at $T_i = {{Ti}}^\\circ\\text{C}$ cools in air at $T_\\infty = {{Tinf}}^\\circ\\text{C}$. At time $t$, the 1-D plane-wall solution ($2L = H$) gives $\\theta_{\\text{wall}}(0,t) = {{theta_w0:2}}$, $\\theta_{\\text{wall}}(L,t) = {{theta_wL:4}}$, and $(Q/Q_{\\max})_w = {{Q_w:2}}$; the 1-D infinite-cylinder solution ($r_0 = D/2$) gives $\\theta_{\\text{cyl}}(0,t) = {{theta_c0:2}}$ and $(Q/Q_{\\max})_c = {{Q_c:2}}$.",
+          "parts": [
+            {
+              "ask": "Use product superposition to find the center temperature $T(0,0,t)$ and the top-face center temperature $T(L,0,t)$ in ${}^\\circ\\text{C}$.",
+              "hint": "$\\theta_{\\text{short}}(0,0,t) = \\theta_{\\text{wall}}(0,t)\\theta_{\\text{cyl}}(0,t)$ and $\\theta_{\\text{short}}(L,0,t) = \\theta_{\\text{wall}}(L,t)\\theta_{\\text{cyl}}(0,t)$.",
+              "work": "$\\theta(0,0,t) = ({{theta_w0:2}})({{theta_c0:2}}) = {{theta_center:4}}$, $T(0,0,t) = {{T_center:1}}^\\circ\\text{C}$; $\\theta(L,0,t) = ({{theta_wL:4}})({{theta_c0:2}}) = {{theta_top:4}}$, $T(L,0,t) = {{T_top:1}}^\\circ\\text{C}$",
+              "answers": [
+                {
+                  "label": "T(0,0,t)",
+                  "value": "T_center",
+                  "unit": "°C",
+                  "dp": 1
+                },
+                {
+                  "label": "T(L,0,t)",
+                  "value": "T_top",
+                  "unit": "°C",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the combined heat transfer fraction $(Q/Q_{\\max})_{\\text{short}}$ and the total heat transferred $Q$ in kJ.",
+              "hint": "$(Q/Q_{\\max})_{\\text{short}} = (Q/Q_{\\max})_w + (Q/Q_{\\max})_c[1 - (Q/Q_{\\max})_w]$ and $Q_{\\max} = \\rho(\\pi r_0^2 H) c_p (T_i - T_\\infty)$.",
+              "work": "$(Q/Q_{\\max})_{\\text{short}} = {{Q_w:2}} + {{Q_c:2}}(1 - {{Q_w:2}}) = {{Q_frac:4}}$; $m = {{m:3}}\\text{ kg}$, $Q_{\\max} = {{Qmax_kJ:1}}\\text{ kJ}$, $Q = {{Q_kJ:1}}\\text{ kJ}$",
+              "answers": [
+                {
+                  "label": "Q/Q_max",
+                  "value": "Q_frac",
+                  "unit": "",
+                  "dp": 4
+                },
+                {
+                  "label": "Q",
+                  "value": "Q_kJ",
+                  "unit": "kJ",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "FTHT1",
+          "type": "recall",
+          "ask": "Extended surface (fin)",
+          "reveal": "A thin plate, ring, or pin attached to a primary wall to increase exposed surface area $A_s$ and enhance convection into a low-$h$ gas stream."
+        },
+        {
+          "id": "FTHT2",
+          "type": "recall",
+          "ask": "Excess temperature ($\\theta$)",
+          "reveal": "Local solid temperature above the ambient fluid, $\\theta(x) = T(x) - T_\\infty$, with base value $\\theta_b = T_b - T_\\infty$."
+        },
+        {
+          "id": "FTHT3",
+          "type": "recall",
+          "ask": "Fin parameter ($m$)",
+          "reveal": "Axial temperature decay constant $m = \\sqrt{hp/(kA_c)}$ ($\\text{m}^{-1}$); the dimensionless product $mL$ measures how rapidly temperature drops from base to tip."
+        },
+        {
+          "id": "FTHT4",
+          "type": "recall",
+          "ask": "Corrected fin length ($L_c$)",
+          "reveal": "Fictitious extended length $L_c = L + A_c/p$ (Harper-Brown approximation) that folds tip convection into the simpler adiabatic-tip formula."
+        },
+        {
+          "id": "FTHT5",
+          "type": "recall",
+          "ask": "Fin efficiency ($\\eta_{\\text{fin}}$) versus fin effectiveness ($\\varepsilon_{\\text{fin}}$)",
+          "reveal": "Fin efficiency ($0 < \\eta_{\\text{fin}} \\le 1$) compares actual fin heat transfer to an ideal fin uniformly at $T_b$ (dividing by $hA_{\\text{fin}}\\theta_b$). Fin effectiveness compares fin heat transfer to bare base heat transfer (dividing by $hA_b\\theta_b$) and should exceed $2$."
+        },
+        {
+          "id": "FTHT6",
+          "type": "recall",
+          "ask": "Overall surface efficiency ($\\eta_o$)",
+          "reveal": "Area-weighted efficiency of a complete finned array (all fins plus unfinned bare gaps), giving $R_{t,o} = 1/(\\eta_o h A_{\\text{total}})$ for series resistance networks."
+        },
+        {
+          "id": "FTHT7",
+          "type": "recall",
+          "ask": "Thermal diffusivity ($\\alpha$)",
+          "reveal": "Property ratio $\\alpha = k/(\\rho c_p)$ ($\\text{m}^2/\\text{s}$) comparing how fast a solid conducts heat relative to how much thermal energy it stores per unit volume."
+        },
+        {
+          "id": "FTHT8",
+          "type": "recall",
+          "ask": "Biot number ($\\text{Bi}$)",
+          "reveal": "Dimensionless ratio of internal solid conduction resistance to external convection resistance, $\\text{Bi} = hL_c/k_{\\text{solid}}$. When $\\text{Bi} \\le 0.1$, internal temperature variation stays under $5\\%$ and lumped capacitance applies."
+        },
+        {
+          "id": "FTHT9",
+          "type": "recall",
+          "ask": "Thermal time constant ($\\tau$)",
+          "reveal": "Characteristic response time $\\tau = \\rho V c_p / (h A_s) = R_{\\text{conv}} C_{\\text{th}}$ (s) of a lumped body; at $t = \\tau$, the body completes $63.2\\%$ of its temperature step."
+        },
+        {
+          "id": "FTHT10",
+          "type": "recall",
+          "ask": "Fourier number ($\\text{Fo}$) and semi-infinite solid",
+          "reveal": "Fourier number is dimensionless time, $\\text{Fo} = \\alpha t / L^2$ (wall) or $\\alpha t / r_0^2$ (cylinder/sphere). A semi-infinite solid is a body thick enough that a surface thermal disturbance has not yet reached the far face ($\\text{Fo} < 0.05$)."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "FTHC1",
+          "type": "recall",
+          "ask": "Why does the 1-D fin ODE produce hyperbolic functions instead of sines and cosines?",
+          "reveal": "The ODE is $\\theta'' - m^2\\theta = 0$, whose characteristic equation $r^2 - m^2 = 0$ has real roots $r = \\pm m$, giving $e^{\\pm mx}$ or $\\cosh(mx), \\sinh(mx)$. Physically, oscillating temperatures would require spontaneous heat flow from cooler to warmer zones, violating the Second Law."
+        },
+        {
+          "id": "FTHC2",
+          "type": "recall",
+          "ask": "When does adding fins actually reduce heat transfer, and what three design rules maximize $\\varepsilon_{\\text{fin}}$?",
+          "reveal": "When $\\varepsilon_{\\text{fin}} < 1$, the fin adds more conduction resistance than convection area and acts as insulation. From $\\varepsilon_{\\text{fin,long}} = \\sqrt{kp/(hA_c)}$, use high-$k$ metals (Al, Cu), thin closely spaced fins (large $p/A_c$), and place fins on the low-$h$ side."
+        },
+        {
+          "id": "FTHC3",
+          "type": "recall",
+          "ask": "In a liquid-to-gas heat exchanger, which side gets the fins, and what minimum effectiveness justifies adding fins?",
+          "reveal": "Fins always go on the gas (air) side, where $h$ is low ($10$ to $100\\text{ W/(m}^2\\cdot\\text{K)}$), never on a boiling or condensing liquid side ($h > 5000\\text{ W/(m}^2\\cdot\\text{K)}$). In practice, fins are economically justified when $\\varepsilon_{\\text{fin}} \\ge 2$."
+        },
+        {
+          "id": "FTHC4",
+          "type": "recall",
+          "ask": "Why is extending a fin beyond $mL \\approx 2.65$ (or $mL \\ge 5$) usually uneconomical?",
+          "reveal": "At $mL = 2.65$, $\\tanh(2.65) = 0.990$, so extra length adds less than $1\\%$ more heat transfer while increasing weight and material cost. By $mL \\ge 5$ ($\\tanh(5) = 0.99991$), the fin behaves identically to an infinitely long fin."
+        },
+        {
+          "id": "FTHC5",
+          "type": "recall",
+          "ask": "Both $\\text{Bi} = hL_c/k$ and $\\text{Nu} = hL_c/k$ look identical. What is the physical difference between them?",
+          "reveal": "The Biot number uses the solid's thermal conductivity $k_{\\text{solid}}$ (comparing internal solid conduction resistance to external convection resistance). The Nusselt number uses the fluid's thermal conductivity $k_{\\text{fluid}}$ (comparing convection to pure fluid conduction)."
+        },
+        {
+          "id": "FTHC6",
+          "type": "recall",
+          "ask": "How does the characteristic length change when moving from lumped capacitance to Heisler charts and Table 11-1?",
+          "reveal": "Lumped capacitance uses $L_c = V/A_s$ ($r_0/2$ for a long cylinder, $r_0/3$ for a sphere). Heisler charts and one-term tables always use the half-thickness $L$ for a plane wall and the full outer radius $r_0$ for a cylinder or sphere, and Heisler curves are indexed by $1/\\text{Bi}$."
+        },
+        {
+          "id": "FTHC7",
+          "type": "recall",
+          "ask": "What percentage of the temperature step is completed at $1\\tau$, $3\\tau$, and $4.605\\tau$, and how does $\\tau$ scale with thermocouple diameter $D$?",
+          "reveal": "A lumped body completes $63.2\\%$ at $1\\tau$, $95.0\\%$ at $3\\tau$, and $99.0\\%$ at $4.605\\tau$ ($e^{-4.605} = 0.01$). Since $\\tau = \\rho c_p D / (6h)$, $\\tau$ is directly proportional to $D$, so halving diameter halves $\\tau$ and doubles response speed."
+        },
+        {
+          "id": "FTHC8",
+          "type": "recall",
+          "ask": "How does penetration time scale with depth in a semi-infinite solid, and why can you not add $(Q/Q_{\\max})_1 + (Q/Q_{\\max})_2$ directly in 2-D cooling?",
+          "reveal": "Constant $\\eta = x/(2\\sqrt{\\alpha t})$ implies $t \\propto x^2$, so doubling depth takes $4$ times as long and tripling depth takes $9$ times as long. Adding 1-D heat fractions double-counts energy and can exceed $1$; remaining uncooled fractions multiply, giving $Q_1 + Q_2(1 - Q_1)$."
+        }
+      ]
+    }
+  ]
+}

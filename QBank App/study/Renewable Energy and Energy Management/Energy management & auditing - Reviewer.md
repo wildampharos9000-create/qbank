@@ -3,6 +3,7 @@ type: reviewer
 area: "Power and Industrial Plant Engineering"
 subject: "Renewable Energy and Energy Management"
 topic: "Energy management & auditing"
+drill: re-energy-management-and-auditing
 board-subject: PIPE
 tags:
   - renewable-energy-and-energy-management

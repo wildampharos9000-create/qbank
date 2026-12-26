@@ -3,6 +3,7 @@ type: reviewer
 area: Mathematics, Engineering Economics and Basic Engineering Sciences
 subject: Engineering Economics
 topic: "Interest & time value of money"
+drill: econ-time-value-of-money-interest-and
 board-subject: MESL
 tags:
   - engineering-economics

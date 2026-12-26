@@ -3,6 +3,7 @@ type: reviewer
 area: Machine Design, Materials and Shop Practice
 subject: Manufacturing and Industrial Processes
 topic: "Forming, forging & other processes"
+drill: mfg-production-systems-and-process
 board-subject: MD
 tags:
   - manufacturing-and-industrial-processes

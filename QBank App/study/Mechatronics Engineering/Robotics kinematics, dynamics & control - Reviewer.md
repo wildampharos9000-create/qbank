@@ -3,6 +3,7 @@ type: reviewer
 area: "Machine Design, Materials and Shop Practice"
 subject: Mechatronics Engineering
 topic: "Robotics kinematics, dynamics & control"
+drill: mech-robotics-kinematics-dynamics-and
 board-subject: MD
 tags:
   - mechatronics-engineering

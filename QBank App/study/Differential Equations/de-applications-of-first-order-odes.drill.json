@@ -1,0 +1,807 @@
+{
+  "id": "de-applications-of-first-order-odes",
+  "title": "Applications of First-Order ODEs",
+  "lesson": "Applications of First-Order ODEs",
+  "subject": "Differential Equations",
+  "reviewer": "Applications of First-Order ODEs - Reviewer",
+  "solvingGuide": "## Spot it\n- Orthogonal or isogonal curve families (Cartesian or polar), exponential growth/decay/half-life, continuous compounding, or power-law growth ($dP/dt = k\\sqrt{P}$).\n- Newton's law of cooling/heating (single-stage, two-stage transfer, or drifting ambient $T_m(t)$), constant- or variable-volume mixing tanks, second-order kinetics, or Verhulst/Gompertz bounded growth.\n- Linear or quadratic fluid drag, escape velocity ($v_{\\text{esc}} = \\sqrt{2gR}$), catenary vs. parabolic cables, Torricelli draining tanks ($C_d = 0.6$ or $1.0$), and series RL/RC DC or AC circuits.\n\n## 3-Minute Steps\n1. **Trajectories:** Differentiate and eliminate $C$ first to get $y' = f(x, y)$, then substitute $y' \\to -1/y'$ (Cartesian orthogonal) or $dr/d\\theta \\to -r^2\\,d\\theta/dr$ (polar orthogonal).\n2. **Exponential & Cooling:** Skip solving for $k$ midway by using ratios: $Q/Q_0 = (Q_1/Q_0)^{t/t_1}$ and $(T - T_m)/(T_0 - T_m) = [(T_1 - T_m)/(T_0 - T_m)]^{t/t_1}$. For two-stage cooling, reset $T_0$ and $T_m$ at transfer while keeping $k$.\n3. **Mixing:** Track solute mass $Q(t)$ with $V(t) = V_0 + (r_i - r_o)t$ and $Q' + [r_o/V(t)]Q = r_i c_i$; use $\\mu = e^{(r/V_0)t}$ if $r_i = r_o$ or $\\mu = V(t)^{r_o/(r_i - r_o)}$ if $r_i \\ne r_o$; divide by $V(t)$ only at the end for concentration.\n4. **Drag, Escape & Torricelli:** Convert weight to mass ($m = W/g$), use $v(t) = v_T(1 - e^{-kt/m})$ from rest, match length units before $\\sqrt{2gR}$, and integrate $t = [1/(C_d r_0^2\\sqrt{2g})]\\int (A_s(h)/(\\pi\\sqrt{h}))\\,dh$.\n5. **RL & RC Circuits:** Use $\\tau = L/R$ (RL) or $\\tau = RC$ (RC) for constant DC; use integrating factor $\\mu = e^{\\int (R/L)\\,dt}$ for variable $R(t)$ and radians for AC $\\sin(\\omega t)$.\n\n## Traps\n- Replacing $y'$ with $-1/y'$ before eliminating $C$, or dropping $r^2$ in polar orthogonal trajectories.\n- Plugging decayed percent (0.90) instead of remaining percent (0.10) into $Q/Q_0$, or taking ratios of raw $T$ instead of excess temperature $T - T_m$.\n- Using weight $W$ as mass $m$, mixing feet and miles in $\\sqrt{2gR}$, or omitting sharp-edged $C_d = 0.6$ in draining-tank board items.\n- Leaving the calculator in degrees instead of radians for AC circuits $E_0\\sin(\\omega t)$.\n\n## Sanity check\n- Tripling time is $1.585 \\times$ doubling time; 90% decay is $3.322 \\times$ half-life; cooling stays strictly between $T_0$ and $T_m$.\n- Mixing concentration stays between $Q_0/V_0$ and $c_i$; distance from rest under drag is strictly less than $v(t)\\cdot t$.\n- Upper half of a full sphere drains in about 38.1% of the full emptying time; DC first-order steps hit 63.2%, 95.0%, and 99.3% at $1\\tau, 3\\tau, 5\\tau$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "AFOF1",
+          "type": "recall",
+          "ask": "Cartesian orthogonal and isogonal (angle $\\alpha$) trajectory slope replacements after eliminating $C$ from $F(x, y, C) = 0$",
+          "reveal": "Given $y' = f(x, y)$, Cartesian orthogonal trajectories satisfy $$\\frac{dy}{dx} = -\\frac{1}{f(x, y)}$$ and isogonal trajectories at constant angle $\\alpha \\ne 90^\\circ$ satisfy $$\\frac{dy}{dx} = \\frac{f(x, y) + \\tan\\alpha}{1 - f(x, y)\\tan\\alpha}$$"
+        },
+        {
+          "id": "AFOF2",
+          "type": "recall",
+          "ask": "Polar-coordinate orthogonal trajectory replacement for a family $F(r, \\theta, C) = 0$",
+          "reveal": "After eliminating $C$ to obtain the family's polar ODE, replace $$\\frac{dr}{d\\theta} \\longrightarrow -r^2\\frac{d\\theta}{dr}$$ (from $\\tan\\psi_1\\tan\\psi_2 = -1$ with $\\tan\\psi = r\\,d\\theta/dr$)."
+        },
+        {
+          "id": "AFOF3",
+          "type": "recall",
+          "ask": "Exponential growth/decay ODE, closed-form solution, half-life / doubling time, and ratio form",
+          "reveal": "$$\\frac{dQ}{dt} = kQ \\implies Q(t) = Q_0 e^{kt}, \\qquad \\tau = \\frac{\\ln 2}{|k|}, \\qquad \\frac{Q(t)}{Q_0} = \\left(\\frac{Q_1}{Q_0}\\right)^{t/t_1}$$ Continuous compounding uses the same form $P(t) = P_0 e^{rt}$."
+        },
+        {
+          "id": "AFOF4",
+          "type": "recall",
+          "ask": "Newton's law of cooling/heating ODE, constant-$T_m$ solution, and excess-temperature ratio identity",
+          "reveal": "$$\\frac{dT}{dt} = k\\bigl(T_m(t) - T\\bigr) \\quad (k > 0)$$ For constant $T_m$: $$T(t) = T_m + (T_0 - T_m)e^{-kt}, \\qquad \\frac{T(t) - T_m}{T_0 - T_m} = \\left(\\frac{T_1 - T_m}{T_0 - T_m}\\right)^{t/t_1}$$ For drifting $T_m(t)$, solve $T' + kT = kT_m(t)$ with $\\mu(t) = e^{kt}$."
+        },
+        {
+          "id": "AFOF5",
+          "type": "recall",
+          "ask": "Compartmental mixing-tank ODE for solute mass $Q(t)$, instantaneous volume $V(t)$, and integrating factors for constant vs. variable volume",
+          "reveal": "$$\\frac{dQ}{dt} + \\frac{r_o}{V(t)}Q = r_i c_i, \\qquad V(t) = V_0 + (r_i - r_o)t$$ Constant volume ($r_i = r_o = r$): $\\mu(t) = e^{(r/V_0)t}$. Variable volume ($r_i \\ne r_o$): $\\mu(t) = V(t)^{r_o/(r_i - r_o)}$. Concentration is $c(t) = Q(t)/V(t)$."
+        },
+        {
+          "id": "AFOF6",
+          "type": "recall",
+          "ask": "Second-order chemical reaction kinetics ODE ($A + B \\to X$) and integrated solutions for $a \\ne b$ and $a = b$",
+          "reveal": "$$\\frac{dX}{dt} = k(a - X)(b - X), \\qquad X(0) = 0$$ For $a \\ne b$: $$\\frac{1}{a - b}\\ln\\left|\\frac{b(a - X)}{a(b - X)}\\right| = kt$$ For $a = b$: $\\dfrac{1}{a - X} - \\dfrac{1}{a} = kt$, or $X(t) = \\dfrac{a^2 kt}{1 + akt}$."
+        },
+        {
+          "id": "AFOF7",
+          "type": "recall",
+          "ask": "Verhulst logistic ODE, explicit solution $P(t)$, inflection point, and maximum sustainable harvest rate $H_{\\max}$",
+          "reveal": "$$\\frac{dP}{dt} = r\\left(1 - \\frac{P}{P^*}\\right)P \\implies P(t) = \\frac{P^*}{1 + \\left(\\frac{P^* - P_0}{P_0}\\right)e^{-rt}}$$ Inflection (peak growth rate) occurs at $P = P^*/2$, giving $H_{\\max} = \\dfrac{rP^*}{4}$."
+        },
+        {
+          "id": "AFOF8",
+          "type": "recall",
+          "ask": "Gompertz population ODE, explicit solution, and point of maximum growth rate",
+          "reveal": "$$\\frac{dP}{dt} = rP\\ln\\left(\\frac{K}{P}\\right) \\implies P(t) = K\\exp\\!\\left(-e^{-rt}\\ln\\frac{K}{P_0}\\right)$$ Its inflection point occurs at $P = K/e \\approx 0.368K$."
+        },
+        {
+          "id": "AFOF9",
+          "type": "recall",
+          "ask": "Linear fluid drag ODE ($F_d = kv$), terminal velocity $v_T$, velocity $v(t)$, and distance $x(t)$ starting from rest",
+          "reveal": "$$m\\frac{dv}{dt} = F_{\\text{drive}} - kv, \\qquad v_T = \\frac{F_{\\text{drive}} }{k}, \\qquad m = \\frac{W}{g}$$ From rest ($v_0 = 0$): $$v(t) = v_T\\left(1 - e^{-(k/m)t}\\right), \\qquad x(t) = v_T\\left[t - \\frac{m}{k}\\left(1 - e^{-(k/m)t}\\right)\\right]$$"
+        },
+        {
+          "id": "AFOF10",
+          "type": "recall",
+          "ask": "Quadratic fluid drag ($F_d = \\kappa v^2$): falling-from-rest velocity $v(t)$, terminal velocity $v_T$, and maximum upward height $y_m$",
+          "reveal": "Falling from rest ($m\\,dv/dt = mg - \\kappa v^2$): $$v(t) = v_T\\tanh\\!\\left(\\frac{gt}{v_T}\\right), \\qquad v_T = \\sqrt{\\frac{mg}{\\kappa}}$$ Rising upward ($m v\\,dv/dy = -mg - \\kappa v^2$): $$y_m = \\frac{m}{2\\kappa}\\ln\\!\\left(1 + \\frac{\\kappa v_0^2}{mg}\\right)$$"
+        },
+        {
+          "id": "AFOF11",
+          "type": "recall",
+          "ask": "Variable-gravity escape velocity $v_{\\text{esc}}$ and uniform self-weight catenary equations ($y, s, T, a$)",
+          "reveal": "From $v\\,dv/dr = -gR^2/r^2$: $$v_{\\text{esc}} = \\sqrt{2gR}$$ For a uniform self-weight cable ($dp/dx = (1/a)\\sqrt{1 + p^2}$, $a = H/w$): $$y = a\\cosh\\left(\\frac{x}{a}\\right), \\qquad s = a\\sinh\\left(\\frac{x}{a}\\right), \\qquad T = wy$$"
+        },
+        {
+          "id": "AFOF12",
+          "type": "recall",
+          "ask": "Torricelli's draining-tank ODE and full emptying times for a vertical cylinder, inverted cone, and sphere",
+          "reveal": "$$A_s(h)\\frac{dh}{dt} = -C_d A_0\\sqrt{2gh}, \\qquad t = \\frac{1}{C_d A_0\\sqrt{2g}}\\int_{h_2}^{h_1}\\frac{A_s(h)}{\\sqrt{h}}\\,dh$$ Cylinder: $\\dfrac{R^2}{C_d r_0^2}\\sqrt{\\dfrac{2h_1}{g}}$. Inverted cone: $\\dfrac{2R^2}{5C_d r_0^2}\\sqrt{\\dfrac{2H}{g}}$. Full sphere: $\\dfrac{16 R^{5/2}}{15 C_d r_0^2\\sqrt{g}}$."
+        },
+        {
+          "id": "AFOF13",
+          "type": "recall",
+          "ask": "Series RL (DC and sinusoidal AC) and series RC (DC charging) ODEs, solutions from zero initial state, and time constants",
+          "reveal": "RL ($L\\,di/dt + Ri = E$, $\\tau = L/R$): DC $i(t) = \\dfrac{E}{R}(1 - e^{-t/\\tau})$; AC $E_0\\sin(\\omega t)$ gives $i(t) = \\dfrac{E_0}{Z^2}\\bigl(R\\sin\\omega t - \\omega L\\cos\\omega t + \\omega L\\,e^{-Rt/L}\\bigr)$ with $Z^2 = R^2 + (\\omega L)^2$. RC ($R\\,dq/dt + q/C = E$, $\\tau = RC$): $q(t) = CE(1 - e^{-t/\\tau})$ and $i(t) = \\dfrac{E}{R}e^{-t/\\tau}$."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "AFOP1",
+          "type": "numeric",
+          "vars": {
+            "td": {
+              "min": 12,
+              "max": 35,
+              "step": 1
+            },
+            "mult": {
+              "pick": [
+                3,
+                4,
+                5,
+                6
+              ]
+            },
+            "tau": {
+              "min": 16,
+              "max": 60,
+              "step": 2
+            },
+            "pct_loss": {
+              "pick": [
+                75,
+                80,
+                85,
+                90,
+                95
+              ]
+            }
+          },
+          "calc": {
+            "t_mult": "td * ln(mult) / ln(2)",
+            "rem_frac": "(100 - pct_loss) / 100",
+            "t_decay": "tau * ln(1 / rem_frac) / ln(2)"
+          },
+          "ensure": [
+            "t_mult > td",
+            "t_decay > tau"
+          ],
+          "stem": "Two independent exponential processes obey $dQ/dt = kQ$. (a) A country's population doubles in {{td}} years. (b) A radioactive isotope has a half-life of {{tau}} h.",
+          "parts": [
+            {
+              "ask": "In how many years will the population reach {{mult}} times its present size?",
+              "hint": "Use the ratio form $t = t_d \\dfrac{\\ln m}{\\ln 2}$ without rounding $k$ midway.",
+              "work": "$t = {{td}} \\cdot \\dfrac{\\ln({{mult}})}{\\ln 2} = {{t_mult:2}}\\text{ yr}$",
+              "answers": [
+                {
+                  "label": "t_pop",
+                  "value": "t_mult",
+                  "unit": "yr",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "How many hours does it take for {{pct_loss}}% of the radioactivity to be dissipated?",
+              "hint": "{{pct_loss}}% dissipated means $(100 - {{pct_loss}})\\%$ remains, so $Q/Q_0 = {{rem_frac:2}}$.",
+              "work": "$t = {{tau}} \\cdot \\dfrac{\\ln(1/{{rem_frac:2}})}{\\ln 2} = {{t_decay:2}}\\text{ h}$",
+              "answers": [
+                {
+                  "label": "t_decay",
+                  "value": "t_decay",
+                  "unit": "h",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "AFOP2",
+          "type": "numeric",
+          "vars": {
+            "T0": {
+              "min": 68,
+              "max": 80,
+              "step": 2
+            },
+            "Tm1": {
+              "min": 10,
+              "max": 25,
+              "step": 5
+            },
+            "t1": {
+              "pick": [
+                4,
+                5,
+                6
+              ]
+            },
+            "T1": {
+              "min": 36,
+              "max": 56,
+              "step": 1
+            },
+            "dt2": {
+              "pick": [
+                8,
+                10,
+                12,
+                15
+              ]
+            }
+          },
+          "calc": {
+            "t2": "2 * t1",
+            "r": "(T1 - Tm1) / (T0 - Tm1)",
+            "T_move": "Tm1 + (T0 - Tm1) * r^2",
+            "T_final": "T0 + (T_move - T0) * r^(dt2 / t1)"
+          },
+          "ensure": [
+            "r > 0.35",
+            "r < 0.78",
+            "T_move > Tm1 + 3",
+            "T_final < T0 - 2"
+          ],
+          "stem": "A thermometer initially reading {{T0}} $^\\circ\\text{F}$ indoors is taken outside where the air temperature is {{Tm1}} $^\\circ\\text{F}$. After {{t1}} min outdoors, it reads {{T1}} $^\\circ\\text{F}$. At $t = {{t2}}$ min, it is brought back indoors where the room temperature is fixed at {{T0}} $^\\circ\\text{F}$.",
+          "parts": [
+            {
+              "ask": "Find the thermometer reading when it is brought back indoors at $t = {{t2}}$ min.",
+              "hint": "Over equal intervals of {{t1}} min, the excess temperature $T - T_{m1}$ multiplies by the same ratio $r = (T_1 - T_{m1})/(T_0 - T_{m1})$.",
+              "work": "$r = \\dfrac{ {{T1}} - {{Tm1}} }{ {{T0}} - {{Tm1}} } = {{r:4}}$; $T({{t2}}) = {{Tm1}} + ({{T0}} - {{Tm1}})({{r:4}})^2 = {{T_move:2}}\\ ^\\circ\\text{F}$",
+              "answers": [
+                {
+                  "label": "T_move",
+                  "value": "T_move",
+                  "unit": "degF",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the thermometer reading {{dt2}} min after it is brought back indoors.",
+              "hint": "Reset $T_0 \\leftarrow T_{\\text{move}}$ and $T_m \\leftarrow {{T0}}\\ ^\\circ\\text{F}$, keeping the same cooling constant $k$ so $e^{-k\\Delta t} = r^{\\Delta t / t_1}$.",
+              "work": "$T_{\\text{final}} = {{T0}} + ({{T_move:2}} - {{T0}})({{r:4}})^{ {{dt2}}/{{t1}} } = {{T_final:2}}\\ ^\\circ\\text{F}$",
+              "answers": [
+                {
+                  "label": "T_final",
+                  "value": "T_final",
+                  "unit": "degF",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "AFOP3",
+          "type": "numeric",
+          "vars": {
+            "V0": {
+              "min": 100,
+              "max": 300,
+              "step": 20
+            },
+            "ci": {
+              "min": 1.0,
+              "max": 3.0,
+              "step": 0.5
+            },
+            "ro": {
+              "min": 2,
+              "max": 5,
+              "step": 1
+            },
+            "dV": {
+              "pick": [
+                1,
+                2
+              ]
+            },
+            "t": {
+              "min": 20,
+              "max": 60,
+              "step": 5
+            }
+          },
+          "calc": {
+            "ri": "ro + dV",
+            "Vt": "V0 + dV * t",
+            "p_exp": "ri / dV",
+            "Qt": "ci * Vt * (1 - (V0 / Vt)^p_exp)",
+            "ct": "Qt / Vt"
+          },
+          "ensure": [
+            "Qt > 20",
+            "ct > 0.1",
+            "ct < ci"
+          ],
+          "stem": "A tank initially holds {{V0}} L of fresh water ($Q_0 = 0$). Brine containing {{ci:1}} kg/L of salt enters at {{ri}} L/min, and the well-stirred mixture leaves at {{ro}} L/min.",
+          "parts": [
+            {
+              "ask": "Find the total mass of salt $Q({{t}})$ in the tank after {{t}} min.",
+              "hint": "With $V(t) = V_0 + (r_i - r_o)t$, solve $Q' + \\dfrac{r_o}{V(t)}Q = r_i c_i$ using $\\mu(t) = V(t)^{r_o/(r_i - r_o)}$ to get $Q(t) = c_i V(t)\\left[1 - (V_0/V(t))^{r_i/(r_i - r_o)}\\right]$.",
+              "work": "$V({{t}}) = {{V0}} + ({{ri}} - {{ro}})({{t}}) = {{Vt}}\\text{ L}$; $Q({{t}}) = ({{ci:1}})({{Vt}})\\left[1 - ({{V0}}/{{Vt}})^{ {{p_exp:2}} }\\right] = {{Qt:2}}\\text{ kg}$",
+              "answers": [
+                {
+                  "label": "Q",
+                  "value": "Qt",
+                  "unit": "kg",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the salt concentration $c({{t}})$ in kg/L at $t = {{t}}$ min.",
+              "hint": "Divide solute mass by the instantaneous volume $V({{t}}) = {{Vt}}$ L.",
+              "work": "$c({{t}}) = \\dfrac{Q({{t}})}{V({{t}})} = \\dfrac{ {{Qt:2}} }{ {{Vt}} } = {{ct:3}}\\text{ kg/L}$",
+              "answers": [
+                {
+                  "label": "c",
+                  "value": "ct",
+                  "unit": "kg/L",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "AFOP4",
+          "type": "numeric",
+          "vars": {
+            "r": {
+              "min": 0.05,
+              "max": 0.16,
+              "step": 0.01
+            },
+            "Pstar": {
+              "pick": [
+                800,
+                1000,
+                1200,
+                1500,
+                2000,
+                2400
+              ]
+            },
+            "P0": {
+              "min": 80,
+              "max": 300,
+              "step": 20
+            }
+          },
+          "calc": {
+            "ratio": "(Pstar - P0) / P0",
+            "t_inflect": "ln(ratio) / r",
+            "t_75": "ln(3 * ratio) / r",
+            "H_max": "r * Pstar / 4"
+          },
+          "ensure": [
+            "P0 < 0.35 * Pstar",
+            "t_inflect > 5",
+            "t_75 < 120"
+          ],
+          "stem": "A fish colony follows the Verhulst logistic model $\\dfrac{dP}{dt} = {{r:2}}\\left(1 - \\dfrac{P}{ {{Pstar}} }\\right)P$ with initial population $P(0) = {{P0}}$ and $t$ in years.",
+          "parts": [
+            {
+              "ask": "Find the time $t_1$ (in years) to reach the point of maximum growth rate ($P = P^*/2$).",
+              "hint": "At $P = P^*/2$, $\\left(\\dfrac{P^* - P_0}{P_0}\\right)e^{-rt_1} = 1$, so $t_1 = \\dfrac{1}{r}\\ln\\left(\\dfrac{P^* - P_0}{P_0}\\right)$.",
+              "work": "$\\dfrac{P^* - P_0}{P_0} = {{ratio:3}}$; $t_1 = \\dfrac{\\ln({{ratio:3}})}{ {{r:2}} } = {{t_inflect:2}}\\text{ yr}$",
+              "answers": [
+                {
+                  "label": "t_1",
+                  "value": "t_inflect",
+                  "unit": "yr",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the time $t_2$ (in years) to reach $75\\%$ of the carrying capacity ($P = 0.75P^*$).",
+              "hint": "At $P = 0.75P^*$, $1 + \\left(\\dfrac{P^* - P_0}{P_0}\\right)e^{-rt_2} = \\dfrac{4}{3}$, giving $t_2 = \\dfrac{1}{r}\\ln\\left(3\\dfrac{P^* - P_0}{P_0}\\right)$.",
+              "work": "$t_2 = \\dfrac{\\ln(3 \\times {{ratio:3}})}{ {{r:2}} } = {{t_75:2}}\\text{ yr}$",
+              "answers": [
+                {
+                  "label": "t_2",
+                  "value": "t_75",
+                  "unit": "yr",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the maximum sustainable constant harvest rate $H_{\\max}$ (fish/yr).",
+              "hint": "Maximum sustainable yield equals the peak growth rate $H_{\\max} = rP^*/4$.",
+              "work": "$H_{\\max} = \\dfrac{({{r:2}})({{Pstar}})}{4} = {{H_max:2}}\\text{ fish/yr}$",
+              "answers": [
+                {
+                  "label": "H_max",
+                  "value": "H_max",
+                  "unit": "fish/yr",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "AFOP5",
+          "type": "numeric",
+          "vars": {
+            "W": {
+              "min": 1600,
+              "max": 3200,
+              "step": 50
+            },
+            "F": {
+              "min": 90,
+              "max": 220,
+              "step": 10
+            },
+            "k": {
+              "min": 5.0,
+              "max": 12.0,
+              "step": 0.5
+            },
+            "t": {
+              "min": 6,
+              "max": 18,
+              "step": 2
+            }
+          },
+          "calc": {
+            "m": "W / 9.81",
+            "vT": "F / k",
+            "alpha": "k / m",
+            "vt": "vT * (1 - exp(-alpha * t))",
+            "xt": "vT * (t - (1 / alpha) * (1 - exp(-alpha * t)))"
+          },
+          "ensure": [
+            "vT > 8",
+            "vT < 35",
+            "vt > 1.5"
+          ],
+          "stem": "A motorboat and its load weigh {{W}} N (use $g = 9.81\\text{ m/s}^2$). The propeller exerts a constant forward thrust of {{F}} N, and water resistance is numerically equal to ${{k:1}}v$ (in newtons, with $v$ in m/s). The boat starts from rest.",
+          "parts": [
+            {
+              "ask": "Find the terminal velocity $v_T$ in m/s.",
+              "hint": "At terminal velocity, $dv/dt = 0$, so $F - kv_T = 0$.",
+              "work": "$v_T = \\dfrac{F}{k} = \\dfrac{ {{F}} }{ {{k:1}} } = {{vT:2}}\\text{ m/s}$",
+              "answers": [
+                {
+                  "label": "v_T",
+                  "value": "vT",
+                  "unit": "m/s",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the speed $v({{t}})$ at $t = {{t}}$ s.",
+              "hint": "Convert weight to mass $m = W/9.81$, then evaluate $v(t) = v_T(1 - e^{-(k/m)t})$.",
+              "work": "$m = {{W}}/9.81 = {{m:2}}\\text{ kg}$, $k/m = {{alpha:4}}\\text{ s}^{-1}$; $v({{t}}) = {{vT:2}}(1 - e^{-({{alpha:4}})({{t}})}) = {{vt:2}}\\text{ m/s}$",
+              "answers": [
+                {
+                  "label": "v",
+                  "value": "vt",
+                  "unit": "m/s",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the distance traveled $x({{t}})$ in meters during the first {{t}} s.",
+              "hint": "Integrate $v(t)$ from $0$ to $t$: $x(t) = v_T\\left[t - \\dfrac{m}{k}\\left(1 - e^{-(k/m)t}\\right)\\right]$.",
+              "work": "$x({{t}}) = {{vT:2}}\\left[{{t}} - \\dfrac{1}{ {{alpha:4}} }\\left(1 - e^{-({{alpha:4}})({{t}})}\\right)\\right] = {{xt:2}}\\text{ m}$",
+              "answers": [
+                {
+                  "label": "x",
+                  "value": "xt",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "AFOP6",
+          "type": "numeric",
+          "vars": {
+            "R_mi": {
+              "min": 800,
+              "max": 4200,
+              "step": 80
+            },
+            "fg": {
+              "min": 0.14,
+              "max": 1.1,
+              "step": 0.02
+            }
+          },
+          "calc": {
+            "g_ft": "32.2 * fg",
+            "g_mi": "g_ft / 5280",
+            "v_esc": "sqrt(2 * g_mi * R_mi)"
+          },
+          "ensure": [
+            "v_esc > 1.0",
+            "v_esc < 10.0"
+          ],
+          "stem": "A spherical celestial body has radius $R = {{R_mi}}$ miles and surface gravitational acceleration equal to ${{fg:2}}$ times Earth's surface gravity ($g_e = 32.2\\text{ ft/s}^2$, $1\\text{ mi} = 5280\\text{ ft}$).",
+          "parts": [
+            {
+              "ask": "Compute the surface gravitational acceleration $g_s$ in $\\text{ft/s}^2$.",
+              "hint": "Multiply the given gravity ratio by $g_e = 32.2\\text{ ft/s}^2$.",
+              "work": "$g_s = {{fg:2}} \\times 32.2 = {{g_ft:3}}\\text{ ft/s}^2$",
+              "answers": [
+                {
+                  "label": "g_s",
+                  "value": "g_ft",
+                  "unit": "ft/s^2",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Determine the escape velocity $v_{\\text{esc}}$ from its surface in mi/s.",
+              "hint": "Convert $g_s$ to $\\text{mi/s}^2$ by dividing by $5280$, then evaluate $v_{\\text{esc}} = \\sqrt{2g_s R}$.",
+              "work": "$g_s = {{g_ft:3}}/5280 = {{g_mi:6}}\\text{ mi/s}^2$; $v_{\\text{esc}} = \\sqrt{2({{g_mi:6}})({{R_mi}})} = {{v_esc:3}}\\text{ mi/s}$",
+              "answers": [
+                {
+                  "label": "v_esc",
+                  "value": "v_esc",
+                  "unit": "mi/s",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "AFOP7",
+          "type": "numeric",
+          "vars": {
+            "R": {
+              "min": 0.6,
+              "max": 2.0,
+              "step": 0.1
+            },
+            "r0_cm": {
+              "min": 2.0,
+              "max": 6.0,
+              "step": 0.5
+            },
+            "Cd": {
+              "pick": [
+                0.6,
+                0.62,
+                1.0
+              ]
+            }
+          },
+          "calc": {
+            "r0": "r0_cm / 100",
+            "t_empty_s": "16 * R^2.5 / (15 * Cd * r0^2 * sqrt(9.81))",
+            "t_empty_min": "t_empty_s / 60",
+            "t_half_s": "(R^2.5 * (16 * sqrt(2) - 14) / 15) / (Cd * r0^2 * sqrt(2 * 9.81))",
+            "t_half_min": "t_half_s / 60"
+          },
+          "ensure": [
+            "t_empty_min > 0.5",
+            "t_empty_min < 120"
+          ],
+          "stem": "A spherical tank of radius $R = {{R:1}}$ m is completely full of water and drains through a circular orifice of radius $r_0 = {{r0_cm:1}}$ cm at the bottom with discharge coefficient $C_d = {{Cd:2}}$ (use $g = 9.81\\text{ m/s}^2$).",
+          "parts": [
+            {
+              "ask": "Find the time in minutes for the tank to empty completely (from $h = 2R$ to $h = 0$).",
+              "hint": "Convert $r_0$ to meters, apply $t_{\\text{empty}} = \\dfrac{16 R^{5/2}}{15 C_d r_0^2 \\sqrt{g}}$, and divide by $60$ to get minutes.",
+              "work": "$r_0 = {{r0:4}}\\text{ m}$; $t_{\\text{empty}} = \\dfrac{16({{R:1}})^{2.5}}{15({{Cd:2}})({{r0:4}})^2\\sqrt{9.81}} = {{t_empty_s:2}}\\text{ s} = {{t_empty_min:2}}\\text{ min}$",
+              "answers": [
+                {
+                  "label": "t_empty",
+                  "value": "t_empty_min",
+                  "unit": "min",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the time in minutes for the tank to become half empty (from $h = 2R$ to $h = R$).",
+              "hint": "Integrate $(2Rh - h^2)/\\sqrt{h}$ from $R$ to $2R$ to get $R^{5/2}(16\\sqrt{2} - 14)/15$, then divide by $C_d r_0^2\\sqrt{2g}$ and $60$.",
+              "work": "$t_{\\text{half}} = \\dfrac{({{R:1}})^{2.5}(16\\sqrt{2} - 14)/15}{({{Cd:2}})({{r0:4}})^2\\sqrt{2(9.81)}} = {{t_half_s:2}}\\text{ s} = {{t_half_min:2}}\\text{ min}$",
+              "answers": [
+                {
+                  "label": "t_half",
+                  "value": "t_half_min",
+                  "unit": "min",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "AFOP8",
+          "type": "numeric",
+          "vars": {
+            "R": {
+              "min": 10,
+              "max": 30,
+              "step": 5
+            },
+            "L": {
+              "min": 1.0,
+              "max": 4.0,
+              "step": 0.5
+            },
+            "E": {
+              "pick": [
+                80,
+                100,
+                120,
+                150,
+                200
+              ]
+            },
+            "t1": {
+              "pick": [
+                0.02,
+                0.04,
+                0.05,
+                0.1
+              ]
+            },
+            "w": {
+              "pick": [
+                100,
+                120,
+                150,
+                200
+              ]
+            },
+            "t2": {
+              "pick": [
+                0.01,
+                0.02,
+                0.03
+              ]
+            }
+          },
+          "calc": {
+            "tau": "L / R",
+            "i_dc": "(E / R) * (1 - exp(-t1 / tau))",
+            "Z2": "R^2 + (w * L)^2",
+            "i_ac": "(E / Z2) * (R * sin(w * t2) - w * L * cos(w * t2) + w * L * exp(-t2 / tau))"
+          },
+          "ensure": [
+            "i_dc > 0.2",
+            "abs(i_ac) > 0.05"
+          ],
+          "stem": "A series RL circuit has resistance $R = {{R}}\\,\\Omega$, inductance $L = {{L:1}}$ H, and zero initial current $i(0) = 0$.",
+          "parts": [
+            {
+              "ask": "If connected to a constant DC source $E = {{E}}$ V, find the time constant $\\tau$ (s) and current $i({{t1:2}})$ (A).",
+              "hint": "Compute $\\tau = L/R$ and $i(t) = (E/R)(1 - e^{-t/\\tau})$.",
+              "work": "$\\tau = {{L:1}}/{{R}} = {{tau:3}}\\text{ s}$; $i({{t1:2}}) = ({{E}}/{{R}})(1 - e^{-{{t1:2}}/{{tau:3}} }) = {{i_dc:3}}\\text{ A}$",
+              "answers": [
+                {
+                  "label": "tau",
+                  "value": "tau",
+                  "unit": "s",
+                  "dp": 3
+                },
+                {
+                  "label": "i_dc",
+                  "value": "i_dc",
+                  "unit": "A",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "If connected instead to a sinusoidal AC source $E(t) = {{E}}\\sin({{w}}t)$ V (with $\\omega = {{w}}$ rad/s), find the current $i({{t2:2}})$ in A (keep calculator in radians).",
+              "hint": "Use $i(t) = \\dfrac{E_0}{R^2 + (\\omega L)^2}\\bigl(R\\sin\\omega t - \\omega L\\cos\\omega t + \\omega L\\,e^{-(R/L)t}\\bigr)$ with $\\omega t$ in radians.",
+              "work": "$Z^2 = {{R}}^2 + ({{w}} \\cdot {{L:1}})^2 = {{Z2:1}}$; $i({{t2:2}}) = {{i_ac:3}}\\text{ A}$",
+              "answers": [
+                {
+                  "label": "i_ac",
+                  "value": "i_ac",
+                  "unit": "A",
+                  "dp": 3,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "AFOT1",
+          "type": "recall",
+          "ask": "Orthogonal trajectories",
+          "reveal": "Two one-parameter families of plane curves that intersect every member of the other family at $90^\\circ$ ($m_1 m_2 = -1$ in Cartesian coordinates; $\\tan\\psi_1\\tan\\psi_2 = -1$ in polar coordinates)."
+        },
+        {
+          "id": "AFOT2",
+          "type": "recall",
+          "ask": "Isogonal trajectories",
+          "reveal": "Two one-parameter families of plane curves that intersect at a constant angle $\\alpha \\ne 90^\\circ$, governed by $y' = (f + \\tan\\alpha)/(1 - f\\tan\\alpha)$."
+        },
+        {
+          "id": "AFOT3",
+          "type": "recall",
+          "ask": "Half-life ($\\tau$) and doubling time ($t_d$)",
+          "reveal": "The constant time interval required for an exponentially decaying quantity to halve ($k < 0$) or an exponentially growing quantity to double ($k > 0$), both equal to $\\ln(2)/|k|$."
+        },
+        {
+          "id": "AFOT4",
+          "type": "recall",
+          "ask": "Newton's law of cooling (and heating)",
+          "reveal": "The thermal relaxation model stating that an object's temperature rate of change $dT/dt$ is proportional to the temperature difference between the surroundings and the object: $dT/dt = k(T_m - T)$."
+        },
+        {
+          "id": "AFOT5",
+          "type": "recall",
+          "ask": "Well-stirred control volume assumption",
+          "reveal": "The mixing-tank modeling assumption that incoming solute disperses instantaneously so the tank concentration $c(t) = Q(t)/V(t)$ is spatially uniform and matches the outflow concentration."
+        },
+        {
+          "id": "AFOT6",
+          "type": "recall",
+          "ask": "Carrying capacity ($P^*$) and maximum sustainable yield ($H_{\\max}$)",
+          "reveal": "In the Verhulst logistic model, $P^*$ is the stable upper equilibrium population supported by the environment, and $H_{\\max} = rP^*/4$ is the peak growth rate (at $P = P^*/2$) that can be harvested continuously without collapse."
+        },
+        {
+          "id": "AFOT7",
+          "type": "recall",
+          "ask": "Terminal velocity ($v_T$)",
+          "reveal": "The asymptotic constant speed at which fluid drag balances the driving force ($mg$ or thrust $F$), making acceleration $dv/dt = 0$ ($v_T = F/k$ for linear drag; $v_T = \\sqrt{mg/\\kappa}$ for quadratic drag)."
+        },
+        {
+          "id": "AFOT8",
+          "type": "recall",
+          "ask": "Escape velocity ($v_{\\text{esc}}$)",
+          "reveal": "The minimum launch speed from a planet's surface (neglecting air drag) needed for a projectile under inverse-square gravity to move outward indefinitely with $v \\to 0$ as $r \\to \\infty$: $v_{\\text{esc}} = \\sqrt{2gR}$."
+        },
+        {
+          "id": "AFOT9",
+          "type": "recall",
+          "ask": "Catenary vs. parabolic hanging cable",
+          "reveal": "A flexible cable carrying only its own uniform weight per unit arc length forms a catenary ($y = a\\cosh(x/a)$), whereas a cable carrying a uniform load per unit horizontal distance (such as a suspension bridge deck) forms a parabola."
+        },
+        {
+          "id": "AFOT10",
+          "type": "recall",
+          "ask": "Discharge coefficient ($C_d$) and first-order electrical time constant ($\\tau$)",
+          "reveal": "$C_d$ is the ratio of actual to ideal orifice discharge ($1.0$ ideal, about $0.6$ for a sharp-edged orifice due to vena contracta and head loss). $\\tau$ is the DC decay timescale ($\\tau = L/R$ for RL; $\\tau = RC$ for RC), where rising steps reach $63.2\\%$, $95.0\\%$, and $99.3\\%$ at $1\\tau$, $3\\tau$, and $5\\tau$."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "AFOC1",
+          "type": "recall",
+          "ask": "Why must you eliminate the arbitrary constant $C$ before replacing $y'$ with $-1/y'$ when finding orthogonal trajectories?",
+          "reveal": "Keeping $C$ fixes one individual curve from the family, so $-1/y'$ only gives slopes perpendicular to that single curve. Eliminating $C$ expresses the slope $y' = f(x, y)$ purely in coordinates $(x, y)$ for the entire family at once."
+        },
+        {
+          "id": "AFOC2",
+          "type": "recall",
+          "ask": "Why does polar orthogonality replace $dr/d\\theta$ with $-r^2\\,d\\theta/dr$ rather than $-d\\theta/dr$?",
+          "reveal": "Because polar arc length is $ds^2 = dr^2 + (r\\,d\\theta)^2$, the angle $\\psi$ between the radius vector and tangent satisfies $\\tan\\psi = r\\,d\\theta/dr$. Imposing $\\tan\\psi_1\\tan\\psi_2 = -1$ introduces the $r^2$ metric factor."
+        },
+        {
+          "id": "AFOC3",
+          "type": "recall",
+          "ask": "A hot metal block cools from $100^\\circ\\text{C}$ to $70^\\circ\\text{C}$ in $10\\text{ min}$ inside a $20^\\circ\\text{C}$ room. Will it cool from $70^\\circ\\text{C}$ to $40^\\circ\\text{C}$ in the next $10\\text{ min}$?",
+          "reveal": "No, it takes longer than $10\\text{ min}$. Equal time intervals multiply the excess temperature $\\Delta T = T - 20$ by the same ratio ($50/80 = 5/8$), so after the next $10\\text{ min}$, $T(20) = 20 + 50(5/8) = 51.25^\\circ\\text{C} > 40^\\circ\\text{C}$."
+        },
+        {
+          "id": "AFOC4",
+          "type": "recall",
+          "ask": "In a well-stirred tank with $r_i > r_o$ and constant inflow concentration $c_i$ (assuming no overflow), what happens to total solute mass $Q(t)$ versus concentration $c(t)$ as $t \\to \\infty$?",
+          "reveal": "Total solute mass $Q(t)$ grows without bound because the liquid volume $V(t) = V_0 + (r_i - r_o)t$ grows indefinitely, while the concentration $c(t) = Q(t)/V(t)$ approaches the finite inflow concentration $c_i$."
+        },
+        {
+          "id": "AFOC5",
+          "type": "recall",
+          "ask": "How do the inflection points of the Verhulst logistic and Gompertz models differ, and what happens if constant harvesting exceeds $H_{\\max} = rP^*/4$ in a logistic population?",
+          "reveal": "The logistic S-curve inflects symmetrically at $P = P^*/2$, whereas the Gompertz curve inflects earlier at $P = K/e \\approx 0.368K$. If $H > rP^*/4$, the logistic right-hand side has no real roots, $P'(t) < 0$ everywhere, and the population goes extinct in finite time."
+        },
+        {
+          "id": "AFOC6",
+          "type": "recall",
+          "ask": "Why must you change the drag sign between upward and downward motion under quadratic drag ($F_d = \\kappa v^2$), and when should you substitute $dv/dt = v\\,dv/dy$?",
+          "reveal": "Because $v^2$ is always nonnegative, drag opposes velocity only if its sign is written explicitly ($-\\kappa v^2$ when rising with $v > 0$, $-\\kappa v^2$ vs. $+mg$ when falling with downward positive). Substitute $dv/dt = v\\,dv/dy$ whenever maximum height or impact speed is asked without needing time $t$."
+        },
+        {
+          "id": "AFOC7",
+          "type": "recall",
+          "ask": "Under Torricelli's law, how does doubling the orifice radius $r_0$ affect emptying time, and why does the top half of a full spherical tank drain faster than the bottom half?",
+          "reveal": "Emptying time scales as $1/A_0 \\propto 1/r_0^2$, so doubling $r_0$ reduces emptying time to $1/4$. The top half drains faster (about $38.1\\%$ of total time) because the hydrostatic head $h$ and efflux velocity $\\sqrt{2gh}$ are larger in the upper half."
+        },
+        {
+          "id": "AFOC8",
+          "type": "recall",
+          "ask": "When a DC switch closes at $t = 0^+$ on an unenergized series RL circuit versus an uncharged series RC circuit, how do their initial currents and steady-state behaviors compare?",
+          "reveal": "The inductor resists sudden current change, so the RL circuit starts at $i(0^+) = 0$ and rises to $E/R$. The uncharged capacitor starts at $v_C(0^+) = 0$ (acting like a short circuit), so the RC circuit starts at maximum current $i(0^+) = E/R$ and decays to $0$ as charge approaches $CE$."
+        }
+      ]
+    }
+  ]
+}

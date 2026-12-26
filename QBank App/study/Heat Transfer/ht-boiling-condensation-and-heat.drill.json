@@ -1,0 +1,872 @@
+{
+  "id": "ht-boiling-condensation-and-heat",
+  "title": "Boiling, Condensation, and Heat Exchanger Sizing (LMTD and Effectiveness-NTU)",
+  "lesson": "Boiling, Condensation, and Heat Exchanger Sizing (LMTD and Effectiveness-NTU)",
+  "subject": "Heat Transfer",
+  "reviewer": "Boiling, Condensation, and Heat Exchanger Sizing (LMTD and Effectiveness-NTU) - Reviewer",
+  "solvingGuide": "## Spot it\nLook for phase-change wall superheat ($\\Delta T_e$), steam condensation on plates or tube banks, cylindrical tube overall $U$ with fouling, or two-stream heat exchanger sizing/rating.\n\n## 3-Minute Steps\n1. **Boiling:** Compute $\\Delta T_e = T_s - T_{\\text{sat}}$. For water at $1\\text{ atm}$ on a horizontal surface in nucleate boiling, use $h_1 = 5.56(\\Delta T_e)^3$ and verify $16 < q'' < 240\\text{ kW/m}^2$. Scale to pressure $p$ with $(p/0.101325)^{0.4}$. For flow boiling in tubes, use $h = 2.54(\\Delta T_e)^3 e^{p/1.551}$.\n2. **Condensation:** Evaluate liquid properties at $T_f = (T_{\\text{sat}} + T_s)/2$ and $h_{fg}$ at $T_{\\text{sat}}$. Use $0.943$ (vertical plate) or $0.729$ (horizontal tube), and divide by $N^{1/4}$ for $N$ vertical tiers.\n3. **Overall $U$:** For thin walls, invert $1/h_i + R''_{f,i} + R''_{f,o} + 1/h_o$. When both $D_i$ and $D_o$ are given, sum all five radial resistances per meter first, then find $U_i = 1/(R_{\\text{total}}A_i)$ and $U_o = 1/(R_{\\text{total}}A_o)$.\n4. **LMTD sizing (known or solvable outlets):** Find missing outlet from $\\dot Q = C_h\\Delta T_h = C_c\\Delta T_c$. Pair same-end temperatures for parallel flow, opposite-end for counterflow. Set $F = 1$ for pure counterflow, condensers, and boilers.\n5. **Effectiveness-NTU rating (unknown outlets):** Compute $C_h$ and $C_c$ in $\\text{W/}^\\circ\\text{C}$, pick $C_{\\min}$, find $c = C_{\\min}/C_{\\max}$ and $\\text{NTU} = U A_s / C_{\\min}$, evaluate $\\varepsilon$, then $\\dot Q = \\varepsilon C_{\\min}(T_{h,i} - T_{c,i})$.\n\n## Traps\n- Swapping parallel-flow and counterflow $\\Delta T_1, \\Delta T_2$ end pairs, or using $\\log_{10}$ instead of $\\ln$.\n- Mixing $\\text{kW/}^\\circ\\text{C}$ for $C_{\\min}$ with $\\text{W/m}^2\\cdot{}^\\circ\\text{C}$ for $U$ when computing $\\text{NTU}$.\n- Substituting total tube count $n_{\\text{total}}$ instead of vertical tiers $N$ into Nusselt's $N^{-1/4}$ bank factor.\n- Looking up $F < 1$ for a multipass condenser or boiler (isothermal phase change always gives $F = 1$).\n\n## Sanity check\n- $\\Delta T_{lm}$ always lies strictly between $\\Delta T_1$ and $\\Delta T_2$ (and strictly below $\\Delta T_{am}$).\n- $U_i A_i = U_o A_o$, and $U$ is always smaller than the lowest individual film coefficient $h$.\n- $0 \\le \\varepsilon \\le 1$, and both outlet temperatures must stay between $T_{c,i}$ and $T_{h,i}$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "BCHXF1",
+          "type": "recall",
+          "ask": "Excess temperature (wall superheat) governing boiling heat flux",
+          "reveal": "$$\\Delta T_e = T_s - T_{\\text{sat}}$$ where $T_s$ is the heated surface temperature and $T_{\\text{sat}}$ is the saturation temperature at the local system pressure ($^\\circ\\text{C}$ or $\\text{K}$)."
+        },
+        {
+          "id": "BCHXF2",
+          "type": "recall",
+          "ask": "Simplified horizontal-surface nucleate pool boiling coefficient for water at $1\\text{ atm}$ and its pressure scaling law",
+          "reveal": "$$h_1 = 5.56\\,(\\Delta T_e)^3 \\quad (16 < q'' < 240\\text{ kW/m}^2), \\qquad h_p = h_1\\left(\\frac{p}{p_1}\\right)^{0.4}$$ with $h$ in $\\text{W/m}^2\\cdot{}^\\circ\\text{C}$, $\\Delta T_e$ in $^\\circ\\text{C}$, and $p_1 = 0.101325\\text{ MPa}$."
+        },
+        {
+          "id": "BCHXF3",
+          "type": "recall",
+          "ask": "Zuber critical heat flux (burnout) correlation for pool boiling on a large horizontal plate",
+          "reveal": "$$q''_{\\max} = C_{cr}\\,h_{fg}\\left[\\sigma g \\rho_g^2 (\\rho_f - \\rho_g)\\right]^{1/4}$$ with $C_{cr} = 0.131$, $h_{fg}$ in $\\text{J/kg}$, $\\sigma$ in $\\text{N/m}$, and $q''_{\\max}$ in $\\text{W/m}^2$."
+        },
+        {
+          "id": "BCHXF4",
+          "type": "recall",
+          "ask": "Simplified local flow-boiling correlation for saturated water inside smooth tubes ($0.5$ to $14\\text{ MPa}$)",
+          "reveal": "$$h = 2.54\\,(\\Delta T_e)^3\\,e^{p / 1.551}$$ with $h$ in $\\text{W/m}^2\\cdot{}^\\circ\\text{C}$, $\\Delta T_e$ in $^\\circ\\text{C}$, and absolute pressure $p$ in $\\text{MPa}$."
+        },
+        {
+          "id": "BCHXF5",
+          "type": "recall",
+          "ask": "Nusselt laminar film condensation correlation for a vertical plate of height $L$",
+          "reveal": "$$\\bar h_{\\text{vert}} = 0.943\\left[\\frac{\\rho_f(\\rho_f - \\rho_g) g h_{fg} k_f^3}{\\mu_f L (T_{\\text{sat}} - T_s)}\\right]^{1/4}$$ for $Re_f < 1800$, with liquid properties evaluated at $T_f = (T_{\\text{sat}} + T_s)/2$ and $h_{fg}$ at $T_{\\text{sat}}$."
+        },
+        {
+          "id": "BCHXF6",
+          "type": "recall",
+          "ask": "Nusselt laminar film condensation correlation for a vertical tier of $N$ horizontal tubes of outer diameter $D$",
+          "reveal": "$$\\bar h_{\\text{horiz},N} = 0.729\\left[\\frac{\\rho_f(\\rho_f - \\rho_g) g h_{fg} k_f^3}{\\mu_f (N D) (T_{\\text{sat}} - T_s)}\\right]^{1/4} = \\frac{\\bar h_{\\text{horiz},1}}{N^{1/4}}$$"
+        },
+        {
+          "id": "BCHXF7",
+          "type": "recall",
+          "ask": "Condensate film Reynolds number $Re_f$ and wetted perimeter $P$ for a flat plate, vertical tube, and horizontal tube",
+          "reveal": "$$Re_f = \\frac{4\\dot m}{\\mu_f P}$$ where $\\dot m = \\dot Q / h_{fg}$ ($\\text{kg/s}$), and $P = W$ (plate of width $W$), $\\pi D$ (vertical tube), or $2L$ (horizontal tube of length $L$)."
+        },
+        {
+          "id": "BCHXF8",
+          "type": "recall",
+          "ask": "Five-resistance radial thermal network defining overall heat transfer coefficients $U_i$ and $U_o$ for a fouled cylindrical tube",
+          "reveal": "$$R_{\\text{total}} = \\frac{1}{U_i A_i} = \\frac{1}{U_o A_o} = \\frac{1}{h_i A_i} + \\frac{R''_{f,i}}{A_i} + \\frac{\\ln(D_o/D_i)}{2\\pi k L} + \\frac{R''_{f,o}}{A_o} + \\frac{1}{h_o A_o}$$"
+        },
+        {
+          "id": "BCHXF9",
+          "type": "recall",
+          "ask": "Heat exchanger LMTD rate equation and the end-point differences $\\Delta T_1, \\Delta T_2$ for parallel flow vs. counterflow",
+          "reveal": "$$\\dot Q = U A_s F \\Delta T_{lm,\\text{cf}}, \\qquad \\Delta T_{lm} = \\frac{\\Delta T_1 - \\Delta T_2}{\\ln(\\Delta T_1 / \\Delta T_2)}$$ Parallel flow: $\\Delta T_1 = T_{h,i} - T_{c,i}$, $\\Delta T_2 = T_{h,o} - T_{c,o}$. Counterflow: $\\Delta T_1 = T_{h,i} - T_{c,o}$, $\\Delta T_2 = T_{h,o} - T_{c,i}$."
+        },
+        {
+          "id": "BCHXF10",
+          "type": "recall",
+          "ask": "Core Effectiveness-NTU definitions: $\\dot Q_{\\max}$, $\\varepsilon$, $\\text{NTU}$, and heat capacity ratio $c$",
+          "reveal": "$$\\dot Q_{\\max} = C_{\\min}(T_{h,i} - T_{c,i}), \\quad \\varepsilon = \\frac{\\dot Q}{\\dot Q_{\\max}}, \\quad \\text{NTU} = \\frac{U A_s}{C_{\\min}}, \\quad c = \\frac{C_{\\min}}{C_{\\max}}$$"
+        },
+        {
+          "id": "BCHXF11",
+          "type": "recall",
+          "ask": "Closed-form $\\varepsilon$-NTU relations for (a) any condenser or boiler ($c = 0$), (b) parallel flow, and (c) counterflow",
+          "reveal": "(a) $c = 0$: $\\varepsilon = 1 - e^{-\\text{NTU}}$. (b) Parallel flow: $\\varepsilon = \\dfrac{1 - e^{-\\text{NTU}(1+c)}}{1+c}$. (c) Counterflow: $\\varepsilon = \\dfrac{1 - e^{-\\text{NTU}(1-c)}}{1 - c\\,e^{-\\text{NTU}(1-c)}}$ (or $\\dfrac{\\text{NTU}}{1+\\text{NTU}}$ at $c = 1$)."
+        },
+        {
+          "id": "BCHXF12",
+          "type": "recall",
+          "ask": "Effectiveness $\\varepsilon$ formula for a 1-shell-pass, $2n$-tube-pass ($2, 4, 6\\dots$) shell-and-tube heat exchanger",
+          "reveal": "$$\\varepsilon = 2\\left[1 + c + \\sqrt{1+c^2}\\,\\frac{1 + e^{-\\text{NTU}\\sqrt{1+c^2}}}{1 - e^{-\\text{NTU}\\sqrt{1+c^2}}}\\right]^{-1}$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "BCHXP1",
+          "type": "numeric",
+          "vars": {
+            "dTe": {
+              "min": 8.0,
+              "max": 14.0,
+              "step": 0.5
+            },
+            "p2": {
+              "min": 0.14,
+              "max": 0.4,
+              "step": 0.02
+            }
+          },
+          "calc": {
+            "p1": "0.101325",
+            "Ts": "100 + dTe",
+            "h1": "5.56 * dTe^3",
+            "q1": "h1 * dTe / 1000",
+            "hp": "h1 * (p2 / p1)^0.4",
+            "q2": "hp * dTe / 1000",
+            "pct_inc": "(hp - h1) / h1 * 100"
+          },
+          "ensure": [
+            "q1 > 16",
+            "q1 < 240",
+            "p2 > 0.12"
+          ],
+          "stem": "Water boils at atmospheric pressure ($p_1 = 0.101325\\text{ MPa}$, $T_{\\text{sat}} = 100^\\circ\\text{C}$) on the horizontal bottom of a stainless-steel pan held at $T_s = {{Ts:1}}^\\circ\\text{C}$. Use the simplified horizontal nucleate-boiling water correlation ($16 < q'' < 240\\text{ kW/m}^2$).",
+          "parts": [
+            {
+              "ask": "Find the boiling heat transfer coefficient $h_1$ (in $\\text{W/m}^2\\cdot{}^\\circ\\text{C}$) and heat flux $q''_1$ (in $\\text{kW/m}^2$) at $1\\text{ atm}$.",
+              "hint": "$\\Delta T_e = T_s - T_{\\text{sat}}$, $h_1 = 5.56(\\Delta T_e)^3$, and $q''_1 = h_1 \\Delta T_e / 1000$.",
+              "work": "$\\Delta T_e = {{Ts:1}} - 100 = {{dTe:1}}^\\circ\\text{C}$, $h_1 = 5.56({{dTe:1}})^3 = {{h1:1}}\\text{ W/m}^2\\cdot{}^\\circ\\text{C}$, $q''_1 = ({{h1:1}})({{dTe:1}})/1000 = {{q1:2}}\\text{ kW/m}^2$.",
+              "answers": [
+                {
+                  "label": "h_1",
+                  "value": "h1",
+                  "unit": "W/(m^2*C)",
+                  "dp": 1
+                },
+                {
+                  "label": "q''_1",
+                  "value": "q1",
+                  "unit": "kW/m^2",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "If the vessel is pressurized to $p_2 = {{p2:2}}\\text{ MPa}$ at the same excess temperature $\\Delta T_e = {{dTe:1}}^\\circ\\text{C}$, find the new heat transfer coefficient $h_p$ (in $\\text{W/m}^2\\cdot{}^\\circ\\text{C}$) and the percentage increase in heat flux.",
+              "hint": "$h_p = h_1 (p_2 / p_1)^{0.4}$ and percentage increase is $[(h_p - h_1)/h_1] \\times 100\\%$.",
+              "work": "$h_p = ({{h1:1}})({{p2:2}} / 0.101325)^{0.4} = {{hp:1}}\\text{ W/m}^2\\cdot{}^\\circ\\text{C}$; increase $= ({{hp:1}} - {{h1:1}})/{{h1:1}} \\times 100\\% = {{pct_inc:1}}\\%$.",
+              "answers": [
+                {
+                  "label": "h_p",
+                  "value": "hp",
+                  "unit": "W/(m^2*C)",
+                  "dp": 1
+                },
+                {
+                  "label": "Increase",
+                  "value": "pct_inc",
+                  "unit": "%",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "BCHXP2",
+          "type": "numeric",
+          "vars": {
+            "p": {
+              "min": 0.5,
+              "max": 4.0,
+              "step": 0.25
+            },
+            "Dcm": {
+              "pick": [
+                1.8,
+                2.0,
+                2.2,
+                2.54,
+                3.0,
+                3.2
+              ]
+            },
+            "L": {
+              "min": 1.0,
+              "max": 3.0,
+              "step": 0.5
+            },
+            "dTe": {
+              "min": 6.0,
+              "max": 14.0,
+              "step": 1.0
+            }
+          },
+          "calc": {
+            "D": "Dcm / 100",
+            "h": "2.54 * dTe^3 * exp(p / 1.551)",
+            "As": "pi * D * L",
+            "Q": "h * As * dTe / 1000"
+          },
+          "ensure": [
+            "h > 500",
+            "Q > 0.5"
+          ],
+          "stem": "Saturated water at absolute pressure $p = {{p:2}}\\text{ MPa}$ undergoes flow boiling inside a smooth tube of inside diameter $D = {{Dcm:2}}\\text{ cm}$ and length $L = {{L:1}}\\text{ m}$. The inner wall is maintained at an excess temperature of $\\Delta T_e = {{dTe:1}}^\\circ\\text{C}$.",
+          "parts": [
+            {
+              "ask": "Calculate the local flow-boiling heat transfer coefficient $h$ (in $\\text{W/m}^2\\cdot{}^\\circ\\text{C}$) and total heat transfer rate $\\dot Q$ (in $\\text{kW}$).",
+              "hint": "Use $h = 2.54(\\Delta T_e)^3 e^{p/1.551}$, $A_s = \\pi D L$, and $\\dot Q = h A_s \\Delta T_e / 1000$.",
+              "work": "$h = 2.54({{dTe:1}})^3 e^{{{p:2}}/1.551} = {{h:1}}\\text{ W/m}^2\\cdot{}^\\circ\\text{C}$; $A_s = \\pi({{D:4}})({{L:1}}) = {{As:4}}\\text{ m}^2$; $\\dot Q = ({{h:1}})({{As:4}})({{dTe:1}})/1000 = {{Q:2}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "h",
+                  "value": "h",
+                  "unit": "W/(m^2*C)",
+                  "dp": 1
+                },
+                {
+                  "label": "Q",
+                  "value": "Q",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "BCHXP3",
+          "type": "numeric",
+          "vars": {
+            "N": {
+              "pick": [
+                4,
+                6,
+                8,
+                10,
+                12
+              ]
+            },
+            "cols": {
+              "pick": [
+                6,
+                8,
+                10,
+                12
+              ]
+            },
+            "Dcm": {
+              "pick": [
+                1.27,
+                1.5,
+                1.9,
+                2.0,
+                2.54
+              ]
+            },
+            "dT": {
+              "min": 2.0,
+              "max": 6.0,
+              "step": 1.0
+            }
+          },
+          "calc": {
+            "Ts": "100 - dT",
+            "D": "Dcm / 100",
+            "ntot": "N * cols",
+            "rhof": "960",
+            "muf": "0.000282",
+            "kf": "0.68",
+            "hfg": "2255",
+            "h1": "0.729 * (rhof^2 * 9.81 * (hfg * 1000) * kf^3 / (muf * D * dT))^0.25",
+            "hN": "h1 / (N^0.25)",
+            "AsL": "ntot * pi * D",
+            "QL": "hN * AsL * dT / 1000",
+            "mL_hr": "(QL / hfg) * 3600"
+          },
+          "ensure": [
+            "hN > 5000",
+            "QL > 10"
+          ],
+          "stem": "A horizontal condenser tube bank has ${{N}}$ vertical tiers and ${{cols}}$ columns (${{ntot}}$ tubes total) of outer diameter $D = {{Dcm:2}}\\text{ cm}$. Saturated steam at $1\\text{ atm}$ ($T_{\\text{sat}} = 100^\\circ\\text{C}$, $h_{fg} = 2255\\text{ kJ/kg}$) condenses on the outer tube walls held at $T_s = {{Ts:1}}^\\circ\\text{C}$. Take liquid film properties as $\\rho_f = 960\\text{ kg/m}^3$, $\\mu_f = 2.82 \\times 10^{-4}\\text{ kg/(m}\\cdot\\text{s)}$, $k_f = 0.68\\text{ W/(m}\\cdot{}^\\circ\\text{C)}$, and neglect $\\rho_g \\ll \\rho_f$.",
+          "parts": [
+            {
+              "ask": "Find the bank-average condensation coefficient $\\bar h_N$ (in $\\text{W/m}^2\\cdot{}^\\circ\\text{C}$).",
+              "hint": "Compute $\\bar h_1 = 0.729 [\\rho_f^2 g h_{fg} k_f^3 / (\\mu_f D \\Delta T)]^{1/4}$, then divide by $N^{1/4}$ (using vertical tiers $N$, not total tubes).",
+              "work": "$\\bar h_1 = {{h1:0}}\\text{ W/m}^2\\cdot{}^\\circ\\text{C}$; $\\bar h_N = {{h1:0}} / {{N}}^{1/4} = {{hN:0}}\\text{ W/m}^2\\cdot{}^\\circ\\text{C}$.",
+              "answers": [
+                {
+                  "label": "h_N",
+                  "value": "hN",
+                  "unit": "W/(m^2*C)",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Find the heat transfer rate per meter of bank length $\\dot Q/L$ (in $\\text{kW/m}$) and steam condensation rate per meter $\\dot m/L$ (in $\\text{kg/(h}\\cdot\\text{m)}$).",
+              "hint": "$A_s/L = n_{\\text{total}}\\pi D$, $\\dot Q/L = \\bar h_N (A_s/L)(T_{\\text{sat}} - T_s)/1000$, and $\\dot m/L = [(\\dot Q/L)/h_{fg}] \\times 3600$.",
+              "work": "$A_s/L = ({{ntot}})\\pi({{D:4}}) = {{AsL:3}}\\text{ m}^2/\\text{m}$; $\\dot Q/L = ({{hN:0}})({{AsL:3}})({{dT:1}})/1000 = {{QL:1}}\\text{ kW/m}$; $\\dot m/L = ({{QL:1}}/2255)(3600) = {{mL_hr:1}}\\text{ kg/(h}\\cdot\\text{m)}$.",
+              "answers": [
+                {
+                  "label": "Q/L",
+                  "value": "QL",
+                  "unit": "kW/m",
+                  "dp": 1
+                },
+                {
+                  "label": "m/L",
+                  "value": "mL_hr",
+                  "unit": "kg/(h*m)",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "BCHXP4",
+          "type": "numeric",
+          "vars": {
+            "Di_cm": {
+              "pick": [
+                1.5,
+                1.8,
+                2.0,
+                2.2,
+                2.5
+              ]
+            },
+            "t_cm": {
+              "pick": [
+                0.2,
+                0.25,
+                0.3
+              ]
+            },
+            "k": {
+              "pick": [
+                15.1,
+                45.0,
+                60.0,
+                110.0
+              ]
+            },
+            "hi": {
+              "min": 600,
+              "max": 1600,
+              "step": 100
+            },
+            "ho": {
+              "min": 800,
+              "max": 2000,
+              "step": 100
+            },
+            "Rfi": {
+              "pick": [
+                0.0002,
+                0.0003,
+                0.0004,
+                0.0005
+              ]
+            },
+            "Rfo": {
+              "pick": [
+                0.0001,
+                0.0002,
+                0.0003
+              ]
+            }
+          },
+          "calc": {
+            "Do_cm": "Di_cm + 2 * t_cm",
+            "Di": "Di_cm / 100",
+            "Do": "Do_cm / 100",
+            "Ai": "pi * Di",
+            "Ao": "pi * Do",
+            "Ri": "1 / (hi * Ai)",
+            "R_fi": "Rfi / Ai",
+            "Rw": "ln(Do / Di) / (2 * pi * k)",
+            "R_fo": "Rfo / Ao",
+            "Ro": "1 / (ho * Ao)",
+            "Rtot": "Ri + R_fi + Rw + R_fo + Ro",
+            "Ui": "1 / (Rtot * Ai)",
+            "Uo": "1 / (Rtot * Ao)"
+          },
+          "ensure": [
+            "Do_cm > Di_cm",
+            "Rtot > 0.005"
+          ],
+          "stem": "A double-pipe heat exchanger uses a metal inner tube ($k = {{k:1}}\\text{ W/(m}\\cdot{}^\\circ\\text{C)}$) with inside diameter $D_i = {{Di_cm:2}}\\text{ cm}$ and outside diameter $D_o = {{Do_cm:2}}\\text{ cm}$. Convection coefficients are $h_i = {{hi}}\\text{ W/(m}^2\\cdot{}^\\circ\\text{C)}$ inside and $h_o = {{ho}}\\text{ W/(m}^2\\cdot{}^\\circ\\text{C)}$ outside, with fouling factors $R''_{f,i} = {{Rfi:4}}\\text{ m}^2\\cdot{}^\\circ\\text{C/W}$ and $R''_{f,o} = {{Rfo:4}}\\text{ m}^2\\cdot{}^\\circ\\text{C/W}$.",
+          "parts": [
+            {
+              "ask": "Find the total thermal resistance per meter of tube length $R_{\\text{total}}$ (in $^\\circ\\text{C/W}$).",
+              "hint": "Use $L = 1\\text{ m}$, $A_i = \\pi D_i$, $A_o = \\pi D_o$, and sum $1/(h_i A_i) + R''_{f,i}/A_i + \\ln(D_o/D_i)/(2\\pi k) + R''_{f,o}/A_o + 1/(h_o A_o)$.",
+              "work": "$A_i = {{Ai:5}}\\text{ m}^2$, $A_o = {{Ao:5}}\\text{ m}^2$; $R_{\\text{total}} = {{Ri:5}} + {{R_fi:5}} + {{Rw:5}} + {{R_fo:5}} + {{Ro:5}} = {{Rtot:4}}\\,^\\circ\\text{C/W}$.",
+              "answers": [
+                {
+                  "label": "R_total",
+                  "value": "Rtot",
+                  "unit": "C/W",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find the overall heat transfer coefficients $U_i$ and $U_o$ (in $\\text{W/(m}^2\\cdot{}^\\circ\\text{C)}$).",
+              "hint": "$U_i = 1 / (R_{\\text{total}} A_i)$ and $U_o = 1 / (R_{\\text{total}} A_o)$.",
+              "work": "$U_i = 1/[({{Rtot:4}})({{Ai:5}})] = {{Ui:1}}\\text{ W/(m}^2\\cdot{}^\\circ\\text{C)}$; $U_o = 1/[({{Rtot:4}})({{Ao:5}})] = {{Uo:1}}\\text{ W/(m}^2\\cdot{}^\\circ\\text{C)}$.",
+              "answers": [
+                {
+                  "label": "U_i",
+                  "value": "Ui",
+                  "unit": "W/(m^2*C)",
+                  "dp": 1
+                },
+                {
+                  "label": "U_o",
+                  "value": "Uo",
+                  "unit": "W/(m^2*C)",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "BCHXP5",
+          "type": "numeric",
+          "vars": {
+            "Tsat": {
+              "pick": [
+                30,
+                35,
+                40,
+                45,
+                50
+              ]
+            },
+            "Tci": {
+              "min": 14,
+              "max": 24,
+              "step": 2
+            },
+            "dTw": {
+              "min": 6,
+              "max": 12,
+              "step": 2
+            },
+            "As": {
+              "min": 30,
+              "max": 80,
+              "step": 5
+            },
+            "U": {
+              "min": 1800,
+              "max": 3000,
+              "step": 100
+            }
+          },
+          "calc": {
+            "hfg": "2431 - 2.4 * (Tsat - 30)",
+            "Tco": "Tci + dTw",
+            "dT1": "Tsat - Tci",
+            "dT2": "Tsat - Tco",
+            "dTlm": "(dT1 - dT2) / ln(dT1 / dT2)",
+            "Q": "U * As * dTlm / 1000",
+            "mw": "Q / (4.184 * dTw)",
+            "ms": "Q / hfg"
+          },
+          "ensure": [
+            "dT2 >= 4",
+            "dT1 > dT2 + 3"
+          ],
+          "stem": "Saturated steam condenses isothermally at $T_{\\text{sat}} = {{Tsat}}^\\circ\\text{C}$ ($h_{fg} = {{hfg:0}}\\text{ kJ/kg}$) on the shell side of a power-plant condenser. Cooling water ($c_p = 4.184\\text{ kJ/(kg}\\cdot{}^\\circ\\text{C)}$) enters the tubes at ${{Tci}}^\\circ\\text{C}$ and leaves at ${{Tco}}^\\circ\\text{C}$. The condenser has surface area $A_s = {{As}}\\text{ m}^2$ and overall coefficient $U = {{U}}\\text{ W/(m}^2\\cdot{}^\\circ\\text{C)}$.",
+          "parts": [
+            {
+              "ask": "Determine the LMTD $\\Delta T_{lm}$ (in $^\\circ\\text{C}$) and total heat transfer rate $\\dot Q$ (in $\\text{kW}$).",
+              "hint": "For isothermal condensation, $F = 1$, $\\Delta T_1 = T_{\\text{sat}} - T_{c,i}$, $\\Delta T_2 = T_{\\text{sat}} - T_{c,o}$, and $\\dot Q = U A_s \\Delta T_{lm} / 1000$.",
+              "work": "$\\Delta T_1 = {{dT1}}^\\circ\\text{C}$, $\\Delta T_2 = {{dT2}}^\\circ\\text{C}$, $\\Delta T_{lm} = ({{dT1}} - {{dT2}})/\\ln({{dT1}}/{{dT2}}) = {{dTlm:2}}^\\circ\\text{C}$; $\\dot Q = ({{U}})({{As}})({{dTlm:2}})/1000 = {{Q:1}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "Delta T_lm",
+                  "value": "dTlm",
+                  "unit": "C",
+                  "dp": 2
+                },
+                {
+                  "label": "Q",
+                  "value": "Q",
+                  "unit": "kW",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the required cooling water mass flow rate $\\dot m_w$ (in $\\text{kg/s}$) and steam condensation rate $\\dot m_s$ (in $\\text{kg/s}$).",
+              "hint": "$\\dot m_w = \\dot Q / [c_p(T_{c,o} - T_{c,i})]$ and $\\dot m_s = \\dot Q / h_{fg}$.",
+              "work": "$\\dot m_w = {{Q:1}} / [4.184({{dTw}})] = {{mw:2}}\\text{ kg/s}$; $\\dot m_s = {{Q:1}} / {{hfg:0}} = {{ms:3}}\\text{ kg/s}$.",
+              "answers": [
+                {
+                  "label": "m_w",
+                  "value": "mw",
+                  "unit": "kg/s",
+                  "dp": 2
+                },
+                {
+                  "label": "m_s",
+                  "value": "ms",
+                  "unit": "kg/s",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "BCHXP6",
+          "type": "numeric",
+          "vars": {
+            "mc": {
+              "min": 0.8,
+              "max": 2.0,
+              "step": 0.2
+            },
+            "Tci": {
+              "pick": [
+                15,
+                20,
+                25
+              ]
+            },
+            "Tco": {
+              "pick": [
+                65,
+                70,
+                75,
+                80
+              ]
+            },
+            "mh": {
+              "min": 1.6,
+              "max": 3.0,
+              "step": 0.2
+            },
+            "Thi": {
+              "pick": [
+                140,
+                150,
+                160,
+                170
+              ]
+            },
+            "Dcm": {
+              "pick": [
+                1.5,
+                2.0,
+                2.5
+              ]
+            },
+            "U": {
+              "min": 500,
+              "max": 900,
+              "step": 40
+            }
+          },
+          "calc": {
+            "cpc": "4.18",
+            "cph": "4.31",
+            "Q": "mc * cpc * (Tco - Tci)",
+            "Tho": "Thi - Q / (mh * cph)",
+            "dT1": "Thi - Tco",
+            "dT2": "Tho - Tci",
+            "dTlm": "(dT1 - dT2) / ln(dT1 / dT2)",
+            "As": "(Q * 1000) / (U * dTlm)",
+            "L": "As / (pi * (Dcm / 100))"
+          },
+          "ensure": [
+            "Tho > Tci + 15",
+            "dT1 > 15",
+            "dT2 > 15",
+            "abs(dT1 - dT2) > 4"
+          ],
+          "stem": "A counterflow double-pipe heat exchanger heats cold water ($c_{pc} = 4.18\\text{ kJ/(kg}\\cdot{}^\\circ\\text{C)}$) at ${{mc:1}}\\text{ kg/s}$ from ${{Tci}}^\\circ\\text{C}$ to ${{Tco}}^\\circ\\text{C}$ using hot geothermal water ($c_{ph} = 4.31\\text{ kJ/(kg}\\cdot{}^\\circ\\text{C)}$) entering at ${{Thi}}^\\circ\\text{C}$ and ${{mh:1}}\\text{ kg/s}$. The thin-walled inner tube has diameter $D = {{Dcm:1}}\\text{ cm}$ and overall coefficient $U = {{U}}\\text{ W/(m}^2\\cdot{}^\\circ\\text{C)}$.",
+          "parts": [
+            {
+              "ask": "Find the heat transfer rate $\\dot Q$ (in $\\text{kW}$) and the hot-stream outlet temperature $T_{h,o}$ (in $^\\circ\\text{C}$).",
+              "hint": "$\\dot Q = \\dot m_c c_{pc}(T_{c,o} - T_{c,i})$ and $T_{h,o} = T_{h,i} - \\dot Q / (\\dot m_h c_{ph})$.",
+              "work": "$\\dot Q = ({{mc:1}})(4.18)({{Tco}} - {{Tci}}) = {{Q:2}}\\text{ kW}$; $T_{h,o} = {{Thi}} - {{Q:2}}/[({{mh:1}})(4.31)] = {{Tho:2}}^\\circ\\text{C}$.",
+              "answers": [
+                {
+                  "label": "Q",
+                  "value": "Q",
+                  "unit": "kW",
+                  "dp": 2
+                },
+                {
+                  "label": "T_ho",
+                  "value": "Tho",
+                  "unit": "C",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Compute the counterflow $\\Delta T_{lm}$ (in $^\\circ\\text{C}$), required surface area $A_s$ (in $\\text{m}^2$), and tube length $L$ (in $\\text{m}$).",
+              "hint": "Counterflow pairs $\\Delta T_1 = T_{h,i} - T_{c,o}$ and $\\Delta T_2 = T_{h,o} - T_{c,i}$. Then $A_s = (1000\\dot Q)/(U \\Delta T_{lm})$ and $L = A_s/(\\pi D)$.",
+              "work": "$\\Delta T_1 = {{dT1:2}}^\\circ\\text{C}$, $\\Delta T_2 = {{dT2:2}}^\\circ\\text{C}$, $\\Delta T_{lm} = {{dTlm:2}}^\\circ\\text{C}$; $A_s = {{As:3}}\\text{ m}^2$; $L = {{L:1}}\\text{ m}$.",
+              "answers": [
+                {
+                  "label": "Delta T_lm",
+                  "value": "dTlm",
+                  "unit": "C",
+                  "dp": 2
+                },
+                {
+                  "label": "A_s",
+                  "value": "As",
+                  "unit": "m^2",
+                  "dp": 3
+                },
+                {
+                  "label": "L",
+                  "value": "L",
+                  "unit": "m",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "BCHXP7",
+          "type": "numeric",
+          "vars": {
+            "mh": {
+              "min": 0.25,
+              "max": 0.6,
+              "step": 0.05
+            },
+            "Thi": {
+              "pick": [
+                130,
+                140,
+                150,
+                160
+              ]
+            },
+            "mc": {
+              "min": 0.15,
+              "max": 0.45,
+              "step": 0.05
+            },
+            "Tci": {
+              "pick": [
+                15,
+                20,
+                25
+              ]
+            },
+            "Np": {
+              "pick": [
+                4,
+                6,
+                8
+              ]
+            },
+            "Dcm": {
+              "pick": [
+                1.4,
+                1.6,
+                1.8,
+                2.0
+              ]
+            },
+            "Lpass": {
+              "min": 3.0,
+              "max": 6.0,
+              "step": 0.5
+            },
+            "U": {
+              "min": 250,
+              "max": 450,
+              "step": 20
+            }
+          },
+          "calc": {
+            "Ch": "mh * 2.13 * 1000",
+            "Cc": "mc * 4.18 * 1000",
+            "Cmin": "min(Ch, Cc)",
+            "Cmax": "max(Ch, Cc)",
+            "c": "Cmin / Cmax",
+            "As": "Np * pi * (Dcm / 100) * Lpass",
+            "NTU": "U * As / Cmin",
+            "s": "sqrt(1 + c^2)",
+            "E": "exp(-NTU * s)",
+            "eps": "2 / (1 + c + s * (1 + E) / (1 - E))",
+            "Qmax": "Cmin * (Thi - Tci) / 1000",
+            "Q": "eps * Qmax",
+            "Tco": "Tci + (Q * 1000) / Cc",
+            "Tho": "Thi - (Q * 1000) / Ch"
+          },
+          "ensure": [
+            "NTU > 0.2",
+            "NTU < 4.0",
+            "abs(Ch - Cc) > 30"
+          ],
+          "stem": "Hot oil ($c_{ph} = 2.13\\text{ kJ/(kg}\\cdot{}^\\circ\\text{C)}$) enters the shell side of a 1-shell-pass, ${{Np}}$-tube-pass heat exchanger at ${{Thi}}^\\circ\\text{C}$ and ${{mh:2}}\\text{ kg/s}$. Cooling water ($c_{pc} = 4.18\\text{ kJ/(kg}\\cdot{}^\\circ\\text{C)}$) enters the thin-walled tubes ($D = {{Dcm:1}}\\text{ cm}$, length ${{Lpass:1}}\\text{ m}$ per pass) at ${{Tci}}^\\circ\\text{C}$ and ${{mc:2}}\\text{ kg/s}$, with $U = {{U}}\\text{ W/(m}^2\\cdot{}^\\circ\\text{C)}$.",
+          "parts": [
+            {
+              "ask": "Compute $\\text{NTU}$ and the exchanger effectiveness $\\varepsilon$ (as a decimal).",
+              "hint": "Convert $C_h$ and $C_c$ to $\\text{W/}^\\circ\\text{C}$, find $C_{\\min}$, $c = C_{\\min}/C_{\\max}$, $A_s = N_p \\pi D L_{\\text{pass}}$, $\\text{NTU} = U A_s / C_{\\min}$, and evaluate the 1-shell, $2n$-tube $\\varepsilon$ formula.",
+              "work": "$C_h = {{Ch:1}}\\text{ W/}^\\circ\\text{C}$, $C_c = {{Cc:1}}\\text{ W/}^\\circ\\text{C}$, $c = {{c:4}}$, $A_s = {{As:4}}\\text{ m}^2$, $\\text{NTU} = {{NTU:4}}$, $\\varepsilon = {{eps:4}}$.",
+              "answers": [
+                {
+                  "label": "NTU",
+                  "value": "NTU",
+                  "unit": "",
+                  "dp": 3
+                },
+                {
+                  "label": "epsilon",
+                  "value": "eps",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the heat transfer rate $\\dot Q$ (in $\\text{kW}$) and both outlet temperatures $T_{c,o}$ and $T_{h,o}$ (in $^\\circ\\text{C}$).",
+              "hint": "$\\dot Q = \\varepsilon C_{\\min}(T_{h,i} - T_{c,i})/1000$, $T_{c,o} = T_{c,i} + 1000\\dot Q / C_c$, and $T_{h,o} = T_{h,i} - 1000\\dot Q / C_h$.",
+              "work": "$\\dot Q_{\\max} = {{Qmax:2}}\\text{ kW}$, $\\dot Q = ({{eps:4}})({{Qmax:2}}) = {{Q:2}}\\text{ kW}$; $T_{c,o} = {{Tco:1}}^\\circ\\text{C}$, $T_{h,o} = {{Tho:1}}^\\circ\\text{C}$.",
+              "answers": [
+                {
+                  "label": "Q",
+                  "value": "Q",
+                  "unit": "kW",
+                  "dp": 2
+                },
+                {
+                  "label": "T_co",
+                  "value": "Tco",
+                  "unit": "C",
+                  "dp": 1
+                },
+                {
+                  "label": "T_ho",
+                  "value": "Tho",
+                  "unit": "C",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "BCHXT1",
+          "type": "recall",
+          "ask": "Subcooled (local) boiling vs. saturated (bulk) boiling",
+          "reveal": "In subcooled boiling, $T_{\\text{bulk}} < T_{\\text{sat}}$ so vapor bubbles collapse shortly after leaving the wall. In saturated boiling, $T_{\\text{bulk}} = T_{\\text{sat}}$ so bubbles rise all the way to the free surface."
+        },
+        {
+          "id": "BCHXT2",
+          "type": "recall",
+          "ask": "Critical Heat Flux (CHF / burnout point, Point C on Nukiyama's curve)",
+          "reveal": "The peak heat flux at the end of nucleate boiling ($\\approx 1.1$ to $1.3\\text{ MW/m}^2$ for water at $1\\text{ atm}$), beyond which coalescing vapor blankets reduce heat flux and cause a dangerous temperature jump under heat-flux-controlled heating."
+        },
+        {
+          "id": "BCHXT3",
+          "type": "recall",
+          "ask": "Leidenfrost point (Point D on Nukiyama's curve)",
+          "reveal": "The minimum heat flux point ($\\Delta T_e \\approx 120^\\circ\\text{C}$, $q''_{\\min} \\approx 19\\text{ kW/m}^2$ for water at $1\\text{ atm}$) where transition boiling ends and a continuous, stable vapor film completely insulates the liquid from the heated wall."
+        },
+        {
+          "id": "BCHXT4",
+          "type": "recall",
+          "ask": "Dryout in flow boiling",
+          "reveal": "The point along a heated boiler tube where the thin liquid film in annular flow completely evaporates off the wall, transitioning to mist flow and causing a sharp drop in heat transfer (the flow-boiling counterpart of CHF)."
+        },
+        {
+          "id": "BCHXT5",
+          "type": "recall",
+          "ask": "Filmwise vs. dropwise condensation",
+          "reveal": "In filmwise condensation, condensate wets the surface as a continuous insulating liquid film; in dropwise condensation, a hydrophobic surface beads condensate into droplets that roll off quickly, giving $5$ to $10$ times higher $h$."
+        },
+        {
+          "id": "BCHXT6",
+          "type": "recall",
+          "ask": "Recuperative vs. regenerative heat exchanger",
+          "reveal": "A recuperative exchanger transfers heat continuously between two separate streams across a solid wall without mixing; a regenerative exchanger alternates hot and cold streams through a solid thermal-storage matrix (such as a rotary air preheater)."
+        },
+        {
+          "id": "BCHXT7",
+          "type": "recall",
+          "ask": "Compact heat exchanger",
+          "reveal": "A heat exchanger with a very high heat transfer surface-area density $\\beta = A_s / V \\ge 700\\text{ m}^2/\\text{m}^3$ (such as an automotive radiator, plate-and-frame unit, or aircraft intercooler)."
+        },
+        {
+          "id": "BCHXT8",
+          "type": "recall",
+          "ask": "Fouling factor $R''_f$",
+          "reveal": "The added thermal resistance per unit area ($\\text{m}^2\\cdot{}^\\circ\\text{C/W}$) caused by mineral scale, rust, algae, or soot accumulating on heat exchanger walls over time."
+        },
+        {
+          "id": "BCHXT9",
+          "type": "recall",
+          "ask": "Temperature cross in a heat exchanger",
+          "reveal": "An operating condition where the cold fluid leaves hotter than the hot fluid leaves ($T_{c,o} > T_{h,o}$); physically achievable in counterflow (and multipass with valid $F$) but impossible in parallel flow."
+        },
+        {
+          "id": "BCHXT10",
+          "type": "recall",
+          "ask": "Number of Transfer Units (NTU)",
+          "reveal": "A dimensionless measure of the thermal size of a heat exchanger, defined as $\\text{NTU} = U A_s / C_{\\min}$."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "BCHXC1",
+          "type": "recall",
+          "ask": "Why does an electrically heated wire burn out past CHF while a steam-jacketed kettle does not?",
+          "reveal": "An electric wire fixes heat flux $q''_s$, so pushing past CHF forces a horizontal jump across unstable transition boiling to film boiling at $\\Delta T_e > 1000^\\circ\\text{C}$. A steam-jacketed kettle fixes wall temperature $T_s$, so entering transition boiling simply reduces $q''_s$ safely without a runaway jump."
+        },
+        {
+          "id": "BCHXC2",
+          "type": "recall",
+          "ask": "Why does even $1\\%$ noncondensable air in steam cut the condensation coefficient by over $50\\%$?",
+          "reveal": "As steam condenses at the liquid film, noncondensable air accumulates in a stagnant blanket right next to the film, forcing incoming steam to diffuse through air and lowering the steam's local partial pressure and saturation temperature."
+        },
+        {
+          "id": "BCHXC3",
+          "type": "recall",
+          "ask": "Why do power-plant condensers mount tubes horizontally instead of vertically?",
+          "reveal": "Horizontal mounting lets condensate drain off after traveling only $\\pi D/2$ instead of thickening along the full tube length $L$. For the same tube, $\\bar h_{\\text{horiz},1}/\\bar h_{\\text{vert}} = 0.773(L/D)^{1/4}$, which is typically $2$ to $3$ times higher."
+        },
+        {
+          "id": "BCHXC4",
+          "type": "recall",
+          "ask": "In a gas-to-liquid heat exchanger (such as a boiler economizer), which side should receive extended fins and why?",
+          "reveal": "Put fins on the gas (low-$h$) side. Because thermal resistances add in series, the smallest film coefficient creates the largest resistance ($1/h$) and controls $U$; finning the high-$h$ liquid side barely changes $U$."
+        },
+        {
+          "id": "BCHXC5",
+          "type": "recall",
+          "ask": "Why do engineers route the dirtier, more fouling-prone fluid through the tube side of a shell-and-tube exchanger?",
+          "reveal": "Straight tube bores are much easier to clean mechanically with brushes, rods, or hydro-blasting than the cramped, baffled outside surfaces of a tube bundle."
+        },
+        {
+          "id": "BCHXC6",
+          "type": "recall",
+          "ask": "What is the value of the multipass LMTD correction factor $F$ for a condenser or boiler, and why?",
+          "reveal": "$F = 1$ exactly, regardless of shell passes, tube passes, or cross-flow layout, because one fluid changes phase isothermally ($R = 0$ or $R \\to \\infty$) so flow direction does not change the temperature profile."
+        },
+        {
+          "id": "BCHXC7",
+          "type": "recall",
+          "ask": "When should you choose the $\\varepsilon$-NTU method over the LMTD method?",
+          "reveal": "Use $\\varepsilon$-NTU for rating problems where $U$, $A_s$, and inlet temperatures are known but outlet temperatures are unknown, avoiding the trial-and-error iteration that LMTD would require."
+        },
+        {
+          "id": "BCHXC8",
+          "type": "recall",
+          "ask": "At balanced capacity rates ($c = 1$), what is the maximum possible effectiveness of parallel flow vs. counterflow as $\\text{NTU} \\to \\infty$?",
+          "reveal": "Parallel flow asymptotes at $50\\%$ ($\\varepsilon \\le 0.50$) because both streams converge to the midpoint temperature $(T_{h,i} + T_{c,i})/2$, whereas counterflow can approach $100\\%$ effectiveness."
+        }
+      ]
+    }
+  ]
+}

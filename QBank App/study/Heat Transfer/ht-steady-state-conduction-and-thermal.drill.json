@@ -1,0 +1,985 @@
+{
+  "id": "ht-steady-state-conduction-and-thermal",
+  "title": "Steady-State Conduction and Thermal Resistance Networks",
+  "lesson": "Steady-State Conduction and Thermal Resistance Networks",
+  "subject": "Heat Transfer",
+  "reviewer": "Steady-State Conduction and Thermal Resistance Networks - Reviewer",
+  "solvingGuide": "## Spot it\nLook for steady heat transfer ($\\partial T/\\partial t = 0$) through plane walls, composite slabs, insulated pipes, spherical shells, bolted interfaces, heat-generating wires/plates, or buried conduits.\n\n## 3-Minute Steps\n1. Classify the geometry and check for internal heat generation: plane wall ($R = L/(kA)$), cylinder ($R = \\ln(r_2/r_1)/(2\\pi kL)$), sphere ($R = (r_2 - r_1)/(4\\pi k r_1 r_2)$), buried pipe ($\\dot{Q} = Sk\\Delta T$), or uniform generation ($1/2$, $1/4$, $1/6$ parabolic formulas).\n2. Sketch the thermal resistance network and list every resistor: inner/outer convection ($1/(hA)$), conduction layers, contact resistance ($1/(h_c A)$), or parallel outer radiation ($h_{\\text{comb}} = h_{\\text{conv}} + h_{\\text{rad}}$).\n3. Convert every length to meters ($\\text{mm} \\div 1000$, $\\text{cm} \\div 100$, $\\text{in.} \\times 0.0254$) before calculating.\n4. Sum series/parallel resistances to get $R_{\\text{total}}$, compute $\\dot{Q} = \\Delta T_{\\text{overall}} / R_{\\text{total}}$, and step from a known fluid temperature to find interface temperatures ($T_{\\text{node}} = T_{\\infty,1} - \\dot{Q}\\sum R_{\\text{upstream}}$).\n\n## Traps\n- Mixing mm, cm, or inches with $k$ in $\\text{W/(m}\\cdot\\text{K)}$.\n- Using full wall thickness $2L$ instead of half-thickness $L$ in $\\dot{e}_{\\text{gen}} L^2/(2k)$ (inflates $\\Delta T$ by $4\\times$).\n- Writing $2\\pi D L$ instead of $\\pi D L = 2\\pi r L$ for pipe surface area.\n- Setting $U_i = U_o$ on a cylinder or sphere instead of using $U_i A_i = U_o A_o = 1/R_{\\text{total}}$.\n- Adding $273.15$ to a temperature difference $\\Delta T$ (convert to K only for $h_{\\text{rad}}$).\n\n## Sanity check\n- The highest-resistance layer carries the largest temperature drop.\n- Every interface temperature lies strictly between $T_{\\text{hot}}$ and $T_{\\text{cold}}$.\n- On any pipe or sphere, $U_i > U_o$ because $A_i < A_o$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "SSCF1",
+          "type": "recall",
+          "ask": "Fourier's law of 1-D heat conduction (heat transfer rate $\\dot{Q}$ and heat flux $q''$)",
+          "reveal": "$$\\dot{Q} = -kA\\frac{dT}{dx}, \\qquad q'' = -k\\frac{dT}{dx}$$ with $k$ in $\\text{W/(m}\\cdot\\text{K)}$, $A$ in $\\text{m}^2$, and the minus sign enforcing heat flow from high to low temperature."
+        },
+        {
+          "id": "SSCF2",
+          "type": "recall",
+          "ask": "Steady 1-D plane-wall conduction rate with linear variable conductivity $k(T) = k_0(1 + \\beta T)$",
+          "reveal": "$$\\dot{Q} = k_m A\\frac{T_1 - T_2}{L}, \\qquad k_m = k_0\\left(1 + \\beta T_{\\text{avg}}\\right), \\qquad T_{\\text{avg}} = \\frac{T_1 + T_2}{2}$$"
+        },
+        {
+          "id": "SSCF3",
+          "type": "recall",
+          "ask": "Thermal resistances $R$ (in $\\text{K/W}$) for a plane wall, a convection film, and a solid-solid contact interface",
+          "reveal": "$$R_{\\text{wall}} = \\frac{L}{kA}, \\qquad R_{\\text{conv}} = \\frac{1}{hA}, \\qquad R_c = \\frac{1}{h_c A}$$"
+        },
+        {
+          "id": "SSCF4",
+          "type": "recall",
+          "ask": "Linearized radiation heat transfer coefficient $h_{\\text{rad}}$ and combined surface coefficient $h_{\\text{comb}}$",
+          "reveal": "$$h_{\\text{rad}} = \\varepsilon\\sigma\\left(T_s^2 + T_{\\text{surr}}^2\\right)(T_s + T_{\\text{surr}}), \\qquad h_{\\text{comb}} = h_{\\text{conv}} + h_{\\text{rad}}$$ where $T_s$ and $T_{\\text{surr}}$ must be in kelvin and $\\sigma = 5.67 \\times 10^{-8}\\text{ W/(m}^2\\cdot\\text{K}^4)$."
+        },
+        {
+          "id": "SSCF5",
+          "type": "recall",
+          "ask": "Overall heat transfer coefficient $U$ for a series composite plane wall",
+          "reveal": "$$\\frac{1}{U} = R''_{\\text{total}} = \\frac{1}{h_i} + \\sum_{j=1}^{n} \\frac{L_j}{k_j} + \\frac{1}{h_o}, \\qquad \\dot{Q} = UA\\,\\Delta T_{\\text{overall}}$$"
+        },
+        {
+          "id": "SSCF6",
+          "type": "recall",
+          "ask": "Conduction thermal resistance and temperature profile for a hollow cylinder of length $L$",
+          "reveal": "$$R_{\\text{cyl}} = \\frac{\\ln(r_2/r_1)}{2\\pi k L} = \\frac{\\ln(D_2/D_1)}{2\\pi k L}, \\qquad T(r) = T_1 - (T_1 - T_2)\\frac{\\ln(r/r_1)}{\\ln(r_2/r_1)}$$"
+        },
+        {
+          "id": "SSCF7",
+          "type": "recall",
+          "ask": "Conduction thermal resistance for a hollow spherical shell between radii $r_1$ and $r_2$",
+          "reveal": "$$R_{\\text{sph}} = \\frac{r_2 - r_1}{4\\pi k r_1 r_2}, \\qquad \\dot{Q} = \\frac{T_1 - T_2}{R_{\\text{sph}}}$$"
+        },
+        {
+          "id": "SSCF8",
+          "type": "recall",
+          "ask": "Relationship between inner and outer overall heat transfer coefficients ($U_i$ and $U_o$) on a pipe or sphere",
+          "reveal": "$$U_i A_i = U_o A_o = \\frac{1}{R_{\\text{total}}}$$ so $U_i / U_o = A_o / A_i = r_o / r_i$ (cylinder) or $(r_o / r_i)^2$ (sphere)."
+        },
+        {
+          "id": "SSCF9",
+          "type": "recall",
+          "ask": "Critical radius of insulation for a cylinder and for a sphere",
+          "reveal": "$$r_{\\text{cr,cyl}} = \\frac{k_{\\text{ins}}}{h_o}, \\qquad r_{\\text{cr,sph}} = \\frac{2 k_{\\text{ins}}}{h_o}$$"
+        },
+        {
+          "id": "SSCF10",
+          "type": "recall",
+          "ask": "Maximum center-to-surface temperature rise $T_0 - T_s$ under uniform internal heat generation $\\dot{e}_{\\text{gen}}$ for a plane wall, solid cylinder, and solid sphere",
+          "reveal": "$$T_0 - T_s = \\frac{\\dot{e}_{\\text{gen}} L^2}{2k}\\text{ (plane wall, half-thickness }L\\text{)}, \\quad \\frac{\\dot{e}_{\\text{gen}} r_0^2}{4k}\\text{ (cylinder)}, \\quad \\frac{\\dot{e}_{\\text{gen}} r_0^2}{6k}\\text{ (sphere)}$$"
+        },
+        {
+          "id": "SSCF11",
+          "type": "recall",
+          "ask": "Outer surface temperature $T_s$ of a heat-generating solid cooled by convection ($h, T_\\infty$)",
+          "reveal": "$$T_s = T_\\infty + \\frac{\\dot{e}_{\\text{gen}} V}{h A_s}$$ giving $T_\\infty + \\dot{e}_{\\text{gen}} L / h$ (plane wall, half-thickness $L$), $T_\\infty + \\dot{e}_{\\text{gen}} r_0 / (2h)$ (cylinder), and $T_\\infty + \\dot{e}_{\\text{gen}} r_0 / (3h)$ (sphere)."
+        },
+        {
+          "id": "SSCF12",
+          "type": "recall",
+          "ask": "Conduction shape factor heat rate $\\dot{Q}$, thermal resistance $R_{\\text{shape}}$, and simplified shape factor $S$ for a horizontally buried pipe ($L \\gg D$, $z > 1.5D$)",
+          "reveal": "$$\\dot{Q} = S k (T_1 - T_2), \\qquad R_{\\text{shape}} = \\frac{1}{Sk}, \\qquad S = \\frac{2\\pi L}{\\ln(4z/D)}$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "SSCP1",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "min": 0.15,
+              "max": 0.35,
+              "step": 0.05
+            },
+            "A": {
+              "min": 1.0,
+              "max": 4.0,
+              "step": 0.5
+            },
+            "k0": {
+              "pick": [
+                0.8,
+                1.0,
+                1.2,
+                1.5
+              ]
+            },
+            "beta": {
+              "pick": [
+                0.001,
+                0.0015,
+                0.002,
+                0.0025
+              ]
+            },
+            "T1": {
+              "min": 320,
+              "max": 520,
+              "step": 20
+            },
+            "T2": {
+              "min": 60,
+              "max": 140,
+              "step": 20
+            }
+          },
+          "calc": {
+            "Tavg": "(T1 + T2) / 2",
+            "km": "k0 * (1 + beta * Tavg)",
+            "Qdot": "km * A * (T1 - T2) / L"
+          },
+          "ensure": [
+            "T1 - T2 >= 180",
+            "Qdot > 500"
+          ],
+          "stem": "A furnace lining of thickness $L = {{L:2}}\\text{ m}$ and cross-sectional area $A = {{A:1}}\\text{ m}^2$ has a temperature-dependent thermal conductivity $k(T) = k_0(1 + \\beta T)$, where $k_0 = {{k0:1}}\\text{ W/(m}\\cdot\\text{K)}$ and $\\beta = {{beta:4}}\\text{ }{}^\\circ\\text{C}^{-1}$ (with $T$ in ${}^\\circ\\text{C}$). Its inner and outer faces are held at $T_1 = {{T1}}^\\circ\\text{C}$ and $T_2 = {{T2}}^\\circ\\text{C}$.",
+          "parts": [
+            {
+              "ask": "Find the mean thermal conductivity $k_m$ in $\\text{W/(m}\\cdot\\text{K)}$.",
+              "hint": "Evaluate $k(T)$ at $T_{\\text{avg}} = (T_1 + T_2)/2$.",
+              "work": "$T_{\\text{avg}} = ({{T1}} + {{T2}})/2 = {{Tavg:1}}^\\circ\\text{C}$; $k_m = {{k0:1}}[1 + ({{beta:4}})({{Tavg:1}})] = {{km:3}}\\text{ W/(m}\\cdot\\text{K)}$",
+              "answers": [
+                {
+                  "label": "k_m",
+                  "value": "km",
+                  "unit": "W/(m*K)",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the steady heat transfer rate $\\dot{Q}$ in $\\text{W}$.",
+              "hint": "$\\dot{Q} = k_m A (T_1 - T_2) / L$",
+              "work": "$\\dot{Q} = ({{km:3}})({{A:1}})({{T1}} - {{T2}})/{{L:2}} = {{Qdot:1}}\\text{ W}$",
+              "answers": [
+                {
+                  "label": "Qdot",
+                  "value": "Qdot",
+                  "unit": "W",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SSCP2",
+          "type": "numeric",
+          "vars": {
+            "H": {
+              "pick": [
+                0.8,
+                1.0,
+                1.2,
+                1.5
+              ]
+            },
+            "W": {
+              "pick": [
+                1.2,
+                1.5,
+                1.8,
+                2.0
+              ]
+            },
+            "Lmm": {
+              "pick": [
+                6,
+                8,
+                10,
+                12
+              ]
+            },
+            "Tinf1": {
+              "min": 18,
+              "max": 24,
+              "step": 2
+            },
+            "Tinf2": {
+              "min": -14,
+              "max": 4,
+              "step": 2
+            },
+            "h1": {
+              "pick": [
+                8,
+                10,
+                12
+              ]
+            },
+            "h2": {
+              "pick": [
+                30,
+                35,
+                40,
+                45
+              ]
+            }
+          },
+          "calc": {
+            "k": "0.78",
+            "A": "H * W",
+            "L": "Lmm / 1000",
+            "Ri": "1 / (h1 * A)",
+            "Rg": "L / (k * A)",
+            "Ro": "1 / (h2 * A)",
+            "Rtot": "Ri + Rg + Ro",
+            "Qdot": "(Tinf1 - Tinf2) / Rtot",
+            "T1": "Tinf1 - Qdot * Ri"
+          },
+          "ensure": [
+            "Tinf1 - Tinf2 >= 16",
+            "Qdot > 100"
+          ],
+          "stem": "A single-pane glass window ($k = 0.78\\text{ W/(m}\\cdot{}^\\circ\\text{C)}$) is ${{H:1}}\\text{ m}$ high, ${{W:1}}\\text{ m}$ wide, and ${{Lmm}}\\text{ mm}$ thick. Room air is at $T_{\\infty,1} = {{Tinf1}}^\\circ\\text{C}$ ($h_1 = {{h1}}\\text{ W/(m}^2\\cdot{}^\\circ\\text{C)}$) and outdoor air is at $T_{\\infty,2} = {{Tinf2}}^\\circ\\text{C}$ ($h_2 = {{h2}}\\text{ W/(m}^2\\cdot{}^\\circ\\text{C)}$).",
+          "parts": [
+            {
+              "ask": "Find the steady rate of heat loss $\\dot{Q}$ through the window in $\\text{W}$.",
+              "hint": "$R_{\\text{total}} = 1/(h_1 A) + L/(kA) + 1/(h_2 A)$ with $L$ in meters, then $\\dot{Q} = (T_{\\infty,1} - T_{\\infty,2})/R_{\\text{total}}$.",
+              "work": "$A = {{A:2}}\\text{ m}^2$, $R_i = {{Ri:5}}$, $R_{\\text{glass}} = {{Rg:5}}$, $R_o = {{Ro:5}}$, $R_{\\text{total}} = {{Rtot:5}}\\text{ K/W}$, $\\dot{Q} = ({{Tinf1}} - ({{Tinf2}}))/{{Rtot:5}} = {{Qdot:1}}\\text{ W}$",
+              "answers": [
+                {
+                  "label": "Qdot",
+                  "value": "Qdot",
+                  "unit": "W",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the inner glass surface temperature $T_1$ in ${}^\\circ\\text{C}$.",
+              "hint": "$T_1 = T_{\\infty,1} - \\dot{Q} R_i$",
+              "work": "$T_1 = {{Tinf1}} - ({{Qdot:2}})({{Ri:5}}) = {{T1:2}}^\\circ\\text{C}$",
+              "answers": [
+                {
+                  "label": "T_1",
+                  "value": "T1",
+                  "unit": "degC",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SSCP3",
+          "type": "numeric",
+          "vars": {
+            "A": {
+              "pick": [
+                40,
+                50,
+                60,
+                75,
+                80
+              ]
+            },
+            "L1mm": {
+              "pick": [
+                100,
+                110,
+                120,
+                150
+              ]
+            },
+            "L2mm": {
+              "pick": [
+                50,
+                75,
+                100
+              ]
+            },
+            "L3mm": {
+              "pick": [
+                20,
+                25,
+                30
+              ]
+            },
+            "Tout": {
+              "min": 25,
+              "max": 35,
+              "step": 2
+            },
+            "Tin": {
+              "min": 2,
+              "max": 12,
+              "step": 2
+            },
+            "ho": {
+              "pick": [
+                2.5,
+                3.0,
+                3.5,
+                4.0
+              ]
+            },
+            "hi": {
+              "pick": [
+                2.8,
+                3.1,
+                3.5,
+                4.0
+              ]
+            }
+          },
+          "calc": {
+            "k1": "1.5",
+            "k2": "0.04",
+            "k3": "0.06",
+            "Rpp_o": "1 / ho",
+            "Rpp_1": "(L1mm / 1000) / k1",
+            "Rpp_2": "(L2mm / 1000) / k2",
+            "Rpp_3": "(L3mm / 1000) / k3",
+            "Rpp_i": "1 / hi",
+            "Rpp_tot": "Rpp_o + Rpp_1 + Rpp_2 + Rpp_3 + Rpp_i",
+            "U": "1 / Rpp_tot",
+            "Qdot": "U * A * (Tout - Tin)",
+            "qflux": "Qdot / A",
+            "T_fg_board": "Tout - qflux * (Rpp_o + Rpp_1 + Rpp_2)"
+          },
+          "ensure": [
+            "Tout - Tin >= 15",
+            "Qdot > 100"
+          ],
+          "stem": "A cold-storage wall of area $A = {{A}}\\text{ m}^2$ consists (from outside to inside) of ${{L1mm}}\\text{ mm}$ of brick ($k_1 = 1.5\\text{ W/(m}\\cdot\\text{K)}$), ${{L2mm}}\\text{ mm}$ of fiberglass ($k_2 = 0.04\\text{ W/(m}\\cdot\\text{K)}$), and ${{L3mm}}\\text{ mm}$ of insulating board ($k_3 = 0.06\\text{ W/(m}\\cdot\\text{K)}$). Outside air is at $T_{\\text{out}} = {{Tout}}^\\circ\\text{C}$ ($h_o = {{ho:1}}\\text{ W/(m}^2\\cdot\\text{K)}$) and inside air is at $T_{\\text{in}} = {{Tin}}^\\circ\\text{C}$ ($h_i = {{hi:1}}\\text{ W/(m}^2\\cdot\\text{K)}$).",
+          "parts": [
+            {
+              "ask": "Find the overall heat transfer coefficient $U$ in $\\text{W/(m}^2\\cdot\\text{K)}$.",
+              "hint": "$1/U = 1/h_o + L_1/k_1 + L_2/k_2 + L_3/k_3 + 1/h_i$",
+              "work": "$R''_{\\text{total}} = {{Rpp_o:4}} + {{Rpp_1:4}} + {{Rpp_2:4}} + {{Rpp_3:4}} + {{Rpp_i:4}} = {{Rpp_tot:4}}\\text{ m}^2\\cdot\\text{K/W}$, $U = 1/{{Rpp_tot:4}} = {{U:4}}\\text{ W/(m}^2\\cdot\\text{K)}$",
+              "answers": [
+                {
+                  "label": "U",
+                  "value": "U",
+                  "unit": "W/(m^2*K)",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find the steady heat gain $\\dot{Q}$ into the cold room in $\\text{W}$.",
+              "hint": "$\\dot{Q} = U A (T_{\\text{out}} - T_{\\text{in}})$",
+              "work": "$\\dot{Q} = ({{U:4}})({{A}})({{Tout}} - {{Tin}}) = {{Qdot:2}}\\text{ W}$",
+              "answers": [
+                {
+                  "label": "Qdot",
+                  "value": "Qdot",
+                  "unit": "W",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the interface temperature between the fiberglass and insulating board in ${}^\\circ\\text{C}$.",
+              "hint": "$T_{\\text{fg-board}} = T_{\\text{out}} - q''(1/h_o + L_1/k_1 + L_2/k_2)$ where $q'' = \\dot{Q}/A$.",
+              "work": "$q'' = {{qflux:4}}\\text{ W/m}^2$; $T_{\\text{fg-board}} = {{Tout}} - ({{qflux:4}})({{Rpp_o:4}} + {{Rpp_1:4}} + {{Rpp_2:4}}) = {{T_fg_board:2}}^\\circ\\text{C}$",
+              "answers": [
+                {
+                  "label": "T_fg-board",
+                  "value": "T_fg_board",
+                  "unit": "degC",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SSCP4",
+          "type": "numeric",
+          "vars": {
+            "Lmm": {
+              "pick": [
+                8,
+                10,
+                12,
+                15,
+                20
+              ]
+            },
+            "k": {
+              "pick": [
+                237,
+                205,
+                180,
+                150
+              ]
+            },
+            "hc": {
+              "pick": [
+                2500,
+                3200,
+                3640,
+                4200,
+                5000
+              ]
+            },
+            "qkW": {
+              "min": 25,
+              "max": 85,
+              "step": 5
+            }
+          },
+          "calc": {
+            "q": "qkW * 1000",
+            "dTc": "q / hc",
+            "Leq_mm": "(k / hc) * 1000"
+          },
+          "ensure": [
+            "dTc > 3",
+            "Leq_mm > 20"
+          ],
+          "stem": "Two ${{Lmm}}\\text{-mm}$ thick aluminum-alloy plates ($k = {{k}}\\text{ W/(m}\\cdot\\text{K)}$) are bolted together with air trapped at the joint, giving a thermal contact conductance of $h_c = {{hc}}\\text{ W/(m}^2\\cdot\\text{K)}$. A steady heat flux of $q'' = {{qkW}}\\text{ kW/m}^2$ crosses the assembly.",
+          "parts": [
+            {
+              "ask": "Find the temperature drop across the contact interface $\\Delta T_{\\text{contact}}$ in ${}^\\circ\\text{C}$.",
+              "hint": "$\\Delta T_{\\text{contact}} = q'' / h_c$ with $q''$ in $\\text{W/m}^2$.",
+              "work": "$\\Delta T_{\\text{contact}} = ({{q:0}}) / ({{hc}}) = {{dTc:2}}^\\circ\\text{C}$",
+              "answers": [
+                {
+                  "label": "Delta T_contact",
+                  "value": "dTc",
+                  "unit": "degC",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the equivalent thickness of solid plate material $L_{\\text{eq}}$ (in $\\text{mm}$) that has the same thermal resistance as the contact interface.",
+              "hint": "$L_{\\text{eq}} / k = 1 / h_c \\implies L_{\\text{eq}} = k / h_c$, then convert meters to mm.",
+              "work": "$L_{\\text{eq}} = ({{k}} / {{hc}}) \\times 1000 = {{Leq_mm:1}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "L_eq",
+                  "value": "Leq_mm",
+                  "unit": "mm",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SSCP5",
+          "type": "numeric",
+          "vars": {
+            "T1": {
+              "min": 240,
+              "max": 360,
+              "step": 20
+            },
+            "T2": {
+              "min": 5,
+              "max": 30,
+              "step": 5
+            },
+            "D1cm": {
+              "pick": [
+                4.0,
+                5.0,
+                6.0,
+                8.0
+              ]
+            },
+            "wallcm": {
+              "pick": [
+                0.25,
+                0.3,
+                0.4
+              ]
+            },
+            "tinscm": {
+              "pick": [
+                2.5,
+                3.0,
+                4.0,
+                5.0
+              ]
+            },
+            "k2": {
+              "pick": [
+                0.04,
+                0.05,
+                0.06
+              ]
+            },
+            "h1": {
+              "pick": [
+                50,
+                60,
+                80,
+                100
+              ]
+            },
+            "h2": {
+              "pick": [
+                12,
+                15,
+                18,
+                22
+              ]
+            }
+          },
+          "calc": {
+            "k1": "80",
+            "r1": "(D1cm / 2) / 100",
+            "r2": "r1 + (wallcm / 100)",
+            "r3": "r2 + (tinscm / 100)",
+            "A1": "2 * pi * r1",
+            "A3": "2 * pi * r3",
+            "Ri": "1 / (h1 * A1)",
+            "Rpipe": "ln(r2 / r1) / (2 * pi * k1)",
+            "Rins": "ln(r3 / r2) / (2 * pi * k2)",
+            "Ro": "1 / (h2 * A3)",
+            "Rtot": "Ri + Rpipe + Rins + Ro",
+            "QperL": "(T1 - T2) / Rtot",
+            "Ui": "1 / (Rtot * A1)"
+          },
+          "ensure": [
+            "T1 - T2 >= 200",
+            "QperL > 40"
+          ],
+          "stem": "Steam at $T_{\\infty,1} = {{T1}}^\\circ\\text{C}$ ($h_1 = {{h1}}\\text{ W/(m}^2\\cdot{}^\\circ\\text{C)}$) flows inside a cast-iron pipe ($k_1 = 80\\text{ W/(m}\\cdot{}^\\circ\\text{C)}$, inner diameter $D_1 = {{D1cm:1}}\\text{ cm}$, wall thickness ${{wallcm:2}}\\text{ cm}$) wrapped with ${{tinscm:1}}\\text{ cm}$ of glass-wool insulation ($k_2 = {{k2:2}}\\text{ W/(m}\\cdot{}^\\circ\\text{C)}$). Ambient air is at $T_{\\infty,2} = {{T2}}^\\circ\\text{C}$ ($h_2 = {{h2}}\\text{ W/(m}^2\\cdot{}^\\circ\\text{C)}$).",
+          "parts": [
+            {
+              "ask": "Find the steady heat loss per meter of pipe $\\dot{Q}/L$ in $\\text{W/m}$.",
+              "hint": "Use $L = 1\\text{ m}$ and sum $R_i + R_{\\text{pipe}} + R_{\\text{ins}} + R_o$ with $r_1 = D_1/2$, $r_2 = r_1 + t_{\\text{wall}}$, $r_3 = r_2 + t_{\\text{ins}}$.",
+              "work": "$r_1 = {{r1:4}}\\text{ m}$, $r_2 = {{r2:4}}\\text{ m}$, $r_3 = {{r3:4}}\\text{ m}$; $R_{\\text{total}} = {{Ri:4}} + {{Rpipe:5}} + {{Rins:4}} + {{Ro:4}} = {{Rtot:4}}\\text{ K/W}$; $\\dot{Q}/L = ({{T1}} - {{T2}})/{{Rtot:4}} = {{QperL:1}}\\text{ W/m}$",
+              "answers": [
+                {
+                  "label": "Qdot/L",
+                  "value": "QperL",
+                  "unit": "W/m",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the overall heat transfer coefficient based on the inner surface area, $U_i$, in $\\text{W/(m}^2\\cdot\\text{K)}$.",
+              "hint": "$U_i = 1 / (R_{\\text{total}} A_1)$ where $A_1 = 2\\pi r_1 (1\\text{ m})$.",
+              "work": "$A_1 = {{A1:4}}\\text{ m}^2$; $U_i = 1 / [({{Rtot:4}})({{A1:4}})] = {{Ui:3}}\\text{ W/(m}^2\\cdot\\text{K)}$",
+              "answers": [
+                {
+                  "label": "U_i",
+                  "value": "Ui",
+                  "unit": "W/(m^2*K)",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SSCP6",
+          "type": "numeric",
+          "vars": {
+            "D1mm": {
+              "pick": [
+                2.0,
+                2.5,
+                3.0,
+                3.5,
+                4.0
+              ]
+            },
+            "L": {
+              "pick": [
+                4,
+                5,
+                6,
+                8
+              ]
+            },
+            "tmm": {
+              "pick": [
+                1.5,
+                2.0,
+                2.5,
+                3.0
+              ]
+            },
+            "k": {
+              "pick": [
+                0.12,
+                0.15,
+                0.18,
+                0.2
+              ]
+            },
+            "I": {
+              "min": 8,
+              "max": 14,
+              "step": 2
+            },
+            "V": {
+              "min": 6,
+              "max": 12,
+              "step": 2
+            },
+            "Tinf": {
+              "min": 20,
+              "max": 35,
+              "step": 5
+            },
+            "h": {
+              "pick": [
+                10,
+                12,
+                15,
+                18
+              ]
+            }
+          },
+          "calc": {
+            "r1": "(D1mm / 2) / 1000",
+            "r2": "r1 + (tmm / 1000)",
+            "Qdot": "V * I",
+            "rcr_mm": "(k / h) * 1000",
+            "Rins": "ln(r2 / r1) / (2 * pi * k * L)",
+            "Rconv": "1 / (h * 2 * pi * r2 * L)",
+            "Rtot": "Rins + Rconv",
+            "T1": "Tinf + Qdot * Rtot"
+          },
+          "ensure": [
+            "r2 * 1000 < rcr_mm",
+            "T1 < 220",
+            "T1 > 45"
+          ],
+          "stem": "A ${{D1mm:1}}\\text{-mm}$ diameter, ${{L}}\\text{-m}$ long electric wire is covered with a ${{tmm:1}}\\text{-mm}$ thick plastic sheath ($k = {{k:2}}\\text{ W/(m}\\cdot{}^\\circ\\text{C)}$). Current $I = {{I}}\\text{ A}$ passes through the wire with a voltage drop of $V = {{V}}\\text{ V}$. The insulated wire sits in air at $T_\\infty = {{Tinf}}^\\circ\\text{C}$ with $h = {{h}}\\text{ W/(m}^2\\cdot{}^\\circ\\text{C)}$.",
+          "parts": [
+            {
+              "ask": "Find the critical radius of insulation $r_{\\text{cr}}$ in $\\text{mm}$.",
+              "hint": "For a cylinder, $r_{\\text{cr}} = k / h$.",
+              "work": "$r_{\\text{cr}} = ({{k:2}} / {{h}}) \\times 1000 = {{rcr_mm:2}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "r_cr",
+                  "value": "rcr_mm",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the wire-plastic interface temperature $T_1$ in ${}^\\circ\\text{C}$.",
+              "hint": "$\\dot{Q} = VI$ and $T_1 = T_\\infty + \\dot{Q}(R_{\\text{ins}} + R_{\\text{conv}})$.",
+              "work": "$\\dot{Q} = ({{V}})({{I}}) = {{Qdot:1}}\\text{ W}$; $R_{\\text{ins}} = {{Rins:4}}\\text{ K/W}$, $R_{\\text{conv}} = {{Rconv:4}}\\text{ K/W}$, $R_{\\text{total}} = {{Rtot:4}}\\text{ K/W}$; $T_1 = {{Tinf}} + ({{Qdot:1}})({{Rtot:4}}) = {{T1:1}}^\\circ\\text{C}$",
+              "answers": [
+                {
+                  "label": "T_1",
+                  "value": "T1",
+                  "unit": "degC",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SSCP7",
+          "type": "numeric",
+          "vars": {
+            "I": {
+              "min": 140,
+              "max": 240,
+              "step": 20
+            },
+            "Dmm": {
+              "pick": [
+                2.5,
+                3.0,
+                3.5,
+                4.0
+              ]
+            },
+            "k": {
+              "pick": [
+                15,
+                19,
+                22,
+                25
+              ]
+            },
+            "rho_u": {
+              "pick": [
+                60,
+                70,
+                80,
+                90
+              ]
+            },
+            "Tinf": {
+              "min": 80,
+              "max": 120,
+              "step": 10
+            },
+            "h": {
+              "pick": [
+                3000,
+                3500,
+                4000,
+                5000
+              ]
+            }
+          },
+          "calc": {
+            "r0": "(Dmm / 2) / 1000",
+            "rho": "rho_u / 100000000",
+            "Acs": "pi * r0^2",
+            "Relec": "rho * 1 / Acs",
+            "P": "I^2 * Relec",
+            "egen": "P / Acs",
+            "As": "2 * pi * r0",
+            "Tw": "Tinf + P / (h * As)",
+            "T0": "Tw + (egen * r0^2) / (4 * k)"
+          },
+          "ensure": [
+            "Tw - Tinf > 15",
+            "T0 < 500"
+          ],
+          "stem": "A current of $I = {{I}}\\text{ A}$ passes through a ${{Dmm:1}}\\text{-mm}$ diameter, $1\\text{-m}$ long stainless-steel wire ($k = {{k}}\\text{ W/(m}\\cdot{}^\\circ\\text{C)}$, electrical resistivity $\\rho_e = {{rho_u}}\\text{ }\\mu\\Omega\\cdot\\text{cm}$). The wire is submerged in a liquid at $T_\\infty = {{Tinf}}^\\circ\\text{C}$ with convection coefficient $h = {{h}}\\text{ W/(m}^2\\cdot{}^\\circ\\text{C)}$.",
+          "parts": [
+            {
+              "ask": "Find the outer surface temperature $T_w$ of the wire in ${}^\\circ\\text{C}$.",
+              "hint": "Convert $\\rho_e$ to $\\Omega\\cdot\\text{m}$ ($\\times 10^{-8}$), compute $P = I^2 (\\rho_e L / A_{\\text{cs}})$, then $T_w = T_\\infty + P/(h A_s)$.",
+              "work": "$R_{\\text{elec}} = {{Relec:5}}\\text{ }\\Omega$, $P = {{P:1}}\\text{ W}$, $A_s = {{As:6}}\\text{ m}^2$; $T_w = {{Tinf}} + {{P:1}}/[({{h}})({{As:6}})] = {{Tw:1}}^\\circ\\text{C}$",
+              "answers": [
+                {
+                  "label": "T_w",
+                  "value": "Tw",
+                  "unit": "degC",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the centerline temperature $T_0$ of the wire in ${}^\\circ\\text{C}$.",
+              "hint": "For a solid cylinder with uniform heat generation, $T_0 = T_w + \\dot{e}_{\\text{gen}} r_0^2 / (4k)$.",
+              "work": "$T_0 = {{Tw:2}} + ({{egen:0}})({{r0:4}})^2 / [4({{k}})] = {{T0:1}}^\\circ\\text{C}$",
+              "answers": [
+                {
+                  "label": "T_0",
+                  "value": "T0",
+                  "unit": "degC",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SSCP8",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "pick": [
+                20,
+                25,
+                30,
+                40,
+                50
+              ]
+            },
+            "D": {
+              "pick": [
+                0.08,
+                0.1,
+                0.12,
+                0.15
+              ]
+            },
+            "z": {
+              "pick": [
+                0.4,
+                0.5,
+                0.6,
+                0.8,
+                1.0
+              ]
+            },
+            "ksoil": {
+              "pick": [
+                0.7,
+                0.8,
+                0.9,
+                1.1,
+                1.2
+              ]
+            },
+            "T1": {
+              "min": 65,
+              "max": 95,
+              "step": 5
+            },
+            "T2": {
+              "min": 5,
+              "max": 25,
+              "step": 5
+            }
+          },
+          "calc": {
+            "S": "(2 * pi * L) / ln((4 * z) / D)",
+            "Q_kW": "(S * ksoil * (T1 - T2)) / 1000"
+          },
+          "ensure": [
+            "z / D > 1.5",
+            "T1 - T2 >= 40"
+          ],
+          "stem": "A ${{L}}\\text{-m}$ long hot-water pipe of outer diameter $D = {{D:2}}\\text{ m}$ is buried horizontally at a centerline depth of $z = {{z:2}}\\text{ m}$ in soil with thermal conductivity $k_{\\text{soil}} = {{ksoil:1}}\\text{ W/(m}\\cdot{}^\\circ\\text{C)}$. The pipe outer surface is at $T_1 = {{T1}}^\\circ\\text{C}$ and the ground surface is at $T_2 = {{T2}}^\\circ\\text{C}$.",
+          "parts": [
+            {
+              "ask": "Find the conduction shape factor $S$ in $\\text{m}$.",
+              "hint": "Check $z > 1.5D$ and $L \\gg D$, then use $S = 2\\pi L / \\ln(4z/D)$.",
+              "work": "$S = 2\\pi({{L}}) / \\ln(4 \\times {{z:2}} / {{D:2}}) = {{S:2}}\\text{ m}$",
+              "answers": [
+                {
+                  "label": "S",
+                  "value": "S",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the steady rate of heat loss $\\dot{Q}$ from the pipe in $\\text{kW}$.",
+              "hint": "$\\dot{Q} = S k_{\\text{soil}} (T_1 - T_2)$ in watts, then divide by $1000$ for $\\text{kW}$.",
+              "work": "$\\dot{Q} = ({{S:2}})({{ksoil:1}})({{T1}} - {{T2}}) / 1000 = {{Q_kW:3}}\\text{ kW}$",
+              "answers": [
+                {
+                  "label": "Qdot",
+                  "value": "Q_kW",
+                  "unit": "kW",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "SSCT1",
+          "type": "recall",
+          "ask": "Thermal conductivity ($k$)",
+          "reveal": "A material property (in $\\text{W/(m}\\cdot\\text{K)}$) measuring how readily microscopic carriers (free electrons, phonons, or colliding molecules) conduct heat through a substance."
+        },
+        {
+          "id": "SSCT2",
+          "type": "recall",
+          "ask": "Heat flux ($q''$)",
+          "reveal": "The rate of heat transfer per unit cross-sectional area perpendicular to the direction of heat flow, $q'' = \\dot{Q}/A$ (in $\\text{W/m}^2$)."
+        },
+        {
+          "id": "SSCT3",
+          "type": "recall",
+          "ask": "Thermal resistance ($R$)",
+          "reveal": "The ratio of temperature difference to steady heat transfer rate across a layer or film, $R = \\Delta T / \\dot{Q}$ (in $\\text{K/W}$ or ${}^\\circ\\text{C/W}$), analogous to electrical resistance."
+        },
+        {
+          "id": "SSCT4",
+          "type": "recall",
+          "ask": "Overall heat transfer coefficient ($U$)",
+          "reveal": "A single coefficient (in $\\text{W/(m}^2\\cdot\\text{K)}$) summarizing all series and parallel resistances between two fluids so that $\\dot{Q} = U A \\,\\Delta T_{\\text{overall}}$."
+        },
+        {
+          "id": "SSCT5",
+          "type": "recall",
+          "ask": "Thermal contact resistance ($R_c$) and contact conductance ($h_c$)",
+          "reveal": "The extra series resistance ($R_c = 1/(h_c A)$) caused by microscopic surface asperities and trapped air gaps at a solid-solid joint, producing an abrupt temperature drop $\\Delta T_{\\text{contact}} = q''/h_c$."
+        },
+        {
+          "id": "SSCT6",
+          "type": "recall",
+          "ask": "Linearized radiation heat transfer coefficient ($h_{\\text{rad}}$)",
+          "reveal": "An effective surface coefficient, $h_{\\text{rad}} = \\varepsilon\\sigma(T_s^2 + T_{\\text{surr}}^2)(T_s + T_{\\text{surr}})$, that writes radiative heat exchange in linear $\\Delta T$ form so it can act in parallel with convection."
+        },
+        {
+          "id": "SSCT7",
+          "type": "recall",
+          "ask": "Critical radius of insulation ($r_{\\text{cr}}$)",
+          "reveal": "The outer insulation radius ($k/h$ for a cylinder, $2k/h$ for a sphere) at which total thermal resistance reaches a minimum and radial heat loss reaches a maximum."
+        },
+        {
+          "id": "SSCT8",
+          "type": "recall",
+          "ask": "Volumetric heat generation rate ($\\dot{e}_{\\text{gen}}$)",
+          "reveal": "Thermal energy released per unit volume inside a solid (in $\\text{W/m}^3$), such as from electrical resistance heating, nuclear fission, or chemical reaction."
+        },
+        {
+          "id": "SSCT9",
+          "type": "recall",
+          "ask": "Conduction shape factor ($S$)",
+          "reveal": "A length-dimensioned geometric factor (in $\\text{m}$) that collapses 2-D or 3-D steady conduction between two isothermal surfaces into $\\dot{Q} = S k (T_1 - T_2)$ and $R_{\\text{shape}} = 1/(Sk)$."
+        },
+        {
+          "id": "SSCT10",
+          "type": "recall",
+          "ask": "Isothermal-plane assumption (in series-parallel walls)",
+          "reveal": "The 1-D network idealization assuming planes perpendicular to the main heat flow are at uniform temperature, so side-by-side materials in a mixed layer combine in parallel."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "SSCC1",
+          "type": "recall",
+          "ask": "Why does Fourier's law include a minus sign, and why are $\\text{W/(m}\\cdot{}^\\circ\\text{C)}$ and $\\text{W/(m}\\cdot\\text{K)}$ identical?",
+          "reveal": "Heat flows spontaneously from high to low temperature (Second Law), so when $dT/dx < 0$ the minus sign makes $\\dot{Q} > 0$. Because a $1^\\circ\\text{C}$ interval equals a $1\\text{ K}$ interval, the units are identical; convert to kelvin only when $T^4$ radiation appears."
+        },
+        {
+          "id": "SSCC2",
+          "type": "recall",
+          "ask": "Why do pure metals conduct heat much better than alloys like stainless steel, and why is diamond an exception among nonmetals?",
+          "reveal": "Pure metals transport heat mainly via free electrons, whereas alloying disrupts the lattice and scatters electrons (stainless steel $k \\approx 15$ vs. carbon steel $54\\text{ W/(m}\\cdot\\text{K)}$). Diamond has a highly ordered crystal lattice that transmits lattice vibrations (phonons) with almost no scattering ($k \\approx 2300\\text{ W/(m}\\cdot\\text{K)}$)."
+        },
+        {
+          "id": "SSCC3",
+          "type": "recall",
+          "ask": "In a series composite wall, which layer produces the steepest temperature drop and controls the overall heat transfer rate?",
+          "reveal": "The layer with the largest thermal resistance produces the steepest temperature drop and governs $\\dot{Q}$. Thickening a low-resistance metal or brick layer barely changes $\\dot{Q}$ when an air film or insulation layer dominates."
+        },
+        {
+          "id": "SSCC4",
+          "type": "recall",
+          "ask": "Why is the steady radial temperature profile in a hollow cylinder logarithmic (steepest at the inner surface) rather than linear?",
+          "reveal": "Cross-sectional area $A(r) = 2\\pi r L$ expands outward while $\\dot{Q}$ stays constant, so heat flux $q'' = \\dot{Q}/A(r)$ and slope $|dT/dr| = q''/k$ are largest at the smaller inner radius and flatten toward the outer radius."
+        },
+        {
+          "id": "SSCC5",
+          "type": "recall",
+          "ask": "Why can adding insulation to a thin electric wire cool the wire down, while insulating an industrial steam pipe always reduces heat loss?",
+          "reveal": "When $r_2 < r_{\\text{cr}} = k/h$, expanding outer area reduces convection resistance faster than added insulation raises conduction resistance, lowering $R_{\\text{total}}$. Thin wires ($r_1 \\approx 1\\text{ to }2\\text{ mm}$) sit below $r_{\\text{cr}} \\approx 12\\text{ to }15\\text{ mm}$ for plastic, while plant pipes already exceed $r_{\\text{cr}} \\approx 4\\text{ to }5\\text{ mm}$ for fiberglass."
+        },
+        {
+          "id": "SSCC6",
+          "type": "recall",
+          "ask": "Why cannot the simple series resistance formula $R = L/(kA)$ be applied inside a solid with uniform internal heat generation?",
+          "reveal": "Because heat is generated continuously throughout the volume, the conductive heat rate $\\dot{Q}(x)$ increases from zero at the symmetry center to its maximum at the surface instead of staying constant."
+        },
+        {
+          "id": "SSCC7",
+          "type": "recall",
+          "ask": "For equal $\\dot{e}_{\\text{gen}}$, $k$, and characteristic dimension ($L = r_0$), why does the centerline temperature rise drop from $1/2$ (slab) to $1/4$ (cylinder) to $1/6$ (sphere)?",
+          "reveal": "The volume-to-surface-area ratio shrinks from $L$ (half-slab) to $r_0/2$ (cylinder) to $r_0/3$ (sphere), so a sphere has three times as much surface area per unit volume to shed heat as a slab."
+        },
+        {
+          "id": "SSCC8",
+          "type": "recall",
+          "ask": "How do you include insulation around a buried pipe when using a conduction shape factor?",
+          "reveal": "Place the cylindrical insulation resistance $R_{\\text{ins}} = \\ln(r_o/r_i)/(2\\pi k_{\\text{ins}} L)$ in series with the soil resistance $R_{\\text{soil}} = 1/(S_{\\text{soil}} k_{\\text{soil}})$, evaluating $S_{\\text{soil}}$ using the outer diameter of the insulation $D_o$."
+        }
+      ]
+    }
+  ]
+}

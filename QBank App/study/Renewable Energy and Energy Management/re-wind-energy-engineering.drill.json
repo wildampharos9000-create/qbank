@@ -1,0 +1,973 @@
+{
+  "id": "re-wind-energy-engineering",
+  "title": "Wind energy engineering",
+  "lesson": "Wind energy engineering",
+  "subject": "Renewable Energy and Energy Management",
+  "reviewer": "Wind energy engineering - Reviewer",
+  "solvingGuide": "## Spot it\n- **Air density and Betz power:** Rotor diameter $D$ (or radius $R$), wind speed $V$, site elevation/temperature, $C_p$, and drivetrain efficiencies $\\eta_{\\text{gb}}, \\eta_{\\text{gen}}$.\n- **Wind shear:** Reference speed $V_1$ at $z_1$, target hub height $z_2$, and shear exponent $\\alpha$ or roughness length $z_0$.\n- **Weibull / Rayleigh:** Annual mean speed $\\bar{V}$ with $k = 2$ (Rayleigh) or $(k, c)$ asking for average WPD or annual operating hours.\n- **Actuator disk / BEM:** Induction factor $a$ (or $V_1, V_3$) for $C_p, C_T, T$; or $N$ (rpm), $R$, $V_1$ for $\\lambda, \\phi, \\beta$.\n- **AEP and Jensen wake:** Wind bins $(h_i, P_i)$ for AEP/CF/LCOE, or two turbines spaced $x/D$ apart with $C_T$ and $k_w$.\n\n## 3-Minute Steps\n1. **Power and density:** Find $\\rho = P/(R_{\\text{air}} T)$ (with $R_{\\text{air}} = 287.05\\ \\text{J/(kg}\\cdot\\text{K)}$), $A = \\pi D^2/4$, and $P_{\\text{wind}} = \\frac{1}{2}\\rho A V^3$. Multiply by $16/27$ for Betz or $C_p \\eta_{\\text{gb}} \\eta_{\\text{gen}}$ for electrical output.\n2. **Wind shear:** Use $V_2 = V_1(z_2/z_1)^\\alpha$ (default $\\alpha = 1/7$) or $V_2 = V_1 \\ln(z_2/z_0)/\\ln(z_1/z_0)$. Power density scales by $(V_2/V_1)^3$.\n3. **Rayleigh ($k=2$):** Set $c = (2/\\sqrt{\\pi})\\bar{V}$, $\\overline{\\text{WPD}} = (3/\\pi)\\rho\\bar{V}^3$, and hours above $V$ as $8{,}760\\exp[-(V/c)^k]$.\n4. **Actuator disk and BEM:** Use $C_p = 4a(1-a)^2$, $C_T = 4a(1-a)$, $T = \\frac{1}{2}\\rho A V_1^2 C_T$; and $\\omega = 2\\pi N/60$, $\\lambda = \\omega R/V_1$, $\\tan\\phi = (1-a)/[\\lambda_r(1+a')]$, $\\beta = \\phi - \\alpha$.\n5. **AEP and Jensen wake:** Sum $\\text{AEP} = \\sum P_i h_i$, apply site loss, compute $\\text{CF} = \\text{AEP}/(8{,}760 P_{\\text{rated}})$. For wakes, $\\delta = (1-\\sqrt{1-C_T})/(1+2k_w x/D)^2$ and $P_2/P_1 = (1-\\delta)^3$.\n\n## Traps\n- Never plug $\\bar{V}$ into $\\frac{1}{2}\\rho\\bar{V}^3$ for annual mean power (misses Rayleigh factor $6/\\pi \\approx 1.91$).\n- Convert km/h to m/s (divide by 3.6) and ${}^\\circ\\text{C}$ to K (+273.15) before cubing or dividing.\n- Thrust scales with $V^2$ while power scales with $V^3$; swept area uses $D^2/4$ or $R^2$.\n- Exceedance probability $P(v \\ge V)$ is $\\exp[-(V/c)^k]$, not $1 - \\exp[-(V/c)^k]$.\n- Use $k_w \\approx 0.04\\text{--}0.05$ offshore (slower wake recovery) versus $0.075$ onshore.\n\n## Sanity check\n- A 90 to 100 m turbine at $10\\ \\text{m/s}$ produces roughly $1.5$ to $2.2\\ \\text{MW}$ electrically.\n- Going from 10 m to 80 m over open land boosts speed by $35\\%$ to $45\\%$ and WPD by $2.4$ to $3.0\\times$.\n- Good coastal sites ($\\bar{V} = 7\\text{--}8\\ \\text{m/s}$) give Rayleigh WPD around $400\\text{--}600\\ \\text{W/m}^2$ and $7{,}000\\text{--}7{,}800\\ \\text{h/yr}$ operating time.\n- Utility 3-blade HAWTs run at $10\\text{--}20\\ \\text{rpm}$, $\\lambda = 6\\text{--}8$, and $C_T \\approx 0.70\\text{--}0.89$ in Region II.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "WEF1",
+          "type": "recall",
+          "ask": "Available wind kinetic power $P_{\\text{wind}}$ and rotor swept area $A$ in terms of rotor diameter $D$",
+          "reveal": "$$P_{\\text{wind}} = \\frac{1}{2}\\rho A V^3, \\qquad A = \\frac{\\pi D^2}{4}$$ with $\\rho$ in $\\text{kg/m}^3$, $A$ in $\\text{m}^2$, $D$ in $\\text{m}$, $V$ in $\\text{m/s}$, and $P_{\\text{wind}}$ in $\\text{W}$."
+        },
+        {
+          "id": "WEF2",
+          "type": "recall",
+          "ask": "Site dry-air density $\\rho$ and ISA barometric pressure $P(z_{\\text{elev}})$ at elevation $z_{\\text{elev}}$",
+          "reveal": "$$\\rho = \\frac{P}{R_{\\text{air}} T}, \\qquad P(z_{\\text{elev}}) = 101{,}325\\left(1 - \\frac{0.0065\\,z_{\\text{elev}}}{288.15}\\right)^{5.2558}$$ with $R_{\\text{air}} = 287.05\\ \\text{J/(kg}\\cdot\\text{K)}$, $P$ in $\\text{Pa}$, $T$ in $\\text{K}$, and $z_{\\text{elev}}$ in $\\text{m}$."
+        },
+        {
+          "id": "WEF3",
+          "type": "recall",
+          "ask": "Hellmann Power Law wind shear profile and the resulting wind power density ratio between $z_{\\text{ref}}$ and $z$",
+          "reveal": "$$\\frac{V(z)}{V(z_{\\text{ref}})} = \\left(\\frac{z}{z_{\\text{ref}}}\\right)^{\\alpha}, \\qquad \\frac{\\text{WPD}(z)}{\\text{WPD}(z_{\\text{ref}})} = \\left(\\frac{z}{z_{\\text{ref}}}\\right)^{3\\alpha}$$ where $\\alpha$ is the dimensionless shear exponent (default $1/7 \\approx 0.143$ for open flat terrain)."
+        },
+        {
+          "id": "WEF4",
+          "type": "recall",
+          "ask": "Logarithmic Law vertical wind shear profile using aerodynamic surface roughness length $z_0$",
+          "reveal": "$$\\frac{V(z)}{V(z_{\\text{ref}})} = \\frac{\\ln(z / z_0)}{\\ln(z_{\\text{ref}} / z_0)}$$ with $z$, $z_{\\text{ref}}$, and $z_0$ in $\\text{m}$ (neutral atmospheric stability)."
+        },
+        {
+          "id": "WEF5",
+          "type": "recall",
+          "ask": "Turbulence intensity $I$ and the Justus empirical approximation for Weibull shape parameter $k$",
+          "reveal": "$$I = \\frac{\\sigma_V}{\\bar{V}}, \\qquad k \\approx \\left(\\frac{\\sigma_V}{\\bar{V}}\\right)^{-1.086}$$ where $\\sigma_V$ is the 10-minute standard deviation and $\\bar{V}$ is the 10-minute mean wind speed."
+        },
+        {
+          "id": "WEF6",
+          "type": "recall",
+          "ask": "Weibull exceedance probability $P(v \\ge V)$ and annual operating hours between $V_{\\text{ci}}$ and $V_{\\text{co}}$",
+          "reveal": "$$P(v \\ge V) = \\exp\\!\\left[-\\left(\\frac{V}{c}\\right)^k\\right], \\qquad h_{\\text{op}} = 8{,}760\\left(\\exp\\!\\left[-\\left(\\frac{V_{\\text{ci}}}{c}\\right)^k\\right] - \\exp\\!\\left[-\\left(\\frac{V_{\\text{co}}}{c}\\right)^k\\right]\\right)$$ with $V, c$ in $\\text{m/s}$ and $k$ dimensionless."
+        },
+        {
+          "id": "WEF7",
+          "type": "recall",
+          "ask": "Rayleigh ($k = 2$) scale parameter $c$, Energy Pattern Factor $K_e$, and mean wind power density",
+          "reveal": "$$c = \\frac{2}{\\sqrt{\\pi}}\\bar{V} \\approx 1.1284\\,\\bar{V}, \\qquad K_e = \\frac{6}{\\pi} \\approx 1.910, \\qquad \\left(\\frac{\\bar{P}}{A}\\right)_{\\text{Rayleigh}} = \\frac{3}{\\pi}\\rho\\bar{V}^3$$ with $\\bar{P}/A$ in $\\text{W/m}^2$."
+        },
+        {
+          "id": "WEF8",
+          "type": "recall",
+          "ask": "1D actuator disk velocities ($V_2$, $V_3$), power coefficient $C_p$, and thrust coefficient $C_T$ in terms of axial induction factor $a$",
+          "reveal": "$$V_2 = V_1(1 - a) = \\frac{V_1 + V_3}{2}, \\quad V_3 = V_1(1 - 2a), \\quad C_p = 4a(1 - a)^2, \\quad C_T = 4a(1 - a)$$ valid for $0 \\le a \\le 0.5$."
+        },
+        {
+          "id": "WEF9",
+          "type": "recall",
+          "ask": "Betz limit values ($a_{\\text{opt}}, C_{p,\\max}, C_T$), axial thrust $T$, and net electrical output $P_{\\text{elec}}$",
+          "reveal": "$$a_{\\text{opt}} = \\frac{1}{3}, \\quad C_{p,\\max} = \\frac{16}{27} \\approx 0.5926, \\quad C_T = \\frac{8}{9} \\approx 0.889$$ $$T = \\frac{1}{2}\\rho A V_1^2 C_T, \\qquad P_{\\text{elec}} = \\frac{1}{2}\\rho A V_1^3 C_p \\eta_{\\text{gb}} \\eta_{\\text{gen}}$$"
+        },
+        {
+          "id": "WEF10",
+          "type": "recall",
+          "ask": "Tip-speed ratio $\\lambda$ and local speed ratio $\\lambda_r$ at radius $r$",
+          "reveal": "$$\\lambda = \\frac{\\omega R}{V_1} = \\frac{\\pi D N}{60\\,V_1}, \\qquad \\lambda_r = \\frac{\\omega r}{V_1} = \\lambda\\left(\\frac{r}{R}\\right)$$ with $\\omega$ in $\\text{rad/s}$, $N$ in $\\text{rpm}$, $R, D, r$ in $\\text{m}$, and $V_1$ in $\\text{m/s}$."
+        },
+        {
+          "id": "WEF11",
+          "type": "recall",
+          "ask": "BEM inflow angle $\\phi$, angle of attack $\\alpha$, and elemental torque-producing force per unit span $F_T'$",
+          "reveal": "$$\\tan\\phi = \\frac{V_1(1 - a)}{\\omega r(1 + a')} = \\frac{1 - a}{\\lambda_r(1 + a')}, \\qquad \\alpha = \\phi - \\beta, \\qquad F_T' = L'\\sin\\phi - D'\\cos\\phi$$ where $\\beta$ is local pitch-plus-twist angle and $L', D'$ are lift and drag per unit span ($\\text{N/m}$)."
+        },
+        {
+          "id": "WEF12",
+          "type": "recall",
+          "ask": "Jensen (Park) wake diameter $D_w(x)$, downstream speed ratio $V(x)/V_0$, and Region II power ratio $P_2/P_1$",
+          "reveal": "$$D_w(x) = D + 2 k_w x, \\qquad \\frac{V(x)}{V_0} = 1 - \\frac{1 - \\sqrt{1 - C_T}}{(1 + 2 k_w x / D)^2}, \\qquad \\frac{P_2}{P_1} = \\left(\\frac{V(x)}{V_0}\\right)^3$$ with $k_w \\approx 0.075$ onshore and $0.04\\text{--}0.05$ offshore."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "WEP1",
+          "type": "numeric",
+          "vars": {
+            "z_elev": {
+              "min": 200,
+              "max": 1200,
+              "step": 100
+            },
+            "T_C": {
+              "min": 18,
+              "max": 32,
+              "step": 2
+            },
+            "V1": {
+              "min": 4.4,
+              "max": 7.2,
+              "step": 0.2
+            },
+            "z2": {
+              "pick": [
+                60,
+                80,
+                90,
+                100,
+                120
+              ]
+            },
+            "alpha": {
+              "pick": [
+                0.12,
+                0.14,
+                0.16,
+                0.18,
+                0.2
+              ]
+            },
+            "z0": {
+              "pick": [
+                0.02,
+                0.03,
+                0.05,
+                0.1
+              ]
+            }
+          },
+          "calc": {
+            "P_site": "101325*(1 - 0.0065*z_elev/288.15)^5.2558",
+            "T_K": "T_C + 273.15",
+            "rho_site": "P_site/(287.05*T_K)",
+            "V2_pow": "V1*(z2/10)^alpha",
+            "V2_log": "V1*ln(z2/z0)/ln(10/z0)",
+            "WPD_hub": "0.5*rho_site*V2_pow^3",
+            "WPD_std": "0.5*1.225*V2_pow^3",
+            "err_pct": "(WPD_std - WPD_hub)/WPD_hub*100"
+          },
+          "ensure": [
+            "rho_site > 0.95",
+            "rho_site < 1.21",
+            "V2_pow > 5.0",
+            "V2_pow < 14.0",
+            "V2_log > 5.0",
+            "err_pct > 1.0"
+          ],
+          "stem": "A highland wind site sits at elevation {{z_elev}} m with mean ambient temperature {{T_C}} ${}^\\circ\\text{C}$. A 10 m anemometer records mean wind speed {{V1:1}} m/s over terrain with shear exponent $\\alpha = {{alpha:2}}$ and roughness length $z_0 = {{z0:2}}$ m. Target hub height is {{z2}} m. Use ISA troposphere pressure ($P_0 = 101{,}325$ Pa, $T_0 = 288.15$ K, $L = 0.0065$ K/m, exponent $5.2558$) and $R_{\\text{air}} = 287.05$ J/(kg·K).",
+          "parts": [
+            {
+              "ask": "Find the site dry-air density $\\rho_{\\text{site}}$ in $\\text{kg/m}^3$.",
+              "hint": "Compute $P(z_{\\text{elev}})$ in Pa, convert $T$ to K, then apply $\\rho = P/(R_{\\text{air}} T)$.",
+              "work": "$P = 101{,}325(1 - 0.0065 \\times {{z_elev}}/288.15)^{5.2558} = {{P_site:1}}\\ \\text{Pa}$, $T = {{T_K:2}}\\ \\text{K}$, $\\rho_{\\text{site}} = {{P_site:1}}/(287.05 \\times {{T_K:2}}) = {{rho_site:4}}\\ \\text{kg/m}^3$.",
+              "answers": [
+                {
+                  "label": "rho_site",
+                  "value": "rho_site",
+                  "unit": "kg/m^3",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Estimate hub-height wind speed at {{z2}} m using the Hellmann Power Law and the Logarithmic Law (in m/s).",
+              "hint": "Power Law: $V_2 = V_1(z_2/10)^\\alpha$. Log Law: $V_2 = V_1\\ln(z_2/z_0)/\\ln(10/z_0)$.",
+              "work": "$V_{2,\\text{pow}} = {{V1:1}}({{z2}}/10)^{ {{alpha:2}} } = {{V2_pow:3}}\\ \\text{m/s}$; $V_{2,\\text{log}} = {{V1:1}}\\ln({{z2}}/{{z0:2}})/\\ln(10/{{z0:2}}) = {{V2_log:3}}\\ \\text{m/s}$.",
+              "answers": [
+                {
+                  "label": "V2 (Power Law)",
+                  "value": "V2_pow",
+                  "unit": "m/s",
+                  "dp": 2
+                },
+                {
+                  "label": "V2 (Log Law)",
+                  "value": "V2_log",
+                  "unit": "m/s",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Compute the hub-height wind power density (using the Power Law speed and $\\rho_{\\text{site}}$) in $\\text{W/m}^2$, and the percentage overestimation if standard sea-level $\\rho_0 = 1.225\\ \\text{kg/m}^3$ were used instead.",
+              "hint": "$\\text{WPD} = \\frac{1}{2}\\rho_{\\text{site}} V_{2,\\text{pow}}^3$; overestimation $= (\\rho_0 - \\rho_{\\text{site}})/\\rho_{\\text{site}} \\times 100\\%$.",
+              "work": "$\\text{WPD} = 0.5({{rho_site:4}})({{V2_pow:3}})^3 = {{WPD_hub:2}}\\ \\text{W/m}^2$; overestimation $= ({{WPD_std:2}} - {{WPD_hub:2}})/{{WPD_hub:2}} \\times 100\\% = {{err_pct:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "WPD_hub",
+                  "value": "WPD_hub",
+                  "unit": "W/m^2",
+                  "dp": 1
+                },
+                {
+                  "label": "Overestimation",
+                  "value": "err_pct",
+                  "unit": "%",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "WEP2",
+          "type": "numeric",
+          "vars": {
+            "Vbar": {
+              "min": 6.0,
+              "max": 10.0,
+              "step": 0.2
+            },
+            "rho": {
+              "min": 1.1,
+              "max": 1.24,
+              "step": 0.02
+            },
+            "Vci": {
+              "pick": [
+                3.0,
+                3.5,
+                4.0
+              ]
+            },
+            "Vco": {
+              "pick": [
+                22.0,
+                25.0,
+                28.0
+              ]
+            }
+          },
+          "calc": {
+            "c_ray": "(2/sqrt(pi))*Vbar",
+            "WPD_naive": "0.5*rho*Vbar^3",
+            "WPD_ray": "(6/pi)*WPD_naive",
+            "p_op": "exp(-(Vci/c_ray)^2) - exp(-(Vco/c_ray)^2)",
+            "h_op": "8760*p_op"
+          },
+          "ensure": [
+            "p_op > 0.65",
+            "p_op < 0.96"
+          ],
+          "stem": "A coastal wind site has hub-height annual mean wind speed $\\bar{V} = {{Vbar:1}}$ m/s and air density $\\rho = {{rho:2}}$ $\\text{kg/m}^3$. Assume a Rayleigh wind speed distribution ($k = 2$) and a turbine with cut-in speed $V_{\\text{ci}} = {{Vci:1}}$ m/s and cut-out speed $V_{\\text{co}} = {{Vco:1}}$ m/s ($8{,}760$ h/yr).",
+          "parts": [
+            {
+              "ask": "Find the Rayleigh scale parameter $c$ (in m/s) and the true mean wind power density (in $\\text{W/m}^2$).",
+              "hint": "$c = (2/\\sqrt{\\pi})\\bar{V}$ and $\\text{WPD}_{\\text{Ray}} = (6/\\pi)(\\frac{1}{2}\\rho\\bar{V}^3) = (3/\\pi)\\rho\\bar{V}^3$.",
+              "work": "$c = (2/\\sqrt{\\pi})({{Vbar:1}}) = {{c_ray:3}}\\ \\text{m/s}$; $\\text{WPD}_{\\text{Ray}} = (6/\\pi)(0.5)({{rho:2}})({{Vbar:1}})^3 = {{WPD_ray:2}}\\ \\text{W/m}^2$.",
+              "answers": [
+                {
+                  "label": "c",
+                  "value": "c_ray",
+                  "unit": "m/s",
+                  "dp": 2
+                },
+                {
+                  "label": "WPD_Ray",
+                  "value": "WPD_ray",
+                  "unit": "W/m^2",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Calculate the expected annual operating hours between $V_{\\text{ci}}$ and $V_{\\text{co}}$.",
+              "hint": "$h_{\\text{op}} = 8{,}760\\left(\\exp[-(V_{\\text{ci}}/c)^2] - \\exp[-(V_{\\text{co}}/c)^2]\\right)$.",
+              "work": "$P(V_{\\text{ci}} \\le V \\le V_{\\text{co}}) = {{p_op:4}}$, so $h_{\\text{op}} = 8{,}760({{p_op:4}}) = {{h_op:0}}\\ \\text{h/yr}$.",
+              "answers": [
+                {
+                  "label": "Operating hours",
+                  "value": "h_op",
+                  "unit": "h/yr",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "WEP3",
+          "type": "numeric",
+          "vars": {
+            "D": {
+              "min": 60,
+              "max": 130,
+              "step": 5
+            },
+            "V1": {
+              "min": 7.5,
+              "max": 12.5,
+              "step": 0.5
+            },
+            "rho": {
+              "pick": [
+                1.12,
+                1.16,
+                1.18,
+                1.2,
+                1.225
+              ]
+            },
+            "Cp": {
+              "min": 0.4,
+              "max": 0.49,
+              "step": 0.01
+            },
+            "a": {
+              "min": 0.2,
+              "max": 0.32,
+              "step": 0.01
+            },
+            "eta_gb": {
+              "pick": [
+                0.94,
+                0.95,
+                0.96,
+                0.97
+              ]
+            },
+            "eta_gen": {
+              "pick": [
+                0.92,
+                0.94,
+                0.95,
+                0.96
+              ]
+            }
+          },
+          "calc": {
+            "A": "pi*D^2/4",
+            "P_wind": "0.5*rho*A*V1^3/1000",
+            "P_betz": "(16/27)*P_wind",
+            "P_elec": "P_wind*Cp*eta_gb*eta_gen",
+            "CT": "4*a*(1 - a)",
+            "T_act": "0.5*rho*A*V1^2*CT/1000"
+          },
+          "ensure": [
+            "P_elec > 300",
+            "P_elec < 8000"
+          ],
+          "stem": "A horizontal-axis wind turbine with rotor diameter $D = {{D}}$ m operates in air of density $\\rho = {{rho:3}}$ $\\text{kg/m}^3$ at upstream wind speed $V_1 = {{V1:1}}$ m/s. Under actual conditions, it runs at $C_p = {{Cp:2}}$, axial induction factor $a = {{a:2}}$, gearbox efficiency $\\eta_{\\text{gb}} = {{eta_gb:2}}$, and generator-converter efficiency $\\eta_{\\text{gen}} = {{eta_gen:2}}$.",
+          "parts": [
+            {
+              "ask": "Find the available wind power $P_{\\text{wind}}$ and the ideal Betz power ceiling $P_{\\text{Betz}}$ in kW.",
+              "hint": "$A = \\pi D^2/4$, $P_{\\text{wind}} = \\frac{1}{2}\\rho A V_1^3 / 1000$, and $P_{\\text{Betz}} = (16/27) P_{\\text{wind}}$.",
+              "work": "$A = {{A:2}}\\ \\text{m}^2$, $P_{\\text{wind}} = 0.5({{rho:3}})({{A:2}})({{V1:1}})^3/1000 = {{P_wind:1}}\\ \\text{kW}$, $P_{\\text{Betz}} = (16/27)({{P_wind:1}}) = {{P_betz:1}}\\ \\text{kW}$.",
+              "answers": [
+                {
+                  "label": "P_wind",
+                  "value": "P_wind",
+                  "unit": "kW",
+                  "dp": 1
+                },
+                {
+                  "label": "P_Betz",
+                  "value": "P_betz",
+                  "unit": "kW",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Calculate the actual electrical output $P_{\\text{elec}}$ (in kW) and the actual axial thrust force $T_{\\text{act}}$ on the tower (in kN).",
+              "hint": "$P_{\\text{elec}} = P_{\\text{wind}} C_p \\eta_{\\text{gb}} \\eta_{\\text{gen}}$; $C_T = 4a(1-a)$ and $T = \\frac{1}{2}\\rho A V_1^2 C_T / 1000$.",
+              "work": "$P_{\\text{elec}} = ({{P_wind:1}})({{Cp:2}})({{eta_gb:2}})({{eta_gen:2}}) = {{P_elec:1}}\\ \\text{kW}$; $C_T = 4({{a:2}})(1-{{a:2}}) = {{CT:3}}$, $T_{\\text{act}} = 0.5({{rho:3}})({{A:2}})({{V1:1}})^2({{CT:3}})/1000 = {{T_act:1}}\\ \\text{kN}$.",
+              "answers": [
+                {
+                  "label": "P_elec",
+                  "value": "P_elec",
+                  "unit": "kW",
+                  "dp": 1
+                },
+                {
+                  "label": "T_act",
+                  "value": "T_act",
+                  "unit": "kN",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "WEP4",
+          "type": "numeric",
+          "vars": {
+            "D": {
+              "min": 80,
+              "max": 120,
+              "step": 5
+            },
+            "V1": {
+              "min": 7.5,
+              "max": 11.5,
+              "step": 0.5
+            },
+            "N": {
+              "min": 10.5,
+              "max": 16.5,
+              "step": 0.5
+            },
+            "r_frac": {
+              "pick": [
+                0.65,
+                0.7,
+                0.75,
+                0.8
+              ]
+            },
+            "c": {
+              "min": 1.6,
+              "max": 2.6,
+              "step": 0.2
+            },
+            "a": {
+              "pick": [
+                0.25,
+                0.28,
+                0.3,
+                0.33
+              ]
+            },
+            "ap": {
+              "pick": [
+                0.01,
+                0.015,
+                0.02
+              ]
+            },
+            "alpha_deg": {
+              "pick": [
+                5.0,
+                5.5,
+                6.0,
+                6.5
+              ]
+            },
+            "CL": {
+              "min": 1.0,
+              "max": 1.3,
+              "step": 0.05
+            },
+            "CD": {
+              "pick": [
+                0.014,
+                0.016,
+                0.018,
+                0.02
+              ]
+            }
+          },
+          "calc": {
+            "R": "D/2",
+            "r": "r_frac*R",
+            "omega": "2*pi*N/60",
+            "V_tip": "omega*R",
+            "lam": "V_tip/V1",
+            "V_ax": "V1*(1 - a)",
+            "V_tan": "omega*r*(1 + ap)",
+            "V_rel": "sqrt(V_ax^2 + V_tan^2)",
+            "phi_rad": "atan(V_ax/V_tan)",
+            "phi_deg": "phi_rad*180/pi",
+            "beta_deg": "phi_deg - alpha_deg",
+            "Lp": "0.5*1.225*V_rel^2*c*CL",
+            "Dp": "0.5*1.225*V_rel^2*c*CD",
+            "FTp": "Lp*sin(phi_rad) - Dp*cos(phi_rad)",
+            "dQdr": "3*r*FTp/1000",
+            "dPdr": "omega*dQdr"
+          },
+          "ensure": [
+            "V_tip >= 55",
+            "V_tip <= 90",
+            "lam >= 5.0",
+            "lam <= 9.5",
+            "beta_deg > 0.2",
+            "FTp > 80"
+          ],
+          "stem": "A 3-blade HAWT ($D = {{D}}$ m) runs in sea-level air ($\\rho = 1.225$ $\\text{kg/m}^3$) at $V_1 = {{V1:1}}$ m/s and $N = {{N:1}}$ rpm. At blade station $r = {{r:1}}$ m, chord $c = {{c:1}}$ m, $a = {{a:2}}$, $a' = {{ap:3}}$, design angle of attack $\\alpha = {{alpha_deg:1}}^\\circ$, $C_L = {{CL:2}}$, and $C_D = {{CD:3}}$.",
+          "parts": [
+            {
+              "ask": "Find the tip-speed ratio $\\lambda$ and the local inflow angle $\\phi$ (in degrees).",
+              "hint": "$\\omega = 2\\pi N/60$, $\\lambda = \\omega R/V_1$, and $\\phi = \\arctan[V_1(1-a)/(\\omega r(1+a'))]$.",
+              "work": "$\\omega = {{omega:4}}\\ \\text{rad/s}$, $\\lambda = ({{omega:4}})({{R:1}})/{{V1:1}} = {{lam:3}}$; $V_{\\text{ax}} = {{V_ax:3}}\\ \\text{m/s}$, $V_{\\text{tan}} = {{V_tan:3}}\\ \\text{m/s}$, $\\phi = \\arctan({{V_ax:3}}/{{V_tan:3}}) = {{phi_deg:2}}^\\circ$.",
+              "answers": [
+                {
+                  "label": "lambda",
+                  "value": "lam",
+                  "unit": "",
+                  "dp": 2
+                },
+                {
+                  "label": "phi",
+                  "value": "phi_deg",
+                  "unit": "deg",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the required local pitch-plus-twist angle $\\beta$ in degrees.",
+              "hint": "$\\beta = \\phi - \\alpha$.",
+              "work": "$\\beta = {{phi_deg:2}}^\\circ - {{alpha_deg:1}}^\\circ = {{beta_deg:2}}^\\circ$.",
+              "answers": [
+                {
+                  "label": "beta",
+                  "value": "beta_deg",
+                  "unit": "deg",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Calculate the tangential force per unit span $F_T'$ (in N/m) and the total 3-blade mechanical power per unit span $dP/dr$ (in kW/m).",
+              "hint": "$L' = \\frac{1}{2}\\rho V_{\\text{rel}}^2 c C_L$, $D' = \\frac{1}{2}\\rho V_{\\text{rel}}^2 c C_D$, $F_T' = L'\\sin\\phi - D'\\cos\\phi$, and $dP/dr = 3\\omega r F_T'/1000$.",
+              "work": "$V_{\\text{rel}} = {{V_rel:3}}\\ \\text{m/s}$, $L' = {{Lp:1}}\\ \\text{N/m}$, $D' = {{Dp:1}}\\ \\text{N/m}$, $F_T' = {{FTp:1}}\\ \\text{N/m}$, $dP/dr = 3({{omega:4}})({{r:1}})({{FTp:1}})/1000 = {{dPdr:2}}\\ \\text{kW/m}$.",
+              "answers": [
+                {
+                  "label": "F_T'",
+                  "value": "FTp",
+                  "unit": "N/m",
+                  "dp": 1
+                },
+                {
+                  "label": "dP/dr",
+                  "value": "dPdr",
+                  "unit": "kW/m",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "WEP5",
+          "type": "numeric",
+          "vars": {
+            "P_rated": {
+              "pick": [
+                2.0,
+                2.5,
+                3.0,
+                3.6,
+                4.0,
+                5.0
+              ]
+            },
+            "h0": {
+              "min": 1000,
+              "max": 1600,
+              "step": 100
+            },
+            "h1": {
+              "min": 2200,
+              "max": 3000,
+              "step": 100
+            },
+            "h2": {
+              "min": 2400,
+              "max": 3200,
+              "step": 100
+            },
+            "loss_pct": {
+              "min": 8,
+              "max": 16,
+              "step": 1
+            },
+            "CAPEX": {
+              "min": 70000,
+              "max": 96000,
+              "step": 2000
+            },
+            "FOM": {
+              "min": 1800,
+              "max": 3000,
+              "step": 200
+            },
+            "i_pct": {
+              "pick": [
+                6,
+                7,
+                8,
+                9,
+                10
+              ]
+            },
+            "n": {
+              "pick": [
+                20,
+                25
+              ]
+            }
+          },
+          "calc": {
+            "h3": "8760 - h0 - h1 - h2",
+            "P1": "0.15*P_rated",
+            "P2": "0.55*P_rated",
+            "AEP_gross": "P1*h1 + P2*h2 + P_rated*h3",
+            "AEP_net": "AEP_gross*(1 - loss_pct/100)",
+            "CF_net_pct": "AEP_net/(P_rated*8760)*100",
+            "EFLH_net": "8760*(CF_net_pct/100)",
+            "i_dec": "i_pct/100",
+            "CRF": "i_dec*(1 + i_dec)^n/((1 + i_dec)^n - 1)",
+            "LCOE": "(CAPEX*CRF + FOM)/EFLH_net"
+          },
+          "ensure": [
+            "h3 >= 800",
+            "h3 <= 2400",
+            "CF_net_pct >= 22",
+            "CF_net_pct <= 48"
+          ],
+          "stem": "A {{P_rated:1}} MW wind turbine operates over a standard 8,760 h year with four simplified wind bins: {{h0}} h at 0 MW (below cut-in or above cut-out), {{h1}} h at {{P1:2}} MW, {{h2}} h at {{P2:2}} MW, and {{h3}} h at rated {{P_rated:1}} MW. Combined site losses (wake, availability, electrical) are {{loss_pct}}%. Project economics: CAPEX = PHP {{CAPEX}}/kW, FOM = PHP {{FOM}}/(kW·yr), VOM = 0, real discount rate {{i_pct}}%, life {{n}} yr.",
+          "parts": [
+            {
+              "ask": "Find Gross AEP and Net AEP in MWh/yr.",
+              "hint": "$\\text{AEP}_{\\text{gross}} = \\sum P_i h_i$; $\\text{AEP}_{\\text{net}} = \\text{AEP}_{\\text{gross}}(1 - \\text{loss})$.",
+              "work": "$\\text{AEP}_{\\text{gross}} = ({{P1:2}})({{h1}}) + ({{P2:2}})({{h2}}) + ({{P_rated:1}})({{h3}}) = {{AEP_gross:1}}\\ \\text{MWh/yr}$; $\\text{AEP}_{\\text{net}} = {{AEP_gross:1}}(1 - {{loss_pct}}/100) = {{AEP_net:1}}\\ \\text{MWh/yr}$.",
+              "answers": [
+                {
+                  "label": "AEP_gross",
+                  "value": "AEP_gross",
+                  "unit": "MWh/yr",
+                  "dp": 1
+                },
+                {
+                  "label": "AEP_net",
+                  "value": "AEP_net",
+                  "unit": "MWh/yr",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the Net Capacity Factor (in %) and Net Equivalent Full-Load Hours (in h/yr).",
+              "hint": "$\\text{CF}_{\\text{net}} = \\text{AEP}_{\\text{net}}/(8{,}760 P_{\\text{rated}})$ and $\\text{EFLH}_{\\text{net}} = 8{,}760\\,\\text{CF}_{\\text{net}}$.",
+              "work": "$\\text{CF}_{\\text{net}} = {{AEP_net:1}}/({{P_rated:1}} \\times 8{,}760) \\times 100\\% = {{CF_net_pct:2}}\\%$; $\\text{EFLH}_{\\text{net}} = {{EFLH_net:0}}\\ \\text{h/yr}$.",
+              "answers": [
+                {
+                  "label": "CF_net",
+                  "value": "CF_net_pct",
+                  "unit": "%",
+                  "dp": 2
+                },
+                {
+                  "label": "EFLH_net",
+                  "value": "EFLH_net",
+                  "unit": "h/yr",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Calculate the project LCOE in PHP/kWh.",
+              "hint": "$\\text{CRF} = i(1+i)^n/[(1+i)^n - 1]$ and $\\text{LCOE} = (\\text{CAPEX}\\cdot\\text{CRF} + \\text{FOM})/\\text{EFLH}_{\\text{net}}$.",
+              "work": "$\\text{CRF} = {{CRF:5}}\\ \\text{yr}^{-1}$; $\\text{LCOE} = ({{CAPEX}} \\times {{CRF:5}} + {{FOM}})/{{EFLH_net:1}} = \\text{PHP } {{LCOE:2}}/\\text{kWh}$.",
+              "answers": [
+                {
+                  "label": "LCOE",
+                  "value": "LCOE",
+                  "unit": "PHP/kWh",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "WEP6",
+          "type": "numeric",
+          "vars": {
+            "D": {
+              "min": 80,
+              "max": 140,
+              "step": 10
+            },
+            "s_D": {
+              "min": 5,
+              "max": 9,
+              "step": 1
+            },
+            "V0": {
+              "min": 7.5,
+              "max": 11.5,
+              "step": 0.5
+            },
+            "CT": {
+              "min": 0.7,
+              "max": 0.86,
+              "step": 0.02
+            },
+            "kw": {
+              "pick": [
+                0.04,
+                0.045,
+                0.05,
+                0.075
+              ]
+            }
+          },
+          "calc": {
+            "x": "s_D*D",
+            "Dw": "D + 2*kw*x",
+            "delta": "(1 - sqrt(1 - CT))/(1 + 2*kw*s_D)^2",
+            "Vx": "V0*(1 - delta)",
+            "P_ratio": "(1 - delta)^3",
+            "P_loss_pct": "(1 - P_ratio)*100",
+            "eta_arr_pct": "((1 + P_ratio)/2)*100"
+          },
+          "ensure": [
+            "delta > 0.05",
+            "delta < 0.40"
+          ],
+          "stem": "Two identical utility HAWTs ($D = {{D}}$ m) are aligned directly with a prevailing wind of $V_0 = {{V0:1}}$ m/s, spaced $x = {{x}}$ m (${{s_D}}D$) apart. Both operate in Region II ($P \\propto V^3$) with upwind thrust coefficient $C_T = {{CT:2}}$ and wake decay constant $k_w = {{kw:3}}$.",
+          "parts": [
+            {
+              "ask": "Using the Jensen (Park) linear wake model, find the wake diameter $D_w$ (in m) and downstream wind speed $V(x)$ (in m/s) at the second turbine.",
+              "hint": "$D_w = D + 2 k_w x$, $\\delta = (1 - \\sqrt{1 - C_T})/(1 + 2 k_w x/D)^2$, and $V(x) = V_0(1 - \\delta)$.",
+              "work": "$D_w = {{D}} + 2({{kw:3}})({{x}}) = {{Dw:1}}\\ \\text{m}$; $\\delta = (1 - \\sqrt{1 - {{CT:2}}})/(1 + 2 \\times {{kw:3}} \\times {{s_D}})^2 = {{delta:4}}$, so $V(x) = {{V0:1}}(1 - {{delta:4}}) = {{Vx:2}}\\ \\text{m/s}$.",
+              "answers": [
+                {
+                  "label": "D_w",
+                  "value": "Dw",
+                  "unit": "m",
+                  "dp": 1
+                },
+                {
+                  "label": "V(x)",
+                  "value": "Vx",
+                  "unit": "m/s",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the percentage power loss on the second turbine and the two-turbine array efficiency $\\eta_{\\text{array}}$ (both in %).",
+              "hint": "$P_2/P_1 = (1 - \\delta)^3$, loss $= (1 - P_2/P_1) \\times 100\\%$, and $\\eta_{\\text{array}} = (1 + P_2/P_1)/2 \\times 100\\%$.",
+              "work": "$P_2/P_1 = (1 - {{delta:4}})^3 = {{P_ratio:4}}$, so power loss $= {{P_loss_pct:2}}\\%$ and $\\eta_{\\text{array}} = (1 + {{P_ratio:4}})/2 \\times 100\\% = {{eta_arr_pct:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "Power loss",
+                  "value": "P_loss_pct",
+                  "unit": "%",
+                  "dp": 2
+                },
+                {
+                  "label": "eta_array",
+                  "value": "eta_arr_pct",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "WEP7",
+          "type": "numeric",
+          "vars": {
+            "P_rated": {
+              "pick": [
+                2.0,
+                2.5,
+                3.0,
+                3.6,
+                4.2,
+                5.0
+              ]
+            },
+            "D": {
+              "min": 80,
+              "max": 130,
+              "step": 5
+            },
+            "V_high": {
+              "min": 14.0,
+              "max": 20.0,
+              "step": 0.5
+            },
+            "V_tip_max": {
+              "pick": [
+                75,
+                80,
+                85,
+                90
+              ]
+            },
+            "eta_gb": {
+              "pick": [
+                0.95,
+                0.96,
+                0.97
+              ]
+            },
+            "eta_gen": {
+              "pick": [
+                0.94,
+                0.95,
+                0.96
+              ]
+            }
+          },
+          "calc": {
+            "A": "pi*D^2/4",
+            "P_wind_MW": "0.5*1.225*A*V_high^3/1000000",
+            "Cp_req": "P_rated/(P_wind_MW*eta_gb*eta_gen)",
+            "N_max": "60*V_tip_max/(pi*D)"
+          },
+          "ensure": [
+            "Cp_req >= 0.08",
+            "Cp_req <= 0.42"
+          ],
+          "stem": "A {{P_rated:1}} MW pitch-regulated HAWT ($D = {{D}}$ m, $\\eta_{\\text{gb}} = {{eta_gb:2}}$, $\\eta_{\\text{gen}} = {{eta_gen:2}}$) operates in Region III at sea-level air ($\\rho = 1.225$ $\\text{kg/m}^3$) when wind speed reaches $V = {{V_high:1}}$ m/s. Onshore noise rules cap blade tip speed at $V_{\\text{tip,max}} = {{V_tip_max}}$ m/s.",
+          "parts": [
+            {
+              "ask": "Find the available wind power $P_{\\text{wind}}$ (in MW) and the rotor power coefficient $C_p$ the pitch controller must hold to cap electrical output at {{P_rated:1}} MW.",
+              "hint": "$P_{\\text{wind}} = \\frac{1}{2}\\rho A V^3 / 10^6$ (MW) and $C_p = P_{\\text{rated}}/(P_{\\text{wind}}\\eta_{\\text{gb}}\\eta_{\\text{gen}})$.",
+              "work": "$P_{\\text{wind}} = 0.5(1.225)(\\pi \\times {{D}}^2/4)({{V_high:1}})^3/10^6 = {{P_wind_MW:2}}\\ \\text{MW}$; $C_p = {{P_rated:1}}/({{P_wind_MW:2}} \\times {{eta_gb:2}} \\times {{eta_gen:2}}) = {{Cp_req:3}}$.",
+              "answers": [
+                {
+                  "label": "P_wind",
+                  "value": "P_wind_MW",
+                  "unit": "MW",
+                  "dp": 2
+                },
+                {
+                  "label": "Required C_p",
+                  "value": "Cp_req",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the maximum allowable rotor speed $N_{\\max}$ in rpm under the tip-speed ceiling.",
+              "hint": "$V_{\\text{tip}} = \\omega R = \\pi D N / 60$, so $N_{\\max} = 60 V_{\\text{tip,max}} / (\\pi D)$.",
+              "work": "$N_{\\max} = 60({{V_tip_max}})/(\\pi \\times {{D}}) = {{N_max:2}}\\ \\text{rpm}$.",
+              "answers": [
+                {
+                  "label": "N_max",
+                  "value": "N_max",
+                  "unit": "rpm",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "WET1",
+          "type": "recall",
+          "ask": "Atmospheric boundary layer (ABL) and geostrophic wind",
+          "reveal": "The ABL is the lowest layer of the atmosphere (roughly 1 km thick) where surface friction slows wind and generates turbulence. Above the ABL, pressure-gradient and Coriolis forces balance to produce frictionless geostrophic wind parallel to isobars."
+        },
+        {
+          "id": "WET2",
+          "type": "recall",
+          "ask": "Amihan and Habagat monsoon regimes in the Philippines",
+          "reveal": "Amihan (northeast monsoon, November to April) delivers cool, steady winds that drive peak generation in Ilocos Norte and Rizal. Habagat (southwest monsoon, June to October) brings warm, moist winds to western sites and typhoon gusts that govern structural survival."
+        },
+        {
+          "id": "WET3",
+          "type": "recall",
+          "ask": "Aerodynamic surface roughness length ($z_0$)",
+          "reveal": "The theoretical height above ground (in meters) where mean wind speed extrapolates to zero in the Logarithmic Law profile. It ranges from $0.0002\\ \\text{m}$ over calm open sea to $1.5\\text{--}3.0\\ \\text{m}$ in dense urban centers."
+        },
+        {
+          "id": "WET4",
+          "type": "recall",
+          "ask": "Wind rose",
+          "reveal": "A polar histogram showing the frequency of wind occurrence (and optionally the share of wind energy) across 12 or 16 compass sectors, used to orient turbine rows perpendicular to the prevailing wind."
+        },
+        {
+          "id": "WET5",
+          "type": "recall",
+          "ask": "IEC 61400-1 Class T wind turbine rating",
+          "reveal": "The tropical cyclone (typhoon) design class in IEC 61400-1 (4th ed., 2019), rated for a 50-year 10-minute reference wind speed $V_{\\text{ref}} = 57.0\\ \\text{m/s}$, required for typhoon-prone sites such as the Philippines."
+        },
+        {
+          "id": "WET6",
+          "type": "recall",
+          "ask": "Energy Pattern Factor ($K_e$)",
+          "reveal": "The dimensionless ratio $\\overline{V^3}/\\bar{V}^3$ comparing true mean wind power density to the power density calculated from the cube of the mean speed. For a Rayleigh site ($k = 2$), $K_e = 6/\\pi \\approx 1.910$."
+        },
+        {
+          "id": "WET7",
+          "type": "recall",
+          "ask": "Axial induction factor ($a$)",
+          "reveal": "The fractional reduction in axial wind speed between the undisturbed free stream ($V_1$) and the rotor plane ($V_2$): $a = (V_1 - V_2)/V_1$. Optimal Betz extraction occurs at $a = 1/3$."
+        },
+        {
+          "id": "WET8",
+          "type": "recall",
+          "ask": "Glauert's limit",
+          "reveal": "The aerodynamic power-coefficient ceiling that accounts for rotational swirl lost in the rotor wake. It lies below the $16/27$ Betz limit, penalizing slow high-torque rotors heavily while approaching $57\\%$ to $58\\%$ at high tip-speed ratios ($\\lambda = 6$ to $8$)."
+        },
+        {
+          "id": "WET9",
+          "type": "recall",
+          "ask": "Rotor solidity ($\\sigma$)",
+          "reveal": "The ratio of total blade planform area to rotor swept area ($\\sigma = B A_{\\text{blade}}/(\\pi R^2)$). High-solidity rotors (multi-blade water pumpers) have high starting torque and low $\\lambda$; low-solidity 3-blade HAWTs ($\\sigma \\approx 0.03\\text{--}0.06$) run fast at high $C_p$."
+        },
+        {
+          "id": "WET10",
+          "type": "recall",
+          "ask": "Active pitch-to-feather control versus passive stall control",
+          "reveal": "Active pitch-to-feather rotates blades about their axis in Region III to decrease angle of attack $\\alpha$, cutting both power and thrust. Passive stall bolts blades rigidly so high wind speeds force flow separation and stall, causing power droop and higher gust thrust."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "WEC1",
+          "type": "recall",
+          "ask": "Why does substituting the annual mean wind speed $\\bar{V}$ into $\\frac{1}{2}\\rho A V^3$ severely underestimate true wind power density?",
+          "reveal": "Because $V^3$ is strictly convex, high-speed hours contribute disproportionately more energy than calm hours remove (Jensen's inequality: $\\overline{V^3} > \\bar{V}^3$). For a Rayleigh distribution ($k = 2$), true mean wind power is $6/\\pi \\approx 1.91$ times the naive cubic estimate."
+        },
+        {
+          "id": "WEC2",
+          "type": "recall",
+          "ask": "Why can no wind turbine extract 100% of wind kinetic energy, and what happens in 1D momentum theory at $a = 0.5$?",
+          "reveal": "Stopping the air completely ($V_3 = 0$) would choke mass flow through the rotor by continuity. At $a = 0.5$, $V_3 = 0$ and $C_p = 4(0.5)(0.5)^2 = 0.500$, which is lower than the Betz optimum ($16/27 \\approx 0.593$ at $a = 1/3$); beyond $a = 0.5$ simple momentum theory breaks down into a reversed turbulent wake."
+        },
+        {
+          "id": "WEC3",
+          "type": "recall",
+          "ask": "Why are modern utility wind turbine blades twisted from root to tip?",
+          "reveal": "Because tangential speed $\\omega r$ increases linearly with radius, the local speed ratio $\\lambda_r = \\omega r/V_1$ grows outward and the inflow angle $\\phi$ becomes much shallower near the tip. Twisting the blade (high $\\beta$ at the root, flat at the tip) keeps the angle of attack $\\alpha = \\phi - \\beta$ near its optimal $C_L/C_D$ across the entire span."
+        },
+        {
+          "id": "WEC4",
+          "type": "recall",
+          "ask": "Why can drag-driven rotors (such as a Savonius VAWT) never exceed a tip-speed ratio of $\\lambda = 1$?",
+          "reveal": "A drag-driven blade is pushed forward only while moving slower than the wind; once blade speed reaches $V_1$ ($\\lambda = 1$), relative wind speed drops to zero and moving faster produces drag opposing rotation. As a result, drag machines stay below $\\lambda < 1$ and $C_p < 0.20$."
+        },
+        {
+          "id": "WEC5",
+          "type": "recall",
+          "ask": "Why do almost all utility-scale HAWTs use three blades instead of two or four?",
+          "reveal": "Moving from two to three blades adds $2\\%$ to $3\\%$ peak $C_p$ (lower tip loss) and eliminates the cyclic gyroscopic yaw imbalance of a two-bladed rotor. Adding a fourth blade gains less than $1\\%$ extra $C_p$ while adding blade mass, cost, and hub complexity."
+        },
+        {
+          "id": "WEC6",
+          "type": "recall",
+          "ask": "How do Type 3 geared DFIG and Type 4 direct-drive PMSG drivetrains differ?",
+          "reveal": "A Type 3 DFIG uses a step-up gearbox ($1{:}80$ to $1{:}100$) with a partial-scale ($25\\%$ to $30\\%$) rotor converter, lowering converter cost for 2 to 5 MW onshore units. A Type 4 direct-drive PMSG eliminates the gearbox using a large multi-pole ring generator and a $100\\%$ full-scale converter, improving reliability and fault ride-through for offshore service."
+        },
+        {
+          "id": "WEC7",
+          "type": "recall",
+          "ask": "Why do turbine wakes persist farther downstream in offshore wind farms than in onshore wind farms?",
+          "reveal": "Smooth ocean surfaces have very low aerodynamic roughness ($z_0 \\approx 0.0002\\ \\text{m}$) and low ambient turbulence intensity, so less energetic free-stream air mixes into the wake. Consequently, the offshore wake decay constant ($k_w \\approx 0.04\\text{--}0.05$) is smaller than onshore ($k_w \\approx 0.075$), requiring wider $7D$ to $10D$ downwind spacing."
+        },
+        {
+          "id": "WEC8",
+          "type": "recall",
+          "ask": "What water depth separates fixed-bottom and floating offshore wind foundations, and why does this matter in the Philippines?",
+          "reveal": "Fixed-bottom monopiles or jackets are economical up to roughly 50 to 60 m water depth, whereas deeper coastal shelves require floating platforms (semi-submersible, spar, or tension-leg). Of the Philippines' estimated 178 GW technical offshore potential, roughly 160 GW lies in deep water requiring floating foundations (versus 18 GW fixed-bottom), all needing IEC Class T typhoon design."
+        }
+      ]
+    }
+  ]
+}

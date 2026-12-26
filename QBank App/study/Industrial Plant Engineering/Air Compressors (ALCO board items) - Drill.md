@@ -2,7 +2,9 @@
 type: drill-set
 generated: drill_to_md
 drill: ipe-air-compressors-alco
+area: Power and Industrial Plant Engineering (PIPE)
 subject: Industrial Plant Engineering
+semester: 4th Year - 2nd Semester
 topic: "ALCO Air Compressor 3 to 36"
 companion: "[[Air Compressors]]"
 tags:

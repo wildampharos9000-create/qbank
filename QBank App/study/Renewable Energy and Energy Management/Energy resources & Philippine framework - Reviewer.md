@@ -3,6 +3,7 @@ type: reviewer
 area: "Power and Industrial Plant Engineering"
 subject: "Renewable Energy and Energy Management"
 topic: "Energy resources & Philippine framework"
+drill: re-energy-resources-and-philippine
 board-subject: PIPE
 tags:
   - renewable-energy-and-energy-management

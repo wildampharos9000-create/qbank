@@ -1,0 +1,960 @@
+{
+  "id": "mfg-production-systems-and-process",
+  "title": "Production Systems and Process Selection",
+  "lesson": "Production Systems and Process Selection",
+  "subject": "Manufacturing and Industrial Processes",
+  "reviewer": "Production Systems and Process Selection - Reviewer",
+  "solvingGuide": "## Spot it\n- **Production systems & layouts:** keywords like job shop, batch, cellular, Group Technology, fixed-position, process layout, product layout, or volume bands ($Q$).\n- **Order fulfillment:** $P$-time vs. $D$-time, Customer Order Decoupling Point (CODP), MTS, ATO (postponement), MTO, ETO, or inventory holding cost.\n- **Process economics & capability:** fixed cost $C_f$, variable cost $C_v$, scrap fraction $q$, tool life $N_{\\text{tool}}$, $R_a$/IT grade, or $USL, LSL, \\mu, \\sigma$.\n- **DFMA & tolerances:** Boothroyd-Dewhurst $N_{\\min}$, manual assembly time $t_m$, poka-yoke, 3-2-1 datums, or chain vs. baseline stack-up.\n\n## 3-Minute Steps\n1. **Batch lead time & WIP:** convert all times to consistent units (divide min by 60 for h); $MLT = \\sum T_{su,i} + Q\\sum T_{o,i} + \\sum T_{no,i}$, $T_p = T_{su}/Q + T_o$, $R_p = 60/T_{p,[\\text{min}]}$, $R_{\\text{actual}} = H A U R_p$, and $WIP = R_{\\text{eff}}\\cdot MLT$.\n2. **Fulfillment & holding cost:** compare order-driven lead time against customer $D$-time; compute $HC = N_{\\text{avg}} c_{\\text{unit}} i$ for feasible policies.\n3. **Break-even & scrap cost:** $Q_{\\text{BE}} = (C_{f2} - C_{f1})/(C_{v1} - C_{v2})$; for 3 processes check $Q_{AB} < Q_{BC}$ (otherwise B is dominated). With scrap $q$, divide gross material, run, and tool costs by $(1 - q)$, and divide fixed setup cost by good output $Q$.\n4. **Capability, DFA & stack-up:** $C_p = (USL - LSL)/(6\\sigma)$, $C_{pk} = \\min[(USL - \\mu)/(3\\sigma), (\\mu - LSL)/(3\\sigma)]$; $E_{\\text{ma}} = (3 N_{\\min}/t_m)\\times 100\\%$; $T_{\\text{wc}} = \\sum t_i$, $T_{\\text{rss}} = \\sqrt{\\sum t_i^2}$.\n\n## Traps\n- Swapping process layout (grouped by machine type) with product layout (sequenced by product flow).\n- Mixing min/part with hours in $MLT$, or multiplying $T_{su}$ and $T_{no}$ by $Q$.\n- Multiplying by $(1 + q)$ instead of dividing by $(1 - q)$ for gross blank starts ($Q_0 = Q/(1-q)$).\n- Omitting tool-change downtime $(T_t/60)C_o$ from tooling cost, or using raw wage instead of burdened rate $C_o$.\n- Dividing $C_{pk}$ by $6\\sigma$ instead of $3\\sigma$, or using $N_{\\text{actual}}$ instead of $N_{\\min}$ in $E_{\\text{ma}}$.\n\n## Sanity check\n- $T_p$ is always slightly larger than $T_o$; actual output cannot exceed nominal capacity ($A \\le 1, U \\le 1$).\n- Always $C_{pk} \\le C_p$, and for $n \\ge 2$ independent links, $T_{\\text{rss}} < T_{\\text{wc}}$.\n- At $Q = Q_{\\text{BE}}$, verify $TC_1 = TC_2$; unit cost $C_u(Q)$ must approach $C_v$ as $Q$ grows large.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "PSF1",
+          "type": "recall",
+          "ask": "Manufacturing lead time ($MLT$) for a batch of $Q$ parts routed sequentially through $n_o$ workstations",
+          "reveal": "$$MLT = \\sum_{i=1}^{n_o} \\left(T_{su,i} + Q\\,T_{o,i} + T_{no,i}\\right)$$ with setup time $T_{su,i}$, per-part operation time $T_{o,i}$, and non-operation wait time $T_{no,i}$ in consistent time units (e.g., h and h/part)."
+        },
+        {
+          "id": "PSF2",
+          "type": "recall",
+          "ask": "Average production time per part ($T_p$) and nominal production rate ($R_p$) at a batch workstation",
+          "reveal": "$$T_p = \\frac{T_{su}}{Q} + T_o, \\qquad R_p = \\frac{1}{T_p} = \\frac{60}{T_{p,[\\text{min/part}]}}\\text{ parts/h}$$ Setup time $T_{su}$ amortizes over batch size $Q$."
+        },
+        {
+          "id": "PSF3",
+          "type": "recall",
+          "ask": "Equipment availability ($A$), nominal weekly capacity ($PC_{\\text{nominal}}$), and actual weekly output ($R_{\\text{actual}}$)",
+          "reveal": "$$A = \\frac{MTBF - MTTR}{MTBF}, \\qquad PC_{\\text{nominal}} = H\\,R_p, \\qquad R_{\\text{actual}} = H\\,A\\,U\\,R_p$$ where $H = n_m S_w H_{sh}$ is scheduled hours/wk and $U$ is utilization."
+        },
+        {
+          "id": "PSF4",
+          "type": "recall",
+          "ask": "Little's Law relating steady-state shop work-in-process ($WIP$), effective throughput rate ($R_{\\text{eff}}$), and manufacturing lead time ($MLT$)",
+          "reveal": "$$WIP = R_{\\text{eff}} \\cdot MLT$$ with $R_{\\text{eff}}$ (parts/h) and $MLT$ (h) measured on the same active shift-hour or calendar-hour clock."
+        },
+        {
+          "id": "PSF5",
+          "type": "recall",
+          "ask": "Annual inventory holding cost ($HC$) for average stock level $N_{\\text{avg}}$, unit value $c_{\\text{unit}}$, and annual holding rate $i$",
+          "reveal": "$$HC = N_{\\text{avg}} \\cdot c_{\\text{unit}} \\cdot i$$ in USD/yr, where $i$ is expressed as a decimal fraction per year (e.g., $0.22/\\text{yr}$)."
+        },
+        {
+          "id": "PSF6",
+          "type": "recall",
+          "ask": "Total manufacturing cost ($TC$) and unit manufacturing cost ($C_u$) as functions of quantity $Q$, fixed cost $C_f$, and variable cost $C_v$",
+          "reveal": "$$TC(Q) = C_f + C_v\\,Q, \\qquad C_u(Q) = \\frac{TC(Q)}{Q} = \\frac{C_f}{Q} + C_v$$ As $Q$ increases, $C_u(Q)$ drops asymptotically toward $C_v$."
+        },
+        {
+          "id": "PSF7",
+          "type": "recall",
+          "ask": "Break-even quantity ($Q_{\\text{BE}}$) between two competing processes ($C_{f2} > C_{f1}$ and $C_{v1} > C_{v2}$)",
+          "reveal": "$$Q_{\\text{BE}} = \\frac{C_{f2} - C_{f1}}{C_{v1} - C_{v2}}$$ Choose Process 1 (lower fixed cost) for $Q < Q_{\\text{BE}}$ and Process 2 (lower variable cost) for $Q > Q_{\\text{BE}}$."
+        },
+        {
+          "id": "PSF8",
+          "type": "recall",
+          "ask": "Gross blank starts ($Q_0$) and scrap-adjusted unit manufacturing cost ($C_u$) for scrap fraction $q$ and cutting-edge tool life $N_{\\text{tool}}$",
+          "reveal": "$$Q_0 = \\frac{Q}{1 - q}, \\qquad C_u = \\frac{C_f}{Q} + \\frac{1}{1 - q}\\left[C_m + \\left(\\frac{T_c}{60}\\right)C_o + \\frac{C_{\\text{edge}} + (T_t/60)C_o}{N_{\\text{tool}}}\\right]$$ with $T_c, T_t$ in min, $C_o$ in USD/h, and $C_f$ spread over $Q$ good parts."
+        },
+        {
+          "id": "PSF9",
+          "type": "recall",
+          "ask": "Potential process capability index ($C_p$) and centered process capability index ($C_{pk}$)",
+          "reveal": "$$C_p = \\frac{USL - LSL}{6\\sigma}, \\qquad C_{pk} = \\min\\left(\\frac{USL - \\mu}{3\\sigma},\\ \\frac{\\mu - LSL}{3\\sigma}\\right)$$ Industrial quality standards typically require $C_{pk} \\ge 1.33$."
+        },
+        {
+          "id": "PSF10",
+          "type": "recall",
+          "ask": "Boothroyd-Dewhurst manual DFA design efficiency ($E_{\\text{ma}}$)",
+          "reveal": "$$E_{\\text{ma}} = \\frac{3\\text{ s} \\times N_{\\min}}{t_m} \\times 100\\%$$ where $N_{\\min}$ is the theoretical minimum part count, $t_m$ is total manual assembly time (s), and $3\\text{ s}$ is the ideal part baseline."
+        },
+        {
+          "id": "PSF11",
+          "type": "recall",
+          "ask": "Worst-case tolerance stack-up ($T_{\\text{wc}}$) and root-sum-square statistical stack-up ($T_{\\text{rss}}$) for $n$ independent half-tolerances $\\pm t_i$",
+          "reveal": "$$T_{\\text{wc}} = \\sum_{i=1}^{n} t_i, \\qquad T_{\\text{rss}} = \\sqrt{\\sum_{i=1}^{n} t_i^2}$$ Worst-case guarantees 100% interchangeability; RSS assumes independent centered normal distributions ($t_i = 3\\sigma_i$) for about 99.73% conformance."
+        },
+        {
+          "id": "PSF12",
+          "type": "recall",
+          "ask": "Flow-line cycle time ($T_c$) in terms of station operation times $T_{o,i}$ and transfer time $T_r$",
+          "reveal": "$$T_c = \\max(T_{o,i}) + T_r$$ One finished unit exits the flow line every $T_c$, governed by the slowest bottleneck station."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "PSP1",
+          "type": "numeric",
+          "vars": {
+            "Q": {
+              "min": 200,
+              "max": 600,
+              "step": 50
+            },
+            "Tsu1": {
+              "pick": [
+                1.0,
+                1.5,
+                2.0
+              ]
+            },
+            "Tsu2": {
+              "pick": [
+                1.5,
+                2.0,
+                2.5,
+                3.0
+              ]
+            },
+            "Tsu3": {
+              "pick": [
+                0.5,
+                1.0,
+                1.5
+              ]
+            },
+            "Tsu4": {
+              "pick": [
+                0.5,
+                1.0
+              ]
+            },
+            "To1": {
+              "pick": [
+                2.5,
+                3.0,
+                3.5
+              ]
+            },
+            "To2": {
+              "min": 4.0,
+              "max": 6.0,
+              "step": 0.5
+            },
+            "To3": {
+              "pick": [
+                2.0,
+                2.5,
+                3.0
+              ]
+            },
+            "To4": {
+              "pick": [
+                1.5,
+                2.0,
+                2.5
+              ]
+            },
+            "Tno1": {
+              "pick": [
+                2.0,
+                3.0,
+                4.0
+              ]
+            },
+            "Tno2": {
+              "pick": [
+                3.0,
+                4.0,
+                5.0
+              ]
+            },
+            "Tno3": {
+              "pick": [
+                2.0,
+                3.0,
+                4.0
+              ]
+            },
+            "Tno4": {
+              "pick": [
+                1.5,
+                2.0,
+                2.5
+              ]
+            },
+            "H": {
+              "pick": [
+                40,
+                48,
+                80
+              ]
+            },
+            "A": {
+              "min": 0.88,
+              "max": 0.96,
+              "step": 0.02
+            },
+            "U": {
+              "min": 0.8,
+              "max": 0.9,
+              "step": 0.05
+            }
+          },
+          "calc": {
+            "sumTsu": "Tsu1 + Tsu2 + Tsu3 + Tsu4",
+            "sumTo_min": "To1 + To2 + To3 + To4",
+            "sumTno": "Tno1 + Tno2 + Tno3 + Tno4",
+            "MLT": "sumTsu + Q * (sumTo_min / 60) + sumTno",
+            "Tsu2_min": "Tsu2 * 60",
+            "Tp": "Tsu2_min / Q + To2",
+            "Rp": "60 / Tp",
+            "PC": "H * Rp",
+            "Ractual": "H * A * U * Rp",
+            "Reff": "Ractual / H",
+            "WIP": "Reff * MLT"
+          },
+          "ensure": [
+            "To2 > To1",
+            "To2 > To3",
+            "To2 > To4",
+            "MLT > 20",
+            "WIP > 100"
+          ],
+          "stem": "A batch of $Q = {{Q}}$ cast-iron pump brackets is routed sequentially through 4 workstations in a process-layout shop: Station 1 ($T_{su} = {{Tsu1:1}}$ h, $T_o = {{To1:1}}$ min/part, $T_{no} = {{Tno1:1}}$ h), Station 2 bottleneck ($T_{su} = {{Tsu2:1}}$ h, $T_o = {{To2:1}}$ min/part, $T_{no} = {{Tno2:1}}$ h), Station 3 ($T_{su} = {{Tsu3:1}}$ h, $T_o = {{To3:1}}$ min/part, $T_{no} = {{Tno3:1}}$ h), and Station 4 ($T_{su} = {{Tsu4:1}}$ h, $T_o = {{To4:1}}$ min/part, $T_{no} = {{Tno4:1}}$ h). Station 2 operates $H = {{H}}$ shift h/wk with availability $A = {{A:2}}$ and utilization $U = {{U:2}}$.",
+          "parts": [
+            {
+              "ask": "Find the manufacturing lead time $MLT$ for the batch (in h).",
+              "hint": "$MLT = \\sum T_{su,i} + Q(\\sum T_{o,i}/60) + \\sum T_{no,i}$",
+              "work": "$\\sum T_{su} = {{sumTsu:2}}\\text{ h}$, $\\sum T_o = {{sumTo_min:2}}\\text{ min/part}$, $\\sum T_{no} = {{sumTno:2}}\\text{ h}$, so $MLT = {{sumTsu:2}} + {{Q}}({{sumTo_min:2}}/60) + {{sumTno:2}} = {{MLT:2}}\\text{ h}$.",
+              "answers": [
+                {
+                  "label": "MLT",
+                  "value": "MLT",
+                  "unit": "h",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the bottleneck average production time $T_p$ (min/part) and nominal production rate $R_p$ (parts/h) at Station 2.",
+              "hint": "Convert $T_{su,2}$ to minutes, then $T_p = T_{su,2}/Q + T_{o,2}$ and $R_p = 60/T_p$.",
+              "work": "$T_p = {{Tsu2_min:1}}/{{Q}} + {{To2:1}} = {{Tp:2}}\\text{ min/part}$, and $R_p = 60/{{Tp:2}} = {{Rp:2}}\\text{ parts/h}$.",
+              "answers": [
+                {
+                  "label": "T_p",
+                  "value": "Tp",
+                  "unit": "min/part",
+                  "dp": 2
+                },
+                {
+                  "label": "R_p",
+                  "value": "Rp",
+                  "unit": "parts/h",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the actual weekly output $R_{\\text{actual}}$ (parts/wk) and steady-state shop $WIP$ (parts) via Little's Law.",
+              "hint": "$R_{\\text{actual}} = H A U R_p$, $R_{\\text{eff}} = R_{\\text{actual}}/H$, and $WIP = R_{\\text{eff}} \\cdot MLT$.",
+              "work": "$R_{\\text{actual}} = ({{H}})({{A:2}})({{U:2}})({{Rp:2}}) = {{Ractual:1}}\\text{ parts/wk}$; $R_{\\text{eff}} = {{Reff:3}}\\text{ parts/shift h}$, so $WIP = ({{Reff:3}})({{MLT:2}}) = {{WIP:0}}\\text{ parts}$.",
+              "answers": [
+                {
+                  "label": "R_actual",
+                  "value": "Ractual",
+                  "unit": "parts/wk",
+                  "dp": 1
+                },
+                {
+                  "label": "WIP",
+                  "value": "WIP",
+                  "unit": "parts",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PSP2",
+          "type": "numeric",
+          "vars": {
+            "t_proc": {
+              "min": 8,
+              "max": 16,
+              "step": 2
+            },
+            "t_mach": {
+              "min": 4,
+              "max": 12,
+              "step": 1
+            },
+            "t_assy": {
+              "pick": [
+                1.5,
+                2.0,
+                2.5,
+                3.0,
+                3.5,
+                4.0
+              ]
+            },
+            "N_ato": {
+              "min": 120,
+              "max": 220,
+              "step": 20
+            },
+            "c_ato": {
+              "min": 65,
+              "max": 115,
+              "step": 10
+            },
+            "N_mts": {
+              "min": 180,
+              "max": 300,
+              "step": 20
+            },
+            "c_mts": {
+              "min": 110,
+              "max": 180,
+              "step": 10
+            },
+            "i_pct": {
+              "min": 18,
+              "max": 28,
+              "step": 2
+            }
+          },
+          "calc": {
+            "P_mto": "t_mach + t_assy",
+            "i_rate": "i_pct / 100",
+            "HC_ato": "N_ato * c_ato * i_rate",
+            "HC_mts": "N_mts * c_mts * i_rate",
+            "dHC": "HC_mts - HC_ato"
+          },
+          "ensure": [
+            "N_mts > N_ato",
+            "c_mts > c_ato",
+            "dHC > 500"
+          ],
+          "stem": "A control-valve plant has sequential lead times of {{t_proc}} days for forged body procurement, {{t_mach}} days for CNC machining, and {{t_assy:1}} days for final assembly and hydro-testing. To meet a short customer delivery window, management compares two feasible stocking policies at an annual holding rate of $i = {{i_pct}}\\%/\\text{yr}$: ATO stocks {{N_ato}} machined bodies and trim kits valued at USD {{c_ato}}/unit, whereas MTS stocks {{N_mts}} finished valves valued at USD {{c_mts}}/unit.",
+          "parts": [
+            {
+              "ask": "Find the order-driven MTO lead time $P_{\\text{MTO}}$ (in days, starting from stocked raw forgings).",
+              "hint": "MTO includes machining plus final assembly/testing.",
+              "work": "$P_{\\text{MTO}} = {{t_mach}} + {{t_assy:1}} = {{P_mto:1}}\\text{ days}$.",
+              "answers": [
+                {
+                  "label": "P_MTO",
+                  "value": "P_mto",
+                  "unit": "days",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Compute the annual inventory holding costs $HC_{\\text{ATO}}$ and $HC_{\\text{MTS}}$ (in USD/yr).",
+              "hint": "$HC = N_{\\text{avg}} \\cdot c_{\\text{unit}} \\cdot i$",
+              "work": "$HC_{\\text{ATO}} = ({{N_ato}})({{c_ato}})({{i_rate:2}}) = {{HC_ato:2}}\\text{ USD/yr}$; $HC_{\\text{MTS}} = ({{N_mts}})({{c_mts}})({{i_rate:2}}) = {{HC_mts:2}}\\text{ USD/yr}$.",
+              "answers": [
+                {
+                  "label": "HC_ATO",
+                  "value": "HC_ato",
+                  "unit": "USD/yr",
+                  "dp": 2
+                },
+                {
+                  "label": "HC_MTS",
+                  "value": "HC_mts",
+                  "unit": "USD/yr",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the annual holding cost savings $\\Delta HC$ of ATO over MTS (in USD/yr).",
+              "hint": "$\\Delta HC = HC_{\\text{MTS}} - HC_{\\text{ATO}}$",
+              "work": "$\\Delta HC = {{HC_mts:2}} - {{HC_ato:2}} = {{dHC:2}}\\text{ USD/yr}$.",
+              "answers": [
+                {
+                  "label": "Delta HC",
+                  "value": "dHC",
+                  "unit": "USD/yr",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PSP3",
+          "type": "numeric",
+          "vars": {
+            "CfA": {
+              "min": 300,
+              "max": 800,
+              "step": 50
+            },
+            "CvA": {
+              "min": 24,
+              "max": 34,
+              "step": 2
+            },
+            "CfB": {
+              "min": 3000,
+              "max": 6000,
+              "step": 300
+            },
+            "CvB": {
+              "min": 11,
+              "max": 17,
+              "step": 1
+            },
+            "CfC": {
+              "min": 30000,
+              "max": 54000,
+              "step": 3000
+            },
+            "CvC": {
+              "min": 2.5,
+              "max": 5.5,
+              "step": 0.5
+            },
+            "Q_eval": {
+              "min": 800,
+              "max": 2400,
+              "step": 200
+            }
+          },
+          "calc": {
+            "Q_AB": "(CfB - CfA) / (CvA - CvB)",
+            "Q_BC": "(CfC - CfB) / (CvB - CvC)",
+            "TC_B": "CfB + CvB * Q_eval",
+            "Cu_B": "TC_B / Q_eval"
+          },
+          "ensure": [
+            "CfB > CfA",
+            "CfC > CfB",
+            "CvA > CvB + 4",
+            "CvB > CvC + 3",
+            "Q_AB < Q_BC - 500",
+            "Q_eval > Q_AB + 100",
+            "Q_eval < Q_BC - 200"
+          ],
+          "stem": "An aluminum sensor bracket can be made by three processes: Process A (Manual) has $C_{f,A} = \\text{USD } {{CfA}}$ and $C_{v,A} = \\text{USD } {{CvA:2}}/\\text{unit}$; Process B (CNC) has $C_{f,B} = \\text{USD } {{CfB}}$ and $C_{v,B} = \\text{USD } {{CvB:2}}/\\text{unit}$; Process C (Die Casting) has $C_{f,C} = \\text{USD } {{CfC}}$ and $C_{v,C} = \\text{USD } {{CvC:2}}/\\text{unit}$.",
+          "parts": [
+            {
+              "ask": "Find the adjacent break-even crossover quantities $Q_{AB}$ and $Q_{BC}$ (in units).",
+              "hint": "$Q_{12} = (C_{f2} - C_{f1}) / (C_{v1} - C_{v2})$",
+              "work": "$Q_{AB} = ({{CfB}} - {{CfA}})/({{CvA:2}} - {{CvB:2}}) = {{Q_AB:1}}\\text{ units}$; $Q_{BC} = ({{CfC}} - {{CfB}})/({{CvB:2}} - {{CvC:2}}) = {{Q_BC:1}}\\text{ units}$. Since $Q_{AB} < Q_{BC}$, Process B is not dominated.",
+              "answers": [
+                {
+                  "label": "Q_AB",
+                  "value": "Q_AB",
+                  "unit": "units",
+                  "dp": 1
+                },
+                {
+                  "label": "Q_BC",
+                  "value": "Q_BC",
+                  "unit": "units",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "At an annual volume of $Q = {{Q_eval}}$ units (inside the optimal CNC zone), find the total cost $TC$ (USD) and unit cost $C_u$ (USD/unit) of the lowest-cost process.",
+              "hint": "$TC_B = C_{f,B} + C_{v,B} Q$ and $C_{u,B} = TC_B / Q$.",
+              "work": "$TC_B = {{CfB}} + ({{CvB:2}})({{Q_eval}}) = {{TC_B:2}}\\text{ USD}$, and $C_{u,B} = {{TC_B:2}}/{{Q_eval}} = {{Cu_B:2}}\\text{ USD/unit}$.",
+              "answers": [
+                {
+                  "label": "TC",
+                  "value": "TC_B",
+                  "unit": "USD",
+                  "dp": 2
+                },
+                {
+                  "label": "C_u",
+                  "value": "Cu_B",
+                  "unit": "USD/unit",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PSP4",
+          "type": "numeric",
+          "vars": {
+            "Q": {
+              "min": 250,
+              "max": 800,
+              "step": 50
+            },
+            "Cm": {
+              "min": 3.0,
+              "max": 6.6,
+              "step": 0.4
+            },
+            "Tsu": {
+              "min": 1.0,
+              "max": 2.5,
+              "step": 0.5
+            },
+            "Tc": {
+              "min": 3.0,
+              "max": 6.5,
+              "step": 0.5
+            },
+            "Co": {
+              "min": 54,
+              "max": 90,
+              "step": 6
+            },
+            "Cedge": {
+              "min": 8,
+              "max": 18,
+              "step": 2
+            },
+            "Ntool": {
+              "pick": [
+                20,
+                25,
+                30,
+                40,
+                50
+              ]
+            },
+            "Tt": {
+              "pick": [
+                2.0,
+                3.0,
+                4.0
+              ]
+            },
+            "q_pct": {
+              "min": 2,
+              "max": 8,
+              "step": 1
+            }
+          },
+          "calc": {
+            "q": "q_pct / 100",
+            "Q0": "Q / (1 - q)",
+            "C_mat": "Cm / (1 - q)",
+            "C_setup": "(Tsu * Co) / Q",
+            "C_run": "((Tc / 60) * Co) / (1 - q)",
+            "C_tool_gross": "(Cedge + (Tt / 60) * Co) / Ntool",
+            "C_tool": "C_tool_gross / (1 - q)",
+            "Cu": "C_mat + C_setup + C_run + C_tool",
+            "TC": "Q * Cu"
+          },
+          "ensure": [
+            "Cu > 4",
+            "Cu < 40"
+          ],
+          "stem": "A CNC lathe produces a batch of $Q = {{Q}}$ good alloy-steel shaft collars. Raw blanks cost $C_m = \\text{USD } {{Cm:2}}/\\text{blank}$, batch setup time is $T_{su} = {{Tsu:1}}$ h, cycle time is $T_c = {{Tc:1}}$ min/part, and the burdened machine-operator rate is $C_o = \\text{USD } {{Co:2}}/\\text{h}$. Each insert edge costs $C_{\\text{edge}} = \\text{USD } {{Cedge:2}}$, lasts $N_{\\text{tool}} = {{Ntool}}$ parts/edge, and takes $T_t = {{Tt:1}}$ min to index. Historical scrap rate is $q = {{q_pct}}\\%$ (zero salvage credit).",
+          "parts": [
+            {
+              "ask": "Find the number of gross blanks $Q_0$ that must be started.",
+              "hint": "$Q_0 = Q / (1 - q)$",
+              "work": "$Q_0 = {{Q}} / (1 - {{q:2}}) = {{Q0:2}}\\text{ blanks}$.",
+              "answers": [
+                {
+                  "label": "Q_0",
+                  "value": "Q0",
+                  "unit": "blanks",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the unit manufacturing cost $C_u$ (USD/good part) and total batch cost $TC$ (USD).",
+              "hint": "Divide gross material, machining run, and tooling+change costs by $(1 - q)$, and add fixed setup cost $T_{su} C_o / Q$.",
+              "work": "$C_{\\text{mat}} = {{C_mat:4}}$, $C_{\\text{setup}} = {{C_setup:4}}$, $C_{\\text{run}} = {{C_run:4}}$, $C_{\\text{tool}} = {{C_tool:4}}$, giving $C_u = {{Cu:2}}\\text{ USD/good part}$ and $TC = ({{Q}})({{Cu:4}}) = {{TC:2}}\\text{ USD}$.",
+              "answers": [
+                {
+                  "label": "C_u",
+                  "value": "Cu",
+                  "unit": "USD/good part",
+                  "dp": 2
+                },
+                {
+                  "label": "TC",
+                  "value": "TC",
+                  "unit": "USD",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PSP5",
+          "type": "numeric",
+          "vars": {
+            "Nmin": {
+              "pick": [
+                2,
+                3,
+                4,
+                5
+              ]
+            },
+            "tm1": {
+              "min": 45,
+              "max": 95,
+              "step": 5
+            },
+            "tm2": {
+              "min": 14,
+              "max": 34,
+              "step": 2
+            },
+            "rate": {
+              "min": 24,
+              "max": 48,
+              "step": 4
+            },
+            "Q_yr": {
+              "min": 20000,
+              "max": 80000,
+              "step": 5000
+            }
+          },
+          "calc": {
+            "E1": "(3 * Nmin / tm1) * 100",
+            "E2": "(3 * Nmin / tm2) * 100",
+            "c_orig": "(tm1 / 3600) * rate",
+            "c_new": "(tm2 / 3600) * rate",
+            "savings": "(c_orig - c_new) * Q_yr"
+          },
+          "ensure": [
+            "tm1 > tm2 + 15",
+            "3 * Nmin < tm2",
+            "E2 <= 95"
+          ],
+          "stem": "A sensor housing assembly has a Boothroyd-Dewhurst theoretical minimum part count of $N_{\\min} = {{Nmin}}$ parts. The original multi-fastener design takes $t_m = {{tm1}}$ s of manual assembly time. After DFMA part consolidation with integral snap-fits and poka-yoke features, assembly time drops to $t_m' = {{tm2}}$ s. The assembly labor rate is USD {{rate:2}}/h at an annual volume of $Q = {{Q_yr}}$ units/yr.",
+          "parts": [
+            {
+              "ask": "Compute the original DFA design efficiency $E_{\\text{ma}}$ and redesigned efficiency $E_{\\text{ma}}'$ (in %).",
+              "hint": "$E_{\\text{ma}} = (3\\text{ s} \\times N_{\\min} / t_m) \\times 100\\%$",
+              "work": "$E_{\\text{ma}} = (3 \\times {{Nmin}} / {{tm1}}) \\times 100\\% = {{E1:2}}\\%$; $E_{\\text{ma}}' = (3 \\times {{Nmin}} / {{tm2}}) \\times 100\\% = {{E2:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "E_ma",
+                  "value": "E1",
+                  "unit": "%",
+                  "dp": 2
+                },
+                {
+                  "label": "E_ma'",
+                  "value": "E2",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Compute the annual direct assembly labor cost savings (in USD/yr).",
+              "hint": "$\\text{Savings} = ((t_m - t_m') / 3600) \\times \\text{rate} \\times Q$",
+              "work": "$C_{\\text{orig}} = {{c_orig:4}}$ USD/unit, $C_{\\text{new}} = {{c_new:4}}$ USD/unit, so $\\text{Savings} = ({{c_orig:4}} - {{c_new:4}})({{Q_yr}}) = {{savings:2}}\\text{ USD/yr}$.",
+              "answers": [
+                {
+                  "label": "Annual Savings",
+                  "value": "savings",
+                  "unit": "USD/yr",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PSP6",
+          "type": "numeric",
+          "vars": {
+            "t1": {
+              "min": 0.08,
+              "max": 0.18,
+              "step": 0.02
+            },
+            "t2": {
+              "min": 0.08,
+              "max": 0.18,
+              "step": 0.02
+            },
+            "t3": {
+              "min": 0.08,
+              "max": 0.18,
+              "step": 0.02
+            },
+            "sigma": {
+              "min": 0.02,
+              "max": 0.045,
+              "step": 0.005
+            }
+          },
+          "calc": {
+            "T_wc_chain": "t1 + t2 + t3",
+            "T_rss_chain": "sqrt(t1^2 + t2^2 + t3^2)",
+            "T_wc_base_BC": "t1 + t2",
+            "Cp_single": "(2 * t1) / (6 * sigma)"
+          },
+          "ensure": [
+            "Cp_single >= 0.70",
+            "Cp_single <= 2.50"
+          ],
+          "stem": "A stepped shaft has faces $A, B, C, D$. Under chain dimensioning, the three sequential segments carry independent half-tolerances $t_{AB} = \\pm {{t1:2}}$ mm, $t_{BC} = \\pm {{t2:2}}$ mm, and $t_{CD} = \\pm {{t3:2}}$ mm. Standard CNC turning on a single cut has a centered process standard deviation $\\sigma = {{sigma:3}}$ mm.",
+          "parts": [
+            {
+              "ask": "Find the chain-dimensioned worst-case half-tolerance $t_{\\text{wc,chain}}$ and RSS half-tolerance $t_{\\text{rss,chain}}$ on overall length $AD$ (in mm).",
+              "hint": "$t_{\\text{wc}} = t_{AB} + t_{BC} + t_{CD}$ and $t_{\\text{rss}} = \\sqrt{t_{AB}^2 + t_{BC}^2 + t_{CD}^2}$.",
+              "work": "$t_{\\text{wc,chain}} = {{t1:2}} + {{t2:2}} + {{t3:2}} = {{T_wc_chain:3}}\\text{ mm}$; $t_{\\text{rss,chain}} = \\sqrt{({{t1:2}})^2 + ({{t2:2}})^2 + ({{t3:2}})^2} = {{T_rss_chain:3}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "t_wc,chain",
+                  "value": "T_wc_chain",
+                  "unit": "mm",
+                  "dp": 3
+                },
+                {
+                  "label": "t_rss,chain",
+                  "value": "T_rss_chain",
+                  "unit": "mm",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "If the drawing switches to baseline (Datum $A$) dimensioning with $AB$ held to $\\pm {{t1:2}}$ mm and $AC$ held to $\\pm {{t2:2}}$ mm, find the worst-case half-tolerance on intermediate span $BC$ (in mm) and the process capability $C_p$ on a single $\\pm {{t1:2}}$ mm cut.",
+              "hint": "Because $BC = AC - AB$, tolerances add ($t_{AC} + t_{AB}$); $C_p = (2 t_{AB})/(6\\sigma)$.",
+              "work": "$t_{\\text{wc,base}}(BC) = {{t1:2}} + {{t2:2}} = {{T_wc_base_BC:3}}\\text{ mm}$; $C_p = 2({{t1:2}})/(6 \\times {{sigma:3}}) = {{Cp_single:2}}$.",
+              "answers": [
+                {
+                  "label": "t_wc,base(BC)",
+                  "value": "T_wc_base_BC",
+                  "unit": "mm",
+                  "dp": 3
+                },
+                {
+                  "label": "C_p",
+                  "value": "Cp_single",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PSP7",
+          "type": "numeric",
+          "vars": {
+            "nom": {
+              "pick": [
+                20.0,
+                25.0,
+                30.0,
+                40.0,
+                50.0
+              ]
+            },
+            "tol": {
+              "min": 0.12,
+              "max": 0.24,
+              "step": 0.03
+            },
+            "shift": {
+              "pick": [
+                -0.06,
+                -0.05,
+                -0.04,
+                -0.03,
+                -0.02,
+                0.02,
+                0.03,
+                0.04,
+                0.05,
+                0.06
+              ]
+            },
+            "sigma": {
+              "min": 0.025,
+              "max": 0.05,
+              "step": 0.005
+            }
+          },
+          "calc": {
+            "USL": "nom + tol",
+            "LSL": "nom - tol",
+            "mu": "nom + shift",
+            "Cp": "(USL - LSL) / (6 * sigma)",
+            "Cpu": "(USL - mu) / (3 * sigma)",
+            "Cpl": "(mu - LSL) / (3 * sigma)",
+            "Cpk": "min(Cpu, Cpl)"
+          },
+          "ensure": [
+            "abs(shift) <= tol - 0.04",
+            "Cp >= 0.80",
+            "Cp <= 2.50"
+          ],
+          "stem": "A CNC boring operation has drawing specification ${{nom:2}} \\pm {{tol:2}}$ mm ($LSL = {{LSL:2}}$ mm, $USL = {{USL:2}}$ mm). Sample inspection shows a process mean $\\mu = {{mu:2}}$ mm and standard deviation $\\sigma = {{sigma:3}}$ mm.",
+          "parts": [
+            {
+              "ask": "Compute the potential process capability $C_p$ and centered process capability $C_{pk}$.",
+              "hint": "$C_p = (USL - LSL)/(6\\sigma)$ and $C_{pk} = \\min[(USL - \\mu)/(3\\sigma), (\\mu - LSL)/(3\\sigma)]$.",
+              "work": "$C_p = ({{USL:2}} - {{LSL:2}})/(6 \\times {{sigma:3}}) = {{Cp:3}}$; $C_{pu} = {{Cpu:3}}$, $C_{pl} = {{Cpl:3}}$, so $C_{pk} = \\min({{Cpu:3}}, {{Cpl:3}}) = {{Cpk:3}}$.",
+              "answers": [
+                {
+                  "label": "C_p",
+                  "value": "Cp",
+                  "unit": "",
+                  "dp": 3
+                },
+                {
+                  "label": "C_pk",
+                  "value": "Cpk",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "PST1",
+          "type": "recall",
+          "ask": "Manufacturing process vs. production system",
+          "reveal": "A **manufacturing process** physically alters a starting material's geometry, properties, or surface (e.g., turning, forging). A **production system** combines facilities (machines, tooling, layout) and manufacturing support systems (design, planning, control, quality)."
+        },
+        {
+          "id": "PST2",
+          "type": "recall",
+          "ask": "Processing operations vs. assembly operations",
+          "reveal": "**Processing operations** transform a single part via shaping (casting, particulate, deformation, removal), property-enhancing (heat treatment), or surface processing (cleaning, coating). **Assembly operations** join two or more parts permanently (welding, brazing, soldering, adhesives) or mechanically (bolts, rivets, press fits, snap-fits)."
+        },
+        {
+          "id": "PST3",
+          "type": "recall",
+          "ask": "Soft product variety vs. hard product variety",
+          "reveal": "**Soft variety** means minor differences among models that share most manufacturing steps (suited to cellular layouts). **Hard variety** means distinct geometries, materials, and routings sharing few parts (suited to job shops or changeover batch production)."
+        },
+        {
+          "id": "PST4",
+          "type": "recall",
+          "ask": "Group Technology (GT) and cellular manufacturing",
+          "reveal": "**Group Technology** classifies parts with similar geometry or routing into **part families** and assigns each family to a dedicated U-shaped **manufacturing cell** of dissimilar machines, achieving near-flow-line efficiency at medium volumes ($100$ to $10{,}000$ units/yr)."
+        },
+        {
+          "id": "PST5",
+          "type": "recall",
+          "ask": "Fixed-position layout vs. process (functional) layout",
+          "reveal": "In a **fixed-position layout**, a heavy product (ship, boiler, aircraft) stays stationary while workers and tools move to it. In a **process (functional) layout**, machines of the same type are grouped by department (lathe bay, mill bay) with jumbled routing and high WIP."
+        },
+        {
+          "id": "PST6",
+          "type": "recall",
+          "ask": "Product (line) layout",
+          "reveal": "Workstations are arranged strictly in the operation sequence of a single high-volume product along a conveyor or transfer line, minimizing WIP and handling time but creating high vulnerability if one station breaks down."
+        },
+        {
+          "id": "PST7",
+          "type": "recall",
+          "ask": "Customer Order Decoupling Point (CODP)",
+          "reveal": "The exact stage in the value chain where production shifts from **forecast-driven (push)** work into buffered stock to **order-driven (pull)** work triggered by a confirmed customer order."
+        },
+        {
+          "id": "PST8",
+          "type": "recall",
+          "ask": "$P$-time vs. $D$-time",
+          "reveal": "**$P$-time** is the cumulative production and procurement lead time from engineering through shipping. **$D$-time** is the maximum delivery wait time the customer will accept. When $P > D$, inventory must be buffered at a downstream CODP."
+        },
+        {
+          "id": "PST9",
+          "type": "recall",
+          "ask": "Postponement (delayed differentiation)",
+          "reveal": "The defining operational principle of **Assemble-to-Order (ATO)**: fabricate common generic modules to forecast, then delay final assembly, trim selection, calibration, or paint until the customer order arrives."
+        },
+        {
+          "id": "PST10",
+          "type": "recall",
+          "ask": "Burdened machine-operator rate ($C_o$)",
+          "reveal": "The full hourly cost of running a workstation, combining operator wage, benefits, machine depreciation, power, and factory overhead (not raw take-home pay)."
+        },
+        {
+          "id": "PST11",
+          "type": "recall",
+          "ask": "Poka-yoke (error-proofing)",
+          "reveal": "Physical part geometry (such as offset locating pins, asymmetric bolt hole spacing, or stepped shafts) that makes wrong-way or inverted assembly physically impossible instead of relying on operator vigilance."
+        },
+        {
+          "id": "PST12",
+          "type": "recall",
+          "ask": "3-2-1 datum locating principle",
+          "reveal": "A rigid workpiece has 6 degrees of freedom: the primary datum plane contacts **3** non-collinear points (removing 3 DOFs), the secondary plane contacts **2** points (removing 2 DOFs), and the tertiary plane contacts **1** point (removing the final 1 DOF)."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "PSC1",
+          "type": "recall",
+          "ask": "How do Groover's three annual volume bands ($Q$) map to job shop, batch/cellular, and mass production?",
+          "reveal": "Low volume ($Q = 1$ to $100$ units/yr, high variety) uses a **job shop**; medium volume ($100$ to $10{,}000$ units/yr) uses **batch** (hard variety) or **cellular/GT** (soft variety); high volume ($> 10{,}000$ units/yr, low variety) uses **mass production** (quantity or flow-line)."
+        },
+        {
+          "id": "PSC2",
+          "type": "recall",
+          "ask": "Compare WIP wait time and breakdown vulnerability between a process (functional) layout and a product (line) layout.",
+          "reveal": "In a **process layout**, parts spend **90% to 95%** of factory time moving and waiting in queues (highest WIP), but breakdown risk is low because jobs reroute to another machine in the same department. In a **product layout**, WIP is minimal, but one stalled station stops the entire line unless buffered."
+        },
+        {
+          "id": "PSC3",
+          "type": "recall",
+          "ask": "How do CODP position, inventory buffer, and delivery lead time shift across MTS, ATO, MTO, and ETO?",
+          "reveal": "Moving upstream from **MTS** (finished-goods stock, shortest $D$-time, highest obsolescence risk) to **ATO** (modular subassemblies, short $D$-time) to **MTO** (raw stock, medium $D$-time) to **ETO** (no dedicated stock, custom design, longest $D$-time) increases customization and cuts finished-goods inventory risk."
+        },
+        {
+          "id": "PSC4",
+          "type": "recall",
+          "ask": "Why does tightening dimensional tolerance or lowering surface roughness ($R_a$) raise machining cost exponentially rather than linearly?",
+          "reveal": "Each tightening step crosses a physical process boundary (e.g., turning at $\\pm 0.25$ mm to grinding at $\\pm 0.025$ mm to lapping at $\\pm 0.005$ mm), adding slower feeds, spring passes, temperature-controlled coolant, precision fixturing, and 100% metrology inspection ($6\\times$ to $30\\times$ cost escalation)."
+        },
+        {
+          "id": "PSC5",
+          "type": "recall",
+          "ask": "What does it mean on the shop floor when a machine has $C_p = 1.35$ but $C_{pk} = 0.85$?",
+          "reveal": "The machine's natural scatter ($6\\sigma$) is tight enough to hold the tolerance band ($C_p > 1.33$), but the process mean $\\mu$ is shifted off-center toward one specification limit ($C_{pk} < 1.00$), so it will generate scrap until the tool offset is re-centered."
+        },
+        {
+          "id": "PSC6",
+          "type": "recall",
+          "ask": "In a three-process break-even comparison (A, B, C ordered by increasing fixed cost), when is intermediate Process B dominated?",
+          "reveal": "Process B is **dominated** when $Q_{AB} > Q_{BC}$, because Process C becomes cheaper than Process A before Process B ever beats Process A. Drop Process B and compute the direct crossover $Q_{AC}$."
+        },
+        {
+          "id": "PSC7",
+          "type": "recall",
+          "ask": "Why should DFA come before DFM, and what is the 5% vs. 70% design cost rule?",
+          "reveal": "Engineering design accounts for roughly **5%** of development outlay yet locks in about **70%** of final manufacturing cost. Running **DFA first** eliminates unnecessary parts (along with their fabrication, purchasing, and inspection costs) before **DFM** optimizes the surviving parts."
+        },
+        {
+          "id": "PSC8",
+          "type": "recall",
+          "ask": "State the Boothroyd-Dewhurst three-question test for $N_{\\min}$ and explain why a standard steel flat washer usually fails it.",
+          "reveal": "Excluding the base part, a part is necessary only if (1) it moves relative to assembled parts in operation, (2) it requires a different material or isolation, or (3) it must be separate for assembly or maintenance access. A flat steel washer fails all three and can be replaced by a flanged-head screw."
+        },
+        {
+          "id": "PSC9",
+          "type": "recall",
+          "ask": "What is the trade-off when switching from chain dimensioning to baseline (Datum $A$) dimensioning, and why are near-symmetric parts a DFA trap?",
+          "reveal": "Baseline dimensioning limits every feature's tolerance relative to Datum $A$ to $\\pm t$ (eliminating chain stack-up on overall span $AD$), but pushes $\\pm 2t$ onto the span between two non-datum features ($BC$). In DFA, **near-symmetric** parts waste operator time inspecting orientation and still get assembled backward; make parts either fully symmetric or exaggeratedly asymmetric."
+        }
+      ]
+    }
+  ]
+}

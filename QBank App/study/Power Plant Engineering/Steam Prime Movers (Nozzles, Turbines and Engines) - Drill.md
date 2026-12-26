@@ -2,7 +2,9 @@
 type: drill-set
 generated: drill_to_md
 drill: ppe-steam-prime-movers-alco
+area: Power and Industrial Plant Engineering (PIPE)
 subject: Power Plant Design with Renewable Energy
+semester: 4th Year - 1st Semester
 topic: "Steam Prime Movers (Agulan L2.2, Capote & Mandawe Ch. 8, Mallare Deck 2.5, ALCO)"
 companion: "[[Steam Prime Movers (Nozzles, Turbines and Engines)]]"
 tags:

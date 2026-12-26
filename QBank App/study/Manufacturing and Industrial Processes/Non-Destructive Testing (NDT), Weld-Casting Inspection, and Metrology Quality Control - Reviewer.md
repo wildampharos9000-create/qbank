@@ -3,6 +3,7 @@ type: reviewer
 area: Machine Design, Materials and Shop Practice
 subject: Manufacturing and Industrial Processes
 topic: "Welding & joining processes"
+drill: mfg-non-destructive-testing-ndt-weld
 board-subject: MD
 tags:
   - manufacturing-and-industrial-processes

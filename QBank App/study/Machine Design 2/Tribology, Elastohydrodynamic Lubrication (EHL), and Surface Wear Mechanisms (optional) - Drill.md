@@ -2,13 +2,14 @@
 type: drill-set
 generated: drill_to_md
 drill: md2-tribology-ehl-wear
+area: Machine Design, Materials and Shop Practice (MDSP)
 subject: Machine Design 2
+semester: 4th Year - 2nd Semester
 topic: "Tribology, Elastohydrodynamic Lubrication (EHL), and Surface Wear Mechanisms (optional)"
 companion: "[[Tribology, Elastohydrodynamic Lubrication (EHL), and Surface Wear Mechanisms (optional)]]"
 tags:
   - drill
 ---
-
 # Tribology, Elastohydrodynamic Lubrication (EHL), and Surface Wear Mechanisms (optional) - Drill
 
 > [!abstract] How to use this
@@ -49,11 +50,12 @@ tags:
 > [!question]- TRF10. Bushing pressure-velocity factor $pV$ (and why diameter cancels)
 > $pV = (W/(dL))(\pi d N / 60) = \pi W N / (60 L)$
 
+
 ## Problems with fresh numbers
 
 ### TRP1
 
-A cylindrical steel roller of diameter 14 mm and length 16 mm presses against a convex inner raceway of diameter 50 mm under radial load 3500 N ($E = 207$ GPa, $\nu = 0.30$).
+A cylindrical steel roller of diameter 16 mm and length 16 mm presses against a convex inner raceway of diameter 60 mm under radial load 5000 N ($E = 207$ GPa, $\nu = 0.30$).
 
 > [!question]- Part 1. Find the contact half-width $b$ (in mm) and peak Hertzian pressure $p_{\max}$ (in MPa).
 > **Hint**
@@ -62,9 +64,9 @@ A cylindrical steel roller of diameter 14 mm and length 16 mm presses against a 
 >
 > **Work**
 >
-> $R_x = 5.469$ mm; $b = 0.1157$ mm; $p_{\max} = 1203.4$ MPa
+> $R_x = 6.316$ mm; $b = 0.1486$ mm; $p_{\max} = 1,338.4$ MPa
 >
-> **Answer:** $b = 0.1157$ mm; $p_max = 1203.4$ MPa
+> **Answer:** $b = 0.1486$ mm; $p_max = 1,338.4$ MPa
 
 > [!question]- Part 2. Find the subsurface maximum shear stress $\tau_{\max}$ (MPa) and its depth $z$ ($\mu$m).
 > **Hint**
@@ -73,13 +75,13 @@ A cylindrical steel roller of diameter 14 mm and length 16 mm presses against a 
 >
 > **Work**
 >
-> $\tau_{\max} = 361.0$ MPa at $z = 91.0$ um
+> $\tau_{\max} = 401.5$ MPa at $z = 116.8$ um
 >
-> **Answer:** $tau_max = 361.0$ MPa; $z = 91.0$ um
+> **Answer:** $tau_max = 401.5$ MPa; $z = 116.8$ um
 
 ### TRP2
 
-A mineral oil has atmospheric dynamic viscosity $\eta_0 = 0.025$ Pa·s and pressure-viscosity coefficient $\alpha = 18$ GPa$^{-1}$ inside a contact at $p = 1.2$ GPa.
+A mineral oil has atmospheric dynamic viscosity $\eta_0 = 0.025$ Pa·s and pressure-viscosity coefficient $\alpha = 20$ GPa$^{-1}$ inside a contact at $p = 1.2$ GPa.
 
 > [!question]- Part 1. Compute the Barus exponent $\alpha p$ and the theoretical Barus viscosity $\eta(p)$ in Pa·s.
 > **Hint**
@@ -88,13 +90,13 @@ A mineral oil has atmospheric dynamic viscosity $\eta_0 = 0.025$ Pa·s and press
 >
 > **Work**
 >
-> $\alpha p = 21.6$; $\eta(p) = 60075974$ Pa·s
+> $\alpha p = 24.0$; $\eta(p) = 662,228,053$ Pa·s
 >
-> **Answer:** $alpha_p = 21.6$
+> **Answer:** $alpha*p = 24.00$
 
 ### TRP3
 
-A rolling bearing with mean diameter $d_m = 55$ mm rotates at $N = 1200$ rpm using an oil whose kinematic viscosity at operating temperature is $\nu = 18.0$ cSt.
+A rolling bearing with mean diameter $d_m = 85$ mm rotates at $N = 2400$ rpm using an oil whose kinematic viscosity at operating temperature is $\nu = 32$ cSt.
 
 > [!question]- Part 1. Find the ISO 281 reference viscosity $\nu_1$ (cSt) and the viscosity ratio $\kappa$.
 > **Hint**
@@ -103,13 +105,13 @@ A rolling bearing with mean diameter $d_m = 55$ mm rotates at $N = 1200$ rpm usi
 >
 > **Work**
 >
-> $\nu_1 = 17.52$ cSt; $\kappa = 1.03$
+> $\nu_1 = 9.96$ cSt; $\kappa = 3.21$
 >
-> **Answer:** $nu_1 = 17.52$ cSt; $kappa = 1.03$
+> **Answer:** $nu_1 = 9.963$ cSt; $kappa = 3.212$
 
 ### TRP4
 
-In a pin-on-disc test, a brass pin ($H = 950$ MPa, $\rho = 8500$ kg/m$^3$) carries $W = 40$ N on a track diameter $D = 50$ mm at $N = 250$ rpm for 90 min, losing 0.15 g.
+In a pin-on-disc test, a brass pin ($H = 950$ MPa, $\rho = 8500$ kg/m$^3$) carries $W = 60$ N on a track diameter $D = 60$ mm at $N = 300$ rpm for 150 min, losing 0.15 g.
 
 > [!question]- Part 1. Find the wear volume $V$ ($\text{mm}^3$) and the Archard coefficient $K$ (expressed as $K \times 10^5$).
 > **Hint**
@@ -118,13 +120,13 @@ In a pin-on-disc test, a brass pin ($H = 950$ MPa, $\rho = 8500$ kg/m$^3$) carri
 >
 > **Work**
 >
-> $s = 3534.3$ m; $V = 17.65$ mm$^3$; $K = 11.86 \times 10^{-5}$
+> $s = 8,482.3$ m; $V = 17.65$ mm$^3$; $K = 3.29 \times 10^{-5}$
 >
-> **Answer:** $V = 17.65$ mm^3; $K x 10^5 = 11.86$
+> **Answer:** $V = 17.65$ mm^3; $K x 10^5 = 3.294$
 
 ### TRP5
 
-A dry PTFE-bronze sleeve bushing ($d = 25$ mm, $L = 20$ mm) carries $W = 900$ N at $N = 200$ rpm.
+A dry PTFE-bronze sleeve bushing ($d = 40$ mm, $L = 25$ mm) carries $W = 900$ N at $N = 300$ rpm.
 
 > [!question]- Part 1. Find the projected pressure $p$ (MPa), sliding speed $V$ (m/s), and operating $pV$ ($\text{MPa}\cdot\text{m/s}$).
 > **Hint**
@@ -133,9 +135,10 @@ A dry PTFE-bronze sleeve bushing ($d = 25$ mm, $L = 20$ mm) carries $W = 900$ N 
 >
 > **Work**
 >
-> $p = 1.80$ MPa; $V = 0.2618$ m/s; $pV = 0.471$ MPa·m/s
+> $p = 0.90$ MPa; $V = 0.6283$ m/s; $pV = 0.565$ MPa·m/s
 >
-> **Answer:** $p = 1.80$ MPa; $V = 0.2618$ m/s; $pV = 0.471$ MPa.m/s
+> **Answer:** $p = 0.9000$ MPa; $V = 0.6283$ m/s; $pV = 0.5655$ MPa.m/s
+
 
 ## Terms
 
@@ -156,6 +159,7 @@ A dry PTFE-bronze sleeve bushing ($d = 25$ mm, $L = 20$ mm) carries $W = 900$ N 
 
 > [!question]- TRT6. Two-body vs three-body abrasion
 > Two-body abrasion is plowing by hard asperities on a mating surface; three-body abrasion is cutting by loose hard grit trapped between surfaces.
+
 
 ## Theory check
 

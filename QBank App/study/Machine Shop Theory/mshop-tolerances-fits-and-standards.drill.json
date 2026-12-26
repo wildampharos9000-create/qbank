@@ -1,0 +1,851 @@
+{
+  "id": "mshop-tolerances-fits-and-standards",
+  "title": "Tolerances, fits & standards",
+  "lesson": "Tolerances, fits & standards",
+  "subject": "Machine Shop Theory",
+  "reviewer": "Tolerances, fits & standards - Reviewer",
+  "solvingGuide": "## Spot it\nLook for hole and shaft size limits or deviations, ISO 286 codes (like 50 H7/g6), shrink-fit heating or dissimilar-metal temperature changes, Renard series (R5, R10, R20, R40), linear spacer stack-ups, or GD&T position callouts with an (M) modifier.\n\n## 3-Minute Steps\n1. **Fits & allowance:** Convert deviations to four explicit limits ($H_{\\max}, H_{\\min}, S_{\\max}, S_{\\min}$). Compute loosest state $A = H_{\\max} - S_{\\min}$ and tightest state $B = H_{\\min} - S_{\\max}$ (Allowance). Both $\\ge 0$: clearance; $A > 0, B < 0$: transition; both $< 0$: interference.\n2. **ISO 286:** Compute geometric mean $D = \\sqrt{D_{\\min} D_{\\max}}$ in mm, then $i = 0.45\\sqrt[3]{D} + 0.001 D$ in $\\mu\\text{m}$, then multiply by IT factor (IT5 = 7i, IT6 = 10i, IT7 = 16i, IT8 = 25i, IT9 = 40i, IT10 = 64i, IT11 = 100i).\n3. **Thermal fits:** Required expansion $\\Delta d = I_{\\max} + c_{\\text{assy}}$; $\\Delta T = \\Delta d / (\\alpha d)$; add ambient $T_0$ for hub temperature. For dissimilar metals, $\\Delta C = (\\alpha_{\\text{hole}} - \\alpha_{\\text{shaft}}) d \\Delta T$.\n4. **Stack-up, Renard & GD&T:** Stack-up tolerances always add ($t_{\\text{WC}} = \\sum t_j$, $t_{\\text{RSS}} = \\sqrt{\\sum t_j^2}$). Renard ratio $q = 10^{1/n}$. GD&T at (M): $\\text{Bonus} = |\\text{Actual} - \\text{MMC}|$, $\\text{VC}_{\\text{hole}} = H_{\\min} - t_{\\text{MMC}}$.\n\n## Traps\n- Tolerance is unsigned (one part); allowance is signed ($H_{\\min} - S_{\\max}$, two parts).\n- For a hole, MMC is the smallest diameter ($H_{\\min}$); for a shaft, MMC is the largest ($S_{\\max}$).\n- ISO 286 $i$ comes out in $\\mu\\text{m}$ when $D$ is in mm (divide by 1000 for mm).\n- Stack-up tolerances never subtract even when dimensions subtract.\n- Do not forget to add ambient temperature $T_0$ when asked for final hub temperature.\n\n## Sanity check\n- Universal fit-spread identity: $(H_{\\max} - S_{\\min}) - (H_{\\min} - S_{\\max}) = T_H + T_S$.\n- For $D = 20$ to $80\\text{ mm}$, $i$ is about $1.3$ to $2.0\\ \\mu\\text{m}$ and IT7 is $20$ to $30\\ \\mu\\text{m}$.\n- Always verify $t_{\\text{RSS}} < t_{\\text{WC}}$ and $\\text{VC}_{\\text{hole}} < H_{\\min}$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "TF1F1",
+          "type": "recall",
+          "ask": "Upper and lower signed deviations for a hole ($ES, EI$) and a shaft ($es, ei$) relative to basic size $B$",
+          "reveal": "$$ES = H_{\\max} - B, \\quad EI = H_{\\min} - B, \\quad es = S_{\\max} - B, \\quad ei = S_{\\min} - B$$ in $\\text{mm}$, $\\mu\\text{m}$, or $\\text{in}$ (always signed)."
+        },
+        {
+          "id": "TF1F2",
+          "type": "recall",
+          "ask": "Part tolerance ($T_H$ for a hole, $T_S$ for a shaft) from limits or deviations",
+          "reveal": "$$T_H = H_{\\max} - H_{\\min} = ES - EI, \\quad T_S = S_{\\max} - S_{\\min} = es - ei$$ Always positive (unsigned magnitude)."
+        },
+        {
+          "id": "TF1F3",
+          "type": "recall",
+          "ask": "Assembly allowance between a mating hole and shaft at Maximum Material Condition (MMC)",
+          "reveal": "$$\\text{Allowance} = H_{\\min} - S_{\\max}$$ Signed: positive indicates minimum clearance; negative indicates maximum interference."
+        },
+        {
+          "id": "TF1F4",
+          "type": "recall",
+          "ask": "Maximum and minimum clearance ($C_{\\max}, C_{\\min}$) and maximum and minimum interference ($I_{\\max}, I_{\\min}$)",
+          "reveal": "$$C_{\\max} = H_{\\max} - S_{\\min}, \\quad C_{\\min} = H_{\\min} - S_{\\max}$$ $$I_{\\max} = S_{\\max} - H_{\\min}, \\quad I_{\\min} = S_{\\min} - H_{\\max}$$"
+        },
+        {
+          "id": "TF1F5",
+          "type": "recall",
+          "ask": "Universal fit-spread verification check relating fit extremes to part tolerances $T_H$ and $T_S$",
+          "reveal": "$$(H_{\\max} - S_{\\min}) - (H_{\\min} - S_{\\max}) = T_H + T_S$$ Equivalently: $C_{\\max} - C_{\\min} = T_H + T_S$ (clearance), $I_{\\max} - I_{\\min} = T_H + T_S$ (interference), or $C_{\\max} + I_{\\max} = T_H + T_S$ (transition)."
+        },
+        {
+          "id": "TF1F6",
+          "type": "recall",
+          "ask": "Required hub temperature rise $\\Delta T$ for a shrink-fit assembly with maximum interference $I_{\\max}$ and assembly clearance $c_{\\text{assy}}$",
+          "reveal": "$$\\Delta T = \\frac{I_{\\max} + c_{\\text{assy}}}{\\alpha_{\\text{hub}}\\,d}$$ in ${}^{\\circ}\\text{C}$ (with $I_{\\max}, c_{\\text{assy}}, d$ in the same length unit and $\\alpha_{\\text{hub}}$ in $/{}^{\\circ}\\text{C}$)."
+        },
+        {
+          "id": "TF1F7",
+          "type": "recall",
+          "ask": "Differential clearance change $\\Delta C$ when a mating hole and shaft of different metals experience temperature change $\\Delta T$",
+          "reveal": "$$\\Delta C = (\\alpha_{\\text{hole}} - \\alpha_{\\text{shaft}})\\,d\\,\\Delta T$$ Positive $\\Delta C$ means a looser fit (more clearance or less interference)."
+        },
+        {
+          "id": "TF1F8",
+          "type": "recall",
+          "ask": "ISO 286 geometric mean diameter $D$ and standard tolerance unit $i$ (for $1\\text{ mm} < D \\le 500\\text{ mm}$)",
+          "reveal": "$$D = \\sqrt{D_{\\min}\\,D_{\\max}}, \\qquad i = 0.45\\sqrt[3]{D} + 0.001\\,D$$ Enter $D$ in $\\text{mm}$; $i$ comes out in $\\mu\\text{m}$."
+        },
+        {
+          "id": "TF1F9",
+          "type": "recall",
+          "ask": "ISO 286 IT grade multipliers in terms of standard tolerance unit $i$ for IT5 through IT11",
+          "reveal": "$$\\text{IT5} = 7i, \\quad \\text{IT6} = 10i, \\quad \\text{IT7} = 16i, \\quad \\text{IT8} = 25i, \\quad \\text{IT9} = 40i, \\quad \\text{IT10} = 64i, \\quad \\text{IT11} = 100i$$ (all in $\\mu\\text{m}$)."
+        },
+        {
+          "id": "TF1F10",
+          "type": "recall",
+          "ask": "Renard preferred number geometric step ratio $q$ for series R$n$ ($n = 5, 10, 20, 40$)",
+          "reveal": "$$q = 10^{1/n}$$ Gives $q \\approx 1.5849$ (R5), $1.2589$ (R10), $1.1220$ (R20), and $1.0593$ (R40)."
+        },
+        {
+          "id": "TF1F11",
+          "type": "recall",
+          "ask": "Worst-case ($t_{\\text{WC}}$) and statistical root-sum-square ($t_{\\text{RSS}}$) tolerance stack-up for $k$ independent bilateral dimensions",
+          "reveal": "$$t_{\\text{WC}} = \\sum_{j=1}^{k} t_j, \\qquad t_{\\text{RSS}} = \\sqrt{\\sum_{j=1}^{k} t_j^2}$$ Tolerances always add even when nominal dimensions subtract."
+        },
+        {
+          "id": "TF1F12",
+          "type": "recall",
+          "ask": "GD&T bonus tolerance at MMC and Virtual Condition (VC) for a hole and a shaft at MMC",
+          "reveal": "$$t_{\\text{bonus}} = |\\text{Actual Size} - \\text{MMC}|, \\quad t_{\\text{total}} = t_{\\text{MMC}} + t_{\\text{bonus}}$$ $$\\text{VC}_{\\text{hole}} = H_{\\min} - t_{\\text{MMC}}, \\quad \\text{VC}_{\\text{shaft}} = S_{\\max} + t_{\\text{MMC}}$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "TF1P1",
+          "type": "numeric",
+          "vars": {
+            "B": {
+              "pick": [
+                25,
+                30,
+                35,
+                40,
+                50,
+                60
+              ]
+            },
+            "th": {
+              "min": 0.018,
+              "max": 0.036,
+              "step": 0.002
+            },
+            "offset": {
+              "min": 0.025,
+              "max": 0.06,
+              "step": 0.005
+            },
+            "ts_half": {
+              "min": 0.006,
+              "max": 0.02,
+              "step": 0.001
+            }
+          },
+          "calc": {
+            "Hmax": "B + th",
+            "Hmin": "B",
+            "Snom": "B - offset",
+            "Smax": "Snom + ts_half",
+            "Smin": "Snom - ts_half",
+            "es": "Smax - B",
+            "TS": "Smax - Smin",
+            "Allow": "Hmin - Smax"
+          },
+          "ensure": [
+            "Allow > 0.005",
+            "es < -0.005"
+          ],
+          "stem": "A mating hole and shaft have a basic size of ${{B:3}}\\text{ mm}$. The hole is specified unilaterally as ${{B:3}}^{+{{th:3}}}_{-0.000}\\text{ mm}$, and the shaft is specified bilaterally as ${{Snom:3}} \\pm {{ts_half:3}}\\text{ mm}$.",
+          "parts": [
+            {
+              "ask": "Find the shaft upper deviation $es$ relative to the basic size, in mm.",
+              "hint": "$S_{\\max} = S_{\\text{nom}} + t_{S}/2$, then $es = S_{\\max} - B$.",
+              "work": "$S_{\\max} = {{Snom:3}} + {{ts_half:3}} = {{Smax:3}}\\text{ mm}$; $es = {{Smax:3}} - {{B:3}} = {{es:3}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "es",
+                  "value": "es",
+                  "unit": "mm",
+                  "dp": 3,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the shaft tolerance $T_S$ and the assembly allowance, both in mm.",
+              "hint": "$T_S = S_{\\max} - S_{\\min}$ (unsigned); $\\text{Allowance} = H_{\\min} - S_{\\max}$.",
+              "work": "$T_S = {{Smax:3}} - {{Smin:3}} = {{TS:3}}\\text{ mm}$; $\\text{Allowance} = {{Hmin:3}} - {{Smax:3}} = {{Allow:3}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "T_S",
+                  "value": "TS",
+                  "unit": "mm",
+                  "dp": 3
+                },
+                {
+                  "label": "Allowance",
+                  "value": "Allow",
+                  "unit": "mm",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TF1P2",
+          "type": "numeric",
+          "vars": {
+            "B": {
+              "pick": [
+                30,
+                40,
+                50,
+                60,
+                75,
+                80
+              ]
+            },
+            "th": {
+              "min": 0.02,
+              "max": 0.036,
+              "step": 0.002
+            },
+            "ei": {
+              "min": 0.038,
+              "max": 0.068,
+              "step": 0.003
+            },
+            "ts": {
+              "min": 0.012,
+              "max": 0.024,
+              "step": 0.002
+            }
+          },
+          "calc": {
+            "Hmin": "B",
+            "Hmax": "B + th",
+            "Smin": "B + ei",
+            "Smax": "Smin + ts",
+            "Imax": "Smax - Hmin",
+            "Imin": "Smin - Hmax",
+            "Allow": "Hmin - Smax"
+          },
+          "ensure": [
+            "Imin > 0.004",
+            "Imax > Imin"
+          ],
+          "stem": "An interference fit at basic size ${{B:3}}\\text{ mm}$ uses a hole with limits ${{Hmin:3}}\\text{ mm}$ to ${{Hmax:3}}\\text{ mm}$ and a shaft with limits ${{Smin:3}}\\text{ mm}$ to ${{Smax:3}}\\text{ mm}$.",
+          "parts": [
+            {
+              "ask": "Compute the maximum interference $I_{\\max}$ and minimum interference $I_{\\min}$, in mm.",
+              "hint": "$I_{\\max} = S_{\\max} - H_{\\min}$ and $I_{\\min} = S_{\\min} - H_{\\max}$. Check $I_{\\max} - I_{\\min} = T_H + T_S$.",
+              "work": "$I_{\\max} = {{Smax:3}} - {{Hmin:3}} = {{Imax:3}}\\text{ mm}$; $I_{\\min} = {{Smin:3}} - {{Hmax:3}} = {{Imin:3}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "I_max",
+                  "value": "Imax",
+                  "unit": "mm",
+                  "dp": 3
+                },
+                {
+                  "label": "I_min",
+                  "value": "Imin",
+                  "unit": "mm",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "State the signed assembly allowance in mm.",
+              "hint": "$\\text{Allowance} = H_{\\min} - S_{\\max} = -I_{\\max}$.",
+              "work": "$\\text{Allowance} = {{Hmin:3}} - {{Smax:3}} = {{Allow:3}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "Allowance",
+                  "value": "Allow",
+                  "unit": "mm",
+                  "dp": 3,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TF1P3",
+          "type": "numeric",
+          "vars": {
+            "d": {
+              "pick": [
+                40,
+                50,
+                60,
+                75,
+                80,
+                100
+              ]
+            },
+            "Imax": {
+              "min": 0.04,
+              "max": 0.09,
+              "step": 0.005
+            },
+            "c_assy": {
+              "min": 0.02,
+              "max": 0.05,
+              "step": 0.005
+            },
+            "T0": {
+              "pick": [
+                18,
+                20,
+                22,
+                25
+              ]
+            },
+            "alpha_u": {
+              "pick": [
+                11.5,
+                11.7,
+                12.0
+              ]
+            }
+          },
+          "calc": {
+            "dd": "Imax + c_assy",
+            "dT": "dd / (alpha_u * 10^(-6) * d)",
+            "Thub": "T0 + dT"
+          },
+          "ensure": [
+            "dT > 40",
+            "Thub < 350"
+          ],
+          "stem": "A steel gear hub ($\\alpha = {{alpha_u:1}} \\times 10^{-6}\\ /{}^{\\circ}\\text{C}$) is shrink-fitted onto a ${{d}}\\text{ mm}$ shaft with maximum interference $I_{\\max} = {{Imax:3}}\\text{ mm}$. Ambient shop temperature is ${{T0}}\\ {}^{\\circ}\\text{C}$, and the bore needs ${{c_assy:3}}\\text{ mm}$ assembly clearance to slip on freely.",
+          "parts": [
+            {
+              "ask": "Find the required temperature rise $\\Delta T$ of the hub in ${}^{\\circ}\\text{C}$.",
+              "hint": "$\\Delta d_{\\text{req}} = I_{\\max} + c_{\\text{assy}}$ and $\\Delta T = \\Delta d_{\\text{req}} / (\\alpha d)$.",
+              "work": "$\\Delta d_{\\text{req}} = {{Imax:3}} + {{c_assy:3}} = {{dd:3}}\\text{ mm}$; $\\Delta T = {{dd:3}} / ({{alpha_u:1}} \\times 10^{-6} \\times {{d}}) = {{dT:2}}\\ {}^{\\circ}\\text{C}$",
+              "answers": [
+                {
+                  "label": "dT",
+                  "value": "dT",
+                  "unit": "°C",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the minimum required hub heating temperature $T_{\\text{hub}}$ in ${}^{\\circ}\\text{C}$.",
+              "hint": "$T_{\\text{hub}} = T_0 + \\Delta T$.",
+              "work": "$T_{\\text{hub}} = {{T0}} + {{dT:2}} = {{Thub:2}}\\ {}^{\\circ}\\text{C}$",
+              "answers": [
+                {
+                  "label": "T_hub",
+                  "value": "Thub",
+                  "unit": "°C",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TF1P4",
+          "type": "numeric",
+          "vars": {
+            "Dmin": {
+              "pick": [
+                18,
+                24,
+                30,
+                40,
+                50,
+                65,
+                80,
+                100,
+                120
+              ]
+            },
+            "span": {
+              "pick": [
+                12,
+                16,
+                20,
+                25,
+                30,
+                40
+              ]
+            }
+          },
+          "calc": {
+            "Dmax": "Dmin + span",
+            "D": "sqrt(Dmin * Dmax)",
+            "i_um": "0.45 * D^(1/3) + 0.001 * D",
+            "IT7": "16 * i_um",
+            "IT8": "25 * i_um"
+          },
+          "ensure": [
+            "Dmax <= 500",
+            "Dmax / Dmin >= 1.25",
+            "Dmax / Dmin <= 1.8"
+          ],
+          "stem": "An ISO 286 shaft and bore fall inside a diameter step from $D_{\\min} = {{Dmin}}\\text{ mm}$ to $D_{\\max} = {{Dmax}}\\text{ mm}$.",
+          "parts": [
+            {
+              "ask": "Calculate the geometric mean diameter $D$ (in mm) and the standard tolerance unit $i$ (in $\\mu\\text{m}$).",
+              "hint": "$D = \\sqrt{D_{\\min} D_{\\max}}$ and $i = 0.45\\sqrt[3]{D} + 0.001 D$.",
+              "work": "$D = \\sqrt{({{Dmin}})({{Dmax}})} = {{D:2}}\\text{ mm}$; $i = 0.45({{D:2}})^{1/3} + 0.001({{D:2}}) = {{i_um:3}}\\ \\mu\\text{m}$",
+              "answers": [
+                {
+                  "label": "D",
+                  "value": "D",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "i",
+                  "value": "i_um",
+                  "unit": "µm",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Compute the unrounded IT7 and IT8 tolerance widths in $\\mu\\text{m}$.",
+              "hint": "$\\text{IT7} = 16i$ and $\\text{IT8} = 25i$.",
+              "work": "$\\text{IT7} = 16({{i_um:3}}) = {{IT7:2}}\\ \\mu\\text{m}$; $\\text{IT8} = 25({{i_um:3}}) = {{IT8:2}}\\ \\mu\\text{m}$",
+              "answers": [
+                {
+                  "label": "IT7",
+                  "value": "IT7",
+                  "unit": "µm",
+                  "dp": 2
+                },
+                {
+                  "label": "IT8",
+                  "value": "IT8",
+                  "unit": "µm",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TF1P5",
+          "type": "numeric",
+          "vars": {
+            "n": {
+              "pick": [
+                5,
+                10,
+                20,
+                40
+              ]
+            },
+            "a0": {
+              "pick": [
+                10,
+                12,
+                16,
+                20,
+                25,
+                40
+              ]
+            },
+            "k": {
+              "min": 1,
+              "max": 4,
+              "step": 1
+            }
+          },
+          "calc": {
+            "q": "10^(1/n)",
+            "ak": "a0 * q^k"
+          },
+          "ensure": [
+            "ak > a0",
+            "ak <= 400"
+          ],
+          "stem": "A machine-tool builder sizes a family of spindle collars using the ISO 3 Renard preferred number series R{{n}}, starting from $a_0 = {{a0}}\\text{ mm}$.",
+          "parts": [
+            {
+              "ask": "Compute the exact geometric step ratio $q$ of the R{{n}} series.",
+              "hint": "$q = 10^{1/n}$.",
+              "work": "$q = 10^{1/{{n}}} = {{q:4}}$",
+              "answers": [
+                {
+                  "label": "q",
+                  "value": "q",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find the theoretical term $a_{ {{k}} }$ (step ${{k}}$ above $a_0$) in mm.",
+              "hint": "$a_k = a_0 \\cdot q^k$.",
+              "work": "$a_{ {{k}} } = {{a0}}({{q:4}})^{ {{k}} } = {{ak:2}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "a_k",
+                  "value": "ak",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TF1P6",
+          "type": "numeric",
+          "vars": {
+            "A": {
+              "min": 12.0,
+              "max": 20.0,
+              "step": 1.0
+            },
+            "B": {
+              "min": 15.0,
+              "max": 25.0,
+              "step": 1.0
+            },
+            "C": {
+              "min": 8.0,
+              "max": 14.0,
+              "step": 1.0
+            },
+            "gap_nom": {
+              "min": 0.25,
+              "max": 0.55,
+              "step": 0.05
+            },
+            "tA": {
+              "min": 0.03,
+              "max": 0.07,
+              "step": 0.01
+            },
+            "tB": {
+              "min": 0.04,
+              "max": 0.09,
+              "step": 0.01
+            },
+            "tC": {
+              "min": 0.03,
+              "max": 0.06,
+              "step": 0.01
+            },
+            "tD": {
+              "min": 0.04,
+              "max": 0.08,
+              "step": 0.01
+            }
+          },
+          "calc": {
+            "D": "A + B + C + gap_nom",
+            "Gnom": "D - (A + B + C)",
+            "tWC": "tD + tA + tB + tC",
+            "Gwc_min": "Gnom - tWC",
+            "tRSS": "sqrt(tD^2 + tA^2 + tB^2 + tC^2)",
+            "Grss_min": "Gnom - tRSS"
+          },
+          "ensure": [
+            "Gwc_min > 0.02",
+            "tRSS < tWC"
+          ],
+          "stem": "Three ground spacers with thicknesses $A = {{A:2}} \\pm {{tA:2}}\\text{ mm}$, $B = {{B:2}} \\pm {{tB:2}}\\text{ mm}$, and $C = {{C:2}} \\pm {{tC:2}}\\text{ mm}$ sit side-by-side inside a clevis slot of width $D = {{D:2}} \\pm {{tD:2}}\\text{ mm}$.",
+          "parts": [
+            {
+              "ask": "Find the worst-case stack-up tolerance $t_{\\text{WC}}$ and minimum worst-case gap $G_{\\text{WC,min}}$, in mm.",
+              "hint": "Tolerances always add: $t_{\\text{WC}} = t_D + t_A + t_B + t_C$, and $G_{\\text{WC,min}} = G_{\\text{nom}} - t_{\\text{WC}}$.",
+              "work": "$G_{\\text{nom}} = {{D:2}} - ({{A:2}} + {{B:2}} + {{C:2}}) = {{Gnom:3}}\\text{ mm}$; $t_{\\text{WC}} = {{tD:2}} + {{tA:2}} + {{tB:2}} + {{tC:2}} = {{tWC:3}}\\text{ mm}$; $G_{\\text{WC,min}} = {{Gnom:3}} - {{tWC:3}} = {{Gwc_min:3}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "t_WC",
+                  "value": "tWC",
+                  "unit": "mm",
+                  "dp": 3
+                },
+                {
+                  "label": "G_WC,min",
+                  "value": "Gwc_min",
+                  "unit": "mm",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the statistical (RSS) tolerance $t_{\\text{RSS}}$ and minimum RSS gap $G_{\\text{RSS,min}}$, in mm.",
+              "hint": "$t_{\\text{RSS}} = \\sqrt{t_D^2 + t_A^2 + t_B^2 + t_C^2}$ and $G_{\\text{RSS,min}} = G_{\\text{nom}} - t_{\\text{RSS}}$.",
+              "work": "$t_{\\text{RSS}} = \\sqrt{{{tD:2}}^2 + {{tA:2}}^2 + {{tB:2}}^2 + {{tC:2}}^2} = {{tRSS:4}}\\text{ mm}$; $G_{\\text{RSS,min}} = {{Gnom:3}} - {{tRSS:3}} = {{Grss_min:3}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "t_RSS",
+                  "value": "tRSS",
+                  "unit": "mm",
+                  "dp": 3
+                },
+                {
+                  "label": "G_RSS,min",
+                  "value": "Grss_min",
+                  "unit": "mm",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TF1P7",
+          "type": "numeric",
+          "vars": {
+            "B": {
+              "pick": [
+                10,
+                12,
+                14,
+                16,
+                18,
+                20
+              ]
+            },
+            "lo": {
+              "min": 0.02,
+              "max": 0.06,
+              "step": 0.01
+            },
+            "hi": {
+              "min": 0.12,
+              "max": 0.22,
+              "step": 0.02
+            },
+            "tMMC": {
+              "min": 0.08,
+              "max": 0.16,
+              "step": 0.02
+            },
+            "dep": {
+              "min": 0.03,
+              "max": 0.15,
+              "step": 0.01
+            }
+          },
+          "calc": {
+            "MMC": "B - lo",
+            "LMC": "B + hi",
+            "VC": "MMC - tMMC",
+            "Actual": "MMC + dep",
+            "Bonus": "Actual - MMC",
+            "tTotal": "tMMC + Bonus"
+          },
+          "ensure": [
+            "Actual < LMC - 0.01",
+            "VC > 0"
+          ],
+          "stem": "A clearance bolt hole is specified as $\\varnothing {{B:2}}^{+{{hi:2}}}_{-{{lo:2}}}\\text{ mm}$ with a GD&T Feature Control Frame calling for Position $\\varnothing {{tMMC:2}}\\ \\text{(M)}$ relative to datums A | B | C. An inspected hole measures ${{Actual:2}}\\text{ mm}$.",
+          "parts": [
+            {
+              "ask": "Find the hole MMC and its Virtual Condition (VC) in mm.",
+              "hint": "For a hole, $\\text{MMC} = H_{\\min}$ and $\\text{VC}_{\\text{hole}} = H_{\\min} - t_{\\text{MMC}}$.",
+              "work": "$\\text{MMC} = {{B:2}} - {{lo:2}} = {{MMC:2}}\\text{ mm}$; $\\text{VC} = {{MMC:2}} - {{tMMC:2}} = {{VC:2}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "MMC",
+                  "value": "MMC",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "VC",
+                  "value": "VC",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Calculate the bonus tolerance and total allowable positional tolerance for the inspected hole, in mm.",
+              "hint": "$t_{\\text{bonus}} = |\\text{Actual} - \\text{MMC}|$ and $t_{\\text{total}} = t_{\\text{MMC}} + t_{\\text{bonus}}$.",
+              "work": "$t_{\\text{bonus}} = {{Actual:2}} - {{MMC:2}} = {{Bonus:2}}\\text{ mm}$; $t_{\\text{total}} = {{tMMC:2}} + {{Bonus:2}} = {{tTotal:2}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "t_bonus",
+                  "value": "Bonus",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "t_total",
+                  "value": "tTotal",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TF1P8",
+          "type": "numeric",
+          "vars": {
+            "d": {
+              "pick": [
+                40,
+                50,
+                60,
+                75,
+                80,
+                100
+              ]
+            },
+            "T0": {
+              "pick": [
+                20,
+                22
+              ]
+            },
+            "Top": {
+              "min": 65,
+              "max": 120,
+              "step": 5
+            },
+            "a_hole": {
+              "pick": [
+                22.5,
+                23.0,
+                23.5
+              ]
+            },
+            "a_shaft": {
+              "pick": [
+                11.5,
+                11.7,
+                12.0
+              ]
+            }
+          },
+          "calc": {
+            "dT": "Top - T0",
+            "dC": "(a_hole - a_shaft) * 10^(-6) * d * dT"
+          },
+          "ensure": [
+            "dT >= 40",
+            "dC > 0.01"
+          ],
+          "stem": "A steel ball bearing outer ring ($\\alpha_{\\text{shaft}} = {{a_shaft:1}} \\times 10^{-6}\\ /{}^{\\circ}\\text{C}$, nominal OD ${{d}}\\text{ mm}$) is press-fitted into an aluminum housing ($\\alpha_{\\text{hole}} = {{a_hole:1}} \\times 10^{-6}\\ /{}^{\\circ}\\text{C}$) at ${{T0}}\\ {}^{\\circ}\\text{C}$. In service, the gearbox warms uniformly to ${{Top}}\\ {}^{\\circ}\\text{C}$.",
+          "parts": [
+            {
+              "ask": "Find the change in radial/diametral clearance $\\Delta C$ (reduction in interference) in mm.",
+              "hint": "$\\Delta C = (\\alpha_{\\text{hole}} - \\alpha_{\\text{shaft}})\\,d\\,\\Delta T$.",
+              "work": "$\\Delta T = {{Top}} - {{T0}} = {{dT}}\\ {}^{\\circ}\\text{C}$; $\\Delta C = ({{a_hole:1}} - {{a_shaft:1}}) \\times 10^{-6} \\times {{d}} \\times {{dT}} = {{dC:4}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "dC",
+                  "value": "dC",
+                  "unit": "mm",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "TF1T1",
+          "type": "recall",
+          "ask": "Interchangeability",
+          "reveal": "The ability to assemble any finished mating part drawn randomly from a batch with any mating counterpart without hand-fitting or rework, while meeting functional requirements."
+        },
+        {
+          "id": "TF1T2",
+          "type": "recall",
+          "ask": "Nominal size vs. Basic size",
+          "reveal": "Nominal size is a rounded identification name (e.g., 1/2 in Schedule 40 pipe with actual OD 0.840 in). Basic size ($B$ or $D$) is the exact theoretical size (the zero line) from which deviations establish size limits."
+        },
+        {
+          "id": "TF1T3",
+          "type": "recall",
+          "ask": "Fundamental deviation",
+          "reveal": "Whichever of the two deviations (upper or lower) lies closest to the zero line; it sets the position of the tolerance zone relative to the basic size."
+        },
+        {
+          "id": "TF1T4",
+          "type": "recall",
+          "ask": "Unilateral tolerance vs. Bilateral tolerance",
+          "reveal": "Unilateral permits variation in one direction only from basic size (one deviation is zero, preserving MMC if widened). Bilateral permits variation in both directions (equally or unequally)."
+        },
+        {
+          "id": "TF1T5",
+          "type": "recall",
+          "ask": "Maximum Material Condition (MMC) and Least Material Condition (LMC)",
+          "reveal": "MMC is the size limit with the most material ($H_{\\min}$ for a hole, $S_{\\max}$ for a shaft). LMC is the size limit with the least material ($H_{\\max}$ for a hole, $S_{\\min}$ for a shaft)."
+        },
+        {
+          "id": "TF1T6",
+          "type": "recall",
+          "ask": "Selective assembly",
+          "reveal": "Machining parts to wider, cheaper tolerances, measuring and sorting them into graded size bins, and mating bin-for-bin to achieve tight clearances at lower cost (trading away field interchangeability)."
+        },
+        {
+          "id": "TF1T7",
+          "type": "recall",
+          "ask": "Hole-basis system (H) vs. Shaft-basis system (h)",
+          "reveal": "Hole-basis fixes the hole lower deviation at zero ($EI = 0$, $H_{\\min} = B$) and varies shafts. Shaft-basis fixes the shaft upper deviation at zero ($es = 0$, $S_{\\max} = B$) and varies holes."
+        },
+        {
+          "id": "TF1T8",
+          "type": "recall",
+          "ask": "ANSI/ASME B4.1 fit categories (RC, LC, LT, LN, FN)",
+          "reveal": "RC = Running/Sliding clearance, LC = Locational Clearance, LT = Locational Transition, LN = Locational Interference, and FN = Force and Shrink (heavy interference)."
+        },
+        {
+          "id": "TF1T9",
+          "type": "recall",
+          "ask": "ASME Y14.5 Rule #1 (Envelope Principle)",
+          "reveal": "Where only a size tolerance is specified on a regular feature of size, perfect form is required at Maximum Material Condition (MMC); form error is allowed only as the actual size departs toward LMC."
+        },
+        {
+          "id": "TF1T10",
+          "type": "recall",
+          "ask": "Circular runout vs. Total runout",
+          "reveal": "Circular runout is the dial-indicator Full Indicator Movement (FIM) at each individual circular cross-section during one $360^{\\circ}$ rotation about a datum axis; total runout is simultaneous FIM across the entire length as the indicator traverses axially."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "TF1C1",
+          "type": "recall",
+          "ask": "Why is unilateral tolerancing preferred over bilateral tolerancing for interchangeable mating fits?",
+          "reveal": "Changing the tolerance width on a unilateral dimension keeps the MMC limit fixed, so the assembly allowance does not shift and existing GO limit gauges remain valid."
+        },
+        {
+          "id": "TF1C2",
+          "type": "recall",
+          "ask": "How do you distinguish clearance, transition, and interference fits from the signs of $A = H_{\\max} - S_{\\min}$ and $B = H_{\\min} - S_{\\max}$?",
+          "reveal": "Both $\\ge 0$ means clearance fit; $A > 0$ and $B < 0$ means transition fit (zones overlap, intentional precision centering, not a defect); both $< 0$ means interference fit."
+        },
+        {
+          "id": "TF1C3",
+          "type": "recall",
+          "ask": "Why does the hole-basis system (H) dominate machine shops, and when is the shaft-basis system (h) preferred instead?",
+          "reveal": "Holes rely on fixed-size tools (drills, reamers, broaches) and fixed plug gauges, while shafts are easily turned or ground to any size. Shaft-basis is preferred when mounting several hubs with different fits onto commercial cold-drawn bar stock."
+        },
+        {
+          "id": "TF1C4",
+          "type": "recall",
+          "ask": "In ISO 286 callout $\\varnothing 50\\ \\text{H7/g6}$, which part is the hole, which has the tighter tolerance, and which five letters are omitted from ISO 286?",
+          "reveal": "Uppercase H7 is the hole ($EI = 0$); lowercase g6 is the shaft with the tighter tolerance (IT6 is narrower than IT7). Letters I, L, O, Q, and W are omitted to avoid confusion with digits or symbols."
+        },
+        {
+          "id": "TF1C5",
+          "type": "recall",
+          "ask": "How do Unified thread classes 1A/1B, 2A/2B, and 3A/3B differ in feature type and allowance?",
+          "reveal": "A is external (bolt) and B is internal (nut). Class 1A/1B has the largest allowance (loose, quick assembly); Class 2A/2B is standard commercial with moderate positive allowance on 2A (room for plating); Class 3A/3B is tightest with zero allowance."
+        },
+        {
+          "id": "TF1C6",
+          "type": "recall",
+          "ask": "What happens to a steel bearing outer ring press-fitted into an aluminum housing when the gearbox warms up in service?",
+          "reveal": "Because $\\alpha_{\\text{Al}} \\approx 23 \\times 10^{-6}\\ /{}^{\\circ}\\text{C}$ is roughly twice $\\alpha_{\\text{steel}} \\approx 11.7 \\times 10^{-6}\\ /{}^{\\circ}\\text{C}$, the aluminum bore expands faster than the steel ring, increasing clearance (reducing interference) and risking ring spin if cold interference was too small."
+        },
+        {
+          "id": "TF1C7",
+          "type": "recall",
+          "ask": "Why is baseline (datum) dimensioning preferred over chain (point-to-point) dimensioning, and how does machining cost scale as tolerance tightens?",
+          "reveal": "Baseline dimensioning references every feature to one common datum to prevent tolerance stack-up across steps. Machining cost rises sharply (roughly hyperbolically) as tolerance approaches zero, and surface roughness $R_a$ should stay around 5% to 10% of the IT width."
+        },
+        {
+          "id": "TF1C8",
+          "type": "recall",
+          "ask": "Which GD&T categories never use a datum, and which always require a datum?",
+          "reveal": "Form tolerances (straightness, flatness, circularity, cylindricity) never use a datum because they control a feature relative to itself. Orientation, Location, and Runout always require a datum (Profile is optional)."
+        }
+      ]
+    }
+  ]
+}

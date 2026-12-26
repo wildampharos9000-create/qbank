@@ -1,0 +1,820 @@
+{
+  "id": "ctrl-frequency-domain-analysis-bode",
+  "title": "Frequency-Domain Analysis - Bode Plots, Nyquist Stability, and State-Space Control",
+  "lesson": "Frequency-Domain Analysis - Bode Plots, Nyquist Stability, and State-Space Control",
+  "subject": "Instrumentation and Control",
+  "reviewer": "Frequency-Domain Analysis - Bode Plots, Nyquist Stability, and State-Space Control - Reviewer",
+  "solvingGuide": "## Spot it\n- Bode plot slopes/corners -> System Type $N$, static error constants ($K_p, K_v, K_a$), and quadratic $\\zeta$.\n- Canonical 2nd-order specs -> $M_r$, $\\omega_r$, $\\omega_{BW}$ from $(\\zeta, \\omega_n)$ or reverse.\n- Unstable open-loop poles ($P > 0$) or pure delay $e^{-Ls}$ -> Nyquist $Z = N + P$ and $L_{\\max}$.\n- Simultaneous $K_v$ and $PM$ specs -> Bode phase-lead or phase-lag compensator.\n- Non-canonical $(A, B, C)$ pole placement or state estimation -> Ackermann $K$, pre-gain $\\bar{N}$, and observer $L$.\n\n## 3-Minute Steps\n1. **Bode ID:** Initial slope $-20N\\text{ dB/dec}$ gives Type $N$; height at $\\omega = 1\\text{ rad/s}$ gives $20\\log_{10} K_{\\text{Bode}}$; quadratic bump at $\\omega_n$ gives $\\zeta = \\frac{1}{2}\\cdot 10^{-\\Delta M_{\\text{dB}}/20}$.\n2. **Closed-loop specs:** Check $\\zeta < 0.707$ for $M_r = 1/(2\\zeta\\sqrt{1-\\zeta^2})$ and $\\omega_r = \\omega_n\\sqrt{1-2\\zeta^2}$; reverse from $M_r$ by solving $u^2 - u + 1/(4M_r^2) = 0$ for $u = \\zeta^2 < 0.5$.\n3. **Nyquist & delay:** Count open-loop RHP poles $P$ (exclude $j\\omega$-axis) and net CW encirclements $N$ (CCW is negative); stable iff $Z = N + P = 0$. For $e^{-Ls}$, convert $PM_0$ to radians and compute $L_{\\max} = PM_0(\\text{rad})/\\omega_{gc}$.\n4. **Lead/lag:** Lead adds $\\phi_m = PM_{\\text{spec}} - PM_{\\text{un}} + (5^\\circ\\text{ to }12^\\circ)$ with $\\alpha = (1+\\sin\\phi_m)/(1-\\sin\\phi_m)$ and places $\\omega_m$ where $|G(j\\omega_m)| = 1/\\sqrt{\\alpha}$. Lag sets $\\omega_z = 0.1\\,\\omega_{gc,\\text{new}}$ and $\\omega_p = \\omega_z/\\beta$.\n5. **State-space:** Verify $\\det(\\mathcal{C}) \\ne 0$ or $\\det(\\mathcal{O}) \\ne 0$, evaluate $\\alpha(A) = A^n + \\dots + \\alpha_0 I$, then $K = (\\text{bottom row of }\\mathcal{C}^{-1})\\alpha_c(A)$, $\\bar{N} = -1/[C(A-BK)^{-1}B]$, and $L = \\alpha_e(A)(\\text{last column of }\\mathcal{O}^{-1})$.\n\n## Traps\n- Type 2 $0\\text{ dB}$ intercept is $\\sqrt{K_a}$, not $K_a$ (read $K_a$ at $\\omega = 1\\text{ rad/s}$).\n- Never plug $M_r$ in dB directly into $1/(2\\zeta\\sqrt{1-\\zeta^2})$; convert to a linear ratio first.\n- Always convert $PM_0$ to radians before dividing by $\\omega_{gc}$ to get $L_{\\max}$.\n- Never forget $I$ on $\\alpha_0 I$ in Ackermann's formula, and never expect $u = -K\\mathbf{x} + r$ to give zero step error without $\\bar{N}$ or integral action.\n\n## Sanity check\n- For $0.3 \\le \\zeta \\le 0.7$, verify $\\omega_r < \\omega_n < \\omega_{BW} \\le 1.45\\,\\omega_n$.\n- For phase-lead, verify $\\omega_z < \\omega_m < \\omega_p$ and $\\omega_m = \\sqrt{\\omega_z \\omega_p}$.\n- For $2 \\times 2$ Ackermann, check $-\\text{trace}(A-BK) = \\alpha_1$ and $\\det(A-BK) = \\alpha_0$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "FDF1",
+          "type": "recall",
+          "ask": "Low-frequency Bode magnitude asymptote for a Type $N$ unity-feedback plant ($\\omega \\ll$ lowest corner)",
+          "reveal": "$$|G(j\\omega)|_{\\text{dB}} \\approx 20\\log_{10} K_{\\text{Bode}} - 20N\\log_{10}\\omega$$ where $K_{\\text{Bode}} = K_p$ ($N=0$), $K_v$ ($N=1$), or $K_a$ ($N=2$)."
+        },
+        {
+          "id": "FDF2",
+          "type": "recall",
+          "ask": "Exact Bode magnitude bump $\\Delta M_{\\text{dB}}$ and damping ratio $\\zeta$ for a quadratic pole pair evaluated at $\\omega = \\omega_n$",
+          "reveal": "$$\\Delta M_{\\text{dB}} = -20\\log_{10}(2\\zeta) \\iff \\zeta = \\frac{1}{2}\\cdot 10^{-\\Delta M_{\\text{dB}}/20}$$ (phase is $-90^\\circ$ at $\\omega = \\omega_n$)."
+        },
+        {
+          "id": "FDF3",
+          "type": "recall",
+          "ask": "Closed-loop resonant peak $M_r$ and resonant frequency $\\omega_r$ for a canonical second-order system ($\\zeta < 0.707$)",
+          "reveal": "$$M_r = \\frac{1}{2\\zeta\\sqrt{1 - \\zeta^2}}, \\qquad \\omega_r = \\omega_n\\sqrt{1 - 2\\zeta^2}$$ (for $\\zeta \\ge 0.707$, $M_r = 1$ or $0\\text{ dB}$ at $\\omega_r = 0$)."
+        },
+        {
+          "id": "FDF4",
+          "type": "recall",
+          "ask": "Closed-loop $-3\\text{ dB}$ bandwidth $\\omega_{BW}$ of a canonical second-order system in terms of $\\omega_n$ and $\\zeta$",
+          "reveal": "$$\\omega_{BW} = \\omega_n\\sqrt{(1 - 2\\zeta^2) + \\sqrt{4\\zeta^4 - 4\\zeta^2 + 2}}$$ in $\\text{rad/s}$."
+        },
+        {
+          "id": "FDF5",
+          "type": "recall",
+          "ask": "Sensitivity $S(s)$, complementary sensitivity $T(s)$, and their fundamental algebraic identity",
+          "reveal": "$$S(s) = \\frac{1}{1 + L(s)}, \\qquad T(s) = \\frac{L(s)}{1 + L(s)}, \\qquad S(j\\omega) + T(j\\omega) = 1$$"
+        },
+        {
+          "id": "FDF6",
+          "type": "recall",
+          "ask": "Nyquist stability criterion relating closed-loop RHP poles $Z$, encirclements $N$, and open-loop RHP poles $P$",
+          "reveal": "$$Z = N + P$$ Closed-loop stability requires $Z = 0$, so $N = -P$ ($P$ counterclockwise encirclements of $-1 + j0$, where $N > 0$ is clockwise)."
+        },
+        {
+          "id": "FDF7",
+          "type": "recall",
+          "ask": "Maximum tolerable pure dead time $L_{\\max}$ for a loop with un-delayed phase margin $PM_0$ and gain crossover $\\omega_{gc}$",
+          "reveal": "$$L_{\\max} = \\frac{PM_0\\text{ (rad)}}{\\omega_{gc}}$$ in seconds ($PM_0$ must be in radians, $\\text{deg}\\times\\pi/180$)."
+        },
+        {
+          "id": "FDF8",
+          "type": "recall",
+          "ask": "Phase-lead compensator ($\\alpha > 1$) transfer function, maximum phase lead $\\phi_m$, peak frequency $\\omega_m$, and magnitude boost at $\\omega_m$",
+          "reveal": "$$G_c(s) = \\frac{1 + \\alpha T s}{1 + T s}, \\quad \\sin\\phi_m = \\frac{\\alpha - 1}{\\alpha + 1}, \\quad \\omega_m = \\frac{1}{T\\sqrt{\\alpha}} = \\sqrt{\\omega_z\\omega_p}$$ Magnitude boost at $\\omega_m$ is $+10\\log_{10}\\alpha\\text{ dB}$ (ratio $\\sqrt{\\alpha}$)."
+        },
+        {
+          "id": "FDF9",
+          "type": "recall",
+          "ask": "Phase-lag compensator ($\\beta > 1$) transfer function and standard Bode zero/pole placement rules",
+          "reveal": "$$G_c(s) = \\frac{1 + T s}{1 + \\beta T s}, \\qquad \\omega_z = \\frac{1}{T} = 0.1\\,\\omega_{gc,\\text{new}}, \\qquad \\omega_p = \\frac{1}{\\beta T} = \\frac{\\omega_z}{\\beta}$$ High-frequency attenuation is $-20\\log_{10}\\beta\\text{ dB}$."
+        },
+        {
+          "id": "FDF10",
+          "type": "recall",
+          "ask": "Transformed state-space matrices $(\\bar{A}, \\bar{B}, \\bar{C})$ under similarity transformation $\\mathbf{x} = P\\bar{\\mathbf{x}}$",
+          "reveal": "$$\\bar{A} = P^{-1}AP, \\qquad \\bar{B} = P^{-1}B, \\qquad \\bar{C} = CP$$ (eigenvalues, $G(s)$, and controllability/observability ranks remain invariant)."
+        },
+        {
+          "id": "FDF11",
+          "type": "recall",
+          "ask": "Ackermann's formula for full-state feedback gain $K$ (in $u = -K\\mathbf{x}$) and DC reference pre-gain $\\bar{N}$ (in $u = -K\\mathbf{x} + \\bar{N}r$)",
+          "reveal": "$$K = \\begin{bmatrix}0 & \\dots & 0 & 1\\end{bmatrix}\\mathcal{C}^{-1}\\alpha_c(A), \\qquad \\bar{N} = -\\frac{1}{C(A - BK)^{-1}B}$$"
+        },
+        {
+          "id": "FDF12",
+          "type": "recall",
+          "ask": "Full-order Luenberger observer equation, error dynamics, and Ackermann's observer gain formula $L$",
+          "reveal": "$$\\dot{\\hat{\\mathbf{x}}} = (A - LC)\\hat{\\mathbf{x}} + Bu + Ly, \\qquad \\dot{\\mathbf{e}} = (A - LC)\\mathbf{e}, \\qquad L = \\alpha_e(A)\\,\\mathcal{O}^{-1}\\begin{bmatrix}0 & \\dots & 0 & 1\\end{bmatrix}^T$$"
+        },
+        {
+          "id": "FDF13",
+          "type": "recall",
+          "ask": "LQR quadratic cost function $J$, optimal gain $K$, and guaranteed full-state stability margins",
+          "reveal": "$$J = \\int_0^\\infty (\\mathbf{x}^T Q \\mathbf{x} + \\mathbf{u}^T R \\mathbf{u})\\,dt, \\qquad K = R^{-1}B^T P$$ Full-state LQR guarantees upward $GM = \\infty$ (downward $GM = 0.5$ or $-6\\text{ dB}$) and $PM \\ge 60^\\circ$."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "FDP1",
+          "type": "numeric",
+          "vars": {
+            "M1": {
+              "min": 14,
+              "max": 26,
+              "step": 2
+            },
+            "w1": {
+              "pick": [
+                1.5,
+                2,
+                2.5,
+                3,
+                4,
+                5
+              ]
+            },
+            "w2": {
+              "pick": [
+                15,
+                20,
+                25,
+                30,
+                40
+              ]
+            },
+            "dM": {
+              "min": 3.0,
+              "max": 10.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "Kv": "10^(M1/20)",
+            "zeta": "0.5 * 10^(-dM/20)",
+            "mag_w2": "Kv / (w2 * sqrt(1 + (w2/w1)^2) * (2*zeta))",
+            "mag_w2_dB": "20 * ln(mag_w2) / ln(10)",
+            "phase_w2": "-90 - atan(w2/w1)*180/pi - 90",
+            "Mr": "1 / (2 * zeta * sqrt(1 - zeta^2))",
+            "wr": "w2 * sqrt(1 - 2 * zeta^2)"
+          },
+          "ensure": [
+            "w2 / w1 >= 4",
+            "zeta > 0.1",
+            "zeta < 0.45",
+            "mag_w2_dB < 0"
+          ],
+          "stem": "A swept-sine test on a minimum-phase unity-feedback Type 1 actuator gives an initial $-20\\text{ dB/dec}$ asymptote passing through $+{{M1:1}}\\text{ dB}$ at $\\omega = 1\\text{ rad/s}$, a real pole corner at $\\omega_1 = {{w1:1}}\\text{ rad/s}$ ($-20$ to $-40\\text{ dB/dec}$), and a quadratic pole corner at $\\omega_n = {{w2}}\\text{ rad/s}$ ($-40$ to $-80\\text{ dB/dec}$) whose exact curve sits $+{{dM:1}}\\text{ dB}$ above the corner at $\\omega_n$.",
+          "parts": [
+            {
+              "ask": "Find the velocity error constant $K_v$ (in $\\text{s}^{-1}$) and the quadratic damping ratio $\\zeta$.",
+              "hint": "$K_v = 10^{M_1/20}$ and $\\zeta = 0.5\\cdot 10^{-\\Delta M/20}$.",
+              "work": "$K_v = 10^{{{M1:1}}/20} = {{Kv:2}}\\text{ s}^{-1}$; $\\zeta = 0.5\\cdot 10^{-{{dM:1}}/20} = {{zeta:3}}$.",
+              "answers": [
+                {
+                  "label": "Kv",
+                  "value": "Kv",
+                  "unit": "s^-1",
+                  "dp": 2
+                },
+                {
+                  "label": "zeta",
+                  "value": "zeta",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the exact magnitude $|G(j\\omega_n)|_{\\text{dB}}$ (in dB) and exact phase $\\angle G(j\\omega_n)$ (in degrees) at $\\omega = {{w2}}\\text{ rad/s}$.",
+              "hint": "At $\\omega = \\omega_n$, the quadratic denominator magnitude is $2\\zeta$ and its phase is $-90^\\circ$.",
+              "work": "$|G(j{{w2}})| = \\frac{{{Kv:2}}}{{{w2}}\\sqrt{1+({{w2}}/{{w1:1}})^2}(2\\cdot{{zeta:3}})} = {{mag_w2:4}} \\implies {{mag_w2_dB:2}}\\text{ dB}$; $\\angle G(j{{w2}}) = -90^\\circ - \\tan^{-1}({{w2}}/{{w1:1}}) - 90^\\circ = {{phase_w2:2}}^\\circ$.",
+              "answers": [
+                {
+                  "label": "|G| dB",
+                  "value": "mag_w2_dB",
+                  "unit": "dB",
+                  "dp": 2,
+                  "neg": true
+                },
+                {
+                  "label": "Phase",
+                  "value": "phase_w2",
+                  "unit": "deg",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the quadratic factor's true resonant peak $M_r$ (linear ratio) and resonant frequency $\\omega_r$ (in rad/s).",
+              "hint": "$M_r = 1/(2\\zeta\\sqrt{1-\\zeta^2})$ and $\\omega_r = \\omega_n\\sqrt{1-2\\zeta^2}$.",
+              "work": "$M_r = \\frac{1}{2({{zeta:3}})\\sqrt{1-{{zeta:3}}^2}} = {{Mr:3}}$; $\\omega_r = {{w2}}\\sqrt{1-2({{zeta:3}})^2} = {{wr:2}}\\text{ rad/s}$.",
+              "answers": [
+                {
+                  "label": "Mr",
+                  "value": "Mr",
+                  "unit": "",
+                  "dp": 3
+                },
+                {
+                  "label": "wr",
+                  "value": "wr",
+                  "unit": "rad/s",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FDP2",
+          "type": "numeric",
+          "vars": {
+            "wn": {
+              "min": 6,
+              "max": 24,
+              "step": 2
+            },
+            "zeta": {
+              "min": 0.2,
+              "max": 0.55,
+              "step": 0.05
+            }
+          },
+          "calc": {
+            "Mr": "1 / (2 * zeta * sqrt(1 - zeta^2))",
+            "Mr_dB": "20 * ln(Mr) / ln(10)",
+            "wr": "wn * sqrt(1 - 2 * zeta^2)",
+            "wBW": "wn * sqrt((1 - 2*zeta^2) + sqrt(4*zeta^4 - 4*zeta^2 + 2))",
+            "OS": "100 * exp(-pi * zeta / sqrt(1 - zeta^2))",
+            "ts": "4 / (zeta * wn)"
+          },
+          "ensure": [
+            "Mr > 1.05",
+            "wr > 1",
+            "wBW > wn"
+          ],
+          "stem": "A unity-feedback servo positioning loop has a canonical second-order closed-loop transfer function with natural frequency $\\omega_n = {{wn}}\\text{ rad/s}$ and damping ratio $\\zeta = {{zeta:2}}$.",
+          "parts": [
+            {
+              "ask": "Compute the closed-loop resonant peak $M_r$ (linear ratio) and resonant frequency $\\omega_r$ (in rad/s).",
+              "hint": "Since $\\zeta < 0.707$, use $M_r = 1/(2\\zeta\\sqrt{1-\\zeta^2})$ and $\\omega_r = \\omega_n\\sqrt{1-2\\zeta^2}$.",
+              "work": "$M_r = \\frac{1}{2({{zeta:2}})\\sqrt{1-{{zeta:2}}^2}} = {{Mr:3}}$ ($+{{Mr_dB:2}}\\text{ dB}$); $\\omega_r = {{wn}}\\sqrt{1-2({{zeta:2}})^2} = {{wr:2}}\\text{ rad/s}$.",
+              "answers": [
+                {
+                  "label": "Mr",
+                  "value": "Mr",
+                  "unit": "",
+                  "dp": 3
+                },
+                {
+                  "label": "wr",
+                  "value": "wr",
+                  "unit": "rad/s",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Compute the closed-loop $-3\\text{ dB}$ bandwidth $\\omega_{BW}$ (in rad/s).",
+              "hint": "$\\omega_{BW} = \\omega_n\\sqrt{(1-2\\zeta^2) + \\sqrt{4\\zeta^4 - 4\\zeta^2 + 2}}$.",
+              "work": "$\\omega_{BW} = {{wn}}\\sqrt{(1 - 2({{zeta:2}})^2) + \\sqrt{4({{zeta:2}})^4 - 4({{zeta:2}})^2 + 2}} = {{wBW:2}}\\text{ rad/s}$.",
+              "answers": [
+                {
+                  "label": "wBW",
+                  "value": "wBW",
+                  "unit": "rad/s",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Compute the step percent overshoot $\\%OS$ and $2\\%$ settling time $t_s$ (in s).",
+              "hint": "$\\%OS = 100\\exp(-\\pi\\zeta/\\sqrt{1-\\zeta^2})$ and $t_s(2\\%) = 4/(\\zeta\\omega_n)$.",
+              "work": "$\\%OS = 100\\exp(-\\pi({{zeta:2}})/\\sqrt{1-{{zeta:2}}^2}) = {{OS:1}}\\%$; $t_s = 4/(({{zeta:2}})({{wn}})) = {{ts:2}}\\text{ s}$.",
+              "answers": [
+                {
+                  "label": "%OS",
+                  "value": "OS",
+                  "unit": "%",
+                  "dp": 1
+                },
+                {
+                  "label": "ts",
+                  "value": "ts",
+                  "unit": "s",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FDP3",
+          "type": "numeric",
+          "vars": {
+            "Mr": {
+              "min": 1.15,
+              "max": 1.8,
+              "step": 0.05
+            },
+            "wBW": {
+              "min": 8,
+              "max": 24,
+              "step": 2
+            }
+          },
+          "calc": {
+            "u": "(1 - sqrt(1 - 1/(Mr^2))) / 2",
+            "zeta": "sqrt(u)",
+            "ratio": "sqrt((1 - 2*u) + sqrt(4*u^2 - 4*u + 2))",
+            "wn": "wBW / ratio",
+            "ts": "4 / (zeta * wn)"
+          },
+          "ensure": [
+            "zeta > 0.25",
+            "zeta < 0.65",
+            "wn > 3"
+          ],
+          "stem": "A canonical unity-feedback second-order servo loop must be redesigned to meet a closed-loop resonant peak $M_r = {{Mr:2}}$ and a $-3\\text{ dB}$ bandwidth $\\omega_{BW} = {{wBW}}\\text{ rad/s}$.",
+          "parts": [
+            {
+              "ask": "Find the required damping ratio $\\zeta$.",
+              "hint": "Solve $u^2 - u + 1/(4M_r^2) = 0$ for $u = \\zeta^2 < 0.5$, then take $\\zeta = \\sqrt{u}$.",
+              "work": "$u = \\frac{1 - \\sqrt{1 - 1/{{Mr:2}}^2}}{2} = {{u:4}} \\implies \\zeta = \\sqrt{{{u:4}}} = {{zeta:3}}$.",
+              "answers": [
+                {
+                  "label": "zeta",
+                  "value": "zeta",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the required natural frequency $\\omega_n$ (in rad/s) and the resulting $2\\%$ settling time $t_s$ (in s).",
+              "hint": "Compute $\\omega_{BW}/\\omega_n$ from $\\zeta^2$, divide $\\omega_{BW}$ by that ratio, then use $t_s = 4/(\\zeta\\omega_n)$.",
+              "work": "$\\omega_{BW}/\\omega_n = {{ratio:3}} \\implies \\omega_n = {{wBW}}/{{ratio:3}} = {{wn:2}}\\text{ rad/s}$; $t_s = 4/(({{zeta:3}})({{wn:2}})) = {{ts:2}}\\text{ s}$.",
+              "answers": [
+                {
+                  "label": "wn",
+                  "value": "wn",
+                  "unit": "rad/s",
+                  "dp": 2
+                },
+                {
+                  "label": "ts",
+                  "value": "ts",
+                  "unit": "s",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FDP4",
+          "type": "numeric",
+          "vars": {
+            "K": {
+              "min": 2.0,
+              "max": 8.0,
+              "step": 0.5
+            },
+            "a": {
+              "pick": [
+                0.5,
+                1.0,
+                1.5,
+                2.0,
+                2.5
+              ]
+            }
+          },
+          "calc": {
+            "wgc": "sqrt(K^2 - a^2)",
+            "PM0_rad": "pi - atan(wgc / a)",
+            "PM0_deg": "PM0_rad * 180 / pi",
+            "Lmax": "PM0_rad / wgc"
+          },
+          "ensure": [
+            "K > a * 1.4",
+            "wgc > 0.5",
+            "Lmax > 0.1"
+          ],
+          "stem": "A thermal heat-exchanger loop with pipe transport delay has open-loop transfer function $L(s) = \\frac{{{K:1}}e^{-Ls}}{s + {{a:1}}}$ under unity negative feedback.",
+          "parts": [
+            {
+              "ask": "Find the gain crossover frequency $\\omega_{gc}$ (in rad/s).",
+              "hint": "Since $|e^{-j\\omega L}| = 1$, solve ${{K:1}}/\\sqrt{\\omega_{gc}^2 + {{a:1}}^2} = 1$.",
+              "work": "$\\omega_{gc} = \\sqrt{{{K:1}}^2 - {{a:1}}^2} = {{wgc:3}}\\text{ rad/s}$.",
+              "answers": [
+                {
+                  "label": "wgc",
+                  "value": "wgc",
+                  "unit": "rad/s",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the un-delayed phase margin $PM_0$ (in degrees) and the exact maximum tolerable dead time $L_{\\max}$ (in s).",
+              "hint": "$PM_0 = 180^\\circ - \\tan^{-1}(\\omega_{gc}/a)$, then convert $PM_0$ to radians and divide by $\\omega_{gc}$.",
+              "work": "$PM_0 = 180^\\circ - \\tan^{-1}({{wgc:3}}/{{a:1}}) = {{PM0_deg:1}}^\\circ$ (${{PM0_rad:3}}\\text{ rad}$); $L_{\\max} = {{PM0_rad:3}}/{{wgc:3}} = {{Lmax:3}}\\text{ s}$.",
+              "answers": [
+                {
+                  "label": "PM0",
+                  "value": "PM0_deg",
+                  "unit": "deg",
+                  "dp": 1
+                },
+                {
+                  "label": "Lmax",
+                  "value": "Lmax",
+                  "unit": "s",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FDP5",
+          "type": "numeric",
+          "vars": {
+            "p": {
+              "pick": [
+                1.5,
+                2.0,
+                2.5,
+                3.0,
+                4.0
+              ]
+            },
+            "Kv": {
+              "min": 12,
+              "max": 28,
+              "step": 2
+            },
+            "PMspec": {
+              "pick": [
+                45,
+                50,
+                55
+              ]
+            },
+            "safety": {
+              "pick": [
+                5,
+                6,
+                8
+              ]
+            }
+          },
+          "calc": {
+            "K": "Kv * p",
+            "wgc_un": "sqrt((-p^2 + sqrt(p^4 + 4*K^2)) / 2)",
+            "PM_un": "90 - atan(wgc_un / p) * 180 / pi",
+            "phim": "round(PMspec - PM_un + safety, 1)",
+            "alpha": "(1 + sind(phim)) / (1 - sind(phim))",
+            "wm": "sqrt((-p^2 + sqrt(p^4 + 4*K^2*alpha)) / 2)",
+            "T": "1 / (wm * sqrt(alpha))",
+            "wz": "1 / (alpha * T)",
+            "wp": "1 / T"
+          },
+          "ensure": [
+            "PM_un > 8",
+            "PM_un < PMspec - 15",
+            "phim >= 20",
+            "phim <= 58",
+            "alpha <= 13"
+          ],
+          "stem": "A unity-feedback motor positioning plant $G(s) = \\frac{K}{s(s + {{p:1}})}$ requires a velocity error constant $K_v = {{Kv}}\\text{ s}^{-1}$ and phase margin $PM \\ge {{PMspec}}^\\circ$ using a unity-DC-gain phase-lead compensator $G_c(s) = \\frac{1 + \\alpha T s}{1 + T s}$ with a ${{safety}}^\\circ$ safety margin (round $\\phi_m$ to 1 decimal place).",
+          "parts": [
+            {
+              "ask": "Find the required open-loop gain $K$ and the uncompensated phase margin $PM_{\\text{un}}$ (in degrees).",
+              "hint": "$K_v = K/p$, solve $\\omega^4 + p^2\\omega^2 - K^2 = 0$ for $\\omega_{gc,\\text{un}}$, then $PM_{\\text{un}} = 90^\\circ - \\tan^{-1}(\\omega_{gc,\\text{un}}/p)$.",
+              "work": "$K = ({{Kv}})({{p:1}}) = {{K:1}}$; $\\omega_{gc,\\text{un}} = {{wgc_un:3}}\\text{ rad/s}$; $PM_{\\text{un}} = 90^\\circ - \\tan^{-1}({{wgc_un:3}}/{{p:1}}) = {{PM_un:2}}^\\circ$.",
+              "answers": [
+                {
+                  "label": "K",
+                  "value": "K",
+                  "unit": "",
+                  "dp": 1
+                },
+                {
+                  "label": "PM_un",
+                  "value": "PM_un",
+                  "unit": "deg",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Compute the lead ratio $\\alpha$ and the new gain crossover frequency $\\omega_m$ (in rad/s).",
+              "hint": "$\\phi_m = PM_{\\text{spec}} - PM_{\\text{un}} + {{safety}}^\\circ$, $\\alpha = (1+\\sin\\phi_m)/(1-\\sin\\phi_m)$, and solve $|G(j\\omega_m)| = 1/\\sqrt{\\alpha}$.",
+              "work": "$\\phi_m = {{phim:1}}^\\circ \\implies \\alpha = {{alpha:3}}$; solving $\\omega_m^4 + {{p:1}}^2\\omega_m^2 - {{K:1}}^2({{alpha:3}}) = 0$ gives $\\omega_m = {{wm:3}}\\text{ rad/s}$.",
+              "answers": [
+                {
+                  "label": "alpha",
+                  "value": "alpha",
+                  "unit": "",
+                  "dp": 3
+                },
+                {
+                  "label": "wm",
+                  "value": "wm",
+                  "unit": "rad/s",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the compensator zero frequency $\\omega_z$ (in rad/s) and pole frequency $\\omega_p$ (in rad/s).",
+              "hint": "$T = 1/(\\omega_m\\sqrt{\\alpha})$, $\\omega_z = 1/(\\alpha T)$, and $\\omega_p = 1/T$.",
+              "work": "$T = {{T:5}}\\text{ s} \\implies \\omega_z = {{wz:2}}\\text{ rad/s}$ and $\\omega_p = {{wp:2}}\\text{ rad/s}$.",
+              "answers": [
+                {
+                  "label": "wz",
+                  "value": "wz",
+                  "unit": "rad/s",
+                  "dp": 2
+                },
+                {
+                  "label": "wp",
+                  "value": "wp",
+                  "unit": "rad/s",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FDP6",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "pick": [
+                1,
+                2,
+                3
+              ]
+            },
+            "b": {
+              "pick": [
+                2,
+                3,
+                4
+              ]
+            },
+            "c": {
+              "pick": [
+                2,
+                3,
+                4,
+                5
+              ]
+            },
+            "sigma": {
+              "pick": [
+                3,
+                4,
+                5
+              ]
+            },
+            "wd": {
+              "pick": [
+                3,
+                4,
+                5,
+                6
+              ]
+            }
+          },
+          "calc": {
+            "detC": "a - b - c",
+            "a1": "2 * sigma",
+            "a0": "sigma^2 + wd^2",
+            "p11": "a^2 - a1*a + a0",
+            "p12": "b * (a1 - a - c)",
+            "p22": "c^2 - a1*c + a0",
+            "k1": "-p11 / detC",
+            "k2": "(-p12 + p22) / detC",
+            "yss": "(b + c) / a0",
+            "Nbar": "a0 / (b + c)"
+          },
+          "ensure": [
+            "abs(detC) >= 2",
+            "abs(k1) >= 0.5",
+            "abs(k2) >= 0.5"
+          ],
+          "stem": "A two-state plant has $A = \\begin{bmatrix}-{{a}} & {{b}} \\\\ 0 & -{{c}}\\end{bmatrix}$, $B = \\begin{bmatrix}1 \\\\ 1\\end{bmatrix}$, and $C = \\begin{bmatrix}1 & 0\\end{bmatrix}$. Closed-loop poles are to be placed at $s = -{{sigma}} \\pm j{{wd}}$ via $u = -K\\mathbf{x} + \\bar{N}r$.",
+          "parts": [
+            {
+              "ask": "Use Ackermann's formula to find the state-feedback gains $k_1$ and $k_2$ in $K = [k_1, k_2]$.",
+              "hint": "$\\mathcal{C} = [B \\;\\; AB]$, $\\alpha_c(s) = s^2 + 2\\sigma s + (\\sigma^2 + \\omega_d^2)$, and $K = [0 \\;\\; 1]\\mathcal{C}^{-1}\\alpha_c(A)$.",
+              "work": "$\\det(\\mathcal{C}) = {{detC}}$; $\\alpha_c(s) = s^2 + {{a1}}s + {{a0}}$; bottom row of $\\mathcal{C}^{-1}$ is $\\frac{1}{{{detC}}}[-1, 1]$, giving $k_1 = {{k1:3}}$ and $k_2 = {{k2:3}}$.",
+              "answers": [
+                {
+                  "label": "k1",
+                  "value": "k1",
+                  "unit": "",
+                  "dp": 3,
+                  "neg": true
+                },
+                {
+                  "label": "k2",
+                  "value": "k2",
+                  "unit": "",
+                  "dp": 3,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the unscaled closed-loop DC gain $y_{\\text{ss}}$ (for $u = -K\\mathbf{x} + r$, $r = 1$) and the required DC pre-gain $\\bar{N}$ for zero steady-state step error.",
+              "hint": "$y_{\\text{ss}} = -C(A - BK)^{-1}B$ and $\\bar{N} = 1/y_{\\text{ss}}$.",
+              "work": "$y_{\\text{ss}} = -C(A - BK)^{-1}B = \\frac{{{b}} + {{c}}}{{{a0}}} = {{yss:3}}$; $\\bar{N} = 1/{{yss:3}} = {{Nbar:2}}$.",
+              "answers": [
+                {
+                  "label": "y_ss",
+                  "value": "yss",
+                  "unit": "",
+                  "dp": 3
+                },
+                {
+                  "label": "N_bar",
+                  "value": "Nbar",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FDP7",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "pick": [
+                1,
+                2,
+                3
+              ]
+            },
+            "b": {
+              "pick": [
+                1,
+                2,
+                4,
+                5
+              ]
+            },
+            "c": {
+              "pick": [
+                2,
+                3,
+                4,
+                5
+              ]
+            },
+            "po": {
+              "min": 7,
+              "max": 15,
+              "step": 1
+            }
+          },
+          "calc": {
+            "l1": "2 * po - a - c",
+            "l2": "(po - c)^2 / b"
+          },
+          "ensure": [
+            "po > c + 2",
+            "l1 > 4",
+            "l2 > 1"
+          ],
+          "stem": "For the observable two-state plant $A = \\begin{bmatrix}-{{a}} & {{b}} \\\\ 0 & -{{c}}\\end{bmatrix}$ and $C = \\begin{bmatrix}1 & 0\\end{bmatrix}$, design a full-order Luenberger observer gain $L = [l_1, l_2]^T$ to place both observer poles at $s = -{{po}}, -{{po}}$.",
+          "parts": [
+            {
+              "ask": "Use Ackermann's observer formula to compute $l_1$ and $l_2$.",
+              "hint": "$\\mathcal{O} = \\begin{bmatrix}C \\\\ CA\\end{bmatrix}$, $\\alpha_e(s) = (s + {{po}})^2$, and $L = \\alpha_e(A)\\mathcal{O}^{-1}[0, 1]^T$.",
+              "work": "Last column of $\\mathcal{O}^{-1}$ is $[0, 1/{{b}}]^T$; $l_1 = 2({{po}}) - {{a}} - {{c}} = {{l1:2}}$ and $l_2 = ({{po}} - {{c}})^2/{{b}} = {{l2:2}}$.",
+              "answers": [
+                {
+                  "label": "l1",
+                  "value": "l1",
+                  "unit": "",
+                  "dp": 2
+                },
+                {
+                  "label": "l2",
+                  "value": "l2",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "FDT1",
+          "type": "recall",
+          "ask": "Bode system identification",
+          "reveal": "Extracting an unknown minimum-phase transfer function $G(s)$ from experimental swept-sine data using initial low-frequency slope, corner breakpoints, slope changes, and quadratic resonant bumps."
+        },
+        {
+          "id": "FDT2",
+          "type": "recall",
+          "ask": "Closed-loop resonant peak ($M_r$) and resonant frequency ($\\omega_r$)",
+          "reveal": "The maximum magnitude of the closed-loop frequency response $|T(j\\omega)|$ and the frequency where it occurs; a peak above $0\\text{ dB}$ exists only when $\\zeta < 0.707$."
+        },
+        {
+          "id": "FDT3",
+          "type": "recall",
+          "ask": "Closed-loop bandwidth ($\\omega_{BW}$)",
+          "reveal": "The frequency where $|T(j\\omega)|$ drops $3.01\\text{ dB}$ (factor $0.707$) below its DC gain; higher $\\omega_{BW}$ gives faster transient response ($t_s \\propto 1/\\omega_{BW}$) but admits more high-frequency sensor noise."
+        },
+        {
+          "id": "FDT4",
+          "type": "recall",
+          "ask": "Sensitivity $S(j\\omega)$ and complementary sensitivity $T(j\\omega)$",
+          "reveal": "$S = 1/(1+L)$ governs tracking error and load-disturbance rejection; $T = L/(1+L)$ governs reference tracking and sensor-noise transmission, linked at all frequencies by $S + T = 1$."
+        },
+        {
+          "id": "FDT5",
+          "type": "recall",
+          "ask": "Constant-$M$ circles and Nichols chart",
+          "reveal": "Contours of constant closed-loop magnitude $|T(j\\omega)| = M$ plotted on the polar plane or gain-phase (Nichols) plane; the highest $M$-contour tangent to the open-loop curve equals $M_r$ at $\\omega_r$."
+        },
+        {
+          "id": "FDT6",
+          "type": "recall",
+          "ask": "Nyquist $D$-contour indentation",
+          "reveal": "A tiny counterclockwise semicircle in the RHP detouring around a pole at $s = 0$ so $\\Gamma_s$ excludes it from $P$; each integrator maps to a clockwise $180^\\circ$ arc at infinity."
+        },
+        {
+          "id": "FDT7",
+          "type": "recall",
+          "ask": "Conditionally stable system",
+          "reveal": "A feedback loop whose Nyquist plot crosses the negative real axis multiple times, so closed-loop stability holds only inside a bounded gain window $K_{\\min} < K < K_{\\max}$."
+        },
+        {
+          "id": "FDT8",
+          "type": "recall",
+          "ask": "Non-minimum-phase RHP zero",
+          "reveal": "A zero $(1 - s/z)$ with $z > 0$ that gives the same $+20\\text{ dB/dec}$ magnitude rise as a LHP zero but adds $-90^\\circ$ phase lag and produces an inverse step response."
+        },
+        {
+          "id": "FDT9",
+          "type": "recall",
+          "ask": "Phase-lead vs. phase-lag compensator",
+          "reveal": "Phase-lead ($\\omega_z < \\omega_p$) adds phase lead near $\\omega_{gc}$ and widens $\\omega_{BW}$ (faster, more noise); phase-lag ($\\omega_p < \\omega_z$) attenuates high-frequency gain to lower $\\omega_{gc}$ (slower, less noise)."
+        },
+        {
+          "id": "FDT10",
+          "type": "recall",
+          "ask": "Luenberger observer and the Separation Principle",
+          "reveal": "A real-time plant model that estimates unmeasured states using output error $L(y - C\\hat{\\mathbf{x}})$; the Separation Principle proves the combined $2n$ eigenvalues are $\\text{eig}(A-BK) \\cup \\text{eig}(A-LC)$, allowing independent design of $K$ and $L$."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "FDC1",
+          "type": "recall",
+          "ask": "On a Type 2 Bode magnitude plot ($-40\\text{ dB/dec}$ initial slope), how do the $\\omega = 1\\text{ rad/s}$ height and the $0\\text{ dB}$ intercept differ?",
+          "reveal": "The initial asymptote height at $\\omega = 1\\text{ rad/s}$ equals $20\\log_{10} K_a$, whereas its $0\\text{ dB}$ intercept occurs at $\\omega = \\sqrt{K_a}$ (not $K_a$)."
+        },
+        {
+          "id": "FDC2",
+          "type": "recall",
+          "ask": "Why can you not make both $|S(j\\omega)| \\ll 1$ and $|T(j\\omega)| \\ll 1$ at the same frequency, and how does loop shaping resolve this?",
+          "reveal": "Because $S(j\\omega) + T(j\\omega) = 1$ at every frequency. Loop shaping separates them by frequency: make $|L| \\gg 1$ at low frequency (small $|S|$ for tracking and disturbance rejection) and $|L| \\ll 1$ at high frequency (small $|T|$ for sensor-noise rejection)."
+        },
+        {
+          "id": "FDC3",
+          "type": "recall",
+          "ask": "Why can positive Bode $GM$ and $PM$ mislead you on an open-loop unstable plant ($P > 0$)?",
+          "reveal": "Simple Bode margin rules apply only to open-loop stable ($P = 0$), minimum-phase plants. When $P > 0$, closed-loop stability requires $Z = N + P = 0$, meaning the Nyquist plot must make $P$ counterclockwise encirclements of $-1 + j0$."
+        },
+        {
+          "id": "FDC4",
+          "type": "recall",
+          "ask": "What does a pure time delay $e^{-Ls}$ do to the Bode magnitude curve, gain crossover $\\omega_{gc}$, and phase margin?",
+          "reveal": "Because $|e^{-j\\omega L}| = 1$ ($0\\text{ dB}$) at all frequencies, it leaves Bode magnitude and $\\omega_{gc}$ unchanged while subtracting $\\omega L$ radians ($57.296\\,\\omega L$ degrees) of phase, shrinking phase margin until instability at $L_{\\max} = PM_0(\\text{rad})/\\omega_{gc}$."
+        },
+        {
+          "id": "FDC5",
+          "type": "recall",
+          "ask": "In Bode phase-lead design, why must $\\omega_m$ be placed where $|G(j\\omega_m)|_{\\text{dB}} = -10\\log_{10}\\alpha\\text{ dB}$ rather than at the old uncompensated $\\omega_{gc}$?",
+          "reveal": "A lead compensator adds $+10\\log_{10}\\alpha\\text{ dB}$ of gain at $\\omega_m$. Placing $\\omega_m$ where $|G| = -10\\log_{10}\\alpha\\text{ dB}$ forces the new crossover $\\omega_{gc,\\text{new}}$ to land right at $\\omega_m$, capturing the full peak phase lead $\\phi_m$."
+        },
+        {
+          "id": "FDC6",
+          "type": "recall",
+          "ask": "Under an invertible similarity transformation $\\mathbf{x} = P\\bar{\\mathbf{x}}$, which system properties change and which stay strictly invariant?",
+          "reveal": "Only the coordinate matrices $(A, B, C)$ change (to $P^{-1}AP, P^{-1}B, CP$). The eigenvalues, characteristic polynomial, transfer function $G(s)$, and controllability/observability ranks are strictly invariant."
+        },
+        {
+          "id": "FDC7",
+          "type": "recall",
+          "ask": "When should you use integral-action state augmentation instead of a DC reference pre-gain $\\bar{N}$ for step tracking?",
+          "reveal": "Pre-gain $\\bar{N}$ is an open-loop scaling factor that loses zero steady-state error if plant parameters drift or a constant load disturbance enters. Integral augmentation ($\\dot{x}_I = r - C\\mathbf{x}$) eliminates step error even under parameter drift and constant disturbances."
+        },
+        {
+          "id": "FDC8",
+          "type": "recall",
+          "ask": "Why do engineers place Luenberger observer poles $2\\times$ to $5\\times$ faster than controller poles instead of $50\\times$ faster?",
+          "reveal": "Although the Separation Principle keeps nominal controller poles unchanged, placing observer poles $50\\times$ faster requires huge observer gains $L$ that amplify high-frequency sensor noise into $\\hat{\\mathbf{x}}$ and chatter or overheat the actuator."
+        }
+      ]
+    }
+  ]
+}

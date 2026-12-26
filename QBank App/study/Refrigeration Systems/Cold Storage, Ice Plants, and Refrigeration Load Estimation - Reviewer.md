@@ -3,6 +3,7 @@ type: reviewer
 area: "Power and Industrial Plant Engineering"
 subject: Refrigeration Systems
 topic: "Cold storage & ice plants"
+drill: ref-cold-storage-ice-plants-and
 board-subject: PIPE
 tags:
   - refrigeration-systems

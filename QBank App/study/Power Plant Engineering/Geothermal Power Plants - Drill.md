@@ -2,7 +2,9 @@
 type: drill-set
 generated: drill_to_md
 drill: geothermal
+area: Power and Industrial Plant Engineering (PIPE)
 subject: Power Plant Design with Renewable Energy
+semester: 4th Year - 1st Semester
 topic: "Geothermal Power Plants (Agulan L7.0, Mallare Deck 7, Capote & Mandawe Ch. 11, ALCO, PIPE Reviewer Day 8)"
 companion: "[[Geothermal Power Plants]]"
 tags:

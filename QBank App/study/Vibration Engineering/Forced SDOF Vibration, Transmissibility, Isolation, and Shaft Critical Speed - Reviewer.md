@@ -3,6 +3,7 @@ type: reviewer
 area: "Machine Design, Materials and Shop Practice"
 subject: Vibration Engineering
 topic: "SDOF, MDOF, continuous & diagnostics"
+drill: vib-forced-sdof-vibration
 board-subject: MD
 tags:
   - vibration-engineering

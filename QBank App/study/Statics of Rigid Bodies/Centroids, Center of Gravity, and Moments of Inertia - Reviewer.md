@@ -3,6 +3,7 @@ type: reviewer
 area: "Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)"
 subject: Statics of Rigid Bodies
 topic: "Centroids & moments of inertia"
+drill: stat-centroids-center-of-gravity-and
 board-subject: MESL
 tags:
   - statics-of-rigid-bodies

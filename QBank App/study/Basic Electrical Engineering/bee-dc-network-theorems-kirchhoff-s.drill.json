@@ -1,0 +1,931 @@
+{
+  "id": "bee-dc-network-theorems-kirchhoff-s",
+  "title": "DC Network Theorems, Kirchhoff's Laws, Capacitors, Inductors, and Magnetic Circuits",
+  "lesson": "DC Network Theorems, Kirchhoff's Laws, Capacitors, Inductors, and Magnetic Circuits",
+  "subject": "Basic Electrical Engineering",
+  "reviewer": "DC Network Theorems, Kirchhoff's Laws, Capacitors, Inductors, and Magnetic Circuits - Reviewer",
+  "solvingGuide": "## Spot it\nParallel batteries feeding a shared load, unbalanced 5-resistor Wheatstone bridges, multi-source DC networks (Superposition/Norton/Thevenin), layered dielectrics or series capacitor breakdown, charge sharing, first-order RC/RL transients with nonzero initial state, series coupled coils, air-gap magnetic circuits with leakage/stacking factors, electromagnet lifting force, or hysteresis core loss.\n\n## 3-Minute Steps\n1. **Parallel batteries and bridges:** For parallel batteries across one load, use Nodal analysis or Millman's theorem: $V_L = \\sum(E_k G_k)/\\sum G_k$. For a bridge diagonal $R_G$, remove $R_G$, find divider voltages $V_B, V_D$, get $V_{\\text{th}} = V_B - V_D$ and $R_{\\text{th}} = (R_1 \\parallel R_3) + (R_2 \\parallel R_4)$, then $I_G = V_{\\text{th}}/(R_{\\text{th}} + R_G)$ and $P_{\\max} = V_{\\text{th}}^2/(4R_{\\text{th}})$.\n2. **Dielectrics and capacitors:** For stacked slabs, compute $C = \\varepsilon_0 A / \\sum(d_k/\\varepsilon_{rk})$, $Q = CV$, $D = Q/A$, and $E_k = D/(\\varepsilon_0 \\varepsilon_{rk})$. For series breakdown, pick the smallest $Q_{\\max,k} = C_k V_{\\text{rated},k}$ and take $V_{\\max} = Q_{\\min}/C_{\\text{eq}}$. For charge sharing, $V_f = (C_1 V_1 + C_2 V_2)/(C_1 + C_2)$ and $\\Delta W = \\frac{1}{2}\\frac{C_1 C_2}{C_1 + C_2}(V_1 - V_2)^2$.\n3. **First-order RC/RL transients and coupled coils:** Find $x(0^+)$ before switching, $x(\\infty)$ and $R_{\\text{th}}$ after switching, compute $\\tau = R_{\\text{th}} C$ or $L/R_{\\text{th}}$, and apply $x(t) = x(\\infty) + [x(0^+) - x(\\infty)]e^{-t/\\tau}$. For series coupled coils, $M = (L_{\\text{aid}} - L_{\\text{opp}})/4$ and $k = M/\\sqrt{L_1 L_2}$.\n4. **Air-gap magnetic circuits and core loss:** Set $A_{\\text{iron}} = k_s A_{\\text{gross}}$, $A_g = A_{\\text{gross}}$ (neglecting fringing), and $\\Phi_i = \\lambda \\Phi_g$; compute $\\mathcal{F} = \\Phi_g \\mathcal{R}_g + \\Phi_i \\mathcal{R}_i$ and $I = \\mathcal{F}/N$. Pulling force per pole face is $F = B^2 A/(2\\mu_0)$. Hysteresis scales as $P_{h2}/P_{h1} = (B_2/B_1)^{1.6}(f_2/f_1)$.\n\n## Traps\n- Never add partial powers ($P_1 + P_2$) in Superposition; sum branch currents first, then compute $I^2 R$ once.\n- Never deactivate dependent sources when finding $R_{\\text{th}}$; use $V_{\\text{oc}}/I_{\\text{sc}}$ or a test source.\n- Never sum series capacitor voltage ratings directly; check the smallest $Q_{\\max,k} = C_k V_{\\text{rated},k}$.\n- Always use post-switch $R_{\\text{th}}$ in $\\tau$; for RL kickback, $\\tau_{\\text{off}} = L/(R_{\\text{coil}} + R_{\\text{dis}})$ while terminal spike is $I_0 R_{\\text{dis}}$.\n- Divide $(L_{\\text{aid}} - L_{\\text{opp}})$ by $4$ (not $2$) to get $M$.\n- Never apply stacking factor $k_s$ to the air gap, and always put the larger flux $\\Phi_i = \\lambda \\Phi_g$ in the iron core.\n\n## Sanity check\n- A negative battery branch current $(E_B - V_L)/r_B < 0$ means that battery is charging.\n- In composite dielectrics, the lowest-$\\varepsilon_r$ layer has the highest electric field and $\\sum E_k d_k = V$.\n- Coupling factor must satisfy $0 \\le k \\le 1$; even a $1\\text{ mm}$ air gap typically takes $40\\%$ to $90\\%$ of total mmf.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "DC1F1",
+          "type": "recall",
+          "ask": "Number of independent nodal and mesh equations for a connected planar circuit with $n$ nodes and $b$ branches, plus the matrix forms",
+          "reveal": "Independent nodal equations: $n - 1$. Independent mesh equations: $b - n + 1$. Matrix forms: $$[R][I] = [V], \\qquad [G][V] = [I]$$ where $R$ is resistance ($\\Omega$), $G = 1/R$ is conductance ($\\text{S}$), $I$ is current ($\\text{A}$), and $V$ is voltage ($\\text{V}$)."
+        },
+        {
+          "id": "DC1F2",
+          "type": "recall",
+          "ask": "Millman's theorem for $n$ parallel voltage branches $(E_k, R_k)$ feeding a common bus",
+          "reveal": "$$V_{\\text{eq}} = \\frac{\\sum_{k=1}^{n} E_k G_k}{\\sum_{k=1}^{n} G_k}, \\qquad R_{\\text{eq}} = \\frac{1}{\\sum_{k=1}^{n} G_k}$$ where $G_k = 1/R_k$ in siemens ($\\text{S}$)."
+        },
+        {
+          "id": "DC1F3",
+          "type": "recall",
+          "ask": "Source transformation and Thevenin-Norton equivalence relations at terminals $a$-$b$",
+          "reveal": "Source transformation: $V_s = I_s R_s$ with the same series/parallel resistance $R_s$. Thevenin-Norton duality: $$I_N = \\frac{V_{\\text{th}}}{R_{\\text{th}}}, \\qquad R_N = R_{\\text{th}} = \\frac{V_{\\text{oc}}}{I_{\\text{sc}}}$$."
+        },
+        {
+          "id": "DC1F4",
+          "type": "recall",
+          "ask": "DC Maximum Power Transfer condition, maximum load power $P_{\\max}$, and transfer efficiency $\\eta$ for a variable resistive load $R_L$",
+          "reveal": "$$R_L = R_{\\text{th}}, \\qquad P_{\\max} = \\frac{V_{\\text{th}}^2}{4 R_{\\text{th}}}, \\qquad \\eta = \\frac{R_L}{R_{\\text{th}} + R_L} = 50\\%$$"
+        },
+        {
+          "id": "DC1F5",
+          "type": "recall",
+          "ask": "Composite multi-layer parallel-plate capacitance $C$ and electric field intensity $E_k$ in slab $k$",
+          "reveal": "$$C = \\frac{\\varepsilon_0 A}{\\sum_{k=1}^{n} (d_k / \\varepsilon_{rk})}, \\qquad E_k = \\frac{D}{\\varepsilon_0 \\varepsilon_{rk}} = \\frac{Q}{\\varepsilon_0 \\varepsilon_{rk} A}$$ with $\\varepsilon_0 = 8.854 \\times 10^{-12}\\text{ F/m}$, $A$ in $\\text{m}^2$, $d_k$ in $\\text{m}$, and $D$ in $\\text{C/m}^2$."
+        },
+        {
+          "id": "DC1F6",
+          "type": "recall",
+          "ask": "Single-core coaxial cable capacitance $C$ and maximum electric stress $E_{\\max}$ at the inner conductor surface",
+          "reveal": "$$C = \\frac{2\\pi \\varepsilon_0 \\varepsilon_r \\ell}{\\ln(r_o / r_i)}, \\qquad E_{\\max} = \\frac{V}{r_i \\ln(r_o / r_i)}$$ where $r_i$ and $r_o$ are inner and outer radii ($\\text{m}$) and $\\ell$ is cable length ($\\text{m}$)."
+        },
+        {
+          "id": "DC1F7",
+          "type": "recall",
+          "ask": "Series capacitor voltage division and maximum safe applied DC voltage $V_{\\max}$ across a series string",
+          "reveal": "$$V_k = V_T \\frac{C_{\\text{eq}}}{C_k}, \\qquad Q_{\\max,k} = C_k V_{\\text{rated},k}, \\qquad V_{\\max} = \\frac{\\min(Q_{\\max,k})}{C_{\\text{eq}}}$$ The capacitor with the smallest $Q_{\\max,k}$ breaks down first."
+        },
+        {
+          "id": "DC1F8",
+          "type": "recall",
+          "ask": "Final common voltage $V_f$ and electrostatic energy lost $\\Delta W$ when two charged capacitors $(C_1, V_1)$ and $(C_2, V_2)$ are connected in parallel (like-to-like polarity)",
+          "reveal": "$$V_f = \\frac{C_1 V_1 + C_2 V_2}{C_1 + C_2}, \\qquad \\Delta W = \\frac{1}{2}\\left(\\frac{C_1 C_2}{C_1 + C_2}\\right)(V_1 - V_2)^2$$ in volts ($\\text{V}$) and joules ($\\text{J}$)."
+        },
+        {
+          "id": "DC1F9",
+          "type": "recall",
+          "ask": "Universal complete first-order RC and RL transient response $x(t)$ and the two time constants",
+          "reveal": "$$x(t) = x(\\infty) + \\left[x(0^+) - x(\\infty)\\right] e^{-t/\\tau}, \\qquad \\tau_{\\text{RC}} = R_{\\text{th}} C, \\qquad \\tau_{\\text{RL}} = \\frac{L}{R_{\\text{th}}}$$ where $x$ is $v_C$ for RC or $i_L$ for RL, and $R_{\\text{th}}$ is the post-switch Thevenin resistance ($\\Omega$)."
+        },
+        {
+          "id": "DC1F10",
+          "type": "recall",
+          "ask": "Mutual inductance $M$, series-aiding and series-opposing coupled inductance, and parallel coupled inductance $L_{\\text{par}}$",
+          "reveal": "$$M = k\\sqrt{L_1 L_2}, \\qquad L_{\\text{ser}} = L_1 + L_2 \\pm 2M, \\qquad M = \\frac{L_{\\text{aid}} - L_{\\text{opp}}}{4}$$ $$L_{\\text{par}} = \\frac{L_1 L_2 - M^2}{L_1 + L_2 \\mp 2M}$$ (minus in the denominator for parallel-aiding, plus for parallel-opposing; $0 \\le k \\le 1$)."
+        },
+        {
+          "id": "DC1F11",
+          "type": "recall",
+          "ask": "Composite air-gap magnetic circuit mmf $\\mathcal{F}$ (with leakage factor $\\lambda$ and stacking factor $k_s$) and electromagnet pulling force $F$ per pole face",
+          "reveal": "$$\\mathcal{F} = NI = \\frac{\\Phi_i \\ell_i}{\\mu_0 \\mu_r A_{\\text{iron}}} + \\frac{\\Phi_g \\ell_g}{\\mu_0 A_g}, \\qquad \\Phi_i = \\lambda \\Phi_g, \\qquad A_{\\text{iron}} = k_s A_{\\text{gross}}$$ $$F = \\frac{B^2 A}{2 \\mu_0}$$ per pole face (in $\\text{N}$), with $\\mu_0 = 4\\pi \\times 10^{-7}\\text{ H/m}$."
+        },
+        {
+          "id": "DC1F12",
+          "type": "recall",
+          "ask": "Hysteresis power loss $P_h$ (loop area and Steinmetz's law) and eddy-current power loss $P_e$",
+          "reveal": "$$P_h = (\\text{Area}_{B\\text{-}H}) V f = \\eta B_{\\max}^{1.6} f V, \\qquad P_e = k_e B_{\\max}^2 f^2 t^2 V$$ in watts ($\\text{W}$), with core volume $V$ in $\\text{m}^3$, frequency $f$ in $\\text{Hz}$, and lamination thickness $t$ in $\\text{m}$."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "DC1P1",
+          "type": "numeric",
+          "vars": {
+            "EA": {
+              "min": 10,
+              "max": 24,
+              "step": 2
+            },
+            "EB": {
+              "min": 6,
+              "max": 16,
+              "step": 2
+            },
+            "rA": {
+              "min": 1.0,
+              "max": 4.0,
+              "step": 0.5
+            },
+            "rB": {
+              "min": 0.5,
+              "max": 3.0,
+              "step": 0.5
+            },
+            "RL": {
+              "min": 4,
+              "max": 20,
+              "step": 2
+            }
+          },
+          "calc": {
+            "VL": "(EA/rA + EB/rB) / (1/rA + 1/rB + 1/RL)",
+            "IL": "VL / RL",
+            "IA": "(EA - VL) / rA",
+            "IB": "(EB - VL) / rB"
+          },
+          "ensure": [
+            "abs((EA) - (EB)) > 1e-9",
+            "abs(IB) > 0.05",
+            "IA > 0.1"
+          ],
+          "stem": "Two batteries $A$ and $B$ are connected in parallel across a ${{RL}}\\ \\Omega$ load resistor. Battery $A$ has emf ${{EA}}\\text{ V}$ and internal resistance $r_A = {{rA:1}}\\ \\Omega$; battery $B$ has emf ${{EB}}\\text{ V}$ and internal resistance $r_B = {{rB:1}}\\ \\Omega$. Define battery current as positive when leaving the positive terminal (discharging) and negative when entering it (charging).",
+          "parts": [
+            {
+              "ask": "Find the terminal voltage $V_L$ across the load (in $\\text{V}$) and the load current $I_L$ (in $\\text{A}$).",
+              "hint": "Use Nodal analysis or Millman's theorem: $V_L = \\frac{E_A/r_A + E_B/r_B}{1/r_A + 1/r_B + 1/R_L}$, then $I_L = V_L / R_L$.",
+              "work": "$V_L = \\frac{{{EA}}/{{rA:1}} + {{EB}}/{{rB:1}}}{1/{{rA:1}} + 1/{{rB:1}} + 1/{{RL}}} = {{VL:2}}\\text{ V}$; $I_L = \\frac{{{VL:2}}}{{{RL}}} = {{IL:3}}\\text{ A}$",
+              "answers": [
+                {
+                  "label": "V_L",
+                  "value": "VL",
+                  "unit": "V",
+                  "dp": 2
+                },
+                {
+                  "label": "I_L",
+                  "value": "IL",
+                  "unit": "A",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the battery currents $I_A$ and $I_B$ (in $\\text{A}$, signed).",
+              "hint": "$I_A = (E_A - V_L)/r_A$ and $I_B = (E_B - V_L)/r_B$.",
+              "work": "$I_A = \\frac{{{EA}} - {{VL:2}}}{{{rA:1}}} = {{IA:3}}\\text{ A}$; $I_B = \\frac{{{EB}} - {{VL:2}}}{{{rB:1}}} = {{IB:3}}\\text{ A}$",
+              "answers": [
+                {
+                  "label": "I_A",
+                  "value": "IA",
+                  "unit": "A",
+                  "dp": 3
+                },
+                {
+                  "label": "I_B",
+                  "value": "IB",
+                  "unit": "A",
+                  "dp": 3,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DC1P2",
+          "type": "numeric",
+          "vars": {
+            "Vs": {
+              "min": 12,
+              "max": 36,
+              "step": 4
+            },
+            "R1": {
+              "min": 2,
+              "max": 10,
+              "step": 2
+            },
+            "R3": {
+              "min": 4,
+              "max": 14,
+              "step": 2
+            },
+            "R2": {
+              "min": 6,
+              "max": 18,
+              "step": 2
+            },
+            "R4": {
+              "min": 4,
+              "max": 16,
+              "step": 2
+            },
+            "RG": {
+              "min": 4,
+              "max": 20,
+              "step": 2
+            }
+          },
+          "calc": {
+            "VB": "Vs * R3 / (R1 + R3)",
+            "VD": "Vs * R4 / (R2 + R4)",
+            "Vth": "VB - VD",
+            "Rth": "(R1 * R3)/(R1 + R3) + (R2 * R4)/(R2 + R4)",
+            "IG": "Vth / (Rth + RG)",
+            "Pmax": "Vth^2 / (4 * Rth)"
+          },
+          "ensure": [
+            "abs(Vth) > 0.5"
+          ],
+          "stem": "A ${{Vs}}\\text{ V}$ DC supply is connected across nodes $A$ (top) and $C$ (bottom) of an unbalanced Wheatstone bridge. The left arm has $R_1 = {{R1}}\\ \\Omega$ ($A$ to $B$) and $R_3 = {{R3}}\\ \\Omega$ ($B$ to $C$). The right arm has $R_2 = {{R2}}\\ \\Omega$ ($A$ to $D$) and $R_4 = {{R4}}\\ \\Omega$ ($D$ to $C$). A detector resistor $R_G = {{RG}}\\ \\Omega$ connects diagonal terminals $B$ and $D$.",
+          "parts": [
+            {
+              "ask": "Find the Thevenin voltage $V_{\\text{th}} = V_B - V_D$ (in $\\text{V}$, signed) and Thevenin resistance $R_{\\text{th}}$ (in $\\Omega$) seen by $R_G$.",
+              "hint": "Remove $R_G$, use voltage division for $V_B$ and $V_D$, and short $V_s$ so $R_{\\text{th}} = (R_1 \\parallel R_3) + (R_2 \\parallel R_4)$.",
+              "work": "$V_B = ({{Vs}})\\frac{{{R3}}}{{{R1}} + {{R3}}} = {{VB:2}}\\text{ V}$, $V_D = ({{Vs}})\\frac{{{R4}}}{{{R2}} + {{R4}}} = {{VD:2}}\\text{ V}$, $V_{\\text{th}} = {{Vth:2}}\\text{ V}$; $R_{\\text{th}} = ({{R1}} \\parallel {{R3}}) + ({{R2}} \\parallel {{R4}}) = {{Rth:2}}\\ \\Omega$",
+              "answers": [
+                {
+                  "label": "V_th",
+                  "value": "Vth",
+                  "unit": "V",
+                  "dp": 2,
+                  "neg": true
+                },
+                {
+                  "label": "R_th",
+                  "value": "Rth",
+                  "unit": "ohm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the detector current $I_G$ from $B$ to $D$ (in $\\text{A}$, signed) and the maximum power $P_{\\max}$ (in $\\text{W}$) deliverable to a variable $R_G$.",
+              "hint": "$I_G = V_{\\text{th}} / (R_{\\text{th}} + R_G)$ and $P_{\\max} = V_{\\text{th}}^2 / (4 R_{\\text{th}})$.",
+              "work": "$I_G = \\frac{{{Vth:2}}}{{{Rth:2}} + {{RG}}} = {{IG:4}}\\text{ A}$; $P_{\\max} = \\frac{({{Vth:2}})^2}{4({{Rth:2}})} = {{Pmax:4}}\\text{ W}$",
+              "answers": [
+                {
+                  "label": "I_G",
+                  "value": "IG",
+                  "unit": "A",
+                  "dp": 4,
+                  "neg": true
+                },
+                {
+                  "label": "P_max",
+                  "value": "Pmax",
+                  "unit": "W",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DC1P3",
+          "type": "numeric",
+          "vars": {
+            "Vs": {
+              "min": 12,
+              "max": 36,
+              "step": 3
+            },
+            "R1": {
+              "min": 3,
+              "max": 12,
+              "step": 1
+            },
+            "Is": {
+              "min": 1.0,
+              "max": 6.0,
+              "step": 0.5
+            },
+            "R2": {
+              "min": 6,
+              "max": 24,
+              "step": 2
+            },
+            "RL": {
+              "min": 2,
+              "max": 12,
+              "step": 2
+            }
+          },
+          "calc": {
+            "IN": "Vs / R1 + Is",
+            "RN": "(R1 * R2) / (R1 + R2)",
+            "IL": "IN * RN / (RN + RL)",
+            "PL": "IL^2 * RL"
+          },
+          "ensure": [
+            "IL > 0.2",
+            "PL > 1"
+          ],
+          "stem": "A ${{Vs}}\\text{ V}$ ideal DC voltage source in series with $R_1 = {{R1}}\\ \\Omega$ feeds node $A$. A ${{Is:1}}\\text{ A}$ ideal current source pointing into node $A$ is connected in parallel with $R_2 = {{R2}}\\ \\Omega$ between node $A$ and ground. A load resistor $R_L = {{RL}}\\ \\Omega$ connects node $A$ to ground.",
+          "parts": [
+            {
+              "ask": "Find the Norton equivalent current $I_N$ (in $\\text{A}$) and Norton resistance $R_N$ (in $\\Omega$) seen by $R_L$.",
+              "hint": "Transform $(V_s, R_1)$ into a current source $V_s/R_1$ in parallel with $R_1$, then sum parallel currents and parallel resistances.",
+              "work": "$I_N = \\frac{{{Vs}}}{{{R1}}} + {{Is:1}} = {{IN:2}}\\text{ A}$; $R_N = {{R1}} \\parallel {{R2}} = {{RN:2}}\\ \\Omega$",
+              "answers": [
+                {
+                  "label": "I_N",
+                  "value": "IN",
+                  "unit": "A",
+                  "dp": 2
+                },
+                {
+                  "label": "R_N",
+                  "value": "RN",
+                  "unit": "ohm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the downward load current $I_L$ (in $\\text{A}$) and the true power $P_L$ (in $\\text{W}$) dissipated in $R_L$.",
+              "hint": "Apply current division $I_L = I_N \\frac{R_N}{R_N + R_L}$, then $P_L = I_L^2 R_L$.",
+              "work": "$I_L = ({{IN:2}})\\frac{{{RN:2}}}{{{RN:2}} + {{RL}}} = {{IL:2}}\\text{ A}$; $P_L = ({{IL:2}})^2 ({{RL}}) = {{PL:1}}\\text{ W}$",
+              "answers": [
+                {
+                  "label": "I_L",
+                  "value": "IL",
+                  "unit": "A",
+                  "dp": 2
+                },
+                {
+                  "label": "P_L",
+                  "value": "PL",
+                  "unit": "W",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DC1P4",
+          "type": "numeric",
+          "vars": {
+            "A_cm2": {
+              "min": 60,
+              "max": 200,
+              "step": 10
+            },
+            "d_mm": {
+              "min": 0.5,
+              "max": 2.5,
+              "step": 0.5
+            },
+            "er1": {
+              "min": 4.5,
+              "max": 7.0,
+              "step": 0.5
+            },
+            "er2": {
+              "min": 2.0,
+              "max": 3.8,
+              "step": 0.2
+            },
+            "er3": {
+              "min": 1.2,
+              "max": 1.9,
+              "step": 0.1
+            },
+            "V": {
+              "min": 2000,
+              "max": 8000,
+              "step": 500
+            }
+          },
+          "calc": {
+            "A_m2": "A_cm2 / 10000",
+            "d_m": "d_mm / 1000",
+            "C_pF": "(8.854 * A_m2) / (d_m * (1/er1 + 1/er2 + 1/er3))",
+            "Q_uC": "C_pF * V / 1000000",
+            "E3_MVm": "(Q_uC / A_m2) / (8.854 * er3)"
+          },
+          "ensure": [
+            "er1 > er2 + 0.5",
+            "er2 > er3 + 0.2",
+            "C_pF > 10",
+            "C_pF < 500"
+          ],
+          "stem": "A parallel-plate capacitor has three stacked dielectric layers with relative permittivities $\\varepsilon_{r1} = {{er1:1}}$, $\\varepsilon_{r2} = {{er2:1}}$, and $\\varepsilon_{r3} = {{er3:1}}$. Each plate has area $A = {{A_cm2}}\\text{ cm}^2$ and each dielectric layer is $d = {{d_mm:1}}\\text{ mm}$ thick. A DC voltage of $V = {{V}}\\text{ V}$ is applied across the plates ($\\varepsilon_0 = 8.854 \\times 10^{-12}\\text{ F/m}$).",
+          "parts": [
+            {
+              "ask": "Find the composite capacitance $C$ (in $\\text{pF}$) and stored charge $Q$ (in $\\mu\\text{C}$).",
+              "hint": "Convert $A$ to $\\text{m}^2$ ($\\times 10^{-4}$) and $d$ to $\\text{m}$ ($\\times 10^{-3}$); $C = \\varepsilon_0 A / [d(1/\\varepsilon_{r1} + 1/\\varepsilon_{r2} + 1/\\varepsilon_{r3})]$ and $Q = CV$.",
+              "work": "$C = \\frac{(8.854\\text{ pF/m})({{A_m2:4}}\\text{ m}^2)}{({{d_m:4}}\\text{ m})(1/{{er1:1}} + 1/{{er2:1}} + 1/{{er3:1}})} = {{C_pF:2}}\\text{ pF}$; $Q = ({{C_pF:2}}\\text{ pF})({{V}}\\text{ V}) = {{Q_uC:4}}\\ \\mu\\text{C}$",
+              "answers": [
+                {
+                  "label": "C",
+                  "value": "C_pF",
+                  "unit": "pF",
+                  "dp": 2
+                },
+                {
+                  "label": "Q",
+                  "value": "Q_uC",
+                  "unit": "uC",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find the peak electric field intensity $E_3$ in the lowest-permittivity layer (in $\\text{MV/m}$).",
+              "hint": "$D = Q/A$ is uniform across all slabs; $E_3 = D / (\\varepsilon_0 \\varepsilon_{r3})$.",
+              "work": "$E_3 = \\frac{{{Q_uC:4}} \\times 10^{-6}/{{A_m2:4}}}{(8.854 \\times 10^{-12})({{er3:1}})} = {{E3_MVm:3}}\\text{ MV/m}$",
+              "answers": [
+                {
+                  "label": "E_3",
+                  "value": "E3_MVm",
+                  "unit": "MV/m",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DC1P5",
+          "type": "numeric",
+          "vars": {
+            "C_uF": {
+              "min": 10,
+              "max": 50,
+              "step": 5
+            },
+            "V0": {
+              "min": 10,
+              "max": 40,
+              "step": 5
+            },
+            "Vth": {
+              "min": 100,
+              "max": 180,
+              "step": 10
+            },
+            "Rth_k": {
+              "min": 2,
+              "max": 10,
+              "step": 1
+            },
+            "t_eval": {
+              "min": 0.05,
+              "max": 0.3,
+              "step": 0.05
+            },
+            "V_target": {
+              "min": 55,
+              "max": 90,
+              "step": 5
+            }
+          },
+          "calc": {
+            "tau": "Rth_k * C_uF / 1000",
+            "v_t": "Vth + (V0 - Vth) * exp(-t_eval / tau)",
+            "i_t_mA": "((Vth - V0) / Rth_k) * exp(-t_eval / tau)",
+            "t_req": "-tau * ln((Vth - V_target) / (Vth - V0))"
+          },
+          "ensure": [
+            "Vth - V0 >= 40",
+            "V_target > V0 + 15",
+            "V_target < Vth - 10",
+            "t_eval / tau >= 0.3",
+            "t_eval / tau <= 3.5"
+          ],
+          "stem": "A ${{C_uF}}\\ \\mu\\text{F}$ capacitor with initial voltage $v_C(0^-) = {{V0}}\\text{ V}$ is switched at $t = 0$ onto a linear DC network whose Thevenin equivalent is $V_{\\text{th}} = {{Vth}}\\text{ V}$ and $R_{\\text{th}} = {{Rth_k}}\\text{ k}\\Omega$.",
+          "parts": [
+            {
+              "ask": "Find the time constant $\\tau$ (in $\\text{s}$) and the capacitor voltage $v_C$ at $t = {{t_eval:2}}\\text{ s}$ (in $\\text{V}$).",
+              "hint": "$\\tau = R_{\\text{th}} C$ and $v_C(t) = V_{\\text{th}} + [v_C(0^+) - V_{\\text{th}}]e^{-t/\\tau}$.",
+              "work": "$\\tau = ({{Rth_k}}\\text{ k}\\Omega)({{C_uF}}\\ \\mu\\text{F}) = {{tau:3}}\\text{ s}$; $v_C({{t_eval:2}}) = {{Vth}} + ({{V0}} - {{Vth}})e^{-{{t_eval:2}}/{{tau:3}}} = {{v_t:2}}\\text{ V}$",
+              "answers": [
+                {
+                  "label": "tau",
+                  "value": "tau",
+                  "unit": "s",
+                  "dp": 3
+                },
+                {
+                  "label": "v_C(t)",
+                  "value": "v_t",
+                  "unit": "V",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the capacitor current $i_C$ at $t = {{t_eval:2}}\\text{ s}$ (in $\\text{mA}$) and the time $t$ (in $\\text{s}$) required for $v_C(t)$ to reach ${{V_target}}\\text{ V}$.",
+              "hint": "$i_C(t) = \\frac{V_{\\text{th}} - v_C(0^+)}{R_{\\text{th}}} e^{-t/\\tau}$, and solve $e^{-t/\\tau} = \\frac{V_{\\text{th}} - V_{\\text{target}}}{V_{\\text{th}} - v_C(0^+)}$ for $t$.",
+              "work": "$i_C({{t_eval:2}}) = \\frac{{{Vth}} - {{V0}}}{{{Rth_k}}\\text{ k}\\Omega} e^{-{{t_eval:2}}/{{tau:3}}} = {{i_t_mA:2}}\\text{ mA}$; $t = -({{tau:3}})\\ln\\left(\\frac{{{Vth}} - {{V_target}}}{{{Vth}} - {{V0}}}\\right) = {{t_req:4}}\\text{ s}$",
+              "answers": [
+                {
+                  "label": "i_C(t)",
+                  "value": "i_t_mA",
+                  "unit": "mA",
+                  "dp": 2
+                },
+                {
+                  "label": "t",
+                  "value": "t_req",
+                  "unit": "s",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DC1P6",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "min": 0.2,
+              "max": 1.0,
+              "step": 0.1
+            },
+            "Rcoil": {
+              "min": 10,
+              "max": 40,
+              "step": 5
+            },
+            "Vdc": {
+              "min": 12,
+              "max": 48,
+              "step": 6
+            },
+            "t_ms": {
+              "min": 10,
+              "max": 40,
+              "step": 5
+            },
+            "Rdis": {
+              "min": 80,
+              "max": 300,
+              "step": 20
+            }
+          },
+          "calc": {
+            "Iss": "Vdc / Rcoil",
+            "tau_on_ms": "(L / Rcoil) * 1000",
+            "i_t": "Iss * (1 - exp(-t_ms / tau_on_ms))",
+            "Roff": "Rcoil + Rdis",
+            "tau_off_ms": "(L / Roff) * 1000",
+            "Vspike": "Iss * Rdis"
+          },
+          "ensure": [
+            "t_ms / tau_on_ms >= 0.4",
+            "t_ms / tau_on_ms <= 3.0",
+            "Vspike > 30"
+          ],
+          "stem": "An industrial DC relay coil has inductance $L = {{L:2}}\\text{ H}$ and winding resistance $R_{\\text{coil}} = {{Rcoil}}\\ \\Omega$. It is switched onto a ${{Vdc}}\\text{ V}$ DC supply at $t = 0$. After reaching steady state, the supply is disconnected and the coil is routed across a $R_{\\text{dis}} = {{Rdis}}\\ \\Omega$ discharge resistor.",
+          "parts": [
+            {
+              "ask": "Find the steady-state current $I_{\\text{ss}}$ (in $\\text{A}$), energization time constant $\\tau_{\\text{on}}$ (in $\\text{ms}$), and coil current at $t = {{t_ms}}\\text{ ms}$ (in $\\text{A}$).",
+              "hint": "$I_{\\text{ss}} = V_{\\text{dc}}/R_{\\text{coil}}$, $\\tau_{\\text{on}} = L/R_{\\text{coil}}$, and $i_L(t) = I_{\\text{ss}}(1 - e^{-t/\\tau_{\\text{on}}})$.",
+              "work": "$I_{\\text{ss}} = \\frac{{{Vdc}}}{{{Rcoil}}} = {{Iss:3}}\\text{ A}$; $\\tau_{\\text{on}} = \\frac{{{L:2}}}{{{Rcoil}}} = {{tau_on_ms:1}}\\text{ ms}$; $i_L({{t_ms}}\\text{ ms}) = ({{Iss:3}})(1 - e^{-{{t_ms}}/{{tau_on_ms:1}}}) = {{i_t:3}}\\text{ A}$",
+              "answers": [
+                {
+                  "label": "I_ss",
+                  "value": "Iss",
+                  "unit": "A",
+                  "dp": 3
+                },
+                {
+                  "label": "tau_on",
+                  "value": "tau_on_ms",
+                  "unit": "ms",
+                  "dp": 1
+                },
+                {
+                  "label": "i_L(t)",
+                  "value": "i_t",
+                  "unit": "A",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the discharge time constant $\\tau_{\\text{off}}$ (in $\\text{ms}$) and the magnitude of the initial terminal kickback voltage $V_{\\text{spike}}$ across the coil (in $\\text{V}$).",
+              "hint": "Total discharge resistance is $R_{\\text{off}} = R_{\\text{coil}} + R_{\\text{dis}}$, so $\\tau_{\\text{off}} = L/R_{\\text{off}}$; terminal spike is $V_{\\text{spike}} = I_{\\text{ss}} R_{\\text{dis}}$.",
+              "work": "$R_{\\text{off}} = {{Rcoil}} + {{Rdis}} = {{Roff}}\\ \\Omega$, $\\tau_{\\text{off}} = \\frac{{{L:2}}}{{{Roff}}} = {{tau_off_ms:2}}\\text{ ms}$; $V_{\\text{spike}} = ({{Iss:3}})({{Rdis}}) = {{Vspike:1}}\\text{ V}$",
+              "answers": [
+                {
+                  "label": "tau_off",
+                  "value": "tau_off_ms",
+                  "unit": "ms",
+                  "dp": 2
+                },
+                {
+                  "label": "V_spike",
+                  "value": "Vspike",
+                  "unit": "V",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DC1P7",
+          "type": "numeric",
+          "vars": {
+            "mur": {
+              "min": 600,
+              "max": 1600,
+              "step": 100
+            },
+            "li_mm": {
+              "min": 500,
+              "max": 1000,
+              "step": 50
+            },
+            "Ag_mm2": {
+              "min": 300,
+              "max": 800,
+              "step": 50
+            },
+            "lg_mm": {
+              "min": 0.5,
+              "max": 2.5,
+              "step": 0.5
+            },
+            "N": {
+              "min": 500,
+              "max": 1500,
+              "step": 100
+            },
+            "lam": {
+              "min": 1.1,
+              "max": 1.25,
+              "step": 0.05
+            },
+            "ks": {
+              "min": 0.88,
+              "max": 0.96,
+              "step": 0.02
+            },
+            "Phig_mWb": {
+              "min": 0.3,
+              "max": 0.8,
+              "step": 0.05
+            }
+          },
+          "calc": {
+            "mu0": "4 * pi * 10^(-7)",
+            "Ag": "Ag_mm2 * 10^(-6)",
+            "Airon": "ks * Ag",
+            "Phig": "Phig_mWb * 10^(-3)",
+            "Phii": "lam * Phig",
+            "Fg": "(Phig * (lg_mm / 1000)) / (mu0 * Ag)",
+            "Fi": "(Phii * (li_mm / 1000)) / (mu0 * mur * Airon)",
+            "Ftot": "Fg + Fi",
+            "Iexc": "Ftot / N",
+            "pct_Fg": "(Fg / Ftot) * 100",
+            "Bg": "Phig / Ag",
+            "Fpull": "(Bg^2 * Ag) / (2 * mu0)"
+          },
+          "ensure": [
+            "Bg >= 0.4",
+            "Bg <= 1.6",
+            "Iexc >= 0.5",
+            "Iexc <= 15"
+          ],
+          "stem": "A laminated soft-iron ring of relative permeability $\\mu_r = {{mur}}$ has mean iron length $\\ell_i = {{li_mm}}\\text{ mm}$ and gross cross-sectional area $A_{\\text{gross}} = {{Ag_mm2}}\\text{ mm}^2$. A radial air gap of width $\\ell_g = {{lg_mm:1}}\\text{ mm}$ is cut in the ring, which is wound with $N = {{N}}$ turns. Neglecting fringing, take leakage factor $\\lambda = {{lam:2}}$ and stacking factor $k_s = {{ks:2}}$. The useful air-gap flux is $\\Phi_g = {{Phig_mWb:2}}\\text{ mWb}$.",
+          "parts": [
+            {
+              "ask": "Find the total magnetomotive force $\\mathcal{F}_{\\text{total}}$ (in $\\text{A-t}$) and the exciting current $I$ (in $\\text{A}$).",
+              "hint": "Use $A_{\\text{iron}} = k_s A_{\\text{gross}}$, $A_g = A_{\\text{gross}}$, and $\\Phi_i = \\lambda \\Phi_g$; sum $\\mathcal{F}_g + \\mathcal{F}_i$ and divide by $N$.",
+              "work": "$\\mathcal{F}_g = {{Fg:2}}\\text{ A-t}$, $\\mathcal{F}_i = {{Fi:2}}\\text{ A-t}$, $\\mathcal{F}_{\\text{total}} = {{Ftot:1}}\\text{ A-t}$; $I = \\frac{{{Ftot:1}}}{{{N}}} = {{Iexc:3}}\\text{ A}$",
+              "answers": [
+                {
+                  "label": "F_total",
+                  "value": "Ftot",
+                  "unit": "A-t",
+                  "dp": 1
+                },
+                {
+                  "label": "I",
+                  "value": "Iexc",
+                  "unit": "A",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the percentage of total mmf consumed by the air gap (in $\\%$) and the magnetic pulling force $F$ across the air gap (in $\\text{N}$).",
+              "hint": "Percentage is $100\\,(\\mathcal{F}_g / \\mathcal{F}_{\\text{total}})$; pulling force is $F = B_g^2 A_g / (2\\mu_0)$ with $B_g = \\Phi_g / A_g$.",
+              "work": "$\\%\\mathcal{F}_g = \\frac{{{Fg:2}}}{{{Ftot:1}}} \\times 100\\% = {{pct_Fg:2}}\\%$; $B_g = {{Bg:3}}\\text{ T}$, $F = \\frac{({{Bg:3}})^2({{Ag:6}})}{2(4\\pi \\times 10^{-7})} = {{Fpull:1}}\\text{ N}$",
+              "answers": [
+                {
+                  "label": "%F_g",
+                  "value": "pct_Fg",
+                  "unit": "%",
+                  "dp": 2
+                },
+                {
+                  "label": "F",
+                  "value": "Fpull",
+                  "unit": "N",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DC1P8",
+          "type": "numeric",
+          "vars": {
+            "Area": {
+              "min": 60,
+              "max": 140,
+              "step": 5
+            },
+            "sB": {
+              "min": 0.05,
+              "max": 0.2,
+              "step": 0.05
+            },
+            "sH": {
+              "min": 30,
+              "max": 80,
+              "step": 10
+            },
+            "V_cm3": {
+              "min": 800,
+              "max": 2500,
+              "step": 100
+            },
+            "f1": {
+              "min": 50,
+              "max": 80,
+              "step": 5
+            },
+            "B1": {
+              "min": 1.1,
+              "max": 1.5,
+              "step": 0.1
+            },
+            "f2": {
+              "pick": [
+                50,
+                60
+              ]
+            },
+            "B2": {
+              "min": 0.8,
+              "max": 1.2,
+              "step": 0.1
+            }
+          },
+          "calc": {
+            "wh": "Area * sB * sH",
+            "Ph1": "wh * (V_cm3 * 10^(-6)) * f1",
+            "Ph2": "Ph1 * (B2 / B1)^1.6 * (f2 / f1)"
+          },
+          "ensure": [
+            "B2 < B1",
+            "Ph1 > 5",
+            "Ph1 < 300",
+            "abs(Ph2 - Ph1) > 2"
+          ],
+          "stem": "The hysteresis loop of a sheet-steel specimen at peak flux density $B_{\\max,1} = {{B1:1}}\\text{ T}$ has an area of ${{Area}}\\text{ cm}^2$ when plotted to scales of $1\\text{ cm} = {{sB:2}}\\text{ T}$ ($y$-axis) and $1\\text{ cm} = {{sH}}\\text{ A-t/m}$ ($x$-axis). The core has volume $V = {{V_cm3}}\\text{ cm}^3$ and operates initially at $f_1 = {{f1}}\\text{ Hz}$.",
+          "parts": [
+            {
+              "ask": "Find the hysteresis energy loss per cubic meter per cycle $w_h$ (in $\\text{J/(m}^3\\cdot\\text{cycle)}$) and the hysteresis power loss $P_{h1}$ (in $\\text{W}$) at $f_1$ and $B_{\\max,1}$.",
+              "hint": "$w_h = (\\text{Area})(s_B)(s_H)$, convert $V$ to $\\text{m}^3$ ($\\times 10^{-6}$), and compute $P_{h1} = w_h V f_1$.",
+              "work": "$w_h = ({{Area}})({{sB:2}})({{sH}}) = {{wh:1}}\\text{ J/(m}^3\\cdot\\text{cycle)}$; $P_{h1} = ({{wh:1}})({{V_cm3}} \\times 10^{-6})({{f1}}) = {{Ph1:2}}\\text{ W}$",
+              "answers": [
+                {
+                  "label": "w_h",
+                  "value": "wh",
+                  "unit": "J/(m^3*cycle)",
+                  "dp": 1
+                },
+                {
+                  "label": "P_h1",
+                  "value": "Ph1",
+                  "unit": "W",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Using Steinmetz's law ($P_h \\propto B_{\\max}^{1.6} f$), estimate the hysteresis loss $P_{h2}$ (in $\\text{W}$) at $f_2 = {{f2}}\\text{ Hz}$ and $B_{\\max,2} = {{B2:1}}\\text{ T}$.",
+              "hint": "$P_{h2} = P_{h1} (B_{\\max,2} / B_{\\max,1})^{1.6} (f_2 / f_1)$.",
+              "work": "$P_{h2} = ({{Ph1:2}})\\left(\\frac{{{B2:1}}}{{{B1:1}}}\\right)^{1.6}\\left(\\frac{{{f2}}}{{{f1}}}\\right) = {{Ph2:2}}\\text{ W}$",
+              "answers": [
+                {
+                  "label": "P_h2",
+                  "value": "Ph2",
+                  "unit": "W",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "DC1T1",
+          "type": "recall",
+          "ask": "Node, branch, loop, and mesh",
+          "reveal": "A **node** joins two or more elements; a **branch** is a single element or series chain between two nodes; a **loop** is any closed path; a **mesh** is a minimal loop enclosing no other branches inside it."
+        },
+        {
+          "id": "DC1T2",
+          "type": "recall",
+          "ask": "Independent source vs. dependent (controlled) source",
+          "reveal": "An **independent source** fixes its voltage or current regardless of the circuit; a **dependent source** sets its output as a scalar multiple of a controlling voltage or current elsewhere (VCVS, VCCS, CCVS, CCCS) and stays active during Superposition and Thevenin resistance checks."
+        },
+        {
+          "id": "DC1T3",
+          "type": "recall",
+          "ask": "Supermesh and supernode",
+          "reveal": "A **supermesh** combines two adjacent meshes sharing a current source by writing a current constraint and taking KVL around the outer boundary. A **supernode** encloses two non-reference nodes joined by a voltage source, writing a voltage constraint and one combined KCL equation."
+        },
+        {
+          "id": "DC1T4",
+          "type": "recall",
+          "ask": "Superposition theorem",
+          "reveal": "In a linear bilateral network, the current through or voltage across any element equals the algebraic sum of the responses from each independent source acting alone (voltage sources shorted, current sources opened; dependent sources stay active). It does not apply to power or nonlinear devices."
+        },
+        {
+          "id": "DC1T5",
+          "type": "recall",
+          "ask": "Thevenin and Norton equivalents",
+          "reveal": "Two-terminal linear network reductions replacing everything behind terminals $a$-$b$ with an open-circuit voltage $V_{\\text{th}}$ in series with $R_{\\text{th}}$ (Thevenin), or a short-circuit current $I_N = V_{\\text{th}}/R_{\\text{th}}$ in parallel with $R_N = R_{\\text{th}}$ (Norton)."
+        },
+        {
+          "id": "DC1T6",
+          "type": "recall",
+          "ask": "Dot convention on magnetically coupled coils",
+          "reveal": "Marks physical winding orientation: current entering the dotted terminal of both coils produces reinforcing flux (**series-aiding**, $+2M$); current entering one dotted and one undotted terminal produces opposing flux (**series-opposing**, $-2M$)."
+        },
+        {
+          "id": "DC1T7",
+          "type": "recall",
+          "ask": "Inductive kickback and freewheeling (flyback) diode",
+          "reveal": "**Inductive kickback** is the high reverse voltage spike $v_L = L\\,di/dt$ generated when an energized inductor is opened suddenly, which can arc across contacts. A **freewheeling diode** across the coil clamps the reverse spike to about $0.7\\text{ V}$ while dissipating stored magnetic energy safely in the coil resistance."
+        },
+        {
+          "id": "DC1T8",
+          "type": "recall",
+          "ask": "Magnetic leakage factor ($\\lambda$) and fringing",
+          "reveal": "**Leakage factor** is $\\lambda = \\Phi_{\\text{iron}} / \\Phi_{\\text{gap}} > 1$ (typically $1.10$ to $1.25$) because some core flux bypasses the air gap. **Fringing** is the outward bulging of flux lines across an air gap, increasing effective gap area $A_g$ and slightly lowering $B_g$."
+        },
+        {
+          "id": "DC1T9",
+          "type": "recall",
+          "ask": "Stacking factor ($k_s$) in laminated magnetic cores",
+          "reveal": "Ratio of net steel cross-sectional area to gross core area ($A_{\\text{iron}} = k_s A_{\\text{gross}}$, typically $0.90$ to $0.95$), accounting for thin varnish insulation between laminations. It applies only to the iron core, never to the air gap."
+        },
+        {
+          "id": "DC1T10",
+          "type": "recall",
+          "ask": "Hysteresis loss vs. eddy-current loss in AC iron cores",
+          "reveal": "**Hysteresis loss** dissipates energy realigning magnetic domains every AC cycle ($\\propto B_{\\max}^{1.6} f$). **Eddy-current loss** is $I^2 R$ heating from circulating currents induced inside the conductive core ($\\propto B_{\\max}^2 f^2 t^2$)."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "DC1C1",
+          "type": "recall",
+          "ask": "If source 1 alone delivers $4\\text{ W}$ and source 2 alone delivers $9\\text{ W}$ to the same $4\\ \\Omega$ resistor (with aiding currents), why is the combined power $25\\text{ W}$ rather than $13\\text{ W}$?",
+          "reveal": "Superposition applies only to linear currents and voltages, not quadratic power ($P = I^2 R$). The individual currents are $I_1 = 1\\text{ A}$ and $I_2 = 1.5\\text{ A}$, so $I = 2.5\\text{ A}$ and $P = (2.5)^2(4) = 25\\text{ W}$ (including the $2 I_1 I_2 R = 12\\text{ W}$ cross term)."
+        },
+        {
+          "id": "DC1C2",
+          "type": "recall",
+          "ask": "Why can you never find $R_{\\text{th}}$ simply by shorting voltage sources and opening current sources when a dependent source is present?",
+          "reveal": "A dependent source still responds to internal circuit variables when independent sources are turned off, altering the terminal resistance. Keep dependent sources active and compute $R_{\\text{th}} = V_{\\text{oc}}/I_{\\text{sc}}$ or apply an external test source $V_{\\text{test}}/I_{\\text{test}}$."
+        },
+        {
+          "id": "DC1C3",
+          "type": "recall",
+          "ask": "Why do sensor and amplifier stages match $R_L = R_{\\text{th}}$ while electric utilities and industrial motors keep $R_L \\gg R_{\\text{th}}$?",
+          "reveal": "Matching $R_L = R_{\\text{th}}$ maximizes power extracted from a weak signal source, but caps efficiency at $50\\%$. Power utilities keep $R_L \\gg R_{\\text{th}}$ to achieve efficiencies above $90\\%$ and avoid wasting half of generated megawatts as internal heat."
+        },
+        {
+          "id": "DC1C4",
+          "type": "recall",
+          "ask": "In a stacked multi-layer dielectric capacitor, why does a thin air void ($\\varepsilon_r = 1$) break down first even when the average field $V/d_{\\text{total}}$ looks safe?",
+          "reveal": "All series slabs carry the same electric flux density $D = Q/A$, so $E_k = D/(\\varepsilon_0 \\varepsilon_{rk})$ is inversely proportional to $\\varepsilon_r$. An air void concentrates the electric field by a factor of $\\varepsilon_{r,\\text{insulation}}$, causing corona discharge and puncture."
+        },
+        {
+          "id": "DC1C5",
+          "type": "recall",
+          "ask": "Why can you not add individual voltage ratings to find the safe DC voltage of capacitors wired in series?",
+          "reveal": "Series capacitors share identical charge $Q$, so voltage divides inversely with capacitance ($V_k = Q/C_k$). The smaller capacitor takes a disproportionately large voltage share; the string fails as soon as $Q$ reaches the smallest $Q_{\\max,k} = C_k V_{\\text{rated},k}$."
+        },
+        {
+          "id": "DC1C6",
+          "type": "recall",
+          "ask": "When a charged capacitor is connected in parallel with an identical uncharged capacitor, what happens to the total charge and total stored energy?",
+          "reveal": "Total charge is conserved (voltage halves to $V_1/2$), but exactly **$50\\%$** of the initial electrostatic energy is lost. Even for tiny wire resistance $R$, the surge current dissipates $\\Delta W = \\frac{1}{2}\\frac{C_1 C_2}{C_1 + C_2}(V_1 - V_2)^2$ as Joule heat and contact spark."
+        },
+        {
+          "id": "DC1C7",
+          "type": "recall",
+          "ask": "Why can two coupled coils with $L_1 = 40\\text{ mH}$ and $L_2 = 90\\text{ mH}$ never have $M = 70\\text{ mH}$, and why does $L_{\\text{aid}} - L_{\\text{opp}} = 4M$?",
+          "reveal": "Conservation of energy limits $k \\le 1$, so $M_{\\max} = \\sqrt{L_1 L_2} = 60\\text{ mH}$ (making $70\\text{ mH}$ impossible). Subtracting $L_{\\text{opp}} = L_1 + L_2 - 2M$ from $L_{\\text{aid}} = L_1 + L_2 + 2M$ gives $4M$ because each coil contributes $\\pm M$."
+        },
+        {
+          "id": "DC1C8",
+          "type": "recall",
+          "ask": "Why does cutting a small air gap into a transformer or inductor core prevent DC magnetic saturation, and how do silicon-steel laminations reduce core losses?",
+          "reveal": "The air gap adds a large linear reluctance $\\mathcal{R}_g = \\ell_g/(\\mu_0 A)$ that never saturates, allowing much higher DC current before the iron reaches $B_{\\text{sat}}$. Thin insulated laminations ($0.3$ to $0.5\\text{ mm}$) cut eddy-current loss as $t^2$, while $3$ to $4\\%$ silicon raises resistivity (cutting $P_e$) and narrows the $B$-$H$ loop (cutting $P_h$)."
+        }
+      ]
+    }
+  ]
+}

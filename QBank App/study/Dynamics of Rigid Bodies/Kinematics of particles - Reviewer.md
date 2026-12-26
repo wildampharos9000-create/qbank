@@ -3,6 +3,7 @@ type: reviewer
 area: "Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)"
 subject: Dynamics of Rigid Bodies
 topic: "Kinematics of particles"
+drill: dyn-kinematics-of-particles
 board-subject: MESL
 tags:
   - dynamics-of-rigid-bodies

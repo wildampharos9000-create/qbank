@@ -1,0 +1,1049 @@
+{
+  "id": "ref-thermodynamic-bridge-to",
+  "title": "Thermodynamic Bridge to Refrigeration - Refrigerant Tables, p-h Charts, and Subcooling-Superheating",
+  "lesson": "Thermodynamic Bridge to Refrigeration - Refrigerant Tables, p-h Charts, and Subcooling-Superheating",
+  "subject": "Refrigeration Systems",
+  "reviewer": "Thermodynamic Bridge to Refrigeration - Refrigerant Tables, p-h Charts, and Subcooling-Superheating - Reviewer",
+  "solvingGuide": "## Spot it\n- Reading $\\log P$-$h$ isolines, reconciling IIR vs. ASHRAE datums, double interpolation in superheated tables, flash-gas quality after throttling, ideal/actual vapor-compression cycles, liquid subcooling, useful vs. parasitic suction superheating, LSHX balances, or fixed-displacement capacity sensitivity to $T_e$ and $T_c$.\n\n## 3-Minute Steps\n1. **Check table datum first:** Confirm all enthalpies come from one convention (IIR $h_f(0^\\circ\\text{C}) = 200\\text{ kJ/kg}$ or ASHRAE $h_f(-40^\\circ\\text{C}) = 0\\text{ kJ/kg}$). Never mix tables.\n2. **Throttling and flash gas:** Set $h_4 = h_3$ (use $h_{3'} \\approx h_f(T_{3'})$ if subcooled). Compute $x_4 = (h_4 - h_{f4})/(h_{g4} - h_{f4})$; useful liquid fraction is $1 - x_4$.\n3. **Cycle performance:** Distinguish useful superheat ($q_L = h_{1'} - h_4$) from parasitic suction-line superheat ($q_L = h_1 - h_4$, $w_c = h_{2'} - h_{1'}$). For actual compressors, divide by $\\eta_c$: $w_{c,a} = (h_{2s} - h_1)/\\eta_c$. Convert using $1\\text{ TR} = 3.516\\text{ kW} = 211\\text{ kJ/min}$, $\\text{kW/TR} = 3.516/\\text{COP}$, $\\text{hp/TR} = 4.715/\\text{COP}$.\n4. **LSHX balance:** Write $h_3 - h_{3'} = h_{1'} - h_1$ (or $c_{p,f}\\Delta T_{\\text{sub}} \\approx c_{p,v}\\Delta T_{\\text{sup}}$), then use $q_L = h_1 - h_{3'}$ and $w_c = h_{2'} - h_{1'}$.\n5. **Operating shifts:** For a fixed-displacement compressor, $\\dot{Q}_L = (\\dot{V}_1/v_1)q_L$. Lowering $T_e$ inflates $v_1$ sharply and cuts capacity roughly three times faster than raising $T_c$.\n\n## Traps\n- Mixing IIR and ASHRAE values injects a fixed offset ($148.14\\text{ kJ/kg}$ for R-134a).\n- Subcooling does NOT change specific work $w_c$ (kJ/kg); it lowers total power $\\dot{W}$ only because $\\dot{m}$ drops.\n- Parasitic superheating strictly lowers COP for every refrigerant; useful superheating raises COP slightly for R-134a/R-12 but lowers it for R-717 and R-22.\n- In an LSHX, $\\Delta T_{\\text{sub}} < \\Delta T_{\\text{sup}}$ because $c_{p,f} > c_{p,v}$.\n- Always divide $w_{c,s}$ by $\\eta_c$ (never multiply), and convert $T_e, T_c$ to Kelvin for Carnot checks.\n\n## Sanity check\n- Flash gas $x_4$ is typically $15\\%$ to $25\\%$ for R-717 and $25\\%$ to $40\\%$ for R-134a/R-22.\n- Always check $\\text{COP}_R < T_e/(T_c - T_e)$ (in K) and $q_H = q_L + w_c$.\n- Compressed-liquid correction $v_f(P - P_{\\text{sat}})$ is typically under $0.2\\text{ kJ/kg}$ ($< 0.1\\%$).",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "TB1F1",
+          "type": "recall",
+          "ask": "Clapeyron equation for the saturation pressure-temperature slope $dP_{\\text{sat}}/dT$",
+          "reveal": "$$\\frac{dP_{\\text{sat}}}{dT} = \\frac{h_{fg}}{T\\,v_{fg}}$$ with $T$ in K, $h_{fg}$ in $\\text{kJ/kg}$, and $v_{fg} = v_g - v_f$ in $\\text{m}^3/\\text{kg}$ (giving $\\text{kPa/K}$)."
+        },
+        {
+          "id": "TB1F2",
+          "type": "recall",
+          "ask": "Isentrope slope $(\\partial P/\\partial h)_s$ on a $P$-$h$ plane and $(\\partial(\\ln P)/\\partial h)_s$ on a $\\log P$-$h$ chart",
+          "reveal": "$$\\left(\\frac{\\partial P}{\\partial h}\\right)_s = \\frac{1}{v}, \\qquad \\left(\\frac{\\partial(\\ln P)}{\\partial h}\\right)_s = \\frac{1}{Pv}$$ Larger specific volume $v$ at warmer vapor states makes isentropes flatter."
+        },
+        {
+          "id": "TB1F3",
+          "type": "recall",
+          "ask": "Compressed (subcooled) liquid enthalpy approximation with and without the pressure correction term",
+          "reveal": "$$h(T, P) \\approx h_f(T) + v_f(T)\\,[P - P_{\\text{sat}}(T)] \\approx h_f(T)$$ The $v_f\\Delta P$ term is typically under $0.2\\text{ kJ/kg}$ ($< 0.1\\%$), so $h \\approx h_f(T)$ is standard."
+        },
+        {
+          "id": "TB1F4",
+          "type": "recall",
+          "ask": "Isenthalpic throttling relation ($3 \\to 4$) and flash-gas vapor quality $x_4$ entering the evaporator",
+          "reveal": "$$h_4 = h_3, \\qquad x_4 = \\frac{h_3 - h_{f4}}{h_{g4} - h_{f4}} = \\frac{h_3 - h_{f4}}{h_{fg4}}$$ The useful liquid fraction entering the evaporator is $1 - x_4$."
+        },
+        {
+          "id": "TB1F5",
+          "type": "recall",
+          "ask": "Refrigerating effect $q_L$ in terms of enthalpies and in terms of flash-gas quality $x_4$ (for a saturated vapor exit)",
+          "reveal": "$$q_L = h_1 - h_4 = (1 - x_4)\\,h_{fg4}$$ in $\\text{kJ/kg}$. Only the liquid fraction $(1 - x_4)$ evaporates to absorb heat."
+        },
+        {
+          "id": "TB1F6",
+          "type": "recall",
+          "ask": "Entropy generated by irreversible throttling across an adiabatic expansion valve ($3 \\to 4$)",
+          "reveal": "$$s_{\\text{gen},3\\text{--}4} = s_4 - s_3 > 0, \\qquad s_4 = s_{f4} + x_4(s_{g4} - s_{f4})$$ in $\\text{kJ/(kg}\\cdot\\text{K)}$."
+        },
+        {
+          "id": "TB1F7",
+          "type": "recall",
+          "ask": "Isentropic compressor work $w_{c,s}$, actual compressor work $w_{c,a}$, and actual discharge enthalpy $h_{2a}$ with isentropic efficiency $\\eta_c$",
+          "reveal": "$$w_{c,s} = h_{2s} - h_1, \\qquad w_{c,a} = \\frac{h_{2s} - h_1}{\\eta_c}, \\qquad h_{2a} = h_1 + \\frac{h_{2s} - h_1}{\\eta_c}$$ in $\\text{kJ/kg}$."
+        },
+        {
+          "id": "TB1F8",
+          "type": "recall",
+          "ask": "Condenser heat rejection $q_H$ and refrigeration coefficient of performance $\\text{COP}_R$",
+          "reveal": "$$q_H = h_2 - h_3 = q_L + w_c, \\qquad \\text{COP}_R = \\frac{q_L}{w_c} = \\frac{h_1 - h_4}{h_2 - h_1}$$ Always verify $\\text{COP}_R < T_e/(T_c - T_e)$ with temperatures in K."
+        },
+        {
+          "id": "TB1F9",
+          "type": "recall",
+          "ask": "Mass flow per ton ($\\dot{m}/\\text{TR}$), power per ton ($\\text{kW/TR}$, $\\text{hp/TR}$), and suction volume flow rate $\\dot{V}_1$ (PRC board constants)",
+          "reveal": "$$\\frac{\\dot{m}}{\\text{TR}} = \\frac{3.516}{q_L}\\text{ kg/(s}\\cdot\\text{TR)} = \\frac{211}{q_L}\\text{ kg/(min}\\cdot\\text{TR)}, \\quad \\frac{\\text{kW}}{\\text{TR}} = \\frac{3.516}{\\text{COP}_R}, \\quad \\frac{\\text{hp}}{\\text{TR}} = \\frac{4.715}{\\text{COP}_R}, \\quad \\dot{V}_1 = \\dot{m}\\,v_1$$"
+        },
+        {
+          "id": "TB1F10",
+          "type": "recall",
+          "ask": "Subcooling refrigerating-effect gain $\\Delta q_L$ and resulting cycle $\\text{COP}_{\\text{sub}}$",
+          "reveal": "$$\\Delta q_L = h_3 - h_{3'} \\approx c_{p,f}(T_c - T_{3'}), \\qquad \\text{COP}_{\\text{sub}} = \\text{COP}_{\\text{base}}\\left(1 + \\frac{h_3 - h_{3'}}{h_1 - h_4}\\right)$$ Specific work $w_c$ is unchanged, so COP strictly rises for every refrigerant."
+        },
+        {
+          "id": "TB1F11",
+          "type": "recall",
+          "ask": "Adiabatic liquid-suction heat exchanger (LSHX) energy balance and temperature-change ratio",
+          "reveal": "$$h_3 - h_{3'} = h_{1'} - h_1 \\;\\Longrightarrow\\; c_{p,f}\\Delta T_{\\text{sub}} \\approx c_{p,v}\\Delta T_{\\text{sup}} \\;\\Longrightarrow\\; \\Delta T_{\\text{sub}} = \\frac{c_{p,v}}{c_{p,f}}\\,\\Delta T_{\\text{sup}}$$ Because $c_{p,f} > c_{p,v}$, liquid subcooling degrees are always smaller than vapor superheating degrees."
+        },
+        {
+          "id": "TB1F12",
+          "type": "recall",
+          "ask": "Fixed-displacement compressor cooling capacity $\\dot{Q}_L$ and capacity ratio $\\dot{Q}_L'/\\dot{Q}_L$ at constant volumetric flow $\\dot{V}_1$",
+          "reveal": "$$\\dot{Q}_L = \\frac{\\dot{V}_1}{v_1}\\,q_L \\;\\Longrightarrow\\; \\frac{\\dot{Q}_L'}{\\dot{Q}_L} = \\frac{q_L'}{q_L}\\cdot\\frac{v_1}{v_1'}$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "TB1P1",
+          "type": "numeric",
+          "vars": {
+            "T_C": {
+              "min": -10,
+              "max": 10,
+              "step": 2
+            },
+            "h_f": {
+              "min": 186.0,
+              "max": 214.0,
+              "step": 2.0
+            },
+            "h_fg": {
+              "min": 190.0,
+              "max": 208.0,
+              "step": 1.5
+            },
+            "rho_f": {
+              "min": 1250,
+              "max": 1330,
+              "step": 10
+            },
+            "v_g": {
+              "min": 0.055,
+              "max": 0.095,
+              "step": 0.004
+            },
+            "v_a": {
+              "min": 0.088,
+              "max": 0.106,
+              "step": 0.002
+            },
+            "dv": {
+              "min": 0.01,
+              "max": 0.022,
+              "step": 0.002
+            }
+          },
+          "calc": {
+            "T_K": "T_C + 273.15",
+            "h_g": "h_f + h_fg",
+            "v_f": "1 / rho_f",
+            "v_fg": "v_g - v_f",
+            "dPdT": "h_fg / (T_K * v_fg)",
+            "v_b": "v_a + dv",
+            "slope_a": "1 / v_a",
+            "slope_b": "1 / v_b",
+            "pct_flat": "(slope_a - slope_b) / slope_a * 100"
+          },
+          "ensure": [
+            "v_fg > 0.04",
+            "dPdT > 5",
+            "dPdT < 20",
+            "pct_flat > 8",
+            "pct_flat < 25"
+          ],
+          "stem": "For a saturated halocarbon refrigerant at ${{T_C}}^\\circ\\text{C}$, the table lists $h_f = {{h_f:2}}\\text{ kJ/kg}$, $h_g = {{h_g:2}}\\text{ kJ/kg}$, $\\rho_f = {{rho_f:1}}\\text{ kg/m}^3$, and $v_g = {{v_g:5}}\\text{ m}^3/\\text{kg}$. At a fixed low-side pressure of $2.0\\text{ bar}$, warming the suction vapor increases its specific volume from $v_a = {{v_a:4}}\\text{ m}^3/\\text{kg}$ to $v_b = {{v_b:4}}\\text{ m}^3/\\text{kg}$.",
+          "parts": [
+            {
+              "ask": "Find the Clapeyron saturation slope $dP_{\\text{sat}}/dT$ in $\\text{kPa/K}$.",
+              "hint": "$dP_{\\text{sat}}/dT = h_{fg}/(T\\,v_{fg})$ with $T = T_C + 273.15$ and $v_f = 1/\\rho_f$.",
+              "work": "$T = {{T_C}} + 273.15 = {{T_K:2}}\\text{ K}$, $h_{fg} = {{h_g:2}} - {{h_f:2}} = {{h_fg:2}}\\text{ kJ/kg}$, $v_f = 1/{{rho_f:1}} = {{v_f:6}}\\text{ m}^3/\\text{kg}$, $v_{fg} = {{v_g:5}} - {{v_f:6}} = {{v_fg:5}}\\text{ m}^3/\\text{kg}$, so $dP_{\\text{sat}}/dT = {{h_fg:2}}/({{T_K:2}} \\times {{v_fg:5}}) = {{dPdT:3}}\\text{ kPa/K}$.",
+              "answers": [
+                {
+                  "label": "dP_sat/dT",
+                  "value": "dPdT",
+                  "unit": "kPa/K",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the warmer-state isentrope slope $(\\partial P/\\partial h)_s$ in $\\text{kPa/(kJ/kg)}$ and the percent flattening relative to the cooler state.",
+              "hint": "$(\\partial P/\\partial h)_s = 1/v$; percent flattening $= (1/v_a - 1/v_b)/(1/v_a) \\times 100$.",
+              "work": "At $v_a$: $1/{{v_a:4}} = {{slope_a:2}}\\text{ kPa/(kJ/kg)}$. At $v_b$: $1/{{v_b:4}} = {{slope_b:2}}\\text{ kPa/(kJ/kg)}$. Flattening $= ({{slope_a:2}} - {{slope_b:2}})/{{slope_a:2}} \\times 100 = {{pct_flat:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "(dP/dh)_s",
+                  "value": "slope_b",
+                  "unit": "kPa/(kJ/kg)",
+                  "dp": 2
+                },
+                {
+                  "label": "Flattening",
+                  "value": "pct_flat",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TB1P2",
+          "type": "numeric",
+          "vars": {
+            "P_2": {
+              "min": 10.1,
+              "max": 11.9,
+              "step": 0.1
+            },
+            "s_1": {
+              "min": 1.725,
+              "max": 1.746,
+              "step": 0.001
+            },
+            "h_1": {
+              "min": 390.0,
+              "max": 396.0,
+              "step": 0.5
+            },
+            "h_3": {
+              "min": 252.0,
+              "max": 262.0,
+              "step": 1.0
+            }
+          },
+          "calc": {
+            "P_a": "10.0",
+            "P_b": "12.0",
+            "h_a1": "419.99",
+            "s_a1": "1.7139",
+            "h_a2": "430.91",
+            "s_a2": "1.7482",
+            "h_b1": "426.51",
+            "s_b1": "1.7226",
+            "h_b2": "437.83",
+            "s_b2": "1.7571",
+            "f_a": "(s_1 - s_a1) / (s_a2 - s_a1)",
+            "h_a": "h_a1 + f_a * (h_a2 - h_a1)",
+            "f_b": "(s_1 - s_b1) / (s_b2 - s_b1)",
+            "h_b": "h_b1 + f_b * (h_b2 - h_b1)",
+            "f_P": "(P_2 - P_a) / (P_b - P_a)",
+            "h_2": "h_a + f_P * (h_b - h_a)",
+            "q_L": "h_1 - h_3",
+            "w_c": "h_2 - h_1",
+            "COP": "q_L / w_c"
+          },
+          "ensure": [
+            "f_a > 0.05",
+            "f_a < 0.98",
+            "f_b > 0.05",
+            "f_b < 0.98",
+            "w_c > 25",
+            "COP > 2.5",
+            "COP < 6.0"
+          ],
+          "stem": "In an ideal R-134a vapor-compression cycle (IIR datum), suction vapor enters the compressor at $h_1 = {{h_1:2}}\\text{ kJ/kg}$ and $s_1 = {{s_1:4}}\\text{ kJ/(kg}\\cdot\\text{K)}$, and saturated liquid leaves the condenser at $P_2 = {{P_2:2}}\\text{ bar}$ with $h_3 = {{h_3:2}}\\text{ kJ/kg}$. Superheated table entries bracketing $s_1$ are: at $10.0\\text{ bar}$, $(h = 419.99, s = 1.7139)$ and $(h = 430.91, s = 1.7482)$; at $12.0\\text{ bar}$, $(h = 426.51, s = 1.7226)$ and $(h = 437.83, s = 1.7571)$.",
+          "parts": [
+            {
+              "ask": "Find the isentropic discharge enthalpy $h_2$ in $\\text{kJ/kg}$ by double interpolation.",
+              "hint": "Interpolate $h$ at $s_1$ inside the $10.0\\text{ bar}$ block and inside the $12.0\\text{ bar}$ block, then interpolate linearly to $P_2$.",
+              "work": "At $10.0\\text{ bar}$: $f_{10} = ({{s_1:4}} - 1.7139)/(1.7482 - 1.7139) = {{f_a:4}}$, $h_{10} = 419.99 + {{f_a:4}}(10.92) = {{h_a:2}}\\text{ kJ/kg}$. At $12.0\\text{ bar}$: $f_{12} = ({{s_1:4}} - 1.7226)/(1.7571 - 1.7226) = {{f_b:4}}$, $h_{12} = 426.51 + {{f_b:4}}(11.32) = {{h_b:2}}\\text{ kJ/kg}$. At ${{P_2:2}}\\text{ bar}$: $f_P = ({{P_2:2}} - 10.0)/2.0 = {{f_P:4}}$, so $h_2 = {{h_a:2}} + {{f_P:4}}({{h_b:2}} - {{h_a:2}}) = {{h_2:2}}\\text{ kJ/kg}$.",
+              "answers": [
+                {
+                  "label": "h_2",
+                  "value": "h_2",
+                  "unit": "kJ/kg",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the refrigerating effect $q_L$, specific compressor work $w_c$, and ideal $\\text{COP}_R$.",
+              "hint": "$q_L = h_1 - h_3$, $w_c = h_2 - h_1$, and $\\text{COP}_R = q_L/w_c$.",
+              "work": "$q_L = {{h_1:2}} - {{h_3:2}} = {{q_L:2}}\\text{ kJ/kg}$, $w_c = {{h_2:2}} - {{h_1:2}} = {{w_c:2}}\\text{ kJ/kg}$, and $\\text{COP}_R = {{q_L:2}}/{{w_c:2}} = {{COP:3}}$.",
+              "answers": [
+                {
+                  "label": "q_L",
+                  "value": "q_L",
+                  "unit": "kJ/kg",
+                  "dp": 2
+                },
+                {
+                  "label": "w_c",
+                  "value": "w_c",
+                  "unit": "kJ/kg",
+                  "dp": 2
+                },
+                {
+                  "label": "COP_R",
+                  "value": "COP",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TB1P3",
+          "type": "numeric",
+          "vars": {
+            "h_3": {
+              "min": 244.0,
+              "max": 276.0,
+              "step": 2.0
+            },
+            "s_3": {
+              "min": 1.15,
+              "max": 1.24,
+              "step": 0.005
+            },
+            "h_f4": {
+              "min": 176.0,
+              "max": 196.0,
+              "step": 2.0
+            },
+            "h_fg4": {
+              "min": 198.0,
+              "max": 212.0,
+              "step": 2.0
+            },
+            "s_f4": {
+              "min": 0.91,
+              "max": 0.98,
+              "step": 0.005
+            },
+            "s_fg4": {
+              "min": 0.74,
+              "max": 0.82,
+              "step": 0.005
+            }
+          },
+          "calc": {
+            "h_g4": "h_f4 + h_fg4",
+            "s_g4": "s_f4 + s_fg4",
+            "x_4": "(h_3 - h_f4) / h_fg4",
+            "x_4_pct": "x_4 * 100",
+            "liq_pct": "(1 - x_4) * 100",
+            "s_4": "s_f4 + x_4 * s_fg4",
+            "s_gen": "s_4 - s_3"
+          },
+          "ensure": [
+            "x_4 > 0.22",
+            "x_4 < 0.45",
+            "s_gen > 0.005",
+            "s_gen < 0.080"
+          ],
+          "stem": "Saturated liquid R-134a leaves a condenser at $h_3 = {{h_3:2}}\\text{ kJ/kg}$ and $s_3 = {{s_3:4}}\\text{ kJ/(kg}\\cdot\\text{K)}$, and throttles isenthalpically to an evaporator where $h_{f4} = {{h_f4:2}}\\text{ kJ/kg}$, $h_{g4} = {{h_g4:2}}\\text{ kJ/kg}$, $s_{f4} = {{s_f4:4}}\\text{ kJ/(kg}\\cdot\\text{K)}$, and $s_{g4} = {{s_g4:4}}\\text{ kJ/(kg}\\cdot\\text{K)}$.",
+          "parts": [
+            {
+              "ask": "Find the flash-gas percentage $x_4$ and the useful liquid percentage $(1 - x_4)$ entering the evaporator.",
+              "hint": "$h_4 = h_3$ and $x_4 = (h_3 - h_{f4})/(h_{g4} - h_{f4})$.",
+              "work": "$h_{fg4} = {{h_g4:2}} - {{h_f4:2}} = {{h_fg4:2}}\\text{ kJ/kg}$, so $x_4 = ({{h_3:2}} - {{h_f4:2}})/{{h_fg4:2}} = {{x_4:4}}$ (${{x_4_pct:2}}\\%$ flash gas). Useful liquid fraction $= 100 - {{x_4_pct:2}} = {{liq_pct:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "Flash gas x_4",
+                  "value": "x_4_pct",
+                  "unit": "%",
+                  "dp": 2
+                },
+                {
+                  "label": "Useful liquid",
+                  "value": "liq_pct",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the throttling entropy generation $s_{\\text{gen}} = s_4 - s_3$ in $\\text{kJ/(kg}\\cdot\\text{K)}$.",
+              "hint": "Compute $s_4 = s_{f4} + x_4(s_{g4} - s_{f4})$, then subtract $s_3$.",
+              "work": "$s_4 = {{s_f4:4}} + {{x_4:4}}({{s_g4:4}} - {{s_f4:4}}) = {{s_4:4}}\\text{ kJ/(kg}\\cdot\\text{K)}$, so $s_{\\text{gen}} = {{s_4:4}} - {{s_3:4}} = {{s_gen:4}}\\text{ kJ/(kg}\\cdot\\text{K)}$.",
+              "answers": [
+                {
+                  "label": "s_gen",
+                  "value": "s_gen",
+                  "unit": "kJ/(kg*K)",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TB1P4",
+          "type": "numeric",
+          "vars": {
+            "TR": {
+              "pick": [
+                10,
+                12,
+                15,
+                20,
+                25,
+                30,
+                40,
+                50
+              ]
+            },
+            "h_1": {
+              "min": 388.0,
+              "max": 398.0,
+              "step": 1.0
+            },
+            "w_cs": {
+              "min": 28.0,
+              "max": 42.0,
+              "step": 1.0
+            },
+            "h_3": {
+              "min": 248.0,
+              "max": 268.0,
+              "step": 2.0
+            },
+            "v_1": {
+              "min": 0.075,
+              "max": 0.125,
+              "step": 0.005
+            },
+            "eta_c": {
+              "pick": [
+                0.72,
+                0.75,
+                0.78,
+                0.8,
+                0.82,
+                0.85
+              ]
+            }
+          },
+          "calc": {
+            "h_2s": "h_1 + w_cs",
+            "Q_L": "TR * 3.516",
+            "q_L": "h_1 - h_3",
+            "m_dot": "Q_L / q_L",
+            "V_1_min": "m_dot * v_1 * 60",
+            "w_ca": "w_cs / eta_c",
+            "h_2a": "h_1 + w_ca",
+            "W_a": "m_dot * w_ca",
+            "Q_Ha": "Q_L + W_a",
+            "COP_a": "q_L / w_ca",
+            "kW_TR": "3.516 / COP_a"
+          },
+          "ensure": [
+            "q_L > 115",
+            "COP_a > 2.0",
+            "COP_a < 5.5"
+          ],
+          "stem": "A ${{TR}}\\text{ TR}$ R-134a vapor-compression plant operates with $h_1 = {{h_1:2}}\\text{ kJ/kg}$, isentropic discharge enthalpy $h_{2s} = {{h_2s:2}}\\text{ kJ/kg}$, $h_3 = h_4 = {{h_3:2}}\\text{ kJ/kg}$, suction specific volume $v_1 = {{v_1:4}}\\text{ m}^3/\\text{kg}$, and compressor isentropic efficiency $\\eta_c = {{eta_c:2}}$. Use $1\\text{ TR} = 3.516\\text{ kW}$.",
+          "parts": [
+            {
+              "ask": "Find the refrigerant mass flow rate $\\dot{m}$ (kg/s) and suction volume flow rate $\\dot{V}_1$ ($\\text{m}^3/\\text{min}$).",
+              "hint": "$\\dot{Q}_L = 3.516\\,\\text{TR}$, $\\dot{m} = \\dot{Q}_L/(h_1 - h_3)$, and $\\dot{V}_1 = 60\\,\\dot{m}\\,v_1$.",
+              "work": "$\\dot{Q}_L = {{TR}} \\times 3.516 = {{Q_L:2}}\\text{ kW}$, $q_L = {{h_1:2}} - {{h_3:2}} = {{q_L:2}}\\text{ kJ/kg}$, $\\dot{m} = {{Q_L:2}}/{{q_L:2}} = {{m_dot:4}}\\text{ kg/s}$, and $\\dot{V}_1 = {{m_dot:4}} \\times {{v_1:4}} \\times 60 = {{V_1_min:3}}\\text{ m}^3/\\text{min}$.",
+              "answers": [
+                {
+                  "label": "m_dot",
+                  "value": "m_dot",
+                  "unit": "kg/s",
+                  "dp": 4
+                },
+                {
+                  "label": "V_1",
+                  "value": "V_1_min",
+                  "unit": "m^3/min",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the actual compressor power $\\dot{W}_a$ (kW) and actual condenser heat rejection $\\dot{Q}_{H,a}$ (kW).",
+              "hint": "$w_{c,a} = (h_{2s} - h_1)/\\eta_c$, $\\dot{W}_a = \\dot{m}\\,w_{c,a}$, and $\\dot{Q}_{H,a} = \\dot{Q}_L + \\dot{W}_a$.",
+              "work": "$w_{c,a} = ({{h_2s:2}} - {{h_1:2}})/{{eta_c:2}} = {{w_ca:2}}\\text{ kJ/kg}$, $\\dot{W}_a = {{m_dot:4}} \\times {{w_ca:2}} = {{W_a:2}}\\text{ kW}$, and $\\dot{Q}_{H,a} = {{Q_L:2}} + {{W_a:2}} = {{Q_Ha:2}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "W_a",
+                  "value": "W_a",
+                  "unit": "kW",
+                  "dp": 2
+                },
+                {
+                  "label": "Q_H,a",
+                  "value": "Q_Ha",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the actual $\\text{COP}_a$ and power per ton ($\\text{kW/TR}$).",
+              "hint": "$\\text{COP}_a = q_L/w_{c,a}$ and $\\text{kW/TR} = 3.516/\\text{COP}_a$.",
+              "work": "$\\text{COP}_a = {{q_L:2}}/{{w_ca:2}} = {{COP_a:3}}$ and $\\text{kW/TR} = 3.516/{{COP_a:3}} = {{kW_TR:3}}$.",
+              "answers": [
+                {
+                  "label": "COP_a",
+                  "value": "COP_a",
+                  "unit": "",
+                  "dp": 3
+                },
+                {
+                  "label": "kW/TR",
+                  "value": "kW_TR",
+                  "unit": "kW/TR",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TB1P5",
+          "type": "numeric",
+          "vars": {
+            "h_1": {
+              "min": 390.0,
+              "max": 398.0,
+              "step": 1.0
+            },
+            "w_c": {
+              "min": 30.0,
+              "max": 40.0,
+              "step": 1.0
+            },
+            "h_3": {
+              "min": 254.0,
+              "max": 266.0,
+              "step": 2.0
+            },
+            "dh_sub": {
+              "min": 4.5,
+              "max": 13.5,
+              "step": 0.5
+            },
+            "h_f4": {
+              "min": 182.0,
+              "max": 192.0,
+              "step": 2.0
+            },
+            "h_fg4": {
+              "min": 200.0,
+              "max": 210.0,
+              "step": 2.0
+            },
+            "rho_f": {
+              "min": 1140,
+              "max": 1200,
+              "step": 10
+            },
+            "dP_kPa": {
+              "min": 80,
+              "max": 260,
+              "step": 15
+            }
+          },
+          "calc": {
+            "h_3p": "h_3 - dh_sub",
+            "v_f": "1 / rho_f",
+            "dh_press": "v_f * dP_kPa",
+            "q_L_base": "h_1 - h_3",
+            "q_L_sub": "h_1 - h_3p",
+            "x_4p_pct": "(h_3p - h_f4) / h_fg4 * 100",
+            "COP_base": "q_L_base / w_c",
+            "COP_sub": "q_L_sub / w_c",
+            "COP_gain_pct": "(COP_sub - COP_base) / COP_base * 100"
+          },
+          "ensure": [
+            "q_L_base > 120",
+            "x_4p_pct > 18",
+            "x_4p_pct < 40",
+            "COP_sub > 3.0",
+            "COP_gain_pct > 2.5"
+          ],
+          "stem": "An ideal R-134a cycle has $h_1 = {{h_1:2}}\\text{ kJ/kg}$, $w_c = {{w_c:2}}\\text{ kJ/kg}$, saturated condenser exit $h_3 = {{h_3:2}}\\text{ kJ/kg}$, and evaporator saturation values $h_{f4} = {{h_f4:2}}\\text{ kJ/kg}$ and $h_{fg4} = {{h_fg4:2}}\\text{ kJ/kg}$. External subcooling at constant condenser pressure lowers the liquid enthalpy to $h_f(T_{3'}) = {{h_3p:2}}\\text{ kJ/kg}$, where $\\rho_f = {{rho_f:1}}\\text{ kg/m}^3$ and $P_c - P_{\\text{sat}}(T_{3'}) = {{dP_kPa:1}}\\text{ kPa}$.",
+          "parts": [
+            {
+              "ask": "Compute the omitted compressed-liquid pressure correction $v_f(P_c - P_{\\text{sat}})$ in $\\text{kJ/kg}$.",
+              "hint": "$v_f = 1/\\rho_f$ and $\\Delta h_P = v_f \\Delta P$ (with $\\Delta P$ in kPa).",
+              "work": "$v_f = 1/{{rho_f:1}} = {{v_f:6}}\\text{ m}^3/\\text{kg}$, so $v_f\\Delta P = {{v_f:6}} \\times {{dP_kPa:1}} = {{dh_press:3}}\\text{ kJ/kg}$ (negligible, confirming $h_{3'} \\approx h_f(T_{3'})$).",
+              "answers": [
+                {
+                  "label": "v_f*dP",
+                  "value": "dh_press",
+                  "unit": "kJ/kg",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Using $h_{4'} = h_{3'} \\approx h_f(T_{3'})$, find the subcooled refrigerating effect $q_L'$ (kJ/kg) and new flash-gas percentage $x_{4'}$.",
+              "hint": "$q_L' = h_1 - h_{3'}$ and $x_{4'} = (h_{3'} - h_{f4})/h_{fg4} \\times 100$.",
+              "work": "$q_L' = {{h_1:2}} - {{h_3p:2}} = {{q_L_sub:2}}\\text{ kJ/kg}$, and $x_{4'} = ({{h_3p:2}} - {{h_f4:2}})/{{h_fg4:2}} \\times 100 = {{x_4p_pct:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "q_L'",
+                  "value": "q_L_sub",
+                  "unit": "kJ/kg",
+                  "dp": 2
+                },
+                {
+                  "label": "x_4'",
+                  "value": "x_4p_pct",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the new $\\text{COP}_{\\text{sub}}$ and the percent COP gain over the saturated cycle.",
+              "hint": "$w_c$ is unchanged by subcooling: $\\text{COP}_{\\text{sub}} = q_L'/w_c$.",
+              "work": "Baseline $\\text{COP} = ({{h_1:2}} - {{h_3:2}})/{{w_c:2}} = {{COP_base:3}}$. With subcooling, $\\text{COP}_{\\text{sub}} = {{q_L_sub:2}}/{{w_c:2}} = {{COP_sub:3}}$, a gain of $({{COP_sub:3}} - {{COP_base:3}})/{{COP_base:3}} \\times 100 = {{COP_gain_pct:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "COP_sub",
+                  "value": "COP_sub",
+                  "unit": "",
+                  "dp": 3
+                },
+                {
+                  "label": "COP gain",
+                  "value": "COP_gain_pct",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TB1P6",
+          "type": "numeric",
+          "vars": {
+            "h_1": {
+              "min": 390.0,
+              "max": 396.0,
+              "step": 1.0
+            },
+            "h_3": {
+              "min": 252.0,
+              "max": 262.0,
+              "step": 2.0
+            },
+            "w_c0": {
+              "min": 32.0,
+              "max": 38.0,
+              "step": 1.0
+            },
+            "dh_sup": {
+              "min": 6.0,
+              "max": 12.0,
+              "step": 0.5
+            },
+            "dw_c": {
+              "min": 1.2,
+              "max": 3.4,
+              "step": 0.2
+            }
+          },
+          "calc": {
+            "h_1p": "h_1 + dh_sup",
+            "w_cp": "w_c0 + dw_c",
+            "h_2p": "h_1p + w_cp",
+            "q_L0": "h_1 - h_3",
+            "COP_0": "q_L0 / w_c0",
+            "q_L_use": "h_1p - h_3",
+            "COP_use": "q_L_use / w_cp",
+            "pct_use": "(COP_use - COP_0) / COP_0 * 100",
+            "COP_par": "q_L0 / w_cp",
+            "pct_par": "(COP_par - COP_0) / COP_0 * 100"
+          },
+          "ensure": [
+            "q_L0 > 125",
+            "COP_0 > 3.2",
+            "pct_use > -4.0",
+            "pct_use < 4.0",
+            "pct_par < -2.5"
+          ],
+          "stem": "A baseline saturated R-134a cycle has $h_1 = {{h_1:2}}\\text{ kJ/kg}$, $h_3 = {{h_3:2}}\\text{ kJ/kg}$, and isentropic compressor work $w_c = {{w_c0:2}}\\text{ kJ/kg}$. Suction vapor is then superheated to $h_{1'} = {{h_1p:2}}\\text{ kJ/kg}$, which flattens the isentrope and raises discharge enthalpy to $h_{2'} = {{h_2p:2}}\\text{ kJ/kg}$.",
+          "parts": [
+            {
+              "ask": "Find the new specific compressor work $w_c'$ (kJ/kg) and baseline $\\text{COP}_0$.",
+              "hint": "$w_c' = h_{2'} - h_{1'}$ and $\\text{COP}_0 = (h_1 - h_3)/w_c$.",
+              "work": "$w_c' = {{h_2p:2}} - {{h_1p:2}} = {{w_cp:2}}\\text{ kJ/kg}$ and $\\text{COP}_0 = ({{h_1:2}} - {{h_3:2}})/{{w_c0:2}} = {{COP_0:3}}$.",
+              "answers": [
+                {
+                  "label": "w_c'",
+                  "value": "w_cp",
+                  "unit": "kJ/kg",
+                  "dp": 2
+                },
+                {
+                  "label": "COP_0",
+                  "value": "COP_0",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "If the superheating is **useful** (inside the cooled space), find $\\text{COP}_{\\text{use}}$ and its signed percent change from $\\text{COP}_0$.",
+              "hint": "Useful superheating adds to $q_L$: $q_{L,\\text{use}} = h_{1'} - h_3$.",
+              "work": "$q_{L,\\text{use}} = {{h_1p:2}} - {{h_3:2}} = {{q_L_use:2}}\\text{ kJ/kg}$, $\\text{COP}_{\\text{use}} = {{q_L_use:2}}/{{w_cp:2}} = {{COP_use:3}}$, change $= ({{COP_use:3}} - {{COP_0:3}})/{{COP_0:3}} \\times 100 = {{pct_use:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "COP_use",
+                  "value": "COP_use",
+                  "unit": "",
+                  "dp": 3
+                },
+                {
+                  "label": "Change (use)",
+                  "value": "pct_use",
+                  "unit": "%",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "If the superheating is **parasitic** (in an uninsulated suction line outside the cooled space), find $\\text{COP}_{\\text{par}}$ and its signed percent change from $\\text{COP}_0$.",
+              "hint": "Parasitic superheating leaves $q_L = h_1 - h_3$ unchanged while raising $w_c$ to $w_c'$.",
+              "work": "$\\text{COP}_{\\text{par}} = {{q_L0:2}}/{{w_cp:2}} = {{COP_par:3}}$, change $= ({{COP_par:3}} - {{COP_0:3}})/{{COP_0:3}} \\times 100 = {{pct_par:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "COP_par",
+                  "value": "COP_par",
+                  "unit": "",
+                  "dp": 3
+                },
+                {
+                  "label": "Change (par)",
+                  "value": "pct_par",
+                  "unit": "%",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TB1P7",
+          "type": "numeric",
+          "vars": {
+            "h_1": {
+              "min": 391.0,
+              "max": 395.0,
+              "step": 0.5
+            },
+            "q_hx": {
+              "min": 6.5,
+              "max": 10.5,
+              "step": 0.25
+            },
+            "h_3": {
+              "min": 254.0,
+              "max": 258.0,
+              "step": 0.5
+            },
+            "T_c": {
+              "min": 38.5,
+              "max": 41.0,
+              "step": 0.5
+            },
+            "w_c": {
+              "min": 33.5,
+              "max": 38.5,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "h_1p": "h_1 + q_hx",
+            "h_3p": "h_3 - q_hx",
+            "T_lo": "30",
+            "T_hi": "36",
+            "h_lo": "241.72",
+            "h_hi": "250.48",
+            "T_3p": "T_lo + (h_3p - h_lo) / (h_hi - h_lo) * (T_hi - T_lo)",
+            "dT_sub": "T_c - T_3p",
+            "q_L": "h_1 - h_3p",
+            "COP_lshx": "q_L / w_c"
+          },
+          "ensure": [
+            "h_3p > 242.5",
+            "h_3p < 250.2",
+            "dT_sub > 3.0",
+            "dT_sub < 10.0",
+            "COP_lshx > 3.2"
+          ],
+          "stem": "An R-134a cycle uses an adiabatic liquid-suction heat exchanger (LSHX). Saturated vapor enters at $h_1 = {{h_1:2}}\\text{ kJ/kg}$ and leaves superheated at $h_{1'} = {{h_1p:2}}\\text{ kJ/kg}$. Saturated liquid leaves the condenser at $T_c = {{T_c:2}}^\\circ\\text{C}$ with $h_3 = {{h_3:2}}\\text{ kJ/kg}$. In the subcooled range, saturated liquid enthalpy varies linearly between $h_f(30^\\circ\\text{C}) = 241.72\\text{ kJ/kg}$ and $h_f(36^\\circ\\text{C}) = 250.48\\text{ kJ/kg}$. Compressor work from state $1'$ is $w_c = {{w_c:2}}\\text{ kJ/kg}$.",
+          "parts": [
+            {
+              "ask": "Find the subcooled liquid enthalpy $h_{3'}$ (kJ/kg) leaving the LSHX.",
+              "hint": "Equal mass flow gives $h_3 - h_{3'} = h_{1'} - h_1$.",
+              "work": "$q_{\\text{hx}} = {{h_1p:2}} - {{h_1:2}} = {{q_hx:2}}\\text{ kJ/kg}$, so $h_{3'} = {{h_3:2}} - {{q_hx:2}} = {{h_3p:2}}\\text{ kJ/kg}$.",
+              "answers": [
+                {
+                  "label": "h_3'",
+                  "value": "h_3p",
+                  "unit": "kJ/kg",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Interpolate the subcooled liquid temperature $T_{3'}$ ($^\\circ\\text{C}$) and find the degrees of liquid subcooling $\\Delta T_{\\text{sub}}$ (K).",
+              "hint": "Use $h_{3'} \\approx h_f(T_{3'})$ between $30^\\circ\\text{C}$ and $36^\\circ\\text{C}$, then $\\Delta T_{\\text{sub}} = T_c - T_{3'}$.",
+              "work": "$T_{3'} = 30 + ({{h_3p:2}} - 241.72)/(250.48 - 241.72) \\times 6 = {{T_3p:2}}^\\circ\\text{C}$, giving $\\Delta T_{\\text{sub}} = {{T_c:2}} - {{T_3p:2}} = {{dT_sub:2}}\\text{ K}$.",
+              "answers": [
+                {
+                  "label": "T_3'",
+                  "value": "T_3p",
+                  "unit": "degC",
+                  "dp": 2
+                },
+                {
+                  "label": "dT_sub",
+                  "value": "dT_sub",
+                  "unit": "K",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the LSHX cycle refrigerating effect $q_L$ (kJ/kg) and $\\text{COP}_{\\text{LSHX}}$.",
+              "hint": "$q_L = h_1 - h_{3'} = h_{1'} - h_3$ and $\\text{COP}_{\\text{LSHX}} = q_L / w_c$.",
+              "work": "$q_L = {{h_1:2}} - {{h_3p:2}} = {{q_L:2}}\\text{ kJ/kg}$ and $\\text{COP}_{\\text{LSHX}} = {{q_L:2}}/{{w_c:2}} = {{COP_lshx:3}}$.",
+              "answers": [
+                {
+                  "label": "q_L",
+                  "value": "q_L",
+                  "unit": "kJ/kg",
+                  "dp": 2
+                },
+                {
+                  "label": "COP_LSHX",
+                  "value": "COP_lshx",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TB1P8",
+          "type": "numeric",
+          "vars": {
+            "V_1": {
+              "min": 0.02,
+              "max": 0.06,
+              "step": 0.005
+            },
+            "v_10": {
+              "min": 0.09,
+              "max": 0.11,
+              "step": 0.004
+            },
+            "q_L0": {
+              "min": 130.0,
+              "max": 144.0,
+              "step": 2.0
+            },
+            "v_ratio": {
+              "min": 1.32,
+              "max": 1.56,
+              "step": 0.04
+            },
+            "dq_L": {
+              "min": 4.0,
+              "max": 10.0,
+              "step": 1.0
+            },
+            "w_c1": {
+              "min": 38.0,
+              "max": 48.0,
+              "step": 1.0
+            }
+          },
+          "calc": {
+            "m_0": "V_1 / v_10",
+            "Q_L0": "m_0 * q_L0",
+            "v_11": "v_10 * v_ratio",
+            "q_L1": "q_L0 - dq_L",
+            "m_1": "V_1 / v_11",
+            "Q_L1": "m_1 * q_L1",
+            "pct_cap": "(Q_L1 - Q_L0) / Q_L0 * 100",
+            "COP_1": "q_L1 / w_c1"
+          },
+          "ensure": [
+            "Q_L0 > 20",
+            "Q_L1 > 12",
+            "pct_cap < -20",
+            "pct_cap > -50",
+            "COP_1 > 2.2",
+            "COP_1 < 4.0"
+          ],
+          "stem": "A fixed-displacement R-134a compressor pumps a constant suction volume flow rate $\\dot{V}_1 = {{V_1:3}}\\text{ m}^3/\\text{s}$. At design conditions ($-10^\\circ\\text{C}/40^\\circ\\text{C}$), $v_1 = {{v_10:4}}\\text{ m}^3/\\text{kg}$ and $q_L = {{q_L0:2}}\\text{ kJ/kg}$. Frost buildup then drops the evaporating temperature by $10^\\circ\\text{C}$, raising suction specific volume to $v_1' = {{v_11:5}}\\text{ m}^3/\\text{kg}$, lowering refrigerating effect to $q_L' = {{q_L1:2}}\\text{ kJ/kg}$, and raising compressor work to $w_c' = {{w_c1:2}}\\text{ kJ/kg}$.",
+          "parts": [
+            {
+              "ask": "Find the baseline cooling capacity $\\dot{Q}_L$ (kW) and the frosted-coil cooling capacity $\\dot{Q}_L'$ (kW).",
+              "hint": "$\\dot{m} = \\dot{V}_1/v_1$ and $\\dot{Q}_L = \\dot{m}\\,q_L$.",
+              "work": "Baseline: $\\dot{m} = {{V_1:3}}/{{v_10:4}} = {{m_0:4}}\\text{ kg/s}$, $\\dot{Q}_L = {{m_0:4}} \\times {{q_L0:2}} = {{Q_L0:2}}\\text{ kW}$. Frosted: $\\dot{m}' = {{V_1:3}}/{{v_11:5}} = {{m_1:4}}\\text{ kg/s}$, $\\dot{Q}_L' = {{m_1:4}} \\times {{q_L1:2}} = {{Q_L1:2}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "Q_L (base)",
+                  "value": "Q_L0",
+                  "unit": "kW",
+                  "dp": 2
+                },
+                {
+                  "label": "Q_L' (frosted)",
+                  "value": "Q_L1",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the signed percent change in cooling capacity and the new $\\text{COP}'$.",
+              "hint": "Percent change $= (\\dot{Q}_L' - \\dot{Q}_L)/\\dot{Q}_L \\times 100$ (negative for a drop), and $\\text{COP}' = q_L'/w_c'$.",
+              "work": "Capacity change $= ({{Q_L1:2}} - {{Q_L0:2}})/{{Q_L0:2}} \\times 100 = {{pct_cap:2}}\\%$, and $\\text{COP}' = {{q_L1:2}}/{{w_c1:2}} = {{COP_1:3}}$.",
+              "answers": [
+                {
+                  "label": "Capacity change",
+                  "value": "pct_cap",
+                  "unit": "%",
+                  "dp": 2,
+                  "neg": true
+                },
+                {
+                  "label": "COP'",
+                  "value": "COP_1",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "TB1T1",
+          "type": "recall",
+          "ask": "$\\log P$-$h$ chart (pressure-enthalpy diagram)",
+          "reveal": "A thermodynamic property chart plotting absolute pressure on a logarithmic vertical axis against specific enthalpy horizontally, turning $q_L$, $w_c$, and $q_H$ into horizontal lengths and equal pressure ratios into equal vertical distances."
+        },
+        {
+          "id": "TB1T2",
+          "type": "recall",
+          "ask": "IIR reference-state convention",
+          "reveal": "Assigns $h_f = 200.00\\text{ kJ/kg}$ and $s_f = 1.0000\\text{ kJ/(kg}\\cdot\\text{K)}$ to saturated liquid at $0^\\circ\\text{C}$ (used in Arora Appendix B, ASHRAE SI tables, and modern SI $p$-$h$ charts) so liquid enthalpies stay positive down to cold storage temperatures."
+        },
+        {
+          "id": "TB1T3",
+          "type": "recall",
+          "ask": "ASHRAE (Cengel) reference-state convention",
+          "reveal": "Assigns $h_f = 0.00\\text{ kJ/kg}$ and $s_f = 0.0000\\text{ kJ/(kg}\\cdot\\text{K)}$ to saturated liquid at $-40^\\circ\\text{C}$ ($-40^\\circ\\text{F}$), used in Cengel Tables A-11 to A-13 and US Customary tables (shifted by $148.14\\text{ kJ/kg}$ from IIR for R-134a)."
+        },
+        {
+          "id": "TB1T4",
+          "type": "recall",
+          "ask": "Compressed-liquid approximation for subcooled refrigerants",
+          "reveal": "Evaluating subcooled liquid enthalpy as $h(T,P) \\approx h_f(T)$ at the actual liquid temperature, neglecting the $v_f(P - P_{\\text{sat}})$ term because it is typically under $0.2\\text{ kJ/kg}$ ($< 0.1\\%$)."
+        },
+        {
+          "id": "TB1T5",
+          "type": "recall",
+          "ask": "Double interpolation (in superheated refrigerant tables)",
+          "reveal": "When discharge pressure $P_2$ lies between two tabulated pressure blocks, linearly interpolating $h$ at $s_1$ inside each bracketing pressure block first, then interpolating linearly between the two pressures."
+        },
+        {
+          "id": "TB1T6",
+          "type": "recall",
+          "ask": "Flash gas",
+          "reveal": "The vapor fraction ($x_4$) that spontaneously boils off inside the expansion valve during isenthalpic throttling to cool the remaining liquid to $T_e$; it delivers zero cooling while adding coil volume and compressor flow."
+        },
+        {
+          "id": "TB1T7",
+          "type": "recall",
+          "ask": "Liquid-line flashing",
+          "reveal": "Premature boiling of saturated liquid refrigerant into vapor bubbles ahead of the expansion valve caused by line friction or vertical elevation rise, which starves the valve and reduces capacity."
+        },
+        {
+          "id": "TB1T8",
+          "type": "recall",
+          "ask": "Liquid subcooling ($\\Delta T_{\\text{sub}}$)",
+          "reveal": "Cooling liquid refrigerant below its condensing saturation temperature ($T_{3'} = T_c - \\Delta T_{\\text{sub}}$) at constant $P_c$ to stop liquid-line flashing, cut flash gas $x_4$, increase $q_L$, and strictly raise COP."
+        },
+        {
+          "id": "TB1T9",
+          "type": "recall",
+          "ask": "Useful vs. parasitic (non-useful) suction superheating",
+          "reveal": "Useful superheating absorbs heat inside the evaporator or cooled space (increasing both $q_L$ and $w_c$); parasitic superheating absorbs heat from ambient air in an uninsulated suction line outside the cooled space (raising $w_c$ with zero gain in $q_L$)."
+        },
+        {
+          "id": "TB1T10",
+          "type": "recall",
+          "ask": "Liquid-suction heat exchanger (LSHX)",
+          "reveal": "An adiabatic countercurrent regenerative heat exchanger where warm high-pressure liquid from the condenser subcools against cold low-pressure suction vapor from the evaporator ($h_3 - h_{3'} = h_{1'} - h_1$)."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "TB1C1",
+          "type": "recall",
+          "ask": "Why does a refrigeration $p$-$h$ chart use a logarithmic vertical pressure axis ($\\log_{10} P$) instead of a linear $P$ axis?",
+          "reveal": "Saturation pressure rises exponentially with temperature (Clausius-Clapeyron). A linear axis would crush the low-pressure evaporator region into the bottom 5% of the chart, whereas $\\log_{10} P$ spreads low pressures cleanly and turns equal pressure ratios ($P_2/P_1$) into equal vertical distances."
+        },
+        {
+          "id": "TB1C2",
+          "type": "recall",
+          "ask": "Why do isentropes ($s = \\text{const}$) flatten as you move right in the superheated region of a $\\log P$-$h$ chart, and what does this mean for compressor work?",
+          "reveal": "From $dh = T\\,ds + v\\,dP$, $(\\partial P/\\partial h)_s = 1/v$. Warmer vapor has a larger specific volume $v$, so $1/v$ drops and the isentrope flattens, meaning the compressor must add more enthalpy ($w_c$) for the same pressure rise."
+        },
+        {
+          "id": "TB1C3",
+          "type": "recall",
+          "ask": "Why do IIR and ASHRAE tables give the exact same $q_L$, $w_c$, and COP when used consistently, yet produce huge errors if mixed?",
+          "reveal": "Only enthalpy differences ($\\Delta h$) enter cycle energy balances, so any constant datum offset cancels out within a single table. Mixing one state from IIR and another from ASHRAE injects the uncancelled datum shift ($148.14\\text{ kJ/kg}$ for R-134a)."
+        },
+        {
+          "id": "TB1C4",
+          "type": "recall",
+          "ask": "Why do vapor-compression plants use an irreversible throttling valve instead of an isentropic expansion turbine, and what is the main exception?",
+          "reveal": "Liquid specific volume $v_f$ is tiny (over 100 times smaller than $v_g$), so recoverable shaft work $\\int v\\,dP$ is small while a two-phase turbine suffers erosion, cost, and complexity. Two-phase expanders are used mainly in specialized transcritical $\\text{CO}_2$ (R-744) plants."
+        },
+        {
+          "id": "TB1C5",
+          "type": "recall",
+          "ask": "Why does ammonia (R-717) generate far less flash gas ($18.2\\%$) than R-134a ($33.9\\%$) when throttled across the same $40^\\circ\\text{C}$ to $-10^\\circ\\text{C}$ temperature span?",
+          "reveal": "Ammonia's latent heat of vaporization ($h_{fg} \\approx 1296\\text{ kJ/kg}$) is over six times R-134a's ($\\approx 206\\text{ kJ/kg}$), so far less vapor must boil off to cool the remaining liquid down to $T_e$."
+        },
+        {
+          "id": "TB1C6",
+          "type": "recall",
+          "ask": "How does external liquid subcooling affect specific compressor work $w_c$, total compressor power $\\dot{W}$ for a fixed tonnage, and COP?",
+          "reveal": "Subcooling leaves states 1 and 2 untouched, so specific work $w_c = h_2 - h_1$ is unchanged. Because $q_L$ increases, mass flow $\\dot{m} = \\dot{Q}_L/q_L$ drops, cutting total power $\\dot{W}$ and strictly raising COP for every refrigerant."
+        },
+        {
+          "id": "TB1C7",
+          "type": "recall",
+          "ask": "Why can useful suction superheating slightly raise COP on R-134a yet lower COP on ammonia (R-717), while parasitic superheating lowers COP for every refrigerant?",
+          "reveal": "Both raise $w_c$ via flatter isentropes. Useful superheating also raises $q_L$; for R-134a, $\\Delta q_L/q_L > \\Delta w_c/w_c$ (slight COP gain), whereas for ammonia's huge $h_{fg}$ and steep $\\gamma$, $\\Delta w_c/w_c$ dominates (COP drops). Parasitic superheating adds zero $q_L$, so COP always falls."
+        },
+        {
+          "id": "TB1C8",
+          "type": "recall",
+          "ask": "In an adiabatic LSHX, why is $\\Delta T_{\\text{subcool}}$ always smaller than $\\Delta T_{\\text{superheat}}$, and why is an LSHX avoided on ammonia (R-717) plants?",
+          "reveal": "Equal mass flow requires $c_{p,f}\\Delta T_{\\text{sub}} \\approx c_{p,v}\\Delta T_{\\text{sup}}$, and liquid specific heat $c_{p,f}$ always exceeds vapor $c_{p,v}$. Ammonia already has high discharge temperatures ($> 110^\\circ\\text{C}$) and loses COP with superheating, so an LSHX risks oil coking while hurting efficiency."
+        },
+        {
+          "id": "TB1C9",
+          "type": "recall",
+          "ask": "Why does lowering evaporating temperature $T_e$ by $10^\\circ\\text{C}$ cut a fixed-displacement compressor's cooling capacity roughly three times more than raising condensing temperature $T_c$ by $10^\\circ\\text{C}$?",
+          "reveal": "Raising $T_c$ leaves suction specific volume $v_1$ unchanged and mainly shrinks $q_L$ via extra flash gas. Lowering $T_e$ drops evaporator pressure exponentially (Clapeyron), inflating $v_1$ by nearly $50\\%$ and slashing mass flow $\\dot{m} = \\dot{V}_1/v_1$."
+        }
+      ]
+    }
+  ]
+}

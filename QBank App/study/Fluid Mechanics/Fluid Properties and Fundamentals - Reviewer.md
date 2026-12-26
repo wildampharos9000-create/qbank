@@ -3,6 +3,7 @@ type: reviewer
 area: "Power and Industrial Plant Engineering"
 subject: Fluid Mechanics
 topic: "Fluid properties"
+drill: fmech-fluid-properties-and-fundamentals
 board-subject: PIPE
 tags:
   - fluid-mechanics

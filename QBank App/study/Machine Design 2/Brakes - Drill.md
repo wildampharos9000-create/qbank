@@ -2,7 +2,9 @@
 type: drill-set
 generated: drill_to_md
 drill: md2-brakes
+area: Machine Design, Materials and Shop Practice (MDSP)
 subject: Machine Design 2
+semester: 4th Year - 2nd Semester
 topic: "Khurmi Ch. 25 Brakes & Llovido Section P"
 companion: "[[Brakes]]"
 tags:

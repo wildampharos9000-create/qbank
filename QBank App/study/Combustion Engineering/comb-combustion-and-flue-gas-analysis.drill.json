@@ -1,0 +1,818 @@
+{
+  "id": "comb-combustion-and-flue-gas-analysis",
+  "title": "Combustion and Flue Gas Analysis",
+  "lesson": "Combustion and Flue Gas Analysis",
+  "subject": "Combustion Engineering",
+  "reviewer": "Combustion and Flue Gas Analysis - Reviewer",
+  "solvingGuide": "## Spot it\nSort every combustion problem into one of four patterns: (1) solid or liquid fuel with ultimate analysis ($C, H, O, N, S$) or HHV, (2) hydrocarbon $\\text{C}_n\\text{H}_m$ or gaseous fuel mixture, (3) Orsat dry flue gas analysis ($\\text{CO}_2, \\text{CO}, \\text{O}_2, \\text{N}_2$ in % by volume), or (4) dew point, heat of reaction, or adiabatic flame temperature.\n\n## 3-Minute Steps\n1. **Solid fuel (ultimate analysis):** Convert $C, H, O, S$ to mass fractions, compute $W_{ta} = 11.5C + 34.5(H - O/8) + 4.3S$ (or $Q_h/3117$ if only HHV is given), then $W_{aa} = W_{ta}(1 + \\%\\text{EA}/100)$.\n2. **Hydrocarbon or gas mixture:** Balance 1 kmol of fuel in strict order C, H, O, N with $a_t = n + m/4$ and $3.76a$ moles of $\\text{N}_2$. Scale air by $(1 + e)$ for excess air; at the same $T$ and $P$, gas volume ratios equal mole ratios.\n3. **Orsat dry flue gas:** Use $W_{aa} = (C \\cdot \\text{N}_2)/[32.72(\\text{CO}_2 + \\text{CO})]$ ($C$ in %) or $3.056\\,C\\,\\text{N}_2/(\\text{CO}_2 + \\text{CO})$ ($C$ as fraction), and $\\%\\text{EA} = 100(\\text{O}_2 - \\text{CO}/2)/[0.264\\text{N}_2 - (\\text{O}_2 - \\text{CO}/2)]$. For an unknown hydrocarbon, balance 100 kmol of dry gas to get $a = \\text{N}_2/3.76$, $x = \\text{CO}_2 + \\text{CO}$, $w = 2a - (2\\text{CO}_2 + \\text{CO} + 2\\text{O}_2)$, and $y = 2w$.\n4. **Dew point and energy:** Use *wet* product mole fraction $y_{\\text{H}_2\\text{O}}$ for $P_v = y_{\\text{H}_2\\text{O}}P$ and read $T_{dp} = T_{\\text{sat}}(P_v)$. For standard heat of reaction, $\\bar{h}_R = \\sum n_p \\bar{h}_{f,p}^\\circ - \\sum n_r \\bar{h}_{f,r}^\\circ$.\n\n## Traps\n- Use available hydrogen $(H - O/8)$, never raw $H$, in $W_{ta}$.\n- Orsat is always *dry*; water vapor is excluded from Orsat percentages but included in dew point and wet product analyses.\n- Capote's $1/32.72$ formula requires $C$ in percent (e.g., 76.4); with $C$ as a fraction (0.764), use $3.056$.\n- Subtract $\\text{CO}/2$ from $\\text{O}_2$ in the oxygen-based excess air formula.\n- Check air mass convention: $32a + 28(3.76a)$ vs. $4.76a(28.97)$ differ by about 0.3 to 0.4%.\n\n## Sanity check\n- Theoretical air is about 9 to 11 kg/kg for coal, 14 to 15 kg/kg for liquid hydrocarbons, and 16 to 17 kg/kg for natural gas.\n- Lean mixtures have $\\phi < 1$ and free $\\text{O}_2$; rich mixtures have $\\phi > 1$ and $\\text{CO}$.\n- Water dew point at 1 atm is roughly 45 to 60 °C, far below the 110 to 150 °C acid dew point of sulfur-bearing fuels.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "CFAF1",
+          "type": "recall",
+          "ask": "Composition of dry air by volume (moles) and by mass, and the molal ratio of $\\text{N}_2$ to $\\text{O}_2$",
+          "reveal": "By volume: $21\\%\\ \\text{O}_2$ and $79\\%\\ \\text{N}_2$, giving molal ratio $\\dfrac{\\text{N}_2}{\\text{O}_2} = \\dfrac{79}{21} = 3.76$ ($4.76\\text{ kmol air per kmol O}_2$, $M_{\\text{air}} = 28.97\\text{ kg/kmol}$). By mass: $23\\%\\ \\text{O}_2$ (precisely $23.2\\%$) and $77\\%\\ \\text{N}_2$."
+        },
+        {
+          "id": "CFAF2",
+          "type": "recall",
+          "ask": "Theoretical air-fuel ratio $W_{ta}$ for a solid fuel from its ultimate analysis ($C, H, O, S$)",
+          "reveal": "$$W_{ta} = 11.5\\,C + 34.5\\left(H - \\frac{O}{8}\\right) + 4.3\\,S$$ in $\\text{kg air/kg fuel}$, with $C, H, O, S$ as mass fractions (Capote & Mandawe constants based on $23.2\\%\\ \\text{O}_2$; the $23\\%$ set uses $11.6, 34.8, 4.35$)."
+        },
+        {
+          "id": "CFAF3",
+          "type": "recall",
+          "ask": "Approximate theoretical air-fuel ratio $W_{ta}$ from the higher heating value $Q_h$",
+          "reveal": "$$W_{ta} = \\frac{Q_h\\ (\\text{kJ/kg})}{3117} = \\frac{Q_h\\ (\\text{kcal/kg})}{745} = \\frac{Q_h\\ (\\text{Btu/lb})}{1340}$$ in $\\text{kg air/kg fuel}$ (about $3.1\\text{ MJ}$ released per kg of theoretical air)."
+        },
+        {
+          "id": "CFAF4",
+          "type": "recall",
+          "ask": "Actual air-fuel ratio $W_{aa}$ from theoretical air and percent excess air, and percent theoretical air",
+          "reveal": "$$W_{aa} = W_{ta}\\left(1 + \\frac{\\%\\text{EA}}{100}\\right), \\qquad \\%\\text{EA} = \\frac{W_{aa} - W_{ta}}{W_{ta}} \\times 100, \\qquad \\%\\text{TA} = 100 + \\%\\text{EA}$$"
+        },
+        {
+          "id": "CFAF5",
+          "type": "recall",
+          "ask": "Balanced stoichiometric combustion equation for $\\text{C}_n\\text{H}_m$ with dry air, and its theoretical air-fuel ratio on a mole and mass basis",
+          "reveal": "$$\\text{C}_n\\text{H}_m + a(\\text{O}_2 + 3.76\\text{N}_2) \\rightarrow n\\text{CO}_2 + \\frac{m}{2}\\text{H}_2\\text{O} + 3.76a\\text{N}_2, \\quad a = n + \\frac{m}{4}$$ with $(A/F)_{t,\\text{molal}} = 4.76a$ and $(A/F)_t = \\dfrac{32a + 28(3.76a)}{12n + m}\\text{ kg/kg}$."
+        },
+        {
+          "id": "CFAF6",
+          "type": "recall",
+          "ask": "Equivalence ratio $\\phi$ and excess air ratio $\\lambda$ (with lean, stoichiometric, and rich conditions)",
+          "reveal": "$$\\phi = \\frac{(A/F)_t}{(A/F)_a} = \\frac{(F/A)_a}{(F/A)_t}, \\qquad \\lambda = \\frac{1}{\\phi} = \\frac{(A/F)_a}{(A/F)_t}$$ where $\\phi = 1$ is stoichiometric, $\\phi < 1$ is fuel-lean (excess air), and $\\phi > 1$ is fuel-rich (deficient air)."
+        },
+        {
+          "id": "CFAF7",
+          "type": "recall",
+          "ask": "Percent excess air from the Orsat dry flue gas oxygen reading ($\\text{O}_2, \\text{CO}, \\text{N}_2$ in % by volume)",
+          "reveal": "$$\\text{\\%EA} = \\frac{\\text{O}_2 - \\text{CO}/2}{0.264\\,\\text{N}_2 - (\\text{O}_2 - \\text{CO}/2)} \\times 100$$ using dry volume percentages from the Orsat analysis."
+        },
+        {
+          "id": "CFAF8",
+          "type": "recall",
+          "ask": "Percent excess air from theoretical $(\\text{CO}_2)_t$ and actual $(\\text{CO}_2)_a$ dry flue gas percentages",
+          "reveal": "$$\\text{\\%EA} = \\frac{7900\\,[(\\text{CO}_2)_t - (\\text{CO}_2)_a]}{(\\text{CO}_2)_a\\,[100 - (\\text{CO}_2)_t]}$$ where $(\\text{CO}_2)_t$ is the maximum dry $\\text{CO}_2$ percentage at stoichiometric complete combustion."
+        },
+        {
+          "id": "CFAF9",
+          "type": "recall",
+          "ask": "Actual air-fuel ratio $W_{aa}$ from the Orsat analysis by carbon and nitrogen balance",
+          "reveal": "$$W_{aa} = \\frac{1}{32.72}\\left(\\frac{C \\times \\text{N}_2}{\\text{CO}_2 + \\text{CO}}\\right) \\text{ ($C$ in \\%)} = 3.056\\,\\frac{C \\times \\text{N}_2}{\\text{CO}_2 + \\text{CO}} \\text{ ($C$ in kg/kg)}$$ in $\\text{kg air/kg fuel}$, with $\\text{N}_2, \\text{CO}_2, \\text{CO}$ in % by volume."
+        },
+        {
+          "id": "CFAF10",
+          "type": "recall",
+          "ask": "Wet flue gas mass $w_{fg}$ and dry flue gas mass $W_{dg}$ per kg of fuel by mass balance",
+          "reveal": "$$w_{fg} = W_{aa} + 1 - A, \\qquad W_{dg} = W_{aa} + 1 - (9H + M + A)$$ in $\\text{kg/kg fuel}$, where $H, M, A$ are the mass fractions of hydrogen, moisture, and ash (or refuse)."
+        },
+        {
+          "id": "CFAF11",
+          "type": "recall",
+          "ask": "Dry flue gas mass $W_{dg}$ per kg of fuel from the Orsat analysis by carbon balance",
+          "reveal": "$$W_{dg} = \\frac{11\\,\\text{CO}_2 + 8\\,\\text{O}_2 + 7\\,(\\text{N}_2 + \\text{CO})}{3\\,(\\text{CO}_2 + \\text{CO})}\\left(C_b + \\frac{S}{2.67}\\right)$$ in $\\text{kg/kg fuel}$, where $C_b$ is the mass fraction of carbon actually burned and $S$ is the sulfur mass fraction."
+        },
+        {
+          "id": "CFAF12",
+          "type": "recall",
+          "ask": "Water vapor partial pressure $P_v$ for flue gas dew point, and standard heat of reaction $\\bar{h}_R$",
+          "reveal": "$$P_v = y_{\\text{H}_2\\text{O}}\\,P = \\frac{n_{\\text{H}_2\\text{O}}}{n_{\\text{total,wet}}}\\,P, \\quad T_{dp} = T_{\\text{sat}}(P_v); \\qquad \\bar{h}_R = \\sum n_p\\bar{h}_{f,p}^\\circ - \\sum n_r\\bar{h}_{f,r}^\\circ$$ with $P_v$ in kPa and $\\bar{h}_R$ in kJ/kmol (negative for exothermic combustion)."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "CFAP1",
+          "type": "numeric",
+          "vars": {
+            "C_pct": {
+              "min": 66.0,
+              "max": 80.0,
+              "step": 1.0
+            },
+            "H_pct": {
+              "min": 3.5,
+              "max": 6.0,
+              "step": 0.5
+            },
+            "O_pct": {
+              "min": 2.0,
+              "max": 8.0,
+              "step": 1.0
+            },
+            "S_pct": {
+              "min": 0.5,
+              "max": 3.5,
+              "step": 0.5
+            },
+            "Qh": {
+              "min": 26500,
+              "max": 33500,
+              "step": 500
+            },
+            "EA": {
+              "min": 15,
+              "max": 35,
+              "step": 5
+            }
+          },
+          "calc": {
+            "C": "C_pct/100",
+            "H": "H_pct/100",
+            "O": "O_pct/100",
+            "S": "S_pct/100",
+            "H_avail": "H - O/8",
+            "Wta": "11.5*C + 34.5*H_avail + 4.3*S",
+            "Wta_hhv": "Qh/3117",
+            "Waa": "Wta*(1 + EA/100)"
+          },
+          "ensure": [
+            "C_pct + H_pct + O_pct + S_pct <= 92",
+            "H_avail > 0.02",
+            "Wta > 7.5",
+            "Wta < 12.5"
+          ],
+          "stem": "A bituminous coal has ultimate analysis (by mass): C {{C_pct:1}}%, H {{H_pct:1}}%, O {{O_pct:1}}%, and S {{S_pct:1}}% (balance nitrogen, ash, and moisture), with higher heating value $Q_h = {{Qh}}$ kJ/kg. It is burned with {{EA}}% excess air.",
+          "parts": [
+            {
+              "ask": "Find the theoretical air-fuel ratio $W_{ta}$ from the ultimate analysis (using Capote & Mandawe constants $11.5, 34.5, 4.3$) in kg air/kg coal.",
+              "hint": "$W_{ta} = 11.5\\,C + 34.5(H - O/8) + 4.3\\,S$ with $C, H, O, S$ as mass fractions.",
+              "work": "$H - O/8 = {{H:4}} - {{O:4}}/8 = {{H_avail:5}}$; $W_{ta} = 11.5({{C:3}}) + 34.5({{H_avail:5}}) + 4.3({{S:3}}) = {{Wta:2}}\\text{ kg/kg}$",
+              "answers": [
+                {
+                  "label": "W_ta",
+                  "value": "Wta",
+                  "unit": "kg/kg",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Estimate the theoretical air-fuel ratio from the higher heating value $Q_h$ in kg air/kg coal.",
+              "hint": "$W_{ta,\\text{HHV}} = Q_h / 3117$ for $Q_h$ in kJ/kg.",
+              "work": "$W_{ta,\\text{HHV}} = {{Qh}} / 3117 = {{Wta_hhv:2}}\\text{ kg/kg}$",
+              "answers": [
+                {
+                  "label": "W_ta (HHV)",
+                  "value": "Wta_hhv",
+                  "unit": "kg/kg",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the actual air-fuel ratio $W_{aa}$ based on the ultimate analysis in kg air/kg coal.",
+              "hint": "$W_{aa} = W_{ta}(1 + \\%\\text{EA}/100)$",
+              "work": "$W_{aa} = ({{Wta:3}})(1 + {{EA}}/100) = {{Waa:2}}\\text{ kg/kg}$",
+              "answers": [
+                {
+                  "label": "W_aa",
+                  "value": "Waa",
+                  "unit": "kg/kg",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CFAP2",
+          "type": "numeric",
+          "vars": {
+            "n": {
+              "pick": [
+                6,
+                8,
+                10,
+                12,
+                14,
+                16
+              ]
+            },
+            "h_add": {
+              "pick": [
+                0,
+                2
+              ]
+            },
+            "EA": {
+              "min": 10,
+              "max": 40,
+              "step": 5
+            }
+          },
+          "calc": {
+            "m": "2*n + h_add",
+            "at": "n + m/4",
+            "aa": "(1 + EA/100)*at",
+            "N2": "3.76*aa",
+            "O2_ex": "(EA/100)*at",
+            "M_fuel": "12*n + m",
+            "AFt": "(32*at + 28*3.76*at)/M_fuel",
+            "AFa": "(32*aa + 28*N2)/M_fuel",
+            "phi": "AFt/AFa",
+            "n_dry": "n + O2_ex + N2",
+            "pct_CO2": "100*n/n_dry",
+            "pct_O2": "100*O2_ex/n_dry"
+          },
+          "ensure": [
+            "AFa > 14",
+            "AFa < 25",
+            "phi > 0.5",
+            "phi < 1.0"
+          ],
+          "stem": "A liquid hydrocarbon fuel $\\text{C}_{ {{n}} }\\text{H}_{ {{m}} }$ is burned completely with {{EA}}% excess dry air. Use atomic masses $\\text{C}=12, \\text{H}=1$ and molar masses $\\text{O}_2=32, \\text{N}_2=28$ with $3.76\\text{ kmol N}_2$ per $\\text{kmol O}_2$.",
+          "parts": [
+            {
+              "ask": "Find the actual air-fuel ratio $(A/F)_a$ by mass (kg air/kg fuel) and the equivalence ratio $\\phi$.",
+              "hint": "$a_t = n + m/4$, $a_a = (1 + e)a_t$, $(A/F)_a = [32a_a + 28(3.76a_a)]/(12n + m)$, and $\\phi = (A/F)_t / (A/F)_a = 1/(1 + e)$.",
+              "work": "$a_t = {{n}} + {{m}}/4 = {{at:2}}$, $a_a = (1 + {{EA}}/100)({{at:2}}) = {{aa:2}}$, $(A/F)_a = [32({{aa:2}}) + 28({{N2:2}})]/{{M_fuel}} = {{AFa:2}}\\text{ kg/kg}$; $\\phi = {{AFt:2}}/{{AFa:2}} = {{phi:3}}$",
+              "answers": [
+                {
+                  "label": "(A/F)_a",
+                  "value": "AFa",
+                  "unit": "kg/kg",
+                  "dp": 2
+                },
+                {
+                  "label": "phi",
+                  "value": "phi",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the Orsat (dry) flue gas volume percentages of $\\text{CO}_2$ and $\\text{O}_2$.",
+              "hint": "Dry products are $n\\text{ CO}_2 + e a_t\\text{ O}_2 + 3.76a_a\\text{ N}_2$ (omit $\\text{H}_2\\text{O}$).",
+              "work": "$n_{\\text{dry}} = {{n}} + {{O2_ex:2}} + {{N2:2}} = {{n_dry:2}}\\text{ kmol}$; $\\text{CO}_2 = 100({{n}})/{{n_dry:2}} = {{pct_CO2:2}}\\%$; $\\text{O}_2 = 100({{O2_ex:2}})/{{n_dry:2}} = {{pct_O2:2}}\\%$",
+              "answers": [
+                {
+                  "label": "CO_2",
+                  "value": "pct_CO2",
+                  "unit": "%",
+                  "dp": 2
+                },
+                {
+                  "label": "O_2",
+                  "value": "pct_O2",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CFAP3",
+          "type": "numeric",
+          "vars": {
+            "y1": {
+              "min": 76,
+              "max": 90,
+              "step": 2
+            },
+            "y2": {
+              "min": 6,
+              "max": 18,
+              "step": 2
+            },
+            "Q_fuel": {
+              "min": 0.3,
+              "max": 1.2,
+              "step": 0.1
+            },
+            "EA": {
+              "min": 10,
+              "max": 35,
+              "step": 5
+            }
+          },
+          "calc": {
+            "y3": "100 - y1 - y2",
+            "b": "(y1*1 + y2*2 + y3*3)/100",
+            "c": "(y1*4 + y2*6 + y3*8)/200",
+            "at": "b + c/2",
+            "aa": "(1 + EA/100)*at",
+            "AF_mol": "4.76*aa",
+            "O2_ex": "(EA/100)*at",
+            "N2": "3.76*aa",
+            "n_wet": "b + c + O2_ex + N2",
+            "Q_fg": "n_wet*Q_fuel",
+            "Pv": "(c/n_wet)*101.325"
+          },
+          "ensure": [
+            "y3 >= 2",
+            "y3 <= 12",
+            "AF_mol > 8",
+            "Pv > 8"
+          ],
+          "stem": "A furnace burns natural gas with volumetric analysis: $\\text{CH}_4$ {{y1}}%, $\\text{C}_2\\text{H}_6$ {{y2}}%, and $\\text{C}_3\\text{H}_8$ {{y3}}%. The gas flow rate is {{Q_fuel:2}} $\\text{m}^3/\\text{s}$ at 25 °C and 101.325 kPa, burned completely with {{EA}}% excess air.",
+          "parts": [
+            {
+              "ask": "Find the molal air-fuel ratio in mol air/mol fuel.",
+              "hint": "Balance 1 kmol of fuel: $b = \\sum y_i n_i$, $c = \\sum y_i m_i / 2$, $a_t = b + c/2$, and $(A/F)_{\\text{molal}} = 4.76(1 + e)a_t$.",
+              "work": "$b = {{b:3}}$, $c = {{c:3}}$, $a_t = {{at:3}}$, $a_a = {{aa:4}}$, $(A/F)_{\\text{molal}} = 4.76({{aa:4}}) = {{AF_mol:2}}\\text{ mol/mol}$",
+              "answers": [
+                {
+                  "label": "(A/F)_molal",
+                  "value": "AF_mol",
+                  "unit": "mol/mol",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the volume flow rate of the wet flue gas at 25 °C and 101.325 kPa in $\\text{m}^3/\\text{s}$.",
+              "hint": "At the same $T$ and $P$, volume ratio equals mole ratio: $Q_{fg} = n_{\\text{wet}} Q_{\\text{fuel}}$.",
+              "work": "$n_{\\text{wet}} = {{b:3}} + {{c:3}} + {{O2_ex:4}} + {{N2:3}} = {{n_wet:2}}\\text{ mol/mol}$; $Q_{fg} = ({{n_wet:2}})({{Q_fuel:2}}) = {{Q_fg:2}}\\text{ m}^3/\\text{s}$",
+              "answers": [
+                {
+                  "label": "Q_fg",
+                  "value": "Q_fg",
+                  "unit": "m^3/s",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the partial pressure of water vapor $P_v$ in the wet products at 101.325 kPa (in kPa).",
+              "hint": "$P_v = (n_{\\text{H}_2\\text{O}} / n_{\\text{wet}}) P$",
+              "work": "$P_v = ({{c:3}} / {{n_wet:2}})(101.325) = {{Pv:2}}\\text{ kPa}$",
+              "answers": [
+                {
+                  "label": "P_v",
+                  "value": "Pv",
+                  "unit": "kPa",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CFAP4",
+          "type": "numeric",
+          "vars": {
+            "C_pct": {
+              "min": 68.0,
+              "max": 80.0,
+              "step": 1.0
+            },
+            "CO2": {
+              "min": 11.5,
+              "max": 16.0,
+              "step": 0.5
+            },
+            "CO": {
+              "pick": [
+                0.0,
+                0.1,
+                0.2,
+                0.3,
+                0.4
+              ]
+            },
+            "O2": {
+              "min": 2.5,
+              "max": 6.5,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "N2": "100 - CO2 - CO - O2",
+            "Waa": "(C_pct*N2)/(32.72*(CO2 + CO))",
+            "O2_net": "O2 - CO/2",
+            "EA_O2": "100*O2_net/(0.264*N2 - O2_net)"
+          },
+          "ensure": [
+            "N2 >= 78.0",
+            "N2 <= 84.5",
+            "Waa >= 9.0",
+            "Waa <= 19.0",
+            "EA_O2 >= 10.0",
+            "EA_O2 <= 60.0"
+          ],
+          "stem": "A coal containing {{C_pct:1}}% carbon by mass is burned in a boiler. The Orsat dry flue gas analysis shows $\\text{CO}_2$ {{CO2:2}}%, $\\text{CO}$ {{CO:2}}%, $\\text{O}_2$ {{O2:2}}%, and $\\text{N}_2$ {{N2:2}}% by volume (assume all carbon burns).",
+          "parts": [
+            {
+              "ask": "Find the actual air-fuel ratio $W_{aa}$ from the Orsat carbon-nitrogen balance in kg air/kg coal.",
+              "hint": "$W_{aa} = \\dfrac{1}{32.72}\\left(\\dfrac{C \\times \\text{N}_2}{\\text{CO}_2 + \\text{CO}}\\right)$ with $C$ in percent.",
+              "work": "$W_{aa} = \\dfrac{({{C_pct:1}})({{N2:2}})}{32.72({{CO2:2}} + {{CO:2}})} = {{Waa:2}}\\text{ kg/kg}$",
+              "answers": [
+                {
+                  "label": "W_aa",
+                  "value": "Waa",
+                  "unit": "kg/kg",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the percent excess air from the flue gas oxygen formula.",
+              "hint": "$\\%\\text{EA} = \\dfrac{\\text{O}_2 - \\text{CO}/2}{0.264\\,\\text{N}_2 - (\\text{O}_2 - \\text{CO}/2)} \\times 100$",
+              "work": "$\\text{O}_2 - \\text{CO}/2 = {{O2_net:3}}$; $\\%\\text{EA} = \\dfrac{ {{O2_net:3}} }{0.264({{N2:2}}) - {{O2_net:3}}} \\times 100 = {{EA_O2:1}}\\%$",
+              "answers": [
+                {
+                  "label": "%EA",
+                  "value": "EA_O2",
+                  "unit": "%",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CFAP5",
+          "type": "numeric",
+          "vars": {
+            "Waa": {
+              "min": 10.5,
+              "max": 14.5,
+              "step": 0.5
+            },
+            "H_pct": {
+              "min": 3.5,
+              "max": 5.5,
+              "step": 0.5
+            },
+            "M_pct": {
+              "min": 2.0,
+              "max": 8.0,
+              "step": 1.0
+            },
+            "A_pct": {
+              "min": 6.0,
+              "max": 14.0,
+              "step": 1.0
+            },
+            "mf": {
+              "min": 4000,
+              "max": 12000,
+              "step": 500
+            },
+            "CO2": {
+              "min": 12.0,
+              "max": 16.0,
+              "step": 0.5
+            },
+            "O2": {
+              "min": 2.5,
+              "max": 6.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "H": "H_pct/100",
+            "M": "M_pct/100",
+            "A": "A_pct/100",
+            "w_fg": "Waa + 1 - A",
+            "W_fg_hr": "w_fg*mf",
+            "W_dg": "Waa + 1 - (9*H + M + A)",
+            "N2": "100 - CO2 - O2",
+            "M_dg": "(44*CO2 + 32*O2 + 28*N2)/100",
+            "R_dg": "8.314/M_dg"
+          },
+          "ensure": [
+            "N2 >= 78.0",
+            "N2 <= 84.0",
+            "W_dg > 9.0",
+            "M_dg > 29.5",
+            "M_dg < 31.5"
+          ],
+          "stem": "A boiler burns {{mf}} kg/h of coal (H {{H_pct:1}}%, moisture {{M_pct:1}}%, ash {{A_pct:1}}% by mass) with an actual air-fuel ratio $W_{aa} = {{Waa:2}}$ kg air/kg coal. The dry flue gas analysis by volume is $\\text{CO}_2$ {{CO2:1}}%, $\\text{O}_2$ {{O2:1}}%, and $\\text{N}_2$ {{N2:1}}% (no CO).",
+          "parts": [
+            {
+              "ask": "Find the wet flue gas mass per kg of coal $w_{fg}$ and the total wet flue gas mass flow rate $\\dot{W}_{fg}$ in kg/h.",
+              "hint": "$w_{fg} = W_{aa} + 1 - A$, then multiply by the coal rate $\\dot{m}_f$.",
+              "work": "$w_{fg} = {{Waa:2}} + 1 - {{A:3}} = {{w_fg:3}}\\text{ kg/kg}$; $\\dot{W}_{fg} = ({{w_fg:3}})({{mf}}) = {{W_fg_hr:0}}\\text{ kg/h}$",
+              "answers": [
+                {
+                  "label": "w_fg",
+                  "value": "w_fg",
+                  "unit": "kg/kg",
+                  "dp": 2
+                },
+                {
+                  "label": "W_fg_dot",
+                  "value": "W_fg_hr",
+                  "unit": "kg/h",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Find the dry flue gas mass per kg of coal $W_{dg}$ by mass balance.",
+              "hint": "$W_{dg} = W_{aa} + 1 - (9H + M + A)$",
+              "work": "$W_{dg} = {{Waa:2}} + 1 - [9({{H:3}}) + {{M:3}} + {{A:3}}] = {{W_dg:2}}\\text{ kg/kg}$",
+              "answers": [
+                {
+                  "label": "W_dg",
+                  "value": "W_dg",
+                  "unit": "kg/kg",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the apparent molar mass $M_{dg}$ (kg/kmol) and gas constant $R_{dg}$ (kJ/(kg·K)) of the dry flue gas.",
+              "hint": "$M_{dg} = \\sum y_i M_i$ using $M_{\\text{CO}_2}=44, M_{\\text{O}_2}=32, M_{\\text{N}_2}=28$, and $R_{dg} = 8.314 / M_{dg}$.",
+              "work": "$M_{dg} = [44({{CO2:1}}) + 32({{O2:1}}) + 28({{N2:1}})]/100 = {{M_dg:2}}\\text{ kg/kmol}$; $R_{dg} = 8.314/{{M_dg:2}} = {{R_dg:3}}\\text{ kJ/(kg}\\cdot\\text{K)}$",
+              "answers": [
+                {
+                  "label": "M_dg",
+                  "value": "M_dg",
+                  "unit": "kg/kmol",
+                  "dp": 2
+                },
+                {
+                  "label": "R_dg",
+                  "value": "R_dg",
+                  "unit": "kJ/(kg·K)",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CFAP6",
+          "type": "numeric",
+          "vars": {
+            "CO2": {
+              "min": 10.5,
+              "max": 13.5,
+              "step": 0.5
+            },
+            "CO": {
+              "pick": [
+                0.0,
+                0.2,
+                0.4,
+                0.6
+              ]
+            },
+            "O2": {
+              "min": 2.0,
+              "max": 5.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "N2": "100 - CO2 - CO - O2",
+            "a": "N2/3.76",
+            "x": "CO2 + CO",
+            "w": "2*a - (2*CO2 + CO + 2*O2)",
+            "y": "2*w",
+            "hc_ratio": "y/x",
+            "at": "x + y/4",
+            "pct_TA": "100*a/at",
+            "AFa": "(32*a + 28*N2)/(12*x + y)"
+          },
+          "ensure": [
+            "w > 8.0",
+            "hc_ratio >= 1.6",
+            "hc_ratio <= 3.6",
+            "pct_TA >= 105",
+            "pct_TA <= 150"
+          ],
+          "stem": "An unknown hydrocarbon fuel $\\text{C}_x\\text{H}_y$ is burned in dry air. The Orsat dry flue gas analysis is $\\text{CO}_2$ {{CO2:1}}%, $\\text{CO}$ {{CO:1}}%, $\\text{O}_2$ {{O2:1}}%, and $\\text{N}_2$ {{N2:1}}% by volume. Use $M_{\\text{O}_2}=32, M_{\\text{N}_2}=28$, and $3.76\\text{ kmol N}_2/\\text{kmol O}_2$.",
+          "parts": [
+            {
+              "ask": "Find the fuel's hydrogen-to-carbon molar ratio $y/x$.",
+              "hint": "Per 100 kmol of dry gas: $a = \\text{N}_2/3.76$, $x = \\text{CO}_2 + \\text{CO}$, $w = 2a - (2\\text{CO}_2 + \\text{CO} + 2\\text{O}_2)$, and $y = 2w$.",
+              "work": "$a = {{N2:1}}/3.76 = {{a:3}}$, $x = {{x:2}}$, $w = 2({{a:3}}) - [2({{CO2:1}}) + {{CO:1}} + 2({{O2:1}})] = {{w:3}}$, $y = 2w = {{y:2}}$; $y/x = {{hc_ratio:2}}$",
+              "answers": [
+                {
+                  "label": "y/x",
+                  "value": "hc_ratio",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the percent theoretical air supplied.",
+              "hint": "$a_t = x + y/4$, and $\\%\\text{TA} = 100(a / a_t)$.",
+              "work": "$a_t = {{x:2}} + {{y:2}}/4 = {{at:3}}$; $\\%\\text{TA} = 100({{a:3}}/{{at:3}}) = {{pct_TA:1}}\\%$",
+              "answers": [
+                {
+                  "label": "%TA",
+                  "value": "pct_TA",
+                  "unit": "%",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the actual air-fuel ratio $(A/F)_a$ by mass in kg air/kg fuel.",
+              "hint": "$(A/F)_a = (32a + 28\\text{N}_2) / (12x + y)$",
+              "work": "$(A/F)_a = [32({{a:3}}) + 28({{N2:1}})] / [12({{x:2}}) + {{y:2}}] = {{AFa:2}}\\text{ kg/kg}$",
+              "answers": [
+                {
+                  "label": "(A/F)_a",
+                  "value": "AFa",
+                  "unit": "kg/kg",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CFAP7",
+          "type": "numeric",
+          "vars": {
+            "y1": {
+              "min": 72,
+              "max": 92,
+              "step": 2
+            },
+            "y2": {
+              "min": 4,
+              "max": 18,
+              "step": 2
+            }
+          },
+          "calc": {
+            "y3": "100 - y1 - y2",
+            "n_CO2": "(y1*1 + y2*2 + y3*3)/100",
+            "n_H2O": "(y1*2 + y2*3 + y3*4)/100",
+            "hf_fuel": "(y1*(-74850) + y2*(-84680) + y3*(-103850))/100",
+            "hR_vap": "n_CO2*(-393520) + n_H2O*(-241820) - hf_fuel",
+            "hR_liq": "n_CO2*(-393520) + n_H2O*(-285830) - hf_fuel",
+            "M_fuel": "(y1*16.043 + y2*30.070 + y3*44.097)/100",
+            "LHV": "-hR_vap/M_fuel",
+            "HHV": "-hR_liq/M_fuel"
+          },
+          "ensure": [
+            "y3 >= 2",
+            "y3 <= 16",
+            "hR_vap < 0",
+            "HHV > LHV"
+          ],
+          "stem": "A gaseous fuel mixture of {{y1}}% $\\text{CH}_4$, {{y2}}% $\\text{C}_2\\text{H}_6$, and {{y3}}% $\\text{C}_3\\text{H}_8$ (by mole) burns completely with air at standard reference conditions (25 °C, 1 atm). Use $\\bar{h}_f^\\circ$ (kJ/kmol): $\\text{CO}_2 = -393{,}520$, $\\text{H}_2\\text{O}(g) = -241{,}820$, $\\text{H}_2\\text{O}(l) = -285{,}830$, $\\text{CH}_4 = -74{,}850$, $\\text{C}_2\\text{H}_6 = -84{,}680$, $\\text{C}_3\\text{H}_8 = -103{,}850$; and molar masses $16.043, 30.070, 44.097$ kg/kmol.",
+          "parts": [
+            {
+              "ask": "Find the molar heat of reaction $\\bar{h}_R$ with water in the products as vapor (in kJ/kmol of fuel, include sign).",
+              "hint": "$\\bar{h}_R = n_{\\text{CO}_2}\\bar{h}_{f,\\text{CO}_2}^\\circ + n_{\\text{H}_2\\text{O}}\\bar{h}_{f,\\text{H}_2\\text{O}(g)}^\\circ - \\bar{h}_{f,\\text{fuel}}^\\circ$ (negative for exothermic combustion).",
+              "work": "$n_{\\text{CO}_2} = {{n_CO2:2}}$, $n_{\\text{H}_2\\text{O}} = {{n_H2O:2}}$, $\\bar{h}_{f,\\text{fuel}}^\\circ = {{hf_fuel:0}}\\text{ kJ/kmol}$; $\\bar{h}_{R,\\text{vap}} = ({{n_CO2:2}})(-393520) + ({{n_H2O:2}})(-241820) - ({{hf_fuel:0}}) = {{hR_vap:0}}\\text{ kJ/kmol}$",
+              "answers": [
+                {
+                  "label": "h_R (vap)",
+                  "value": "hR_vap",
+                  "unit": "kJ/kmol",
+                  "dp": 0,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the lower heating value (LHV) and higher heating value (HHV) of the fuel mixture in kJ/kg.",
+              "hint": "$\\text{LHV} = -\\bar{h}_{R,\\text{vap}} / M_{\\text{fuel}}$ and $\\text{HHV} = -\\bar{h}_{R,\\text{liq}} / M_{\\text{fuel}}$.",
+              "work": "$M_{\\text{fuel}} = {{M_fuel:3}}\\text{ kg/kmol}$; $\\text{LHV} = {{LHV:0}}\\text{ kJ/kg}$; $\\text{HHV} = {{HHV:0}}\\text{ kJ/kg}$",
+              "answers": [
+                {
+                  "label": "LHV",
+                  "value": "LHV",
+                  "unit": "kJ/kg",
+                  "dp": 0
+                },
+                {
+                  "label": "HHV",
+                  "value": "HHV",
+                  "unit": "kJ/kg",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "CFAT1",
+          "type": "recall",
+          "ask": "The three T's of good combustion",
+          "reveal": "**Time** (enough residence time in the furnace), **Temperature** (above the ignition temperature across the reaction zone), and **Turbulence** (intimate mixing of fuel and air), supplemented by sufficient air."
+        },
+        {
+          "id": "CFAT2",
+          "type": "recall",
+          "ask": "Theoretical (stoichiometric) air",
+          "reveal": "The exact, chemically correct amount of air determined from the combustion reactions to burn a unit amount of fuel completely, leaving no free oxygen and no unburned fuel in the products."
+        },
+        {
+          "id": "CFAT3",
+          "type": "recall",
+          "ask": "Excess air",
+          "reveal": "The amount of air supplied beyond the theoretical requirement to compensate for imperfect mixing in a real furnace, expressed as a percentage of the theoretical air."
+        },
+        {
+          "id": "CFAT4",
+          "type": "recall",
+          "ask": "Equivalence ratio ($\\phi$)",
+          "reveal": "The ratio of the theoretical air-fuel ratio to the actual air-fuel ratio, $\\phi = (A/F)_t / (A/F)_a$; values below 1 indicate a fuel-lean mixture and values above 1 indicate a fuel-rich mixture."
+        },
+        {
+          "id": "CFAT5",
+          "type": "recall",
+          "ask": "Orsat apparatus",
+          "reveal": "A volumetric gas analyzer that cools a 100 mL flue gas sample over water (giving a dry basis) and sequentially absorbs $\\text{CO}_2$ in potassium hydroxide, $\\text{O}_2$ in alkaline pyrogallol, and $\\text{CO}$ in cuprous chloride, taking the remainder as $\\text{N}_2$."
+        },
+        {
+          "id": "CFAT6",
+          "type": "recall",
+          "ask": "Maximum $\\text{CO}_2$ (theoretical $\\text{CO}_2$)",
+          "reveal": "The percentage of $\\text{CO}_2$ in the dry flue gas when a fuel burns completely with exactly theoretical air (about 18 to 19% for coal, 15 to 16% for fuel oil, and 12% for natural gas)."
+        },
+        {
+          "id": "CFAT7",
+          "type": "recall",
+          "ask": "Acid dew point",
+          "reveal": "The temperature (commonly 110 to 150 °C for sulfur-bearing fuels) at which sulfuric acid vapor formed from $\\text{SO}_3$ and water vapor begins to condense, causing severe corrosion on cold-end heat transfer surfaces."
+        },
+        {
+          "id": "CFAT8",
+          "type": "recall",
+          "ask": "Adiabatic flame temperature",
+          "reveal": "The maximum temperature the combustion products can reach when a fuel burns completely with no heat loss and no work, so all heat of reaction goes into heating the products."
+        },
+        {
+          "id": "CFAT9",
+          "type": "recall",
+          "ask": "Flashback vs. blow-off (lift-off)",
+          "reveal": "**Flashback** occurs when the fuel-air mixture velocity falls below the flame speed and the flame travels back into the burner; **blow-off** occurs when the mixture velocity exceeds the flame speed and the flame lifts off the burner."
+        },
+        {
+          "id": "CFAT10",
+          "type": "recall",
+          "ask": "Fluidized bed combustion (BFB vs. CFB)",
+          "reveal": "Burning fuel at 800 to 900 °C inside a bed of inert particles and crushed limestone lifted by upward air; in a bubbling fluidized bed (BFB) particles stay in the lower furnace, while in a circulating fluidized bed (CFB) higher air velocity carries particles up to hot cyclones and returns them."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "CFAC1",
+          "type": "recall",
+          "ask": "How much heat is wasted when carbon burns only to $\\text{CO}$ instead of $\\text{CO}_2$, and what should an operator check first if flue gas shows both $\\text{CO}$ and free $\\text{O}_2$?",
+          "reveal": "Burning 1 kg of carbon to $\\text{CO}$ releases only 9,200 kJ instead of 32,800 kJ, wasting 23,560 kJ/kg (about 72% of its heat). If both $\\text{CO}$ and free $\\text{O}_2$ appear, fix fuel-air mixing (atomization, burner registers, burner condition) before adding more air, because extra air raises stack loss without fixing poor mixing."
+        },
+        {
+          "id": "CFAC2",
+          "type": "recall",
+          "ask": "Why must the Orsat absorption pipettes be used in the exact order $\\text{CO}_2$, then $\\text{O}_2$, then $\\text{CO}$?",
+          "reveal": "Alkaline pyrogallol (for $\\text{O}_2$) also absorbs $\\text{CO}_2$, and cuprous chloride (for $\\text{CO}$) also absorbs $\\text{O}_2$. Each gas must be removed before the sample enters a reagent that would absorb it and corrupt the reading."
+        },
+        {
+          "id": "CFAC3",
+          "type": "recall",
+          "ask": "Why does the Orsat $\\text{CO}_2$ reading include $\\text{SO}_2$, and how is that handled in the dry flue gas carbon balance?",
+          "reveal": "The potassium hydroxide solution in pipette 1 absorbs $\\text{SO}_2$ along with $\\text{CO}_2$. In the carbon-balance formula for $W_{dg}$, sulfur is added to burned carbon as $(C_b + S/2.67)$, converting sulfur mass into its molar equivalent of carbon ($32/12 = 2.67$)."
+        },
+        {
+          "id": "CFAC4",
+          "type": "recall",
+          "ask": "What is the trade-off between too little excess air and too much excess air in a boiler furnace?",
+          "reveal": "Too little air causes incomplete combustion ($\\text{CO}$, soot, unburned carbon, smoke, slagging, and explosion risk); too much air increases dry flue gas stack loss, lowers flame temperature and radiant heat transfer, raises FD/ID fan power, and favors $\\text{NO}_x$ and $\\text{SO}_3$ formation."
+        },
+        {
+          "id": "CFAC5",
+          "type": "recall",
+          "ask": "Why do coal- and oil-fired boilers discharge flue gas at about 130 to 160 °C when the water dew point is only around 45 to 55 °C?",
+          "reveal": "Sulfur in coal and oil forms $\\text{SO}_3$, which combines with water vapor to form sulfuric acid vapor with an acid dew point around 110 to 150 °C. Keeping exit temperatures above this range prevents acid condensation and corrosion in the cold end of the air preheater and ducts."
+        },
+        {
+          "id": "CFAC6",
+          "type": "recall",
+          "ask": "Why do gas turbine combustors operate with 300 to 400% theoretical air ($\\phi \\approx 0.25$ to $0.35$)?",
+          "reveal": "Stoichiometric combustion produces temperatures near 2300 K, far above what turbine blades can survive. Large excess air dilutes the products down to safe turbine inlet temperatures while burning near stoichiometric inside a primary zone."
+        },
+        {
+          "id": "CFAC7",
+          "type": "recall",
+          "ask": "How does fluidized bed combustion control both $\\text{SO}_2$ and thermal $\\text{NO}_x$ inside the furnace?",
+          "reveal": "Crushed limestone calcines to $\\text{CaO}$ and reacts with $\\text{SO}_2$ and $\\text{O}_2$ to form solid $\\text{CaSO}_4$ in the bed, capturing sulfur without a separate scrubber. The low, uniform bed temperature (800 to 900 °C) stays well below the roughly 1500 °C threshold where thermal $\\text{NO}_x$ forms rapidly."
+        },
+        {
+          "id": "CFAC8",
+          "type": "recall",
+          "ask": "What is the role of the gas-gas heater (GGH) paired with a wet limestone desulfurization unit (FGD) in a coal-fired plant?",
+          "reveal": "The GGH cools untreated flue gas entering the wet FGD (improving $\\text{SO}_2$ absorption) and uses that recovered heat to reheat the saturated cleaned gas leaving the scrubber (about 50 °C) above its dew point, restoring stack buoyancy and preventing duct corrosion without burning extra fuel."
+        }
+      ]
+    }
+  ]
+}

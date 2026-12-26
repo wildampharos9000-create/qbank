@@ -1,0 +1,964 @@
+{
+  "id": "eda-statistical-inference-regression",
+  "title": "Statistical inference, regression & DOE",
+  "lesson": "Statistical inference, regression & DOE",
+  "subject": "Engineering Data Analysis",
+  "reviewer": "Statistical inference, regression & DOE - Reviewer",
+  "solvingGuide": "## Spot it\n- **CI or sample size:** \"95% confidence interval\", \"within +/- E\", or \"how many samples needed\" with $\\bar{x}$, $s$, $\\sigma$, or $\\hat{p}$.\n- **Hypothesis test:** \"test the claim\", \"at $\\alpha = 0.05$\", or \"before and after on the same units\".\n- **Categorical / nonparametric:** observed count table, independence, goodness-of-fit, or small skewed paired data.\n- **Regression, ANOVA, DOE:** paired $(x_i, y_i)$ fit, $R^2$ / $R^2_{\\text{adj}}$, ANOVA table, or $2^2$ coded $(-1, +1)$ runs.\n- **SPC & capability:** $\\bar{\\bar{X}}$, $\\bar{R}$, subgroup size $n$, constants $A_2, D_3, D_4, d_2$, and LSL/USL.\n\n## 3-Minute Steps\n1. **CI / sample size:** Use $z_{\\alpha/2}$ if $\\sigma$ is known or for proportions ($1.96$ for 95%, $2.576$ for 99%), $t_{\\alpha/2,\\,n-1}$ if $\\sigma$ is unknown. For sample size, solve $n = (z\\sigma/E)^2$ or $z^2\\hat{p}(1-\\hat{p})/E^2$ (use $0.5$ if unknown) and round up.\n2. **Hypothesis test:** Set $H_1$ first ($<, >, \\ne$) to lock the tail. For paired units, compute $d_i$ first. Compute $t_0$ or $z_0 = (\\text{stat} - \\text{null})/\\text{SE}$ and compare with critical value or $\\alpha$.\n3. **Chi-square:** Compute $E_{ij} = R_i C_j / N$, sum $(O - E)^2/E$, and check right-tail $\\chi^2_{\\alpha,\\,\\nu}$ with $\\nu = k - 1 - m$ (GOF) or $(r-1)(c-1)$ (contingency).\n4. **Regression / ANOVA / $2^2$ DOE:** Use $b_1 = S_{xy}/S_{xx}$, $b_0 = \\bar{y} - b_1\\bar{x}$, $R^2 = \\text{SSR}/\\text{SST}$, $s_e = \\sqrt{\\text{SSE}/(n-k-1)}$. In ANOVA, fill $\\text{SST} = \\text{SSTR} + \\text{SSE}$, $\\text{MS} = \\text{SS}/\\text{df}$, $F_0 = \\text{MSTR}/\\text{MSE}$. In $2^k$ DOE, $\\text{Effect} = \\text{Contrast}/(n 2^{k-1})$ and $\\text{SS} = \\text{Contrast}^2/(n 2^k)$.\n5. **SPC & capability:** Check $R$ chart first ($D_3\\bar{R}$, $D_4\\bar{R}$), then $\\bar{X}$ chart ($\\bar{\\bar{X}} \\pm A_2\\bar{R}$). Estimate $\\hat{\\sigma} = \\bar{R}/d_2$, then $C_p = (\\text{USL}-\\text{LSL})/(6\\hat{\\sigma})$ and $C_{pk} = \\min((\\text{USL}-\\bar{\\bar{X}})/(3\\hat{\\sigma}), (\\bar{\\bar{X}}-\\text{LSL})/(3\\hat{\\sigma}))$.\n\n## Traps\n- Forgetting $\\sqrt{n}$ in $\\text{SE} = \\sigma/\\sqrt{n}$, or rounding sample size $n$ down instead of up.\n- Inverting $\\chi^2$ variance CI bounds (larger $\\chi^2_{\\alpha/2}$ belongs in the lower-bound denominator).\n- Using $\\hat{p}$ instead of $p_0$ in a one-sample proportion test, or feeding percentages into Pearson's $\\chi^2$ formula.\n- Confusing CI and PI in regression (PI adds $1 +$ inside the radical), or using raw $R^2$ instead of $R^2_{\\text{adj}}$ to compare models.\n- Plotting LSL/USL on an $\\bar{X}$ chart, or computing $C_p$/$C_{pk}$ while the process is out of control.\n\n## Sanity check\n- Sample size $n$ is always an integer $\\ge$ the raw decimal; $\\chi^2_0 \\ge 0$ and $F_0 \\ge 0$.\n- Regression line satisfies $b_0 + b_1\\bar{x} = \\bar{y}$ exactly, and PI is strictly wider than CI at the same $x_0$.\n- Always $C_{pk} \\le C_p$, with equality only when $\\bar{\\bar{X}}$ sits at the midpoint $(\\text{USL} + \\text{LSL})/2$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "SIF1",
+          "type": "recall",
+          "ask": "Standard error of the sample mean $\\sigma_{\\bar{X}}$ and the finite population correction (FPC) factor when $n/N > 0.05$",
+          "reveal": "$$\\sigma_{\\bar{X}} = \\frac{\\sigma}{\\sqrt{n}}, \\qquad \\text{FPC} = \\sqrt{\\frac{N - n}{N - 1}}$$ Multiply $\\sigma_{\\bar{X}}$ by the FPC when sampling without replacement from a finite lot of size $N$ with $n/N > 0.05$."
+        },
+        {
+          "id": "SIF2",
+          "type": "recall",
+          "ask": "Four core sampling pivot statistics: $Z$, Student $T$, chi-square ($\\chi^2$), and Fisher $F$",
+          "reveal": "$$Z = \\frac{\\bar{X} - \\mu}{\\sigma/\\sqrt{n}}, \\quad T = \\frac{\\bar{X} - \\mu}{S/\\sqrt{n}} \\sim t_{n-1}, \\quad \\chi^2 = \\frac{(n - 1)S^2}{\\sigma^2} \\sim \\chi^2_{n-1}, \\quad F = \\frac{S_1^2/\\sigma_1^2}{S_2^2/\\sigma_2^2} \\sim F_{n_1-1,\\,n_2-1}$$"
+        },
+        {
+          "id": "SIF3",
+          "type": "recall",
+          "ask": "Two-sided $100(1-\\alpha)\\%$ confidence intervals for a mean $\\mu$ ($\\sigma$ unknown) and for a population proportion $p$",
+          "reveal": "$$\\bar{x} \\pm t_{\\alpha/2,\\,n-1}\\frac{s}{\\sqrt{n}}, \\qquad \\hat{p} \\pm z_{\\alpha/2}\\sqrt{\\frac{\\hat{p}(1 - \\hat{p})}{n}}$$ The proportion CI requires $n\\hat{p} \\ge 5$ and $n(1 - \\hat{p}) \\ge 5$."
+        },
+        {
+          "id": "SIF4",
+          "type": "recall",
+          "ask": "Asymmetric $100(1-\\alpha)\\%$ confidence interval for population variance $\\sigma^2$ (normal population)",
+          "reveal": "$$\\left[\\frac{(n - 1)s^2}{\\chi^2_{\\alpha/2,\\,n-1}},\\; \\frac{(n - 1)s^2}{\\chi^2_{1-\\alpha/2,\\,n-1}}\\right]$$ Put the larger critical value $\\chi^2_{\\alpha/2,\\,n-1}$ in the lower-bound denominator; take square roots for a CI on $\\sigma$."
+        },
+        {
+          "id": "SIF5",
+          "type": "recall",
+          "ask": "Minimum sample size $n$ to estimate a mean $\\mu$ or a proportion $p$ within margin of error $E$ at confidence level $1 - \\alpha$",
+          "reveal": "$$n = \\left\\lceil\\left(\\frac{z_{\\alpha/2}\\,\\sigma}{E}\\right)^2\\right\\rceil \\quad (\\text{mean}), \\qquad n = \\left\\lceil\\frac{z_{\\alpha/2}^2\\,\\hat{p}(1 - \\hat{p})}{E^2}\\right\\rceil \\quad (\\text{proportion})$$ Use $\\hat{p} = 0.5$ if no prior estimate exists, and always round $n$ up to the next integer."
+        },
+        {
+          "id": "SIF6",
+          "type": "recall",
+          "ask": "Test statistics for a one-sample proportion $z$-test ($H_0: p = p_0$) and a paired $t$-test ($H_0: \\mu_D = \\Delta_0$)",
+          "reveal": "$$z_0 = \\frac{\\hat{p} - p_0}{\\sqrt{p_0(1 - p_0)/n}}, \\qquad t_0 = \\frac{\\bar{d} - \\Delta_0}{s_d/\\sqrt{n}} \\sim t_{n-1}$$ Note that the proportion test uses the null value $p_0$ (not $\\hat{p}$) in the denominator."
+        },
+        {
+          "id": "SIF7",
+          "type": "recall",
+          "ask": "Pearson chi-square statistic $\\chi^2_0$, contingency expected cell count $E_{ij}$, and degrees of freedom for GOF vs. contingency tables",
+          "reveal": "$$\\chi^2_0 = \\sum \\frac{(O - E)^2}{E}, \\qquad E_{ij} = \\frac{R_i C_j}{N}$$ Degrees of freedom: $\\nu = k - 1 - m$ for goodness-of-fit ($m$ estimated parameters) and $\\nu = (r - 1)(c - 1)$ for an $r \\times c$ contingency table."
+        },
+        {
+          "id": "SIF8",
+          "type": "recall",
+          "ask": "Simple linear regression OLS slope $b_1$, intercept $b_0$, coefficient of determination $R^2$, and standard error of estimate $s_e$",
+          "reveal": "$$b_1 = \\frac{S_{xy}}{S_{xx}}, \\qquad b_0 = \\bar{y} - b_1\\bar{x}, \\qquad R^2 = \\frac{\\text{SSR}}{\\text{SST}} = 1 - \\frac{\\text{SSE}}{\\text{SST}}, \\qquad s_e = \\sqrt{\\frac{\\text{SSE}}{n - 2}}$$ where $\\text{SSR} = b_1 S_{xy}$ and $\\text{SST} = S_{yy} = \\text{SSR} + \\text{SSE}$."
+        },
+        {
+          "id": "SIF9",
+          "type": "recall",
+          "ask": "Simple linear regression confidence interval for mean response $E[Y\\mid x_0]$ vs. prediction interval for a single new observation $Y_0$",
+          "reveal": "$$\\text{CI}:\\; \\hat{y}_0 \\pm t_{\\alpha/2,\\,n-2}\\,s_e\\sqrt{\\frac{1}{n} + \\frac{(x_0 - \\bar{x})^2}{S_{xx}}}, \\qquad \\text{PI}:\\; \\hat{y}_0 \\pm t_{\\alpha/2,\\,n-2}\\,s_e\\sqrt{1 + \\frac{1}{n} + \\frac{(x_0 - \\bar{x})^2}{S_{xx}}}$$"
+        },
+        {
+          "id": "SIF10",
+          "type": "recall",
+          "ask": "Adjusted $R^2$ ($R^2_{\\text{adj}}$) for $k$ predictors and Variance Inflation Factor ($\\text{VIF}_j$) in multiple regression",
+          "reveal": "$$R^2_{\\text{adj}} = 1 - (1 - R^2)\\frac{n - 1}{n - k - 1}, \\qquad \\text{VIF}_j = \\frac{1}{1 - R_j^2}$$ where $R_j^2$ comes from regressing $x_j$ on the remaining predictors; $\\text{VIF}_j > 10$ signals severe multicollinearity."
+        },
+        {
+          "id": "SIF11",
+          "type": "recall",
+          "ask": "One-way ANOVA $F$-ratio, Tukey's HSD, and $2^k$ factorial Effect and Sum of Squares formulas",
+          "reveal": "$$F_0 = \\frac{\\text{MSTR}}{\\text{MSE}} = \\frac{\\text{SSTR}/(k-1)}{\\text{SSE}/(N-k)}, \\quad \\text{HSD} = q_{\\alpha,\\,k,\\,N-k}\\sqrt{\\frac{\\text{MSE}}{n}}, \\quad \\text{Effect} = \\frac{\\text{Contrast}}{n\\,2^{k-1}}, \\quad \\text{SS} = \\frac{\\text{Contrast}^2}{n\\,2^k}$$"
+        },
+        {
+          "id": "SIF12",
+          "type": "recall",
+          "ask": "Shewhart $\\bar{X}$ and $R$ chart limits, short-term standard deviation $\\hat{\\sigma}$, and capability indices $C_p$ and $C_{pk}$",
+          "reveal": "$$\\text{UCL/LCL}_{\\bar{X}} = \\bar{\\bar{X}} \\pm A_2\\bar{R}, \\quad \\text{UCL}_R = D_4\\bar{R}, \\quad \\text{LCL}_R = D_3\\bar{R}, \\quad \\hat{\\sigma} = \\frac{\\bar{R}}{d_2}$$ $$C_p = \\frac{\\text{USL} - \\text{LSL}}{6\\hat{\\sigma}}, \\qquad C_{pk} = \\min\\!\\left(\\frac{\\text{USL} - \\bar{\\bar{X}}}{3\\hat{\\sigma}},\\; \\frac{\\bar{\\bar{X}} - \\text{LSL}}{3\\hat{\\sigma}}\\right)$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "SIP1",
+          "type": "numeric",
+          "vars": {
+            "mu": {
+              "min": 240,
+              "max": 340,
+              "step": 10
+            },
+            "sigma": {
+              "min": 12,
+              "max": 28,
+              "step": 2
+            },
+            "n": {
+              "pick": [
+                36,
+                49,
+                64,
+                81,
+                100
+              ]
+            },
+            "shift": {
+              "min": -8,
+              "max": 8,
+              "step": 1
+            }
+          },
+          "calc": {
+            "xbar": "mu + shift",
+            "se": "sigma / sqrt(n)",
+            "z": "(xbar - mu) / se"
+          },
+          "ensure": [
+            "abs(shift) >= 2",
+            "abs(z) >= 0.4",
+            "abs(z) <= 3.5"
+          ],
+          "stem": "A steel mill produces structural bars with population mean yield strength $\\mu = {{mu}}$ MPa and standard deviation $\\sigma = {{sigma}}$ MPa (distribution shape unknown). An inspector tests a random sample of $n = {{n}}$ bars and checks the sample mean threshold $\\bar{x} = {{xbar}}$ MPa.",
+          "parts": [
+            {
+              "ask": "Find the standard error of the sample mean $\\sigma_{\\bar{X}}$ in MPa.",
+              "hint": "$\\sigma_{\\bar{X}} = \\sigma / \\sqrt{n}$",
+              "work": "$\\sigma_{\\bar{X}} = {{sigma}} / \\sqrt{{{n}}} = {{se:3}}\\text{ MPa}$",
+              "answers": [
+                {
+                  "label": "SE",
+                  "value": "se",
+                  "unit": "MPa",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the standardized $z$-score for $\\bar{x} = {{xbar}}$ MPa.",
+              "hint": "$z = (\\bar{x} - \\mu) / \\sigma_{\\bar{X}}$",
+              "work": "$z = ({{xbar}} - {{mu}}) / {{se:3}} = {{z:4}}$",
+              "answers": [
+                {
+                  "label": "z",
+                  "value": "z",
+                  "unit": "",
+                  "dp": 4,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SIP2",
+          "type": "numeric",
+          "vars": {
+            "sigma": {
+              "min": 1.0,
+              "max": 2.4,
+              "step": 0.2
+            },
+            "Em": {
+              "min": 0.25,
+              "max": 0.5,
+              "step": 0.05
+            },
+            "phat": {
+              "min": 0.06,
+              "max": 0.24,
+              "step": 0.02
+            },
+            "Ep": {
+              "pick": [
+                0.02,
+                0.025,
+                0.03,
+                0.04,
+                0.05
+              ]
+            }
+          },
+          "calc": {
+            "z95": "1.9600",
+            "z99": "2.5758",
+            "nm_raw": "(z95 * sigma / Em)^2",
+            "nm": "round(nm_raw + 0.4999, 0)",
+            "np_raw": "(z99^2) * phat * (1 - phat) / (Ep^2)",
+            "np": "round(np_raw + 0.4999, 0)"
+          },
+          "ensure": [
+            "nm_raw >= 20",
+            "nm_raw <= 400",
+            "abs(nm_raw - round(nm_raw, 0)) > 0.02",
+            "np_raw >= 100",
+            "np_raw <= 3000",
+            "abs(np_raw - round(np_raw, 0)) > 0.02"
+          ],
+          "stem": "An engineering lab plans two sample-size studies: (a) estimating mean diesel fuel consumption within $E = {{Em:2}}$ L/100 km at 95% confidence ($z_{0.025} = 1.9600$) given pilot $\\sigma = {{sigma:2}}$ L/100 km; and (b) estimating a weld defect proportion within $E = {{Ep:3}}$ at 99% confidence ($z_{0.005} = 2.5758$) using historical $\\hat{p} = {{phat:2}}$.",
+          "parts": [
+            {
+              "ask": "Find the minimum integer number of test runs $n_{\\text{mean}}$ for part (a).",
+              "hint": "$n = \\lceil (z_{0.025}\\sigma / E)^2 \\rceil$ (always round up).",
+              "work": "$n_{\\text{raw}} = (1.9600 \\times {{sigma:2}} / {{Em:2}})^2 = {{nm_raw:2}} \\implies n_{\\text{mean}} = {{nm:0}}$",
+              "answers": [
+                {
+                  "label": "n_mean",
+                  "value": "nm",
+                  "unit": "runs",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Find the minimum integer number of welds $n_{\\text{prop}}$ for part (b).",
+              "hint": "$n = \\lceil z_{0.005}^2\\hat{p}(1-\\hat{p}) / E^2 \\rceil$ (always round up).",
+              "work": "$n_{\\text{raw}} = (2.5758)^2({{phat:2}})(1 - {{phat:2}}) / ({{Ep:3}})^2 = {{np_raw:2}} \\implies n_{\\text{prop}} = {{np:0}}$",
+              "answers": [
+                {
+                  "label": "n_prop",
+                  "value": "np",
+                  "unit": "welds",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SIP3",
+          "type": "numeric",
+          "vars": {
+            "xbar": {
+              "min": 24.96,
+              "max": 25.04,
+              "step": 0.005
+            },
+            "s": {
+              "min": 0.02,
+              "max": 0.06,
+              "step": 0.002
+            }
+          },
+          "calc": {
+            "n": "10",
+            "df": "9",
+            "tcrit": "2.2622",
+            "chi_hi": "19.0228",
+            "chi_lo": "2.7004",
+            "me": "tcrit * s / sqrt(n)",
+            "mu_lo": "xbar - me",
+            "mu_hi": "xbar + me",
+            "sig_lo": "sqrt(df * s^2 / chi_hi)",
+            "sig_hi": "sqrt(df * s^2 / chi_lo)"
+          },
+          "ensure": [
+            "mu_lo > 24.8",
+            "sig_hi > sig_lo"
+          ],
+          "stem": "A random sample of $n = 10$ precision-ground steel shafts from a normal population yields mean diameter $\\bar{x} = {{xbar:3}}$ mm and sample standard deviation $s = {{s:3}}$ mm. At 95% confidence ($\\nu = 9$), use $t_{0.025,\\,9} = 2.2622$, $\\chi^2_{0.025,\\,9} = 19.0228$, and $\\chi^2_{0.975,\\,9} = 2.7004$.",
+          "parts": [
+            {
+              "ask": "Find the 95% confidence interval lower and upper bounds for the mean diameter $\\mu$ (in mm).",
+              "hint": "$\\bar{x} \\pm t_{0.025,\\,9}(s/\\sqrt{10})$",
+              "work": "$E = 2.2622({{s:3}}/\\sqrt{10}) = {{me:4}}\\text{ mm}$, so $\\text{CI}_{\\mu} = [{{mu_lo:4}},\\; {{mu_hi:4}}]\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "L_mu",
+                  "value": "mu_lo",
+                  "unit": "mm",
+                  "dp": 4
+                },
+                {
+                  "label": "U_mu",
+                  "value": "mu_hi",
+                  "unit": "mm",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find the 95% confidence interval lower and upper bounds for the standard deviation $\\sigma$ (in mm).",
+              "hint": "Put the larger $\\chi^2_{0.025,\\,9}$ in the lower bound and take square roots: $\\sqrt{(n-1)s^2/\\chi^2}$.",
+              "work": "$L_\\sigma = \\sqrt{9({{s:3}})^2/19.0228} = {{sig_lo:4}}\\text{ mm}$, $U_\\sigma = \\sqrt{9({{s:3}})^2/2.7004} = {{sig_hi:4}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "L_sigma",
+                  "value": "sig_lo",
+                  "unit": "mm",
+                  "dp": 4
+                },
+                {
+                  "label": "U_sigma",
+                  "value": "sig_hi",
+                  "unit": "mm",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SIP4",
+          "type": "numeric",
+          "vars": {
+            "mu0": {
+              "min": 4.0,
+              "max": 6.0,
+              "step": 0.25
+            },
+            "dx": {
+              "min": 0.08,
+              "max": 0.22,
+              "step": 0.02
+            },
+            "s": {
+              "min": 0.16,
+              "max": 0.32,
+              "step": 0.02
+            },
+            "n": {
+              "pick": [
+                16,
+                25,
+                36
+              ]
+            },
+            "d1": {
+              "min": 0.12,
+              "max": 0.26,
+              "step": 0.02
+            }
+          },
+          "calc": {
+            "xbar": "mu0 - dx",
+            "mu1": "mu0 - d1",
+            "se": "s / sqrt(n)",
+            "t0": "(xbar - mu0) / se",
+            "xc": "mu0 - 1.6449 * se",
+            "z_beta": "(xc - mu1) / se"
+          },
+          "ensure": [
+            "t0 <= -1.0",
+            "t0 >= -5.5",
+            "z_beta >= 0.15",
+            "z_beta <= 3.0"
+          ],
+          "stem": "Boiler superheater tubes have a nominal wall thickness of $\\mu_0 = {{mu0:2}}$ mm. Ultrasonic inspection of $n = {{n}}$ tubes gives $\\bar{x} = {{xbar:2}}$ mm and $s = {{s:2}}$ mm for a left-tailed corrosion test ($H_1: \\mu < {{mu0:2}}$ mm) at $\\alpha = 0.05$ ($z_{0.05} = 1.6449$).",
+          "parts": [
+            {
+              "ask": "Compute the one-sample $t$-test statistic $t_0$.",
+              "hint": "$t_0 = (\\bar{x} - \\mu_0) / (s/\\sqrt{n})$",
+              "work": "$\\text{SE} = {{s:2}}/\\sqrt{{{n}}} = {{se:4}}\\text{ mm}$, $t_0 = ({{xbar:2}} - {{mu0:2}})/{{se:4}} = {{t0:4}}$",
+              "answers": [
+                {
+                  "label": "t_0",
+                  "value": "t0",
+                  "unit": "",
+                  "dp": 4,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Assuming $\\sigma = {{s:2}}$ mm is known, find the critical sample mean $\\bar{x}_c$ (in mm) and the Type II standardized value $z_\\beta$ if the true mean has dropped to $\\mu_1 = {{mu1:2}}$ mm.",
+              "hint": "$\\bar{x}_c = \\mu_0 - z_{0.05}\\,\\sigma/\\sqrt{n}$ and $z_\\beta = (\\bar{x}_c - \\mu_1)/(\\sigma/\\sqrt{n})$.",
+              "work": "$\\bar{x}_c = {{mu0:2}} - 1.6449({{se:4}}) = {{xc:4}}\\text{ mm}$, $z_\\beta = ({{xc:4}} - {{mu1:2}})/{{se:4}} = {{z_beta:4}}$",
+              "answers": [
+                {
+                  "label": "xbar_c",
+                  "value": "xc",
+                  "unit": "mm",
+                  "dp": 4
+                },
+                {
+                  "label": "z_beta",
+                  "value": "z_beta",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SIP5",
+          "type": "numeric",
+          "vars": {
+            "n": {
+              "pick": [
+                6,
+                8,
+                10,
+                12
+              ]
+            },
+            "xbar": {
+              "min": 5.0,
+              "max": 9.0,
+              "step": 0.5
+            },
+            "ybar": {
+              "min": 220,
+              "max": 320,
+              "step": 10
+            },
+            "Sxx": {
+              "min": 50,
+              "max": 120,
+              "step": 10
+            },
+            "b1_true": {
+              "min": 12.0,
+              "max": 24.0,
+              "step": 0.8
+            },
+            "sse_val": {
+              "min": 24,
+              "max": 96,
+              "step": 8
+            },
+            "dx0": {
+              "min": 1.0,
+              "max": 3.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "Sxy": "b1_true * Sxx",
+            "SSR": "b1_true * Sxy",
+            "Syy": "SSR + sse_val",
+            "b1": "Sxy / Sxx",
+            "b0": "ybar - b1 * xbar",
+            "R2": "SSR / Syy",
+            "se": "sqrt((Syy - b1 * Sxy) / (n - 2))",
+            "x0": "xbar + dx0",
+            "yhat0": "b0 + b1 * x0"
+          },
+          "ensure": [
+            "b0 > 40",
+            "R2 > 0.90",
+            "R2 < 0.9995"
+          ],
+          "stem": "In $n = {{n}}$ machining trials of cutting-tool tip temperature $y$ ($^\\circ\\text{C}$) vs. spindle speed $x$ ($\\times 100$ rpm), summary statistics are $\\bar{x} = {{xbar:2}}$, $\\bar{y} = {{ybar:2}}\\;^\\circ\\text{C}$, $S_{xx} = {{Sxx:2}}$, $S_{xy} = {{Sxy:2}}$, and $S_{yy} = {{Syy:2}}$.",
+          "parts": [
+            {
+              "ask": "Find the OLS slope $b_1$ ($^\\circ\\text{C}$ per 100 rpm) and intercept $b_0$ ($^\\circ\\text{C}$).",
+              "hint": "$b_1 = S_{xy}/S_{xx}$ and $b_0 = \\bar{y} - b_1\\bar{x}$.",
+              "work": "$b_1 = {{Sxy:2}}/{{Sxx:2}} = {{b1:2}}$, $b_0 = {{ybar:2}} - ({{b1:2}})({{xbar:2}}) = {{b0:2}}\\;^\\circ\\text{C}$",
+              "answers": [
+                {
+                  "label": "b_1",
+                  "value": "b1",
+                  "unit": "degC/100rpm",
+                  "dp": 2
+                },
+                {
+                  "label": "b_0",
+                  "value": "b0",
+                  "unit": "degC",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the coefficient of determination $R^2$ and standard error of estimate $s_e$ ($^\\circ\\text{C}$).",
+              "hint": "$\\text{SSR} = b_1 S_{xy}$, $R^2 = \\text{SSR}/S_{yy}$, and $s_e = \\sqrt{(S_{yy} - \\text{SSR})/(n - 2)}$.",
+              "work": "$\\text{SSR} = {{SSR:2}}$, $R^2 = {{SSR:2}}/{{Syy:2}} = {{R2:4}}$, $s_e = \\sqrt{({{Syy:2}} - {{SSR:2}})/({{n}} - 2)} = {{se:4}}\\;^\\circ\\text{C}$",
+              "answers": [
+                {
+                  "label": "R^2",
+                  "value": "R2",
+                  "unit": "",
+                  "dp": 4
+                },
+                {
+                  "label": "s_e",
+                  "value": "se",
+                  "unit": "degC",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Predict the mean tool temperature $\\hat{y}_0$ ($^\\circ\\text{C}$) at $x_0 = {{x0:2}}$.",
+              "hint": "$\\hat{y}_0 = b_0 + b_1 x_0$",
+              "work": "$\\hat{y}_0 = {{b0:2}} + ({{b1:2}})({{x0:2}}) = {{yhat0:2}}\\;^\\circ\\text{C}$",
+              "answers": [
+                {
+                  "label": "yhat_0",
+                  "value": "yhat0",
+                  "unit": "degC",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SIP6",
+          "type": "numeric",
+          "vars": {
+            "n": {
+              "pick": [
+                18,
+                20,
+                24,
+                28
+              ]
+            },
+            "k": {
+              "pick": [
+                2,
+                3,
+                4
+              ]
+            },
+            "SST": {
+              "min": 600,
+              "max": 1200,
+              "step": 40
+            },
+            "r2_frac": {
+              "min": 0.78,
+              "max": 0.94,
+              "step": 0.02
+            },
+            "b1": {
+              "min": 8.0,
+              "max": 18.0,
+              "step": 0.8
+            },
+            "seb1": {
+              "min": 1.1,
+              "max": 2.3,
+              "step": 0.15
+            }
+          },
+          "calc": {
+            "SSR": "round(SST * r2_frac, 1)",
+            "SSE": "SST - SSR",
+            "df_err": "n - k - 1",
+            "MSR": "SSR / k",
+            "MSE": "SSE / df_err",
+            "F0": "MSR / MSE",
+            "R2": "SSR / SST",
+            "R2_adj": "1 - (1 - R2) * (n - 1) / df_err",
+            "t1": "b1 / seb1"
+          },
+          "ensure": [
+            "SSE > 20",
+            "F0 > 10",
+            "R2_adj > 0.65"
+          ],
+          "stem": "A heat-exchanger pressure drop study uses $n = {{n}}$ steady-state runs and $k = {{k}}$ predictors. Regression output gives $\\text{SST} = {{SST:1}}$, $\\text{SSR} = {{SSR:1}}$, and mass-flow slope $b_1 = {{b1:2}}$ with $\\text{SE}(b_1) = {{seb1:2}}$.",
+          "parts": [
+            {
+              "ask": "Find the residual mean square $\\text{MSE}$ and global $F$-statistic $F_0$.",
+              "hint": "$\\text{SSE} = \\text{SST} - \\text{SSR}$, $\\text{MSE} = \\text{SSE}/(n - k - 1)$, and $F_0 = (\\text{SSR}/k)/\\text{MSE}$.",
+              "work": "$\\text{SSE} = {{SSE:1}}$, $\\text{MSE} = {{SSE:1}}/{{df_err:0}} = {{MSE:4}}$, $F_0 = ({{SSR:1}}/{{k}})/{{MSE:4}} = {{F0:2}}$",
+              "answers": [
+                {
+                  "label": "MSE",
+                  "value": "MSE",
+                  "unit": "",
+                  "dp": 4
+                },
+                {
+                  "label": "F_0",
+                  "value": "F0",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the adjusted coefficient of determination $R^2_{\\text{adj}}$ and the partial test statistic $t_1$ for $b_1$.",
+              "hint": "$R^2_{\\text{adj}} = 1 - (1 - R^2)(n-1)/(n-k-1)$ and $t_1 = b_1 / \\text{SE}(b_1)$.",
+              "work": "$R^2 = {{R2:4}}$, $R^2_{\\text{adj}} = 1 - (1 - {{R2:4}})({{n}} - 1)/{{df_err:0}} = {{R2_adj:4}}$, $t_1 = {{b1:2}}/{{seb1:2}} = {{t1:3}}$",
+              "answers": [
+                {
+                  "label": "R^2_adj",
+                  "value": "R2_adj",
+                  "unit": "",
+                  "dp": 4
+                },
+                {
+                  "label": "t_1",
+                  "value": "t1",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SIP7",
+          "type": "numeric",
+          "vars": {
+            "n": {
+              "pick": [
+                2,
+                3,
+                4
+              ]
+            },
+            "m1": {
+              "min": 1.6,
+              "max": 2.4,
+              "step": 0.2
+            },
+            "ma": {
+              "min": 1.1,
+              "max": 1.7,
+              "step": 0.2
+            },
+            "mb": {
+              "min": 2.8,
+              "max": 3.8,
+              "step": 0.2
+            },
+            "mab": {
+              "min": 1.8,
+              "max": 2.6,
+              "step": 0.2
+            },
+            "MSE": {
+              "pick": [
+                0.015,
+                0.02,
+                0.025,
+                0.03,
+                0.04
+              ]
+            }
+          },
+          "calc": {
+            "T1": "n * m1",
+            "Ta": "n * ma",
+            "Tb": "n * mb",
+            "Tab": "n * mab",
+            "cA": "Ta + Tab - T1 - Tb",
+            "cB": "Tb + Tab - T1 - Ta",
+            "cAB": "T1 + Tab - Ta - Tb",
+            "effA": "cA / (2 * n)",
+            "effB": "cB / (2 * n)",
+            "effAB": "cAB / (2 * n)",
+            "SSA": "(cA^2) / (4 * n)",
+            "FA": "SSA / MSE"
+          },
+          "ensure": [
+            "abs(effA) >= 0.3",
+            "abs(effB) >= 0.4",
+            "abs(effAB) >= 0.15",
+            "FA >= 5"
+          ],
+          "stem": "A $2^2$ factorial experiment with $n = {{n}}$ replicates per corner measures CNC surface roughness $R_a$ ($\\mu\\text{m}$) for Factor $A$ (cutting speed) and Factor $B$ (feed rate). Treatment totals are $(1) = {{T1:2}}$, $a = {{Ta:2}}$, $b = {{Tb:2}}$, and $ab = {{Tab:2}}$ (all in $\\mu\\text{m}$), with pure-error mean square $\\text{MSE} = {{MSE:4}}$.",
+          "parts": [
+            {
+              "ask": "Compute main effects $A$, $B$, and interaction $AB$ (in $\\mu\\text{m}$).",
+              "hint": "$\\text{Contrast}_A = a + ab - (1) - b$, $\\text{Contrast}_B = b + ab - (1) - a$, $\\text{Contrast}_{AB} = (1) + ab - a - b$; divide each by $n\\,2^{k-1} = 2n$.",
+              "work": "$A = ({{cA:2}})/(2\\times{{n}}) = {{effA:2}}\\text{ }\\mu\\text{m}$, $B = ({{cB:2}})/(2\\times{{n}}) = {{effB:2}}\\text{ }\\mu\\text{m}$, $AB = ({{cAB:2}})/(2\\times{{n}}) = {{effAB:2}}\\text{ }\\mu\\text{m}$",
+              "answers": [
+                {
+                  "label": "A",
+                  "value": "effA",
+                  "unit": "um",
+                  "dp": 2,
+                  "neg": true
+                },
+                {
+                  "label": "B",
+                  "value": "effB",
+                  "unit": "um",
+                  "dp": 2,
+                  "neg": true
+                },
+                {
+                  "label": "AB",
+                  "value": "effAB",
+                  "unit": "um",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Compute the sum of squares $\\text{SS}_A$ and $F$-ratio $F_A$ for Factor $A$.",
+              "hint": "$\\text{SS}_A = (\\text{Contrast}_A)^2 / (4n)$ and $F_A = \\text{SS}_A / \\text{MSE}$.",
+              "work": "$\\text{SS}_A = ({{cA:2}})^2 / (4\\times{{n}}) = {{SSA:4}}$, $F_A = {{SSA:4}} / {{MSE:4}} = {{FA:2}}$",
+              "answers": [
+                {
+                  "label": "SS_A",
+                  "value": "SSA",
+                  "unit": "",
+                  "dp": 4
+                },
+                {
+                  "label": "F_A",
+                  "value": "FA",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SIP8",
+          "type": "numeric",
+          "vars": {
+            "nom": {
+              "pick": [
+                40.0,
+                50.0,
+                60.0
+              ]
+            },
+            "tol": {
+              "pick": [
+                0.025,
+                0.03,
+                0.035,
+                0.04
+              ]
+            },
+            "offset": {
+              "min": -0.008,
+              "max": 0.008,
+              "step": 0.002
+            },
+            "Rbar": {
+              "min": 0.01,
+              "max": 0.025,
+              "step": 0.001
+            }
+          },
+          "calc": {
+            "LSL": "nom - tol",
+            "USL": "nom + tol",
+            "Xbarbar": "nom + offset",
+            "A2": "0.577",
+            "D4": "2.114",
+            "d2": "2.326",
+            "UCL_X": "Xbarbar + A2 * Rbar",
+            "LCL_X": "Xbarbar - A2 * Rbar",
+            "UCL_R": "D4 * Rbar",
+            "sig_hat": "Rbar / d2",
+            "Cp": "(USL - LSL) / (6 * sig_hat)",
+            "Cpu": "(USL - Xbarbar) / (3 * sig_hat)",
+            "Cpl": "(Xbarbar - LSL) / (3 * sig_hat)",
+            "Cpk": "min(Cpu, Cpl)"
+          },
+          "ensure": [
+            "abs(offset) >= 0.002",
+            "Cpk > 0.5",
+            "Cp < 3.0"
+          ],
+          "stem": "A cylindrical grinder produces shafts to specification ${{nom:3}} \\pm {{tol:3}}$ mm ($\\text{LSL} = {{LSL:3}}$ mm, $\\text{USL} = {{USL:3}}$ mm). Twenty in-control subgroups of size $n = 5$ ($A_2 = 0.577$, $D_3 = 0$, $D_4 = 2.114$, $d_2 = 2.326$) yield $\\bar{\\bar{X}} = {{Xbarbar:3}}$ mm and $\\bar{R} = {{Rbar:4}}$ mm.",
+          "parts": [
+            {
+              "ask": "Find $\\text{UCL}_{\\bar{X}}$, $\\text{LCL}_{\\bar{X}}$, and $\\text{UCL}_R$ (in mm).",
+              "hint": "$\\bar{\\bar{X}} \\pm A_2\\bar{R}$ and $D_4\\bar{R}$.",
+              "work": "$\\text{UCL}_{\\bar{X}} = {{Xbarbar:3}} + 0.577({{Rbar:4}}) = {{UCL_X:4}}\\text{ mm}$, $\\text{LCL}_{\\bar{X}} = {{LCL_X:4}}\\text{ mm}$, $\\text{UCL}_R = 2.114({{Rbar:4}}) = {{UCL_R:4}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "UCL_X",
+                  "value": "UCL_X",
+                  "unit": "mm",
+                  "dp": 4
+                },
+                {
+                  "label": "LCL_X",
+                  "value": "LCL_X",
+                  "unit": "mm",
+                  "dp": 4
+                },
+                {
+                  "label": "UCL_R",
+                  "value": "UCL_R",
+                  "unit": "mm",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Estimate $\\hat{\\sigma}$ (in mm) and compute $C_p$ and $C_{pk}$.",
+              "hint": "$\\hat{\\sigma} = \\bar{R}/d_2$, $C_p = (\\text{USL}-\\text{LSL})/(6\\hat{\\sigma})$, $C_{pk} = \\min((\\text{USL}-\\bar{\\bar{X}})/(3\\hat{\\sigma}), (\\bar{\\bar{X}}-\\text{LSL})/(3\\hat{\\sigma}))$.",
+              "work": "$\\hat{\\sigma} = {{Rbar:4}}/2.326 = {{sig_hat:5}}\\text{ mm}$, $C_p = {{Cp:3}}$, $C_{pk} = \\min({{Cpu:3}}, {{Cpl:3}}) = {{Cpk:3}}$",
+              "answers": [
+                {
+                  "label": "sigma_hat",
+                  "value": "sig_hat",
+                  "unit": "mm",
+                  "dp": 5
+                },
+                {
+                  "label": "C_p",
+                  "value": "Cp",
+                  "unit": "",
+                  "dp": 3
+                },
+                {
+                  "label": "C_pk",
+                  "value": "Cpk",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "SIT1",
+          "type": "recall",
+          "ask": "Sampling distribution and standard error (SE)",
+          "reveal": "A **sampling distribution** is the probability distribution of a sample statistic ($\\bar{X}$, $S^2$, $\\hat{P}$) across all random samples of fixed size $n$. Its standard deviation is the **standard error (SE)**, measuring how tightly sample estimates cluster around the true parameter."
+        },
+        {
+          "id": "SIT2",
+          "type": "recall",
+          "ask": "Central Limit Theorem (CLT)",
+          "reveal": "Regardless of the population's shape, the sampling distribution of $\\bar{X}$ approaches $N(\\mu, \\sigma^2/n)$ as $n$ grows. The standard engineering rule of thumb is $n \\ge 30$ (or any $n$ if the population is already normal)."
+        },
+        {
+          "id": "SIT3",
+          "type": "recall",
+          "ask": "Unbiased estimator and MVUE",
+          "reveal": "An estimator $\\hat{\\theta}$ is **unbiased** if $E[\\hat{\\theta}] = \\theta$ (for example, $\\bar{X}$ for $\\mu$ and $S^2$ with $n-1$ for $\\sigma^2$). The **minimum-variance unbiased estimator (MVUE)** achieves the smallest variance among all unbiased estimators."
+        },
+        {
+          "id": "SIT4",
+          "type": "recall",
+          "ask": "Confidence interval (frequentist meaning)",
+          "reveal": "A random interval $[L, U]$ constructed from sample data so that $100(1-\\alpha)\\%$ of repeated intervals contain the fixed true parameter $\\theta$. The confidence level describes the long-run capture rate of the procedure, not the probability that $\\theta$ moves inside one computed interval."
+        },
+        {
+          "id": "SIT5",
+          "type": "recall",
+          "ask": "Type I error ($\\alpha$), Type II error ($\\beta$), and statistical power ($1 - \\beta$)",
+          "reveal": "**Type I error ($\\alpha$):** rejecting a true $H_0$ (false alarm). **Type II error ($\\beta$):** failing to reject a false $H_0$ (missed shift). **Power ($1 - \\beta$):** probability of correctly rejecting $H_0$ when $H_1$ is true."
+        },
+        {
+          "id": "SIT6",
+          "type": "recall",
+          "ask": "$p$-value",
+          "reveal": "The probability, assuming $H_0$ is true, of observing a test statistic at least as extreme as the sample result in the direction of $H_1$. Reject $H_0$ when $p \\le \\alpha$."
+        },
+        {
+          "id": "SIT7",
+          "type": "recall",
+          "ask": "Nonparametric (distribution-free) tests and their parametric counterparts",
+          "reveal": "Rank- or sign-based tests used when normality fails or data are ordinal: **Wilcoxon signed-rank** (replaces one-sample or paired $t$), **Mann-Whitney $U$** (replaces two-sample independent $t$), and **Kruskal-Wallis $H$** (replaces one-way ANOVA)."
+        },
+        {
+          "id": "SIT8",
+          "type": "recall",
+          "ask": "Ordinary Least Squares (OLS) and residual $e_i$",
+          "reveal": "**OLS** chooses intercept $b_0$ and slope $b_1$ to minimize the sum of squared vertical **residuals** $\\text{SSE} = \\sum e_i^2 = \\sum (y_i - \\hat{y}_i)^2$. The fitted line always passes through $(\\bar{x}, \\bar{y})$ and satisfies $\\sum e_i = 0$."
+        },
+        {
+          "id": "SIT9",
+          "type": "recall",
+          "ask": "Multicollinearity and Variance Inflation Factor (VIF)",
+          "reveal": "**Multicollinearity** is strong linear correlation among predictors in multiple regression, which inflates standard errors and destabilizes individual slopes $b_j$. **VIF** $= 1/(1 - R_j^2)$ diagnoses it ($> 5$ moderate concern, $> 10$ severe)."
+        },
+        {
+          "id": "SIT10",
+          "type": "recall",
+          "ask": "Analysis of Variance (ANOVA) and Tukey's HSD",
+          "reveal": "**ANOVA** compares between-group variance ($\\text{MSTR}$) to within-group noise ($\\text{MSE}$) in a single $F$-test for $k \\ge 3$ means. **Tukey's HSD** is the balanced post-hoc threshold that identifies which specific pairs of means differ at familywise level $\\alpha$."
+        },
+        {
+          "id": "SIT11",
+          "type": "recall",
+          "ask": "Three core pillars of Design of Experiments (DOE)",
+          "reveal": "**Randomization** averages out uncontrolled time drift; **replication** enables direct estimation of pure error ($\\text{MSE}$); **blocking** pulls known nuisance variation out of $\\text{SSE}$ into $\\text{SS}_{\\text{Blocks}}$ to sharpen the $F$-test."
+        },
+        {
+          "id": "SIT12",
+          "type": "recall",
+          "ask": "Common-cause vs. special-cause variation in SPC",
+          "reveal": "**Common-cause variation** is inherent background noise present in an in-control process (adjusting for it is tampering and increases variance). **Special-cause variation** comes from assignable disturbances (chipped tool, loose fixture) that Shewhart charts flag."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "SIC1",
+          "type": "recall",
+          "ask": "How many times larger must the sample size $n$ be to cut the standard error $\\sigma_{\\bar{X}}$ in half (or to one-fourth)?",
+          "reveal": "Because $\\sigma_{\\bar{X}} = \\sigma/\\sqrt{n}$, cutting the standard error by a factor of $2$ requires $2^2 = 4$ times as many specimens, and cutting it by a factor of $4$ requires $4^2 = 16$ times as many specimens."
+        },
+        {
+          "id": "SIC2",
+          "type": "recall",
+          "ask": "Once a 95% confidence interval $[48.2, 51.8]$ kN is computed, is there a 95% probability that the true mean $\\mu$ lies inside it?",
+          "reveal": "No. Both the computed interval and $\\mu$ are fixed, so $\\mu$ is either inside or outside. The 95% applies to the long-run capture rate of the interval-building procedure across repeated random samples."
+        },
+        {
+          "id": "SIC3",
+          "type": "recall",
+          "ask": "How does a two-sided $100(1-\\alpha)\\%$ CI connect to a two-tailed hypothesis test, and why is the $p$-value not $P(H_0\\text{ is true})$?",
+          "reveal": "By CI-to-test duality, a two-tailed test of $H_0: \\theta = \\theta_0$ at level $\\alpha$ rejects $H_0$ if and only if $\\theta_0$ falls outside the $100(1-\\alpha)\\%$ CI. The $p$-value is $P(\\text{data as extreme or more} \\mid H_0\\text{ true})$, not the probability that $H_0$ itself is true."
+        },
+        {
+          "id": "SIC4",
+          "type": "recall",
+          "ask": "For a fixed sample size $n$, what happens to $\\beta$ and power if you tighten $\\alpha$ from $0.05$ to $0.01$? Why can a tiny $p$-value still be practically unimportant?",
+          "reveal": "Tightening $\\alpha$ shrinks the rejection region, which increases Type II error $\\beta$ and reduces power ($1 - \\beta$). With huge $n$, a tiny shift far smaller than engineering tolerances can still yield $p < 0.001$, so always check the CI for practical magnitude."
+        },
+        {
+          "id": "SIC5",
+          "type": "recall",
+          "ask": "Why is a paired $t$-test much more powerful than an unpaired two-sample $t$-test on matched units, and why does a one-sample proportion test use $p_0$ in the denominator?",
+          "reveal": "Pairing blocks out unit-to-unit baseline variation so $s_d$ reflects only within-pair noise rather than total spread. A proportion hypothesis test assumes $H_0: p = p_0$ is true, so the null standard error is $\\sqrt{p_0(1-p_0)/n}$ (unlike a CI, which uses $\\hat{p}$)."
+        },
+        {
+          "id": "SIC6",
+          "type": "recall",
+          "ask": "Why are Pearson $\\chi^2$ goodness-of-fit and contingency tests always right-tailed, and what two validity mistakes invalidate $\\chi^2_0$?",
+          "reveal": "Every term $(O - E)^2/E$ is squared and nonnegative, so any departure from $H_0$ pushes $\\chi^2_0$ upward into the right tail. Plugging in percentages instead of raw counts or having expected cell counts $E_i < 5$ (without merging bins) invalidates the test."
+        },
+        {
+          "id": "SIC7",
+          "type": "recall",
+          "ask": "In simple linear regression, why is the prediction interval (PI) at $x_0$ always wider than the confidence interval (CI) for the mean response, even as $n \\to \\infty$?",
+          "reveal": "As $n \\to \\infty$, the CI shrinks toward zero as the true line is pinned down, while the PI approaches $\\pm z_{\\alpha/2}\\sigma$ because of the extra $1 +$ under the radical representing the irreducible noise $\\varepsilon_0$ of a single new run."
+        },
+        {
+          "id": "SIC8",
+          "type": "recall",
+          "ask": "A multiple regression model has high $R^2$ and a highly significant global $F$-test, yet none of the individual partial $t$-tests is significant. What is the diagnosis, and why use $R^2_{\\text{adj}}$ for model selection?",
+          "reveal": "This is the classic signature of severe multicollinearity ($\\text{VIF}_j > 10$): overlapping predictors explain $y$ jointly but no single predictor shows unique effect with others fixed. Raw $R^2$ never decreases when variables are added, whereas $R^2_{\\text{adj}}$ increases only when a new predictor has $|t_0| > 1$."
+        },
+        {
+          "id": "SIC9",
+          "type": "recall",
+          "ask": "Why use one-way ANOVA instead of running all pairwise $t$-tests, and what do parallel vs. crossing lines mean on a $2^2$ factorial interaction plot?",
+          "reveal": "Running $m$ separate $t$-tests at $\\alpha$ inflates the familywise false-alarm rate to $1 - (1-\\alpha)^m$ (26.5% for 4 groups). On a $2^2$ interaction plot, parallel lines indicate zero interaction ($AB \\approx 0$), whereas non-parallel or crossing lines mean the effect of Factor $A$ depends on the level of Factor $B$."
+        },
+        {
+          "id": "SIC10",
+          "type": "recall",
+          "ask": "Why must you check the $R$ chart before the $\\bar{X}$ chart, why must you never plot LSL/USL on an $\\bar{X}$ chart, and how do you fix $C_p = 1.80$ with $C_{pk} = 0.85$?",
+          "reveal": "The $\\bar{X}$ limits use $\\bar{R}$, so an unstable $R$ chart invalidates them; LSL/USL apply to individual parts ($\\sigma$) while $\\bar{X}$ limits apply to subgroup means ($\\sigma/\\sqrt{n}$). High $C_p$ with low $C_{pk}$ means tight spread but an off-center mean, fixed immediately by re-centering the tool offset to $(\\text{USL} + \\text{LSL})/2$."
+        }
+      ]
+    }
+  ]
+}

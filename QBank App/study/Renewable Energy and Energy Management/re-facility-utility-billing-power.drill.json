@@ -1,0 +1,1019 @@
+{
+  "id": "re-facility-utility-billing-power",
+  "title": "Facility Utility Billing, Power Factor Correction, and Thermal Energy Baselines",
+  "lesson": "Facility Utility Billing, Power Factor Correction, and Thermal Energy Baselines",
+  "subject": "Renewable Energy and Energy Management",
+  "reviewer": "Facility Utility Billing, Power Factor Correction, and Thermal Energy Baselines - Reviewer",
+  "solvingGuide": "## Spot it\n- **Utility billing:** Monthly peak/off-peak kWh, kVARh, measured 15-min kW peak, 11-month peak with ratchet %, PF floor (0.85), and TOU shift.\n- **Capacitor sizing:** $P$ (kW), $\\text{PF}_1$, target $\\text{PF}_2$, bus $V_L$, frequency $f$, and optional nameplate $V_{\\text{rated}}$; or synchronous motor $P_{\\text{shaft}}$ and $\\eta_m$.\n- **Economical PF & harmonics:** Monthly/annual kVA demand tariff $A$, capacitor cost + MARR + life ($C$), or transformer kVA + $\\%Z$ + bank kVAR.\n- **Thermal accounting & baselines:** Multi-fuel volumes/masses (L, kg, kWh), HHV/LHV boiler efficiency, delivered PHP/GJ, OLS regression ($E_0, m$), ASHRAE 14 $\\text{CV(RMSE)}$, and CUSUM.\n\n## 3-Minute Steps\n1. **Billing:** $P_{\\text{bill, base}} = \\max(P_{\\text{meas}}, r_{\\text{ratchet}} P_{\\text{11-mo}})$; $\\text{PF}_{\\text{avg}} = \\text{kWh}/\\sqrt{\\text{kWh}^2 + \\text{kVARh}^2}$; if $\\text{PF}_{\\text{avg}} < 0.85$, multiply by $0.85/\\text{PF}_{\\text{avg}}$. Value TOU shifts at $(r_{\\text{peak}} - r_{\\text{offpeak}})$.\n2. **Capacitors & synchronous motors:** $Q_c = P(\\tan\\phi_1 - \\tan\\phi_2)$; derate with $(V_{\\text{bus}}/V_{\\text{rated}})^2$; $C_\\Delta = Q_c/(3\\omega V_L^2)$ and $C_Y = 3 C_\\Delta$. For synchronous motors, $P_{m,\\text{in}} = P_{\\text{shaft}}/\\eta_m$ before solving $Q_m = Q_{\\text{tot}} - Q_1$.\n3. **Economical PF & resonance:** Annualize both $A = 12 r_{\\text{kVA, mo}}$ and $C = C_{\\text{cap}}(A/P, i, n) + C_{\\text{O\\&M}}$, then $\\cos\\phi_{2,\\text{opt}} = \\sqrt{1 - (C/A)^2}$. Check $h_r = \\sqrt{S_{\\text{tx}}/(Z_{\\text{pu}} Q_c)}$ against odd VFD harmonics ($5, 7, 11, 13$) and $h_t = 1/\\sqrt{p}$.\n4. **Thermal & baselines:** Convert fuels to GJ ($V \\rho \\cdot \\text{HHV}/10^6$; $\\text{kWh} \\times 0.0036$); $c_{\\text{useful}} = c_{\\text{fuel, GJ}}/\\eta_{\\text{conv}}$. Fit $m = S_{PE}/S_{PP}$, $E_0 = \\bar{E} - m\\bar{P}$, check $\\text{CV(RMSE)} \\le 15\\%$, and sum $r_k = E_{\\text{act},k} - E_{\\text{pred},k}$ for CUSUM.\n\n## Traps\n- Valuing saved kWh at average bill cost instead of the marginal or TOU spread rate.\n- Forgetting to square $(V_{\\text{bus}}/V_{\\text{rated}})^2$ or confusing $C_Y = 3 C_\\Delta$.\n- Adding synchronous motor shaft kW directly to plant kW without dividing by $\\eta_m$.\n- Mixing monthly $r_{\\text{kVA}}$ with annual $C$ in $\\sin\\phi_{2,\\text{opt}} = C/A$, or entering $\\%Z$ as $5.5$ instead of $0.055$.\n- Comparing LHV and HHV boiler bids directly, omitting fuel density $\\rho$ (kg/L), or mistaking raw SEC dilution for real efficiency gain.\n\n## Sanity check\n- $\\text{LF}_{\\text{bill}} \\le \\text{LF}_{\\text{meas}} \\le 1.0$; $C_Y = 3 C_\\Delta$; $7\\%$ detuning gives $h_t = 3.78$.\n- $\\eta_{\\text{LHV}} > \\eta_{\\text{HHV}}$ always; source energy exceeds site energy whenever grid electricity is used; negative CUSUM means verified savings.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "FUBF1",
+          "type": "recall",
+          "ask": "Ratcheted monthly billing demand formula with measured peak, 11-month historical peak, and contract minimum",
+          "reveal": "$$P_{\\text{bill}} = \\max\\left(P_{\\text{meas}},\\; r_{\\text{ratchet}}\\,P_{\\text{peak, 11-mo}},\\; P_{\\text{contract, min}}\\right)$$ in $\\text{kW}$ (or $\\text{kVA}$), where $r_{\\text{ratchet}}$ is typically $0.70$ to $0.85$."
+        },
+        {
+          "id": "FUBF2",
+          "type": "recall",
+          "ask": "Monthly average power factor computed from cumulative utility meter registers",
+          "reveal": "$$\\text{PF}_{\\text{avg}} = \\frac{\\text{kWh}}{\\sqrt{\\text{kWh}^2 + \\text{kVARh}^2}} = \\cos\\left[\\arctan\\left(\\frac{\\text{kVARh}}{\\text{kWh}}\\right)\\right]$$ (dimensionless)."
+        },
+        {
+          "id": "FUBF3",
+          "type": "recall",
+          "ask": "Load Factor (LF) and Demand Factor (DF) definitions",
+          "reveal": "$$\\text{LF} = \\frac{P_{\\text{avg}}}{P_{\\text{peak}}} = \\frac{E_{\\text{period}}}{P_{\\text{peak}} \\cdot t_{\\text{period}}}, \\qquad \\text{DF} = \\frac{P_{\\text{peak}}}{P_{\\text{connected}}}$$ (both dimensionless)."
+        },
+        {
+          "id": "FUBF4",
+          "type": "recall",
+          "ask": "True (Total) Power Factor under harmonic current distortion and three-component apparent power",
+          "reveal": "$$\\text{TPF} = \\frac{P}{S_{\\text{true}}} = \\frac{\\cos\\phi}{\\sqrt{1 + \\text{THD}_I^2}}, \\qquad S_{\\text{true}} = \\sqrt{P^2 + Q^2 + D^2}$$ where $\\cos\\phi$ is displacement PF and $D$ is distortion power."
+        },
+        {
+          "id": "FUBF5",
+          "type": "recall",
+          "ask": "Required reactive power $Q_c$ to raise a load $P$ from $\\cos\\phi_1$ to $\\cos\\phi_2$, plus voltage and frequency derating of a capacitor bank",
+          "reveal": "$$Q_c = P(\\tan\\phi_1 - \\tan\\phi_2), \\qquad Q_{\\text{actual}} = Q_{\\text{rated}}\\left(\\frac{V_{\\text{actual}}}{V_{\\text{rated}}}\\right)^2\\left(\\frac{f_{\\text{actual}}}{f_{\\text{rated}}}\\right)$$ in $\\text{kVAR}$."
+        },
+        {
+          "id": "FUBF6",
+          "type": "recall",
+          "ask": "Three-phase capacitance per phase in Delta ($C_\\Delta$) versus Wye ($C_Y$) connections",
+          "reveal": "$$C_\\Delta = \\frac{Q_c}{3\\omega V_L^2} = \\frac{Q_c}{6\\pi f V_L^2}, \\qquad C_Y = \\frac{Q_c}{\\omega V_L^2} = 3\\,C_\\Delta$$ in farads ($\\text{F}$), with $Q_c$ in $\\text{VAR}$ and $V_L$ as line-to-line voltage in $\\text{V}$."
+        },
+        {
+          "id": "FUBF7",
+          "type": "recall",
+          "ask": "Fractional reduction in feeder $I^2R$ losses when power factor improves from $\\text{PF}_1$ to $\\text{PF}_2$ at constant active power",
+          "reveal": "$$\\frac{\\Delta P_{\\text{loss}}}{P_{\\text{loss},1}} = 1 - \\left(\\frac{\\text{PF}_1}{\\text{PF}_2}\\right)^2$$ (multiply by $100\\%$ for percent loss reduction)."
+        },
+        {
+          "id": "FUBF8",
+          "type": "recall",
+          "ask": "Most economical target power factor under an annual kVA demand tariff $A$ and annualized capacitor EUAC $C$",
+          "reveal": "$$\\sin\\phi_{2,\\text{opt}} = \\frac{C}{A}, \\qquad \\cos\\phi_{2,\\text{opt}} = \\sqrt{1 - \\left(\\frac{C}{A}\\right)^2}$$ valid when $\\cos\\phi_1 < \\cos\\phi_{2,\\text{opt}}$ and $C < A$ (both $C$ and $A$ per year)."
+        },
+        {
+          "id": "FUBF9",
+          "type": "recall",
+          "ask": "Parallel harmonic resonance order $h_r$ on a transformer bus and series detuning reactor tuning order $h_t$",
+          "reveal": "$$h_r = \\sqrt{\\frac{S_{\\text{sc}}}{Q_c}} = \\sqrt{\\frac{S_{\\text{tx}}}{Z_{\\text{pu}}\\,Q_c}}, \\qquad h_t = \\frac{1}{\\sqrt{p}}$$ where $p = X_L/X_C$ is the detuning factor ($h_t = 3.78$ at $p = 7\\%$)."
+        },
+        {
+          "id": "FUBF10",
+          "type": "recall",
+          "ask": "Multi-fuel energy conversions ($\\text{kWh}$, $\\text{GJ}$, $\\text{TOE}$), source energy, and delivered useful thermal cost",
+          "reveal": "$$1\\text{ kWh} = 0.0036\\text{ GJ}, \\quad 1\\text{ TOE} = 41.868\\text{ GJ} = 11{,}630\\text{ kWh}_{\\text{eq}}$$ $$E_{\\text{source}} = \\frac{E_{\\text{elec, site}}}{\\eta_{\\text{grid}}} + \\sum E_{\\text{fuel, site}}, \\qquad c_{\\text{useful}} = \\frac{c_{\\text{fuel, GJ}}}{\\eta_{\\text{conv}}}$$ (or $c_{\\text{elec, GJ}}/\\text{COP}$ for a heat pump)."
+        },
+        {
+          "id": "FUBF11",
+          "type": "recall",
+          "ask": "Ordinary Least Squares (OLS) linear thermal baseline equation and the Specific Energy Consumption (SEC) hyperbola",
+          "reveal": "$$E_{\\text{pred}} = E_0 + m\\,P_{\\text{prod}}, \\quad m = \\frac{S_{PE}}{S_{PP}}, \\quad E_0 = \\bar{E} - m\\bar{P}$$ $$\\text{SEC} = \\frac{E}{P_{\\text{prod}}} = \\frac{E_0}{P_{\\text{prod}}} + m$$ in $\\text{GJ/tonne}$."
+        },
+        {
+          "id": "FUBF12",
+          "type": "recall",
+          "ask": "ASHRAE Guideline 14 monthly $\\text{CV(RMSE)}$, $\\text{NMBE}$, and post-retrofit CUSUM equations",
+          "reveal": "$$\\text{CV(RMSE)} = \\frac{1}{\\bar{E}}\\sqrt{\\frac{\\text{SSE}}{n - p}} \\times 100\\% \\le 15\\%, \\qquad \\text{NMBE} = \\frac{\\sum (E_k - \\hat{E}_k)}{(n - p)\\bar{E}} \\times 100\\% \\in [\\pm 5\\%]$$ $$\\text{CUSUM}_n = \\sum_{k=1}^{n} (E_{\\text{actual},k} - E_{\\text{pred},k})$$."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "FUBP1",
+          "type": "numeric",
+          "vars": {
+            "E_peak": {
+              "min": 120000,
+              "max": 220000,
+              "step": 5000
+            },
+            "E_off": {
+              "min": 200000,
+              "max": 320000,
+              "step": 5000
+            },
+            "Q_kvarh": {
+              "min": 260000,
+              "max": 420000,
+              "step": 5000
+            },
+            "r_peak": {
+              "min": 8.4,
+              "max": 10.6,
+              "step": 0.2
+            },
+            "r_off": {
+              "min": 4.8,
+              "max": 6.6,
+              "step": 0.2
+            },
+            "r_dem": {
+              "min": 520,
+              "max": 740,
+              "step": 20
+            },
+            "P_meas": {
+              "min": 740,
+              "max": 960,
+              "step": 10
+            },
+            "P_11mo": {
+              "min": 1150,
+              "max": 1450,
+              "step": 50
+            },
+            "r_rat": {
+              "pick": [
+                0.75,
+                0.8,
+                0.85
+              ]
+            },
+            "E_shift": {
+              "min": 30000,
+              "max": 60000,
+              "step": 5000
+            }
+          },
+          "calc": {
+            "E_tot": "E_peak + E_off",
+            "S_en": "sqrt(E_tot^2 + Q_kvarh^2)",
+            "PF_avg": "E_tot / S_en",
+            "P_rat": "r_rat * P_11mo",
+            "P_bill_base": "max(P_meas, P_rat)",
+            "P_bill_adj": "P_bill_base * (0.85 / PF_avg)",
+            "Dem_chg": "P_bill_adj * r_dem",
+            "En_chg": "E_peak * r_peak + E_off * r_off",
+            "Total_bill": "Dem_chg + En_chg + 4500",
+            "Avg_cost": "Total_bill / E_tot",
+            "S_yr": "12 * E_shift * (r_peak - r_off)"
+          },
+          "ensure": [
+            "r_peak > r_off + 1.5",
+            "P_rat > P_meas + 20",
+            "PF_avg < 0.84",
+            "PF_avg > 0.65",
+            "E_shift < E_peak * 0.5"
+          ],
+          "stem": "A manufacturing plant operates on a 30-day ($720\\text{-hour}$) billing cycle under an industrial TOU tariff: peak energy PHP {{r_peak:2}}/kWh, off-peak energy PHP {{r_off:2}}/kWh, demand charge PHP {{r_dem:0}}/(kW$\\cdot$mo) with a {{r_rat:2}} (fraction) 11-month demand ratchet, a PF penalty multiplying billing demand by $0.85/\\text{PF}_{\\text{avg}}$ whenever $\\text{PF}_{\\text{avg}} < 0.85$, and a fixed charge of PHP 4,500/mo. This month the meter logs {{E_peak}} kWh peak, {{E_off}} kWh off-peak, {{Q_kvarh}} kVARh reactive energy, and a {{P_meas}} kW measured 15-min peak. The highest peak in the previous 11 months was {{P_11mo}} kW. Management also evaluates shifting {{E_shift}} kWh/mo from peak to off-peak hours without changing the ratchet.",
+          "parts": [
+            {
+              "ask": "Find the monthly average power factor $\\text{PF}_{\\text{avg}}$ and the PF-adjusted billing demand $P_{\\text{bill, adj}}$ in kW.",
+              "hint": "$\\text{PF}_{\\text{avg}} = E_{\\text{tot}}/\\sqrt{E_{\\text{tot}}^2 + Q^2}$; compare $P_{\\text{meas}}$ against $r_{\\text{ratchet}} P_{\\text{11-mo}}$ first.",
+              "work": "$E_{\\text{tot}} = {{E_peak}} + {{E_off}} = {{E_tot}}\\text{ kWh}$; $\\text{PF}_{\\text{avg}} = {{E_tot}}/\\sqrt{{{E_tot}}^2 + {{Q_kvarh}}^2} = {{PF_avg:4}}$. Ratchet floor $= ({{r_rat:2}})({{P_11mo}}) = {{P_rat:2}}\\text{ kW} > {{P_meas}}\\text{ kW}$, so $P_{\\text{bill, adj}} = {{P_bill_base:2}}(0.85/{{PF_avg:4}}) = {{P_bill_adj:2}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "PF_avg",
+                  "value": "PF_avg",
+                  "unit": "",
+                  "dp": 4
+                },
+                {
+                  "label": "P_bill,adj",
+                  "value": "P_bill_adj",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the total monthly electricity bill in PHP and the average unit cost in PHP/kWh.",
+              "hint": "Sum Demand Charge + Peak Energy Charge + Off-Peak Energy Charge + PHP 4,500 fixed charge.",
+              "work": "$\\text{Demand} = ({{P_bill_adj:2}})({{r_dem:0}}) = {{Dem_chg:2}}\\text{ PHP}$; $\\text{Energy} = {{En_chg:2}}\\text{ PHP}$; $\\text{Total} = {{Total_bill:2}}\\text{ PHP}$; $\\text{Avg Cost} = {{Total_bill:2}}/{{E_tot}} = {{Avg_cost:2}}\\text{ PHP/kWh}$.",
+              "answers": [
+                {
+                  "label": "Total Bill",
+                  "value": "Total_bill",
+                  "unit": "PHP",
+                  "dp": 2
+                },
+                {
+                  "label": "Avg Cost",
+                  "value": "Avg_cost",
+                  "unit": "PHP/kWh",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the annual TOU load-shifting savings $S_{\\text{yr}}$ in PHP/yr.",
+              "hint": "Value shifted kWh at the marginal spread $(r_{\\text{peak}} - r_{\\text{off}})$ times 12 months.",
+              "work": "$S_{\\text{yr}} = 12({{E_shift}})({{r_peak:2}} - {{r_off:2}}) = {{S_yr:2}}\\text{ PHP/yr}$.",
+              "answers": [
+                {
+                  "label": "S_yr",
+                  "value": "S_yr",
+                  "unit": "PHP/yr",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FUBP2",
+          "type": "numeric",
+          "vars": {
+            "P": {
+              "min": 400,
+              "max": 900,
+              "step": 25
+            },
+            "pf1": {
+              "min": 0.68,
+              "max": 0.8,
+              "step": 0.02
+            },
+            "pf2": {
+              "min": 0.92,
+              "max": 0.97,
+              "step": 0.01
+            },
+            "V_bus": {
+              "pick": [
+                400,
+                440,
+                460
+              ]
+            },
+            "V_rat": {
+              "pick": [
+                480,
+                525
+              ]
+            },
+            "f": {
+              "pick": [
+                50,
+                60
+              ]
+            }
+          },
+          "calc": {
+            "phi1": "acos(pf1)",
+            "phi2": "acos(pf2)",
+            "Qc_req": "P * (tan(phi1) - tan(phi2))",
+            "Q_nameplate": "Qc_req * (V_rat / V_bus)^2",
+            "omega": "2 * pi * f",
+            "C_delta_uF": "(Qc_req * 1000) / (3 * omega * V_bus^2) * 1000000",
+            "loss_red_pct": "(1 - (pf1 / pf2)^2) * 100"
+          },
+          "ensure": [
+            "V_rat > V_bus",
+            "pf2 > pf1 + 0.12",
+            "Qc_req > 100"
+          ],
+          "stem": "A {{V_bus}} V, {{f}} Hz three-phase industrial plant draws {{P}} kW at {{pf1:2}} lagging power factor. Management specifies {{V_rat}} V, {{f}} Hz heavy-duty capacitor modules to raise the plant power factor to {{pf2:2}} lagging.",
+          "parts": [
+            {
+              "ask": "Find the required reactive compensation $Q_{c,\\text{req}}$ at {{V_bus}} V and the required {{V_rat}} V nameplate rating $Q_{\\text{nameplate}}$ in kVAR.",
+              "hint": "$Q_{c,\\text{req}} = P(\\tan\\phi_1 - \\tan\\phi_2)$; scale nameplate rating by $(V_{\\text{rated}}/V_{\\text{bus}})^2$.",
+              "work": "$Q_{c,\\text{req}} = ({{P}})(\\tan(\\arccos {{pf1:2}}) - \\tan(\\arccos {{pf2:2}})) = {{Qc_req:2}}\\text{ kVAR}$; $Q_{\\text{nameplate}} = ({{Qc_req:2}})({{V_rat}}/{{V_bus}})^2 = {{Q_nameplate:2}}\\text{ kVAR}$.",
+              "answers": [
+                {
+                  "label": "Q_c,req",
+                  "value": "Qc_req",
+                  "unit": "kVAR",
+                  "dp": 2
+                },
+                {
+                  "label": "Q_nameplate",
+                  "value": "Q_nameplate",
+                  "unit": "kVAR",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the required capacitance per phase $C_\\Delta$ in $\\mu\\text{F}$ for a Delta-connected bank delivering $Q_{c,\\text{req}}$ at {{V_bus}} V.",
+              "hint": "$C_\\Delta = Q_c / (3\\omega V_L^2)$ with $Q_c$ in VAR and $\\omega = 2\\pi f$.",
+              "work": "$\\omega = 2\\pi({{f}}) = {{omega:2}}\\text{ rad/s}$; $C_\\Delta = ({{Qc_req:2}} \\times 10^3)/[3({{omega:2}})({{V_bus}})^2] = {{C_delta_uF:1}}\\,\\mu\\text{F}$.",
+              "answers": [
+                {
+                  "label": "C_Delta",
+                  "value": "C_delta_uF",
+                  "unit": "uF",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the percentage reduction in feeder $I^2R$ losses.",
+              "hint": "$\\%\\text{ Loss Reduction} = [1 - (\\text{PF}_1/\\text{PF}_2)^2] \\times 100\\%$.",
+              "work": "$\\%\\Delta P_{\\text{loss}} = [1 - ({{pf1:2}}/{{pf2:2}})^2] \\times 100\\% = {{loss_red_pct:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "Loss Reduction",
+                  "value": "loss_red_pct",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FUBP3",
+          "type": "numeric",
+          "vars": {
+            "P1": {
+              "min": 350,
+              "max": 800,
+              "step": 25
+            },
+            "pf1": {
+              "min": 0.7,
+              "max": 0.82,
+              "step": 0.02
+            },
+            "P_shaft": {
+              "min": 100,
+              "max": 260,
+              "step": 10
+            },
+            "eta_m": {
+              "min": 0.88,
+              "max": 0.95,
+              "step": 0.01
+            },
+            "pf_tot": {
+              "min": 0.9,
+              "max": 0.96,
+              "step": 0.01
+            }
+          },
+          "calc": {
+            "Pm_in": "P_shaft / eta_m",
+            "P_tot": "P1 + Pm_in",
+            "Q1": "P1 * tan(acos(pf1))",
+            "Q_tot": "P_tot * tan(acos(pf_tot))",
+            "Qm": "Q_tot - Q1",
+            "Sm": "sqrt(Pm_in^2 + Qm^2)",
+            "PFm": "Pm_in / Sm"
+          },
+          "ensure": [
+            "pf_tot > pf1 + 0.08",
+            "Qm < -30"
+          ],
+          "stem": "An existing industrial facility carries {{P1}} kW at {{pf1:2}} lagging power factor. Management adds a new reciprocating compressor requiring {{P_shaft}} kW of shaft power, driven by an overexcited synchronous motor with {{eta_m:2}} efficiency (decimal). The combined plant power factor must reach {{pf_tot:2}} lagging. Take lagging reactive power as positive ($+Q$) and leading as negative ($-Q$).",
+          "parts": [
+            {
+              "ask": "Find the synchronous motor electrical input power $P_{m,\\text{in}}$ and total plant active power $P_{\\text{tot}}$ in kW.",
+              "hint": "$P_{m,\\text{in}} = P_{\\text{shaft}}/\\eta_m$, then add to existing $P_1$.",
+              "work": "$P_{m,\\text{in}} = {{P_shaft}}/{{eta_m:2}} = {{Pm_in:2}}\\text{ kW}$; $P_{\\text{tot}} = {{P1}} + {{Pm_in:2}} = {{P_tot:2}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "P_m,in",
+                  "value": "Pm_in",
+                  "unit": "kW",
+                  "dp": 2
+                },
+                {
+                  "label": "P_tot",
+                  "value": "P_tot",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the signed reactive power $Q_m$ of the synchronous motor in kVAR (negative for leading).",
+              "hint": "$Q_m = Q_{\\text{tot}} - Q_1 = P_{\\text{tot}}\\tan\\phi_{\\text{tot}} - P_1\\tan\\phi_1$.",
+              "work": "$Q_1 = {{Q1:2}}\\text{ kVAR}$; $Q_{\\text{tot}} = {{Q_tot:2}}\\text{ kVAR}$; $Q_m = {{Q_tot:2}} - {{Q1:2}} = {{Qm:2}}\\text{ kVAR}$.",
+              "answers": [
+                {
+                  "label": "Q_m",
+                  "value": "Qm",
+                  "unit": "kVAR",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the required synchronous motor rating $S_m$ in kVA and its leading operating power factor $\\text{PF}_m$.",
+              "hint": "$S_m = \\sqrt{P_{m,\\text{in}}^2 + Q_m^2}$ and $\\text{PF}_m = P_{m,\\text{in}}/S_m$.",
+              "work": "$S_m = \\sqrt{({{Pm_in:2}})^2 + ({{Qm:2}})^2} = {{Sm:2}}\\text{ kVA}$; $\\text{PF}_m = {{Pm_in:2}}/{{Sm:2}} = {{PFm:4}}\\text{ leading}$.",
+              "answers": [
+                {
+                  "label": "S_m",
+                  "value": "Sm",
+                  "unit": "kVA",
+                  "dp": 2
+                },
+                {
+                  "label": "PF_m",
+                  "value": "PFm",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FUBP4",
+          "type": "numeric",
+          "vars": {
+            "P": {
+              "min": 500,
+              "max": 1200,
+              "step": 50
+            },
+            "pf1": {
+              "min": 0.7,
+              "max": 0.82,
+              "step": 0.02
+            },
+            "r_kva_mo": {
+              "min": 320,
+              "max": 560,
+              "step": 20
+            },
+            "C_cap": {
+              "min": 4800,
+              "max": 7600,
+              "step": 200
+            },
+            "C_om": {
+              "min": 120,
+              "max": 300,
+              "step": 20
+            },
+            "i_pct": {
+              "pick": [
+                8,
+                10,
+                12,
+                14,
+                15
+              ]
+            },
+            "n_yr": {
+              "pick": [
+                8,
+                10,
+                12,
+                15
+              ]
+            }
+          },
+          "calc": {
+            "A": "12 * r_kva_mo",
+            "i_dec": "i_pct / 100",
+            "AP": "(i_dec * (1 + i_dec)^n_yr) / ((1 + i_dec)^n_yr - 1)",
+            "C": "C_cap * AP + C_om",
+            "sin_opt": "C / A",
+            "pf_opt": "sqrt(1 - sin_opt^2)",
+            "phi1": "acos(pf1)",
+            "phi_opt": "acos(pf_opt)",
+            "Qc_opt": "P * (tan(phi1) - tan(phi_opt))",
+            "dS_opt": "P * (1 / pf1 - 1 / pf_opt)",
+            "S_net": "A * dS_opt - C * Qc_opt"
+          },
+          "ensure": [
+            "C < A * 0.55",
+            "pf_opt > pf1 + 0.06",
+            "pf_opt < 0.992",
+            "S_net > 50000"
+          ],
+          "stem": "A factory has a peak active load of {{P}} kW at {{pf1:2}} lagging power factor and pays a maximum apparent demand tariff of PHP {{r_kva_mo}}/(kVA$\\cdot$mo). A detuned APFC capacitor bank costs PHP {{C_cap}}/kVAR installed, lasts {{n_yr}} years with zero salvage value at a {{i_pct}}% MARR, and requires PHP {{C_om}}/(kVAR$\\cdot$yr) in annual O&M.",
+          "parts": [
+            {
+              "ask": "Find the annual demand tariff $A$ in PHP/(kVA$\\cdot$yr) and the annualized capacitor cost $C$ (EUAC) in PHP/(kVAR$\\cdot$yr).",
+              "hint": "$A = 12 r_{\\text{kVA, mo}}$ and $C = C_{\\text{cap}}(A/P, i, n) + C_{\\text{O\\&M}}$.",
+              "work": "$A = 12({{r_kva_mo}}) = {{A:2}}\\text{ PHP/(kVA}\\cdot\\text{yr)}$; $(A/P, {{i_pct}}\\%, {{n_yr}}) = {{AP:5}}$; $C = ({{C_cap}})({{AP:5}}) + {{C_om}} = {{C:2}}\\text{ PHP/(kVAR}\\cdot\\text{yr)}$.",
+              "answers": [
+                {
+                  "label": "A",
+                  "value": "A",
+                  "unit": "PHP/(kVA-yr)",
+                  "dp": 2
+                },
+                {
+                  "label": "C",
+                  "value": "C",
+                  "unit": "PHP/(kVAR-yr)",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the most economical target power factor $\\cos\\phi_{2,\\text{opt}}$ and the optimal capacitor bank size $Q_{c,\\text{opt}}$ in kVAR.",
+              "hint": "$\\cos\\phi_{2,\\text{opt}} = \\sqrt{1 - (C/A)^2}$ and $Q_{c,\\text{opt}} = P(\\tan\\phi_1 - \\tan\\phi_{2,\\text{opt}})$.",
+              "work": "$\\sin\\phi_{2,\\text{opt}} = {{C:2}}/{{A:2}} = {{sin_opt:5}} \\implies \\cos\\phi_{2,\\text{opt}} = {{pf_opt:4}}$; $Q_{c,\\text{opt}} = {{Qc_opt:2}}\\text{ kVAR}$.",
+              "answers": [
+                {
+                  "label": "PF_opt",
+                  "value": "pf_opt",
+                  "unit": "",
+                  "dp": 4
+                },
+                {
+                  "label": "Q_c,opt",
+                  "value": "Qc_opt",
+                  "unit": "kVAR",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the transformer apparent capacity released $\\Delta S_{\\text{opt}}$ in kVA and the net annual savings $S_{\\text{net}}$ in PHP/yr.",
+              "hint": "$\\Delta S = P(1/\\text{PF}_1 - 1/\\text{PF}_{\\text{opt}})$ and $S_{\\text{net}} = A\\Delta S - C Q_{c,\\text{opt}}$.",
+              "work": "$\\Delta S_{\\text{opt}} = {{dS_opt:2}}\\text{ kVA}$; $S_{\\text{net}} = ({{A:2}})({{dS_opt:2}}) - ({{C:2}})({{Qc_opt:2}}) = {{S_net:2}}\\text{ PHP/yr}$.",
+              "answers": [
+                {
+                  "label": "dS_opt",
+                  "value": "dS_opt",
+                  "unit": "kVA",
+                  "dp": 2
+                },
+                {
+                  "label": "S_net",
+                  "value": "S_net",
+                  "unit": "PHP/yr",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FUBP5",
+          "type": "numeric",
+          "vars": {
+            "S_tx": {
+              "pick": [
+                1000,
+                1250,
+                1500,
+                2000,
+                2500
+              ]
+            },
+            "Z_pct": {
+              "min": 4.5,
+              "max": 6.5,
+              "step": 0.25
+            },
+            "Q_c": {
+              "min": 250,
+              "max": 650,
+              "step": 25
+            },
+            "dpf": {
+              "min": 0.92,
+              "max": 0.99,
+              "step": 0.01
+            },
+            "thd_pct": {
+              "min": 15,
+              "max": 45,
+              "step": 3
+            },
+            "p_pct": {
+              "min": 5.5,
+              "max": 14.5,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "Z_pu": "Z_pct / 100",
+            "S_sc": "S_tx / Z_pu",
+            "h_r": "sqrt(S_sc / Q_c)",
+            "h_t": "1 / sqrt(p_pct / 100)",
+            "thd_dec": "thd_pct / 100",
+            "TPF": "dpf / sqrt(1 + thd_dec^2)"
+          },
+          "ensure": [
+            "h_r > 3.5",
+            "h_r < 15.0"
+          ],
+          "stem": "A 60 Hz plant is fed by a {{S_tx}} kVA step-down transformer with impedance $Z = {{Z_pct:2}}\\%$ serving VFD loads alongside a {{Q_c}} kVAR capacitor bank. On the main VFD bus, the displacement power factor is {{dpf:2}} lagging and current total harmonic distortion is $\\text{THD}_I = {{thd_pct}}\\%$. To eliminate harmonic amplification, engineers evaluate series detuning reactors with detuning factor $p = {{p_pct:2}}\\%$.",
+          "parts": [
+            {
+              "ask": "Find the transformer short-circuit capacity $S_{\\text{sc}}$ in kVA and the undetuned parallel harmonic resonance order $h_r$.",
+              "hint": "$S_{\\text{sc}} = S_{\\text{tx}}/Z_{\\text{pu}}$ (use decimal $Z_{\\text{pu}}$) and $h_r = \\sqrt{S_{\\text{sc}}/Q_c}$.",
+              "work": "$S_{\\text{sc}} = {{S_tx}}/{{Z_pu:4}} = {{S_sc:2}}\\text{ kVA}$; $h_r = \\sqrt{{{S_sc:2}}/{{Q_c}}} = {{h_r:2}}$.",
+              "answers": [
+                {
+                  "label": "S_sc",
+                  "value": "S_sc",
+                  "unit": "kVA",
+                  "dp": 2
+                },
+                {
+                  "label": "h_r",
+                  "value": "h_r",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the series detuning order $h_t$ for the {{p_pct:2}}% detuning reactor.",
+              "hint": "$h_t = 1/\\sqrt{p}$ with $p$ in decimal.",
+              "work": "$h_t = 1/\\sqrt{{{p_pct:2}}/100} = {{h_t:2}}$.",
+              "answers": [
+                {
+                  "label": "h_t",
+                  "value": "h_t",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the True Power Factor (TPF) on the VFD bus.",
+              "hint": "$\\text{TPF} = \\text{DPF}/\\sqrt{1 + \\text{THD}_I^2}$.",
+              "work": "$\\text{TPF} = {{dpf:2}}/\\sqrt{1 + ({{thd_dec:2}})^2} = {{TPF:4}}$.",
+              "answers": [
+                {
+                  "label": "TPF",
+                  "value": "TPF",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FUBP6",
+          "type": "numeric",
+          "vars": {
+            "E_elec_kwh": {
+              "min": 220000,
+              "max": 420000,
+              "step": 10000
+            },
+            "c_elec": {
+              "min": 7.8,
+              "max": 11.0,
+              "step": 0.2
+            },
+            "V_hfo": {
+              "min": 30000,
+              "max": 58000,
+              "step": 2000
+            },
+            "c_hfo": {
+              "min": 36.0,
+              "max": 54.0,
+              "step": 2.0
+            },
+            "V_diesel": {
+              "min": 4000,
+              "max": 9500,
+              "step": 500
+            },
+            "m_steam_t": {
+              "min": 400,
+              "max": 760,
+              "step": 15
+            },
+            "eta_grid": {
+              "pick": [
+                0.33,
+                0.35,
+                0.36,
+                0.38,
+                0.4
+              ]
+            },
+            "cop_hp": {
+              "min": 2.8,
+              "max": 4.4,
+              "step": 0.2
+            }
+          },
+          "calc": {
+            "E_elec_GJ": "E_elec_kwh * 0.0036",
+            "m_hfo": "V_hfo * 0.96",
+            "E_hfo_GJ": "(m_hfo * 42800) / 1000000",
+            "E_hfo_LHV": "(m_hfo * 40200) / 1000000",
+            "E_diesel_GJ": "(V_diesel * 0.85 * 45500) / 1000000",
+            "E_site": "E_elec_GJ + E_hfo_GJ + E_diesel_GJ",
+            "E_source": "E_elec_GJ / eta_grid + E_hfo_GJ + E_diesel_GJ",
+            "Q_steam": "(m_steam_t * 1000 * (2769.1 - 334.97)) / 1000000",
+            "eta_hhv": "(Q_steam / E_hfo_GJ) * 100",
+            "eta_lhv": "(Q_steam / E_hfo_LHV) * 100",
+            "c_hfo_GJ": "c_hfo / (0.96 * 0.0428)",
+            "c_hfo_useful": "c_hfo_GJ / (eta_hhv / 100)",
+            "c_hp_useful": "(c_elec / 0.0036) / cop_hp"
+          },
+          "ensure": [
+            "eta_hhv > 70",
+            "eta_hhv < 87",
+            "eta_lhv < 94"
+          ],
+          "stem": "A food-processing plant logs monthly consumption of {{E_elec_kwh}} kWh electricity at PHP {{c_elec:2}}/kWh, {{V_hfo}} L of Bunker C HFO ($\\rho = 0.96\\text{ kg/L}$, $\\text{HHV} = 42{,}800\\text{ kJ/kg}$, $\\text{LHV} = 40{,}200\\text{ kJ/kg}$) at PHP {{c_hfo:2}}/L, and {{V_diesel}} L of diesel ($\\rho = 0.85\\text{ kg/L}$, $\\text{HHV} = 45{,}500\\text{ kJ/kg}$). The Bunker C boiler produces {{m_steam_t}} tonnes/mo of saturated steam ($h_g = 2{,}769.1\\text{ kJ/kg}$) from feedwater ($h_f = 334.97\\text{ kJ/kg}$). Assume grid efficiency $\\eta_{\\text{grid}} = {{eta_grid:2}}$ and compare delivered heat cost against an industrial heat pump with $\\text{COP} = {{cop_hp:1}}$.",
+          "parts": [
+            {
+              "ask": "Find the total monthly site energy $E_{\\text{site}}$ and monthly source energy $E_{\\text{source}}$ in GJ/mo.",
+              "hint": "Convert kWh with $0.0036\\text{ GJ/kWh}$ and liquid fuels with $V\\rho\\cdot\\text{HHV}/10^6$; divide only site electricity by $\\eta_{\\text{grid}}$ for source energy.",
+              "work": "$E_{\\text{elec}} = {{E_elec_GJ:2}}\\text{ GJ}$, $E_{\\text{HFO}} = {{E_hfo_GJ:2}}\\text{ GJ}$, $E_{\\text{diesel}} = {{E_diesel_GJ:2}}\\text{ GJ}$; $E_{\\text{site}} = {{E_site:2}}\\text{ GJ/mo}$; $E_{\\text{source}} = {{E_elec_GJ:2}}/{{eta_grid:2}} + {{E_hfo_GJ:2}} + {{E_diesel_GJ:2}} = {{E_source:2}}\\text{ GJ/mo}$.",
+              "answers": [
+                {
+                  "label": "E_site",
+                  "value": "E_site",
+                  "unit": "GJ/mo",
+                  "dp": 2
+                },
+                {
+                  "label": "E_source",
+                  "value": "E_source",
+                  "unit": "GJ/mo",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the Bunker C boiler efficiency on an HHV basis ($\\eta_{b,\\text{HHV}}$) and on an LHV basis ($\\eta_{b,\\text{LHV}}$) in %.",
+              "hint": "$Q_{\\text{steam}} = m_s(h_g - h_f)/10^6$; divide by $E_{\\text{HFO, HHV}}$ and $E_{\\text{HFO, LHV}}$ respectively.",
+              "work": "$Q_{\\text{steam}} = {{Q_steam:2}}\\text{ GJ/mo}$; $\\eta_{b,\\text{HHV}} = ({{Q_steam:2}}/{{E_hfo_GJ:2}})\\times 100\\% = {{eta_hhv:2}}\\%$; $\\eta_{b,\\text{LHV}} = ({{Q_steam:2}}/{{E_hfo_LHV:2}})\\times 100\\% = {{eta_lhv:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "eta_HHV",
+                  "value": "eta_hhv",
+                  "unit": "%",
+                  "dp": 2
+                },
+                {
+                  "label": "eta_LHV",
+                  "value": "eta_lhv",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the delivered useful thermal cost in PHP/GJ for the Bunker C boiler and for the industrial heat pump.",
+              "hint": "$c_{\\text{HFO, useful}} = c_{\\text{HFO, GJ}}/\\eta_{b,\\text{HHV}}$ and $c_{\\text{HP, useful}} = (c_{\\text{elec}}/0.0036)/\\text{COP}$.",
+              "work": "$c_{\\text{HFO, GJ}} = {{c_hfo_GJ:2}}\\text{ PHP/GJ} \\implies c_{\\text{HFO, useful}} = {{c_hfo_useful:2}}\\text{ PHP/GJ}$; $c_{\\text{HP, useful}} = ({{c_elec:2}}/0.0036)/{{cop_hp:1}} = {{c_hp_useful:2}}\\text{ PHP/GJ}$.",
+              "answers": [
+                {
+                  "label": "c_HFO,useful",
+                  "value": "c_hfo_useful",
+                  "unit": "PHP/GJ",
+                  "dp": 2
+                },
+                {
+                  "label": "c_HP,useful",
+                  "value": "c_hp_useful",
+                  "unit": "PHP/GJ",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FUBP7",
+          "type": "numeric",
+          "vars": {
+            "P_bar": {
+              "min": 480,
+              "max": 720,
+              "step": 15
+            },
+            "E_bar": {
+              "min": 1600,
+              "max": 2400,
+              "step": 50
+            },
+            "S_PP": {
+              "min": 120000,
+              "max": 200000,
+              "step": 5000
+            },
+            "m_raw": {
+              "min": 1.8,
+              "max": 2.6,
+              "step": 0.05
+            },
+            "SSE": {
+              "min": 6000,
+              "max": 24000,
+              "step": 1000
+            },
+            "P_low": {
+              "min": 360,
+              "max": 450,
+              "step": 10
+            },
+            "P_post": {
+              "min": 500,
+              "max": 700,
+              "step": 10
+            },
+            "E_post_act": {
+              "min": 1500,
+              "max": 2300,
+              "step": 25
+            }
+          },
+          "calc": {
+            "S_PE": "round(m_raw * S_PP, 0)",
+            "m": "S_PE / S_PP",
+            "E0": "E_bar - m * P_bar",
+            "RMSE": "sqrt(SSE / 10)",
+            "CV_RMSE": "(RMSE / E_bar) * 100",
+            "SEC_low": "E0 / P_low + m",
+            "E_post_pred": "E0 + m * P_post",
+            "r_post": "E_post_act - E_post_pred"
+          },
+          "ensure": [
+            "E0 > 250",
+            "E0 < 950",
+            "CV_RMSE > 0.5",
+            "CV_RMSE < 14.0",
+            "abs(r_post) > 25",
+            "abs(r_post) < 350"
+          ],
+          "stem": "A chemical plant analyzes $n = 12$ baseline months of production $P_{\\text{prod}}$ (tonnes/mo) and boiler fuel $E$ (GJ/mo), obtaining $\\bar{P} = {{P_bar}}\\text{ t/mo}$, $\\bar{E} = {{E_bar}}\\text{ GJ/mo}$, $S_{PP} = {{S_PP}}\\text{ t}^2$, $S_{PE} = {{S_PE:0}}\\text{ t}\\cdot\\text{GJ}$, and $\\text{SSE} = {{SSE}}\\text{ GJ}^2$. In a post-retrofit month, the plant produces {{P_post}} tonnes and consumes {{E_post_act}} GJ.",
+          "parts": [
+            {
+              "ask": "Find the OLS marginal energy intensity $m$ in GJ/tonne and the fixed baseload intercept $E_0$ in GJ/mo.",
+              "hint": "$m = S_{PE}/S_{PP}$ and $E_0 = \\bar{E} - m\\bar{P}$.",
+              "work": "$m = {{S_PE:0}}/{{S_PP}} = {{m:4}}\\text{ GJ/t}$; $E_0 = {{E_bar}} - ({{m:4}})({{P_bar}}) = {{E0:2}}\\text{ GJ/mo}$.",
+              "answers": [
+                {
+                  "label": "m",
+                  "value": "m",
+                  "unit": "GJ/tonne",
+                  "dp": 4
+                },
+                {
+                  "label": "E_0",
+                  "value": "E0",
+                  "unit": "GJ/mo",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the monthly $\\text{CV(RMSE)}$ in % (with $p = 2$ parameters) and the baseline raw $\\text{SEC}$ at a low output of {{P_low}} tonnes in GJ/tonne.",
+              "hint": "$\\text{CV(RMSE)} = (1/\\bar{E})\\sqrt{\\text{SSE}/(n-2)}\\times 100\\%$ and $\\text{SEC} = E_0/P_{\\text{low}} + m$.",
+              "work": "$\\text{RMSE} = \\sqrt{{{SSE}}/10} = {{RMSE:2}}\\text{ GJ/mo} \\implies \\text{CV(RMSE)} = {{CV_RMSE:2}}\\%$; $\\text{SEC}({{P_low}}\\text{ t}) = {{E0:2}}/{{P_low}} + {{m:4}} = {{SEC_low:3}}\\text{ GJ/t}$.",
+              "answers": [
+                {
+                  "label": "CV(RMSE)",
+                  "value": "CV_RMSE",
+                  "unit": "%",
+                  "dp": 2
+                },
+                {
+                  "label": "SEC_low",
+                  "value": "SEC_low",
+                  "unit": "GJ/tonne",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the post-retrofit monthly energy residual $r_k = E_{\\text{actual}} - E_{\\text{pred}}$ in GJ (negative indicates savings).",
+              "hint": "Evaluate $E_{\\text{pred}} = E_0 + m P_{\\text{post}}$, then subtract from $E_{\\text{actual}}$.",
+              "work": "$E_{\\text{pred}} = {{E0:2}} + ({{m:4}})({{P_post}}) = {{E_post_pred:1}}\\text{ GJ}$; $r_k = {{E_post_act}} - {{E_post_pred:1}} = {{r_post:1}}\\text{ GJ}$.",
+              "answers": [
+                {
+                  "label": "r_k",
+                  "value": "r_post",
+                  "unit": "GJ",
+                  "dp": 1,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "FUBT1",
+          "type": "recall",
+          "ask": "Sliding-window (rolling) demand interval",
+          "reveal": "A digital revenue-meter averaging method that updates peak demand every 1 or 5 minutes over the preceding 15-minute window, preventing a load surge from hiding across clock boundaries."
+        },
+        {
+          "id": "FUBT2",
+          "type": "recall",
+          "ask": "Demand ratchet clause",
+          "reveal": "A tariff provision setting a minimum monthly billing demand floor equal to a fixed percentage (typically $70\\%$ to $85\\%$) of the highest measured peak demand in the preceding 11 months."
+        },
+        {
+          "id": "FUBT3",
+          "type": "recall",
+          "ask": "Peak shaving vs. load shifting",
+          "reveal": "Peak shaving trims the facility's 15-minute maximum demand to cut monthly demand charges; load shifting moves deferrable kWh consumption from expensive TOU peak hours into cheaper off-peak hours."
+        },
+        {
+          "id": "FUBT4",
+          "type": "recall",
+          "ask": "Displacement Power Factor (DPF) vs. True Power Factor (TPF)",
+          "reveal": "DPF is $\\cos\\phi$ between fundamental 60 Hz voltage and current; TPF is $P/S_{\\text{true}} = \\text{DPF}/\\sqrt{1 + \\text{THD}_I^2}$, accounting for harmonic distortion power $D$."
+        },
+        {
+          "id": "FUBT5",
+          "type": "recall",
+          "ask": "Overexcited synchronous motor and synchronous condenser",
+          "reveal": "An overexcited synchronous motor runs above unity-PF field excitation to drive a mechanical shaft while supplying leading kVAR; a synchronous condenser runs unloaded solely to supply leading reactive power."
+        },
+        {
+          "id": "FUBT6",
+          "type": "recall",
+          "ask": "Detuning reactor (7% detuned APFC bank)",
+          "reveal": "An inductor wired in series with each capacitor step ($p = X_L/X_C = 0.07$) that tunes the branch to $h_t = 3.78$ ($226.8\\text{ Hz}$ at $60\\text{ Hz}$), keeping it inductive at the 5th and all higher harmonics to prevent parallel resonance."
+        },
+        {
+          "id": "FUBT7",
+          "type": "recall",
+          "ask": "Motor self-excitation",
+          "reveal": "A destructive overvoltage condition occurring when a fixed capacitor larger than $90\\%$ of an induction motor's no-load magnetizing kVAR stays connected across the motor terminals after the breaker opens while the rotor coasts down."
+        },
+        {
+          "id": "FUBT8",
+          "type": "recall",
+          "ask": "Site energy vs. source (primary) energy",
+          "reveal": "Site energy is energy metered directly at the facility boundary ($1\\text{ kWh} = 3.6\\text{ MJ}$); source energy traces electricity back through grid losses and power-plant thermal efficiency ($E_{\\text{elec, site}}/\\eta_{\\text{grid}}$)."
+        },
+        {
+          "id": "FUBT9",
+          "type": "recall",
+          "ask": "Direct (input-output) vs. indirect (heat-loss) boiler efficiency",
+          "reveal": "The direct method computes $\\eta_b = \\dot{m}_s(h_s - h_{fw})/(\\dot{m}_f \\cdot \\text{HHV})$ from flowmeters; the indirect method measures flue temperature, $\\text{O}_2/\\text{CO}_2$, and blowdown to compute $\\eta_b = 100\\% - \\sum L_i$."
+        },
+        {
+          "id": "FUBT10",
+          "type": "recall",
+          "ask": "CUSUM (Cumulative Sum of Differences) chart",
+          "reveal": "A Monitoring and Targeting plot of the running sum $\\sum(E_{\\text{actual},k} - E_{\\text{pred},k})$ whose slope equals the monthly rate of energy waste (upward) or savings (downward) and whose bends pinpoint faults or ECM start dates."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "FUBC1",
+          "type": "recall",
+          "ask": "Why does multiplying saved kWh by the average electricity bill rate (Total Bill / kWh) overstate energy conservation savings?",
+          "reveal": "The average bill rate bundles fixed customer and demand charges into every kWh. Saving off-peak or tail-block kWh without lowering peak demand saves only the marginal energy rate, not the demand charge."
+        },
+        {
+          "id": "FUBC2",
+          "type": "recall",
+          "ask": "Why do low-voltage industrial capacitor banks use Delta wiring instead of Wye wiring?",
+          "reveal": "Each Delta leg sees full line-to-line voltage $V_L$ instead of $V_L/\\sqrt{3}$. Because $Q \\propto C V^2$, Delta delivers the same three-phase kVAR using one-third the capacitance per phase ($C_\\Delta = C_Y / 3$), cutting dielectric area and cost."
+        },
+        {
+          "id": "FUBC3",
+          "type": "recall",
+          "ask": "Why can shunt capacitors not raise True Power Factor to unity on a bus with heavy VFD harmonic distortion?",
+          "reveal": "Shunt capacitors cancel only fundamental reactive power $Q$ (improving DPF toward $1.0$), but cannot remove harmonic distortion power $D$. True PF stays capped at $1/\\sqrt{1 + \\text{THD}_I^2}$ until harmonic filters or active front-end drives are added."
+        },
+        {
+          "id": "FUBC4",
+          "type": "recall",
+          "ask": "Why is the most economical target power factor $\\cos\\phi_{2,\\text{opt}} = \\sqrt{1 - (C/A)^2}$ independent of the starting power factor $\\cos\\phi_1$?",
+          "reveal": "Because $\\cos\\phi_1$ enters the net annual savings equation $S_{\\text{net}}(\\phi_2) = AP(\\sec\\phi_1 - \\sec\\phi_2) - CP(\\tan\\phi_1 - \\tan\\phi_2)$ only as an additive constant, so its derivative with respect to $\\phi_2$ is zero."
+        },
+        {
+          "id": "FUBC5",
+          "type": "recall",
+          "ask": "Why do 7% detuned APFC banks on a 440 V or 460 V bus require 525 V-rated capacitor cans?",
+          "reveal": "The series detuning reactor boosts fundamental voltage across the capacitor terminals by $1/(1 - p) = 1/0.93 = 1.075$ ($+7.5\\%$), so higher-voltage cans are required to withstand continuous overvoltage safely."
+        },
+        {
+          "id": "FUBC6",
+          "type": "recall",
+          "ask": "Why is a boiler's efficiency always higher on an LHV basis than on an HHV basis, and which basis governs Philippine DOE and ASME PTC 4 testing?",
+          "reveal": "Because $\\text{LHV} < \\text{HHV}$ (LHV excludes the latent heat of water vapor in flue gas), dividing the same steam heat output by a smaller denominator yields a $6\\%$ to $11\\%$ higher percentage. Philippine DOE audits and ASME PTC 4 standardize on HHV."
+        },
+        {
+          "id": "FUBC7",
+          "type": "recall",
+          "ask": "Why is judging plant energy performance by raw monthly Specific Energy Consumption (SEC = E / P_prod) a fallacy?",
+          "reveal": "Because $\\text{SEC} = E_0/P_{\\text{prod}} + m$, higher production dilutes the fixed baseload $E_0$ hyperbolically and lowers raw SEC even with zero efficiency gain. Performance must be judged against regression-predicted baseline energy at the same output."
+        },
+        {
+          "id": "FUBC8",
+          "type": "recall",
+          "ask": "Under ASHRAE Guideline 14 for monthly regression baselines, what are the CV(RMSE) and NMBE limits, and what does an upward bend on a post-retrofit CUSUM chart signal?",
+          "reveal": "ASHRAE Guideline 14 requires $\\text{CV(RMSE)} \\le 15\\%$ and $\\text{NMBE}$ within $\\pm 5\\%$ (with $R^2 \\ge 0.75$ in practice). An upward bend on a CUSUM chart ($r_k > 0$) pinpoints the exact month actual energy rose above baseline due to a fault such as leaking steam traps or tube fouling."
+        }
+      ]
+    }
+  ]
+}

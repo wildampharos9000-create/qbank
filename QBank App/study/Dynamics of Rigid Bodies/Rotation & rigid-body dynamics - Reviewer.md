@@ -3,6 +3,7 @@ type: reviewer
 area: "Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)"
 subject: Dynamics of Rigid Bodies
 topic: "Rotation & rigid-body dynamics"
+drill: dyn-rotation-and-rigid-body-dynamics
 board-subject: MESL
 tags:
   - dynamics-of-rigid-bodies

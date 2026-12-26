@@ -3,6 +3,7 @@ type: reviewer
 area: "Power and Industrial Plant Engineering"
 subject: Fluid Mechanics
 topic: "Fluid statics & pressure"
+drill: fmech-fluid-statics-flow-and-pipe-losses
 board-subject: PIPE
 tags:
   - fluid-mechanics

@@ -1,0 +1,803 @@
+{
+  "id": "amath-vector-calculus-gradient-divergence",
+  "title": "Vector Calculus - Gradient, Divergence, Curl, and Line-Surface Integrals",
+  "lesson": "Vector Calculus - Gradient, Divergence, Curl, and Line-Surface Integrals",
+  "subject": "Advanced Mathematics for ME",
+  "reviewer": "Vector Calculus - Gradient, Divergence, Curl, and Line-Surface Integrals - Reviewer",
+  "solvingGuide": "## Spot it\n- **Space curves:** Given $\\mathbf{r}(t)$, asked for arc length $s$, Frenet-Serret triad ($\\mathbf{T}, \\mathbf{N}, \\mathbf{B}$), curvature $\\kappa$, torsion $\\tau$, or $a_T, a_N$.\n- **Del operators:** Given scalar $f$ or vector $\\mathbf{F}$, asked for $\\nabla f$, $D_{\\hat{\\mathbf{u}}} f$, surface normal, $\\nabla \\cdot \\mathbf{F}$, $\\nabla \\times \\mathbf{F}$, $\\nabla^2 f$, or a constant making $\\mathbf{F}$ solenoidal or irrotational.\n- **Line integrals:** Asked for work $\\int_C \\mathbf{F} \\cdot d\\mathbf{r}$ or circulation $\\oint_C \\mathbf{F} \\cdot d\\mathbf{r}$.\n- **Surface flux and integral theorems:** Asked for flux $\\iint_S \\mathbf{F} \\cdot d\\mathbf{S}$ across an open cap or closed solid, or circulation around a 2D or 3D boundary loop.\n\n## 3-Minute Steps\n1. **Gradient and directional derivative:** Compute $\\nabla f$ symbolically first, plug in $P$, normalize the direction vector $\\hat{\\mathbf{u}} = \\mathbf{v}/|\\mathbf{v}|$, then dot $\\nabla f(P) \\cdot \\hat{\\mathbf{u}}$.\n2. **Divergence and curl:** Differentiate symbolically before plugging in $P$. Set $P_x + Q_y + R_z = 0$ for solenoidal, or $\\nabla \\times \\mathbf{F} = \\mathbf{0}$ for irrotational.\n3. **Vector line integral:** Run the curl test first. If conservative on a simply connected domain, recover $\\phi$ by partial integration and return $\\phi(B) - \\phi(A)$. If closed and non-conservative, use Green's (2D) or Stokes' (3D) Theorem.\n4. **Surface flux:** If $S$ is closed, apply Gauss's Divergence Theorem $\\iiint_E (\\nabla \\cdot \\mathbf{F})\\,dV$. If $S$ is an open explicit graph $z = g(x, y)$, use $\\iint_D (-P g_x - Q g_y + R)\\,dA$ for upward normal (negate for downward).\n\n## Traps\n- Forgetting to normalize $\\mathbf{v}$ to a unit vector $\\hat{\\mathbf{u}}$ in $D_{\\hat{\\mathbf{u}}} f$.\n- Plugging in point coordinates before taking partial derivatives.\n- Dropping the minus sign on the $\\mathbf{j}$-component of $\\nabla \\times \\mathbf{F}$.\n- Declaring $\\nabla \\times \\mathbf{F} = \\mathbf{0}$ globally conservative when a singularity lies inside the loop.\n- Applying Gauss's Divergence Theorem directly to an open cap without closing it and subtracting the cap flux.\n- Keeping a square root in the explicit vector flux element $d\\mathbf{S} = \\langle -g_x, -g_y, 1 \\rangle\\,dA$ (the square root cancels).\n\n## Sanity check\n- Always verify $|D_{\\hat{\\mathbf{u}}} f| \\le |\\nabla f(P)|$.\n- Divergence and Laplacian return scalars; gradient and curl return vectors.\n- For conservative fields, check $\\nabla \\phi = \\mathbf{F}$ before substituting endpoints.\n- Reversing curve orientation flips the sign of vector line integrals, and clockwise 2D loops negate Green's Theorem.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "VC1F1",
+          "type": "recall",
+          "ask": "Arc length $s$ of a smooth 3D space curve $\\mathbf{r}(t) = \\langle x(t), y(t), z(t) \\rangle$ on $a \\le t \\le b$",
+          "reveal": "$$s = \\int_a^b |\\mathbf{r}'(t)|\\,dt = \\int_a^b \\sqrt{[x'(t)]^2 + [y'(t)]^2 + [z'(t)]^2}\\,dt$$"
+        },
+        {
+          "id": "VC1F2",
+          "type": "recall",
+          "ask": "Frenet-Serret moving triad ($\\mathbf{T}, \\mathbf{N}, \\mathbf{B}$), curvature $\\kappa$, and torsion $\\tau$",
+          "reveal": "$$\\mathbf{T} = \\frac{\\mathbf{r}'}{|\\mathbf{r}'|}, \\quad \\mathbf{N} = \\frac{\\mathbf{T}'}{|\\mathbf{T}'|}, \\quad \\mathbf{B} = \\mathbf{T} \\times \\mathbf{N}$$ $$\\kappa = \\frac{|\\mathbf{T}'|}{|\\mathbf{r}'|} = \\frac{|\\mathbf{r}' \\times \\mathbf{r}''|}{|\\mathbf{r}'|^3}, \\quad \\rho_c = \\frac{1}{\\kappa}, \\quad \\tau = \\frac{(\\mathbf{r}' \\times \\mathbf{r}'') \\cdot \\mathbf{r}'''}{|\\mathbf{r}' \\times \\mathbf{r}''|^2}$$"
+        },
+        {
+          "id": "VC1F3",
+          "type": "recall",
+          "ask": "Tangential ($a_T$), normal ($a_N$), and binormal ($a_B$) acceleration components in 3D",
+          "reveal": "$$a_T = \\frac{dv}{dt} = \\frac{\\mathbf{v} \\cdot \\mathbf{a}}{|\\mathbf{v}|}, \\quad a_N = \\kappa v^2 = \\frac{v^2}{\\rho_c} = \\frac{|\\mathbf{v} \\times \\mathbf{a}|}{|\\mathbf{v}|} = \\sqrt{|\\mathbf{a}|^2 - a_T^2}, \\quad a_B = 0$$"
+        },
+        {
+          "id": "VC1F4",
+          "type": "recall",
+          "ask": "Gradient $\\nabla f$, directional derivative $D_{\\hat{\\mathbf{u}}} f$, and unit normal to a level surface $f(x, y, z) = c$",
+          "reveal": "$$\\nabla f = \\frac{\\partial f}{\\partial x}\\mathbf{i} + \\frac{\\partial f}{\\partial y}\\mathbf{j} + \\frac{\\partial f}{\\partial z}\\mathbf{k}, \\quad D_{\\hat{\\mathbf{u}}} f = \\nabla f \\cdot \\hat{\\mathbf{u}} \\; (|\\hat{\\mathbf{u}}| = 1), \\quad \\hat{\\mathbf{n}} = \\pm \\frac{\\nabla f}{|\\nabla f|}$$"
+        },
+        {
+          "id": "VC1F5",
+          "type": "recall",
+          "ask": "Divergence $\\nabla \\cdot \\mathbf{F}$ and curl $\\nabla \\times \\mathbf{F}$ of $\\mathbf{F} = P\\mathbf{i} + Q\\mathbf{j} + R\\mathbf{k}$ in Cartesian coordinates",
+          "reveal": "$$\\nabla \\cdot \\mathbf{F} = \\frac{\\partial P}{\\partial x} + \\frac{\\partial Q}{\\partial y} + \\frac{\\partial R}{\\partial z}$$ $$\\nabla \\times \\mathbf{F} = \\left(\\frac{\\partial R}{\\partial y} - \\frac{\\partial Q}{\\partial z}\\right)\\mathbf{i} + \\left(\\frac{\\partial P}{\\partial z} - \\frac{\\partial R}{\\partial x}\\right)\\mathbf{j} + \\left(\\frac{\\partial Q}{\\partial x} - \\frac{\\partial P}{\\partial y}\\right)\\mathbf{k}$$"
+        },
+        {
+          "id": "VC1F6",
+          "type": "recall",
+          "ask": "Laplacian $\\nabla^2 f$ in Cartesian coordinates, plus the two universal second-order zero identities",
+          "reveal": "$$\\nabla^2 f = \\frac{\\partial^2 f}{\\partial x^2} + \\frac{\\partial^2 f}{\\partial y^2} + \\frac{\\partial^2 f}{\\partial z^2}$$ $$\\nabla \\times (\\nabla f) = \\mathbf{0}, \\qquad \\nabla \\cdot (\\nabla \\times \\mathbf{F}) = 0$$"
+        },
+        {
+          "id": "VC1F7",
+          "type": "recall",
+          "ask": "Laplacian $\\nabla^2 f$ in cylindrical coordinates $(r, \\theta, z)$",
+          "reveal": "$$\\nabla^2 f = \\frac{1}{r}\\frac{\\partial}{\\partial r}\\left(r\\frac{\\partial f}{\\partial r}\\right) + \\frac{1}{r^2}\\frac{\\partial^2 f}{\\partial \\theta^2} + \\frac{\\partial^2 f}{\\partial z^2}$$"
+        },
+        {
+          "id": "VC1F8",
+          "type": "recall",
+          "ask": "Scalar line integral $\\int_C f\\,ds$, vector line integral $\\int_C \\mathbf{F} \\cdot d\\mathbf{r}$, and Fundamental Theorem for Line Integrals",
+          "reveal": "$$\\int_C f\\,ds = \\int_a^b f(\\mathbf{r}(t))|\\mathbf{r}'(t)|\\,dt, \\quad \\int_C \\mathbf{F} \\cdot d\\mathbf{r} = \\int_a^b \\mathbf{F}(\\mathbf{r}(t)) \\cdot \\mathbf{r}'(t)\\,dt$$ For conservative $\\mathbf{F} = \\nabla \\phi$: $$\\int_C \\nabla \\phi \\cdot d\\mathbf{r} = \\phi(\\mathbf{r}(b)) - \\phi(\\mathbf{r}(a))$$"
+        },
+        {
+          "id": "VC1F9",
+          "type": "recall",
+          "ask": "Scalar surface area element $dS$ and upward vector flux integral $\\iint_S \\mathbf{F} \\cdot d\\mathbf{S}$ for an explicit graph $z = g(x, y)$",
+          "reveal": "$$dS = \\sqrt{1 + g_x^2 + g_y^2}\\,dA, \\qquad d\\mathbf{S} = \\langle -g_x, -g_y, 1 \\rangle\\,dA$$ $$\\iint_S \\mathbf{F} \\cdot d\\mathbf{S} = \\iint_D (-P g_x - Q g_y + R)\\,dA$$ (negate for downward orientation)."
+        },
+        {
+          "id": "VC1F10",
+          "type": "recall",
+          "ask": "Green's Theorem (circulation-curl form) and Green's Area Formula for a 2D CCW closed loop $C = \\partial D$",
+          "reveal": "$$\\oint_C (P\\,dx + Q\\,dy) = \\iint_D \\left(\\frac{\\partial Q}{\\partial x} - \\frac{\\partial P}{\\partial y}\\right)dA, \\qquad A(D) = \\frac{1}{2}\\oint_C (x\\,dy - y\\,dx)$$"
+        },
+        {
+          "id": "VC1F11",
+          "type": "recall",
+          "ask": "Stokes' Theorem relating circulation around a 3D boundary loop $C$ to curl flux across an open surface $S$",
+          "reveal": "$$\\oint_C \\mathbf{F} \\cdot d\\mathbf{r} = \\iint_S (\\nabla \\times \\mathbf{F}) \\cdot d\\mathbf{S}$$ with $C = \\partial S$ oriented by the right-hand rule relative to $\\hat{\\mathbf{n}}$."
+        },
+        {
+          "id": "VC1F12",
+          "type": "recall",
+          "ask": "Gauss's Divergence Theorem relating outward flux across a closed surface $\\partial E$ to a triple integral over solid $E$",
+          "reveal": "$$\\oiint_{\\partial E} \\mathbf{F} \\cdot d\\mathbf{S} = \\iiint_E (\\nabla \\cdot \\mathbf{F})\\,dV$$ where $\\partial E$ is a closed surface with outward unit normal $\\hat{\\mathbf{n}}$."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "VC1P1",
+          "type": "numeric",
+          "vars": {
+            "R": {
+              "min": 1.5,
+              "max": 8.0,
+              "step": 0.5
+            },
+            "c": {
+              "min": 2,
+              "max": 9,
+              "step": 1
+            }
+          },
+          "calc": {
+            "v": "sqrt(R^2 + c^2)",
+            "s": "2*pi*v",
+            "kappa": "R/(R^2 + c^2)",
+            "tau": "c/(R^2 + c^2)",
+            "rhoc": "(R^2 + c^2)/R",
+            "aN": "kappa * v^2"
+          },
+          "ensure": [
+            "v > 2",
+            "kappa > 0.01"
+          ],
+          "stem": "A point on a helical conveyor screw traces the space curve $\\mathbf{r}(t) = {{R}}\\cos t\\,\\mathbf{i} + {{R}}\\sin t\\,\\mathbf{j} + {{c}}t\\,\\mathbf{k}$ (lengths in $\\text{m}$, $t$ in $\\text{s}$).",
+          "parts": [
+            {
+              "ask": "Find the constant speed $v$ (in $\\text{m/s}$) and the arc length $s$ (in $\\text{m}$) for one full turn $0 \\le t \\le 2\\pi$.",
+              "hint": "$v = |\\mathbf{r}'(t)| = \\sqrt{R^2 + c^2}$ and $s = \\int_0^{2\\pi} v\\,dt = 2\\pi v$.",
+              "work": "$v = \\sqrt{{{R}}^2 + {{c}}^2} = {{v:3}}\\text{ m/s}$, $s = 2\\pi({{v:3}}) = {{s:2}}\\text{ m}$.",
+              "answers": [
+                {
+                  "label": "v",
+                  "value": "v",
+                  "unit": "m/s",
+                  "dp": 3
+                },
+                {
+                  "label": "s",
+                  "value": "s",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the curvature $\\kappa$ and torsion $\\tau$ (both in $\\text{m}^{-1}$).",
+              "hint": "For a circular helix, $\\kappa = R/(R^2 + c^2)$ and $\\tau = c/(R^2 + c^2)$.",
+              "work": "$\\kappa = {{R}}/({{R}}^2 + {{c}}^2) = {{kappa:4}}\\text{ m}^{-1}$, $\\tau = {{c}}/({{R}}^2 + {{c}}^2) = {{tau:4}}\\text{ m}^{-1}$.",
+              "answers": [
+                {
+                  "label": "kappa",
+                  "value": "kappa",
+                  "unit": "m^-1",
+                  "dp": 4
+                },
+                {
+                  "label": "tau",
+                  "value": "tau",
+                  "unit": "m^-1",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find the radius of curvature $\\rho_c$ (in $\\text{m}$) and normal acceleration $a_N$ (in $\\text{m/s}^2$).",
+              "hint": "$\\rho_c = 1/\\kappa$ and $a_N = \\kappa v^2$.",
+              "work": "$\\rho_c = 1/{{kappa:4}} = {{rhoc:3}}\\text{ m}$, $a_N = ({{kappa:4}})({{v:3}})^2 = {{aN:2}}\\text{ m/s}^2$.",
+              "answers": [
+                {
+                  "label": "rho_c",
+                  "value": "rhoc",
+                  "unit": "m",
+                  "dp": 3
+                },
+                {
+                  "label": "a_N",
+                  "value": "aN",
+                  "unit": "m/s^2",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "VC1P2",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "min": 1,
+              "max": 4,
+              "step": 1
+            },
+            "b": {
+              "min": 2,
+              "max": 6,
+              "step": 1
+            },
+            "x0": {
+              "pick": [
+                1,
+                2,
+                3
+              ]
+            },
+            "y0": {
+              "pick": [
+                1,
+                2,
+                3
+              ]
+            },
+            "z0": {
+              "pick": [
+                -2,
+                -1,
+                1,
+                2
+              ]
+            },
+            "v1": {
+              "pick": [
+                1,
+                2,
+                3
+              ]
+            },
+            "v2": {
+              "pick": [
+                -2,
+                -1,
+                1,
+                2
+              ]
+            },
+            "v3": {
+              "pick": [
+                1,
+                2,
+                3
+              ]
+            }
+          },
+          "calc": {
+            "fx": "2*a*x0*y0*z0",
+            "fy": "a*x0^2*z0 + b*z0^2",
+            "fz": "a*x0^2*y0 + 2*b*y0*z0",
+            "gradMag": "sqrt(fx^2 + fy^2 + fz^2)",
+            "vmag": "sqrt(v1^2 + v2^2 + v3^2)",
+            "Du": "(fx*v1 + fy*v2 + fz*v3)/vmag",
+            "lap": "2*a*y0*z0 + 2*b*y0"
+          },
+          "ensure": [
+            "gradMag > 1",
+            "abs(Du) > 0.2"
+          ],
+          "stem": "For the scalar temperature field $f(x, y, z) = {{a}}x^2 y z + {{b}}y z^2$, evaluate the following at point $P({{x0}}, {{y0}}, {{z0}})$ and direction vector $\\mathbf{v} = \\langle {{v1}}, {{v2}}, {{v3}} \\rangle$.",
+          "parts": [
+            {
+              "ask": "Find the maximum rate of change $|\\nabla f(P)|$ and the directional derivative $D_{\\hat{\\mathbf{u}}} f(P)$ along $\\mathbf{v}$.",
+              "hint": "$\\nabla f = \\langle 2axyz, ax^2 z + bz^2, ax^2 y + 2byz \\rangle$, and $D_{\\hat{\\mathbf{u}}} f = \\nabla f \\cdot (\\mathbf{v}/|\\mathbf{v}|)$.",
+              "work": "$\\nabla f(P) = \\langle {{fx}}, {{fy}}, {{fz}} \\rangle$, $|\\nabla f| = {{gradMag:3}}$, $|\\mathbf{v}| = {{vmag:3}}$, $D_{\\hat{\\mathbf{u}}} f = {{Du:3}}$.",
+              "answers": [
+                {
+                  "label": "|grad f|",
+                  "value": "gradMag",
+                  "unit": "",
+                  "dp": 3
+                },
+                {
+                  "label": "D_u f",
+                  "value": "Du",
+                  "unit": "",
+                  "dp": 3,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the Laplacian $\\nabla^2 f(P)$.",
+              "hint": "$\\nabla^2 f = f_{xx} + f_{yy} + f_{zz} = 2ayz + 0 + 2by$.",
+              "work": "$\\nabla^2 f(P) = 2({{a}})({{y0}})({{z0}}) + 2({{b}})({{y0}}) = {{lap:2}}$.",
+              "answers": [
+                {
+                  "label": "Laplacian",
+                  "value": "lap",
+                  "unit": "",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "VC1P3",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "min": 1,
+              "max": 4,
+              "step": 1
+            },
+            "b": {
+              "min": 1,
+              "max": 4,
+              "step": 1
+            },
+            "c": {
+              "min": 2,
+              "max": 6,
+              "step": 1
+            },
+            "x0": {
+              "pick": [
+                1,
+                2,
+                3
+              ]
+            },
+            "y0": {
+              "pick": [
+                1,
+                2,
+                3
+              ]
+            },
+            "z0": {
+              "pick": [
+                -2,
+                -1,
+                1,
+                2
+              ]
+            }
+          },
+          "calc": {
+            "divF": "a*y0^2 + b*x0^2*z0 - 2*c*y0*z0",
+            "curlX": "-c*z0^2 - b*x0^2*y0",
+            "curlZ": "2*b*x0*y0*z0 - 2*a*x0*y0"
+          },
+          "ensure": [
+            "abs(divF) > 0.5",
+            "abs(curlZ) > 0.5"
+          ],
+          "stem": "Consider the 3D vector field $\\mathbf{F}(x, y, z) = {{a}}xy^2\\,\\mathbf{i} + {{b}}x^2 yz\\,\\mathbf{j} - {{c}}yz^2\\,\\mathbf{k}$ evaluated at $P({{x0}}, {{y0}}, {{z0}})$.",
+          "parts": [
+            {
+              "ask": "Find the divergence $\\nabla \\cdot \\mathbf{F}$ at $P$.",
+              "hint": "$\\nabla \\cdot \\mathbf{F} = P_x + Q_y + R_z = ay^2 + bx^2 z - 2cyz$.",
+              "work": "$\\nabla \\cdot \\mathbf{F}(P) = {{a}}({{y0}})^2 + {{b}}({{x0}})^2({{z0}}) - 2({{c}})({{y0}})({{z0}}) = {{divF:2}}$.",
+              "answers": [
+                {
+                  "label": "div F",
+                  "value": "divF",
+                  "unit": "",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the $x$-component and $z$-component of the curl $\\nabla \\times \\mathbf{F}$ at $P$.",
+              "hint": "$(\\nabla \\times \\mathbf{F})_x = R_y - Q_z = -cz^2 - bx^2 y$, and $(\\nabla \\times \\mathbf{F})_z = Q_x - P_y = 2bxyz - 2axy$.",
+              "work": "$(\\nabla \\times \\mathbf{F})_x = -{{c}}({{z0}})^2 - {{b}}({{x0}})^2({{y0}}) = {{curlX:2}}$; $(\\nabla \\times \\mathbf{F})_z = 2({{b}})({{x0}})({{y0}})({{z0}}) - 2({{a}})({{x0}})({{y0}}) = {{curlZ:2}}$.",
+              "answers": [
+                {
+                  "label": "(curl F)_x",
+                  "value": "curlX",
+                  "unit": "",
+                  "dp": 2,
+                  "neg": true
+                },
+                {
+                  "label": "(curl F)_z",
+                  "value": "curlZ",
+                  "unit": "",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "VC1P4",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "min": 1,
+              "max": 4,
+              "step": 1
+            },
+            "b": {
+              "min": 1,
+              "max": 3,
+              "step": 1
+            },
+            "c": {
+              "min": 1,
+              "max": 4,
+              "step": 1
+            },
+            "x1": {
+              "pick": [
+                0,
+                1
+              ]
+            },
+            "z1": {
+              "pick": [
+                1,
+                2
+              ]
+            },
+            "x2": {
+              "min": 2,
+              "max": 4,
+              "step": 1
+            },
+            "y2": {
+              "min": 1,
+              "max": 3,
+              "step": 1
+            },
+            "z2": {
+              "min": 2,
+              "max": 4,
+              "step": 1
+            }
+          },
+          "calc": {
+            "twoA": "2*a",
+            "twoC": "2*c",
+            "threeB": "3*b",
+            "phiA": "b*x1*z1^3",
+            "phiB": "a*x2^2*y2 + b*x2*z2^3 + c*y2^2*z2",
+            "W": "phiB - phiA"
+          },
+          "ensure": [
+            "W > 5"
+          ],
+          "stem": "The conservative vector field $\\mathbf{F}(x, y, z) = ({{twoA}}xy + {{b}}z^3)\\mathbf{i} + ({{a}}x^2 + {{twoC}}yz)\\mathbf{j} + ({{threeB}}xz^2 + {{c}}y^2)\\mathbf{k}$ acts on a particle moving from $A({{x1}}, 0, {{z1}})$ to $B({{x2}}, {{y2}}, {{z2}})$.",
+          "parts": [
+            {
+              "ask": "Using the scalar potential $\\phi(x, y, z)$ with $\\phi(0, 0, 0) = 0$, find $\\phi(B)$ and the work $W = \\int_C \\mathbf{F} \\cdot d\\mathbf{r}$ from $A$ to $B$.",
+              "hint": "Integrate $P, Q, R$ to get $\\phi(x, y, z) = ax^2 y + bxz^3 + cy^2 z$, then evaluate $W = \\phi(B) - \\phi(A)$.",
+              "work": "$\\phi(A) = {{phiA:2}}$, $\\phi(B) = {{phiB:2}}$, so $W = {{phiB:2}} - {{phiA:2}} = {{W:2}}$.",
+              "answers": [
+                {
+                  "label": "phi(B)",
+                  "value": "phiB",
+                  "unit": "",
+                  "dp": 2
+                },
+                {
+                  "label": "W",
+                  "value": "W",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "VC1P5",
+          "type": "numeric",
+          "vars": {
+            "R": {
+              "min": 2,
+              "max": 5,
+              "step": 1
+            },
+            "k": {
+              "min": 1,
+              "max": 5,
+              "step": 1
+            },
+            "m": {
+              "min": 1,
+              "max": 5,
+              "step": 1
+            }
+          },
+          "calc": {
+            "H": "R^2",
+            "Phi": "(pi/2)*(2*k + m)*R^4"
+          },
+          "ensure": [
+            "Phi > 10"
+          ],
+          "stem": "Compute the upward (outward) flux $\\Phi = \\iint_S \\mathbf{F} \\cdot d\\mathbf{S}$ of the vector field $\\mathbf{F}(x, y, z) = {{k}}x\\,\\mathbf{i} + {{k}}y\\,\\mathbf{j} + {{m}}z\\,\\mathbf{k}$ across the open paraboloid cap $S: z = {{H}} - x^2 - y^2$ lying above $z = 0$.",
+          "parts": [
+            {
+              "ask": "Find the outward flux $\\Phi$ across $S$.",
+              "hint": "Use $d\\mathbf{S} = \\langle 2x, 2y, 1 \\rangle\\,dA$, substitute $z = R^2 - r^2$, and integrate in polar coordinates over $0 \\le r \\le R$: $\\Phi = \\frac{\\pi}{2}(2k + m)R^4$.",
+              "work": "$\\Phi = \\int_0^{2\\pi} d\\theta \\int_0^{{{R}}} [{{m}}({{H}})r + (2({{k}}) - {{m}})r^3]\\,dr = \\frac{\\pi}{2}(2({{k}}) + {{m}})({{R}})^4 = {{Phi:2}}$.",
+              "answers": [
+                {
+                  "label": "Phi",
+                  "value": "Phi",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "VC1P6",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "min": 1,
+              "max": 4,
+              "step": 1
+            },
+            "b": {
+              "min": 1,
+              "max": 9,
+              "step": 1
+            },
+            "R": {
+              "min": 2,
+              "max": 5,
+              "step": 1
+            }
+          },
+          "calc": {
+            "R2": "R^2",
+            "coef": "b - 2*a",
+            "I": "2*coef*R^3/3"
+          },
+          "ensure": [
+            "abs((coef) - (0)) > 1e-9"
+          ],
+          "stem": "Use Green's Theorem to evaluate $\\oint_C ({{a}}y^2\\,dx + {{b}}xy\\,dy)$, where $C$ is the counterclockwise boundary of the upper semicircular region $D = \\{(x, y) \\mid x^2 + y^2 \\le {{R2}},\\; y \\ge 0\\}$.",
+          "parts": [
+            {
+              "ask": "Find the value of the closed line integral.",
+              "hint": "$Q_x - P_y = (b - 2a)y$; integrate $(b - 2a)(r\\sin\\theta)\\,r\\,dr\\,d\\theta$ over $0 \\le r \\le R$, $0 \\le \\theta \\le \\pi$.",
+              "work": "$Q_x - P_y = {{coef}}y$, so $\\oint_C = ({{coef}})\\left(\\int_0^{\\pi} \\sin\\theta\\,d\\theta\\right)\\left(\\int_0^{{{R}}} r^2\\,dr\\right) = ({{coef}})(2)({{R}}^3/3) = {{I:3}}$.",
+              "answers": [
+                {
+                  "label": "Circulation",
+                  "value": "I",
+                  "unit": "",
+                  "dp": 3,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "VC1P7",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "min": 1,
+              "max": 4,
+              "step": 1
+            },
+            "b": {
+              "min": 1,
+              "max": 7,
+              "step": 1
+            },
+            "c": {
+              "min": 1,
+              "max": 4,
+              "step": 1
+            },
+            "h": {
+              "min": 2,
+              "max": 5,
+              "step": 1
+            },
+            "R": {
+              "min": 1,
+              "max": 5,
+              "step": 1
+            }
+          },
+          "calc": {
+            "R2": "R^2",
+            "circ": "b * pi * R^2"
+          },
+          "ensure": [
+            "circ > 2"
+          ],
+          "stem": "Use Stokes' Theorem to evaluate the circulation $\\oint_C \\mathbf{F} \\cdot d\\mathbf{r}$ for $\\mathbf{F}(x, y, z) = -{{a}}y^2\\,\\mathbf{i} + {{b}}x\\,\\mathbf{j} + {{c}}z^2\\,\\mathbf{k}$, where $C$ is the intersection of the plane $y + z = {{h}}$ and the cylinder $x^2 + y^2 = {{R2}}$, oriented counterclockwise when viewed from above.",
+          "parts": [
+            {
+              "ask": "Find the circulation $\\oint_C \\mathbf{F} \\cdot d\\mathbf{r}$.",
+              "hint": "$\\nabla \\times \\mathbf{F} = \\langle 0, 0, b + 2ay \\rangle$ and on $z = h - y$, $d\\mathbf{S} = \\langle 0, 1, 1 \\rangle\\,dA$. By symmetry, $\\iint_D 2ay\\,dA = 0$.",
+              "work": "$\\oint_C \\mathbf{F} \\cdot d\\mathbf{r} = \\iint_{x^2+y^2 \\le {{R2}}} ({{b}} + 2({{a}})y)\\,dA = {{b}}\\pi({{R}})^2 = {{circ:3}}$.",
+              "answers": [
+                {
+                  "label": "Circulation",
+                  "value": "circ",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "VC1P8",
+          "type": "numeric",
+          "vars": {
+            "k": {
+              "min": 1,
+              "max": 4,
+              "step": 1
+            },
+            "Rs": {
+              "min": 2,
+              "max": 4,
+              "step": 1
+            },
+            "a": {
+              "min": 1,
+              "max": 4,
+              "step": 1
+            },
+            "b": {
+              "min": 2,
+              "max": 5,
+              "step": 1
+            },
+            "c": {
+              "min": 1,
+              "max": 3,
+              "step": 1
+            },
+            "Rc": {
+              "min": 2,
+              "max": 5,
+              "step": 1
+            },
+            "H": {
+              "min": 2,
+              "max": 6,
+              "step": 1
+            }
+          },
+          "calc": {
+            "Rs2": "Rs^2",
+            "Rc2": "Rc^2",
+            "Phi1": "12*pi*k*Rs^5/5",
+            "Phi2": "pi*Rc^2*((a + b)*H + c*H^2)"
+          },
+          "ensure": [
+            "Phi1 > 10",
+            "Phi2 > 10"
+          ],
+          "stem": "Use Gauss's Divergence Theorem to find the total outward flux across two closed surfaces: (a) $\\mathbf{F}_1 = {{k}}x^3\\,\\mathbf{i} + {{k}}y^3\\,\\mathbf{j} + {{k}}z^3\\,\\mathbf{k}$ across the closed sphere $x^2 + y^2 + z^2 = {{Rs2}}$ ($R_s = {{Rs}}$); and (b) $\\mathbf{F}_2 = {{a}}x\\,\\mathbf{i} + {{b}}y\\,\\mathbf{j} + {{c}}z^2\\,\\mathbf{k}$ across the closed right circular cylinder $x^2 + y^2 \\le {{Rc2}}$ ($R_c = {{Rc}}$), $0 \\le z \\le {{H}}$.",
+          "parts": [
+            {
+              "ask": "Find the outward flux $\\Phi_1$ across the closed sphere.",
+              "hint": "$\\nabla \\cdot \\mathbf{F}_1 = 3k\\rho^2$; integrate $3k\\rho^2(\\rho^2\\sin\\phi\\,d\\rho\\,d\\phi\\,d\\theta)$ to get $12\\pi k R_s^5 / 5$.",
+              "work": "$\\Phi_1 = 4\\pi \\int_0^{{{Rs}}} 3({{k}})\\rho^4\\,d\\rho = \\frac{12\\pi({{k}})({{Rs}})^5}{5} = {{Phi1:2}}$.",
+              "answers": [
+                {
+                  "label": "Phi_1",
+                  "value": "Phi1",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the outward flux $\\Phi_2$ across the closed cylinder.",
+              "hint": "$\\nabla \\cdot \\mathbf{F}_2 = a + b + 2cz$; integrate over the cylinder to get $\\pi R_c^2[(a + b)H + cH^2]$.",
+              "work": "$\\Phi_2 = \\pi({{Rc}})^2\\left[({{a}} + {{b}})({{H}}) + {{c}}({{H}})^2\\right] = {{Phi2:2}}$.",
+              "answers": [
+                {
+                  "label": "Phi_2",
+                  "value": "Phi2",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "VC1T1",
+          "type": "recall",
+          "ask": "Frenet-Serret frame ($\\mathbf{T}, \\mathbf{N}, \\mathbf{B}$)",
+          "reveal": "A moving right-handed orthonormal triad attached to a smooth 3D space curve: unit tangent $\\mathbf{T}$ along motion, principal unit normal $\\mathbf{N}$ toward the center of curvature, and binormal $\\mathbf{B} = \\mathbf{T} \\times \\mathbf{N}$."
+        },
+        {
+          "id": "VC1T2",
+          "type": "recall",
+          "ask": "Osculating plane, curvature ($\\kappa$), and torsion ($\\tau$)",
+          "reveal": "The osculating plane is spanned by $\\mathbf{T}$ and $\\mathbf{N}$. Curvature $\\kappa = |d\\mathbf{T}/ds|$ ($\\text{m}^{-1}$) measures bending in that plane, and torsion $\\tau$ ($\\text{m}^{-1}$) measures twisting out of that plane ($\\tau = 0$ for planar curves)."
+        },
+        {
+          "id": "VC1T3",
+          "type": "recall",
+          "ask": "Del operator ($\\nabla$)",
+          "reveal": "The symbolic vector differential operator $\\nabla = \\partial_x\\mathbf{i} + \\partial_y\\mathbf{j} + \\partial_z\\mathbf{k}$ that differentiates everything to its right to form gradient, divergence, curl, and Laplacian."
+        },
+        {
+          "id": "VC1T4",
+          "type": "recall",
+          "ask": "Gradient ($\\nabla f$)",
+          "reveal": "A vector field derived from a scalar field $f$ that points in the direction of steepest ascent, has magnitude equal to the maximum rate of change, and is perpendicular to every level surface $f(x, y, z) = c$."
+        },
+        {
+          "id": "VC1T5",
+          "type": "recall",
+          "ask": "Divergence ($\\nabla \\cdot \\mathbf{F}$) and solenoidal field",
+          "reveal": "Divergence is a scalar field measuring net outward flux per unit volume at a point (positive for a source, negative for a sink). A field with $\\nabla \\cdot \\mathbf{F} = 0$ everywhere is called solenoidal (incompressible flow)."
+        },
+        {
+          "id": "VC1T6",
+          "type": "recall",
+          "ask": "Curl ($\\nabla \\times \\mathbf{F}$), irrotational field, and fluid vorticity",
+          "reveal": "Curl is a vector field measuring local circulation per unit area about the right-hand spin axis. A field with $\\nabla \\times \\mathbf{F} = \\mathbf{0}$ is irrotational; in fluids, vorticity is $\\boldsymbol{\\omega} = \\nabla \\times \\mathbf{V} = 2\\boldsymbol{\\Omega}$."
+        },
+        {
+          "id": "VC1T7",
+          "type": "recall",
+          "ask": "Laplacian ($\\nabla^2 f$) and harmonic function",
+          "reveal": "The divergence of the gradient, $\\nabla^2 f = \\nabla \\cdot (\\nabla f)$, comparing $f$ at a point to its local spherical average. Functions satisfying Laplace's equation $\\nabla^2 f = 0$ are harmonic (steady conduction without heat generation)."
+        },
+        {
+          "id": "VC1T8",
+          "type": "recall",
+          "ask": "Conservative vector field and scalar potential ($\\phi$)",
+          "reveal": "A vector field expressible as $\\mathbf{F} = \\nabla \\phi$, where $\\phi$ is its scalar potential. Its line integral depends only on the endpoints and vanishes around every closed loop in a simply connected domain."
+        },
+        {
+          "id": "VC1T9",
+          "type": "recall",
+          "ask": "Simply connected domain",
+          "reveal": "A connected region with no holes, missing points, or missing axes that a closed loop can encircle, so any closed loop in the domain can be continuously shrunk to a point without leaving the domain."
+        },
+        {
+          "id": "VC1T10",
+          "type": "recall",
+          "ask": "Circulation ($\\Gamma$) and vector flux ($\\Phi$)",
+          "reveal": "Circulation $\\oint_C \\mathbf{F} \\cdot d\\mathbf{r}$ is the vector line integral of a field around a closed loop. Flux $\\Phi = \\iint_S \\mathbf{F} \\cdot d\\mathbf{S}$ is the net flow of a vector field crossing an oriented surface $S$ along $\\hat{\\mathbf{n}}$."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "VC1C1",
+          "type": "recall",
+          "ask": "A particle moves along a smooth 3D space curve at constant speed $v = 10\\text{ m/s}$, yet its acceleration vector is nonzero. Which components ($a_T, a_N, a_B$) are zero and which is nonzero?",
+          "reveal": "$a_T = dv/dt = 0$ because speed is constant, and $a_B = 0$ identically for every smooth 3D curve. Only $a_N = \\kappa v^2$ is nonzero, measuring how sharply the path bends."
+        },
+        {
+          "id": "VC1C2",
+          "type": "recall",
+          "ask": "Why is $\\nabla \\times (\\nabla \\cdot \\mathbf{F})$ invalid while $\\nabla(\\nabla \\cdot \\mathbf{F})$ is valid?",
+          "reveal": "$\\nabla \\cdot \\mathbf{F}$ is a scalar field. Curl acts only on vector fields, making $\\nabla \\times (\\nabla \\cdot \\mathbf{F})$ invalid, whereas gradient acts on scalar fields and returns a vector field."
+        },
+        {
+          "id": "VC1C3",
+          "type": "recall",
+          "ask": "Why does $\\mathbf{F} = \\langle -y/(x^2 + y^2),\\; x/(x^2 + y^2) \\rangle$ have nonzero circulation $2\\pi$ around the unit circle even though $Q_x = P_y$ everywhere away from $(0, 0)$?",
+          "reveal": "The field is undefined at the origin, so the punctured plane $\\mathbb{R}^2 \\setminus \\{(0,0)\\}$ is not simply connected. The curl test only guarantees global conservativeness on a simply connected domain."
+        },
+        {
+          "id": "VC1C4",
+          "type": "recall",
+          "ask": "How does reversing the orientation of a curve $C$ affect $\\int_C f\\,ds$ compared to $\\int_C \\mathbf{F} \\cdot d\\mathbf{r}$?",
+          "reveal": "Reversing $C$ leaves the scalar line integral $\\int_C f\\,ds$ unchanged (since $ds > 0$), but flips the sign of the vector line integral $\\int_C \\mathbf{F} \\cdot d\\mathbf{r}$."
+        },
+        {
+          "id": "VC1C5",
+          "type": "recall",
+          "ask": "Can Gauss's Divergence Theorem be applied directly to an open paraboloid cap $z = 4 - x^2 - y^2$ ($z \\ge 0$) without modification?",
+          "reveal": "No. Gauss's Divergence Theorem requires a closed surface enclosing a solid. You must close the cap with the bottom disk $S_{\\text{base}}$ (downward normal $-\\mathbf{k}$), evaluate the triple integral over the solid, and subtract the flux through $S_{\\text{base}}$."
+        },
+        {
+          "id": "VC1C6",
+          "type": "recall",
+          "ask": "What is the fastest way to evaluate $\\iint_S (\\nabla \\times \\mathbf{F}) \\cdot d\\mathbf{S}$ over an upper hemisphere $x^2 + y^2 + z^2 = R^2$, $z \\ge 0$ (upward normal)?",
+          "reveal": "Use surface independence from Stokes' Theorem: replace the curved hemisphere with the flat disk $D: x^2 + y^2 \\le R^2$ in the plane $z = 0$ with upward normal $\\hat{\\mathbf{n}} = \\mathbf{k}$, and integrate $(\\nabla \\times \\mathbf{F})_z|_{z=0}$ over $D$."
+        },
+        {
+          "id": "VC1C7",
+          "type": "recall",
+          "ask": "In steady incompressible fluid flow inside a leak-free pipe, what are $\\nabla \\cdot \\mathbf{V}$ and the net flux $\\oiint_{\\partial E} \\mathbf{V} \\cdot d\\mathbf{S}$ across any closed control surface inside the pipe?",
+          "reveal": "Both are identically zero: incompressibility forces $\\nabla \\cdot \\mathbf{V} = 0$, and Gauss's Divergence Theorem then forces $\\oiint_{\\partial E} \\mathbf{V} \\cdot d\\mathbf{S} = \\iiint_E 0\\,dV = 0$ (inflow equals outflow)."
+        },
+        {
+          "id": "VC1C8",
+          "type": "recall",
+          "ask": "How does engineering math spherical notation $(\\rho, \\phi, \\theta)$ differ from ISO/physics spherical notation $(r, \\theta, \\phi)$?",
+          "reveal": "In math notation, $\\phi$ is the polar angle from $+z$ (carrying $\\sin\\phi$) and $\\theta$ is the azimuth in the $xy$-plane. In ISO/physics notation, the angles swap: $\\theta$ is the polar angle (carrying $\\sin\\theta$) and $\\phi$ is the azimuth."
+        }
+      ]
+    }
+  ]
+}

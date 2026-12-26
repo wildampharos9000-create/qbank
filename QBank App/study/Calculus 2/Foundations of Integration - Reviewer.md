@@ -3,6 +3,7 @@ type: reviewer
 area: "Mathematics, Engineering Economics and Basic Engineering Sciences"
 subject: Calculus 2
 topic: "Integral calculus"
+drill: calc2-foundations-of-integration
 board-subject: MESL
 tags:
   - calculus-2

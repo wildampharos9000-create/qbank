@@ -1,0 +1,765 @@
+{
+  "id": "mshop-measuring-tools-and-metrology",
+  "title": "Measuring tools & metrology",
+  "lesson": "Measuring tools & metrology",
+  "subject": "Machine Shop Theory",
+  "reviewer": "Measuring tools & metrology - Reviewer",
+  "solvingGuide": "## Spot it\nLook for Vernier or micrometer least counts and zero errors, differential thermal expansion relative to $20\\ {}^\\circ\\text{C}$, M87 gauge-block stacks, sine-bar angles or taper per foot (TPF), unilateral GO/NOT-GO limit plug gauges, surface roughness ($R_a, R_q$), or optical-flat interference fringes.\n\n## 3-Minute Steps\n1. **Vernier & micrometer:** Compute $\\text{LC} = \\text{MSD}/n$ or $p/N$. Read $\\text{MSR}$ (check $0.5\\text{ mm}$ half-marks on metric mics, $0.025\\text{ in.}$ marks on imperial barrels, or covered reverse marks on depth mics), add $\\text{VSR} \\times \\text{LC}$, then apply $R_{\\text{true}} = R_{\\text{obs}} - \\text{ZE}$.\n2. **Thermal expansion (ISO 1):** Set $\\Delta T = T - 20\\ {}^\\circ\\text{C}$. Actual part length uses $\\alpha_p$: $L_p = L_0[1 + \\alpha_p\\Delta T]$. Apparent gauge reading uses the difference: $L_{\\text{app}} = L_0[1 + (\\alpha_p - \\alpha_g)\\Delta T]$.\n3. **Sine bar, TPF & gauge blocks:** Use $h = L\\sin\\theta$ ($L$ is hypotenuse, $\\theta \\le 45^\\circ$). For tapers, $\\text{TPF} = 12(D - d)/L$ and $\\tan(\\alpha/2) = (D - d)/(2L)$. For gauge blocks, subtract wear blocks first, then eliminate the rightmost nonzero decimal digit using the fewest blocks.\n4. **Limit gauges, roughness & optical flats:** For a unilateral plug gauge, $T_g = 0.10\\,T_w$ and GO wear allowance $W \\approx 0.10\\,T_w$ (GO shifts up from $H_{\\min}$; NOT-GO sits inside $H_{\\max}$ with no wear allowance). For optical flats, $\\Delta h = N(\\lambda/2)$ (helium $\\lambda/2 = 0.2938\\ \\mu\\text{m}$).\n\n## Traps\n- Accuracy is closeness to true size; repeatability (precision) is giving the same reading repeatedly (most critical instrument property).\n- Imperial micrometer barrel marks are $0.025\\text{ in.}$ apart ($40\\text{ TPI}$); depth micrometers have no anvil and read in reverse.\n- Sine bar length $L$ is the hypotenuse ($\\sin\\theta$), never the adjacent leg ($\\tan\\theta$), and never used directly above $45^\\circ$.\n- Never apply wear allowance to a NOT-GO gauge; NOT-GO must NOT enter an acceptable hole.\n- Watch whether thermal questions ask for actual part length ($L_p$) or apparent steel-gauge reading ($L_{\\text{app}}$).\n\n## Sanity check\n- For a sine bar at $\\theta \\le 45^\\circ$, always verify $h \\le 0.707\\,L$.\n- Both unilateral GO and NOT-GO plug gauge limits must lie strictly inside $[H_{\\min}, H_{\\max}]$.\n- Root-mean-square roughness $R_q$ must always be greater than or equal to $R_a$ (about $1.11\\,R_a$ for a sine wave).",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "MT1F1",
+          "type": "recall",
+          "ask": "Abbe alignment error $e_{\\text{Abbe}}$ for a caliper jaw offset $d$ and tilt angle $\\theta$ (in radians)",
+          "reveal": "$$e_{\\text{Abbe}} = d\\tan\\theta \\approx d\\,\\theta$$ with $d$ in mm (or in.) and $\\theta$ in radians. Micrometers have $d = 0$, eliminating first-order Abbe error."
+        },
+        {
+          "id": "MT1F2",
+          "type": "recall",
+          "ask": "Cosine error for a tilted caliper/micrometer ($L_m$) and for an inclined plunger dial indicator ($\\Delta y_m$)",
+          "reveal": "$$L_m = \\frac{L}{\\cos\\phi} \\quad \\text{(reads high)}, \\qquad \\Delta y_m = \\Delta y\\cos\\phi \\quad \\text{(reads low)}$$ where $\\phi$ is the angular misalignment from the true measuring axis."
+        },
+        {
+          "id": "MT1F3",
+          "type": "recall",
+          "ask": "Actual workpiece length $L_p(T)$ and apparent reading $L_{\\text{app}}$ measured with a gauge of CTE $\\alpha_g$ relative to ISO 1 reference temperature $T_{\\text{ref}}$",
+          "reveal": "$$L_p(T) = L_0\\left[1 + \\alpha_p(T - T_{\\text{ref}})\\right], \\qquad L_{\\text{app}} = L_0\\left[1 + (\\alpha_p - \\alpha_g)(T - T_{\\text{ref}})\\right]$$ with $T_{\\text{ref}} = 20\\ {}^\\circ\\text{C}$ ($68\\ {}^\\circ\\text{F}$) and $\\alpha$ in $/{}^\\circ\\text{C}$."
+        },
+        {
+          "id": "MT1F4",
+          "type": "recall",
+          "ask": "General Vernier scale least count ($\\text{LC}$) when $n$ Vernier divisions span $m$ main-scale divisions (and standard case $m = n - 1$)",
+          "reveal": "$$\\text{LC} = \\text{MSD} - \\text{VSD} = \\text{MSD}\\left(\\frac{n - m}{n}\\right)$$ For standard $m = n - 1$: $\\text{LC} = \\frac{\\text{MSD}}{n}$ (e.g., $1.0\\text{ mm}/50 = 0.02\\text{ mm}$; $0.025\\text{ in.}/25 = 0.001\\text{ in.}$)."
+        },
+        {
+          "id": "MT1F5",
+          "type": "recall",
+          "ask": "True reading of a Vernier caliper or micrometer with observed scale readings and signed zero error $\\text{ZE}$",
+          "reveal": "$$R_{\\text{true}} = \\text{MSR} + (\\text{VSR} \\times \\text{LC}) - \\text{ZE}$$ Subtract positive zero error ($+\\text{ZE}$); subtracting a negative zero error ($-\\text{ZE}$) adds its magnitude."
+        },
+        {
+          "id": "MT1F6",
+          "type": "recall",
+          "ask": "Micrometer least count ($\\text{LC}_{\\text{mic}}$) from screw pitch $p$ and thimble divisions $N_{\\text{thimble}}$",
+          "reveal": "$$\\text{LC}_{\\text{mic}} = \\frac{p}{N_{\\text{thimble}} }$$ Standard metric: $0.50\\text{ mm}/50 = 0.01\\text{ mm}$. Standard imperial ($40\\text{ TPI}$): $0.025\\text{ in.}/25 = 0.001\\text{ in.}$"
+        },
+        {
+          "id": "MT1F7",
+          "type": "recall",
+          "ask": "Least count of a universal Vernier bevel protractor ($1^\\circ$ main dial, $12$ Vernier divisions spanning $23^\\circ$)",
+          "reveal": "$$\\text{LC}_{\\text{protractor}} = 2^\\circ - \\frac{23^\\circ}{12} = \\frac{1^\\circ}{12} = 5'\\text{ (arc-minutes)}$$"
+        },
+        {
+          "id": "MT1F8",
+          "type": "recall",
+          "ask": "Sine bar gauge-block stack height $h$ and angular sensitivity error $\\Delta\\theta$ for roller center distance $L$",
+          "reveal": "$$h = L\\sin\\theta, \\qquad \\Delta\\theta = \\frac{\\Delta h}{L\\cos\\theta}\\text{ (rad)}$$ where $L$ is the hypotenuse and $\\theta \\le 45^\\circ$."
+        },
+        {
+          "id": "MT1F9",
+          "type": "recall",
+          "ask": "Taper per foot ($\\text{TPF}$) and half-taper angle ($\\alpha/2$) for large diameter $D$, small diameter $d$, and length $L$",
+          "reveal": "$$\\text{TPF} = \\frac{D - d}{L}\\times 12\\text{ in./ft}, \\qquad \\tan\\left(\\frac{\\alpha}{2}\\right) = \\frac{D - d}{2L}$$ with $D, d, L$ in inches for $\\text{TPF}$."
+        },
+        {
+          "id": "MT1F10",
+          "type": "recall",
+          "ask": "Unilateral workshop limit plug gauge limits (GO and NOT-GO) for a hole $[H_{\\min}, H_{\\max}]$ with gauge tolerance $T_g$ and GO wear allowance $W$",
+          "reveal": "$$\\text{GO}_{\\min} = H_{\\min} + W, \\quad \\text{GO}_{\\max} = H_{\\min} + W + T_g$$ $$\\text{NOT-GO}_{\\min} = H_{\\max} - T_g, \\quad \\text{NOT-GO}_{\\max} = H_{\\max}$$ Typically $T_g = 0.10\\,T_w$ and $W = 0.05\\text{ to }0.10\\,T_w$ (GO only)."
+        },
+        {
+          "id": "MT1F11",
+          "type": "recall",
+          "ask": "Discrete arithmetic average roughness ($R_a$) and root-mean-square roughness ($R_q$) from $n$ deviations $y_i$ about the mean line",
+          "reveal": "$$R_a = \\frac{1}{n}\\sum_{i=1}^{n}|y_i|, \\qquad R_q = \\sqrt{\\frac{1}{n}\\sum_{i=1}^{n}y_i^2}$$ with $1\\ \\mu\\text{m} = 39.37\\ \\mu\\text{in.}$ ($1\\ \\mu\\text{in.} = 0.0254\\ \\mu\\text{m}$); for a sine wave, $R_q/R_a \\approx 1.11$."
+        },
+        {
+          "id": "MT1F12",
+          "type": "recall",
+          "ask": "Optical flat flatness error $\\Delta h$ from fringe curvature count $N$ and monochromatic wavelength $\\lambda$",
+          "reveal": "$$\\Delta h = N\\left(\\frac{\\lambda}{2}\\right)$$ For helium light, $\\lambda = 0.5876\\ \\mu\\text{m}$, giving $\\lambda/2 = 0.2938\\ \\mu\\text{m} \\approx 11.6\\ \\mu\\text{in.}$ per fringe."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "MT1P1",
+          "type": "numeric",
+          "vars": {
+            "L0": {
+              "min": 20.0,
+              "max": 80.0,
+              "step": 2.5
+            },
+            "T": {
+              "min": 24,
+              "max": 36,
+              "step": 1
+            },
+            "ap": {
+              "pick": [
+                17.0,
+                19.0,
+                23.0,
+                24.7
+              ]
+            }
+          },
+          "calc": {
+            "ag": "10.8",
+            "dT": "T - 20",
+            "Lp": "L0 * (1 + ap * dT / 1000000)",
+            "Lapp": "L0 * (1 + (ap - ag) * dT / 1000000)",
+            "err_um": "(Lapp - L0) * 1000"
+          },
+          "ensure": [
+            "dT > 0",
+            "err_um > 0.5"
+          ],
+          "stem": "A non-ferrous metal part has a specified length of {{L0:3}} mm at the ISO 1 reference temperature ($20\\ {}^\\circ\\text{C}$). It is inspected with a steel gauge ($\\alpha_{\\text{steel}} = 10.8\\ \\mu\\text{m}/(\\text{m}\\cdot{}^\\circ\\text{C})$) in a warm shop at {{T}} $^\\circ\\text{C}$. The part's linear thermal expansion coefficient is $\\alpha_p = {{ap:1}}\\ \\mu\\text{m}/(\\text{m}\\cdot{}^\\circ\\text{C})$.",
+          "parts": [
+            {
+              "ask": "Find the actual physical length of the part at {{T}} $^\\circ\\text{C}$ in mm.",
+              "hint": "$L_p(T) = L_0[1 + \\alpha_p(T - 20)]$",
+              "work": "$\\Delta T = {{T}} - 20 = {{dT}}\\ {}^\\circ\\text{C}$. $L_p = ({{L0:3}})[1 + ({{ap:1}}\\times 10^{-6})({{dT}})] = {{Lp:3}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "L_p",
+                  "value": "Lp",
+                  "unit": "mm",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the apparent length indicated by the steel gauge at {{T}} $^\\circ\\text{C}$ in mm, and the differential thermal error in $\\mu\\text{m}$.",
+              "hint": "$L_{\\text{app}} = L_0[1 + (\\alpha_p - \\alpha_g)\\Delta T]$; error $= (L_{\\text{app}} - L_0)\\times 1000$.",
+              "work": "$L_{\\text{app}} = ({{L0:3}})[1 + ({{ap:1}} - 10.8)\\times 10^{-6}({{dT}})] = {{Lapp:3}}\\text{ mm}$. Differential error $= ({{Lapp:4}} - {{L0:3}})\\times 1000 = {{err_um:2}}\\ \\mu\\text{m}$.",
+              "answers": [
+                {
+                  "label": "L_app",
+                  "value": "Lapp",
+                  "unit": "mm",
+                  "dp": 3
+                },
+                {
+                  "label": "Error",
+                  "value": "err_um",
+                  "unit": "um",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MT1P2",
+          "type": "numeric",
+          "vars": {
+            "n": {
+              "pick": [
+                20,
+                50
+              ]
+            },
+            "msr": {
+              "min": 12,
+              "max": 68,
+              "step": 1
+            },
+            "vsr": {
+              "min": 3,
+              "max": 47,
+              "step": 1
+            },
+            "ze_div": {
+              "pick": [
+                -4,
+                -3,
+                -2,
+                -1,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          },
+          "calc": {
+            "m": "n - 1",
+            "LC": "1 / n",
+            "ze": "ze_div * LC",
+            "obs": "msr + vsr * LC",
+            "Dtrue": "obs - ze"
+          },
+          "ensure": [
+            "vsr < n",
+            "Dtrue > 10"
+          ],
+          "stem": "A metric Vernier caliper has $1.0\\text{ mm}$ main-scale divisions and {{n}} Vernier divisions spanning {{m}} mm. With the jaws closed, it exhibits a signed zero error of {{ze:2}} mm. When measuring a steel shaft, the Vernier zero lies just past {{msr}} mm and the {{vsr}}th Vernier division aligns with a main-scale mark.",
+          "parts": [
+            {
+              "ask": "Find the observed reading in mm.",
+              "hint": "$\\text{LC} = 1.0/n$; $\\text{Observed} = \\text{MSR} + \\text{VSR}\\times\\text{LC}$.",
+              "work": "$\\text{LC} = 1.0/{{n}} = {{LC:2}}\\text{ mm}$. $\\text{Observed} = {{msr}} + ({{vsr}})({{LC:2}}) = {{obs:2}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "Observed",
+                  "value": "obs",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the true shaft diameter after zero-error correction in mm.",
+              "hint": "$D_{\\text{true}} = \\text{Observed} - \\text{ZE}$ (keep the sign of $\\text{ZE}$).",
+              "work": "$D_{\\text{true}} = {{obs:2}} - ({{ze:2}}) = {{Dtrue:2}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "D_true",
+                  "value": "Dtrue",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MT1P3",
+          "type": "numeric",
+          "vars": {
+            "m_whole": {
+              "min": 6,
+              "max": 23,
+              "step": 1
+            },
+            "half": {
+              "pick": [
+                0,
+                0.5
+              ]
+            },
+            "th": {
+              "min": 4,
+              "max": 46,
+              "step": 1
+            },
+            "ze": {
+              "pick": [
+                -0.04,
+                -0.03,
+                -0.02,
+                -0.01,
+                0.01,
+                0.02,
+                0.03,
+                0.04
+              ]
+            },
+            "imp_t": {
+              "min": 1,
+              "max": 8,
+              "step": 1
+            },
+            "imp_s": {
+              "min": 0,
+              "max": 3,
+              "step": 1
+            },
+            "imp_th": {
+              "min": 2,
+              "max": 23,
+              "step": 1
+            }
+          },
+          "calc": {
+            "msr_m": "m_whole + half",
+            "obs_m": "msr_m + th * 0.01",
+            "true_m": "obs_m - ze",
+            "sleeve_i": "imp_t * 0.1 + imp_s * 0.025",
+            "read_i": "sleeve_i + imp_th * 0.001"
+          },
+          "ensure": [
+            "true_m > 5",
+            "read_i > 0.1"
+          ],
+          "stem": "(a) A metric outside micrometer ($0.50\\text{ mm}$ pitch, $50$ thimble divisions) has a signed zero error of {{ze:2}} mm. Measuring a pin gives a sleeve reading of {{msr_m:1}} mm with thimble division {{th}} on the datum line. (b) An imperial outside micrometer ($40\\text{ TPI}$, $25$ thimble divisions, zero error $= 0$) shows {{imp_t}} numbered tenths plus {{imp_s}} additional $0.025\\text{ in.}$ barrel marks, with thimble mark {{imp_th}} on the datum line.",
+          "parts": [
+            {
+              "ask": "Find the true pin diameter from the metric micrometer in mm.",
+              "hint": "$\\text{LC} = 0.01\\text{ mm}$; $D_{\\text{true}} = \\text{Sleeve} + (\\text{Thimble}\\times 0.01) - \\text{ZE}$.",
+              "work": "$\\text{Observed} = {{msr_m:1}} + ({{th}})(0.01) = {{obs_m:2}}\\text{ mm}$. $D_{\\text{true}} = {{obs_m:2}} - ({{ze:2}}) = {{true_m:2}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "D_metric",
+                  "value": "true_m",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the total reading from the imperial micrometer in inches.",
+              "hint": "Each numbered tenth is $0.100\\text{ in.}$, each barrel subdivision is $0.025\\text{ in.}$, and each thimble mark is $0.001\\text{ in.}$",
+              "work": "$\\text{Sleeve} = {{imp_t}}(0.100) + {{imp_s}}(0.025) = {{sleeve_i:3}}\\text{ in.}$. $\\text{Total} = {{sleeve_i:3}} + {{imp_th}}(0.001) = {{read_i:3}}\\text{ in.}$",
+              "answers": [
+                {
+                  "label": "Reading_imp",
+                  "value": "read_i",
+                  "unit": "in.",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MT1P4",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "pick": [
+                100,
+                150,
+                200,
+                250
+              ]
+            },
+            "theta": {
+              "min": 12.0,
+              "max": 42.0,
+              "step": 0.5
+            },
+            "dh_um": {
+              "min": 2,
+              "max": 12,
+              "step": 1
+            }
+          },
+          "calc": {
+            "h": "L * sind(theta)",
+            "dtheta_rad": "(dh_um / 1000) / (L * cosd(theta))",
+            "dtheta_sec": "dtheta_rad * (180 / pi) * 3600"
+          },
+          "ensure": [
+            "h > 15",
+            "h < 0.72 * L",
+            "dtheta_sec > 0.5"
+          ],
+          "stem": "A {{L}} mm sine bar is set on a precision surface plate to inspect a workpiece taper angle of $\\theta = {{theta:1}}^\\circ$. A small gauge-block stack height error of $\\Delta h = {{dh_um}}\\ \\mu\\text{m}$ is present.",
+          "parts": [
+            {
+              "ask": "Compute the required gauge-block stack height $h$ in mm.",
+              "hint": "$h = L\\sin\\theta$ ($L$ is the hypotenuse).",
+              "work": "$h = ({{L}})\\sin({{theta:1}}^\\circ) = {{h:3}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "h",
+                  "value": "h",
+                  "unit": "mm",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Compute the resulting angular error $\\Delta\\theta$ in arc-seconds.",
+              "hint": "$\\Delta\\theta = \\Delta h / (L\\cos\\theta)$ in radians; multiply by $(180/\\pi)\\times 3600$ to get arc-seconds.",
+              "work": "$\\Delta\\theta = \\frac{ {{dh_um}}\\times 10^{-3}}{({{L}})\\cos({{theta:1}}^\\circ)} \\times \\frac{180}{\\pi} \\times 3600 = {{dtheta_sec:2}}''$.",
+              "answers": [
+                {
+                  "label": "dtheta",
+                  "value": "dtheta_sec",
+                  "unit": "arc-sec",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MT1P5",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "min": 2.0,
+              "max": 8.0,
+              "step": 0.5
+            },
+            "d": {
+              "min": 0.5,
+              "max": 1.5,
+              "step": 0.125
+            },
+            "dD": {
+              "min": 0.25,
+              "max": 1.0,
+              "step": 0.125
+            }
+          },
+          "calc": {
+            "D": "d + dD",
+            "TPF": "(D - d) / L * 12",
+            "half_deg": "atan((D - d) / (2 * L)) * 180 / pi"
+          },
+          "ensure": [
+            "TPF >= 0.5",
+            "TPF <= 6.0"
+          ],
+          "stem": "A tapered steel shaft is {{L:1}} in. long, with a large-end diameter $D = {{D:3}}\\text{ in.}$ and a small-end diameter $d = {{d:3}}\\text{ in.}$",
+          "parts": [
+            {
+              "ask": "Calculate the taper per foot (TPF) in in./ft.",
+              "hint": "$\\text{TPF} = \\frac{D - d}{L}\\times 12$",
+              "work": "$\\text{TPF} = \\frac{ {{D:3}} - {{d:3}} }{ {{L:1}} } \\times 12 = {{TPF:2}}\\text{ in./ft}$.",
+              "answers": [
+                {
+                  "label": "TPF",
+                  "value": "TPF",
+                  "unit": "in./ft",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Calculate the half-taper angle $\\alpha/2$ in degrees.",
+              "hint": "$\\tan(\\alpha/2) = \\frac{D - d}{2L}$",
+              "work": "$\\frac{\\alpha}{2} = \\arctan\\left(\\frac{ {{D:3}} - {{d:3}} }{2({{L:1}})}\\right) = {{half_deg:2}}^\\circ$.",
+              "answers": [
+                {
+                  "label": "alpha/2",
+                  "value": "half_deg",
+                  "unit": "deg",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MT1P6",
+          "type": "numeric",
+          "vars": {
+            "Hmin": {
+              "min": 15,
+              "max": 60,
+              "step": 5
+            },
+            "Tw": {
+              "min": 0.03,
+              "max": 0.1,
+              "step": 0.01
+            }
+          },
+          "calc": {
+            "Hmax": "Hmin + Tw",
+            "Tg": "0.10 * Tw",
+            "W": "0.10 * Tw",
+            "GO_min": "Hmin + W",
+            "GO_max": "GO_min + Tg",
+            "NG_min": "Hmax - Tg",
+            "NG_max": "Hmax"
+          },
+          "ensure": [
+            "GO_max < NG_min"
+          ],
+          "stem": "Design unilateral workshop GO and NOT-GO plain plug gauges to inspect a hole specified as ${{Hmin:3}}^{+{{Tw:3}} }_{-0.000}\\text{ mm}$. Use a gauge tolerance $T_g = 10\\%$ of the workpiece tolerance and a GO wear allowance $W = 10\\%$ of the workpiece tolerance.",
+          "parts": [
+            {
+              "ask": "Find the minimum and maximum limits of the GO plug gauge in mm.",
+              "hint": "$\\text{GO}_{\\min} = H_{\\min} + W$; $\\text{GO}_{\\max} = \\text{GO}_{\\min} + T_g$.",
+              "work": "$T_w = {{Tw:3}}\\text{ mm}$, $T_g = W = {{Tg:3}}\\text{ mm}$. $\\text{GO}_{\\min} = {{Hmin:3}} + {{W:3}} = {{GO_min:3}}\\text{ mm}$, $\\text{GO}_{\\max} = {{GO_min:3}} + {{Tg:3}} = {{GO_max:3}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "GO_min",
+                  "value": "GO_min",
+                  "unit": "mm",
+                  "dp": 3
+                },
+                {
+                  "label": "GO_max",
+                  "value": "GO_max",
+                  "unit": "mm",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the minimum and maximum limits of the NOT-GO plug gauge in mm.",
+              "hint": "No wear allowance on NOT-GO: $\\text{NOT-GO}_{\\max} = H_{\\max}$ and $\\text{NOT-GO}_{\\min} = H_{\\max} - T_g$.",
+              "work": "$\\text{NOT-GO}_{\\min} = {{Hmax:3}} - {{Tg:3}} = {{NG_min:3}}\\text{ mm}$, $\\text{NOT-GO}_{\\max} = {{NG_max:3}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "NOT-GO_min",
+                  "value": "NG_min",
+                  "unit": "mm",
+                  "dp": 3
+                },
+                {
+                  "label": "NOT-GO_max",
+                  "value": "NG_max",
+                  "unit": "mm",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MT1P7",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "min": 0.4,
+              "max": 1.6,
+              "step": 0.2
+            },
+            "b": {
+              "min": 0.6,
+              "max": 2.0,
+              "step": 0.2
+            },
+            "c": {
+              "min": 0.4,
+              "max": 1.4,
+              "step": 0.2
+            },
+            "d": {
+              "min": 0.4,
+              "max": 1.6,
+              "step": 0.2
+            },
+            "e": {
+              "min": 0.6,
+              "max": 2.0,
+              "step": 0.2
+            }
+          },
+          "calc": {
+            "f": "a + b + c - d - e",
+            "Ra_um": "(a + b + c + d + e + f) / 6",
+            "Ra_uin": "Ra_um / 0.0254",
+            "Rq_um": "sqrt((a^2 + b^2 + c^2 + d^2 + e^2 + f^2) / 6)",
+            "Rq_uin": "Rq_um / 0.0254"
+          },
+          "ensure": [
+            "f >= 0.4",
+            "f <= 2.0",
+            "Rq_um > Ra_um"
+          ],
+          "stem": "A stylus profilometer records 6 equally spaced height deviations from the mean line (in $\\mu\\text{m}$): $+{{a:1}},\\ +{{b:1}},\\ +{{c:1}},\\ -{{d:1}},\\ -{{e:1}},\\ -{{f:1}}$.",
+          "parts": [
+            {
+              "ask": "Compute the arithmetic average roughness $R_a$ in $\\mu\\text{m}$ and in $\\mu\\text{in.}$ ($1\\ \\mu\\text{in.} = 0.0254\\ \\mu\\text{m}$).",
+              "hint": "$R_a = \\frac{1}{6}\\sum |y_i|$; divide by $0.0254$ to convert $\\mu\\text{m}$ to $\\mu\\text{in.}$",
+              "work": "$R_a = ({{a:1}} + {{b:1}} + {{c:1}} + {{d:1}} + {{e:1}} + {{f:1}})/6 = {{Ra_um:2}}\\ \\mu\\text{m} = {{Ra_uin:1}}\\ \\mu\\text{in.}$",
+              "answers": [
+                {
+                  "label": "R_a (um)",
+                  "value": "Ra_um",
+                  "unit": "um",
+                  "dp": 2
+                },
+                {
+                  "label": "R_a (uin)",
+                  "value": "Ra_uin",
+                  "unit": "uin",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Compute the root-mean-square roughness $R_q$ in $\\mu\\text{m}$ and in $\\mu\\text{in.}$",
+              "hint": "$R_q = \\sqrt{\\frac{1}{6}\\sum y_i^2}$",
+              "work": "$R_q = \\sqrt{({{a:1}}^2 + {{b:1}}^2 + {{c:1}}^2 + {{d:1}}^2 + {{e:1}}^2 + {{f:1}}^2)/6} = {{Rq_um:2}}\\ \\mu\\text{m} = {{Rq_uin:1}}\\ \\mu\\text{in.}$",
+              "answers": [
+                {
+                  "label": "R_q (um)",
+                  "value": "Rq_um",
+                  "unit": "um",
+                  "dp": 2
+                },
+                {
+                  "label": "R_q (uin)",
+                  "value": "Rq_uin",
+                  "unit": "uin",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MT1P8",
+          "type": "numeric",
+          "vars": {
+            "N": {
+              "min": 1.5,
+              "max": 8.5,
+              "step": 0.5
+            },
+            "lam": {
+              "pick": [
+                0.5461,
+                0.5876,
+                0.6328
+              ]
+            }
+          },
+          "calc": {
+            "dh_um": "N * (lam / 2)",
+            "dh_uin": "dh_um / 0.0254"
+          },
+          "ensure": [
+            "dh_um > 0.3"
+          ],
+          "stem": "A lapped mechanical seal face is inspected under an optical flat using monochromatic light of wavelength $\\lambda = {{lam:4}}\\ \\mu\\text{m}$. The interference bands curve by $N = {{N:1}}$ fringe widths across the face.",
+          "parts": [
+            {
+              "ask": "Calculate the flatness error $\\Delta h$ in $\\mu\\text{m}$ and in $\\mu\\text{in.}$ ($1\\ \\mu\\text{in.} = 0.0254\\ \\mu\\text{m}$).",
+              "hint": "$\\Delta h = N(\\lambda / 2)$",
+              "work": "$\\Delta h = ({{N:1}})({{lam:4}} / 2) = {{dh_um:3}}\\ \\mu\\text{m} = {{dh_uin:1}}\\ \\mu\\text{in.}$",
+              "answers": [
+                {
+                  "label": "dh (um)",
+                  "value": "dh_um",
+                  "unit": "um",
+                  "dp": 3
+                },
+                {
+                  "label": "dh (uin)",
+                  "value": "dh_uin",
+                  "unit": "uin",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "MT1T1",
+          "type": "recall",
+          "ask": "Accuracy vs. Repeatability (precision)",
+          "reveal": "**Accuracy** is closeness of a measured value to the true size (limited by systematic bias). **Repeatability (precision)** is the capability to give the same reading repeatedly under identical conditions."
+        },
+        {
+          "id": "MT1T2",
+          "type": "recall",
+          "ask": "Resolution (least count) and the Rule of 10 (10:1 Rule)",
+          "reveal": "**Least count** is the smallest readable increment on an instrument. The **Rule of 10** states that an instrument's resolution should be at least 10 times finer than the workpiece tolerance."
+        },
+        {
+          "id": "MT1T3",
+          "type": "recall",
+          "ask": "Line standard vs. End standard",
+          "reveal": "**Line standards** define length between engraved lines (steel rule, Vernier; parallax error, no contact wear). **End standards** define length between flat parallel end faces (gauge blocks, pin gauges; highest accuracy, no parallax, wear with use)."
+        },
+        {
+          "id": "MT1T4",
+          "type": "recall",
+          "ask": "Abbe's Alignment Principle",
+          "reveal": "The measuring scale axis must be **collinear** with the dimension being measured ($d = 0$). Micrometers obey it; Vernier calipers violate it."
+        },
+        {
+          "id": "MT1T5",
+          "type": "recall",
+          "ask": "Ratchet stop and anvil surface finish on an outside micrometer",
+          "reveal": "The **ratchet stop** slips at a fixed torque to apply **uniform measuring pressure** independent of operator grip. Micrometer anvils are carbide-tipped and lapped to **$1\\ \\mu\\text{in.}$ rms**."
+        },
+        {
+          "id": "MT1T6",
+          "type": "recall",
+          "ask": "Wringing and proper cleaning of Johansson gauge blocks (slip gauges)",
+          "reveal": "**Wringing** joins two lapped gauge blocks by sliding and twisting so molecular attraction and atmospheric pressure lock them with virtually zero film thickness. Clean only with **chamois leather or lint-free linen cloth**."
+        },
+        {
+          "id": "MT1T7",
+          "type": "recall",
+          "ask": "Limit gauge, Tolerance, and Allowance",
+          "reveal": "A **limit gauge** is a fixed pass/fail inspection tool machined to max/min limits without giving a numeric reading. **Tolerance** is total permissible variation on one part; **allowance** is the intentional tightest fit ($H_{\\min} - S_{\\max}$) between mating parts."
+        },
+        {
+          "id": "MT1T8",
+          "type": "recall",
+          "ask": "Taylor's Principle of Gauge Design",
+          "reveal": "The **GO gauge** checks Maximum Material Condition (MMC: $H_{\\min}$ or $S_{\\max}$) over the **full length of engagement** (size plus form). The **NOT-GO gauge** checks Least Material Condition (LMC: $H_{\\max}$ or $S_{\\min}$) locally at a **short length**."
+        },
+        {
+          "id": "MT1T9",
+          "type": "recall",
+          "ask": "Roughness, Waviness, Lay, and Flaws (ASME B46.1)",
+          "reveal": "**Roughness** is finely spaced tool/abrasive marks; **waviness** is wider-spaced undulations from vibration or deflection; **lay** is the predominant pattern direction; **flaws** are random scratches or cracks."
+        },
+        {
+          "id": "MT1T10",
+          "type": "recall",
+          "ask": "Optical flat vs. Profilometer",
+          "reveal": "An **optical flat** is a polished quartz/glass disc that checks flatness to tenths of thousandths of a cm using monochromatic light interference fringes. A **profilometer** drags a diamond stylus to measure surface roughness in $\\mu\\text{in.}$ rms or $\\mu\\text{m}$ $R_a$."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "MT1C1",
+          "type": "recall",
+          "ask": "Why is repeatability (precision) considered the most critical characteristic of a measuring instrument in shop inspection?",
+          "reveal": "A consistent systematic bias (accuracy error) can be calibrated out or subtracted as zero error, whereas erratic scatter (poor repeatability) cannot be corrected."
+        },
+        {
+          "id": "MT1C2",
+          "type": "recall",
+          "ask": "Why is an outside micrometer inherently more accurate than a Vernier caliper even when both read to $0.01\\text{ mm}$?",
+          "reveal": "A micrometer obeys **Abbe's principle** (screw axis collinear with the workpiece, $d = 0$) and uses a ratchet stop for uniform pressure. A caliper has a jaw offset $d$, so any jaw tilt $\\theta$ introduces first-order error $e = d\\tan\\theta$."
+        },
+        {
+          "id": "MT1C3",
+          "type": "recall",
+          "ask": "A steel part and an aluminum part are both checked with a steel micrometer in a $30\\ {}^\\circ\\text{C}$ shop. Which has the larger thermal error relative to the $20\\ {}^\\circ\\text{C}$ ISO 1 drawing, and why?",
+          "reveal": "The **aluminum part** has the larger error. Steel-on-steel expansions cancel ($\\alpha_p = \\alpha_g$), while aluminum ($\\alpha \\approx 24.7\\times 10^{-6}/{}^\\circ\\text{C}$) expands over twice as fast as steel ($10.8\\times 10^{-6}/{}^\\circ\\text{C}$) and reads oversize."
+        },
+        {
+          "id": "MT1C4",
+          "type": "recall",
+          "ask": "Which micrometer has no anvil, and what reading trap catches students on its sleeve?",
+          "reveal": "The **depth micrometer** has no anvil (its flat base bridges the hole). Its sleeve graduations run in **reverse** as the thimble covers the barrel, so you must read the last mark *covered* by the thimble edge."
+        },
+        {
+          "id": "MT1C5",
+          "type": "recall",
+          "ask": "Why should a sine bar never be used directly for angles above $45^\\circ$, and how do you set a $65^\\circ$ angle instead?",
+          "reveal": "Since $\\Delta\\theta = \\Delta h / (L\\cos\\theta)$, small height errors blow up rapidly as $\\cos\\theta$ shrinks past $45^\\circ$. Clamp the part to a $90^\\circ$ angle plate and set the **complement angle** ($90^\\circ - 65^\\circ = 25^\\circ$)."
+        },
+        {
+          "id": "MT1C6",
+          "type": "recall",
+          "ask": "Why is wear allowance applied only to the GO gauge and never to the NOT-GO gauge?",
+          "reveal": "The **GO gauge** slides through every acceptable part and wears down in service, so wear allowance shifts it into the work tolerance. The **NOT-GO gauge** should not enter good parts and experiences negligible wear."
+        },
+        {
+          "id": "MT1C7",
+          "type": "recall",
+          "ask": "Why is grey cast iron historically chosen for surface plates, and what key advantage does granite offer?",
+          "reveal": "**Grey cast iron** contains free graphite flakes that make the datum surface **self-lubricating** and vibration-damping. **Granite** is rust-proof, non-magnetic, thermally stable, and **does not raise a burr** when nicked."
+        },
+        {
+          "id": "MT1C8",
+          "type": "recall",
+          "ask": "Resolve five classic shop traps: (a) pipe vs. tubing sizing, (b) wire gauge #25 vs. #20, (c) try square size, (d) angle iron vs. bevel protractor, and (e) internal vs. external thread gauges.",
+          "reveal": "(a) **Pipe** uses nominal ID; **tubing** uses exact OD. (b) Higher wire gauge is thinner (**#25 < #20**). (c) **Try square** size runs from inner edge of stock to blade end. (d) **Angle iron** is a $90^\\circ$ workholding fixture, not a measuring tool. (e) Internal threads use a **thread plug gauge**; external threads use a **thread ring gauge**."
+        }
+      ]
+    }
+  ]
+}

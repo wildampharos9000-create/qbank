@@ -3,6 +3,7 @@ type: reviewer
 area: "Power and Industrial Plant Engineering"
 subject: "Renewable Energy and Energy Management"
 topic: "Solar energy engineering"
+drill: re-solar-energy-engineering
 board-subject: PIPE
 tags:
   - renewable-energy-and-energy-management

@@ -1,0 +1,795 @@
+{
+  "id": "calc2-sequences-and-infinite-series",
+  "title": "Sequences and Infinite Series",
+  "lesson": "Sequences and Infinite Series",
+  "subject": "Calculus 2",
+  "reviewer": "Sequences and Infinite Series - Reviewer",
+  "solvingGuide": "## Spot it\n- Classify convergence/divergence of $\\sum a_n$ (absolute, conditional, or divergent), or sum a geometric/telescoping series.\n- Find the number of terms $N$ for an error tolerance $\\varepsilon$, or bound a remainder $R_N$.\n- Find the radius $R$ and interval of convergence of a power series $\\sum c_n(x-c)^n$.\n- Find Taylor/Maclaurin coefficients, $0/0$ limits via series, or non-elementary integrals ($e^{-x^2}$, $\\sin x / x$, $\\sin(x^2)$).\n\n## 3-Minute Steps\n1. Always check $\\lim_{n\\to\\infty} a_n$ first: if $\\neq 0$ or DNE, stop and declare divergence ($n$-th Term Test).\n2. Match structure to test: geometric ($|r|<1 \\Rightarrow a/(1-r)$), $p$-series ($p>1$), telescoping (partial fractions), factorials/$c^n$ (Ratio Test), $(\\cdots)^n$ (Root Test), algebraic fractions (LCT with dominant powers), alternating (check $\\sum |a_n|$ first, then AST).\n3. For power series: use Ratio/Root Test on $|a_{n+1}/a_n| < 1$ to get $|x-c| < R$, then plug in both endpoints $x = c - R$ and $x = c + R$ separately.\n4. For Taylor/Maclaurin and integrals: substitute into the six memorized Maclaurin series or Binomial Series instead of taking repeated derivatives.\n\n## Traps\n- Assuming $\\lim a_n = 0$ proves convergence (fails on harmonic series $\\sum 1/n$).\n- Using $r < 1$ instead of $|r| < 1$ for geometric series ($r \\le -1$ diverges).\n- Running Ratio/Root Test on a $p$-series or rational term (always gives $L = 1$, inconclusive).\n- Solving $b_N < \\varepsilon$ instead of $b_{N+1} < \\varepsilon$ for alternating-series error.\n- Forgetting to divide by $|k|$ in $(kx - b)^n$ when finding $R$, or skipping endpoint checks.\n- Copying the misprinted $2/\\pi$ prefactor for $\\operatorname{erf}(a)$ instead of $2/\\sqrt{\\pi}$.\n\n## Sanity check\n- For power series, the center $c$ must sit at the exact midpoint of the interval, and half the interval width must equal $R$.\n- For alternating error bounds, verify $b_{N+1} < \\varepsilon$ while $b_N \\ge \\varepsilon$.\n- For Taylor polynomials, test $x = 0.1$ (RAD mode) against the original function; the gap should match the first omitted term.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "SISF1",
+          "type": "recall",
+          "ask": "Infinite geometric series sum $\\sum_{n=0}^{\\infty} a r^n$ ($a \\neq 0$) and its exact convergence condition",
+          "reveal": "$$\\sum_{n=0}^{\\infty} a r^n = \\frac{a}{1 - r} \\qquad \\text{if and only if } |r| < 1$$ (i.e., $-1 < r < 1$). It diverges if $|r| \\ge 1$. Always evaluate the first term at the starting index for $a$."
+        },
+        {
+          "id": "SISF2",
+          "type": "recall",
+          "ask": "Convergence rule for the $p$-series $\\sum_{n=1}^{\\infty} \\frac{1}{n^p}$",
+          "reveal": "The $p$-series **converges if $p > 1$** and **diverges if $p \\le 1$**. The boundary case $p = 1$ is the divergent harmonic series $\\sum_{n=1}^{\\infty} \\frac{1}{n}$."
+        },
+        {
+          "id": "SISF3",
+          "type": "recall",
+          "ask": "Statement of the $n$-th Term Test for Divergence",
+          "reveal": "If $\\lim_{n \\to \\infty} a_n \\neq 0$ or the limit does not exist, then $\\sum_{n=1}^{\\infty} a_n$ **diverges**. If $\\lim_{n \\to \\infty} a_n = 0$, the test is **inconclusive**."
+        },
+        {
+          "id": "SISF4",
+          "type": "recall",
+          "ask": "Integral Test remainder bounds for $R_N = S - S_N$ when $a_n = f(n)$ is continuous, positive, and decreasing on $[N, \\infty)$",
+          "reveal": "$$\\int_{N+1}^{\\infty} f(x)\\,dx \\le R_N \\le \\int_{N}^{\\infty} f(x)\\,dx$$ Adding $S_N$ across all three parts brackets the exact sum $S$."
+        },
+        {
+          "id": "SISF5",
+          "type": "recall",
+          "ask": "Alternating Series Test (Leibniz Criterion) conditions and remainder bound for $\\sum_{n=1}^{\\infty} (-1)^{n-1} b_n$ ($b_n > 0$)",
+          "reveal": "Converges if (1) $b_{n+1} \\le b_n$ eventually and (2) $\\lim_{n \\to \\infty} b_n = 0$. When both hold for all $n \\ge 1$, the truncation error is bounded by the first omitted term: $$|R_N| = |S - S_N| \\le b_{N+1}$$"
+        },
+        {
+          "id": "SISF6",
+          "type": "recall",
+          "ask": "Ratio Test and Root Test limit expressions and decision rules",
+          "reveal": "$$L = \\lim_{n \\to \\infty} \\left|\\frac{a_{n+1}}{a_n}\\right| \\quad (\\text{Ratio}) \\qquad \\text{or} \\qquad L = \\lim_{n \\to \\infty} \\sqrt[n]{|a_n|} \\quad (\\text{Root})$$ $L < 1$: converges absolutely; $L > 1$ (or $\\infty$): diverges; $L = 1$: inconclusive."
+        },
+        {
+          "id": "SISF7",
+          "type": "recall",
+          "ask": "Radius of convergence $R$ formulas for a power series $\\sum_{n=0}^{\\infty} c_n (x - c)^n$",
+          "reveal": "$$R = \\lim_{n \\to \\infty} \\left|\\frac{c_n}{c_{n+1}}\\right| \\qquad \\text{or} \\qquad R = \\frac{1}{\\lim_{n \\to \\infty} \\sqrt[n]{|c_n|}}$$ (when the limit exists). For gapped powers or $(kx - b)^n$, apply the Ratio/Root Test directly to $|a_{n+1}/a_n| < 1$."
+        },
+        {
+          "id": "SISF8",
+          "type": "recall",
+          "ask": "General Taylor series centered at $x = a$ and Maclaurin series ($a = 0$)",
+          "reveal": "Taylor: $$f(x) = \\sum_{n=0}^{\\infty} \\frac{f^{(n)}(a)}{n!}(x - a)^n$$ Maclaurin ($a = 0$): $$f(x) = \\sum_{n=0}^{\\infty} \\frac{f^{(n)}(0)}{n!} x^n$$"
+        },
+        {
+          "id": "SISF9",
+          "type": "recall",
+          "ask": "Lagrange Remainder $R_n(x)$ and Taylor's Inequality (error bound)",
+          "reveal": "$$R_n(x) = \\frac{f^{(n+1)}(\\xi)}{(n+1)!}(x - a)^{n+1}$$ for some $\\xi$ between $a$ and $x$. If $|f^{(n+1)}(t)| \\le M$ between $a$ and $x$, then $$|R_n(x)| \\le \\frac{M}{(n+1)!}|x - a|^{n+1}$$"
+        },
+        {
+          "id": "SISF10",
+          "type": "recall",
+          "ask": "Standard Maclaurin series and intervals of convergence for $e^x$, $\\sin x$, and $\\cos x$",
+          "reveal": "$$e^x = \\sum_{n=0}^{\\infty} \\frac{x^n}{n!}, \\qquad \\sin x = \\sum_{n=0}^{\\infty} \\frac{(-1)^n x^{2n+1}}{(2n+1)!}, \\qquad \\cos x = \\sum_{n=0}^{\\infty} \\frac{(-1)^n x^{2n}}{(2n)!}$$ All three converge on $(-\\infty, \\infty)$ ($R = \\infty$)."
+        },
+        {
+          "id": "SISF11",
+          "type": "recall",
+          "ask": "Standard Maclaurin series and intervals of convergence for $\\frac{1}{1-x}$, $\\ln(1+x)$, and $\\arctan x$",
+          "reveal": "$$\\frac{1}{1-x} = \\sum_{n=0}^{\\infty} x^n \\text{ on } (-1,1), \\quad \\ln(1+x) = \\sum_{n=1}^{\\infty} \\frac{(-1)^{n-1}x^n}{n} \\text{ on } (-1,1], \\quad \\arctan x = \\sum_{n=0}^{\\infty} \\frac{(-1)^n x^{2n+1}}{2n+1} \\text{ on } [-1,1]$$ All three have $R = 1$."
+        },
+        {
+          "id": "SISF12",
+          "type": "recall",
+          "ask": "Binomial series expansion of $(1 + x)^k$ for any real exponent $k$ (through the $x^3$ term) and its convergence condition",
+          "reveal": "$$(1 + x)^k = 1 + kx + \\frac{k(k-1)}{2!}x^2 + \\frac{k(k-1)(k-2)}{3!}x^3 + \\cdots = \\sum_{n=0}^{\\infty} \\binom{k}{n} x^n$$ Converges for $|x| < 1$ ($R = 1$) when $k$ is not a non-negative integer."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "SISP1",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "pick": [
+                2,
+                3,
+                4,
+                5,
+                6,
+                8,
+                9,
+                10
+              ]
+            },
+            "p": {
+              "pick": [
+                1,
+                2
+              ]
+            },
+            "q": {
+              "pick": [
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ]
+            },
+            "b": {
+              "pick": [
+                2,
+                3
+              ]
+            },
+            "d": {
+              "pick": [
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ]
+            }
+          },
+          "calc": {
+            "r1": "-p / q",
+            "S1": "a / (1 - r1)",
+            "a2": "b / (d^2)",
+            "r2": "b / d",
+            "S2": "a2 / (1 - r2)"
+          },
+          "ensure": [
+            "p < q",
+            "b < d"
+          ],
+          "stem": "Consider two convergent infinite geometric series: (1) $\\sum_{n=0}^{\\infty} {{a}}\\left(-\\frac{ {{p}} }{ {{q}} }\\right)^n$ and (2) $\\sum_{n=2}^{\\infty} \\frac{ {{b}}^{n-1}}{ {{d}}^n}$.",
+          "parts": [
+            {
+              "ask": "Find the exact sum $S_1$ of the first series.",
+              "hint": "Use $S = a / (1 - r)$ with $r = -{{p}}/{{q}}$.",
+              "work": "$a = {{a}}$, $r = -{{p}}/{{q}} = {{r1:4}}$, so $S_1 = \\frac{ {{a}} }{1 - ({{r1:4}})} = {{S1:4}}$.",
+              "answers": [
+                {
+                  "label": "S_1",
+                  "value": "S1",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find the exact sum $S_2$ of the second (shifted-index) series.",
+              "hint": "Evaluate the first term at $n = 2$: $a_2 = {{b}} / {{d}}^2$, with ratio $r = {{b}} / {{d}}$.",
+              "work": "At $n = 2$, $a_2 = {{b}}/{{d}}^2 = {{a2:4}}$ and $r = {{b}}/{{d}} = {{r2:4}}$, so $S_2 = \\frac{ {{a2:4}} }{1 - {{r2:4}} } = {{S2:4}}$.",
+              "answers": [
+                {
+                  "label": "S_2",
+                  "value": "S2",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SISP2",
+          "type": "numeric",
+          "vars": {
+            "c": {
+              "min": 1,
+              "max": 12,
+              "step": 1
+            },
+            "k": {
+              "pick": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          },
+          "calc": {
+            "A": "c / 2",
+            "S": "(c / 2) * (1 / k + 1 / (k + 1))"
+          },
+          "ensure": [
+            "S > 0"
+          ],
+          "stem": "Evaluate the telescoping infinite series $\\sum_{n={{k}} }^{\\infty} \\frac{ {{c}} }{n(n + 2)}$ using partial fractions $\\frac{ {{c}} }{n(n + 2)} = \\frac{A}{n} - \\frac{A}{n + 2}$.",
+          "parts": [
+            {
+              "ask": "Find the partial fraction constant $A$.",
+              "hint": "Solve ${{c}} = A(n + 2) - An = 2A$.",
+              "work": "$2A = {{c}} \\implies A = {{c}}/2 = {{A:2}}$.",
+              "answers": [
+                {
+                  "label": "A",
+                  "value": "A",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the exact sum $S$ of the series.",
+              "hint": "Because the index shift is 2, two front terms survive: $S = A\\left(\\frac{1}{k} + \\frac{1}{k+1}\\right)$.",
+              "work": "$S = {{A:2}}\\left(\\frac{1}{ {{k}} } + \\frac{1}{ {{k}} + 1}\\right) = {{S:4}}$.",
+              "answers": [
+                {
+                  "label": "S",
+                  "value": "S",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SISP3",
+          "type": "numeric",
+          "vars": {
+            "c": {
+              "min": 1,
+              "max": 10,
+              "step": 1
+            },
+            "p": {
+              "pick": [
+                2,
+                3,
+                4
+              ]
+            }
+          },
+          "calc": {
+            "S4": "c * (1 + 1/(2^p) + 1/(3^p) + 1/(4^p))",
+            "R_low": "c / ((p - 1) * (5^(p - 1)))",
+            "R_high": "c / ((p - 1) * (4^(p - 1)))",
+            "S_mid": "S4 + (R_low + R_high) / 2"
+          },
+          "ensure": [
+            "R_low < R_high",
+            "S_mid > S4"
+          ],
+          "stem": "Approximate the convergent $p$-series $S = \\sum_{n=1}^{\\infty} \\frac{ {{c}} }{n^{ {{p}} }}$ using its 4th partial sum $S_4$ and the Integral Test remainder bounds $\\int_5^{\\infty} f(x)\\,dx \\le R_4 \\le \\int_4^{\\infty} f(x)\\,dx$.",
+          "parts": [
+            {
+              "ask": "Compute the 4th partial sum $S_4$.",
+              "hint": "$S_4 = {{c}}\\left(1 + \\frac{1}{2^{ {{p}} }} + \\frac{1}{3^{ {{p}} }} + \\frac{1}{4^{ {{p}} }}\\right)$.",
+              "work": "$S_4 = {{c}}(1 + 2^{-{{p}} } + 3^{-{{p}} } + 4^{-{{p}} }) = {{S4:5}}$.",
+              "answers": [
+                {
+                  "label": "S_4",
+                  "value": "S4",
+                  "unit": "",
+                  "dp": 5
+                }
+              ]
+            },
+            {
+              "ask": "Find the lower bound $R_{\\text{low}}$ and upper bound $R_{\\text{high}}$ on the remainder $R_4$.",
+              "hint": "$\\int_a^{\\infty} {{c}} x^{-{{p}} }\\,dx = \\frac{ {{c}} }{({{p}} - 1) a^{ {{p}} - 1}}$ at $a = 5$ (lower) and $a = 4$ (upper).",
+              "work": "$R_{\\text{low}} = \\frac{ {{c}} }{({{p}}-1)\\cdot 5^{ {{p}}-1}} = {{R_low:5}}$, $R_{\\text{high}} = \\frac{ {{c}} }{({{p}}-1)\\cdot 4^{ {{p}}-1}} = {{R_high:5}}$.",
+              "answers": [
+                {
+                  "label": "R_low",
+                  "value": "R_low",
+                  "unit": "",
+                  "dp": 5
+                },
+                {
+                  "label": "R_high",
+                  "value": "R_high",
+                  "unit": "",
+                  "dp": 5
+                }
+              ]
+            },
+            {
+              "ask": "Find the midpoint estimate $S_{\\text{mid}}$ of the bracket $[S_4 + R_{\\text{low}},\\; S_4 + R_{\\text{high}}]$.",
+              "hint": "$S_{\\text{mid}} = S_4 + (R_{\\text{low}} + R_{\\text{high}}) / 2$.",
+              "work": "$S_{\\text{mid}} = {{S4:5}} + ({{R_low:5}} + {{R_high:5}})/2 = {{S_mid:5}}$.",
+              "answers": [
+                {
+                  "label": "S_mid",
+                  "value": "S_mid",
+                  "unit": "",
+                  "dp": 5
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SISP4",
+          "type": "numeric",
+          "vars": {
+            "c": {
+              "pick": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ]
+            },
+            "p": {
+              "pick": [
+                3,
+                4
+              ]
+            },
+            "N": {
+              "pick": [
+                4,
+                5,
+                6,
+                7,
+                8
+              ]
+            },
+            "eps": {
+              "pick": [
+                0.0002,
+                0.0005,
+                0.001,
+                0.002,
+                0.005
+              ]
+            }
+          },
+          "calc": {
+            "err_bound": "c / ((N + 1)^p)",
+            "thresh": "(c / eps)^(1 / p)"
+          },
+          "ensure": [
+            "err_bound > 0.00001",
+            "thresh > 2"
+          ],
+          "stem": "Consider the convergent alternating series $S = \\sum_{n=1}^{\\infty} \\frac{(-1)^{n-1} ({{c}})}{n^{ {{p}} }}$.",
+          "parts": [
+            {
+              "ask": "Find the Alternating Series upper bound $b_{N+1}$ on the truncation error $|S - S_{ {{N}} }|$ after $N = {{N}}$ terms.",
+              "hint": "Use the first omitted term: $|R_N| \\le b_{N+1} = \\frac{ {{c}} }{({{N}} + 1)^{ {{p}} }}$.",
+              "work": "$b_{ {{N}}+1} = \\frac{ {{c}} }{({{N}} + 1)^{ {{p}} }} = {{err_bound:6}}$.",
+              "answers": [
+                {
+                  "label": "b_{N+1}",
+                  "value": "err_bound",
+                  "unit": "",
+                  "dp": 6
+                }
+              ]
+            },
+            {
+              "ask": "To guarantee $|R_N| < {{eps:4}}$, solving $b_{N+1} < {{eps:4}}$ gives $N + 1 > x$. Find the threshold value $x = ({{c}} / {{eps:4}})^{1/{{p}} }$.",
+              "hint": "Set $\\frac{ {{c}} }{(N+1)^{ {{p}} }} < {{eps:4}}$ and isolate $N + 1$.",
+              "work": "$(N + 1)^{ {{p}} } > {{c}} / {{eps:4}} \\implies N + 1 > ({{c}} / {{eps:4}})^{1/{{p}} } = {{thresh:3}}$.",
+              "answers": [
+                {
+                  "label": "x",
+                  "value": "thresh",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SISP5",
+          "type": "numeric",
+          "vars": {
+            "k": {
+              "pick": [
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                12,
+                15,
+                16,
+                20
+              ]
+            },
+            "m": {
+              "pick": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            "d": {
+              "pick": [
+                2,
+                3,
+                4,
+                5,
+                6,
+                8,
+                9,
+                12
+              ]
+            },
+            "b": {
+              "pick": [
+                2,
+                3,
+                4,
+                5,
+                6
+              ]
+            }
+          },
+          "calc": {
+            "L": "4 / k",
+            "center": "d / m",
+            "R": "b / m",
+            "x_left": "(d - b) / m"
+          },
+          "ensure": [
+            "L < 1",
+            "R > 0"
+          ],
+          "stem": "Apply the Ratio Test to (1) the numerical series $\\sum_{n=1}^{\\infty} \\frac{(2n)!}{(n!)^2 \\cdot {{k}}^n}$ and (2) the power series $\\sum_{n=1}^{\\infty} \\frac{({{m}}x - {{d}})^n}{n \\cdot {{b}}^n}$.",
+          "parts": [
+            {
+              "ask": "Find the Ratio Test limit $L = \\lim_{n \\to \\infty} \\left|\\frac{a_{n+1}}{a_n}\\right|$ for the first series.",
+              "hint": "Use $(2n+2)! / (2n)! = (2n+2)(2n+1)$ and $((n+1)!)^2 / (n!)^2 = (n+1)^2$.",
+              "work": "$L = \\lim_{n\\to\\infty} \\frac{(2n+2)(2n+1)}{ {{k}}(n+1)^2} = \\frac{4}{ {{k}} } = {{L:4}}$.",
+              "answers": [
+                {
+                  "label": "L",
+                  "value": "L",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "For the power series, find the center $c$, radius of convergence $R$, and left endpoint $x_{\\text{left}} = c - R$.",
+              "hint": "Require $\\frac{|{{m}}x - {{d}}|}{ {{b}} } < 1$, then divide through by ${{m}}$.",
+              "work": "$|x - {{d}}/{{m}}| < {{b}}/{{m}}$, so $c = {{center:3}}$, $R = {{R:3}}$, and $x_{\\text{left}} = c - R = {{x_left:3}}$.",
+              "answers": [
+                {
+                  "label": "c",
+                  "value": "center",
+                  "unit": "",
+                  "dp": 3
+                },
+                {
+                  "label": "R",
+                  "value": "R",
+                  "unit": "",
+                  "dp": 3
+                },
+                {
+                  "label": "x_left",
+                  "value": "x_left",
+                  "unit": "",
+                  "dp": 3,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SISP6",
+          "type": "numeric",
+          "vars": {
+            "p1": {
+              "pick": [
+                1,
+                2
+              ]
+            },
+            "q1": {
+              "pick": [
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ]
+            },
+            "p2": {
+              "pick": [
+                1,
+                2
+              ]
+            },
+            "q2": {
+              "pick": [
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ]
+            }
+          },
+          "calc": {
+            "r1": "p1 / q1",
+            "S1": "r1 / ((1 - r1)^2)",
+            "r2": "p2 / q2",
+            "S2": "r2 * (1 + r2) / ((1 - r2)^3)"
+          },
+          "ensure": [
+            "p1 < q1",
+            "p2 < q2"
+          ],
+          "stem": "Use term-by-term differentiation of $\\frac{1}{1 - x} = \\sum_{n=0}^{\\infty} x^n$ ($|x| < 1$) to evaluate two exact infinite sums.",
+          "parts": [
+            {
+              "ask": "Find the exact sum $S_1 = \\sum_{n=1}^{\\infty} n\\left(\\frac{ {{p1}} }{ {{q1}} }\\right)^n$.",
+              "hint": "Differentiate $\\frac{1}{1-x}$ and multiply by $x$ to get $\\sum_{n=1}^{\\infty} n x^n = \\frac{x}{(1-x)^2}$.",
+              "work": "With $x = {{p1}}/{{q1}} = {{r1:4}}$, $S_1 = \\frac{ {{r1:4}} }{(1 - {{r1:4}})^2} = {{S1:4}}$.",
+              "answers": [
+                {
+                  "label": "S_1",
+                  "value": "S1",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find the exact sum $S_2 = \\sum_{n=1}^{\\infty} n^2\\left(\\frac{ {{p2}} }{ {{q2}} }\\right)^n$.",
+              "hint": "Differentiate $\\frac{x}{(1-x)^2}$ and multiply by $x$ to get $\\sum_{n=1}^{\\infty} n^2 x^n = \\frac{x(1+x)}{(1-x)^3}$.",
+              "work": "With $x = {{p2}}/{{q2}} = {{r2:4}}$, $S_2 = \\frac{ {{r2:4}}(1 + {{r2:4}})}{(1 - {{r2:4}})^3} = {{S2:4}}$.",
+              "answers": [
+                {
+                  "label": "S_2",
+                  "value": "S2",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SISP7",
+          "type": "numeric",
+          "vars": {
+            "s": {
+              "pick": [
+                2,
+                3,
+                4,
+                5
+              ]
+            },
+            "h": {
+              "min": 0.1,
+              "max": 0.5,
+              "step": 0.05
+            }
+          },
+          "calc": {
+            "a": "s^2",
+            "x_val": "a + h",
+            "T3": "s + h/(2*s) - (h^2)/(8*(s^3)) + (h^3)/(16*(s^5))",
+            "R3_micro": "(5 / (128 * (s^7))) * (h^4) * 1000000"
+          },
+          "ensure": [
+            "T3 > s",
+            "R3_micro > 0.001"
+          ],
+          "stem": "Let $T_3(x)$ be the 3rd-degree Taylor polynomial of $f(x) = \\sqrt{x}$ centered at $a = {{a}}$ (so $\\sqrt{a} = {{s}}$). Evaluate at $x = {{x_val:2}}$ (where $x - a = {{h:2}}$).",
+          "parts": [
+            {
+              "ask": "Compute the Taylor approximation $T_3({{x_val:2}})$ for $\\sqrt{ {{x_val:2}} }$.",
+              "hint": "$T_3(a+h) = s + \\frac{h}{2s} - \\frac{h^2}{8s^3} + \\frac{h^3}{16s^5}$ where $s = {{s}}$ and $h = {{h:2}}$.",
+              "work": "$T_3({{x_val:2}}) = {{s}} + \\frac{ {{h:2}} }{2({{s}})} - \\frac{({{h:2}})^2}{8({{s}})^3} + \\frac{({{h:2}})^3}{16({{s}})^5} = {{T3:6}}$.",
+              "answers": [
+                {
+                  "label": "T_3",
+                  "value": "T3",
+                  "unit": "",
+                  "dp": 6
+                }
+              ]
+            },
+            {
+              "ask": "Using Taylor's Inequality with $M = |f^{(4)}({{a}})| = \\frac{15}{16({{a}})^{7/2}}$, find the Lagrange error bound $|R_3({{x_val:2}})|$ in units of $10^{-6}$.",
+              "hint": "$|R_3| \\le \\frac{M}{4!} h^4 = \\frac{15}{16 \\cdot 24 \\cdot s^7} h^4 = \\frac{5}{128 s^7} h^4$; multiply by $10^6$.",
+              "work": "$|R_3| \\le \\frac{5}{128({{s}})^7}({{h:2}})^4 \\times 10^6 = {{R3_micro:3}} \\times 10^{-6}$.",
+              "answers": [
+                {
+                  "label": "|R_3| bound",
+                  "value": "R3_micro",
+                  "unit": "x 10^-6",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SISP8",
+          "type": "numeric",
+          "vars": {
+            "u": {
+              "min": 0.4,
+              "max": 0.9,
+              "step": 0.05
+            }
+          },
+          "calc": {
+            "I4": "u - (u^3)/3 + (u^5)/10 - (u^7)/42",
+            "err5_micro": "((u^9) / 216) * 1000000"
+          },
+          "ensure": [
+            "I4 > 0",
+            "err5_micro > 0.5"
+          ],
+          "stem": "Approximate the non-elementary definite integral $I = \\int_{0}^{ {{u:2}} } e^{-x^2}\\,dx$ by integrating the Maclaurin series $e^{-x^2} = 1 - x^2 + \\frac{x^4}{2!} - \\frac{x^6}{3!} + \\frac{x^8}{4!} - \\cdots$ term by term.",
+          "parts": [
+            {
+              "ask": "Compute the 4-term Maclaurin approximation $I_4$.",
+              "hint": "$I_4 = u - \\frac{u^3}{3} + \\frac{u^5}{5 \\cdot 2!} - \\frac{u^7}{7 \\cdot 3!}$ with $u = {{u:2}}$.",
+              "work": "$I_4 = {{u:2}} - \\frac{({{u:2}})^3}{3} + \\frac{({{u:2}})^5}{10} - \\frac{({{u:2}})^7}{42} = {{I4:6}}$.",
+              "answers": [
+                {
+                  "label": "I_4",
+                  "value": "I4",
+                  "unit": "",
+                  "dp": 6
+                }
+              ]
+            },
+            {
+              "ask": "Using the Alternating Series Remainder Bound (magnitude of the 5th term), find the truncation error bound in units of $10^{-6}$.",
+              "hint": "The 5th term magnitude is $\\frac{u^9}{9 \\cdot 4!} = \\frac{u^9}{216}$; multiply by $10^6$.",
+              "work": "$|\\text{Error}| \\le \\frac{({{u:2}})^9}{216} \\times 10^6 = {{err5_micro:2}} \\times 10^{-6}$.",
+              "answers": [
+                {
+                  "label": "Error bound",
+                  "value": "err5_micro",
+                  "unit": "x 10^-6",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "SIST1",
+          "type": "recall",
+          "ask": "Infinite sequence $\\{a_n\\}$ vs. infinite series $\\sum a_n$",
+          "reveal": "A **sequence** is an ordered list of numbers $a_1, a_2, a_3, \\dots$ whose convergence asks whether $\\lim_{n\\to\\infty} a_n$ is finite. A **series** adds those terms together; its convergence asks whether the limit of partial sums $\\lim_{N\\to\\infty} S_N$ is finite."
+        },
+        {
+          "id": "SIST2",
+          "type": "recall",
+          "ask": "$N$-th partial sum ($S_N$)",
+          "reveal": "The finite sum of the first $N$ terms of a series: $S_N = \\sum_{n=1}^{N} a_n = a_1 + a_2 + \\cdots + a_N$. The series converges to sum $S$ if and only if $\\lim_{N\\to\\infty} S_N = S$ is finite."
+        },
+        {
+          "id": "SIST3",
+          "type": "recall",
+          "ask": "Telescoping series",
+          "reveal": "A series whose partial sums cancel pairwise in interior terms after algebraic rewriting (typically partial fractions or log identities), leaving only a fixed number of front and tail terms to evaluate as $N \\to \\infty$."
+        },
+        {
+          "id": "SIST4",
+          "type": "recall",
+          "ask": "Harmonic series",
+          "reveal": "The series $\\sum_{n=1}^{\\infty} \\frac{1}{n} = 1 + \\frac{1}{2} + \\frac{1}{3} + \\cdots$, which is the $p = 1$ boundary case of a $p$-series. It diverges to $+\\infty$ even though $a_n = 1/n \\to 0$."
+        },
+        {
+          "id": "SIST5",
+          "type": "recall",
+          "ask": "Absolutely convergent series",
+          "reveal": "A series $\\sum a_n$ for which the series of absolute values $\\sum |a_n|$ converges. Every absolutely convergent series converges, and any rearrangement of its terms keeps the exact same sum."
+        },
+        {
+          "id": "SIST6",
+          "type": "recall",
+          "ask": "Conditionally convergent series",
+          "reveal": "A series $\\sum a_n$ that converges while $\\sum |a_n|$ diverges (for example, the alternating harmonic series $\\sum (-1)^{n-1}/n = \\ln 2$). Reordering its terms can change its sum."
+        },
+        {
+          "id": "SIST7",
+          "type": "recall",
+          "ask": "Monotonic Sequence Theorem",
+          "reveal": "Every **bounded, monotonic** (non-decreasing or non-increasing) sequence converges to a finite limit, even if no explicit closed-form formula for the limit is known yet."
+        },
+        {
+          "id": "SIST8",
+          "type": "recall",
+          "ask": "Power series centered at $x = c$",
+          "reveal": "An infinite series of the form $\\sum_{n=0}^{\\infty} c_n (x - c)^n = c_0 + c_1(x - c) + c_2(x - c)^2 + \\cdots$, which acts like an infinite-degree polynomial around $x = c$."
+        },
+        {
+          "id": "SIST9",
+          "type": "recall",
+          "ask": "Radius of convergence ($R$) and interval of convergence",
+          "reveal": "The **radius of convergence** $R$ ($0$, finite $>0$, or $\\infty$) is the half-width around center $c$ where a power series converges absolutely ($|x - c| < R$). The **interval of convergence** is the full set of $x$ values where it converges, including whichever endpoints $c \\pm R$ converge."
+        },
+        {
+          "id": "SIST10",
+          "type": "recall",
+          "ask": "Error function $\\operatorname{erf}(a)$ (and its corrected prefactor)",
+          "reveal": "Defined as $\\operatorname{erf}(a) = \\frac{2}{\\sqrt{\\pi}} \\int_{0}^{a} e^{-x^2}\\,dx = \\frac{2}{\\sqrt{\\pi}}\\left[a - \\frac{a^3}{3\\cdot 1!} + \\frac{a^5}{5\\cdot 2!} - \\cdots\\right]$, with $\\operatorname{erf}(0) = 0$ and $\\operatorname{erf}(\\infty) = 1$. Watch for the misprinted $\\frac{2}{\\pi}$ in older handbooks."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "SISC1",
+          "type": "recall",
+          "ask": "If $\\lim_{n \\to \\infty} a_n = 0$, must $\\sum_{n=1}^{\\infty} a_n$ converge? Give one counterexample.",
+          "reveal": "No. $\\lim a_n = 0$ is necessary for convergence, never sufficient. The harmonic series $\\sum_{n=1}^{\\infty} \\frac{1}{n}$ has $a_n \\to 0$ yet diverges to $+\\infty$."
+        },
+        {
+          "id": "SISC2",
+          "type": "recall",
+          "ask": "Why is the geometric series condition $r < 1$ printed in some older review books incomplete?",
+          "reveal": "Convergence requires **$|r| < 1$** ($-1 < r < 1$). Negative ratios such as $r = -1$ (oscillates) and $r = -2$ (terms blow up) satisfy $r < 1$ numerically yet make the series diverge."
+        },
+        {
+          "id": "SISC3",
+          "type": "recall",
+          "ask": "If $\\int_1^{\\infty} f(x)\\,dx = 1$ in the Integral Test, does $\\sum_{n=1}^{\\infty} f(n)$ also equal $1$?",
+          "reveal": "No. The Integral Test only proves whether the series and integral share convergence or divergence; it does not give the sum. For example, $\\int_1^{\\infty} x^{-2}\\,dx = 1$, whereas $\\sum_{n=1}^{\\infty} n^{-2} = \\frac{\\pi^2}{6} \\approx 1.6449$."
+        },
+        {
+          "id": "SISC4",
+          "type": "recall",
+          "ask": "Why do the Ratio Test and Root Test fail on any $p$-series or rational algebraic series?",
+          "reveal": "For $a_n = n^{-p}$, both $\\lim |a_{n+1}/a_n|$ and $\\lim |a_n|^{1/n}$ always equal $1$, which is the inconclusive boundary $L = 1$. Use the $p$-series rule, LCT, or Integral Test instead."
+        },
+        {
+          "id": "SISC5",
+          "type": "recall",
+          "ask": "What does the Riemann Rearrangement Theorem say about reordering terms in an absolutely convergent vs. conditionally convergent series?",
+          "reveal": "Every rearrangement of an **absolutely convergent** series converges to the exact same sum. In contrast, rearranging a **conditionally convergent** series can make it converge to any prescribed real number or diverge."
+        },
+        {
+          "id": "SISC6",
+          "type": "recall",
+          "ask": "When you differentiate or integrate a power series term by term, what happens to the radius of convergence $R$ and the endpoints?",
+          "reveal": "The radius of convergence $R$ stays **exactly the same**, but endpoint convergence can change: differentiating multiplies terms by $n$ (and may lose an endpoint), while integrating divides by $n + 1$ (and may gain an endpoint)."
+        },
+        {
+          "id": "SISC7",
+          "type": "recall",
+          "ask": "In the Alternating Series Error Bound, why is solving $b_N < \\varepsilon$ a trap when finding how many terms $N$ are needed?",
+          "reveal": "Because $|S - S_N| \\le b_{N+1}$ (the **first omitted term**, not the last included term $b_N$). Solving $b_N < \\varepsilon$ instead of $b_{N+1} < \\varepsilon$ overshoots the required term count by one."
+        },
+        {
+          "id": "SISC8",
+          "type": "recall",
+          "ask": "A power series has general term $\\frac{(2x - 6)^n}{n}$. Why is its radius of convergence $R = \\frac{1}{2}$ instead of $1$?",
+          "reveal": "The Ratio Test requires $|2x - 6| < 1$. Factoring out $2$ gives $2|x - 3| < 1 \\iff |x - 3| < \\frac{1}{2}$, so the center is $c = 3$ and the radius is $R = \\frac{1}{2}$."
+        }
+      ]
+    }
+  ]
+}

@@ -2,7 +2,9 @@
 type: drill-set
 generated: drill_to_md
 drill: ppe-diesel-alco
+area: Power and Industrial Plant Engineering (PIPE)
 subject: Power Plant Design with Renewable Energy
+semester: 4th Year - 1st Semester
 topic: "Diesel Power Plants (Agulan L4.0, Capote & Mandawe Ch. 4, ALCO Nos. 1-51, Day 8)"
 companion: "[[Diesel Power Plants]]"
 tags:

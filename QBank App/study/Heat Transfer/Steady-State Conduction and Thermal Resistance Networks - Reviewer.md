@@ -3,6 +3,7 @@ type: reviewer
 area: Power and Industrial Plant Engineering
 subject: Heat Transfer
 topic: "Conduction"
+drill: ht-steady-state-conduction-and-thermal
 board-subject: PIPE
 tags:
   - heat-transfer

@@ -3,6 +3,7 @@ type: reviewer
 area: "Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)"
 subject: Statics of Rigid Bodies
 topic: "Statics: force systems & equilibrium"
+drill: stat-equilibrium-of-rigid-bodies
 board-subject: MESL
 tags:
   - statics-of-rigid-bodies

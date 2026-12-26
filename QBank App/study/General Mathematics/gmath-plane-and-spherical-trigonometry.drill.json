@@ -1,0 +1,726 @@
+{
+  "id": "gmath-plane-and-spherical-trigonometry",
+  "title": "Plane and Spherical Trigonometry",
+  "lesson": "Plane and Spherical Trigonometry",
+  "subject": "General Mathematics",
+  "reviewer": "Plane and Spherical Trigonometry - Reviewer",
+  "solvingGuide": "## Spot it\n- Angle conversions (degrees, radians, grads, artillery mils), complement/supplement algebra, or nautical-mile arc lengths.\n- Quadrant-constrained trig ratios, compound/double/half-angle identities, inverse principal values, or trig equations on $[0, 2\\pi)$.\n- Oblique plane triangles (SSS, SAS, ASA, AAS, ambiguous SSA), Mollweide checks, or two-station elevation/depression surveying.\n- Right spherical triangles ($C = 90^\\circ$ via Napier's rules), oblique spherical triangles with spherical excess $E$, or terrestrial great-circle distance and solar time.\n\n## 3-Minute Steps\n1. Conversions and arcs: apply $\\frac{\\theta^\\circ}{360} = \\frac{\\theta_{\\text{rad}} }{2\\pi} = \\frac{\\theta_{\\text{grad}} }{400} = \\frac{\\theta_{\\text{mil}} }{6400}$; convert $\\theta$ to radians before using $s = r\\theta$ or $A_{\\text{sec}} = \\frac{1}{2}r^2\\theta$.\n2. Ratios and equations: sketch the reference triangle in the stated quadrant (ASTC) to lock signs, apply identities, and substitute every candidate root back into the original equation if you squared both sides.\n3. Plane oblique triangles: use Law of Cosines for SAS/SSS (solve the angle opposite the largest side first) and Law of Sines for ASA/AAS; for SSA with $A < 90^\\circ$, compute $h = b\\sin A$ and test both $B_1$ and $B_2 = 180^\\circ - B_1$ when $h < a < b$.\n4. Two-station surveying: for same-side level-ground stations separated by $d$ with $\\theta_1 > \\theta_2$, use $h = \\frac{d}{\\cot\\theta_2 - \\cot\\theta_1}$ (use $+$ in the denominator for opposite sides).\n5. Right spherical triangles ($C = 90^\\circ$): draw Napier's circle ($c^c, A^c, b, a, B^c$), apply SIN-TAN-AD or SIN-COS-OP, and lock quadrants with species rules ($a \\leftrightarrow A$ same species; $c < 90^\\circ \\implies a, b$ same species).\n6. Oblique spherical and Earth navigation: use $\\cos d = \\sin\\phi_1\\sin\\phi_2 + \\cos\\phi_1\\cos\\phi_2\\cos(\\Delta\\lambda)$ (South latitudes negative), $D_{\\text{nmi}} = 60\\,d^\\circ$, and $\\Delta t = 4\\,\\Delta\\lambda^\\circ\\text{ min}$.\n\n## Traps\n- Never plug degrees or arcminutes directly into $s = r\\theta$; convert to radians first.\n- Board artillery mils use $1\\text{ rev} = 6400\\text{ mils}$ ($90^\\circ = 1600\\text{ mils}$), not milliradians.\n- Never use Law of Sines first on the largest angle of an SSS/SAS triangle, because $\\arcsin$ cannot return an obtuse angle.\n- Check for the second (obtuse) triangle in SSA whenever $A < 90^\\circ$ and $b\\sin A < a < b$.\n- Use $\\tan(E/4)$ in L'Huilier's theorem (not $\\tan(E/2)$), and keep the leading minus sign in the spherical Law of Cosines for angles ($\\cos A = -\\cos B\\cos C + \\sin B\\sin C\\cos a$).\n\n## Sanity check\n- $1^\\circ \\approx 17.778\\text{ mils}$; $1\\text{ nmi} \\approx 1.15\\text{ mi} = 1.852\\text{ km}$; $15^\\circ$ longitude $= 1\\text{ h}$.\n- Plane triangle angles sum to $180^\\circ$ with the largest angle opposite the longest side.\n- Spherical triangle angles satisfy $180^\\circ < A + B + C < 540^\\circ$ and sides satisfy $0^\\circ < a + b + c < 360^\\circ$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "PT1F1",
+          "type": "recall",
+          "ask": "Master angle conversion relation among degrees, radians, gradians, and artillery mils, plus arc length $s$ and sector area $A_{\\text{sec}}$",
+          "reveal": "$$\\frac{\\theta^\\circ}{360^\\circ} = \\frac{\\theta_{\\text{rad}} }{2\\pi} = \\frac{\\theta_{\\text{grad}} }{400} = \\frac{\\theta_{\\text{mil}} }{6400}, \\qquad s = r\\theta_{\\text{rad}}, \\qquad A_{\\text{sec}} = \\frac{1}{2}r^2\\theta_{\\text{rad}}$$ Note $1\\text{ rad} \\approx 57.2958^\\circ \\approx 1018.59\\text{ mils}$ and $1\\text{ mil} = 3.375'$."
+        },
+        {
+          "id": "PT1F2",
+          "type": "recall",
+          "ask": "Three Pythagorean trigonometric identities",
+          "reveal": "$$\\sin^2\\theta + \\cos^2\\theta = 1, \\qquad 1 + \\tan^2\\theta = \\sec^2\\theta, \\qquad 1 + \\cot^2\\theta = \\csc^2\\theta$$"
+        },
+        {
+          "id": "PT1F3",
+          "type": "recall",
+          "ask": "Addition and subtraction identities for $\\sin(\\alpha \\pm \\beta)$, $\\cos(\\alpha \\pm \\beta)$, and $\\tan(\\alpha \\pm \\beta)$",
+          "reveal": "$$\\sin(\\alpha \\pm \\beta) = \\sin\\alpha\\cos\\beta \\pm \\cos\\alpha\\sin\\beta, \\qquad \\cos(\\alpha \\pm \\beta) = \\cos\\alpha\\cos\\beta \\mp \\sin\\alpha\\sin\\beta$$ $$\\tan(\\alpha \\pm \\beta) = \\frac{\\tan\\alpha \\pm \\tan\\beta}{1 \\mp \\tan\\alpha\\tan\\beta}$$"
+        },
+        {
+          "id": "PT1F4",
+          "type": "recall",
+          "ask": "Double-angle identities for $\\sin 2\\theta$, $\\cos 2\\theta$ (all three forms), and $\\tan 2\\theta$",
+          "reveal": "$$\\sin 2\\theta = 2\\sin\\theta\\cos\\theta, \\qquad \\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = 2\\cos^2\\theta - 1 = 1 - 2\\sin^2\\theta, \\qquad \\tan 2\\theta = \\frac{2\\tan\\theta}{1 - \\tan^2\\theta}$$"
+        },
+        {
+          "id": "PT1F5",
+          "type": "recall",
+          "ask": "Half-angle identities for $\\sin(\\theta/2)$, $\\cos(\\theta/2)$, and $\\tan(\\theta/2)$ (including rational forms)",
+          "reveal": "$$\\sin\\frac{\\theta}{2} = \\pm\\sqrt{\\frac{1 - \\cos\\theta}{2}}, \\qquad \\cos\\frac{\\theta}{2} = \\pm\\sqrt{\\frac{1 + \\cos\\theta}{2}}, \\qquad \\tan\\frac{\\theta}{2} = \\frac{\\sin\\theta}{1 + \\cos\\theta} = \\frac{1 - \\cos\\theta}{\\sin\\theta} = \\csc\\theta - \\cot\\theta$$"
+        },
+        {
+          "id": "PT1F6",
+          "type": "recall",
+          "ask": "Triple-angle identities for $\\sin 3\\theta$ and $\\cos 3\\theta$, plus power-reduction identities for $\\sin^2\\theta$ and $\\cos^2\\theta$",
+          "reveal": "$$\\sin 3\\theta = 3\\sin\\theta - 4\\sin^3\\theta, \\qquad \\cos 3\\theta = 4\\cos^3\\theta - 3\\cos\\theta$$ $$\\sin^2\\theta = \\frac{1 - \\cos 2\\theta}{2}, \\qquad \\cos^2\\theta = \\frac{1 + \\cos 2\\theta}{2}$$"
+        },
+        {
+          "id": "PT1F7",
+          "type": "recall",
+          "ask": "Sum-to-product identities for $\\sin\\alpha \\pm \\sin\\beta$ and $\\cos\\alpha \\pm \\cos\\beta$",
+          "reveal": "$$\\sin\\alpha \\pm \\sin\\beta = 2\\sin\\left(\\frac{\\alpha \\pm \\beta}{2}\\right)\\cos\\left(\\frac{\\alpha \\mp \\beta}{2}\\right)$$ $$\\cos\\alpha + \\cos\\beta = 2\\cos\\left(\\frac{\\alpha + \\beta}{2}\\right)\\cos\\left(\\frac{\\alpha - \\beta}{2}\\right), \\qquad \\cos\\alpha - \\cos\\beta = -2\\sin\\left(\\frac{\\alpha + \\beta}{2}\\right)\\sin\\left(\\frac{\\alpha - \\beta}{2}\\right)$$"
+        },
+        {
+          "id": "PT1F8",
+          "type": "recall",
+          "ask": "Inverse trigonometric cofunction identities and the common-to-natural logarithm conversion with modulus $M$",
+          "reveal": "$$\\sin^{-1} x + \\cos^{-1} x = \\frac{\\pi}{2}, \\qquad \\tan^{-1} x + \\cot^{-1} x = \\frac{\\pi}{2}, \\qquad \\sec^{-1} x + \\csc^{-1} x = \\frac{\\pi}{2}$$ $$\\log x = M\\ln x \\quad (M = \\log_{10} e \\approx 0.43429), \\qquad \\ln x = (\\ln 10)\\log x \\approx 2.30259\\log x$$"
+        },
+        {
+          "id": "PT1F9",
+          "type": "recall",
+          "ask": "Plane Law of Sines (with circumradius $R$), Law of Cosines, and Mollweide's two equations",
+          "reveal": "$$\\frac{a}{\\sin A} = \\frac{b}{\\sin B} = \\frac{c}{\\sin C} = 2R, \\qquad a^2 = b^2 + c^2 - 2bc\\cos A$$ $$\\frac{a - b}{c} = \\frac{\\sin\\left(\\frac{A - B}{2}\\right)}{\\cos\\left(\\frac{C}{2}\\right)}, \\qquad \\frac{a + b}{c} = \\frac{\\cos\\left(\\frac{A - B}{2}\\right)}{\\sin\\left(\\frac{C}{2}\\right)}$$"
+        },
+        {
+          "id": "PT1F10",
+          "type": "recall",
+          "ask": "Two-station height formula for a vertical tower observed at angles of elevation $\\theta_1 > \\theta_2$ from two level-ground stations on the same side separated by distance $d$",
+          "reveal": "$$h = \\frac{d}{\\cot\\theta_2 - \\cot\\theta_1} = \\frac{d\\sin\\theta_1\\sin\\theta_2}{\\sin(\\theta_1 - \\theta_2)}$$ For stations on opposite sides of the tower, replace the minus sign in the denominator with a plus sign."
+        },
+        {
+          "id": "PT1F11",
+          "type": "recall",
+          "ask": "Napier's two rules (SIN-TAN-AD and SIN-COS-OP) and the cyclic order of Napier's five-sector circle for a right spherical triangle ($C = 90^\\circ$)",
+          "reveal": "Cyclic order: $(c^c, A^c, b, a, B^c)$ where $X^c = 90^\\circ - X$. $$\\sin(\\text{mid}) = \\tan(\\text{adj}_1)\\tan(\\text{adj}_2), \\qquad \\sin(\\text{mid}) = \\cos(\\text{opp}_1)\\cos(\\text{opp}_2)$$"
+        },
+        {
+          "id": "PT1F12",
+          "type": "recall",
+          "ask": "Oblique spherical Law of Sines, Law of Cosines for sides, and Law of Cosines for angles",
+          "reveal": "$$\\frac{\\sin a}{\\sin A} = \\frac{\\sin b}{\\sin B} = \\frac{\\sin c}{\\sin C}$$ $$\\cos a = \\cos b\\cos c + \\sin b\\sin c\\cos A, \\qquad \\cos A = -\\cos B\\cos C + \\sin B\\sin C\\cos a$$"
+        },
+        {
+          "id": "PT1F13",
+          "type": "recall",
+          "ask": "Spherical excess $E$ (angle sum and L'Huilier's theorem), spherical triangle surface area $A_{\\text{sph}}$, and terrestrial great-circle distance $d$",
+          "reveal": "$$E = A + B + C - 180^\\circ, \\qquad \\tan\\frac{E}{4} = \\sqrt{\\tan\\frac{s}{2}\\tan\\frac{s-a}{2}\\tan\\frac{s-b}{2}\\tan\\frac{s-c}{2}}, \\qquad A_{\\text{sph}} = \\frac{\\pi R^2 E^\\circ}{180^\\circ}$$ $$\\cos d = \\sin\\phi_1\\sin\\phi_2 + \\cos\\phi_1\\cos\\phi_2\\cos(\\Delta\\lambda), \\qquad D_{\\text{nmi}} = 60\\,d^\\circ, \\qquad \\Delta t = 4\\,\\Delta\\lambda^\\circ\\text{ min}$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "PT1P1",
+          "type": "numeric",
+          "vars": {
+            "r1": {
+              "min": 2,
+              "max": 6,
+              "step": 1
+            },
+            "r2": {
+              "min": 3,
+              "max": 9,
+              "step": 1
+            },
+            "r3": {
+              "min": 5,
+              "max": 12,
+              "step": 1
+            }
+          },
+          "calc": {
+            "rsum": "r1 + r2 + r3",
+            "t3_deg": "180*r3/rsum",
+            "t3_rad": "t3_deg*pi/180",
+            "t3_mil": "t3_deg*6400/360"
+          },
+          "ensure": [
+            "r1 < r2",
+            "r2 < r3"
+          ],
+          "stem": "The interior angles of a plane triangle are in the ratio ${{r1}} : {{r2}} : {{r3}}$.",
+          "parts": [
+            {
+              "ask": "Express the largest interior angle in radians.",
+              "hint": "Set $({{r1}} + {{r2}} + {{r3}})x = 180^\\circ$, find the largest angle $\\theta_3 = {{r3}}x$, and multiply by $\\pi/180$.",
+              "work": "$\\theta_3 = 180^\\circ \\cdot \\frac{ {{r3}} }{ {{rsum}} } = {{t3_deg:2}}^\\circ$; $\\;\\theta_{3,\\text{rad}} = {{t3_deg:2}}^\\circ \\cdot \\frac{\\pi}{180^\\circ} = {{t3_rad:4}}\\text{ rad}$",
+              "answers": [
+                {
+                  "label": "theta_3",
+                  "value": "t3_rad",
+                  "unit": "rad",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Express the same largest interior angle in artillery mils ($1\\text{ rev} = 6400\\text{ mils}$).",
+              "hint": "Use $\\theta_{\\text{mil}} = \\theta^\\circ \\cdot \\frac{6400}{360}$.",
+              "work": "$\\theta_{3,\\text{mil}} = {{t3_deg:2}}^\\circ \\cdot \\frac{6400}{360^\\circ} = {{t3_mil:2}}\\text{ mils}$",
+              "answers": [
+                {
+                  "label": "theta_3",
+                  "value": "t3_mil",
+                  "unit": "mils",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PT1P2",
+          "type": "numeric",
+          "vars": {
+            "num": {
+              "min": 6,
+              "max": 17,
+              "step": 1
+            },
+            "den": {
+              "min": 3,
+              "max": 11,
+              "step": 1
+            }
+          },
+          "calc": {
+            "sint": "-den/num",
+            "cost": "sqrt(1 - sint^2)",
+            "tant": "sint/cost",
+            "tan2t": "(2*tant)/(1 - tant^2)"
+          },
+          "ensure": [
+            "num > den + 1",
+            "abs(1 - tant^2) > 0.15"
+          ],
+          "stem": "An angle $\\theta$ lies in Quadrant IV with $\\csc\\theta = -\\dfrac{ {{num}} }{ {{den}} }$.",
+          "parts": [
+            {
+              "ask": "Find $\\tan\\theta$.",
+              "hint": "In Q IV, $\\sin\\theta = -{{den}}/{{num}} < 0$ and $\\cos\\theta = +\\sqrt{1 - \\sin^2\\theta} > 0$.",
+              "work": "$\\sin\\theta = {{sint:4}}$, $\\;\\cos\\theta = \\sqrt{1 - ({{sint:4}})^2} = {{cost:4}}$, $\\;\\tan\\theta = \\frac{\\sin\\theta}{\\cos\\theta} = {{tant:4}}$",
+              "answers": [
+                {
+                  "label": "tan(theta)",
+                  "value": "tant",
+                  "unit": "",
+                  "dp": 4,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Compute $\\tan 2\\theta$.",
+              "hint": "Use the double-angle tangent identity $\\tan 2\\theta = \\frac{2\\tan\\theta}{1 - \\tan^2\\theta}$.",
+              "work": "$\\tan 2\\theta = \\frac{2({{tant:4}})}{1 - ({{tant:4}})^2} = {{tan2t:4}}$",
+              "answers": [
+                {
+                  "label": "tan(2*theta)",
+                  "value": "tan2t",
+                  "unit": "",
+                  "dp": 4,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PT1P3",
+          "type": "numeric",
+          "vars": {
+            "b": {
+              "min": 180,
+              "max": 400,
+              "step": 20
+            },
+            "a": {
+              "min": 100,
+              "max": 260,
+              "step": 10
+            },
+            "A": {
+              "min": 20,
+              "max": 38,
+              "step": 2
+            }
+          },
+          "calc": {
+            "h": "b*sind(A)",
+            "sinB": "b*sind(A)/a",
+            "B1": "asin(sinB)*180/pi",
+            "B2": "180 - B1",
+            "C1": "180 - A - B1",
+            "C2": "180 - A - B2",
+            "c1": "a*sind(C1)/sind(A)",
+            "c2": "a*sind(C2)/sind(A)"
+          },
+          "ensure": [
+            "a > h + 8",
+            "a < b - 20",
+            "sinB < 0.96",
+            "C2 > 8"
+          ],
+          "stem": "Two sides of an oblique triangle are $b = {{b}}\\text{ m}$ and $a = {{a}}\\text{ m}$, and the angle opposite side $a$ is $A = {{A}}^\\circ$. Because $b\\sin A < a < b$, two distinct triangles exist.",
+          "parts": [
+            {
+              "ask": "Find the longer possible length $c_1$ of the third side (corresponding to acute angle $B_1$) in meters.",
+              "hint": "Solve $B_1 = \\arcsin\\left(\\frac{b\\sin A}{a}\\right)$, then $C_1 = 180^\\circ - A - B_1$ and $c_1 = \\frac{a\\sin C_1}{\\sin A}$.",
+              "work": "$\\sin B = \\frac{ {{b}}\\sin {{A}}^\\circ}{ {{a}} } = {{sinB:5}} \\implies B_1 = {{B1:2}}^\\circ$, $\\;C_1 = {{C1:2}}^\\circ$, $\\;c_1 = \\frac{ {{a}}\\sin {{C1:2}}^\\circ}{\\sin {{A}}^\\circ} = {{c1:2}}\\text{ m}$",
+              "answers": [
+                {
+                  "label": "c_1",
+                  "value": "c1",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the shorter possible length $c_2$ of the third side (corresponding to obtuse angle $B_2 = 180^\\circ - B_1$) in meters.",
+              "hint": "Set $B_2 = 180^\\circ - B_1$, find $C_2 = 180^\\circ - A - B_2$, and apply $c_2 = \\frac{a\\sin C_2}{\\sin A}$.",
+              "work": "$B_2 = 180^\\circ - {{B1:2}}^\\circ = {{B2:2}}^\\circ$, $\\;C_2 = {{C2:2}}^\\circ$, $\\;c_2 = \\frac{ {{a}}\\sin {{C2:2}}^\\circ}{\\sin {{A}}^\\circ} = {{c2:2}}\\text{ m}$",
+              "answers": [
+                {
+                  "label": "c_2",
+                  "value": "c2",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PT1P4",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "min": 5,
+              "max": 14,
+              "step": 1
+            },
+            "b": {
+              "min": 8,
+              "max": 20,
+              "step": 1
+            },
+            "C": {
+              "min": 24,
+              "max": 70,
+              "step": 2
+            }
+          },
+          "calc": {
+            "c": "sqrt(a^2 + b^2 - 2*a*b*cosd(C))",
+            "cosB": "(a^2 + c^2 - b^2)/(2*a*c)",
+            "B": "acos(cosB)*180/pi",
+            "A": "180 - B - C"
+          },
+          "ensure": [
+            "b > a + 1",
+            "c > 2",
+            "abs(cosB) < 0.99"
+          ],
+          "stem": "An oblique triangle has sides $a = {{a}}\\text{ cm}$ and $b = {{b}}\\text{ cm}$ with included angle $C = {{C}}^\\circ$.",
+          "parts": [
+            {
+              "ask": "Find the third side $c$ in cm.",
+              "hint": "Apply the Law of Cosines: $c = \\sqrt{a^2 + b^2 - 2ab\\cos C}$.",
+              "work": "$c = \\sqrt{ {{a}}^2 + {{b}}^2 - 2({{a}})({{b}})\\cos {{C}}^\\circ} = {{c:2}}\\text{ cm}$",
+              "answers": [
+                {
+                  "label": "c",
+                  "value": "c",
+                  "unit": "cm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find angle $B$ (opposite the longer given side $b$) in degrees.",
+              "hint": "Use the Law of Cosines $\\cos B = \\frac{a^2 + c^2 - b^2}{2ac}$ so an obtuse angle is caught cleanly.",
+              "work": "$\\cos B = \\frac{ {{a}}^2 + ({{c:4}})^2 - {{b}}^2}{2({{a}})({{c:4}})} = {{cosB:5}} \\implies B = {{B:2}}^\\circ$",
+              "answers": [
+                {
+                  "label": "B",
+                  "value": "B",
+                  "unit": "deg",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PT1P5",
+          "type": "numeric",
+          "vars": {
+            "d": {
+              "min": 15,
+              "max": 60,
+              "step": 3
+            },
+            "t1": {
+              "min": 34,
+              "max": 58,
+              "step": 1
+            },
+            "t2": {
+              "min": 18,
+              "max": 32,
+              "step": 1
+            }
+          },
+          "calc": {
+            "cot1": "1/tand(t1)",
+            "cot2": "1/tand(t2)",
+            "h": "d/(cot2 - cot1)",
+            "x": "h*cot1"
+          },
+          "ensure": [
+            "t1 > t2 + 8",
+            "h > 10",
+            "h < 200"
+          ],
+          "stem": "From a level-ground station $A$, the angle of elevation to the top of a vertical flagpole is $\\theta_1 = {{t1}}^\\circ$. Walking $d = {{d}}\\text{ m}$ directly away from the base along level ground to station $C$ lowers the angle of elevation to $\\theta_2 = {{t2}}^\\circ$.",
+          "parts": [
+            {
+              "ask": "Find the height $h$ of the flagpole in meters.",
+              "hint": "Use the two-station cotangent difference $h = \\frac{d}{\\cot\\theta_2 - \\cot\\theta_1}$.",
+              "work": "$h = \\frac{ {{d}} }{\\cot {{t2}}^\\circ - \\cot {{t1}}^\\circ} = \\frac{ {{d}} }{ {{cot2:4}} - {{cot1:4}} } = {{h:2}}\\text{ m}$",
+              "answers": [
+                {
+                  "label": "h",
+                  "value": "h",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the horizontal distance $x$ from the closer station $A$ to the base of the flagpole in meters.",
+              "hint": "Use $x = h\\cot\\theta_1 = h/\\tan\\theta_1$.",
+              "work": "$x = ({{h:2}})\\cot {{t1}}^\\circ = {{x:2}}\\text{ m}$",
+              "answers": [
+                {
+                  "label": "x",
+                  "value": "x",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PT1P6",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "min": 26,
+              "max": 64,
+              "step": 2
+            },
+            "c": {
+              "min": 46,
+              "max": 84,
+              "step": 2
+            }
+          },
+          "calc": {
+            "cosb": "cosd(c)/cosd(a)",
+            "b": "acos(cosb)*180/pi",
+            "sinA": "sind(a)/sind(c)",
+            "A": "asin(sinA)*180/pi",
+            "cosB": "tand(a)/tand(c)",
+            "B": "acos(cosB)*180/pi"
+          },
+          "ensure": [
+            "c > a + 8",
+            "cosb > 0.05",
+            "cosb < 0.98"
+          ],
+          "stem": "A right spherical triangle $ABC$ ($C = 90^\\circ$) has leg $a = {{a}}^\\circ$ and hypotenuse $c = {{c}}^\\circ$.",
+          "parts": [
+            {
+              "ask": "Use Napier's rules to find leg $b$ in degrees.",
+              "hint": "With middle part $c^c$ and opposite parts $a, b$: $\\cos c = \\cos a\\cos b$.",
+              "work": "$\\cos b = \\frac{\\cos {{c}}^\\circ}{\\cos {{a}}^\\circ} = {{cosb:5}} \\implies b = {{b:2}}^\\circ$",
+              "answers": [
+                {
+                  "label": "b",
+                  "value": "b",
+                  "unit": "deg",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find interior angles $A$ and $B$ in degrees.",
+              "hint": "Use $\\sin a = \\sin c\\sin A$ ($A$ same species as $a$) and $\\cos B = \\cot c\\tan a = \\frac{\\tan a}{\\tan c}$.",
+              "work": "$\\sin A = \\frac{\\sin {{a}}^\\circ}{\\sin {{c}}^\\circ} = {{sinA:5}} \\implies A = {{A:2}}^\\circ$; $\\;\\cos B = \\frac{\\tan {{a}}^\\circ}{\\tan {{c}}^\\circ} = {{cosB:5}} \\implies B = {{B:2}}^\\circ$",
+              "answers": [
+                {
+                  "label": "A",
+                  "value": "A",
+                  "unit": "deg",
+                  "dp": 2
+                },
+                {
+                  "label": "B",
+                  "value": "B",
+                  "unit": "deg",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PT1P7",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "min": 72,
+              "max": 128,
+              "step": 2
+            },
+            "c": {
+              "min": 32,
+              "max": 74,
+              "step": 2
+            },
+            "B": {
+              "min": 64,
+              "max": 134,
+              "step": 2
+            }
+          },
+          "calc": {
+            "cosb": "cosd(a)*cosd(c) + sind(a)*sind(c)*cosd(B)",
+            "b": "acos(cosb)*180/pi",
+            "cosA": "(cosd(a) - cosb*cosd(c))/(sind(b)*sind(c))",
+            "A": "acos(cosA)*180/pi",
+            "cosC": "(cosd(c) - cosd(a)*cosb)/(sind(a)*sind(b))",
+            "C": "acos(cosC)*180/pi",
+            "E": "A + B + C - 180"
+          },
+          "ensure": [
+            "abs(cosb) < 0.96",
+            "abs(cosA) < 0.98",
+            "abs(cosC) < 0.98",
+            "E > 8",
+            "E < 220"
+          ],
+          "stem": "In an oblique spherical triangle $ABC$, sides $a = {{a}}^\\circ$ and $c = {{c}}^\\circ$ include angle $B = {{B}}^\\circ$.",
+          "parts": [
+            {
+              "ask": "Find side $b$ in degrees.",
+              "hint": "Apply the spherical Law of Cosines for sides: $\\cos b = \\cos a\\cos c + \\sin a\\sin c\\cos B$.",
+              "work": "$\\cos b = \\cos {{a}}^\\circ\\cos {{c}}^\\circ + \\sin {{a}}^\\circ\\sin {{c}}^\\circ\\cos {{B}}^\\circ = {{cosb:5}} \\implies b = {{b:2}}^\\circ$",
+              "answers": [
+                {
+                  "label": "b",
+                  "value": "b",
+                  "unit": "deg",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the spherical excess $E$ of the triangle in degrees.",
+              "hint": "Solve $\\cos A = \\frac{\\cos a - \\cos b\\cos c}{\\sin b\\sin c}$ and $\\cos C = \\frac{\\cos c - \\cos a\\cos b}{\\sin a\\sin b}$, then $E = A + B + C - 180^\\circ$.",
+              "work": "$A = {{A:2}}^\\circ$, $\\;C = {{C:2}}^\\circ$, $\\;E = {{A:2}}^\\circ + {{B}}^\\circ + {{C:2}}^\\circ - 180^\\circ = {{E:2}}^\\circ$",
+              "answers": [
+                {
+                  "label": "E",
+                  "value": "E",
+                  "unit": "deg",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PT1P8",
+          "type": "numeric",
+          "vars": {
+            "phi1": {
+              "min": 8,
+              "max": 24,
+              "step": 0.5
+            },
+            "lam1": {
+              "min": 102,
+              "max": 128,
+              "step": 1
+            },
+            "phi2": {
+              "min": 28,
+              "max": 52,
+              "step": 0.5
+            },
+            "lam2": {
+              "min": 134,
+              "max": 164,
+              "step": 1
+            }
+          },
+          "calc": {
+            "dlam": "lam2 - lam1",
+            "dt_min": "4*dlam",
+            "cosd_gc": "sind(phi1)*sind(phi2) + cosd(phi1)*cosd(phi2)*cosd(dlam)",
+            "d_deg": "acos(cosd_gc)*180/pi",
+            "D_nmi": "60*d_deg",
+            "D_km": "1.852*D_nmi"
+          },
+          "ensure": [
+            "dlam >= 8",
+            "cosd_gc > -0.95",
+            "cosd_gc < 0.98",
+            "D_nmi > 400"
+          ],
+          "stem": "City 1 is at latitude ${{phi1:1}}^\\circ\\text{ N}$, longitude ${{lam1}}^\\circ\\text{ E}$, and City 2 is at latitude ${{phi2:1}}^\\circ\\text{ N}$, longitude ${{lam2}}^\\circ\\text{ E}$. Model Earth as a sphere with $1'\\text{ arc} = 1\\text{ nmi} = 1.852\\text{ km}$.",
+          "parts": [
+            {
+              "ask": "Find the local solar time difference between the two cities in minutes.",
+              "hint": "Both longitudes are East, so $\\Delta\\lambda = \\lambda_2 - \\lambda_1$ and $\\Delta t = 4\\,\\Delta\\lambda^\\circ\\text{ min}$.",
+              "work": "$\\Delta\\lambda = {{lam2}}^\\circ - {{lam1}}^\\circ = {{dlam}}^\\circ$; $\\;\\Delta t = 4({{dlam}}) = {{dt_min:1}}\\text{ min}$",
+              "answers": [
+                {
+                  "label": "Delta t",
+                  "value": "dt_min",
+                  "unit": "min",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the shortest great-circle distance between the cities in nautical miles (nmi) and kilometers (km).",
+              "hint": "Compute $\\cos d = \\sin\\phi_1\\sin\\phi_2 + \\cos\\phi_1\\cos\\phi_2\\cos(\\Delta\\lambda)$, then $D_{\\text{nmi}} = 60\\,d^\\circ$ and $D_{\\text{km}} = 1.852\\,D_{\\text{nmi}}$.",
+              "work": "$\\cos d = {{cosd_gc:5}} \\implies d = {{d_deg:4}}^\\circ$; $\\;D = 60({{d_deg:4}}) = {{D_nmi:1}}\\text{ nmi} = {{D_km:1}}\\text{ km}$",
+              "answers": [
+                {
+                  "label": "D",
+                  "value": "D_nmi",
+                  "unit": "nmi",
+                  "dp": 1
+                },
+                {
+                  "label": "D",
+                  "value": "D_km",
+                  "unit": "km",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "PT1T1",
+          "type": "recall",
+          "ask": "Artillery mil (board convention) vs. gradian (gon)",
+          "reveal": "An artillery mil is $1/6400$ of a revolution ($90^\\circ = 1600\\text{ mils}$, $1\\text{ mil} = 3.375'$). A gradian (gon) is $1/400$ of a revolution ($90^\\circ = 100\\text{ grad}$)."
+        },
+        {
+          "id": "PT1T2",
+          "type": "recall",
+          "ask": "Nautical mile (nmi)",
+          "reveal": "The arc length along a great circle of Earth subtended by $1'$ ($1/60^\\circ$) of central angle, equal to $1852\\text{ m}$ ($\\approx 1.15\\text{ statute miles}$)."
+        },
+        {
+          "id": "PT1T3",
+          "type": "recall",
+          "ask": "Reflex angle vs. oblique angle",
+          "reveal": "A reflex angle satisfies $180^\\circ < \\theta < 360^\\circ$. An oblique angle is any angle that is not a multiple of $90^\\circ$ (neither right nor straight), so acute, obtuse, and reflex angles are oblique."
+        },
+        {
+          "id": "PT1T4",
+          "type": "recall",
+          "ask": "Complementary, supplementary, and explementary (conjugate) angles",
+          "reveal": "Two angles are complementary if they sum to $90^\\circ$, supplementary if they sum to $180^\\circ$, and explementary (conjugate) if they sum to $360^\\circ$."
+        },
+        {
+          "id": "PT1T5",
+          "type": "recall",
+          "ask": "Angle of elevation and angle of depression",
+          "reveal": "Vertical angles measured from the horizontal line of sight at eye level: above the horizontal for elevation, and below the horizontal for depression."
+        },
+        {
+          "id": "PT1T6",
+          "type": "recall",
+          "ask": "Great circle and spherical triangle",
+          "reveal": "A great circle is the intersection of a sphere with a plane through its center (giving the shortest surface path). A spherical triangle is bounded by three great-circle arcs ($a, b, c < 180^\\circ$)."
+        },
+        {
+          "id": "PT1T7",
+          "type": "recall",
+          "ask": "Spherical excess ($E$) and spherical defect ($D$)",
+          "reveal": "Spherical excess $E = A + B + C - 180^\\circ$ measures how much the interior angle sum exceeds $180^\\circ$ (proportional to area). Spherical defect $D = 360^\\circ - (a + b + c)$ measures how much the side sum falls short of $360^\\circ$."
+        },
+        {
+          "id": "PT1T8",
+          "type": "recall",
+          "ask": "Quadrantal, birectangular, and trirectangular spherical triangles",
+          "reveal": "Quadrantal has at least one side $= 90^\\circ$; birectangular has two angles $= 90^\\circ$; trirectangular has all three angles $= 90^\\circ$ (and all three sides $= 90^\\circ$, covering $1/8$ of the sphere)."
+        },
+        {
+          "id": "PT1T9",
+          "type": "recall",
+          "ask": "Same species (spherical trigonometry)",
+          "reveal": "Two spherical parts (angles or sides) are of the same species when they lie in the same quadrant: both in $(0^\\circ, 90^\\circ)$ or both in $(90^\\circ, 180^\\circ)$."
+        },
+        {
+          "id": "PT1T10",
+          "type": "recall",
+          "ask": "Colatitude ($\\psi$) and colure",
+          "reveal": "Colatitude is the angular distance from the North Pole, $\\psi = 90^\\circ - \\phi$ (with North latitude positive and South negative). A colure is either of the two celestial great circles through the poles at right angles (equinoctial and solstitial colures)."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "PT1C1",
+          "type": "recall",
+          "ask": "Why must $\\theta$ be in radians for $s = r\\theta$, whereas $\\theta$ in degrees works inside $\\sin\\theta$?",
+          "reveal": "Trig functions return dimensionless side ratios independent of angular unit when calculator mode matches, whereas $s = r\\theta$ comes directly from the geometric definition of a radian ($\\theta_{\\text{rad}} = s/r$). Plugging degrees into $r\\theta$ overstates the arc by $180/\\pi \\approx 57.3$."
+        },
+        {
+          "id": "PT1C2",
+          "type": "recall",
+          "ask": "Why can squaring both sides of a trig equation like $2\\sin\\theta - \\cos\\theta = 1$ create extraneous roots?",
+          "reveal": "Squaring $\\cos\\theta = 2\\sin\\theta - 1$ also admits all solutions of the negated equation $\\cos\\theta = -(2\\sin\\theta - 1)$. Every candidate root obtained after squaring must be checked in the original unsquared equation."
+        },
+        {
+          "id": "PT1C3",
+          "type": "recall",
+          "ask": "What are the principal value ranges and negative-argument identities of $\\sin^{-1}(-x)$ vs. $\\cos^{-1}(-x)$?",
+          "reveal": "$\\sin^{-1} x \\in [-\\pi/2, \\pi/2]$ is odd, so $\\sin^{-1}(-x) = -\\sin^{-1} x$. $\\cos^{-1} x \\in [0, \\pi]$ maps negative inputs to Quadrant II, so $\\cos^{-1}(-x) = \\pi - \\cos^{-1} x$."
+        },
+        {
+          "id": "PT1C4",
+          "type": "recall",
+          "ask": "In an SSA triangle with $A < 90^\\circ$, when do 0, 1, or 2 triangles exist?",
+          "reveal": "Compute $h = b\\sin A$: $0$ triangles if $a < h$; $1$ right triangle if $a = h$; $2$ triangles if $h < a < b$; and $1$ triangle if $a \\ge b$ (because $B_2 = 180^\\circ - B_1$ gives $A + B_2 \\ge 180^\\circ$)."
+        },
+        {
+          "id": "PT1C5",
+          "type": "recall",
+          "ask": "In an SSS plane triangle, why should you solve for the angle opposite the largest side first using the Law of Cosines?",
+          "reveal": "Only the largest side can face an obtuse angle, and $\\arccos$ uniquely distinguishes acute ($\\cos > 0$) from obtuse ($\\cos < 0$). Using Law of Sines first on the largest side risks missing an obtuse angle because $\\arcsin$ only returns acute values."
+        },
+        {
+          "id": "PT1C6",
+          "type": "recall",
+          "ask": "What are the bounds on the angle sum $A + B + C$ and side sum $a + b + c$ of a spherical triangle?",
+          "reveal": "Interior angles satisfy $180^\\circ < A + B + C < 540^\\circ$, and sides satisfy $0^\\circ < a + b + c < 360^\\circ$."
+        },
+        {
+          "id": "PT1C7",
+          "type": "recall",
+          "ask": "In a right spherical triangle ($C = 90^\\circ$), how do the species rules determine quadrants when $c < 90^\\circ$ vs. $c > 90^\\circ$?",
+          "reveal": "Each leg and its opposite angle are always of the same species ($a \\leftrightarrow A$, $b \\leftrightarrow B$). From $\\cos c = \\cos a\\cos b$, legs $a$ and $b$ are of the same species when $c < 90^\\circ$ and of opposite species when $c > 90^\\circ$."
+        },
+        {
+          "id": "PT1C8",
+          "type": "recall",
+          "ask": "Why is the great-circle path between two cities shorter than following a parallel of latitude (other than the Equator)?",
+          "reveal": "On a sphere, the geodesic (shortest surface path) is always the minor arc of the great circle (radius $R$) through both points. Non-equatorial parallels of latitude are small circles with smaller radii of curvature, bending further away from the straight chord through Earth."
+        }
+      ]
+    }
+  ]
+}

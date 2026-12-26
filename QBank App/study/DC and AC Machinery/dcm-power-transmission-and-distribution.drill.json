@@ -1,0 +1,734 @@
+{
+  "id": "dcm-power-transmission-and-distribution",
+  "title": "Power transmission & distribution",
+  "lesson": "Power transmission & distribution",
+  "subject": "DC and AC Machinery",
+  "reviewer": "Power transmission & distribution - Reviewer",
+  "solvingGuide": "## Spot it\n- Short 3-phase line: given $P$, $V_{L,R}$, lagging/leading $\\cos\\phi_R$, and per-phase $R, X_L$.\n- Corona: given diameter $d$, spacing $D$, temp $t$, pressure $b$, and surface factor $m_0$ or $m_v$.\n- Suspension string: given number of discs $n$, line voltage $V_L$, and ratio $k = C_m/C_s$ or $m = C_s/C_m$.\n- Overhead sag: given span $L$, weight $w$, working tension $T$ (or $\\sigma_{\\text{ult}}/\\text{FS}$), wind/ice load, or unequal tower heights $h_1, h_2$.\n- Cable or DC distributor: given cable radii $r_1, r_2$ and $V$, or uniform 2-wire DC distributor $l, i, r_{\\text{single}}$.\n\n## 3-Minute Steps\n1. Convert 3-phase line voltages to line-to-neutral phase voltage $V_{\\text{ph}} = V_L/\\sqrt{3}$ before computing short-line drop, corona $V_c$, or insulator string voltage.\n2. For short lines, compute $I = P/(\\sqrt{3}V_{L,R}\\cos\\phi_R)$, $V_S$ from phasor sum $\\mathbf{V}_R + \\mathbf{I}(R+jX_L)$, $\\%\\text{Reg} = (V_S - V_R)/V_R \\times 100\\%$, and $\\eta = P/(P + 3I^2R)\\times 100\\%$.\n3. For corona, halve $d$ to radius $r$ in cm, compute $\\delta = 3.92b/(273+t)$ and $V_c = 21.1 m_0 \\delta r \\ln(D/r)$, then apply Peek's loss (times 3 for 3-phase) only if $V_{\\text{ph}} > V_c$.\n4. For insulator strings, set $m = C_s/C_m = 1/k$, build disc ratios $c_1=1, c_2=1+m, c_3=1+3m+m^2, c_4=1+6m+5m^2+m^3$, and evaluate $\\eta_{\\text{string}} = (\\sum c_i)/(n c_n)\\times 100\\%$.\n5. For sag, combine vertical $(w+w_i)$ and horizontal $w_w$ vectorially into $w_t$, use $d_{\\text{slant}} = w_t L^2/(8T)$ and $d_v = d_{\\text{slant}}(w+w_i)/w_t$; for unequal towers use $x_1 = L/2 - Th/(wL)$ and $d_1 = wx_1^2/(2T)$.\n6. For uniform 2-wire DC distributors, double single-wire resistance to get $R_{\\text{loop}}$, then apply $\\Delta V = \\frac{1}{2}IR_{\\text{loop}}$ (one end) or $\\frac{1}{8}IR_{\\text{loop}}$ (both ends).\n\n## Traps\n- Using full span $L$ in $wl^2/(2T)$ instead of $wL^2/(8T)$ causes a 4x error.\n- Plugging conductor diameter $d$ instead of radius $r = d/2$ into $V_c$ doubles the critical voltage.\n- Forgetting to divide $V_L$ by $\\sqrt{3}$ for per-phase drops, corona, or insulator strings.\n- Adding wind and ice loads algebraically instead of vectorially, or reporting slant sag instead of vertical sag for ground clearance.\n- Forgetting the factor of 2 for go-and-return loop resistance in a 2-wire DC distributor, or forgetting the factor of 3 in 3-phase line loss and Peek's corona loss.\n\n## Sanity check\n- Short-line efficiency is typically 90% to 98%; regulation is positive for lagging PF and can turn negative for leading PF.\n- Air density $\\delta$ sits near 0.85 to 1.05; $\\ln(D/r)$ is typically 5 to 7.\n- AC string efficiency is always strictly below 100% (typically 70% to 90% for 3 to 5 discs).\n- Practical overhead sag is roughly 1% to 5% of span $L$; feeding a uniform DC distributor from both ends always gives exactly 1/4 the drop of a single-end feed.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "PTDF1",
+          "type": "recall",
+          "ask": "Three-phase line current $I$ and conductor copper volume scaling with $V_L$ and $\\cos\\phi$ under (a) fixed percentage power loss and (b) fixed current density",
+          "reveal": "$$I = \\frac{P}{\\sqrt{3}\\,V_L\\cos\\phi}$$ Fixed percentage power loss: $\\mathcal{V} \\propto \\frac{1}{V_L^2\\cos^2\\phi}$ (doubling $V_L$ saves 75% copper). Fixed current density: $\\mathcal{V} \\propto \\frac{1}{V_L\\cos\\phi}$ (doubling $V_L$ saves 50% copper)."
+        },
+        {
+          "id": "PTDF2",
+          "type": "recall",
+          "ask": "Kelvin's law optimum conductor area $A_{\\text{opt}}$ and economical target power factor $\\cos\\phi_{2,\\text{opt}}$",
+          "reveal": "$$A_{\\text{opt}} = \\sqrt{\\frac{C_2}{C_1}}, \\qquad \\sin\\phi_{2,\\text{opt}} = \\frac{C}{A}, \\qquad \\cos\\phi_{2,\\text{opt}} = \\sqrt{1 - \\left(\\frac{C}{A}\\right)^2}$$ where $C_1 A$ is annual capital charge, $C_2/A$ is annual $I^2R$ loss cost, $A$ is demand tariff per kVA-yr, and $C$ is capacitor cost per kVAR-yr."
+        },
+        {
+          "id": "PTDF3",
+          "type": "recall",
+          "ask": "Three-phase overhead line inductance $L$ and capacitance $C$ per phase per meter (with GMD $D_{\\text{eq}}$ and solid-wire GMR $r'$)",
+          "reveal": "$$L = 2\\times 10^{-7}\\ln\\left(\\frac{D_{\\text{eq}}}{r'}\\right)\\ \\text{H/m}, \\qquad C = \\frac{2\\pi\\varepsilon_0}{\\ln(D_{\\text{eq}}/r)} = \\frac{0.0556\\times 10^{-9}}{\\ln(D_{\\text{eq}}/r)}\\ \\text{F/m}$$ where $D_{\\text{eq}} = \\sqrt[3]{D_{12}D_{23}D_{31}}$ and $r' = 0.7788\\,r$ (use $r'$ for $L$, actual outer radius $r$ for $C$)."
+        },
+        {
+          "id": "PTDF4",
+          "type": "recall",
+          "ask": "Short transmission line sending-end phase voltage (exact phasor and approximate lagging/leading forms)",
+          "reveal": "$$\\mathbf{V}_S = \\mathbf{V}_R + \\mathbf{I}(R + jX_L), \\qquad V_S \\approx V_R + I(R\\cos\\phi_R \\pm X_L\\sin\\phi_R)$$ Use $+$ for lagging PF and $-$ for leading PF, with $V_R = V_{L,R}/\\sqrt{3}$ per phase."
+        },
+        {
+          "id": "PTDF5",
+          "type": "recall",
+          "ask": "Transmission line percentage voltage regulation and three-phase transmission efficiency",
+          "reveal": "$$\\text{\\%Reg} = \\frac{V_{R0} - V_R}{V_R}\\times 100\\%, \\qquad \\eta_{\\text{tx}} = \\frac{P_R}{P_R + 3I^2R}\\times 100\\%$$ where $V_{R0} = V_S$ for a short line and $V_{R0} = V_S/|A|$ for a medium or long line."
+        },
+        {
+          "id": "PTDF6",
+          "type": "recall",
+          "ask": "Generalized two-port $ABCD$ transmission equations, reciprocity relation, and approximate no-load Ferranti voltage rise",
+          "reveal": "$$\\mathbf{V}_S = A\\mathbf{V}_R + B\\mathbf{I}_R, \\qquad \\mathbf{I}_S = C\\mathbf{V}_R + D\\mathbf{I}_R, \\qquad AD - BC = 1$$ For a symmetrical line $A = D$. Approximate no-load Ferranti rise: $\\Delta V = V_R - V_S \\approx \\frac{1}{2}\\omega^2 L C l^2 V_S$."
+        },
+        {
+          "id": "PTDF7",
+          "type": "recall",
+          "ask": "Air density factor $\\delta$ and corona disruptive critical voltage $V_c$ per phase",
+          "reveal": "$$\\delta = \\frac{3.92\\,b}{273 + t}, \\qquad V_c = 21.1\\,m_0\\delta r \\ln\\left(\\frac{D}{r}\\right)\\ \\text{kV}_{\\text{rms}}/\\text{phase}$$ with $b$ in cm Hg, $t$ in $^\\circ\\text{C}$, and conductor radius $r$ and spacing $D$ in cm (foul weather: $V_{c,\\text{foul}} \\approx 0.80\\,V_c$)."
+        },
+        {
+          "id": "PTDF8",
+          "type": "recall",
+          "ask": "Corona visual critical voltage $V_v$ and Peek's corona power loss $P_c$ per phase",
+          "reveal": "$$V_v = 21.1\\,m_v\\delta r\\left(1 + \\frac{0.3}{\\sqrt{\\delta r}}\\right)\\ln\\left(\\frac{D}{r}\\right)\\ \\text{kV}_{\\text{rms}}/\\text{phase}$$ $$P_c = \\frac{241}{\\delta}(f + 25)\\sqrt{\\frac{r}{D}}(V - V_c)^2\\times 10^{-5}\\ \\text{kW/km/phase}$$ Multiply $P_c$ by 3 for total three-phase corona loss."
+        },
+        {
+          "id": "PTDF9",
+          "type": "recall",
+          "ask": "Suspension insulator string efficiency and recursive disc voltages $V_2, V_3, V_4$ in terms of $V_1$ and $m = C_s/C_m$",
+          "reveal": "$$\\eta_{\\text{string}} = \\frac{V}{n\\,V_n}\\times 100\\%$$ $$V_2 = V_1(1 + m), \\quad V_3 = V_1(1 + 3m + m^2), \\quad V_4 = V_1(1 + 6m + 5m^2 + m^3)$$ where $V = V_L/\\sqrt{3}$ is total phase voltage and $V_n$ is the voltage across the bottom disc nearest the live line."
+        },
+        {
+          "id": "PTDF10",
+          "type": "recall",
+          "ask": "Level-span parabolic sag $d$ and unequal-level support lowest-point distance $x_1$ and sag $d_1$",
+          "reveal": "Level span ($L$ full span, $l = L/2$): $$d = \\frac{wL^2}{8T} = \\frac{wl^2}{2T}$$ Unequal supports (height difference $h = h_2 - h_1$): $$x_1 = \\frac{L}{2} - \\frac{Th}{wL}, \\qquad x_2 = \\frac{L}{2} + \\frac{Th}{wL}, \\qquad d_1 = \\frac{wx_1^2}{2T}$$"
+        },
+        {
+          "id": "PTDF11",
+          "type": "recall",
+          "ask": "Ice weight $w_i$, wind load $w_w$, resultant load $w_t$, slant sag, and vertical sag for an overhead conductor",
+          "reveal": "$$w_i = \\rho_i \\pi t_i(D_c + t_i), \\qquad w_w = p_w(D_c + 2t_i), \\qquad w_t = \\sqrt{(w + w_i)^2 + w_w^2}$$ $$d_{\\text{slant}} = \\frac{w_t L^2}{8T}, \\qquad d_v = d_{\\text{slant}}\\cos\\theta = \\frac{(w + w_i)L^2}{8T}$$"
+        },
+        {
+          "id": "PTDF12",
+          "type": "recall",
+          "ask": "Single-core cable insulation resistance $R_{\\text{ins}}$, maximum radial stress $g_{\\max}$, optimum ratio, 3-core belted $C_n$, and uniform 2-wire DC distributor max drops",
+          "reveal": "Cable: $$R_{\\text{ins}} = \\frac{\\rho}{2\\pi l}\\ln\\left(\\frac{r_2}{r_1}\\right), \\qquad g_{\\max} = \\frac{V}{r_1\\ln(r_2/r_1)}, \\qquad \\left(\\frac{r_2}{r_1}\\right)_{\\text{opt}} = e, \\qquad C_n = C_s + 3C_1$$ Uniform 2-wire DC distributor: $\\Delta V_{\\text{one end}} = \\frac{1}{2}IR_{\\text{loop}}$ and $\\Delta V_{\\text{both ends}} = \\frac{1}{8}IR_{\\text{loop}}$."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "PTDP1",
+          "type": "numeric",
+          "vars": {
+            "V1": {
+              "pick": [
+                110,
+                120,
+                220,
+                230,
+                240,
+                250
+              ]
+            },
+            "V2": {
+              "min": 300,
+              "max": 660,
+              "step": 20
+            }
+          },
+          "calc": {
+            "saveJ": "(1 - V1 / V2) * 100",
+            "saveLoss": "(1 - (V1 / V2)^2) * 100"
+          },
+          "ensure": [
+            "V2 > V1 * 1.25",
+            "V2 < V1 * 3.5"
+          ],
+          "stem": "A DC 2-wire feeder transmits a constant power $P$ over a fixed distance $l$. The sending-end voltage is raised from {{V1}} V to {{V2}} V.",
+          "parts": [
+            {
+              "ask": "Find the percentage saving in conductor copper volume assuming constant current density.",
+              "hint": "At constant current density, $\\mathcal{V} \\propto 1/V$, so $\\%\\text{ saving} = (1 - V_1/V_2)\\times 100\\%$.",
+              "work": "$\\%\\text{ saving} = (1 - {{V1}}/{{V2}})\\times 100\\% = {{saveJ:2}}\\%$",
+              "answers": [
+                {
+                  "label": "Saving (const. J)",
+                  "value": "saveJ",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the percentage saving in conductor copper volume assuming constant percentage line power loss.",
+              "hint": "At constant percentage loss, $\\mathcal{V} \\propto 1/V^2$, so $\\%\\text{ saving} = [1 - (V_1/V_2)^2]\\times 100\\%$.",
+              "work": "$\\%\\text{ saving} = [1 - ({{V1}}/{{V2}})^2]\\times 100\\% = {{saveLoss:2}}\\%$",
+              "answers": [
+                {
+                  "label": "Saving (const. loss)",
+                  "value": "saveLoss",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PTDP2",
+          "type": "numeric",
+          "vars": {
+            "len": {
+              "min": 10,
+              "max": 40,
+              "step": 5
+            },
+            "P_MW": {
+              "min": 6,
+              "max": 20,
+              "step": 2
+            },
+            "VL_kV": {
+              "pick": [
+                11,
+                13.8,
+                22,
+                33,
+                34.5
+              ]
+            },
+            "pf": {
+              "pick": [
+                0.707,
+                0.75,
+                0.8,
+                0.85,
+                0.9
+              ]
+            },
+            "r_km": {
+              "min": 0.02,
+              "max": 0.12,
+              "step": 0.02
+            },
+            "x_km": {
+              "min": 0.06,
+              "max": 0.24,
+              "step": 0.03
+            }
+          },
+          "calc": {
+            "VR": "VL_kV * 1000 / sqrt(3)",
+            "R": "len * r_km",
+            "XL": "len * x_km",
+            "sinPhi": "sqrt(1 - pf^2)",
+            "I": "P_MW * 1000000 / (sqrt(3) * VL_kV * 1000 * pf)",
+            "dV_re": "I * (R * pf + XL * sinPhi)",
+            "dV_im": "I * (XL * pf - R * sinPhi)",
+            "VS": "sqrt((VR + dV_re)^2 + dV_im^2)",
+            "reg": "(VS - VR) / VR * 100",
+            "Ploss_kW": "3 * I^2 * R / 1000",
+            "eff": "(P_MW * 1000) / (P_MW * 1000 + Ploss_kW) * 100"
+          },
+          "ensure": [
+            "reg > 1.0",
+            "reg < 25.0",
+            "eff > 82.0",
+            "eff < 99.5"
+          ],
+          "stem": "A balanced three-phase, {{len}} km short transmission line delivers {{P_MW}} MW at {{VL_kV:1}} kV (line-to-line) and {{pf:3}} lagging power factor at the receiving end. Each conductor has resistance {{r_km:2}} $\\Omega$/km and inductive reactance {{x_km:2}} $\\Omega$/km.",
+          "parts": [
+            {
+              "ask": "Calculate the percentage voltage regulation using exact per-phase phasor addition.",
+              "hint": "Use $V_R = V_{L,R}/\\sqrt{3}$, $I = P/(\\sqrt{3}V_{L,R}\\cos\\phi_R)$, and $V_S = |V_R + \\mathbf{I}(R+jX_L)|$.",
+              "work": "$V_R = {{VR:2}}\\text{ V}$, $R = {{R:2}}\\ \\Omega$, $X_L = {{XL:2}}\\ \\Omega$, $I = {{I:2}}\\text{ A}$, $V_S = \\sqrt{({{VR:2}} + {{dV_re:2}})^2 + ({{dV_im:2}})^2} = {{VS:2}}\\text{ V}$, $\\%\\text{Reg} = ({{VS:2}} - {{VR:2}})/{{VR:2}} \\times 100\\% = {{reg:2}}\\%$",
+              "answers": [
+                {
+                  "label": "Voltage regulation",
+                  "value": "reg",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Calculate the three-phase transmission efficiency.",
+              "hint": "$P_{\\text{loss}} = 3I^2R$ and $\\eta = P_R / (P_R + P_{\\text{loss}}) \\times 100\\%$.",
+              "work": "$P_{\\text{loss}} = 3({{I:2}})^2({{R:2}})/1000 = {{Ploss_kW:2}}\\text{ kW}$, $\\eta = \\frac{ {{P_MW}} \\times 1000}{ {{P_MW}} \\times 1000 + {{Ploss_kW:2}}}\\times 100\\% = {{eff:2}}\\%$",
+              "answers": [
+                {
+                  "label": "Efficiency",
+                  "value": "eff",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PTDP3",
+          "type": "numeric",
+          "vars": {
+            "VL": {
+              "pick": [
+                132,
+                138,
+                154,
+                161,
+                220,
+                230
+              ]
+            },
+            "d_cm": {
+              "min": 1.6,
+              "max": 2.4,
+              "step": 0.1
+            },
+            "D_m": {
+              "min": 3.0,
+              "max": 5.0,
+              "step": 0.2
+            },
+            "t_C": {
+              "min": 20,
+              "max": 45,
+              "step": 5
+            },
+            "b_cm": {
+              "min": 72,
+              "max": 76,
+              "step": 0.5
+            },
+            "m0": {
+              "pick": [
+                0.8,
+                0.82,
+                0.85,
+                0.87
+              ]
+            }
+          },
+          "calc": {
+            "r": "d_cm / 2",
+            "D_cm": "D_m * 100",
+            "delta": "3.92 * b_cm / (273 + t_C)",
+            "Vc": "21.1 * m0 * delta * r * ln(D_cm / r)",
+            "Vc_foul": "0.80 * Vc",
+            "Vph": "VL / sqrt(3)",
+            "Pc_ph": "(241 / delta) * (60 + 25) * sqrt(r / D_cm) * (Vph - Vc_foul)^2 * 10^(-5)",
+            "Pc_3ph": "3 * Pc_ph"
+          },
+          "ensure": [
+            "Vph > Vc_foul + 3.0",
+            "Vph < Vc + 15.0",
+            "Pc_3ph > 0.2",
+            "Pc_3ph < 80"
+          ],
+          "stem": "A three-phase, 60 Hz overhead line operates at {{VL}} kV (line-to-line) with conductor diameter {{d_cm:1}} cm and equilateral phase spacing {{D_m:1}} m. Ambient temperature is {{t_C}} $^\\circ\\text{C}$, barometric pressure is {{b_cm:1}} cm Hg, and the surface irregularity factor is $m_0 = {{m0:2}}$. Take foul-weather disruptive critical voltage as $0.80\\,V_c$.",
+          "parts": [
+            {
+              "ask": "Find the fair-weather disruptive critical voltage $V_c$ per phase in kV (rms).",
+              "hint": "Use $r = d/2$ in cm, $\\delta = 3.92b/(273+t)$, and $V_c = 21.1\\,m_0\\delta r\\ln(D/r)$.",
+              "work": "$r = {{r:2}}\\text{ cm}$, $\\delta = 3.92({{b_cm:1}})/(273 + {{t_C}}) = {{delta:4}}$, $V_c = 21.1({{m0:2}})({{delta:4}})({{r:2}})\\ln({{D_cm:0}}/{{r:2}}) = {{Vc:2}}\\text{ kV/phase}$",
+              "answers": [
+                {
+                  "label": "V_c (phase)",
+                  "value": "Vc",
+                  "unit": "kV",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Calculate the total three-phase foul-weather corona power loss per km using Peek's formula.",
+              "hint": "Compute $V_{\\text{ph}} = V_L/\\sqrt{3}$ and $V_{c,\\text{foul}} = 0.80\\,V_c$, then multiply per-phase Peek's loss by 3.",
+              "work": "$V_{\\text{ph}} = {{Vph:2}}\\text{ kV}$, $V_{c,\\text{foul}} = {{Vc_foul:2}}\\text{ kV}$, $P_c = \\frac{241}{ {{delta:4}}}(85)\\sqrt{\\frac{ {{r:2}}}{ {{D_cm:0}}}}({{Vph:2}} - {{Vc_foul:2}})^2\\times 10^{-5} = {{Pc_ph:3}}\\text{ kW/km/phase}$, $P_{c,3\\phi} = 3({{Pc_ph:3}}) = {{Pc_3ph:2}}\\text{ kW/km}$",
+              "answers": [
+                {
+                  "label": "3-phase corona loss",
+                  "value": "Pc_3ph",
+                  "unit": "kW/km",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PTDP4",
+          "type": "numeric",
+          "vars": {
+            "VL": {
+              "pick": [
+                33,
+                66,
+                69,
+                110,
+                132,
+                138
+              ]
+            },
+            "k": {
+              "min": 5.5,
+              "max": 15.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "Vph": "VL / sqrt(3)",
+            "m": "1 / k",
+            "c2": "1 + m",
+            "c3": "1 + 3*m + m^2",
+            "c4": "1 + 6*m + 5*m^2 + m^3",
+            "sumC": "1 + c2 + c3 + c4",
+            "V1": "Vph / sumC",
+            "V4": "c4 * V1",
+            "eta": "Vph / (4 * V4) * 100"
+          },
+          "ensure": [
+            "eta > 50",
+            "eta < 95"
+          ],
+          "stem": "A suspension insulator string on a three-phase, {{VL}} kV transmission line consists of 4 identical discs. The mutual capacitance of each disc is {{k:1}} times the shunt capacitance between each metal link pin and the grounded tower ($k = C_m/C_s = {{k:1}}$).",
+          "parts": [
+            {
+              "ask": "Find the voltage across the bottom disc nearest the live conductor ($V_4$) in kV.",
+              "hint": "Set $m = 1/k$, express $V_2, V_3, V_4$ in terms of $V_1$, solve $V_1 = V_{\\text{ph}}/\\sum c_i$, then $V_4 = c_4 V_1$.",
+              "work": "$V_{\\text{ph}} = {{VL}}/\\sqrt{3} = {{Vph:3}}\\text{ kV}$, $m = {{m:4}}$, $c_2 = {{c2:3}}$, $c_3 = {{c3:3}}$, $c_4 = {{c4:3}}$, $\\sum c_i = {{sumC:3}}$, $V_1 = {{V1:2}}\\text{ kV}$, $V_4 = {{c4:3}}({{V1:2}}) = {{V4:2}}\\text{ kV}$",
+              "answers": [
+                {
+                  "label": "V_4",
+                  "value": "V4",
+                  "unit": "kV",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Calculate the string efficiency in percent.",
+              "hint": "$\\eta_{\\text{string}} = \\frac{V_{\\text{ph}}}{4\\,V_4}\\times 100\\%$.",
+              "work": "$\\eta_{\\text{string}} = \\frac{ {{Vph:3}}}{4({{V4:2}})}\\times 100\\% = {{eta:2}}\\%$",
+              "answers": [
+                {
+                  "label": "String efficiency",
+                  "value": "eta",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PTDP5",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "min": 150,
+              "max": 300,
+              "step": 25
+            },
+            "A_cm2": {
+              "min": 1.0,
+              "max": 2.2,
+              "step": 0.1
+            },
+            "w_km": {
+              "min": 900,
+              "max": 1800,
+              "step": 100
+            },
+            "s_ult": {
+              "pick": [
+                3800,
+                4000,
+                4200,
+                4218,
+                4500
+              ]
+            },
+            "FS": {
+              "pick": [
+                3,
+                4,
+                5
+              ]
+            },
+            "pw": {
+              "min": 60,
+              "max": 140,
+              "step": 10
+            }
+          },
+          "calc": {
+            "T": "(s_ult / FS) * A_cm2",
+            "w": "w_km / 1000",
+            "Dc_m": "sqrt(4 * A_cm2 / pi) / 100",
+            "ww": "pw * Dc_m",
+            "wt": "sqrt(w^2 + ww^2)",
+            "d_slant": "wt * L^2 / (8 * T)",
+            "d_vert": "d_slant * (w / wt)"
+          },
+          "ensure": [
+            "d_slant > 1.0",
+            "d_slant < 0.09 * L",
+            "d_vert > 0.5"
+          ],
+          "stem": "A level overhead transmission span has length $L = {{L}}$ m. The conductor has cross-sectional area {{A_cm2:1}} $\\text{cm}^2$, weighs {{w_km}} kgf/km, and has an ultimate breaking stress of {{s_ult}} $\\text{kgf/cm}^2$. A horizontal wind pressure of {{pw}} $\\text{kgf/m}^2$ acts on its projected diameter (no ice), and the factor of safety is {{FS}}.",
+          "parts": [
+            {
+              "ask": "Find the slant sag $d_{\\text{slant}}$ in meters.",
+              "hint": "Find $T = (\\sigma_{\\text{ult}}/\\text{FS})A$, equivalent diameter $D_c = \\sqrt{4A/\\pi}$, $w_w = p_w D_c$, $w_t = \\sqrt{w^2 + w_w^2}$, and $d_{\\text{slant}} = w_t L^2/(8T)$.",
+              "work": "$T = {{T:2}}\\text{ kgf}$, $w = {{w:3}}\\text{ kgf/m}$, $D_c = {{Dc_m:5}}\\text{ m}$, $w_w = {{ww:4}}\\text{ kgf/m}$, $w_t = {{wt:4}}\\text{ kgf/m}$, $d_{\\text{slant}} = \\frac{({{wt:4}})({{L}})^2}{8({{T:2}})} = {{d_slant:2}}\\text{ m}$",
+              "answers": [
+                {
+                  "label": "Slant sag",
+                  "value": "d_slant",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the vertical sag $d_v$ in meters.",
+              "hint": "$d_v = d_{\\text{slant}}\\cos\\theta = d_{\\text{slant}}(w/w_t) = wL^2/(8T)$.",
+              "work": "$d_v = ({{d_slant:2}})({{w:3}}/{{wt:4}}) = {{d_vert:2}}\\text{ m}$",
+              "answers": [
+                {
+                  "label": "Vertical sag",
+                  "value": "d_vert",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PTDP6",
+          "type": "numeric",
+          "vars": {
+            "h1": {
+              "min": 25,
+              "max": 45,
+              "step": 5
+            },
+            "dh": {
+              "min": 25,
+              "max": 60,
+              "step": 5
+            },
+            "L": {
+              "min": 350,
+              "max": 550,
+              "step": 25
+            },
+            "T": {
+              "min": 1400,
+              "max": 2400,
+              "step": 100
+            },
+            "w": {
+              "min": 1.2,
+              "max": 2.0,
+              "step": 0.1
+            }
+          },
+          "calc": {
+            "h2": "h1 + dh",
+            "x1": "L / 2 - (T * dh) / (w * L)",
+            "d1": "w * x1^2 / (2 * T)",
+            "clr_min": "h1 - d1",
+            "x_mid": "L / 2 - x1",
+            "y_mid": "w * x_mid^2 / (2 * T)",
+            "clr_mid": "clr_min + y_mid"
+          },
+          "ensure": [
+            "x1 > 20",
+            "x1 < L / 2 - 15",
+            "clr_min > 8.0"
+          ],
+          "stem": "Two river-crossing towers of heights {{h1}} m and {{h2}} m above water level support a transmission conductor across a horizontal span of {{L}} m. The working tension is {{T}} kgf and the conductor weighs {{w:1}} kgf/m.",
+          "parts": [
+            {
+              "ask": "Find the minimum clearance of the conductor above water level in meters.",
+              "hint": "Locate the lowest point $x_1 = L/2 - Th/(wL)$ from the lower tower, compute $d_1 = wx_1^2/(2T)$, then subtract from $h_1$.",
+              "work": "$h = {{dh}}\\text{ m}$, $x_1 = {{L}}/2 - ({{T}})({{dh}})/({{w:1}} \\times {{L}}) = {{x1:2}}\\text{ m}$, $d_1 = ({{w:1}})({{x1:2}})^2/(2\\times{{T}}) = {{d1:2}}\\text{ m}$, $\\text{Min clearance} = {{h1}} - {{d1:2}} = {{clr_min:2}}\\text{ m}$",
+              "answers": [
+                {
+                  "label": "Min clearance",
+                  "value": "clr_min",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the conductor clearance above water midway between the two towers in meters.",
+              "hint": "Distance from lowest point to mid-span is $x_{\\text{mid}} = L/2 - x_1$; add $y_{\\text{mid}} = wx_{\\text{mid}}^2/(2T)$ to the minimum clearance.",
+              "work": "$x_{\\text{mid}} = {{x_mid:2}}\\text{ m}$, $y_{\\text{mid}} = ({{w:1}})({{x_mid:2}})^2/(2\\times{{T}}) = {{y_mid:2}}\\text{ m}$, $\\text{Mid-span clearance} = {{clr_min:2}} + {{y_mid:2}} = {{clr_mid:2}}\\text{ m}$",
+              "answers": [
+                {
+                  "label": "Mid-span clearance",
+                  "value": "clr_mid",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PTDP7",
+          "type": "numeric",
+          "vars": {
+            "L_m": {
+              "min": 120,
+              "max": 400,
+              "step": 20
+            },
+            "i_am": {
+              "min": 1.0,
+              "max": 3.5,
+              "step": 0.5
+            },
+            "r_km": {
+              "min": 0.15,
+              "max": 0.5,
+              "step": 0.05
+            }
+          },
+          "calc": {
+            "I_tot": "i_am * L_m",
+            "R_single": "r_km * (L_m / 1000)",
+            "R_loop": "2 * R_single",
+            "dV_one": "0.5 * I_tot * R_loop",
+            "dV_both": "0.125 * I_tot * R_loop"
+          },
+          "ensure": [
+            "dV_one > 3.0",
+            "dV_one < 60.0"
+          ],
+          "stem": "A uniform 2-wire DC distributor {{L_m}} m long is uniformly loaded at {{i_am:1}} A/m. The resistance of a single conductor is {{r_km:2}} $\\Omega$/km.",
+          "parts": [
+            {
+              "ask": "Find the maximum 2-wire voltage drop when the distributor is fed from one end.",
+              "hint": "Find $I = i l$, double the single-wire resistance to get $R_{\\text{loop}}$, then compute $\\Delta V = \\frac{1}{2}IR_{\\text{loop}}$.",
+              "work": "$I = ({{i_am:1}})({{L_m}}) = {{I_tot:1}}\\text{ A}$, $R_{\\text{loop}} = 2({{r_km:2}})({{L_m}}/1000) = {{R_loop:4}}\\ \\Omega$, $\\Delta V_{\\text{one}} = \\frac{1}{2}({{I_tot:1}})({{R_loop:4}}) = {{dV_one:2}}\\text{ V}$",
+              "answers": [
+                {
+                  "label": "Max drop (one end)",
+                  "value": "dV_one",
+                  "unit": "V",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the maximum 2-wire voltage drop when fed from both ends at equal voltages.",
+              "hint": "For equal voltages at both ends, minimum potential occurs at the midpoint with $\\Delta V = \\frac{1}{8}IR_{\\text{loop}}$ (one-fourth of single-end feed).",
+              "work": "$\\Delta V_{\\text{both}} = \\frac{1}{8}({{I_tot:1}})({{R_loop:4}}) = {{dV_both:2}}\\text{ V}$",
+              "answers": [
+                {
+                  "label": "Max drop (both ends)",
+                  "value": "dV_both",
+                  "unit": "V",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "PTDT1",
+          "type": "recall",
+          "ask": "Feeder, distributor, and service mains",
+          "reveal": "A **feeder** links a substation to a distribution center with no intermediate tappings and is sized for ampacity. A **distributor** has tapped consumer loads along its length and is sized for permissible voltage drop ($\\pm 5\\%$ to $\\pm 6\\%$). **Service mains** connect the distributor to the consumer's meter."
+        },
+        {
+          "id": "PTDT2",
+          "type": "recall",
+          "ask": "Philippine 60 Hz grid voltage tiers (NGCP and PEC)",
+          "reveal": "Generation: 11 to 24 kV; bulk transmission: 500 kV and 230 kV; subtransmission: 138 kV and 69 kV; primary feeders: 34.5 kV and 13.8 kV; secondary distribution: 230 V (1-phase) and 400/230 V (3-phase)."
+        },
+        {
+          "id": "PTDT3",
+          "type": "recall",
+          "ask": "ACSR (Aluminum Conductor Steel Reinforced)",
+          "reveal": "A stranded overhead conductor with a central galvanized steel core for high tensile strength and outer aluminum strands carrying nearly all the AC current; its larger diameter than equal-resistance copper raises corona inception voltage."
+        },
+        {
+          "id": "PTDT4",
+          "type": "recall",
+          "ask": "Skin effect and proximity effect",
+          "reveal": "**Skin effect** is the crowding of AC current toward the outer surface of a conductor due to higher internal inductive reactance, raising $R_{\\text{AC}} > R_{\\text{DC}}$. **Proximity effect** is additional current crowding caused by the alternating magnetic field of an adjacent parallel conductor."
+        },
+        {
+          "id": "PTDT5",
+          "type": "recall",
+          "ask": "Line transposition",
+          "reveal": "Periodically rotating the physical positions of unsymmetrically spaced three-phase conductors along a transmission route so all three phases have equal average inductance and capacitance based on $D_{\\text{eq}} = \\sqrt[3]{D_{12}D_{23}D_{31}}$."
+        },
+        {
+          "id": "PTDT6",
+          "type": "recall",
+          "ask": "Short, medium, and long transmission line classes (50/60 Hz)",
+          "reveal": "**Short** ($< 80$ km): shunt capacitance neglected, lumped series $Z = R + jX_L$. **Medium** (80 to 240 km): lumped shunt capacitance in Nominal-T or Nominal-$\\pi$ circuits. **Long** ($> 240$ km): distributed hyperbolic parameters ($\\cosh\\gamma l, \\sinh\\gamma l$)."
+        },
+        {
+          "id": "PTDT7",
+          "type": "recall",
+          "ask": "Ferranti effect",
+          "reveal": "The rise in receiving-end voltage above sending-end voltage ($V_R > V_S$) on an unloaded or lightly loaded medium-to-long AC line, caused by leading capacitive charging current flowing through series inductive reactance; countered by switching in shunt reactors."
+        },
+        {
+          "id": "PTDT8",
+          "type": "recall",
+          "ask": "Corona discharge",
+          "reveal": "Localized air ionization around high-voltage conductors when surface potential gradient exceeds air breakdown strength ($21.1\\ \\text{kV}_{\\text{rms}}/\\text{cm}$ or $30\\ \\text{kV}_{\\text{max}}/\\text{cm}$ at $25^\\circ\\text{C}$, 76 cm Hg), producing violet glow, hissing, ozone, power loss, and radio interference."
+        },
+        {
+          "id": "PTDT9",
+          "type": "recall",
+          "ask": "Overhead insulator types (pin, suspension, strain, shackle)",
+          "reveal": "**Pin**: rigidly mounted up to 33 kV. **Suspension**: hanging string of ~11 kV discs for 33 to 500+ kV. **Strain**: horizontal suspension strings at dead-ends, sharp corners, or river crossings. **Shackle**: low-voltage ($< 1$ kV) secondary dead-ends and turns."
+        },
+        {
+          "id": "PTDT10",
+          "type": "recall",
+          "ask": "Distribution topologies (radial, ring-main, interconnected) and pantograph collector",
+          "reveal": "**Radial**: single path, lowest cost, upstream fault drops all downstream loads. **Ring-main**: closed loop with two feed paths, lower voltage drop, and fault isolation. **Interconnected**: ring mains fed by multiple substations. A **pantograph** is a pneumatically raised roof framework on electric railcars that collects current from overhead contact wire."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "PTDC1",
+          "type": "recall",
+          "ask": "Why does doubling transmission voltage save 75% copper at fixed percentage power loss, but only 50% at fixed current density?",
+          "reveal": "At fixed $P$, halving current cuts $I^2R$ loss by 4 for the same wire, so area can shrink to $1/4$ (75% saving) to keep the same percentage loss. At fixed current density $\\sigma = I/A$, halving current halves area $A$ directly (50% saving)."
+        },
+        {
+          "id": "PTDC2",
+          "type": "recall",
+          "ask": "Why is correcting an industrial plant's power factor all the way to unity ($\\cos\\phi = 1$) rarely economical?",
+          "reveal": "Economical target PF satisfies $\\sin\\phi_{2,\\text{opt}} = C/A$, depending only on the capacitor-to-demand-tariff cost ratio. Approaching unity requires disproportionately large capacitor kVAR banks for very small extra kVA demand reductions."
+        },
+        {
+          "id": "PTDC3",
+          "type": "recall",
+          "ask": "How do increasing phase spacing $D$ and increasing conductor radius $r$ affect line inductance $L$, capacitance $C$, and corona critical voltage $V_c$?",
+          "reveal": "Increasing spacing $D$ increases $L$, decreases $C$, and raises $V_c$. Increasing radius $r$ decreases $L$, increases $C$, and lowers surface electric field stress, which raises $V_c$."
+        },
+        {
+          "id": "PTDC4",
+          "type": "recall",
+          "ask": "When can a short transmission line have negative voltage regulation, and how do utilities control nighttime Ferranti overvoltage on long lines?",
+          "reveal": "A sufficiently leading power factor load makes the $-IX_L\\sin\\phi_R$ term outweigh $+IR\\cos\\phi_R$, giving $V_S < V_R$ (negative regulation). At light nighttime load, utilities switch in **shunt reactors** to absorb excess leading capacitive charging current."
+        },
+        {
+          "id": "PTDC5",
+          "type": "recall",
+          "ask": "How do hot weather, high altitude, and heavy rain affect corona $V_c$, and how do bundled conductors suppress corona?",
+          "reveal": "High temperature and low barometric pressure at altitude reduce air density $\\delta$, and rain cuts $V_c$ to about $0.80\\,V_c$, so all three worsen corona. Bundled conductors increase effective GMR and surface radius, lowering surface electric field gradient and also reducing line inductance $L$."
+        },
+        {
+          "id": "PTDC6",
+          "type": "recall",
+          "ask": "Why is AC suspension string efficiency always less than 100%, which disc is most stressed, and what three methods improve it?",
+          "reveal": "Pin-to-tower shunt capacitances $C_s$ add charging currents downward along the string, so the **bottom disc nearest the live conductor** carries the largest current and highest voltage ($V_n > V/n$). Improve efficiency with **longer cross-arms**, **capacitance grading**, or a **guard (grading) ring**."
+        },
+        {
+          "id": "PTDC7",
+          "type": "recall",
+          "ask": "Why is sag required in overhead lines, how does doubling the span affect sag, and why do wind and ice loads combine vectorially?",
+          "reveal": "Sag keeps working tension within safe limits during cold thermal contraction, wind, and ice loading. Because $d = wL^2/(8T) \\propto L^2$, doubling span quadruples sag. Ice adds vertically to conductor weight while wind acts horizontally, so they combine at $90^\\circ$ as $w_t = \\sqrt{(w+w_i)^2 + w_w^2}$."
+        },
+        {
+          "id": "PTDC8",
+          "type": "recall",
+          "ask": "Why does underground cable insulation resistance decrease when cable length increases, and where is dielectric stress highest?",
+          "reveal": "Leakage current flows radially through the insulation wall, so a longer cable adds more parallel leakage paths and makes $R_{\\text{ins}} \\propto 1/l$ (opposite to conductor resistance $R \\propto l$). Radial electric stress $g(r) = V/[r\\ln(r_2/r_1)]$ is always highest at the **conductor surface** ($r = r_1$)."
+        }
+      ]
+    }
+  ]
+}

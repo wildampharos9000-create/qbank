@@ -3,6 +3,7 @@ type: reviewer
 area: "Mathematics, Engineering Economics and Basic Engineering Sciences"
 subject: General Mathematics
 topic: "Plane & solid geometry (mensuration)"
+drill: gmath-plane-and-solid-geometry-mensuration
 board-subject: MESL
 tags:
   - general-mathematics

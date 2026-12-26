@@ -1,0 +1,839 @@
+{
+  "id": "gmath-analytic-geometry",
+  "title": "Analytic Geometry",
+  "lesson": "Analytic Geometry",
+  "subject": "General Mathematics",
+  "reviewer": "Analytic Geometry - Reviewer",
+  "solvingGuide": "## Spot it\n- Straight lines: angle bisectors (acute vs. obtuse), segment division in ratio $r_1:r_2$, shoelace area, or point-to-line distance.\n- Conics ($Ax^2 + Bxy + Cy^2 + Dx + Ey + F = 0$): classification by $B^2 - 4AC$, completing the square for center, foci, eccentricity, latus rectum, directrix, or area.\n- Tangents and transformations: tangent at a point on a conic, two tangent circles, axis rotation by $\\theta$, polar conversion, curvature $\\rho$, or 3D planes and spheres.\n\n## 3-Minute Steps\n1. For angle bisectors, equate $\\frac{A_1 x + B_1 y + C_1}{\\sqrt{A_1^2 + B_1^2}} = \\pm\\frac{A_2 x + B_2 y + C_2}{\\sqrt{A_2^2 + B_2^2}}$; if $A_1 A_2 + B_1 B_2 > 0$, $(-)$ gives acute and $(+)$ gives obtuse (signs flip if $< 0$).\n2. For any axis-aligned conic ($B = 0$), complete the square to $A(x - h)^2 + C(y - k)^2 = M$ and divide by $M$ to read $a^2$ and $b^2$ directly, then compute $c$, $e = c/a$, $\\text{LR} = 2b^2/a$, and $d = a/e$.\n3. For a tangent at $(x_1, y_1)$ on a conic, substitute $x^2 \\to xx_1$, $y^2 \\to yy_1$, $xy \\to (xy_1 + yx_1)/2$, $x \\to (x + x_1)/2$, $y \\to (y + y_1)/2$. For two tangent circles, normalize $x^2 + y^2$ coefficients to $1$ and subtract.\n4. For CCW rotation by $\\theta$, substitute $x = x'\\cos\\theta - y'\\sin\\theta$ and $y = x'\\sin\\theta + y'\\cos\\theta$ (use $-\\theta$ for CW). For curvature, evaluate $y'$ and $y''$ at the point, then $\\rho = [1 + (y')^2]^{3/2}/|y''|$.\n\n## Traps\n- Never use $A_{\\text{ellipse}} = \\pi\\sqrt{AC}$ unless the completed-square RHS $M$ equals $AC$; always compute $A = \\pi ab = \\pi M/\\sqrt{AC}$.\n- In a hyperbola, $a^2$ is under the positive squared term after dividing by $M$, not necessarily the larger denominator; check the sign of $M$ first.\n- In segment division, $r_1$ multiplies $x_2$ and $r_2$ multiplies $x_1$ (cross-pairing).\n- Point-to-line distance, point-to-plane distance, and radius of curvature $\\rho$ are always non-negative.\n\n## Sanity check\n- Ellipse: $0 < e < 1$ and $d > a > c$. Hyperbola: $e > 1$ and $c > a > d$.\n- Acute angle bisector satisfies $|(m_b - m_1)/(1 + m_b m_1)| < 1$ ($\\phi < 45^\\circ$).",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "AGF1",
+          "type": "recall",
+          "ask": "Coordinates $(x, y)$ dividing the directed segment $P_1(x_1, y_1)$ to $P_2(x_2, y_2)$ in ratio $r_1 : r_2 = P_1 P : P P_2$",
+          "reveal": "$$x = \\frac{r_2 x_1 + r_1 x_2}{r_1 + r_2}, \\qquad y = \\frac{r_2 y_1 + r_1 y_2}{r_1 + r_2}$$ Notice the cross-pairing: $r_1$ multiplies $x_2$ and $r_2$ multiplies $x_1$."
+        },
+        {
+          "id": "AGF2",
+          "type": "recall",
+          "ask": "Directed angle $\\theta$ measured counterclockwise from line $L_1$ (slope $m_1$) to line $L_2$ (slope $m_2$)",
+          "reveal": "$$\\tan\\theta = \\frac{m_2 - m_1}{1 + m_1 m_2}$$ Lines are parallel when $m_1 = m_2$ and perpendicular when $m_1 m_2 = -1$."
+        },
+        {
+          "id": "AGF3",
+          "type": "recall",
+          "ask": "Perpendicular distance from point $P_1(x_1, y_1)$ to line $Ax + By + C = 0$, and distance between parallel lines $Ax + By + C_1 = 0$ and $Ax + By + C_2 = 0$",
+          "reveal": "$$d = \\frac{|Ax_1 + By_1 + C|}{\\sqrt{A^2 + B^2}}, \\qquad d_{\\parallel} = \\frac{|C_1 - C_2|}{\\sqrt{A^2 + B^2}}$$"
+        },
+        {
+          "id": "AGF4",
+          "type": "recall",
+          "ask": "Center $(h, k)$ and squared radius $r^2$ of a circle from its general equation $Ax^2 + Ay^2 + Dx + Ey + F = 0$",
+          "reveal": "$$h = \\frac{-D}{2A}, \\qquad k = \\frac{-E}{2A}, \\qquad r^2 = \\frac{D^2 + E^2 - 4AF}{4A^2}$$"
+        },
+        {
+          "id": "AGF5",
+          "type": "recall",
+          "ask": "Standard equation, focus, directrix, and latus rectum of a parabola with vertex $(h, k)$ and horizontal axis",
+          "reveal": "$$(y - k)^2 = 4a(x - h)$$ Focus $F(h + a, k)$, directrix $x = h - a$, and latus rectum $\\text{LR} = |4a|$."
+        },
+        {
+          "id": "AGF6",
+          "type": "recall",
+          "ask": "Focal distance $c$, eccentricity $e$, directrix offset $d$, latus rectum $\\text{LR}$, area, and approximate perimeter of an ellipse with semi-axes $a > b$",
+          "reveal": "$$c = \\sqrt{a^2 - b^2}, \\quad e = \\frac{c}{a} < 1, \\quad d = \\frac{a}{e} = \\frac{a^2}{c}, \\quad \\text{LR} = \\frac{2b^2}{a}$$ $$A = \\pi a b, \\qquad P \\approx 2\\pi\\sqrt{\\frac{a^2 + b^2}{2}}$$"
+        },
+        {
+          "id": "AGF7",
+          "type": "recall",
+          "ask": "Focal distance $c$, eccentricity $e$, directrix offset $d$, latus rectum $\\text{LR}$, and asymptotes of a horizontal-transverse hyperbola $\\frac{(x - h)^2}{a^2} - \\frac{(y - k)^2}{b^2} = 1$",
+          "reveal": "$$c = \\sqrt{a^2 + b^2}, \\quad e = \\frac{c}{a} > 1, \\quad d = \\frac{a}{e} = \\frac{a^2}{c}, \\quad \\text{LR} = \\frac{2b^2}{a}$$ Asymptotes: $$y - k = \\pm\\frac{b}{a}(x - h)$$"
+        },
+        {
+          "id": "AGF8",
+          "type": "recall",
+          "ask": "Symmetric substitution rule for the tangent line to $Ax^2 + Bxy + Cy^2 + Dx + Ey + F = 0$ at a point $(x_1, y_1)$ on the conic",
+          "reveal": "$$x^2 \\to x x_1, \\quad y^2 \\to y y_1, \\quad xy \\to \\frac{x y_1 + y x_1}{2}, \\quad x \\to \\frac{x + x_1}{2}, \\quad y \\to \\frac{y + y_1}{2}$$"
+        },
+        {
+          "id": "AGF9",
+          "type": "recall",
+          "ask": "Counterclockwise rotation of axes formulas by angle $\\theta$, and the condition on $\\theta$ to eliminate the $xy$ term",
+          "reveal": "$$x = x'\\cos\\theta - y'\\sin\\theta, \\qquad y = x'\\sin\\theta + y'\\cos\\theta, \\qquad \\tan 2\\theta = \\frac{B}{A - C}$$ When $A = C$, use $\\theta = 45^\\circ$."
+        },
+        {
+          "id": "AGF10",
+          "type": "recall",
+          "ask": "Distance between two polar points $P_1(r_1, \\theta_1)$ and $P_2(r_2, \\theta_2)$",
+          "reveal": "$$d = \\sqrt{r_1^2 + r_2^2 - 2r_1 r_2 \\cos(\\theta_2 - \\theta_1)}$$ (law of cosines in the polar plane)."
+        },
+        {
+          "id": "AGF11",
+          "type": "recall",
+          "ask": "Curvature $\\kappa$, radius of curvature $\\rho$, and center of curvature $(x_c, y_c)$ of a plane curve $y = f(x)$",
+          "reveal": "$$\\kappa = \\frac{|y''|}{[1 + (y')^2]^{3/2}}, \\qquad \\rho = \\frac{[1 + (y')^2]^{3/2}}{|y''|}$$ $$x_c = x - \\frac{y'[1 + (y')^2]}{y''}, \\qquad y_c = y + \\frac{1 + (y')^2}{y''}$$"
+        },
+        {
+          "id": "AGF12",
+          "type": "recall",
+          "ask": "Perpendicular distance from 3D point $P_1(x_1, y_1, z_1)$ to plane $Ax + By + Cz + D = 0$, and angle $\\theta$ between two planes",
+          "reveal": "$$d = \\frac{|Ax_1 + By_1 + Cz_1 + D|}{\\sqrt{A^2 + B^2 + C^2}}, \\qquad \\cos\\theta = \\frac{A_1 A_2 + B_1 B_2 + C_1 C_2}{\\sqrt{A_1^2 + B_1^2 + C_1^2}\\sqrt{A_2^2 + B_2^2 + C_2^2}}$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "AGP1",
+          "type": "numeric",
+          "vars": {
+            "x1": {
+              "min": -4,
+              "max": 4,
+              "step": 1
+            },
+            "y1": {
+              "min": -4,
+              "max": 4,
+              "step": 1
+            },
+            "x2": {
+              "min": 5,
+              "max": 12,
+              "step": 1
+            },
+            "y2": {
+              "min": 5,
+              "max": 12,
+              "step": 1
+            },
+            "r1": {
+              "pick": [
+                1,
+                2,
+                3
+              ]
+            },
+            "r2": {
+              "pick": [
+                2,
+                3,
+                4,
+                5
+              ]
+            },
+            "A": {
+              "pick": [
+                3,
+                4,
+                5,
+                6,
+                8
+              ]
+            },
+            "B": {
+              "pick": [
+                4,
+                3,
+                12,
+                8,
+                6
+              ]
+            },
+            "C": {
+              "min": -15,
+              "max": 15,
+              "step": 3
+            }
+          },
+          "calc": {
+            "xp": "(r2*x1 + r1*x2)/(r1 + r2)",
+            "yp": "(r2*y1 + r1*y2)/(r1 + r2)",
+            "den": "sqrt(A^2 + B^2)",
+            "d": "abs(A*xp + B*yp + C)/den"
+          },
+          "ensure": [
+            "abs((r1) - (r2)) > 1e-9",
+            "d > 0.5",
+            "d < 25"
+          ],
+          "stem": "A directed line segment runs from $P_1({{x1}}, {{y1}})$ to $P_2({{x2}}, {{y2}})$. Point $P(x, y)$ divides $P_1 P_2$ internally in the ratio $r_1 : r_2 = {{r1}} : {{r2}}$ (so $P_1 P : P P_2 = {{r1}} : {{r2}}$).",
+          "parts": [
+            {
+              "ask": "Find the coordinates $x$ and $y$ of point $P$.",
+              "hint": "Use cross-pairing: $x = (r_2 x_1 + r_1 x_2)/(r_1 + r_2)$ and $y = (r_2 y_1 + r_1 y_2)/(r_1 + r_2)$.",
+              "work": "$x = \\frac{({{r2}})({{x1}}) + ({{r1}})({{x2}})}{{{r1}} + {{r2}}} = {{xp:3}}$, $y = \\frac{({{r2}})({{y1}}) + ({{r1}})({{y2}})}{{{r1}} + {{r2}}} = {{yp:3}}$",
+              "answers": [
+                {
+                  "label": "x",
+                  "value": "xp",
+                  "unit": "units",
+                  "dp": 3,
+                  "neg": true
+                },
+                {
+                  "label": "y",
+                  "value": "yp",
+                  "unit": "units",
+                  "dp": 3,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the perpendicular distance from $P$ to the line ${{A}}x + {{B}}y + ({{C}}) = 0$.",
+              "hint": "$d = |Ax + By + C|/\\sqrt{A^2 + B^2}$",
+              "work": "$d = \\frac{|({{A}})({{xp:3}}) + ({{B}})({{yp:3}}) + ({{C}})|}{\\sqrt{{{A}}^2 + {{B}}^2}} = {{d:3}}\\text{ units}$",
+              "answers": [
+                {
+                  "label": "d",
+                  "value": "d",
+                  "unit": "units",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "AGP2",
+          "type": "numeric",
+          "vars": {
+            "A": {
+              "pick": [
+                1,
+                2,
+                3
+              ]
+            },
+            "h": {
+              "min": -6,
+              "max": 8,
+              "step": 1
+            },
+            "k": {
+              "min": -6,
+              "max": 8,
+              "step": 1
+            },
+            "r2_val": {
+              "min": 5,
+              "max": 45,
+              "step": 2
+            }
+          },
+          "calc": {
+            "D": "-2*A*h",
+            "E": "-2*A*k",
+            "F": "A*(h^2 + k^2 - r2_val)",
+            "h_calc": "-D/(2*A)",
+            "k_calc": "-E/(2*A)",
+            "r": "sqrt((D^2 + E^2 - 4*A*F)/(4*A^2))"
+          },
+          "ensure": [
+            "abs((h) - (0)) > 1e-9",
+            "abs((k) - (0)) > 1e-9",
+            "r > 1"
+          ],
+          "stem": "A circle has the general equation ${{A}}x^2 + {{A}}y^2 + ({{D}})x + ({{E}})y + ({{F}}) = 0$.",
+          "parts": [
+            {
+              "ask": "Find the center coordinates $(h, k)$ and radius $r$ of the circle.",
+              "hint": "$h = -D/(2A)$, $k = -E/(2A)$, and $r = \\sqrt{(D^2 + E^2 - 4AF)/(4A^2)}$.",
+              "work": "$h = \\frac{-({{D}})}{2({{A}})} = {{h_calc:2}}$, $k = \\frac{-({{E}})}{2({{A}})} = {{k_calc:2}}$, $r = \\sqrt{\\frac{({{D}})^2 + ({{E}})^2 - 4({{A}})({{F}})}{4({{A}})^2}} = {{r:3}}\\text{ units}$",
+              "answers": [
+                {
+                  "label": "h",
+                  "value": "h_calc",
+                  "unit": "units",
+                  "dp": 2,
+                  "neg": true
+                },
+                {
+                  "label": "k",
+                  "value": "k_calc",
+                  "unit": "units",
+                  "dp": 2,
+                  "neg": true
+                },
+                {
+                  "label": "r",
+                  "value": "r",
+                  "unit": "units",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "AGP3",
+          "type": "numeric",
+          "vars": {
+            "k": {
+              "min": 1,
+              "max": 6,
+              "step": 1
+            },
+            "a": {
+              "min": 1.5,
+              "max": 8.0,
+              "step": 0.5
+            },
+            "h_neg": {
+              "min": 1,
+              "max": 12,
+              "step": 1
+            }
+          },
+          "calc": {
+            "by": "2*k",
+            "bx": "4*a",
+            "c0": "4*a*h_neg - k^2",
+            "h": "-(c0 + k^2)/bx",
+            "xf": "h + a",
+            "xd": "h - a",
+            "LR": "4*a"
+          },
+          "ensure": [
+            "c0 > 0"
+          ],
+          "stem": "A parabola is given by the general equation $y^2 - {{by}}y - {{bx}}x - {{c0}} = 0$.",
+          "parts": [
+            {
+              "ask": "Reduce the equation to standard form $(y - k)^2 = 4a(x - h)$ and find the vertex $x$-coordinate $h$ and the latus rectum $\\text{LR}$.",
+              "hint": "Complete the square in $y$: $(y - k)^2 = 4a(x - h)$ with $\\text{LR} = |4a|$.",
+              "work": "$(y - {{k}})^2 = {{bx}}x + {{c0}} + {{k}}^2 = {{bx}}(x - ({{h:2}}))$, so $h = {{h:2}}$, $a = {{bx}}/4 = {{a:1}}$, and $\\text{LR} = 4({{a:1}}) = {{LR:2}}\\text{ units}$.",
+              "answers": [
+                {
+                  "label": "h",
+                  "value": "h",
+                  "unit": "units",
+                  "dp": 2,
+                  "neg": true
+                },
+                {
+                  "label": "LR",
+                  "value": "LR",
+                  "unit": "units",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the $x$-coordinate of the focus $x_F$ and the directrix position $x_d$.",
+              "hint": "For a right-opening parabola, $x_F = h + a$ and directrix is $x = h - a$.",
+              "work": "$x_F = {{h:2}} + {{a:1}} = {{xf:2}}$, directrix $x_d = {{h:2}} - {{a:1}} = {{xd:2}}$",
+              "answers": [
+                {
+                  "label": "x_F",
+                  "value": "xf",
+                  "unit": "units",
+                  "dp": 2,
+                  "neg": true
+                },
+                {
+                  "label": "x_d",
+                  "value": "xd",
+                  "unit": "units",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "AGP4",
+          "type": "numeric",
+          "vars": {
+            "A": {
+              "pick": [
+                4,
+                9,
+                16
+              ]
+            },
+            "C": {
+              "pick": [
+                16,
+                25,
+                36
+              ]
+            },
+            "h_abs": {
+              "min": 1,
+              "max": 4,
+              "step": 1
+            },
+            "k_pos": {
+              "min": 1,
+              "max": 4,
+              "step": 1
+            },
+            "K": {
+              "pick": [
+                16,
+                40,
+                64,
+                90,
+                116,
+                150
+              ]
+            }
+          },
+          "calc": {
+            "D": "2*A*h_abs",
+            "E_pos": "2*C*k_pos",
+            "M": "K + D^2/(4*A) + E_pos^2/(4*C)",
+            "a": "sqrt(max(M/A, M/C))",
+            "b": "sqrt(min(M/A, M/C))",
+            "area": "pi*a*b",
+            "perim": "2*pi*sqrt((a^2 + b^2)/2)"
+          },
+          "ensure": [
+            "A < C",
+            "M > 20"
+          ],
+          "stem": "An ellipse is given by ${{A}}x^2 + {{C}}y^2 + {{D}}x - {{E_pos}}y = {{K}}$.",
+          "parts": [
+            {
+              "ask": "Complete the square to find the enclosed area $A_{\\text{ellipse}}$ (in sq. units) and approximate perimeter $P$ (in units).",
+              "hint": "Compute $M = K + D^2/(4A) + E^2/(4C)$, then $a = \\sqrt{M/A}$, $b = \\sqrt{M/C}$, $A_{\\text{ellipse}} = \\pi ab$, and $P \\approx 2\\pi\\sqrt{(a^2 + b^2)/2}$.",
+              "work": "$M = {{K}} + \\frac{{{D}}^2}{4({{A}})} + \\frac{{{E_pos}}^2}{4({{C}})} = {{M:2}}$, $a = {{a:3}}$, $b = {{b:3}}$; $A_{\\text{ellipse}} = \\pi({{a:3}})({{b:3}}) = {{area:2}}\\text{ sq. units}$, $P \\approx 2\\pi\\sqrt{\\frac{{{a:3}}^2 + {{b:3}}^2}{2}} = {{perim:2}}\\text{ units}$.",
+              "answers": [
+                {
+                  "label": "A",
+                  "value": "area",
+                  "unit": "sq. units",
+                  "dp": 2
+                },
+                {
+                  "label": "P",
+                  "value": "perim",
+                  "unit": "units",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "AGP5",
+          "type": "numeric",
+          "vars": {
+            "e": {
+              "min": 0.35,
+              "max": 0.85,
+              "step": 0.05
+            },
+            "c": {
+              "min": 2,
+              "max": 12,
+              "step": 1
+            }
+          },
+          "calc": {
+            "a": "c/e",
+            "b2": "a^2 - c^2",
+            "LR": "2*b2/a",
+            "d": "a/e"
+          },
+          "ensure": [
+            "b2 > 0",
+            "LR > 1"
+          ],
+          "stem": "An ellipse has eccentricity $e = {{e:2}}$ and each focus lies $c = {{c}}$ units from the center.",
+          "parts": [
+            {
+              "ask": "Find the length of the latus rectum $\\text{LR}$ and the distance $d$ from the center to each directrix.",
+              "hint": "$a = c/e$, $b^2 = a^2 - c^2$, $\\text{LR} = 2b^2/a$, and $d = a/e$.",
+              "work": "$a = \\frac{{{c}}}{{{e:2}}} = {{a:4}}$, $b^2 = ({{a:4}})^2 - {{c}}^2 = {{b2:4}}$, $\\text{LR} = \\frac{2({{b2:4}})}{{{a:4}}} = {{LR:3}}\\text{ units}$, $d = \\frac{{{a:4}}}{{{e:2}}} = {{d:3}}\\text{ units}$.",
+              "answers": [
+                {
+                  "label": "LR",
+                  "value": "LR",
+                  "unit": "units",
+                  "dp": 3
+                },
+                {
+                  "label": "d",
+                  "value": "d",
+                  "unit": "units",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "AGP6",
+          "type": "numeric",
+          "vars": {
+            "A": {
+              "pick": [
+                4,
+                9,
+                16,
+                25,
+                36
+              ]
+            },
+            "C": {
+              "pick": [
+                4,
+                9,
+                16,
+                25,
+                36,
+                49
+              ]
+            },
+            "h": {
+              "min": 2,
+              "max": 6,
+              "step": 1
+            },
+            "k_abs": {
+              "min": 2,
+              "max": 6,
+              "step": 1
+            },
+            "M": {
+              "pick": [
+                144,
+                225,
+                400,
+                576
+              ]
+            }
+          },
+          "calc": {
+            "D_neg": "2*A*h",
+            "E_neg": "2*C*k_abs",
+            "F_neg": "M - A*h^2 + C*k_abs^2",
+            "a": "sqrt(M/A)",
+            "b": "sqrt(M/C)",
+            "c": "sqrt(a^2 + b^2)",
+            "e": "c/a",
+            "d": "a/e",
+            "x_dir": "h + d"
+          },
+          "ensure": [
+            "abs((A) - (C)) > 1e-9",
+            "F_neg > 0",
+            "e > 1.05"
+          ],
+          "stem": "A hyperbola has the general equation ${{A}}x^2 - {{C}}y^2 - {{D_neg}}x - {{E_neg}}y - {{F_neg}} = 0$.",
+          "parts": [
+            {
+              "ask": "Reduce to standard form and find its eccentricity $e$ and the $x$-coordinate of the right directrix $x_{\\text{dir}}$.",
+              "hint": "Complete the square to $A(x - h)^2 - C(y + |k|)^2 = M$; then $a = \\sqrt{M/A}$, $b = \\sqrt{M/C}$, $c = \\sqrt{a^2 + b^2}$, $e = c/a$, and $x_{\\text{dir}} = h + a/e$.",
+              "work": "$M = {{F_neg}} + {{A}}({{h}})^2 - {{C}}({{k_abs}})^2 = {{M}}$, $a = {{a:3}}$, $b = {{b:3}}$, $c = {{c:3}}$, $e = \\frac{{{c:3}}}{{{a:3}}} = {{e:3}}$, $x_{\\text{dir}} = {{h}} + \\frac{{{a:3}}}{{{e:3}}} = {{x_dir:3}}$.",
+              "answers": [
+                {
+                  "label": "e",
+                  "value": "e",
+                  "unit": "",
+                  "dp": 3
+                },
+                {
+                  "label": "x_dir",
+                  "value": "x_dir",
+                  "unit": "units",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "AGP7",
+          "type": "numeric",
+          "vars": {
+            "p": {
+              "min": 1,
+              "max": 6,
+              "step": 1
+            },
+            "t": {
+              "min": 1,
+              "max": 6,
+              "step": 1
+            }
+          },
+          "calc": {
+            "four_p": "4*p",
+            "x1": "p*t^2",
+            "y1": "2*p*t",
+            "yp": "2*p/y1",
+            "ypp": "-2*p*yp/(y1^2)",
+            "rho": "(1 + yp^2)^1.5/abs(ypp)",
+            "xc": "x1 - yp*(1 + yp^2)/ypp",
+            "yc": "y1 + (1 + yp^2)/ypp"
+          },
+          "ensure": [
+            "rho > 0.5",
+            "rho < 1500"
+          ],
+          "stem": "Consider the parabola ${{four_p}}x - y^2 = 0$ at the point $({{x1}}, {{y1}})$.",
+          "parts": [
+            {
+              "ask": "Find the radius of curvature $\\rho$ at $({{x1}}, {{y1}})$.",
+              "hint": "Implicitly differentiate $y^2 = 4px$ to get $y' = 2p/y$ and $y'' = -2p y'/y^2$, then $\\rho = [1 + (y')^2]^{3/2}/|y''|$.",
+              "work": "$y' = \\frac{2({{p}})}{{{y1}}} = {{yp:3}}$, $y'' = -\\frac{2({{p}})({{yp:3}})}{{{y1}}^2} = {{ypp:4}}$, $\\rho = \\frac{(1 + {{yp:3}}^2)^{3/2}}{|{{ypp:4}}|} = {{rho:3}}\\text{ units}$.",
+              "answers": [
+                {
+                  "label": "rho",
+                  "value": "rho",
+                  "unit": "units",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the center of curvature coordinates $(x_c, y_c)$.",
+              "hint": "$x_c = x - y'[1 + (y')^2]/y''$ and $y_c = y + [1 + (y')^2]/y''$.",
+              "work": "$x_c = {{x1}} - \\frac{({{yp:3}})(1 + {{yp:3}}^2)}{{{ypp:4}}} = {{xc:2}}$, $y_c = {{y1}} + \\frac{1 + {{yp:3}}^2}{{{ypp:4}}} = {{yc:2}}$",
+              "answers": [
+                {
+                  "label": "x_c",
+                  "value": "xc",
+                  "unit": "units",
+                  "dp": 2
+                },
+                {
+                  "label": "y_c",
+                  "value": "yc",
+                  "unit": "units",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "AGP8",
+          "type": "numeric",
+          "vars": {
+            "xs": {
+              "min": 2,
+              "max": 9,
+              "step": 1
+            },
+            "ys": {
+              "min": 3,
+              "max": 10,
+              "step": 1
+            },
+            "zs": {
+              "min": 4,
+              "max": 12,
+              "step": 1
+            },
+            "xp": {
+              "min": -4,
+              "max": 6,
+              "step": 1
+            },
+            "yp": {
+              "min": -4,
+              "max": 6,
+              "step": 1
+            },
+            "zp": {
+              "min": -3,
+              "max": 6,
+              "step": 1
+            },
+            "A": {
+              "pick": [
+                1,
+                2,
+                3
+              ]
+            },
+            "B": {
+              "pick": [
+                -2,
+                2,
+                -6
+              ]
+            },
+            "C": {
+              "pick": [
+                2,
+                1,
+                2
+              ]
+            },
+            "D": {
+              "min": -12,
+              "max": 12,
+              "step": 3
+            }
+          },
+          "calc": {
+            "r": "sqrt(xs^2 + ys^2 + zs^2)",
+            "d": "abs(A*xp + B*yp + C*zp + D)/sqrt(A^2 + B^2 + C^2)"
+          },
+          "ensure": [
+            "d > 0.3",
+            "d < 20"
+          ],
+          "stem": "In 3D space, a sphere centered at the origin passes through $({{xs}}, {{ys}}, {{zs}})$, and a plane is defined by ${{A}}x + ({{B}})y + {{C}}z + ({{D}}) = 0$.",
+          "parts": [
+            {
+              "ask": "Find the radius $r$ of the sphere.",
+              "hint": "$r = \\sqrt{x^2 + y^2 + z^2}$",
+              "work": "$r = \\sqrt{{{xs}}^2 + {{ys}}^2 + {{zs}}^2} = {{r:3}}\\text{ units}$",
+              "answers": [
+                {
+                  "label": "r",
+                  "value": "r",
+                  "unit": "units",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the perpendicular distance $d$ from point $P({{xp}}, {{yp}}, {{zp}})$ to the plane.",
+              "hint": "$d = |Ax_1 + By_1 + Cz_1 + D|/\\sqrt{A^2 + B^2 + C^2}$",
+              "work": "$d = \\frac{|({{A}})({{xp}}) + ({{B}})({{yp}}) + ({{C}})({{zp}}) + ({{D}})|}{\\sqrt{{{A}}^2 + ({{B}})^2 + {{C}}^2}} = {{d:3}}\\text{ units}$",
+              "answers": [
+                {
+                  "label": "d",
+                  "value": "d",
+                  "unit": "units",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "AGT1",
+          "type": "recall",
+          "ask": "Locus of a point",
+          "reveal": "The path traced by a moving point $P(x, y)$ that satisfies a stated geometric condition."
+        },
+        {
+          "id": "AGT2",
+          "type": "recall",
+          "ask": "Eccentricity ($e$) of a conic section",
+          "reveal": "The constant ratio of a point's distance from the focus to its perpendicular distance from the directrix ($e = 0$ circle, $0 < e < 1$ ellipse, $e = 1$ parabola, $e > 1$ hyperbola)."
+        },
+        {
+          "id": "AGT3",
+          "type": "recall",
+          "ask": "Latus rectum (LR)",
+          "reveal": "The focal chord of a conic section drawn perpendicular to its principal axis ($|4a|$ for a parabola; $2b^2/a$ for an ellipse or hyperbola)."
+        },
+        {
+          "id": "AGT4",
+          "type": "recall",
+          "ask": "Radical axis of two circles",
+          "reveal": "The straight line obtained by subtracting the normalized ($A = 1$) equations of two circles; when the circles are tangent, it is their common tangent line at the point of contact."
+        },
+        {
+          "id": "AGT5",
+          "type": "recall",
+          "ask": "Equilateral (rectangular) hyperbola",
+          "reveal": "A hyperbola with equal semi-axes ($a = b$), whose asymptotes are perpendicular ($e = \\sqrt{2}$)."
+        },
+        {
+          "id": "AGT6",
+          "type": "recall",
+          "ask": "Diameter of a conic",
+          "reveal": "The locus of the midpoints of a system of parallel chords of slope $m$ in a conic section."
+        },
+        {
+          "id": "AGT7",
+          "type": "recall",
+          "ask": "Radius of curvature ($\\rho$)",
+          "reveal": "The reciprocal of curvature ($\\rho = 1/\\kappa$), equal to the radius of the osculating circle that best approximates the curve at a point."
+        },
+        {
+          "id": "AGT8",
+          "type": "recall",
+          "ask": "Catenary",
+          "reveal": "The curve $y = a\\cosh(x/a)$ formed by a uniform flexible cable hanging freely under its own weight."
+        },
+        {
+          "id": "AGT9",
+          "type": "recall",
+          "ask": "Direction cosines ($l, m, n$)",
+          "reveal": "The cosines of the angles $(\\alpha, \\beta, \\gamma)$ a 3D line makes with the positive $x$-, $y$-, and $z$-axes, satisfying $l^2 + m^2 + n^2 = 1$."
+        },
+        {
+          "id": "AGT10",
+          "type": "recall",
+          "ask": "Prolate vs. oblate spheroid",
+          "reveal": "A prolate spheroid is formed by rotating an ellipse about its major axis; an oblate spheroid is formed by rotating an ellipse about its minor axis."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "AGC1",
+          "type": "recall",
+          "ask": "How does the discriminant $B^2 - 4AC$ classify the general second-degree equation $Ax^2 + Bxy + Cy^2 + Dx + Ey + F = 0$?",
+          "reveal": "$B^2 - 4AC < 0$ is an ellipse (or a circle if $A = C$ and $B = 0$), $B^2 - 4AC = 0$ is a parabola, and $B^2 - 4AC > 0$ is a hyperbola (for non-degenerate conics)."
+        },
+        {
+          "id": "AGC2",
+          "type": "recall",
+          "ask": "When $A_1 A_2 + B_1 B_2 > 0$ for two intersecting lines, which sign in the distance-equating bisector formula gives the acute bisector, and how do you verify it?",
+          "reveal": "The minus $(-)$ sign gives the acute bisector and the plus $(+)$ sign gives the obtuse bisector. Verify by checking $|(m_b - m_1)/(1 + m_b m_1)| < 1$ ($\\phi < 45^\\circ$)."
+        },
+        {
+          "id": "AGC3",
+          "type": "recall",
+          "ask": "Why does the shortcut $A_{\\text{ellipse}} = \\pi\\sqrt{AC}$ fail on $9x^2 + 18x + 25y^2 - 100y = 16$?",
+          "reveal": "Completing the square gives $M = 125 \\neq AC = 225$. The true area is $A = \\pi ab = \\pi M/\\sqrt{AC} = 25\\pi/3$, whereas $\\pi\\sqrt{AC}$ only works when $M = AC$."
+        },
+        {
+          "id": "AGC4",
+          "type": "recall",
+          "ask": "How do you determine whether $Ax^2 - Cy^2 + Dx + Ey + F = 0$ has a horizontal or vertical transverse axis?",
+          "reveal": "Complete the square to $A(x - h)^2 - C(y - k)^2 = M$ and divide by $M$. Whichever squared term is positive on the left-hand side after dividing by $M$ sets the transverse axis (if $M < 0$, the signs flip)."
+        },
+        {
+          "id": "AGC5",
+          "type": "recall",
+          "ask": "What geometric line do you get if you apply the tangent substitution rule ($x^2 \\to xx_1$, etc.) using an exterior point $(x_1, y_1)$ not on the conic?",
+          "reveal": "You get the chord of contact joining the two points of tangency from $(x_1, y_1)$, not a tangent line."
+        },
+        {
+          "id": "AGC6",
+          "type": "recall",
+          "ask": "At what angle and location do the two tangents drawn at the endpoints of the latus rectum of any parabola intersect?",
+          "reveal": "They intersect perpendicularly ($90^\\circ$) on the directrix."
+        },
+        {
+          "id": "AGC7",
+          "type": "recall",
+          "ask": "What is the geometric difference between the polar curves $r = 2a\\cos\\theta$ and $r = a(1 + \\cos\\theta)$?",
+          "reveal": "$r = 2a\\cos\\theta$ is a circle of radius $a$ passing through the pole with center at $(a, 0)$, while $r = a(1 + \\cos\\theta)$ is a heart-shaped cardioid with a cusp at the pole and maximum extent $2a$."
+        },
+        {
+          "id": "AGC8",
+          "type": "recall",
+          "ask": "How do you distinguish a hyperboloid of one sheet from a hyperboloid of two sheets in standard form (with $+1$ on the RHS)?",
+          "reveal": "A hyperboloid of one sheet has one negative squared term (continuous surface), while a hyperboloid of two sheets has two negative squared terms and opens along the single positive squared variable."
+        }
+      ]
+    }
+  ]
+}

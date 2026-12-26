@@ -2,7 +2,9 @@
 type: drill-set
 generated: drill_to_md
 drill: ppe-intro
+area: Power and Industrial Plant Engineering (PIPE)
 subject: Power Plant Design with Renewable Energy
+semester: 4th Year - 1st Semester
 topic: "Lesson 1.0 Introduction to Power Plants"
 companion: "[[Introduction to Power Plants]]"
 tags:

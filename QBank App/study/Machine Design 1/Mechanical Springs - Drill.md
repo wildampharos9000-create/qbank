@@ -2,7 +2,9 @@
 type: drill-set
 generated: drill_to_md
 drill: md1-springs
+area: Machine Design, Materials and Shop Practice (MDSP)
 subject: Machine Design 1
+semester: 4th Year - 1st Semester
 topic: "Lesson 07 Mechanical Springs"
 companion: "[[Mechanical Springs]]"
 tags:

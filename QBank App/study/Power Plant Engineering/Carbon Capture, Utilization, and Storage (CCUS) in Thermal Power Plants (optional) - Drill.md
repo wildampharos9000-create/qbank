@@ -2,7 +2,9 @@
 type: drill-set
 generated: drill_to_md
 drill: ppe-ccus
+area: Power and Industrial Plant Engineering (PIPE)
 subject: Power Plant Design with Renewable Energy
+semester: 4th Year - 1st Semester
 topic: "Carbon Capture, Utilization, and Storage (CCUS) in Thermal Power Plants (optional)"
 companion: "[[Carbon Capture, Utilization, and Storage (CCUS) in Thermal Power Plants (optional)]]"
 tags:

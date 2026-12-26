@@ -1,0 +1,737 @@
+{
+  "id": "fmech-fluid-statics-flow-and-pipe-losses",
+  "title": "Fluid Statics, Flow and Pipe Losses",
+  "lesson": "Fluid Statics, Flow and Pipe Losses",
+  "subject": "Fluid Mechanics",
+  "reviewer": "Fluid Statics, Flow and Pipe Losses - Reviewer",
+  "solvingGuide": "## Spot it\n- **Pressure & manometer:** \"pressure at the bottom\", \"manometer\", \"gage reading\", \"height of column\".\n- **Buoyancy:** \"weighs in air and in water\", \"floats\", \"just submerged\", \"rests at the bottom\".\n- **Bernoulli / energy:** \"pipe narrows\", \"difference in pressure\", \"head loss between 1 and 2\".\n- **Flowmeters & jets:** \"venturi\", \"throat\", \"pitot\", \"jet strikes a wall\", \"hydraulic efficiency\".\n- **Pipe friction:** \"friction factor\", \"head loss per mile\", \"laminar\", \"Reynolds\".\n\n## 3-Minute Steps\n1. Fix units first: water $w = 9.81\\ \\text{kN/m}^3$ or $62.4\\ \\text{lbf/ft}^3$, $1\\ \\text{ft}^2 = 144\\ \\text{in}^2$, $1\\ \\text{ft}^3 = 7.481\\ \\text{gal}$, $1\\ \\text{hp} = 33{,}000\\ \\text{ft}\\cdot\\text{lbf/min}$.\n2. Pick the governing line: $\\Delta P = w\\,\\Delta h$ (statics), $B = w_{\\text{fluid}} V_{\\text{displaced}}$ (buoyancy), $Q = AV$ with $\\frac{P_1}{w} + \\frac{V_1^2}{2g} + z_1 = \\frac{P_2}{w} + \\frac{V_2^2}{2g} + z_2 + h_L$ (flow), $F = \\rho Q V$ and $P = wQh$ (jets/power), or $h_f = f\\frac{L}{D}\\frac{V^2}{2g}$ and $Re = \\frac{VD}{\\nu}$ (pipe losses).\n3. Solve directly in consistent units and check the sign of elevation and pressure differences.\n\n## Traps\n- In English units, $62.4\\ \\text{lbf/ft}^3$ is weight density; dividing $wh$ by 144 gives psi, and mixing lb with slugs causes a $32.2$ error.\n- A liquid mixture in a manometer requires the volume-weighted mixture $SG$, not just one component.\n- A body resting on the bottom displaces its full volume.\n- Same pipe diameter cancels velocity heads; a downward pipe has $z_2 - z_1 < 0$.\n- Board friction factor $f$ is Darcy ($4\\times$ Fanning), and $Re = VD/\\nu$ uses kinematic viscosity in $\\text{m}^2/\\text{s}$.\n\n## Sanity check\n- $1\\ \\text{ft}$ of water is $0.433\\ \\text{psi}$; $10\\ \\text{m}$ of water is about $98.1\\ \\text{kPa}$.\n- An object with $SG < SG_{\\text{fluid}}$ must float.\n- With no loss in a horizontal pipe, the narrower section has faster flow and lower static pressure.\n- Jet kinetic power is $\\frac{1}{2}FV$ for a jet stopped by a flat wall, and pipe $\\Delta P$ doubles when $L$ doubles.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "FS1F1",
+          "type": "recall",
+          "ask": "Specific weight $w$ in terms of density $\\rho$, and standard water values in SI and English units",
+          "reveal": "$$w = \\rho g$$ Standard water: $\\rho = 1000\\ \\text{kg/m}^3$, $w = 9.81\\ \\text{kN/m}^3$ in SI, or $w = 62.4\\ \\text{lbf/ft}^3$ in English units."
+        },
+        {
+          "id": "FS1F2",
+          "type": "recall",
+          "ask": "Newton's law of viscosity and the definition of kinematic viscosity $\\nu$ (with poise and stokes conversions)",
+          "reveal": "$$\\tau = \\mu\\frac{dV}{dy}, \\qquad \\nu = \\frac{\\mu}{\\rho}$$ with $1\\ \\text{poise} = 0.1\\ \\text{Pa}\\cdot\\text{s}$ and $1\\ \\text{stokes} = 10^{-4}\\ \\text{m}^2/\\text{s}$."
+        },
+        {
+          "id": "FS1F3",
+          "type": "recall",
+          "ask": "Hydrostatic gage pressure at depth $h$, absolute pressure, and pressure head",
+          "reveal": "$$P_{\\text{gage}} = wh, \\qquad P_{\\text{abs}} = P_{\\text{gage}} + P_{\\text{atm}}, \\qquad h = \\frac{P}{w}$$"
+        },
+        {
+          "id": "FS1F4",
+          "type": "recall",
+          "ask": "Specific gravity of a liquid mixture on a volume basis",
+          "reveal": "$$SG_{\\text{mix}} = \\sum x_i SG_i$$ where $x_i$ is the volume fraction of each liquid component."
+        },
+        {
+          "id": "FS1F5",
+          "type": "recall",
+          "ask": "Buoyant force $B$, apparent weight in water, and specific gravity of an object weighed in air and water",
+          "reveal": "$$B = w_{\\text{fluid}} V_{\\text{displaced}}, \\qquad W_{\\text{apparent}} = W - B, \\qquad SG = \\frac{W_{\\text{air}}}{W_{\\text{air}} - W_{\\text{water}}}$$"
+        },
+        {
+          "id": "FS1F6",
+          "type": "recall",
+          "ask": "Metacentric height $GM$ for stability of a floating body",
+          "reveal": "$$GM = \\frac{I}{V_{\\text{displaced}}} - BG$$ where $I$ is the second moment of the waterline area; stable when $GM > 0$."
+        },
+        {
+          "id": "FS1F7",
+          "type": "recall",
+          "ask": "Steady incompressible continuity equation and mass flow rate",
+          "reveal": "$$Q = A_1 V_1 = A_2 V_2, \\qquad \\dot{m} = \\rho Q$$"
+        },
+        {
+          "id": "FS1F8",
+          "type": "recall",
+          "ask": "Steady-flow energy equation between sections 1 and 2 with head loss $h_L$",
+          "reveal": "$$\\frac{P_1}{w} + \\frac{V_1^2}{2g} + z_1 = \\frac{P_2}{w} + \\frac{V_2^2}{2g} + z_2 + h_L$$ Add pump head $h_p$ on the left; add turbine head $h_t$ on the right."
+        },
+        {
+          "id": "FS1F9",
+          "type": "recall",
+          "ask": "Horizontal venturi meter pressure difference, actual venturi flow rate, and orifice discharge equation",
+          "reveal": "$$P_1 - P_2 = \\frac{w}{2g}(V_2^2 - V_1^2), \\qquad Q = C_v A_2 \\sqrt{\\frac{2g\\Delta h}{1 - (A_2/A_1)^2}}$$ Orifice: $Q = C_d A_o \\sqrt{2gH}$ with $C_d = C_c C_v$."
+        },
+        {
+          "id": "FS1F10",
+          "type": "recall",
+          "ask": "Pitot tube local velocity from stagnation and static pressure difference",
+          "reveal": "$$V = \\sqrt{\\frac{2(P_0 - P)}{\\rho}}$$ With a heavier manometer liquid, $P_0 - P = (w_m - w)h$."
+        },
+        {
+          "id": "FS1F11",
+          "type": "recall",
+          "ask": "Free jet force on a stationary flat wall, deflecting vane force, jet kinetic power, and hydraulic power",
+          "reveal": "$$F = \\rho Q V \\text{ (flat wall)}, \\qquad F = \\rho Q V(1 - \\cos\\theta) \\text{ (vane)}, \\qquad P = \\frac{1}{2}\\rho Q V^2 = w Q h = \\Delta P \\cdot Q$$"
+        },
+        {
+          "id": "FS1F12",
+          "type": "recall",
+          "ask": "Reynolds number, Darcy-Weisbach head loss, laminar friction factor, minor loss, and hydraulic radius",
+          "reveal": "$$Re = \\frac{VD}{\\nu} = \\frac{\\rho VD}{\\mu}, \\qquad h_f = f\\frac{L}{D}\\frac{V^2}{2g}, \\qquad f_{\\text{laminar}} = \\frac{64}{Re}$$ Minor loss: $h_m = K\\frac{V^2}{2g}$. Hydraulic radius: $R_h = \\frac{A}{P_{\\text{wetted}}}$ ($D/4$ for a full circle)."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "FS1P1",
+          "type": "numeric",
+          "vars": {
+            "fw_pct": {
+              "min": 40,
+              "max": 75,
+              "step": 5
+            },
+            "SGa": {
+              "pick": [
+                0.78,
+                0.8,
+                0.82,
+                0.85
+              ]
+            },
+            "dP": {
+              "min": 3.0,
+              "max": 12.0,
+              "step": 0.2
+            }
+          },
+          "calc": {
+            "fa_pct": "100 - fw_pct",
+            "SGm": "(fw_pct / 100) * 1 + (fa_pct / 100) * SGa",
+            "wm": "SGm * 62.4",
+            "h_ft": "dP * 144 / wm",
+            "h_in": "h_ft * 12"
+          },
+          "ensure": [
+            "h_in > 50",
+            "h_in < 500"
+          ],
+          "stem": "The liquid in a U-tube manometer is a volume mixture of {{fw_pct}}% water ($w = 62.4\\ \\text{lbf/ft}^3$) and {{fa_pct}}% alcohol ($SG = {{SGa:2}}$). A pressure difference of {{dP:1}} psi is applied across the two ends.",
+          "parts": [
+            {
+              "ask": "Find the specific weight of the mixture in $\\text{lbf/ft}^3$.",
+              "hint": "$SG_{\\text{mix}} = x_w(1) + x_a SG_a$, then $w_{\\text{mix}} = SG_{\\text{mix}}(62.4)$.",
+              "work": "$SG_{\\text{mix}} = ({{fw_pct}}/100)(1) + ({{fa_pct}}/100)({{SGa:2}}) = {{SGm:4}}$, so $w_{\\text{mix}} = {{SGm:4}}(62.4) = {{wm:2}}\\ \\text{lbf/ft}^3$.",
+              "answers": [
+                {
+                  "label": "w_mix",
+                  "value": "wm",
+                  "unit": "lbf/ft^3",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the height difference of the manometer liquid in inches.",
+              "hint": "Convert psi to $\\text{lbf/ft}^2$ by multiplying by 144, divide by $w_{\\text{mix}}$, then multiply by 12.",
+              "work": "$h = \\frac{ {{dP:1}}(144)}{ {{wm:2}}} = {{h_ft:2}}\\ \\text{ft} = {{h_in:1}}\\ \\text{in}$.",
+              "answers": [
+                {
+                  "label": "h",
+                  "value": "h_in",
+                  "unit": "in",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FS1P2",
+          "type": "numeric",
+          "vars": {
+            "h": {
+              "min": 3.0,
+              "max": 12.0,
+              "step": 0.5
+            },
+            "T1c": {
+              "min": 15,
+              "max": 26,
+              "step": 1
+            },
+            "T2c": {
+              "min": 22,
+              "max": 35,
+              "step": 1
+            },
+            "Patm": {
+              "pick": [
+                100.5,
+                101.0,
+                101.325,
+                101.528,
+                102.0
+              ]
+            }
+          },
+          "calc": {
+            "P1": "9.81 * h + Patm",
+            "T1": "T1c + 273",
+            "T2": "T2c + 273",
+            "Vratio": "(P1 / Patm) * (T2 / T1)",
+            "pct_inc": "(Vratio - 1) * 100"
+          },
+          "ensure": [
+            "T2c > T1c",
+            "pct_inc > 25",
+            "pct_inc < 150"
+          ],
+          "stem": "An air bubble rises from a depth of {{h:1}} m in a freshwater well ($w = 9.81\\ \\text{kN/m}^3$) at {{T1c}} °C to the surface at {{T2c}} °C. Atmospheric pressure is {{Patm}} kPa. Use $T(\\text{K}) = T(^{\\circ}\\text{C}) + 273$.",
+          "parts": [
+            {
+              "ask": "Find the absolute pressure of the bubble at depth {{h:1}} m in kPa.",
+              "hint": "$P_1 = wh + P_{\\text{atm}}$.",
+              "work": "$P_1 = 9.81({{h:1}}) + {{Patm}} = {{P1:3}}\\ \\text{kPa}$.",
+              "answers": [
+                {
+                  "label": "P_1",
+                  "value": "P1",
+                  "unit": "kPa",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the percent increase in the bubble's volume as it reaches the surface.",
+              "hint": "Use $\\frac{V_2}{V_1} = \\frac{P_1}{P_2}\\frac{T_2}{T_1}$ with absolute pressures and temperatures.",
+              "work": "$\\frac{V_2}{V_1} = \\frac{ {{P1:3}}}{ {{Patm}}} \\cdot \\frac{ {{T2}}}{ {{T1}}} = {{Vratio:4}}$, so the volume increases by ${{pct_inc:1}}\\%$.",
+              "answers": [
+                {
+                  "label": "% increase",
+                  "value": "pct_inc",
+                  "unit": "%",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FS1P3",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "min": 4.0,
+              "max": 9.0,
+              "step": 0.2
+            },
+            "B": {
+              "min": 2.0,
+              "max": 4.5,
+              "step": 0.5
+            },
+            "H": {
+              "min": 2.5,
+              "max": 4.5,
+              "step": 0.2
+            },
+            "Wbox": {
+              "min": 150,
+              "max": 450,
+              "step": 25
+            }
+          },
+          "calc": {
+            "d_float": "Wbox / (9.81 * L * B)",
+            "B_full": "9.81 * L * B * H",
+            "Ws": "B_full - Wbox"
+          },
+          "ensure": [
+            "d_float > 0.4",
+            "d_float < 0.75 * H",
+            "Ws > 80"
+          ],
+          "stem": "An open rectangular box {{L:1}} m long, {{B:1}} m wide, and {{H:1}} m deep weighs {{Wbox}} kN and floats upright in fresh water ($w = 9.81\\ \\text{kN/m}^3$).",
+          "parts": [
+            {
+              "ask": "Find the empty floating draft of the box in metres.",
+              "hint": "Set weight equal to buoyant force: $W = w L B d$.",
+              "work": "$d = \\frac{ {{Wbox}}}{9.81({{L:1}})({{B:1}})} = {{d_float:2}}\\ \\text{m}$.",
+              "answers": [
+                {
+                  "label": "d",
+                  "value": "d_float",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the stone load in kN required to submerge the box to its full depth so it rests on the bottom.",
+              "hint": "At full submergence, $W_{\\text{box}} + W_s = w L B H$.",
+              "work": "$W_s = 9.81({{L:1}})({{B:1}})({{H:1}}) - {{Wbox}} = {{B_full:2}} - {{Wbox}} = {{Ws:1}}\\ \\text{kN}$.",
+              "answers": [
+                {
+                  "label": "W_s",
+                  "value": "Ws",
+                  "unit": "kN",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FS1P4",
+          "type": "numeric",
+          "vars": {
+            "Q": {
+              "min": 0.012,
+              "max": 0.04,
+              "step": 0.002
+            },
+            "D1_mm": {
+              "pick": [
+                80,
+                90,
+                100,
+                120
+              ]
+            },
+            "D2_mm": {
+              "pick": [
+                40,
+                45,
+                50,
+                60
+              ]
+            },
+            "dz": {
+              "min": 1.0,
+              "max": 3.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "d1": "D1_mm / 1000",
+            "d2": "D2_mm / 1000",
+            "V1": "Q / ((pi / 4) * d1^2)",
+            "V2": "Q / ((pi / 4) * d2^2)",
+            "dP": "9.81 * ((V2^2 - V1^2) / (2 * 9.81) - dz)"
+          },
+          "ensure": [
+            "D2_mm <= D1_mm - 25",
+            "V2 < 25",
+            "abs(dP) > 5"
+          ],
+          "stem": "Water ($w = 9.81\\ \\text{kN/m}^3$) flows downward at {{Q:3}} $\\text{m}^3/\\text{s}$ through a vertical tapered pipe {{dz:1}} m high. The diameter tapers from {{D1_mm}} mm at the top (section 1) to {{D2_mm}} mm at the bottom (section 2). Neglect friction losses.",
+          "parts": [
+            {
+              "ask": "Find the water velocity at the bottom section in $\\text{m/s}$.",
+              "hint": "Use continuity $V_2 = \\frac{Q}{(\\pi/4)D_2^2}$.",
+              "work": "$V_2 = \\frac{ {{Q:3}}}{(\\pi/4)({{d2:3}})^2} = {{V2:2}}\\ \\text{m/s}$.",
+              "answers": [
+                {
+                  "label": "V_2",
+                  "value": "V2",
+                  "unit": "m/s",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the pressure difference $P_1 - P_2$ in kPa (negative if $P_2 > P_1$).",
+              "hint": "With downward flow $z_2 - z_1 = -\\Delta z$, $\\frac{P_1 - P_2}{w} = \\frac{V_2^2 - V_1^2}{2g} - \\Delta z$.",
+              "work": "$V_1 = {{V1:2}}\\ \\text{m/s}$. $P_1 - P_2 = 9.81\\left(\\frac{ {{V2:2}}^2 - {{V1:2}}^2}{2(9.81)} - {{dz:1}}\\right) = {{dP:1}}\\ \\text{kPa}$.",
+              "answers": [
+                {
+                  "label": "P_1 - P_2",
+                  "value": "dP",
+                  "unit": "kPa",
+                  "dp": 1,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FS1P5",
+          "type": "numeric",
+          "vars": {
+            "D1_mm": {
+              "pick": [
+                200,
+                250,
+                300,
+                350
+              ]
+            },
+            "D2_mm": {
+              "pick": [
+                75,
+                100,
+                125,
+                150
+              ]
+            },
+            "Q_L": {
+              "min": 35,
+              "max": 120,
+              "step": 5
+            }
+          },
+          "calc": {
+            "Q": "Q_L / 1000",
+            "d1": "D1_mm / 1000",
+            "d2": "D2_mm / 1000",
+            "V1": "Q / ((pi / 4) * d1^2)",
+            "V2": "Q / ((pi / 4) * d2^2)",
+            "dh": "(V2^2 - V1^2) / (2 * 9.81)"
+          },
+          "ensure": [
+            "D2_mm <= 0.6 * D1_mm",
+            "V2 > 3",
+            "V2 < 20",
+            "dh > 0.5"
+          ],
+          "stem": "A horizontal frictionless venturi meter with a {{D1_mm}} mm inlet and a {{D2_mm}} mm throat carries water at {{Q_L}} L/s.",
+          "parts": [
+            {
+              "ask": "Find the velocity at the throat in $\\text{m/s}$.",
+              "hint": "Convert L/s to $\\text{m}^3/\\text{s}$ and divide by $(\\pi/4)D_2^2$.",
+              "work": "$Q = {{Q:3}}\\ \\text{m}^3/\\text{s}$, $V_2 = \\frac{ {{Q:3}}}{(\\pi/4)({{d2:3}})^2} = {{V2:2}}\\ \\text{m/s}$.",
+              "answers": [
+                {
+                  "label": "V_2",
+                  "value": "V2",
+                  "unit": "m/s",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the drop in pressure head $\\Delta h = (P_1 - P_2)/w$ in metres of water.",
+              "hint": "$\\Delta h = \\frac{V_2^2 - V_1^2}{2g}$.",
+              "work": "$V_1 = {{V1:3}}\\ \\text{m/s}$, $\\Delta h = \\frac{ {{V2:2}}^2 - {{V1:3}}^2}{2(9.81)} = {{dh:2}}\\ \\text{m}$.",
+              "answers": [
+                {
+                  "label": "Delta h",
+                  "value": "dh",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FS1P6",
+          "type": "numeric",
+          "vars": {
+            "D_mm": {
+              "min": 30,
+              "max": 80,
+              "step": 5
+            },
+            "V": {
+              "min": 12,
+              "max": 36,
+              "step": 2
+            }
+          },
+          "calc": {
+            "D": "D_mm / 1000",
+            "Q": "(pi / 4) * D^2 * V",
+            "F": "1000 * Q * V",
+            "P_kW": "0.5 * 1000 * Q * V^2 / 1000"
+          },
+          "ensure": [
+            "F > 100",
+            "P_kW > 1"
+          ],
+          "stem": "A circular water jet ($\\rho = 1000\\ \\text{kg/m}^3$) of diameter {{D_mm}} mm and speed {{V}} m/s strikes a stationary flat wall at right angles with no rebound.",
+          "parts": [
+            {
+              "ask": "Find the force exerted on the wall in newtons.",
+              "hint": "$Q = \\frac{\\pi}{4}D^2 V$ and $F = \\rho Q V$.",
+              "work": "$Q = \\frac{\\pi}{4}({{D:3}})^2({{V}}) = {{Q:5}}\\ \\text{m}^3/\\text{s}$, $F = 1000({{Q:5}})({{V}}) = {{F:1}}\\ \\text{N}$.",
+              "answers": [
+                {
+                  "label": "F",
+                  "value": "F",
+                  "unit": "N",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the kinetic power carried by the jet in kW.",
+              "hint": "$P = \\frac{1}{2}\\rho Q V^2$ (divide watts by 1000 for kW).",
+              "work": "$P = \\frac{1}{2}(1000)({{Q:5}})({{V}})^2 / 1000 = {{P_kW:2}}\\ \\text{kW}$.",
+              "answers": [
+                {
+                  "label": "P",
+                  "value": "P_kW",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FS1P7",
+          "type": "numeric",
+          "vars": {
+            "D_in": {
+              "pick": [
+                8,
+                10,
+                12,
+                14,
+                16,
+                18
+              ]
+            },
+            "Q_gpm": {
+              "min": 1500,
+              "max": 5500,
+              "step": 250
+            },
+            "f": {
+              "pick": [
+                0.016,
+                0.0173,
+                0.02,
+                0.024,
+                0.03
+              ]
+            },
+            "L": {
+              "pick": [
+                100,
+                200,
+                300,
+                500,
+                1000
+              ]
+            }
+          },
+          "calc": {
+            "D_ft": "D_in / 12",
+            "Q": "Q_gpm / (7.481 * 60)",
+            "V": "Q / ((pi / 4) * D_ft^2)",
+            "hf": "f * (L / D_ft) * (V^2 / (2 * 32.2))",
+            "dP_psf": "62.4 * hf"
+          },
+          "ensure": [
+            "V > 2.5",
+            "V < 18",
+            "hf > 0.5",
+            "hf < 120"
+          ],
+          "stem": "Water ($w = 62.4\\ \\text{lbf/ft}^3$, $g = 32.2\\ \\text{ft/s}^2$, $1\\ \\text{ft}^3 = 7.481\\ \\text{gal}$) flows at {{Q_gpm}} gal/min through a horizontal pipe of diameter {{D_in}} in and length {{L}} ft. The Darcy friction factor is $f = {{f}}$.",
+          "parts": [
+            {
+              "ask": "Find the friction head loss $h_f$ in feet of water.",
+              "hint": "Convert gpm to $\\text{ft}^3/\\text{s}$ using $7.481 \\times 60$, find $V = Q/A$, then $h_f = f\\frac{L}{D}\\frac{V^2}{2g}$.",
+              "work": "$Q = \\frac{ {{Q_gpm}}}{7.481(60)} = {{Q:3}}\\ \\text{ft}^3/\\text{s}$, $V = {{V:2}}\\ \\text{ft/s}$, $h_f = {{f}}\\left(\\frac{ {{L}}}{ {{D_ft:3}}}\\right)\\frac{ {{V:2}}^2}{2(32.2)} = {{hf:2}}\\ \\text{ft}$.",
+              "answers": [
+                {
+                  "label": "h_f",
+                  "value": "hf",
+                  "unit": "ft",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the corresponding friction pressure drop in $\\text{lbf/ft}^2$.",
+              "hint": "$\\Delta P = w h_f$ with $w = 62.4\\ \\text{lbf/ft}^3$.",
+              "work": "$\\Delta P = 62.4({{hf:2}}) = {{dP_psf:1}}\\ \\text{lbf/ft}^2$.",
+              "answers": [
+                {
+                  "label": "Delta P",
+                  "value": "dP_psf",
+                  "unit": "lbf/ft^2",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FS1P8",
+          "type": "numeric",
+          "vars": {
+            "Q_L": {
+              "min": 2.0,
+              "max": 10.0,
+              "step": 0.5
+            },
+            "nu_e6": {
+              "pick": [
+                4.5,
+                5.2,
+                6.1,
+                7.5,
+                9.0,
+                12.0
+              ]
+            }
+          },
+          "calc": {
+            "Q": "Q_L / 1000",
+            "nu": "nu_e6 / 1000000",
+            "d_m": "(4 * Q) / (pi * 2000 * nu)",
+            "d_mm": "d_m * 1000"
+          },
+          "ensure": [
+            "d_mm > 100",
+            "d_mm < 1500"
+          ],
+          "stem": "Medium oil with kinematic viscosity $\\nu = {{nu_e6}} \\times 10^{-6}\\ \\text{m}^2/\\text{s}$ is delivered at {{Q_L:1}} L/s through a circular pipe. Use the board laminar limit $Re = 2000$.",
+          "parts": [
+            {
+              "ask": "Find the minimum pipe diameter in mm so the flow stays laminar.",
+              "hint": "Substitute $V = \\frac{4Q}{\\pi d^2}$ into $Re = \\frac{Vd}{\\nu}$ to get $d = \\frac{4Q}{\\pi Re\\,\\nu}$.",
+              "work": "$d = \\frac{4({{Q:4}})}{\\pi(2000)({{nu_e6}} \\times 10^{-6})} = {{d_m:3}}\\ \\text{m} = {{d_mm:1}}\\ \\text{mm}$.",
+              "answers": [
+                {
+                  "label": "d",
+                  "value": "d_mm",
+                  "unit": "mm",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "FS1T1",
+          "type": "recall",
+          "ask": "Fluid (and the main difference between a liquid and a gas)",
+          "reveal": "A substance that deforms continuously under any shear stress. Liquids are nearly incompressible, while gases are easily compressed."
+        },
+        {
+          "id": "FS1T2",
+          "type": "recall",
+          "ask": "Specific weight ($w$) and specific gravity ($SG$)",
+          "reveal": "Specific weight is weight per unit volume ($w = \\rho g$). Specific gravity is the dimensionless ratio of a fluid's density or specific weight to that of water at $4\\ ^\\circ\\text{C}$ (mercury is $13.6$)."
+        },
+        {
+          "id": "FS1T3",
+          "type": "recall",
+          "ask": "Dynamic viscosity ($\\mu$) and kinematic viscosity ($\\nu$)",
+          "reveal": "Dynamic viscosity is the ratio of shear stress to velocity gradient ($\\text{Pa}\\cdot\\text{s}$) measuring resistance to flow. Kinematic viscosity is $\\nu = \\mu/\\rho$ ($\\text{m}^2/\\text{s}$)."
+        },
+        {
+          "id": "FS1T4",
+          "type": "recall",
+          "ask": "Newtonian fluid",
+          "reveal": "A fluid with a constant dynamic viscosity $\\mu$ independent of shear rate, such as water, air, and light oils."
+        },
+        {
+          "id": "FS1T5",
+          "type": "recall",
+          "ask": "Pressure head ($h = P/w$)",
+          "reveal": "Pressure expressed as the equivalent vertical height of a column of a given fluid; the same pressure gives a smaller head in a denser fluid."
+        },
+        {
+          "id": "FS1T6",
+          "type": "recall",
+          "ask": "Archimedes' principle and centre of buoyancy",
+          "reveal": "A body wholly or partly immersed in a fluid experiences an upward buoyant force equal to the weight of displaced fluid, acting through the centre of gravity of the displaced volume (the centre of buoyancy)."
+        },
+        {
+          "id": "FS1T7",
+          "type": "recall",
+          "ask": "Metacentre ($M$) and metacentric height ($GM$)",
+          "reveal": "The metacentre is the point where the line of action of buoyancy intersects the tilted body's vertical axis. Metacentric height $GM$ is the distance from the centre of gravity $G$ to $M$."
+        },
+        {
+          "id": "FS1T8",
+          "type": "recall",
+          "ask": "Energy line (EL) and hydraulic grade line (HGL)",
+          "reveal": "The EL plots total head $P/w + V^2/2g + z$, and the HGL plots piezometric head $P/w + z$. The vertical gap between them is the velocity head $V^2/2g$, and their downward slope is the friction loss."
+        },
+        {
+          "id": "FS1T9",
+          "type": "recall",
+          "ask": "Orifice coefficients ($C_v$, $C_c$, $C_d$) and vena contracta",
+          "reveal": "$C_v = V_{\\text{actual}}/V_{\\text{ideal}}$ accounts for jet friction, $C_c = A_{\\text{jet}}/A_{\\text{orifice}}$ measures jet narrowing at the vena contracta (the narrowest jet section), and $C_d = C_c C_v$."
+        },
+        {
+          "id": "FS1T10",
+          "type": "recall",
+          "ask": "Hydraulic radius ($R_h$) and minor losses ($h_m$)",
+          "reveal": "Hydraulic radius is flow area divided by wetted perimeter ($R_h = A/P_{\\text{wetted}}$, giving $D/4$ for a full circular pipe). Minor losses are local head losses across valves, bends, entrances, and enlargements ($h_m = K V^2/2g$)."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "FS1C1",
+          "type": "recall",
+          "ask": "How does temperature change the viscosity of liquids versus gases, and how strongly does pressure affect viscosity?",
+          "reveal": "As temperature rises, liquid viscosity falls while gas viscosity rises. Viscosity is almost independent of pressure."
+        },
+        {
+          "id": "FS1C2",
+          "type": "recall",
+          "ask": "Why does the hydrostatic pressure at the bottom of a tank depend on depth and not on the tank's shape?",
+          "reveal": "In a static fluid, $\\Delta P = w\\,\\Delta h$ along any vertical path; horizontal width adds no extra column weight above a point at a given depth."
+        },
+        {
+          "id": "FS1C3",
+          "type": "recall",
+          "ask": "What is the walking rule for reading a U-tube manometer, and how is gas column weight treated?",
+          "reveal": "Start at one known pressure, add $wh$ moving down through a liquid, subtract $wh$ moving up, and equate to the other end. The weight of a gas column is neglected."
+        },
+        {
+          "id": "FS1C4",
+          "type": "recall",
+          "ask": "What condition on the metacentre $M$ and centre of gravity $G$ makes a floating body stable?",
+          "reveal": "A floating body is stable when the metacentre $M$ lies above the centre of gravity $G$ ($GM > 0$), creating a restoring righting moment when tilted."
+        },
+        {
+          "id": "FS1C5",
+          "type": "recall",
+          "ask": "Why does static pressure drop at the throat of a horizontal venturi meter?",
+          "reveal": "Continuity forces the fluid to speed up in the smaller throat area, and by Bernoulli's equation the rise in velocity head $V^2/2g$ comes directly out of the pressure head $P/w$."
+        },
+        {
+          "id": "FS1C6",
+          "type": "recall",
+          "ask": "How do a venturi meter and an orifice plate compare in accuracy, cost, and permanent pressure loss?",
+          "reveal": "The venturi tube is the most accurate of common flowmeters and has the lowest permanent pressure loss; the orifice plate is cheapest but produces the highest permanent loss."
+        },
+        {
+          "id": "FS1C7",
+          "type": "recall",
+          "ask": "If a pipe's diameter is doubled at the same volume flow rate $Q$ and friction factor $f$, by what factor does friction head loss $h_f$ change?",
+          "reveal": "Velocity drops to $1/4$ (so $V^2$ drops to $1/16$) and $D$ doubles, so $h_f \\propto V^2/D$ falls to $1/32$ of its original value."
+        },
+        {
+          "id": "FS1C8",
+          "type": "recall",
+          "ask": "What are the circular-pipe Reynolds number regimes, and how does the Darcy friction factor compare to the Fanning friction factor?",
+          "reveal": "Flow is laminar for $Re < 2000$, transitional for $2000 < Re < 4000$, and turbulent for $Re > 4000$. The Darcy friction factor is four times the Fanning friction factor."
+        }
+      ]
+    }
+  ]
+}

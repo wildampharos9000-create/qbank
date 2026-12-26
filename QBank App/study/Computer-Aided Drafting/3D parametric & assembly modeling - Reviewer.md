@@ -3,6 +3,7 @@ type: reviewer
 area: "Machine Design, Materials and Shop Practice"
 subject: Computer-Aided Drafting
 topic: "3D parametric & assembly modeling"
+drill: cad-3d-parametric-and-assembly-modeling
 board-subject: MD
 tags:
   - computer-aided-drafting

@@ -1,0 +1,894 @@
+{
+  "id": "calc2-foundations-of-integration",
+  "title": "Foundations of Integration",
+  "lesson": "Foundations of Integration",
+  "subject": "Calculus 2",
+  "reviewer": "Foundations of Integration - Reviewer",
+  "solvingGuide": "## Spot it\n- Single-term denominator ($\\frac{x^3+x+4}{x^2}$, $\\frac{x+1}{\\sqrt{x}}$), fractional powers, or finding $C$ from $y(x_0) = y_0$: algebraic rewrite, power/log rule, and IVP substitution.\n- $\\tan^2(kx)$, $\\sin^2(kx)$, $\\cos^2(kx)$, $\\sqrt{1-\\cos x}$, $\\frac{A}{B+Cx^2}$, $\\frac{A}{\\sqrt{B-Cx^2}}$, or $a^{kx}$: standard trig, half-angle, inverse-trig, or exponential table forms.\n- Composite $f(g(x))$ next to $g'(x)$ up to a constant: $u$-substitution (change limits immediately for definite integrals).\n- $\\frac{d}{dx}\\int_{u(x)}^{v(x)} f(t)\\,dt$, distance/cost from rate, average value, MVT point $c$, or RMS value: FTC Part 1, Net Change, or mean/RMS formulas.\n- Symmetric limits $[-a, a]$, total geometric area of an oscillating curve, or reversed limits (from $-6$ to $-10$): parity rules, zero-splitting, and literal limit order.\n\n## 3-Minute Steps\n1. Divide single-term denominators into powers $x^n$; integrate $x^n \\to \\frac{x^{n+1}}{n+1}$ ($n \\neq -1$) and $x^{-1} \\to \\ln|x|$. Plug $(x_0, y_0)$ into $y(x) = F(x) + C$ to solve for $C$.\n2. Rewrite $\\tan^2 u = \\sec^2 u - 1$ and $\\sin^2(kx), \\cos^2(kx) = \\frac{1 \\mp \\cos(2kx)}{2}$. Factor leading coefficients from $B + Cx^2$ or $B - Cx^2$ before applying $\\frac{1}{a}\\arctan(u/a)$ or $\\arcsin(u/a)$.\n3. For $u$-substitution, set $u = g(x)$, replace $g'(x)\\,dx$ with $\\frac{1}{k}\\,du$, and convert limits $a \\to g(a)$, $b \\to g(b)$ right away.\n4. For FTC Part 1, write $f(v(x))v'(x) - f(u(x))u'(x)$ directly without integrating. For average value and RMS, divide the integral by $(b - a)$ and take the square root for RMS.\n5. On $[-a, a]$ with a continuous integrand, drop odd terms to $0$ and double even terms over $[0, a]$. For total area, split at zeros of $f(x)$ and sum absolute values.\n\n## Traps\n- Omitting absolute-value bars in $\\ln|u|$ on negative intervals (such as $\\int_{-6}^{-10} \\frac{dx}{x+2} = \\ln 2$).\n- Integrating $\\tan^2 x$ as $\\frac{1}{3}\\tan^3 x$ without $\\sec^2 x\\,dx$, or forgetting $\\frac{1}{a}$ in $\\frac{1}{a}\\arctan(u/a)$ while wrongly adding it to $\\arcsin(u/a)$.\n- Mixing old $x$-limits with a $u$-antiderivative, or leaving a calculator in degree mode for trig integrals.\n- Applying FTC Part 2 or odd symmetry across an infinite discontinuity (such as $\\int_{-1}^1 x^{-2}\\,dx$).\n- Dropping $v'(x)$ or the lower-limit minus sign in FTC Part 1, or forgetting $\\frac{1}{b-a}$ in $f_{\\text{avg}}$ and RMS.\n\n## Sanity check\n- Differentiate any indefinite antiderivative mentally to recover the original integrand.\n- Confirm $f_{\\text{avg}}$ lies between $\\min f$ and $\\max f$ on $[a, b]$, and check $\\text{RMS} \\ge |f_{\\text{avg}}|$.\n- Total geometric area $\\int_a^b |f(x)|\\,dx$ must be strictly positive unless $f(x) \\equiv 0$; verify definite integrals on a calculator in radian mode.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "FI1F1",
+          "type": "recall",
+          "ask": "Power rule ($n \\neq -1$) and logarithm rule ($n = -1$) for indefinite integration",
+          "reveal": "$$\\int u^n\\,du = \\frac{u^{n+1}}{n+1} + C \\quad (n \\neq -1), \\qquad \\int \\frac{du}{u} = \\ln|u| + C \\quad (u \\neq 0)$$"
+        },
+        {
+          "id": "FI1F2",
+          "type": "recall",
+          "ask": "Exponential integral formulas for $\\int e^u\\,du$ and $\\int a^u\\,du$ ($a > 0, a \\neq 1$), plus linear argument $u = kx$",
+          "reveal": "$$\\int e^u\\,du = e^u + C, \\qquad \\int a^u\\,du = \\frac{a^u}{\\ln a} + C$$ For $u = kx$ ($k \\neq 0$), divide by $k$: $\\int e^{kx}\\,dx = \\frac{1}{k}e^{kx} + C$ and $\\int a^{kx}\\,dx = \\frac{a^{kx}}{k\\ln a} + C$."
+        },
+        {
+          "id": "FI1F3",
+          "type": "recall",
+          "ask": "Six basic trigonometric antiderivatives: $\\sin u$, $\\cos u$, $\\tan u$, $\\cot u$, $\\sec u$, and $\\csc u$",
+          "reveal": "$\\int \\sin u\\,du = -\\cos u + C$; $\\int \\cos u\\,du = \\sin u + C$; $\\int \\tan u\\,du = -\\ln|\\cos u| + C = \\ln|\\sec u| + C$; $\\int \\cot u\\,du = \\ln|\\sin u| + C$; $\\int \\sec u\\,du = \\ln|\\sec u + \\tan u| + C$; $\\int \\csc u\\,du = \\ln|\\csc u - \\cot u| + C$."
+        },
+        {
+          "id": "FI1F4",
+          "type": "recall",
+          "ask": "Squared trigonometric integrals for $\\sec^2 u$, $\\csc^2 u$, $\\tan^2 u$, $\\cot^2 u$, $\\sin^2 u$, and $\\cos^2 u$",
+          "reveal": "$\\int \\sec^2 u\\,du = \\tan u + C$; $\\int \\csc^2 u\\,du = -\\cot u + C$; $\\int \\tan^2 u\\,du = \\tan u - u + C$; $\\int \\cot^2 u\\,du = -\\cot u - u + C$; $\\int \\sin^2 u\\,du = \\frac{u}{2} - \\frac{\\sin 2u}{4} + C$; $\\int \\cos^2 u\\,du = \\frac{u}{2} + \\frac{\\sin 2u}{4} + C$."
+        },
+        {
+          "id": "FI1F5",
+          "type": "recall",
+          "ask": "Three inverse trigonometric integral formulas for $a > 0$: $\\frac{du}{\\sqrt{a^2 - u^2}}$, $\\frac{du}{a^2 + u^2}$, and $\\frac{du}{u\\sqrt{u^2 - a^2}}$",
+          "reveal": "$$\\int \\frac{du}{\\sqrt{a^2 - u^2}} = \\arcsin\\frac{u}{a} + C \\;(|u| < a), \\qquad \\int \\frac{du}{a^2 + u^2} = \\frac{1}{a}\\arctan\\frac{u}{a} + C$$ $$\\int \\frac{du}{u\\sqrt{u^2 - a^2}} = \\frac{1}{a}\\operatorname{arcsec}\\frac{|u|}{a} + C \\;(|u| > a)$$"
+        },
+        {
+          "id": "FI1F6",
+          "type": "recall",
+          "ask": "Basic hyperbolic integrals for $\\sinh u$, $\\cosh u$, $\\tanh u$, $\\coth u$, $\\operatorname{sech}^2 u$, and $\\operatorname{csch}^2 u$",
+          "reveal": "$\\int \\sinh u\\,du = \\cosh u + C$; $\\int \\cosh u\\,du = \\sinh u + C$; $\\int \\tanh u\\,du = \\ln(\\cosh u) + C$; $\\int \\coth u\\,du = \\ln|\\sinh u| + C$; $\\int \\operatorname{sech}^2 u\\,du = \\tanh u + C$; $\\int \\operatorname{csch}^2 u\\,du = -\\coth u + C$."
+        },
+        {
+          "id": "FI1F7",
+          "type": "recall",
+          "ask": "Inverse hyperbolic and logarithmic quadratic denominator integrals ($a > 0$) for $\\frac{du}{\\sqrt{u^2 + a^2}}$, $\\frac{du}{a^2 - u^2}$, and $\\frac{du}{u^2 - a^2}$",
+          "reveal": "$$\\int \\frac{du}{\\sqrt{u^2 + a^2}} = \\ln\\left(u + \\sqrt{u^2 + a^2}\\right) + C$$ $$\\int \\frac{du}{a^2 - u^2} = \\frac{1}{2a}\\ln\\left|\\frac{a+u}{a-u}\\right| + C, \\qquad \\int \\frac{du}{u^2 - a^2} = \\frac{1}{2a}\\ln\\left|\\frac{u-a}{u+a}\\right| + C$$"
+        },
+        {
+          "id": "FI1F8",
+          "type": "recall",
+          "ask": "Four closed-form sigma power sums from $i = 1$ to $n$: $\\sum c$, $\\sum i$, $\\sum i^2$, and $\\sum i^3$",
+          "reveal": "$$\\sum_{i=1}^{n} c = cn, \\quad \\sum_{i=1}^{n} i = \\frac{n(n+1)}{2}, \\quad \\sum_{i=1}^{n} i^2 = \\frac{n(n+1)(2n+1)}{6}, \\quad \\sum_{i=1}^{n} i^3 = \\left[\\frac{n(n+1)}{2}\\right]^2$$"
+        },
+        {
+          "id": "FI1F9",
+          "type": "recall",
+          "ask": "Uniform Riemann sum step size $\\Delta x$, grid points $x_i$, and sample points for $L_n$, $R_n$, and $M_n$ on $[a, b]$",
+          "reveal": "$\\Delta x = \\frac{b - a}{n}$ and $x_i = a + i\\Delta x$. Left sum $L_n$ samples $x_i^* = x_{i-1}$, Right sum $R_n$ samples $x_i^* = x_i$, and Midpoint sum $M_n$ samples $x_i^* = \\frac{1}{2}(x_{i-1} + x_i)$."
+        },
+        {
+          "id": "FI1F10",
+          "type": "recall",
+          "ask": "Fundamental Theorem of Calculus Part 1 (variable limits $u(x)$ to $v(x)$) and Part 2 (Evaluation / Net Change)",
+          "reveal": "Part 1 (Leibniz form): $$\\frac{d}{dx}\\int_{u(x)}^{v(x)} f(t)\\,dt = f(v(x))\\,v'(x) - f(u(x))\\,u'(x)$$ Part 2 / Net Change: $$\\int_a^b F'(x)\\,dx = F(b) - F(a)$$"
+        },
+        {
+          "id": "FI1F11",
+          "type": "recall",
+          "ask": "Average value $f_{\\text{avg}}$ (MVT for Integrals) and root-mean-square value $f_{\\text{rms}}$ of $f(x)$ on $[a, b]$",
+          "reveal": "$$f_{\\text{avg}} = f(c) = \\frac{1}{b - a}\\int_a^b f(x)\\,dx, \\qquad f_{\\text{rms}} = \\sqrt{\\frac{1}{b - a}\\int_a^b [f(x)]^2\\,dx}$$ Both share the same units as $f(x)$."
+        },
+        {
+          "id": "FI1F12",
+          "type": "recall",
+          "ask": "Definite $u$-substitution limit-change rule and even/odd symmetry rules on $[-a, a]$",
+          "reveal": "Definite $u$-substitution: $$\\int_a^b f(g(x))\\,g'(x)\\,dx = \\int_{g(a)}^{g(b)} f(u)\\,du$$ Symmetry on $[-a, a]$ (for continuous $f$): $\\int_{-a}^a f(x)\\,dx = 2\\int_0^a f(x)\\,dx$ if $f$ is even, and $0$ if $f$ is odd."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "FI1P1",
+          "type": "numeric",
+          "vars": {
+            "k": {
+              "pick": [
+                1,
+                2,
+                3
+              ]
+            },
+            "b": {
+              "pick": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            "x0": {
+              "pick": [
+                0.5,
+                1.0,
+                1.5
+              ]
+            },
+            "y0": {
+              "min": 1,
+              "max": 8,
+              "step": 1
+            }
+          },
+          "calc": {
+            "two_b": "2*b",
+            "C": "y0 + b*x0^2 - exp(k*x0)/k"
+          },
+          "ensure": [
+            "abs(C) > 0.05",
+            "abs(C) < 50"
+          ],
+          "stem": "A curve satisfies $y(x) = \\int \\left(e^{ {{k}}x} - {{two_b}}x\\right)dx$ and passes through the point $({{x0:1}}, {{y0}})$.",
+          "parts": [
+            {
+              "ask": "Find the constant of integration $C$.",
+              "hint": "Integrate term by term to get $y(x) = \\frac{1}{k}e^{kx} - bx^2 + C$, then plug in $x = x_0$ and $y = y_0$.",
+              "work": "$y(x) = \\frac{1}{ {{k}} }e^{ {{k}}x} - {{b}}x^2 + C$. Substituting $x = {{x0:1}}, y = {{y0}}$: $C = {{y0}} + {{b}}({{x0:1}})^2 - \\frac{1}{ {{k}} }e^{ {{k}}({{x0:1}})} = {{C:4}}$",
+              "answers": [
+                {
+                  "label": "C",
+                  "value": "C",
+                  "unit": "",
+                  "dp": 4,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FI1P2",
+          "type": "numeric",
+          "vars": {
+            "c": {
+              "pick": [
+                1,
+                2,
+                3
+              ]
+            },
+            "d": {
+              "min": 1,
+              "max": 5,
+              "step": 1
+            },
+            "b": {
+              "pick": [
+                2,
+                4,
+                6,
+                8
+              ]
+            }
+          },
+          "calc": {
+            "dx": "b/4",
+            "L4": "dx*(14*c*dx^2 + 4*d)",
+            "R4": "dx*(30*c*dx^2 + 4*d)",
+            "M4": "dx*(21*c*dx^2 + 4*d)",
+            "Iexact": "c*b^3/3 + d*b"
+          },
+          "ensure": [
+            "L4 < M4",
+            "M4 < Iexact",
+            "Iexact < R4"
+          ],
+          "stem": "Consider $f(x) = {{c}}x^2 + {{d}}$ on the interval $[0, {{b}}]$ partitioned into $n = 4$ equal subintervals.",
+          "parts": [
+            {
+              "ask": "Compute the Left Riemann sum $L_4$ and Right Riemann sum $R_4$.",
+              "hint": "Use $\\Delta x = b/4$; $L_4$ samples at $0, \\Delta x, 2\\Delta x, 3\\Delta x$ and $R_4$ samples at $\\Delta x, 2\\Delta x, 3\\Delta x, 4\\Delta x$.",
+              "work": "$\\Delta x = {{b}}/4 = {{dx:2}}$. $L_4 = {{dx:2}}(14({{c}})({{dx:2}})^2 + 4({{d}})) = {{L4:3}}$; $R_4 = {{dx:2}}(30({{c}})({{dx:2}})^2 + 4({{d}})) = {{R4:3}}$",
+              "answers": [
+                {
+                  "label": "L_4",
+                  "value": "L4",
+                  "unit": "",
+                  "dp": 3
+                },
+                {
+                  "label": "R_4",
+                  "value": "R4",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Compute the Midpoint Riemann sum $M_4$ and the exact definite integral $\\int_0^{ {{b}} } ({{c}}x^2 + {{d}})\\,dx$.",
+              "hint": "$M_4$ samples at $0.5\\Delta x, 1.5\\Delta x, 2.5\\Delta x, 3.5\\Delta x$; exact integral is $[\\frac{c}{3}x^3 + dx]_0^b$.",
+              "work": "$M_4 = {{dx:2}}(21({{c}})({{dx:2}})^2 + 4({{d}})) = {{M4:3}}$; exact $I = \\frac{ {{c}}({{b}})^3}{3} + {{d}}({{b}}) = {{Iexact:3}}$",
+              "answers": [
+                {
+                  "label": "M_4",
+                  "value": "M4",
+                  "unit": "",
+                  "dp": 3
+                },
+                {
+                  "label": "I",
+                  "value": "Iexact",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FI1P3",
+          "type": "numeric",
+          "vars": {
+            "A": {
+              "min": 1,
+              "max": 9,
+              "step": 1
+            },
+            "m": {
+              "pick": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            "c": {
+              "pick": [
+                1,
+                2,
+                3
+              ]
+            },
+            "a": {
+              "pick": [
+                5,
+                6,
+                7,
+                8
+              ]
+            },
+            "b": {
+              "pick": [
+                10,
+                12,
+                14,
+                16,
+                18
+              ]
+            }
+          },
+          "calc": {
+            "two_m": "2*m",
+            "I1": "-A/m",
+            "num": "b - c",
+            "den": "a - c",
+            "I2": "ln(num/den)"
+          },
+          "ensure": [
+            "b > a",
+            "a > c + 1",
+            "I2 > 0.1"
+          ],
+          "stem": "Evaluate two definite integrals involving sign conventions and reversed limits: (1) $I_1 = \\int_{\\pi/{{two_m}} }^{\\pi/{{m}} } {{A}}\\sin({{two_m}}x)\\,dx$, and (2) $I_2 = \\int_{-{{a}} }^{-{{b}} } \\frac{dx}{x + {{c}} }$ (from $-{{a}}$ to $-{{b}}$).",
+          "parts": [
+            {
+              "ask": "Find the signed value of $I_1$.",
+              "hint": "$\\int \\sin(kx)\\,dx = -\\frac{1}{k}\\cos(kx)$; evaluate in radians.",
+              "work": "$I_1 = \\left[-\\frac{ {{A}} }{ {{two_m}} }\\cos({{two_m}}x)\\right]_{\\pi/{{two_m}} }^{\\pi/{{m}} } = -\\frac{ {{A}} }{ {{two_m}} }(\\cos 2\\pi - \\cos\\pi) = -\\frac{ {{A}} }{ {{m}} } = {{I1:4}}$",
+              "answers": [
+                {
+                  "label": "I_1",
+                  "value": "I1",
+                  "unit": "",
+                  "dp": 4,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the value of $I_2$ keeping the stated reversed limits.",
+              "hint": "Use $\\ln|x + c|$ because $x + c < 0$ across $[-b, -a]$.",
+              "work": "$I_2 = \\left[\\ln|x + {{c}}|\\right]_{-{{a}} }^{-{{b}} } = \\ln|-{{b}} + {{c}}| - \\ln|-{{a}} + {{c}}| = \\ln\\left(\\frac{ {{num}} }{ {{den}} }\\right) = {{I2:4}}$",
+              "answers": [
+                {
+                  "label": "I_2",
+                  "value": "I2",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FI1P4",
+          "type": "numeric",
+          "vars": {
+            "A": {
+              "min": 1.0,
+              "max": 5.0,
+              "step": 0.5
+            },
+            "t1": {
+              "pick": [
+                0.1,
+                0.2,
+                0.25,
+                0.3
+              ]
+            },
+            "t2": {
+              "pick": [
+                0.5,
+                0.6,
+                0.75,
+                0.8
+              ]
+            },
+            "c0": {
+              "min": 100,
+              "max": 200,
+              "step": 25
+            },
+            "c1": {
+              "pick": [
+                6,
+                8,
+                10,
+                12
+              ]
+            },
+            "k": {
+              "pick": [
+                6,
+                9,
+                12
+              ]
+            },
+            "F0": {
+              "min": 200,
+              "max": 400,
+              "step": 50
+            },
+            "N": {
+              "pick": [
+                12,
+                15,
+                18
+              ]
+            }
+          },
+          "calc": {
+            "s": "(A/pi)*(cos(pi*t1) - cos(pi*t2))",
+            "Ctotal": "F0 + c0*N + (c1/2)*N^2 - (N^3)/(3*k)"
+          },
+          "ensure": [
+            "t2 > t1 + 0.15",
+            "s > 0.1",
+            "Ctotal > F0"
+          ],
+          "stem": "Apply the Net Change Theorem to two rates: (1) a body moves with velocity $v(t) = {{A:1}}\\sin(\\pi t)\\text{ m/s}$ between $t_1 = {{t1:2}}\\text{ s}$ and $t_2 = {{t2:2}}\\text{ s}$; (2) a plant has marginal cost $C'(x) = {{c0}} + {{c1}}x - \\frac{x^2}{ {{k}} }\\text{ pesos/unit}$ and fixed cost $C(0) = {{F0}}\\text{ pesos}$.",
+          "parts": [
+            {
+              "ask": "Find the distance $s$ covered in meters between $t_1$ and $t_2$.",
+              "hint": "On $[t_1, t_2] \\subset [0, 1]$, $v(t) \\ge 0$, so $s = \\int_{t_1}^{t_2} A\\sin(\\pi t)\\,dt = \\frac{A}{\\pi}[\\cos(\\pi t_1) - \\cos(\\pi t_2)]$.",
+              "work": "$s = \\frac{ {{A:1}} }{\\pi}\\bigl[\\cos(\\pi\\cdot {{t1:2}}) - \\cos(\\pi\\cdot {{t2:2}})\\bigr] = {{s:4}}\\text{ m}$",
+              "answers": [
+                {
+                  "label": "s",
+                  "value": "s",
+                  "unit": "m",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find the total cost $C({{N}})$ in pesos for producing ${{N}}$ units.",
+              "hint": "$C(N) = C(0) + \\int_0^N C'(x)\\,dx = F_0 + c_0 N + \\frac{c_1}{2}N^2 - \\frac{N^3}{3k}$.",
+              "work": "$C({{N}}) = {{F0}} + {{c0}}({{N}}) + \\frac{ {{c1}} }{2}({{N}})^2 - \\frac{({{N}})^3}{3({{k}})} = {{Ctotal:2}}\\text{ pesos}$",
+              "answers": [
+                {
+                  "label": "C(N)",
+                  "value": "Ctotal",
+                  "unit": "pesos",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FI1P5",
+          "type": "numeric",
+          "vars": {
+            "Vm": {
+              "min": 100,
+              "max": 340,
+              "step": 20
+            },
+            "k": {
+              "pick": [
+                1,
+                2,
+                3
+              ]
+            },
+            "a": {
+              "pick": [
+                0,
+                1,
+                2
+              ]
+            },
+            "b": {
+              "pick": [
+                3,
+                4,
+                5,
+                6
+              ]
+            }
+          },
+          "calc": {
+            "v_avg": "2*Vm/pi",
+            "v_rms": "Vm/sqrt(2)",
+            "f_avg": "k*(a^2 + a*b + b^2)/3",
+            "c_mvt": "sqrt((a^2 + a*b + b^2)/3)"
+          },
+          "ensure": [
+            "b > a + 1",
+            "c_mvt > a",
+            "c_mvt < b"
+          ],
+          "stem": "(1) An AC voltage is $v(t) = {{Vm}}\\sin(\\omega t)\\text{ V}$ over one half-cycle $[0, \\pi/\\omega]$. (2) Consider $f(x) = {{k}}x^2$ on $[{{a}}, {{b}}]$.",
+          "parts": [
+            {
+              "ask": "Find the half-cycle average voltage $v_{\\text{avg}}$ and RMS voltage $v_{\\text{rms}}$ in volts.",
+              "hint": "$v_{\\text{avg}} = \\frac{2V_m}{\\pi}$ and $v_{\\text{rms}} = \\frac{V_m}{\\sqrt{2}}$.",
+              "work": "$v_{\\text{avg}} = \\frac{2({{Vm}})}{\\pi} = {{v_avg:2}}\\text{ V}$; $v_{\\text{rms}} = \\frac{ {{Vm}} }{\\sqrt{2}} = {{v_rms:2}}\\text{ V}$",
+              "answers": [
+                {
+                  "label": "v_avg",
+                  "value": "v_avg",
+                  "unit": "V",
+                  "dp": 2
+                },
+                {
+                  "label": "v_rms",
+                  "value": "v_rms",
+                  "unit": "V",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the average value $f_{\\text{avg}}$ of $f(x) = {{k}}x^2$ on $[{{a}}, {{b}}]$ and the MVT point $c \\in ({{a}}, {{b}})$.",
+              "hint": "$f_{\\text{avg}} = \\frac{1}{b-a}\\int_a^b kx^2\\,dx = \\frac{k(a^2+ab+b^2)}{3}$, then solve $kc^2 = f_{\\text{avg}}$.",
+              "work": "$f_{\\text{avg}} = \\frac{ {{k}}({{b}}^3 - {{a}}^3)}{3({{b}} - {{a}})} = {{f_avg:3}}$; $c = \\sqrt{ {{f_avg:3}}/{{k}} } = {{c_mvt:3}}$",
+              "answers": [
+                {
+                  "label": "f_avg",
+                  "value": "f_avg",
+                  "unit": "",
+                  "dp": 3
+                },
+                {
+                  "label": "c",
+                  "value": "c_mvt",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FI1P6",
+          "type": "numeric",
+          "vars": {
+            "c": {
+              "pick": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            "b": {
+              "pick": [
+                1,
+                2,
+                3
+              ]
+            },
+            "d": {
+              "pick": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            "p": {
+              "pick": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          },
+          "calc": {
+            "u1": "c",
+            "u2": "c + b^3",
+            "I1": "(2/9)*(u2^(1.5) - u1^(1.5))",
+            "v2": "d^2 + p",
+            "I2": "0.5*ln(v2/p)"
+          },
+          "ensure": [
+            "I1 > 0.1",
+            "I2 > 0.05"
+          ],
+          "stem": "Evaluate two definite integrals by $u$-substitution with limit changes: (1) $I_1 = \\int_0^{ {{b}} } x^2\\sqrt{ {{c}} + x^3}\\,dx$, and (2) $I_2 = \\int_0^{ {{d}} } \\frac{x}{x^2 + {{p}} }\\,dx$.",
+          "parts": [
+            {
+              "ask": "Find the value of $I_1$.",
+              "hint": "Let $u = c + x^3$ ($du = 3x^2\\,dx$); limits become $u = c$ to $u = c + b^3$.",
+              "work": "$I_1 = \\frac{1}{3}\\int_{ {{u1}} }^{ {{u2}} } u^{1/2}\\,du = \\frac{2}{9}\\left({{u2}}^{3/2} - {{u1}}^{3/2}\\right) = {{I1:4}}$",
+              "answers": [
+                {
+                  "label": "I_1",
+                  "value": "I1",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find the value of $I_2$.",
+              "hint": "Let $u = x^2 + p$ ($du = 2x\\,dx$); limits become $u = p$ to $u = d^2 + p$.",
+              "work": "$I_2 = \\frac{1}{2}\\int_{ {{p}} }^{ {{v2}} } \\frac{du}{u} = \\frac{1}{2}\\ln\\left(\\frac{ {{v2}} }{ {{p}} }\\right) = {{I2:4}}$",
+              "answers": [
+                {
+                  "label": "I_2",
+                  "value": "I2",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FI1P7",
+          "type": "numeric",
+          "vars": {
+            "A": {
+              "pick": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            },
+            "n": {
+              "pick": [
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ]
+            },
+            "b": {
+              "min": 0.4,
+              "max": 3.0,
+              "step": 0.2
+            },
+            "d": {
+              "pick": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            "m": {
+              "pick": [
+                2,
+                3,
+                4,
+                5
+              ]
+            },
+            "q": {
+              "pick": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          },
+          "calc": {
+            "I1": "A/(n + 1)",
+            "I2": "2*ln((exp(b) + 1)/2) - b",
+            "u_top": "m*d + q",
+            "I3": "(1/m)*ln(u_top/q)"
+          },
+          "ensure": [
+            "I1 > 0.05",
+            "I2 > 0.05",
+            "I3 > 0.05"
+          ],
+          "stem": "Evaluate three definite integrals by $u$-substitution and algebraic rewriting: (1) $I_1 = \\int_0^{\\pi/2} {{A}}\\sin^{ {{n}} }x\\cos x\\,dx$, (2) $I_2 = \\int_0^{ {{b:1}} } \\frac{e^x - 1}{e^x + 1}\\,dx$, and (3) $I_3 = \\int_0^{ {{d}} } \\frac{dx}{ {{m}}x + {{q}} }$.",
+          "parts": [
+            {
+              "ask": "Find $I_1$.",
+              "hint": "Let $u = \\sin x$ ($du = \\cos x\\,dx$), with limits $u = 0$ to $u = 1$.",
+              "work": "$I_1 = {{A}}\\int_0^1 u^{ {{n}} }\\,du = \\frac{ {{A}} }{ {{n}} + 1} = {{I1:4}}$",
+              "answers": [
+                {
+                  "label": "I_1",
+                  "value": "I1",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find $I_2$.",
+              "hint": "Rewrite $\\frac{e^x - 1}{e^x + 1} = \\frac{2e^x}{e^x + 1} - 1$, then integrate to $[2\\ln(e^x + 1) - x]_0^b$.",
+              "work": "$I_2 = 2\\ln\\left(\\frac{e^{ {{b:1}} } + 1}{2}\\right) - {{b:1}} = {{I2:4}}$",
+              "answers": [
+                {
+                  "label": "I_2",
+                  "value": "I2",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find $I_3$.",
+              "hint": "Let $u = mx + q$ ($du = m\\,dx$); limits become $u = q$ to $u = md + q$.",
+              "work": "$I_3 = \\frac{1}{ {{m}} }\\ln\\left(\\frac{ {{u_top}} }{ {{q}} }\\right) = {{I3:4}}$",
+              "answers": [
+                {
+                  "label": "I_3",
+                  "value": "I3",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FI1P8",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "pick": [
+                1,
+                2,
+                3
+              ]
+            },
+            "p": {
+              "pick": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            "c": {
+              "pick": [
+                2,
+                3,
+                4,
+                5
+              ]
+            },
+            "d": {
+              "pick": [
+                1,
+                2,
+                4,
+                6,
+                8
+              ]
+            },
+            "x0": {
+              "pick": [
+                1.0,
+                1.5,
+                2.0,
+                2.5,
+                3.0
+              ]
+            },
+            "k": {
+              "pick": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          },
+          "calc": {
+            "I_sym": "2*(c*a^3/3 - d*a)",
+            "gprime": "2*x0*sqrt(x0^6 + k) - sqrt(x0^3 + k)"
+          },
+          "ensure": [
+            "abs(I_sym) > 0.1",
+            "gprime > 0.1"
+          ],
+          "stem": "(1) Evaluate $I = \\int_{-{{a}} }^{ {{a}} } \\left({{p}}x^3\\cos x + {{c}}x^2 - {{d}}\\right)dx$ using symmetry. (2) Let $g(x) = \\int_x^{x^2} \\sqrt{t^3 + {{k}} }\\,dt$.",
+          "parts": [
+            {
+              "ask": "Find the value of the symmetric integral $I$.",
+              "hint": "$px^3\\cos x$ is odd on $[-a, a]$ so its integral is $0$; double the even part $cx^2 - d$ over $[0, a]$.",
+              "work": "$I = 0 + 2\\int_0^{ {{a}} } ({{c}}x^2 - {{d}})\\,dx = 2\\left(\\frac{ {{c}}({{a}})^3}{3} - {{d}}({{a}})\\right) = {{I_sym:3}}$",
+              "answers": [
+                {
+                  "label": "I",
+                  "value": "I_sym",
+                  "unit": "",
+                  "dp": 3,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Using FTC Part 1, compute $g'({{x0:1}})$.",
+              "hint": "$g'(x) = f(x^2)(2x) - f(x)(1) = 2x\\sqrt{x^6 + k} - \\sqrt{x^3 + k}$.",
+              "work": "$g'({{x0:1}}) = 2({{x0:1}})\\sqrt{({{x0:1}})^6 + {{k}} } - \\sqrt{({{x0:1}})^3 + {{k}} } = {{gprime:4}}$",
+              "answers": [
+                {
+                  "label": "g'(x_0)",
+                  "value": "gprime",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "FI1T1",
+          "type": "recall",
+          "ask": "Antiderivative (primitive function)",
+          "reveal": "A function $F$ whose derivative satisfies $F'(x) = f(x)$ for every $x$ in an interval $I$."
+        },
+        {
+          "id": "FI1T2",
+          "type": "recall",
+          "ask": "Indefinite integral and constant of integration $C$",
+          "reveal": "The family $\\int f(x)\\,dx = F(x) + C$ of all antiderivatives of $f$ on an interval; changing $C$ shifts the curve vertically without altering its slope at any $x$."
+        },
+        {
+          "id": "FI1T3",
+          "type": "recall",
+          "ask": "Initial-value problem (IVP) in integration",
+          "reveal": "An integration problem that supplies a known condition $y(x_0) = y_0$ to fix the constant of integration $C$ uniquely and select one curve from the family."
+        },
+        {
+          "id": "FI1T4",
+          "type": "recall",
+          "ask": "Partition and mesh (norm) $\\|P\\|$",
+          "reveal": "A partition divides $[a, b]$ at points $a = x_0 < x_1 < \\cdots < x_n = b$ with widths $\\Delta x_i = x_i - x_{i-1}$; the mesh $\\|P\\| = \\max_i \\Delta x_i$ is the largest subinterval width."
+        },
+        {
+          "id": "FI1T5",
+          "type": "recall",
+          "ask": "Riemann sum ($L_n$, $R_n$, $M_n$)",
+          "reveal": "The finite approximation $\\sum_{i=1}^n f(x_i^*)\\,\\Delta x_i$ using one sample point $x_i^*$ per subinterval; $L_n$, $R_n$, and $M_n$ sample at left endpoints, right endpoints, and midpoints."
+        },
+        {
+          "id": "FI1T6",
+          "type": "recall",
+          "ask": "Lower and upper Darboux sums ($L(P, f)$ and $U(P, f)$)",
+          "reveal": "For a bounded function $f$, $L(P, f) = \\sum m_i\\Delta x_i$ uses each subinterval infimum and $U(P, f) = \\sum M_i\\Delta x_i$ uses each supremum, bracketing every Riemann sum: $L(P, f) \\le S(P, f) \\le U(P, f)$."
+        },
+        {
+          "id": "FI1T7",
+          "type": "recall",
+          "ask": "Definite integral (Riemann integral) and dummy variable",
+          "reveal": "The limit $\\int_a^b f(x)\\,dx = \\lim_{\\|P\\|\\to 0}\\sum_{i=1}^n f(x_i^*)\\,\\Delta x_i$ from lower limit $a$ to upper limit $b$; the integration variable $x$ is a dummy variable because renaming it to $t$ gives the same number."
+        },
+        {
+          "id": "FI1T8",
+          "type": "recall",
+          "ask": "Signed area vs. total geometric area",
+          "reveal": "Signed area $\\int_a^b f(x)\\,dx$ counts regions below the $x$-axis as negative, whereas total geometric area $\\int_a^b |f(x)|\\,dx$ sums the positive magnitudes of all regions."
+        },
+        {
+          "id": "FI1T9",
+          "type": "recall",
+          "ask": "Average (mean) value $f_{\\text{avg}}$ and root-mean-square (RMS) value $f_{\\text{rms}}$",
+          "reveal": "$f_{\\text{avg}}$ is the constant height giving the same signed area as $f$ on $[a, b]$, while $f_{\\text{rms}}$ is the square root of the mean of $[f(x)]^2$ on $[a, b]$; both carry the same units as $f(x)$."
+        },
+        {
+          "id": "FI1T10",
+          "type": "recall",
+          "ask": "Even function and odd function",
+          "reveal": "An even function satisfies $f(-x) = f(x)$ (symmetric about the $y$-axis), while an odd function satisfies $f(-x) = -f(x)$ (symmetric about the origin)."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "FI1C1",
+          "type": "recall",
+          "ask": "Why must $\\int \\frac{du}{u} = \\ln|u| + C$ keep absolute-value bars, and when may they be omitted?",
+          "reveal": "For $u < 0$, $\\ln u$ is undefined as a real number, whereas $\\frac{d}{du}\\ln(-u) = \\frac{1}{u}$ holds on $(-\\infty, 0)$. The bars may be omitted only when the argument is strictly positive everywhere on the domain (such as $u^2 + a^2$, $e^x + 1$, or $\\cosh u$)."
+        },
+        {
+          "id": "FI1C2",
+          "type": "recall",
+          "ask": "Can you integrate a product or quotient by integrating each factor separately, and how do you handle a single-term denominator?",
+          "reveal": "No: there is no general product or quotient rule for integrals. Divide each numerator term by a single-term denominator first to rewrite the integrand as a sum of powers $x^n$ (never split a multi-term denominator)."
+        },
+        {
+          "id": "FI1C3",
+          "type": "recall",
+          "ask": "For a continuous, strictly increasing, concave-up function on $[a, b]$, how do $L_n$, $M_n$, $\\int_a^b f(x)\\,dx$, and $R_n$ rank in size?",
+          "reveal": "$$L_n < M_n < \\int_a^b f(x)\\,dx < R_n$$ Increasing makes left endpoints minima and right endpoints maxima; concave up puts each midpoint tangent line below the curve so $M_n$ underestimates the exact integral."
+        },
+        {
+          "id": "FI1C4",
+          "type": "recall",
+          "ask": "What makes a function Riemann integrable on $[a, b]$, and why is $\\int_{-1}^1 x^{-2}\\,dx = [-1/x]_{-1}^1 = -2$ wrong?",
+          "reveal": "Every continuous function, or bounded function with finitely many jump discontinuities on $[a, b]$, is Riemann integrable. FTC Part 2 fails on $\\int_{-1}^1 x^{-2}\\,dx$ because $x^{-2}$ has an infinite discontinuity at $x = 0 \\in [-1, 1]$ (the positive integrand diverges to $+\\infty$)."
+        },
+        {
+          "id": "FI1C5",
+          "type": "recall",
+          "ask": "Why is $\\int \\tan^2 x\\,dx \\neq \\frac{1}{3}\\tan^3 x + C$, and what identity resolves it?",
+          "reveal": "Using the power rule on $u = \\tan x$ requires the differential $du = \\sec^2 x\\,dx$, which is missing. Rewrite $\\tan^2 x = \\sec^2 x - 1$ first to get $\\tan x - x + C$."
+        },
+        {
+          "id": "FI1C6",
+          "type": "recall",
+          "ask": "In FTC Part 1, why does $\\frac{d}{dx}\\int_x^{x^2} f(t)\\,dt$ equal $2x f(x^2) - f(x)$ instead of $f(x^2) - f(x)$?",
+          "reveal": "The Chain Rule multiplies $f(v(x))$ by $v'(x) = 2x$ for the upper limit and subtracts $f(u(x))u'(x) = f(x)(1)$ for the variable lower limit."
+        },
+        {
+          "id": "FI1C7",
+          "type": "recall",
+          "ask": "In the Net Change Theorem for kinematics, what is the difference between $\\int_{t_1}^{t_2} v(t)\\,dt$ and $\\int_{t_1}^{t_2} |v(t)|\\,dt$?",
+          "reveal": "$\\int_{t_1}^{t_2} v(t)\\,dt = s(t_2) - s(t_1)$ gives net displacement (signed change in position), whereas $\\int_{t_1}^{t_2} |v(t)|\\,dt$ gives total distance traveled by splitting at velocity zeros."
+        },
+        {
+          "id": "FI1C8",
+          "type": "recall",
+          "ask": "What check is required before declaring $\\int_{-a}^a f(x)\\,dx = 0$ for an odd integrand, and why change limits directly in definite $u$-substitution?",
+          "reveal": "Verify that $f$ is continuous on $[-a, a]$ (an odd function with interior asymptotes like $x^5\\sec^2 x$ on $[-3, 3]$ cannot use the shortcut). Changing limits to $g(a)$ and $g(b)$ prevents mixing $x$-limits with $u$ and avoids inverting non-one-to-one substitutions."
+        }
+      ]
+    }
+  ]
+}

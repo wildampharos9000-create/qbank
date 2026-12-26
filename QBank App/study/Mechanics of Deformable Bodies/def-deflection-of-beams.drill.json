@@ -1,0 +1,835 @@
+{
+  "id": "def-deflection-of-beams",
+  "title": "Deflection of Beams",
+  "lesson": "Deflection of Beams",
+  "subject": "Mechanics of Deformable Bodies",
+  "reviewer": "Deflection of Beams - Reviewer",
+  "solvingGuide": "## Spot it\n- **Standard beam:** given $EI$, span $L$, and a single cantilever, simple, or fixed-fixed load.\n- **Superposition / overhang:** combined uniform and point loads, self-weight, or a beam overhanging a support.\n- **Scaling or sizing:** ratio of deflections when $b$, $h$, $d$, or end supports change, or sizing $I$ for a limit like $L/360$.\n- **Indeterminate:** propped cantilever, fixed-fixed (built-in) beam, or multi-span continuous beam.\n- **Energy / impact:** Castigliano dummy load, helical spring deflection, or weight dropped from height $h$.\n\n## 3-Minute Steps\n1. **Lock unit pairs first:** use $\\text{kN}$, $\\text{m}$, and $EI$ in $\\text{kN}\\cdot\\text{m}^2$ (deflection in $\\text{m}$), or $\\text{N}$, $\\text{mm}$, and $EI$ in $\\text{N}\\cdot\\text{mm}^2$ (deflection in $\\text{mm}$). Remember $1\\text{ kN}\\cdot\\text{m}^2 = 10^9\\text{ N}\\cdot\\text{mm}^2$.\n2. **Standard or superposed load:** match each load to the standard table on the same supports and add deflections at the **same point**. For an overhang, add the support rotation times overhang length ($\\theta_B a$) to the cantilever tip deflection ($Pa^3/3EI$).\n3. **Sizing for a limit:** solve the deflection equation for $I$ (with $\\delta_{\\text{all}} = L/360$ if given as a span ratio), then compute $d = (64I/\\pi)^{1/4}$ or $b, h$ from $I = bh^3/12$.\n4. **Indeterminate beams:** use tabulated propped-cantilever ($R_B = 3wL/8$, $M_A = wL^2/8$) or fixed-fixed ($PL/8, PL^3/192EI$; $wL^2/12, wL^4/384EI$) formulas, or apply the three-moment equation for continuous spans.\n5. **Impact:** find static deflection $\\Delta_{\\text{st}}$ under weight $W$ at the strike point, compute $n = 1 + \\sqrt{1 + 2h/\\Delta_{\\text{st}}}$ ($n = 2$ for $h = 0$), and multiply both $\\Delta_{\\text{st}}$ and $\\sigma_{\\text{st}}$ by $n$.\n\n## Traps\n- Maximum deflection under an off-centre load is where $\\theta = 0$ (in the longer segment), **not** under the load.\n- Cantilever load at $a$ from the wall gives $Pa^3/3EI$ under the load, but $Pa^2(3L-a)/6EI$ at the free tip.\n- Every slope formula outputs **radians**, not degrees.\n- Depth scales stiffness as $h^3$ ($I = bh^3/12$) but bending strength as $h^2$ ($S = bh^2/6$).\n- Interior support of a continuous beam carries more than its tributary share ($5wL/4$, not $wL$, for two equal spans).\n- In Castigliano's theorem, set the dummy load $Q = 0$ **after** differentiating, never before.\n\n## Sanity check\n- A realistic structural beam deflects less than about $L/100$; an answer near $L$ means a unit slip of $10^3$.\n- Fixing both ends cuts deflection to $1/4$ (central load) or $1/5$ (uniform load) of the simple-beam value.\n- For any vertical drop impact, $n \\ge 2$ always.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "DBF1",
+          "type": "recall",
+          "ask": "Moment-curvature differential equation of the elastic curve and its derivatives in terms of shear $V$ and distributed load $w$ (with $v$ upward and sagging $M$ positive)",
+          "reveal": "$$\\frac{1}{\\rho} \\approx v'', \\qquad EI\\,v'' = M, \\qquad EI\\,v''' = V, \\qquad EI\\,v'''' = -w$$ where $EI$ is flexural rigidity in $\\text{kN}\\cdot\\text{m}^2$ or $\\text{N}\\cdot\\text{mm}^2$."
+        },
+        {
+          "id": "DBF2",
+          "type": "recall",
+          "ask": "Definition and integration rule for the Macaulay (discontinuity) bracket $\\langle x - a \\rangle^n$",
+          "reveal": "$$\\langle x - a \\rangle^n = \\begin{cases} (x - a)^n & x \\ge a \\\\ 0 & x < a \\end{cases}, \\qquad \\int \\langle x - a \\rangle^n\\,dx = \\frac{\\langle x - a \\rangle^{n+1}}{n + 1} \\quad (n \\ge 0)$$ Keep the bracket intact during integration and drop any bracket where $x < a$ when evaluating."
+        },
+        {
+          "id": "DBF3",
+          "type": "recall",
+          "ask": "First and second moment-area theorems for slope change $\\theta_{B/A}$ and tangential deviation $t_{B/A}$",
+          "reveal": "$$\\theta_{B/A} = \\theta_B - \\theta_A = \\int_A^B \\frac{M}{EI}\\,dx, \\qquad t_{B/A} = \\int_A^B \\frac{M}{EI}\\,\\bar{x}_B\\,dx = A_M\\,\\bar{x}_B$$ where $\\bar{x}_B$ is the centroid distance of the $M/EI$ area measured from point $B$."
+        },
+        {
+          "id": "DBF4",
+          "type": "recall",
+          "ask": "Cantilever beam free-end slope and deflection for (a) end load $P$, (b) uniform load $w$, and (c) end couple $M_0$",
+          "reveal": "End load $P$: $$\\theta = \\frac{PL^2}{2EI}, \\quad \\delta = \\frac{PL^3}{3EI}$$ Uniform load $w$: $$\\theta = \\frac{wL^3}{6EI}, \\quad \\delta = \\frac{wL^4}{8EI}$$ End couple $M_0$: $$\\theta = \\frac{M_0 L}{EI}, \\quad \\delta = \\frac{M_0 L^2}{2EI}$$"
+        },
+        {
+          "id": "DBF5",
+          "type": "recall",
+          "ask": "Cantilever beam free-end slope and deflection for (a) point load $P$ at distance $a$ from the wall and (b) triangular load with peak $w_0$ at the wall",
+          "reveal": "Load $P$ at $a$ from wall: $$\\theta_{\\text{tip}} = \\frac{Pa^2}{2EI}, \\quad \\delta_{\\text{tip}} = \\frac{Pa^2(3L - a)}{6EI}$$ (under the load, $\\delta_a = Pa^3/3EI$). Triangular load ($w_0$ at wall): $$\\theta = \\frac{w_0 L^3}{24EI}, \\quad \\delta = \\frac{w_0 L^4}{30EI}$$"
+        },
+        {
+          "id": "DBF6",
+          "type": "recall",
+          "ask": "Simply supported beam maximum end slope and midspan deflection for (a) central load $P$ and (b) full uniform load $w$",
+          "reveal": "Central load $P$: $$\\theta_{\\max} = \\frac{PL^2}{16EI}, \\quad \\delta_{\\max} = \\frac{PL^3}{48EI}$$ Full uniform load $w$: $$\\theta_{\\max} = \\frac{wL^3}{24EI}, \\quad \\delta_{\\max} = \\frac{5wL^4}{384EI}$$"
+        },
+        {
+          "id": "DBF7",
+          "type": "recall",
+          "ask": "Simply supported beam with an off-centre point load $P$ at distances $a$ from $A$ and $b$ from $B$ ($c = \\min(a, b)$): end slopes, deflection under the load, and maximum deflection",
+          "reveal": "$$\\theta_A = \\frac{Pb(L^2 - b^2)}{6LEI}, \\qquad \\theta_B = \\frac{Pa(L^2 - a^2)}{6LEI}, \\qquad \\delta_{\\text{load}} = \\frac{Pa^2 b^2}{3LEI}$$ $$\\delta_{\\max} = \\frac{Pc(L^2 - c^2)^{3/2}}{9\\sqrt{3}\\,LEI} \\quad \\text{at } x_m = \\sqrt{\\frac{L^2 - c^2}{3}} \\text{ from the far support.}$$"
+        },
+        {
+          "id": "DBF8",
+          "type": "recall",
+          "ask": "Overhanging beam (main span $L$, overhang $a$) with a downward tip load $P$: slope at overhang support $B$, tip deflection $\\delta_{\\text{tip}}$, and upward midspan deflection $\\delta_{\\text{mid}}$",
+          "reveal": "$$\\theta_B = \\frac{PaL}{3EI}, \\qquad \\delta_{\\text{tip}} = \\frac{Pa^2(L + a)}{3EI}, \\qquad \\delta_{\\text{mid (up)}} = \\frac{PaL^2}{16EI}$$"
+        },
+        {
+          "id": "DBF9",
+          "type": "recall",
+          "ask": "Fixed-fixed beam end moments and maximum deflections for (a) central load $P$, (b) uniform load $w$, and (c) off-centre load $P$ at $a$ from $A$ ($b = L - a$)",
+          "reveal": "Central load $P$: $$M_{\\text{end}} = \\frac{PL}{8}, \\quad \\delta_{\\max} = \\frac{PL^3}{192EI}$$ Uniform load $w$: $$M_{\\text{end}} = \\frac{wL^2}{12}, \\quad \\delta_{\\max} = \\frac{wL^4}{384EI}$$ Off-centre load $P$: $$M_A = \\frac{Pab^2}{L^2}, \\quad M_B = \\frac{Pa^2 b}{L^2}$$"
+        },
+        {
+          "id": "DBF10",
+          "type": "recall",
+          "ask": "Propped cantilever under uniform load $w$: prop reaction $R_B$, wall shear $R_A$, wall moment $M_A$, and maximum deflection $\\delta_{\\max}$",
+          "reveal": "$$R_B = \\frac{3wL}{8}, \\qquad R_A = \\frac{5wL}{8}, \\qquad M_A = \\frac{wL^2}{8}, \\qquad \\delta_{\\max} \\approx \\frac{wL^4}{185EI} \\approx 0.00542\\frac{wL^4}{EI}$$ at $0.4215L$ from the prop."
+        },
+        {
+          "id": "DBF11",
+          "type": "recall",
+          "ask": "Three-moment equation for a continuous beam of constant $EI$ on rigid supports $A, B, C$ (with uniform-load and central-load loading terms)",
+          "reveal": "$$M_A L_1 + 2M_B(L_1 + L_2) + M_C L_2 = -\\frac{6A_1\\bar{a}_1}{L_1} - \\frac{6A_2\\bar{b}_2}{L_2}$$ with $\\dfrac{6A\\bar{a}}{L} = \\dfrac{wL^3}{4}$ (uniform load) and $\\dfrac{3PL^2}{8}$ (central point load), hogging moment negative."
+        },
+        {
+          "id": "DBF12",
+          "type": "recall",
+          "ask": "Castigliano's second theorem for bending deflection, close-coiled helical spring deflection $\\delta_{\\text{spring}}$, and impact factor $n$ for a weight dropped from height $h$",
+          "reveal": "$$\\Delta_i = \\frac{\\partial U}{\\partial P_i} = \\int_0^L \\frac{M}{EI}\\frac{\\partial M}{\\partial P_i}\\,dx, \\qquad \\delta_{\\text{spring}} = \\frac{8PD^3 N}{Gd^4}$$ $$n = 1 + \\sqrt{1 + \\frac{2h}{\\Delta_{\\text{st}}}}, \\qquad \\Delta_{\\max} = n\\Delta_{\\text{st}}, \\qquad \\sigma_{\\max} = n\\sigma_{\\text{st}}$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "DBP1",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "min": 5,
+              "max": 9,
+              "step": 1
+            },
+            "a": {
+              "min": 1.5,
+              "max": 3.5,
+              "step": 0.5
+            },
+            "P": {
+              "min": 16,
+              "max": 48,
+              "step": 4
+            },
+            "EI": {
+              "pick": [
+                15000,
+                20000,
+                25000,
+                30000,
+                40000
+              ]
+            }
+          },
+          "calc": {
+            "b": "L - a",
+            "theta_A": "-P*b*(L^2 - b^2)/(6*L*EI)",
+            "theta_B": "P*a*(L^2 - a^2)/(6*L*EI)",
+            "v_load": "-1000*P*a^2*b^2/(3*L*EI)",
+            "x_far": "sqrt((L^2 - a^2)/3)",
+            "x_m": "L - x_far",
+            "v_max": "-1000*P*a*(L^2 - a^2)^(3/2)/(9*sqrt(3)*L*EI)"
+          },
+          "ensure": [
+            "a < L/2 - 0.4",
+            "abs(v_max) > 0.5",
+            "abs(v_max) < 40"
+          ],
+          "stem": "A simply supported beam of span $L = {{L}}$ m carries a downward point load $P = {{P}}$ kN at $a = {{a:1}}$ m from the left support $A$ ($b = {{b:1}}$ m from $B$). The flexural rigidity is $EI = {{EI}}$ $\\text{kN}\\cdot\\text{m}^2$. Take upward deflection $v$ and counterclockwise slope $\\theta$ as positive.",
+          "parts": [
+            {
+              "ask": "Find the signed slope at the left support $\\theta_A$ and right support $\\theta_B$ in radians.",
+              "hint": "$\\theta_A = -\\dfrac{Pb(L^2 - b^2)}{6LEI}$ and $\\theta_B = +\\dfrac{Pa(L^2 - a^2)}{6LEI}$.",
+              "work": "$\\theta_A = -\\dfrac{({{P}})({{b:1}})({{L}}^2 - {{b:1}}^2)}{6({{L}})({{EI}})} = {{theta_A:6}}\\text{ rad}$; $\\theta_B = \\dfrac{({{P}})({{a:1}})({{L}}^2 - {{a:1}}^2)}{6({{L}})({{EI}})} = {{theta_B:6}}\\text{ rad}$.",
+              "answers": [
+                {
+                  "label": "theta_A",
+                  "value": "theta_A",
+                  "unit": "rad",
+                  "dp": 6,
+                  "neg": true
+                },
+                {
+                  "label": "theta_B",
+                  "value": "theta_B",
+                  "unit": "rad",
+                  "dp": 6
+                }
+              ]
+            },
+            {
+              "ask": "Find the signed deflection under the load $v_{\\text{load}}$ and the maximum signed deflection $v_{\\max}$ in mm.",
+              "hint": "$v_{\\text{load}} = -\\dfrac{Pa^2 b^2}{3LEI}$ and $v_{\\max} = -\\dfrac{Pa(L^2 - a^2)^{3/2}}{9\\sqrt{3}\\,LEI}$ (since $a < b$), occurring at $x_m = L - \\sqrt{(L^2 - a^2)/3}$.",
+              "work": "$v_{\\text{load}} = -1000\\,\\dfrac{({{P}})({{a:1}})^2({{b:1}})^2}{3({{L}})({{EI}})} = {{v_load:3}}\\text{ mm}$; $x_m = {{x_m:3}}\\text{ m}$, $v_{\\max} = {{v_max:3}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "v_load",
+                  "value": "v_load",
+                  "unit": "mm",
+                  "dp": 3,
+                  "neg": true
+                },
+                {
+                  "label": "v_max",
+                  "value": "v_max",
+                  "unit": "mm",
+                  "dp": 3,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DBP2",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "min": 3,
+              "max": 6,
+              "step": 0.5
+            },
+            "P": {
+              "min": 10,
+              "max": 30,
+              "step": 5
+            },
+            "EI": {
+              "pick": [
+                8000,
+                10000,
+                12000,
+                15000,
+                20000
+              ]
+            },
+            "k": {
+              "pick": [
+                2,
+                3
+              ]
+            }
+          },
+          "calc": {
+            "L_half": "L/2",
+            "theta_tip": "P*L^2/(8*EI)*(1 + 3/k)",
+            "delta_tip": "1000*P*L^3/(24*EI)*(1 + 7/k)"
+          },
+          "ensure": [
+            "delta_tip > 2",
+            "delta_tip < 60"
+          ],
+          "stem": "A cantilever beam of total length $L = {{L:1}}$ m carries a downward point load $P = {{P}}$ kN at its free end. The inner half next to the fixed wall ($L/2 = {{L_half:2}}$ m) has flexural rigidity ${{k}}EI$, and the outer half has flexural rigidity $EI = {{EI}}$ $\\text{kN}\\cdot\\text{m}^2$.",
+          "parts": [
+            {
+              "ask": "Use the moment-area theorems to find the magnitude of the slope at the free end $\\theta_{\\text{tip}}$ in radians.",
+              "hint": "Sum the three $M/EI$ areas: outer triangle $\\dfrac{PL^2}{8EI}$, inner rectangle $\\dfrac{PL^2}{4kEI}$, and inner top triangle $\\dfrac{PL^2}{8kEI}$.",
+              "work": "$\\theta_{\\text{tip}} = \\dfrac{PL^2}{8EI}\\left(1 + \\dfrac{3}{k}\\right) = \\dfrac{({{P}})({{L:1}})^2}{8({{EI}})}\\left(1 + \\dfrac{3}{{{k}}}\\right) = {{theta_tip:5}}\\text{ rad}$.",
+              "answers": [
+                {
+                  "label": "theta_tip",
+                  "value": "theta_tip",
+                  "unit": "rad",
+                  "dp": 5
+                }
+              ]
+            },
+            {
+              "ask": "Find the downward deflection at the free end $\\delta_{\\text{tip}}$ in mm.",
+              "hint": "Take moments of the three $M/EI$ areas about the free tip: $\\delta_{\\text{tip}} = \\dfrac{PL^3}{24EI}\\left(1 + \\dfrac{7}{k}\\right)$.",
+              "work": "$\\delta_{\\text{tip}} = 1000\\,\\dfrac{({{P}})({{L:1}})^3}{24({{EI}})}\\left(1 + \\dfrac{7}{{{k}}}\\right) = {{delta_tip:2}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "delta_tip",
+                  "value": "delta_tip",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DBP3",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "min": 3,
+              "max": 6,
+              "step": 0.5
+            },
+            "a": {
+              "min": 1.0,
+              "max": 2.5,
+              "step": 0.5
+            },
+            "P": {
+              "min": 8,
+              "max": 24,
+              "step": 2
+            },
+            "EI": {
+              "pick": [
+                6000,
+                8000,
+                10000,
+                12000,
+                16000
+              ]
+            }
+          },
+          "calc": {
+            "M_B": "P*a",
+            "theta_B": "P*a*L/(3*EI)",
+            "delta_C": "1000*P*a^2*(L + a)/(3*EI)",
+            "delta_mid": "1000*P*a*L^2/(16*EI)"
+          },
+          "ensure": [
+            "a <= L/2",
+            "delta_C > 1.5",
+            "delta_C < 40"
+          ],
+          "stem": "A beam rests on simple supports $A$ and $B$ spaced $L = {{L:1}}$ m apart and overhangs support $B$ by $a = {{a:1}}$ m to a free tip $C$, where a downward load $P = {{P}}$ kN acts. The flexural rigidity is constant at $EI = {{EI}}$ $\\text{kN}\\cdot\\text{m}^2$.",
+          "parts": [
+            {
+              "ask": "Find the magnitude of the slope over support $B$ ($\\theta_B$) in radians.",
+              "hint": "The overhang transfers couple $M_B = Pa$ to simple span $AB$, giving $\\theta_B = M_B L / (3EI) = PaL/(3EI)$.",
+              "work": "$M_B = ({{P}})({{a:1}}) = {{M_B:1}}\\text{ kN}\\cdot\\text{m}$; $\\theta_B = \\dfrac{({{M_B:1}})({{L:1}})}{3({{EI}})} = {{theta_B:6}}\\text{ rad}$.",
+              "answers": [
+                {
+                  "label": "theta_B",
+                  "value": "theta_B",
+                  "unit": "rad",
+                  "dp": 6
+                }
+              ]
+            },
+            {
+              "ask": "Find the downward deflection at tip $C$ ($\\delta_C$) and the upward deflection at midspan of $AB$ ($\\delta_{\\text{mid}}$) in mm.",
+              "hint": "$\\delta_C = \\theta_B a + \\dfrac{Pa^3}{3EI} = \\dfrac{Pa^2(L + a)}{3EI}$ and $\\delta_{\\text{mid}} = \\dfrac{M_B L^2}{16EI} = \\dfrac{PaL^2}{16EI}$.",
+              "work": "$\\delta_C = 1000\\,\\dfrac{({{P}})({{a:1}})^2({{L:1}} + {{a:1}})}{3({{EI}})} = {{delta_C:3}}\\text{ mm}$; $\\delta_{\\text{mid}} = 1000\\,\\dfrac{({{P}})({{a:1}})({{L:1}})^2}{16({{EI}})} = {{delta_mid:3}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "delta_C",
+                  "value": "delta_C",
+                  "unit": "mm",
+                  "dp": 3
+                },
+                {
+                  "label": "delta_mid",
+                  "value": "delta_mid",
+                  "unit": "mm",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DBP4",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "min": 4,
+              "max": 8,
+              "step": 0.5
+            },
+            "w": {
+              "min": 4,
+              "max": 16,
+              "step": 2
+            },
+            "P": {
+              "min": 10,
+              "max": 40,
+              "step": 5
+            },
+            "lim": {
+              "pick": [
+                240,
+                300,
+                360,
+                480
+              ]
+            }
+          },
+          "calc": {
+            "delta_all": "1000*L/lim",
+            "num_EI": "5*w*L^4/384 + P*L^3/48",
+            "EI_req": "num_EI/(L/lim)",
+            "I_cm4": "EI_req/2"
+          },
+          "ensure": [
+            "I_cm4 > 500",
+            "I_cm4 < 40000"
+          ],
+          "stem": "A simply supported steel beam ($E = 200$ GPa) of span $L = {{L:1}}$ m carries a uniform load $w = {{w}}$ kN/m (including self-weight) plus a central point load $P = {{P}}$ kN. The maximum deflection must not exceed $L/{{lim}}$.",
+          "parts": [
+            {
+              "ask": "Find the allowable deflection $\\delta_{\\text{all}}$ in mm.",
+              "hint": "Convert span $L$ to mm and divide by {{lim}}.",
+              "work": "$\\delta_{\\text{all}} = \\dfrac{1000({{L:1}})}{{{lim}}} = {{delta_all:2}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "delta_all",
+                  "value": "delta_all",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the minimum required second moment of area $I$ in $\\text{cm}^4$.",
+              "hint": "Superpose midspan deflections: $EI = \\dfrac{5wL^4/384 + PL^3/48}{\\delta_{\\text{all}}}$, then $I = EI/E$ with $E = 200\\times 10^6\\text{ kN/m}^2$ and $1\\text{ m}^4 = 10^8\\text{ cm}^4$.",
+              "work": "$EI = \\dfrac{{{num_EI:2}}}{{{delta_all:2}}/1000} = {{EI_req:1}}\\text{ kN}\\cdot\\text{m}^2$; $I = \\dfrac{{{EI_req:1}}}{200\\times 10^6}\\times 10^8 = {{I_cm4:1}}\\text{ cm}^4$.",
+              "answers": [
+                {
+                  "label": "I",
+                  "value": "I_cm4",
+                  "unit": "cm^4",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DBP5",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "min": 4,
+              "max": 8,
+              "step": 0.5
+            },
+            "w": {
+              "min": 10,
+              "max": 36,
+              "step": 2
+            },
+            "EI": {
+              "pick": [
+                30000,
+                40000,
+                50000,
+                60000,
+                80000
+              ]
+            }
+          },
+          "calc": {
+            "R_B": "3*w*L/8",
+            "R_A": "5*w*L/8",
+            "M_A": "w*L^2/8",
+            "delta_max": "1000*0.005416*w*L^4/EI"
+          },
+          "ensure": [
+            "delta_max > 0.5",
+            "delta_max < 25"
+          ],
+          "stem": "A cantilever beam of span $L = {{L:1}}$ m is propped at its free end $B$ by a rigid roller support. It carries a uniform load $w = {{w}}$ kN/m over the full span, with constant $EI = {{EI}}$ $\\text{kN}\\cdot\\text{m}^2$.",
+          "parts": [
+            {
+              "ask": "Find the prop reaction $R_B$ (kN) and the magnitude of the fixed-wall bending moment $M_A$ ($\\text{kN}\\cdot\\text{m}$).",
+              "hint": "Compatibility at the prop gives $R_B L^3/(3EI) = wL^4/(8EI)$, so $R_B = 3wL/8$ and $M_A = wL^2/2 - R_B L = wL^2/8$.",
+              "work": "$R_B = \\dfrac{3({{w}})({{L:1}})}{8} = {{R_B:2}}\\text{ kN}$; $M_A = \\dfrac{({{w}})({{L:1}})^2}{8} = {{M_A:2}}\\text{ kN}\\cdot\\text{m}$.",
+              "answers": [
+                {
+                  "label": "R_B",
+                  "value": "R_B",
+                  "unit": "kN",
+                  "dp": 2
+                },
+                {
+                  "label": "M_A",
+                  "value": "M_A",
+                  "unit": "kN*m",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the maximum downward deflection $\\delta_{\\max}$ in mm.",
+              "hint": "$\\delta_{\\max} = 0.005416\\,\\dfrac{wL^4}{EI}$ (occurring at $0.4215L$ from the prop).",
+              "work": "$\\delta_{\\max} = 1000(0.005416)\\,\\dfrac{({{w}})({{L:1}})^4}{{{EI}}} = {{delta_max:2}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "delta_max",
+                  "value": "delta_max",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DBP6",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "min": 5,
+              "max": 9,
+              "step": 1
+            },
+            "P1": {
+              "min": 24,
+              "max": 64,
+              "step": 4
+            },
+            "EI": {
+              "pick": [
+                12000,
+                15000,
+                20000,
+                25000,
+                30000
+              ]
+            },
+            "P2": {
+              "min": 18,
+              "max": 48,
+              "step": 6
+            },
+            "a": {
+              "min": 1.5,
+              "max": 3.5,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "b": "L - a",
+            "M_end": "P1*L/8",
+            "delta_max": "1000*P1*L^3/(192*EI)",
+            "M_A": "P2*a*b^2/L^2",
+            "M_B": "P2*a^2*b/L^2"
+          },
+          "ensure": [
+            "a < L/2 - 0.4",
+            "delta_max > 0.8",
+            "delta_max < 25"
+          ],
+          "stem": "A fixed-fixed beam of span $L = {{L}}$ m has constant flexural rigidity $EI = {{EI}}$ $\\text{kN}\\cdot\\text{m}^2$. Consider two separate load cases: Case 1 is a central load $P_1 = {{P1}}$ kN; Case 2 is an off-centre load $P_2 = {{P2}}$ kN placed $a = {{a:1}}$ m from end $A$ ($b = {{b:1}}$ m from end $B$).",
+          "parts": [
+            {
+              "ask": "For Case 1 (central load), find the fixed-end moment magnitude $M_{\\text{end}}$ ($\\text{kN}\\cdot\\text{m}$) and the maximum downward deflection $\\delta_{\\max}$ (mm).",
+              "hint": "For a fixed-fixed beam with central load $P_1$, $M_{\\text{end}} = P_1 L/8$ and $\\delta_{\\max} = P_1 L^3/(192EI)$.",
+              "work": "$M_{\\text{end}} = \\dfrac{({{P1}})({{L}})}{8} = {{M_end:2}}\\text{ kN}\\cdot\\text{m}$; $\\delta_{\\max} = 1000\\,\\dfrac{({{P1}})({{L}})^3}{192({{EI}})} = {{delta_max:2}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "M_end",
+                  "value": "M_end",
+                  "unit": "kN*m",
+                  "dp": 2
+                },
+                {
+                  "label": "delta_max",
+                  "value": "delta_max",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "For Case 2 (off-centre load), find the fixed-end moment magnitudes $M_A$ and $M_B$ in $\\text{kN}\\cdot\\text{m}$.",
+              "hint": "$M_A = \\dfrac{P_2 a b^2}{L^2}$ and $M_B = \\dfrac{P_2 a^2 b}{L^2}$ (the support nearer the load takes the larger moment).",
+              "work": "$M_A = \\dfrac{({{P2}})({{a:1}})({{b:1}})^2}{{{L}}^2} = {{M_A:2}}\\text{ kN}\\cdot\\text{m}$; $M_B = \\dfrac{({{P2}})({{a:1}})^2({{b:1}})}{{{L}}^2} = {{M_B:2}}\\text{ kN}\\cdot\\text{m}$.",
+              "answers": [
+                {
+                  "label": "M_A",
+                  "value": "M_A",
+                  "unit": "kN*m",
+                  "dp": 2
+                },
+                {
+                  "label": "M_B",
+                  "value": "M_B",
+                  "unit": "kN*m",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DBP7",
+          "type": "numeric",
+          "vars": {
+            "L1": {
+              "min": 4,
+              "max": 8,
+              "step": 1
+            },
+            "L2": {
+              "min": 3,
+              "max": 7,
+              "step": 1
+            },
+            "w": {
+              "min": 8,
+              "max": 24,
+              "step": 2
+            }
+          },
+          "calc": {
+            "M_B": "-(w*L1^3/4 + w*L2^3/4)/(2*(L1 + L2))",
+            "R_A": "w*L1/2 + M_B/L1",
+            "R_C": "w*L2/2 + M_B/L2",
+            "R_B": "w*(L1 + L2) - R_A - R_C"
+          },
+          "ensure": [
+            "abs((L1) - (L2)) > 1e-9",
+            "R_A > 2",
+            "R_C > 2"
+          ],
+          "stem": "A continuous beam of constant $EI$ rests on three rigid simple supports $A$, $B$, and $C$ with spans $L_1 = {{L1}}$ m and $L_2 = {{L2}}$ m. A uniform load $w = {{w}}$ kN/m acts across both spans.",
+          "parts": [
+            {
+              "ask": "Use the three-moment equation to find the signed bending moment $M_B$ over the interior support $B$ in $\\text{kN}\\cdot\\text{m}$ (hogging negative).",
+              "hint": "With $M_A = M_C = 0$, $2M_B(L_1 + L_2) = -\\dfrac{wL_1^3}{4} - \\dfrac{wL_2^3}{4}$.",
+              "work": "$2M_B({{L1}} + {{L2}}) = -\\dfrac{({{w}})({{L1}})^3}{4} - \\dfrac{({{w}})({{L2}})^3}{4} \\Rightarrow M_B = {{M_B:2}}\\text{ kN}\\cdot\\text{m}$.",
+              "answers": [
+                {
+                  "label": "M_B",
+                  "value": "M_B",
+                  "unit": "kN*m",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the left end reaction $R_A$ and the interior support reaction $R_B$ in kN.",
+              "hint": "$R_A = \\dfrac{wL_1}{2} + \\dfrac{M_B}{L_1}$, $R_C = \\dfrac{wL_2}{2} + \\dfrac{M_B}{L_2}$, and $R_B = w(L_1 + L_2) - R_A - R_C$.",
+              "work": "$R_A = \\dfrac{({{w}})({{L1}})}{2} + \\dfrac{{{M_B:2}}}{{{L1}}} = {{R_A:2}}\\text{ kN}$; $R_C = {{R_C:2}}\\text{ kN}$; $R_B = {{w}}({{L1}} + {{L2}}) - {{R_A:2}} - {{R_C:2}} = {{R_B:2}}\\text{ kN}$.",
+              "answers": [
+                {
+                  "label": "R_A",
+                  "value": "R_A",
+                  "unit": "kN",
+                  "dp": 2
+                },
+                {
+                  "label": "R_B",
+                  "value": "R_B",
+                  "unit": "kN",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DBP8",
+          "type": "numeric",
+          "vars": {
+            "W": {
+              "min": 150,
+              "max": 450,
+              "step": 50
+            },
+            "h_drop": {
+              "min": 20,
+              "max": 100,
+              "step": 10
+            },
+            "L_m": {
+              "pick": [
+                1.2,
+                1.5,
+                1.8,
+                2.0
+              ]
+            },
+            "b": {
+              "pick": [
+                30,
+                40,
+                50
+              ]
+            },
+            "h_beam": {
+              "pick": [
+                50,
+                60,
+                75,
+                80
+              ]
+            }
+          },
+          "calc": {
+            "L": "1000*L_m",
+            "E": "200000",
+            "I": "b*h_beam^3/12",
+            "S": "b*h_beam^2/6",
+            "delta_st": "W*L^3/(48*E*I)",
+            "sigma_st": "(W*L/4)/S",
+            "n": "1 + sqrt(1 + 2*h_drop/delta_st)",
+            "delta_max": "n*delta_st",
+            "sigma_max": "n*sigma_st"
+          },
+          "ensure": [
+            "h_beam > b",
+            "sigma_max > 25",
+            "sigma_max < 240",
+            "delta_max > 0.5",
+            "delta_max < 15"
+          ],
+          "stem": "A weight $W = {{W}}$ N falls through a free-fall height $h = {{h_drop}}$ mm onto the midpoint of a simply supported steel beam ($E = 200$ GPa) of span $L = {{L_m:1}}$ m. The rectangular cross-section is $b = {{b}}$ mm wide by $h_b = {{h_beam}}$ mm deep. Neglect the mass of the beam.",
+          "parts": [
+            {
+              "ask": "Find the static deflection $\\Delta_{\\text{st}}$ (mm) and the impact factor $n$.",
+              "hint": "$I = bh_b^3/12$, $\\Delta_{\\text{st}} = WL^3/(48EI)$ in mm, and $n = 1 + \\sqrt{1 + 2h/\\Delta_{\\text{st}}}$.",
+              "work": "$I = {{I:0}}\\text{ mm}^4$; $\\Delta_{\\text{st}} = \\dfrac{({{W}})({{L:0}})^3}{48(200{,}000)({{I:0}})} = {{delta_st:4}}\\text{ mm}$; $n = 1 + \\sqrt{1 + \\dfrac{2({{h_drop}})}{{{delta_st:4}}}} = {{n:2}}$.",
+              "answers": [
+                {
+                  "label": "Delta_st",
+                  "value": "delta_st",
+                  "unit": "mm",
+                  "dp": 4
+                },
+                {
+                  "label": "n",
+                  "value": "n",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the maximum dynamic deflection $\\Delta_{\\max}$ (mm) and maximum bending stress $\\sigma_{\\max}$ (MPa).",
+              "hint": "$\\sigma_{\\text{st}} = (WL/4)/S$ with $S = bh_b^2/6$; then $\\Delta_{\\max} = n\\Delta_{\\text{st}}$ and $\\sigma_{\\max} = n\\sigma_{\\text{st}}$.",
+              "work": "$\\sigma_{\\text{st}} = {{sigma_st:3}}\\text{ MPa}$; $\\Delta_{\\max} = ({{n:2}})({{delta_st:4}}) = {{delta_max:2}}\\text{ mm}$; $\\sigma_{\\max} = ({{n:2}})({{sigma_st:3}}) = {{sigma_max:1}}\\text{ MPa}$.",
+              "answers": [
+                {
+                  "label": "Delta_max",
+                  "value": "delta_max",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "sigma_max",
+                  "value": "sigma_max",
+                  "unit": "MPa",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "DBT1",
+          "type": "recall",
+          "ask": "Elastic curve, deflection $v(x)$, and slope $\\theta(x)$",
+          "reveal": "The elastic curve is the deflected neutral axis of a beam under transverse load. Deflection $v(x)$ is the transverse displacement of the axis (upward positive here), and slope $\\theta(x) = dv/dx$ is the tangent angle in radians."
+        },
+        {
+          "id": "DBT2",
+          "type": "recall",
+          "ask": "Flexural rigidity ($EI$)",
+          "reveal": "The product of elastic modulus $E$ and neutral-axis second moment of area $I$, in $\\text{kN}\\cdot\\text{m}^2$ or $\\text{N}\\cdot\\text{mm}^2$. Deflection varies inversely with $EI$, so doubling $E$ or $I$ halves every deflection."
+        },
+        {
+          "id": "DBT3",
+          "type": "recall",
+          "ask": "Inflection point (point of contraflexure)",
+          "reveal": "A point along the elastic curve where bending moment $M = 0$ and changes sign, reversing curvature between sagging ($M > 0$, concave up) and hogging ($M < 0$, concave down)."
+        },
+        {
+          "id": "DBT4",
+          "type": "recall",
+          "ask": "Boundary conditions vs. continuity conditions",
+          "reveal": "Boundary conditions specify known values at supports ($v = 0$ at pins and rollers; $v = 0$ and $\\theta = 0$ at fixed ends). Continuity conditions equate $v$ and $\\theta$ across junctions between load intervals to solve for integration constants."
+        },
+        {
+          "id": "DBT5",
+          "type": "recall",
+          "ask": "Macaulay (singularity) bracket $\\langle x - a \\rangle^n$",
+          "reveal": "A piecewise function equal to $(x - a)^n$ for $x \\ge a$ and $0$ for $x < a$. It lets a single moment equation cover the whole span so only two constants $C_1, C_2$ are needed."
+        },
+        {
+          "id": "DBT6",
+          "type": "recall",
+          "ask": "Tangential deviation ($t_{B/A}$)",
+          "reveal": "The vertical distance of point $B$ on the elastic curve from the tangent line drawn at point $A$. It is measured from a tangent rather than the original axis, and in general $t_{B/A} \\ne t_{A/B}$."
+        },
+        {
+          "id": "DBT7",
+          "type": "recall",
+          "ask": "Principle of superposition",
+          "reveal": "The rule that the slope or deflection caused by several loads acting together equals the sum of the slopes or deflections caused by each load acting alone on the same supports, valid only for linear elastic material and small slopes."
+        },
+        {
+          "id": "DBT8",
+          "type": "recall",
+          "ask": "Conjugate beam",
+          "reveal": "A fictitious beam of the same length as the real beam, loaded with the real $M/EI$ diagram, whose shear equals the real slope and whose bending moment equals the real deflection (with fixed ends swapped to free ends and interior supports swapped to hinges)."
+        },
+        {
+          "id": "DBT9",
+          "type": "recall",
+          "ask": "Statically indeterminate beam and compatibility condition",
+          "reveal": "A beam with more unknown reactions than static equilibrium equations (such as a propped cantilever, fixed-fixed beam, or continuous beam). A compatibility condition enforces the known slope or deflection at a redundant support to supply the extra equation."
+        },
+        {
+          "id": "DBT10",
+          "type": "recall",
+          "ask": "Impact factor ($n$) and dummy load ($Q$)",
+          "reveal": "The impact factor $n = \\Delta_{\\max}/\\Delta_{\\text{st}} = \\sigma_{\\max}/\\sigma_{\\text{st}}$ scales static beam response for a falling weight. A dummy load $Q$ is a fictitious force (or couple) placed where no real load acts in Castigliano's theorem and set to zero after differentiating."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "DBC1",
+          "type": "recall",
+          "ask": "On a simply supported beam carrying an off-centre point load, is the maximum deflection directly under the load? Where does it actually occur?",
+          "reveal": "No. Maximum deflection occurs where the slope is zero ($dv/dx = 0$), which lies in the longer segment between the load and midspan at $x_m = \\sqrt{(L^2 - c^2)/3}$ from the far support (never farther than $0.077L$ from midspan)."
+        },
+        {
+          "id": "DBC2",
+          "type": "recall",
+          "ask": "A rectangular beam is replaced by one of half the width and double the depth. How do its deflection and bending stress change?",
+          "reveal": "$I = bh^3/12$ becomes $(b/2)(2h)^3/12 = 4I$, so deflection drops to one-quarter. Section modulus $S = bh^2/6$ becomes $(b/2)(2h)^2/6 = 2S$, so bending stress drops to one-half."
+        },
+        {
+          "id": "DBC3",
+          "type": "recall",
+          "ask": "When can you add the maximum deflections of two separate loads directly, and when does adding maxima overestimate the true maximum?",
+          "reveal": "You can add maxima directly only when both loads reach their peak deflection at the same $x$ (such as a uniform load and a central point load on a simple span). If their peaks occur at different points, adding the individual maxima overestimates the true maximum."
+        },
+        {
+          "id": "DBC4",
+          "type": "recall",
+          "ask": "In Macaulay's method, why must a uniform load that stops before the right end of the beam be continued to the end and then cancelled?",
+          "reveal": "A Macaulay bracket $\\langle x - a \\rangle^n$ turns on at $a$ and stays active to the right end of the beam. To switch a uniform load off at $x = c$, you continue $-\\frac{w}{2}\\langle x - a \\rangle^2$ to the end and add $+\\frac{w}{2}\\langle x - c \\rangle^2$ from $c$ onward."
+        },
+        {
+          "id": "DBC5",
+          "type": "recall",
+          "ask": "For the same span $L$ and total load $W$, how does fixing both ends change the maximum deflection compared to simple supports?",
+          "reveal": "Fixing both ends reduces the central-load deflection to $1/4$ of the simple-beam value ($WL^3/192EI$ vs. $WL^3/48EI$) and reduces the uniform-load deflection to $1/5$ ($WL^3/384EI$ vs. $5WL^3/384EI$)."
+        },
+        {
+          "id": "DBC6",
+          "type": "recall",
+          "ask": "In a two-span continuous beam with equal spans $L$ under uniform load $w$, why does the interior support carry more than the tributary share $wL$?",
+          "reveal": "Continuity over the middle support creates a hogging moment $M_B = -wL^2/8$ that pulls upward on the outer ends, reducing each end reaction to $3wL/8$ and increasing the interior support reaction to $R_B = 5wL/4$ (25% more than $wL$)."
+        },
+        {
+          "id": "DBC7",
+          "type": "recall",
+          "ask": "Why does Castigliano's theorem require a dummy load $Q$ at a point with no real load, and what goes wrong if you set $Q = 0$ before differentiating?",
+          "reveal": "Castigliano's theorem differentiates strain energy with respect to a force at the desired point; without a force symbol there is nothing to differentiate with respect to. Setting $Q = 0$ before differentiating destroys the $\\partial M/\\partial Q$ moment-arm term and gives zero."
+        },
+        {
+          "id": "DBC8",
+          "type": "recall",
+          "ask": "What is the impact factor $n$ for a suddenly applied load ($h = 0$), and why does $EI\\,v'' = M$ neglect shear deflection for slender beams?",
+          "reveal": "At $h = 0$, $n = 1 + \\sqrt{1 + 0} = 2$, doubling static deflection and stress. For a rectangular steel cantilever, $\\delta_s/\\delta_b = 0.78(h/L)^2$, which is under $1\\%$ when $L/h \\ge 10$, so bending dominates in slender beams."
+        }
+      ]
+    }
+  ]
+}

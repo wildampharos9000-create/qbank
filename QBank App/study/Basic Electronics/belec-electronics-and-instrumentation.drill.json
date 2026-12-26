@@ -1,0 +1,1014 @@
+{
+  "id": "belec-electronics-and-instrumentation",
+  "title": "Electronics & instrumentation devices",
+  "lesson": "Electronics & instrumentation devices",
+  "subject": "Basic Electronics",
+  "reviewer": "Electronics & instrumentation devices - Reviewer",
+  "solvingGuide": "## Spot it\n- Rectifier (half-wave, center-tap, or bridge) with transformer $V_{\\text{rms}}$ and diode drop $V_B$, or Zener shunt regulator ($V_{\\text{in}}, R_s, R_L, V_Z$).\n- BJT with $\\alpha/\\beta$ and voltage-divider bias ($V_{CC}, R_1, R_2, R_C, R_E$), JFET with $I_{DSS}, V_P, V_{GS}$, or op-amp with $R_1, R_f$ and CMRR.\n- Number-base conversions, Boolean/De Morgan simplification, PMMC shunt/multiplier, Wheatstone bridge null, or plant sensors (thermocouple, Pt100 RTD, 4-20 mA loop).\n\n## 3-Minute Steps\n1. **Rectifiers & Zeners:** Convert $V_{sm} = \\sqrt{2}\\,V_{\\text{rms}}$, subtract $1V_B$ (HW/CT) or $2V_B$ (bridge) to get $I_{Lm}$, then find $V_{\\text{dc}} = V_{Lm}/\\pi$ (HW) or $2V_{Lm}/\\pi$ (FW). For Zeners, solve $I_{\\text{total}} = (V_{\\text{in}} - V_Z)/R_s$, $I_L = V_Z/R_L$, $I_Z = I_{\\text{total}} - I_L$, and $P_Z = V_Z I_Z$.\n2. **BJT, JFET & Op-Amps:** Reduce the BJT base divider to $V_{\\text{th}}$ and $R_{\\text{th}}$, then $I_B = (V_{\\text{th}} - 0.7)/[R_{\\text{th}} + (\\beta + 1)R_E]$ and $V_{CE} = V_{CC} - I_C R_C - I_E R_E$. For JFETs, compute $u = 1 - V_{GS}/V_P$, $I_D = I_{DSS}u^2$, and $g_m = (-2I_{DSS}/V_P)u$. For op-amps, use $-R_f/R_1$ (inv.), $1 + R_f/R_1$ (non-inv.), and $\\text{CMRR}_{\\text{dB}} = 20\\log_{10}(A_d/A_{cm})$.\n3. **Meters & Plant Sensors:** Use $R_{sh} = I_m R_m/(I - I_m)$ (parallel), $R_{\\text{mult}} = (V - V_m)/I_m$ (series), and $R_x = (P/Q)S$. Scale thermocouples by $E = S(T_1 - T_0)$, Pt100 RTDs by $T = [(R_T/100) - 1]/0.00385$, and 4-20 mA loops by $X = X_{\\min} + [(I - 4)/16](X_{\\max} - X_{\\min})$.\n\n## Traps\n- Do not plug $V_{\\text{rms}}$ directly into $2V_m/\\pi$, do not forget two diode drops in a bridge, and remember center-tap $\\text{PIV} = 2V_{sm}$ vs. bridge $\\text{PIV} = V_{sm}$.\n- Multiply $R_E$ by $(\\beta + 1)$ in the BJT base loop, keep the minus sign on inverting op-amp gain, and use $20\\log_{10}$ (not $10\\log_{10}$) for CMRR.\n- Divide ammeter shunts by $(I - I_m)$ (not $I$), and divide 4-20 mA loops by the $16\\text{ mA}$ live span (not $20\\text{ mA}$).\n\n## Sanity check\n- Ideal full-wave $V_{\\text{dc}} \\approx 0.90\\,V_{\\text{rms}}$; Zener regulation requires $I_Z \\ge 0$; well-centered BJT Q-points sit near $V_{CE} \\approx V_{CC}/2$; $R_{sh} \\ll R_m \\ll R_{\\text{mult}}$; at $12\\text{ mA}$, any 4-20 mA loop sits at $50\\%$ of span.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "EID1F1",
+          "type": "recall",
+          "ask": "Einstein's photoelectric maximum kinetic energy $K_{\\max}$ and the semiconductor mass-action law",
+          "reveal": "$$K_{\\max} = hf - \\phi, \\qquad n \\cdot p = n_i^2$$ with $h = 6.626 \\times 10^{-34}\\text{ J}\\cdot\\text{s}$, $1\\text{ eV} = 1.602 \\times 10^{-19}\\text{ J}$, and carrier concentrations $n, p, n_i$ in $\\text{cm}^{-3}$."
+        },
+        {
+          "id": "EID1F2",
+          "type": "recall",
+          "ask": "Shockley p-n junction diode current equation and small-signal dynamic (AC) resistance $r_d$",
+          "reveal": "$$I_D = I_S\\left(e^{V_D/(\\eta V_T)} - 1\\right), \\qquad r_d \\approx \\frac{26\\text{ mV}}{I_D}$$ where thermal voltage $V_T = kT/q \\approx 26\\text{ mV}$ at $300\\text{ K}$."
+        },
+        {
+          "id": "EID1F3",
+          "type": "recall",
+          "ask": "Ideal half-wave and full-wave rectifier $V_{\\text{dc}}$, $V_{\\text{rms}}$, ripple factor $\\gamma$, $\\eta_{\\max}$, and diode PIV",
+          "reveal": "Half-wave: $$V_{\\text{dc}} = \\frac{V_m}{\\pi}, \\quad V_{\\text{rms}} = \\frac{V_m}{2}, \\quad \\gamma = 1.21, \\quad \\eta_{\\max} = 40.6\\%, \\quad \\text{PIV} = V_{sm}$$ Full-wave: $$V_{\\text{dc}} = \\frac{2V_m}{\\pi}, \\quad V_{\\text{rms}} = \\frac{V_m}{\\sqrt{2}}, \\quad \\gamma = 0.482, \\quad \\eta_{\\max} = 81.2\\%$$ with $\\text{PIV} = 2V_{sm}$ (center-tapped) or $V_{sm}$ (bridge)."
+        },
+        {
+          "id": "EID1F4",
+          "type": "recall",
+          "ask": "Practical full-wave bridge peak load current $I_{Lm}$ and full-wave capacitor filter peak-to-peak ripple voltage $V_{r(\\text{pp})}$",
+          "reveal": "$$I_{Lm} = \\frac{V_{sm} - 2V_B}{R_s + 2r_d + R_L}, \\qquad V_{r(\\text{pp})} \\approx \\frac{I_{\\text{dc}}}{2 f C} = \\frac{V_{\\text{dc}}}{2 f R_L C}$$ with $V_B \\approx 0.7\\text{ V}$ (Si) or $0.3\\text{ V}$ (Ge) and supply frequency $f$ in Hz."
+        },
+        {
+          "id": "EID1F5",
+          "type": "recall",
+          "ask": "Zener shunt voltage regulator current balance, Zener power $P_Z$, and percentage voltage regulation $\\%\\text{VR}$",
+          "reveal": "$$I_{\\text{total}} = \\frac{V_{\\text{in}} - V_Z}{R_s} = I_Z + \\frac{V_Z}{R_L}, \\qquad P_Z = V_Z I_Z, \\qquad \\%\\text{VR} = \\frac{V_{\\text{NL}} - V_{\\text{FL}}}{V_{\\text{FL}}} \\times 100\\%$$"
+        },
+        {
+          "id": "EID1F6",
+          "type": "recall",
+          "ask": "BJT terminal current law and DC current gains $\\alpha_{\\text{dc}}$ and $\\beta_{\\text{dc}}$ (including conversion between them)",
+          "reveal": "$$I_E = I_B + I_C, \\qquad \\alpha_{\\text{dc}} = \\frac{I_C}{I_E} = \\frac{\\beta_{\\text{dc}}}{1 + \\beta_{\\text{dc}}}, \\qquad \\beta_{\\text{dc}} = \\frac{I_C}{I_B} = \\frac{\\alpha_{\\text{dc}}}{1 - \\alpha_{\\text{dc}}}$$"
+        },
+        {
+          "id": "EID1F7",
+          "type": "recall",
+          "ask": "BJT voltage-divider bias Thevenin parameters ($V_{\\text{th}}, R_{\\text{th}}$), base current $I_B$, and DC load-line endpoints",
+          "reveal": "$$V_{\\text{th}} = V_{CC}\\frac{R_2}{R_1 + R_2}, \\quad R_{\\text{th}} = \\frac{R_1 R_2}{R_1 + R_2}, \\quad I_B = \\frac{V_{\\text{th}} - V_{BE}}{R_{\\text{th}} + (\\beta + 1)R_E}$$ Load-line intercepts: $V_{CE(\\text{cutoff})} = V_{CC}$ and $I_{C(\\text{sat})} = \\frac{V_{CC}}{R_C + R_E}$."
+        },
+        {
+          "id": "EID1F8",
+          "type": "recall",
+          "ask": "JFET Shockley drain current $I_D$, maximum transconductance $g_{mo}$, and operating transconductance $g_m$",
+          "reveal": "$$I_D = I_{DSS}\\left(1 - \\frac{V_{GS}}{V_P}\\right)^2, \\qquad g_{mo} = -\\frac{2I_{DSS}}{V_P}, \\qquad g_m = g_{mo}\\left(1 - \\frac{V_{GS}}{V_P}\\right)$$ with $I_D, I_{DSS}$ in mA and $g_{mo}, g_m$ in mS."
+        },
+        {
+          "id": "EID1F9",
+          "type": "recall",
+          "ask": "Wien bridge and RC phase-shift sinusoidal oscillator frequencies, plus 555 timer monostable width and astable frequency",
+          "reveal": "$$f_{0,\\text{Wien}} = \\frac{1}{2\\pi R C}, \\qquad f_{0,\\text{RC}} = \\frac{1}{2\\pi R C \\sqrt{6}}$$ 555 timer: monostable $T = 1.1RC$ and astable $f = \\frac{1.44}{(R_A + 2R_B)C}$."
+        },
+        {
+          "id": "EID1F10",
+          "type": "recall",
+          "ask": "Ideal op-amp inverting, non-inverting, and inverting summing amplifier gains, plus CMRR in dB",
+          "reveal": "Inverting: $v_{\\text{out}} = -\\frac{R_f}{R_1}v_{\\text{in}}$; non-inverting: $v_{\\text{out}} = \\left(1 + \\frac{R_f}{R_1}\\right)v_{\\text{in}}$; summer: $v_{\\text{out}} = -R_f\\sum\\frac{v_i}{R_i}$; $$\\text{CMRR}_{\\text{dB}} = 20\\log_{10}\\left(\\frac{A_d}{A_{cm}}\\right)$$"
+        },
+        {
+          "id": "EID1F11",
+          "type": "recall",
+          "ask": "De Morgan's two Boolean algebra theorems",
+          "reveal": "$$\\overline{A + B} = \\overline{A} \\cdot \\overline{B}, \\qquad \\overline{A \\cdot B} = \\overline{A} + \\overline{B}$$ Memory rule: break the bar and swap OR with AND."
+        },
+        {
+          "id": "EID1F12",
+          "type": "recall",
+          "ask": "PMMC ammeter shunt $R_{sh}$, voltmeter multiplier $R_{\\text{mult}}$, sensitivity $S_v$, Wheatstone bridge null, and CRO Lissajous ratio",
+          "reveal": "$$R_{sh} = \\frac{I_m R_m}{I - I_m}, \\qquad R_{\\text{mult}} = \\frac{V - I_m R_m}{I_m}, \\qquad S_v = \\frac{1}{I_m}$$ Wheatstone bridge: $R_x = \\frac{P}{Q}\\cdot S$. Lissajous ratio: $\\frac{f_y}{f_x} = \\frac{N_h}{N_v}$."
+        },
+        {
+          "id": "EID1F13",
+          "type": "recall",
+          "ask": "Thermocouple Seebeck EMF, Pt100 RTD resistance-temperature equation, and linear 4-20 mA transmitter scaling",
+          "reveal": "$$E = S(T_1 - T_0), \\qquad R_T = R_0[1 + \\alpha(T - T_0)], \\qquad X = X_{\\min} + \\frac{I - 4\\text{ mA}}{16\\text{ mA}}(X_{\\max} - X_{\\min})$$ For Pt100: $R_0 = 100\\ \\Omega$ at $0\\,^\\circ\\text{C}$ and $\\alpha = 0.00385\\ /{}^\\circ\\text{C}$."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "EID1P1",
+          "type": "numeric",
+          "vars": {
+            "Vrms": {
+              "min": 14,
+              "max": 48,
+              "step": 2
+            },
+            "f": {
+              "pick": [
+                50,
+                60
+              ]
+            },
+            "Rs": {
+              "min": 0.1,
+              "max": 0.6,
+              "step": 0.1
+            },
+            "rd": {
+              "min": 0.2,
+              "max": 1.0,
+              "step": 0.1
+            },
+            "RL": {
+              "min": 50,
+              "max": 250,
+              "step": 10
+            }
+          },
+          "calc": {
+            "VB": "0.7",
+            "Vsm": "sqrt(2)*Vrms",
+            "Rtot": "Rs + 2*rd + RL",
+            "ILm_A": "(Vsm - 2*VB)/Rtot",
+            "ILm_mA": "ILm_A*1000",
+            "Idc_A": "2*ILm_A/pi",
+            "Idc_mA": "Idc_A*1000",
+            "Vdc": "Idc_A*RL",
+            "Irms_A": "ILm_A/sqrt(2)",
+            "eta": "(Idc_A^2*RL)/(Irms_A^2*Rtot)*100",
+            "fr": "2*f"
+          },
+          "ensure": [
+            "ILm_mA > 50",
+            "ILm_mA < 1500",
+            "eta > 70",
+            "eta < 81.3"
+          ],
+          "stem": "A full-wave bridge rectifier is fed from a {{Vrms}} $\\text{V}_{\\text{rms}}$, {{f}} Hz transformer secondary with winding resistance $R_s = {{Rs:1}}\\ \\Omega$. Each of the four silicon diodes has $V_B = 0.7\\text{ V}$ and forward resistance $r_d = {{rd:1}}\\ \\Omega$, supplying an unfiltered resistive load $R_L = {{RL}}\\ \\Omega$.",
+          "parts": [
+            {
+              "ask": "Find the peak secondary voltage $V_{sm}$ (which also equals the diode PIV) in V and the peak load current $I_{Lm}$ in mA.",
+              "hint": "$V_{sm} = \\sqrt{2}\\,V_{\\text{rms}}$ and $I_{Lm} = (V_{sm} - 2V_B)/(R_s + 2r_d + R_L)$.",
+              "work": "$V_{sm} = \\sqrt{2}({{Vrms}}) = {{Vsm:2}}\\text{ V}$; $I_{Lm} = \\frac{ {{Vsm:2}} - 2(0.7)}{ {{Rs:1}} + 2({{rd:1}}) + {{RL}}} = {{ILm_A:4}}\\text{ A} = {{ILm_mA:1}}\\text{ mA}$.",
+              "answers": [
+                {
+                  "label": "V_sm",
+                  "value": "Vsm",
+                  "unit": "V",
+                  "dp": 2
+                },
+                {
+                  "label": "I_Lm",
+                  "value": "ILm_mA",
+                  "unit": "mA",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the DC (average) load current $I_{\\text{dc}}$ in mA and DC load voltage $V_{\\text{dc}}$ in V.",
+              "hint": "$I_{\\text{dc}} = 2I_{Lm}/\\pi$ and $V_{\\text{dc}} = I_{\\text{dc}} R_L$.",
+              "work": "$I_{\\text{dc}} = \\frac{2({{ILm_mA:1}})}{\\pi} = {{Idc_mA:1}}\\text{ mA}$; $V_{\\text{dc}} = ({{Idc_A:4}})({{RL}}) = {{Vdc:2}}\\text{ V}$.",
+              "answers": [
+                {
+                  "label": "I_dc",
+                  "value": "Idc_mA",
+                  "unit": "mA",
+                  "dp": 1
+                },
+                {
+                  "label": "V_dc",
+                  "value": "Vdc",
+                  "unit": "V",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Compute the rectification efficiency $\\eta$ in % and the fundamental ripple frequency $f_r$ in Hz.",
+              "hint": "$\\eta = \\frac{I_{\\text{dc}}^2 R_L}{I_{\\text{rms}}^2 (R_s + 2r_d + R_L)} \\times 100\\%$ with $I_{\\text{rms}} = I_{Lm}/\\sqrt{2}$; $f_r = 2f$.",
+              "work": "$\\eta = \\frac{({{Idc_A:4}})^2({{RL}})}{({{Irms_A:4}})^2({{Rtot:1}})} \\times 100\\% = {{eta:2}}\\%$; $f_r = 2({{f}}) = {{fr:0}}\\text{ Hz}$.",
+              "answers": [
+                {
+                  "label": "eta",
+                  "value": "eta",
+                  "unit": "%",
+                  "dp": 2
+                },
+                {
+                  "label": "f_r",
+                  "value": "fr",
+                  "unit": "Hz",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EID1P2",
+          "type": "numeric",
+          "vars": {
+            "VZ": {
+              "pick": [
+                6,
+                9,
+                10,
+                12,
+                15
+              ]
+            },
+            "RL": {
+              "min": 200,
+              "max": 800,
+              "step": 50
+            },
+            "Rs": {
+              "min": 80,
+              "max": 200,
+              "step": 10
+            },
+            "Vin_min": {
+              "min": 12,
+              "max": 26,
+              "step": 1
+            },
+            "dV": {
+              "min": 4,
+              "max": 10,
+              "step": 1
+            }
+          },
+          "calc": {
+            "Vin_max": "Vin_min + dV",
+            "IL_mA": "(VZ/RL)*1000",
+            "Itot_min_mA": "((Vin_min - VZ)/Rs)*1000",
+            "Itot_max_mA": "((Vin_max - VZ)/Rs)*1000",
+            "IZ_min_mA": "Itot_min_mA - IL_mA",
+            "IZ_max_mA": "Itot_max_mA - IL_mA",
+            "PZ_max_mW": "VZ*IZ_max_mA",
+            "RL_min": "VZ/(Itot_min_mA/1000)"
+          },
+          "ensure": [
+            "Vin_min >= VZ + 4",
+            "IZ_min_mA >= 5",
+            "IZ_max_mA <= 150",
+            "PZ_max_mW <= 2000"
+          ],
+          "stem": "A {{VZ}} V ideal Zener diode regulates the voltage across a load resistor $R_L = {{RL}}\\ \\Omega$ through a series resistor $R_s = {{Rs}}\\ \\Omega$. The unregulated DC supply $V_{\\text{in}}$ varies between {{Vin_min}} V and {{Vin_max}} V.",
+          "parts": [
+            {
+              "ask": "Find the constant load current $I_L$ and the minimum Zener current $I_{Z,\\min}$ (at $V_{\\text{in}} = {{Vin_min}}\\text{ V}$), both in mA.",
+              "hint": "$I_L = V_Z/R_L$ and $I_{Z,\\min} = (V_{\\text{in,min}} - V_Z)/R_s - I_L$.",
+              "work": "$I_L = {{VZ}}/{{RL}} = {{IL_mA:1}}\\text{ mA}$; $I_{\\text{total,min}} = ({{Vin_min}} - {{VZ}})/{{Rs}} = {{Itot_min_mA:1}}\\text{ mA}$; $I_{Z,\\min} = {{Itot_min_mA:1}} - {{IL_mA:1}} = {{IZ_min_mA:1}}\\text{ mA}$.",
+              "answers": [
+                {
+                  "label": "I_L",
+                  "value": "IL_mA",
+                  "unit": "mA",
+                  "dp": 1
+                },
+                {
+                  "label": "I_Z,min",
+                  "value": "IZ_min_mA",
+                  "unit": "mA",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the maximum Zener current $I_{Z,\\max}$ (in mA) and maximum Zener power dissipation $P_{Z,\\max}$ (in mW) at $V_{\\text{in}} = {{Vin_max}}\\text{ V}$.",
+              "hint": "$I_{Z,\\max} = (V_{\\text{in,max}} - V_Z)/R_s - I_L$ and $P_{Z,\\max} = V_Z I_{Z,\\max}$.",
+              "work": "$I_{\\text{total,max}} = ({{Vin_max}} - {{VZ}})/{{Rs}} = {{Itot_max_mA:1}}\\text{ mA}$; $I_{Z,\\max} = {{Itot_max_mA:1}} - {{IL_mA:1}} = {{IZ_max_mA:1}}\\text{ mA}$; $P_{Z,\\max} = ({{VZ}})({{IZ_max_mA:1}}\\text{ mA}) = {{PZ_max_mW:0}}\\text{ mW}$.",
+              "answers": [
+                {
+                  "label": "I_Z,max",
+                  "value": "IZ_max_mA",
+                  "unit": "mA",
+                  "dp": 1
+                },
+                {
+                  "label": "P_Z,max",
+                  "value": "PZ_max_mW",
+                  "unit": "mW",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Determine the minimum allowable load resistance $R_{L,\\min}$ (in $\\Omega$) before regulation drops out at $V_{\\text{in}} = {{Vin_min}}\\text{ V}$.",
+              "hint": "At the verge of dropout, $I_Z = 0$, so $I_{L,\\max} = I_{\\text{total,min}}$ and $R_{L,\\min} = V_Z / I_{L,\\max}$.",
+              "work": "$R_{L,\\min} = \\frac{ {{VZ}}}{ {{Itot_min_mA:1}} \\times 10^{-3}} = {{RL_min:1}}\\ \\Omega$.",
+              "answers": [
+                {
+                  "label": "R_L,min",
+                  "value": "RL_min",
+                  "unit": "Ohm",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EID1P3",
+          "type": "numeric",
+          "vars": {
+            "VCC": {
+              "pick": [
+                12,
+                15,
+                16,
+                18,
+                20,
+                24
+              ]
+            },
+            "beta": {
+              "pick": [
+                60,
+                80,
+                100,
+                120,
+                150
+              ]
+            },
+            "R1_k": {
+              "min": 33,
+              "max": 82,
+              "step": 1
+            },
+            "R2_k": {
+              "min": 5.6,
+              "max": 15.0,
+              "step": 0.1
+            },
+            "RC_k": {
+              "min": 2.2,
+              "max": 5.6,
+              "step": 0.1
+            },
+            "RE": {
+              "min": 470,
+              "max": 1200,
+              "step": 10
+            }
+          },
+          "calc": {
+            "VBE": "0.7",
+            "Vth": "VCC*R2_k/(R1_k + R2_k)",
+            "Rth_k": "(R1_k*R2_k)/(R1_k + R2_k)",
+            "Rth": "Rth_k*1000",
+            "IB_uA": "((Vth - VBE)/(Rth + (beta + 1)*RE))*1000000",
+            "IC_mA": "beta*IB_uA/1000",
+            "IE_mA": "(beta + 1)*IB_uA/1000",
+            "VCE": "VCC - IC_mA*RC_k - IE_mA*(RE/1000)",
+            "IC_sat_mA": "VCC/(RC_k + RE/1000)"
+          },
+          "ensure": [
+            "Vth > 1.2",
+            "VCE > 0.25*VCC",
+            "VCE < 0.75*VCC",
+            "IC_mA > 0.5",
+            "IC_mA < 6.0"
+          ],
+          "stem": "A silicon NPN BJT ($\\beta_{\\text{dc}} = {{beta}}$, $V_{BE} = 0.7\\text{ V}$) is biased with a voltage divider having $V_{CC} = {{VCC}}\\text{ V}$, $R_1 = {{R1_k}}\\text{ k}\\Omega$, $R_2 = {{R2_k:1}}\\text{ k}\\Omega$, $R_C = {{RC_k:1}}\\text{ k}\\Omega$, and $R_E = {{RE}}\\ \\Omega$.",
+          "parts": [
+            {
+              "ask": "Using the exact Thevenin method, find the base current $I_B$ (in $\\mu\\text{A}$) and collector current $I_C$ (in mA).",
+              "hint": "$V_{\\text{th}} = V_{CC}R_2/(R_1+R_2)$, $R_{\\text{th}} = R_1 R_2/(R_1+R_2)$, $I_B = (V_{\\text{th}} - V_{BE})/[R_{\\text{th}} + (\\beta+1)R_E]$, and $I_C = \\beta I_B$.",
+              "work": "$V_{\\text{th}} = {{Vth:3}}\\text{ V}$, $R_{\\text{th}} = {{Rth_k:3}}\\text{ k}\\Omega$; $I_B = \\frac{ {{Vth:3}} - 0.7}{ {{Rth:0}} + ({{beta}}+1)({{RE}})} = {{IB_uA:1}}\\ \\mu\\text{A}$; $I_C = {{beta}}({{IB_uA:1}}\\ \\mu\\text{A}) = {{IC_mA:2}}\\text{ mA}$.",
+              "answers": [
+                {
+                  "label": "I_B",
+                  "value": "IB_uA",
+                  "unit": "uA",
+                  "dp": 1
+                },
+                {
+                  "label": "I_C",
+                  "value": "IC_mA",
+                  "unit": "mA",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the quiescent collector-emitter voltage $V_{CE}$ in V.",
+              "hint": "$V_{CE} = V_{CC} - I_C R_C - I_E R_E$ with $I_E = (\\beta + 1)I_B$.",
+              "work": "$I_E = {{IE_mA:2}}\\text{ mA}$; $V_{CE} = {{VCC}} - ({{IC_mA:3}})({{RC_k:1}}) - ({{IE_mA:3}})({{RE}}/1000) = {{VCE:2}}\\text{ V}$.",
+              "answers": [
+                {
+                  "label": "V_CE",
+                  "value": "VCE",
+                  "unit": "V",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the DC load-line saturation current intercept $I_{C(\\text{sat})}$ in mA.",
+              "hint": "$I_{C(\\text{sat})} = V_{CC}/(R_C + R_E)$.",
+              "work": "$I_{C(\\text{sat})} = \\frac{ {{VCC}}}{ {{RC_k:1}} + {{RE}}/1000} = {{IC_sat_mA:2}}\\text{ mA}$.",
+              "answers": [
+                {
+                  "label": "I_C(sat)",
+                  "value": "IC_sat_mA",
+                  "unit": "mA",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EID1P4",
+          "type": "numeric",
+          "vars": {
+            "IDSS": {
+              "min": 4.0,
+              "max": 16.0,
+              "step": 0.1
+            },
+            "VP_mag": {
+              "min": 2.0,
+              "max": 6.0,
+              "step": 0.5
+            },
+            "VGS_mag": {
+              "min": 0.5,
+              "max": 4.5,
+              "step": 0.25
+            }
+          },
+          "calc": {
+            "VP": "-VP_mag",
+            "VGS": "-VGS_mag",
+            "u": "1 - VGS/VP",
+            "ID": "IDSS*u^2",
+            "gmo": "-2*IDSS/VP",
+            "gm": "gmo*u"
+          },
+          "ensure": [
+            "VGS_mag < VP_mag - 0.4",
+            "ID >= 0.3"
+          ],
+          "stem": "An $n$-channel JFET operating in the pinch-off region has $I_{DSS} = {{IDSS:1}}\\text{ mA}$ and pinch-off voltage $V_P = {{VP:1}}\\text{ V}$. It is biased at $V_{GS} = {{VGS:2}}\\text{ V}$.",
+          "parts": [
+            {
+              "ask": "Find the drain current $I_D$ in mA.",
+              "hint": "Use Shockley's equation: $I_D = I_{DSS}(1 - V_{GS}/V_P)^2$.",
+              "work": "$1 - \\frac{V_{GS}}{V_P} = 1 - \\frac{ {{VGS:2}}}{ {{VP:1}}} = {{u:4}}$; $I_D = ({{IDSS:1}})({{u:4}})^2 = {{ID:2}}\\text{ mA}$.",
+              "answers": [
+                {
+                  "label": "I_D",
+                  "value": "ID",
+                  "unit": "mA",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the maximum transconductance $g_{mo}$ (at $V_{GS} = 0$) and the operating transconductance $g_m$, both in mS.",
+              "hint": "$g_{mo} = -2I_{DSS}/V_P$ and $g_m = g_{mo}(1 - V_{GS}/V_P)$.",
+              "work": "$g_{mo} = -\\frac{2({{IDSS:1}})}{ {{VP:1}}} = {{gmo:2}}\\text{ mS}$; $g_m = ({{gmo:2}})({{u:4}}) = {{gm:2}}\\text{ mS}$.",
+              "answers": [
+                {
+                  "label": "g_mo",
+                  "value": "gmo",
+                  "unit": "mS",
+                  "dp": 2
+                },
+                {
+                  "label": "g_m",
+                  "value": "gm",
+                  "unit": "mS",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EID1P5",
+          "type": "numeric",
+          "vars": {
+            "R1_inv": {
+              "pick": [
+                1,
+                2,
+                4,
+                5,
+                10
+              ]
+            },
+            "Rf_inv": {
+              "min": 20,
+              "max": 500,
+              "step": 10
+            },
+            "Rf_sum": {
+              "pick": [
+                500,
+                1000
+              ]
+            },
+            "v1": {
+              "min": -4,
+              "max": 4,
+              "step": 1
+            },
+            "v2": {
+              "min": -3,
+              "max": 4,
+              "step": 1
+            },
+            "v3": {
+              "min": -3,
+              "max": 3,
+              "step": 1
+            },
+            "R1_ni": {
+              "pick": [
+                1,
+                2,
+                4,
+                5
+              ]
+            },
+            "Rf_ni": {
+              "min": 10,
+              "max": 45,
+              "step": 1
+            },
+            "vin_ni": {
+              "min": 0.2,
+              "max": 1.2,
+              "step": 0.1
+            },
+            "Ad": {
+              "pick": [
+                5000,
+                8000,
+                10000,
+                12000,
+                20000,
+                50000
+              ]
+            },
+            "Acm": {
+              "pick": [
+                0.1,
+                0.2,
+                0.25,
+                0.4,
+                0.5
+              ]
+            }
+          },
+          "calc": {
+            "Av_inv": "-Rf_inv/R1_inv",
+            "vout_sum": "-Rf_sum*(v1/250 + v2/500 + v3/1000)",
+            "Av_ni": "1 + Rf_ni/R1_ni",
+            "vout_ni": "Av_ni*vin_ni",
+            "CMRR": "Ad/Acm",
+            "CMRR_dB": "20*log(CMRR)"
+          },
+          "ensure": [
+            "abs((v1) - (0)) > 1e-9",
+            "abs((v2) - (0)) > 1e-9",
+            "abs((v3) - (0)) > 1e-9",
+            "abs(vout_sum) >= 0.5",
+            "abs(vout_sum) <= 12",
+            "vout_ni <= 12"
+          ],
+          "stem": "Evaluate four op-amp stages (ideal unless noted, supply rails $\\pm 15\\text{ V}$): (a) an inverting amplifier with $R_1 = {{R1_inv}}\\text{ k}\\Omega$ and $R_f = {{Rf_inv}}\\text{ k}\\Omega$; (b) a three-input inverting summer with $R_f = {{Rf_sum}}\\text{ k}\\Omega$, $R_1 = 250\\text{ k}\\Omega$, $R_2 = 500\\text{ k}\\Omega$, $R_3 = 1000\\text{ k}\\Omega$, and inputs $v_1 = {{v1}}\\text{ V}$, $v_2 = {{v2}}\\text{ V}$, $v_3 = {{v3}}\\text{ V}$; (c) a non-inverting amplifier with $R_1 = {{R1_ni}}\\text{ k}\\Omega$, $R_f = {{Rf_ni}}\\text{ k}\\Omega$, and $v_{\\text{in}} = {{vin_ni:1}}\\text{ V}$; (d) a practical instrumentation op-amp with $A_d = {{Ad}}$ and $A_{cm} = {{Acm:2}}$.",
+          "parts": [
+            {
+              "ask": "Find the inverting amplifier closed-loop gain $A_v$ and the inverting summer output voltage $v_{\\text{out,sum}}$ (in V).",
+              "hint": "$A_v = -R_f/R_1$ and $v_{\\text{out,sum}} = -R_f(v_1/R_1 + v_2/R_2 + v_3/R_3)$.",
+              "work": "$A_v = -{{Rf_inv}}/{{R1_inv}} = {{Av_inv:1}}$; $v_{\\text{out,sum}} = -{{Rf_sum}}\\left(\\frac{ {{v1}}}{250} + \\frac{ {{v2}}}{500} + \\frac{ {{v3}}}{1000}\\right) = {{vout_sum:1}}\\text{ V}$.",
+              "answers": [
+                {
+                  "label": "A_v",
+                  "value": "Av_inv",
+                  "unit": "",
+                  "dp": 1,
+                  "neg": true
+                },
+                {
+                  "label": "v_out,sum",
+                  "value": "vout_sum",
+                  "unit": "V",
+                  "dp": 1,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the non-inverting amplifier output voltage $v_{\\text{out,ni}}$ in V.",
+              "hint": "$v_{\\text{out,ni}} = (1 + R_f/R_1)v_{\\text{in}}$.",
+              "work": "$A_v = 1 + {{Rf_ni}}/{{R1_ni}} = {{Av_ni:2}}$; $v_{\\text{out,ni}} = ({{Av_ni:2}})({{vin_ni:1}}) = {{vout_ni:2}}\\text{ V}$.",
+              "answers": [
+                {
+                  "label": "v_out,ni",
+                  "value": "vout_ni",
+                  "unit": "V",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Compute the practical op-amp Common-Mode Rejection Ratio $\\text{CMRR}_{\\text{dB}}$ in dB.",
+              "hint": "$\\text{CMRR}_{\\text{dB}} = 20\\log_{10}(A_d/A_{cm})$.",
+              "work": "$\\text{CMRR} = {{Ad}}/{{Acm:2}} = {{CMRR:0}}$; $\\text{CMRR}_{\\text{dB}} = 20\\log_{10}({{CMRR:0}}) = {{CMRR_dB:2}}\\text{ dB}$.",
+              "answers": [
+                {
+                  "label": "CMRR_dB",
+                  "value": "CMRR_dB",
+                  "unit": "dB",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EID1P6",
+          "type": "numeric",
+          "vars": {
+            "Vm_mV": {
+              "pick": [
+                25,
+                50,
+                75,
+                100
+              ]
+            },
+            "Im_mA": {
+              "pick": [
+                1,
+                2,
+                5,
+                10,
+                20
+              ]
+            },
+            "I_range": {
+              "pick": [
+                1,
+                2,
+                5,
+                10,
+                20,
+                25
+              ]
+            },
+            "V_range": {
+              "pick": [
+                50,
+                100,
+                150,
+                200,
+                250,
+                300
+              ]
+            },
+            "P": {
+              "pick": [
+                100,
+                200,
+                500,
+                1000
+              ]
+            },
+            "Q": {
+              "pick": [
+                100,
+                500,
+                1000,
+                2000
+              ]
+            },
+            "S": {
+              "min": 120,
+              "max": 980,
+              "step": 4
+            }
+          },
+          "calc": {
+            "Rm": "Vm_mV/Im_mA",
+            "Im_A": "Im_mA/1000",
+            "Vm_V": "Vm_mV/1000",
+            "Rsh_mOhm": "(Im_A*Rm/(I_range - Im_A))*1000",
+            "Rmult_kOhm": "((V_range - Vm_V)/Im_A)/1000",
+            "Sv": "1/Im_A",
+            "Rx": "(P/Q)*S"
+          },
+          "ensure": [
+            "I_range > Im_A*20",
+            "Rm >= 1",
+            "Rm <= 100",
+            "Rx >= 10",
+            "Rx <= 5000"
+          ],
+          "stem": "A PMMC movement reaches full-scale deflection at $V_m = {{Vm_mV}}\\text{ mV}$ and $I_m = {{Im_mA}}\\text{ mA}$. Separately, a balanced Wheatstone bridge has ratio arms $P = {{P}}\\ \\Omega$, $Q = {{Q}}\\ \\Omega$, and standard arm $S = {{S}}\\ \\Omega$.",
+          "parts": [
+            {
+              "ask": "Find the coil resistance $R_m$ (in $\\Omega$) and the parallel shunt resistance $R_{sh}$ (in $\\text{m}\\Omega$) needed for a $0\\text{-}{{I_range}}\\text{ A}$ DC ammeter.",
+              "hint": "$R_m = V_m/I_m$ and $R_{sh} = I_m R_m/(I - I_m)$.",
+              "work": "$R_m = {{Vm_mV}}/{{Im_mA}} = {{Rm:1}}\\ \\Omega$; $R_{sh} = \\frac{({{Im_A:3}})({{Rm:1}})}{ {{I_range}} - {{Im_A:3}}} \\times 1000 = {{Rsh_mOhm:2}}\\text{ m}\\Omega$.",
+              "answers": [
+                {
+                  "label": "R_m",
+                  "value": "Rm",
+                  "unit": "Ohm",
+                  "dp": 1
+                },
+                {
+                  "label": "R_sh",
+                  "value": "Rsh_mOhm",
+                  "unit": "mOhm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the series multiplier resistance $R_{\\text{mult}}$ (in $\\text{k}\\Omega$) for a $0\\text{-}{{V_range}}\\text{ V}$ DC voltmeter and its sensitivity $S_v$ (in $\\Omega/\\text{V}$).",
+              "hint": "$R_{\\text{mult}} = (V - V_m)/I_m$ and $S_v = 1/I_m$.",
+              "work": "$R_{\\text{mult}} = \\frac{ {{V_range}} - {{Vm_V:3}}}{ {{Im_A:3}}} = {{Rmult_kOhm:3}}\\text{ k}\\Omega$; $S_v = \\frac{1}{ {{Im_A:3}}} = {{Sv:0}}\\ \\Omega/\\text{V}$.",
+              "answers": [
+                {
+                  "label": "R_mult",
+                  "value": "Rmult_kOhm",
+                  "unit": "kOhm",
+                  "dp": 3
+                },
+                {
+                  "label": "S_v",
+                  "value": "Sv",
+                  "unit": "Ohm/V",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Find the unknown resistance $R_x$ (in $\\Omega$) at Wheatstone bridge null.",
+              "hint": "$R_x = (P/Q)\\cdot S$.",
+              "work": "$R_x = \\frac{ {{P}}}{ {{Q}}}({{S}}) = {{Rx:1}}\\ \\Omega$.",
+              "answers": [
+                {
+                  "label": "R_x",
+                  "value": "Rx",
+                  "unit": "Ohm",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EID1P7",
+          "type": "numeric",
+          "vars": {
+            "S_tc": {
+              "pick": [
+                38,
+                40,
+                41,
+                42,
+                50,
+                52
+              ]
+            },
+            "T0": {
+              "pick": [
+                0,
+                20,
+                25,
+                30
+              ]
+            },
+            "T1": {
+              "min": 200,
+              "max": 650,
+              "step": 5
+            },
+            "RT": {
+              "min": 115.0,
+              "max": 215.0,
+              "step": 0.5
+            },
+            "Tmin": {
+              "pick": [
+                0,
+                20,
+                50
+              ]
+            },
+            "Tspan": {
+              "pick": [
+                100,
+                200,
+                250,
+                300,
+                400,
+                500
+              ]
+            },
+            "I_mA": {
+              "min": 5.6,
+              "max": 19.2,
+              "step": 0.4
+            }
+          },
+          "calc": {
+            "E_mV": "(S_tc/1000)*(T1 - T0)",
+            "T_rtd": "((RT/100) - 1)/0.00385",
+            "Tmax": "Tmin + Tspan",
+            "T_tx": "Tmin + ((I_mA - 4)/16)*(Tmax - Tmin)"
+          },
+          "ensure": [
+            "T1 - T0 >= 150"
+          ],
+          "stem": "In a boiler flue-gas monitoring loop: (a) a thermocouple with mean Seebeck sensitivity $S = {{S_tc}}\\ \\mu\\text{V}/{}^\\circ\\text{C}$ has its reference junction at ${{T0}}\\,^\\circ\\text{C}$ and hot junction at ${{T1}}\\,^\\circ\\text{C}$; (b) a Pt100 RTD ($R_0 = 100\\ \\Omega$ at $0\\,^\\circ\\text{C}$, $\\alpha = 0.00385\\ /{}^\\circ\\text{C}$) reads $R_T = {{RT:2}}\\ \\Omega$; (c) a linear $4\\text{-}20\\text{ mA}$ temperature transmitter calibrated for ${{Tmin}}$ to ${{Tmax}}\\,^\\circ\\text{C}$ outputs ${{I_mA:1}}\\text{ mA}$.",
+          "parts": [
+            {
+              "ask": "Find the thermocouple Seebeck output EMF $E$ in mV.",
+              "hint": "$E = S(T_1 - T_0)$ (divide $\\mu\\text{V}$ by $1000$ for mV).",
+              "work": "$E = ({{S_tc}} \\times 10^{-3}\\text{ mV}/{}^\\circ\\text{C})({{T1}} - {{T0}}) = {{E_mV:2}}\\text{ mV}$.",
+              "answers": [
+                {
+                  "label": "E",
+                  "value": "E_mV",
+                  "unit": "mV",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the process temperature $T_{\\text{RTD}}$ indicated by the Pt100 RTD in $^\\circ\\text{C}$.",
+              "hint": "$T = [(R_T/R_0) - 1]/\\alpha$ with $R_0 = 100\\ \\Omega$ and $\\alpha = 0.00385\\ /{}^\\circ\\text{C}$.",
+              "work": "$T_{\\text{RTD}} = \\frac{({{RT:2}}/100) - 1}{0.00385} = {{T_rtd:1}}\\,^\\circ\\text{C}$.",
+              "answers": [
+                {
+                  "label": "T_RTD",
+                  "value": "T_rtd",
+                  "unit": "degC",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the indicated temperature $T_{\\text{tx}}$ from the $4\\text{-}20\\text{ mA}$ transmitter in $^\\circ\\text{C}$.",
+              "hint": "$T_{\\text{tx}} = T_{\\min} + \\frac{I - 4}{16}(T_{\\max} - T_{\\min})$.",
+              "work": "$T_{\\text{tx}} = {{Tmin}} + \\frac{ {{I_mA:1}} - 4}{16}({{Tmax}} - {{Tmin}}) = {{T_tx:1}}\\,^\\circ\\text{C}$.",
+              "answers": [
+                {
+                  "label": "T_tx",
+                  "value": "T_tx",
+                  "unit": "degC",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "EID1T1",
+          "type": "recall",
+          "ask": "Four atomic quantum numbers ($n, l, m_l, m_s$)",
+          "reveal": "Principal ($n$) sets shell and total energy; azimuthal ($l$) sets subshell shape and magnitude of orbital angular momentum; magnetic ($m_l$) sets spatial direction of orbital angular momentum; spin ($m_s$) sets electron spin angular momentum ($+1/2$ or $-1/2$)."
+        },
+        {
+          "id": "EID1T2",
+          "type": "recall",
+          "ask": "Work function ($\\phi$) and cold-cathode lamp",
+          "reveal": "The work function is the minimum discrete energy needed to liberate an electron from a solid surface into free space. A cold-cathode lamp (standard board example: neon lamp) produces glow discharge by high-field gas ionization without a heated filament."
+        },
+        {
+          "id": "EID1T3",
+          "type": "recall",
+          "ask": "Extrinsic $n$-type vs. $p$-type semiconductor",
+          "reveal": "Doping silicon with pentavalent donors (P, As, Sb) creates $n$-type material with electrons as majority carriers; doping with trivalent acceptors (B, Al, Ga) creates $p$-type material with holes as majority carriers. Both stay electrically neutral."
+        },
+        {
+          "id": "EID1T4",
+          "type": "recall",
+          "ask": "Depletion region and barrier potential ($V_B$)",
+          "reveal": "The thin space-charge zone of uncovered immobile ions at a p-n junction that opposes further carrier diffusion. Room-temperature barrier (knee) potential is about $0.7\\text{ V}$ for silicon and $0.3\\text{ V}$ for germanium."
+        },
+        {
+          "id": "EID1T5",
+          "type": "recall",
+          "ask": "Zener diode",
+          "reveal": "A heavily doped silicon p-n junction designed to operate continuously in reverse breakdown to clamp load voltage at a steady $V_Z$ (Zener effect below $\\approx 5\\text{ V}$, avalanche effect above $\\approx 6\\text{ V}$)."
+        },
+        {
+          "id": "EID1T6",
+          "type": "recall",
+          "ask": "BJT vs. FET (JFET and MOSFET)",
+          "reveal": "A BJT is a current-controlled bipolar device (emitter, base, collector) where base current $I_B$ governs $I_C$. A FET is a voltage-controlled unipolar device (gate, drain, source) with very high input impedance ($10^8$ to $10^{14}\\ \\Omega$) where $V_{GS}$ controls channel current."
+        },
+        {
+          "id": "EID1T7",
+          "type": "recall",
+          "ask": "SCR, DIAC, TRIAC, and UJT",
+          "reveal": "An SCR is a unidirectional $p$-$n$-$p$-$n$ latching switch held ON until $I_A < I_H$; a DIAC is a two-terminal bidirectional breakover trigger; a TRIAC acts like two anti-parallel SCRs for full-wave AC power control; a UJT is a negative-resistance trigger device for relaxation oscillators."
+        },
+        {
+          "id": "EID1T8",
+          "type": "recall",
+          "ask": "Op-amp virtual short and slew rate (SR)",
+          "reveal": "With negative feedback, an ideal op-amp enforces $v_+ = v_-$ (virtual short, or virtual ground when $v_+ = 0$) with $i_+ = i_- = 0$. Slew rate is the maximum output rate of change $\\text{SR} = (dv_{\\text{out}}/dt)_{\\max}$ in $\\text{V}/\\mu\\text{s}$."
+        },
+        {
+          "id": "EID1T9",
+          "type": "recall",
+          "ask": "Universal logic gates and combinational vs. sequential circuits",
+          "reveal": "NAND and NOR are universal gates because either alone can build any Boolean function. Combinational circuits depend only on present inputs (no memory), whereas sequential circuits use clocked flip-flops whose next state depends on inputs and stored state."
+        },
+        {
+          "id": "EID1T10",
+          "type": "recall",
+          "ask": "PMMC (D'Arsonval) vs. Moving-Iron (MI) indicating movement",
+          "reveal": "PMMC responds to average current ($T_d \\propto I$), reads DC only, has a linear scale, and uses eddy-current damping. Moving-iron responds to $I^2$ ($T_d \\propto I^2$), reads true RMS on both DC and AC, has a cramped low-end scale, and uses air-friction damping."
+        },
+        {
+          "id": "EID1T11",
+          "type": "recall",
+          "ask": "Active vs. passive transducer and instrumentation relay",
+          "reveal": "Active transducers (thermocouple, piezoelectric) generate voltage without external power; passive transducers (RTD, thermistor, strain gauge) vary $R$, $L$, or $C$ and need excitation. In instrumentation, a relay is a device whose function is to pass on information in an unchanged or modified form."
+        },
+        {
+          "id": "EID1T12",
+          "type": "recall",
+          "ask": "Seebeck effect, optical pyrometer, hot-wire anemometer, and pneumercator",
+          "reveal": "The Seebeck effect generates EMF from a temperature difference between dissimilar-metal junctions (thermocouple). An optical pyrometer reads furnace temperature by matching visible luminosity; a hot-wire anemometer measures flow velocity via convective heat loss; a pneumercator measures liquid tank level via hydrostatic air pressure."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "EID1C1",
+          "type": "recall",
+          "ask": "Why does heating an intrinsic silicon crystal lower its electrical resistance, whereas heating a copper wire raises its resistance?",
+          "reveal": "Copper already has a fixed high density of free electrons, so heating increases lattice scattering and raises resistance (PTC). Intrinsic silicon has few free carriers at room temperature, so heating breaks covalent bonds exponentially faster than scattering grows, increasing carrier density and lowering resistance (NTC)."
+        },
+        {
+          "id": "EID1C2",
+          "type": "recall",
+          "ask": "Is an $n$-type silicon crystal negatively charged and a $p$-type crystal positively charged?",
+          "reveal": "No. Both $n$-type and $p$-type semiconductors remain electrically neutral overall because every donated free electron leaves behind a fixed positive donor ion, and every mobile hole matches a fixed negative acceptor ion."
+        },
+        {
+          "id": "EID1C3",
+          "type": "recall",
+          "ask": "Why does a two-diode center-tapped full-wave rectifier require twice the diode PIV of a four-diode bridge rectifier?",
+          "reveal": "In a center-tapped circuit, the conducting diode places the full peak voltage of one half-winding across the load while the other half-winding adds in series across the reverse-biased diode, giving $\\text{PIV} = 2V_{sm}$. In a bridge, each non-conducting diode sees only $V_{sm}$."
+        },
+        {
+          "id": "EID1C4",
+          "type": "recall",
+          "ask": "What happens if a Zener diode is connected in forward bias instead of reverse bias, and when does a Zener shunt regulator lose regulation?",
+          "reveal": "Forward-biasing a Zener turns it into an ordinary $0.7\\text{ V}$ silicon diode rather than a $V_Z$ clamp. In reverse bias, regulation is lost whenever load resistance drops too low (or $V_{\\text{in}}$ drops too low) so that $I_{\\text{total}} < V_Z/R_L$ and Zener current $I_Z$ falls to zero."
+        },
+        {
+          "id": "EID1C5",
+          "type": "recall",
+          "ask": "Compare Common-Base (CB), Common-Emitter (CE), and Common-Collector (CC) BJT amplifiers by phase inversion, power gain, and main role.",
+          "reveal": "Only CE produces a $180^\\circ$ phase inversion and delivers the highest power gain (general-purpose amplifier). CB is $0^\\circ$ in phase with very low input impedance (RF stages). CC (emitter follower) is $0^\\circ$ in phase with unity voltage gain, high input impedance, and very low output impedance (impedance-matching buffer)."
+        },
+        {
+          "id": "EID1C6",
+          "type": "recall",
+          "ask": "State the Barkhausen criterion for sustained sinusoidal oscillation, and explain how an SCR turns OFF after gate triggering.",
+          "reveal": "Barkhausen requires loop gain magnitude $|A\\beta| = 1$ and total loop phase shift of $0^\\circ$ or $360^\\circ$ (positive feedback). Once triggered, an SCR gate loses control; it turns OFF only when anode current drops below the holding current $I_H$ (such as at an AC zero crossing)."
+        },
+        {
+          "id": "EID1C7",
+          "type": "recall",
+          "ask": "What happens when an ideal linear op-amp gain formula predicts an output voltage larger than the DC power supply rails $\\pm V_{CC}$?",
+          "reveal": "The op-amp saturates (clips) near the $\\pm V_{CC}$ supply rail and leaves the linear region, so the virtual-short assumption no longer holds."
+        },
+        {
+          "id": "EID1C8",
+          "type": "recall",
+          "ask": "How does a JK flip-flop solve the limitation of an SR flip-flop, and why does that make it ideal for binary counters?",
+          "reveal": "In an SR flip-flop, $S = R = 1$ is invalid/forbidden. In a JK flip-flop, $J = K = 1$ cleanly toggles the output ($Q_{n+1} = \\overline{Q}_n$) on every active clock edge, dividing the clock frequency by 2 per stage."
+        },
+        {
+          "id": "EID1C9",
+          "type": "recall",
+          "ask": "Why must a steam Bourdon-tube pressure gauge use a pigtail siphon loop, and why do industrial 4-20 mA loops use 4 mA instead of 0 mA for zero scale?",
+          "reveal": "The siphon loop traps condensed water as a thermal barrier so hot live steam does not anneal or distort the elastic Bourdon tube. Using $4\\text{ mA}$ as a live zero lets the receiver immediately distinguish a valid zero-scale reading ($4\\text{ mA}$) from a broken wire or dead transmitter ($0\\text{ mA}$)."
+        }
+      ]
+    }
+  ]
+}

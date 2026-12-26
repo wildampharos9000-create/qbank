@@ -1,0 +1,892 @@
+{
+  "id": "phys-work-energy-power-and-linear",
+  "title": "Work, Energy, Power, and Linear Momentum",
+  "lesson": "Work, Energy, Power, and Linear Momentum",
+  "subject": "Physics for Engineers",
+  "reviewer": "Work, Energy, Power, and Linear Momentum - Reviewer",
+  "solvingGuide": "## Spot it\n- Constant or spring work: gives force $F$ at angle $\\theta$ over distance $s$, lifting height $h$, or spring stiffness $k$ between $x_1$ and $x_2$.\n- Power and efficiency: asks for wheel, hoist, or motor power ($\\text{kW}$ or $\\text{hp}$) given speed $v$, slope, acceleration $a$, drag, and efficiency $\\eta$.\n- Energy conservation: asks for speed $v$, braking distance $s$, or spring deflection $y$ given heights, mass/weight, and friction $\\mu_k$ (no time given).\n- Impulse and collisions: gives impact duration $\\Delta t$, colliding masses with restitution $e$, bounce heights $h_1, h_2$, oblique bounce angles, or a ballistic pendulum.\n- Center of mass and rockets: gives density $\\lambda(x)$ or discrete masses, or rocket initial/final mass $m_i, m_f$, exhaust speed $v_{\\text{ex}}$, and burn rate $|dm/dt|$.\n\n## 3-Minute Steps\n1. For constant work use $W = Fs\\cos\\theta$ (drop perpendicular forces where $\\theta = 90^\\circ$). For springs use $W_{\\text{ext}} = \\frac{1}{2}k(x_2^2 - x_1^2)$ on the spring and $W_s = -W_{\\text{ext}}$ by the spring.\n2. For power, resolve $F_{\\text{tractive}} = ma + mg\\sin\\theta + F_d$ along the path, compute $P_{\\text{out}} = F_{\\text{tractive}} v$ (or $mgh/t$ for steady hoisting), and divide by $\\eta$ for $P_{\\text{in}}$.\n3. For energy methods, write $K_1 + U_{g1} + U_{s1} + W_{\\text{nc}} = K_2 + U_{g2} + U_{s2}$. Divide by $g_c = 32.174\\ \\text{lb}_m\\cdot\\text{ft}/(\\text{lb}_f\\cdot\\text{s}^2)$ whenever mass is in $\\text{lb}_m$. For a mass falling height $h$ onto a vertical spring, include $y$ in total drop: $mg(h + y) = \\frac{1}{2}mv^2 + \\frac{1}{2}ky^2$.\n4. For impulse and 1D collisions, keep signed velocities: $\\mathbf{J} = \\mathbf{F}_{\\text{avg}}\\Delta t = m(\\mathbf{v}_f - \\mathbf{v}_i)$, $m_1 v_{1i} + m_2 v_{2i} = m_1 v_{1f} + m_2 v_{2f}$, and $v_{2f} - v_{1f} = e(v_{1i} - v_{2i})$. For drop-rebound use $e = \\sqrt{h_2/h_1}$; for ballistic pendulum use $V = \\sqrt{2gh}$ then $v_b = \\frac{m_b + M}{m_b}V$.\n5. For rockets, compute $F_{\\text{th}} = v_{\\text{ex}}|dm/dt|$, lift-off acceleration $a_0 = (F_{\\text{th}} - m_i g)/m_i$, burn time $t_b = (m_i - m_f)/|dm/dt|$, and $v_f - v_i = v_{\\text{ex}}\\ln(m_i/m_f) - g t_b$.\n\n## Traps\n- Omitting $g_c = 32.174$ in English $\\text{lb}_m$ formulas for $K = mv^2/(2g_c)$ or $U_g = mgh/g_c$.\n- Using $\\frac{1}{2}k(x_2 - x_1)^2$ instead of $\\frac{1}{2}k(x_2^2 - x_1^2)$ when $x_1 \\ne 0$, or flipping the sign between work on the spring and work by the spring.\n- Dropping the spring deflection $y$ from gravitational potential drop $mg(h + y)$ when a mass falls onto a vertical spring.\n- Mixing English horsepower ($746\\ \\text{W} = 550\\ \\text{ft}\\cdot\\text{lb}_f/\\text{s}$) with metric horsepower ($1\\ \\text{MHP} = 736\\ \\text{W}$), or treating the CGS erg as an English unit.\n- Subtracting speeds instead of adding magnitudes on a velocity reversal in $\\Delta p = m(v_f - v_i)$, or conserving kinetic energy during bullet embedding in a ballistic pendulum.\n- Mixing Capote's surface-angle oblique bounce ($e = \\tan\\theta\\cot\\beta$) with normal-angle conventions ($e = \\tan\\alpha_i\\cot\\alpha_r$).\n\n## Sanity check\n- Input power $P_{\\text{in}}$ always exceeds $P_{\\text{out}}$ when $\\eta < 1$.\n- For a mass dropped onto a spring from $h > 0$, maximum compression always exceeds twice the static deflection ($y_{\\max} > 2mg/k$).\n- In any collision, separation speed cannot exceed approach speed ($0 \\le e \\le 1$) and $\\Delta K_{\\text{lost}} \\ge 0$.\n- Vertical rocket lift-off requires $F_{\\text{th}} > m_i g$, and mass ratio $m_i/m_f$ must exceed $1$ so $\\ln(m_i/m_f) > 0$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "WEF1",
+          "type": "recall",
+          "ask": "Work done by a constant force along a straight path, general variable-force work, and vertical lifting work (SI and English $\\text{lb}_m$)",
+          "reveal": "$$W = \\mathbf{F}\\cdot\\mathbf{s} = Fs\\cos\\theta, \\qquad W = \\int_{\\mathbf{r}_1}^{\\mathbf{r}_2} \\mathbf{F}\\cdot d\\mathbf{r}, \\qquad W_{\\text{lift}} = mgh\\ \\text{(SI)} = \\frac{mgh}{g_c}\\ \\text{(lb}_m\\text{)}$$ with $1\\ \\text{J} = 10^7\\ \\text{erg}$ and $1\\ \\text{ft}\\cdot\\text{lb}_f = 1.3558\\ \\text{J}$."
+        },
+        {
+          "id": "WEF2",
+          "type": "recall",
+          "ask": "Hooke's law spring force $F_s$, work done by the spring $W_s$, and work done by an external agent $W_{\\text{ext}}$ from $x_1$ to $x_2$",
+          "reveal": "$$F_s = -kx, \\qquad W_s = \\frac{1}{2}k(x_1^2 - x_2^2), \\qquad W_{\\text{ext}} = \\frac{1}{2}k(x_2^2 - x_1^2)$$ where $x$ is measured from the spring's unstretched free length ($k$ in $\\text{N/m}$ or $\\text{lb}_f/\\text{ft}$)."
+        },
+        {
+          "id": "WEF3",
+          "type": "recall",
+          "ask": "Average power, instantaneous power, mechanical efficiency $\\eta$, and English vs. metric horsepower equivalents",
+          "reveal": "$$P_{\\text{avg}} = \\frac{W}{\\Delta t}, \\qquad P = \\mathbf{F}\\cdot\\mathbf{v} = Fv\\cos\\theta, \\qquad \\eta = \\frac{P_{\\text{out}}}{P_{\\text{in}}} = \\frac{\\text{AMA}}{\\text{IMA}} \\le 1$$ with $1\\ \\text{hp} = 550\\ \\text{ft}\\cdot\\text{lb}_f/\\text{s} = 746\\ \\text{W}$ and $1\\ \\text{MHP} = 75\\ \\text{kg}_f\\cdot\\text{m/s} = 736\\ \\text{W}$."
+        },
+        {
+          "id": "WEF4",
+          "type": "recall",
+          "ask": "Kinetic energy $K$ (SI/slug and English $\\text{lb}_m$ or weight $W_g$) and the Work-Energy Theorem",
+          "reveal": "$$K = \\frac{1}{2}mv^2\\ \\text{(SI, slug)}, \\qquad K = \\frac{mv^2}{2g_c} = \\frac{W_g v^2}{2g}\\ \\text{(lb}_m\\text{)}, \\qquad W_{\\text{net}} = \\Delta K = K_2 - K_1$$ with $g_c = 32.174\\ \\text{lb}_m\\cdot\\text{ft}/(\\text{lb}_f\\cdot\\text{s}^2)$."
+        },
+        {
+          "id": "WEF5",
+          "type": "recall",
+          "ask": "Gravitational and elastic potential energy, force from a potential energy function, and general mechanical energy balance",
+          "reveal": "$$U_g = mgy\\ \\left(\\text{or }\\frac{mgh}{g_c}\\right), \\quad U_s = \\frac{1}{2}kx^2, \\quad F_x = -\\frac{dU}{dx}, \\quad K_1 + U_1 + W_{\\text{nc}} = K_2 + U_2$$ with $W_c = -\\Delta U = U_1 - U_2$."
+        },
+        {
+          "id": "WEF6",
+          "type": "recall",
+          "ask": "Linear momentum $\\mathbf{p}$, general Newton's Second Law in rate form, and the Impulse-Momentum Theorem",
+          "reveal": "$$\\mathbf{p} = m\\mathbf{v}, \\qquad \\mathbf{F}_{\\text{net}} = \\frac{d\\mathbf{p}}{dt}, \\qquad \\mathbf{J} = \\int_{t_1}^{t_2} \\mathbf{F}_{\\text{net}}\\,dt = \\mathbf{F}_{\\text{avg}}\\Delta t = \\Delta\\mathbf{p} = m(\\mathbf{v}_f - \\mathbf{v}_i)$$ in $\\text{N}\\cdot\\text{s} = \\text{kg}\\cdot\\text{m/s}$ (or $\\mathbf{p} = m\\mathbf{v}/g_c$ in $\\text{lb}_f\\cdot\\text{s}$ for $\\text{lb}_m$)."
+        },
+        {
+          "id": "WEF7",
+          "type": "recall",
+          "ask": "Conservation of linear momentum for an isolated system and coefficient of restitution $e$ along the line of impact",
+          "reveal": "$$m_1 v_{1i} + m_2 v_{2i} = m_1 v_{1f} + m_2 v_{2f}, \\qquad e = -\\frac{v_{2f} - v_{1f}}{v_{2i} - v_{1i}} = \\frac{v_{2f} - v_{1f}}{v_{1i} - v_{2i}}$$ with $0 \\le e \\le 1$ (dimensionless)."
+        },
+        {
+          "id": "WEF8",
+          "type": "recall",
+          "ask": "Direct 1D post-impact velocities $v_{1f}, v_{2f}$ and kinetic energy lost $\\Delta K_{\\text{lost}}$ in terms of $e$",
+          "reveal": "$$v_{1f} = \\frac{m_1 v_{1i} + m_2 v_{2i} - m_2 e(v_{1i} - v_{2i})}{m_1 + m_2}, \\qquad \\Delta K_{\\text{lost}} = \\frac{1}{2}\\left(\\frac{m_1 m_2}{m_1 + m_2}\\right)(1 - e^2)(v_{1i} - v_{2i})^2$$ and $v_{2f} = v_{1f} + e(v_{1i} - v_{2i})$."
+        },
+        {
+          "id": "WEF9",
+          "type": "recall",
+          "ask": "Drop-and-rebound restitution $e$, $n$-th bounce height $h_n$, total vertical travel $H_{\\text{total}}$, and Capote surface-angle oblique bounce",
+          "reveal": "$$e = \\sqrt{\\frac{h_2}{h_1}}, \\qquad h_n = e^{2(n-1)} h_1, \\qquad H_{\\text{total}} = h_1\\left(\\frac{1 + e^2}{1 - e^2}\\right), \\qquad e = \\tan\\theta\\cot\\beta$$ where $\\beta$ and $\\theta$ are measured from the floor/wall surface."
+        },
+        {
+          "id": "WEF10",
+          "type": "recall",
+          "ask": "Two-stage ballistic pendulum speed $v_b$ in terms of bullet mass $m_b$, block mass $M$, and swing rise $h$",
+          "reveal": "$$v_b = \\frac{m_b + M}{m_b}\\sqrt{2gh}$$ combining Stage 1 momentum conservation $m_b v_b = (m_b + M)V$ with Stage 2 energy conservation $V = \\sqrt{2gh}$."
+        },
+        {
+          "id": "WEF11",
+          "type": "recall",
+          "ask": "Center of mass $\\mathbf{r}_{\\text{cm}}$ (discrete and continuous), total system momentum $\\mathbf{P}_{\\text{tot}}$, and CM equation of motion",
+          "reveal": "$$\\mathbf{r}_{\\text{cm}} = \\frac{\\sum m_i \\mathbf{r}_i}{\\sum m_i} = \\frac{1}{M}\\int \\mathbf{r}\\,dm, \\qquad \\mathbf{P}_{\\text{tot}} = M\\mathbf{v}_{\\text{cm}}, \\qquad \\sum\\mathbf{F}_{\\text{ext}} = M\\mathbf{a}_{\\text{cm}}$$ with $\\mathbf{r}_{\\text{cm}}$ in $\\text{m}$ or $\\text{ft}$."
+        },
+        {
+          "id": "WEF12",
+          "type": "recall",
+          "ask": "Variable-mass rocket thrust $F_{\\text{th}}$, vertical lift-off acceleration $a_0$, and Tsiolkovsky burnout velocity (space and vertical launch)",
+          "reveal": "$$F_{\\text{th}} = v_{\\text{ex}}\\left|\\frac{dm}{dt}\\right|, \\qquad a_0 = \\frac{F_{\\text{th}} - m_i g}{m_i}, \\qquad v_f - v_i = v_{\\text{ex}}\\ln\\left(\\frac{m_i}{m_f}\\right) - g t_b$$ dropping $-g t_b$ in field-free space, where $t_b = (m_i - m_f)/|dm/dt|$."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "WEP1",
+          "type": "numeric",
+          "vars": {
+            "F_lbf": {
+              "min": 120,
+              "max": 320,
+              "step": 20
+            },
+            "theta": {
+              "min": 18,
+              "max": 42,
+              "step": 2
+            },
+            "s_ft": {
+              "min": 1.5,
+              "max": 5.5,
+              "step": 0.5
+            },
+            "k": {
+              "min": 1200,
+              "max": 3200,
+              "step": 200
+            },
+            "x1_cm": {
+              "min": 2.0,
+              "max": 6.0,
+              "step": 1.0
+            },
+            "x2_cm": {
+              "min": 8.0,
+              "max": 16.0,
+              "step": 1.0
+            }
+          },
+          "calc": {
+            "W_ftlb": "F_lbf*cosd(theta)*s_ft",
+            "W_J": "W_ftlb*1.3558",
+            "x1": "x1_cm/100",
+            "x2": "x2_cm/100",
+            "W_ext": "0.5*k*(x2^2 - x1^2)",
+            "W_s": "-W_ext"
+          },
+          "ensure": [
+            "x2_cm > x1_cm + 2",
+            "W_ext > 1.0"
+          ],
+          "stem": "(a) A block is pulled ${{s_ft:1}}\\ \\text{ft}$ across a floor by a constant ${{F_lbf}}\\ \\text{lb}_f$ force directed ${{theta}}^\\circ$ above the horizontal ($1\\ \\text{ft}\\cdot\\text{lb}_f = 1.3558\\ \\text{J}$). (b) Separately, a linear spring of stiffness $k = {{k}}\\ \\text{N/m}$ is compressed from $x_1 = {{x1_cm:1}}\\ \\text{cm}$ to $x_2 = {{x2_cm:1}}\\ \\text{cm}$.",
+          "parts": [
+            {
+              "ask": "Find the work done by the pulling force in $\\text{ft}\\cdot\\text{lb}_f$ and in $\\text{J}$.",
+              "hint": "$W = F s \\cos\\theta$, then multiply by $1.3558\\ \\text{J/(ft}\\cdot\\text{lb}_f)$.",
+              "work": "$W = ({{F_lbf}})(\\cos {{theta}}^\\circ)({{s_ft:1}}) = {{W_ftlb:2}}\\ \\text{ft}\\cdot\\text{lb}_f$; $W_{\\text{SI}} = ({{W_ftlb:2}})(1.3558) = {{W_J:2}}\\ \\text{J}$",
+              "answers": [
+                {
+                  "label": "W (English)",
+                  "value": "W_ftlb",
+                  "unit": "ft*lbf",
+                  "dp": 1
+                },
+                {
+                  "label": "W (SI)",
+                  "value": "W_J",
+                  "unit": "J",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the work done by the external agent on the spring ($W_{\\text{ext}}$) and the work done by the spring ($W_s$), both in $\\text{J}$.",
+              "hint": "$W_{\\text{ext}} = \\frac{1}{2}k(x_2^2 - x_1^2)$ with $x$ in meters, and $W_s = -W_{\\text{ext}}$.",
+              "work": "$W_{\\text{ext}} = 0.5({{k}})({{x2:3}}^2 - {{x1:3}}^2) = {{W_ext:2}}\\ \\text{J}$; $W_s = {{W_s:2}}\\ \\text{J}$",
+              "answers": [
+                {
+                  "label": "W_ext",
+                  "value": "W_ext",
+                  "unit": "J",
+                  "dp": 2
+                },
+                {
+                  "label": "W_s",
+                  "value": "W_s",
+                  "unit": "J",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "WEP2",
+          "type": "numeric",
+          "vars": {
+            "m": {
+              "min": 1400,
+              "max": 2800,
+              "step": 200
+            },
+            "run": {
+              "min": 8,
+              "max": 16,
+              "step": 1
+            },
+            "v": {
+              "min": 18,
+              "max": 32,
+              "step": 2
+            },
+            "a": {
+              "min": 0.45,
+              "max": 1.25,
+              "step": 0.1
+            },
+            "cd": {
+              "min": 0.24,
+              "max": 0.4,
+              "step": 0.02
+            },
+            "eta_pct": {
+              "min": 76,
+              "max": 90,
+              "step": 2
+            }
+          },
+          "calc": {
+            "g": "9.81",
+            "sin_th": "1/sqrt(1 + run^2)",
+            "F_grav": "m*g*sin_th",
+            "F_drag": "cd*v^2",
+            "F_trac": "m*a + F_grav + F_drag",
+            "P_wheel_kW": "F_trac*v/1000",
+            "P_eng_kW": "P_wheel_kW/(eta_pct/100)",
+            "P_eng_hp": "P_eng_kW*1000/746"
+          },
+          "ensure": [
+            "P_wheel_kW > 20",
+            "P_eng_hp < 400"
+          ],
+          "stem": "A ${{m}}\\ \\text{kg}$ car travels up a road of slope $1\\text{ vertical} : {{run}}\\text{ horizontal}$ at instantaneous speed $v = {{v}}\\ \\text{m/s}$ while accelerating at $a = {{a:2}}\\ \\text{m/s}^2$. Aerodynamic drag is $F_d = {{cd:2}}v^2$ (in $\\text{N}$), and drivetrain efficiency is $\\eta = {{eta_pct}}\\%$. Use $g = 9.81\\ \\text{m/s}^2$ and $1\\ \\text{hp} = 746\\ \\text{W}$.",
+          "parts": [
+            {
+              "ask": "Find the required tractive force $F_{\\text{tractive}}$ in $\\text{N}$ and wheel power $P_{\\text{wheel}}$ in $\\text{kW}$.",
+              "hint": "$F_{\\text{tractive}} = ma + mg\\sin\\theta + c_d v^2$ with $\\sin\\theta = 1/\\sqrt{1 + \\text{run}^2}$; $P_{\\text{wheel}} = F_{\\text{tractive}} v$.",
+              "work": "$\\sin\\theta = 1/\\sqrt{1 + {{run}}^2} = {{sin_th:5}}$; $F_{\\text{tractive}} = ({{m}})({{a:2}}) + {{F_grav:1}} + {{F_drag:1}} = {{F_trac:1}}\\ \\text{N}$; $P_{\\text{wheel}} = ({{F_trac:1}})({{v}})/1000 = {{P_wheel_kW:2}}\\ \\text{kW}$",
+              "answers": [
+                {
+                  "label": "F_tractive",
+                  "value": "F_trac",
+                  "unit": "N",
+                  "dp": 1
+                },
+                {
+                  "label": "P_wheel",
+                  "value": "P_wheel_kW",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the required engine power $P_{\\text{engine}}$ in $\\text{kW}$ and in English $\\text{hp}$.",
+              "hint": "$P_{\\text{engine}} = P_{\\text{wheel}}/\\eta$, then convert $\\text{W}$ to $\\text{hp}$ by dividing by $746$.",
+              "work": "$P_{\\text{engine}} = {{P_wheel_kW:2}}/({{eta_pct}}/100) = {{P_eng_kW:2}}\\ \\text{kW} = {{P_eng_hp:2}}\\ \\text{hp}$",
+              "answers": [
+                {
+                  "label": "P_engine (kW)",
+                  "value": "P_eng_kW",
+                  "unit": "kW",
+                  "dp": 2
+                },
+                {
+                  "label": "P_engine (hp)",
+                  "value": "P_eng_hp",
+                  "unit": "hp",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "WEP3",
+          "type": "numeric",
+          "vars": {
+            "m_lbm": {
+              "min": 250,
+              "max": 750,
+              "step": 20
+            },
+            "v_mph": {
+              "min": 4.0,
+              "max": 12.0,
+              "step": 0.5
+            },
+            "mu_k": {
+              "min": 0.18,
+              "max": 0.42,
+              "step": 0.02
+            }
+          },
+          "calc": {
+            "gc": "32.174",
+            "v_fps": "v_mph*5280/3600",
+            "K1": "m_lbm*v_fps^2/(2*gc)",
+            "s_ft": "K1/(mu_k*m_lbm)"
+          },
+          "ensure": [
+            "K1 > 50",
+            "s_ft > 1.0"
+          ],
+          "stem": "A steel crate of mass ${{m_lbm}}\\ \\text{lb}_m$ (weight ${{m_lbm}}\\ \\text{lb}_f$ at standard gravity) moves along a horizontal conveyor at ${{v_mph:1}}\\ \\text{mph}$. The conveyor locks and the crate slides to rest against kinetic friction $\\mu_k = {{mu_k:2}}$. Use $g_c = 32.174\\ \\text{lb}_m\\cdot\\text{ft}/(\\text{lb}_f\\cdot\\text{s}^2)$.",
+          "parts": [
+            {
+              "ask": "Find its initial kinetic energy $K_1$ in $\\text{ft}\\cdot\\text{lb}_f$.",
+              "hint": "Convert $\\text{mph}$ to $\\text{ft/s}$ ($\\times 5280/3600$), then use $K_1 = mv_1^2/(2g_c)$.",
+              "work": "$v_1 = {{v_mph:1}}(5280/3600) = {{v_fps:3}}\\ \\text{ft/s}$; $K_1 = ({{m_lbm}})({{v_fps:3}})^2/(2 \\times 32.174) = {{K1:2}}\\ \\text{ft}\\cdot\\text{lb}_f$",
+              "answers": [
+                {
+                  "label": "K1",
+                  "value": "K1",
+                  "unit": "ft*lbf",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the stopping distance $s$ in $\\text{ft}$.",
+              "hint": "By the Work-Energy Theorem, $-\\mu_k N s = 0 - K_1$ with $N = W_g$.",
+              "work": "$s = {{K1:2}}/[({{mu_k:2}})({{m_lbm}})] = {{s_ft:2}}\\ \\text{ft}$",
+              "answers": [
+                {
+                  "label": "s",
+                  "value": "s_ft",
+                  "unit": "ft",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "WEP4",
+          "type": "numeric",
+          "vars": {
+            "m": {
+              "min": 6.0,
+              "max": 18.0,
+              "step": 0.5
+            },
+            "h": {
+              "min": 1.0,
+              "max": 2.4,
+              "step": 0.1
+            },
+            "k_kgf_cm": {
+              "min": 2.4,
+              "max": 5.6,
+              "step": 0.2
+            },
+            "y": {
+              "min": 0.12,
+              "max": 0.24,
+              "step": 0.02
+            }
+          },
+          "calc": {
+            "g": "9.81",
+            "k": "k_kgf_cm*9.81*100",
+            "v_sq": "2*g*(h + y) - (k/m)*y^2",
+            "v": "sqrt(v_sq)",
+            "a_q": "0.5*k",
+            "b_q": "-m*g",
+            "c_q": "-m*g*h",
+            "ymax": "(-b_q + sqrt(b_q^2 - 4*a_q*c_q))/(2*a_q)"
+          },
+          "ensure": [
+            "v_sq > 2.0",
+            "ymax > y + 0.05",
+            "ymax < 1.2"
+          ],
+          "stem": "A ${{m:1}}\\ \\text{kg}$ block falls from rest through a vertical free distance $h = {{h:2}}\\ \\text{m}$ onto the top of an uncompressed vertical helical spring of stiffness $k = {{k_kgf_cm:1}}\\ \\text{kg}_f/\\text{cm}$. Neglect air drag and use $g = 9.81\\ \\text{m/s}^2$ ($1\\ \\text{kg}_f = 9.81\\ \\text{N}$).",
+          "parts": [
+            {
+              "ask": "Find the speed $v$ of the block after compressing the spring by $y = {{y:2}}\\ \\text{m}$, in $\\text{m/s}$.",
+              "hint": "Convert $k$ to $\\text{N/m}$ ($\\times 981$), then apply $mg(h + y) = \\frac{1}{2}mv^2 + \\frac{1}{2}ky^2$.",
+              "work": "$k = {{k_kgf_cm:1}}(981) = {{k:1}}\\ \\text{N/m}$; $v = \\sqrt{2(9.81)({{h:2}} + {{y:2}}) - ({{k:1}}/{{m:1}})({{y:2}})^2} = {{v:2}}\\ \\text{m/s}$",
+              "answers": [
+                {
+                  "label": "v",
+                  "value": "v",
+                  "unit": "m/s",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the maximum spring compression $y_{\\max}$ in $\\text{m}$.",
+              "hint": "Set $v = 0$ in $\\frac{1}{2}k y_{\\max}^2 - mg y_{\\max} - mgh = 0$ and take the positive root.",
+              "work": "$y_{\\max} = [mg + \\sqrt{(mg)^2 + 2kmgh}]/k = {{ymax:3}}\\ \\text{m}$",
+              "answers": [
+                {
+                  "label": "y_max",
+                  "value": "ymax",
+                  "unit": "m",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "WEP5",
+          "type": "numeric",
+          "vars": {
+            "m": {
+              "min": 0.12,
+              "max": 0.22,
+              "step": 0.005
+            },
+            "vi": {
+              "min": 28,
+              "max": 44,
+              "step": 2
+            },
+            "vf": {
+              "min": 34,
+              "max": 52,
+              "step": 2
+            },
+            "theta": {
+              "min": 18,
+              "max": 38,
+              "step": 2
+            },
+            "dt_ms": {
+              "min": 0.8,
+              "max": 1.8,
+              "step": 0.1
+            }
+          },
+          "calc": {
+            "vfx": "vf*cosd(theta)",
+            "vfy": "vf*sind(theta)",
+            "Jx": "m*(vfx + vi)",
+            "Jy": "m*vfy",
+            "Jmag": "sqrt(Jx^2 + Jy^2)",
+            "theta_J": "atan(Jy/Jx)*180/pi",
+            "Favg_kN": "Jmag/(dt_ms/1000)/1000"
+          },
+          "ensure": [
+            "Favg_kN > 2.0",
+            "Favg_kN < 30.0"
+          ],
+          "stem": "A ${{m:3}}\\ \\text{kg}$ ball approaches a bat horizontally at ${{vi:1}}\\ \\text{m/s}$ in the $-x$ direction and leaves at ${{vf:1}}\\ \\text{m/s}$ directed ${{theta}}^\\circ$ above the $+x$ axis. Contact lasts $\\Delta t = {{dt_ms:2}}\\ \\text{ms}$. Neglect gravity during impact.",
+          "parts": [
+            {
+              "ask": "Find the impulse components $J_x$ and $J_y$ exerted on the ball in $\\text{N}\\cdot\\text{s}$.",
+              "hint": "$J_x = m(v_f\\cos\\theta - (-v_i))$ and $J_y = m(v_f\\sin\\theta - 0)$.",
+              "work": "$J_x = {{m:3}}[{{vfx:3}} - (-{{vi:1}})] = {{Jx:2}}\\ \\text{N}\\cdot\\text{s}$; $J_y = {{m:3}}({{vfy:3}}) = {{Jy:2}}\\ \\text{N}\\cdot\\text{s}$",
+              "answers": [
+                {
+                  "label": "Jx",
+                  "value": "Jx",
+                  "unit": "N*s",
+                  "dp": 2
+                },
+                {
+                  "label": "Jy",
+                  "value": "Jy",
+                  "unit": "N*s",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the impulse magnitude $|\\mathbf{J}|$ ($\\text{N}\\cdot\\text{s}$), its angle $\\theta_J$ above $+x$ (degrees), and the average bat force $F_{\\text{avg}}$ in $\\text{kN}$.",
+              "hint": "$|\\mathbf{J}| = \\sqrt{J_x^2 + J_y^2}$, $\\theta_J = \\arctan(J_y/J_x)$, and $F_{\\text{avg}} = |\\mathbf{J}|/\\Delta t$.",
+              "work": "$|\\mathbf{J}| = {{Jmag:2}}\\ \\text{N}\\cdot\\text{s}$; $\\theta_J = {{theta_J:1}}^\\circ$; $F_{\\text{avg}} = {{Jmag:2}}/({{dt_ms:2}}\\times 10^{-3}) = {{Favg_kN:2}}\\ \\text{kN}$",
+              "answers": [
+                {
+                  "label": "|J|",
+                  "value": "Jmag",
+                  "unit": "N*s",
+                  "dp": 2
+                },
+                {
+                  "label": "theta_J",
+                  "value": "theta_J",
+                  "unit": "deg",
+                  "dp": 1
+                },
+                {
+                  "label": "F_avg",
+                  "value": "Favg_kN",
+                  "unit": "kN",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "WEP6",
+          "type": "numeric",
+          "vars": {
+            "m1": {
+              "min": 2.5,
+              "max": 6.0,
+              "step": 0.5
+            },
+            "m2": {
+              "min": 4.0,
+              "max": 9.0,
+              "step": 0.5
+            },
+            "v1i": {
+              "min": 4.0,
+              "max": 9.0,
+              "step": 0.5
+            },
+            "v2i_mag": {
+              "min": 1.5,
+              "max": 5.0,
+              "step": 0.5
+            },
+            "e": {
+              "min": 0.45,
+              "max": 0.85,
+              "step": 0.05
+            }
+          },
+          "calc": {
+            "v2i": "-v2i_mag",
+            "v1f": "(m1*v1i + m2*v2i - m2*e*(v1i - v2i))/(m1 + m2)",
+            "v2f": "v1f + e*(v1i - v2i)",
+            "Ki": "0.5*m1*v1i^2 + 0.5*m2*v2i^2",
+            "dK_lost": "0.5*(m1*m2/(m1 + m2))*(1 - e^2)*(v1i - v2i)^2",
+            "pct_lost": "dK_lost/Ki*100"
+          },
+          "ensure": [
+            "v1f < -0.2",
+            "v2f > 0.2",
+            "pct_lost > 10"
+          ],
+          "stem": "A ${{m1:1}}\\ \\text{kg}$ sphere moving right ($+x$) at ${{v1i:1}}\\ \\text{m/s}$ collides head-on with a ${{m2:1}}\\ \\text{kg}$ sphere moving left ($-x$) at ${{v2i_mag:1}}\\ \\text{m/s}$. The coefficient of restitution is $e = {{e:2}}$.",
+          "parts": [
+            {
+              "ask": "Find the signed final velocities $v_{1f}$ and $v_{2f}$ along $+x$ in $\\text{m/s}$.",
+              "hint": "Solve $m_1 v_{1i} + m_2 v_{2i} = m_1 v_{1f} + m_2 v_{2f}$ with $v_{2f} - v_{1f} = e(v_{1i} - v_{2i})$ using $v_{2i} = -{{v2i_mag:1}}$.",
+              "work": "$v_{1f} = [({{m1:1}})({{v1i:1}}) - ({{m2:1}})({{v2i_mag:1}}) - ({{m2:1}})({{e:2}})({{v1i:1}} + {{v2i_mag:1}})]/({{m1:1}} + {{m2:1}}) = {{v1f:2}}\\ \\text{m/s}$; $v_{2f} = {{v2f:2}}\\ \\text{m/s}$",
+              "answers": [
+                {
+                  "label": "v1f",
+                  "value": "v1f",
+                  "unit": "m/s",
+                  "dp": 2,
+                  "neg": true
+                },
+                {
+                  "label": "v2f",
+                  "value": "v2f",
+                  "unit": "m/s",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the kinetic energy lost $\\Delta K_{\\text{lost}}$ in $\\text{J}$ and the percentage of initial kinetic energy lost.",
+              "hint": "$\\Delta K_{\\text{lost}} = \\frac{1}{2}\\frac{m_1 m_2}{m_1 + m_2}(1 - e^2)(v_{1i} - v_{2i})^2$; divide by $K_i$ and multiply by $100$.",
+              "work": "$K_i = {{Ki:2}}\\ \\text{J}$; $\\Delta K_{\\text{lost}} = {{dK_lost:2}}\\ \\text{J}$; $\\text{Percent lost} = {{pct_lost:1}}\\%$",
+              "answers": [
+                {
+                  "label": "dK_lost",
+                  "value": "dK_lost",
+                  "unit": "J",
+                  "dp": 2
+                },
+                {
+                  "label": "Percent lost",
+                  "value": "pct_lost",
+                  "unit": "%",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "WEP7",
+          "type": "numeric",
+          "vars": {
+            "mb_g": {
+              "min": 8,
+              "max": 20,
+              "step": 1
+            },
+            "M": {
+              "min": 1.6,
+              "max": 3.6,
+              "step": 0.2
+            },
+            "h": {
+              "min": 0.14,
+              "max": 0.36,
+              "step": 0.02
+            },
+            "h1": {
+              "min": 2.5,
+              "max": 6.0,
+              "step": 0.5
+            },
+            "ratio": {
+              "min": 0.36,
+              "max": 0.8,
+              "step": 0.02
+            },
+            "beta": {
+              "min": 25,
+              "max": 55,
+              "step": 5
+            }
+          },
+          "calc": {
+            "g": "9.81",
+            "mb": "mb_g/1000",
+            "V": "sqrt(2*g*h)",
+            "vb": "(mb + M)/mb*V",
+            "pct_lost": "M/(mb + M)*100",
+            "h2": "round(h1*ratio, 2)",
+            "e": "sqrt(h2/h1)",
+            "h3": "e^2*h2",
+            "Htot": "h1*(1 + e^2)/(1 - e^2)",
+            "theta": "atan(e*tand(beta))*180/pi"
+          },
+          "ensure": [
+            "h2 > 0.8",
+            "e > 0.55",
+            "e < 0.92"
+          ],
+          "stem": "(a) A ${{mb_g:1}}\\ \\text{g}$ bullet embeds in a ${{M:2}}\\ \\text{kg}$ ballistic pendulum block, which swings up by $h = {{h:2}}\\ \\text{m}$. (b) Separately, a ball dropped from $h_1 = {{h1:2}}\\ \\text{m}$ rebounds to $h_2 = {{h2:2}}\\ \\text{m}$, then strikes a smooth floor obliquely at $\\beta = {{beta}}^\\circ$ measured from the floor surface. Use $g = 9.81\\ \\text{m/s}^2$.",
+          "parts": [
+            {
+              "ask": "For the ballistic pendulum, find the bullet's initial speed $v_b$ in $\\text{m/s}$ and the percentage of kinetic energy lost during impact.",
+              "hint": "$V = \\sqrt{2gh}$, $v_b = \\frac{m_b + M}{m_b}V$, and fraction lost is $M/(m_b + M)$.",
+              "work": "$V = \\sqrt{2(9.81)({{h:2}})} = {{V:3}}\\ \\text{m/s}$; $v_b = ({{mb:3}} + {{M:2}})/{{mb:3}}({{V:3}}) = {{vb:1}}\\ \\text{m/s}$; $\\text{Lost} = {{pct_lost:2}}\\%$",
+              "answers": [
+                {
+                  "label": "v_b",
+                  "value": "vb",
+                  "unit": "m/s",
+                  "dp": 1
+                },
+                {
+                  "label": "KE lost",
+                  "value": "pct_lost",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "For the vertical drop-and-rebound, find $e$, the third bounce height $h_3$ ($\\text{m}$), and the total vertical distance $H_{\\text{total}}$ ($\\text{m}$).",
+              "hint": "$e = \\sqrt{h_2/h_1}$, $h_3 = e^2 h_2$, and $H_{\\text{total}} = h_1(1 + e^2)/(1 - e^2)$.",
+              "work": "$e = \\sqrt{{{h2:2}}/{{h1:2}}} = {{e:3}}$; $h_3 = {{h3:2}}\\ \\text{m}$; $H_{\\text{total}} = {{Htot:2}}\\ \\text{m}$",
+              "answers": [
+                {
+                  "label": "e",
+                  "value": "e",
+                  "unit": "",
+                  "dp": 3
+                },
+                {
+                  "label": "h3",
+                  "value": "h3",
+                  "unit": "m",
+                  "dp": 2
+                },
+                {
+                  "label": "H_total",
+                  "value": "Htot",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "For the oblique bounce at $\\beta = {{beta}}^\\circ$ from the floor, find the rebound angle $\\theta$ from the floor (degrees).",
+              "hint": "Using Capote's surface-angle convention, $\\tan\\theta = e\\tan\\beta$.",
+              "work": "$\\theta = \\arctan({{e:3}}\\tan {{beta}}^\\circ) = {{theta:1}}^\\circ$",
+              "answers": [
+                {
+                  "label": "theta",
+                  "value": "theta",
+                  "unit": "deg",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "WEP8",
+          "type": "numeric",
+          "vars": {
+            "mi": {
+              "min": 1800,
+              "max": 3600,
+              "step": 200
+            },
+            "mf_ratio": {
+              "min": 0.3,
+              "max": 0.5,
+              "step": 0.05
+            },
+            "mdot": {
+              "min": 18,
+              "max": 36,
+              "step": 2
+            },
+            "vex": {
+              "min": 2000,
+              "max": 3000,
+              "step": 100
+            }
+          },
+          "calc": {
+            "g": "9.81",
+            "mf": "round(mi*mf_ratio, 0)",
+            "Fth_kN": "vex*mdot/1000",
+            "a0": "(vex*mdot - mi*g)/mi",
+            "tb": "(mi - mf)/mdot",
+            "dv_free": "vex*ln(mi/mf)",
+            "vf": "dv_free - g*tb"
+          },
+          "ensure": [
+            "a0 > 4.0",
+            "vf > 600",
+            "tb > 25"
+          ],
+          "stem": "A sounding rocket has initial mass $m_i = {{mi}}\\ \\text{kg}$ and final empty mass $m_f = {{mf:0}}\\ \\text{kg}$. Its engine burns propellant at a constant rate $|dm/dt| = {{mdot:1}}\\ \\text{kg/s}$ with exhaust speed $v_{\\text{ex}} = {{vex}}\\ \\text{m/s}$ relative to the rocket. Launching vertically from rest in uniform gravity $g = 9.81\\ \\text{m/s}^2$ (neglecting air drag):",
+          "parts": [
+            {
+              "ask": "Find the rocket thrust $F_{\\text{th}}$ in $\\text{kN}$ and initial upward acceleration $a_0$ in $\\text{m/s}^2$.",
+              "hint": "$F_{\\text{th}} = v_{\\text{ex}}|dm/dt|$ and $a_0 = (F_{\\text{th}} - m_i g)/m_i$.",
+              "work": "$F_{\\text{th}} = ({{vex}})({{mdot:1}})/1000 = {{Fth_kN:2}}\\ \\text{kN}$; $a_0 = [{{Fth_kN:2}}(1000) - ({{mi}})(9.81)]/{{mi}} = {{a0:2}}\\ \\text{m/s}^2$",
+              "answers": [
+                {
+                  "label": "F_th",
+                  "value": "Fth_kN",
+                  "unit": "kN",
+                  "dp": 1
+                },
+                {
+                  "label": "a0",
+                  "value": "a0",
+                  "unit": "m/s^2",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the burn duration $t_b$ in $\\text{s}$ and the burnout speed $v_f$ in $\\text{m/s}$.",
+              "hint": "$t_b = (m_i - m_f)/|dm/dt|$ and $v_f = v_{\\text{ex}}\\ln(m_i/m_f) - g t_b$.",
+              "work": "$t_b = ({{mi}} - {{mf:0}})/{{mdot:1}} = {{tb:1}}\\ \\text{s}$; $v_f = {{vex}}\\ln({{mi}}/{{mf:0}}) - 9.81({{tb:1}}) = {{vf:1}}\\ \\text{m/s}$",
+              "answers": [
+                {
+                  "label": "t_b",
+                  "value": "tb",
+                  "unit": "s",
+                  "dp": 1
+                },
+                {
+                  "label": "v_f",
+                  "value": "vf",
+                  "unit": "m/s",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "WET1",
+          "type": "recall",
+          "ask": "Mechanical work ($W$)",
+          "reveal": "The scalar energy transfer produced when a force acts through a displacement of its point of application ($W = \\mathbf{F}\\cdot\\mathbf{s}$). Positive when $0^\\circ \\le \\theta < 90^\\circ$, zero when $\\theta = 90^\\circ$ or $s = 0$, and negative when $90^\\circ < \\theta \\le 180^\\circ$."
+        },
+        {
+          "id": "WET2",
+          "type": "recall",
+          "ask": "Power ($P$) and mechanical efficiency ($\\eta$)",
+          "reveal": "Power is the time rate of doing work or transferring energy ($P = dW/dt = \\mathbf{F}\\cdot\\mathbf{v}$). Efficiency $\\eta = P_{\\text{out}}/P_{\\text{in}} = \\text{AMA}/\\text{IMA} \\le 1$ is the fraction of input power delivered after friction losses."
+        },
+        {
+          "id": "WET3",
+          "type": "recall",
+          "ask": "Conservative vs. non-conservative force",
+          "reveal": "A conservative force does path-independent work ($\\oint \\mathbf{F}\\cdot d\\mathbf{r} = 0$) and has an associated potential energy $U$, such as gravity or an ideal spring. A non-conservative force (friction, aerodynamic drag) does path-dependent work that dissipates mechanical energy into heat."
+        },
+        {
+          "id": "WET4",
+          "type": "recall",
+          "ask": "Turning points and equilibrium stability on a $U(x)$ energy diagram",
+          "reveal": "Turning points occur where $U(x) = E$ ($K = 0$) and motion reverses. At equilibrium ($dU/dx = 0$), a local minimum ($d^2U/dx^2 > 0$) is stable, a local maximum ($d^2U/dx^2 < 0$) is unstable, and a flat region ($d^2U/dx^2 = 0$) is neutral."
+        },
+        {
+          "id": "WET5",
+          "type": "recall",
+          "ask": "Linear momentum ($\\mathbf{p}$) and linear impulse ($\\mathbf{J}$)",
+          "reveal": "Linear momentum $\\mathbf{p} = m\\mathbf{v}$ is the vector product of mass and velocity. Linear impulse $\\mathbf{J} = \\int \\mathbf{F}\\,dt = \\mathbf{F}_{\\text{avg}}\\Delta t = \\Delta\\mathbf{p}$ is the time integral of force (area under the $F(t)$ curve) equal to the change in momentum."
+        },
+        {
+          "id": "WET6",
+          "type": "recall",
+          "ask": "Coefficient of restitution ($e$)",
+          "reveal": "The dimensionless ratio ($0 \\le e \\le 1$) of relative speed of separation to relative speed of approach along the line of impact: $e = (v_{2f} - v_{1f})/(v_{1i} - v_{2i})$."
+        },
+        {
+          "id": "WET7",
+          "type": "recall",
+          "ask": "Elastic, inelastic, and completely inelastic collisions",
+          "reveal": "All isolated collisions conserve total momentum. Perfectly elastic ($e = 1$) also conserves total kinetic energy; inelastic ($0 < e < 1$) loses part of $K$ to heat, sound, and deformation; completely inelastic ($e = 0$) causes bodies to stick together with maximum $K$ loss."
+        },
+        {
+          "id": "WET8",
+          "type": "recall",
+          "ask": "Ballistic pendulum",
+          "reveal": "A two-stage device for measuring projectile speed: momentum is conserved during the brief inelastic embedding impact (kinetic energy is lost), and mechanical energy is conserved during the subsequent upward swing (linear momentum is not)."
+        },
+        {
+          "id": "WET9",
+          "type": "recall",
+          "ask": "Center of mass (CM), center of gravity (CG), and centroid",
+          "reveal": "CM is the mass-weighted average position; CG is the point where resultant weight acts (coincides with CM in uniform $\\mathbf{g}$); centroid is the purely geometric center (coincides with CM only for uniform density)."
+        },
+        {
+          "id": "WET10",
+          "type": "recall",
+          "ask": "Rocket thrust ($F_{\\text{th}}$)",
+          "reveal": "The forward reaction force $F_{\\text{th}} = v_{\\text{ex}}|dm/dt|$ generated by ejecting exhaust mass at relative speed $v_{\\text{ex}}$, derived from a fixed-mass control-volume momentum balance without requiring external air."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "WEC1",
+          "type": "recall",
+          "ask": "A $50\\ \\text{kg}$ crate is carried horizontally across a $12\\ \\text{m}$ warehouse floor at constant velocity. How much work does gravity do on the crate?",
+          "reveal": "Zero. Gravity acts vertically downward while displacement is horizontal ($\\theta = 90^\\circ$), so $W_g = mgs\\cos 90^\\circ = 0$."
+        },
+        {
+          "id": "WEC2",
+          "type": "recall",
+          "ask": "Why does $KE = \\frac{1}{2}mv^2$ give the wrong answer in $\\text{ft}\\cdot\\text{lb}_f$ if you plug in $m$ in $\\text{lb}_m$ and $v$ in $\\text{ft/s}$ directly?",
+          "reveal": "Because $\\text{lb}_m\\cdot\\text{ft}^2/\\text{s}^2$ is not $\\text{ft}\\cdot\\text{lb}_f$; you must divide by $g_c = 32.174\\ \\text{lb}_m\\cdot\\text{ft}/(\\text{lb}_f\\cdot\\text{s}^2)$ (or convert $m$ to slugs first), otherwise the result is too large by a factor of $32.174$."
+        },
+        {
+          "id": "WEC3",
+          "type": "recall",
+          "ask": "A truck of mass $4m$ at speed $v$ and a car of mass $m$ at speed $2v$ brake under identical constant friction forces. Which has larger momentum, and which stops in a longer distance?",
+          "reveal": "The truck has twice the momentum ($4mv$ vs. $2mv$), but both have identical kinetic energy ($2mv^2$), so by $Fs = K$ both stop in the exact same distance."
+        },
+        {
+          "id": "WEC4",
+          "type": "recall",
+          "ask": "Why is $W_{\\text{ext}} = \\frac{1}{2}k(x_2 - x_1)^2$ wrong when stretching a spring from a nonzero initial stretch $x_1$ to $x_2$?",
+          "reveal": "Because spring force $F = kx$ is not zero at $x_1$; integrating $kx\\,dx$ from $x_1$ to $x_2$ gives the trapezoidal area $\\frac{1}{2}k(x_2^2 - x_1^2)$, which is strictly larger than $\\frac{1}{2}k(x_2 - x_1)^2$ whenever $x_1 > 0$."
+        },
+        {
+          "id": "WEC5",
+          "type": "recall",
+          "ask": "In a 1D elastic collision ($e = 1$) with a stationary target ($v_{2i} = 0$), what happens when $m_1 = m_2$, $m_1 < m_2$, and $m_1 > m_2$?",
+          "reveal": "For $m_1 = m_2$, body 1 stops and transfers all velocity to body 2; for $m_1 < m_2$, the lighter body rebounds backward ($v_{1f} < 0$); for $m_1 > m_2$, the heavier body continues forward slower while the lighter target shoots ahead faster ($v_{2f} > v_{1i}$)."
+        },
+        {
+          "id": "WEC6",
+          "type": "recall",
+          "ask": "A ball strikes a smooth floor at $30^\\circ$ measured from the normal with $e = 0.60$. Can you plug $\\beta = 30^\\circ$ directly into Capote's $e = \\tan\\theta\\cot\\beta$?",
+          "reveal": "No. Capote defines $\\beta$ and $\\theta$ from the surface, so $\\beta = 90^\\circ - 30^\\circ = 60^\\circ$. For angles measured from the normal ($\\alpha_i, \\alpha_r$), the ratio flips to $e = \\tan\\alpha_i\\cot\\alpha_r$."
+        },
+        {
+          "id": "WEC7",
+          "type": "recall",
+          "ask": "If a projectile shell explodes mid-flight, how does the explosion affect the trajectory of its center of mass before any fragment hits an obstacle?",
+          "reveal": "It does not affect $\\mathbf{a}_{\\text{cm}}$ or the CM trajectory at all. Explosion forces are internal and cancel in action-reaction pairs, so $\\sum\\mathbf{F}_{\\text{ext}} = M\\mathbf{a}_{\\text{cm}}$ keeps the CM on the original parabolic path."
+        },
+        {
+          "id": "WEC8",
+          "type": "recall",
+          "ask": "Does a rocket need external air to push against in space, and why does its upward acceleration increase during a constant-thrust burn?",
+          "reveal": "No: thrust $F_{\\text{th}} = v_{\\text{ex}}|dm/dt|$ is a Newton's Third Law reaction against its own ejected exhaust gas. Acceleration $a = (F_{\\text{th}} - mg)/m$ increases continuously because total mass $m$ drops as propellant burns."
+        }
+      ]
+    }
+  ]
+}

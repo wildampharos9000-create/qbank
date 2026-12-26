@@ -3,6 +3,7 @@ type: reviewer
 area: "Mathematics, Engineering Economics and Basic Engineering Sciences"
 subject: Chemistry for Engineers
 topic: "Chemistry"
+drill: chem-matter-atomic-structure-periodicity
 board-subject: MESL
 tags:
   - chemistry-for-engineers

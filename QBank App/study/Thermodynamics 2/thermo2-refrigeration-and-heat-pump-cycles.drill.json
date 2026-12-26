@@ -1,0 +1,903 @@
+{
+  "id": "thermo2-refrigeration-and-heat-pump-cycles",
+  "title": "Refrigeration and Heat Pump Cycles",
+  "lesson": "Refrigeration and Heat Pump Cycles",
+  "subject": "Thermodynamics 2",
+  "reviewer": "Refrigeration and Heat Pump Cycles - Reviewer",
+  "solvingGuide": "## Spot it\n- **Carnot limit:** \"reversed Carnot\", \"maximum COP\", temperatures only (no enthalpies).\n- **Standard vapor-compression:** printed enthalpies $h_1$ (evaporator exit), $h_2$ (compressor exit / condenser entrance), $h_3$ (condenser exit), capacity in TR or kW, or $\\eta_C$.\n- **Board unit conversions:** EER, kW/TR, hp/TR, or cooling water flow $\\dot{m}_w$.\n- **Heat pump:** heating load $\\dot{Q}_H$, performance factor ($\\text{COP}_{HP}$), or comparison against electric resistance heating.\n- **Multi-stage / special cycles:** cascade heat exchanger, two-stage flash chamber ($P_m = \\sqrt{P_e P_c}$), one compressor with two evaporators (back-pressure valve), Linde-Hampson liquefaction, reversed Brayton gas refrigeration, or three-temperature absorption COP.\n\n## 3-Minute Steps\n1. Convert temperatures to K ($+273.15$) and capacity to kW ($1\\ \\text{TR} = 3.517\\ \\text{kW}$, or $3.516\\ \\text{kW}$ if stated).\n2. For Carnot: $\\text{COP}_R = T_L/(T_H - T_L)$ and $\\text{COP}_{HP} = T_H/(T_H - T_L) = \\text{COP}_R + 1$.\n3. For vapor-compression: set $h_4 = h_3$; compute $q_L = h_1 - h_4$, $w_{in} = h_2 - h_1$ (with $h_2 = h_1 + (h_{2s} - h_1)/\\eta_C$ if actual), $\\dot{m} = \\dot{Q}_L/q_L$, $\\dot{W} = \\dot{m} w_{in}$, $\\dot{Q}_H = \\dot{Q}_L + \\dot{W}$, and $\\text{COP}_R = q_L/w_{in}$.\n4. For conversions: $\\text{EER} = 3.412\\,\\text{COP}_R$, $\\text{kW/TR} = 3.517/\\text{COP}_R$, $\\text{hp/TR} = 4.715/\\text{COP}_R$.\n5. For multi-stage, gas, or absorption: apply energy balances on the cascade HX or flash/mixing chamber, $T_2 = T_1 r^{(k-1)/k}$ and $T_4 = T_3/r^{(k-1)/k}$ for air cycles, or $\\text{COP}_{abs,rev} = (1 - T_0/T_s)\\,T_L/(T_0 - T_L)$.\n\n## Traps\n- Using degrees Celsius instead of kelvin in Carnot or absorption COP formulas.\n- Swapping state 2 (condenser entrance / compressor exit) with state 3 (condenser exit).\n- Using $h_4 = h_f$ at evaporator pressure instead of isenthalpic throttling $h_4 = h_3$.\n- Applying $\\text{COP}_{HP} = \\text{COP}_R + 1$ across two different temperature pairs.\n- Forgetting the $(1 - x)$ liquid fraction through the evaporator in a flash-chamber cycle.\n- Assuming gas refrigeration COP rises with pressure ratio (it falls as $r$ rises, and regeneration lowers $T_{\\min}$, not work).\n\n## Sanity check\n- Real COP must stay below the Carnot limit ($\\text{COP}_{R,\\text{Carnot}} \\approx 5.26$ between $-10\\ ^\\circ\\text{C}$ and $40\\ ^\\circ\\text{C}$).\n- $\\text{COP}_{HP}$ is always greater than 1; single-effect actual absorption COP is typically 0.5 to 0.7.\n- EER of 10 to 12 corresponds to COP of 2.9 to 3.5 and about 1.0 to 1.2 kW/TR.\n- Condenser heat rejection is roughly 1.2 to 1.3 times the cooling capacity for COP between 3 and 5.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "RH1F1",
+          "type": "recall",
+          "ask": "First-law energy balance for a refrigerator or heat pump cycle, plus $\\text{COP}_R$, $\\text{COP}_{HP}$, and their link for the same cycle",
+          "reveal": "$$Q_H = Q_L + W_{\\text{net,in}}, \\qquad \\text{COP}_R = \\frac{Q_L}{W_{\\text{net,in}}}, \\qquad \\text{COP}_{HP} = \\frac{Q_H}{W_{\\text{net,in}}} = \\text{COP}_R + 1$$ The $+1$ relation holds only for the same cycle operating between the same states."
+        },
+        {
+          "id": "RH1F2",
+          "type": "recall",
+          "ask": "Reversed Carnot COP for a refrigerator and for a heat pump",
+          "reveal": "$$\\text{COP}_{R,\\text{Carnot}} = \\frac{T_L}{T_H - T_L}, \\qquad \\text{COP}_{HP,\\text{Carnot}} = \\frac{T_H}{T_H - T_L}$$ Both $T_L$ and $T_H$ must be absolute temperatures in K."
+        },
+        {
+          "id": "RH1F3",
+          "type": "recall",
+          "ask": "Board-fixed equivalents of 1 ton of refrigeration (TR), EER, kW/TR, and hp/TR",
+          "reveal": "$$1\\ \\text{TR} = 12{,}000\\ \\text{Btu/h} = 200\\ \\text{Btu/min} = 211\\ \\text{kJ/min} = 3.517\\ \\text{kW}$$ $$\\text{EER} = 3.412\\,\\text{COP}_R, \\qquad \\text{kW/TR} = \\frac{3.517}{\\text{COP}_R}, \\qquad \\text{hp/TR} = \\frac{4.715}{\\text{COP}_R}$$"
+        },
+        {
+          "id": "RH1F4",
+          "type": "recall",
+          "ask": "Ideal vapor-compression cycle specific quantities ($q_L$, $w_{\\text{in}}$, $q_H$), throttling relation, and $\\text{COP}_R$ / $\\text{COP}_{HP}$",
+          "reveal": "$$q_L = h_1 - h_4, \\quad w_{\\text{in}} = h_2 - h_1, \\quad q_H = h_2 - h_3, \\quad h_4 = h_3$$ $$\\text{COP}_R = \\frac{h_1 - h_4}{h_2 - h_1}, \\qquad \\text{COP}_{HP} = \\frac{h_2 - h_3}{h_2 - h_1}$$"
+        },
+        {
+          "id": "RH1F5",
+          "type": "recall",
+          "ask": "Mass flow rate $\\dot{m}$, compressor power $\\dot{W}$, condenser heat $\\dot{Q}_H$, and compressor suction volume flow $\\dot{V}_1$",
+          "reveal": "$$\\dot{m} = \\frac{\\dot{Q}_L}{h_1 - h_4}, \\qquad \\dot{W} = \\dot{m}(h_2 - h_1), \\qquad \\dot{Q}_H = \\dot{m}(h_2 - h_3) = \\dot{Q}_L + \\dot{W}, \\qquad \\dot{V}_1 = \\dot{m} v_1$$ with $\\dot{m}$ in kg/s, $h$ in kJ/kg, $\\dot{Q}$ and $\\dot{W}$ in kW, and $v_1$ in $\\text{m}^3/\\text{kg}$."
+        },
+        {
+          "id": "RH1F6",
+          "type": "recall",
+          "ask": "Compressor isentropic efficiency $\\eta_C$, actual discharge enthalpy $h_2$, and cycle second-law efficiency $\\eta_{II}$",
+          "reveal": "$$\\eta_C = \\frac{h_{2s} - h_1}{h_2 - h_1} \\implies h_2 = h_1 + \\frac{h_{2s} - h_1}{\\eta_C}, \\qquad \\eta_{II} = \\frac{\\text{COP}}{\\text{COP}_{\\text{rev}}}$$"
+        },
+        {
+          "id": "RH1F7",
+          "type": "recall",
+          "ask": "ASHRAE R-number formula for saturated halocarbons ($\\text{C}_m\\text{H}_n\\text{F}_p\\text{Cl}_q$) and for inorganic refrigerants (R-7xx)",
+          "reveal": "$$\\text{R-}(m-1)(n+1)(p) \\quad \\text{with} \\quad q = 2m + 2 - n - p$$ Drop a leading zero. Inorganic refrigerants use $700 + M$, where $M$ is molar mass (R-717 ammonia, R-718 water, R-744 $\\text{CO}_2$)."
+        },
+        {
+          "id": "RH1F8",
+          "type": "recall",
+          "ask": "Cascade refrigeration heat-exchanger coupling balance and overall $\\text{COP}_R$",
+          "reveal": "$$\\dot{m}_H(h_1 - h_4) = \\dot{m}_L(h_6 - h_7), \\qquad \\text{COP}_R = \\frac{\\dot{m}_L(h_5 - h_8)}{\\dot{m}_L(h_6 - h_5) + \\dot{m}_H(h_2 - h_1)}$$ States 1 to 4 are the upper loop and 5 to 8 are the lower loop."
+        },
+        {
+          "id": "RH1F9",
+          "type": "recall",
+          "ask": "Two-stage vapor-compression cycle with flash chamber: intermediate pressure $P_m$, flash fraction $x$, mixing-chamber enthalpy $h_3$, $q_L$, and $w_{\\text{in}}$",
+          "reveal": "$$P_m \\approx \\sqrt{P_e P_c}, \\qquad x = \\frac{h_6 - h_7}{h_9 - h_7}, \\qquad h_3 = (1 - x)h_2 + x h_9$$ $$q_L = (1 - x)(h_1 - h_8), \\qquad w_{\\text{in}} = (1 - x)(h_2 - h_1) + (h_4 - h_3)$$ per kg flowing through the condenser and high-stage compressor."
+        },
+        {
+          "id": "RH1F10",
+          "type": "recall",
+          "ask": "Single compressor serving two evaporators (A and B) with a back-pressure valve, and Linde-Hampson liquefaction yield $y$",
+          "reveal": "$$\\dot{m}_A = \\frac{\\dot{Q}_A}{h_A - h_3}, \\quad \\dot{m}_B = \\frac{\\dot{Q}_B}{h_B - h_3}, \\quad h_1 = \\frac{\\dot{m}_A h_A + \\dot{m}_B h_B}{\\dot{m}_A + \\dot{m}_B}$$ $$y = \\frac{h_1 - h_2}{h_1 - h_f}$$ where $h_1$ and $h_2$ are gas enthalpies at ambient temperature (low and high pressure)."
+        },
+        {
+          "id": "RH1F11",
+          "type": "recall",
+          "ask": "Ideal gas refrigeration (reversed Brayton) cycle temperatures, $q_L$, $w_{\\text{net,in}}$, $\\text{COP}_R$, and regenerator balance",
+          "reveal": "$$\\frac{T_2}{T_1} = \\frac{T_3}{T_4} = r^{(k-1)/k}, \\quad q_L = c_p(T_1 - T_4), \\quad w_{\\text{net,in}} = c_p(T_2 - T_1) - c_p(T_3 - T_4)$$ $$\\text{COP}_R = \\frac{1}{r^{(k-1)/k} - 1}; \\qquad \\text{with regenerator: } T_3 - T_4 = T_1 - T_6, \\quad q_L = c_p(T_6 - T_5)$$"
+        },
+        {
+          "id": "RH1F12",
+          "type": "recall",
+          "ask": "Actual and reversible COP of an absorption refrigeration system",
+          "reveal": "$$\\text{COP}_{\\text{abs}} = \\frac{Q_L}{Q_{\\text{gen}} + W_{\\text{pump}}} \\approx \\frac{Q_L}{Q_{\\text{gen}}}, \\qquad \\text{COP}_{\\text{abs,rev}} = \\left(1 - \\frac{T_0}{T_s}\\right)\\left(\\frac{T_L}{T_0 - T_L}\\right)$$ with $T_s$ (heat source), $T_0$ (surroundings), and $T_L$ (cold space) in K."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "RH1P1",
+          "type": "numeric",
+          "vars": {
+            "TLc": {
+              "min": -25,
+              "max": 0,
+              "step": 5
+            },
+            "THc": {
+              "min": 30,
+              "max": 55,
+              "step": 5
+            },
+            "CTR": {
+              "min": 5,
+              "max": 30,
+              "step": 2.5
+            }
+          },
+          "calc": {
+            "TL": "TLc + 273.15",
+            "TH": "THc + 273.15",
+            "COPR": "TL / (TH - TL)",
+            "COPHP": "COPR + 1",
+            "QL": "CTR * 3.517",
+            "W": "QL / COPR",
+            "QH": "QL + W",
+            "kWTR": "3.517 / COPR",
+            "hpTR": "4.715 / COPR"
+          },
+          "ensure": [
+            "TH - TL >= 30",
+            "COPR > 2",
+            "COPR < 15"
+          ],
+          "stem": "A reversed Carnot cycle operates between a cold space at {{TLc}} $^\\circ\\text{C}$ and a hot sink at {{THc}} $^\\circ\\text{C}$. As a refrigerator, it carries a cooling load of {{CTR:1}} TR (use $1\\ \\text{TR} = 3.517\\ \\text{kW}$ and $\\text{hp/TR} = 4.715/\\text{COP}_R$).",
+          "parts": [
+            {
+              "ask": "Find the COP as a refrigerator ($\\text{COP}_R$) and as a heat pump ($\\text{COP}_{HP}$).",
+              "hint": "Convert both temperatures to kelvin first, then use $\\text{COP}_R = T_L/(T_H - T_L)$ and $\\text{COP}_{HP} = \\text{COP}_R + 1$.",
+              "work": "$T_L = {{TL:2}}\\ \\text{K}$, $T_H = {{TH:2}}\\ \\text{K}$. $\\text{COP}_R = {{TL:2}}/({{TH:2}} - {{TL:2}}) = {{COPR:2}}$; $\\text{COP}_{HP} = {{COPR:2}} + 1 = {{COPHP:2}}$.",
+              "answers": [
+                {
+                  "label": "COP_R",
+                  "value": "COPR",
+                  "unit": "",
+                  "dp": 2
+                },
+                {
+                  "label": "COP_HP",
+                  "value": "COPHP",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the compressor power input $\\dot{W}$ and the condenser heat rejection $\\dot{Q}_H$, both in kW.",
+              "hint": "$\\dot{Q}_L = \\text{TR} \\times 3.517$, $\\dot{W} = \\dot{Q}_L/\\text{COP}_R$, and $\\dot{Q}_H = \\dot{Q}_L + \\dot{W}$.",
+              "work": "$\\dot{Q}_L = {{CTR:1}} \\times 3.517 = {{QL:2}}\\ \\text{kW}$; $\\dot{W} = {{QL:2}}/{{COPR:3}} = {{W:2}}\\ \\text{kW}$; $\\dot{Q}_H = {{QL:2}} + {{W:2}} = {{QH:2}}\\ \\text{kW}$.",
+              "answers": [
+                {
+                  "label": "W",
+                  "value": "W",
+                  "unit": "kW",
+                  "dp": 2
+                },
+                {
+                  "label": "Q_H",
+                  "value": "QH",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the power per ton in kW/TR and in hp/TR.",
+              "hint": "$\\text{kW/TR} = 3.517/\\text{COP}_R$ and $\\text{hp/TR} = 4.715/\\text{COP}_R$.",
+              "work": "$\\text{kW/TR} = 3.517/{{COPR:3}} = {{kWTR:3}}$; $\\text{hp/TR} = 4.715/{{COPR:3}} = {{hpTR:3}}$.",
+              "answers": [
+                {
+                  "label": "kW/TR",
+                  "value": "kWTR",
+                  "unit": "kW/TR",
+                  "dp": 3
+                },
+                {
+                  "label": "hp/TR",
+                  "value": "hpTR",
+                  "unit": "hp/TR",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "RH1P2",
+          "type": "numeric",
+          "vars": {
+            "QL": {
+              "min": 20,
+              "max": 120,
+              "step": 5
+            },
+            "h1": {
+              "min": 380,
+              "max": 420,
+              "step": 2
+            },
+            "dhc": {
+              "min": 24,
+              "max": 46,
+              "step": 2
+            },
+            "h3": {
+              "min": 220,
+              "max": 268,
+              "step": 4
+            }
+          },
+          "calc": {
+            "h2": "h1 + dhc",
+            "qL": "h1 - h3",
+            "mdot": "QL / qL",
+            "W": "mdot * (h2 - h1)",
+            "COP": "qL / (h2 - h1)",
+            "QH": "mdot * (h2 - h3)",
+            "EER": "3.412 * COP"
+          },
+          "ensure": [
+            "qL >= 120",
+            "qL <= 190",
+            "COP >= 2.5",
+            "COP <= 7.5"
+          ],
+          "stem": "An ideal vapor-compression plant delivers {{QL}} kW of cooling. The refrigerant enthalpies are $h_1 = {{h1}}$ kJ/kg at the compressor inlet, $h_2 = {{h2}}$ kJ/kg at the condenser entrance, and $h_3 = {{h3}}$ kJ/kg at the condenser exit.",
+          "parts": [
+            {
+              "ask": "Find the refrigerant mass flow rate $\\dot{m}$ (in kg/s) and the compressor power $\\dot{W}$ (in kW).",
+              "hint": "Set $h_4 = h_3$, then $\\dot{m} = \\dot{Q}_L/(h_1 - h_4)$ and $\\dot{W} = \\dot{m}(h_2 - h_1)$.",
+              "work": "$q_L = {{h1}} - {{h3}} = {{qL}}\\ \\text{kJ/kg}$; $\\dot{m} = {{QL}}/{{qL}} = {{mdot:3}}\\ \\text{kg/s}$; $\\dot{W} = {{mdot:4}}({{h2}} - {{h1}}) = {{W:2}}\\ \\text{kW}$.",
+              "answers": [
+                {
+                  "label": "m_dot",
+                  "value": "mdot",
+                  "unit": "kg/s",
+                  "dp": 3
+                },
+                {
+                  "label": "W",
+                  "value": "W",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the cooling $\\text{COP}_R$ and the energy efficiency ratio ($\\text{EER}$ in Btu/(h$\\cdot$W)).",
+              "hint": "$\\text{COP}_R = (h_1 - h_4)/(h_2 - h_1)$ and $\\text{EER} = 3.412\\,\\text{COP}_R$.",
+              "work": "$\\text{COP}_R = {{qL}}/({{h2}} - {{h1}}) = {{COP:2}}$; $\\text{EER} = 3.412 \\times {{COP:3}} = {{EER:2}}$.",
+              "answers": [
+                {
+                  "label": "COP_R",
+                  "value": "COP",
+                  "unit": "",
+                  "dp": 2
+                },
+                {
+                  "label": "EER",
+                  "value": "EER",
+                  "unit": "Btu/(h*W)",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the rate of heat rejection in the condenser $\\dot{Q}_H$ (in kW).",
+              "hint": "$\\dot{Q}_H = \\dot{m}(h_2 - h_3) = \\dot{Q}_L + \\dot{W}$.",
+              "work": "$\\dot{Q}_H = {{QL}} + {{W:2}} = {{QH:2}}\\ \\text{kW}$.",
+              "answers": [
+                {
+                  "label": "Q_H",
+                  "value": "QH",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "RH1P3",
+          "type": "numeric",
+          "vars": {
+            "TLc": {
+              "min": -20,
+              "max": -5,
+              "step": 5
+            },
+            "THc": {
+              "min": 35,
+              "max": 50,
+              "step": 5
+            },
+            "CTR": {
+              "min": 6,
+              "max": 24,
+              "step": 2
+            },
+            "h1": {
+              "min": 240,
+              "max": 258,
+              "step": 2
+            },
+            "dhs": {
+              "min": 28,
+              "max": 44,
+              "step": 2
+            },
+            "h3": {
+              "min": 94,
+              "max": 116,
+              "step": 2
+            },
+            "etaC": {
+              "min": 0.72,
+              "max": 0.88,
+              "step": 0.02
+            }
+          },
+          "calc": {
+            "TL": "TLc + 273.15",
+            "TH": "THc + 273.15",
+            "h2s": "h1 + dhs",
+            "h2": "h1 + (h2s - h1) / etaC",
+            "qL": "h1 - h3",
+            "win": "h2 - h1",
+            "COP": "qL / win",
+            "QL": "CTR * 3.517",
+            "mdot": "QL / qL",
+            "W": "mdot * win",
+            "COPcarnot": "TL / (TH - TL)",
+            "etaII": "100 * COP / COPcarnot"
+          },
+          "ensure": [
+            "qL >= 125",
+            "qL <= 165",
+            "COP < COPcarnot",
+            "etaII >= 30",
+            "etaII <= 92"
+          ],
+          "stem": "An actual vapor-compression refrigerator carrying {{CTR}} TR ($1\\ \\text{TR} = 3.517\\ \\text{kW}$) operates between saturation temperatures of {{TLc}} $^\\circ\\text{C}$ and {{THc}} $^\\circ\\text{C}$. Superheated vapor enters the compressor at $h_1 = {{h1}}$ kJ/kg, isentropic compression gives $h_{2s} = {{h2s}}$ kJ/kg, subcooled liquid leaves the condenser at $h_3 = {{h3}}$ kJ/kg, and the compressor isentropic efficiency is $\\eta_C = {{etaC:2}}$.",
+          "parts": [
+            {
+              "ask": "Find the actual compressor discharge enthalpy $h_2$ (in kJ/kg).",
+              "hint": "$h_2 = h_1 + (h_{2s} - h_1)/\\eta_C$.",
+              "work": "$h_2 = {{h1}} + ({{h2s}} - {{h1}})/{{etaC:2}} = {{h2:2}}\\ \\text{kJ/kg}$.",
+              "answers": [
+                {
+                  "label": "h_2",
+                  "value": "h2",
+                  "unit": "kJ/kg",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the actual $\\text{COP}_R$ and compressor power input $\\dot{W}$ (in kW).",
+              "hint": "$q_L = h_1 - h_3$, $w_{\\text{in}} = h_2 - h_1$, $\\text{COP}_R = q_L/w_{\\text{in}}$, and $\\dot{W} = \\dot{Q}_L/\\text{COP}_R$.",
+              "work": "$q_L = {{h1}} - {{h3}} = {{qL:2}}\\ \\text{kJ/kg}$; $w_{\\text{in}} = {{h2:2}} - {{h1}} = {{win:2}}\\ \\text{kJ/kg}$; $\\text{COP}_R = {{qL:2}}/{{win:2}} = {{COP:2}}$; $\\dot{W} = ({{CTR}} \\times 3.517)/{{COP:3}} = {{W:2}}\\ \\text{kW}$.",
+              "answers": [
+                {
+                  "label": "COP_R",
+                  "value": "COP",
+                  "unit": "",
+                  "dp": 2
+                },
+                {
+                  "label": "W",
+                  "value": "W",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the second-law efficiency $\\eta_{II}$ (in %) relative to a reversed Carnot cycle between {{TLc}} $^\\circ\\text{C}$ and {{THc}} $^\\circ\\text{C}$.",
+              "hint": "$\\text{COP}_{\\text{Carnot}} = T_L/(T_H - T_L)$ in K, and $\\eta_{II} = (\\text{COP}_R/\\text{COP}_{\\text{Carnot}}) \\times 100\\%$.",
+              "work": "$\\text{COP}_{\\text{Carnot}} = {{TL:2}}/({{TH:2}} - {{TL:2}}) = {{COPcarnot:3}}$; $\\eta_{II} = ({{COP:3}}/{{COPcarnot:3}}) \\times 100 = {{etaII:1}}\\%$.",
+              "answers": [
+                {
+                  "label": "eta_II",
+                  "value": "etaII",
+                  "unit": "%",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "RH1P4",
+          "type": "numeric",
+          "vars": {
+            "QHkJh": {
+              "min": 36000,
+              "max": 96000,
+              "step": 4000
+            },
+            "COPHP": {
+              "min": 2.4,
+              "max": 4.6,
+              "step": 0.2
+            },
+            "THc": {
+              "min": 19,
+              "max": 24,
+              "step": 1
+            },
+            "TLc": {
+              "min": -12,
+              "max": 6,
+              "step": 2
+            }
+          },
+          "calc": {
+            "QH": "QHkJh / 3600",
+            "W": "QH / COPHP",
+            "QL": "QH - W",
+            "savePct": "100 * (1 - 1 / COPHP)",
+            "TL": "TLc + 273.15",
+            "TH": "THc + 273.15",
+            "COPmax": "TH / (TH - TL)"
+          },
+          "ensure": [
+            "TH - TL >= 15",
+            "COPHP < COPmax"
+          ],
+          "stem": "A house loses heat at {{QHkJh}} kJ/h in winter. A heat pump with $\\text{COP}_{HP} = {{COPHP:1}}$ holds the indoor space at {{THc}} $^\\circ\\text{C}$ while outdoor air is at {{TLc}} $^\\circ\\text{C}$.",
+          "parts": [
+            {
+              "ask": "Find the electric power input $\\dot{W}$ and the heat rate absorbed from outdoors $\\dot{Q}_L$, both in kW.",
+              "hint": "Convert $\\dot{Q}_H$ from kJ/h to kW by dividing by 3600, then $\\dot{W} = \\dot{Q}_H/\\text{COP}_{HP}$ and $\\dot{Q}_L = \\dot{Q}_H - \\dot{W}$.",
+              "work": "$\\dot{Q}_H = {{QHkJh}}/3600 = {{QH:2}}\\ \\text{kW}$; $\\dot{W} = {{QH:2}}/{{COPHP:1}} = {{W:2}}\\ \\text{kW}$; $\\dot{Q}_L = {{QH:2}} - {{W:2}} = {{QL:2}}\\ \\text{kW}$.",
+              "answers": [
+                {
+                  "label": "W",
+                  "value": "W",
+                  "unit": "kW",
+                  "dp": 2
+                },
+                {
+                  "label": "Q_L",
+                  "value": "QL",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "What percentage of electricity does the heat pump save compared with electric resistance heating ($\\text{COP} = 1$)?",
+              "hint": "Savings $= (1 - 1/\\text{COP}_{HP}) \\times 100\\%$.",
+              "work": "$\\text{Savings} = (1 - 1/{{COPHP:1}}) \\times 100 = {{savePct:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "Savings",
+                  "value": "savePct",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the maximum possible (Carnot) heating COP between these two temperatures.",
+              "hint": "$\\text{COP}_{HP,\\max} = T_H/(T_H - T_L)$ in K.",
+              "work": "$\\text{COP}_{HP,\\max} = {{TH:2}}/({{TH:2}} - {{TL:2}}) = {{COPmax:2}}$.",
+              "answers": [
+                {
+                  "label": "COP_HP,max",
+                  "value": "COPmax",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "RH1P5",
+          "type": "numeric",
+          "vars": {
+            "Pe": {
+              "min": 60,
+              "max": 120,
+              "step": 5
+            },
+            "Pc": {
+              "min": 850,
+              "max": 1300,
+              "step": 50
+            },
+            "h1": {
+              "min": 226,
+              "max": 240,
+              "step": 2
+            },
+            "dh12": {
+              "min": 22,
+              "max": 34,
+              "step": 2
+            },
+            "h9": {
+              "min": 244,
+              "max": 254,
+              "step": 2
+            },
+            "h7": {
+              "min": 44,
+              "max": 60,
+              "step": 2
+            },
+            "h5": {
+              "min": 98,
+              "max": 122,
+              "step": 2
+            },
+            "dh34": {
+              "min": 22,
+              "max": 34,
+              "step": 2
+            }
+          },
+          "calc": {
+            "Pm": "sqrt(Pe * Pc)",
+            "h2": "h1 + dh12",
+            "x": "(h5 - h7) / (h9 - h7)",
+            "h3": "(1 - x) * h2 + x * h9",
+            "h4": "h3 + dh34",
+            "qL": "(1 - x) * (h1 - h7)",
+            "win": "(1 - x) * (h2 - h1) + (h4 - h3)",
+            "COP": "qL / win"
+          },
+          "ensure": [
+            "h2 > h9",
+            "x >= 0.18",
+            "x <= 0.42",
+            "COP >= 1.8",
+            "COP <= 5.0"
+          ],
+          "stem": "A two-stage vapor-compression refrigerator with a flash chamber and mixing chamber operates between $P_e = {{Pe}}$ kPa and $P_c = {{Pc}}$ kPa at the geometric-mean intermediate pressure $P_m$. Per kg through the high-stage loop, the enthalpies are: low-stage inlet $h_1 = {{h1}}$ kJ/kg, low-stage exit $h_2 = {{h2}}$ kJ/kg, flash vapor $h_9 = {{h9}}$ kJ/kg, flash liquid $h_7 = h_8 = {{h7}}$ kJ/kg, condenser exit $h_5 = h_6 = {{h5}}$ kJ/kg, and high-stage compressor rise $h_4 - h_3 = {{dh34}}$ kJ/kg.",
+          "parts": [
+            {
+              "ask": "Find the intermediate pressure $P_m$ (in kPa) and the flash fraction $x$.",
+              "hint": "$P_m = \\sqrt{P_e P_c}$ and $x = (h_6 - h_7)/(h_9 - h_7)$.",
+              "work": "$P_m = \\sqrt{ {{Pe}} \\times {{Pc}} } = {{Pm:1}}\\ \\text{kPa}$; $x = ({{h5}} - {{h7}})/({{h9}} - {{h7}}) = {{x:3}}$.",
+              "answers": [
+                {
+                  "label": "P_m",
+                  "value": "Pm",
+                  "unit": "kPa",
+                  "dp": 1
+                },
+                {
+                  "label": "x",
+                  "value": "x",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the mixed suction enthalpy $h_3$ entering the high-pressure compressor (in kJ/kg).",
+              "hint": "$h_3 = (1 - x)h_2 + x h_9$.",
+              "work": "$h_3 = (1 - {{x:4}})({{h2}}) + ({{x:4}})({{h9}}) = {{h3:2}}\\ \\text{kJ/kg}$.",
+              "answers": [
+                {
+                  "label": "h_3",
+                  "value": "h3",
+                  "unit": "kJ/kg",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the cooling effect per high-stage kg $q_L$ (in kJ/kg) and the cycle $\\text{COP}_R$.",
+              "hint": "$q_L = (1 - x)(h_1 - h_8)$ and $w_{\\text{in}} = (1 - x)(h_2 - h_1) + (h_4 - h_3)$.",
+              "work": "$q_L = (1 - {{x:4}})({{h1}} - {{h7}}) = {{qL:2}}\\ \\text{kJ/kg}$; $w_{\\text{in}} = (1 - {{x:4}})({{h2}} - {{h1}}) + {{dh34}} = {{win:2}}\\ \\text{kJ/kg}$; $\\text{COP}_R = {{qL:2}}/{{win:2}} = {{COP:2}}$.",
+              "answers": [
+                {
+                  "label": "q_L",
+                  "value": "qL",
+                  "unit": "kJ/kg",
+                  "dp": 2
+                },
+                {
+                  "label": "COP_R",
+                  "value": "COP",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "RH1P6",
+          "type": "numeric",
+          "vars": {
+            "r": {
+              "min": 2.5,
+              "max": 8.0,
+              "step": 0.5
+            },
+            "T1c": {
+              "min": -25,
+              "max": 0,
+              "step": 5
+            },
+            "T3c": {
+              "min": 25,
+              "max": 45,
+              "step": 5
+            },
+            "etaC": {
+              "min": 0.8,
+              "max": 0.9,
+              "step": 0.02
+            },
+            "etaT": {
+              "min": 0.82,
+              "max": 0.94,
+              "step": 0.02
+            }
+          },
+          "calc": {
+            "T1": "T1c + 273.15",
+            "T3": "T3c + 273.15",
+            "rp": "r ^ ((1.4 - 1) / 1.4)",
+            "T2": "T1 * rp",
+            "T4": "T3 / rp",
+            "T4c": "T4 - 273.15",
+            "COPid": "1 / (rp - 1)",
+            "T2a": "T1 + (T2 - T1) / etaC",
+            "T4a": "T3 - etaT * (T3 - T4)",
+            "T4ac": "T4a - 273.15",
+            "qLact": "1.005 * (T1 - T4a)",
+            "wnetact": "1.005 * ((T2a - T1) - (T3 - T4a))",
+            "COPact": "qLact / wnetact"
+          },
+          "ensure": [
+            "T1 - T4a >= 12",
+            "wnetact >= 15",
+            "COPact >= 0.25",
+            "T4c < -5",
+            "T4ac < -2"
+          ],
+          "stem": "An air-standard gas refrigeration (reversed Brayton) cycle operates at a pressure ratio of $r = {{r:1}}$. Air ($c_p = 1.005\\ \\text{kJ/(kg}\\cdot\\text{K)}$, $k = 1.4$) enters the compressor at $T_1 = {{T1c}}\\ ^\\circ\\text{C}$ and leaves the heat exchanger at $T_3 = {{T3c}}\\ ^\\circ\\text{C}$. For the actual cycle, $\\eta_C = {{etaC:2}}$ and $\\eta_T = {{etaT:2}}$.",
+          "parts": [
+            {
+              "ask": "For the ideal cycle, find the turbine exit temperature $T_4$ (in $^\\circ\\text{C}$) and $\\text{COP}_{R,\\text{ideal}}$.",
+              "hint": "$T_4 = T_3 / r^{(k-1)/k}$ in K, then subtract 273.15; $\\text{COP}_{R,\\text{ideal}} = 1/(r^{(k-1)/k} - 1)$.",
+              "work": "$r^{(k-1)/k} = {{r:1}}^{0.2857} = {{rp:4}}$; $T_4 = {{T3:2}}/{{rp:4}} = {{T4:2}}\\ \\text{K} = {{T4c:1}}\\ ^\\circ\\text{C}$; $\\text{COP}_{R,\\text{ideal}} = 1/({{rp:4}} - 1) = {{COPid:2}}$.",
+              "answers": [
+                {
+                  "label": "T_4",
+                  "value": "T4c",
+                  "unit": "deg C",
+                  "dp": 1,
+                  "neg": true
+                },
+                {
+                  "label": "COP_ideal",
+                  "value": "COPid",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "For the actual cycle, find the turbine exit temperature $T_{4a}$ (in $^\\circ\\text{C}$) and the actual $\\text{COP}_R$.",
+              "hint": "$T_{2a} = T_1 + (T_2 - T_1)/\\eta_C$, $T_{4a} = T_3 - \\eta_T(T_3 - T_4)$, then $\\text{COP}_R = (T_1 - T_{4a})/[(T_{2a} - T_1) - (T_3 - T_{4a})]$.",
+              "work": "$T_{2a} = {{T2a:2}}\\ \\text{K}$, $T_{4a} = {{T4a:2}}\\ \\text{K} = {{T4ac:1}}\\ ^\\circ\\text{C}$; $q_L = {{qLact:1}}\\ \\text{kJ/kg}$, $w_{\\text{net}} = {{wnetact:1}}\\ \\text{kJ/kg}$, $\\text{COP}_R = {{COPact:2}}$.",
+              "answers": [
+                {
+                  "label": "T_4a",
+                  "value": "T4ac",
+                  "unit": "deg C",
+                  "dp": 1,
+                  "neg": true
+                },
+                {
+                  "label": "COP_actual",
+                  "value": "COPact",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "RH1P7",
+          "type": "numeric",
+          "vars": {
+            "Tsc": {
+              "min": 95,
+              "max": 175,
+              "step": 5
+            },
+            "T0c": {
+              "min": 24,
+              "max": 36,
+              "step": 2
+            },
+            "TLc": {
+              "min": -15,
+              "max": 5,
+              "step": 2
+            },
+            "QL": {
+              "min": 50,
+              "max": 250,
+              "step": 10
+            },
+            "COPact": {
+              "min": 0.55,
+              "max": 0.8,
+              "step": 0.05
+            }
+          },
+          "calc": {
+            "Ts": "Tsc + 273.15",
+            "T0": "T0c + 273.15",
+            "TL": "TLc + 273.15",
+            "COPmax": "(1 - T0 / Ts) * (TL / (T0 - TL))",
+            "QgenMin": "QL / COPmax",
+            "QgenAct": "QL / COPact"
+          },
+          "ensure": [
+            "T0 - TL >= 20",
+            "COPmax > COPact + 0.3",
+            "COPmax <= 5.5"
+          ],
+          "stem": "An absorption refrigeration plant removes {{QL}} kW from a cold space at {{TLc}} $^\\circ\\text{C}$, rejects heat to surroundings at {{T0c}} $^\\circ\\text{C}$, and receives heat in the generator from a source at {{Tsc}} $^\\circ\\text{C}$. Its actual COP is {{COPact:2}}.",
+          "parts": [
+            {
+              "ask": "Find the maximum reversible absorption COP ($\\text{COP}_{\\text{abs,rev}}$) and the minimum required generator heat input $\\dot{Q}_{\\text{gen,min}}$ (in kW).",
+              "hint": "$\\text{COP}_{\\text{abs,rev}} = (1 - T_0/T_s)\\,T_L/(T_0 - T_L)$ in K, then $\\dot{Q}_{\\text{gen,min}} = \\dot{Q}_L/\\text{COP}_{\\text{abs,rev}}$.",
+              "work": "$\\text{COP}_{\\text{abs,rev}} = (1 - {{T0:2}}/{{Ts:2}})({{TL:2}}/({{T0:2}} - {{TL:2}})) = {{COPmax:2}}$; $\\dot{Q}_{\\text{gen,min}} = {{QL}}/{{COPmax:3}} = {{QgenMin:1}}\\ \\text{kW}$.",
+              "answers": [
+                {
+                  "label": "COP_abs,rev",
+                  "value": "COPmax",
+                  "unit": "",
+                  "dp": 2
+                },
+                {
+                  "label": "Q_gen,min",
+                  "value": "QgenMin",
+                  "unit": "kW",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the actual generator heat input $\\dot{Q}_{\\text{gen}}$ (in kW).",
+              "hint": "$\\dot{Q}_{\\text{gen}} \\approx \\dot{Q}_L/\\text{COP}_{\\text{abs}}$.",
+              "work": "$\\dot{Q}_{\\text{gen}} = {{QL}}/{{COPact:2}} = {{QgenAct:1}}\\ \\text{kW}$.",
+              "answers": [
+                {
+                  "label": "Q_gen",
+                  "value": "QgenAct",
+                  "unit": "kW",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "RH1T1",
+          "type": "recall",
+          "ask": "Refrigerator vs. heat pump",
+          "reveal": "Both are cyclic devices that absorb $Q_L$ from a cold space using work $W_{\\text{net,in}}$ and reject $Q_H = Q_L + W_{\\text{net,in}}$ to a hot space. A refrigerator targets cooling ($Q_L$), while a heat pump targets heating ($Q_H$)."
+        },
+        {
+          "id": "RH1T2",
+          "type": "recall",
+          "ask": "Coefficient of performance (COP)",
+          "reveal": "The dimensionless ratio of desired heat transfer ($Q_L$ or $Q_H$) to net work input $W_{\\text{net,in}}$. It is an energy ratio, not a thermal efficiency, and can exceed 1."
+        },
+        {
+          "id": "RH1T3",
+          "type": "recall",
+          "ask": "Ton of refrigeration (TR)",
+          "reveal": "A board-fixed cooling rate equal to 12,000 Btu/h, 200 Btu/min, 211 kJ/min, or 3.517 kW (the rate of heat needed to melt one short ton of ice in 24 hours)."
+        },
+        {
+          "id": "RH1T4",
+          "type": "recall",
+          "ask": "Energy efficiency ratio (EER)",
+          "reveal": "The cooling rate in Btu/h divided by the electric power input in watts: $\\text{EER} = 3.412\\,\\text{COP}_R$."
+        },
+        {
+          "id": "RH1T5",
+          "type": "recall",
+          "ask": "Refrigerating effect ($q_L$)",
+          "reveal": "The heat absorbed in the evaporator per kilogram of refrigerant, $q_L = h_1 - h_4$. Flash vapor formed during throttling lowers it below the full latent heat $h_{fg}$."
+        },
+        {
+          "id": "RH1T6",
+          "type": "recall",
+          "ask": "Superheating and subcooling in a vapor-compression cycle",
+          "reveal": "Superheating warms evaporator-exit vapor above saturation so no liquid slugs enter the compressor. Subcooling cools condenser-exit liquid below saturation, lowering $h_3 = h_4$ and raising $q_L$."
+        },
+        {
+          "id": "RH1T7",
+          "type": "recall",
+          "ask": "Ozone depletion potential (ODP) and global-warming potential (GWP)",
+          "reveal": "ODP measures ozone destruction per kg relative to R-11 (ODP = 1) and comes from chlorine in the molecule. GWP measures warming effect per kg relative to $\\text{CO}_2$ over a set horizon (usually 100 years)."
+        },
+        {
+          "id": "RH1T8",
+          "type": "recall",
+          "ask": "Four-way reversing valve",
+          "reveal": "A valve in a heat pump that swaps which coil acts as the evaporator and which acts as the condenser so one unit can heat in winter and cool in summer without reversing compressor flow."
+        },
+        {
+          "id": "RH1T9",
+          "type": "recall",
+          "ask": "Cascade refrigeration system",
+          "reveal": "Two or more complete vapor-compression cycles coupled in series by a cascade heat exchanger (condenser of the lower loop, evaporator of the upper loop) for temperatures below about $-40\\ ^\\circ\\text{C}$."
+        },
+        {
+          "id": "RH1T10",
+          "type": "recall",
+          "ask": "Flash chamber and back-pressure valve (BPV)",
+          "reveal": "A flash chamber is an intermediate-pressure separator that removes flash vapor before the evaporator so only liquid fraction $(1 - x)$ flows to the evaporator. A back-pressure valve throttles vapor from a warmer evaporator down to a colder evaporator's suction pressure in a single-compressor plant."
+        },
+        {
+          "id": "RH1T11",
+          "type": "recall",
+          "ask": "Linde-Hampson system and absorption refrigeration",
+          "reveal": "The Linde-Hampson system liquefies a real gas by compression, ambient cooling, counterflow heat exchange, and throttling below its inversion temperature. Absorption refrigeration replaces compressor work with heat using an absorber, liquid pump, and generator (ammonia-water or LiBr-water)."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "RH1C1",
+          "type": "recall",
+          "ask": "Why is the reversed Carnot cycle not built in practice for vapor refrigeration?",
+          "reveal": "Isentropic compression (1-2) would compress a wet two-phase mixture, which damages the compressor with liquid droplets and is hard to control, and isentropic expansion (3-4) would require a costly two-phase turbine whose small recovered work does not justify its cost."
+        },
+        {
+          "id": "RH1C2",
+          "type": "recall",
+          "ask": "What happens to refrigerating effect, compressor work, COP, and suction volume flow when evaporator temperature drops at fixed condensing temperature?",
+          "reveal": "Refrigerating effect falls (more flash vapor at the valve), compressor work per kg rises (higher pressure ratio), COP drops sharply (about 3% per kelvin near $-10\\ ^\\circ\\text{C}$), and suction specific volume rises, requiring a larger compressor."
+        },
+        {
+          "id": "RH1C3",
+          "type": "recall",
+          "ask": "Why does subcooling condenser liquid almost always improve COP, whereas superheating suction vapor is done mainly for safety?",
+          "reveal": "Subcooling lowers $h_3 = h_4$ and increases $q_L = h_1 - h_4$ with zero extra compressor work. Superheating increases suction specific volume and compressor work; its primary job is preventing liquid slugging in the compressor."
+        },
+        {
+          "id": "RH1C4",
+          "type": "recall",
+          "ask": "Why should a refrigerant's normal boiling point be lower than the lowest evaporator temperature?",
+          "reveal": "A boiling point below the evaporator temperature keeps the evaporator pressure above atmospheric (101.3 kPa), preventing outside air and moisture from leaking into the system."
+        },
+        {
+          "id": "RH1C5",
+          "type": "recall",
+          "ask": "What makes ammonia (R-717) and carbon dioxide (R-744) stand out in refrigerant selection?",
+          "reveal": "Ammonia has a very high enthalpy of vaporization (about 1,300 kJ/kg at $-10\\ ^\\circ\\text{C}$) and zero ODP/GWP, but it is toxic (class B2L) and attacks copper alloys. $\\text{CO}_2$ has a low critical temperature ($31.0\\ ^\\circ\\text{C}$), so warm-air plants must run transcritical or use it in the low stage of a cascade."
+        },
+        {
+          "id": "RH1C6",
+          "type": "recall",
+          "ask": "Why can the lower loop of a cascade system not condense at the exact same temperature as the upper loop's evaporator?",
+          "reveal": "Heat flows only down a temperature gradient, so the lower loop must condense 5 to 10 K above the upper loop's evaporating temperature to drive heat across the cascade heat exchanger."
+        },
+        {
+          "id": "RH1C7",
+          "type": "recall",
+          "ask": "Why does a Linde-Hampson system produce zero liquid for an ideal gas?",
+          "reveal": "The liquefaction yield is $y = (h_1 - h_2)/(h_1 - h_f)$. For an ideal gas, enthalpy depends only on temperature, so $h_1 = h_2$ at ambient temperature and $y = 0$; real gases liquefy only below their inversion temperature where $(\\partial h/\\partial P)_T < 0$."
+        },
+        {
+          "id": "RH1C8",
+          "type": "recall",
+          "ask": "In a gas refrigeration (reversed Brayton) cycle, how does raising the pressure ratio affect COP, and what is the real purpose of adding a regenerator?",
+          "reveal": "Raising the pressure ratio lowers the ideal COP because $\\text{COP}_R = 1/(r^{(k-1)/k} - 1)$, though it reaches a colder turbine exit temperature. Adding a regenerator does not raise COP; it lowers the minimum temperature the cycle can reach for cryogenic cooling."
+        },
+        {
+          "id": "RH1C9",
+          "type": "recall",
+          "ask": "How do ammonia-water and LiBr-water absorption systems differ, and which vessels reject vs. absorb heat?",
+          "reveal": "Ammonia-water uses ammonia as refrigerant (works below $0\\ ^\\circ\\text{C}$ and needs a rectifier to strip water vapor), while LiBr-water uses water as refrigerant (stays above $0\\ ^\\circ\\text{C}$ for air conditioning). The evaporator and generator absorb heat; the absorber and condenser reject heat."
+        }
+      ]
+    }
+  ]
+}

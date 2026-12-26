@@ -1,0 +1,852 @@
+{
+  "id": "thermo1-exergy-availability-irreversibility",
+  "title": "Exergy, Availability, Irreversibility, and Second-Law Efficiency",
+  "lesson": "Exergy, Availability, Irreversibility, and Second-Law Efficiency",
+  "subject": "Thermodynamics 1",
+  "reviewer": "Exergy, Availability, Irreversibility, and Second-Law Efficiency - Reviewer",
+  "solvingGuide": "## Spot it\n- Keywords: exergy, availability, available or unavailable energy, dead state, useful work, surroundings work, reversible work, irreversibility, lost work, exergy destroyed, Second-Law efficiency, nonflow exergy ($\\phi$), flow exergy ($\\psi$).\n\n## 3-Minute Steps\n1. Convert all temperatures ($T$, $T_H$, $T_L$, $T_0$) to absolute units (K or ${}^\\circ\\text{R}$). Use $T_0 = 298.15\\ \\text{K}$ ($25{}^\\circ\\text{C}$) or $537{}^\\circ\\text{R}$ ($77{}^\\circ\\text{F}$) and $P_0 = 101.325\\ \\text{kPa}$ ($14.7\\ \\text{psia}$) when unstated.\n2. For heat transfer at $T_H$, split into available energy $X_{\\text{heat}} = (1 - T_0/T_H)Q$ and unavailable energy $Q_{\\text{unavail}} = (T_0/T_H)Q$.\n3. For moving-boundary closed systems, separate atmospheric work $W_{\\text{surr}} = P_0(V_2 - V_1)$ from useful work $W_u = W - W_{\\text{surr}}$; for rigid tanks, cycles, and steady-flow devices, $W_{\\text{surr}} = 0$.\n4. Pick the right exergy property: nonflow $\\phi = (u - u_0) + P_0(v - v_0) - T_0(s - s_0) + \\text{ke} + \\text{pe}$ for stored mass; flow $\\psi = (h - h_0) - T_0(s - s_0) + \\text{ke} + \\text{pe}$ for flowing streams.\n5. Draw the extended boundary at $T_0$ (so $X_{\\text{heat,env}} = 0$) and find irreversibility via $I = X_{\\text{destroyed}} = |W_{\\text{rev}} - W_u| = T_0 S_{\\text{gen}}$.\n6. Compute Second-Law efficiency as $\\eta_{II} = \\text{Exergy recovered} / \\text{Exergy expended}$ (for cycles: $\\eta_{\\text{th}}/\\eta_{\\text{th,rev}}$ or $\\text{COP}/\\text{COP}_{\\text{rev}}$; for electric heaters: $1 - T_0/T_H$).\n\n## Traps\n- Never plug ${}^\\circ\\text{C}$ or ${}^\\circ\\text{F}$ into $T_0/T$ or $T_0 S_{\\text{gen}}$.\n- Do not confuse waste heat rejected to the sink ($Q_L$) with irreversibility ($I$); a reversible engine rejects $Q_L$ with $I = 0$.\n- Do not add $P_0(v_2 - v_1)$ to flow exergy $\\psi$ (it is already folded into enthalpy $h = u + Pv$).\n- Never equate adiabatic turbine isentropic efficiency $\\eta_T$ with Second-Law efficiency $\\eta_{II}$ ($\\eta_{II} > \\eta_T$).\n- In English units, convert $\\text{psia}\\cdot\\text{ft}^3$ to $\\text{Btu}$ by multiplying by $144/778.17$.\n\n## Sanity check\n- $I = X_{\\text{destroyed}} \\ge 0$ always, and $0 \\le \\eta_{II} \\le 100\\%$.\n- Nonflow exergy $\\phi \\ge 0$ always, while flow exergy $\\psi$ can be negative when $P < P_0$.\n- For every real heat engine, $\\eta_{II} > \\eta_{\\text{th}}$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "EX1F1",
+          "type": "recall",
+          "ask": "Specific exergy of kinetic energy ($x_{\\text{ke}}$) and potential energy ($x_{\\text{pe}}$)",
+          "reveal": "$$x_{\\text{ke}} = \\frac{V^2}{2}, \\qquad x_{\\text{pe}} = gz$$ Both are $100\\%$ convertible to shaft work. In SI, divide $V^2/2$ (in $\\text{m}^2/\\text{s}^2$) by $1000$ to obtain $\\text{kJ/kg}$."
+        },
+        {
+          "id": "EX1F2",
+          "type": "recall",
+          "ask": "Available energy (exergy of heat transfer $X_{\\text{heat}}$) and unavailable energy ($Q_{\\text{unavail}}$) for heat $Q$ at constant temperature $T$",
+          "reveal": "$$X_{\\text{heat}} = Q_{\\text{avail}} = \\left(1 - \\frac{T_0}{T}\\right)Q, \\qquad Q_{\\text{unavail}} = \\frac{T_0}{T}Q = T_0 \\Delta S$$ with $T$ and $T_0$ in absolute units ($\\text{K}$ or ${}^\\circ\\text{R}$)."
+        },
+        {
+          "id": "EX1F3",
+          "type": "recall",
+          "ask": "Surroundings work ($W_{\\text{surr}}$) and useful work ($W_u$) for a moving-boundary closed system",
+          "reveal": "$$W_{\\text{surr}} = P_0(V_2 - V_1), \\qquad W_u = W - W_{\\text{surr}} = W - P_0(V_2 - V_1)$$ For rigid tanks, cyclic devices, and steady-flow devices, $W_{\\text{surr}} = 0$ and $W_u = W$."
+        },
+        {
+          "id": "EX1F4",
+          "type": "recall",
+          "ask": "Irreversibility ($I = X_{\\text{destroyed}}$) in terms of reversible work, useful work, and the Gouy-Stodola theorem",
+          "reveal": "$$I = X_{\\text{destroyed}} = W_{\\text{rev,out}} - W_{u,\\text{out}} = W_{u,\\text{in}} - W_{\\text{rev,in}} = T_0 S_{\\text{gen}} \\ge 0$$ In rate form: $\\dot{I} = \\dot{X}_{\\text{destroyed}} = T_0 \\dot{S}_{\\text{gen}}$."
+        },
+        {
+          "id": "EX1F5",
+          "type": "recall",
+          "ask": "Universal definition of Second-Law efficiency ($\\eta_{II}$)",
+          "reveal": "$$\\eta_{II} = \\frac{\\text{Exergy recovered}}{\\text{Exergy expended}} = 1 - \\frac{X_{\\text{destroyed}}}{X_{\\text{expended}}}$$ with $0 \\le \\eta_{II} \\le 1$ ($0\\%$ to $100\\%$)."
+        },
+        {
+          "id": "EX1F6",
+          "type": "recall",
+          "ask": "Second-Law efficiency ($\\eta_{II}$) of a heat engine, refrigerator/heat pump, and electric resistance heater",
+          "reveal": "$$\\eta_{II,\\text{HE}} = \\frac{\\eta_{\\text{th}}}{\\eta_{\\text{th,rev}}}, \\qquad \\eta_{II,R/\\text{HP}} = \\frac{\\text{COP}}{\\text{COP}_{\\text{rev}}}, \\qquad \\eta_{II,\\text{heater}} = \\frac{1}{\\text{COP}_{\\text{HP,rev}}} = 1 - \\frac{T_0}{T_H}$$"
+        },
+        {
+          "id": "EX1F7",
+          "type": "recall",
+          "ask": "Second-Law efficiency ($\\eta_{II}$) of an adiabatic turbine, adiabatic compressor/pump, and adiabatic heat exchanger",
+          "reveal": "$$\\eta_{II,\\text{turb}} = \\frac{w_{\\text{out}}}{\\psi_1 - \\psi_2}, \\qquad \\eta_{II,\\text{comp}} = \\frac{\\psi_2 - \\psi_1}{w_{\\text{in}}}, \\qquad \\eta_{II,\\text{HX}} = \\frac{\\dot{m}_c(\\psi_4 - \\psi_3)}{\\dot{m}_h(\\psi_1 - \\psi_2)}$$ (neglecting $\\Delta\\text{ke}$ and $\\Delta\\text{pe}$, with $T_{\\text{cold}} \\ge T_0$ for the heat exchanger)."
+        },
+        {
+          "id": "EX1F8",
+          "type": "recall",
+          "ask": "Specific nonflow (closed-system) exergy ($\\phi$) and its change between states 1 and 2 ($\\Delta\\phi$)",
+          "reveal": "$$\\phi = (u - u_0) + P_0(v - v_0) - T_0(s - s_0) + \\frac{V^2}{2} + gz \\ge 0$$ $$\\Delta\\phi = (u_2 - u_1) + P_0(v_2 - v_1) - T_0(s_2 - s_1) + \\frac{V_2^2 - V_1^2}{2} + g(z_2 - z_1)$$"
+        },
+        {
+          "id": "EX1F9",
+          "type": "recall",
+          "ask": "Specific flow (stream) exergy ($\\psi$), its change ($\\Delta\\psi$), and its relation to nonflow exergy ($\\phi$)",
+          "reveal": "$$\\psi = \\phi + (P - P_0)v = (h - h_0) - T_0(s - s_0) + \\frac{V^2}{2} + gz$$ $$\\Delta\\psi = (h_2 - h_1) - T_0(s_2 - s_1) + \\frac{V_2^2 - V_1^2}{2} + g(z_2 - z_1)$$"
+        },
+        {
+          "id": "EX1F10",
+          "type": "recall",
+          "ask": "Closed-form nonflow exergy ($\\phi$) for an incompressible solid/liquid and for an isothermal ideal gas at $T = T_0$",
+          "reveal": "Incompressible solid or liquid: $$\\phi = c\\left(T - T_0 - T_0\\ln\\frac{T}{T_0}\\right)$$ Isothermal ideal gas at $T = T_0$: $$\\phi = R T_0\\left(\\ln\\frac{P}{P_0} + \\frac{P_0}{P} - 1\\right)$$"
+        },
+        {
+          "id": "EX1F11",
+          "type": "recall",
+          "ask": "General closed-system exergy balance (finite process form)",
+          "reveal": "$$\\sum\\left(1 - \\frac{T_0}{T_k}\\right)Q_k - \\left[W - P_0(V_2 - V_1)\\right] - X_{\\text{destroyed}} = X_2 - X_1$$ With an extended boundary at $T_0$, heat loss to the environment has $X_{\\text{heat,env}} = 0$."
+        },
+        {
+          "id": "EX1F12",
+          "type": "recall",
+          "ask": "Steady-flow control-volume exergy balance and unsteady-flow rigid-tank charging balance",
+          "reveal": "Steady flow: $$\\sum\\left(1 - \\frac{T_0}{T_k}\\right)\\dot{Q}_k - \\dot{W} + \\sum_{\\text{in}}\\dot{m}\\psi - \\sum_{\\text{out}}\\dot{m}\\psi - \\dot{X}_{\\text{destroyed}} = 0$$ Unsteady rigid-tank charging/discharging: $$\\sum\\left(1 - \\frac{T_0}{T_k}\\right)Q_k - W + \\sum_{\\text{in}}m_i\\psi_i - \\sum_{\\text{out}}m_e\\psi_e - X_{\\text{destroyed}} = (m_2\\phi_2 - m_1\\phi_1)_{\\text{CV}}$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "EX1P1",
+          "type": "numeric",
+          "vars": {
+            "D": {
+              "min": 8,
+              "max": 24,
+              "step": 2
+            },
+            "V": {
+              "min": 6,
+              "max": 16,
+              "step": 0.5
+            },
+            "rho": {
+              "pick": [
+                1.16,
+                1.18,
+                1.2,
+                1.22
+              ]
+            },
+            "eta_pct": {
+              "min": 25,
+              "max": 45,
+              "step": 5
+            }
+          },
+          "calc": {
+            "x_ke": "(V^2)/(2*1000)",
+            "A": "pi*(D^2)/4",
+            "mdot": "rho*A*V",
+            "Wmax": "mdot*x_ke",
+            "Wact": "(eta_pct/100)*Wmax"
+          },
+          "ensure": [
+            "Wmax > 5",
+            "Wmax < 1500",
+            "Wact > 1"
+          ],
+          "stem": "A wind turbine with a {{D}}-m-diameter rotor operates where wind blows steadily at {{V}} m/s. Ambient air density is $\\rho = {{rho:2}}$ $\\text{kg/m}^3$ at the dead state $(T_0, P_0)$, and the turbine-generator conversion efficiency is {{eta_pct}}\\%.",
+          "parts": [
+            {
+              "ask": "Find the specific kinetic exergy of the wind $x_{\\text{ke}}$ (in kJ/kg) and the maximum available wind power $\\dot{W}_{\\text{max}}$ (in kW).",
+              "hint": "$x_{\\text{ke}} = V^2 / (2 \\times 1000)$, $A = \\pi D^2 / 4$, $\\dot{m} = \\rho A V$, and $\\dot{W}_{\\text{max}} = \\dot{m} x_{\\text{ke}}$.",
+              "work": "$x_{\\text{ke}} = {{V}}^2 / 2000 = {{x_ke:4}}\\text{ kJ/kg}$; $A = \\pi({{D}})^2/4 = {{A:2}}\\text{ m}^2$; $\\dot{m} = ({{rho:2}})({{A:2}})({{V}}) = {{mdot:1}}\\text{ kg/s}$; $\\dot{W}_{\\text{max}} = ({{mdot:1}})({{x_ke:4}}) = {{Wmax:1}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "x_ke",
+                  "value": "x_ke",
+                  "unit": "kJ/kg",
+                  "dp": 4
+                },
+                {
+                  "label": "Wdot_max",
+                  "value": "Wmax",
+                  "unit": "kW",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the actual electric power output $\\dot{W}_{\\text{actual}}$ (in kW).",
+              "hint": "$\\dot{W}_{\\text{actual}} = \\eta \\dot{W}_{\\text{max}}$.",
+              "work": "$\\dot{W}_{\\text{actual}} = ({{eta_pct}}/100)({{Wmax:1}}) = {{Wact:1}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "Wdot_actual",
+                  "value": "Wact",
+                  "unit": "kW",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EX1P2",
+          "type": "numeric",
+          "vars": {
+            "TH": {
+              "min": 1400,
+              "max": 2800,
+              "step": 100
+            },
+            "Qdot": {
+              "min": 1500,
+              "max": 5000,
+              "step": 250
+            },
+            "T0_F": {
+              "pick": [
+                60,
+                68,
+                70,
+                77,
+                80,
+                85
+              ]
+            }
+          },
+          "calc": {
+            "T0": "T0_F + 460",
+            "eta_carnot": "1 - T0/TH",
+            "Xdot_heat": "eta_carnot*Qdot",
+            "Qdot_unavail": "Qdot - Xdot_heat"
+          },
+          "ensure": [
+            "TH > T0 + 200",
+            "Xdot_heat > 100",
+            "Qdot_unavail > 50"
+          ],
+          "stem": "A large industrial furnace transfers heat at a constant temperature of {{TH}} ${}^\\circ\\text{R}$ at a steady rate of {{Qdot}} Btu/s. The ambient environment is at {{T0_F}} ${}^\\circ\\text{F}$ (use $T({}^\\circ\\text{R}) = T({}^\\circ\\text{F}) + 460$).",
+          "parts": [
+            {
+              "ask": "Find the rate of exergy flow (available energy rate $\\dot{X}_{\\text{heat}}$) in Btu/s.",
+              "hint": "$\\dot{X}_{\\text{heat}} = (1 - T_0/T_H)\\dot{Q}$ with absolute temperatures in ${}^\\circ\\text{R}$.",
+              "work": "$T_0 = {{T0_F}} + 460 = {{T0}}\\ {}^\\circ\\text{R}$; $\\dot{X}_{\\text{heat}} = (1 - {{T0}}/{{TH}})({{Qdot}}) = {{Xdot_heat:1}}\\text{ Btu/s}$.",
+              "answers": [
+                {
+                  "label": "Xdot_heat",
+                  "value": "Xdot_heat",
+                  "unit": "Btu/s",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the unavailable energy rate $\\dot{Q}_{\\text{unavail}}$ in Btu/s.",
+              "hint": "$\\dot{Q}_{\\text{unavail}} = (T_0/T_H)\\dot{Q} = \\dot{Q} - \\dot{X}_{\\text{heat}}$.",
+              "work": "$\\dot{Q}_{\\text{unavail}} = {{Qdot}} - {{Xdot_heat:1}} = {{Qdot_unavail:1}}\\text{ Btu/s}$.",
+              "answers": [
+                {
+                  "label": "Qdot_unavail",
+                  "value": "Qdot_unavail",
+                  "unit": "Btu/s",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EX1P3",
+          "type": "numeric",
+          "vars": {
+            "TH": {
+              "min": 800,
+              "max": 1600,
+              "step": 100
+            },
+            "T0": {
+              "pick": [
+                280,
+                290,
+                298,
+                300,
+                310
+              ]
+            },
+            "Qdot_in": {
+              "min": 300,
+              "max": 1000,
+              "step": 50
+            },
+            "frac": {
+              "min": 0.34,
+              "max": 0.78,
+              "step": 0.02
+            }
+          },
+          "calc": {
+            "eta_rev": "1 - T0/TH",
+            "Wdot_rev": "eta_rev*Qdot_in",
+            "Wdot_out": "round(frac*Wdot_rev, 1)",
+            "Idot": "Wdot_rev - Wdot_out",
+            "eta_th_pct": "(Wdot_out/Qdot_in)*100",
+            "eta_II_pct": "(Wdot_out/Wdot_rev)*100"
+          },
+          "ensure": [
+            "TH > T0 + 300",
+            "Wdot_out > 20",
+            "Idot > 10",
+            "eta_II_pct > 25",
+            "eta_II_pct < 90"
+          ],
+          "stem": "A steady-state heat engine receives heat at $\\dot{Q}_{\\text{in}} = {{Qdot_in}}$ kW from a source at {{TH}} K and rejects waste heat to a sink at {{T0}} K. Its measured net power output is {{Wdot_out:1}} kW.",
+          "parts": [
+            {
+              "ask": "Find the reversible power output $\\dot{W}_{\\text{rev,out}}$ and the rate of irreversibility $\\dot{I}$ (both in kW).",
+              "hint": "$\\dot{W}_{\\text{rev,out}} = (1 - T_0/T_H)\\dot{Q}_{\\text{in}}$ and $\\dot{I} = \\dot{W}_{\\text{rev,out}} - \\dot{W}_{\\text{out}}$.",
+              "work": "$\\dot{W}_{\\text{rev,out}} = (1 - {{T0}}/{{TH}})({{Qdot_in}}) = {{Wdot_rev:1}}\\text{ kW}$; $\\dot{I} = {{Wdot_rev:1}} - {{Wdot_out:1}} = {{Idot:1}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "Wdot_rev",
+                  "value": "Wdot_rev",
+                  "unit": "kW",
+                  "dp": 1
+                },
+                {
+                  "label": "Idot",
+                  "value": "Idot",
+                  "unit": "kW",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the First-Law thermal efficiency $\\eta_{\\text{th}}$ and Second-Law efficiency $\\eta_{II}$ (both in \\%).",
+              "hint": "$\\eta_{\\text{th}} = \\dot{W}_{\\text{out}}/\\dot{Q}_{\\text{in}}$ and $\\eta_{II} = \\dot{W}_{\\text{out}}/\\dot{W}_{\\text{rev,out}}$.",
+              "work": "$\\eta_{\\text{th}} = ({{Wdot_out:1}}/{{Qdot_in}})\\times 100 = {{eta_th_pct:1}}\\%$; $\\eta_{II} = ({{Wdot_out:1}}/{{Wdot_rev:1}})\\times 100 = {{eta_II_pct:1}}\\%$.",
+              "answers": [
+                {
+                  "label": "eta_th",
+                  "value": "eta_th_pct",
+                  "unit": "%",
+                  "dp": 1
+                },
+                {
+                  "label": "eta_II",
+                  "value": "eta_II_pct",
+                  "unit": "%",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EX1P4",
+          "type": "numeric",
+          "vars": {
+            "TH_C": {
+              "min": 18,
+              "max": 26,
+              "step": 1
+            },
+            "T0_C": {
+              "min": -5,
+              "max": 14,
+              "step": 1
+            },
+            "COP_HP": {
+              "min": 2.4,
+              "max": 4.2,
+              "step": 0.2
+            }
+          },
+          "calc": {
+            "TH": "TH_C + 273",
+            "T0": "T0_C + 273",
+            "COP_rev": "1/(1 - T0/TH)",
+            "eta_II_heater_pct": "(1/COP_rev)*100",
+            "eta_II_HP_pct": "(COP_HP/COP_rev)*100"
+          },
+          "ensure": [
+            "TH_C - T0_C >= 8",
+            "COP_rev > COP_HP + 1",
+            "eta_II_HP_pct < 90"
+          ],
+          "stem": "An indoor space is maintained at {{TH_C}} ${}^\\circ\\text{C}$ when the outdoor air is at {{T0_C}} ${}^\\circ\\text{C}$ (use $T(\\text{K}) = T({}^\\circ\\text{C}) + 273$). Compare an electric resistance heater ($\\text{COP} = 1.0$) with a heat pump having $\\text{COP}_{\\text{HP}} = {{COP_HP:1}}$.",
+          "parts": [
+            {
+              "ask": "Find the reversible heat pump coefficient of performance $\\text{COP}_{\\text{HP,rev}}$.",
+              "hint": "$\\text{COP}_{\\text{HP,rev}} = 1 / (1 - T_0/T_H)$ with $T_0, T_H$ in K.",
+              "work": "$T_H = {{TH}}\\text{ K}$, $T_0 = {{T0}}\\text{ K}$; $\\text{COP}_{\\text{HP,rev}} = 1/(1 - {{T0}}/{{TH}}) = {{COP_rev:2}}$.",
+              "answers": [
+                {
+                  "label": "COP_HP,rev",
+                  "value": "COP_rev",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the Second-Law efficiency of the electric heater $\\eta_{II,\\text{heater}}$ and of the heat pump $\\eta_{II,\\text{HP}}$ (both in \\%).",
+              "hint": "$\\eta_{II} = \\text{COP} / \\text{COP}_{\\text{HP,rev}}$.",
+              "work": "$\\eta_{II,\\text{heater}} = (1.0/{{COP_rev:2}})\\times 100 = {{eta_II_heater_pct:2}}\\%$; $\\eta_{II,\\text{HP}} = ({{COP_HP:1}}/{{COP_rev:2}})\\times 100 = {{eta_II_HP_pct:1}}\\%$.",
+              "answers": [
+                {
+                  "label": "eta_II,heater",
+                  "value": "eta_II_heater_pct",
+                  "unit": "%",
+                  "dp": 2
+                },
+                {
+                  "label": "eta_II,HP",
+                  "value": "eta_II_HP_pct",
+                  "unit": "%",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EX1P5",
+          "type": "numeric",
+          "vars": {
+            "Vol": {
+              "min": 50,
+              "max": 300,
+              "step": 25
+            },
+            "P1_MPa": {
+              "min": 0.5,
+              "max": 2.0,
+              "step": 0.1
+            },
+            "T0": {
+              "pick": [
+                290,
+                295,
+                298,
+                300,
+                305
+              ]
+            },
+            "P0": {
+              "pick": [
+                95,
+                100,
+                101.325
+              ]
+            }
+          },
+          "calc": {
+            "R": "0.287",
+            "P1": "P1_MPa*1000",
+            "m1": "P1*Vol/(R*T0)",
+            "phi1": "R*T0*(ln(P1/P0) + P0/P1 - 1)",
+            "X1_MJ": "m1*phi1/1000"
+          },
+          "ensure": [
+            "P1 > P0*2",
+            "phi1 > 20",
+            "X1_MJ > 5"
+          ],
+          "stem": "A {{Vol}}-$\\text{m}^3$ rigid tank holds compressed air ($R = 0.287$ kJ/(kg$\\cdot$K)) at {{P1_MPa:1}} MPa and {{T0}} K. The surrounding environment is at $P_0 = {{P0}}$ kPa and $T_0 = {{T0}}$ K.",
+          "parts": [
+            {
+              "ask": "Find the air mass $m_1$ (in kg) and the specific nonflow exergy $\\phi_1$ (in kJ/kg).",
+              "hint": "$m_1 = P_1 V / (R T_0)$ and for an isothermal ideal gas at $T = T_0$, $\\phi_1 = R T_0 [\\ln(P_1/P_0) + P_0/P_1 - 1]$.",
+              "work": "$m_1 = ({{P1:0}})({{Vol}})/[(0.287)({{T0}})] = {{m1:1}}\\text{ kg}$; $\\phi_1 = (0.287)({{T0}})[\\ln({{P1:0}}/{{P0}}) + {{P0}}/{{P1:0}} - 1] = {{phi1:2}}\\text{ kJ/kg}$.",
+              "answers": [
+                {
+                  "label": "m_1",
+                  "value": "m1",
+                  "unit": "kg",
+                  "dp": 1
+                },
+                {
+                  "label": "phi_1",
+                  "value": "phi1",
+                  "unit": "kJ/kg",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the total maximum useful work obtainable $X_1$ (in MJ), which also equals the minimum reversible work to charge the tank from the dead state.",
+              "hint": "$X_1 = m_1 \\phi_1 / 1000$.",
+              "work": "$X_1 = ({{m1:1}})({{phi1:2}})/1000 = {{X1_MJ:1}}\\text{ MJ}$.",
+              "answers": [
+                {
+                  "label": "X_1",
+                  "value": "X1_MJ",
+                  "unit": "MJ",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EX1P6",
+          "type": "numeric",
+          "vars": {
+            "Qdot": {
+              "min": 600,
+              "max": 2400,
+              "step": 100
+            },
+            "Troom_C": {
+              "min": 22,
+              "max": 30,
+              "step": 1
+            },
+            "Tin_C": {
+              "min": 16,
+              "max": 24,
+              "step": 1
+            },
+            "Tout_C": {
+              "min": 2,
+              "max": 10,
+              "step": 1
+            },
+            "T0_C": {
+              "min": -4,
+              "max": 4,
+              "step": 1
+            }
+          },
+          "calc": {
+            "Troom": "Troom_C + 273",
+            "Tin": "Tin_C + 273",
+            "Tout": "Tout_C + 273",
+            "T0": "T0_C + 273",
+            "Xdest_wall": "Qdot*(1 - T0/Tin) - Qdot*(1 - T0/Tout)",
+            "Xdest_total": "Qdot*(1 - T0/Troom)"
+          },
+          "ensure": [
+            "Troom_C - Tin_C >= 3",
+            "Tin_C - Tout_C >= 8",
+            "Tout_C - T0_C >= 3",
+            "Xdest_wall > 5",
+            "Xdest_total > Xdest_wall + 5"
+          ],
+          "stem": "Steady heat transfers at $\\dot{Q} = {{Qdot}}$ W through a brick wall separating a heated room at {{Troom_C}} ${}^\\circ\\text{C}$ from outdoor air at {{T0_C}} ${}^\\circ\\text{C}$. The inner and outer wall surface temperatures are {{Tin_C}} ${}^\\circ\\text{C}$ and {{Tout_C}} ${}^\\circ\\text{C}$ (use $T(\\text{K}) = T({}^\\circ\\text{C}) + 273$).",
+          "parts": [
+            {
+              "ask": "Find the rate of exergy destruction within the wall itself $\\dot{X}_{\\text{destroyed,wall}}$ (in W).",
+              "hint": "$\\dot{X}_{\\text{destroyed,wall}} = \\dot{Q}(1 - T_0/T_{\\text{in}}) - \\dot{Q}(1 - T_0/T_{\\text{out}})$.",
+              "work": "$\\dot{X}_{\\text{destroyed,wall}} = {{Qdot}}(1 - {{T0}}/{{Tin}}) - {{Qdot}}(1 - {{T0}}/{{Tout}}) = {{Xdest_wall:1}}\\text{ W}$.",
+              "answers": [
+                {
+                  "label": "Xdot_dest,wall",
+                  "value": "Xdest_wall",
+                  "unit": "W",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the total rate of exergy destruction $\\dot{X}_{\\text{destroyed,total}}$ for the extended system from room air to outdoor air (in W).",
+              "hint": "At the outer boundary $T_0$, $X_{\\text{heat,out}} = 0$, so $\\dot{X}_{\\text{destroyed,total}} = \\dot{Q}(1 - T_0/T_{\\text{room}})$.",
+              "work": "$\\dot{X}_{\\text{destroyed,total}} = {{Qdot}}(1 - {{T0}}/{{Troom}}) = {{Xdest_total:1}}\\text{ W}$.",
+              "answers": [
+                {
+                  "label": "Xdot_dest,total",
+                  "value": "Xdest_total",
+                  "unit": "W",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EX1P7",
+          "type": "numeric",
+          "vars": {
+            "m": {
+              "min": 1.5,
+              "max": 6.0,
+              "step": 0.5
+            },
+            "T1_F": {
+              "pick": [
+                60,
+                65,
+                70,
+                75,
+                80
+              ]
+            },
+            "dT_F": {
+              "min": 40,
+              "max": 120,
+              "step": 10
+            }
+          },
+          "calc": {
+            "cv": "0.172",
+            "T1": "T1_F + 460",
+            "T0": "T1",
+            "T2_F": "T1_F + dT_F",
+            "T2": "T2_F + 460",
+            "Sgen": "m*cv*ln(T2/T1)",
+            "Xdest": "T0*Sgen",
+            "Wpw": "m*cv*(T2 - T1)",
+            "Wrev_in": "Wpw - Xdest",
+            "eta_II_pct": "(Wrev_in/Wpw)*100"
+          },
+          "ensure": [
+            "Xdest > 5",
+            "Wrev_in > 0.3",
+            "eta_II_pct > 2",
+            "eta_II_pct < 30"
+          ],
+          "stem": "An insulated rigid tank contains {{m:1}} lbm of air ($c_v = 0.172$ Btu/(lbm$\\cdot{}^\\circ\\text{R}$)) initially at {{T1_F}} ${}^\\circ\\text{F}$, equal to the surrounding temperature $T_0 = {{T1_F}}$ ${}^\\circ\\text{F}$. A paddle wheel stirs the air until its temperature rises to {{T2_F}} ${}^\\circ\\text{F}$ (use $T({}^\\circ\\text{R}) = T({}^\\circ\\text{F}) + 460$).",
+          "parts": [
+            {
+              "ask": "Find the exergy destroyed $X_{\\text{destroyed}}$ (in Btu).",
+              "hint": "Adiabatic rigid tank: $S_{\\text{gen}} = \\Delta S_{\\text{air}} = m c_v \\ln(T_2/T_1)$ and $X_{\\text{destroyed}} = T_0 S_{\\text{gen}}$.",
+              "work": "$T_1 = T_0 = {{T1}}\\ {}^\\circ\\text{R}$, $T_2 = {{T2}}\\ {}^\\circ\\text{R}$; $S_{\\text{gen}} = ({{m:1}})(0.172)\\ln({{T2}}/{{T1}}) = {{Sgen:4}}\\text{ Btu}/{}^\\circ\\text{R}$; $X_{\\text{destroyed}} = ({{T0}})({{Sgen:4}}) = {{Xdest:2}}\\text{ Btu}$.",
+              "answers": [
+                {
+                  "label": "X_dest",
+                  "value": "Xdest",
+                  "unit": "Btu",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the minimum reversible work input $W_{\\text{rev,in}}$ (in Btu) and the Second-Law efficiency $\\eta_{II}$ (in \\%).",
+              "hint": "$W_{\\text{pw,in}} = \\Delta U = m c_v (T_2 - T_1)$, $W_{\\text{rev,in}} = W_{\\text{pw,in}} - X_{\\text{destroyed}}$, and $\\eta_{II} = W_{\\text{rev,in}} / W_{\\text{pw,in}}$.",
+              "work": "$W_{\\text{pw,in}} = ({{m:1}})(0.172)({{T2_F}} - {{T1_F}}) = {{Wpw:2}}\\text{ Btu}$; $W_{\\text{rev,in}} = {{Wpw:2}} - {{Xdest:2}} = {{Wrev_in:2}}\\text{ Btu}$; $\\eta_{II} = ({{Wrev_in:2}}/{{Wpw:2}})\\times 100 = {{eta_II_pct:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "W_rev,in",
+                  "value": "Wrev_in",
+                  "unit": "Btu",
+                  "dp": 2
+                },
+                {
+                  "label": "eta_II",
+                  "value": "eta_II_pct",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EX1P8",
+          "type": "numeric",
+          "vars": {
+            "mdot": {
+              "min": 4,
+              "max": 14,
+              "step": 1
+            },
+            "h1": {
+              "min": 3200,
+              "max": 3500,
+              "step": 25
+            },
+            "dh": {
+              "min": 450,
+              "max": 700,
+              "step": 25
+            },
+            "s1": {
+              "min": 6.8,
+              "max": 7.2,
+              "step": 0.05
+            },
+            "ds": {
+              "min": 0.12,
+              "max": 0.35,
+              "step": 0.02
+            },
+            "Qout": {
+              "min": 100,
+              "max": 450,
+              "step": 50
+            },
+            "T0": {
+              "pick": [
+                293,
+                298,
+                300
+              ]
+            }
+          },
+          "calc": {
+            "h2": "h1 - dh",
+            "s2": "s1 + ds",
+            "dpsi": "(h2 - h1) - T0*(s2 - s1)",
+            "Wout": "mdot*(h1 - h2) - Qout",
+            "Wrev": "mdot*(-dpsi)",
+            "Xdest": "Wrev - Wout",
+            "eta_II_pct": "(Wout/Wrev)*100"
+          },
+          "ensure": [
+            "dpsi < -300",
+            "Wout > 1000",
+            "Xdest > 100",
+            "eta_II_pct > 65",
+            "eta_II_pct < 96"
+          ],
+          "stem": "Steam enters a steady-flow turbine at $\\dot{m} = {{mdot}}$ kg/s with $h_1 = {{h1:1}}$ kJ/kg, $s_1 = {{s1:2}}$ kJ/(kg$\\cdot$K) and exits with $h_2 = {{h2:1}}$ kJ/kg, $s_2 = {{s2:2}}$ kJ/(kg$\\cdot$K). The turbine loses heat at $\\dot{Q}_{\\text{out}} = {{Qout}}$ kW to ambient air at $T_0 = {{T0}}$ K. Neglect kinetic and potential energy changes.",
+          "parts": [
+            {
+              "ask": "Find the specific flow exergy change $\\Delta\\psi = \\psi_2 - \\psi_1$ (in kJ/kg; include the sign).",
+              "hint": "$\\Delta\\psi = (h_2 - h_1) - T_0(s_2 - s_1)$.",
+              "work": "$\\Delta\\psi = ({{h2:1}} - {{h1:1}}) - ({{T0}})({{s2:2}} - {{s1:2}}) = {{dpsi:2}}\\text{ kJ/kg}$.",
+              "answers": [
+                {
+                  "label": "Delta_psi",
+                  "value": "dpsi",
+                  "unit": "kJ/kg",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the actual power output $\\dot{W}_{\\text{out}}$ and the reversible power output $\\dot{W}_{\\text{rev,out}}$ (both in kW).",
+              "hint": "$\\dot{W}_{\\text{out}} = \\dot{m}(h_1 - h_2) - \\dot{Q}_{\\text{out}}$ and $\\dot{W}_{\\text{rev,out}} = \\dot{m}(\\psi_1 - \\psi_2) = -\\dot{m}\\Delta\\psi$.",
+              "work": "$\\dot{W}_{\\text{out}} = ({{mdot}})({{h1:1}} - {{h2:1}}) - {{Qout}} = {{Wout:1}}\\text{ kW}$; $\\dot{W}_{\\text{rev,out}} = ({{mdot}})(-({{dpsi:2}})) = {{Wrev:1}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "Wdot_out",
+                  "value": "Wout",
+                  "unit": "kW",
+                  "dp": 1
+                },
+                {
+                  "label": "Wdot_rev",
+                  "value": "Wrev",
+                  "unit": "kW",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the rate of exergy destruction $\\dot{X}_{\\text{destroyed}}$ (in kW) and the Second-Law efficiency $\\eta_{II}$ (in \\%).",
+              "hint": "$\\dot{X}_{\\text{destroyed}} = \\dot{W}_{\\text{rev,out}} - \\dot{W}_{\\text{out}}$ and $\\eta_{II} = \\dot{W}_{\\text{out}} / \\dot{W}_{\\text{rev,out}}$.",
+              "work": "$\\dot{X}_{\\text{destroyed}} = {{Wrev:1}} - {{Wout:1}} = {{Xdest:1}}\\text{ kW}$; $\\eta_{II} = ({{Wout:1}}/{{Wrev:1}})\\times 100 = {{eta_II_pct:1}}\\%$.",
+              "answers": [
+                {
+                  "label": "Xdot_dest",
+                  "value": "Xdest",
+                  "unit": "kW",
+                  "dp": 1
+                },
+                {
+                  "label": "eta_II",
+                  "value": "eta_II_pct",
+                  "unit": "%",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "EX1T1",
+          "type": "recall",
+          "ask": "Exergy (availability)",
+          "reveal": "The maximum useful shaft work obtainable as a system or energy stream comes into complete equilibrium with its ambient environment. It is a combination property of both the system state and $(T_0, P_0)$."
+        },
+        {
+          "id": "EX1T2",
+          "type": "recall",
+          "ask": "Dead state",
+          "reveal": "The state where a system is in thermal, mechanical, and chemical equilibrium with its environment ($T = T_0$, $P = P_0$, $V = 0$, $z = 0$), where exergy is identically zero. Standard default: $25{}^\\circ\\text{C}$ ($298.15\\ \\text{K}$) and $101.325\\ \\text{kPa}$ ($14.7\\ \\text{psia}$)."
+        },
+        {
+          "id": "EX1T3",
+          "type": "recall",
+          "ask": "Environment vs. immediate surroundings",
+          "reveal": "The environment is the large, undisturbed region outside the system whose intensive properties $(T_0, P_0)$ stay constant; the immediate surroundings are the local region affected by the process (such as the warm air boundary layer outside a hot pipe)."
+        },
+        {
+          "id": "EX1T4",
+          "type": "recall",
+          "ask": "Available energy vs. unavailable energy (Sta. Maria convention)",
+          "reveal": "Available energy is the fraction $(1 - T_0/T_H)Q$ of heat at $T_H$ convertible to work by a reversible engine; unavailable energy is the remainder $(T_0/T_H)Q = T_0\\Delta S$ that must be rejected to $T_0$."
+        },
+        {
+          "id": "EX1T5",
+          "type": "recall",
+          "ask": "Surroundings work ($W_{\\text{surr}}$) and useful work ($W_u$)",
+          "reveal": "Surroundings work $W_{\\text{surr}} = P_0(V_2 - V_1)$ is boundary work spent displacing the atmosphere; useful work $W_u = W - W_{\\text{surr}}$ is the portion actually delivered to or supplied by an external load."
+        },
+        {
+          "id": "EX1T6",
+          "type": "recall",
+          "ask": "Reversible work ($W_{\\text{rev}}$)",
+          "reveal": "The maximum useful work output (or minimum useful work input) as a system moves between two specified states 1 and 2 while exchanging heat only with the environment at $T_0$. When state 2 is the dead state, $W_{\\text{rev}} = X_1$."
+        },
+        {
+          "id": "EX1T7",
+          "type": "recall",
+          "ask": "Irreversibility ($I$) or exergy destroyed ($X_{\\text{destroyed}}$)",
+          "reveal": "The wasted work potential caused by internal or external irreversibilities, equal to the gap between reversible work and actual useful work ($I = T_0 S_{\\text{gen}} \\ge 0$)."
+        },
+        {
+          "id": "EX1T8",
+          "type": "recall",
+          "ask": "Second-Law efficiency ($\\eta_{II}$)",
+          "reveal": "Also called exergy efficiency or effectiveness: the ratio of exergy recovered to exergy expended ($0 \\le \\eta_{II} \\le 1$), measuring how close an actual device comes to reversible operation under the same boundary conditions."
+        },
+        {
+          "id": "EX1T9",
+          "type": "recall",
+          "ask": "Nonflow exergy ($\\phi$) vs. flow (stream) exergy ($\\psi$)",
+          "reveal": "Nonflow exergy $\\phi$ is the work potential per unit mass of a closed fixed mass ($\\phi \\ge 0$); flow exergy $\\psi = \\phi + (P - P_0)v$ adds net useful flow work for a stream crossing a control-volume boundary and can be negative when $P < P_0$."
+        },
+        {
+          "id": "EX1T10",
+          "type": "recall",
+          "ask": "Decrease of Exergy Principle and Gouy-Stodola theorem",
+          "reveal": "The Decrease of Exergy Principle states that the exergy of an isolated system always decreases or stays constant ($\\Delta X_{\\text{isolated}} \\le 0$); the Gouy-Stodola theorem quantifies the loss directly as $X_{\\text{destroyed}} = T_0 S_{\\text{gen}}$."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "EX1C1",
+          "type": "recall",
+          "ask": "Why is exergy called a combination property rather than a property of the system alone?",
+          "reveal": "Exergy depends on both the system's state $(u, v, s, V, z)$ and the specified environment dead state $(T_0, P_0)$. Changing the ambient temperature $T_0$ changes the exergy of the exact same steam tank, even though the tank itself did not change."
+        },
+        {
+          "id": "EX1C2",
+          "type": "recall",
+          "ask": "Why is nonflow exergy $\\phi$ always non-negative, while flow exergy $\\psi$ can be negative?",
+          "reveal": "Any closed mass departing from $(T_0, P_0)$ (even colder than $T_0$ or under vacuum) can drive a reversible engine or atmospheric piston to yield positive work, so $\\phi \\ge 0$. Flow exergy adds net flow work $(P - P_0)v$, which is negative when $P < P_0$ and can make $\\psi < 0$."
+        },
+        {
+          "id": "EX1C3",
+          "type": "recall",
+          "ask": "For an adiabatic steam turbine, is Second-Law efficiency $\\eta_{II}$ greater than, equal to, or less than its isentropic efficiency $\\eta_T$, and why?",
+          "reveal": "Greater than $\\eta_T$. Isentropic efficiency benchmarks against isentropic exit state $2s$, whereas $\\eta_{II}$ benchmarks against reversible work between actual states $1$ and $2a$; because friction reheats the exhaust ($h_{2a} > h_{2s}$), part of the unextracted energy remains as usable exit exergy."
+        },
+        {
+          "id": "EX1C4",
+          "type": "recall",
+          "ask": "When heat is removed from a freezer kept below ambient temperature ($T < T_0$), in which direction does exergy transfer by heat flow?",
+          "reveal": "Opposite to the heat flow (into the freezer). Because $1 - T_0/T < 0$ when $T < T_0$, removing heat moves the cold space farther from the dead state and increases its work potential."
+        },
+        {
+          "id": "EX1C5",
+          "type": "recall",
+          "ask": "Why does an electric resistance space heater with $100\\%$ First-Law efficiency have a very low Second-Law efficiency?",
+          "reveal": "It converts pure work potential (electricity) directly into low-temperature room heat whose Carnot work potential is only $(1 - T_0/T_H)$, destroying over $90\\%$ of the supplied exergy."
+        },
+        {
+          "id": "EX1C6",
+          "type": "recall",
+          "ask": "Does a reversible heat engine rejecting waste heat $Q_L$ to the environment have positive irreversibility $I$?",
+          "reveal": "No, $I = 0$. Waste heat $Q_L = (T_0/T_H)Q_H$ is unavailable energy required by the Second Law even in reversible operation; irreversibility is only the extra work lost below $W_{\\text{rev}}$ ($I = T_0 S_{\\text{gen}}$)."
+        },
+        {
+          "id": "EX1C7",
+          "type": "recall",
+          "ask": "What is the advantage of choosing an extended system boundary located in the undisturbed ambient air at $T_0$?",
+          "reveal": "At $T_b = T_0$, the Carnot factor $(1 - T_0/T_b) = 0$, so heat loss to the environment carries zero exergy out of the boundary and the exergy balance directly yields total exergy destruction (internal plus external boundary-layer irreversibility)."
+        },
+        {
+          "id": "EX1C8",
+          "type": "recall",
+          "ask": "How does an adiabatic throttling valve affect enthalpy $h$ versus flow exergy $\\psi$?",
+          "reveal": "Enthalpy is conserved ($h_2 = h_1$), but entropy rises ($s_2 > s_1$), so flow exergy drops by $\\psi_1 - \\psi_2 = T_0(s_2 - s_1) = x_{\\text{destroyed}} > 0$. Every kilojoule destroyed by throttling is permanently lost shaft-work potential."
+        }
+      ]
+    }
+  ]
+}

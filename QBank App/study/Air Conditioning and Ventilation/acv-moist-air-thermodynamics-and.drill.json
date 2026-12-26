@@ -1,0 +1,773 @@
+{
+  "id": "acv-moist-air-thermodynamics-and",
+  "title": "Moist Air Thermodynamics and Reading the Psychrometric Chart",
+  "lesson": "Moist Air Thermodynamics and Reading the Psychrometric Chart",
+  "subject": "Air Conditioning and Ventilation",
+  "reviewer": "Moist Air Thermodynamics and Reading the Psychrometric Chart - Reviewer",
+  "solvingGuide": "## Spot it\n- Given $(T_{\\text{db}}, \\phi, P)$ with room volume $V$: compute $P_v$, $P_a$, $\\omega$, $h$, $v$, $m_a$, $m_v$.\n- Given $(\\omega, P, T_{\\text{db}})$: invert $\\omega$ first to get $P_v$, then $\\phi$ and $v$.\n- Given $(T_{\\text{db}}, T_{\\text{wb}}, P)$ from a sling psychrometer: use adiabatic saturation if $h_{f2}, h_{fg2}, h_{g1}$ are given, or Carrier's equation if only $P_g$ values are given.\n- Given non-standard pressure ($P \\ne 101.325\\text{ kPa}$, altitude $> 300\\text{ m}$): skip the sea-level chart and use equations directly.\n\n## 3-Minute Steps\n1. Find $P_v = \\phi P_g(T_{\\text{db}})$ (or $P_v = \\omega P / (0.622 + \\omega)$) and dry-air partial pressure $P_a = P - P_v$.\n2. Compute humidity ratio $\\omega = 0.622 P_v / P_a$ (typical range $0.004$ to $0.030\\text{ kg/kg d.a.}$).\n3. Compute enthalpy using Celsius: $h = 1.005 T + \\omega h_g$ (or $h_g \\approx 2501 + 1.86 T$ if not tabulated).\n4. Compute specific volume using Kelvin and $P_a$: $v = 0.2870 (T + 273.15) / P_a$, then $m_a = V / v$ and $m_v = \\omega m_a$.\n5. For condensation checks, find $T_{\\text{dp}} = T_{\\text{sat}}(P_v)$; moisture condenses on any surface colder than $T_{\\text{dp}}$.\n\n## Traps\n- Using total pressure $P$ instead of dry-air pressure $P_a = P - P_v$ in $v = R_a T / P_a$.\n- Plugging Celsius into $v = R_a T / P_a$ (needs K) or Kelvin into $h = 1.005 T + \\omega h_g$ (needs ${}^\\circ\\text{C}$).\n- Adding $32$ when converting wet-bulb depression from ${}^\\circ\\text{C}$ to ${}^\\circ\\text{F}$ ($\\Delta T_F = 1.8 \\Delta T_C$ only).\n- Mixing up $\\text{g/kg}$ and $\\text{kg/kg}$ for $\\omega$ before multiplying by $h_g$.\n- Confusing specific volume $v = V / m_a$ with reciprocal moist-air density $1 / \\rho$; use $\\rho = (1 + \\omega) / v$.\n\n## Sanity check\n- Always $T_{\\text{dp}} \\le T_{\\text{wb}} \\le T_{\\text{db}}$ (equal only at $\\phi = 100\\%$).\n- Always $\\mu \\le \\phi$ for unsaturated air.\n- Moist air is less dense than dry air at the same $(T, P)$ because $M_v = 18.015 < M_a = 28.97$.\n- Lower barometric pressure at fixed $(T_{\\text{db}}, \\phi)$ leaves $P_v$ unchanged while raising $\\omega$, $h$, and $v$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "MA1F1",
+          "type": "recall",
+          "ask": "Dalton's law of partial pressures for moist air",
+          "reveal": "$$P = P_a + P_v$$ where $P$ is total barometric pressure, $P_a$ is dry-air partial pressure, and $P_v$ is water-vapor partial pressure (all in $\\text{kPa}$)."
+        },
+        {
+          "id": "MA1F2",
+          "type": "recall",
+          "ask": "Specific volume of moist air per unit mass of dry air ($v$)",
+          "reveal": "$$v = \\frac{V}{m_a} = \\frac{R_a T}{P_a} = \\frac{R_a T}{P - P_v}$$ in $\\text{m}^3/\\text{kg d.a.}$, with $R_a = 0.2870\\text{ kJ/(kg}\\cdot\\text{K)}$ and $T$ in $\\text{K}$."
+        },
+        {
+          "id": "MA1F3",
+          "type": "recall",
+          "ask": "Total density of moist air ($\\rho$) in terms of specific volume ($v$) and humidity ratio ($\\omega$)",
+          "reveal": "$$\\rho = \\frac{m_a + m_v}{V} = \\rho_a + \\rho_v = \\frac{1 + \\omega}{v}$$ in $\\text{kg moist air}/\\text{m}^3$."
+        },
+        {
+          "id": "MA1F4",
+          "type": "recall",
+          "ask": "Humidity ratio ($\\omega$) in terms of vapor pressure ($P_v$) and total pressure ($P$)",
+          "reveal": "$$\\omega = \\frac{m_v}{m_a} = 0.622\\frac{P_v}{P - P_v} = \\frac{0.622\\,\\phi P_g}{P - \\phi P_g}$$ in $\\text{kg H}_2\\text{O}/\\text{kg d.a.}$, where $0.622 = M_v / M_a$."
+        },
+        {
+          "id": "MA1F5",
+          "type": "recall",
+          "ask": "Vapor partial pressure ($P_v$) solved from humidity ratio ($\\omega$) and total pressure ($P$)",
+          "reveal": "$$P_v = \\frac{\\omega P}{0.622 + \\omega}$$ in the same pressure units as $P$."
+        },
+        {
+          "id": "MA1F6",
+          "type": "recall",
+          "ask": "Relative humidity ($\\phi$) in terms of vapor pressure ($P_v$) and in terms of humidity ratio ($\\omega$)",
+          "reveal": "$$\\phi = \\frac{P_v}{P_g(T)} = \\frac{\\omega P}{(0.622 + \\omega) P_g(T)}$$ where $P_g(T)$ is the saturation pressure of water at the dry-bulb temperature $T$."
+        },
+        {
+          "id": "MA1F7",
+          "type": "recall",
+          "ask": "Degree of saturation ($\\mu$) in terms of $\\omega$ and in terms of relative humidity ($\\phi$)",
+          "reveal": "$$\\mu = \\frac{\\omega}{\\omega_s} = \\phi\\left(\\frac{1 - P_g/P}{1 - P_v/P}\\right)$$ with $\\mu \\le \\phi$ always."
+        },
+        {
+          "id": "MA1F8",
+          "type": "recall",
+          "ask": "Specific enthalpy of moist air per kilogram of dry air ($h$) under Çengel and ASHRAE conventions",
+          "reveal": "$$h = c_{p,a} T + \\omega h_g(T) \\approx 1.005\\,T + \\omega(2500.9 + 1.82\\,T)$$ (ASHRAE: $1.006\\,T + \\omega(2501 + 1.86\\,T)$), in $\\text{kJ/kg d.a.}$ with $T$ in ${}^\\circ\\text{C}$."
+        },
+        {
+          "id": "MA1F9",
+          "type": "recall",
+          "ask": "Humid specific heat ($c_{p,m}$) of moist air",
+          "reveal": "$$c_{p,m} = c_{p,a} + \\omega c_{p,v} \\approx 1.005 + 1.86\\,\\omega$$ in $\\text{kJ/(kg d.a.}\\cdot\\text{K)}$ (about $1.022\\text{ kJ/(kg d.a.}\\cdot\\text{K)}$ at room conditions)."
+        },
+        {
+          "id": "MA1F10",
+          "type": "recall",
+          "ask": "Adiabatic saturation equation for inlet humidity ratio ($\\omega_1$) from $(T_1, T_2)$",
+          "reveal": "$$\\omega_1 = \\frac{c_{p,a}(T_2 - T_1) + \\omega_2 h_{fg2}}{h_{g1} - h_{f2}} \\quad \\text{with} \\quad \\omega_2 = \\frac{0.622 P_{g2}}{P - P_{g2}}$$ where state 2 is saturated at $T_2 = T^* \\approx T_{\\text{wb}}$."
+        },
+        {
+          "id": "MA1F11",
+          "type": "recall",
+          "ask": "Carrier empirical equation for vapor partial pressure ($P_v$) from $(T_{\\text{db}}, T_{\\text{wb}}, P)$ in SI",
+          "reveal": "$$P_v = P_{g,\\text{wb}} - \\frac{(P - P_{g,\\text{wb}})(T_{\\text{db}} - T_{\\text{wb}})(1.8)}{2800 - 1.3(1.8\\,T_{\\text{db}} + 32)}$$ with temperatures in ${}^\\circ\\text{C}$ and pressures in consistent units."
+        },
+        {
+          "id": "MA1F12",
+          "type": "recall",
+          "ask": "Enthalpy deviation ($D$) between actual enthalpy ($h$) and saturated enthalpy ($h^*$) at the same wet-bulb temperature",
+          "reveal": "$$D = h - h^* = (\\omega - \\omega^*) h_f^*$$ in $\\text{kJ/kg d.a.}$, which is small and negative for unsaturated air."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "MA1P1",
+          "type": "numeric",
+          "vars": {
+            "V": {
+              "min": 45,
+              "max": 120,
+              "step": 5
+            },
+            "Tdb": {
+              "min": 20,
+              "max": 34,
+              "step": 1
+            },
+            "RH": {
+              "min": 40,
+              "max": 85,
+              "step": 5
+            },
+            "P": {
+              "pick": [
+                98,
+                100,
+                101.325
+              ]
+            }
+          },
+          "calc": {
+            "Pg": "round(0.61121 * exp((18.678 - Tdb/234.5) * (Tdb / (257.14 + Tdb))), 4)",
+            "hg": "round(2500.9 + 1.82 * Tdb, 1)",
+            "phi": "RH / 100",
+            "Pv": "phi * Pg",
+            "Pa": "P - Pv",
+            "w": "0.622 * Pv / Pa",
+            "h": "1.005 * Tdb + w * hg",
+            "TK": "Tdb + 273.15",
+            "v": "0.2870 * TK / Pa",
+            "ma": "V / v",
+            "mv": "w * ma"
+          },
+          "ensure": [
+            "Pa > 85",
+            "w > 0.004",
+            "w < 0.035",
+            "v > 0.8",
+            "v < 1.0"
+          ],
+          "stem": "A room with volume {{V}} $\\text{m}^3$ contains moist air at $T_{\\text{db}} = {{Tdb}}\\,{}^\\circ\\text{C}$, $\\phi = {{RH}}\\%$, and total pressure $P = {{P}}\\text{ kPa}$. At ${{Tdb}}\\,{}^\\circ\\text{C}$, take $P_g = {{Pg:4}}\\text{ kPa}$ and $h_g = {{hg:1}}\\text{ kJ/kg}$ ($R_a = 0.2870\\text{ kJ/(kg}\\cdot\\text{K)}$, $c_{p,a} = 1.005\\text{ kJ/(kg}\\cdot\\text{K)}$).",
+          "parts": [
+            {
+              "ask": "Find the dry-air partial pressure $P_a$ in $\\text{kPa}$ and humidity ratio $\\omega$ in $\\text{kg H}_2\\text{O}/\\text{kg d.a.}$",
+              "hint": "$P_v = \\phi P_g$, $P_a = P - P_v$, and $\\omega = 0.622 P_v / P_a$.",
+              "work": "$P_v = ({{phi:2}})({{Pg:4}}) = {{Pv:3}}\\text{ kPa}$, $P_a = {{P}} - {{Pv:3}} = {{Pa:2}}\\text{ kPa}$, $\\omega = 0.622({{Pv:3}}/{{Pa:2}}) = {{w:5}}\\text{ kg/kg d.a.}$",
+              "answers": [
+                {
+                  "label": "P_a",
+                  "value": "Pa",
+                  "unit": "kPa",
+                  "dp": 2
+                },
+                {
+                  "label": "omega",
+                  "value": "w",
+                  "unit": "kg/kg d.a.",
+                  "dp": 5
+                }
+              ]
+            },
+            {
+              "ask": "Find the specific enthalpy $h$ in $\\text{kJ/kg d.a.}$ and specific volume $v$ in $\\text{m}^3/\\text{kg d.a.}$",
+              "hint": "Use $T$ in ${}^\\circ\\text{C}$ for $h = 1.005 T + \\omega h_g$, and $T$ in $\\text{K}$ with $P_a$ for $v = R_a T / P_a$.",
+              "work": "$h = 1.005({{Tdb}}) + ({{w:5}})({{hg:1}}) = {{h:2}}\\text{ kJ/kg d.a.}$; $v = (0.2870)({{TK:2}})/({{Pa:2}}) = {{v:4}}\\text{ m}^3/\\text{kg d.a.}$",
+              "answers": [
+                {
+                  "label": "h",
+                  "value": "h",
+                  "unit": "kJ/kg d.a.",
+                  "dp": 2
+                },
+                {
+                  "label": "v",
+                  "value": "v",
+                  "unit": "m^3/kg d.a.",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find the mass of dry air $m_a$ and water vapor $m_v$ in the room (in $\\text{kg}$).",
+              "hint": "$m_a = V / v$ and $m_v = \\omega m_a$.",
+              "work": "$m_a = {{V}} / {{v:4}} = {{ma:2}}\\text{ kg}$; $m_v = ({{w:5}})({{ma:2}}) = {{mv:2}}\\text{ kg}$",
+              "answers": [
+                {
+                  "label": "m_a",
+                  "value": "ma",
+                  "unit": "kg",
+                  "dp": 2
+                },
+                {
+                  "label": "m_v",
+                  "value": "mv",
+                  "unit": "kg",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MA1P2",
+          "type": "numeric",
+          "vars": {
+            "Tdb": {
+              "min": 22,
+              "max": 40,
+              "step": 2
+            },
+            "RH": {
+              "min": 35,
+              "max": 85,
+              "step": 5
+            },
+            "P": {
+              "pick": [
+                95,
+                98,
+                100,
+                101.325
+              ]
+            }
+          },
+          "calc": {
+            "Pg": "round(0.61121 * exp((18.678 - Tdb/234.5) * (Tdb / (257.14 + Tdb))), 4)",
+            "phi": "RH / 100",
+            "Pv": "phi * Pg",
+            "Pa": "P - Pv",
+            "w": "0.622 * Pv / Pa",
+            "ws": "0.622 * Pg / (P - Pg)",
+            "mu_pct": "100 * w / ws",
+            "v": "0.2870 * (Tdb + 273.15) / Pa",
+            "rho": "(1 + w) / v",
+            "cpm": "1.005 + 1.86 * w"
+          },
+          "ensure": [
+            "mu_pct < RH",
+            "mu_pct > 20",
+            "rho > 1.0",
+            "rho < 1.3"
+          ],
+          "stem": "Moist air is at $T_{\\text{db}} = {{Tdb}}\\,{}^\\circ\\text{C}$, $\\phi = {{RH}}\\%$, and barometric pressure $P = {{P}}\\text{ kPa}$. At ${{Tdb}}\\,{}^\\circ\\text{C}$, $P_g = {{Pg:4}}\\text{ kPa}$.",
+          "parts": [
+            {
+              "ask": "Find the saturated humidity ratio $\\omega_s$ (in $\\text{kg/kg d.a.}$) and degree of saturation $\\mu$ (in $\\%$).",
+              "hint": "$\\omega_s = 0.622 P_g / (P - P_g)$ and $\\mu = (\\omega / \\omega_s) \\times 100\\%$.",
+              "work": "$\\omega = 0.622({{Pv:3}})/({{Pa:2}}) = {{w:5}}$; $\\omega_s = 0.622({{Pg:4}})/({{P}} - {{Pg:4}}) = {{ws:5}}$; $\\mu = ({{w:5}}/{{ws:5}})\\times 100 = {{mu_pct:2}}\\%$",
+              "answers": [
+                {
+                  "label": "omega_s",
+                  "value": "ws",
+                  "unit": "kg/kg d.a.",
+                  "dp": 5
+                },
+                {
+                  "label": "mu",
+                  "value": "mu_pct",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the total moist-air density $\\rho$ (in $\\text{kg/m}^3$) and humid specific heat $c_{p,m}$ (in $\\text{kJ/(kg d.a.}\\cdot\\text{K)}$).",
+              "hint": "Find $v = 0.2870(T_{\\text{db}} + 273.15)/P_a$, then $\\rho = (1 + \\omega)/v$ and $c_{p,m} = 1.005 + 1.86\\omega$.",
+              "work": "$v = {{v:4}}\\text{ m}^3/\\text{kg d.a.}$; $\\rho = (1 + {{w:5}})/{{v:4}} = {{rho:3}}\\text{ kg/m}^3$; $c_{p,m} = 1.005 + 1.86({{w:5}}) = {{cpm:3}}\\text{ kJ/(kg d.a.}\\cdot\\text{K)}$",
+              "answers": [
+                {
+                  "label": "rho",
+                  "value": "rho",
+                  "unit": "kg/m^3",
+                  "dp": 3
+                },
+                {
+                  "label": "c_{p,m}",
+                  "value": "cpm",
+                  "unit": "kJ/(kg d.a. K)",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MA1P3",
+          "type": "numeric",
+          "vars": {
+            "Tdb": {
+              "min": 28,
+              "max": 42,
+              "step": 2
+            },
+            "wg": {
+              "min": 8,
+              "max": 22,
+              "step": 1
+            },
+            "P": {
+              "pick": [
+                95,
+                100,
+                101.325
+              ]
+            }
+          },
+          "calc": {
+            "Pg": "round(0.61121 * exp((18.678 - Tdb/234.5) * (Tdb / (257.14 + Tdb))), 4)",
+            "w": "wg / 1000",
+            "Pv": "w * P / (0.622 + w)",
+            "RH": "100 * Pv / Pg",
+            "Pa": "P - Pv",
+            "v": "0.2870 * (Tdb + 273.15) / Pa"
+          },
+          "ensure": [
+            "RH >= 15",
+            "RH <= 95",
+            "Pa > 85"
+          ],
+          "stem": "Moist air at $T_{\\text{db}} = {{Tdb}}\\,{}^\\circ\\text{C}$ and $P = {{P}}\\text{ kPa}$ has a humidity ratio of ${{wg}}\\text{ g H}_2\\text{O}/\\text{kg d.a.}$ At ${{Tdb}}\\,{}^\\circ\\text{C}$, $P_g = {{Pg:4}}\\text{ kPa}$.",
+          "parts": [
+            {
+              "ask": "Find the vapor partial pressure $P_v$ (in $\\text{kPa}$) and relative humidity $\\phi$ (in $\\%$).",
+              "hint": "Convert $\\omega$ to $\\text{kg/kg d.a.}$ first, then use $P_v = \\omega P / (0.622 + \\omega)$ and $\\phi = (P_v / P_g) \\times 100\\%$.",
+              "work": "$\\omega = {{w:4}}\\text{ kg/kg d.a.}$; $P_v = ({{w:4}})({{P}})/(0.622 + {{w:4}}) = {{Pv:3}}\\text{ kPa}$; $\\phi = ({{Pv:3}}/{{Pg:4}})\\times 100 = {{RH:1}}\\%$",
+              "answers": [
+                {
+                  "label": "P_v",
+                  "value": "Pv",
+                  "unit": "kPa",
+                  "dp": 3
+                },
+                {
+                  "label": "RH",
+                  "value": "RH",
+                  "unit": "%",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the specific volume $v$ in $\\text{m}^3/\\text{kg d.a.}$",
+              "hint": "Use $P_a = P - P_v$ and $T$ in Kelvin.",
+              "work": "$P_a = {{P}} - {{Pv:3}} = {{Pa:3}}\\text{ kPa}$; $v = (0.2870)({{Tdb}} + 273.15)/{{Pa:3}} = {{v:4}}\\text{ m}^3/\\text{kg d.a.}$",
+              "answers": [
+                {
+                  "label": "v",
+                  "value": "v",
+                  "unit": "m^3/kg d.a.",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MA1P4",
+          "type": "numeric",
+          "vars": {
+            "Tdb": {
+              "min": 24,
+              "max": 36,
+              "step": 1
+            },
+            "WBD": {
+              "min": 4,
+              "max": 12,
+              "step": 1
+            },
+            "P": {
+              "pick": [
+                98,
+                100,
+                101.325
+              ]
+            }
+          },
+          "calc": {
+            "Twb": "Tdb - WBD",
+            "Pg2": "round(0.61121 * exp((18.678 - Twb/234.5) * (Twb / (257.14 + Twb))), 4)",
+            "Pg1": "round(0.61121 * exp((18.678 - Tdb/234.5) * (Tdb / (257.14 + Tdb))), 4)",
+            "hf2": "round(4.186 * Twb, 2)",
+            "hg2": "round(2500.9 + 1.82 * Twb, 1)",
+            "hfg2": "round(hg2 - hf2, 1)",
+            "hg1": "round(2500.9 + 1.82 * Tdb, 1)",
+            "w2": "0.622 * Pg2 / (P - Pg2)",
+            "w1": "(1.005 * (Twb - Tdb) + w2 * hfg2) / (hg1 - hf2)",
+            "RH1": "100 * (w1 * P) / ((0.622 + w1) * Pg1)",
+            "h1": "1.005 * Tdb + w1 * hg1"
+          },
+          "ensure": [
+            "Twb >= 12",
+            "Twb <= 28",
+            "w1 > 0.002",
+            "RH1 >= 15",
+            "RH1 <= 85"
+          ],
+          "stem": "A sling psychrometer at $P = {{P}}\\text{ kPa}$ reads $T_{\\text{db}} = {{Tdb}}\\,{}^\\circ\\text{C}$ and $T_{\\text{wb}} = {{Twb}}\\,{}^\\circ\\text{C}$. Steam-table properties: at ${{Twb}}\\,{}^\\circ\\text{C}$, $P_{g2} = {{Pg2:4}}\\text{ kPa}$, $h_{f2} = {{hf2:2}}\\text{ kJ/kg}$, $h_{fg2} = {{hfg2:1}}\\text{ kJ/kg}$; at ${{Tdb}}\\,{}^\\circ\\text{C}$, $P_{g1} = {{Pg1:4}}\\text{ kPa}$, $h_{g1} = {{hg1:1}}\\text{ kJ/kg}$.",
+          "parts": [
+            {
+              "ask": "Using the adiabatic saturation equation, find the saturated exit humidity ratio $\\omega_2$ and inlet humidity ratio $\\omega_1$ (in $\\text{kg/kg d.a.}$).",
+              "hint": "$\\omega_2 = 0.622 P_{g2}/(P - P_{g2})$ and $\\omega_1 = [1.005(T_2 - T_1) + \\omega_2 h_{fg2}]/(h_{g1} - h_{f2})$.",
+              "work": "$\\omega_2 = 0.622({{Pg2:4}})/({{P}} - {{Pg2:4}}) = {{w2:5}}$; $\\omega_1 = [1.005({{Twb}} - {{Tdb}}) + ({{w2:5}})({{hfg2:1}})]/({{hg1:1}} - {{hf2:2}}) = {{w1:5}}\\text{ kg/kg d.a.}$",
+              "answers": [
+                {
+                  "label": "omega_2",
+                  "value": "w2",
+                  "unit": "kg/kg d.a.",
+                  "dp": 5
+                },
+                {
+                  "label": "omega_1",
+                  "value": "w1",
+                  "unit": "kg/kg d.a.",
+                  "dp": 5
+                }
+              ]
+            },
+            {
+              "ask": "Find the relative humidity $\\phi_1$ (in $\\%$) and specific enthalpy $h_1$ (in $\\text{kJ/kg d.a.}$).",
+              "hint": "$\\phi_1 = [\\omega_1 P / ((0.622 + \\omega_1) P_{g1})] \\times 100\\%$ and $h_1 = 1.005 T_{\\text{db}} + \\omega_1 h_{g1}$.",
+              "work": "$\\phi_1 = [({{w1:5}})({{P}})/((0.622 + {{w1:5}})({{Pg1:4}}))]\\times 100 = {{RH1:1}}\\%$; $h_1 = 1.005({{Tdb}}) + ({{w1:5}})({{hg1:1}}) = {{h1:2}}\\text{ kJ/kg d.a.}$",
+              "answers": [
+                {
+                  "label": "RH_1",
+                  "value": "RH1",
+                  "unit": "%",
+                  "dp": 1
+                },
+                {
+                  "label": "h_1",
+                  "value": "h1",
+                  "unit": "kJ/kg d.a.",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MA1P5",
+          "type": "numeric",
+          "vars": {
+            "Tdb": {
+              "min": 24,
+              "max": 38,
+              "step": 1
+            },
+            "WBD": {
+              "min": 4,
+              "max": 12,
+              "step": 1
+            },
+            "P": {
+              "pick": [
+                95,
+                100,
+                101.325
+              ]
+            }
+          },
+          "calc": {
+            "Twb": "Tdb - WBD",
+            "Pgwb": "round(0.61121 * exp((18.678 - Twb/234.5) * (Twb / (257.14 + Twb))), 4)",
+            "Pgdb": "round(0.61121 * exp((18.678 - Tdb/234.5) * (Tdb / (257.14 + Tdb))), 4)",
+            "Pv_c": "Pgwb - ((P - Pgwb) * (Tdb - Twb) * 1.8) / (2800 - 1.3 * (1.8 * Tdb + 32))",
+            "RH_c": "100 * Pv_c / Pgdb",
+            "Pv_a": "Pgwb - (1.8 * P * (Tdb - Twb)) / 2700"
+          },
+          "ensure": [
+            "Twb >= 13",
+            "Pv_c > 0.5",
+            "Pv_a > 0.5",
+            "RH_c >= 15",
+            "RH_c <= 88"
+          ],
+          "stem": "A sling psychrometer in atmospheric air at $P = {{P}}\\text{ kPa}$ reads $T_{\\text{db}} = {{Tdb}}\\,{}^\\circ\\text{C}$ and $T_{\\text{wb}} = {{Twb}}\\,{}^\\circ\\text{C}$. Take $P_{g,\\text{wb}} = {{Pgwb:4}}\\text{ kPa}$ and $P_{g,\\text{db}} = {{Pgdb:4}}\\text{ kPa}$.",
+          "parts": [
+            {
+              "ask": "Find the vapor partial pressure $P_v$ (in $\\text{kPa}$) and relative humidity $\\phi$ (in $\\%$) using Carrier's equation.",
+              "hint": "$P_v = P_{g,\\text{wb}} - \\frac{(P - P_{g,\\text{wb}})(T_{\\text{db}} - T_{\\text{wb}})(1.8)}{2800 - 1.3(1.8 T_{\\text{db}} + 32)}$, then $\\phi = (P_v / P_{g,\\text{db}}) \\times 100\\%$.",
+              "work": "$P_v = {{Pgwb:4}} - \\frac{({{P}} - {{Pgwb:4}})({{Tdb}} - {{Twb}})(1.8)}{2800 - 1.3(1.8\\times {{Tdb}} + 32)} = {{Pv_c:3}}\\text{ kPa}$; $\\phi = ({{Pv_c:3}}/{{Pgdb:4}})\\times 100 = {{RH_c:1}}\\%$",
+              "answers": [
+                {
+                  "label": "P_v (Carrier)",
+                  "value": "Pv_c",
+                  "unit": "kPa",
+                  "dp": 3
+                },
+                {
+                  "label": "RH (Carrier)",
+                  "value": "RH_c",
+                  "unit": "%",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Cross-check $P_v$ (in $\\text{kPa}$) using the modified Apjohn equation.",
+              "hint": "$P_v = P_{g,\\text{wb}} - 1.8 P (T_{\\text{db}} - T_{\\text{wb}}) / 2700$.",
+              "work": "$P_v = {{Pgwb:4}} - \\frac{1.8({{P}})({{Tdb}} - {{Twb}})}{2700} = {{Pv_a:3}}\\text{ kPa}$",
+              "answers": [
+                {
+                  "label": "P_v (Apjohn)",
+                  "value": "Pv_a",
+                  "unit": "kPa",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MA1P6",
+          "type": "numeric",
+          "vars": {
+            "Tdb": {
+              "min": 24,
+              "max": 38,
+              "step": 1
+            },
+            "WBD": {
+              "min": 4,
+              "max": 14,
+              "step": 1
+            },
+            "P": {
+              "pick": [
+                100,
+                101.325
+              ]
+            }
+          },
+          "calc": {
+            "Twb": "Tdb - WBD",
+            "WBD_F": "1.8 * WBD",
+            "Pg2": "round(0.61121 * exp((18.678 - Twb/234.5) * (Twb / (257.14 + Twb))), 4)",
+            "hf2": "round(4.186 * Twb, 2)",
+            "hg2": "round(2500.9 + 1.82 * Twb, 1)",
+            "hfg2": "round(hg2 - hf2, 1)",
+            "hg1": "round(2500.9 + 1.82 * Tdb, 1)",
+            "ws_wb": "round(0.622 * Pg2 / (P - Pg2), 5)",
+            "w": "round((1.005 * (Twb - Tdb) + ws_wb * hfg2) / (hg1 - hf2), 5)",
+            "D": "(w - ws_wb) * hf2"
+          },
+          "ensure": [
+            "Twb >= 12",
+            "w > 0.002",
+            "w < ws_wb",
+            "D < -0.05",
+            "D > -1.5"
+          ],
+          "stem": "Unsaturated moist air has $T_{\\text{db}} = {{Tdb}}\\,{}^\\circ\\text{C}$, $T_{\\text{wb}} = {{Twb}}\\,{}^\\circ\\text{C}$, and actual humidity ratio $\\omega = {{w:5}}\\text{ kg/kg d.a.}$ At the wet-bulb temperature ${{Twb}}\\,{}^\\circ\\text{C}$, the saturated humidity ratio is $\\omega^* = {{ws_wb:5}}\\text{ kg/kg d.a.}$ and saturated liquid enthalpy is $h_f^* = {{hf2:2}}\\text{ kJ/kg}$.",
+          "parts": [
+            {
+              "ask": "Find the wet-bulb depression (WBD) in ${}^\\circ\\text{F}$.",
+              "hint": "Wet-bulb depression is a temperature difference, so multiply by $1.8$ without adding $32$.",
+              "work": "$\\text{WBD} = ({{Tdb}} - {{Twb}})\\times 1.8 = {{WBD_F:1}}\\,{}^\\circ\\text{F}$",
+              "answers": [
+                {
+                  "label": "WBD",
+                  "value": "WBD_F",
+                  "unit": "deg F",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the enthalpy deviation $D = h - h^*$ in $\\text{kJ/kg d.a.}$ (include the negative sign).",
+              "hint": "$D = (\\omega - \\omega^*) h_f^*$.",
+              "work": "$D = ({{w:5}} - {{ws_wb:5}})({{hf2:2}}) = {{D:3}}\\text{ kJ/kg d.a.}$",
+              "answers": [
+                {
+                  "label": "D",
+                  "value": "D",
+                  "unit": "kJ/kg d.a.",
+                  "dp": 3,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MA1P7",
+          "type": "numeric",
+          "vars": {
+            "Tdb": {
+              "min": 20,
+              "max": 32,
+              "step": 2
+            },
+            "RH": {
+              "min": 45,
+              "max": 80,
+              "step": 5
+            },
+            "Palt": {
+              "min": 78,
+              "max": 94,
+              "step": 2
+            }
+          },
+          "calc": {
+            "Psl": "101.325",
+            "Pg": "round(0.61121 * exp((18.678 - Tdb/234.5) * (Tdb / (257.14 + Tdb))), 4)",
+            "phi": "RH / 100",
+            "Pv": "phi * Pg",
+            "Pa_sl": "Psl - Pv",
+            "Pa_alt": "Palt - Pv",
+            "w_sl": "0.622 * Pv / Pa_sl",
+            "w_alt": "0.622 * Pv / Pa_alt",
+            "v_alt": "0.2870 * (Tdb + 273.15) / Pa_alt",
+            "pct_inc": "100 * (w_alt - w_sl) / w_sl"
+          },
+          "ensure": [
+            "Pa_alt > 70",
+            "pct_inc > 5",
+            "pct_inc < 35"
+          ],
+          "stem": "Outdoor air at a high-altitude site ($P_{\\text{alt}} = {{Palt}}\\text{ kPa}$) is at $T_{\\text{db}} = {{Tdb}}\\,{}^\\circ\\text{C}$ and $\\phi = {{RH}}\\%$. Compare it to sea-level air ($P_{\\text{SL}} = 101.325\\text{ kPa}$) at the same $(T_{\\text{db}}, \\phi)$. At ${{Tdb}}\\,{}^\\circ\\text{C}$, $P_g = {{Pg:4}}\\text{ kPa}$.",
+          "parts": [
+            {
+              "ask": "Find the humidity ratio $\\omega_{\\text{alt}}$ (in $\\text{kg/kg d.a.}$) and specific volume $v_{\\text{alt}}$ (in $\\text{m}^3/\\text{kg d.a.}$) at the high-altitude site.",
+              "hint": "$P_v = \\phi P_g$ stays the same at both sites; use $P_{a,\\text{alt}} = P_{\\text{alt}} - P_v$.",
+              "work": "$P_v = ({{phi:2}})({{Pg:4}}) = {{Pv:4}}\\text{ kPa}$; $P_{a,\\text{alt}} = {{Palt}} - {{Pv:4}} = {{Pa_alt:3}}\\text{ kPa}$; $\\omega_{\\text{alt}} = 0.622({{Pv:4}})/{{Pa_alt:3}} = {{w_alt:5}}$; $v_{\\text{alt}} = 0.2870({{Tdb}} + 273.15)/{{Pa_alt:3}} = {{v_alt:4}}\\text{ m}^3/\\text{kg d.a.}$",
+              "answers": [
+                {
+                  "label": "omega_alt",
+                  "value": "w_alt",
+                  "unit": "kg/kg d.a.",
+                  "dp": 5
+                },
+                {
+                  "label": "v_alt",
+                  "value": "v_alt",
+                  "unit": "m^3/kg d.a.",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find the percentage increase in $\\omega$ (and $v$) at high altitude compared to sea level.",
+              "hint": "Compute $\\omega_{\\text{SL}} = 0.622 P_v / (101.325 - P_v)$, then $[(\\omega_{\\text{alt}} - \\omega_{\\text{SL}})/\\omega_{\\text{SL}}] \\times 100\\%$.",
+              "work": "$\\omega_{\\text{SL}} = {{w_sl:5}}\\text{ kg/kg d.a.}$; $\\%\\text{ increase} = [({{w_alt:5}} - {{w_sl:5}})/{{w_sl:5}}]\\times 100 = {{pct_inc:1}}\\%$",
+              "answers": [
+                {
+                  "label": "% increase",
+                  "value": "pct_inc",
+                  "unit": "%",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "MA1T1",
+          "type": "recall",
+          "ask": "Dry air (composition, apparent molar mass, and gas constant)",
+          "reveal": "Atmospheric air with all water vapor removed, having a nearly fixed composition with apparent molar mass $M_a = 28.97\\text{ kg/kmol}$ and gas constant $R_a = 0.2870\\text{ kJ/(kg}\\cdot\\text{K)}$."
+        },
+        {
+          "id": "MA1T2",
+          "type": "recall",
+          "ask": "Humidity ratio ($\\omega$ or $w$, also called specific humidity)",
+          "reveal": "The mass of water vapor present per unit mass of dry air ($m_v / m_a$), expressed in $\\text{kg H}_2\\text{O}/\\text{kg d.a.}$ or $\\text{g/kg d.a.}$"
+        },
+        {
+          "id": "MA1T3",
+          "type": "recall",
+          "ask": "Relative humidity ($\\phi$ or RH)",
+          "reveal": "The ratio of the actual vapor partial pressure $P_v$ to the saturation pressure $P_g(T_{\\text{db}})$ at the same dry-bulb temperature, measuring how close the vapor is to condensing."
+        },
+        {
+          "id": "MA1T4",
+          "type": "recall",
+          "ask": "Degree of saturation ($\\mu$, or percent saturation)",
+          "reveal": "The ratio of the actual humidity ratio $\\omega$ to the saturated humidity ratio $\\omega_s$ at the same dry-bulb temperature and total pressure ($\\mu = \\omega / \\omega_s$)."
+        },
+        {
+          "id": "MA1T5",
+          "type": "recall",
+          "ask": "Specific volume of moist air ($v$) on a psychrometric chart",
+          "reveal": "Total mixture volume divided by the mass of dry air alone ($v = V / m_a$ in $\\text{m}^3/\\text{kg d.a.}$), because dry-air mass stays constant across air-conditioning processes."
+        },
+        {
+          "id": "MA1T6",
+          "type": "recall",
+          "ask": "Humid specific heat ($c_{p,m}$)",
+          "reveal": "The heat capacity of $(1 + \\omega)\\text{ kg}$ of moist air per kilogram of dry air ($c_{p,m} = c_{p,a} + \\omega c_{p,v} \\approx 1.005 + 1.86\\omega$), used for sensible heating or cooling ($\\Delta h = c_{p,m}\\Delta T$)."
+        },
+        {
+          "id": "MA1T7",
+          "type": "recall",
+          "ask": "Dew-point temperature ($T_{\\text{dp}}$)",
+          "reveal": "The saturation temperature of water corresponding to the actual vapor partial pressure, $T_{\\text{sat}}(P_v)$, at which condensation begins when moist air is cooled at constant pressure and constant $\\omega$."
+        },
+        {
+          "id": "MA1T8",
+          "type": "recall",
+          "ask": "Adiabatic saturation temperature ($T^*$, thermodynamic wet-bulb temperature)",
+          "reveal": "The saturated exit temperature of an insulated steady-flow channel where water evaporates into an airstream with makeup water supplied at $T^*$; it is a true thermodynamic property."
+        },
+        {
+          "id": "MA1T9",
+          "type": "recall",
+          "ask": "Wet-bulb temperature ($T_{\\text{wb}}$) and wet-bulb depression (WBD)",
+          "reveal": "$T_{\\text{wb}}$ is the steady reading of a thermometer with a water-soaked wick spun in air (sling psychrometer); wet-bulb depression is $\\text{WBD} = T_{\\text{db}} - T_{\\text{wb}}$, which equals zero at $100\\%$ RH."
+        },
+        {
+          "id": "MA1T10",
+          "type": "recall",
+          "ask": "Enthalpy deviation ($D$) on a precision psychrometric chart",
+          "reveal": "The small negative difference $D = h - h^* = (\\omega - \\omega^*) h_f^*$ between true moist-air enthalpy $h$ and saturated enthalpy $h^*$ at the same wet-bulb temperature."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "MA1C1",
+          "type": "recall",
+          "ask": "Why can water vapor in moist air be treated as an ideal gas with $h_v(T, P_v) \\approx h_g(T)$ even at $100\\%$ RH?",
+          "reveal": "Across air-conditioning temperatures ($-10\\,{}^\\circ\\text{C}$ to $50\\,{}^\\circ\\text{C}$), water's saturation pressure is very low ($P_g \\le 12.352\\text{ kPa}$), so intermolecular forces are negligible and water vapor obeys ideal-gas behavior within $0.2\\%$ error."
+        },
+        {
+          "id": "MA1C2",
+          "type": "recall",
+          "ask": "At the same temperature and total pressure, which is denser: dry air or moist air, and why?",
+          "reveal": "Dry air is denser (moist air is less dense) because water vapor ($M_v = 18.015\\text{ kg/kmol}$) has a lower molar mass than dry air ($M_a = 28.97\\text{ kg/kmol}$), lowering the mixture's apparent molar mass."
+        },
+        {
+          "id": "MA1C3",
+          "type": "recall",
+          "ask": "During sensible heating of moist air at constant pressure, which properties stay constant, which rise, and which fall?",
+          "reveal": "Constant: $\\omega$, $P_v$, and $T_{\\text{dp}}$. Rise: $T_{\\text{db}}$, $h$, $T_{\\text{wb}}$, and $v$. Fall: $\\phi$ and $\\mu$ (because $P_g(T)$ rises sharply while $P_v$ stays fixed)."
+        },
+        {
+          "id": "MA1C4",
+          "type": "recall",
+          "ask": "How does degree of saturation ($\\mu$) compare to relative humidity ($\\phi$), and when are they equal?",
+          "reveal": "Always $\\mu \\le \\phi$ because $(1 - P_g/P)/(1 - P_v/P) \\le 1$; they are equal only at $\\phi = 0\\%$ (dry air) and $\\phi = 100\\%$ (saturated air)."
+        },
+        {
+          "id": "MA1C5",
+          "type": "recall",
+          "ask": "Why does $T_{\\text{wb}} \\approx T^*$ for air-water vapor at atmospheric pressure, and does this hold for all gas-vapor mixtures?",
+          "reveal": "For air-water vapor at atmospheric pressure, the Lewis number $\\text{Le} = h_c / (k_w c_{p,m}) = (\\alpha / D_{AB})^{2/3} \\approx 0.945 \\approx 1$, making the transport balance match the adiabatic saturation balance within $0.1\\,{}^\\circ\\text{C}$. It fails for mixtures like air-ethanol where $\\text{Le} \\ne 1$."
+        },
+        {
+          "id": "MA1C6",
+          "type": "recall",
+          "ask": "Can you fix a moist-air state on a sea-level psychrometric chart given only $\\omega$ and $T_{\\text{dp}}$?",
+          "reveal": "No. At a fixed barometric pressure $P$, $\\omega$ and $T_{\\text{dp}}$ are dependent properties because both lie on the same horizontal line ($P_v = \\text{const}$); you need a second independent property."
+        },
+        {
+          "id": "MA1C7",
+          "type": "recall",
+          "ask": "At fixed $(T_{\\text{db}}, \\phi)$, how does lowering barometric pressure (moving to high altitude) affect $P_v$, $\\omega$, $h$, and $v$?",
+          "reveal": "$P_v = \\phi P_g(T)$ stays unchanged, while $P_a = P - P_v$ drops, causing $\\omega$, $h$, and $v$ to increase (by about $20\\%$ for $\\omega$ and $v$ at $1500\\text{ m}$)."
+        },
+        {
+          "id": "MA1C8",
+          "type": "recall",
+          "ask": "How do you read $\\omega$, $T_{\\text{dp}}$, $T_{\\text{wb}}$, $h$, and $v$ once a state point is located on the psychrometric chart?",
+          "reveal": "Move horizontally right for $\\omega$, horizontally left to saturation for $T_{\\text{dp}}$, up-left along the sloping wet-bulb line to saturation for $T_{\\text{wb}}$, up-left to the diagonal scale for $h$, and interpolate between the steep constant-$v$ lines for $v$."
+        }
+      ]
+    }
+  ]
+}

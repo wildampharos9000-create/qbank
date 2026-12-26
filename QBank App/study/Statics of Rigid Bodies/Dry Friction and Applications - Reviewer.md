@@ -3,6 +3,7 @@ type: reviewer
 area: "Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)"
 subject: Statics of Rigid Bodies
 topic: "Friction (statics)"
+drill: stat-dry-friction-and-applications
 board-subject: MESL
 tags:
   - statics-of-rigid-bodies

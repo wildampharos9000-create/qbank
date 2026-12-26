@@ -2,12 +2,11 @@
 type: drill-set
 generated: drill_to_md
 drill: md1-fasteners
-area: Machine Design, Materials and Shop Practice
+area: Machine Design, Materials and Shop Practice (MDSP)
 subject: Machine Design 1
 semester: 4th Year - 1st Semester
 topic: "Lesson 05 Screws and Fasteners"
 companion: "[[Screws and Fasteners]]"
-board-subject: MD
 tags:
   - drill
 ---
@@ -86,6 +85,7 @@ tags:
 
 > [!question]- FAF22. Circular-base pillar crane (rotating eccentric load)
 > $W_t = \dfrac{2 W L (R + r)}{n (2 R^2 + r^2)}$, where $L = e - R$
+
 
 ## Problems with fresh numbers
 
@@ -169,7 +169,7 @@ A flange coupling transmits 25 N·m through 6 bolts at a radius of 30 mm. The al
 >
 > $d = \sqrt{4 \times 138.89/(\pi \times 40)} = 2.10$ mm
 >
-> **Answer:** $d = 2.10$ mm
+> **Answer:** $d = 2.103$ mm
 
 ### FA5
 
@@ -184,7 +184,7 @@ A bolt has a preload of 40 kN. The clamped members are 3 times as stiff as the b
 >
 > $K = 1/(1 + 3) = 0.25$
 >
-> **Answer:** $K = 0.25$
+> **Answer:** $K = 0.2500$
 
 > [!question]- Part 2. Find the resultant load on the bolt.
 > **Hint**
@@ -210,7 +210,7 @@ At one section a bolt carries a tensile stress of 120 MPa and a shear stress of 
 >
 > $\tau_{max} = 78.1$ MPa
 >
-> **Answer:** $\tau_{max} = 78.1$ MPa
+> **Answer:** $\tau_{max} = 78.10$ MPa
 
 > [!question]- Part 2. Find the maximum tensile stress.
 > **Hint**
@@ -225,7 +225,7 @@ At one section a bolt carries a tensile stress of 120 MPa and a shear stress of 
 
 ### FA7
 
-A lever safety valve has a diameter of 100 mm and blows off at 1.6 N/mm². The leverage ratio is 8. The permissible tensile stress of the fulcrum stud is 50 MPa.
+A lever safety valve has a diameter of 125 mm and blows off at 1.6 N/mm². The leverage ratio is 10. The permissible tensile stress of the fulcrum stud is 50 MPa.
 
 > [!question]- Part 1. Find the force on the valve and the weight needed on the lever.
 > **Hint**
@@ -234,9 +234,9 @@ A lever safety valve has a diameter of 100 mm and blows off at 1.6 N/mm². The l
 >
 > **Work**
 >
-> $F = 12,566$ N; $W = 1,571$ N
+> $F = 19,635$ N; $W = 1,963$ N
 >
-> **Answer:** $F = 12,566$ N; $W = 1,571$ N
+> **Answer:** $F = 19,635$ N; $W = 1,963$ N
 
 > [!question]- Part 2. Find the load on the fulcrum and the stress area it needs.
 > **Hint**
@@ -245,15 +245,15 @@ A lever safety valve has a diameter of 100 mm and blows off at 1.6 N/mm². The l
 >
 > **Work**
 >
-> $P = 12,566 - 1,571 = 10,996$ N
+> $P = 19,635 - 1,963 = 17,671$ N
 >
-> $A_s = 10,996/50 = 219.9$ mm²
+> $A_s = 17,671/50 = 353.4$ mm²
 >
-> **Answer:** $P = 10,996$ N; $A_s = 219.9$ mm²
+> **Answer:** $P = 17,671$ N; $A_s = 353.4$ mm²
 
 ### FA8
 
-A metric bolt with nominal diameter 48 mm is to be made a bolt of uniform strength by drilling an axial hole through the head and shank. Use the coarse-thread approximation $D_c = 0.84\,D_o$.
+A metric bolt with nominal diameter 42 mm is to be made a bolt of uniform strength by drilling an axial hole through the head and shank. Use the coarse-thread approximation $D_c = 0.84\,D_o$.
 
 > [!question]- Part 1. Find the core diameter $D_c$ and the required axial hole diameter $D$.
 > **Hint**
@@ -262,15 +262,15 @@ A metric bolt with nominal diameter 48 mm is to be made a bolt of uniform streng
 >
 > **Work**
 >
-> $D_c = 0.84 \times 48 = 40.32$ mm
+> $D_c = 0.84 \times 42 = 35.28$ mm
 >
-> $D = \sqrt{48^2 - 40.32^2} = 26.04$ mm
+> $D = \sqrt{42^2 - 35.28^2} = 22.79$ mm
 >
-> **Answer:** $D_c = 40.32$ mm; $D = 26.04$ mm
+> **Answer:** $D_c = 35.28$ mm; $D = 22.79$ mm
 
 ### FA9
 
-A rectangular bracket is bolted to a ceiling with 4 identical bolts in two rows at distances $L_1 = 80$ mm and $L_2 = 250$ mm from the tilting edge. A downward load of 30 kN acts parallel to the bolt axes at 500 mm from the tilting edge.
+A rectangular bracket is bolted to a ceiling with 4 identical bolts in two rows at distances $L_1 = 80$ mm and $L_2 = 240$ mm from the tilting edge. A downward load of 20 kN acts parallel to the bolt axes at 500 mm from the tilting edge.
 
 > [!question]- Part 1. Find the direct tensile load $W_{t1}$ and the maximum eccentric tensile load $W_{t2}$ on a bolt in the farthest row.
 > **Hint**
@@ -279,13 +279,13 @@ A rectangular bracket is bolted to a ceiling with 4 identical bolts in two rows 
 >
 > **Work**
 >
-> $W_{t1} = 30/4 = 7.50$ kN
+> $W_{t1} = 20/4 = 5.00$ kN
 >
-> $w = \dfrac{30 \times 500}{2(80^2 + 250^2)} = 0.10885$ kN/mm
+> $w = \dfrac{20 \times 500}{2(80^2 + 240^2)} = 0.07812$ kN/mm
 >
-> $W_{t2} = 0.10885 \times 250 = 27.21$ kN
+> $W_{t2} = 0.07812 \times 240 = 18.75$ kN
 >
-> **Answer:** $W_{t1} = 7.50$ kN; $W_{t2} = 27.21$ kN
+> **Answer:** $W_{t1} = 5.000$ kN; $W_{t2} = 18.75$ kN
 
 > [!question]- Part 2. Find the total tensile load $W_t$ on each heavily loaded bolt.
 > **Hint**
@@ -294,13 +294,13 @@ A rectangular bracket is bolted to a ceiling with 4 identical bolts in two rows 
 >
 > **Work**
 >
-> $W_t = 7.50 + 27.21 = 34.71$ kN
+> $W_t = 5.00 + 18.75 = 23.75$ kN
 >
-> **Answer:** $W_t = 34.71$ kN
+> **Answer:** $W_t = 23.75$ kN
 
 ### FA10
 
-A pillar crane has a circular base of radius $R = 1.0$ m held down by 8 identical bolts on a bolt-circle radius $r = 0.8$ m. A rotating load of 100 kN hangs at a radial distance $e = 5$ m from the column centerline.
+A pillar crane has a circular base of radius $R = 1$ m held down by 8 identical bolts on a bolt-circle radius $r = 0.8$ m. A rotating load of 60 kN hangs at a radial distance $e = 4$ m from the column centerline.
 
 > [!question]- Part 1. Find the overturning lever arm $L$ about the base edge and the maximum tensile load $W_t$ on a bolt.
 > **Hint**
@@ -309,15 +309,15 @@ A pillar crane has a circular base of radius $R = 1.0$ m held down by 8 identica
 >
 > **Work**
 >
-> $L = 5 - 1.0 = 4.00$ m
+> $L = 4 - 1 = 3.00$ m
 >
-> $W_t = \dfrac{2(100)(4.00)(1.0 + 0.8)}{8(2(1.0)^2 + 0.8^2)} = 68.18$ kN
+> $W_t = \dfrac{2(60)(3.00)(1 + 0.8)}{8(2(1)^2 + 0.8^2)} = 30.68$ kN
 >
-> **Answer:** $L = 4.00$ m; $W_t = 68.18$ kN
+> **Answer:** $L = 3.000$ m; $W_t = 30.68$ kN
 
 ### FA11
 
-A bolted joint has a preload of 40 kN. The clamped members are 3 times as stiff as the bolt.
+A bolted joint has a preload of 30 kN. The clamped members are 3 times as stiff as the bolt.
 
 > [!question]- Part 1. Find the external tensile load $F_o$ at which the clamped members just separate.
 > **Hint**
@@ -328,9 +328,10 @@ A bolted joint has a preload of 40 kN. The clamped members are 3 times as stiff 
 >
 > $K = \dfrac{1}{1 + 3} = 0.25$
 >
-> $F_o = \dfrac{40}{1 - 0.25} = 53.33$ kN
+> $F_o = \dfrac{30}{1 - 0.25} = 40.00$ kN
 >
-> **Answer:** $F_o = 53.33$ kN
+> **Answer:** $F_o = 40.00$ kN
+
 
 ## Terms
 
@@ -363,6 +364,7 @@ A bolted joint has a preload of 40 kN. The clamped members are 3 times as stiff 
 
 > [!question]- FAT8. Define or state: Joint separation load.
 > The **joint separation load** $F_o = P_1 / (1 - K)$ is the external tensile load at which the clamping force between the joined members drops to zero. Beyond $F_o$, the joint opens and the bolt carries 100 % of the external load.
+
 
 ## Theory check
 

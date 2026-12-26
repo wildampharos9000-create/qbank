@@ -3,6 +3,7 @@ type: reviewer
 area: "Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)"
 subject: Basic Occupational Safety and Health
 topic: "Fire protection & industrial safety"
+drill: bosh-fire-protection-and-industrial
 board-subject: MESL
 tags:
   - basic-occupational-safety-and-health

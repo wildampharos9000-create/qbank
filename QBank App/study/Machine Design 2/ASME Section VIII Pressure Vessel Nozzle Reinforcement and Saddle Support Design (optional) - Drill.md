@@ -2,7 +2,9 @@
 type: drill-set
 generated: drill_to_md
 drill: md2-asme-nozzle-saddle
+area: Machine Design, Materials and Shop Practice (MDSP)
 subject: Machine Design 2
+semester: 4th Year - 2nd Semester
 topic: "ASME VIII-1 UG-36 to UG-45, UW-15, and Zick Saddle Analysis"
 companion: "[[ASME Section VIII Pressure Vessel Nozzle Reinforcement and Saddle Support Design (optional)]]"
 tags:

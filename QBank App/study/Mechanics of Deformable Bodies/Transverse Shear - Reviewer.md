@@ -3,6 +3,7 @@ type: reviewer
 area: "Machine Design, Materials and Shop Practice"
 subject: Mechanics of Deformable Bodies
 topic: "Beams & bending"
+drill: def-transverse-shear
 board-subject: MD
 tags:
   - mechanics-of-deformable-bodies

@@ -1,0 +1,880 @@
+{
+  "id": "bee-single-phase-and-balanced-three",
+  "title": "Single-Phase and Balanced Three-Phase AC Circuits, Phasors, and Power Factor",
+  "lesson": "Single-Phase and Balanced Three-Phase AC Circuits, Phasors, and Power Factor",
+  "subject": "Basic Electrical Engineering",
+  "reviewer": "Single-Phase and Balanced Three-Phase AC Circuits, Phasors, and Power Factor - Reviewer",
+  "solvingGuide": "## Spot it\nSinusoidal time-domain equations ($v(t), i(t)$), series or parallel $RLC$ branches, resonance ($f_0, Q_0, BW, Z_D$), AC Thevenin maximum power transfer, multi-load power triangles, shunt capacitor PF correction, balanced 3-phase $Y$/$\\Delta$ loads, or two-wattmeter readings ($W_1, W_2$).\n\n## 3-Minute Steps\n1. **Instantaneous to phasor/power:** Convert any $\\cos(\\omega t + \\alpha)$ to $\\sin(\\omega t + \\alpha + 90^\\circ)$, divide peak amplitudes by $\\sqrt{2}$ for RMS, take $\\theta = \\phi_v - \\phi_i$, then compute $Z = V/I$, $\\text{PF} = \\cos\\theta$, and $P = VI\\cos\\theta$.\n2. **Parallel AC branches:** Convert each branch $\\mathbf{Z}_k = R_k + jX_k$ to admittance $\\mathbf{Y}_k = R_k/Z_k^2 - jX_k/Z_k^2$, sum $G_{\\text{eq}}$ and $B_{\\text{eq}}$, and invert once.\n3. **Motor PF correction:** Convert shaft output to electrical input first ($P_{\\text{in}} = P_{\\text{out}}/\\eta$), compute $Q_C = P_{\\text{in}}(\\tan\\theta_1 - \\tan\\theta_2)$, then size $C_\\Delta = Q_C/(3\\omega V_L^2)$ or $C_Y = 3 C_\\Delta$.\n4. **Balanced 3-phase and two-wattmeter:** Anchor on $P = \\sqrt{3}V_L I_L\\cos\\theta$ (works for both $Y$ and $\\Delta$). For two wattmeters, apply $P = W_1 + W_2$ and $\\tan\\theta = \\sqrt{3}(W_1 - W_2)/(W_1 + W_2)$.\n\n## Traps\n- Using peak $V_m, I_m$ in $P = VI\\cos\\theta$ without dividing by $\\sqrt{2}$ (overstates $P$ by $2\\times$).\n- Dividing the DC term by $2$ in composite RMS ($I_{\\text{rms}} = \\sqrt{I_{\\text{DC}}^2 + I_{m1}^2/2 + \\dots}$).\n- Writing $G = 1/R$ for a series $R + jX$ branch instead of $G = R/(R^2 + X^2)$.\n- Using conjugate match ($R_L = R_{\\text{th}}$) when only magnitude $|\\mathbf{Z}_L|$ can vary at a fixed load PF (use $|\\mathbf{Z}_L| = |\\mathbf{Z}_{\\text{th}}|$).\n- Using shaft output power instead of $P_{\\text{in}} = P_{\\text{out}}/\\eta$ in motor PF correction, or swapping $C_\\Delta = C_Y/3$.\n- Dropping the minus sign on a down-scale wattmeter ($W_2 < 0$) when $\\text{PF} < 0.5$.\n\n## Sanity check\n- $\\text{PF} = \\cos\\theta$ must lie in $[0, 1]$; $S \\ge P$ always.\n- Reconnecting the same three coils from $Y$ to $\\Delta$ on the same $V_L$ triples both $I_L$ and $P$.\n- Improving PF from $\\text{PF}_1$ to $\\text{PF}_2$ reduces feeder $I^2R$ loss by $[1 - (\\text{PF}_1/\\text{PF}_2)^2]\\times 100\\%$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "AC1F1",
+          "type": "recall",
+          "ask": "RMS value, half-cycle average value, form factor $K_f$, and peak factor $K_p$ of a pure sine wave with peak $V_m$",
+          "reveal": "$$V_{\\text{rms}} = \\frac{V_m}{\\sqrt{2}} \\approx 0.7071\\,V_m, \\quad V_{\\text{avg}} = \\frac{2V_m}{\\pi} \\approx 0.6366\\,V_m$$ $$K_f = \\frac{V_{\\text{rms}}}{V_{\\text{avg}}} = \\frac{\\pi}{2\\sqrt{2}} \\approx 1.111, \\quad K_p = \\frac{V_m}{V_{\\text{rms}}} = \\sqrt{2} \\approx 1.414$$"
+        },
+        {
+          "id": "AC1F2",
+          "type": "recall",
+          "ask": "Total RMS current of a composite waveform $i(t) = I_{\\text{DC}} + I_{m1}\\sin(\\omega t) + I_{m2}\\sin(2\\omega t) + \\dots$",
+          "reveal": "$$I_{\\text{rms}} = \\sqrt{I_{\\text{DC}}^2 + \\frac{I_{m1}^2 + I_{m2}^2 + \\dots}{2}}$$ The DC term is squared directly (never divided by $2$), while each sinusoidal peak amplitude squared is divided by $2$."
+        },
+        {
+          "id": "AC1F3",
+          "type": "recall",
+          "ask": "Inductive reactance $X_L$, capacitive reactance $X_C$, and series $RLC$ impedance magnitude $Z$ and phase angle $\\theta$",
+          "reveal": "$$X_L = 2\\pi f L, \\quad X_C = \\frac{1}{2\\pi f C}, \\quad \\mathbf{Z} = R + j(X_L - X_C)$$ $$Z = \\sqrt{R^2 + (X_L - X_C)^2}, \\quad \\theta = \\tan^{-1}\\!\\left(\\frac{X_L - X_C}{R}\\right)$$ with $R, X, Z$ in $\\Omega$, $f$ in $\\text{Hz}$, $L$ in $\\text{H}$, and $C$ in $\\text{F}$."
+        },
+        {
+          "id": "AC1F4",
+          "type": "recall",
+          "ask": "Complex admittance $\\mathbf{Y}$, conductance $G$, and susceptance $B$ of a series branch $\\mathbf{Z} = R + jX$",
+          "reveal": "$$\\mathbf{Y} = \\frac{1}{\\mathbf{Z}} = G + jB, \\quad G = \\frac{R}{R^2 + X^2} = \\frac{R}{Z^2}, \\quad B = \\frac{-X}{R^2 + X^2} = \\frac{-X}{Z^2}$$ in siemens ($\\text{S}$). Inductive branches ($X > 0$) have $B < 0$; capacitive branches ($X < 0$) have $B > 0$."
+        },
+        {
+          "id": "AC1F5",
+          "type": "recall",
+          "ask": "Series $RLC$ resonant frequency $f_0$, quality factor $Q_0$, voltage magnification, and $-3\\text{ dB}$ bandwidth $BW$",
+          "reveal": "$$f_0 = \\frac{1}{2\\pi\\sqrt{LC}}, \\quad Q_0 = \\frac{\\omega_0 L}{R} = \\frac{1}{\\omega_0 C R} = \\frac{1}{R}\\sqrt{\\frac{L}{C}}, \\quad V_{L0} = V_{C0} = Q_0 V$$ $$BW = f_2 - f_1 = \\frac{R}{2\\pi L} = \\frac{f_0}{Q_0}$$ with $f_0, BW$ in $\\text{Hz}$."
+        },
+        {
+          "id": "AC1F6",
+          "type": "recall",
+          "ask": "Unity-PF resonant frequency $f_r$, dynamic impedance $Z_D$, and minimum supply current $I_{\\min}$ of a practical parallel tank (lossy coil $R, L$ in parallel with $C$)",
+          "reveal": "$$f_r = \\frac{1}{2\\pi}\\sqrt{\\frac{1}{LC} - \\frac{R^2}{L^2}}, \\quad Z_D = \\frac{L}{CR}, \\quad I_{\\min} = \\frac{V}{Z_D}$$ Parallel resonance exists only when $R < \\sqrt{L/C}$."
+        },
+        {
+          "id": "AC1F7",
+          "type": "recall",
+          "ask": "AC Maximum Power Transfer conditions and $P_{\\max}$ for (a) unconstrained complex load $\\mathbf{Z}_L$ and (b) fixed load phase angle $\\phi_L$",
+          "reveal": "Unconstrained complex load (conjugate match): $$\\mathbf{Z}_L = \\mathbf{Z}_{\\text{th}}^* = R_{\\text{th}} - jX_{\\text{th}}, \\quad P_{\\max} = \\frac{|V_{\\text{th}}|^2}{4 R_{\\text{th}}}$$ Fixed load phase angle (magnitude match): $$|\\mathbf{Z}_L| = |\\mathbf{Z}_{\\text{th}}| = \\sqrt{R_{\\text{th}}^2 + X_{\\text{th}}^2}$$"
+        },
+        {
+          "id": "AC1F8",
+          "type": "recall",
+          "ask": "Single-phase complex power $\\mathbf{S}$ (IEEE convention), active power $P$, reactive power $Q$, apparent power $S$, and power factor",
+          "reveal": "$$\\mathbf{S} = \\mathbf{V}\\mathbf{I}^* = P + jQ, \\quad P = VI\\cos\\theta\\text{ (W)}, \\quad Q = VI\\sin\\theta\\text{ (VAR)}, \\quad S = VI = \\sqrt{P^2 + Q^2}\\text{ (VA)}$$ $$\\text{PF} = \\frac{P}{S} = \\cos\\theta, \\quad Q = P\\tan\\theta$$"
+        },
+        {
+          "id": "AC1F9",
+          "type": "recall",
+          "ask": "Single-phase shunt capacitor sizing ($Q_C$ and $C$) to raise PF from $\\text{PF}_1$ to $\\text{PF}_2$, and fractional feeder $I^2R$ loss reduction",
+          "reveal": "$$Q_C = P(\\tan\\theta_1 - \\tan\\theta_2), \\quad C = \\frac{Q_C}{2\\pi f V^2}$$ $$\\text{Loss reduction} = 1 - \\left(\\frac{\\text{PF}_1}{\\text{PF}_2}\\right)^2$$ with $Q_C$ in $\\text{VAR}$, $C$ in $\\text{F}$, and $V$ in $\\text{V}$."
+        },
+        {
+          "id": "AC1F10",
+          "type": "recall",
+          "ask": "Balanced three-phase Wye ($Y$) and Delta ($\\Delta$) line-to-phase voltage and current relations, plus impedance conversion $\\mathbf{Z}_\\Delta$ vs. $\\mathbf{Z}_Y$",
+          "reveal": "Wye ($Y$): $V_L = \\sqrt{3}\\,V_{\\text{ph}}$ ($V_L$ leads $V_{\\text{ph}}$ by $30^\\circ$ in $ABC$), $I_L = I_{\\text{ph}}$. Delta ($\\Delta$): $V_L = V_{\\text{ph}}$, $I_L = \\sqrt{3}\\,I_{\\text{ph}}$ ($I_L$ lags $I_{\\text{ph}}$ by $30^\\circ$ in $ABC$). Equivalent impedance: $\\mathbf{Z}_\\Delta = 3\\mathbf{Z}_Y$."
+        },
+        {
+          "id": "AC1F11",
+          "type": "recall",
+          "ask": "Unified balanced three-phase power ($P, Q, S$) and three-phase capacitor bank capacitance per phase ($C_\\Delta$ vs. $C_Y$)",
+          "reveal": "$$P = \\sqrt{3}\\,V_L I_L\\cos\\theta, \\quad Q = \\sqrt{3}\\,V_L I_L\\sin\\theta, \\quad S = \\sqrt{3}\\,V_L I_L$$ $$C_\\Delta = \\frac{Q_{C,\\text{tot}}}{3\\omega V_L^2}, \\quad C_Y = \\frac{Q_{C,\\text{tot}}}{\\omega V_L^2} = 3 C_\\Delta$$ where $\\theta$ is the phase impedance angle and $\\omega = 2\\pi f$."
+        },
+        {
+          "id": "AC1F12",
+          "type": "recall",
+          "ask": "Two-wattmeter method formulas for total active power $P$, reactive power $Q$, and $\\tan\\theta$ on a balanced 3-phase, 3-wire load",
+          "reveal": "$$P = W_1 + W_2, \\quad Q = \\sqrt{3}(W_1 - W_2), \\quad \\tan\\theta = \\sqrt{3}\\left(\\frac{W_1 - W_2}{W_1 + W_2}\\right), \\quad \\text{PF} = \\cos\\theta$$ where $W_1 = V_L I_L\\cos(30^\\circ - \\theta)$ and $W_2 = V_L I_L\\cos(30^\\circ + \\theta)$ for a lagging load in $ABC$ sequence."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "AC1P1",
+          "type": "numeric",
+          "vars": {
+            "Vm": {
+              "min": 120,
+              "max": 340,
+              "step": 10
+            },
+            "Im": {
+              "min": 4,
+              "max": 18,
+              "step": 1
+            },
+            "phiv": {
+              "min": -120,
+              "max": 60,
+              "step": 5
+            },
+            "phii": {
+              "min": -90,
+              "max": 60,
+              "step": 5
+            }
+          },
+          "calc": {
+            "Vrms": "Vm / sqrt(2)",
+            "Irms": "Im / sqrt(2)",
+            "Z": "Vrms / Irms",
+            "theta": "phiv - phii",
+            "R": "Z * cosd(theta)",
+            "X": "Z * sind(theta)",
+            "P": "Vrms * Irms * cosd(theta)"
+          },
+          "ensure": [
+            "abs(theta) >= 15",
+            "abs(theta) <= 75",
+            "Z >= 5",
+            "Z <= 80"
+          ],
+          "stem": "The voltage across and current through a single-phase AC circuit are $v(t) = {{Vm}}\\sin(314t + ({{phiv}}^\\circ))\\text{ V}$ and $i(t) = {{Im}}\\sin(314t + ({{phii}}^\\circ))\\text{ A}$.",
+          "parts": [
+            {
+              "ask": "Find the impedance magnitude $Z$ (in $\\Omega$) and phase angle $\\theta = \\phi_v - \\phi_i$ (in degrees; negative for capacitive).",
+              "hint": "$V_{\\text{rms}} = V_m/\\sqrt{2}$, $I_{\\text{rms}} = I_m/\\sqrt{2}$, $Z = V_{\\text{rms}}/I_{\\text{rms}}$, and $\\theta = \\phi_v - \\phi_i$.",
+              "work": "$V_{\\text{rms}} = {{Vm}}/\\sqrt{2} = {{Vrms:2}}\\text{ V}$, $I_{\\text{rms}} = {{Im}}/\\sqrt{2} = {{Irms:3}}\\text{ A}$, $Z = {{Vrms:2}}/{{Irms:3}} = {{Z:2}}\\ \\Omega$, $\\theta = ({{phiv}}^\\circ) - ({{phii}}^\\circ) = {{theta:1}}^\\circ$.",
+              "answers": [
+                {
+                  "label": "Z",
+                  "value": "Z",
+                  "unit": "ohm",
+                  "dp": 2
+                },
+                {
+                  "label": "theta",
+                  "value": "theta",
+                  "unit": "deg",
+                  "dp": 1,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the series reactance $X = Z\\sin\\theta$ (in $\\Omega$; negative if capacitive) and the active power $P$ (in $\\text{W}$).",
+              "hint": "$X = Z\\sin\\theta$ and $P = V_{\\text{rms}} I_{\\text{rms}}\\cos\\theta$.",
+              "work": "$X = ({{Z:2}})\\sin({{theta:1}}^\\circ) = {{X:2}}\\ \\Omega$; $P = ({{Vrms:2}})({{Irms:3}})\\cos({{theta:1}}^\\circ) = {{P:1}}\\text{ W}$.",
+              "answers": [
+                {
+                  "label": "X",
+                  "value": "X",
+                  "unit": "ohm",
+                  "dp": 2,
+                  "neg": true
+                },
+                {
+                  "label": "P",
+                  "value": "P",
+                  "unit": "W",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "AC1P2",
+          "type": "numeric",
+          "vars": {
+            "Vdc": {
+              "min": 4.0,
+              "max": 12.0,
+              "step": 0.5
+            },
+            "Idc": {
+              "min": 5,
+              "max": 12,
+              "step": 1
+            },
+            "Vac1": {
+              "min": 20,
+              "max": 48,
+              "step": 2
+            },
+            "f1": {
+              "pick": [
+                25,
+                30,
+                40
+              ]
+            },
+            "Vac2": {
+              "min": 50,
+              "max": 120,
+              "step": 5
+            },
+            "f2": {
+              "pick": [
+                50,
+                60
+              ]
+            }
+          },
+          "calc": {
+            "R": "Vdc / Idc",
+            "Z1": "Vac1 / Idc",
+            "XL1": "sqrt(Z1^2 - R^2)",
+            "L_mH": "1000 * XL1 / (2 * pi * f1)",
+            "XL2": "2 * pi * f2 * (L_mH / 1000)",
+            "Z2": "sqrt(R^2 + XL2^2)",
+            "I2": "Vac2 / Z2",
+            "P2": "I2^2 * R"
+          },
+          "ensure": [
+            "Z1 > 1.5 * R",
+            "L_mH >= 5",
+            "L_mH <= 80",
+            "I2 >= 2",
+            "I2 <= 40"
+          ],
+          "stem": "A coil draws ${{Idc}}\\text{ A}$ from a ${{Vdc:1}}\\text{ V}$ DC supply. When connected to a ${{Vac1}}\\text{ V}$, ${{f1}}\\text{ Hz}$ AC supply, it again draws ${{Idc}}\\text{ A}$.",
+          "parts": [
+            {
+              "ask": "Calculate the coil resistance $R$ (in $\\Omega$) and inductance $L$ (in $\\text{mH}$).",
+              "hint": "DC test gives $R = V_{\\text{DC}}/I_{\\text{DC}}$. AC test gives $Z_1 = V_1/I_1$, $X_{L1} = \\sqrt{Z_1^2 - R^2}$, and $L = X_{L1}/(2\\pi f_1)$.",
+              "work": "$R = {{Vdc:1}}/{{Idc}} = {{R:3}}\\ \\Omega$; $Z_1 = {{Vac1}}/{{Idc}} = {{Z1:3}}\\ \\Omega$; $X_{L1} = \\sqrt{{{Z1:3}}^2 - {{R:3}}^2} = {{XL1:3}}\\ \\Omega$; $L = {{XL1:3}}/(2\\pi\\cdot{{f1}}) = {{L_mH:2}}\\text{ mH}$.",
+              "answers": [
+                {
+                  "label": "R",
+                  "value": "R",
+                  "unit": "ohm",
+                  "dp": 3
+                },
+                {
+                  "label": "L",
+                  "value": "L_mH",
+                  "unit": "mH",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the current $I_2$ (in $\\text{A}$) and active power $P_2$ (in $\\text{W}$) when connected to a ${{Vac2}}\\text{ V}$, ${{f2}}\\text{ Hz}$ AC supply.",
+              "hint": "Scale $X_{L2} = 2\\pi f_2 L$, compute $Z_2 = \\sqrt{R^2 + X_{L2}^2}$, then $I_2 = V_2/Z_2$ and $P_2 = I_2^2 R$.",
+              "work": "$X_{L2} = 2\\pi({{f2}})({{L_mH:2}}\\times 10^{-3}) = {{XL2:3}}\\ \\Omega$; $Z_2 = \\sqrt{{{R:3}}^2 + {{XL2:3}}^2} = {{Z2:3}}\\ \\Omega$; $I_2 = {{Vac2}}/{{Z2:3}} = {{I2:2}}\\text{ A}$; $P_2 = ({{I2:2}})^2({{R:3}}) = {{P2:2}}\\text{ W}$.",
+              "answers": [
+                {
+                  "label": "I_2",
+                  "value": "I2",
+                  "unit": "A",
+                  "dp": 2
+                },
+                {
+                  "label": "P_2",
+                  "value": "P2",
+                  "unit": "W",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "AC1P3",
+          "type": "numeric",
+          "vars": {
+            "R1": {
+              "min": 6,
+              "max": 16,
+              "step": 2
+            },
+            "X1": {
+              "min": 8,
+              "max": 20,
+              "step": 2
+            },
+            "R2": {
+              "min": 4,
+              "max": 12,
+              "step": 2
+            },
+            "X2": {
+              "min": 6,
+              "max": 16,
+              "step": 2
+            },
+            "Itot": {
+              "min": 10,
+              "max": 25,
+              "step": 1
+            }
+          },
+          "calc": {
+            "Z1sq": "R1^2 + X1^2",
+            "Z2sq": "R2^2 + X2^2",
+            "Geq": "R1 / Z1sq + R2 / Z2sq",
+            "Beq": "-X1 / Z1sq + X2 / Z2sq",
+            "Yeq": "sqrt(Geq^2 + Beq^2)",
+            "V": "Itot / Yeq",
+            "Ptot": "V^2 * Geq"
+          },
+          "ensure": [
+            "abs(Beq) >= 0.005",
+            "V >= 50",
+            "V <= 400"
+          ],
+          "stem": "Two impedances $\\mathbf{Z}_1 = {{R1}} + j{{X1}}\\ \\Omega$ (inductive) and $\\mathbf{Z}_2 = {{R2}} - j{{X2}}\\ \\Omega$ (capacitive) are connected in parallel across an AC supply delivering a total current of ${{Itot}}\\text{ A}$.",
+          "parts": [
+            {
+              "ask": "Find the equivalent conductance $G_{\\text{eq}}$ and net susceptance $B_{\\text{eq}}$ (in $\\text{S}$; negative if net inductive).",
+              "hint": "For each branch $\\mathbf{Z} = R + jX$, $G = R/(R^2 + X^2)$ and $B = -X/(R^2 + X^2)$. Sum $G_{\\text{eq}} = G_1 + G_2$ and $B_{\\text{eq}} = B_1 + B_2$.",
+              "work": "$G_{\\text{eq}} = \\frac{{{R1}}}{{{Z1sq}}} + \\frac{{{R2}}}{{{Z2sq}}} = {{Geq:5}}\\text{ S}$; $B_{\\text{eq}} = \\frac{-{{X1}}}{{{Z1sq}}} + \\frac{{{X2}}}{{{Z2sq}}} = {{Beq:5}}\\text{ S}$.",
+              "answers": [
+                {
+                  "label": "G_eq",
+                  "value": "Geq",
+                  "unit": "S",
+                  "dp": 5
+                },
+                {
+                  "label": "B_eq",
+                  "value": "Beq",
+                  "unit": "S",
+                  "dp": 5,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the supply voltage magnitude $V$ (in $\\text{V}$) and total active power $P_{\\text{tot}}$ (in $\\text{W}$).",
+              "hint": "$Y_{\\text{eq}} = \\sqrt{G_{\\text{eq}}^2 + B_{\\text{eq}}^2}$, $V = I_{\\text{tot}}/Y_{\\text{eq}}$, and $P_{\\text{tot}} = V^2 G_{\\text{eq}}$.",
+              "work": "$Y_{\\text{eq}} = \\sqrt{{{Geq:5}}^2 + ({{Beq:5}})^2} = {{Yeq:5}}\\text{ S}$; $V = {{Itot}}/{{Yeq:5}} = {{V:2}}\\text{ V}$; $P_{\\text{tot}} = ({{V:2}})^2({{Geq:5}}) = {{Ptot:1}}\\text{ W}$.",
+              "answers": [
+                {
+                  "label": "V",
+                  "value": "V",
+                  "unit": "V",
+                  "dp": 2
+                },
+                {
+                  "label": "P_tot",
+                  "value": "Ptot",
+                  "unit": "W",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "AC1P4",
+          "type": "numeric",
+          "vars": {
+            "R": {
+              "min": 200,
+              "max": 1200,
+              "step": 100
+            },
+            "L_mH": {
+              "min": 40,
+              "max": 160,
+              "step": 20
+            },
+            "C_pF": {
+              "pick": [
+                10,
+                15,
+                20,
+                25,
+                40,
+                50
+              ]
+            },
+            "V": {
+              "min": 50,
+              "max": 150,
+              "step": 10
+            }
+          },
+          "calc": {
+            "w0": "1 / sqrt((L_mH * 10^-3) * (C_pF * 10^-12))",
+            "f0_kHz": "w0 / (2 * pi * 1000)",
+            "Q0": "w0 * (L_mH * 10^-3) / R",
+            "VC0_kV": "Q0 * V / 1000",
+            "BW_kHz": "f0_kHz / Q0"
+          },
+          "ensure": [
+            "Q0 >= 15",
+            "Q0 <= 400",
+            "f0_kHz >= 30",
+            "f0_kHz <= 400"
+          ],
+          "stem": "A series $RLC$ circuit with $R = {{R}}\\ \\Omega$, $L = {{L_mH}}\\text{ mH}$, and $C = {{C_pF}}\\text{ pF}$ is connected across a ${{V}}\\text{ V}$ variable-frequency AC supply.",
+          "parts": [
+            {
+              "ask": "Find the resonant frequency $f_0$ (in $\\text{kHz}$) and the quality factor $Q_0$.",
+              "hint": "$\\omega_0 = 1/\\sqrt{LC}$, $f_0 = \\omega_0/(2\\pi)$, and $Q_0 = \\omega_0 L / R$.",
+              "work": "$\\omega_0 = 1/\\sqrt{({{L_mH}}\\times 10^{-3})({{C_pF}}\\times 10^{-12})} = {{w0:0}}\\text{ rad/s}$; $f_0 = {{f0_kHz:2}}\\text{ kHz}$; $Q_0 = \\omega_0 L / {{R}} = {{Q0:1}}$.",
+              "answers": [
+                {
+                  "label": "f_0",
+                  "value": "f0_kHz",
+                  "unit": "kHz",
+                  "dp": 2
+                },
+                {
+                  "label": "Q_0",
+                  "value": "Q0",
+                  "unit": "",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the capacitor voltage at resonance $V_{C0}$ (in $\\text{kV}$) and the $-3\\text{ dB}$ bandwidth $BW$ (in $\\text{kHz}$).",
+              "hint": "$V_{C0} = Q_0 V$ and $BW = f_0 / Q_0 = R / (2\\pi L)$.",
+              "work": "$V_{C0} = ({{Q0:1}})({{V}}\\text{ V}) = {{VC0_kV:2}}\\text{ kV}$; $BW = {{f0_kHz:2}}/{{Q0:1}} = {{BW_kHz:3}}\\text{ kHz}$.",
+              "answers": [
+                {
+                  "label": "V_C0",
+                  "value": "VC0_kV",
+                  "unit": "kV",
+                  "dp": 2
+                },
+                {
+                  "label": "BW",
+                  "value": "BW_kHz",
+                  "unit": "kHz",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "AC1P5",
+          "type": "numeric",
+          "vars": {
+            "R": {
+              "min": 10,
+              "max": 30,
+              "step": 2
+            },
+            "L": {
+              "min": 0.15,
+              "max": 0.4,
+              "step": 0.05
+            },
+            "C_uF": {
+              "pick": [
+                50,
+                80,
+                100,
+                120,
+                150,
+                200
+              ]
+            },
+            "V": {
+              "pick": [
+                220,
+                230,
+                240
+              ]
+            }
+          },
+          "calc": {
+            "C": "C_uF * 10^-6",
+            "rad": "1 / (L * C) - (R / L)^2",
+            "fr": "sqrt(rad) / (2 * pi)",
+            "ZD": "L / (C * R)",
+            "Imin": "V / ZD"
+          },
+          "ensure": [
+            "rad >= 5000",
+            "fr >= 10",
+            "fr <= 120",
+            "ZD >= 20",
+            "ZD <= 500"
+          ],
+          "stem": "A lossy coil of resistance $R = {{R}}\\ \\Omega$ and inductance $L = {{L:2}}\\text{ H}$ is connected in parallel with a ${{C_uF}}\\ \\mu\\text{F}$ capacitor across a ${{V}}\\text{ V}$ AC supply.",
+          "parts": [
+            {
+              "ask": "Find the unity-PF parallel resonant frequency $f_r$ (in $\\text{Hz}$).",
+              "hint": "$f_r = \\frac{1}{2\\pi}\\sqrt{\\frac{1}{LC} - \\frac{R^2}{L^2}}$.",
+              "work": "$f_r = \\frac{1}{2\\pi}\\sqrt{\\frac{1}{({{L:2}})({{C_uF}}\\times 10^{-6})} - \\left(\\frac{{{R}}}{{{L:2}}}\\right)^2} = {{fr:2}}\\text{ Hz}$.",
+              "answers": [
+                {
+                  "label": "f_r",
+                  "value": "fr",
+                  "unit": "Hz",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the dynamic impedance $Z_D$ (in $\\Omega$) and minimum supply current $I_{\\min}$ (in $\\text{A}$) at resonance.",
+              "hint": "$Z_D = L/(CR)$ and $I_{\\min} = V/Z_D$.",
+              "work": "$Z_D = \\frac{{{L:2}}}{({{C_uF}}\\times 10^{-6})({{R}})} = {{ZD:1}}\\ \\Omega$; $I_{\\min} = \\frac{{{V}}}{{{ZD:1}}} = {{Imin:2}}\\text{ A}$.",
+              "answers": [
+                {
+                  "label": "Z_D",
+                  "value": "ZD",
+                  "unit": "ohm",
+                  "dp": 1
+                },
+                {
+                  "label": "I_min",
+                  "value": "Imin",
+                  "unit": "A",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "AC1P6",
+          "type": "numeric",
+          "vars": {
+            "Vth": {
+              "min": 100,
+              "max": 240,
+              "step": 20
+            },
+            "Rth": {
+              "min": 2,
+              "max": 8,
+              "step": 1
+            },
+            "Xth": {
+              "min": 3,
+              "max": 10,
+              "step": 1
+            },
+            "pfL": {
+              "pick": [
+                0.6,
+                0.7,
+                0.8,
+                0.85,
+                0.9
+              ]
+            }
+          },
+          "calc": {
+            "Pmax_conj": "Vth^2 / (4 * Rth)",
+            "Zth": "sqrt(Rth^2 + Xth^2)",
+            "sinL": "sqrt(1 - pfL^2)",
+            "RL": "Zth * pfL",
+            "XL": "Zth * sinL",
+            "Ztot": "sqrt((Rth + RL)^2 + (Xth + XL)^2)",
+            "I_mag": "Vth / Ztot",
+            "PL_mag": "I_mag^2 * RL",
+            "eta_mag": "100 * RL / (Rth + RL)"
+          },
+          "ensure": [
+            "Pmax_conj >= 200",
+            "Pmax_conj <= 8000"
+          ],
+          "stem": "An AC network has a Thevenin equivalent of $\\mathbf{V}_{\\text{th}} = {{Vth}}\\angle 0^\\circ\\text{ V}$ and $\\mathbf{Z}_{\\text{th}} = {{Rth}} + j{{Xth}}\\ \\Omega$.",
+          "parts": [
+            {
+              "ask": "Find the maximum power $P_{\\max}$ (in $\\text{W}$) delivered to a fully adjustable complex load $\\mathbf{Z}_L = \\mathbf{Z}_{\\text{th}}^*$.",
+              "hint": "Conjugate match cancels reactance ($X_L = -X_{\\text{th}}$, $R_L = R_{\\text{th}}$), so $P_{\\max} = |V_{\\text{th}}|^2 / (4 R_{\\text{th}})$.",
+              "work": "$P_{\\max} = \\frac{{{Vth}}^2}{4({{Rth}})} = {{Pmax_conj:1}}\\text{ W}$.",
+              "answers": [
+                {
+                  "label": "P_max",
+                  "value": "Pmax_conj",
+                  "unit": "W",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "If instead the load has a fixed power factor of ${{pfL:2}}$ lagging and only its magnitude $|\\mathbf{Z}_L|$ can be adjusted, find the maximum load power $P_L$ (in $\\text{W}$) and transmission efficiency $\\eta$ (in $\\%$).",
+              "hint": "Set $|\\mathbf{Z}_L| = |\\mathbf{Z}_{\\text{th}}|$, resolve $R_L = |\\mathbf{Z}_L|\\cos\\phi_L$ and $X_L = |\\mathbf{Z}_L|\\sin\\phi_L$, then compute $I = V_{\\text{th}}/|\\mathbf{Z}_{\\text{th}} + \\mathbf{Z}_L|$, $P_L = I^2 R_L$, and $\\eta = R_L/(R_{\\text{th}} + R_L)$.",
+              "work": "$|\\mathbf{Z}_L| = |\\mathbf{Z}_{\\text{th}}| = {{Zth:3}}\\ \\Omega$; $R_L = {{RL:3}}\\ \\Omega$, $X_L = {{XL:3}}\\ \\Omega$; $|\\mathbf{Z}_{\\text{tot}}| = {{Ztot:3}}\\ \\Omega$; $I = {{I_mag:3}}\\text{ A}$; $P_L = {{PL_mag:1}}\\text{ W}$; $\\eta = {{eta_mag:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "P_L",
+                  "value": "PL_mag",
+                  "unit": "W",
+                  "dp": 1
+                },
+                {
+                  "label": "eta",
+                  "value": "eta_mag",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "AC1P7",
+          "type": "numeric",
+          "vars": {
+            "VL": {
+              "pick": [
+                400,
+                440,
+                460,
+                480
+              ]
+            },
+            "f": {
+              "pick": [
+                50,
+                60
+              ]
+            },
+            "Pout": {
+              "min": 25,
+              "max": 75,
+              "step": 5
+            },
+            "eta_pct": {
+              "min": 84,
+              "max": 93,
+              "step": 1
+            },
+            "pf1": {
+              "pick": [
+                0.7,
+                0.75,
+                0.8,
+                0.85
+              ]
+            },
+            "pf2": {
+              "pick": [
+                0.92,
+                0.95,
+                0.98
+              ]
+            }
+          },
+          "calc": {
+            "Pin": "Pout / (eta_pct / 100)",
+            "th1": "acos(pf1)",
+            "th2": "acos(pf2)",
+            "QC_kVAR": "Pin * (tan(th1) - tan(th2))",
+            "C_delta_uF": "10^6 * (QC_kVAR * 1000) / (3 * 2 * pi * f * VL^2)",
+            "C_wye_uF": "3 * C_delta_uF",
+            "loss_red_pct": "100 * (1 - (pf1 / pf2)^2)"
+          },
+          "ensure": [
+            "pf2 > pf1 + 0.05",
+            "QC_kVAR >= 5",
+            "QC_kVAR <= 80"
+          ],
+          "stem": "A ${{VL}}\\text{ V}$, ${{f}}\\text{ Hz}$, 3-phase induction motor delivers ${{Pout}}\\text{ kW}$ mechanical shaft output at ${{eta_pct}}\\%$ efficiency and ${{pf1:2}}$ lagging power factor. A 3-phase capacitor bank raises the power factor to ${{pf2:2}}$ lagging.",
+          "parts": [
+            {
+              "ask": "Find the electrical input power $P_{\\text{in}}$ (in $\\text{kW}$) and total capacitor bank rating $Q_{C,\\text{tot}}$ (in $\\text{kVAR}$).",
+              "hint": "Divide shaft output by efficiency first ($P_{\\text{in}} = P_{\\text{out}}/\\eta$), then $Q_{C,\\text{tot}} = P_{\\text{in}}(\\tan\\theta_1 - \\tan\\theta_2)$.",
+              "work": "$P_{\\text{in}} = {{Pout}}/({{eta_pct}}/100) = {{Pin:2}}\\text{ kW}$; $Q_{C,\\text{tot}} = {{Pin:2}}(\\tan(\\cos^{-1}{{pf1:2}}) - \\tan(\\cos^{-1}{{pf2:2}})) = {{QC_kVAR:2}}\\text{ kVAR}$.",
+              "answers": [
+                {
+                  "label": "P_in",
+                  "value": "Pin",
+                  "unit": "kW",
+                  "dp": 2
+                },
+                {
+                  "label": "Q_C",
+                  "value": "QC_kVAR",
+                  "unit": "kVAR",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the required capacitance per phase if wired in Delta ($C_\\Delta$, in $\\mu\\text{F}$) and the percentage reduction in feeder $I^2R$ copper loss.",
+              "hint": "$C_\\Delta = Q_{C,\\text{tot}}/(3\\omega V_L^2)$ and $\\text{Loss reduction} = [1 - (\\text{PF}_1/\\text{PF}_2)^2]\\times 100\\%$.",
+              "work": "$C_\\Delta = \\frac{{{QC_kVAR:2}}\\times 10^3}{3(2\\pi\\cdot{{f}})({{VL}})^2} = {{C_delta_uF:2}}\\ \\mu\\text{F}$ (note $C_Y = 3 C_\\Delta = {{C_wye_uF:1}}\\ \\mu\\text{F}$); loss reduction $= [1 - ({{pf1:2}}/{{pf2:2}})^2]\\times 100\\% = {{loss_red_pct:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "C_delta",
+                  "value": "C_delta_uF",
+                  "unit": "uF",
+                  "dp": 2
+                },
+                {
+                  "label": "Loss red.",
+                  "value": "loss_red_pct",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "AC1P8",
+          "type": "numeric",
+          "vars": {
+            "P": {
+              "min": 20,
+              "max": 120,
+              "step": 5
+            },
+            "pf": {
+              "pick": [
+                0.3,
+                0.35,
+                0.4,
+                0.45,
+                0.6,
+                0.7,
+                0.8,
+                0.85
+              ]
+            }
+          },
+          "calc": {
+            "th": "acos(pf)",
+            "diff": "P * tan(th) / sqrt(3)",
+            "W1": "(P + diff) / 2",
+            "W2": "(P - diff) / 2"
+          },
+          "ensure": [
+            "W1 > 0"
+          ],
+          "stem": "A balanced 3-phase inductive load draws $P = {{P}}\\text{ kW}$ at a lagging power factor of ${{pf:2}}$. Its power is measured by the two-wattmeter method in $ABC$ sequence.",
+          "parts": [
+            {
+              "ask": "Calculate the two wattmeter readings $W_1$ and $W_2$ (in $\\text{kW}$; enter a negative value for $W_2$ if down-scale).",
+              "hint": "Solve $W_1 + W_2 = P$ and $W_1 - W_2 = (P\\tan\\theta)/\\sqrt{3}$ where $\\theta = \\cos^{-1}(\\text{PF})$.",
+              "work": "$W_1 + W_2 = {{P}}\\text{ kW}$ and $W_1 - W_2 = \\frac{{{P}}\\tan(\\cos^{-1}{{pf:2}})}{\\sqrt{3}} = {{diff:2}}\\text{ kW}$, giving $W_1 = {{W1:2}}\\text{ kW}$ and $W_2 = {{W2:2}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "W_1",
+                  "value": "W1",
+                  "unit": "kW",
+                  "dp": 2
+                },
+                {
+                  "label": "W_2",
+                  "value": "W2",
+                  "unit": "kW",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "AC1T1",
+          "type": "recall",
+          "ask": "RMS (effective) value of an alternating current",
+          "reveal": "The steady DC current that produces the same average heat in a given resistor $R$ over one complete period $T$: $I_{\\text{rms}} = \\sqrt{\\frac{1}{T}\\int_0^T i(t)^2\\,dt}$. Standard AC voltmeters, ammeters, and equipment nameplates report RMS."
+        },
+        {
+          "id": "AC1T2",
+          "type": "recall",
+          "ask": "Form factor ($K_f$) and peak (crest) factor ($K_p$)",
+          "reveal": "Form factor $K_f = V_{\\text{rms}}/V_{\\text{avg}}$ ($1.111$ for a pure sine wave) converts average-responding meter readings to RMS; peak factor $K_p = V_m/V_{\\text{rms}}$ ($1.414$ for a pure sine wave) sets the peak voltage stress on dielectric insulation."
+        },
+        {
+          "id": "AC1T3",
+          "type": "recall",
+          "ask": "Phasor",
+          "reveal": "A stationary complex vector $\\mathbf{V} = V\\angle\\phi$ representing a single-frequency sinusoid $v(t) = \\sqrt{2}\\,V\\sin(\\omega t + \\phi)$ frozen at $t = 0$, which replaces steady-state time-domain calculus with complex algebra."
+        },
+        {
+          "id": "AC1T4",
+          "type": "recall",
+          "ask": "Complex impedance ($\\mathbf{Z}$) and reactance ($X$)",
+          "reveal": "Impedance $\\mathbf{Z} = \\mathbf{V}/\\mathbf{I} = R + jX$ ($\\Omega$) is the total complex opposition to sinusoidal current; reactance $X = X_L - X_C$ is the frequency-dependent imaginary part that stores and returns energy without dissipating average power."
+        },
+        {
+          "id": "AC1T5",
+          "type": "recall",
+          "ask": "Admittance ($\\mathbf{Y}$), conductance ($G$), and susceptance ($B$)",
+          "reveal": "Admittance $\\mathbf{Y} = 1/\\mathbf{Z} = G + jB$ (in siemens, $\\text{S}$) simplifies parallel AC circuits by allowing direct addition ($\\mathbf{Y}_{\\text{eq}} = \\sum \\mathbf{Y}_k$). $G = R/Z^2$ is the real part and $B = -X/Z^2$ is the imaginary part."
+        },
+        {
+          "id": "AC1T6",
+          "type": "recall",
+          "ask": "Quality factor ($Q_0$) and half-power bandwidth ($BW$) of a series $RLC$ circuit",
+          "reveal": "$Q_0 = \\omega_0 L / R$ is the dimensionless ratio of reactive energy stored to energy dissipated per cycle (also the voltage magnification factor $V_{L0}/V$ at resonance); $BW = f_2 - f_1 = f_0/Q_0$ is the frequency span between the $-3\\text{ dB}$ ($I = 0.7071\\,I_0$) points."
+        },
+        {
+          "id": "AC1T7",
+          "type": "recall",
+          "ask": "Dynamic impedance ($Z_D$) of a parallel tank circuit",
+          "reveal": "The purely resistive, maximum-like input impedance $Z_D = L/(CR)$ presented to the supply by a lossy coil in parallel with a capacitor at its unity-PF resonant frequency $f_r$, producing minimum line current $I_{\\min} = V/Z_D$."
+        },
+        {
+          "id": "AC1T8",
+          "type": "recall",
+          "ask": "Active power ($P$), reactive power ($Q$), and apparent power ($S$)",
+          "reveal": "Active power $P = VI\\cos\\theta$ ($\\text{W}$) is real energy converted to heat or work; reactive power $Q = VI\\sin\\theta$ ($\\text{VAR}$) oscillates between source and fields; apparent power $S = VI = \\sqrt{P^2 + Q^2}$ ($\\text{VA}$) sets the volt-ampere loading on wires and transformers."
+        },
+        {
+          "id": "AC1T9",
+          "type": "recall",
+          "ask": "Power factor ($\\text{PF}$), lagging vs. leading",
+          "reveal": "$\\text{PF} = P/S = \\cos\\theta$ is the fraction of apparent power doing real work. Lagging PF means current lags voltage (inductive load, $Q > 0$ under IEEE convention); leading PF means current leads voltage (capacitive load, $Q < 0$)."
+        },
+        {
+          "id": "AC1T10",
+          "type": "recall",
+          "ask": "Blondel's theorem and the two-wattmeter method",
+          "reveal": "Blondel's theorem states that an $N$-wire system requires at most $N - 1$ wattmeters to measure total active power. For a 3-phase, 3-wire system, two wattmeters always give $P = W_1 + W_2$ (balanced or unbalanced), and for balanced loads also yield $Q$ and $\\text{PF}$."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "AC1C1",
+          "type": "recall",
+          "ask": "Why is the DC component squared directly (not divided by $2$) when computing the RMS value of a composite DC plus AC waveform?",
+          "reveal": "A steady DC current $I_{\\text{DC}}$ already has constant heating power $I_{\\text{DC}}^2 R$, so its RMS value equals $I_{\\text{DC}}$ itself; only sinusoidal peak amplitudes $I_{mk}$ require dividing $I_{mk}^2$ by $2$ to convert peak to RMS."
+        },
+        {
+          "id": "AC1C2",
+          "type": "recall",
+          "ask": "In a series $RLC$ circuit, how can $V_L$ and $V_C$ each be larger than the supply voltage $V$ without violating KVL?",
+          "reveal": "Because $\\mathbf{V}_L$ ($+90^\\circ$) and $\\mathbf{V}_C$ ($-90^\\circ$) are $180^\\circ$ out of phase, they subtract in the phasor sum $V = \\sqrt{V_R^2 + (V_L - V_C)^2}$; at resonance they cancel completely while reaching $V_{L0} = V_{C0} = Q_0 V$."
+        },
+        {
+          "id": "AC1C3",
+          "type": "recall",
+          "ask": "Why is writing $G = 1/R$ wrong when converting a series branch $\\mathbf{Z} = R + jX$ into admittance $\\mathbf{Y} = G + jB$?",
+          "reveal": "Rationalizing $1/(R + jX)$ gives $G = R/(R^2 + X^2)$ and $B = -X/(R^2 + X^2)$; $G = 1/R$ holds only when $R$ is a pure standalone parallel branch with $X = 0$."
+        },
+        {
+          "id": "AC1C4",
+          "type": "recall",
+          "ask": "How does series $RLC$ resonance (acceptor circuit) differ from parallel tank resonance (rejector circuit) in impedance and supply current?",
+          "reveal": "At series resonance, impedance is minimum ($Z_{\\min} = R$) and line current is maximum ($I_0 = V/R$). At parallel tank resonance, input impedance is maximum-like ($Z_D = L/(CR)$) and line current is minimum ($I_{\\min} = V/Z_D$), while large reactive current circulates internally."
+        },
+        {
+          "id": "AC1C5",
+          "type": "recall",
+          "ask": "When does AC Maximum Power Transfer require conjugate matching ($\\mathbf{Z}_L = \\mathbf{Z}_{\\text{th}}^*$) versus magnitude matching ($|\\mathbf{Z}_L| = |\\mathbf{Z}_{\\text{th}}|$)?",
+          "reveal": "Use conjugate matching when both $R_L$ and $X_L$ can be varied independently (canceling source reactance and giving $50\\%$ efficiency). Use magnitude matching when only $|\\mathbf{Z}_L|$ can vary at a fixed load phase angle (such as a purely resistive load $R_L$)."
+        },
+        {
+          "id": "AC1C6",
+          "type": "recall",
+          "ask": "Why can you add active powers $P_k$ and reactive powers $Q_k$ algebraically across multiple loads (Boucherot's theorem), but NOT apparent powers $S_k$?",
+          "reveal": "Complex power $\\mathbf{S} = P + jQ$ is a vector in the complex plane; components along the real ($P$) and imaginary ($Q$) axes add algebraically (with opposite signs for lag vs. lead), whereas magnitudes $S_k$ do not add directly unless all loads share the same phase angle."
+        },
+        {
+          "id": "AC1C7",
+          "type": "recall",
+          "ask": "What happens to line current and total power when three identical coils are reconnected from Wye ($Y$) to Delta ($\\Delta$) on the same line voltage, and why is $C_\\Delta = C_Y / 3$?",
+          "reveal": "Reconnecting from $Y$ to $\\Delta$ raises each phase voltage by $\\sqrt{3}$, tripling both line current ($I_{L,\\Delta} = 3 I_{L,Y}$) and total power ($P_\\Delta = 3 P_Y$). For a capacitor bank, because $Q_C = \\omega C V_{\\text{ph}}^2$, the $\\sqrt{3}$ higher voltage per $\\Delta$ capacitor delivers $3\\times$ more VAR per $\\mu\\text{F}$, so $C_\\Delta = C_Y / 3$."
+        },
+        {
+          "id": "AC1C8",
+          "type": "recall",
+          "ask": "For a balanced 3-phase lagging load measured by two wattmeters, what do $W_1$ and $W_2$ show at $\\text{PF} = 1$, $\\text{PF} = 0.5$, and $\\text{PF} < 0.5$?",
+          "reveal": "At $\\text{PF} = 1$ ($\\theta = 0^\\circ$), $W_1 = W_2 = P/2$. At $\\text{PF} = 0.5$ ($\\theta = 60^\\circ$), $W_2 = 0$ and $W_1 = P$. Below $\\text{PF} = 0.5$ ($\\theta > 60^\\circ$), $W_2$ kicks down-scale (negative) and must be subtracted in $P = W_1 + W_2$."
+        }
+      ]
+    }
+  ]
+}

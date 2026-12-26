@@ -1,0 +1,645 @@
+{
+  "id": "de-formation-of-odes-by-elimination-of",
+  "title": "Formation of ODEs by Elimination of Arbitrary Constants and Orthogonal Trajectories",
+  "lesson": "Formation of ODEs by Elimination of Arbitrary Constants and Orthogonal Trajectories",
+  "subject": "Differential Equations",
+  "reviewer": "Formation of ODEs by Elimination of Arbitrary Constants and Orthogonal Trajectories - Reviewer",
+  "solvingGuide": "## Spot it\n- \"Find the differential equation of...\" or \"What is the order of the DE of all [curves] with [constraint]?\"\n- \"Find the orthogonal trajectories of $F(x, y, C) = 0$\" (Cartesian) or $F(r, \\theta, C) = 0$ (polar).\n- \"Find the isogonal (oblique) trajectories cutting a family at constant angle $\\alpha$.\"\n\n## 3-Minute Steps\n1. **Count essential constants first:** combine redundant constants (like $C_1 e^{x + C_2} = K e^x$) before differentiating. The number of essential constants equals the ODE order.\n2. **Eliminate constants cleanly:** for 1 constant, isolate $C$ and differentiate once. For constant-coefficient exponentials/harmonics, write the characteristic operator directly. For mixed linear families, use the $(n + 1) \\times (n + 1)$ eliminant determinant.\n3. **Orthogonal trajectories (Cartesian):** eliminate $C$ first, write the family ODE as $M\\,dx + N\\,dy = 0$, swap to $N\\,dx - M\\,dy = 0$ (equivalently $y' \\to -1/y'$), and integrate.\n4. **Orthogonal trajectories (Polar):** eliminate $C$ first, replace $dr/d\\theta$ with $-r^2\\,d\\theta/dr$, and separate variables.\n5. **Isogonal trajectories:** eliminate $C$, set $k = \\tan\\alpha$, replace $y'$ with $(y' + k)/(1 - k y')$ for counterclockwise $+\\alpha$ (or negate $k$ for clockwise), and solve.\n\n## Traps\n- Differentiating before combining redundant constants inflates the ODE order.\n- Replacing $y'$ with $-1/y'$ before eliminating $C$ gives curves orthogonal to one curve, not the whole family.\n- Dropping $r^2$ in polar orthogonal trajectories ($dr/d\\theta \\to -d\\theta/dr$) violates the polar metric.\n- Confusing parabola orders: vertex at origin + focus on axis = order 1; directrix parallel to an axis = order 3; unrestricted in plane = order 4.\n- Swapping $M\\,dx + N\\,dy = 0$ to $N\\,dx + M\\,dy = 0$ without negating one sign gives $m_1 m_2 = +1$ instead of $-1$.\n\n## Sanity check\n- Final ODE must have zero arbitrary constants and order equal to the essential constant count.\n- Pick a sample intersection point $(x_0, y_0)$ and check $m_1 m_2 = -1$ for orthogonal pairs.\n- As $\\alpha \\to 90^\\circ$, the isogonal ODE must reduce to $y' = -1/f(x, y)$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "FE1F1",
+          "type": "recall",
+          "ask": "Number of equations needed to eliminate $n$ essential arbitrary constants and the resulting ODE order",
+          "reveal": "Differentiate $n$ times to form $n + 1$ equations (the original relation plus $n$ derivatives), yielding an $n$-th order ODE free of arbitrary constants."
+        },
+        {
+          "id": "FE1F2",
+          "type": "recall",
+          "ask": "Eliminant determinant for a linear $n$-parameter family $y = C_1 f_1(x) + \\dots + C_n f_n(x)$",
+          "reveal": "$$\\det\\bigl[y^{(k)},\\, f_1^{(k)}(x),\\, \\dots,\\, f_n^{(k)}(x)\\bigr]_{k=0}^{n} = 0$$ Setting this $(n+1) \\times (n+1)$ determinant to zero yields the $n$-th order linear ODE directly."
+        },
+        {
+          "id": "FE1F3",
+          "type": "recall",
+          "ask": "Characteristic-operator ODE for $y = C_1 e^{r_1 x} + C_2 e^{r_2 x}$ (distinct real roots)",
+          "reveal": "$$(D - r_1)(D - r_2)y = 0 \\implies y'' - (r_1 + r_2)y' + r_1 r_2 y = 0$$"
+        },
+        {
+          "id": "FE1F4",
+          "type": "recall",
+          "ask": "Characteristic-operator ODE for $y = (C_1 + C_2 x)e^{rx}$ (repeated root $r$)",
+          "reveal": "$$(D - r)^2 y = 0 \\implies y'' - 2r y' + r^2 y = 0$$"
+        },
+        {
+          "id": "FE1F5",
+          "type": "recall",
+          "ask": "Characteristic-operator ODE for $y = e^{\\alpha x}(C_1 \\cos\\beta x + C_2 \\sin\\beta x)$",
+          "reveal": "$$y'' - 2\\alpha y' + (\\alpha^2 + \\beta^2)y = 0$$ For pure harmonics ($\\alpha = 0$, $\\beta = \\omega$), this reduces to $y'' + \\omega^2 y = 0$."
+        },
+        {
+          "id": "FE1F6",
+          "type": "recall",
+          "ask": "Cartesian orthogonality condition and differential-form swap rule",
+          "reveal": "$$m_1 m_2 = -1 \\implies y' \\to -\\frac{1}{y'}$$ In differential form, $M(x, y)\\,dx + N(x, y)\\,dy = 0$ becomes $N(x, y)\\,dx - M(x, y)\\,dy = 0$ (swap $M$ and $N$, negate one sign)."
+        },
+        {
+          "id": "FE1F7",
+          "type": "recall",
+          "ask": "Orthogonal trajectory family of the power curves $y = C x^n$ (fixed $n \\neq 0$)",
+          "reveal": "$$x^2 + n y^2 = K$$ For $n = 1$ (radial lines), this gives concentric circles $x^2 + y^2 = K$; for $n = -1$ ($xy = C$), rectangular hyperbolas $x^2 - y^2 = K$."
+        },
+        {
+          "id": "FE1F8",
+          "type": "recall",
+          "ask": "Orthogonal trajectory family of the central conics $a x^2 + b y^2 = C$ (fixed nonzero $a, b$)",
+          "reveal": "$$y^a = K x^b$$ Notice that $a$ goes on $y$ and $b$ goes on $x$ (from $\\frac{dy}{by} = \\frac{dx}{ax}$)."
+        },
+        {
+          "id": "FE1F9",
+          "type": "recall",
+          "ask": "Polar radius-tangent angle $\\psi$ formula",
+          "reveal": "$$\\tan\\psi = r\\frac{d\\theta}{dr}$$ where $\\psi$ is measured counterclockwise from the outward radius vector to the tangent line."
+        },
+        {
+          "id": "FE1F10",
+          "type": "recall",
+          "ask": "Polar orthogonal trajectory replacement rule and separable shortcut for $r = C\\,g(\\theta)$",
+          "reveal": "$$\\frac{dr}{d\\theta} \\longrightarrow -r^2\\frac{d\\theta}{dr}$$ For $r = C\\,g(\\theta)$, this separates immediately to $\\frac{dr}{r} = -\\frac{g(\\theta)}{g'(\\theta)}\\,d\\theta$."
+        },
+        {
+          "id": "FE1F11",
+          "type": "recall",
+          "ask": "Cartesian isogonal trajectory ODE for a constant counterclockwise angle $\\alpha$",
+          "reveal": "$$\\frac{dy}{dx} = \\frac{f(x, y) + \\tan\\alpha}{1 - f(x, y)\\tan\\alpha}$$ where $y' = f(x, y)$ is the given family's ODE. Negate $\\tan\\alpha$ for clockwise rotation by $\\alpha$."
+        },
+        {
+          "id": "FE1F12",
+          "type": "recall",
+          "ask": "Polar isogonal trajectory ODE and result for radial rays $\\theta = C$ at constant angle $\\alpha$",
+          "reveal": "$$r\\frac{d\\theta}{dr} = \\frac{\\tan\\psi_1 + \\tan\\alpha}{1 - \\tan\\psi_1\\tan\\alpha}$$ For radial rays ($\\psi_1 = 0$), $r\\frac{d\\theta}{dr} = \\tan\\alpha$ integrates to the logarithmic spiral $r = K e^{\\theta\\cot\\alpha}$."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "FE1P1",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "min": -6,
+              "max": 6,
+              "step": 1
+            },
+            "b": {
+              "pick": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ]
+            }
+          },
+          "calc": {
+            "p": "-2*a",
+            "q": "a^2 + b^2"
+          },
+          "ensure": [
+            "abs((a) - (0)) > 1e-9"
+          ],
+          "stem": "A two-parameter family of curves is given by $y = e^{ {{a}}x }\\bigl(C_1 \\cos({{b}}x) + C_2 \\sin({{b}}x)\\bigr)$. Eliminating $C_1$ and $C_2$ yields the constant-coefficient linear ODE $y'' + p y' + q y = 0$.",
+          "parts": [
+            {
+              "ask": "Find the coefficient $p$ of $y'$.",
+              "hint": "Use $y'' - 2\\alpha y' + (\\alpha^2 + \\beta^2)y = 0$, so $p = -2\\alpha$.",
+              "work": "$p = -2\\alpha = -2({{a}}) = {{p}}$",
+              "answers": [
+                {
+                  "label": "p",
+                  "value": "p",
+                  "unit": "",
+                  "dp": 0,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the coefficient $q$ of $y$.",
+              "hint": "Use $q = \\alpha^2 + \\beta^2$.",
+              "work": "$q = ({{a}})^2 + ({{b}})^2 = {{q}}$",
+              "answers": [
+                {
+                  "label": "q",
+                  "value": "q",
+                  "unit": "",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FE1P2",
+          "type": "numeric",
+          "vars": {
+            "n": {
+              "pick": [
+                2,
+                3,
+                4
+              ]
+            },
+            "x0": {
+              "min": 1.5,
+              "max": 5.0,
+              "step": 0.5
+            },
+            "y0": {
+              "min": 2,
+              "max": 20,
+              "step": 1
+            }
+          },
+          "calc": {
+            "yp": "n*y0/x0",
+            "mval": "y0/(x0^n)"
+          },
+          "ensure": [
+            "yp > 0.5",
+            "mval > 0.005"
+          ],
+          "stem": "Consider the one-parameter power family $y = m x^{ {{n}} }$, where $m$ is an arbitrary constant. A particular member of this family passes through the point $({{x0:1}}, {{y0}})$.",
+          "parts": [
+            {
+              "ask": "Using the eliminated ODE $x y' - n y = 0$, find the tangent slope $y'$ at $({{x0:1}}, {{y0}})$.",
+              "hint": "Isolate $m = y / x^n$ and differentiate to get $y' = n y / x$.",
+              "work": "$y' = \\frac{n y_0}{x_0} = \\frac{({{n}})({{y0}})}{ {{x0:1}} } = {{yp:3}}$",
+              "answers": [
+                {
+                  "label": "y'",
+                  "value": "yp",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the value of the parameter $m$ for this member curve.",
+              "hint": "$m = y_0 / x_0^n$",
+              "work": "$m = \\frac{ {{y0}} }{ ({{x0:1}})^{ {{n}} } } = {{mval:4}}$",
+              "answers": [
+                {
+                  "label": "m",
+                  "value": "mval",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FE1P3",
+          "type": "numeric",
+          "vars": {
+            "r0": {
+              "min": 5,
+              "max": 20,
+              "step": 1
+            },
+            "y0": {
+              "min": 1.5,
+              "max": 15.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "slope_mag": "sqrt((r0/y0)^2 - 1)",
+            "dx_center": "sqrt(r0^2 - y0^2)"
+          },
+          "ensure": [
+            "y0 < r0 - 1"
+          ],
+          "stem": "Consider the one-parameter family of all circles of fixed radius $r_0 = {{r0}}$ whose centers lie on the $x$-axis, $(x - h)^2 + y^2 = r_0^2$, whose eliminated ODE is $y^2\\bigl(1 + (y')^2\\bigr) = r_0^2$. A point on one of these circles lies at height $y = {{y0:1}}$.",
+          "parts": [
+            {
+              "ask": "Find the magnitude of the tangent slope $|y'|$ at $y = {{y0:1}}$.",
+              "hint": "Solve $y^2(1 + (y')^2) = r_0^2$ for $|y'| = \\sqrt{(r_0/y)^2 - 1}$.",
+              "work": "$|y'| = \\sqrt{\\left(\\frac{ {{r0}} }{ {{y0:1}} }\\right)^2 - 1} = {{slope_mag:3}}$",
+              "answers": [
+                {
+                  "label": "|y'|",
+                  "value": "slope_mag",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the horizontal distance $|x - h|$ from the circle's center to that point.",
+              "hint": "From $2(x - h) + 2y y' = 0$, $|x - h| = y|y'| = \\sqrt{r_0^2 - y^2}$.",
+              "work": "$|x - h| = \\sqrt{ {{r0}}^2 - ({{y0:1}})^2 } = {{dx_center:3}}$",
+              "answers": [
+                {
+                  "label": "|x - h|",
+                  "value": "dx_center",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FE1P4",
+          "type": "numeric",
+          "vars": {
+            "n": {
+              "pick": [
+                2,
+                3,
+                4,
+                5
+              ]
+            },
+            "x0": {
+              "min": 1,
+              "max": 10,
+              "step": 1
+            },
+            "y0": {
+              "min": 1,
+              "max": 8,
+              "step": 1
+            }
+          },
+          "calc": {
+            "m_orth": "-x0/(n*y0)",
+            "K": "x0^2 + n*(y0^2)"
+          },
+          "ensure": [
+            "K > 2"
+          ],
+          "stem": "Find the orthogonal trajectory of the power-curve family $y = C x^{ {{n}} }$ that passes through the point $({{x0}}, {{y0}})$.",
+          "parts": [
+            {
+              "ask": "Find the slope $y'_{\\text{orth}}$ of the orthogonal trajectory at $({{x0}}, {{y0}})$.",
+              "hint": "The family has $y' = n y / x$, so the orthogonal ODE is $y'_{\\text{orth}} = -x / (n y)$.",
+              "work": "$y'_{\\text{orth}} = -\\frac{ {{x0}} }{({{n}})({{y0}})} = {{m_orth:4}}$",
+              "answers": [
+                {
+                  "label": "y'_orth",
+                  "value": "m_orth",
+                  "unit": "",
+                  "dp": 4,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "In the orthogonal ellipse equation $x^2 + {{n}} y^2 = K$, find the constant $K$.",
+              "hint": "Substitute $(x_0, y_0)$ into $x^2 + n y^2 = K$.",
+              "work": "$K = ({{x0}})^2 + ({{n}})({{y0}})^2 = {{K}}$",
+              "answers": [
+                {
+                  "label": "K",
+                  "value": "K",
+                  "unit": "",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FE1P5",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "pick": [
+                2,
+                4,
+                5,
+                6,
+                8
+              ]
+            },
+            "y0": {
+              "min": 2,
+              "max": 12,
+              "step": 1
+            },
+            "x1": {
+              "min": 0.5,
+              "max": 3.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "y1": "y0*exp(-2*x1/a)",
+            "yp1": "-(2/a)*y1"
+          },
+          "ensure": [
+            "y1 > 0.1"
+          ],
+          "stem": "Consider the shifted parabola family $y^2 = {{a}}x + C$. An orthogonal trajectory of this family passes through $(0, {{y0}})$.",
+          "parts": [
+            {
+              "ask": "Find the ordinate $y$ of this orthogonal trajectory at $x = {{x1:1}}$.",
+              "hint": "Differentiate to get $y' = a/(2y)$, so $y'_{\\text{orth}} = -2y/a$ and $y = y_0 e^{-2x/a}$.",
+              "work": "$y({{x1:1}}) = {{y0}} e^{-2({{x1:1}})/{{a}}} = {{y1:3}}$",
+              "answers": [
+                {
+                  "label": "y",
+                  "value": "y1",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the slope $y'_{\\text{orth}}$ of the orthogonal trajectory at $x = {{x1:1}}$.",
+              "hint": "Use $y'_{\\text{orth}} = -\\frac{2}{a} y$.",
+              "work": "$y'_{\\text{orth}} = -\\frac{2}{ {{a}} }({{y1:3}}) = {{yp1:3}}$",
+              "answers": [
+                {
+                  "label": "y'_orth",
+                  "value": "yp1",
+                  "unit": "",
+                  "dp": 3,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FE1P6",
+          "type": "numeric",
+          "vars": {
+            "r0": {
+              "min": 2,
+              "max": 12,
+              "step": 1
+            },
+            "th0": {
+              "pick": [
+                30,
+                45,
+                60,
+                90,
+                120
+              ]
+            },
+            "th1": {
+              "pick": [
+                0,
+                30,
+                45,
+                60,
+                90,
+                120
+              ]
+            }
+          },
+          "calc": {
+            "K": "r0/(1 + cosd(th0))",
+            "r1": "K*(1 + cosd(th1))"
+          },
+          "ensure": [
+            "abs((th1) - (th0)) > 1e-9"
+          ],
+          "stem": "The orthogonal trajectories of the cardioid family $r = C(1 - \\cos\\theta)$ are the reflected cardioids $r = K(1 + \\cos\\theta)$. One orthogonal trajectory passes through $r = {{r0}}$ at $\\theta = {{th0}}^\\circ$.",
+          "parts": [
+            {
+              "ask": "Find the constant $K$ of this orthogonal trajectory.",
+              "hint": "Substitute $r_0$ and $\\theta_0$ into $r = K(1 + \\cos\\theta)$.",
+              "work": "$K = \\frac{ {{r0}} }{1 + \\cos({{th0}}^\\circ)} = {{K:3}}$",
+              "answers": [
+                {
+                  "label": "K",
+                  "value": "K",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the radius $r$ of the same orthogonal trajectory at $\\theta = {{th1}}^\\circ$.",
+              "hint": "$r = K(1 + \\cos\\theta_1)$",
+              "work": "$r = ({{K:3}})\\bigl(1 + \\cos({{th1}}^\\circ)\\bigr) = {{r1:3}}$",
+              "answers": [
+                {
+                  "label": "r",
+                  "value": "r1",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FE1P7",
+          "type": "numeric",
+          "vars": {
+            "m1": {
+              "pick": [
+                -2,
+                -1,
+                -0.5,
+                0,
+                0.5,
+                1,
+                2,
+                3
+              ]
+            },
+            "alpha": {
+              "pick": [
+                30,
+                45,
+                60
+              ]
+            },
+            "r0": {
+              "min": 1.0,
+              "max": 6.0,
+              "step": 0.5
+            },
+            "th1": {
+              "pick": [
+                30,
+                45,
+                60,
+                90
+              ]
+            }
+          },
+          "calc": {
+            "k": "tand(alpha)",
+            "m2": "(m1 + k)/(1 - m1*k)",
+            "r1": "r0*exp((th1*pi/180)/k)"
+          },
+          "ensure": [
+            "abs(1 - m1*k) > 0.15"
+          ],
+          "stem": "An isogonal trajectory intersects a given curve at a constant counterclockwise angle $\\alpha = {{alpha}}^\\circ$.",
+          "parts": [
+            {
+              "ask": "At a point where the given curve has Cartesian slope $m_1 = {{m1}}$, find the slope $m_2$ of the isogonal trajectory.",
+              "hint": "Use $m_2 = \\frac{m_1 + \\tan\\alpha}{1 - m_1\\tan\\alpha}$.",
+              "work": "$m_2 = \\frac{ {{m1}} + \\tan({{alpha}}^\\circ)}{1 - ({{m1}})\\tan({{alpha}}^\\circ)} = {{m2:3}}$",
+              "answers": [
+                {
+                  "label": "m_2",
+                  "value": "m2",
+                  "unit": "",
+                  "dp": 3,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "A logarithmic spiral $r = K e^{\\theta\\cot\\alpha}$ cuts all radial rays at $\\alpha = {{alpha}}^\\circ$ and starts at $r = {{r0:1}}$ when $\\theta = 0$. Find its radius $r$ at $\\theta = {{th1}}^\\circ$.",
+              "hint": "Convert $\\theta$ to radians ($\\theta_{\\text{rad}} = \\theta_{\\text{deg}}\\pi/180$) and use $\\cot\\alpha = 1/\\tan\\alpha$.",
+              "work": "$r = {{r0:1}}\\,\\exp\\!\\left(\\frac{({{th1}}\\pi/180)}{\\tan({{alpha}}^\\circ)}\\right) = {{r1:3}}$",
+              "answers": [
+                {
+                  "label": "r",
+                  "value": "r1",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "FE1T1",
+          "type": "recall",
+          "ask": "Essential arbitrary constants",
+          "reveal": "A set of arbitrary constants in a family of curves that cannot be reduced to fewer independent constants by algebraic, exponential, logarithmic, or trigonometric simplification."
+        },
+        {
+          "id": "FE1T2",
+          "type": "recall",
+          "ask": "Redundant arbitrary constants",
+          "reveal": "Two or more written constants that always appear in the same algebraic combination (such as $C_1 e^{C_2}$ or $\\ln C_1 + C_2$) and therefore collapse into a single essential constant."
+        },
+        {
+          "id": "FE1T3",
+          "type": "recall",
+          "ask": "Wronskian determinant $W(f_1, \\dots, f_n)$",
+          "reveal": "The determinant of basis functions and their derivatives up to order $n - 1$; if $W \\not\\equiv 0$, the functions are linearly independent and all $n$ constants in $y = \\sum C_i f_i(x)$ are essential."
+        },
+        {
+          "id": "FE1T4",
+          "type": "recall",
+          "ask": "Eliminant (of arbitrary constants)",
+          "reveal": "The $(n + 1) \\times (n + 1)$ determinant formed from the coefficients of $n$ linear constants and the $y, y', \\dots, y^{(n)}$ terms across $n + 1$ equations; setting it to zero yields the $n$-th order ODE."
+        },
+        {
+          "id": "FE1T5",
+          "type": "recall",
+          "ask": "Orthogonal trajectories",
+          "reveal": "A one-parameter family of curves $G(x, y, K) = 0$ that intersects every member of a given family $F(x, y, C) = 0$ at $90^\\circ$ at every intersection point."
+        },
+        {
+          "id": "FE1T6",
+          "type": "recall",
+          "ask": "Self-orthogonal family",
+          "reveal": "A family of curves whose orthogonal trajectories belong to the same family, because its ODE is invariant under $y' \\to -1/y'$ (such as confocal parabolas $y^2 = 4C(x + C)$)."
+        },
+        {
+          "id": "FE1T7",
+          "type": "recall",
+          "ask": "Isotherms and adiabats (heat-flow lines)",
+          "reveal": "A physical orthogonal trajectory pair in steady-state heat conduction: isotherms are lines of constant temperature, and adiabats follow the heat flux $\\mathbf{q}'' = -k\\nabla T$ perpendicular to them."
+        },
+        {
+          "id": "FE1T8",
+          "type": "recall",
+          "ask": "Streamlines and velocity equipotential lines",
+          "reveal": "A physical orthogonal trajectory pair in irrotational 2D fluid flow: streamlines ($\\psi = \\text{const}$) cross velocity equipotential lines ($\\phi = \\text{const}$) at $90^\\circ$ everywhere."
+        },
+        {
+          "id": "FE1T9",
+          "type": "recall",
+          "ask": "Radius-tangent angle $\\psi$",
+          "reveal": "The angle measured counterclockwise from the outward polar radius vector $OP$ to the tangent line at $P(r, \\theta)$, given by $\\tan\\psi = r\\,d\\theta/dr$."
+        },
+        {
+          "id": "FE1T10",
+          "type": "recall",
+          "ask": "Isogonal (oblique) trajectories",
+          "reveal": "A family of curves that cuts every member of a given family at the same constant angle $\\alpha$ (orthogonal trajectories are the special case $\\alpha = 90^\\circ$)."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "FE1C1",
+          "type": "recall",
+          "ask": "Why does $y = C_1 e^{x + C_2}$ have order 1, while $y = C_1 \\sin(x + C_2)$ has order 2?",
+          "reveal": "$C_1 e^{x + C_2} = (C_1 e^{C_2})e^x = K e^x$ collapses into 1 essential constant. Expanding $C_1 \\sin(x + C_2) = (C_1 \\cos C_2)\\sin x + (C_1 \\sin C_2)\\cos x = A\\sin x + B\\cos x$ gives 2 independent constants on linearly independent basis functions."
+        },
+        {
+          "id": "FE1C2",
+          "type": "recall",
+          "ask": "Why is the isolate-then-differentiate method preferred for a 1-parameter family?",
+          "reveal": "Rewriting the equation as $g(x, y) = C$ puts the constant alone on one side so differentiating once gives $\\frac{d}{dx}[g(x, y)] = 0$, eliminating $C$ in one step with no back-substitution."
+        },
+        {
+          "id": "FE1C3",
+          "type": "recall",
+          "ask": "Why do parabolas with directrix parallel to the $x$-axis give a 3rd-order ODE ($y''' = 0$), whereas unrestricted parabolas give a 4th-order ODE?",
+          "reveal": "A directrix parallel to the $x$-axis fixes the axis vertically, giving $y = Ax^2 + Bx + C$ with 3 free parameters ($A, B, C$). Allowing arbitrary rotation adds a 4th independent parameter."
+        },
+        {
+          "id": "FE1C4",
+          "type": "recall",
+          "ask": "Compare the ODE order of circles of fixed radius $r_0$ centered on the $x$-axis versus circles of arbitrary radius centered on the $y$-axis.",
+          "reveal": "Fixed radius $r_0$ on the $x$-axis, $(x - h)^2 + y^2 = r_0^2$, has only 1 free parameter ($h$), so order 1. Arbitrary radius on the $y$-axis, $x^2 + (y - k)^2 = r^2$, has 2 free parameters ($k, r$), so order 2."
+        },
+        {
+          "id": "FE1C5",
+          "type": "recall",
+          "ask": "Why must you eliminate $C$ BEFORE replacing $y'$ with $-1/y'$ when finding orthogonal trajectories?",
+          "reveal": "Leaving $C$ inside the slope expression forces the new curves to be perpendicular to only one specific member curve (fixed $C$) rather than to every curve passing through $(x, y)$ across the entire family."
+        },
+        {
+          "id": "FE1C6",
+          "type": "recall",
+          "ask": "How do you test algebraically whether a 1-parameter family of curves is self-orthogonal?",
+          "reveal": "Form the family's ODE and replace $y'$ with $-1/y'$. If the transformed ODE simplifies back to the exact original ODE (as with $y(y')^2 + 2x y' - y = 0$ for confocal parabolas), the family is self-orthogonal."
+        },
+        {
+          "id": "FE1C7",
+          "type": "recall",
+          "ask": "Why does the polar orthogonal replacement include an $r^2$ factor ($dr/d\\theta \\to -r^2\\,d\\theta/dr$) instead of $-d\\theta/dr$?",
+          "reveal": "In polar coordinates, the transverse arc length is $r\\,d\\theta$ (not $d\\theta$), so $\\tan\\psi = r\\,d\\theta/dr$. Enforcing $\\tan\\psi_1 \\tan\\psi_2 = -1$ gives $(r\\,d\\theta/dr)_1 (r\\,d\\theta/dr)_2 = -1$, which introduces $r^2$."
+        },
+        {
+          "id": "FE1C8",
+          "type": "recall",
+          "ask": "What happens to the Cartesian isogonal ODE $y' = (f + k)/(1 - k f)$ as $\\alpha \\to 90^\\circ$ ($|k| = |\\tan\\alpha| \\to \\infty$)?",
+          "reveal": "Dividing numerator and denominator by $k$ gives $(f/k + 1)/(1/k - f) \\to -1/f(x, y)$, continuously recovering the Cartesian orthogonal trajectory formula."
+        }
+      ]
+    }
+  ]
+}

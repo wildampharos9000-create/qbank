@@ -3,6 +3,7 @@ type: reviewer
 area: Mathematics
 subject: General Mathematics
 topic: "Analytic geometry"
+drill: gmath-conic-sections-and-general-second
 board-subject: MESL
 tags:
   - general-mathematics

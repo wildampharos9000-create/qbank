@@ -1,0 +1,874 @@
+{
+  "id": "fmech-external-flow-boundary-layers-drag",
+  "title": "External Flow, Boundary Layers, Drag and Lift",
+  "lesson": "External Flow, Boundary Layers, Drag and Lift",
+  "subject": "Fluid Mechanics",
+  "reviewer": "External Flow, Boundary Layers, Drag and Lift - Reviewer",
+  "solvingGuide": "## Spot it\n- **Couette / laminar pipe:** \"linear velocity profile\", \"oil film\", \"sliding block\", \"laminar flow in a pipe\", pressure drop for oil.\n- **Boundary layer / flat plate:** \"boundary layer\", \"plate parallel to the stream\", \"thickness at the trailing edge\", \"skin friction\", Blasius.\n- **Drag, wind load, vortex shedding:** \"drag force\", \"wind force\", \"overturning moment\", \"power to overcome air resistance\", chimney, car, billboard.\n- **Terminal velocity:** \"falling at constant speed\", \"terminal velocity\", \"settles\", \"rises\", small sphere or parachutist.\n- **Lift, stall, Magnus:** \"lift coefficient\", \"wing area\", \"stall speed\", \"aspect ratio\", \"induced drag\", spinning rotor or ball.\n\n## 3-Minute Steps\n1. **Fix velocity and units:** Convert km/h to m/s (divide by 3.6) and use relative speed (headwind adds, tailwind subtracts). Use the air density stated (1.2 or 1.225 $\\text{kg/m}^3$).\n2. **Pick the right area:** Projected frontal area for blunt bodies ($\\pi D^2/4$ for sphere, $DL$ for cylinder across flow); plan area $wL$ or wing area $S$ for flat plates and airfoils.\n3. **Check Reynolds number:** Flat-plate transition is $\\mathrm{Re}_{x,\\text{cr}} = 5\\times 10^5$ (not 2000, which is for pipes). For terminal velocity, assume Stokes ($\\mathrm{Re} < 1$) or Newton ($10^3 < \\mathrm{Re} < 2\\times 10^5$), compute $V$, then verify $\\mathrm{Re}$.\n4. **Compute force, moment, or power:** $F_D = C_D\\tfrac{1}{2}\\rho V^2 A$, $F_L = C_L\\tfrac{1}{2}\\rho V^2 S$, $P = F_D V$, $M = F z$.\n\n## Traps\n- Flat-plate $C_D$ is for **one side**; double the drag if both sides are wetted.\n- A cylinder across the flow has frontal area $A = D L$, never $\\pi D L$.\n- Keep buoyancy $(\\rho_s - \\rho_f)$ in liquids; it can be neglected only in gases.\n- Mean velocity is $\\tfrac{1}{2} u_{\\max}$ in a circular pipe and $\\tfrac{2}{3} u_{\\max}$ between parallel plates.\n- Wind velocity pressure is $q = 0.613 V^2$ Pa with $V$ in m/s ($0.0473 V^2$ with $V$ in km/h); convert before squaring.\n\n## Sanity check\n- Laminar boundary layer $\\delta/x$ is under 1% near transition; turbulent layers are thicker than laminar ones at the same $x$.\n- Typical blunt-body $C_D$: sphere 0.47, cylinder 1.2, car 0.25 to 0.4; a car at 100 km/h needs roughly 9 kW against aero drag.\n- A light aircraft typically has $L/D$ of 10 to 15 and stall speed around 25 to 30 m/s.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "EF1F1",
+          "type": "recall",
+          "ask": "Couette flow velocity profile, shear stress $\\tau$, drag force $F$, and power $P$ for a plate moving at speed $U$ over a film of thickness $h$",
+          "reveal": "$$u = U\\frac{y}{h}, \\qquad \\tau = \\mu\\frac{U}{h}, \\qquad F = \\tau A = \\frac{\\mu U A}{h}, \\qquad P = F U$$"
+        },
+        {
+          "id": "EF1F2",
+          "type": "recall",
+          "ask": "Plane Poiseuille flow between fixed parallel plates separated by $h$: maximum velocity $u_{\\max}$, mean velocity $\\bar{u}$, flow per unit width $q$, and wall shear stress $\\tau_w$",
+          "reveal": "$$u_{\\max} = \\frac{h^2}{8\\mu}\\frac{\\Delta p}{L}, \\qquad \\bar{u} = \\frac{2}{3}u_{\\max}, \\qquad q = \\frac{h^3\\Delta p}{12\\mu L}, \\qquad \\tau_w = \\frac{h\\Delta p}{2L}$$"
+        },
+        {
+          "id": "EF1F3",
+          "type": "recall",
+          "ask": "Hagen-Poiseuille laminar pipe flow ($\\mathrm{Re} < 2000$): pressure drop $\\Delta p$, discharge $Q$, mean-to-max velocity ratio, wall shear stress $\\tau_w$, and Darcy friction factor $f$",
+          "reveal": "$$\\Delta p = \\frac{32\\mu L\\bar{u}}{D^2}, \\qquad Q = \\frac{\\pi D^4\\Delta p}{128\\mu L}, \\qquad \\bar{u} = \\frac{1}{2}u_{\\max}, \\qquad \\tau_w = \\frac{8\\mu\\bar{u}}{D}, \\qquad f = \\frac{64}{\\mathrm{Re}}$$"
+        },
+        {
+          "id": "EF1F4",
+          "type": "recall",
+          "ask": "2-D velocity components $(u, v)$ from stream function $\\psi$ and velocity potential $\\phi$, plus volume flow per unit depth between two streamlines",
+          "reveal": "$$u = \\frac{\\partial\\psi}{\\partial y} = \\frac{\\partial\\phi}{\\partial x}, \\qquad v = -\\frac{\\partial\\psi}{\\partial x} = \\frac{\\partial\\phi}{\\partial y}, \\qquad q = \\psi_2 - \\psi_1$$"
+        },
+        {
+          "id": "EF1F5",
+          "type": "recall",
+          "ask": "Potential flow past a circular cylinder of radius $R$ in free stream $U$: surface tangential speed $v_\\theta$ and pressure coefficient $C_p$",
+          "reveal": "$$v_\\theta = 2 U \\sin\\theta, \\qquad C_p = \\frac{p - p_\\infty}{\\tfrac{1}{2}\\rho U^2} = 1 - 4\\sin^2\\theta$$ with $C_p = +1$ at $\\theta = 0^\\circ$, $0$ at $30^\\circ$, and $-3$ at $90^\\circ$."
+        },
+        {
+          "id": "EF1F6",
+          "type": "recall",
+          "ask": "Blasius laminar flat-plate boundary layer ($\\mathrm{Re}_L < 5\\times 10^5$): $\\delta$, $\\delta^*$, $\\theta$, shape factor $H$, local $C_{f,x}$, and average $C_D$",
+          "reveal": "$$\\delta = \\frac{4.91 x}{\\sqrt{\\mathrm{Re}_x}}, \\quad \\delta^* = \\frac{1.721 x}{\\sqrt{\\mathrm{Re}_x}}, \\quad \\theta = \\frac{0.664 x}{\\sqrt{\\mathrm{Re}_x}}, \\quad H = 2.59, \\quad C_{f,x} = \\frac{0.664}{\\sqrt{\\mathrm{Re}_x}}, \\quad C_D = \\frac{1.328}{\\sqrt{\\mathrm{Re}_L}}$$"
+        },
+        {
+          "id": "EF1F7",
+          "type": "recall",
+          "ask": "Turbulent and mixed smooth flat-plate boundary layer: thickness $\\delta$, turbulent $C_D$ ($5\\times 10^5 < \\mathrm{Re}_L < 10^7$), mixed $C_D$, and Schlichting $C_D$ ($10^7 < \\mathrm{Re}_L < 10^9$)",
+          "reveal": "$$\\delta = \\frac{0.37 x}{\\mathrm{Re}_x^{1/5}}, \\quad C_{D,\\text{turb}} = \\frac{0.074}{\\mathrm{Re}_L^{1/5}}, \\quad C_{D,\\text{mixed}} = \\frac{0.074}{\\mathrm{Re}_L^{1/5}} - \\frac{1742}{\\mathrm{Re}_L}, \\quad C_{D,\\text{Schl}} = \\frac{0.455}{(\\log_{10}\\mathrm{Re}_L)^{2.58}}$$"
+        },
+        {
+          "id": "EF1F8",
+          "type": "recall",
+          "ask": "General drag force $F_D$, power to overcome drag $P$, and Karman vortex-shedding frequency $f$ behind a cylinder",
+          "reveal": "$$F_D = C_D\\left(\\frac{1}{2}\\rho V^2\\right) A, \\qquad P = F_D V = C_D\\frac{1}{2}\\rho A V^3, \\qquad f = \\mathrm{St}\\frac{V}{D} \\quad (\\mathrm{St}\\approx 0.2)$$"
+        },
+        {
+          "id": "EF1F9",
+          "type": "recall",
+          "ask": "Stokes law drag force and drag coefficient for a sphere ($\\mathrm{Re} < 1$), plus the intermediate sphere $C_D$ formula ($\\mathrm{Re} < 800$)",
+          "reveal": "$$F_D = 3\\pi\\mu V D, \\qquad C_D = \\frac{24}{\\mathrm{Re}}, \\qquad C_{D,\\text{int}} = \\frac{24}{\\mathrm{Re}}\\left(1 + 0.15\\,\\mathrm{Re}^{0.687}\\right)$$"
+        },
+        {
+          "id": "EF1F10",
+          "type": "recall",
+          "ask": "Terminal velocity $V$ of a falling sphere of diameter $D$ and density $\\rho_s$ in fluid $\\rho_f$ in the Stokes regime ($\\mathrm{Re} < 1$) and Newton regime (constant $C_D$)",
+          "reveal": "$$V_{\\text{Stokes}} = \\frac{(\\rho_s - \\rho_f) g D^2}{18\\mu}, \\qquad V_{\\text{Newton}} = \\sqrt{\\frac{4 g D (\\rho_s - \\rho_f)}{3\\rho_f C_D}}$$"
+        },
+        {
+          "id": "EF1F11",
+          "type": "recall",
+          "ask": "Wing lift force $F_L$, stall speed $V_s$, finite-wing aspect ratio $AR$, induced drag $C_{D,i}$, and total drag coefficient $C_D$",
+          "reveal": "$$F_L = C_L\\frac{1}{2}\\rho V^2 S, \\qquad V_s = \\sqrt{\\frac{2W}{\\rho S C_{L,\\max}}}, \\qquad AR = \\frac{b^2}{S}, \\qquad C_D = C_{D,0} + \\frac{C_L^2}{\\pi e\\,AR}$$"
+        },
+        {
+          "id": "EF1F12",
+          "type": "recall",
+          "ask": "Kutta-Joukowski lift per unit span $L'$, ideal Magnus circulation $\\Gamma$ and $C_L$ on a spinning cylinder, and standard wind velocity pressure $q$ in SI",
+          "reveal": "$$L' = \\rho V \\Gamma, \\qquad \\Gamma = 2\\pi R^2\\omega, \\qquad C_L = 2\\pi\\frac{\\omega R}{V}, \\qquad q = \\frac{1}{2}\\rho V^2 = 0.613 V^2\\ \\text{Pa}\\ (V\\text{ in m/s})$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "EF1P1",
+          "type": "numeric",
+          "vars": {
+            "m": {
+              "min": 8,
+              "max": 30,
+              "step": 1
+            },
+            "s": {
+              "pick": [
+                0.2,
+                0.25,
+                0.3,
+                0.35,
+                0.4
+              ]
+            },
+            "theta": {
+              "min": 15,
+              "max": 35,
+              "step": 5
+            },
+            "h_mm": {
+              "pick": [
+                0.3,
+                0.4,
+                0.5,
+                0.6,
+                0.8,
+                1.0
+              ]
+            },
+            "mu": {
+              "pick": [
+                0.02,
+                0.03,
+                0.04,
+                0.05,
+                0.06,
+                0.08
+              ]
+            }
+          },
+          "calc": {
+            "g": "9.81",
+            "A": "s*s",
+            "h": "h_mm/1000",
+            "Fw": "m*g*sind(theta)",
+            "V": "Fw*h/(mu*A)",
+            "tau": "Fw/A"
+          },
+          "ensure": [
+            "V >= 1.5",
+            "V <= 25"
+          ],
+          "stem": "A square block of mass {{m}} kg with base {{s:2}} m by {{s:2}} m slides at steady speed down a {{theta}}-degree incline on an oil film of thickness {{h_mm:1}} mm and viscosity $\\mu = {{mu:2}}$ Pa$\\cdot$s. Assume a linear (Couette) velocity profile and $g = 9.81\\ \\text{m/s}^2$.",
+          "parts": [
+            {
+              "ask": "Find the weight component along the incline (equal to the viscous drag force) in N.",
+              "hint": "$F_w = m g \\sin\\theta$",
+              "work": "$F_w = ({{m}})(9.81)\\sin({{theta}}^\\circ) = {{Fw:2}}\\ \\text{N}$",
+              "answers": [
+                {
+                  "label": "F_w",
+                  "value": "Fw",
+                  "unit": "N",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the steady sliding speed $V$ in m/s.",
+              "hint": "Balance shear force $\\mu V A / h = F_w$ with $A = s^2$ and $h$ in metres.",
+              "work": "$A = {{s:2}}^2 = {{A:4}}\\ \\text{m}^2$, $h = {{h:4}}\\ \\text{m}$. $V = \\frac{F_w h}{\\mu A} = \\frac{({{Fw:2}})({{h:4}})}{({{mu:2}})({{A:4}})} = {{V:2}}\\ \\text{m/s}$",
+              "answers": [
+                {
+                  "label": "V",
+                  "value": "V",
+                  "unit": "m/s",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EF1P2",
+          "type": "numeric",
+          "vars": {
+            "mu": {
+              "pick": [
+                0.05,
+                0.06,
+                0.08,
+                0.1,
+                0.12
+              ]
+            },
+            "rho": {
+              "pick": [
+                860,
+                880,
+                900
+              ]
+            },
+            "Q_L": {
+              "min": 0.2,
+              "max": 0.8,
+              "step": 0.05
+            },
+            "D_mm": {
+              "pick": [
+                20,
+                25,
+                30,
+                35,
+                40
+              ]
+            },
+            "L": {
+              "min": 8,
+              "max": 25,
+              "step": 1
+            }
+          },
+          "calc": {
+            "D": "D_mm/1000",
+            "Q": "Q_L/1000",
+            "A": "pi*D^2/4",
+            "u_bar": "Q/A",
+            "Re": "rho*u_bar*D/mu",
+            "dp_kPa": "32*mu*L*u_bar/(D^2*1000)",
+            "tau_w": "8*mu*u_bar/D"
+          },
+          "ensure": [
+            "Re >= 40",
+            "Re <= 1600",
+            "dp_kPa >= 5",
+            "dp_kPa <= 250"
+          ],
+          "stem": "Oil ($\\mu = {{mu:2}}$ Pa$\\cdot$s, $\\rho = {{rho}}\\ \\text{kg/m}^3$) flows at $Q = {{Q_L:2}}$ L/s through a smooth horizontal pipe of inside diameter {{D_mm}} mm and length {{L}} m.",
+          "parts": [
+            {
+              "ask": "Find the mean velocity $\\bar{u}$ in m/s and the Reynolds number $\\mathrm{Re}$ (confirming laminar flow).",
+              "hint": "$\\bar{u} = Q / (\\pi D^2/4)$ and $\\mathrm{Re} = \\rho \\bar{u} D / \\mu$.",
+              "work": "$A = \\frac{\\pi({{D:3}})^2}{4} = {{A:6}}\\ \\text{m}^2$, $\\bar{u} = \\frac{{{Q:5}}}{{{A:6}}} = {{u_bar:3}}\\ \\text{m/s}$, $\\mathrm{Re} = \\frac{({{rho}})({{u_bar:3}})({{D:3}})}{{{mu:2}}} = {{Re:1}} < 2000$",
+              "answers": [
+                {
+                  "label": "\\bar{u}",
+                  "value": "u_bar",
+                  "unit": "m/s",
+                  "dp": 3
+                },
+                {
+                  "label": "Re",
+                  "value": "Re",
+                  "unit": "",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the Hagen-Poiseuille pressure drop $\\Delta p$ in kPa and the wall shear stress $\\tau_w$ in Pa.",
+              "hint": "$\\Delta p = 32\\mu L\\bar{u}/D^2$ and $\\tau_w = 8\\mu\\bar{u}/D$.",
+              "work": "$\\Delta p = \\frac{32({{mu:2}})({{L}})({{u_bar:3}})}{({{D:3}})^2\\times 1000} = {{dp_kPa:2}}\\ \\text{kPa}$, $\\tau_w = \\frac{8({{mu:2}})({{u_bar:3}})}{{{D:3}}} = {{tau_w:2}}\\ \\text{Pa}$",
+              "answers": [
+                {
+                  "label": "\\Delta p",
+                  "value": "dp_kPa",
+                  "unit": "kPa",
+                  "dp": 2
+                },
+                {
+                  "label": "\\tau_w",
+                  "value": "tau_w",
+                  "unit": "Pa",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EF1P3",
+          "type": "numeric",
+          "vars": {
+            "rho": {
+              "pick": [
+                1.2,
+                1.225
+              ]
+            },
+            "U": {
+              "min": 10,
+              "max": 35,
+              "step": 2
+            },
+            "theta": {
+              "min": 10,
+              "max": 90,
+              "step": 5
+            }
+          },
+          "calc": {
+            "q": "0.5*rho*U^2",
+            "v_theta": "2*U*sind(theta)",
+            "Cp": "1 - 4*(sind(theta))^2",
+            "dp": "Cp*q"
+          },
+          "ensure": [
+            "q > 50"
+          ],
+          "stem": "Air ($\\rho = {{rho:3}}\\ \\text{kg/m}^3$) at free-stream speed $U = {{U}}$ m/s flows past a long circular cylinder in ideal (potential) flow.",
+          "parts": [
+            {
+              "ask": "Find the surface tangential speed $v_\\theta$ in m/s at $\\theta = {{theta}}^\\circ$ from the front stagnation point.",
+              "hint": "$v_\\theta = 2 U \\sin\\theta$",
+              "work": "$v_\\theta = 2({{U}})\\sin({{theta}}^\\circ) = {{v_theta:2}}\\ \\text{m/s}$",
+              "answers": [
+                {
+                  "label": "v_\\theta",
+                  "value": "v_theta",
+                  "unit": "m/s",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the pressure coefficient $C_p$ and the surface pressure relative to the free stream $(p - p_\\infty)$ in Pa at $\\theta = {{theta}}^\\circ$.",
+              "hint": "$C_p = 1 - 4\\sin^2\\theta$ and $p - p_\\infty = C_p (\\tfrac{1}{2}\\rho U^2)$.",
+              "work": "$q = \\tfrac{1}{2}({{rho:3}})({{U}})^2 = {{q:1}}\\ \\text{Pa}$, $C_p = 1 - 4\\sin^2({{theta}}^\\circ) = {{Cp:3}}$, $p - p_\\infty = ({{Cp:3}})({{q:1}}) = {{dp:1}}\\ \\text{Pa}$",
+              "answers": [
+                {
+                  "label": "C_p",
+                  "value": "Cp",
+                  "unit": "",
+                  "dp": 3,
+                  "neg": true
+                },
+                {
+                  "label": "p - p_\\infty",
+                  "value": "dp",
+                  "unit": "Pa",
+                  "dp": 1,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EF1P4",
+          "type": "numeric",
+          "vars": {
+            "U": {
+              "min": 2.0,
+              "max": 8.0,
+              "step": 0.5
+            },
+            "L": {
+              "min": 0.6,
+              "max": 2.0,
+              "step": 0.2
+            },
+            "w": {
+              "min": 1.0,
+              "max": 3.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "rho": "1.2",
+            "nu": "0.000015",
+            "ReL": "U*L/nu",
+            "ReL_1e5": "ReL/100000",
+            "delta_mm": "4.91*L*1000/sqrt(ReL)",
+            "CD": "1.328/sqrt(ReL)",
+            "q": "0.5*rho*U^2",
+            "D_both": "2*CD*q*w*L"
+          },
+          "ensure": [
+            "ReL >= 80000",
+            "ReL <= 460000"
+          ],
+          "stem": "Air ($\\rho = 1.2\\ \\text{kg/m}^3$, $\\nu = 1.5\\times 10^{-5}\\ \\text{m}^2/\\text{s}$) flows parallel to a smooth flat plate of length $L = {{L:1}}$ m and width $w = {{w:1}}$ m at $U = {{U:1}}$ m/s. Use the exact Blasius coefficient $4.91$ for $\\delta$ and transition at $\\mathrm{Re}_{x,\\text{cr}} = 5\\times 10^5$.",
+          "parts": [
+            {
+              "ask": "Find the trailing-edge Reynolds number (in multiples of $10^5$) and the laminar boundary-layer thickness $\\delta$ at the trailing edge in mm.",
+              "hint": "$\\mathrm{Re}_L = UL/\\nu$ and $\\delta = 4.91 L / \\sqrt{\\mathrm{Re}_L}$.",
+              "work": "$\\mathrm{Re}_L = \\frac{({{U:1}})({{L:1}})}{1.5\\times 10^{-5}} = {{ReL_1e5:2}}\\times 10^5$ (laminar). $\\delta = \\frac{4.91({{L:1}})}{\\sqrt{{{ReL:0}}}}\\times 1000 = {{delta_mm:2}}\\ \\text{mm}$",
+              "answers": [
+                {
+                  "label": "Re_L / 10^5",
+                  "value": "ReL_1e5",
+                  "unit": "",
+                  "dp": 2
+                },
+                {
+                  "label": "\\delta",
+                  "value": "delta_mm",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the total friction drag on **both sides** of the plate in N.",
+              "hint": "$C_D = 1.328/\\sqrt{\\mathrm{Re}_L}$ per side; multiply by 2 for both sides.",
+              "work": "$C_D = \\frac{1.328}{\\sqrt{{{ReL:0}}}} = {{CD:5}}$, $q = {{q:2}}\\ \\text{Pa}$, $D_{\\text{both}} = 2({{CD:5}})({{q:2}})({{w:1}})({{L:1}}) = {{D_both:3}}\\ \\text{N}$",
+              "answers": [
+                {
+                  "label": "D_{\\text{both}}",
+                  "value": "D_both",
+                  "unit": "N",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EF1P5",
+          "type": "numeric",
+          "vars": {
+            "U": {
+              "min": 18,
+              "max": 42,
+              "step": 2
+            },
+            "L": {
+              "min": 1.5,
+              "max": 3.5,
+              "step": 0.5
+            },
+            "w": {
+              "min": 1.0,
+              "max": 2.5,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "rho": "1.2",
+            "nu": "0.000015",
+            "ReL": "U*L/nu",
+            "x_cr": "500000*nu/U",
+            "delta_mm": "0.37*L*1000/(ReL^0.2)",
+            "CD_mix": "0.074/(ReL^0.2) - 1742/ReL",
+            "q": "0.5*rho*U^2",
+            "D_one": "CD_mix*q*w*L"
+          },
+          "ensure": [
+            "ReL >= 1500000",
+            "ReL <= 9500000"
+          ],
+          "stem": "Air ($\\rho = 1.2\\ \\text{kg/m}^3$, $\\nu = 1.5\\times 10^{-5}\\ \\text{m}^2/\\text{s}$) flows at $U = {{U}}$ m/s over one side of a smooth flat plate of length $L = {{L:1}}$ m and width $w = {{w:1}}$ m. Transition occurs at $\\mathrm{Re}_{x,\\text{cr}} = 5\\times 10^5$.",
+          "parts": [
+            {
+              "ask": "Find the transition distance $x_{\\text{cr}}$ in m and the turbulent boundary-layer thickness $\\delta_L$ at the trailing edge in mm.",
+              "hint": "$x_{\\text{cr}} = 5\\times 10^5 \\nu / U$ and $\\delta_L = 0.37 L / \\mathrm{Re}_L^{1/5}$.",
+              "work": "$\\mathrm{Re}_L = \\frac{({{U}})({{L:1}})}{1.5\\times 10^{-5}} = {{ReL:0}}$. $x_{\\text{cr}} = \\frac{5\\times 10^5(1.5\\times 10^{-5})}{{{U}}} = {{x_cr:3}}\\ \\text{m}$, $\\delta_L = \\frac{0.37({{L:1}})(1000)}{({{ReL:0}})^{0.2}} = {{delta_mm:1}}\\ \\text{mm}$",
+              "answers": [
+                {
+                  "label": "x_{\\text{cr}}",
+                  "value": "x_cr",
+                  "unit": "m",
+                  "dp": 3
+                },
+                {
+                  "label": "\\delta_L",
+                  "value": "delta_mm",
+                  "unit": "mm",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the mixed-layer friction drag on **one side** of the plate in N.",
+              "hint": "$C_D = 0.074/\\mathrm{Re}_L^{1/5} - 1742/\\mathrm{Re}_L$, then $D = C_D (\\tfrac{1}{2}\\rho U^2) w L$.",
+              "work": "$C_D = \\frac{0.074}{({{ReL:0}})^{0.2}} - \\frac{1742}{{{ReL:0}}} = {{CD_mix:5}}$, $q = {{q:1}}\\ \\text{Pa}$, $D = ({{CD_mix:5}})({{q:1}})({{w:1}})({{L:1}}) = {{D_one:2}}\\ \\text{N}$",
+              "answers": [
+                {
+                  "label": "D",
+                  "value": "D_one",
+                  "unit": "N",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EF1P6",
+          "type": "numeric",
+          "vars": {
+            "D": {
+              "pick": [
+                0.8,
+                1.0,
+                1.2,
+                1.5,
+                1.8,
+                2.0
+              ]
+            },
+            "H": {
+              "min": 18,
+              "max": 42,
+              "step": 2
+            },
+            "V_kmh": {
+              "min": 60,
+              "max": 144,
+              "step": 6
+            },
+            "CD": {
+              "pick": [
+                1.0,
+                1.1,
+                1.2
+              ]
+            }
+          },
+          "calc": {
+            "rho": "1.2",
+            "V": "V_kmh/3.6",
+            "q": "0.5*rho*V^2",
+            "A": "D*H",
+            "F_kN": "CD*q*A/1000",
+            "M_kNm": "F_kN*(H/2)",
+            "f_Hz": "0.2*V/D"
+          },
+          "ensure": [
+            "F_kN >= 2",
+            "F_kN <= 120"
+          ],
+          "stem": "A cylindrical chimney of diameter $D = {{D:1}}$ m and height $H = {{H}}$ m stands in a steady wind of {{V_kmh}} km/h (air $\\rho = 1.2\\ \\text{kg/m}^3$). Take $C_D = {{CD:1}}$ over the full height and Strouhal number $\\mathrm{St} = 0.2$.",
+          "parts": [
+            {
+              "ask": "Find the total wind drag force $F$ in kN and the overturning moment $M$ at the base in $\\text{kN}\\cdot\\text{m}$.",
+              "hint": "Convert km/h to m/s, use projected area $A = D H$, and apply the resultant at $H/2$.",
+              "work": "$V = {{V_kmh}}/3.6 = {{V:2}}\\ \\text{m/s}$, $q = \\tfrac{1}{2}(1.2)({{V:2}})^2 = {{q:1}}\\ \\text{Pa}$, $A = ({{D:1}})({{H}}) = {{A:1}}\\ \\text{m}^2$. $F = ({{CD:1}})({{q:1}})({{A:1}})/1000 = {{F_kN:2}}\\ \\text{kN}$, $M = ({{F_kN:2}})({{H}}/2) = {{M_kNm:1}}\\ \\text{kN}\\cdot\\text{m}$",
+              "answers": [
+                {
+                  "label": "F",
+                  "value": "F_kN",
+                  "unit": "kN",
+                  "dp": 2
+                },
+                {
+                  "label": "M",
+                  "value": "M_kNm",
+                  "unit": "kN*m",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the Karman vortex-shedding frequency $f$ in Hz.",
+              "hint": "$f = \\mathrm{St}\\, V / D$",
+              "work": "$f = \\frac{0.2({{V:2}})}{{{D:1}}} = {{f_Hz:2}}\\ \\text{Hz}$",
+              "answers": [
+                {
+                  "label": "f",
+                  "value": "f_Hz",
+                  "unit": "Hz",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EF1P7",
+          "type": "numeric",
+          "vars": {
+            "rho_s": {
+              "pick": [
+                2500,
+                2700,
+                7800,
+                8500
+              ]
+            },
+            "D_mm": {
+              "pick": [
+                1.0,
+                1.5,
+                2.0,
+                2.5,
+                3.0
+              ]
+            },
+            "rho_f": {
+              "pick": [
+                900,
+                1100,
+                1260
+              ]
+            },
+            "mu": {
+              "pick": [
+                0.8,
+                1.0,
+                1.2,
+                1.5,
+                1.8
+              ]
+            }
+          },
+          "calc": {
+            "g": "9.81",
+            "D": "D_mm/1000",
+            "V": "(rho_s - rho_f)*g*(D^2)/(18*mu)",
+            "V_mms": "V*1000",
+            "Re": "rho_f*V*D/mu"
+          },
+          "ensure": [
+            "Re > 0.001",
+            "Re < 0.8",
+            "V_mms >= 0.5",
+            "V_mms <= 80"
+          ],
+          "stem": "A solid sphere ($\\rho_s = {{rho_s}}\\ \\text{kg/m}^3$) of diameter $D = {{D_mm:1}}$ mm falls at terminal velocity in a viscous oil ($\\rho_f = {{rho_f}}\\ \\text{kg/m}^3$, $\\mu = {{mu:1}}$ Pa$\\cdot$s). Use $g = 9.81\\ \\text{m/s}^2$.",
+          "parts": [
+            {
+              "ask": "Assuming Stokes flow, find the terminal velocity $V$ in mm/s.",
+              "hint": "$V = (\\rho_s - \\rho_f) g D^2 / (18\\mu)$; keep buoyancy and convert $D$ to metres.",
+              "work": "$V = \\frac{({{rho_s}} - {{rho_f}})(9.81)({{D:4}})^2}{18({{mu:1}})} = {{V:6}}\\ \\text{m/s} = {{V_mms:2}}\\ \\text{mm/s}$",
+              "answers": [
+                {
+                  "label": "V",
+                  "value": "V_mms",
+                  "unit": "mm/s",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the Reynolds number $\\mathrm{Re}$ to verify that Stokes flow ($\\mathrm{Re} < 1$) applies.",
+              "hint": "$\\mathrm{Re} = \\rho_f V D / \\mu$",
+              "work": "$\\mathrm{Re} = \\frac{({{rho_f}})({{V:6}})({{D:4}})}{{{mu:1}}} = {{Re:4}} < 1$",
+              "answers": [
+                {
+                  "label": "Re",
+                  "value": "Re",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EF1P8",
+          "type": "numeric",
+          "vars": {
+            "m": {
+              "min": 900,
+              "max": 1800,
+              "step": 100
+            },
+            "S": {
+              "min": 12,
+              "max": 22,
+              "step": 2
+            },
+            "AR": {
+              "pick": [
+                6,
+                7,
+                8,
+                9,
+                10
+              ]
+            },
+            "CL_max": {
+              "pick": [
+                1.4,
+                1.5,
+                1.6,
+                1.7,
+                1.8
+              ]
+            },
+            "CD0": {
+              "pick": [
+                0.024,
+                0.027,
+                0.03,
+                0.032
+              ]
+            },
+            "e": {
+              "pick": [
+                0.8,
+                0.85,
+                0.9
+              ]
+            },
+            "V": {
+              "min": 45,
+              "max": 70,
+              "step": 5
+            }
+          },
+          "calc": {
+            "rho": "1.225",
+            "g": "9.81",
+            "W": "m*g",
+            "Vs": "sqrt(2*W/(rho*S*CL_max))",
+            "CL": "2*W/(rho*(V^2)*S)",
+            "CDi": "(CL^2)/(pi*e*AR)",
+            "CD": "CD0 + CDi",
+            "D_kN": "CD*0.5*rho*(V^2)*S/1000",
+            "P_kW": "D_kN*V"
+          },
+          "ensure": [
+            "V > 1.35*Vs",
+            "CL < 0.85*CL_max",
+            "CL > 0.15"
+          ],
+          "stem": "A light aircraft of mass {{m}} kg has wing area $S = {{S}}\\ \\text{m}^2$, aspect ratio $AR = {{AR}}$, $C_{L,\\max} = {{CL_max:1}}$, $C_{D,0} = {{CD0:3}}$, and span efficiency $e = {{e:2}}$. It flies level at sea level ($\\rho = 1.225\\ \\text{kg/m}^3$, $g = 9.81\\ \\text{m/s}^2$) at a cruise speed of $V = {{V}}$ m/s.",
+          "parts": [
+            {
+              "ask": "Find the stall speed $V_s$ in m/s and the cruise lift coefficient $C_L$.",
+              "hint": "$W = mg$, $V_s = \\sqrt{2W / (\\rho S C_{L,\\max})}$, and $C_L = 2W / (\\rho V^2 S)$.",
+              "work": "$W = {{W:0}}\\ \\text{N}$. $V_s = \\sqrt{\\frac{2({{W:0}})}{1.225({{S}})({{CL_max:1}})}} = {{Vs:2}}\\ \\text{m/s}$, $C_L = \\frac{2({{W:0}})}{1.225({{V}})^2({{S}})} = {{CL:3}}$",
+              "answers": [
+                {
+                  "label": "V_s",
+                  "value": "Vs",
+                  "unit": "m/s",
+                  "dp": 2
+                },
+                {
+                  "label": "C_L",
+                  "value": "CL",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the total cruise drag $D$ in kN and the thrust power $P$ required in kW.",
+              "hint": "$C_D = C_{D,0} + C_L^2/(\\pi e AR)$, $D = C_D\\tfrac{1}{2}\\rho V^2 S$, and $P = D V$.",
+              "work": "$C_{D,i} = \\frac{{{CL:3}}^2}{\\pi({{e:2}})({{AR}})} = {{CDi:5}}$, $C_D = {{CD:5}}$, $D = {{D_kN:3}}\\ \\text{kN}$, $P = ({{D_kN:3}})({{V}}) = {{P_kW:1}}\\ \\text{kW}$",
+              "answers": [
+                {
+                  "label": "D",
+                  "value": "D_kN",
+                  "unit": "kN",
+                  "dp": 3
+                },
+                {
+                  "label": "P",
+                  "value": "P_kW",
+                  "unit": "kW",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "EF1T1",
+          "type": "recall",
+          "ask": "Couette flow vs. Poiseuille flow",
+          "reveal": "Both are exact parallel laminar solutions where convective inertia vanishes. Couette flow is shear-driven by a moving plate with zero pressure gradient (linear velocity profile); Poiseuille flow is pressure-driven between fixed walls (parabolic velocity profile)."
+        },
+        {
+          "id": "EF1T2",
+          "type": "recall",
+          "ask": "Stream function ($\\psi$) and velocity potential ($\\phi$)",
+          "reveal": "$\\psi$ exists for any 2-D incompressible flow, is constant along streamlines, and gives volume flow per unit depth between streamlines ($q = \\Delta\\psi$). $\\phi$ exists only for irrotational flow, with equipotentials perpendicular to streamlines."
+        },
+        {
+          "id": "EF1T3",
+          "type": "recall",
+          "ask": "d'Alembert's paradox",
+          "reveal": "In steady ideal (frictionless) potential flow, the pressure distribution around any body is symmetric front to back, predicting zero drag. Real bodies experience drag because viscosity causes friction and boundary-layer separation."
+        },
+        {
+          "id": "EF1T4",
+          "type": "recall",
+          "ask": "Boundary layer and boundary-layer thickness ($\\delta$)",
+          "reveal": "The thin region next to a solid wall where viscous shear is significant and velocity rises from zero (no slip) to the outer flow. Conventionally, $\\delta$ is the wall distance where $u = 0.99 U$."
+        },
+        {
+          "id": "EF1T5",
+          "type": "recall",
+          "ask": "Displacement thickness ($\\delta^*$), momentum thickness ($\\theta$), and shape factor ($H$)",
+          "reveal": "$\\delta^*$ is the outward shift of outer streamlines caused by the mass-flow deficit in the boundary layer; $\\theta$ is the free-stream thickness carrying the momentum lost to wall friction; $H = \\delta^*/\\theta$ rises as the profile approaches separation."
+        },
+        {
+          "id": "EF1T6",
+          "type": "recall",
+          "ask": "Friction (skin-friction) drag vs. pressure (form) drag",
+          "reveal": "Friction drag is the integral of wall shear stress $\\tau_w$ along the flow (dominant on aligned flat plates and streamlined bodies). Pressure drag is the integral of pressure forces caused by a low-pressure separated wake (dominant on blunt bodies)."
+        },
+        {
+          "id": "EF1T7",
+          "type": "recall",
+          "ask": "Flow separation and adverse pressure gradient",
+          "reveal": "When outer flow decelerates and pressure rises along the flow ($dp/dx > 0$, an adverse pressure gradient), slow near-wall fluid stops ($\\partial u/\\partial y = 0$ at the wall), reverses, and leaves the surface to form a wake."
+        },
+        {
+          "id": "EF1T8",
+          "type": "recall",
+          "ask": "Drag crisis",
+          "reveal": "The abrupt drop in $C_D$ on a smooth sphere or cylinder near $\\mathrm{Re} \\approx 3\\times 10^5$ when the front boundary layer turns turbulent before separation, delaying separation from about $80^\\circ$ to $120^\\circ$ and narrowing the wake."
+        },
+        {
+          "id": "EF1T9",
+          "type": "recall",
+          "ask": "Karman vortex street and Strouhal number ($\\mathrm{St}$)",
+          "reveal": "A staggered row of alternating vortices shed behind a cylinder for $\\mathrm{Re} > 40$, creating an oscillating transverse force at frequency $f = \\mathrm{St}\\,V/D$, where $\\mathrm{St} \\approx 0.2$ over $300 < \\mathrm{Re} < 2\\times 10^5$."
+        },
+        {
+          "id": "EF1T10",
+          "type": "recall",
+          "ask": "Stall, induced drag, and Magnus effect",
+          "reveal": "Stall is the sudden loss of lift past the critical angle of attack ($12^\\circ$ to $18^\\circ$) due to upper-surface separation; induced drag is drag caused by finite-wing tip vortices; the Magnus effect is sideways lift on a spinning body in a stream."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "EF1C1",
+          "type": "recall",
+          "ask": "Which term is dropped from the Navier-Stokes equation to obtain the Euler and Bernoulli equations, and why does Bernoulli fail inside a boundary layer?",
+          "reveal": "Dropping the viscous term $\\mu\\nabla^2\\mathbf{V}$ gives the Euler equation, which integrates along a streamline to Bernoulli's equation. Inside a boundary layer or wake, viscous shear is large, so frictionless Bernoulli does not hold there."
+        },
+        {
+          "id": "EF1C2",
+          "type": "recall",
+          "ask": "In laminar Hagen-Poiseuille pipe flow at fixed pressure drop $\\Delta p$, what happens to $Q$ if the diameter $D$ is halved? How does $\\bar{u}/u_{\\max}$ differ between a pipe and parallel plates?",
+          "reveal": "Since $Q \\propto D^4$, halving $D$ reduces $Q$ to $1/16$ of its value. The mean velocity is $1/2$ of $u_{\\max}$ in a circular pipe, compared with $2/3$ of $u_{\\max}$ between parallel plates."
+        },
+        {
+          "id": "EF1C3",
+          "type": "recall",
+          "ask": "Can a 2-D incompressible rotational flow (such as simple shear $u = 3y$, $v = 0$) have a stream function $\\psi$? Can it have a velocity potential $\\phi$?",
+          "reveal": "Yes for $\\psi$, because $\\psi$ only requires 2-D incompressible continuity. No for $\\phi$, because a velocity potential exists only if vorticity is zero (irrotational flow)."
+        },
+        {
+          "id": "EF1C4",
+          "type": "recall",
+          "ask": "How does a turbulent boundary layer on a flat plate differ from a laminar one in profile shape, thickness growth, wall shear, and separation resistance?",
+          "reveal": "A turbulent layer has a fuller velocity profile, grows thicker and faster ($\\delta \\propto x^{4/5}$ vs. $x^{1/2}$), produces larger wall shear stress, and resists flow separation much better because turbulent mixing brings momentum toward the wall."
+        },
+        {
+          "id": "EF1C5",
+          "type": "recall",
+          "ask": "Why does the drag on a smooth sphere suddenly drop at the drag crisis even though turbulent surface friction is higher, and how do golf-ball dimples use this?",
+          "reveal": "A turbulent boundary layer delays separation from about $80^\\circ$ to $120^\\circ$, shrinking the low-pressure wake so pressure drag drops far more than friction drag rises. Golf-ball dimples trip the layer to turbulence at drive speeds to trigger this drop."
+        },
+        {
+          "id": "EF1C6",
+          "type": "recall",
+          "ask": "How does a sphere's terminal velocity scale with diameter $D$ and viscosity $\\mu$ in the Stokes regime vs. the Newton regime, and when must buoyancy be kept?",
+          "reveal": "In the Stokes regime ($\\mathrm{Re} < 1$), $V \\propto D^2 / \\mu$. In the Newton regime ($10^3 < \\mathrm{Re} < 2\\times 10^5$), $V \\propto \\sqrt{D}$ and is independent of $\\mu$. Buoyancy $(\\rho_s - \\rho_f)$ must always be kept in liquids and can be neglected only in gases."
+        },
+        {
+          "id": "EF1C7",
+          "type": "recall",
+          "ask": "Why is stall fundamentally an angle-of-attack limit rather than a fixed airspeed, and why do extended flaps lower the stall speed?",
+          "reveal": "A wing stalls whenever its angle of attack exceeds the critical angle (causing upper-surface separation), at any speed. Flaps increase camber and raise $C_{L,\\max}$, allowing level flight at a lower stall speed since $V_s \\propto 1/\\sqrt{C_{L,\\max}}$."
+        },
+        {
+          "id": "EF1C8",
+          "type": "recall",
+          "ask": "A ball moves to the right while spinning clockwise (topspin, seen from the side). Which way does the Magnus force act and why?",
+          "reveal": "It acts downward. In the ball's frame air flows to the left, so the bottom surface moves with the oncoming air (faster flow, lower pressure) while the top moves against it, pushing the ball toward the faster, lower-pressure bottom side."
+        }
+      ]
+    }
+  ]
+}

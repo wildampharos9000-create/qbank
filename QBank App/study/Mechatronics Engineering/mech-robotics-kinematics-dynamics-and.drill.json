@@ -1,0 +1,893 @@
+{
+  "id": "mech-robotics-kinematics-dynamics-and",
+  "title": "Robotics kinematics, dynamics & control",
+  "lesson": "Robotics kinematics, dynamics & control",
+  "subject": "Mechatronics Engineering",
+  "reviewer": "Robotics kinematics, dynamics & control - Reviewer",
+  "solvingGuide": "## Spot it\nLook for robot mobility/DOF, encoder bits and backlash at full reach $L$, 3D frame rotations/translations, Standard DH tables (2R/SCARA), 2R inverse kinematics (elbow-up/down), Jacobian velocity or static torque maps, rest-to-rest cubic/LSPB trajectories, or critically damped geared PD tuning with gravity droop and impedance contact.\n\n## 3-Minute Steps\n1. **Mobility & resolution:** Serial chain of $n$ 1-DOF joints gives $M = n$. Convert encoder counts ($2^b$) or arcminutes ($\\div 60 \\times \\pi/180$) to radians, then multiply by reach $L$.\n2. **3D transforms & DH:** Post-multiply for moving-frame rotations, pre-multiply for fixed-frame. Forward map ${}^0\\mathbf{p} = R\\,{}^B\\mathbf{p} + \\mathbf{p}_B$; inverse uses $-R^T\\mathbf{p}_B$. For 2R/SCARA, $x = L_1 c_1 + L_2 c_{12}$, $y = L_1 s_1 + L_2 s_{12}$.\n3. **2R IK & Jacobian:** Check $|D| \\le 1$ with $D = (x^2 + y^2 - L_1^2 - L_2^2)/(2 L_1 L_2)$; $+$ is elbow-down, $-$ is elbow-up. Velocity uses $\\mathbf{v} = J\\dot{\\mathbf{q}}$, static torque uses $\\boldsymbol{\tau} = J^T\\mathbf{F}$, and $\\det J = L_1 L_2 \\sin\\theta_2$.\n4. **Trajectories & PD control:** Cubic peak speed is $1.5|\\Delta q|/t_f$ and peak accel is $6|\\Delta q|/t_f^2$; LSPB requires $\\ddot{q}_b \\ge 4|\\Delta q|/t_f^2$. Geared PD uses $J_{\\text{eq}} = J_m + J_L/N_g^2$, $K_p = J_{\\text{eq}}\\omega_n^2$, $K_d = 2\\zeta\\omega_n J_{\\text{eq}} - B_{\\text{eq}}$ with $\\zeta = 1.0$.\n\n## Traps\n- Never multiply reach $L$ by degrees or arcminutes without converting to radians first.\n- Never use $-\\mathbf{p}$ for the translation column of $T^{-1}$; it is $-R^T\\mathbf{p}$.\n- Never use $J^{-1}\\mathbf{F}$ for static joint torques; static duality uses the transpose $J^T\\mathbf{F}$.\n- Remember $\\theta_2$ is relative to link 1, so link 2's absolute angle is $\\theta_1 + \\theta_2$.\n- Never mix Standard DH (Spong/Niku) with Modified DH (Craig) in one problem.\n\n## Sanity check\n- Rigid transforms preserve vector length: $\\|{}^0\\mathbf{p} - {}^0\\mathbf{p}_B\\| = \\|{}^B\\mathbf{p}\\|$.\n- Plug IK angles back into FK to confirm exact $(x, y)$ recovery.\n- Check virtual power balance $\\boldsymbol{\tau}^T\\dot{\\mathbf{q}} = \\mathbf{F}^T\\mathbf{v}_e$ and ensure $0 < t_b \\le t_f/2$ for LSPB.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "ROBF1",
+          "type": "recall",
+          "ask": "Spatial Gruebler-Kutzbach mobility formula for a mechanism with $N$ links (including base) and $J$ joints of freedom $f_i$",
+          "reveal": "$$M = 6(N - 1) - \\sum_{i=1}^{J}(6 - f_i)$$ For an open serial chain of $n$ 1-DOF joints ($N = n + 1$, $f_i = 1$), this simplifies to $M = n$."
+        },
+        {
+          "id": "ROBF2",
+          "type": "recall",
+          "ask": "Linear tip control resolution $\\Delta s$ for a revolute joint with a motor encoder ($N_{\\text{cpr}}$ counts/rev), gear ratio $N_g$, and arm reach $L$",
+          "reveal": "$$\\Delta s = L\\,\\Delta\\theta_{\\text{joint}} = L\\,\\frac{2\\pi}{N_{\\text{cpr}} N_g}$$ with $L$ in m and $\\Delta s$ in m (for a $b$-bit absolute encoder, $N_{\\text{cpr}} = 2^b$)."
+        },
+        {
+          "id": "ROBF3",
+          "type": "recall",
+          "ask": "Closed-form inverse of a $4 \\times 4$ homogeneous transformation matrix $T = \\begin{bmatrix} R & \\mathbf{p} \\\\ \\mathbf{0}^T & 1 \\end{bmatrix}$",
+          "reveal": "$$T^{-1} = \\begin{bmatrix} R^T & -R^T\\mathbf{p} \\\\ \\mathbf{0}^T & 1 \\end{bmatrix}$$ Because $R \\in SO(3)$ is orthogonal ($R^{-1} = R^T$), no Gaussian elimination is required."
+        },
+        {
+          "id": "ROBF4",
+          "type": "recall",
+          "ask": "Standard Denavit-Hartenberg (DH) single-link transformation matrix product ${}^{i-1}A_i$ in terms of $(a_i, \\alpha_i, d_i, \\theta_i)$",
+          "reveal": "$${}^{i-1}A_i = \\text{Rot}_{z,\\theta_i}\\,\\text{Trans}_{z,d_i}\\,\\text{Trans}_{x,a_i}\\,\\text{Rot}_{x,\\alpha_i}$$ Column 4 is always $[a_i\\cos\\theta_i,\\ a_i\\sin\\theta_i,\\ d_i,\\ 1]^T$."
+        },
+        {
+          "id": "ROBF5",
+          "type": "recall",
+          "ask": "2R planar manipulator forward kinematics for tip position $(x, y)$ and end-effector angle $\\phi$",
+          "reveal": "$$x = L_1\\cos\\theta_1 + L_2\\cos(\\theta_1 + \\theta_2), \\qquad y = L_1\\sin\\theta_1 + L_2\\sin(\\theta_1 + \\theta_2), \\qquad \\phi = \\theta_1 + \\theta_2$$ with $L_1, L_2$ in m and $\\theta_2$ measured relative to link 1."
+        },
+        {
+          "id": "ROBF6",
+          "type": "recall",
+          "ask": "2R planar inverse kinematics equations for $\\cos\\theta_2 = D$, $\\theta_2$, and $\\theta_1$",
+          "reveal": "$$D = \\frac{x^2 + y^2 - L_1^2 - L_2^2}{2 L_1 L_2}, \\quad \\theta_2 = \\text{atan2}\\!\\left(\\pm\\sqrt{1 - D^2},\\ D\\right), \\quad \\theta_1 = \\text{atan2}(y, x) - \\text{atan2}(L_2\\sin\\theta_2,\\ L_1 + L_2\\cos\\theta_2)$$ Requires $|D| \\le 1$; $+$ gives elbow-down and $-$ gives elbow-up."
+        },
+        {
+          "id": "ROBF7",
+          "type": "recall",
+          "ask": "Pieper's spherical-wrist decoupling equations for wrist center $\\mathbf{p}_w$ and wrist orientation ${}^3 R_6$",
+          "reveal": "$$\\mathbf{p}_w = \\mathbf{p}_e - d_6\\mathbf{a}_e, \\qquad {}^3 R_6 = ({}^0 R_3)^T\\,{}^0 R_6$$ where $\\mathbf{a}_e$ is column 3 of ${}^0 R_6$ and $d_6$ is the flange-to-tip distance (m)."
+        },
+        {
+          "id": "ROBF8",
+          "type": "recall",
+          "ask": "2R planar manipulator Jacobian matrix $J(\\mathbf{q})$, its determinant $\\det J$, and Yoshikawa manipulability $w(\\mathbf{q})$",
+          "reveal": "$$J(\\mathbf{q}) = \\begin{bmatrix} -L_1 s_1 - L_2 s_{12} & -L_2 s_{12} \\\\ L_1 c_1 + L_2 c_{12} & L_2 c_{12} \\end{bmatrix}, \\qquad \\det J = L_1 L_2 \\sin\\theta_2, \\qquad w(\\mathbf{q}) = \\sqrt{\\det(J J^T)} = |\\det J|$$"
+        },
+        {
+          "id": "ROBF9",
+          "type": "recall",
+          "ask": "Dual differential kinematics velocity relation and static force-torque relation via the Jacobian $J(\\mathbf{q})$",
+          "reveal": "$$\\boldsymbol{\\xi} = \\begin{bmatrix} \\mathbf{v}_e \\\\ \\boldsymbol{\\omega}_e \\end{bmatrix} = J(\\mathbf{q})\\dot{\\mathbf{q}}, \\qquad \\boldsymbol{\\tau} = J^T(\\mathbf{q})\\mathbf{F}$$ with $\\dot{\\mathbf{q}}$ in rad/s (or m/s), $\\mathbf{F}$ in N (and $\\text{N}\\cdot\\text{m}$), and $\\boldsymbol{\\tau}$ in $\\text{N}\\cdot\\text{m}$ (or N)."
+        },
+        {
+          "id": "ROBF10",
+          "type": "recall",
+          "ask": "Canonical Euler-Lagrange manipulator dynamic equation (with external tip wrench $\\mathbf{F}_{\\text{ext}}$) and geared motor torque $\\tau_{m,i}$",
+          "reveal": "$$M(\\mathbf{q})\\ddot{\\mathbf{q}} + C(\\mathbf{q},\\dot{\\mathbf{q}})\\dot{\\mathbf{q}} + \\mathbf{G}(\\mathbf{q}) = \\boldsymbol{\\tau} - J^T(\\mathbf{q})\\mathbf{F}_{\\text{ext}}, \\qquad \\tau_{m,i} = J_{m,i} N_{g,i}\\ddot{q}_i + \\frac{\\tau_i}{N_{g,i}\\eta_{g,i}}$$"
+        },
+        {
+          "id": "ROBF11",
+          "type": "recall",
+          "ask": "Rest-to-rest cubic polynomial peak velocity/acceleration and trapezoidal LSPB minimum acceleration and blend time $t_b$",
+          "reveal": "Cubic: $$\\dot{q}_{\\max} = \\frac{3|\\Delta q|}{2 t_f}, \\qquad \\ddot{q}_{\\max} = \\frac{6|\\Delta q|}{t_f^2}$$ LSPB: $$\\ddot{q}_{\\min} = \\frac{4|\\Delta q|}{t_f^2}, \\qquad t_b = \\frac{t_f}{2} - \\frac{1}{2}\\sqrt{\\frac{t_f^2\\ddot{q}_b - 4|\\Delta q|}{\\ddot{q}_b}}, \\qquad v_c = \\ddot{q}_b t_b$$"
+        },
+        {
+          "id": "ROBF12",
+          "type": "recall",
+          "ask": "Geared joint PD tuning gains $(K_p, K_d)$, steady-state link gravity droop $e_{ss,\\text{link}}$, and computed-torque control law",
+          "reveal": "$$J_{\\text{eq}} = J_m + \\frac{J_L}{N_g^2}, \\quad K_p = J_{\\text{eq}}\\omega_n^2, \\quad K_d = 2\\zeta\\omega_n J_{\\text{eq}} - B_{\\text{eq}}, \\quad e_{ss,\\text{link}} = \\frac{\\tau_g}{N_g^2 K_p}$$ Computed-torque: $$\\boldsymbol{\\tau} = \\hat{M}(\\ddot{\\mathbf{q}}_d + K_v\\dot{\\mathbf{e}} + K_p\\mathbf{e}) + \\hat{C}\\dot{\\mathbf{q}} + \\hat{\\mathbf{G}}$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "ROBP1",
+          "type": "numeric",
+          "vars": {
+            "bits": {
+              "pick": [
+                12,
+                14,
+                15,
+                16,
+                17,
+                18
+              ]
+            },
+            "Ng": {
+              "pick": [
+                50,
+                60,
+                80,
+                100,
+                120,
+                160
+              ]
+            },
+            "L": {
+              "min": 0.8,
+              "max": 1.8,
+              "step": 0.1
+            },
+            "bl": {
+              "min": 0.5,
+              "max": 3.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "Ncpr": "2^bits",
+            "dth_joint": "2*pi/(Ncpr*Ng)",
+            "ds_res_um": "L*dth_joint*1000000",
+            "dth_bl": "bl/60*pi/180",
+            "ds_bl_mm": "L*dth_bl*1000"
+          },
+          "ensure": [
+            "ds_res_um > 0.1",
+            "ds_bl_mm > 0.05"
+          ],
+          "stem": "The base revolute joint of an articulated robot arm carries a {{bits}}-bit absolute optical encoder on the motor shaft and drives the shoulder through an $N_g = {{Ng}}:1$ gearhead. The full horizontal reach of the arm is $L = {{L:2}}\\text{ m}$, and the gearhead has an output backlash of ${{bl:1}}\\text{ arcmin}$.",
+          "parts": [
+            {
+              "ask": "Calculate the linear tip control resolution $\\Delta s_{\\text{res}}$ in $\\mu\\text{m}$ at full reach.",
+              "hint": "$N_{\\text{cpr}} = 2^b$, $\\Delta\\theta_{\\text{joint}} = 2\\pi/(N_{\\text{cpr}} N_g)$, and $\\Delta s_{\\text{res}} = L\\,\\Delta\\theta_{\\text{joint}}$.",
+              "work": "$N_{\\text{cpr}} = 2^{{{bits}}} = {{Ncpr:0}}$, $\\Delta\\theta_{\\text{joint}} = 2\\pi / ({{Ncpr:0}} \\times {{Ng}})$, $\\Delta s_{\\text{res}} = ({{L:2}})\\,\\Delta\\theta_{\\text{joint}} \\times 10^6 = {{ds_res_um:2}}\\,\\mu\\text{m}$.",
+              "answers": [
+                {
+                  "label": "ds_res",
+                  "value": "ds_res_um",
+                  "unit": "um",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Calculate the worst-case linear tip positioning error $\\Delta s_{\\text{bl}}$ in mm caused by the gearbox backlash at full reach.",
+              "hint": "Convert arcminutes to radians via $\\Delta\\theta_{\\text{bl}} = (\\text{arcmin}/60)(\\pi/180)$, then multiply by $L$.",
+              "work": "$\\Delta\\theta_{\\text{bl}} = ({{bl:1}}/60)(\\pi/180)\\text{ rad}$, $\\Delta s_{\\text{bl}} = ({{L:2}})\\,\\Delta\\theta_{\\text{bl}} \\times 1000 = {{ds_bl_mm:3}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "ds_bl",
+                  "value": "ds_bl_mm",
+                  "unit": "mm",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ROBP2",
+          "type": "numeric",
+          "vars": {
+            "psi": {
+              "pick": [
+                30,
+                45,
+                60,
+                120,
+                135
+              ]
+            },
+            "px0": {
+              "min": 0.2,
+              "max": 0.6,
+              "step": 0.05
+            },
+            "py0": {
+              "min": 0.15,
+              "max": 0.5,
+              "step": 0.05
+            },
+            "pz0": {
+              "min": 0.2,
+              "max": 0.5,
+              "step": 0.05
+            },
+            "bx": {
+              "min": 0.1,
+              "max": 0.3,
+              "step": 0.05
+            },
+            "by": {
+              "min": -0.2,
+              "max": 0.2,
+              "step": 0.05
+            },
+            "qx0": {
+              "min": 0.4,
+              "max": 0.8,
+              "step": 0.05
+            },
+            "qy0": {
+              "min": 0.3,
+              "max": 0.7,
+              "step": 0.05
+            }
+          },
+          "calc": {
+            "c": "cosd(psi)",
+            "s": "sind(psi)",
+            "px": "c*bx - s*by + px0",
+            "py": "s*bx + c*by + py0",
+            "p0Bx": "-(c*px0 + s*py0)",
+            "p0By": "-(-s*px0 + c*py0)",
+            "qBx": "c*qx0 + s*qy0 + p0Bx",
+            "qBy": "-s*qx0 + c*qy0 + p0By"
+          },
+          "ensure": [
+            "abs(by) >= 0.05",
+            "abs(qBx) >= 0.02",
+            "abs(qBy) >= 0.02"
+          ],
+          "stem": "A robot tool frame $\\{B\\}$ is rotated by $+{{psi}}^\\circ$ about the base $z_0$-axis, and its origin sits at ${}^0\\mathbf{p}_B = [{{px0:2}},\\ {{py0:2}},\\ {{pz0:2}}]^T\\text{ m}$ in base frame $\\{0\\}$. A tool-mounted vision sensor detects a bolt hole at ${}^B\\mathbf{p} = [{{bx:2}},\\ {{by:2}},\\ 0.05]^T\\text{ m}$ in frame $\\{B\\}$, and a base fixture pin sits at ${}^0\\mathbf{q} = [{{qx0:2}},\\ {{qy0:2}},\\ 0.10]^T\\text{ m}$ in frame $\\{0\\}$.",
+          "parts": [
+            {
+              "ask": "Find the base-frame $x$ and $y$ coordinates (${}^0 p_x, {}^0 p_y$) of the bolt hole in m.",
+              "hint": "Use ${}^0\\mathbf{p} = R_z(\\psi)\\,{}^B\\mathbf{p} + {}^0\\mathbf{p}_B$.",
+              "work": "${}^0 p_x = \\cos({{psi}}^\\circ)({{bx:2}}) - \\sin({{psi}}^\\circ)({{by:2}}) + {{px0:2}} = {{px:3}}\\text{ m}$; ${}^0 p_y = \\sin({{psi}}^\\circ)({{bx:2}}) + \\cos({{psi}}^\\circ)({{by:2}}) + {{py0:2}} = {{py:3}}\\text{ m}$.",
+              "answers": [
+                {
+                  "label": "p_x (base)",
+                  "value": "px",
+                  "unit": "m",
+                  "dp": 3,
+                  "neg": true
+                },
+                {
+                  "label": "p_y (base)",
+                  "value": "py",
+                  "unit": "m",
+                  "dp": 3,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Using the inverse transform ${}^B T_0$, find the tool-frame $x$ and $y$ coordinates (${}^B q_x, {}^B q_y$) of the fixture pin in m.",
+              "hint": "Use ${}^B\\mathbf{q} = R_z^T(\\psi)({}^0\\mathbf{q} - {}^0\\mathbf{p}_B)$.",
+              "work": "${}^B\\mathbf{p}_0 = -R^T {}^0\\mathbf{p}_B = [{{p0Bx:4}},\\ {{p0By:4}}]^T\\text{ m}$; ${}^B q_x = {{c:4}}({{qx0:2}}) + {{s:4}}({{qy0:2}}) + ({{p0Bx:4}}) = {{qBx:3}}\\text{ m}$; ${}^B q_y = -{{s:4}}({{qx0:2}}) + {{c:4}}({{qy0:2}}) + ({{p0By:4}}) = {{qBy:3}}\\text{ m}$.",
+              "answers": [
+                {
+                  "label": "q_x (tool)",
+                  "value": "qBx",
+                  "unit": "m",
+                  "dp": 3,
+                  "neg": true
+                },
+                {
+                  "label": "q_y (tool)",
+                  "value": "qBy",
+                  "unit": "m",
+                  "dp": 3,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ROBP3",
+          "type": "numeric",
+          "vars": {
+            "d1": {
+              "min": 0.35,
+              "max": 0.65,
+              "step": 0.05
+            },
+            "a1": {
+              "min": 0.35,
+              "max": 0.6,
+              "step": 0.05
+            },
+            "a2": {
+              "min": 0.25,
+              "max": 0.45,
+              "step": 0.05
+            },
+            "th1": {
+              "min": 15,
+              "max": 75,
+              "step": 5
+            },
+            "th2": {
+              "min": -60,
+              "max": 75,
+              "step": 5
+            },
+            "d3": {
+              "min": 0.05,
+              "max": 0.25,
+              "step": 0.01
+            }
+          },
+          "calc": {
+            "th12": "th1 + th2",
+            "x": "a1*cosd(th1) + a2*cosd(th12)",
+            "y": "a1*sind(th1) + a2*sind(th12)",
+            "z": "d1 - d3"
+          },
+          "ensure": [
+            "abs(th2) >= 10",
+            "d1 - d3 > 0.08"
+          ],
+          "stem": "A 3-DOF RRP SCARA robot (Standard DH convention) has base column height $d_1 = {{d1:2}}\\text{ m}$ along $+z_0$, horizontal link lengths $a_1 = {{a1:2}}\\text{ m}$ and $a_2 = {{a2:2}}\\text{ m}$ (with link twist $\\alpha_2 = 180^\\circ$ so $z_2$ points downward), and a downward-extending prismatic quill $d_3 = {{d3:2}}\\text{ m}$. The revolute joint angles are $\\theta_1 = {{th1}}^\\circ$ and $\\theta_2 = {{th2}}^\\circ$.",
+          "parts": [
+            {
+              "ask": "Compute the end-effector horizontal coordinates $x$ and $y$ in m.",
+              "hint": "Remember $\\theta_2$ is relative to link 1, so $x = a_1\\cos\\theta_1 + a_2\\cos(\\theta_1 + \\theta_2)$ and $y = a_1\\sin\\theta_1 + a_2\\sin(\\theta_1 + \\theta_2)$.",
+              "work": "$\\theta_1 + \\theta_2 = {{th12}}^\\circ$; $x = ({{a1:2}})\\cos({{th1}}^\\circ) + ({{a2:2}})\\cos({{th12}}^\\circ) = {{x:3}}\\text{ m}$; $y = ({{a1:2}})\\sin({{th1}}^\\circ) + ({{a2:2}})\\sin({{th12}}^\\circ) = {{y:3}}\\text{ m}$.",
+              "answers": [
+                {
+                  "label": "x",
+                  "value": "x",
+                  "unit": "m",
+                  "dp": 3,
+                  "neg": true
+                },
+                {
+                  "label": "y",
+                  "value": "y",
+                  "unit": "m",
+                  "dp": 3,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Compute the end-effector vertical height $z$ in m.",
+              "hint": "Because $\\alpha_2 = 180^\\circ$ points $z_2$ downward, extending $d_3 > 0$ lowers the quill: $z = d_1 - d_3$.",
+              "work": "$z = d_1 - d_3 = {{d1:2}} - {{d3:2}} = {{z:3}}\\text{ m}$.",
+              "answers": [
+                {
+                  "label": "z",
+                  "value": "z",
+                  "unit": "m",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ROBP4",
+          "type": "numeric",
+          "vars": {
+            "L1": {
+              "min": 0.45,
+              "max": 0.7,
+              "step": 0.05
+            },
+            "L2": {
+              "min": 0.3,
+              "max": 0.55,
+              "step": 0.05
+            },
+            "x": {
+              "min": 0.25,
+              "max": 0.8,
+              "step": 0.05
+            },
+            "y": {
+              "min": 0.2,
+              "max": 0.7,
+              "step": 0.05
+            }
+          },
+          "calc": {
+            "r2": "x^2 + y^2",
+            "D": "(r2 - L1^2 - L2^2)/(2*L1*L2)",
+            "sin2": "sqrt(max(0, 1 - D^2))",
+            "th2_down": "acos(min(1, max(-1, D)))*180/pi",
+            "k1": "L1 + L2*D",
+            "k2": "L2*sin2",
+            "phi": "atan(y/x)*180/pi",
+            "psi_ang": "atan(k2/k1)*180/pi",
+            "th1_down": "phi - psi_ang",
+            "th1_up": "phi + psi_ang"
+          },
+          "ensure": [
+            "L1 > L2",
+            "D > -0.85",
+            "D < 0.85",
+            "k1 > 0.05"
+          ],
+          "stem": "A 2R planar robot arm has link lengths $L_1 = {{L1:2}}\\text{ m}$ and $L_2 = {{L2:2}}\\text{ m}$, and must reach the first-quadrant target $P(x, y) = ({{x:2}},\\ {{y:2}})\\text{ m}$.",
+          "parts": [
+            {
+              "ask": "Solve for the elbow-down branch ($\\theta_2 > 0$) joint angles $\\theta_{2,\\text{down}}$ and $\\theta_{1,\\text{down}}$ in degrees.",
+              "hint": "Compute $D = (x^2 + y^2 - L_1^2 - L_2^2)/(2 L_1 L_2)$, then $\\theta_{2,\\text{down}} = \\text{atan2}(+\\sqrt{1-D^2}, D)$ and $\\theta_1 = \\text{atan2}(y,x) - \\text{atan2}(L_2\\sin\\theta_2, L_1 + L_2\\cos\\theta_2)$.",
+              "work": "$D = {{D:4}}$, $\\theta_{2,\\text{down}} = {{th2_down:2}}^\\circ$; $\\text{atan2}(y, x) = {{phi:2}}^\\circ$, $k_1 = {{k1:4}}$, $k_2 = {{k2:4}}$, so $\\theta_{1,\\text{down}} = {{phi:2}}^\\circ - {{psi_ang:2}}^\\circ = {{th1_down:2}}^\\circ$.",
+              "answers": [
+                {
+                  "label": "theta_2 (down)",
+                  "value": "th2_down",
+                  "unit": "deg",
+                  "dp": 2
+                },
+                {
+                  "label": "theta_1 (down)",
+                  "value": "th1_down",
+                  "unit": "deg",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Solve for the elbow-up branch ($\\theta_2 = -\\theta_{2,\\text{down}}$) shoulder angle $\\theta_{1,\\text{up}}$ in degrees.",
+              "hint": "For $\\theta_2 < 0$, $\\sin\\theta_2$ flips sign, so $\\theta_{1,\\text{up}} = \\text{atan2}(y,x) + \\text{atan2}(L_2|\\sin\\theta_2|, L_1 + L_2\\cos\\theta_2)$.",
+              "work": "$\\theta_{1,\\text{up}} = {{phi:2}}^\\circ + {{psi_ang:2}}^\\circ = {{th1_up:2}}^\\circ$.",
+              "answers": [
+                {
+                  "label": "theta_1 (up)",
+                  "value": "th1_up",
+                  "unit": "deg",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ROBP5",
+          "type": "numeric",
+          "vars": {
+            "L1": {
+              "min": 0.4,
+              "max": 0.7,
+              "step": 0.05
+            },
+            "L2": {
+              "min": 0.3,
+              "max": 0.5,
+              "step": 0.05
+            },
+            "th1": {
+              "min": 15,
+              "max": 60,
+              "step": 5
+            },
+            "th2": {
+              "min": 30,
+              "max": 120,
+              "step": 5
+            },
+            "qd1": {
+              "min": 0.5,
+              "max": 2.0,
+              "step": 0.1
+            },
+            "qd2": {
+              "min": -1.5,
+              "max": 1.5,
+              "step": 0.1
+            },
+            "Fx": {
+              "min": 20,
+              "max": 80,
+              "step": 5
+            },
+            "Fy": {
+              "min": -40,
+              "max": 40,
+              "step": 5
+            }
+          },
+          "calc": {
+            "th12": "th1 + th2",
+            "J11": "-L1*sind(th1) - L2*sind(th12)",
+            "J12": "-L2*sind(th12)",
+            "J21": "L1*cosd(th1) + L2*cosd(th12)",
+            "J22": "L2*cosd(th12)",
+            "detJ": "L1*L2*sind(th2)",
+            "vx": "J11*qd1 + J12*qd2",
+            "vy": "J21*qd1 + J22*qd2",
+            "tau1": "J11*Fx + J21*Fy",
+            "tau2": "J12*Fx + J22*Fy"
+          },
+          "ensure": [
+            "abs(qd2) >= 0.2",
+            "abs(Fy) >= 10",
+            "detJ > 0.05"
+          ],
+          "stem": "A 2R planar manipulator with $L_1 = {{L1:2}}\\text{ m}$ and $L_2 = {{L2:2}}\\text{ m}$ is positioned at $\\theta_1 = {{th1}}^\\circ$ and $\\theta_2 = {{th2}}^\\circ$.",
+          "parts": [
+            {
+              "ask": "Compute the Yoshikawa manipulability $|\\det J|$ in $\\text{m}^2$.",
+              "hint": "For a 2R planar arm, $\\det J = L_1 L_2 \\sin\\theta_2$.",
+              "work": "$|\\det J| = ({{L1:2}})({{L2:2}})\\sin({{th2}}^\\circ) = {{detJ:3}}\\text{ m}^2$.",
+              "answers": [
+                {
+                  "label": "|det J|",
+                  "value": "detJ",
+                  "unit": "m^2",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the end-effector linear velocity components $v_x$ and $v_y$ in m/s when $\\dot{\\theta}_1 = {{qd1:1}}\\text{ rad/s}$ and $\\dot{\\theta}_2 = {{qd2:1}}\\text{ rad/s}$.",
+              "hint": "Evaluate $\\mathbf{v}_e = J\\dot{\\mathbf{q}}$ with $J_{11} = -L_1 s_1 - L_2 s_{12}$, $J_{12} = -L_2 s_{12}$, $J_{21} = L_1 c_1 + L_2 c_{12}$, $J_{22} = L_2 c_{12}$.",
+              "work": "$J_{11} = {{J11:4}}$, $J_{12} = {{J12:4}}$, $J_{21} = {{J21:4}}$, $J_{22} = {{J22:4}}$; $v_x = ({{J11:4}})({{qd1:1}}) + ({{J12:4}})({{qd2:1}}) = {{vx:3}}\\text{ m/s}$; $v_y = ({{J21:4}})({{qd1:1}}) + ({{J22:4}})({{qd2:1}}) = {{vy:3}}\\text{ m/s}$.",
+              "answers": [
+                {
+                  "label": "v_x",
+                  "value": "vx",
+                  "unit": "m/s",
+                  "dp": 3,
+                  "neg": true
+                },
+                {
+                  "label": "v_y",
+                  "value": "vy",
+                  "unit": "m/s",
+                  "dp": 3,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the static joint torques $\\tau_1$ and $\\tau_2$ in $\\text{N}\\cdot\\text{m}$ required for the tip to exert a steady force $\\mathbf{F} = [{{Fx}},\\ {{Fy}}]^T\\text{ N}$ (neglecting link weight).",
+              "hint": "Use static force-torque duality $\\boldsymbol{\\tau} = J^T\\mathbf{F}$ (transpose, never inverse).",
+              "work": "$\\tau_1 = J_{11} F_x + J_{21} F_y = ({{J11:4}})({{Fx}}) + ({{J21:4}})({{Fy}}) = {{tau1:2}}\\text{ N}\\cdot\\text{m}$; $\\tau_2 = J_{12} F_x + J_{22} F_y = ({{J12:4}})({{Fx}}) + ({{J22:4}})({{Fy}}) = {{tau2:2}}\\text{ N}\\cdot\\text{m}$.",
+              "answers": [
+                {
+                  "label": "tau_1",
+                  "value": "tau1",
+                  "unit": "N*m",
+                  "dp": 2,
+                  "neg": true
+                },
+                {
+                  "label": "tau_2",
+                  "value": "tau2",
+                  "unit": "N*m",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ROBP6",
+          "type": "numeric",
+          "vars": {
+            "q0": {
+              "min": 0,
+              "max": 30,
+              "step": 5
+            },
+            "dq": {
+              "min": 40,
+              "max": 120,
+              "step": 5
+            },
+            "tf": {
+              "min": 1.5,
+              "max": 3.5,
+              "step": 0.5
+            },
+            "qdd_b": {
+              "min": 40,
+              "max": 240,
+              "step": 10
+            }
+          },
+          "calc": {
+            "qf": "q0 + dq",
+            "qd_max": "1.5*dq/tf",
+            "qdd_max": "6*dq/(tf^2)",
+            "qdd_min": "4*dq/(tf^2)",
+            "tb": "tf/2 - 0.5*sqrt(max(0, (tf^2*qdd_b - 4*dq)/qdd_b))",
+            "vc": "qdd_b*tb"
+          },
+          "ensure": [
+            "qdd_b >= 1.15*qdd_min",
+            "qdd_b <= 3.0*qdd_min",
+            "tb > 0.1"
+          ],
+          "stem": "A robot joint moves from rest at $q_0 = {{q0}}^\\circ$ to rest at $q_f = {{qf}}^\\circ$ in duration $t_f = {{tf:1}}\\text{ s}$.",
+          "parts": [
+            {
+              "ask": "For a rest-to-rest cubic polynomial trajectory, find the peak velocity $\\dot{q}_{\\max}$ (deg/s) and peak acceleration $\\ddot{q}_{\\max}$ ($\\text{deg/s}^2$).",
+              "hint": "With $\\Delta q = q_f - q_0$, $\\dot{q}_{\\max} = 3|\\Delta q|/(2 t_f)$ and $\\ddot{q}_{\\max} = 6|\\Delta q|/t_f^2$.",
+              "work": "$\\Delta q = {{dq}}^\\circ$; $\\dot{q}_{\\max} = 1.5({{dq}})/({{tf:1}}) = {{qd_max:1}}\\text{ deg/s}$; $\\ddot{q}_{\\max} = 6({{dq}})/({{tf:1}})^2 = {{qdd_max:1}}\\text{ deg/s}^2$.",
+              "answers": [
+                {
+                  "label": "qdot_max",
+                  "value": "qd_max",
+                  "unit": "deg/s",
+                  "dp": 1
+                },
+                {
+                  "label": "qddot_max",
+                  "value": "qdd_max",
+                  "unit": "deg/s^2",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "For a symmetric trapezoidal (LSPB) profile over the same move, compute the minimum feasible blend acceleration $\\ddot{q}_{\\min}$ in $\\text{deg/s}^2$.",
+              "hint": "A symmetric trapezoidal profile exists if and only if $\\ddot{q}_b \\ge \\ddot{q}_{\\min} = 4|\\Delta q|/t_f^2$.",
+              "work": "$\\ddot{q}_{\\min} = 4({{dq}})/({{tf:1}})^2 = {{qdd_min:1}}\\text{ deg/s}^2$.",
+              "answers": [
+                {
+                  "label": "qddot_min",
+                  "value": "qdd_min",
+                  "unit": "deg/s^2",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "If a blend acceleration of $\\ddot{q}_b = {{qdd_b}}\\text{ deg/s}^2$ is selected, find the blend time $t_b$ (s) and cruise velocity $v_c$ (deg/s).",
+              "hint": "$t_b = \\frac{t_f}{2} - \\frac{1}{2}\\sqrt{(t_f^2\\ddot{q}_b - 4|\\Delta q|)/\\ddot{q}_b}$ and $v_c = \\ddot{q}_b t_b$.",
+              "work": "$t_b = {{tf:1}}/2 - 0.5\\sqrt{(({{tf:1}})^2({{qdd_b}}) - 4({{dq}}))/{{qdd_b}}} = {{tb:3}}\\text{ s}$; $v_c = ({{qdd_b}})({{tb:3}}) = {{vc:1}}\\text{ deg/s}$.",
+              "answers": [
+                {
+                  "label": "t_b",
+                  "value": "tb",
+                  "unit": "s",
+                  "dp": 3
+                },
+                {
+                  "label": "v_c",
+                  "value": "vc",
+                  "unit": "deg/s",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ROBP7",
+          "type": "numeric",
+          "vars": {
+            "Jm_e4": {
+              "min": 1.5,
+              "max": 5.0,
+              "step": 0.5
+            },
+            "Beq_e3": {
+              "min": 1.0,
+              "max": 4.0,
+              "step": 0.5
+            },
+            "JL": {
+              "min": 0.25,
+              "max": 0.9,
+              "step": 0.05
+            },
+            "Ng": {
+              "pick": [
+                20,
+                25,
+                30,
+                40,
+                50,
+                60
+              ]
+            },
+            "wn": {
+              "min": 10,
+              "max": 25,
+              "step": 1
+            },
+            "taug": {
+              "min": 6.0,
+              "max": 20.0,
+              "step": 1.0
+            },
+            "Ke": {
+              "pick": [
+                1000,
+                1500,
+                2000,
+                2500,
+                3000,
+                4000
+              ]
+            },
+            "dx_mm": {
+              "min": 1.5,
+              "max": 6.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "Jm": "Jm_e4*0.0001",
+            "Beq": "Beq_e3*0.001",
+            "Jref": "JL/(Ng^2)",
+            "Jeq": "Jm + Jref",
+            "Kp": "Jeq*(wn^2)",
+            "Kd": "2*1.0*wn*Jeq - Beq",
+            "ess_link_deg": "(taug/((Ng^2)*Kp))*180/pi",
+            "Fcontact": "Ke*(dx_mm/1000)"
+          },
+          "ensure": [
+            "Kd > 0.002",
+            "ess_link_deg > 0.2",
+            "ess_link_deg < 15"
+          ],
+          "stem": "A geared robot joint has motor rotor inertia $J_m = {{Jm_e4:1}} \\times 10^{-4}\\text{ kg}\\cdot\\text{m}^2$, reflected viscous damping $B_{\\text{eq}} = {{Beq_e3:1}} \\times 10^{-3}\\text{ N}\\cdot\\text{m}\\cdot\\text{s/rad}$, link inertia $J_L = {{JL:2}}\\text{ kg}\\cdot\\text{m}^2$, and a lossless gearhead of ratio $N_g = {{Ng}}:1$.",
+          "parts": [
+            {
+              "ask": "Compute the motor-side PD gains $K_p$ ($\\text{N}\\cdot\\text{m/rad}$) and $K_d$ ($\\text{N}\\cdot\\text{m}\\cdot\\text{s/rad}$) for a critically damped response ($\\zeta = 1.0$) with $\\omega_n = {{wn}}\\text{ rad/s}$.",
+              "hint": "First find $J_{\\text{eq}} = J_m + J_L/N_g^2$, then $K_p = J_{\\text{eq}}\\omega_n^2$ and $K_d = 2\\zeta\\omega_n J_{\\text{eq}} - B_{\\text{eq}}$.",
+              "work": "$J_{\\text{eq}} = {{Jm:6}} + {{JL:2}}/{{Ng}}^2 = {{Jeq:6}}\\text{ kg}\\cdot\\text{m}^2$; $K_p = ({{Jeq:6}})({{wn}})^2 = {{Kp:3}}\\text{ N}\\cdot\\text{m/rad}$; $K_d = 2(1.0)({{wn}})({{Jeq:6}}) - {{Beq:4}} = {{Kd:4}}\\text{ N}\\cdot\\text{m}\\cdot\\text{s/rad}$.",
+              "answers": [
+                {
+                  "label": "K_p",
+                  "value": "Kp",
+                  "unit": "N*m/rad",
+                  "dp": 3
+                },
+                {
+                  "label": "K_d",
+                  "value": "Kd",
+                  "unit": "N*m*s/rad",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "If the arm holds a horizontal posture with link gravity torque $\\tau_g = {{taug:1}}\\text{ N}\\cdot\\text{m}$ without gravity compensation, calculate the steady-state link droop $e_{ss,\\text{link}}$ in degrees.",
+              "hint": "$e_{ss,\\text{link}} = \\tau_g / (N_g^2 K_p)$ in radians; multiply by $180/\\pi$ to get degrees.",
+              "work": "$e_{ss,\\text{link}} = [{{taug:1}} / ({{Ng}}^2 \\times {{Kp:3}})] \\times (180/\\pi) = {{ess_link_deg:2}}^\\circ$.",
+              "answers": [
+                {
+                  "label": "e_ss (link)",
+                  "value": "ess_link_deg",
+                  "unit": "deg",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "During a finishing pass under Cartesian impedance control with virtual normal stiffness $K_e = {{Ke}}\\text{ N/m}$, the virtual reference penetrates a rigid surface by $\\Delta x = {{dx_mm:1}}\\text{ mm}$. Find the steady contact force $F_{\\text{contact}}$ in N.",
+              "hint": "In steady contact ($\\dot{x} = \\ddot{x} = 0$), $F_{\\text{contact}} = K_e\\,\\Delta x$ (convert $\\Delta x$ to meters).",
+              "work": "$F_{\\text{contact}} = ({{Ke}}\\text{ N/m})({{dx_mm:1}} \\times 10^{-3}\\text{ m}) = {{Fcontact:2}}\\text{ N}$.",
+              "answers": [
+                {
+                  "label": "F_contact",
+                  "value": "Fcontact",
+                  "unit": "N",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "ROBT1",
+          "type": "recall",
+          "ask": "Open kinematic chain versus closed kinematic chain (in robotics)",
+          "reveal": "An open kinematic chain connects rigid links end-to-end from a fixed base to a free end effector with an independent actuator per joint (serial robot), whereas a closed kinematic chain forms loops (four-bar linkage, Delta, or Stewart platform)."
+        },
+        {
+          "id": "ROBT2",
+          "type": "recall",
+          "ask": "Reachable workspace versus dexterous workspace",
+          "reveal": "The reachable workspace is the set of all 3D points the end-effector reference point can touch in at least one orientation; the dexterous workspace is the subset of points it can reach from all possible orientations."
+        },
+        {
+          "id": "ROBT3",
+          "type": "recall",
+          "ask": "Accuracy versus repeatability versus control resolution",
+          "reveal": "Control resolution is the smallest incremental move the sensors and drives can command; repeatability is the scatter radius when returning to a previously taught point; accuracy is the error between a newly commanded coordinate and the actual physical point reached."
+        },
+        {
+          "id": "ROBT4",
+          "type": "recall",
+          "ask": "Special Orthogonal Group $SO(3)$",
+          "reveal": "The set of all valid $3 \\times 3$ 3D rotation matrices satisfying $R^T R = R R^T = I_3$ (so $R^{-1} = R^T$) and $\\det(R) = +1$, preserving vector lengths and right-handedness."
+        },
+        {
+          "id": "ROBT5",
+          "type": "recall",
+          "ask": "Gimbal lock (representation singularity)",
+          "reveal": "The loss of one orientation degree of freedom in any three-angle parameterization (such as ZYX Roll-Pitch-Yaw at pitch $\\beta = \\pm 90^\\circ$) when two rotation axes align; avoided internally using unit quaternions."
+        },
+        {
+          "id": "ROBT6",
+          "type": "recall",
+          "ask": "Denavit-Hartenberg (DH) link parameters ($a_i, \\alpha_i, d_i, \\theta_i$)",
+          "reveal": "Four minimal geometric parameters per link: link length $a_i$ (distance from $z_{i-1}$ to $z_i$ along $x_i$), link twist $\\alpha_i$ (angle from $z_{i-1}$ to $z_i$ about $x_i$), link offset $d_i$ (distance along $z_{i-1}$, variable for P joints), and joint angle $\\theta_i$ (angle about $z_{i-1}$, variable for R joints)."
+        },
+        {
+          "id": "ROBT7",
+          "type": "recall",
+          "ask": "Pieper's theorem (spherical-wrist kinematic decoupling)",
+          "reveal": "Any 6-DOF serial manipulator whose last three consecutive joint axes intersect at a single wrist center point $\\mathbf{p}_w$ has a closed-form inverse kinematics solution decoupled into 3-DOF inverse position and 3-DOF inverse orientation."
+        },
+        {
+          "id": "ROBT8",
+          "type": "recall",
+          "ask": "Kinematic singularity (boundary versus internal)",
+          "reveal": "A joint configuration where the manipulator Jacobian $J(\\mathbf{q})$ loses rank ($\\det J = 0$ for square $J$), causing infinite joint speeds for finite Cartesian velocities; boundary singularities occur at full extension/folding ($\\theta_2 = 0^\\circ, 180^\\circ$) and internal singularities occur inside the workspace (such as wrist lock at $\\theta_5 = 0^\\circ$)."
+        },
+        {
+          "id": "ROBT9",
+          "type": "recall",
+          "ask": "Path versus trajectory (and joint-space versus Cartesian-space)",
+          "reveal": "A path is a pure geometric locus of points, while a trajectory adds a time law $\\mathbf{q}(t)$ with velocity and acceleration. Joint-space trajectories interpolate joint angles (fast, singularity-immune), while Cartesian-space trajectories interpolate straight lines or arcs in $(x, y, z)$."
+        },
+        {
+          "id": "ROBT10",
+          "type": "recall",
+          "ask": "Hybrid position/force control versus impedance control",
+          "reveal": "Hybrid control splits Cartesian axes into orthogonal position-controlled and force-controlled subspaces via a selection matrix $S$; impedance control makes the robot tip behave like a programmable mass-spring-damper ($M_e, B_e, K_e$) against the environment."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "ROBC1",
+          "type": "recall",
+          "ask": "Why is an industrial robot almost always much more repeatable than accurate?",
+          "reveal": "Optical encoders and zero-backlash harmonic drives return reliably to the exact same motor counts (tight repeatability, $\\pm 0.02$ to $0.10\\text{ mm}$), whereas unmodeled link deflection, machining tolerances, and thermal drift shift the actual tip away from ideal CAD coordinates (looser accuracy, $0.2$ to $1.0\\text{ mm}$)."
+        },
+        {
+          "id": "ROBC2",
+          "type": "recall",
+          "ask": "When multiplying sequential 3D rotation matrices, when do you post-multiply versus pre-multiply?",
+          "reveal": "Post-multiply (on the right) when each successive rotation is taken about an axis of the current (moving) frame (intrinsic, e.g., Z-Y-Z Euler angles); pre-multiply (on the left) when each rotation is about an axis of the fixed (base) frame (extrinsic, e.g., X-Y-Z fixed Roll-Pitch-Yaw)."
+        },
+        {
+          "id": "ROBC3",
+          "type": "recall",
+          "ask": "Why is the translation column of $T^{-1} = ({}^0 T_B)^{-1}$ equal to $-R^T\\mathbf{p}$ instead of $-\\mathbf{p}$?",
+          "reveal": "Because $\\mathbf{p}$ is expressed in frame $\\{0\\}$: negating $\\mathbf{p}$ reverses the vector from $O_B$ to $O_0$, and pre-multiplying by $R^T = {}^B R_0$ rotates that vector into frame $\\{B\\}$'s coordinate axes."
+        },
+        {
+          "id": "ROBC4",
+          "type": "recall",
+          "ask": "Why must inverse kinematics use $\\text{atan2}(y, x)$ instead of $\\arccos(D)$ or $\\arctan(y/x)$?",
+          "reveal": "$\\arccos(D)$ only returns $[0, \\pi]$ (dropping the elbow-up branch $\\theta_2 < 0$) and loses accuracy near $0$ or $\\pi$, while $\\arctan(y/x)$ fails at $x = 0$ and cannot distinguish opposite quadrants. $\\text{atan2}$ handles all four quadrants cleanly."
+        },
+        {
+          "id": "ROBC5",
+          "type": "recall",
+          "ask": "For a 2R planar manipulator, why is $\\det J = L_1 L_2\\sin\\theta_2$ independent of the base angle $\\theta_1$, and what happens physically at $\\theta_2 = 0^\\circ$?",
+          "reveal": "Rotating $\\theta_1$ rigidly turns the entire arm without changing its relative posture or manipulability. At $\\theta_2 = 0^\\circ$ (fully stretched), the tip loses radial velocity mobility, commanding radial speed demands infinite joint velocity, and the arm supports radial force like a rigid column with zero torque."
+        },
+        {
+          "id": "ROBC6",
+          "type": "recall",
+          "ask": "How does a high gear ratio ($N_g = 50$ to $160$) simplify the dynamics and control of an industrial robot joint?",
+          "reveal": "Reflected link inertia and inertial coupling divide by $N_g^2$ at the motor shaft ($J_{\\text{ref}} = M_{ii}/N_g^2$), and nonlinear Coriolis/gravity torques divide by $N_g$, so constant rotor inertia $J_m$ dominates and independent single-axis PD control works well."
+        },
+        {
+          "id": "ROBC7",
+          "type": "recall",
+          "ask": "Why are industrial robot joints normally tuned for critical damping ($\\zeta = 1.0$) rather than $\\zeta = 0.5$ to $0.7$, and how does PD + gravity compensation remove steady-state droop?",
+          "reveal": "An underdamped arm ($\\zeta < 1$) overshoots its target and can crash into rigid fixtures or workpieces; $\\zeta = 1.0$ gives the fastest settling with zero overshoot. Adding the feedforward gravity vector $\\mathbf{G}(\\mathbf{q})$ cancels the constant gravity disturbance directly without needing an integrator."
+        },
+        {
+          "id": "ROBC8",
+          "type": "recall",
+          "ask": "What does computed-torque control achieve compared to independent joint PD control, and why does pure position control fail during rigid contact assembly?",
+          "reveal": "Computed-torque control uses an internal dynamic model $(\\hat{M}, \\hat{C}, \\hat{\\mathbf{G}})$ to cancel nonlinear coupling and reduce every joint to $\\ddot{\\mathbf{e}} + K_v\\dot{\\mathbf{e}} + K_p\\mathbf{e} = \\mathbf{0}$ everywhere in the workspace. Pure position control fails in rigid contact ($K_{\\text{env}} \\sim 10^6\\text{ N/m}$) because sub-millimeter errors create huge jamming forces, requiring hybrid or impedance control."
+        }
+      ]
+    }
+  ]
+}

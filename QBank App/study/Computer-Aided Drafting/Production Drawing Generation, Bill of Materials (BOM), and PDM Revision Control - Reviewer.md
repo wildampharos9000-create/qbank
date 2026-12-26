@@ -3,6 +3,7 @@ type: reviewer
 area: "Machine Design, Materials and Shop Practice"
 subject: Computer-Aided Drafting
 topic: "Specialized CAD & GD&T"
+drill: cad-production-drawing-generation-bill
 board-subject: MD
 tags:
   - computer-aided-drafting

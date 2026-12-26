@@ -1,0 +1,849 @@
+{
+  "id": "phys-fluid-mechanics-physics-level",
+  "title": "Fluid Mechanics (Physics Level)",
+  "lesson": "Fluid Mechanics (Physics Level)",
+  "subject": "Physics for Engineers",
+  "reviewer": "Fluid Mechanics (Physics Level) - Reviewer",
+  "solvingGuide": "## Spot it\n- Properties & capillarity: asks for $\\gamma$, $SG$, mixture $v_{\\text{mix}}$, bulk modulus $\\Delta V$, poise/stokes conversion, Couette drag $F$, droplet/bubble $\\Delta P$, or capillary height $h$.\n- Statics & gates: asks for layered tank pressure, barometer height, U-tube $P_A - P_B$, hydraulic press force, or submerged plane gate force $F$ and center of pressure $h_p$.\n- Buoyancy: mentions \"weighs in air and in water\", floating depth, fraction submerged, or added load to submerge.\n- Ideal dynamics: gives pipe diameters $D_1, D_2$, flow rate $Q$, elevation change $\\Delta z$, tank head $h$, or Venturi/Pitot $\\Delta P$.\n- Viscous pipe flow: gives $\\mu$ or $\\nu$, pipe $D$ or $r$, length $L$, and asks for $Re$, flow regime, or Poiseuille $\\Delta P$ and $h_f$.\n\n## 3-Minute Steps\n1. Convert $SG$ first: $\\rho = SG(1000\\ \\text{kg/m}^3)$, $\\gamma = SG(9.81\\ \\text{kN/m}^3)$ or $SG(62.4\\ \\text{lb}_f/\\text{ft}^3)$. Convert poise ($\\times 0.1$) to $\\text{Pa}\\cdot\\text{s}$ and stokes ($\\times 10^{-4}$) to $\\text{m}^2/\\text{s}$.\n2. For statics, march through manometers adding $+\\gamma h$ downward and subtracting $-\\gamma h$ upward; add $P_{\\text{atm}} = 101.325\\ \\text{kPa}$ for absolute pressure. For plane gates, compute $F = \\gamma h_c A$ and $h_p = h_c + I_g \\sin^2\\theta / (A h_c)$.\n3. For buoyancy, equate total weight to $\\gamma_f V_{\\text{sub}}$ when floating; use $F_B = W_{\\text{air}} - W_{\\text{fluid}}$ and $SG = W_{\\text{air}}/(W_{\\text{air}} - W_w)$ when fully submerged.\n4. For ideal flow, get speeds from $Q = A_1 v_1 = A_2 v_2$ first, then apply Bernoulli $P_2 = P_1 + \\frac{1}{2}\\rho(v_1^2 - v_2^2) + \\rho g(z_1 - z_2)$. For a Venturi with manometer, $\\Delta h_f = h_m(SG_m/SG_f - 1)$.\n5. For viscous pipes, check $Re = \\rho V D / \\mu$. Only if $Re \\le 2000$ apply Poiseuille: $\\Delta P = 8\\mu L Q / (\\pi r^4) = 32\\mu L V / D^2$ and $h_f = \\Delta P / \\gamma$.\n\n## Traps\n- Do not linearly average densities in a liquid mixture; add masses and volumes separately.\n- Radial oil gap in a concentric piston-bore is $(D_c - D_p)/2$, not $D_c - D_p$.\n- Soap bubbles have two surfaces ($\\Delta P = 4\\sigma/R$); droplets have one ($2\\sigma/R$).\n- Divide $\\text{lb}_f/\\text{ft}^2$ by $144$ to get $\\text{psi}$; check gauge vs. absolute pressure.\n- Never apply Poiseuille's Law to turbulent flow ($Re > 4000$), and do not confuse pipe radius $r$ with diameter $D$.\n\n## Sanity check\n- $10\\ \\text{m}$ of water is about $98.1\\ \\text{kPa}$; $1\\ \\text{ft}$ of water is $0.433\\ \\text{psi}$.\n- Center of pressure $h_p$ is always deeper than centroid $h_c$.\n- In a horizontal frictionless Venturi, smaller throat diameter always means faster speed and lower static pressure.\n- Halving pipe radius at fixed laminar $Q$ multiplies $\\Delta P$ by $2^4 = 16$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "FM1F1",
+          "type": "recall",
+          "ask": "Specific weight $\\gamma$ in terms of mass density $\\rho$ (SI/slugs and English $\\text{lb}_m$) and specific gravity $SG$",
+          "reveal": "$$\\gamma = \\rho g\\ \\text{(SI and slugs)}, \\quad \\gamma = \\frac{\\rho g}{g_c}\\ \\text{(English }\\text{lb}_m\\text{)}, \\quad SG = \\frac{\\rho}{\\rho_w} = \\frac{\\gamma}{\\gamma_w}$$ with $\\rho_w = 1000\\ \\text{kg/m}^3$ and $\\gamma_w = 9.81\\ \\text{kN/m}^3 = 62.4\\ \\text{lb}_f/\\text{ft}^3$."
+        },
+        {
+          "id": "FM1F2",
+          "type": "recall",
+          "ask": "Bulk modulus of elasticity $B$ and compressibility $\\beta$",
+          "reveal": "$$B = -\\frac{\\Delta P}{\\Delta V / V_0} = \\frac{\\Delta P}{\\Delta \\rho / \\rho_0}, \\qquad \\beta = \\frac{1}{B}$$ with $B$ in $\\text{Pa}$ ($\\text{GPa}$) or $\\text{psi}$ and $\\beta$ in $\\text{Pa}^{-1}$."
+        },
+        {
+          "id": "FM1F3",
+          "type": "recall",
+          "ask": "Excess internal gauge pressure $\\Delta P$ inside a liquid droplet vs. a soap bubble of radius $R$, and capillary rise/depression $h$",
+          "reveal": "$$\\Delta P_{\\text{droplet}} = \\frac{2\\sigma}{R}, \\qquad \\Delta P_{\\text{bubble}} = \\frac{4\\sigma}{R}, \\qquad h = \\frac{4\\sigma \\cos\\theta}{\\gamma d}$$ with $\\sigma$ in $\\text{N/m}$, $d = 2r$ in $\\text{m}$, and $\\gamma$ in $\\text{N/m}^3$."
+        },
+        {
+          "id": "FM1F4",
+          "type": "recall",
+          "ask": "Newton's law of viscosity for a Newtonian fluid and kinematic viscosity $\\nu$ (with poise and stoke conversions)",
+          "reveal": "$$\\tau = \\mu \\frac{du}{dy} \\quad \\left(\\text{thin gap: } \\tau = \\mu\\frac{U}{\\Delta y}\\right), \\qquad \\nu = \\frac{\\mu}{\\rho}$$ where $1\\ \\text{poise} = 0.1\\ \\text{Pa}\\cdot\\text{s}$ and $1\\ \\text{stoke} = 10^{-4}\\ \\text{m}^2/\\text{s}$."
+        },
+        {
+          "id": "FM1F5",
+          "type": "recall",
+          "ask": "Hydrostatic pressure variation with depth, gauge/absolute pressure relation, and barometer equation with vapor pressure $P_v$",
+          "reveal": "$$P_2 = P_1 + \\gamma h, \\qquad P_{\\text{abs}} = P_{\\text{atm}} + P_{\\text{gage}}, \\qquad P_{\\text{atm}} = P_v + \\gamma h_{\\text{bar}}$$ where $1\\ \\text{atm} = 101.325\\ \\text{kPa} = 14.696\\ \\text{psi} = 760\\ \\text{mmHg} = 10.33\\ \\text{m H}_2\\text{O}$."
+        },
+        {
+          "id": "FM1F6",
+          "type": "recall",
+          "ask": "Pascal's hydraulic press force and stroke relations for circular pistons of diameters $d_1$ and $d_2$",
+          "reveal": "$$\\frac{F_1}{A_1} = \\frac{F_2}{A_2} \\implies F_2 = F_1\\left(\\frac{d_2}{d_1}\\right)^2, \\qquad s_2 = s_1\\left(\\frac{d_1}{d_2}\\right)^2$$ from incompressible volume conservation ($A_1 s_1 = A_2 s_2$)."
+        },
+        {
+          "id": "FM1F7",
+          "type": "recall",
+          "ask": "Resultant hydrostatic force $F$ and center of pressure depth $h_p$ on a submerged plane surface inclined at angle $\\theta$",
+          "reveal": "$$F = \\gamma h_c A, \\qquad h_p = h_c + \\frac{I_g \\sin^2\\theta}{A h_c}$$ where $h_c$ is centroid depth and $I_g = bH^3/12$ for a rectangle of width $b$ and slant height $H$."
+        },
+        {
+          "id": "FM1F8",
+          "type": "recall",
+          "ask": "Archimedes buoyant force $F_B$, unloaded floating submerged fraction, and apparent-weight specific gravity in water",
+          "reveal": "$$F_B = \\gamma_f V_{\\text{sub}}, \\qquad \\frac{V_{\\text{sub}}}{V} = \\frac{SG_{\\text{obj}}}{SG_f}, \\qquad SG_{\\text{obj}} = \\frac{W_{\\text{air}}}{W_{\\text{air}} - W_{\\text{water}}}$$"
+        },
+        {
+          "id": "FM1F9",
+          "type": "recall",
+          "ask": "Steady incompressible continuity equation and ideal Bernoulli's equation (pressure form and head form)",
+          "reveal": "$$Q = A_1 v_1 = A_2 v_2, \\qquad P_1 + \\frac{1}{2}\\rho v_1^2 + \\rho g z_1 = P_2 + \\frac{1}{2}\\rho v_2^2 + \\rho g z_2, \\qquad \\frac{P_1}{\\gamma} + \\frac{v_1^2}{2g} + z_1 = \\frac{P_2}{\\gamma} + \\frac{v_2^2}{2g} + z_2$$"
+        },
+        {
+          "id": "FM1F10",
+          "type": "recall",
+          "ask": "Torricelli's efflux speed (open and pressurized tank) and Pitot tube velocity",
+          "reveal": "$$v_{\\text{ideal}} = \\sqrt{2gh} \\quad \\left(\\text{pressurized: } h_{\\text{eq}} = h + \\frac{P_{\\text{gage}}}{\\gamma}\\right), \\qquad v_{\\text{Pitot}} = \\sqrt{\\frac{2(P_0 - P)}{\\rho}}$$"
+        },
+        {
+          "id": "FM1F11",
+          "type": "recall",
+          "ask": "Ideal horizontal Venturi meter discharge $Q$ and differential U-tube manometer piezometric head $\\Delta h$",
+          "reveal": "$$Q_{\\text{ideal}} = A_2\\sqrt{\\frac{2(P_1 - P_2)}{\\rho\\left[1 - (A_2/A_1)^2\\right]}} = A_2\\sqrt{\\frac{2g\\,\\Delta h}{1 - (D_2/D_1)^4}}, \\qquad \\Delta h = h_m\\left(\\frac{SG_m}{SG_f} - 1\\right)$$"
+        },
+        {
+          "id": "FM1F12",
+          "type": "recall",
+          "ask": "Reynolds number $Re$ for a circular pipe and Poiseuille's Law for laminar pressure drop $\\Delta P$ and friction head loss $h_f$",
+          "reveal": "$$Re = \\frac{\\rho V D}{\\mu} = \\frac{V D}{\\nu}, \\qquad \\Delta P = \\frac{8\\mu L Q}{\\pi r^4} = \\frac{32\\mu L V}{D^2}, \\qquad h_f = \\frac{\\Delta P}{\\gamma} = \\frac{32\\mu L V}{\\gamma D^2}$$ valid for laminar pipe flow ($Re \\le 2000$)."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "FM1P1",
+          "type": "numeric",
+          "vars": {
+            "V0": {
+              "min": 0.25,
+              "max": 1.2,
+              "step": 0.05
+            },
+            "P1": {
+              "pick": [
+                0.1,
+                0.2,
+                0.5
+              ]
+            },
+            "P2": {
+              "min": 10.1,
+              "max": 25.1,
+              "step": 1.0
+            },
+            "B": {
+              "pick": [
+                2.0,
+                2.1,
+                2.2,
+                2.3
+              ]
+            }
+          },
+          "calc": {
+            "rho0": "1000",
+            "dP_MPa": "P2 - P1",
+            "frac": "-dP_MPa / (B * 1000)",
+            "dV_m3": "V0 * frac",
+            "dV_L": "dV_m3 * 1000",
+            "rho_final": "rho0 / (1 + frac)"
+          },
+          "ensure": [
+            "dP_MPa >= 8",
+            "dV_L < -0.5",
+            "dV_L > -25",
+            "rho_final > 1001"
+          ],
+          "stem": "Water ($B = {{B:1}}\\ \\text{GPa}$, $\\rho_0 = 1000\\ \\text{kg/m}^3$) initially at ${{P1:1}}\\ \\text{MPa}$ occupying ${{V0:2}}\\ \\text{m}^3$ is pressurized to ${{P2:1}}\\ \\text{MPa}$.",
+          "parts": [
+            {
+              "ask": "Find the volume change $\\Delta V$ in liters (include the negative sign for compression).",
+              "hint": "$\\Delta V = -V_0 (\\Delta P / B)$, then multiply $\\text{m}^3$ by $1000$ for liters.",
+              "work": "$\\Delta P = {{P2:1}} - {{P1:1}} = {{dP_MPa:1}}\\ \\text{MPa}$. $\\Delta V = -({{V0:2}})\\dfrac{{{dP_MPa:1}} \\times 10^6}{{{B:1}} \\times 10^9} = {{dV_m3:5}}\\ \\text{m}^3 = {{dV_L:3}}\\ \\text{L}$.",
+              "answers": [
+                {
+                  "label": "Delta V",
+                  "value": "dV_L",
+                  "unit": "L",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the final water density $\\rho$ in $\\text{kg/m}^3$.",
+              "hint": "$\\rho = \\rho_0 / (1 + \\Delta V / V_0)$.",
+              "work": "$\\rho = \\dfrac{1000}{1 + ({{frac:6}})} = {{rho_final:2}}\\ \\text{kg/m}^3$.",
+              "answers": [
+                {
+                  "label": "rho",
+                  "value": "rho_final",
+                  "unit": "kg/m^3",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FM1P2",
+          "type": "numeric",
+          "vars": {
+            "Dp_mm": {
+              "min": 100,
+              "max": 200,
+              "step": 10
+            },
+            "dc_mm": {
+              "pick": [
+                0.2,
+                0.24,
+                0.3,
+                0.36,
+                0.4
+              ]
+            },
+            "L_mm": {
+              "min": 80,
+              "max": 180,
+              "step": 10
+            },
+            "U": {
+              "min": 2.0,
+              "max": 6.0,
+              "step": 0.5
+            },
+            "SG": {
+              "pick": [
+                0.84,
+                0.86,
+                0.88,
+                0.9,
+                0.92
+              ]
+            },
+            "mu_P": {
+              "min": 0.5,
+              "max": 1.2,
+              "step": 0.1
+            }
+          },
+          "calc": {
+            "Dc_mm": "Dp_mm + dc_mm",
+            "mu": "mu_P * 0.1",
+            "rho": "SG * 1000",
+            "nu_si": "mu / rho",
+            "nu_stokes": "nu_si * 10000",
+            "dy": "(dc_mm / 1000) / 2",
+            "tau": "mu * U / dy",
+            "A": "pi * (Dp_mm / 1000) * (L_mm / 1000)",
+            "F": "tau * A"
+          },
+          "ensure": [
+            "tau >= 500",
+            "tau <= 12000",
+            "F >= 15",
+            "F <= 800"
+          ],
+          "stem": "A piston of diameter $D_p = {{Dp_mm}}\\ \\text{mm}$ and length $L = {{L_mm}}\\ \\text{mm}$ slides at $U = {{U:1}}\\ \\text{m/s}$ concentrically inside a ${{Dc_mm:2}}\\ \\text{mm}$ bore filled with oil ($SG = {{SG:2}}$, $\\mu = {{mu_P:2}}\\ \\text{poise}$).",
+          "parts": [
+            {
+              "ask": "Find the oil's kinematic viscosity $\\nu$ in stokes.",
+              "hint": "Convert $\\mu$ to $\\text{Pa}\\cdot\\text{s}$ ($1\\ \\text{poise} = 0.1\\ \\text{Pa}\\cdot\\text{s}$), divide by $\\rho = 1000\\,SG$, then multiply by $10^4$ for stokes.",
+              "work": "$\\mu = {{mu:3}}\\ \\text{Pa}\\cdot\\text{s}$, $\\rho = {{rho:0}}\\ \\text{kg/m}^3$, $\\nu = \\dfrac{{{mu:3}}}{{{rho:0}}} \\times 10^4 = {{nu_stokes:3}}\\ \\text{stokes}$.",
+              "answers": [
+                {
+                  "label": "nu",
+                  "value": "nu_stokes",
+                  "unit": "stokes",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the oil shear stress $\\tau$ in $\\text{Pa}$ and the viscous drag force $F$ on the piston in $\\text{N}$.",
+              "hint": "Use radial clearance $\\Delta y = (D_c - D_p)/2$, then $\\tau = \\mu U / \\Delta y$ and $F = \\tau (\\pi D_p L)$.",
+              "work": "$\\Delta y = \\dfrac{{{dc_mm:2}}\\ \\text{mm}}{2} = {{dy:6}}\\ \\text{m}$; $\\tau = ({{mu:3}})\\dfrac{{{U:1}}}{{{dy:6}}} = {{tau:1}}\\ \\text{Pa}$; $F = ({{tau:1}})(\\pi)({{Dp_mm}}/1000)({{L_mm}}/1000) = {{F:2}}\\ \\text{N}$.",
+              "answers": [
+                {
+                  "label": "tau",
+                  "value": "tau",
+                  "unit": "Pa",
+                  "dp": 1
+                },
+                {
+                  "label": "F",
+                  "value": "F",
+                  "unit": "N",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FM1P3",
+          "type": "numeric",
+          "vars": {
+            "h1": {
+              "min": 0.4,
+              "max": 0.9,
+              "step": 0.05
+            },
+            "hHg": {
+              "min": 0.15,
+              "max": 0.4,
+              "step": 0.05
+            },
+            "h2": {
+              "min": 0.25,
+              "max": 0.7,
+              "step": 0.05
+            },
+            "SG_oil": {
+              "pick": [
+                0.8,
+                0.82,
+                0.85,
+                0.88,
+                0.9
+              ]
+            }
+          },
+          "calc": {
+            "gw": "9.81",
+            "gHg": "13.6 * gw",
+            "goil": "SG_oil * gw",
+            "dP_Hg": "gHg * hHg",
+            "dP_oil": "goil * h2",
+            "dP_w": "gw * h1",
+            "dP_AB": "dP_Hg + dP_oil - dP_w"
+          },
+          "ensure": [
+            "dP_AB > 10",
+            "dP_AB < 80"
+          ],
+          "stem": "A differential U-tube mercury manometer ($SG_{\\text{Hg}} = 13.6$) connects pipe $A$ (carrying water, $\\gamma_w = 9.81\\ \\text{kN/m}^3$) and pipe $B$ (carrying oil, $SG = {{SG_oil:2}}$). The water-mercury interface in the left leg lies $h_1 = {{h1:2}}\\ \\text{m}$ below pipe $A$; mercury rises $h_{\\text{Hg}} = {{hHg:2}}\\ \\text{m}$ in the right leg to the mercury-oil interface, which lies $h_2 = {{h2:2}}\\ \\text{m}$ below pipe $B$.",
+          "parts": [
+            {
+              "ask": "Find the pressure difference $P_A - P_B$ in $\\text{kPa}$.",
+              "hint": "March from $A$ to $B$: $P_A + \\gamma_w h_1 - \\gamma_{\\text{Hg}} h_{\\text{Hg}} - \\gamma_{\\text{oil}} h_2 = P_B$.",
+              "work": "$P_A - P_B = (13.6)(9.81)({{hHg:2}}) + ({{SG_oil:2}})(9.81)({{h2:2}}) - (9.81)({{h1:2}}) = {{dP_Hg:2}} + {{dP_oil:2}} - {{dP_w:2}} = {{dP_AB:2}}\\ \\text{kPa}$.",
+              "answers": [
+                {
+                  "label": "P_A - P_B",
+                  "value": "dP_AB",
+                  "unit": "kPa",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FM1P4",
+          "type": "numeric",
+          "vars": {
+            "b": {
+              "min": 1.0,
+              "max": 3.0,
+              "step": 0.25
+            },
+            "H": {
+              "min": 1.2,
+              "max": 3.0,
+              "step": 0.2
+            },
+            "htop": {
+              "min": 1.5,
+              "max": 5.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "gw": "9.81",
+            "hc": "htop + H / 2",
+            "A": "b * H",
+            "F": "gw * hc * A",
+            "Ig": "b * (H^3) / 12",
+            "e": "Ig / (A * hc)",
+            "hp": "hc + e"
+          },
+          "ensure": [
+            "F > 20",
+            "F < 800",
+            "e > 0.02"
+          ],
+          "stem": "A vertical rectangular sluice gate $b = {{b:2}}\\ \\text{m}$ wide and $H = {{H:1}}\\ \\text{m}$ tall has its top edge ${{htop:1}}\\ \\text{m}$ below a free water surface ($\\gamma_w = 9.81\\ \\text{kN/m}^3$).",
+          "parts": [
+            {
+              "ask": "Find the resultant hydrostatic force $F$ on the gate in $\\text{kN}$.",
+              "hint": "$h_c = h_{\\text{top}} + H/2$, $A = bH$, and $F = \\gamma_w h_c A$.",
+              "work": "$h_c = {{htop:1}} + {{H:1}}/2 = {{hc:2}}\\ \\text{m}$, $A = ({{b:2}})({{H:1}}) = {{A:2}}\\ \\text{m}^2$, $F = (9.81)({{hc:2}})({{A:2}}) = {{F:2}}\\ \\text{kN}$.",
+              "answers": [
+                {
+                  "label": "F",
+                  "value": "F",
+                  "unit": "kN",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the depth $h_p$ of the center of pressure below the water surface in $\\text{m}$.",
+              "hint": "$I_g = bH^3/12$ and $h_p = h_c + I_g/(A h_c)$ for a vertical plate.",
+              "work": "$I_g = \\dfrac{({{b:2}})({{H:1}})^3}{12} = {{Ig:3}}\\ \\text{m}^4$, $e = \\dfrac{{{Ig:3}}}{({{A:2}})({{hc:2}})} = {{e:4}}\\ \\text{m}$, $h_p = {{hc:2}} + {{e:4}} = {{hp:3}}\\ \\text{m}$.",
+              "answers": [
+                {
+                  "label": "h_p",
+                  "value": "hp",
+                  "unit": "m",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FM1P5",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "min": 0.5,
+              "max": 0.9,
+              "step": 0.1
+            },
+            "W": {
+              "min": 0.35,
+              "max": 0.6,
+              "step": 0.05
+            },
+            "H": {
+              "min": 0.25,
+              "max": 0.45,
+              "step": 0.05
+            },
+            "SG_wood": {
+              "min": 0.52,
+              "max": 0.72,
+              "step": 0.01
+            },
+            "mload": {
+              "min": 15,
+              "max": 45,
+              "step": 5
+            }
+          },
+          "calc": {
+            "SG_sea": "1.03",
+            "rho_sea": "1030",
+            "frac_pct": "(SG_wood / SG_sea) * 100",
+            "Vwood": "L * W * H",
+            "mwood": "SG_wood * 1000 * Vwood",
+            "mtot": "mwood + mload",
+            "Vsub": "mtot / rho_sea",
+            "hsub_cm": "(Vsub / (L * W)) * 100",
+            "H_cm": "H * 100"
+          },
+          "ensure": [
+            "hsub_cm < H_cm - 0.5",
+            "hsub_cm > 10"
+          ],
+          "stem": "A rectangular timber block (${{L:2}}\\ \\text{m} \\times {{W:2}}\\ \\text{m} \\times {{H:2}}\\ \\text{m}$ high, $SG = {{SG_wood:2}}$) floats upright in seawater ($SG = 1.03$).",
+          "parts": [
+            {
+              "ask": "What percentage of the block's volume is submerged when unloaded?",
+              "hint": "$V_{\\text{sub},0}/V = SG_{\\text{wood}}/SG_{\\text{sea}}$, then multiply by $100$.",
+              "work": "$\\dfrac{V_{\\text{sub},0}}{V} = \\dfrac{{{SG_wood:2}}}{1.03} \\times 100\\% = {{frac_pct:1}}\\%$.",
+              "answers": [
+                {
+                  "label": "Submerged %",
+                  "value": "frac_pct",
+                  "unit": "%",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the submerged depth $h_{\\text{sub}}$ in $\\text{cm}$ when a ${{mload}}\\ \\text{kg}$ iron mass rests on top.",
+              "hint": "Equate total mass ($m_{\\text{wood}} + m_{\\text{load}}$) to $\\rho_{\\text{sea}} V_{\\text{sub}}$, then divide $V_{\\text{sub}}$ by base area $L \\times W$.",
+              "work": "$m_{\\text{wood}} = ({{SG_wood:2}})(1000)({{Vwood:4}}) = {{mwood:2}}\\ \\text{kg}$, $m_{\\text{tot}} = {{mtot:2}}\\ \\text{kg}$, $V_{\\text{sub}} = {{mtot:2}}/1030 = {{Vsub:5}}\\ \\text{m}^3$, $h_{\\text{sub}} = \\dfrac{{{Vsub:5}}}{({{L:2}})({{W:2}})} \\times 100 = {{hsub_cm:2}}\\ \\text{cm}$.",
+              "answers": [
+                {
+                  "label": "h_sub",
+                  "value": "hsub_cm",
+                  "unit": "cm",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FM1P6",
+          "type": "numeric",
+          "vars": {
+            "Q": {
+              "min": 0.025,
+              "max": 0.065,
+              "step": 0.005
+            },
+            "D1_mm": {
+              "pick": [
+                180,
+                200,
+                220,
+                250
+              ]
+            },
+            "D2_mm": {
+              "pick": [
+                90,
+                100,
+                110,
+                120
+              ]
+            },
+            "P1": {
+              "min": 240,
+              "max": 400,
+              "step": 20
+            },
+            "dz": {
+              "min": 2.0,
+              "max": 6.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "rho": "1000",
+            "g": "9.81",
+            "D1": "D1_mm / 1000",
+            "D2": "D2_mm / 1000",
+            "A1": "pi * (D1^2) / 4",
+            "A2": "pi * (D2^2) / 4",
+            "v1": "Q / A1",
+            "v2": "Q / A2",
+            "dP_kin_kPa": "0.5 * rho * ((v1^2) - (v2^2)) / 1000",
+            "dP_elev_kPa": "rho * g * (-dz) / 1000",
+            "P2": "P1 + dP_kin_kPa + dP_elev_kPa"
+          },
+          "ensure": [
+            "D1_mm > D2_mm + 40",
+            "v2 <= 12",
+            "P2 >= 50"
+          ],
+          "stem": "Water ($\\rho = 1000\\ \\text{kg/m}^3$) flows upward at $Q = {{Q:3}}\\ \\text{m}^3/\\text{s}$ through an inclined frictionless reducer from section 1 ($D_1 = {{D1_mm}}\\ \\text{mm}$, $z_1 = 0$, $P_1 = {{P1}}\\ \\text{kPag}$) to section 2 ($D_2 = {{D2_mm}}\\ \\text{mm}$, $z_2 = {{dz:1}}\\ \\text{m}$).",
+          "parts": [
+            {
+              "ask": "Find the mean velocities $v_1$ and $v_2$ in $\\text{m/s}$.",
+              "hint": "Use $A = \\pi D^2/4$ and $v = Q/A$.",
+              "work": "$A_1 = {{A1:5}}\\ \\text{m}^2$, $v_1 = {{Q:3}}/{{A1:5}} = {{v1:3}}\\ \\text{m/s}$; $A_2 = {{A2:5}}\\ \\text{m}^2$, $v_2 = {{Q:3}}/{{A2:5}} = {{v2:3}}\\ \\text{m/s}$.",
+              "answers": [
+                {
+                  "label": "v_1",
+                  "value": "v1",
+                  "unit": "m/s",
+                  "dp": 3
+                },
+                {
+                  "label": "v_2",
+                  "value": "v2",
+                  "unit": "m/s",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the downstream gauge pressure $P_2$ in $\\text{kPag}$.",
+              "hint": "$P_2 = P_1 + \\frac{1}{2}\\rho(v_1^2 - v_2^2) + \\rho g(z_1 - z_2)$, converting $\\text{Pa}$ to $\\text{kPa}$.",
+              "work": "$P_2 = {{P1}} + ({{dP_kin_kPa:2}}) + ({{dP_elev_kPa:2}}) = {{P2:2}}\\ \\text{kPag}$.",
+              "answers": [
+                {
+                  "label": "P_2",
+                  "value": "P2",
+                  "unit": "kPag",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FM1P7",
+          "type": "numeric",
+          "vars": {
+            "D1_mm": {
+              "pick": [
+                120,
+                150,
+                180,
+                200
+              ]
+            },
+            "D2_mm": {
+              "pick": [
+                60,
+                75,
+                90,
+                100
+              ]
+            },
+            "hHg_mm": {
+              "min": 120,
+              "max": 320,
+              "step": 20
+            }
+          },
+          "calc": {
+            "g": "9.81",
+            "gw": "9.81",
+            "hHg": "hHg_mm / 1000",
+            "dh_w": "hHg * (13.6 - 1.0)",
+            "dP_kPa": "gw * dh_w",
+            "beta4": "(D2_mm / D1_mm)^4",
+            "v2": "sqrt(2 * g * dh_w / (1 - beta4))",
+            "A2": "pi * ((D2_mm / 1000)^2) / 4",
+            "Q_Ls": "A2 * v2 * 1000"
+          },
+          "ensure": [
+            "D1_mm >= D2_mm + 40",
+            "beta4 <= 0.35",
+            "Q_Ls >= 10",
+            "Q_Ls <= 120"
+          ],
+          "stem": "A horizontal Venturi meter ($D_1 = {{D1_mm}}\\ \\text{mm}$, $D_2 = {{D2_mm}}\\ \\text{mm}$) carrying water ($\\gamma_w = 9.81\\ \\text{kN/m}^3$) is connected to a U-tube mercury manometer ($SG_{\\text{Hg}} = 13.6$) reading $h_{\\text{Hg}} = {{hHg_mm}}\\ \\text{mm}$. Assume ideal flow.",
+          "parts": [
+            {
+              "ask": "Find the pressure drop $P_1 - P_2$ in $\\text{kPa}$.",
+              "hint": "$\\Delta h_w = h_{\\text{Hg}}(SG_{\\text{Hg}}/SG_w - 1)$ and $P_1 - P_2 = \\gamma_w \\Delta h_w$.",
+              "work": "$\\Delta h_w = ({{hHg:3}})(13.6 - 1) = {{dh_w:3}}\\ \\text{m H}_2\\text{O}$; $P_1 - P_2 = (9.81)({{dh_w:3}}) = {{dP_kPa:2}}\\ \\text{kPa}$.",
+              "answers": [
+                {
+                  "label": "P_1 - P_2",
+                  "value": "dP_kPa",
+                  "unit": "kPa",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the throat velocity $v_2$ in $\\text{m/s}$ and volumetric flow rate $Q$ in $\\text{L/s}$.",
+              "hint": "$v_2 = \\sqrt{2g\\,\\Delta h_w / [1 - (D_2/D_1)^4]}$ and $Q = A_2 v_2 \\times 1000$.",
+              "work": "$(D_2/D_1)^4 = {{beta4:4}}$; $v_2 = \\sqrt{\\dfrac{2(9.81)({{dh_w:3}})}{1 - {{beta4:4}}}} = {{v2:3}}\\ \\text{m/s}$; $Q = ({{A2:5}})({{v2:3}})(1000) = {{Q_Ls:2}}\\ \\text{L/s}$.",
+              "answers": [
+                {
+                  "label": "v_2",
+                  "value": "v2",
+                  "unit": "m/s",
+                  "dp": 2
+                },
+                {
+                  "label": "Q",
+                  "value": "Q_Ls",
+                  "unit": "L/s",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FM1P8",
+          "type": "numeric",
+          "vars": {
+            "SG": {
+              "pick": [
+                0.86,
+                0.88,
+                0.9,
+                0.92
+              ]
+            },
+            "mu": {
+              "pick": [
+                0.08,
+                0.1,
+                0.12,
+                0.15,
+                0.18
+              ]
+            },
+            "Q_Ls": {
+              "min": 0.2,
+              "max": 0.55,
+              "step": 0.05
+            },
+            "D_mm": {
+              "pick": [
+                16,
+                20,
+                24,
+                25,
+                30
+              ]
+            },
+            "L": {
+              "min": 10,
+              "max": 30,
+              "step": 5
+            }
+          },
+          "calc": {
+            "rho": "SG * 1000",
+            "gamma": "rho * 9.81",
+            "Q": "Q_Ls / 1000",
+            "D": "D_mm / 1000",
+            "r": "D / 2",
+            "V": "Q / (pi * (D^2) / 4)",
+            "Re": "rho * V * D / mu",
+            "dP_Pa": "8 * mu * L * Q / (pi * (r^4))",
+            "dP_kPa": "dP_Pa / 1000",
+            "hf": "dP_Pa / gamma"
+          },
+          "ensure": [
+            "Re >= 40",
+            "Re <= 1500",
+            "dP_kPa >= 15",
+            "dP_kPa <= 800"
+          ],
+          "stem": "Lubricating oil ($SG = {{SG:2}}$, $\\mu = {{mu:2}}\\ \\text{Pa}\\cdot\\text{s}$) flows at $Q = {{Q_Ls:2}}\\ \\text{L/s}$ through a horizontal ${{D_mm}}\\ \\text{mm}$-ID pipe of length $L = {{L}}\\ \\text{m}$.",
+          "parts": [
+            {
+              "ask": "Find the mean velocity $V$ in $\\text{m/s}$ and the Reynolds number $Re$.",
+              "hint": "$V = Q/(\\pi D^2/4)$ with $Q$ in $\\text{m}^3/\\text{s}$, and $Re = \\rho V D / \\mu$.",
+              "work": "$V = \\dfrac{{{Q:6}}}{\\pi({{D:3}})^2/4} = {{V:3}}\\ \\text{m/s}$; $Re = \\dfrac{({{rho:0}})({{V:3}})({{D:3}})}{{{mu:2}}} = {{Re:1}}$ (laminar, $Re \\le 2000$).",
+              "answers": [
+                {
+                  "label": "V",
+                  "value": "V",
+                  "unit": "m/s",
+                  "dp": 3
+                },
+                {
+                  "label": "Re",
+                  "value": "Re",
+                  "unit": "",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Using Poiseuille's Law, find the pressure drop $\\Delta P$ in $\\text{kPa}$ and friction head loss $h_f$ in $\\text{m}$.",
+              "hint": "$\\Delta P = 8\\mu L Q / (\\pi r^4)$ with $r = D/2$, and $h_f = \\Delta P / \\gamma$.",
+              "work": "$\\Delta P = \\dfrac{8({{mu:2}})({{L}})({{Q:6}})}{\\pi({{r:4}})^4} = {{dP_Pa:0}}\\ \\text{Pa} = {{dP_kPa:1}}\\ \\text{kPa}$; $h_f = \\dfrac{{{dP_Pa:0}}}{{{gamma:1}}} = {{hf:2}}\\ \\text{m}$.",
+              "answers": [
+                {
+                  "label": "Delta P",
+                  "value": "dP_kPa",
+                  "unit": "kPa",
+                  "dp": 1
+                },
+                {
+                  "label": "h_f",
+                  "value": "hf",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "FM1T1",
+          "type": "recall",
+          "ask": "Fluid vs. ideal (perfect) fluid",
+          "reveal": "A fluid is a substance that deforms continuously under any applied shear stress, however small, and supports only normal stress at rest. An ideal fluid is modeled as incompressible and inviscid ($\\mu = 0$) with zero shear resistance."
+        },
+        {
+          "id": "FM1T2",
+          "type": "recall",
+          "ask": "Specific gravity ($SG$) and maximum-density temperature of pure water",
+          "reveal": "Specific gravity is the dimensionless ratio of a substance's density or specific weight to that of water (at $4^\\circ\\text{C}$ in physics, $15.6^\\circ\\text{C}$ in engineering). Pure water reaches its peak density of $1000\\ \\text{kg/m}^3$ at $4^\\circ\\text{C}$."
+        },
+        {
+          "id": "FM1T3",
+          "type": "recall",
+          "ask": "Surface tension ($\\sigma$) and vapor pressure ($P_v$)",
+          "reveal": "Surface tension is the cohesive force per unit length along a liquid free surface pulling toward minimum area ($\\text{N/m}$). Vapor pressure is the equilibrium partial pressure exerted by vapor above a liquid in a closed space."
+        },
+        {
+          "id": "FM1T4",
+          "type": "recall",
+          "ask": "Capillarity (wetting vs. non-wetting liquid)",
+          "reveal": "Capillarity is the rise or depression of a liquid in a narrow tube driven by adhesion vs. cohesion. Wetting liquids (water in clean glass, $\\theta < 90^\\circ$) rise with a concave meniscus; non-wetting liquids (mercury in glass, $\\theta > 90^\\circ$) depress with a convex meniscus."
+        },
+        {
+          "id": "FM1T5",
+          "type": "recall",
+          "ask": "Absolute, gauge, and vacuum pressure",
+          "reveal": "Absolute pressure ($P_{\\text{abs}} \\ge 0$) is measured from a perfect vacuum, gauge pressure ($P_{\\text{gage}} = P_{\\text{abs}} - P_{\\text{atm}}$) is measured from local atmospheric pressure, and vacuum pressure ($P_{\\text{vac}} = P_{\\text{atm}} - P_{\\text{abs}}$) is the magnitude below $P_{\\text{atm}}$."
+        },
+        {
+          "id": "FM1T6",
+          "type": "recall",
+          "ask": "Pascal's Law",
+          "reveal": "Hydrostatic pressure at any point in a fluid at rest acts with equal magnitude in all directions, and any external pressure applied to an enclosed incompressible fluid transmits undiminished everywhere in the fluid."
+        },
+        {
+          "id": "FM1T7",
+          "type": "recall",
+          "ask": "Center of pressure ($CP$) vs. geometric centroid ($CG$)",
+          "reveal": "The center of pressure is the line of action of the resultant hydrostatic force on a submerged plane surface. It always lies deeper than the geometric centroid because hydrostatic pressure increases linearly with depth."
+        },
+        {
+          "id": "FM1T8",
+          "type": "recall",
+          "ask": "Archimedes' principle and center of buoyancy",
+          "reveal": "A body wholly or partly submerged in a static fluid experiences an upward buoyant force equal to the weight of the displaced fluid, acting vertically upward through the centroid of the displaced volume (the center of buoyancy)."
+        },
+        {
+          "id": "FM1T9",
+          "type": "recall",
+          "ask": "Steady flow and streamline",
+          "reveal": "In steady flow, fluid properties ($P, \\rho, \\mathbf{v}$) at every fixed point stay constant with time ($\\partial/\\partial t = 0$). A streamline is a curve everywhere tangent to the instantaneous velocity vector; in steady flow, streamlines stay fixed and never cross."
+        },
+        {
+          "id": "FM1T10",
+          "type": "recall",
+          "ask": "No-slip condition and Reynolds number ($Re$) pipe-flow regimes",
+          "reveal": "Real fluids adhere to stationary solid walls ($u = 0$ at the wall). The Reynolds number (inertial-to-viscous force ratio) classifies circular pipe flow as laminar ($Re \\le 2000$), transition ($2000 < Re \\le 4000$), or turbulent ($Re > 4000$)."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "FM1C1",
+          "type": "recall",
+          "ask": "If a tank of water ($\\rho = 62.4\\ \\text{lb}_m/\\text{ft}^3$, $\\gamma = 62.4\\ \\text{lb}_f/\\text{ft}^3$ on Earth) is moved to the Moon, which value changes?",
+          "reveal": "Only specific weight $\\gamma$ changes. Mass density $\\rho$ is an intrinsic mass property and stays $62.4\\ \\text{lb}_m/\\text{ft}^3$ ($1.94\\ \\text{slug/ft}^3$), whereas $\\gamma = \\rho g / g_c$ drops proportionally with lunar gravity."
+        },
+        {
+          "id": "FM1C2",
+          "type": "recall",
+          "ask": "Why is the excess gauge pressure inside a soap bubble ($4\\sigma/R$) double that inside a liquid droplet ($2\\sigma/R$) of the same radius?",
+          "reveal": "A liquid droplet has one liquid-air surface (perimeter $2\\pi R$), whereas a thin-walled soap bubble has two concentric surfaces (inner and outer walls, total perimeter $4\\pi R$) pulling across any equatorial cut."
+        },
+        {
+          "id": "FM1C3",
+          "type": "recall",
+          "ask": "How does raising temperature affect the dynamic viscosity $\\mu$ of a liquid versus a gas, and why?",
+          "reveal": "Heating lowers liquid viscosity because thermal agitation weakens intermolecular cohesion, whereas heating raises gas viscosity because faster random molecular motion increases cross-stream momentum exchange."
+        },
+        {
+          "id": "FM1C4",
+          "type": "recall",
+          "ask": "Two identical-volume blocks, one wood ($SG = 0.6$) and one steel ($SG = 7.8$), are placed in a deep water tank. Which experiences the larger buoyant force at equilibrium?",
+          "reveal": "The steel block. Buoyant force equals $\\gamma_w V_{\\text{sub}}$: wood floats with only $60\\%$ of its volume submerged ($0.6\\gamma_w V$), while steel sinks completely and displaces $100\\%$ of its volume ($1.0\\gamma_w V$)."
+        },
+        {
+          "id": "FM1C5",
+          "type": "recall",
+          "ask": "What four assumptions are required for ideal Bernoulli's equation to apply between two points?",
+          "reveal": "Flow must be (1) steady, (2) incompressible ($\\rho = \\text{const}$), (3) inviscid (negligible friction, $h_L = 0$), and (4) evaluated along a single streamline with no pumps or turbines between points 1 and 2."
+        },
+        {
+          "id": "FM1C6",
+          "type": "recall",
+          "ask": "In a horizontal frictionless Venturi meter, why does static pressure drop at the narrow throat?",
+          "reveal": "Incompressible continuity ($A_1 v_1 = A_2 v_2$) forces higher speed $v_2$ in the smaller area $A_2$. By Bernoulli at constant elevation, $P + \\frac{1}{2}\\rho v^2$ is constant, so the kinetic energy rise comes directly from a drop in static pressure $P_2$."
+        },
+        {
+          "id": "FM1C7",
+          "type": "recall",
+          "ask": "In steady laminar pipe flow at fixed flow rate $Q$, how does the required pressure drop $\\Delta P$ change if viscosity $\\mu$ doubles and pipe radius $r$ also doubles?",
+          "reveal": "By Poiseuille's Law ($\\Delta P = 8\\mu L Q / (\\pi r^4)$), doubling $\\mu$ multiplies $\\Delta P$ by $2$ while doubling $r$ divides $\\Delta P$ by $2^4 = 16$, so $\\Delta P$ falls to $2/16 = 1/8$ of its original value."
+        },
+        {
+          "id": "FM1C8",
+          "type": "recall",
+          "ask": "How does the laminar pipe velocity profile compare with the mean velocity $V_{\\text{avg}}$, and what happens to $\\Delta P$ scaling once flow becomes turbulent?",
+          "reveal": "Fully developed laminar pipe flow has a parabolic profile $u(r) = u_{\\max}(1 - r^2/R^2)$ with centerline speed $u_{\\max} = 2V_{\\text{avg}}$ and $\\Delta P \\propto V$. In turbulent flow ($Re > 4000$), eddies flatten the profile and pressure drop becomes nearly quadratic ($\\Delta P \\propto V^2$)."
+        }
+      ]
+    }
+  ]
+}

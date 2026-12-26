@@ -30,20 +30,20 @@ Requirements:
 
 ## Wave 1 (Tasks 1 to 10)
 
-### Wave 1 Task 1 [L20 | PIPE | Renewable Energy and Energy Management]: Micro-hydro, geothermal, biomass & ocean energy
+### Wave 1 Task 1 [L5 | MESL | DC and AC Machinery]: Single-Phase and Three-Phase Transformers - Equivalent Circuits, Regulation, and Efficiency
 
 ```text
 Invoke /qbank-assistant and /drill-builder.
 
 Read ONLY this reading pack from Google Drive (read-only):
-My Drive/ME REVIEW/READINGS/Power and Industrial Plant Engineering (PIPE)/Renewable Energy and Energy Management/Micro-hydro, geothermal, biomass & ocean energy.md
+My Drive/ME REVIEW/READINGS/Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/DC and AC Machinery/Single-Phase and Three-Phase Transformers - Equivalent Circuits, Regulation, and Efficiency.md
 
-Build an interactive lesson drill (`re-micro-hydro-geothermal-biomass-and.drill.json`) for `Renewable Energy and Energy Management` and save it to:
-My Drive/ME REVIEW/GEMINI-OUT/drills/renewable-energy-and-energy-management/re-micro-hydro-geothermal-biomass-and.drill.json
+Build an interactive lesson drill (`dcm-single-phase-and-three-phase.drill.json`) for `DC and AC Machinery` and save it to:
+My Drive/ME REVIEW/GEMINI-OUT/drills/dc-and-ac-machinery/dcm-single-phase-and-three-phase.drill.json
 (plus a short `handoff.md` in the same folder).
 
 Requirements:
-- Exact JSON top-level fields: `"id": "re-micro-hydro-geothermal-biomass-and"`, `"title": "Micro-hydro, geothermal, biomass & ocean energy"`, `"lesson": "Micro-hydro, geothermal, biomass & ocean energy"`, `"subject": "Renewable Energy and Energy Management"`, `"reviewer": "Micro-hydro, geothermal, biomass & ocean energy - Reviewer"`, `"solvingGuide": "..."`, `"sections": [...]`.
+- Exact JSON top-level fields: `"id": "dcm-single-phase-and-three-phase"`, `"title": "Single-Phase and Three-Phase Transformers - Equivalent Circuits, Regulation, and Efficiency"`, `"lesson": "Single-Phase and Three-Phase Transformers - Equivalent Circuits, Regulation, and Efficiency"`, `"subject": "DC and AC Machinery"`, `"reviewer": "Single-Phase and Three-Phase Transformers - Equivalent Circuits, Regulation, and Efficiency - Reviewer"`, `"solvingGuide": "..."`, `"sections": [...]`.
 - Exact 4 sections in order: `"Formulas from memory"` (6 to 14 recall), `"Problems with fresh numbers"` (5 to 8 numeric, or 2 to 5 for mostly qualitative topics), `"Terms"` (8 to 12 recall), `"Theory check"` (6 to 10 recall).
 - Expression syntax in `calc`/`ensure`: ONLY `+ - * / ^ ( )`, `sqrt ln log exp abs min max round(x, dp)`, `sin cos tan sind cosd tand asin acos atan pi` (NO Python `**` or `math.`).
 - Set `"neg": true` on any numeric answer that can be negative. Keep `_` subscripts in LaTeX (never `*`), use `$...$` only (never `\(` or `\[`), and use zero em dashes.
@@ -51,20 +51,20 @@ Requirements:
 - Never edit READINGS/ or QBANK/ directly.
 ```
 
-### Wave 1 Task 2 [L17 | PIPE | Power Plant Engineering]: Nuclear energy & advanced reactors
+### Wave 1 Task 2 [L5 | MESL | Differential Equations]: Numerical Methods for ODEs
 
 ```text
 Invoke /qbank-assistant and /drill-builder.
 
 Read ONLY this reading pack from Google Drive (read-only):
-My Drive/ME REVIEW/READINGS/Power and Industrial Plant Engineering (PIPE)/Power Plant Engineering/Nuclear energy & advanced reactors.md
+My Drive/ME REVIEW/READINGS/Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/Differential Equations/Numerical Methods for ODEs.md
 
-Build an interactive lesson drill (`ppe-nuclear-energy-and-advanced-reactors.drill.json`) for `Power Plant Engineering` and save it to:
-My Drive/ME REVIEW/GEMINI-OUT/drills/power-plant-engineering/ppe-nuclear-energy-and-advanced-reactors.drill.json
+Build an interactive lesson drill (`de-numerical-methods-for-odes.drill.json`) for `Differential Equations` and save it to:
+My Drive/ME REVIEW/GEMINI-OUT/drills/differential-equations/de-numerical-methods-for-odes.drill.json
 (plus a short `handoff.md` in the same folder).
 
 Requirements:
-- Exact JSON top-level fields: `"id": "ppe-nuclear-energy-and-advanced-reactors"`, `"title": "Nuclear energy & advanced reactors"`, `"lesson": "Nuclear energy & advanced reactors"`, `"subject": "Power Plant Engineering"`, `"reviewer": "Nuclear energy & advanced reactors - Reviewer"`, `"solvingGuide": "..."`, `"sections": [...]`.
+- Exact JSON top-level fields: `"id": "de-numerical-methods-for-odes"`, `"title": "Numerical Methods for ODEs"`, `"lesson": "Numerical Methods for ODEs"`, `"subject": "Differential Equations"`, `"reviewer": "Numerical Methods for ODEs - Reviewer"`, `"solvingGuide": "..."`, `"sections": [...]`.
 - Exact 4 sections in order: `"Formulas from memory"` (6 to 14 recall), `"Problems with fresh numbers"` (5 to 8 numeric, or 2 to 5 for mostly qualitative topics), `"Terms"` (8 to 12 recall), `"Theory check"` (6 to 10 recall).
 - Expression syntax in `calc`/`ensure`: ONLY `+ - * / ^ ( )`, `sqrt ln log exp abs min max round(x, dp)`, `sin cos tan sind cosd tand asin acos atan pi` (NO Python `**` or `math.`).
 - Set `"neg": true` on any numeric answer that can be negative. Keep `_` subscripts in LaTeX (never `*`), use `$...$` only (never `\(` or `\[`), and use zero em dashes.
@@ -72,20 +72,20 @@ Requirements:
 - Never edit READINGS/ or QBANK/ directly.
 ```
 
-### Wave 1 Task 3 [L12 | MDSP | Manufacturing and Industrial Processes]: Non-Traditional Machining and Additive Manufacturing
+### Wave 1 Task 3 [L5 | MESL | Dynamics of Rigid Bodies]: Kinetics, work-energy & momentum
 
 ```text
 Invoke /qbank-assistant and /drill-builder.
 
 Read ONLY this reading pack from Google Drive (read-only):
-My Drive/ME REVIEW/READINGS/Machine Design, Materials and Shop Practice (MDSP)/Manufacturing and Industrial Processes/Non-Traditional Machining and Additive Manufacturing.md
+My Drive/ME REVIEW/READINGS/Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/Dynamics of Rigid Bodies/Kinetics, work-energy & momentum.md
 
-Build an interactive lesson drill (`mfg-non-traditional-machining-and.drill.json`) for `Manufacturing and Industrial Processes` and save it to:
-My Drive/ME REVIEW/GEMINI-OUT/drills/manufacturing-and-industrial-processes/mfg-non-traditional-machining-and.drill.json
+Build an interactive lesson drill (`dyn-kinetics-work-energy-and-momentum.drill.json`) for `Dynamics of Rigid Bodies` and save it to:
+My Drive/ME REVIEW/GEMINI-OUT/drills/dynamics-of-rigid-bodies/dyn-kinetics-work-energy-and-momentum.drill.json
 (plus a short `handoff.md` in the same folder).
 
 Requirements:
-- Exact JSON top-level fields: `"id": "mfg-non-traditional-machining-and"`, `"title": "Non-Traditional Machining and Additive Manufacturing"`, `"lesson": "Non-Traditional Machining and Additive Manufacturing"`, `"subject": "Manufacturing and Industrial Processes"`, `"reviewer": "Non-Traditional Machining and Additive Manufacturing - Reviewer"`, `"solvingGuide": "..."`, `"sections": [...]`.
+- Exact JSON top-level fields: `"id": "dyn-kinetics-work-energy-and-momentum"`, `"title": "Kinetics, work-energy & momentum"`, `"lesson": "Kinetics, work-energy & momentum"`, `"subject": "Dynamics of Rigid Bodies"`, `"reviewer": "Kinetics, work-energy & momentum - Reviewer"`, `"solvingGuide": "..."`, `"sections": [...]`.
 - Exact 4 sections in order: `"Formulas from memory"` (6 to 14 recall), `"Problems with fresh numbers"` (5 to 8 numeric, or 2 to 5 for mostly qualitative topics), `"Terms"` (8 to 12 recall), `"Theory check"` (6 to 10 recall).
 - Expression syntax in `calc`/`ensure`: ONLY `+ - * / ^ ( )`, `sqrt ln log exp abs min max round(x, dp)`, `sin cos tan sind cosd tand asin acos atan pi` (NO Python `**` or `math.`).
 - Set `"neg": true` on any numeric answer that can be negative. Keep `_` subscripts in LaTeX (never `*`), use `$...$` only (never `\(` or `\[`), and use zero em dashes.
@@ -93,20 +93,20 @@ Requirements:
 - Never edit READINGS/ or QBANK/ directly.
 ```
 
-### Wave 1 Task 4 [L12 | MDSP | Manufacturing and Industrial Processes]: Surface Engineering, Automation, and Quality Systems
+### Wave 1 Task 4 [L3 | MESL | Basic Electronics]: Semiconductor Diodes, Rectifiers, Power Supplies, and Transistors (BJT and FET)
 
 ```text
 Invoke /qbank-assistant and /drill-builder.
 
 Read ONLY this reading pack from Google Drive (read-only):
-My Drive/ME REVIEW/READINGS/Machine Design, Materials and Shop Practice (MDSP)/Manufacturing and Industrial Processes/Surface Engineering, Automation, and Quality Systems.md
+My Drive/ME REVIEW/READINGS/Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/Basic Electronics/Semiconductor Diodes, Rectifiers, Power Supplies, and Transistors (BJT and FET).md
 
-Build an interactive lesson drill (`mfg-surface-engineering-automation-and.drill.json`) for `Manufacturing and Industrial Processes` and save it to:
-My Drive/ME REVIEW/GEMINI-OUT/drills/manufacturing-and-industrial-processes/mfg-surface-engineering-automation-and.drill.json
+Build an interactive lesson drill (`belec-semiconductor-diodes-rectifiers.drill.json`) for `Basic Electronics` and save it to:
+My Drive/ME REVIEW/GEMINI-OUT/drills/basic-electronics/belec-semiconductor-diodes-rectifiers.drill.json
 (plus a short `handoff.md` in the same folder).
 
 Requirements:
-- Exact JSON top-level fields: `"id": "mfg-surface-engineering-automation-and"`, `"title": "Surface Engineering, Automation, and Quality Systems"`, `"lesson": "Surface Engineering, Automation, and Quality Systems"`, `"subject": "Manufacturing and Industrial Processes"`, `"reviewer": "Surface Engineering, Automation, and Quality Systems - Reviewer"`, `"solvingGuide": "..."`, `"sections": [...]`.
+- Exact JSON top-level fields: `"id": "belec-semiconductor-diodes-rectifiers"`, `"title": "Semiconductor Diodes, Rectifiers, Power Supplies, and Transistors (BJT and FET)"`, `"lesson": "Semiconductor Diodes, Rectifiers, Power Supplies, and Transistors (BJT and FET)"`, `"subject": "Basic Electronics"`, `"reviewer": "Semiconductor Diodes, Rectifiers, Power Supplies, and Transistors (BJT and FET) - Reviewer"`, `"solvingGuide": "..."`, `"sections": [...]`.
 - Exact 4 sections in order: `"Formulas from memory"` (6 to 14 recall), `"Problems with fresh numbers"` (5 to 8 numeric, or 2 to 5 for mostly qualitative topics), `"Terms"` (8 to 12 recall), `"Theory check"` (6 to 10 recall).
 - Expression syntax in `calc`/`ensure`: ONLY `+ - * / ^ ( )`, `sqrt ln log exp abs min max round(x, dp)`, `sin cos tan sind cosd tand asin acos atan pi` (NO Python `**` or `math.`).
 - Set `"neg": true` on any numeric answer that can be negative. Keep `_` subscripts in LaTeX (never `*`), use `$...$` only (never `\(` or `\[`), and use zero em dashes.
@@ -114,20 +114,20 @@ Requirements:
 - Never edit READINGS/ or QBANK/ directly.
 ```
 
-### Wave 1 Task 5 [L12 | MDSP | Mechanics of Deformable Bodies]: Strain Energy, Castigliano's Theorem, Impact Loading, and Static Failure Theories
+### Wave 1 Task 5 [L3 | MESL | Chemistry for Engineers]: Chemical Kinetics, Equilibrium, and Acid-Base Chemistry
 
 ```text
 Invoke /qbank-assistant and /drill-builder.
 
 Read ONLY this reading pack from Google Drive (read-only):
-My Drive/ME REVIEW/READINGS/Machine Design, Materials and Shop Practice (MDSP)/Mechanics of Deformable Bodies/Strain Energy, Castigliano's Theorem, Impact Loading, and Static Failure Theories.md
+My Drive/ME REVIEW/READINGS/Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/Chemistry for Engineers/Chemical Kinetics, Equilibrium, and Acid-Base Chemistry.md
 
-Build an interactive lesson drill (`def-strain-energy-castigliano-s-theorem.drill.json`) for `Mechanics of Deformable Bodies` and save it to:
-My Drive/ME REVIEW/GEMINI-OUT/drills/mechanics-of-deformable-bodies/def-strain-energy-castigliano-s-theorem.drill.json
+Build an interactive lesson drill (`chem-chemical-kinetics-equilibrium-and.drill.json`) for `Chemistry for Engineers` and save it to:
+My Drive/ME REVIEW/GEMINI-OUT/drills/chemistry-for-engineers/chem-chemical-kinetics-equilibrium-and.drill.json
 (plus a short `handoff.md` in the same folder).
 
 Requirements:
-- Exact JSON top-level fields: `"id": "def-strain-energy-castigliano-s-theorem"`, `"title": "Strain Energy, Castigliano's Theorem, Impact Loading, and Static Failure Theories"`, `"lesson": "Strain Energy, Castigliano's Theorem, Impact Loading, and Static Failure Theories"`, `"subject": "Mechanics of Deformable Bodies"`, `"reviewer": "Strain Energy, Castigliano's Theorem, Impact Loading, and Static Failure Theories - Reviewer"`, `"solvingGuide": "..."`, `"sections": [...]`.
+- Exact JSON top-level fields: `"id": "chem-chemical-kinetics-equilibrium-and"`, `"title": "Chemical Kinetics, Equilibrium, and Acid-Base Chemistry"`, `"lesson": "Chemical Kinetics, Equilibrium, and Acid-Base Chemistry"`, `"subject": "Chemistry for Engineers"`, `"reviewer": "Chemical Kinetics, Equilibrium, and Acid-Base Chemistry - Reviewer"`, `"solvingGuide": "..."`, `"sections": [...]`.
 - Exact 4 sections in order: `"Formulas from memory"` (6 to 14 recall), `"Problems with fresh numbers"` (5 to 8 numeric, or 2 to 5 for mostly qualitative topics), `"Terms"` (8 to 12 recall), `"Theory check"` (6 to 10 recall).
 - Expression syntax in `calc`/`ensure`: ONLY `+ - * / ^ ( )`, `sqrt ln log exp abs min max round(x, dp)`, `sin cos tan sind cosd tand asin acos atan pi` (NO Python `**` or `math.`).
 - Set `"neg": true` on any numeric answer that can be negative. Keep `_` subscripts in LaTeX (never `*`), use `$...$` only (never `\(` or `\[`), and use zero em dashes.
@@ -135,20 +135,20 @@ Requirements:
 - Never edit READINGS/ or QBANK/ directly.
 ```
 
-### Wave 1 Task 6 [L12 | PIPE | Renewable Energy and Energy Management]: Energy management & auditing
+### Wave 1 Task 6 [L3 | MDSP | Engineering Drawing]: Engineering drawing & standards
 
 ```text
 Invoke /qbank-assistant and /drill-builder.
 
 Read ONLY this reading pack from Google Drive (read-only):
-My Drive/ME REVIEW/READINGS/Power and Industrial Plant Engineering (PIPE)/Renewable Energy and Energy Management/Energy management & auditing.md
+My Drive/ME REVIEW/READINGS/Machine Design, Materials and Shop Practice (MDSP)/Engineering Drawing/Engineering drawing & standards.md
 
-Build an interactive lesson drill (`re-energy-management-and-auditing.drill.json`) for `Renewable Energy and Energy Management` and save it to:
-My Drive/ME REVIEW/GEMINI-OUT/drills/renewable-energy-and-energy-management/re-energy-management-and-auditing.drill.json
+Build an interactive lesson drill (`edraw-engineering-drawing-and-standards.drill.json`) for `Engineering Drawing` and save it to:
+My Drive/ME REVIEW/GEMINI-OUT/drills/engineering-drawing/edraw-engineering-drawing-and-standards.drill.json
 (plus a short `handoff.md` in the same folder).
 
 Requirements:
-- Exact JSON top-level fields: `"id": "re-energy-management-and-auditing"`, `"title": "Energy management & auditing"`, `"lesson": "Energy management & auditing"`, `"subject": "Renewable Energy and Energy Management"`, `"reviewer": "Energy management & auditing - Reviewer"`, `"solvingGuide": "..."`, `"sections": [...]`.
+- Exact JSON top-level fields: `"id": "edraw-engineering-drawing-and-standards"`, `"title": "Engineering drawing & standards"`, `"lesson": "Engineering drawing & standards"`, `"subject": "Engineering Drawing"`, `"reviewer": "Engineering drawing & standards - Reviewer"`, `"solvingGuide": "..."`, `"sections": [...]`.
 - Exact 4 sections in order: `"Formulas from memory"` (6 to 14 recall), `"Problems with fresh numbers"` (5 to 8 numeric, or 2 to 5 for mostly qualitative topics), `"Terms"` (8 to 12 recall), `"Theory check"` (6 to 10 recall).
 - Expression syntax in `calc`/`ensure`: ONLY `+ - * / ^ ( )`, `sqrt ln log exp abs min max round(x, dp)`, `sin cos tan sind cosd tand asin acos atan pi` (NO Python `**` or `math.`).
 - Set `"neg": true` on any numeric answer that can be negative. Keep `_` subscripts in LaTeX (never `*`), use `$...$` only (never `\(` or `\[`), and use zero em dashes.
@@ -156,20 +156,20 @@ Requirements:
 - Never edit READINGS/ or QBANK/ directly.
 ```
 
-### Wave 1 Task 7 [L11 | PIPE | Air Conditioning and Ventilation]: Air Distribution, Ductwork Design, and Industrial Exhaust Ventilation
+### Wave 1 Task 7 [L3 | PIPE | Thermodynamics 1]: Equations of State; Ideal and Real Gases
 
 ```text
 Invoke /qbank-assistant and /drill-builder.
 
 Read ONLY this reading pack from Google Drive (read-only):
-My Drive/ME REVIEW/READINGS/Power and Industrial Plant Engineering (PIPE)/Air Conditioning and Ventilation/Air Distribution, Ductwork Design, and Industrial Exhaust Ventilation.md
+My Drive/ME REVIEW/READINGS/Power and Industrial Plant Engineering (PIPE)/Thermodynamics 1/Equations of State; Ideal and Real Gases.md
 
-Build an interactive lesson drill (`acv-air-distribution-ductwork-design.drill.json`) for `Air Conditioning and Ventilation` and save it to:
-My Drive/ME REVIEW/GEMINI-OUT/drills/air-conditioning-and-ventilation/acv-air-distribution-ductwork-design.drill.json
+Build an interactive lesson drill (`thermo1-equations-of-state-ideal-and-real.drill.json`) for `Thermodynamics 1` and save it to:
+My Drive/ME REVIEW/GEMINI-OUT/drills/thermodynamics-1/thermo1-equations-of-state-ideal-and-real.drill.json
 (plus a short `handoff.md` in the same folder).
 
 Requirements:
-- Exact JSON top-level fields: `"id": "acv-air-distribution-ductwork-design"`, `"title": "Air Distribution, Ductwork Design, and Industrial Exhaust Ventilation"`, `"lesson": "Air Distribution, Ductwork Design, and Industrial Exhaust Ventilation"`, `"subject": "Air Conditioning and Ventilation"`, `"reviewer": "Air Distribution, Ductwork Design, and Industrial Exhaust Ventilation - Reviewer"`, `"solvingGuide": "..."`, `"sections": [...]`.
+- Exact JSON top-level fields: `"id": "thermo1-equations-of-state-ideal-and-real"`, `"title": "Equations of State; Ideal and Real Gases"`, `"lesson": "Equations of State; Ideal and Real Gases"`, `"subject": "Thermodynamics 1"`, `"reviewer": "Equations of State; Ideal and Real Gases - Reviewer"`, `"solvingGuide": "..."`, `"sections": [...]`.
 - Exact 4 sections in order: `"Formulas from memory"` (6 to 14 recall), `"Problems with fresh numbers"` (5 to 8 numeric, or 2 to 5 for mostly qualitative topics), `"Terms"` (8 to 12 recall), `"Theory check"` (6 to 10 recall).
 - Expression syntax in `calc`/`ensure`: ONLY `+ - * / ^ ( )`, `sqrt ln log exp abs min max round(x, dp)`, `sin cos tan sind cosd tand asin acos atan pi` (NO Python `**` or `math.`).
 - Set `"neg": true` on any numeric answer that can be negative. Keep `_` subscripts in LaTeX (never `*`), use `$...$` only (never `\(` or `\[`), and use zero em dashes.
@@ -177,20 +177,20 @@ Requirements:
 - Never edit READINGS/ or QBANK/ directly.
 ```
 
-### Wave 1 Task 8 [L11 | PIPE | Air Conditioning and Ventilation]: HVAC System Configurations - Unitary, All-Air (CAV and VAV), and Chilled-Water Hydronics
+### Wave 1 Task 8 [L2 | MESL | Basic Electrical Engineering]: Electrical fundamentals & circuits
 
 ```text
 Invoke /qbank-assistant and /drill-builder.
 
 Read ONLY this reading pack from Google Drive (read-only):
-My Drive/ME REVIEW/READINGS/Power and Industrial Plant Engineering (PIPE)/Air Conditioning and Ventilation/HVAC System Configurations - Unitary, All-Air (CAV and VAV), and Chilled-Water Hydronics.md
+My Drive/ME REVIEW/READINGS/Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/Basic Electrical Engineering/Electrical fundamentals & circuits.md
 
-Build an interactive lesson drill (`acv-hvac-system-configurations-unitary.drill.json`) for `Air Conditioning and Ventilation` and save it to:
-My Drive/ME REVIEW/GEMINI-OUT/drills/air-conditioning-and-ventilation/acv-hvac-system-configurations-unitary.drill.json
+Build an interactive lesson drill (`bee-electrical-fundamentals-and-circuits.drill.json`) for `Basic Electrical Engineering` and save it to:
+My Drive/ME REVIEW/GEMINI-OUT/drills/basic-electrical-engineering/bee-electrical-fundamentals-and-circuits.drill.json
 (plus a short `handoff.md` in the same folder).
 
 Requirements:
-- Exact JSON top-level fields: `"id": "acv-hvac-system-configurations-unitary"`, `"title": "HVAC System Configurations - Unitary, All-Air (CAV and VAV), and Chilled-Water Hydronics"`, `"lesson": "HVAC System Configurations - Unitary, All-Air (CAV and VAV), and Chilled-Water Hydronics"`, `"subject": "Air Conditioning and Ventilation"`, `"reviewer": "HVAC System Configurations - Unitary, All-Air (CAV and VAV), and Chilled-Water Hydronics - Reviewer"`, `"solvingGuide": "..."`, `"sections": [...]`.
+- Exact JSON top-level fields: `"id": "bee-electrical-fundamentals-and-circuits"`, `"title": "Electrical fundamentals & circuits"`, `"lesson": "Electrical fundamentals & circuits"`, `"subject": "Basic Electrical Engineering"`, `"reviewer": "Electrical fundamentals & circuits - Reviewer"`, `"solvingGuide": "..."`, `"sections": [...]`.
 - Exact 4 sections in order: `"Formulas from memory"` (6 to 14 recall), `"Problems with fresh numbers"` (5 to 8 numeric, or 2 to 5 for mostly qualitative topics), `"Terms"` (8 to 12 recall), `"Theory check"` (6 to 10 recall).
 - Expression syntax in `calc`/`ensure`: ONLY `+ - * / ^ ( )`, `sqrt ln log exp abs min max round(x, dp)`, `sin cos tan sind cosd tand asin acos atan pi` (NO Python `**` or `math.`).
 - Set `"neg": true` on any numeric answer that can be negative. Keep `_` subscripts in LaTeX (never `*`), use `$...$` only (never `\(` or `\[`), and use zero em dashes.
@@ -198,20 +198,20 @@ Requirements:
 - Never edit READINGS/ or QBANK/ directly.
 ```
 
-### Wave 1 Task 9 [L11 | MDSP | Manufacturing and Industrial Processes]: Non-Destructive Testing (NDT), Weld-Casting Inspection, and Metrology Quality Control
+### Wave 1 Task 9 [L2 | MESL | Basic Occupational Safety and Health]: OSH legislation, HIRAC & industrial hygiene
 
 ```text
 Invoke /qbank-assistant and /drill-builder.
 
 Read ONLY this reading pack from Google Drive (read-only):
-My Drive/ME REVIEW/READINGS/Machine Design, Materials and Shop Practice (MDSP)/Manufacturing and Industrial Processes/Non-Destructive Testing (NDT), Weld-Casting Inspection, and Metrology Quality Control.md
+My Drive/ME REVIEW/READINGS/Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/Basic Occupational Safety and Health/OSH legislation, HIRAC & industrial hygiene.md
 
-Build an interactive lesson drill (`mfg-non-destructive-testing-ndt-weld.drill.json`) for `Manufacturing and Industrial Processes` and save it to:
-My Drive/ME REVIEW/GEMINI-OUT/drills/manufacturing-and-industrial-processes/mfg-non-destructive-testing-ndt-weld.drill.json
+Build an interactive lesson drill (`bosh-osh-legislation-hirac-and.drill.json`) for `Basic Occupational Safety and Health` and save it to:
+My Drive/ME REVIEW/GEMINI-OUT/drills/basic-occupational-safety-and-health/bosh-osh-legislation-hirac-and.drill.json
 (plus a short `handoff.md` in the same folder).
 
 Requirements:
-- Exact JSON top-level fields: `"id": "mfg-non-destructive-testing-ndt-weld"`, `"title": "Non-Destructive Testing (NDT), Weld-Casting Inspection, and Metrology Quality Control"`, `"lesson": "Non-Destructive Testing (NDT), Weld-Casting Inspection, and Metrology Quality Control"`, `"subject": "Manufacturing and Industrial Processes"`, `"reviewer": "Non-Destructive Testing (NDT), Weld-Casting Inspection, and Metrology Quality Control - Reviewer"`, `"solvingGuide": "..."`, `"sections": [...]`.
+- Exact JSON top-level fields: `"id": "bosh-osh-legislation-hirac-and"`, `"title": "OSH legislation, HIRAC & industrial hygiene"`, `"lesson": "OSH legislation, HIRAC & industrial hygiene"`, `"subject": "Basic Occupational Safety and Health"`, `"reviewer": "OSH legislation, HIRAC & industrial hygiene - Reviewer"`, `"solvingGuide": "..."`, `"sections": [...]`.
 - Exact 4 sections in order: `"Formulas from memory"` (6 to 14 recall), `"Problems with fresh numbers"` (5 to 8 numeric, or 2 to 5 for mostly qualitative topics), `"Terms"` (8 to 12 recall), `"Theory check"` (6 to 10 recall).
 - Expression syntax in `calc`/`ensure`: ONLY `+ - * / ^ ( )`, `sqrt ln log exp abs min max round(x, dp)`, `sin cos tan sind cosd tand asin acos atan pi` (NO Python `**` or `math.`).
 - Set `"neg": true` on any numeric answer that can be negative. Keep `_` subscripts in LaTeX (never `*`), use `$...$` only (never `\(` or `\[`), and use zero em dashes.
@@ -219,20 +219,20 @@ Requirements:
 - Never edit READINGS/ or QBANK/ directly.
 ```
 
-### Wave 1 Task 10 [L11 | MDSP | Manufacturing and Industrial Processes]: Powder Metallurgy, Polymer, and Composite Processing
+### Wave 1 Task 10 [L2 | MESL | Calculus 1]: Curve Sketching, Rates and Optimization
 
 ```text
 Invoke /qbank-assistant and /drill-builder.
 
 Read ONLY this reading pack from Google Drive (read-only):
-My Drive/ME REVIEW/READINGS/Machine Design, Materials and Shop Practice (MDSP)/Manufacturing and Industrial Processes/Powder Metallurgy, Polymer, and Composite Processing.md
+My Drive/ME REVIEW/READINGS/Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/Calculus 1/Curve Sketching, Rates and Optimization.md
 
-Build an interactive lesson drill (`mfg-powder-metallurgy-polymer-and.drill.json`) for `Manufacturing and Industrial Processes` and save it to:
-My Drive/ME REVIEW/GEMINI-OUT/drills/manufacturing-and-industrial-processes/mfg-powder-metallurgy-polymer-and.drill.json
+Build an interactive lesson drill (`calc1-curve-sketching-rates-and.drill.json`) for `Calculus 1` and save it to:
+My Drive/ME REVIEW/GEMINI-OUT/drills/calculus-1/calc1-curve-sketching-rates-and.drill.json
 (plus a short `handoff.md` in the same folder).
 
 Requirements:
-- Exact JSON top-level fields: `"id": "mfg-powder-metallurgy-polymer-and"`, `"title": "Powder Metallurgy, Polymer, and Composite Processing"`, `"lesson": "Powder Metallurgy, Polymer, and Composite Processing"`, `"subject": "Manufacturing and Industrial Processes"`, `"reviewer": "Powder Metallurgy, Polymer, and Composite Processing - Reviewer"`, `"solvingGuide": "..."`, `"sections": [...]`.
+- Exact JSON top-level fields: `"id": "calc1-curve-sketching-rates-and"`, `"title": "Curve Sketching, Rates and Optimization"`, `"lesson": "Curve Sketching, Rates and Optimization"`, `"subject": "Calculus 1"`, `"reviewer": "Curve Sketching, Rates and Optimization - Reviewer"`, `"solvingGuide": "..."`, `"sections": [...]`.
 - Exact 4 sections in order: `"Formulas from memory"` (6 to 14 recall), `"Problems with fresh numbers"` (5 to 8 numeric, or 2 to 5 for mostly qualitative topics), `"Terms"` (8 to 12 recall), `"Theory check"` (6 to 10 recall).
 - Expression syntax in `calc`/`ensure`: ONLY `+ - * / ^ ( )`, `sqrt ln log exp abs min max round(x, dp)`, `sin cos tan sind cosd tand asin acos atan pi` (NO Python `**` or `math.`).
 - Set `"neg": true` on any numeric answer that can be negative. Keep `_` subscripts in LaTeX (never `*`), use `$...$` only (never `\(` or `\[`), and use zero em dashes.
@@ -242,20 +242,20 @@ Requirements:
 
 ## Wave 2 (Tasks 11 to 20)
 
-### Wave 2 Task 1 [L11 | MDSP | Manufacturing and Industrial Processes]: Production Systems and Process Selection
+### Wave 2 Task 1 [L2 | MESL | Calculus 1]: Differential Geometry of Plane Curves and Foundational Theorems
 
 ```text
 Invoke /qbank-assistant and /drill-builder.
 
 Read ONLY this reading pack from Google Drive (read-only):
-My Drive/ME REVIEW/READINGS/Machine Design, Materials and Shop Practice (MDSP)/Manufacturing and Industrial Processes/Production Systems and Process Selection.md
+My Drive/ME REVIEW/READINGS/Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/Calculus 1/Differential Geometry of Plane Curves and Foundational Theorems.md
 
-Build an interactive lesson drill (`mfg-production-systems-and-process.drill.json`) for `Manufacturing and Industrial Processes` and save it to:
-My Drive/ME REVIEW/GEMINI-OUT/drills/manufacturing-and-industrial-processes/mfg-production-systems-and-process.drill.json
+Build an interactive lesson drill (`calc1-differential-geometry-of-plane.drill.json`) for `Calculus 1` and save it to:
+My Drive/ME REVIEW/GEMINI-OUT/drills/calculus-1/calc1-differential-geometry-of-plane.drill.json
 (plus a short `handoff.md` in the same folder).
 
 Requirements:
-- Exact JSON top-level fields: `"id": "mfg-production-systems-and-process"`, `"title": "Production Systems and Process Selection"`, `"lesson": "Production Systems and Process Selection"`, `"subject": "Manufacturing and Industrial Processes"`, `"reviewer": "Production Systems and Process Selection - Reviewer"`, `"solvingGuide": "..."`, `"sections": [...]`.
+- Exact JSON top-level fields: `"id": "calc1-differential-geometry-of-plane"`, `"title": "Differential Geometry of Plane Curves and Foundational Theorems"`, `"lesson": "Differential Geometry of Plane Curves and Foundational Theorems"`, `"subject": "Calculus 1"`, `"reviewer": "Differential Geometry of Plane Curves and Foundational Theorems - Reviewer"`, `"solvingGuide": "..."`, `"sections": [...]`.
 - Exact 4 sections in order: `"Formulas from memory"` (6 to 14 recall), `"Problems with fresh numbers"` (5 to 8 numeric, or 2 to 5 for mostly qualitative topics), `"Terms"` (8 to 12 recall), `"Theory check"` (6 to 10 recall).
 - Expression syntax in `calc`/`ensure`: ONLY `+ - * / ^ ( )`, `sqrt ln log exp abs min max round(x, dp)`, `sin cos tan sind cosd tand asin acos atan pi` (NO Python `**` or `math.`).
 - Set `"neg": true` on any numeric answer that can be negative. Keep `_` subscripts in LaTeX (never `*`), use `$...$` only (never `\(` or `\[`), and use zero em dashes.
@@ -263,20 +263,20 @@ Requirements:
 - Never edit READINGS/ or QBANK/ directly.
 ```
 
-### Wave 2 Task 2 [L11 | MDSP | Mechanics of Deformable Bodies]: Stress and Strain Transformation
+### Wave 2 Task 2 [L2 | MESL | Chemistry for Engineers]: Energy, Thermochemistry, and Chemical Thermodynamics
 
 ```text
 Invoke /qbank-assistant and /drill-builder.
 
 Read ONLY this reading pack from Google Drive (read-only):
-My Drive/ME REVIEW/READINGS/Machine Design, Materials and Shop Practice (MDSP)/Mechanics of Deformable Bodies/Stress and Strain Transformation.md
+My Drive/ME REVIEW/READINGS/Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/Chemistry for Engineers/Energy, Thermochemistry, and Chemical Thermodynamics.md
 
-Build an interactive lesson drill (`def-stress-and-strain-transformation.drill.json`) for `Mechanics of Deformable Bodies` and save it to:
-My Drive/ME REVIEW/GEMINI-OUT/drills/mechanics-of-deformable-bodies/def-stress-and-strain-transformation.drill.json
+Build an interactive lesson drill (`chem-energy-thermochemistry-and-chemical.drill.json`) for `Chemistry for Engineers` and save it to:
+My Drive/ME REVIEW/GEMINI-OUT/drills/chemistry-for-engineers/chem-energy-thermochemistry-and-chemical.drill.json
 (plus a short `handoff.md` in the same folder).
 
 Requirements:
-- Exact JSON top-level fields: `"id": "def-stress-and-strain-transformation"`, `"title": "Stress and Strain Transformation"`, `"lesson": "Stress and Strain Transformation"`, `"subject": "Mechanics of Deformable Bodies"`, `"reviewer": "Stress and Strain Transformation - Reviewer"`, `"solvingGuide": "..."`, `"sections": [...]`.
+- Exact JSON top-level fields: `"id": "chem-energy-thermochemistry-and-chemical"`, `"title": "Energy, Thermochemistry, and Chemical Thermodynamics"`, `"lesson": "Energy, Thermochemistry, and Chemical Thermodynamics"`, `"subject": "Chemistry for Engineers"`, `"reviewer": "Energy, Thermochemistry, and Chemical Thermodynamics - Reviewer"`, `"solvingGuide": "..."`, `"sections": [...]`.
 - Exact 4 sections in order: `"Formulas from memory"` (6 to 14 recall), `"Problems with fresh numbers"` (5 to 8 numeric, or 2 to 5 for mostly qualitative topics), `"Terms"` (8 to 12 recall), `"Theory check"` (6 to 10 recall).
 - Expression syntax in `calc`/`ensure`: ONLY `+ - * / ^ ( )`, `sqrt ln log exp abs min max round(x, dp)`, `sin cos tan sind cosd tand asin acos atan pi` (NO Python `**` or `math.`).
 - Set `"neg": true` on any numeric answer that can be negative. Keep `_` subscripts in LaTeX (never `*`), use `$...$` only (never `\(` or `\[`), and use zero em dashes.
@@ -284,20 +284,20 @@ Requirements:
 - Never edit READINGS/ or QBANK/ directly.
 ```
 
-### Wave 2 Task 3 [L11 | PIPE | Refrigeration Systems]: Expansion Devices, Refrigerant Controls, Valves, and System Servicing
+### Wave 2 Task 3 [L1 | MESL | Calculus 1]: Differentiation Fundamentals and Techniques
 
 ```text
 Invoke /qbank-assistant and /drill-builder.
 
 Read ONLY this reading pack from Google Drive (read-only):
-My Drive/ME REVIEW/READINGS/Power and Industrial Plant Engineering (PIPE)/Refrigeration Systems/Expansion Devices, Refrigerant Controls, Valves, and System Servicing.md
+My Drive/ME REVIEW/READINGS/Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/Calculus 1/Differentiation Fundamentals and Techniques.md
 
-Build an interactive lesson drill (`ref-expansion-devices-refrigerant.drill.json`) for `Refrigeration Systems` and save it to:
-My Drive/ME REVIEW/GEMINI-OUT/drills/refrigeration-systems/ref-expansion-devices-refrigerant.drill.json
+Build an interactive lesson drill (`calc1-differentiation-fundamentals-and.drill.json`) for `Calculus 1` and save it to:
+My Drive/ME REVIEW/GEMINI-OUT/drills/calculus-1/calc1-differentiation-fundamentals-and.drill.json
 (plus a short `handoff.md` in the same folder).
 
 Requirements:
-- Exact JSON top-level fields: `"id": "ref-expansion-devices-refrigerant"`, `"title": "Expansion Devices, Refrigerant Controls, Valves, and System Servicing"`, `"lesson": "Expansion Devices, Refrigerant Controls, Valves, and System Servicing"`, `"subject": "Refrigeration Systems"`, `"reviewer": "Expansion Devices, Refrigerant Controls, Valves, and System Servicing - Reviewer"`, `"solvingGuide": "..."`, `"sections": [...]`.
+- Exact JSON top-level fields: `"id": "calc1-differentiation-fundamentals-and"`, `"title": "Differentiation Fundamentals and Techniques"`, `"lesson": "Differentiation Fundamentals and Techniques"`, `"subject": "Calculus 1"`, `"reviewer": "Differentiation Fundamentals and Techniques - Reviewer"`, `"solvingGuide": "..."`, `"sections": [...]`.
 - Exact 4 sections in order: `"Formulas from memory"` (6 to 14 recall), `"Problems with fresh numbers"` (5 to 8 numeric, or 2 to 5 for mostly qualitative topics), `"Terms"` (8 to 12 recall), `"Theory check"` (6 to 10 recall).
 - Expression syntax in `calc`/`ensure`: ONLY `+ - * / ^ ( )`, `sqrt ln log exp abs min max round(x, dp)`, `sin cos tan sind cosd tand asin acos atan pi` (NO Python `**` or `math.`).
 - Set `"neg": true` on any numeric answer that can be negative. Keep `_` subscripts in LaTeX (never `*`), use `$...$` only (never `\(` or `\[`), and use zero em dashes.
@@ -305,20 +305,20 @@ Requirements:
 - Never edit READINGS/ or QBANK/ directly.
 ```
 
-### Wave 2 Task 4 [L11 | PIPE | Renewable Energy and Energy Management]: Solar energy engineering
+### Wave 2 Task 4 [L1 | MESL | Computer Fundamentals and Programming]: Programming, data structures & engineering computing
 
 ```text
 Invoke /qbank-assistant and /drill-builder.
 
 Read ONLY this reading pack from Google Drive (read-only):
-My Drive/ME REVIEW/READINGS/Power and Industrial Plant Engineering (PIPE)/Renewable Energy and Energy Management/Solar energy engineering.md
+My Drive/ME REVIEW/READINGS/Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/Computer Fundamentals and Programming/Programming, data structures & engineering computing.md
 
-Build an interactive lesson drill (`re-solar-energy-engineering.drill.json`) for `Renewable Energy and Energy Management` and save it to:
-My Drive/ME REVIEW/GEMINI-OUT/drills/renewable-energy-and-energy-management/re-solar-energy-engineering.drill.json
+Build an interactive lesson drill (`cfp-programming-data-structures-and.drill.json`) for `Computer Fundamentals and Programming` and save it to:
+My Drive/ME REVIEW/GEMINI-OUT/drills/computer-fundamentals-and-programming/cfp-programming-data-structures-and.drill.json
 (plus a short `handoff.md` in the same folder).
 
 Requirements:
-- Exact JSON top-level fields: `"id": "re-solar-energy-engineering"`, `"title": "Solar energy engineering"`, `"lesson": "Solar energy engineering"`, `"subject": "Renewable Energy and Energy Management"`, `"reviewer": "Solar energy engineering - Reviewer"`, `"solvingGuide": "..."`, `"sections": [...]`.
+- Exact JSON top-level fields: `"id": "cfp-programming-data-structures-and"`, `"title": "Programming, data structures & engineering computing"`, `"lesson": "Programming, data structures & engineering computing"`, `"subject": "Computer Fundamentals and Programming"`, `"reviewer": "Programming, data structures & engineering computing - Reviewer"`, `"solvingGuide": "..."`, `"sections": [...]`.
 - Exact 4 sections in order: `"Formulas from memory"` (6 to 14 recall), `"Problems with fresh numbers"` (5 to 8 numeric, or 2 to 5 for mostly qualitative topics), `"Terms"` (8 to 12 recall), `"Theory check"` (6 to 10 recall).
 - Expression syntax in `calc`/`ensure`: ONLY `+ - * / ^ ( )`, `sqrt ln log exp abs min max round(x, dp)`, `sin cos tan sind cosd tand asin acos atan pi` (NO Python `**` or `math.`).
 - Set `"neg": true` on any numeric answer that can be negative. Keep `_` subscripts in LaTeX (never `*`), use `$...$` only (never `\(` or `\[`), and use zero em dashes.
@@ -326,20 +326,20 @@ Requirements:
 - Never edit READINGS/ or QBANK/ directly.
 ```
 
-### Wave 2 Task 5 [L11 | PIPE | Renewable Energy and Energy Management]: Wind energy engineering
+### Wave 2 Task 5 [L1 | MESL | General Mathematics]: Sequences, Series, and Progressions
 
 ```text
 Invoke /qbank-assistant and /drill-builder.
 
 Read ONLY this reading pack from Google Drive (read-only):
-My Drive/ME REVIEW/READINGS/Power and Industrial Plant Engineering (PIPE)/Renewable Energy and Energy Management/Wind energy engineering.md
+My Drive/ME REVIEW/READINGS/Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/General Mathematics/Sequences, Series, and Progressions.md
 
-Build an interactive lesson drill (`re-wind-energy-engineering.drill.json`) for `Renewable Energy and Energy Management` and save it to:
-My Drive/ME REVIEW/GEMINI-OUT/drills/renewable-energy-and-energy-management/re-wind-energy-engineering.drill.json
+Build an interactive lesson drill (`gmath-sequences-series-and-progressions.drill.json`) for `General Mathematics` and save it to:
+My Drive/ME REVIEW/GEMINI-OUT/drills/general-mathematics/gmath-sequences-series-and-progressions.drill.json
 (plus a short `handoff.md` in the same folder).
 
 Requirements:
-- Exact JSON top-level fields: `"id": "re-wind-energy-engineering"`, `"title": "Wind energy engineering"`, `"lesson": "Wind energy engineering"`, `"subject": "Renewable Energy and Energy Management"`, `"reviewer": "Wind energy engineering - Reviewer"`, `"solvingGuide": "..."`, `"sections": [...]`.
+- Exact JSON top-level fields: `"id": "gmath-sequences-series-and-progressions"`, `"title": "Sequences, Series, and Progressions"`, `"lesson": "Sequences, Series, and Progressions"`, `"subject": "General Mathematics"`, `"reviewer": "Sequences, Series, and Progressions - Reviewer"`, `"solvingGuide": "..."`, `"sections": [...]`.
 - Exact 4 sections in order: `"Formulas from memory"` (6 to 14 recall), `"Problems with fresh numbers"` (5 to 8 numeric, or 2 to 5 for mostly qualitative topics), `"Terms"` (8 to 12 recall), `"Theory check"` (6 to 10 recall).
 - Expression syntax in `calc`/`ensure`: ONLY `+ - * / ^ ( )`, `sqrt ln log exp abs min max round(x, dp)`, `sin cos tan sind cosd tand asin acos atan pi` (NO Python `**` or `math.`).
 - Set `"neg": true` on any numeric answer that can be negative. Keep `_` subscripts in LaTeX (never `*`), use `$...$` only (never `\(` or `\[`), and use zero em dashes.
@@ -347,20 +347,20 @@ Requirements:
 - Never edit READINGS/ or QBANK/ directly.
 ```
 
-### Wave 2 Task 6 [L11 | MDSP | Vibration Engineering]: Multi-DOF Modal Analysis, Tuned Vibration Absorbers, and Machinery Fault Diagnostics
+### Wave 2 Task 6 [L1 | MESL | Physics for Engineers]: Units, Dimensions, Conversions, and Measurement
 
 ```text
 Invoke /qbank-assistant and /drill-builder.
 
 Read ONLY this reading pack from Google Drive (read-only):
-My Drive/ME REVIEW/READINGS/Machine Design, Materials and Shop Practice (MDSP)/Vibration Engineering/Multi-DOF Modal Analysis, Tuned Vibration Absorbers, and Machinery Fault Diagnostics.md
+My Drive/ME REVIEW/READINGS/Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/Physics for Engineers/Units, Dimensions, Conversions, and Measurement.md
 
-Build an interactive lesson drill (`vib-multi-dof-modal-analysis-tuned.drill.json`) for `Vibration Engineering` and save it to:
-My Drive/ME REVIEW/GEMINI-OUT/drills/vibration-engineering/vib-multi-dof-modal-analysis-tuned.drill.json
+Build an interactive lesson drill (`phys-units-dimensions-conversions-and.drill.json`) for `Physics for Engineers` and save it to:
+My Drive/ME REVIEW/GEMINI-OUT/drills/physics-for-engineers/phys-units-dimensions-conversions-and.drill.json
 (plus a short `handoff.md` in the same folder).
 
 Requirements:
-- Exact JSON top-level fields: `"id": "vib-multi-dof-modal-analysis-tuned"`, `"title": "Multi-DOF Modal Analysis, Tuned Vibration Absorbers, and Machinery Fault Diagnostics"`, `"lesson": "Multi-DOF Modal Analysis, Tuned Vibration Absorbers, and Machinery Fault Diagnostics"`, `"subject": "Vibration Engineering"`, `"reviewer": "Multi-DOF Modal Analysis, Tuned Vibration Absorbers, and Machinery Fault Diagnostics - Reviewer"`, `"solvingGuide": "..."`, `"sections": [...]`.
+- Exact JSON top-level fields: `"id": "phys-units-dimensions-conversions-and"`, `"title": "Units, Dimensions, Conversions, and Measurement"`, `"lesson": "Units, Dimensions, Conversions, and Measurement"`, `"subject": "Physics for Engineers"`, `"reviewer": "Units, Dimensions, Conversions, and Measurement - Reviewer"`, `"solvingGuide": "..."`, `"sections": [...]`.
 - Exact 4 sections in order: `"Formulas from memory"` (6 to 14 recall), `"Problems with fresh numbers"` (5 to 8 numeric, or 2 to 5 for mostly qualitative topics), `"Terms"` (8 to 12 recall), `"Theory check"` (6 to 10 recall).
 - Expression syntax in `calc`/`ensure`: ONLY `+ - * / ^ ( )`, `sqrt ln log exp abs min max round(x, dp)`, `sin cos tan sind cosd tand asin acos atan pi` (NO Python `**` or `math.`).
 - Set `"neg": true` on any numeric answer that can be negative. Keep `_` subscripts in LaTeX (never `*`), use `$...$` only (never `\(` or `\[`), and use zero em dashes.
@@ -368,20 +368,20 @@ Requirements:
 - Never edit READINGS/ or QBANK/ directly.
 ```
 
-### Wave 2 Task 7 [L10 | PIPE | Air Conditioning and Ventilation]: Thermal Comfort, Indoor Air Quality, and Cooling-Heating Load Estimation
+### Wave 2 Task 7 [L0 | MESL | Calculus 1]: Limits and Continuity
 
 ```text
 Invoke /qbank-assistant and /drill-builder.
 
 Read ONLY this reading pack from Google Drive (read-only):
-My Drive/ME REVIEW/READINGS/Power and Industrial Plant Engineering (PIPE)/Air Conditioning and Ventilation/Thermal Comfort, Indoor Air Quality, and Cooling-Heating Load Estimation.md
+My Drive/ME REVIEW/READINGS/Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/Calculus 1/Limits and Continuity.md
 
-Build an interactive lesson drill (`acv-thermal-comfort-indoor-air-quality.drill.json`) for `Air Conditioning and Ventilation` and save it to:
-My Drive/ME REVIEW/GEMINI-OUT/drills/air-conditioning-and-ventilation/acv-thermal-comfort-indoor-air-quality.drill.json
+Build an interactive lesson drill (`calc1-limits-and-continuity.drill.json`) for `Calculus 1` and save it to:
+My Drive/ME REVIEW/GEMINI-OUT/drills/calculus-1/calc1-limits-and-continuity.drill.json
 (plus a short `handoff.md` in the same folder).
 
 Requirements:
-- Exact JSON top-level fields: `"id": "acv-thermal-comfort-indoor-air-quality"`, `"title": "Thermal Comfort, Indoor Air Quality, and Cooling-Heating Load Estimation"`, `"lesson": "Thermal Comfort, Indoor Air Quality, and Cooling-Heating Load Estimation"`, `"subject": "Air Conditioning and Ventilation"`, `"reviewer": "Thermal Comfort, Indoor Air Quality, and Cooling-Heating Load Estimation - Reviewer"`, `"solvingGuide": "..."`, `"sections": [...]`.
+- Exact JSON top-level fields: `"id": "calc1-limits-and-continuity"`, `"title": "Limits and Continuity"`, `"lesson": "Limits and Continuity"`, `"subject": "Calculus 1"`, `"reviewer": "Limits and Continuity - Reviewer"`, `"solvingGuide": "..."`, `"sections": [...]`.
 - Exact 4 sections in order: `"Formulas from memory"` (6 to 14 recall), `"Problems with fresh numbers"` (5 to 8 numeric, or 2 to 5 for mostly qualitative topics), `"Terms"` (8 to 12 recall), `"Theory check"` (6 to 10 recall).
 - Expression syntax in `calc`/`ensure`: ONLY `+ - * / ^ ( )`, `sqrt ln log exp abs min max round(x, dp)`, `sin cos tan sind cosd tand asin acos atan pi` (NO Python `**` or `math.`).
 - Set `"neg": true` on any numeric answer that can be negative. Keep `_` subscripts in LaTeX (never `*`), use `$...$` only (never `\(` or `\[`), and use zero em dashes.
@@ -389,20 +389,20 @@ Requirements:
 - Never edit READINGS/ or QBANK/ directly.
 ```
 
-### Wave 2 Task 8 [L10 | PIPE | Instrumentation and Control]: Frequency-Domain Analysis - Bode Plots, Nyquist Stability, and State-Space Control
+### Wave 2 Task 8 [L13 | MDSP | Manufacturing and Industrial Processes]: Design for Manufacturability and Assembly (DFMA) and Cost-Driven Process Tolerance (optional)
 
 ```text
 Invoke /qbank-assistant and /drill-builder.
 
 Read ONLY this reading pack from Google Drive (read-only):
-My Drive/ME REVIEW/READINGS/Power and Industrial Plant Engineering (PIPE)/Instrumentation and Control/Frequency-Domain Analysis - Bode Plots, Nyquist Stability, and State-Space Control.md
+My Drive/ME REVIEW/READINGS/Machine Design, Materials and Shop Practice (MDSP)/Manufacturing and Industrial Processes/Design for Manufacturability and Assembly (DFMA) and Cost-Driven Process Tolerance (optional).md
 
-Build an interactive lesson drill (`ctrl-frequency-domain-analysis-bode.drill.json`) for `Instrumentation and Control` and save it to:
-My Drive/ME REVIEW/GEMINI-OUT/drills/instrumentation-and-control/ctrl-frequency-domain-analysis-bode.drill.json
+Build an interactive lesson drill (`mfg-design-for-manufacturability-and.drill.json`) for `Manufacturing and Industrial Processes` and save it to:
+My Drive/ME REVIEW/GEMINI-OUT/drills/manufacturing-and-industrial-processes/mfg-design-for-manufacturability-and.drill.json
 (plus a short `handoff.md` in the same folder).
 
 Requirements:
-- Exact JSON top-level fields: `"id": "ctrl-frequency-domain-analysis-bode"`, `"title": "Frequency-Domain Analysis - Bode Plots, Nyquist Stability, and State-Space Control"`, `"lesson": "Frequency-Domain Analysis - Bode Plots, Nyquist Stability, and State-Space Control"`, `"subject": "Instrumentation and Control"`, `"reviewer": "Frequency-Domain Analysis - Bode Plots, Nyquist Stability, and State-Space Control - Reviewer"`, `"solvingGuide": "..."`, `"sections": [...]`.
+- Exact JSON top-level fields: `"id": "mfg-design-for-manufacturability-and"`, `"title": "Design for Manufacturability and Assembly (DFMA) and Cost-Driven Process Tolerance (optional)"`, `"lesson": "Design for Manufacturability and Assembly (DFMA) and Cost-Driven Process Tolerance (optional)"`, `"subject": "Manufacturing and Industrial Processes"`, `"reviewer": "Design for Manufacturability and Assembly (DFMA) and Cost-Driven Process Tolerance - Reviewer"`, `"solvingGuide": "..."`, `"sections": [...]`.
 - Exact 4 sections in order: `"Formulas from memory"` (6 to 14 recall), `"Problems with fresh numbers"` (5 to 8 numeric, or 2 to 5 for mostly qualitative topics), `"Terms"` (8 to 12 recall), `"Theory check"` (6 to 10 recall).
 - Expression syntax in `calc`/`ensure`: ONLY `+ - * / ^ ( )`, `sqrt ln log exp abs min max round(x, dp)`, `sin cos tan sind cosd tand asin acos atan pi` (NO Python `**` or `math.`).
 - Set `"neg": true` on any numeric answer that can be negative. Keep `_` subscripts in LaTeX (never `*`), use `$...$` only (never `\(` or `\[`), and use zero em dashes.
@@ -410,20 +410,20 @@ Requirements:
 - Never edit READINGS/ or QBANK/ directly.
 ```
 
-### Wave 2 Task 9 [L10 | MDSP | Machine Shop Theory]: Drilling, Boring, Reaming, Shaping, Planing, and Broaching
+### Wave 2 Task 9 [L13 | MDSP | Manufacturing and Industrial Processes]: Semiconductor Wafer Microfabrication and Precision Cleanroom Manufacturing (optional)
 
 ```text
 Invoke /qbank-assistant and /drill-builder.
 
 Read ONLY this reading pack from Google Drive (read-only):
-My Drive/ME REVIEW/READINGS/Machine Design, Materials and Shop Practice (MDSP)/Machine Shop Theory/Drilling, Boring, Reaming, Shaping, Planing, and Broaching.md
+My Drive/ME REVIEW/READINGS/Machine Design, Materials and Shop Practice (MDSP)/Manufacturing and Industrial Processes/Semiconductor Wafer Microfabrication and Precision Cleanroom Manufacturing (optional).md
 
-Build an interactive lesson drill (`mshop-drilling-boring-reaming-shaping.drill.json`) for `Machine Shop Theory` and save it to:
-My Drive/ME REVIEW/GEMINI-OUT/drills/machine-shop-theory/mshop-drilling-boring-reaming-shaping.drill.json
+Build an interactive lesson drill (`mfg-semiconductor-wafer.drill.json`) for `Manufacturing and Industrial Processes` and save it to:
+My Drive/ME REVIEW/GEMINI-OUT/drills/manufacturing-and-industrial-processes/mfg-semiconductor-wafer.drill.json
 (plus a short `handoff.md` in the same folder).
 
 Requirements:
-- Exact JSON top-level fields: `"id": "mshop-drilling-boring-reaming-shaping"`, `"title": "Drilling, Boring, Reaming, Shaping, Planing, and Broaching"`, `"lesson": "Drilling, Boring, Reaming, Shaping, Planing, and Broaching"`, `"subject": "Machine Shop Theory"`, `"reviewer": "Drilling, Boring, Reaming, Shaping, Planing, and Broaching - Reviewer"`, `"solvingGuide": "..."`, `"sections": [...]`.
+- Exact JSON top-level fields: `"id": "mfg-semiconductor-wafer"`, `"title": "Semiconductor Wafer Microfabrication and Precision Cleanroom Manufacturing (optional)"`, `"lesson": "Semiconductor Wafer Microfabrication and Precision Cleanroom Manufacturing (optional)"`, `"subject": "Manufacturing and Industrial Processes"`, `"reviewer": "Semiconductor Wafer Microfabrication and Precision Cleanroom Manufacturing - Reviewer"`, `"solvingGuide": "..."`, `"sections": [...]`.
 - Exact 4 sections in order: `"Formulas from memory"` (6 to 14 recall), `"Problems with fresh numbers"` (5 to 8 numeric, or 2 to 5 for mostly qualitative topics), `"Terms"` (8 to 12 recall), `"Theory check"` (6 to 10 recall).
 - Expression syntax in `calc`/`ensure`: ONLY `+ - * / ^ ( )`, `sqrt ln log exp abs min max round(x, dp)`, `sin cos tan sind cosd tand asin acos atan pi` (NO Python `**` or `math.`).
 - Set `"neg": true` on any numeric answer that can be negative. Keep `_` subscripts in LaTeX (never `*`), use `$...$` only (never `\(` or `\[`), and use zero em dashes.
@@ -431,20 +431,20 @@ Requirements:
 - Never edit READINGS/ or QBANK/ directly.
 ```
 
-### Wave 2 Task 10 [L10 | MDSP | Machine Shop Theory]: Lathe Construction, Turning Operations, Taper Turning, and Screw Thread Cutting
+### Wave 2 Task 10 [L13 | MDSP | Mechanics of Deformable Bodies]: Contact Mechanics (Hertzian Stress), Plastic Hinge Limit Analysis, and Viscoelastic Creep (optional)
 
 ```text
 Invoke /qbank-assistant and /drill-builder.
 
 Read ONLY this reading pack from Google Drive (read-only):
-My Drive/ME REVIEW/READINGS/Machine Design, Materials and Shop Practice (MDSP)/Machine Shop Theory/Lathe Construction, Turning Operations, Taper Turning, and Screw Thread Cutting.md
+My Drive/ME REVIEW/READINGS/Machine Design, Materials and Shop Practice (MDSP)/Mechanics of Deformable Bodies/Contact Mechanics (Hertzian Stress), Plastic Hinge Limit Analysis, and Viscoelastic Creep (optional).md
 
-Build an interactive lesson drill (`mshop-lathe-construction-turning.drill.json`) for `Machine Shop Theory` and save it to:
-My Drive/ME REVIEW/GEMINI-OUT/drills/machine-shop-theory/mshop-lathe-construction-turning.drill.json
+Build an interactive lesson drill (`def-contact-mechanics-hertzian-stress.drill.json`) for `Mechanics of Deformable Bodies` and save it to:
+My Drive/ME REVIEW/GEMINI-OUT/drills/mechanics-of-deformable-bodies/def-contact-mechanics-hertzian-stress.drill.json
 (plus a short `handoff.md` in the same folder).
 
 Requirements:
-- Exact JSON top-level fields: `"id": "mshop-lathe-construction-turning"`, `"title": "Lathe Construction, Turning Operations, Taper Turning, and Screw Thread Cutting"`, `"lesson": "Lathe Construction, Turning Operations, Taper Turning, and Screw Thread Cutting"`, `"subject": "Machine Shop Theory"`, `"reviewer": "Lathe Construction, Turning Operations, Taper Turning, and Screw Thread Cutting - Reviewer"`, `"solvingGuide": "..."`, `"sections": [...]`.
+- Exact JSON top-level fields: `"id": "def-contact-mechanics-hertzian-stress"`, `"title": "Contact Mechanics (Hertzian Stress), Plastic Hinge Limit Analysis, and Viscoelastic Creep (optional)"`, `"lesson": "Contact Mechanics (Hertzian Stress), Plastic Hinge Limit Analysis, and Viscoelastic Creep (optional)"`, `"subject": "Mechanics of Deformable Bodies"`, `"reviewer": "Contact Mechanics (Hertzian Stress), Plastic Hinge Limit Analysis, and Viscoelastic Creep - Reviewer"`, `"solvingGuide": "..."`, `"sections": [...]`.
 - Exact 4 sections in order: `"Formulas from memory"` (6 to 14 recall), `"Problems with fresh numbers"` (5 to 8 numeric, or 2 to 5 for mostly qualitative topics), `"Terms"` (8 to 12 recall), `"Theory check"` (6 to 10 recall).
 - Expression syntax in `calc`/`ensure`: ONLY `+ - * / ^ ( )`, `sqrt ln log exp abs min max round(x, dp)`, `sin cos tan sind cosd tand asin acos atan pi` (NO Python `**` or `math.`).
 - Set `"neg": true` on any numeric answer that can be negative. Keep `_` subscripts in LaTeX (never `*`), use `$...$` only (never `\(` or `\[`), and use zero em dashes.

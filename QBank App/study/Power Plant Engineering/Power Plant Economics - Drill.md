@@ -2,12 +2,11 @@
 type: drill-set
 generated: drill_to_md
 drill: ppe-power-plant-economics
-area: Power and Industrial Plant Engineering
+area: Power and Industrial Plant Engineering (PIPE)
 subject: Power Plant Engineering
 semester: 4th Year - 1st Semester
 topic: "Agulan Lesson 10 Power Plant Economics"
 companion: "[[Power Plant Economics]]"
-board-subject: PIPE
 tags:
   - drill
 ---
@@ -57,22 +56,23 @@ tags:
 > [!question]- PPEF12. Relationship between levelized annual cost (LAC) and net present value (NPV)
 > $\text{LAC} = \text{NPV} \times \text{CRF}(r, n)$
 
+
 ## Problems with fresh numbers
 
 ### PPE1
 
-A utility system has 1,000,000 kW installed capacity at \$108/kW, investment charges 0.125 per year, capacity factor 0.46, gross heat rate 16,200 Btu/kWh, coal at \$0.33 per $10^6$ Btu, maintenance \$0.04 per $10^6$ Btu, auxiliary power fraction 0.061, and one employee per 1800 kW at \$3900/yr.
+A utility system has 800000 kW installed capacity at $108/kW, investment charges 0.125 per year, capacity factor 0.55, gross heat rate 16200 Btu/kWh, coal at $0.33 per 10^6 Btu, maintenance $0.05 per 10^6 Btu, auxiliary power fraction 0.07, and one employee per 1800 kW at $3900/yr.
 
-> [!question]- Part 1. Find the net annual energy sent out (in $10^9$ kWh).
+> [!question]- Part 1. Find the net annual energy sent out (in 10^9 kWh).
 > **Hint**
 >
 > $E_g = (\text{capacity})(\text{CF})(8760)$, then $E_n = E_g(1 - f_{\text{aux}})$
 >
 > **Work**
 >
-> $E_g = (1{,}000{,}000)(0.46)(8760) = 4{,}029{,}600{,}000$ kWh; $E_n = E_g(1 - 0.061) = 3{,}783{,}794{,}400$ kWh
+> $E_g = (800000)(0.55)(8760) = 3,854,400,000$ kWh; $E_n = E_g(1 - 0.07) = 3,584,592,000$ kWh
 >
-> **Answer:** $E_n = 3.7838 \times 10^9$ kWh
+> **Answer:** $E_n = 3.5846$ GWh x 10^3 (10^9 kWh)
 
 > [!question]- Part 2. Find the cost of electrical energy in cents per net kWh.
 > **Hint**
@@ -81,50 +81,50 @@ A utility system has 1,000,000 kW installed capacity at \$108/kW, investment cha
 >
 > **Work**
 >
-> Total cost $= 39{,}820{,}089$ USD; unit cost $= 39{,}820{,}089 / 3{,}783{,}794{,}400 = 0.0105$ USD/kWh $= 1.05$ cents/kWh
+> Total cost $= 36,261,020$ USD; unit cost $= 36,261,020/3,584,592,000 = 0.0101$ USD/kWh $= 1.01$ cents/kWh
 >
-> **Answer:** Cost $= 1.05$ cents/kWh
+> **Answer:** $Cost = 1.012$ cents/kWh
 
 ### PPE2
 
-Power station equipment costs PHP 10,619,544 and has a salvage value of PHP 40,844.4 at the end of 25 years. Compound interest is 0.05 (decimal).
+Power station equipment costs PHP 10619544 and has a salvage value of PHP 400000 at the end of 20 years. Compound interest is 0.05 (decimal).
 
-> [!question]- Part 1. Find the book value after 20 years by the straight-line method.
+> [!question]- Part 1. Find the book value after 15 years by the straight-line method.
 > **Hint**
 >
 > $D = (P - S)/n$, $\text{BV}_m = P - mD$
 >
 > **Work**
 >
-> $D = (10{,}619{,}544 - 40{,}844.4)/25 = 423{,}147.98$ PHP/yr; $\text{BV}_{20} = 2{,}156{,}584$ PHP
+> $D = (10619544 - 400000)/20 = 510,977.20$ PHP/yr; $\text{BV}_15 = 2,954,886$ PHP
 >
-> **Answer:** $\text{BV}_{\text{SL}} = 2{,}156{,}584$ PHP
+> **Answer:** $BV_SL = 2,954,886$ PHP
 
-> [!question]- Part 2. Find the book value after 20 years by the diminishing value method.
+> [!question]- Part 2. Find the book value after 15 years by the diminishing value method.
 > **Hint**
 >
 > $x = 1 - (S/P)^{1/n}$, $\text{BV}_m = P(1 - x)^m$
 >
 > **Work**
 >
-> $x = 0.19943$; $\text{BV}_{20} = 10{,}619{,}544(1 - 0.19943)^{20} = 124{,}202$ PHP
+> $x = 0.15121$; $\text{BV}_15 = 10619544(1 - 0.15121)^15 = 907,970$ PHP
 >
-> **Answer:** $\text{BV}_{\text{DV}} = 124{,}202$ PHP
+> **Answer:** $BV_DV = 907,970$ PHP
 
-> [!question]- Part 3. Find the book value after 20 years by the sinking fund method.
+> [!question]- Part 3. Find the book value after 15 years by the sinking fund method.
 > **Hint**
 >
 > Compute deposit $A$ over full life $n$, accumulate to year $m$, then subtract from $P$
 >
 > **Work**
 >
-> $A = 221{,}649.75$ PHP/yr; $\text{Fund}_{20} = 7{,}329{,}061$ PHP; $\text{BV}_{20} = 3{,}290{,}483$ PHP
+> $A = 309,065.45$ PHP/yr; $\text{Fund}_15 = 6,669,188$ PHP; $\text{BV}_15 = 3,950,356$ PHP
 >
-> **Answer:** $\text{BV}_{\text{SF}} = 3{,}290{,}483$ PHP
+> **Answer:** $BV_SF = 3,950,356$ PHP
 
 ### PPE3
 
-Company A installs a wind turbine for \$15,000 saving \$3000/yr for 10 years with salvage value \$1500. Company B invests \$15,000 in a savings account at interest rate 0.05 (decimal).
+Company A installs a wind turbine for $25000 saving $3000/yr for 12 years with salvage value $1500. Company B invests $25000 in a savings account at interest rate 0.06 (decimal).
 
 > [!question]- Part 1. Find the simple payback period of the wind turbine.
 > **Hint**
@@ -133,24 +133,24 @@ Company A installs a wind turbine for \$15,000 saving \$3000/yr for 10 years wit
 >
 > **Work**
 >
-> $n_{\text{simple}} = 15{,}000 / 3000 = 5.00$ yr
+> $n_{\text{simple}} = 25000/3000 = 8.33$ yr
 >
-> **Answer:** Simple payback $= 5.00$ yr
+> **Answer:** $Simple payback = 8.333$ yr
 
-> [!question]- Part 2. Find how much more money Company A has than Company B after 10 years.
+> [!question]- Part 2. Find how much more money Company A has than Company B after 12 years.
 > **Hint**
 >
 > $F_A = U[(1+r)^n - 1]/r + S$, $F_B = P(1+r)^n$
 >
 > **Work**
 >
-> $F_A = 39{,}233.68$ USD, $F_B = 24{,}433.42$ USD; difference $= 14{,}800.26$ USD
+> $F_A = 52,109.82$ USD, $F_B = 50,304.91$ USD; difference $= 1,804.91$ USD
 >
-> **Answer:** Difference $= 14{,}800.26$ USD
+> **Answer:** $Difference = 1,804.91$ USD
 
 ### PPE4
 
-A 45 kW motor with efficiency 0.88 costs \$11,000 and runs 4000 h/yr at load factor 0.65 for 10 years (no salvage). Electricity costs \$0.10/kWh, O&M is \$500/yr, and interest is 0.08 (decimal).
+A 60 kW motor with efficiency 0.91 costs $11000 and runs 6000 h/yr at load factor 0.7 for 12 years (no salvage). Electricity costs $0.12/kWh, O&M is $600/yr, and interest is 0.08 (decimal).
 
 > [!question]- Part 1. Find the annual electricity cost.
 > **Hint**
@@ -159,9 +159,9 @@ A 45 kW motor with efficiency 0.88 costs \$11,000 and runs 4000 h/yr at load fac
 >
 > **Work**
 >
-> $E_{\text{elec}} = 132{,}954.5$ kWh/yr; cost $= 13{,}295.45$ USD/yr
+> $E_{\text{elec}} = 276,923.1$ kWh/yr; cost $= 33,230.77$ USD/yr
 >
-> **Answer:** Annual electricity $= 13{,}295.45$ USD/yr
+> **Answer:** $Annual electricity = 33,230.77$ USD/yr
 
 > [!question]- Part 2. Find the net present value (NPV) of total lifetime cost.
 > **Hint**
@@ -170,9 +170,9 @@ A 45 kW motor with efficiency 0.88 costs \$11,000 and runs 4000 h/yr at load fac
 >
 > **Work**
 >
-> $(P/A, 8\%, 10) = 6.71008$; $\text{NPV} = 11{,}000 + (500 + 13{,}295.45)(6.71008) = 103{,}568.62$ USD
+> $(P/A, r, n) = 7.53608$; $\text{NPV} = 11000 + (600 + 33,230.77)(7.53608) = 265,951.32$ USD
 >
-> **Answer:** $\text{NPV} = 103{,}568.62$ USD
+> **Answer:** $NPV = 265,951.32$ USD
 
 > [!question]- Part 3. Find the levelized annual cost (LAC).
 > **Hint**
@@ -181,13 +181,13 @@ A 45 kW motor with efficiency 0.88 costs \$11,000 and runs 4000 h/yr at load fac
 >
 > **Work**
 >
-> $\text{LAC} = 103{,}568.62 / 6.71008 = 15{,}434.78$ USD/yr
+> $\text{LAC} = 265,951.32/7.53608 = 35,290.41$ USD/yr
 >
-> **Answer:** $\text{LAC} = 15{,}434.78$ USD/yr
+> **Answer:** $LAC = 35,290.41$ USD/yr
 
 ### PPE5
 
-Motor A costs \$510 and uses 142,592 kWh/yr; Motor B costs \$400 and uses 142,828 kWh/yr. Service life is 5 years (no salvage) at interest rate 0.08 (decimal).
+Motor A costs $600 and uses 142592 kWh/yr; Motor B costs $550 and uses 142828 kWh/yr. Service life is 8 years (no salvage) at interest rate 0.1 (decimal).
 
 > [!question]- Part 1. Find the annual capital cost of Motor A using CRF.
 > **Hint**
@@ -196,9 +196,9 @@ Motor A costs \$510 and uses 142,592 kWh/yr; Motor B costs \$400 and uses 142,82
 >
 > **Work**
 >
-> $\text{CRF} = 0.25046$; $U_A = (510)(0.25046) = 127.73$ USD/yr
+> $\text{CRF} = 0.18744$; $U_A = (600)(0.18744) = 112.47$ USD/yr
 >
-> **Answer:** $U_A = 127.73$ USD/yr
+> **Answer:** $U_A = 112.47$ USD/yr
 
 > [!question]- Part 2. Find the break-even energy rate in cents per kWh.
 > **Hint**
@@ -207,13 +207,13 @@ Motor A costs \$510 and uses 142,592 kWh/yr; Motor B costs \$400 and uses 142,82
 >
 > **Work**
 >
-> $c = (127.73 - 100.18)/(142{,}828 - 142{,}592) = 0.1167$ USD/kWh $= 11.67$ cents/kWh
+> $c = (112.47 - 103.09)/(142828 - 142592) = 0.0397$ USD/kWh $= 3.97$ cents/kWh
 >
-> **Answer:** Break-even rate $= 11.67$ cents/kWh
+> **Answer:** $Break-even rate = 3.971$ cents/kWh
 
 ### PPE6
 
-A power station costs PHP 3,000,000,000 to build, with annual fixed charges 0.12 (decimal) of capital, maximum demand 45,000 kW, annual load factor 0.40, heat rate 10,000 kJ/kWh, and fuel price PHP 350 per GJ.
+A power station costs PHP 4000000000 to build, with annual fixed charges 0.12 (decimal) of capital, maximum demand 50000 kW, annual load factor 0.55, heat rate 10000 kJ/kWh, and fuel price PHP 450 per GJ.
 
 > [!question]- Part 1. Find the fixed cost per kWh.
 > **Hint**
@@ -222,9 +222,9 @@ A power station costs PHP 3,000,000,000 to build, with annual fixed charges 0.12
 >
 > **Work**
 >
-> $F = 360{,}000{,}000$ PHP/yr; $E = 157{,}680{,}000$ kWh; $F/E = 2.28$ PHP/kWh
+> $F = 480,000,000$ PHP/yr; $E = 240,900,000$ kWh; $F/E = 1.99$ PHP/kWh
 >
-> **Answer:** Fixed cost $= 2.28$ PHP/kWh
+> **Answer:** $Fixed cost = 1.993$ PHP/kWh
 
 > [!question]- Part 2. Find the total generating cost per kWh (fixed plus fuel).
 > **Hint**
@@ -233,9 +233,10 @@ A power station costs PHP 3,000,000,000 to build, with annual fixed charges 0.12
 >
 > **Work**
 >
-> Fuel $= 3.50$ PHP/kWh; total $= 2.28 + 3.50 = 5.78$ PHP/kWh
+> Fuel $= 4.50$ PHP/kWh; total $= 1.99 + 4.50 = 6.49$ PHP/kWh
 >
-> **Answer:** Total cost $= 5.78$ PHP/kWh
+> **Answer:** $Total cost = 6.493$ PHP/kWh
+
 
 ## Terms
 
@@ -269,6 +270,7 @@ A power station costs PHP 3,000,000,000 to build, with annual fixed charges 0.12
 > [!question]- PPET10. ISO 50001
 > International standard for Energy Management Systems (EnMS) using a Plan-Do-Check-Act cycle for continual improvement of energy performance.
 
+
 ## Theory check
 
 > [!question]- PPEQ1. Why does raising the load factor lower the cost per kWh when fuel per kWh is unchanged?
@@ -284,10 +286,10 @@ A power station costs PHP 3,000,000,000 to build, with annual fixed charges 0.12
 > Diminishing value < straight line < sinking fund (all three meet at salvage value S at year n).
 
 > [!question]- PPEQ5. Why does the diminishing value method fail when salvage value is zero?
-> Because $x = 1 - (S/P)^{1/n}$ becomes 1 when $S = 0$, writing off 100 % in year 1.
+> Because x = 1 - (S/P)^(1/n) becomes 1 when S = 0, writing off 100 % in year 1.
 
 > [!question]- PPEQ6. Which life goes into the sinking fund deposit A when book value at year m < n is asked?
-> Always the full useful life $n$; using $m$ in $A$ forces the fund to equal $P - S$ early and makes $\text{BV}_m$ equal to $S$.
+> Always the full useful life n; using m in A forces the fund to equal P - S early and makes BV_m equal to S.
 
 > [!question]- PPEQ7. Why is total annual cost versus investment in efficiency U-shaped?
 > Higher efficiency raises capital/fixed cost while lowering fuel/operating cost; their sum reaches a minimum at the optimum investment.

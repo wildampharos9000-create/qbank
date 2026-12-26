@@ -3,6 +3,7 @@ type: reviewer
 area: "Mathematics, Engineering Economics and Basic Engineering Sciences"
 subject: Computer Fundamentals and Programming
 topic: "Computer fundamentals"
+drill: cfp-number-systems-binary-arithmetic
 board-subject: MESL
 tags:
   - computer-fundamentals-and-programming

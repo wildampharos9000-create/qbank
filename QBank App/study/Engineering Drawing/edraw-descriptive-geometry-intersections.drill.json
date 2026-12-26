@@ -1,0 +1,1017 @@
+{
+  "id": "edraw-descriptive-geometry-intersections",
+  "title": "Descriptive Geometry, Intersections, and Sheet-Metal Developments",
+  "lesson": "Descriptive Geometry, Intersections, and Sheet-Metal Developments",
+  "subject": "Engineering Drawing",
+  "reviewer": "Descriptive Geometry, Intersections, and Sheet-Metal Developments - Reviewer",
+  "solvingGuide": "## Spot it\n- 3D pipe or rod coordinates asking for collision, visibility, true length, slope, or shortest clearance ($d_{\\min}$).\n- Intersecting hopper plates or chutes asking for interior dihedral angle ($\\phi_{\\text{int}}$), bend angle, or line-plane angle ($\\psi$).\n- Vertical branch welded onto a horizontal header (centered or offset) asking for saddle drop or branch lengths.\n- $N$-piece mitered elbow, oblique eccentric conical reducer, or square-to-round duct transition asking for flat-pattern dimensions.\n- Brake-formed sheet-metal bracket or channel with thickness $t$, inside radius $R_i$, and $K$-factor asking for $BA$, $OSSB$, $BD$, or flat blank length.\n\n## 3-Minute Steps\n1. **Skew lines & clearance:** Form $\\mathbf{u}=B-A$, $\\mathbf{v}=D-C$, $\\mathbf{w}_0=C-A$; compute $d_{\\min}=|\\mathbf{w}_0\\cdot(\\mathbf{u}\\times\\mathbf{v})|/\\|\\mathbf{u}\\times\\mathbf{v}\\|$. Compare adjacent views for visibility (higher $z$ in Top, smaller $y$ in Front).\n2. **Angles:** For line-plane angle use $\\sin\\psi=|\\mathbf{u}\\cdot\\mathbf{n}|/(\\|\\mathbf{u}\\|\\|\\mathbf{n}\\|)$. For hopper walls, take inward normals $\\mathbf{n}_1, \\mathbf{n}_2$: $\\theta_{\\text{bend}}=\\arccos(\\mathbf{n}_1\\cdot\\mathbf{n}_2/(\\|\\mathbf{n}_1\\|\\|\\mathbf{n}_2\\|))$, $\\phi_{\\text{int}}=180^\\circ-\\theta_{\\text{bend}}$.\n3. **Saddle & elbow:** Halve diameters ($R=D/2, r=d/2$), check $e+r\\le R$, use $z(\\theta)=\\sqrt{R^2-(e+r\\sin\\theta)^2}$. For an $N$-piece elbow, $\\alpha_m=\\Phi/[2(N-1)]$, $h_{\\text{end}}(\\theta)=(R_c-R\\cos\\theta)\\tan\\alpha_m$, $H_{\\text{nested}}=2(N-1)R_c\\tan\\alpha_m$.\n4. **Oblique cone & triangulation:** Virtual apex $H_{\\text{full}}=hR_1/(R_1-R_2)$, $x_V=eH_{\\text{full}}/h$; slant $s_{1,i}=\\sqrt{r_i^2+H_{\\text{full}}^2}$. For transitions, $TL=\\sqrt{H^2+h^2}$ and 12-div chord $c=2r\\sin 15^\\circ$.\n5. **Sheet-metal blank:** $BA=(\\pi\\theta/180^\\circ)(R_i+Kt)$, $OSSB=(R_i+t)\\tan(\\theta/2)$, $BD=2\\cdot OSSB-BA$, $L_{\\text{flat}}=\\sum L_{\\text{outside}}-\\sum BD_i$, then add hems and seams.\n\n## Traps\n- Do not equate vertical clearance at a plan crossing to shortest 3D distance $d_{\\min}$.\n- Do not use cosine for line-to-plane angle (dot product with normal gives $90^\\circ - \\psi$).\n- Divide elbow turn angle $\\Phi$ by $2(N-1)$, never by $N$.\n- Never apply $\\theta=360^\\circ(R_1/s_1)$ to an oblique cone or use the base perimeter as stretchout for an oblique prism/cylinder.\n- Subtract $BD$ from outside dimensions; never add $BA$ directly to outside leg sums.\n\n## Sanity check\n- On a mitered elbow, $h_{\\text{throat}}+h_{\\text{heel}}$ must equal $2h_{\\text{CL}}$ identically.\n- For a $90^\\circ$ bend, $BD$ is roughly $1.5t$ to $2.0t$, so $L_{\\text{flat}}$ is always slightly smaller than $\\sum L_{\\text{outside}}$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "DGF1",
+          "type": "recall",
+          "ask": "Horizontal plan length $H$, true length $TL$, and true slope angle $\\alpha$ of an oblique 3D line from coordinate differences $\\Delta x, \\Delta y, \\Delta z$",
+          "reveal": "$$H = \\sqrt{\\Delta x^2 + \\Delta y^2}, \\quad TL = \\sqrt{H^2 + \\Delta z^2}, \\quad \\tan\\alpha = \\frac{\\Delta z}{H}$$ with lengths in m or mm and $\\alpha$ in degrees."
+        },
+        {
+          "id": "DGF2",
+          "type": "recall",
+          "ask": "Shortest perpendicular clearance $d_{\\min}$ between two skew lines with direction vectors $\\mathbf{u} = P_2 - P_1$, $\\mathbf{v} = Q_2 - Q_1$, and connector $\\mathbf{w}_0 = Q_1 - P_1$",
+          "reveal": "$$d_{\\min} = \\frac{|(Q_1 - P_1) \\cdot (\\mathbf{u} \\times \\mathbf{v})|}{\\|\\mathbf{u} \\times \\mathbf{v}\\|}$$ Subtract both outside pipe radii ($R_1 + R_2$) from $d_{\\min}$ to get the clear surface-to-surface gap."
+        },
+        {
+          "id": "DGF3",
+          "type": "recall",
+          "ask": "True angle $\\psi$ between a 3D line (direction vector $\\mathbf{u}$) and an oblique plane (normal vector $\\mathbf{n}$)",
+          "reveal": "$$\\sin\\psi = \\frac{|\\mathbf{u} \\cdot \\mathbf{n}|}{\\|\\mathbf{u}\\|\\|\\mathbf{n}\\|}$$ Uses sine (not cosine) because $\\mathbf{n}$ is perpendicular to the plane."
+        },
+        {
+          "id": "DGF4",
+          "type": "recall",
+          "ask": "Interior dihedral angle $\\phi_{\\text{int}}$ and exterior press-brake bend angle $\\theta_{\\text{bend}}$ between two intersecting plates with inward normals $\\mathbf{n}_1$ and $\\mathbf{n}_2$",
+          "reveal": "$$\\theta_{\\text{bend}} = \\arccos\\left(\\frac{\\mathbf{n}_1 \\cdot \\mathbf{n}_2}{\\|\\mathbf{n}_1\\|\\|\\mathbf{n}_2\\|}\\right), \\quad \\phi_{\\text{int}} = 180^\\circ - \\theta_{\\text{bend}}$$"
+        },
+        {
+          "id": "DGF5",
+          "type": "recall",
+          "ask": "Cylinder-to-cylinder saddle elevation $z(\\theta)$ and branch element length $L(\\theta)$ for header radius $R$, branch radius $r$, lateral offset $e$ ($e + r \\le R$), and top flange height $H_{\\text{top}}$",
+          "reveal": "$$z(\\theta) = \\sqrt{R^2 - (e + r\\sin\\theta)^2}, \\quad L(\\theta) = H_{\\text{top}} - z(\\theta)$$ with $R, r, e, H_{\\text{top}}$ in mm."
+        },
+        {
+          "id": "DGF6",
+          "type": "recall",
+          "ask": "Maximum saddle drop $\\Delta z_{\\max}$ below the header crown for a centered perpendicular cylinder-to-cylinder tee ($r < R, e = 0$)",
+          "reveal": "$$\\Delta z_{\\max} = R - \\sqrt{R^2 - r^2}$$ Occurs at the front and back centerlines ($\\theta = 90^\\circ, 270^\\circ$)."
+        },
+        {
+          "id": "DGF7",
+          "type": "recall",
+          "ask": "Miter angle $\\alpha_m$ of an $N$-piece cylindrical elbow turning through total angle $\\Phi$",
+          "reveal": "$$\\alpha_m = \\frac{\\Phi}{2(N - 1)}$$ For a $90^\\circ$ turn: 2-piece gives $45^\\circ$, 3-piece gives $22.5^\\circ$, 4-piece gives $15^\\circ$, and 5-piece gives $11.25^\\circ$."
+        },
+        {
+          "id": "DGF8",
+          "type": "recall",
+          "ask": "End-piece element height $h_{\\text{end}}(\\theta)$, middle-gore height $h_{\\text{mid}}(\\theta)$, stretchout $L$, and zero-waste nested sheet height $H_{\\text{nested}}$ of an $N$-piece mitered elbow",
+          "reveal": "$$h_{\\text{end}}(\\theta) = (R_c - R\\cos\\theta)\\tan\\alpha_m, \\quad h_{\\text{mid}}(\\theta) = 2h_{\\text{end}}(\\theta)$$ $$L = \\pi D, \\quad H_{\\text{nested}} = 2(N - 1)R_c\\tan\\alpha_m$$ where $\\theta = 0^\\circ$ is the inner throat and $\\theta = 180^\\circ$ is the outer heel."
+        },
+        {
+          "id": "DGF9",
+          "type": "recall",
+          "ask": "Virtual apex height $H_{\\text{full}}$ and horizontal apex offset $x_V$ of an oblique (eccentric) conical reducer with radii $R_1 > R_2$, axial height $h$, and centerline offset $e$",
+          "reveal": "$$H_{\\text{full}} = \\frac{h R_1}{R_1 - R_2}, \\quad x_V = e\\,\\frac{H_{\\text{full}}}{h} = \\frac{e R_1}{R_1 - R_2}$$ For a flat-bottom eccentric reducer, $e = R_1 - R_2$, placing $x_V = R_1$ directly above the tangent edge."
+        },
+        {
+          "id": "DGF10",
+          "type": "recall",
+          "ask": "True outer and inner slant lengths ($s_{1,i}, s_{2,i}$) of an oblique conical frustum and the 12-division circular chord length $c$",
+          "reveal": "$$s_{1,i} = \\sqrt{r_i^2 + H_{\\text{full}}^2}, \\quad s_{2,i} = s_{1,i}\\left(\\frac{H_{\\text{full}} - h}{H_{\\text{full}}}\\right), \\quad c = 2R\\sin 15^\\circ$$ where $r_i$ is the horizontal plan distance from the apex projection to base station $i$."
+        },
+        {
+          "id": "DGF11",
+          "type": "recall",
+          "ask": "Sheet-metal bend allowance ($BA$), outside setback ($OSSB$), and bend deduction ($BD$) for bend angle $\\theta$ (in degrees), inside radius $R_i$, thickness $t$, and $K$-factor",
+          "reveal": "$$BA = \\frac{\\pi \\theta}{180^\\circ}(R_i + K t), \\quad OSSB = (R_i + t)\\tan\\left(\\frac{\\theta}{2}\\right), \\quad BD = 2\\cdot OSSB - BA$$ where $r_n = R_i + Kt$ is the neutral-axis bend radius."
+        },
+        {
+          "id": "DGF12",
+          "type": "recall",
+          "ask": "Flat blank length $L_{\\text{flat}}$ of a bent sheet-metal part by both the bend-deduction method and the straight-leg bend-allowance method",
+          "reveal": "$$L_{\\text{flat}} = \\sum L_{\\text{outside}} - \\sum BD_i = \\sum L_{\\text{straight flat}} + \\sum BA_i$$ where each straight flat segment has $OSSB$ subtracted at every bend end it touches."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "DGP1",
+          "type": "numeric",
+          "vars": {
+            "xD": {
+              "min": 3.0,
+              "max": 7.0,
+              "step": 0.5
+            },
+            "yC": {
+              "min": 2.0,
+              "max": 5.0,
+              "step": 0.5
+            },
+            "zC": {
+              "min": 1.0,
+              "max": 2.2,
+              "step": 0.2
+            },
+            "zD": {
+              "min": 3.0,
+              "max": 5.0,
+              "step": 0.2
+            }
+          },
+          "calc": {
+            "H": "sqrt(xD^2 + yC^2)",
+            "dz": "zD - zC",
+            "TL": "sqrt(H^2 + dz^2)",
+            "alpha": "atan(dz / H) * 180 / pi"
+          },
+          "ensure": [
+            "dz > 0.8",
+            "H > 2.5",
+            "alpha > 8",
+            "alpha < 65"
+          ],
+          "stem": "A straight steel tie rod $CD$ runs across an equipment bay from $C(0.0, {{yC:1}}, {{zC:1}})$ m to $D({{xD:1}}, 0.0, {{zD:1}})$ m. Using the cone-of-revolution relations around a vertical axis through $C$, determine its geometric properties.",
+          "parts": [
+            {
+              "ask": "Find the horizontal plan length (revolution radius) $H$ in m.",
+              "hint": "$H = \\sqrt{\\Delta x^2 + \\Delta y^2}$",
+              "work": "$H = \\sqrt{({{xD:1}})^2 + (-{{yC:1}})^2} = {{H:2}}\\text{ m}$",
+              "answers": [
+                {
+                  "label": "H",
+                  "value": "H",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the true length $TL$ in m and the true slope angle $\\alpha$ in degrees.",
+              "hint": "$TL = \\sqrt{H^2 + \\Delta z^2}$ and $\\alpha = \\arctan(\\Delta z / H)$",
+              "work": "$\\Delta z = {{zD:1}} - {{zC:1}} = {{dz:2}}\\text{ m}$; $TL = \\sqrt{{{H:2}}^2 + {{dz:2}}^2} = {{TL:2}}\\text{ m}$; $\\alpha = \\arctan({{dz:2}}/{{H:2}}) = {{alpha:2}}^\\circ$",
+              "answers": [
+                {
+                  "label": "TL",
+                  "value": "TL",
+                  "unit": "m",
+                  "dp": 2
+                },
+                {
+                  "label": "alpha",
+                  "value": "alpha",
+                  "unit": "deg",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DGP2",
+          "type": "numeric",
+          "vars": {
+            "ux": {
+              "pick": [
+                3.0,
+                4.0,
+                5.0,
+                6.0
+              ]
+            },
+            "uy": {
+              "pick": [
+                1.5,
+                2.0,
+                2.5,
+                3.0
+              ]
+            },
+            "uz": {
+              "pick": [
+                1.5,
+                2.0,
+                2.5,
+                3.0
+              ]
+            },
+            "vy": {
+              "pick": [
+                -1.5,
+                -2.0,
+                -2.5
+              ]
+            },
+            "vz": {
+              "pick": [
+                -1.0,
+                -1.5,
+                -2.0
+              ]
+            },
+            "w0y": {
+              "min": 2.5,
+              "max": 4.5,
+              "step": 0.5
+            },
+            "w0z": {
+              "min": 0.5,
+              "max": 2.0,
+              "step": 0.5
+            },
+            "OD": {
+              "pick": [
+                160,
+                200,
+                250,
+                300
+              ]
+            }
+          },
+          "calc": {
+            "nx": "uy*vz - uz*vy",
+            "ny": "uz*ux - ux*vz",
+            "nz": "ux*vy - uy*ux",
+            "nmag": "sqrt(nx^2 + ny^2 + nz^2)",
+            "dot": "w0y*ny + w0z*nz",
+            "abs_dot": "abs(dot)",
+            "dmin": "abs_dot / nmag",
+            "cgap": "dmin - OD/1000",
+            "zQ1": "1.0 + w0z",
+            "zP2": "1.0 + uz",
+            "yQ2": "w0y + vy",
+            "zQ2": "zQ1 + vz"
+          },
+          "ensure": [
+            "nmag > 5",
+            "dmin > 0.45",
+            "dmin < 3.5",
+            "cgap > 0.10",
+            "zQ2 > 0.2"
+          ],
+          "stem": "Two straight steam pipe centerlines run through a turbine room: pipe $P$ runs from $P_1(0.0, 0.0, 1.0)$ m to $P_2({{ux:1}}, {{uy:1}}, {{zP2:1}})$ m, and pipe $Q$ runs from $Q_1(0.0, {{w0y:1}}, {{zQ1:1}})$ m to $Q_2({{ux:1}}, {{yQ2:1}}, {{zQ2:1}})$ m. Both insulated pipes have outside diameter $\\varnothing {{OD}}$ mm.",
+          "parts": [
+            {
+              "ask": "Compute the minimum center-to-center clearance $d_{\\min}$ in m.",
+              "hint": "$d_{\\min} = |\\mathbf{w}_0 \\cdot (\\mathbf{u} \\times \\mathbf{v})| / \\|\\mathbf{u} \\times \\mathbf{v}\\|$",
+              "work": "$\\mathbf{u}\\times\\mathbf{v} = \\langle {{nx:2}}, {{ny:2}}, {{nz:2}} \\rangle$, $\\|\\mathbf{u}\\times\\mathbf{v}\\| = {{nmag:3}}\\text{ m}^2$, $|\\mathbf{w}_0\\cdot(\\mathbf{u}\\times\\mathbf{v})| = {{dot:2}}$ (abs), so $d_{\\min} = {{dmin:3}}\\text{ m}$",
+              "answers": [
+                {
+                  "label": "d_min",
+                  "value": "dmin",
+                  "unit": "m",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the clear surface-to-surface gap $c_{\\text{gap}}$ between the two insulated pipes in m.",
+              "hint": "$c_{\\text{gap}} = d_{\\min} - (R_1 + R_2) = d_{\\min} - D_{\\text{OD}}$",
+              "work": "$c_{\\text{gap}} = {{dmin:3}} - {{OD}}/1000 = {{cgap:3}}\\text{ m}$",
+              "answers": [
+                {
+                  "label": "c_gap",
+                  "value": "cgap",
+                  "unit": "m",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DGP3",
+          "type": "numeric",
+          "vars": {
+            "L1": {
+              "min": 1.2,
+              "max": 2.4,
+              "step": 0.2
+            },
+            "W1": {
+              "min": 1.0,
+              "max": 2.0,
+              "step": 0.2
+            },
+            "L2": {
+              "pick": [
+                0.3,
+                0.4,
+                0.5,
+                0.6
+              ]
+            },
+            "W2": {
+              "pick": [
+                0.3,
+                0.4,
+                0.5
+              ]
+            },
+            "h": {
+              "min": 0.8,
+              "max": 1.6,
+              "step": 0.2
+            }
+          },
+          "calc": {
+            "sx": "(L1 - L2) / (2 * h)",
+            "sy": "(W1 - W2) / (2 * h)",
+            "n1mag": "sqrt(1 + sy^2)",
+            "n2mag": "sqrt(1 + sx^2)",
+            "cos_tb": "(sx * sy) / (n1mag * n2mag)",
+            "theta_bend": "acos(cos_tb) * 180 / pi",
+            "phi_int": "180 - theta_bend"
+          },
+          "ensure": [
+            "L1 > L2 + 0.4",
+            "W1 > W2 + 0.4",
+            "theta_bend > 45",
+            "theta_bend < 88"
+          ],
+          "stem": "A sheet-metal hopper tapers symmetrically along the $z$-axis from a ${{L1:1}}\\text{ m} \\times {{W1:1}}\\text{ m}$ horizontal top opening at $z = {{h:1}}\\text{ m}$ to a ${{L2:1}}\\text{ m} \\times {{W2:1}}\\text{ m}$ horizontal discharge at $z = 0.0\\text{ m}$.",
+          "parts": [
+            {
+              "ask": "Compute the exterior press-brake bend angle $\\theta_{\\text{bend}}$ between the Front plate and the Right plate in degrees.",
+              "hint": "Inward normals $\\mathbf{n}_1 = \\langle 0, 1, s_y \\rangle$ and $\\mathbf{n}_2 = \\langle -1, 0, s_x \\rangle$ where $s_x = (L_1-L_2)/(2h)$ and $s_y = (W_1-W_2)/(2h)$",
+              "work": "$s_x = {{sx:3}}$, $s_y = {{sy:3}}$; $\\theta_{\\text{bend}} = \\arccos\\left(\\frac{({{sx:3}})({{sy:3}})}{({{n1mag:4}})({{n2mag:4}})}\\right) = {{theta_bend:2}}^\\circ$",
+              "answers": [
+                {
+                  "label": "theta_bend",
+                  "value": "theta_bend",
+                  "unit": "deg",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Compute the interior dihedral angle $\\phi_{\\text{int}}$ inside the hopper along the shared hip edge in degrees.",
+              "hint": "$\\phi_{\\text{int}} = 180^\\circ - \\theta_{\\text{bend}}$",
+              "work": "$\\phi_{\\text{int}} = 180^\\circ - {{theta_bend:2}}^\\circ = {{phi_int:2}}^\\circ$",
+              "answers": [
+                {
+                  "label": "phi_int",
+                  "value": "phi_int",
+                  "unit": "deg",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DGP4",
+          "type": "numeric",
+          "vars": {
+            "D": {
+              "pick": [
+                180,
+                200,
+                240,
+                260,
+                300
+              ]
+            },
+            "d": {
+              "pick": [
+                100,
+                120,
+                140,
+                150,
+                160
+              ]
+            },
+            "e": {
+              "pick": [
+                15,
+                20,
+                25,
+                30,
+                35
+              ]
+            },
+            "Htop": {
+              "pick": [
+                160,
+                180,
+                200,
+                220,
+                250
+              ]
+            }
+          },
+          "calc": {
+            "R": "D / 2",
+            "r": "d / 2",
+            "dz_max": "R - sqrt(R^2 - r^2)",
+            "ymax": "e + r",
+            "zmin": "sqrt(R^2 - ymax^2)",
+            "Lmax": "Htop - zmin",
+            "theta1": "180 + asin(e / r) * 180 / pi"
+          },
+          "ensure": [
+            "ymax <= R - 10",
+            "Htop > R + 40",
+            "e < r - 10"
+          ],
+          "stem": "A vertical $\\varnothing {{d}}$ mm exhaust branch pipe connects perpendicularly to a horizontal $\\varnothing {{D}}$ mm main header. The flat top flange of the branch sits $H_{\\text{top}} = {{Htop}}$ mm above the header centerline.",
+          "parts": [
+            {
+              "ask": "If the branch is centered ($e = 0$), find the maximum saddle drop $\\Delta z_{\\max}$ in mm.",
+              "hint": "$\\Delta z_{\\max} = R - \\sqrt{R^2 - r^2}$",
+              "work": "$R = {{R:1}}\\text{ mm}$, $r = {{r:1}}\\text{ mm}$; $\\Delta z_{\\max} = {{R:1}} - \\sqrt{{{R:1}}^2 - {{r:1}}^2} = {{dz_max:2}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "dz_max",
+                  "value": "dz_max",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "If the branch is shifted laterally by offset $e = {{e}}$ mm, find the longest branch element $L_{\\max}$ in mm.",
+              "hint": "$y_{\\max} = e + r$, $z_{\\min} = \\sqrt{R^2 - y_{\\max}^2}$, $L_{\\max} = H_{\\text{top}} - z_{\\min}$",
+              "work": "$y_{\\max} = {{e}} + {{r:1}} = {{ymax:1}}\\text{ mm}$; $z_{\\min} = \\sqrt{{{R:1}}^2 - {{ymax:1}}^2} = {{zmin:2}}\\text{ mm}$; $L_{\\max} = {{Htop}} - {{zmin:2}} = {{Lmax:2}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "L_max",
+                  "value": "Lmax",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "For the offset branch, find the first circumferential angle $\\theta_1$ (between $180^\\circ$ and $270^\\circ$) where the shortest element strikes the header crown ($y = 0$).",
+              "hint": "$e + r\\sin\\theta = 0 \\implies \\theta_1 = 180^\\circ + \\arcsin(e/r)$",
+              "work": "$\\sin\\theta = -{{e}}/{{r:1}} \\implies \\theta_1 = 180^\\circ + \\arcsin({{e}}/{{r:1}}) = {{theta1:2}}^\\circ$",
+              "answers": [
+                {
+                  "label": "theta_1",
+                  "value": "theta1",
+                  "unit": "deg",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DGP5",
+          "type": "numeric",
+          "vars": {
+            "N": {
+              "pick": [
+                3,
+                4,
+                5,
+                6
+              ]
+            },
+            "Phi": {
+              "pick": [
+                60,
+                75,
+                90
+              ]
+            },
+            "D": {
+              "pick": [
+                200,
+                250,
+                300,
+                350,
+                400
+              ]
+            },
+            "Rc_mult": {
+              "pick": [
+                1.2,
+                1.5,
+                1.8,
+                2.0
+              ]
+            }
+          },
+          "calc": {
+            "R": "D / 2",
+            "Rc": "Rc_mult * D",
+            "am": "Phi / (2 * (N - 1))",
+            "L": "pi * D",
+            "h_end_0": "(Rc - R) * tand(am)",
+            "h_mid_180": "2 * (Rc + R) * tand(am)",
+            "H_nested": "2 * (N - 1) * Rc * tand(am)"
+          },
+          "ensure": [
+            "Rc > R + 50",
+            "am >= 6",
+            "am <= 30"
+          ],
+          "stem": "An HVAC exhaust line requires a {{N}}-piece ${{Phi}}^\\circ$ cylindrical mitered elbow of diameter $D = {{D}}$ mm and centerline bend radius $R_c = {{Rc:1}}$ mm. Neglect seam allowances.",
+          "parts": [
+            {
+              "ask": "Compute the miter angle $\\alpha_m$ in degrees.",
+              "hint": "$\\alpha_m = \\Phi / [2(N - 1)]$",
+              "work": "$\\alpha_m = {{Phi}}^\\circ / [2({{N}} - 1)] = {{am:2}}^\\circ$",
+              "answers": [
+                {
+                  "label": "alpha_m",
+                  "value": "am",
+                  "unit": "deg",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the end-piece throat height $h_{\\text{end}}(0^\\circ)$ and the middle-gore heel height $h_{\\text{mid}}(180^\\circ)$ in mm.",
+              "hint": "$h_{\\text{end}}(\\theta) = (R_c - R\\cos\\theta)\\tan\\alpha_m$ and $h_{\\text{mid}} = 2h_{\\text{end}}$",
+              "work": "$h_{\\text{end}}(0^\\circ) = ({{Rc:1}} - {{R:1}})\\tan({{am:2}}^\\circ) = {{h_end_0:2}}\\text{ mm}$; $h_{\\text{mid}}(180^\\circ) = 2({{Rc:1}} + {{R:1}})\\tan({{am:2}}^\\circ) = {{h_mid_180:2}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "h_end(0)",
+                  "value": "h_end_0",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "h_mid(180)",
+                  "value": "h_mid_180",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the stretchout width $L$ and zero-waste nested blank height $H_{\\text{nested}}$ in mm.",
+              "hint": "$L = \\pi D$ and $H_{\\text{nested}} = 2(N - 1)R_c\\tan\\alpha_m$",
+              "work": "$L = \\pi({{D}}) = {{L:2}}\\text{ mm}$; $H_{\\text{nested}} = 2({{N}}-1)({{Rc:1}})\\tan({{am:2}}^\\circ) = {{H_nested:2}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "L",
+                  "value": "L",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "H_nested",
+                  "value": "H_nested",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DGP6",
+          "type": "numeric",
+          "vars": {
+            "D1": {
+              "pick": [
+                200,
+                240,
+                280,
+                320,
+                360
+              ]
+            },
+            "D2": {
+              "pick": [
+                100,
+                120,
+                140,
+                160,
+                180
+              ]
+            },
+            "h": {
+              "pick": [
+                150,
+                180,
+                200,
+                240,
+                280
+              ]
+            }
+          },
+          "calc": {
+            "R1": "D1 / 2",
+            "R2": "D2 / 2",
+            "e": "R1 - R2",
+            "Hfull": "h * R1 / (R1 - R2)",
+            "c1": "2 * R1 * sind(15)",
+            "s1_180": "sqrt((2 * R1)^2 + Hfull^2)",
+            "s2_180": "s1_180 * (Hfull - h) / Hfull"
+          },
+          "ensure": [
+            "D1 >= D2 + 80",
+            "Hfull < 1200"
+          ],
+          "stem": "A horizontal centrifugal pump suction requires a flat-bottom eccentric conical reducer tapering from $D_1 = {{D1}}$ mm to $D_2 = {{D2}}$ mm over axial length $h = {{h}}$ mm, with centerline offset $e = R_1 - R_2 = {{e:1}}$ mm.",
+          "parts": [
+            {
+              "ask": "Compute the virtual apex height $H_{\\text{full}}$ in mm.",
+              "hint": "$H_{\\text{full}} = h R_1 / (R_1 - R_2)$",
+              "work": "$H_{\\text{full}} = ({{h}})({{R1:1}}) / ({{R1:1}} - {{R2:1}}) = {{Hfull:1}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "H_full",
+                  "value": "Hfull",
+                  "unit": "mm",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Compute the 12-division base chord length $c_1$ in mm.",
+              "hint": "$c_1 = 2 R_1 \\sin 15^\\circ$",
+              "work": "$c_1 = 2({{R1:1}})\\sin 15^\\circ = {{c1:2}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "c_1",
+                  "value": "c1",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Compute the outer and inner true slant lengths $s_1(180^\\circ)$ and $s_2(180^\\circ)$ at the longest heel element in mm.",
+              "hint": "At $\\theta = 180^\\circ$, plan distance from apex ($x_V = R_1$) to heel ($-R_1$) is $r_{180} = 2R_1$; $s_1 = \\sqrt{(2R_1)^2 + H_{\\text{full}}^2}$ and $s_2 = s_1 (H_{\\text{full}}-h)/H_{\\text{full}}$",
+              "work": "$s_1(180^\\circ) = \\sqrt{({{D1}})^2 + ({{Hfull:1}})^2} = {{s1_180:2}}\\text{ mm}$; $s_2(180^\\circ) = {{s1_180:2}}({{Hfull:1}} - {{h}})/{{Hfull:1}} = {{s2_180:2}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "s_1(180)",
+                  "value": "s1_180",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "s_2(180)",
+                  "value": "s2_180",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DGP7",
+          "type": "numeric",
+          "vars": {
+            "W": {
+              "pick": [
+                320,
+                360,
+                400,
+                450,
+                500
+              ]
+            },
+            "d": {
+              "pick": [
+                180,
+                200,
+                220,
+                250,
+                280,
+                300
+              ]
+            },
+            "h": {
+              "pick": [
+                220,
+                250,
+                300,
+                350,
+                400
+              ]
+            }
+          },
+          "calc": {
+            "r": "d / 2",
+            "halfW": "W / 2",
+            "HS1": "halfW - r",
+            "TLS1": "sqrt(HS1^2 + h^2)",
+            "c": "2 * r * sind(15)",
+            "TLA1": "sqrt(halfW^2 + TLS1^2)"
+          },
+          "ensure": [
+            "W >= d + 80"
+          ],
+          "stem": "A centered sheet-metal transition connects a ${{W}}\\text{ mm} \\times {{W}}\\text{ mm}$ square air-handler outlet to a $\\varnothing {{d}}$ mm round duct over vertical height $h = {{h}}$ mm. The layout uses a 12-division circle with the seam $S$-$1$ placed at the midpoint $S$ of one straight side.",
+          "parts": [
+            {
+              "ask": "Compute the true length of the seam $TL_{S1}$ in mm.",
+              "hint": "$H_{S1} = W/2 - r$ and $TL_{S1} = \\sqrt{H_{S1}^2 + h^2}$",
+              "work": "$H_{S1} = {{halfW:1}} - {{r:1}} = {{HS1:1}}\\text{ mm}$; $TL_{S1} = \\sqrt{{{HS1:1}}^2 + {{h}}^2} = {{TLS1:2}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "TL_S1",
+                  "value": "TLS1",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Compute the 12-division circular chord length $c$ in mm.",
+              "hint": "$c = 2r\\sin 15^\\circ$",
+              "work": "$c = 2({{r:1}})\\sin 15^\\circ = {{c:2}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "c",
+                  "value": "c",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Compute the true length of the corner-cone element $TL_{A1}$ in mm.",
+              "hint": "Flat triangle $S$-$A$-$1$ is a right triangle: $TL_{A1} = \\sqrt{(W/2)^2 + TL_{S1}^2}$",
+              "work": "$TL_{A1} = \\sqrt{{{halfW:1}}^2 + {{TLS1:2}}^2} = {{TLA1:2}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "TL_A1",
+                  "value": "TLA1",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DGP8",
+          "type": "numeric",
+          "vars": {
+            "t": {
+              "pick": [
+                1.2,
+                1.5,
+                2.0,
+                2.5,
+                3.0
+              ]
+            },
+            "Ri": {
+              "pick": [
+                2.0,
+                2.5,
+                3.0,
+                4.0,
+                5.0
+              ]
+            },
+            "K": {
+              "pick": [
+                0.33,
+                0.38,
+                0.4,
+                0.44
+              ]
+            },
+            "theta": {
+              "pick": [
+                60,
+                75,
+                90,
+                105,
+                120
+              ]
+            },
+            "Lflange": {
+              "pick": [
+                60,
+                70,
+                80,
+                90,
+                100
+              ]
+            },
+            "Lweb": {
+              "pick": [
+                100,
+                120,
+                140,
+                160
+              ]
+            },
+            "hem": {
+              "pick": [
+                8,
+                10,
+                12
+              ]
+            },
+            "Wseam": {
+              "pick": [
+                6,
+                8,
+                10
+              ]
+            }
+          },
+          "calc": {
+            "rn": "Ri + K * t",
+            "BA": "pi * theta / 180 * rn",
+            "OSSB": "(Ri + t) * tand(theta / 2)",
+            "BD": "2 * OSSB - BA",
+            "Lflat": "2 * Lflange + Lweb - 2 * BD",
+            "Ltotal": "Lflat + hem + 3 * Wseam"
+          },
+          "ensure": [
+            "Ri >= t",
+            "BD > 0.5",
+            "Lflat > 150"
+          ],
+          "stem": "A ${{t:1}}$ mm thick galvanized steel channel ($K = {{K:2}}$) is brake-formed with two identical ${{theta}}^\\circ$ bends of inside radius $R_i = {{Ri:1}}$ mm to outside dimensions ${{Lflange}}$ mm (left flange), ${{Lweb}}$ mm (center web), and ${{Lflange}}$ mm (right flange). The left flange carries a ${{hem}}$ mm single hem and the right flange carries a full $W = {{Wseam}}$ mm grooved lock seam allowance ($3W$).",
+          "parts": [
+            {
+              "ask": "Compute the bend allowance $BA$ and bend deduction $BD$ for one bend in mm.",
+              "hint": "$BA = (\\pi\\theta/180^\\circ)(R_i + Kt)$, $OSSB = (R_i + t)\\tan(\\theta/2)$, $BD = 2\\cdot OSSB - BA$",
+              "work": "$r_n = {{Ri:1}} + ({{K:2}})({{t:1}}) = {{rn:3}}\\text{ mm}$; $BA = \\frac{\\pi({{theta}})}{180}({{rn:3}}) = {{BA:3}}\\text{ mm}$; $OSSB = ({{Ri:1}} + {{t:1}})\\tan({{theta}}/2) = {{OSSB:3}}\\text{ mm}$; $BD = 2({{OSSB:3}}) - {{BA:3}} = {{BD:3}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "BA",
+                  "value": "BA",
+                  "unit": "mm",
+                  "dp": 3
+                },
+                {
+                  "label": "BD",
+                  "value": "BD",
+                  "unit": "mm",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Compute the exact flat blank length $L_{\\text{flat}}$ before edge allowances in mm.",
+              "hint": "$L_{\\text{flat}} = \\sum L_{\\text{outside}} - 2\\cdot BD$",
+              "work": "$L_{\\text{flat}} = ({{Lflange}} + {{Lweb}} + {{Lflange}}) - 2({{BD:3}}) = {{Lflat:2}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "L_flat",
+                  "value": "Lflat",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Compute the total sheared blank width $L_{\\text{total}}$ including the single hem and grooved lock seam in mm.",
+              "hint": "$L_{\\text{total}} = L_{\\text{flat}} + \\text{hem} + 3W$",
+              "work": "$L_{\\text{total}} = {{Lflat:2}} + {{hem}} + 3({{Wseam}}) = {{Ltotal:2}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "L_total",
+                  "value": "Ltotal",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "DGT1",
+          "type": "recall",
+          "ask": "Folding line (`H/F`, `F/1`, `1/2`)",
+          "reveal": "Reference line between two adjacent orthographic projection planes; perpendicular projectors connect corresponding points across it."
+        },
+        {
+          "id": "DGT2",
+          "type": "recall",
+          "ask": "Skew lines",
+          "reveal": "Non-parallel, non-intersecting 3D lines whose apparent crossings in adjacent orthographic views do not align on a common projector."
+        },
+        {
+          "id": "DGT3",
+          "type": "recall",
+          "ask": "Apparent-crossing visibility test (third-angle projection)",
+          "reveal": "Project from an apparent crossing in one view to the adjacent view; the line struck first (closer to the `H/F` folding line, meaning higher $z$ in Top view or smaller depth $y$ in Front view) is visible."
+        },
+        {
+          "id": "DGT4",
+          "type": "recall",
+          "ask": "Revolution method vs. auxiliary-view method",
+          "reveal": "An auxiliary view moves the observer to a new projection plane while the object stays fixed; revolution rotates the object around an axis perpendicular to a principal plane until parallel to a principal plane, keeping the layout compact."
+        },
+        {
+          "id": "DGT5",
+          "type": "recall",
+          "ask": "Strike and dip of an oblique plane",
+          "reveal": "Strike is the compass bearing of any horizontal line in the plane (measured in the Top view). Dip is the acute dihedral angle between the plane and the horizontal plane (seen in an elevation edge view looking along the strike) plus the downward slope quadrant."
+        },
+        {
+          "id": "DGT6",
+          "type": "recall",
+          "ask": "Piercing point",
+          "reveal": "The exact point where a straight line enters or passes through a plane or solid surface, located either in an edge view of the plane or by passing a vertical cutting plane through the line."
+        },
+        {
+          "id": "DGT7",
+          "type": "recall",
+          "ask": "Dihedral angle ($\\phi_{\\text{int}}$) and press-brake bend angle ($\\theta_{\\text{bend}}$)",
+          "reveal": "The dihedral angle is the true interior angle between two intersecting planes, seen where their shared line of intersection appears as a point view; its supplement ($180^\\circ - \\phi_{\\text{int}}$) is the exterior press-brake bend angle."
+        },
+        {
+          "id": "DGT8",
+          "type": "recall",
+          "ask": "Limiting (critical) cutting planes",
+          "reveal": "Cutting planes placed tangent to the extreme boundaries of the smaller intersecting solid plus planes through the axes or contour elements of the larger solid so exact peaks, valleys, and visibility-reversal points are captured."
+        },
+        {
+          "id": "DGT9",
+          "type": "recall",
+          "ask": "Right section",
+          "reveal": "A cross-section cut by a plane perpendicular to the parallel lateral edges or elements of a prism or cylinder; its true perimeter serves as the straight stretchout baseline for parallel-line development."
+        },
+        {
+          "id": "DGT10",
+          "type": "recall",
+          "ask": "Triangulation and true-length diagram",
+          "reveal": "Triangulation unfolds non-parallel, non-conical transition surfaces one triangle at a time using true side lengths. A true-length diagram is a single right-angle chart with vertical leg $h$ and horizontal plan lengths $H_{ij}$ so every hypotenuse equals $TL_{ij} = \\sqrt{H_{ij}^2 + h^2}$."
+        },
+        {
+          "id": "DGT11",
+          "type": "recall",
+          "ask": "Polyconic (zone) vs. polyhedral (gore or lune) sphere development",
+          "reveal": "The polyconic (zone) method slices a sphere horizontally along parallels of latitude into conical frustum bands developed by radial-line layout. The polyhedral (gore) method slices vertically along meridians into cylindrical orange-peel strips developed by parallel-line layout."
+        },
+        {
+          "id": "DGT12",
+          "type": "recall",
+          "ask": "Neutral axis and $K$-factor",
+          "reveal": "The neutral axis is the unstretched cylindrical layer inside a bent sheet; the $K$-factor locates it from the inside face as a fraction of thickness ($r_n = R_i + Kt$), typically $0.33$ for sharp bends, $0.38$ to $0.44$ for standard air bends, and $0.50$ for large-radius rolling."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "DGC1",
+          "type": "recall",
+          "ask": "In third-angle projection, two straight pipes cross in the top view at $x = 3.2\\text{ m}$ and in the front view at $x = 3.2\\text{ m}$. Do they intersect or are they skew?",
+          "reveal": "They intersect (physically collide) at $x = 3.2\\text{ m}$. Because their apparent crossings in two adjacent orthographic views align on the exact same vertical projector perpendicular to `H/F`, both lines share identical $(x, y, z)$ coordinates there."
+        },
+        {
+          "id": "DGC2",
+          "type": "recall",
+          "ask": "Why is the vertical clearance $|z_1 - z_2|$ at the top-view crossing of two skew pipes not equal to their shortest 3D clearance $d_{\\min}$?",
+          "reveal": "The vertical segment at the top-view crossing is perpendicular to the horizontal plane, not to both sloped pipes. The unique common perpendicular $d_{\\min}$ is perpendicular to both pipes and is always less than or equal to the vertical gap."
+        },
+        {
+          "id": "DGC3",
+          "type": "recall",
+          "ask": "What two conditions must a projection view satisfy to show the true angle between a line and an oblique plane, and why does the vector formula use $\\sin\\psi$?",
+          "reveal": "The view must show both the plane as an edge view (EV) and the line in true length (TL). The vector formula uses $\\sin\\psi = |\\mathbf{u}\\cdot\\mathbf{n}|/(\\|\\mathbf{u}\\|\\|\\mathbf{n}\\|)$ because the dot product with the normal $\\mathbf{n}$ yields the cosine of the complementary angle ($90^\\circ - \\psi$)."
+        },
+        {
+          "id": "DGC4",
+          "type": "recall",
+          "ask": "State the double-visibility rule for drawing a line of intersection between two solids.",
+          "reveal": "A segment of a line of intersection is drawn as a visible solid line if and only if it lies on a visible face of solid A AND a visible face of solid B in that view. If either face is hidden, the segment is dashed."
+        },
+        {
+          "id": "DGC5",
+          "type": "recall",
+          "ask": "Two equal-diameter cylinders ($d = D$) intersect perpendicularly with coplanar axes. What does their line of intersection look like in the front view normal to both axes?",
+          "reveal": "Two straight diagonal lines crossing at $90^\\circ$ at the center. In 3D space, those diagonals are two planar ellipses viewed edge-on."
+        },
+        {
+          "id": "DGC6",
+          "type": "recall",
+          "ask": "Why can you not unroll an oblique prism or oblique cylinder along its horizontal base perimeter?",
+          "reveal": "Because the lateral edges or elements of an oblique prism or cylinder are not perpendicular to the base plane. You must cut a right section perpendicular to the true-length elements and use that right-section perimeter as the stretchout baseline."
+        },
+        {
+          "id": "DGC7",
+          "type": "recall",
+          "ask": "Why does the right-cone sector-angle formula $\\theta = 360^\\circ(R_1/s_1)$ fail for an oblique (eccentric) conical reducer?",
+          "reveal": "The sector-angle formula assumes a constant slant length $s_1$ around the entire base, which unrolls into a circular arc. In an oblique cone, the offset apex gives every station a different true slant length $s_{1,i}$, so the pattern must be stepped off with individual slant lengths and base chords."
+        },
+        {
+          "id": "DGC8",
+          "type": "recall",
+          "ask": "On a symmetric square-to-round duct transition, why is the seam placed at the midpoint of one straight side rather than at a corner, and how are the corner cones formed?",
+          "reveal": "The midpoint-to-quadrant element ($S$-$1$) is strictly shorter than the corner element ($A$-$1$), minimizing seam length and keeping the pattern symmetric. Each of the four corner cones is formed with three light bump bends on a press brake rather than sharp $90^\\circ$ corners."
+        },
+        {
+          "id": "DGC9",
+          "type": "recall",
+          "ask": "If a shop cuts a $90^\\circ$ L-bracket blank to the exact sum of the outside leg dimensions ($L_1 + L_2$) without subtracting bend deduction ($BD$), will the bent part come out too long or too short?",
+          "reveal": "Too long by exactly $BD = 2(R_i + t) - \\frac{\\pi}{2}(R_i + Kt)$ per $90^\\circ$ bend, because the outer fibers stretch while only the neutral axis ($r_n = R_i + Kt$) retains its original length. Never add $BA$ directly to outside leg dimensions."
+        },
+        {
+          "id": "DGC10",
+          "type": "recall",
+          "ask": "State the standard shop flat-pattern allowances for a grooved lock seam, a Pittsburgh lock seam, and a wired edge, and explain why corner notches are cut where hems meet.",
+          "reveal": "Grooved lock seam adds $3W$ total ($1.5W$ per edge); Pittsburgh lock adds $25$ to $32\\text{ mm}$ on the female pocket side and $6$ to $9\\text{ mm}$ on the male edge; a wired edge adds $2.5\\,d_{\\text{wire}}$. Corner notches ($45^\\circ$ miter or square reliefs) prevent overlapping metal layers from bunching up in the press brake."
+        }
+      ]
+    }
+  ]
+}

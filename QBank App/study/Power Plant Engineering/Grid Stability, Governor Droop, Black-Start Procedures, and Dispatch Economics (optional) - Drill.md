@@ -2,7 +2,9 @@
 type: drill-set
 generated: drill_to_md
 drill: ppe-grid-stability-droop-blackstart-dispatch
+area: Power and Industrial Plant Engineering (PIPE)
 subject: Power Plant Design with Renewable Energy
+semester: 4th Year - 1st Semester
 topic: "Grid Stability, Governor Droop, Black-Start Procedures, and Dispatch Economics (optional)"
 companion: "[[Grid Stability, Governor Droop, Black-Start Procedures, and Dispatch Economics (optional)]]"
 tags:

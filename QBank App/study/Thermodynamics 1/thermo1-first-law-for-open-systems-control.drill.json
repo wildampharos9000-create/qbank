@@ -1,0 +1,776 @@
+{
+  "id": "thermo1-first-law-for-open-systems-control",
+  "title": "First Law for Open Systems (Control Volumes)",
+  "lesson": "First Law for Open Systems (Control Volumes)",
+  "subject": "Thermodynamics 1",
+  "reviewer": "First Law for Open Systems (Control Volumes) - Reviewer",
+  "solvingGuide": "## Spot it\n- Pipe/nozzle sizing or flow rates ($\\dot{m}, \\dot{\\mathcal{V}}, V, D$), steady-flow devices (nozzle, diffuser, turbine, compressor, pump, throttle, mixing chamber, heat exchanger, heated duct), or transient tank charging and discharging.\n\n## 3-Minute Steps\n1. Apply mass balance first: $\\dot{m} = \\rho V A_c = V A_c / v = \\dot{\\mathcal{V}} / v$ with $A_c = \\frac{\\pi}{4}D^2$ and $v = RT/P$ (absolute $P, T$) for ideal gases. In steady single-stream flow, $\\dot{m}_1 = \\dot{m}_2$ always.\n2. Pick the energy balance: steady-flow $\\dot{E}_{\\text{in}} = \\dot{E}_{\\text{out}}$ (or $q - w = \\Delta h + \\Delta\\text{ke} + \\Delta\\text{pe}$), or uniform-flow unsteady $Q - W = \\sum m_e h_e - \\sum m_i h_i + (m_2 u_2 - m_1 u_1)$.\n3. Convert mechanical terms to match enthalpy units: divide $V^2/2$ and $gz$ by $1000$ in SI ($\\text{kJ/kg}$), or divide $V^2/2$ by $25{,}037$ and $(g/g_c)z$ by $778.17$ in English ($\\text{Btu/lbm}$).\n4. Apply device shortcuts: nozzle/diffuser ($h_1 + V_1^2/2 = h_2 + V_2^2/2 + q_{\\text{out}}$), turbine ($\\dot{W}_{\\text{out}} = \\dot{m}(h_1 - h_2)$), compressor ($\\dot{W}_{\\text{in}} = \\dot{m}(h_2 - h_1) + \\dot{Q}_{\\text{out}}$), throttle ($h_2 = h_1$), mixing chamber ($\\dot{m}_1 h_1 + \\dot{m}_2 h_2 = \\dot{m}_3 h_3$), full heat exchanger ($\\dot{m}_A \\Delta h_A = \\dot{m}_B \\Delta h_B$), evacuated adiabatic tank charging ($u_2 = h_i$; ideal gas $T_2 = k T_i$).\n\n## Traps\n- Setting $\\dot{\\mathcal{V}}_1 = \\dot{\\mathcal{V}}_2$ or $V_1 A_1 = V_2 A_2$ for compressible gases or steam (only liquids conserve volume flow rate).\n- Forgetting the $1000$ (SI) or $25{,}037$ (English) divisor in $\\Delta\\text{ke}$ and $\\Delta\\text{pe}$.\n- Using $c_v \\Delta T$ instead of $c_p \\Delta T$ for open-system steady-flow ideal-gas enthalpy changes.\n- Treating throttling as isentropic ($s_2 > s_1$) or isothermal for vapors/refrigerants (only ideal gases keep $T_2 = T_1$).\n- Double-counting internal $\\dot{Q}$ when the control volume encloses an entire insulated heat exchanger.\n- Using $u_i$ instead of $h_i$ (or $h_2$ instead of $u_2$) in unsteady tank charging.\n\n## Sanity check\n- Nozzle speeds up flow ($T_2 < T_1, h_2 < h_1$); diffuser slows flow ($T_2 > T_1, h_2 > h_1$).\n- Steam turbine specific work is typically $400\\text{ to }1100\\text{ kJ/kg}$; air compressor exit temperature always rises ($T_2 > T_1$).\n- Mixing chamber and heat exchanger outlet temperatures must lie strictly between inlet temperatures.\n- Adiabatic charging of an evacuated rigid tank always raises temperature above supply-line temperature ($T_2 > T_i$).",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "OS1F1",
+          "type": "recall",
+          "ask": "Mass flow rate ($\\dot{m}$) and volume flow rate ($\\dot{\\mathcal{V}}$) relations using density $\\rho$, specific volume $v$, average velocity $V$, and area $A_c$",
+          "reveal": "$$\\dot{\\mathcal{V}} = V A_c, \\qquad \\dot{m} = \\rho \\dot{\\mathcal{V}} = \\frac{\\dot{\\mathcal{V}}}{v} = \\rho V A_c = \\frac{V A_c}{v}$$ Units: $\\dot{\\mathcal{V}}$ in $\\text{m}^3/\\text{s}$ ($\\text{ft}^3/\\text{s}$), $\\dot{m}$ in $\\text{kg/s}$ ($\\text{lbm/s}$)."
+        },
+        {
+          "id": "OS1F2",
+          "type": "recall",
+          "ask": "General control-volume mass balance, steady-flow continuity for a single stream, and the incompressible liquid special case",
+          "reveal": "$$\\sum_{\\text{in}} \\dot{m} - \\sum_{\\text{out}} \\dot{m} = \\frac{dm_{\\text{CV}}}{dt}$$ Steady single stream: $\\rho_1 V_1 A_1 = \\rho_2 V_2 A_2$ (or $V_1 A_1 / v_1 = V_2 A_2 / v_2$). Incompressible liquids only: $V_1 A_1 = V_2 A_2$."
+        },
+        {
+          "id": "OS1F3",
+          "type": "recall",
+          "ask": "Flow work ($W_{\\text{flow}}, w_{\\text{flow}}$), enthalpy ($h$), total flowing energy ($\\theta$), and rate of energy transport by mass ($\\dot{E}_{\\text{mass}}$)",
+          "reveal": "$$w_{\\text{flow}} = Pv = \\frac{P}{\\rho}, \\qquad h = u + Pv, \\qquad \\theta = h + \\frac{V^2}{2} + gz, \\qquad \\dot{E}_{\\text{mass}} = \\dot{m}\\theta$$ Units: $w_{\\text{flow}}, h, \\theta$ in $\\text{kJ/kg}$ ($\\text{Btu/lbm}$); $\\dot{E}_{\\text{mass}}$ in $\\text{kW}$ ($\\text{Btu/s}$)."
+        },
+        {
+          "id": "OS1F4",
+          "type": "recall",
+          "ask": "General multi-stream Steady-Flow Energy Equation (SFEE) in rate form",
+          "reveal": "$$\\dot{Q} - \\dot{W} = \\sum_{\\text{out}} \\dot{m}\\left(h + \\frac{V^2}{2} + gz\\right) - \\sum_{\\text{in}} \\dot{m}\\left(h + \\frac{V^2}{2} + gz\\right)$$ with $\\dot{Q} = \\dot{Q}_{\\text{in}} - \\dot{Q}_{\\text{out}}$ and $\\dot{W} = \\dot{W}_{\\text{out}} - \\dot{W}_{\\text{in}}$ in $\\text{kW}$ ($\\text{Btu/s}$)."
+        },
+        {
+          "id": "OS1F5",
+          "type": "recall",
+          "ask": "Single-stream Steady-Flow Energy Equation in unit-mass form and the Philippine board-reviewer all-positive stream form",
+          "reveal": "Unit-mass SFEE: $$q - w = (h_2 - h_1) + \\frac{V_2^2 - V_1^2}{2} + g(z_2 - z_1)$$ Board stream form: $$PE_1 + KE_1 + H_1 + Q = PE_2 + KE_2 + H_2 + W$$"
+        },
+        {
+          "id": "OS1F6",
+          "type": "recall",
+          "ask": "SI and English unit conversion factors for kinetic energy ($V^2/2$) and potential energy ($gz$) into $\\text{kJ/kg}$ and $\\text{Btu/lbm}$",
+          "reveal": "SI: divide $V^2/2$ ($\\text{m}^2/\\text{s}^2$) and $gz$ by $1000$ ($1\\text{ kJ/kg} = 1000\\text{ m}^2/\\text{s}^2$, $g = 9.81\\text{ m/s}^2$). English: divide $V^2/2$ ($\\text{ft}^2/\\text{s}^2$) by $25{,}037$ ($= 32.174 \\times 778.17$) and $(g/g_c)z$ by $778.17\\text{ ft}\\cdot\\text{lbf/Btu}$."
+        },
+        {
+          "id": "OS1F7",
+          "type": "recall",
+          "ask": "Simplified SFEE for a nozzle or diffuser (including optional heat loss $q_{\\text{out}}$) and constant-$c_p$ ideal-gas exit velocity / temperature shortcuts",
+          "reveal": "$$h_1 + \\frac{V_1^2}{2} = h_2 + \\frac{V_2^2}{2} + q_{\\text{out}}$$ Ideal gas (adiabatic, constant $c_p$, SI): $V_2 = \\sqrt{V_1^2 + 2000\\,c_p(T_1 - T_2)}$ (nozzle) and $T_2 = T_1 + \\dfrac{V_1^2 - V_2^2}{2000\\,c_p}$ (diffuser)."
+        },
+        {
+          "id": "OS1F8",
+          "type": "recall",
+          "ask": "Simplified SFEE for an adiabatic turbine and a cooled compressor (negligible $\\Delta\\text{ke}, \\Delta\\text{pe}$)",
+          "reveal": "Turbine: $$\\dot{W}_{\\text{turb,out}} = \\dot{m}(h_1 - h_2)$$ Cooled compressor: $$\\dot{W}_{\\text{comp,in}} = \\dot{m}(h_2 - h_1) + \\dot{Q}_{\\text{out}}$$ (with $1\\text{ hp} = 0.7457\\text{ kW}$)."
+        },
+        {
+          "id": "OS1F9",
+          "type": "recall",
+          "ask": "Throttling valve energy balance and exit quality equation for a refrigeration expansion valve",
+          "reveal": "$$h_2 \\cong h_1 \\qquad (\\text{isenthalpic})$$ For a throttled saturated or subcooled liquid flashing into two-phase mixture at $P_2$: $$x_2 = \\frac{h_1 - h_{f2}}{h_{g2} - h_{f2}}$$"
+        },
+        {
+          "id": "OS1F10",
+          "type": "recall",
+          "ask": "Mass and energy balances for an adiabatic mixing chamber and a full insulated heat exchanger",
+          "reveal": "Mixing chamber: $$\\dot{m}_1 + \\dot{m}_2 = \\dot{m}_3, \\qquad \\dot{m}_1 h_1 + \\dot{m}_2 h_2 = \\dot{m}_3 h_3$$ Full heat exchanger ($\\dot{Q}_{\\text{CV}} = 0$): $$\\dot{m}_A(h_{A2} - h_{A1}) = \\dot{m}_B(h_{B1} - h_{B2})$$"
+        },
+        {
+          "id": "OS1F11",
+          "type": "recall",
+          "ask": "Uniform-flow unsteady mass and energy balances for tank charging and discharging (negligible $\\text{ke}, \\text{pe}$)",
+          "reveal": "$$m_i - m_e = (m_2 - m_1)_{\\text{CV}}$$ $$Q - W = \\sum_{\\text{out}} m_e h_e - \\sum_{\\text{in}} m_i h_i + (m_2 u_2 - m_1 u_1)_{\\text{CV}}$$ with $h$ for crossing streams and $u$ for fluid stored inside the tank."
+        },
+        {
+          "id": "OS1F12",
+          "type": "recall",
+          "ask": "Adiabatic charging shortcut for an initially evacuated rigid tank (general fluid and constant-$c_p$ ideal gas)",
+          "reveal": "With $Q = 0$, $W = 0$, $m_1 = 0$, $m_e = 0$: $$u_2 = h_i$$ For an ideal gas with constant specific heats: $$c_v T_2 = c_p T_i \\implies T_2 = k T_i$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "OS1P1",
+          "type": "numeric",
+          "vars": {
+            "V_gal": {
+              "min": 6,
+              "max": 24,
+              "step": 2
+            },
+            "t_s": {
+              "min": 30,
+              "max": 80,
+              "step": 5
+            },
+            "D1_cm": {
+              "pick": [
+                1.8,
+                2.0,
+                2.2,
+                2.5
+              ]
+            },
+            "D2_cm": {
+              "pick": [
+                0.6,
+                0.8,
+                1.0,
+                1.2
+              ]
+            }
+          },
+          "calc": {
+            "Vdot_Ls": "V_gal * 3.7854 / t_s",
+            "mdot": "1.0 * Vdot_Ls",
+            "Ae_m2": "pi * (D2_cm / 100)^2 / 4",
+            "Ve": "(Vdot_Ls / 1000) / Ae_m2"
+          },
+          "ensure": [
+            "D2_cm < D1_cm",
+            "Vdot_Ls > 0.25",
+            "Ve > 2",
+            "Ve < 40"
+          ],
+          "stem": "A garden hose of inner diameter {{D1_cm:1}} cm attached to a nozzle of exit diameter {{D2_cm:1}} cm fills a {{V_gal}}-US-gal bucket with water ($\\rho = 1000\\text{ kg/m}^3 = 1\\text{ kg/L}$, $1\\text{ US gal} = 3.7854\\text{ L}$) in {{t_s}} s.",
+          "parts": [
+            {
+              "ask": "Find the volume flow rate $\\dot{\\mathcal{V}}$ in $\\text{L/s}$ and mass flow rate $\\dot{m}$ in $\\text{kg/s}$.",
+              "hint": "$\\dot{\\mathcal{V}} = (\\mathcal{V}/\\Delta t)(3.7854\\text{ L/gal})$ and $\\dot{m} = \\rho \\dot{\\mathcal{V}}$.",
+              "work": "$\\dot{\\mathcal{V}} = ({{V_gal}})(3.7854)/{{t_s}} = {{Vdot_Ls:3}}\\text{ L/s}$; $\\dot{m} = (1\\text{ kg/L})({{Vdot_Ls:3}}\\text{ L/s}) = {{mdot:3}}\\text{ kg/s}$.",
+              "answers": [
+                {
+                  "label": "Vdot",
+                  "value": "Vdot_Ls",
+                  "unit": "L/s",
+                  "dp": 3
+                },
+                {
+                  "label": "mdot",
+                  "value": "mdot",
+                  "unit": "kg/s",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the average water velocity $V_e$ at the nozzle exit in $\\text{m/s}$.",
+              "hint": "$A_e = \\frac{\\pi}{4}D_e^2$ (convert cm to m) and $V_e = (\\dot{\\mathcal{V}}/1000)/A_e$.",
+              "work": "$A_e = \\frac{\\pi}{4}({{D2_cm:1}}/100)^2 = {{Ae_m2:6}}\\text{ m}^2$; $V_e = ({{Vdot_Ls:3}}/1000)/{{Ae_m2:6}} = {{Ve:1}}\\text{ m/s}$.",
+              "answers": [
+                {
+                  "label": "V_e",
+                  "value": "Ve",
+                  "unit": "m/s",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "OS1P2",
+          "type": "numeric",
+          "vars": {
+            "D_tank": {
+              "min": 2.5,
+              "max": 5.0,
+              "step": 0.5
+            },
+            "h0": {
+              "min": 4.0,
+              "max": 8.0,
+              "step": 0.5
+            },
+            "h2": {
+              "min": 1.0,
+              "max": 3.5,
+              "step": 0.5
+            },
+            "D_jet": {
+              "pick": [
+                0.4,
+                0.5,
+                0.6,
+                0.75,
+                1.0
+              ]
+            }
+          },
+          "calc": {
+            "g": "32.2",
+            "t_sec": "((sqrt(h0) - sqrt(h2)) / sqrt(g / 2)) * (D_tank * 12 / D_jet)^2",
+            "t_min": "t_sec / 60"
+          },
+          "ensure": [
+            "h0 - h2 >= 1.5",
+            "t_min >= 2",
+            "t_min <= 60"
+          ],
+          "stem": "An open cylindrical water tank of diameter {{D_tank:1}} ft is initially filled to a height of {{h0:1}} ft. A bottom drain hole of diameter {{D_jet:2}} in is opened, producing a water jet at $V = \\sqrt{2gh}$ ($g = 32.2\\text{ ft/s}^2$).",
+          "parts": [
+            {
+              "ask": "Find the time in minutes for the water level to drop from {{h0:1}} ft to {{h2:1}} ft.",
+              "hint": "Integrate the unsteady mass balance to get $t = \\dfrac{\\sqrt{h_0} - \\sqrt{h_2}}{\\sqrt{g/2}}\\left(\\dfrac{D_{\\text{tank}}}{D_{\\text{jet}}}\\right)^2$, with diameters in the same unit.",
+              "work": "$t = \\dfrac{\\sqrt{ {{h0:1}} } - \\sqrt{ {{h2:1}} }}{\\sqrt{32.2/2}}\\left(\\dfrac{ {{D_tank:1}} \\times 12}{ {{D_jet:2}} }\\right)^2 = {{t_sec:1}}\\text{ s} = {{t_min:2}}\\text{ min}$.",
+              "answers": [
+                {
+                  "label": "t",
+                  "value": "t_min",
+                  "unit": "min",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "OS1P3",
+          "type": "numeric",
+          "vars": {
+            "T1_C": {
+              "min": 5,
+              "max": 30,
+              "step": 5
+            },
+            "P1": {
+              "pick": [
+                70,
+                80,
+                90,
+                100,
+                110
+              ]
+            },
+            "V1": {
+              "min": 160,
+              "max": 260,
+              "step": 10
+            },
+            "A1": {
+              "min": 0.25,
+              "max": 0.6,
+              "step": 0.05
+            }
+          },
+          "calc": {
+            "R": "0.287",
+            "cp": "1.005",
+            "T1_K": "T1_C + 273",
+            "v1": "R * T1_K / P1",
+            "mdot": "V1 * A1 / v1",
+            "T2_K": "T1_K + V1^2 / (2000 * cp)"
+          },
+          "ensure": [
+            "mdot > 20",
+            "mdot < 250",
+            "T2_K < 360"
+          ],
+          "stem": "Air ($R = 0.287\\text{ kJ/(kg}\\cdot\\text{K)}$, constant $c_p = 1.005\\text{ kJ/(kg}\\cdot\\text{K)}$) enters an adiabatic jet-engine diffuser at {{T1_C}} ${}^\\circ\\text{C}$ and {{P1}} kPa with velocity {{V1}} m/s through an inlet area of {{A1:2}} $\\text{m}^2$, and exits at negligible velocity ($V_2 \\approx 0$). Use $T(\\text{K}) = T({}^\\circ\\text{C}) + 273$.",
+          "parts": [
+            {
+              "ask": "Find the mass flow rate of air $\\dot{m}$ in $\\text{kg/s}$.",
+              "hint": "Find $v_1 = RT_1/P_1$ with $T_1$ in K, then $\\dot{m} = V_1 A_1 / v_1$.",
+              "work": "$T_1 = {{T1_C}} + 273 = {{T1_K}}\\text{ K}$; $v_1 = (0.287)({{T1_K}})/{{P1}} = {{v1:4}}\\text{ m}^3/\\text{kg}$; $\\dot{m} = ({{V1}})({{A1:2}})/{{v1:4}} = {{mdot:1}}\\text{ kg/s}$.",
+              "answers": [
+                {
+                  "label": "mdot",
+                  "value": "mdot",
+                  "unit": "kg/s",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the exit air temperature $T_2$ in K.",
+              "hint": "From $h_2 = h_1 + V_1^2/2000$, use $T_2 = T_1 + V_1^2/(2000\\,c_p)$.",
+              "work": "$T_2 = {{T1_K}} + {{V1}}^2 / (2000 \\times 1.005) = {{T2_K:1}}\\text{ K}$.",
+              "answers": [
+                {
+                  "label": "T_2",
+                  "value": "T2_K",
+                  "unit": "K",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "OS1P4",
+          "type": "numeric",
+          "vars": {
+            "Wdot_MW": {
+              "min": 3,
+              "max": 12,
+              "step": 1
+            },
+            "h1": {
+              "min": 3100,
+              "max": 3450,
+              "step": 25
+            },
+            "x2": {
+              "min": 0.85,
+              "max": 0.95,
+              "step": 0.02
+            },
+            "V1": {
+              "min": 30,
+              "max": 70,
+              "step": 10
+            },
+            "V2": {
+              "min": 140,
+              "max": 240,
+              "step": 10
+            },
+            "z1": {
+              "min": 8,
+              "max": 14,
+              "step": 2
+            },
+            "z2": {
+              "min": 2,
+              "max": 6,
+              "step": 2
+            }
+          },
+          "calc": {
+            "hf2": "225.94",
+            "hfg2": "2372.3",
+            "h2": "hf2 + x2 * hfg2",
+            "dh": "h2 - h1",
+            "dke": "(V2^2 - V1^2) / 2000",
+            "dpe": "9.81 * (z2 - z1) / 1000",
+            "w_out": "-(dh + dke + dpe)",
+            "mdot": "(Wdot_MW * 1000) / w_out"
+          },
+          "ensure": [
+            "dh < -400",
+            "dke > 5",
+            "w_out > 400",
+            "mdot > 2"
+          ],
+          "stem": "An adiabatic steam turbine produces {{Wdot_MW}} MW of shaft power. Steam enters at $h_1 = {{h1}}$ kJ/kg, $V_1 = {{V1}}$ m/s, $z_1 = {{z1}}$ m, and exits at $15\\text{ kPa}$ ($h_f = 225.94\\text{ kJ/kg}$, $h_{fg} = 2372.3\\text{ kJ/kg}$) with quality $x_2 = {{x2:2}}$, $V_2 = {{V2}}$ m/s, and $z_2 = {{z2}}$ m.",
+          "parts": [
+            {
+              "ask": "Find the enthalpy change $\\Delta h = h_2 - h_1$ (include sign) and kinetic energy change $\\Delta\\text{ke}$ in $\\text{kJ/kg}$.",
+              "hint": "$h_2 = h_f + x_2 h_{fg}$, $\\Delta h = h_2 - h_1$, and $\\Delta\\text{ke} = (V_2^2 - V_1^2)/2000$.",
+              "work": "$h_2 = 225.94 + ({{x2:2}})(2372.3) = {{h2:2}}\\text{ kJ/kg}$; $\\Delta h = {{h2:2}} - {{h1}} = {{dh:2}}\\text{ kJ/kg}$; $\\Delta\\text{ke} = ({{V2}}^2 - {{V1}}^2)/2000 = {{dke:2}}\\text{ kJ/kg}$.",
+              "answers": [
+                {
+                  "label": "dh",
+                  "value": "dh",
+                  "unit": "kJ/kg",
+                  "dp": 2,
+                  "neg": true
+                },
+                {
+                  "label": "dke",
+                  "value": "dke",
+                  "unit": "kJ/kg",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the specific work output $w_{\\text{out}}$ in $\\text{kJ/kg}$ and the required steam mass flow rate $\\dot{m}$ in $\\text{kg/s}$.",
+              "hint": "$w_{\\text{out}} = -(\\Delta h + \\Delta\\text{ke} + \\Delta\\text{pe})$ with $\\Delta\\text{pe} = 9.81(z_2 - z_1)/1000$, then $\\dot{m} = \\dot{W}_{\\text{out}}/w_{\\text{out}}$.",
+              "work": "$\\Delta\\text{pe} = 9.81({{z2}} - {{z1}})/1000 = {{dpe:3}}\\text{ kJ/kg}$; $w_{\\text{out}} = -({{dh:2}} + {{dke:2}} + {{dpe:3}}) = {{w_out:2}}\\text{ kJ/kg}$; $\\dot{m} = ({{Wdot_MW}} \\times 1000)/{{w_out:2}} = {{mdot:2}}\\text{ kg/s}$.",
+              "answers": [
+                {
+                  "label": "w_out",
+                  "value": "w_out",
+                  "unit": "kJ/kg",
+                  "dp": 2
+                },
+                {
+                  "label": "mdot",
+                  "value": "mdot",
+                  "unit": "kg/s",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "OS1P5",
+          "type": "numeric",
+          "vars": {
+            "mdot": {
+              "min": 0.02,
+              "max": 0.12,
+              "step": 0.01
+            },
+            "h1": {
+              "min": 275,
+              "max": 305,
+              "step": 5
+            },
+            "dh_rise": {
+              "min": 100,
+              "max": 220,
+              "step": 10
+            },
+            "q_out": {
+              "min": 10,
+              "max": 36,
+              "step": 2
+            }
+          },
+          "calc": {
+            "h2": "h1 + dh_rise",
+            "Wdot_in": "mdot * (q_out + (h2 - h1))",
+            "Wdot_hp": "Wdot_in / 0.7457"
+          },
+          "ensure": [
+            "Wdot_in > 2",
+            "Wdot_in < 35"
+          ],
+          "stem": "Air flows steadily at {{mdot:2}} kg/s through a cooled compressor, entering with enthalpy $h_1 = {{h1}}$ kJ/kg and leaving with $h_2 = {{h2}}$ kJ/kg. Heat is lost to the surroundings at $q_{\\text{out}} = {{q_out}}$ kJ/kg. Neglect kinetic and potential energy changes.",
+          "parts": [
+            {
+              "ask": "Find the required compressor power input $\\dot{W}_{\\text{in}}$ in $\\text{kW}$ and in $\\text{hp}$ ($1\\text{ hp} = 0.7457\\text{ kW}$).",
+              "hint": "From $\\dot{W}_{\\text{in}} + \\dot{m}h_1 = \\dot{Q}_{\\text{out}} + \\dot{m}h_2$, use $\\dot{W}_{\\text{in}} = \\dot{m}[q_{\\text{out}} + (h_2 - h_1)]$.",
+              "work": "$\\dot{W}_{\\text{in}} = ({{mdot:2}})[{{q_out}} + ({{h2}} - {{h1}})] = {{Wdot_in:2}}\\text{ kW}$; in hp: ${{Wdot_in:2}} / 0.7457 = {{Wdot_hp:2}}\\text{ hp}$.",
+              "answers": [
+                {
+                  "label": "Wdot_in",
+                  "value": "Wdot_in",
+                  "unit": "kW",
+                  "dp": 2
+                },
+                {
+                  "label": "Wdot_hp",
+                  "value": "Wdot_hp",
+                  "unit": "hp",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "OS1P6",
+          "type": "numeric",
+          "vars": {
+            "T1": {
+              "min": 24,
+              "max": 44,
+              "step": 2
+            },
+            "h1": {
+              "min": 84,
+              "max": 116,
+              "step": 2
+            },
+            "T2": {
+              "min": -26,
+              "max": -8,
+              "step": 2
+            },
+            "hf2": {
+              "min": 16,
+              "max": 40,
+              "step": 2
+            },
+            "hg2": {
+              "min": 232,
+              "max": 246,
+              "step": 2
+            }
+          },
+          "calc": {
+            "x2": "(h1 - hf2) / (hg2 - hf2)",
+            "dT": "T2 - T1"
+          },
+          "ensure": [
+            "h1 > hf2 + 25",
+            "h1 < hg2 - 80",
+            "x2 > 0.15",
+            "x2 < 0.55",
+            "dT < -30"
+          ],
+          "stem": "Saturated liquid refrigerant at $T_1 = {{T1}}{}^\\circ\\text{C}$ ($h_1 = {{h1}}$ kJ/kg) is throttled steadily through a capillary tube to a lower evaporator pressure where $T_{\\text{sat},2} = {{T2}}{}^\\circ\\text{C}$, $h_{f2} = {{hf2}}$ kJ/kg, and $h_{g2} = {{hg2}}$ kJ/kg.",
+          "parts": [
+            {
+              "ask": "Find the exit vapor quality $x_2$ (as a decimal) and the temperature change $\\Delta T = T_2 - T_1$ in ${}^\\circ\\text{C}$ (include sign).",
+              "hint": "Throttling is isenthalpic ($h_2 = h_1$), so $x_2 = (h_1 - h_{f2})/(h_{g2} - h_{f2})$ and $\\Delta T = T_2 - T_1$.",
+              "work": "$x_2 = ({{h1}} - {{hf2}})/({{hg2}} - {{hf2}}) = {{x2:3}}$; $\\Delta T = {{T2}} - {{T1}} = {{dT:1}}{}^\\circ\\text{C}$.",
+              "answers": [
+                {
+                  "label": "x_2",
+                  "value": "x2",
+                  "unit": "",
+                  "dp": 3
+                },
+                {
+                  "label": "dT",
+                  "value": "dT",
+                  "unit": "°C",
+                  "dp": 1,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "OS1P7",
+          "type": "numeric",
+          "vars": {
+            "mdot_R": {
+              "min": 4,
+              "max": 12,
+              "step": 1
+            },
+            "h3": {
+              "min": 285,
+              "max": 325,
+              "step": 5
+            },
+            "h4": {
+              "min": 85,
+              "max": 115,
+              "step": 5
+            },
+            "h1": {
+              "min": 55,
+              "max": 75,
+              "step": 5
+            },
+            "dh_w": {
+              "min": 30,
+              "max": 60,
+              "step": 5
+            }
+          },
+          "calc": {
+            "h2": "h1 + dh_w",
+            "Qdot_min": "mdot_R * (h3 - h4)",
+            "mdot_w": "Qdot_min / (h2 - h1)",
+            "Qdot_kW": "Qdot_min / 60"
+          },
+          "ensure": [
+            "h3 - h4 >= 170",
+            "mdot_w >= 12",
+            "mdot_w <= 90"
+          ],
+          "stem": "Refrigerant-134a enters an insulated water-cooled condenser at {{mdot_R}} kg/min with $h_3 = {{h3}}$ kJ/kg and leaves as subcooled liquid at $h_4 = {{h4}}$ kJ/kg. Cooling water enters at $h_1 = {{h1}}$ kJ/kg and leaves at $h_2 = {{h2}}$ kJ/kg.",
+          "parts": [
+            {
+              "ask": "Find the required cooling-water mass flow rate $\\dot{m}_w$ in $\\text{kg/min}$.",
+              "hint": "Energy balance on the full insulated condenser: $\\dot{m}_w(h_2 - h_1) = \\dot{m}_R(h_3 - h_4)$.",
+              "work": "$\\dot{m}_w = ({{mdot_R}})({{h3}} - {{h4}})/({{h2}} - {{h1}}) = {{mdot_w:2}}\\text{ kg/min}$.",
+              "answers": [
+                {
+                  "label": "mdot_w",
+                  "value": "mdot_w",
+                  "unit": "kg/min",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the heat transfer rate from the refrigerant to the water in $\\text{kW}$.",
+              "hint": "$\\dot{Q} = \\dot{m}_R(h_3 - h_4)$ in $\\text{kJ/min}$; divide by $60$ to get $\\text{kW}$.",
+              "work": "$\\dot{Q} = ({{mdot_R}})({{h3}} - {{h4}})/60 = {{Qdot_kW:2}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "Qdot",
+                  "value": "Qdot_kW",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "OS1P8",
+          "type": "numeric",
+          "vars": {
+            "Vol": {
+              "min": 4,
+              "max": 14,
+              "step": 1
+            },
+            "P1": {
+              "min": 450,
+              "max": 850,
+              "step": 50
+            },
+            "P2": {
+              "min": 150,
+              "max": 350,
+              "step": 50
+            },
+            "T_K": {
+              "min": 320,
+              "max": 460,
+              "step": 20
+            }
+          },
+          "calc": {
+            "R": "0.287",
+            "m1": "P1 * Vol / (R * T_K)",
+            "m2": "P2 * Vol / (R * T_K)",
+            "me": "m1 - m2",
+            "We_kJ": "me * R * T_K"
+          },
+          "ensure": [
+            "P1 - P2 >= 200",
+            "me >= 8",
+            "We_kJ <= 8000"
+          ],
+          "stem": "An insulated {{Vol}}-$\\text{m}^3$ rigid tank initially contains air ($R = 0.287\\text{ kJ/(kg}\\cdot\\text{K)}$) at {{P1}} kPa and {{T_K}} K. A valve is opened and air escapes until tank pressure drops to {{P2}} kPa, while an internal electric resistance heater holds the air temperature constant at {{T_K}} K.",
+          "parts": [
+            {
+              "ask": "Find the mass of air discharged $m_e$ in $\\text{kg}$.",
+              "hint": "Compute $m_1 = P_1\\mathcal{V}/(RT)$ and $m_2 = P_2\\mathcal{V}/(RT)$, then $m_e = m_1 - m_2$.",
+              "work": "$m_1 = ({{P1}})({{Vol}})/(0.287 \\times {{T_K}}) = {{m1:2}}\\text{ kg}$; $m_2 = ({{P2}})({{Vol}})/(0.287 \\times {{T_K}}) = {{m2:2}}\\text{ kg}$; $m_e = {{m1:2}} - {{m2:2}} = {{me:2}}\\text{ kg}$.",
+              "answers": [
+                {
+                  "label": "m_e",
+                  "value": "me",
+                  "unit": "kg",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the electrical energy supplied $W_{e,\\text{in}}$ in $\\text{kJ}$.",
+              "hint": "From $W_{e,\\text{in}} - m_e h_e = m_2 u_2 - m_1 u_1$ with constant $T$ ($u_1 = u_2$, $h_e - u_1 = RT$), $W_{e,\\text{in}} = m_e R T = (P_1 - P_2)\\mathcal{V}$.",
+              "work": "$W_{e,\\text{in}} = ({{me:2}})(0.287)({{T_K}}) = {{We_kJ:1}}\\text{ kJ}$.",
+              "answers": [
+                {
+                  "label": "W_e,in",
+                  "value": "We_kJ",
+                  "unit": "kJ",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "OS1T1",
+          "type": "recall",
+          "ask": "Control volume (open system)",
+          "reveal": "A selected region in space enclosed by a control surface across which both mass and energy (heat and work) can cross at inlets and outlets."
+        },
+        {
+          "id": "OS1T2",
+          "type": "recall",
+          "ask": "Mass flow rate ($\\dot{m}$) vs. volume flow rate ($\\dot{\\mathcal{V}}$)",
+          "reveal": "Mass flow rate is the mass crossing a cross section per unit time ($\\text{kg/s}$); volume flow rate is the volume crossing per unit time ($\\text{m}^3/\\text{s}$), written $\\dot{\\mathcal{V}}$ in thermodynamics to avoid confusion with heat transfer $Q$."
+        },
+        {
+          "id": "OS1T3",
+          "type": "recall",
+          "ask": "Average velocity ($V_{\\text{avg}}$)",
+          "reveal": "The uniform speed across a cross-sectional area $A_c$ that produces the exact same volume flow rate as the actual non-uniform velocity profile ($V_{\\text{avg}} = \\frac{1}{A_c}\\int_{A_c} V_n\\,dA_c$)."
+        },
+        {
+          "id": "OS1T4",
+          "type": "recall",
+          "ask": "Steady-flow process",
+          "reveal": "A process in which fluid flows steadily through a control volume so properties at any fixed point do not change with time ($dm_{\\text{CV}}/dt = 0$, $dE_{\\text{CV}}/dt = 0$, $W_b = 0$), even though properties may vary from point to point."
+        },
+        {
+          "id": "OS1T5",
+          "type": "recall",
+          "ask": "Flow work (flow energy, $w_{\\text{flow}} = Pv$)",
+          "reveal": "The mechanical work required to push a unit mass of fluid into or out of a control volume against local pressure $P$. Stationary fluid inside a closed tank has zero flow work."
+        },
+        {
+          "id": "OS1T6",
+          "type": "recall",
+          "ask": "Total flowing energy ($\\theta$)",
+          "reveal": "The total energy per unit mass carried by a fluid stream crossing a control surface, equal to enthalpy plus kinetic and potential energy: $\\theta = h + V^2/2 + gz$."
+        },
+        {
+          "id": "OS1T7",
+          "type": "recall",
+          "ask": "Nozzle vs. diffuser",
+          "reveal": "A nozzle increases fluid velocity at the expense of pressure ($V_2 > V_1, P_2 < P_1$); a diffuser raises pressure by decelerating the stream ($V_2 < V_1, P_2 > P_1$). Both have $\\dot{W} = 0$."
+        },
+        {
+          "id": "OS1T8",
+          "type": "recall",
+          "ask": "Turbine vs. compressor, pump, and fan",
+          "reveal": "A turbine extracts shaft work from an expanding stream ($\\dot{W}_{\\text{out}} > 0$); fans (low-$\\Delta P$ gas), compressors (high-$\\Delta P$ gas), and pumps (liquids) consume shaft work ($\\dot{W}_{\\text{in}} > 0$) to move or pressurize fluid."
+        },
+        {
+          "id": "OS1T9",
+          "type": "recall",
+          "ask": "Throttling valve",
+          "reveal": "A flow-restricting device (valve, porous plug, capillary tube, or orifice) that produces a sharp pressure drop with $\\dot{W} = 0$ and $\\dot{Q} \\approx 0$, giving an isenthalpic ($h_2 \\cong h_1$) and highly irreversible ($s_2 > s_1$) process."
+        },
+        {
+          "id": "OS1T10",
+          "type": "recall",
+          "ask": "Uniform-flow process",
+          "reveal": "An unsteady-flow idealization where fluid properties inside the control volume are spatially uniform at each instant (changing with time) and stream states at each inlet or exit remain constant across the port over $\\Delta t$."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "OS1C1",
+          "type": "recall",
+          "ask": "Air enters a steady-flow compressor at $100\\text{ kPa}$ and $2.4\\text{ m}^3/\\text{s}$ and exits at $800\\text{ kPa}$. Is the exit volume flow rate still $2.4\\text{ m}^3/\\text{s}$?",
+          "reveal": "No. Steady flow conserves mass flow rate ($\\dot{m}_1 = \\dot{m}_2$), not volume flow rate. Compression increases air density sharply ($\\rho_2 \\gg \\rho_1$), so $\\dot{\\mathcal{V}}_2 = \\dot{m}/\\rho_2$ is much smaller than $2.4\\text{ m}^3/\\text{s}$."
+        },
+        {
+          "id": "OS1C2",
+          "type": "recall",
+          "ask": "Why does the steady-flow energy equation use enthalpy $h = u + Pv$ for entering and leaving streams instead of internal energy $u$?",
+          "reveal": "Every kilogram crossing a control surface requires flow work $Pv$ to push it across the boundary. Grouping internal energy $u$ with flow work $Pv$ into $h = u + Pv$ leaves $\\dot{W}$ to represent shaft and electrical work only."
+        },
+        {
+          "id": "OS1C3",
+          "type": "recall",
+          "ask": "When a nozzle accelerates steam adiabatically from $50\\text{ m/s}$ to $550\\text{ m/s}$, does the steam temperature rise or fall, and by how much does enthalpy change?",
+          "reveal": "Temperature falls. With $\\dot{Q} \\approx 0$ and $\\dot{W} = 0$, $h_2 - h_1 = -(V_2^2 - V_1^2)/2000 = -(550^2 - 50^2)/2000 = -150\\text{ kJ/kg}$, converting thermal enthalpy into kinetic energy."
+        },
+        {
+          "id": "OS1C4",
+          "type": "recall",
+          "ask": "How does the cross-sectional area of a nozzle and a diffuser behave in subsonic flow vs. supersonic flow?",
+          "reveal": "In subsonic flow, a nozzle converges and a diffuser diverges. In supersonic flow, the geometry reverses: a nozzle diverges and a diffuser converges."
+        },
+        {
+          "id": "OS1C5",
+          "type": "recall",
+          "ask": "Air (ideal gas) at $300\\text{ K}$ is throttled from $1\\text{ MPa}$ to $100\\text{ kPa}$. What happens to its temperature and its entropy?",
+          "reveal": "Temperature stays constant ($T_2 = T_1 = 300\\text{ K}$) because throttling is isenthalpic ($h_2 = h_1$) and ideal-gas enthalpy depends only on $T$. Entropy increases ($s_2 > s_1$) because throttling is highly irreversible."
+        },
+        {
+          "id": "OS1C6",
+          "type": "recall",
+          "ask": "Why is $\\dot{Q}_{\\text{CV}} = 0$ in the energy balance of an entire insulated shell-and-tube condenser even though heat moves rapidly from refrigerant to water?",
+          "reveal": "Heat transfer is defined only across the chosen control surface. Enclosing the entire insulated shell makes the stream-to-stream heat transfer internal, so $\\dot{Q}_{\\text{CV}} = 0$; enclosing only one stream places the tube wall on the boundary, where $\\dot{Q} \\neq 0$."
+        },
+        {
+          "id": "OS1C7",
+          "type": "recall",
+          "ask": "An initially evacuated insulated rigid tank is charged slowly with an ideal gas ($k = 1.4$) from a $300\\text{ K}$ supply line until pressures equalize. Why does the final tank temperature rise to $420\\text{ K}$?",
+          "reveal": "Supply-line fluid enters carrying flow work plus internal energy ($h_i = u_i + P_i v_i$), which converts entirely into internal energy ($u_2 = h_i$) once the gas comes to rest in the tank, giving $T_2 = k T_i = 1.4(300\\text{ K}) = 420\\text{ K}$."
+        },
+        {
+          "id": "OS1C8",
+          "type": "recall",
+          "ask": "If a steam turbine accelerates exhaust steam from $40\\text{ m/s}$ at the inlet to $200\\text{ m/s}$ at the exit, does neglecting $\\Delta\\text{ke}$ overestimate or underestimate specific work output, and by how much?",
+          "reveal": "It overestimates $w_{\\text{out}}$ by $\\Delta\\text{ke} = (200^2 - 40^2)/2000 = 19.2\\text{ kJ/kg}$, because $w_{\\text{out}} = (h_1 - h_2) - \\Delta\\text{ke}$: part of the enthalpy drop accelerates the exhaust steam instead of turning the shaft."
+        }
+      ]
+    }
+  ]
+}

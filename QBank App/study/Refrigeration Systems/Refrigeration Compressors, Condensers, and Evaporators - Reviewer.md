@@ -3,6 +3,7 @@ type: reviewer
 area: "Power and Industrial Plant Engineering"
 subject: Refrigeration Systems
 topic: "Compressors & components (refrigeration)"
+drill: ref-refrigeration-compressors
 board-subject: PIPE
 tags:
   - refrigeration-systems

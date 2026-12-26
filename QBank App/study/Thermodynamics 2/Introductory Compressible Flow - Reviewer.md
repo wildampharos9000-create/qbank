@@ -3,6 +3,7 @@ type: reviewer
 area: Power and Industrial Plant Engineering
 subject: Thermodynamics 2
 topic: "Fluid flow & energy equations"
+drill: thermo2-introductory-compressible-flow
 board-subject: PIPE
 tags:
   - thermodynamics-2

@@ -3,6 +3,7 @@ type: reviewer
 area: Power and Industrial Plant Engineering
 subject: Heat Transfer
 topic: "Convection, radiation & combined heat transfer"
+drill: ht-forced-and-natural-convection
 board-subject: PIPE
 tags:
   - heat-transfer

@@ -3,6 +3,7 @@ type: reviewer
 area: Mathematics
 subject: General Mathematics
 topic: "Trigonometry"
+drill: gmath-plane-and-spherical-trigonometry
 board-subject: MESL
 tags:
   - general-mathematics

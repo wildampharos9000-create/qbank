@@ -1,0 +1,959 @@
+{
+  "id": "def-combined-loadings-and-thin-walled",
+  "title": "Combined Loadings and Thin-Walled Pressure Vessels",
+  "lesson": "Combined Loadings and Thin-Walled Pressure Vessels",
+  "subject": "Mechanics of Deformable Bodies",
+  "reviewer": "Combined Loadings and Thin-Walled Pressure Vessels - Reviewer",
+  "solvingGuide": "## Spot it\n- **Thin vessels and seams:** \"boiler shell\", \"air receiver\", \"internal pressure\", \"efficiency of the longitudinal / circumferential seams\", \"change in diameter, length, or volume\".\n- **Hydrostatic tank:** \"vertical tank\", \"water\", \"height\", \"thickness of the steel plate\", \"rings\".\n- **Thick cylinder:** $r/t < 10$, \"Lame equations\", inner and outer radii with high internal pressure.\n- **Eccentric load and kern:** \"pull applied $x$ mm off centre\", \"offset link\", \"bracket\", \"no tension\", \"middle third\", \"maximum eccentricity\".\n- **Combined shaft or pressurized tube:** \"bending moment and torque\", \"equivalent twisting/bending moment\", \"axial pull/thrust with bending and torque\", \"thin tube with internal pressure and torque\".\n\n## 3-Minute Steps\n1. **Thin vessel / seams:** Compute $\\sigma_{\\text{all}} = S_u / \\text{FS}$ (or $S_y / \\text{FS}$). For a cylinder, $p_l = 2t\\sigma_{\\text{all}}\\eta_l/D$ (longitudinal seam) and $p_c = 4t\\sigma_{\\text{all}}\\eta_c/D$ (circumferential seam); take the **smaller** pressure. For a sphere, $t = pD/(4\\sigma_{\\text{all}}\\eta)$.\n2. **Vessel strains:** Compute $\\sigma_h = pr/t$ and $\\sigma_L = pr/(2t)$, then $\\varepsilon_h = (\\sigma_h - \\nu\\sigma_L)/E$, $\\varepsilon_L = (\\sigma_L - \\nu\\sigma_h)/E$, $\\delta D = D\\varepsilon_h$, $\\delta L = L\\varepsilon_L$, and $\\delta V/V = 2\\varepsilon_h + \\varepsilon_L$.\n3. **Hydrostatic tank:** Use $p = \\gamma h$ at the **lower edge** of each ring ($\\gamma = 9.81\\text{ kN/m}^3$ for water) and $t = pD/(2\\sigma_{\\text{all}}\\eta)$.\n4. **Eccentric load and kern:** Find $\\sigma_o = P/A$ and $M = Pe$ about the **centroid**, then $\\sigma = \\sigma_o \\pm M/Z$. No tension requires $e \\le Z/A$ ($h/6$ rectangle, $d/8$ solid circle, $(D^2+d^2)/(8D)$ hollow circle); zero-stress line sits at $y_0 = r_g^2/e$.\n5. **Shafts and pressurized tubes:** Combine normal stresses ($P/A \\pm My/I$ or $\\sigma_h, \\sigma_L$) separately from shear ($16T/(\\pi d^3)$ or $T/(2\\pi r^2 t)$), then compute principal stresses and $\\tau_{\\max}$. For $M$ and $T$ alone, $T_e = \\sqrt{M^2 + T^2}$ with $d = \\sqrt[3]{16T_e/(\\pi\\tau_{\\text{all}})}$ and $M_e = \\frac{1}{2}(M + T_e)$ with $d = \\sqrt[3]{32M_e/(\\pi\\sigma_{\\text{all}})}$; take the larger $d$.\n\n## Traps\n- Using absolute pressure instead of **gauge** pressure, or putting the circumferential seam in the hoop formula.\n- Computing hoop strain as $\\sigma_h/E$ without subtracting $\\nu\\sigma_L/E$ (overstates expansion by about 18% for $\\nu = 0.3$).\n- Measuring eccentricity $e$ from the loaded face instead of the section **centroid**, or using the wrong depth $h$ in $Z = bh^2/6$.\n- Adding normal stress and shear stress directly instead of combining them on the stress element.\n- Forgetting $\\sigma_3 = 0$ at the outer surface of a pressurized tube when both $\\sigma_1$ and $\\sigma_2$ are positive (making $\\tau_{\\text{abs}} = \\sigma_1/2$ larger than in-plane $R$).\n- Writing $T_e = M + T$ instead of $\\sqrt{M^2 + T^2}$, or pairing 32 with $T_e$ instead of 16.\n\n## Sanity check\n- A sphere needs half the wall thickness of a cylinder of the same $r$, $p$, and $\\sigma_{\\text{all}}$.\n- At $e = h/2$ (load on one edge of a rectangle), peak stress is $4P/A$; at $e = h/6$, far-edge stress is $0$ and near-edge is $2P/A$.\n- $T_e \\ge M_e \\ge M$ and $T_e \\ge T$; for a 3-4-5 pair ($M=3, T=4$), $T_e = 5$ and $M_e = 4$.\n- For ductile shafts, Tresca always gives a smaller (more conservative) factor of safety than Rankine.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "CLF1",
+          "type": "recall",
+          "ask": "Hoop stress $\\sigma_h$ and longitudinal stress $\\sigma_L$ in a closed thin-walled cylinder, and wall stress $\\sigma_{\\text{sphere}}$ in a thin sphere ($r/t \\ge 10$)",
+          "reveal": "$$\\sigma_h = \\frac{pr}{t} = \\frac{pD}{2t}, \\qquad \\sigma_L = \\frac{pr}{2t} = \\frac{pD}{4t}, \\qquad \\sigma_{\\text{sphere}} = \\frac{pr}{2t} = \\frac{pD}{4t}$$ where $p$ is internal gauge pressure, $r = D/2$ is inside radius, and $t$ is wall thickness."
+        },
+        {
+          "id": "CLF2",
+          "type": "recall",
+          "ask": "In-plane maximum shear stress $\\tau_{\\text{in-plane}}$ and absolute maximum shear stress $\\tau_{\\text{abs}}$ at the outer surface of a closed thin cylinder and a thin sphere",
+          "reveal": "Closed cylinder ($\\sigma_1 = \\sigma_h, \\sigma_2 = \\sigma_L, \\sigma_3 = 0$): $$\\tau_{\\text{in-plane}} = \\frac{\\sigma_h - \\sigma_L}{2} = \\frac{pr}{4t}, \\qquad \\tau_{\\text{abs}} = \\frac{\\sigma_h - 0}{2} = \\frac{pr}{2t}$$ Thin sphere: $\\tau_{\\text{in-plane}} = 0$ and $\\tau_{\\text{abs}} = \\frac{pr}{4t}$."
+        },
+        {
+          "id": "CLF3",
+          "type": "recall",
+          "ask": "Required wall thickness and safe working pressure for a riveted or welded cylinder with longitudinal seam efficiency $\\eta_l$ and circumferential seam efficiency $\\eta_c$ (and a sphere with $\\eta$)",
+          "reveal": "Longitudinal seam (carries $\\sigma_h$): $$t = \\frac{pD}{2\\sigma_{\\text{all}}\\eta_l}, \\quad p = \\frac{2t\\sigma_{\\text{all}}\\eta_l}{D}$$ Circumferential seam (carries $\\sigma_L$): $$t = \\frac{pD}{4\\sigma_{\\text{all}}\\eta_c}, \\quad p = \\frac{4t\\sigma_{\\text{all}}\\eta_c}{D}$$ Sphere: $t = \\frac{pD}{4\\sigma_{\\text{all}}\\eta}$. The smaller working pressure governs."
+        },
+        {
+          "id": "CLF4",
+          "type": "recall",
+          "ask": "Biaxial hoop and longitudinal strains ($\\varepsilon_h, \\varepsilon_L$), diameter/length changes ($\\delta D, \\delta L$), and volumetric strain ($\\delta V/V$) of a closed thin cylinder and thin sphere",
+          "reveal": "Closed cylinder: $$\\varepsilon_h = \\frac{\\sigma_h - \\nu\\sigma_L}{E} = \\frac{pr}{2tE}(2 - \\nu), \\qquad \\varepsilon_L = \\frac{\\sigma_L - \\nu\\sigma_h}{E} = \\frac{pr}{2tE}(1 - 2\\nu)$$ $$\\delta D = D\\varepsilon_h, \\qquad \\delta L = L\\varepsilon_L, \\qquad \\frac{\\delta V}{V} = 2\\varepsilon_h + \\varepsilon_L = \\frac{pr}{2tE}(5 - 4\\nu)$$ Sphere: $\\varepsilon = \\frac{pr}{2tE}(1 - \\nu)$, $\\delta D = D\\varepsilon$, and $\\frac{\\delta V}{V} = 3\\varepsilon$."
+        },
+        {
+          "id": "CLF5",
+          "type": "recall",
+          "ask": "Hydrostatic gauge pressure $p$ and minimum wall thickness $t_{\\min}$ for a ring at depth $h$ in an open-top vertical liquid tank of diameter $D$",
+          "reveal": "$$p = \\gamma h, \\qquad t_{\\min} = \\frac{\\gamma h D}{2\\sigma_{\\text{all}}\\eta}$$ Evaluate $h$ at the lower edge of each ring (for water, $\\gamma = 9.81\\text{ kN/m}^3$ or $62.4\\text{ lb/ft}^3 = 0.433\\text{ psi/ft}$)."
+        },
+        {
+          "id": "CLF6",
+          "type": "recall",
+          "ask": "Lame equations for hoop stress $\\sigma_h$ and radial stress $\\sigma_r$ at radius $r$ in a thick-walled cylinder ($r_i, r_o$) under internal pressure $p_i$ ($p_o = 0$), plus maximum inner hoop stress",
+          "reveal": "$$\\sigma_h = \\frac{p_i r_i^2}{r_o^2 - r_i^2}\\left(1 + \\frac{r_o^2}{r^2}\\right), \\qquad \\sigma_r = \\frac{p_i r_i^2}{r_o^2 - r_i^2}\\left(1 - \\frac{r_o^2}{r^2}\\right)$$ Peak hoop stress occurs at the inner surface ($r = r_i$): $\\sigma_{h,\\max} = p_i\\frac{r_o^2 + r_i^2}{r_o^2 - r_i^2}$ and $\\sigma_r = -p_i$."
+        },
+        {
+          "id": "CLF7",
+          "type": "recall",
+          "ask": "Combined axial and bending stress for an eccentric axial load $P$ at offset $e$ (general section, single-axis rectangle, and biaxial rectangle)",
+          "reveal": "General: $$\\sigma = \\frac{P}{A} \\pm \\frac{Pe\\,c}{I} = \\sigma_o \\pm \\sigma_b$$ Single-axis rectangle (depth $h$ in bending plane): $$\\sigma = \\frac{P}{A}\\left(1 \\pm \\frac{6e}{h}\\right)$$ Biaxial rectangle ($b \\times h$): $$\\sigma = \\frac{P}{A}\\left(1 \\pm \\frac{6e_x}{b} \\pm \\frac{6e_y}{h}\\right)$$"
+        },
+        {
+          "id": "CLF8",
+          "type": "recall",
+          "ask": "Kern (no-tension) limit $e_{\\max}$ for a general section, rectangle, solid circle, hollow circle, and biaxial rectangle, plus neutral-axis distance $y_0$",
+          "reveal": "$$e_{\\max} = \\frac{Z}{A} = \\frac{I}{Ac}$$ Rectangle: $e_{\\max} = h/6$ (middle third). Solid circle: $e_{\\max} = d/8$ (middle fourth). Hollow circle: $e_{\\max} = \\frac{D^2 + d^2}{8D}$. Biaxial rectangle: $\\frac{6e_x}{b} + \\frac{6e_y}{h} \\le 1$. Neutral axis: $y_0 = \\frac{I}{Ae} = \\frac{r_g^2}{e}$ ($\\frac{h^2}{12e}$ for a rectangle)."
+        },
+        {
+          "id": "CLF9",
+          "type": "recall",
+          "ask": "Surface normal stress $\\sigma$ and torsional shear stress $\\tau$ on a solid circular shaft (diameter $d$) and hollow shaft ($d_o, d_i$) under axial load $P$, bending moment $M$, and torque $T$",
+          "reveal": "Solid shaft: $$\\sigma = \\frac{P}{A} \\pm \\frac{32M}{\\pi d^3}, \\qquad \\tau = \\frac{16T}{\\pi d^3}$$ Hollow shaft ($Z = \\frac{\\pi(d_o^4 - d_i^4)}{32 d_o}$): $$\\sigma = \\frac{P}{A} \\pm \\frac{M}{Z}, \\qquad \\tau = \\frac{T}{2Z}$$"
+        },
+        {
+          "id": "CLF10",
+          "type": "recall",
+          "ask": "Principal stresses $\\sigma_{1,2}$ and in-plane maximum shear stress $\\tau_{\\max}$ for (a) one normal stress $\\sigma$ with shear $\\tau$ and (b) general plane stress ($\\sigma_x, \\sigma_y, \\tau_{xy}$)",
+          "reveal": "Single normal stress with shear: $$\\sigma_{1,2} = \\frac{\\sigma}{2} \\pm \\sqrt{\\left(\\frac{\\sigma}{2}\\right)^2 + \\tau^2}, \\qquad \\tau_{\\max} = \\sqrt{\\left(\\frac{\\sigma}{2}\\right)^2 + \\tau^2}$$ General plane stress: $$\\sigma_{1,2} = \\frac{\\sigma_x + \\sigma_y}{2} \\pm \\sqrt{\\left(\\frac{\\sigma_x - \\sigma_y}{2}\\right)^2 + \\tau_{xy}^2}$$"
+        },
+        {
+          "id": "CLF11",
+          "type": "recall",
+          "ask": "Equivalent twisting moment $T_e$, equivalent bending moment $M_e$, and solid/hollow shaft diameter sizing formulas under combined bending $M$ and torque $T$",
+          "reveal": "$$T_e = \\sqrt{M^2 + T^2}, \\qquad M_e = \\frac{1}{2}\\left(M + \\sqrt{M^2 + T^2}\\right) = \\frac{1}{2}(M + T_e)$$ Solid shaft: $d = \\sqrt[3]{\\frac{16T_e}{\\pi\\tau_{\\text{all}}}}$ (shear) and $d = \\sqrt[3]{\\frac{32M_e}{\\pi\\sigma_{\\text{all}}}}$ (normal). For a hollow shaft ($k = d_i/d_o$), divide inside the cube root by $(1 - k^4)$."
+        },
+        {
+          "id": "CLF12",
+          "type": "recall",
+          "ask": "Torsional shear stress in a thin-walled tube of mean radius $r$ and thickness $t$, and the Rankine and Tresca factors of safety from yield strength $\\sigma_y$",
+          "reveal": "Thin-walled tube torsion: $$\\tau = \\frac{T}{2\\pi r^2 t}$$ Factors of safety: $$N_{\\text{Rankine}} = \\frac{\\sigma_y}{\\sigma_1}, \\qquad N_{\\text{Tresca}} = \\frac{\\sigma_y / 2}{\\tau_{\\text{abs}}}$$ where $\\tau_{\\text{abs}} = \\max\\left(\\frac{|\\sigma_1 - \\sigma_2|}{2}, \\frac{|\\sigma_1|}{2}, \\frac{|\\sigma_2|}{2}\\right)$ on a free surface ($\\sigma_3 = 0$)."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "CLP1",
+          "type": "numeric",
+          "vars": {
+            "D": {
+              "min": 800,
+              "max": 2400,
+              "step": 100
+            },
+            "t": {
+              "min": 8,
+              "max": 24,
+              "step": 2
+            },
+            "L": {
+              "min": 2.0,
+              "max": 6.0,
+              "step": 0.5
+            },
+            "p": {
+              "min": 0.8,
+              "max": 3.0,
+              "step": 0.2
+            },
+            "E": {
+              "pick": [
+                200,
+                205,
+                210
+              ]
+            },
+            "nu": {
+              "pick": [
+                0.28,
+                0.3,
+                0.32
+              ]
+            }
+          },
+          "calc": {
+            "r": "D / 2",
+            "sig_h": "p * r / t",
+            "sig_L": "p * r / (2 * t)",
+            "tau_in": "(sig_h - sig_L) / 2",
+            "tau_abs": "sig_h / 2",
+            "eps_h": "(sig_h - nu * sig_L) / (E * 1000)",
+            "eps_L": "(sig_L - nu * sig_h) / (E * 1000)",
+            "dD": "D * eps_h",
+            "dL": "L * 1000 * eps_L"
+          },
+          "ensure": [
+            "r / t >= 10",
+            "sig_h >= 25",
+            "sig_h <= 220"
+          ],
+          "stem": "A closed thin-walled steel cylindrical tank has inside diameter $D = {{D}}$ mm, wall thickness $t = {{t}}$ mm, and length $L = {{L:1}}$ m. It carries internal gauge pressure $p = {{p:1}}$ MPa, with $E = {{E}}$ GPa and $\\nu = {{nu:2}}$.",
+          "parts": [
+            {
+              "ask": "Find the hoop stress $\\sigma_h$ and longitudinal stress $\\sigma_L$ in MPa.",
+              "hint": "Use $r = D/2$, $\\sigma_h = pr/t$, and $\\sigma_L = pr/(2t)$.",
+              "work": "$r = {{r:1}}\\text{ mm}$, $\\sigma_h = ({{p:1}})({{r:1}})/{{t}} = {{sig_h:2}}\\text{ MPa}$, $\\sigma_L = \\sigma_h/2 = {{sig_L:2}}\\text{ MPa}$.",
+              "answers": [
+                {
+                  "label": "sigma_h",
+                  "value": "sig_h",
+                  "unit": "MPa",
+                  "dp": 2
+                },
+                {
+                  "label": "sigma_L",
+                  "value": "sig_L",
+                  "unit": "MPa",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the in-plane maximum shear stress $\\tau_{\\text{in-plane}}$ and absolute maximum shear stress $\\tau_{\\text{abs}}$ at the outer surface in MPa.",
+              "hint": "At the outer surface $\\sigma_3 = 0$, so $\\tau_{\\text{in-plane}} = (\\sigma_h - \\sigma_L)/2$ and $\\tau_{\\text{abs}} = \\sigma_h/2$.",
+              "work": "$\\tau_{\\text{in-plane}} = ({{sig_h:2}} - {{sig_L:2}})/2 = {{tau_in:2}}\\text{ MPa}$; $\\tau_{\\text{abs}} = {{sig_h:2}}/2 = {{tau_abs:2}}\\text{ MPa}$.",
+              "answers": [
+                {
+                  "label": "tau_in",
+                  "value": "tau_in",
+                  "unit": "MPa",
+                  "dp": 2
+                },
+                {
+                  "label": "tau_abs",
+                  "value": "tau_abs",
+                  "unit": "MPa",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the change in diameter $\\delta D$ and change in length $\\delta L$ in mm.",
+              "hint": "Use biaxial Hooke's law: $\\varepsilon_h = (\\sigma_h - \\nu\\sigma_L)/E$, $\\varepsilon_L = (\\sigma_L - \\nu\\sigma_h)/E$, $\\delta D = D\\varepsilon_h$, and $\\delta L = L\\varepsilon_L$.",
+              "work": "$\\delta D = {{D}}\\frac{ {{sig_h:2}} - {{nu:2}}({{sig_L:2}}) }{ {{E}}000 } = {{dD:3}}\\text{ mm}$; $\\delta L = {{L:1}}(1000)\\frac{ {{sig_L:2}} - {{nu:2}}({{sig_h:2}}) }{ {{E}}000 } = {{dL:3}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "dD",
+                  "value": "dD",
+                  "unit": "mm",
+                  "dp": 3
+                },
+                {
+                  "label": "dL",
+                  "value": "dL",
+                  "unit": "mm",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CLP2",
+          "type": "numeric",
+          "vars": {
+            "D": {
+              "min": 1.2,
+              "max": 2.8,
+              "step": 0.2
+            },
+            "t": {
+              "min": 12,
+              "max": 28,
+              "step": 2
+            },
+            "Su": {
+              "pick": [
+                380,
+                400,
+                420,
+                450,
+                480
+              ]
+            },
+            "FS": {
+              "pick": [
+                3.5,
+                4.0,
+                4.5,
+                5.0
+              ]
+            },
+            "eta_l": {
+              "min": 70,
+              "max": 90,
+              "step": 2
+            },
+            "eta_c": {
+              "min": 50,
+              "max": 75,
+              "step": 5
+            }
+          },
+          "calc": {
+            "sig_all": "Su / FS",
+            "p_long": "2 * t * sig_all * (eta_l / 100) / (D * 1000)",
+            "p_circ": "4 * t * sig_all * (eta_c / 100) / (D * 1000)",
+            "p_safe": "min(p_long, p_circ)"
+          },
+          "ensure": [
+            "(D * 500) / t >= 10",
+            "p_safe >= 0.5",
+            "p_safe <= 6.0"
+          ],
+          "stem": "A cylindrical boiler shell of inside diameter $D = {{D:1}}$ m and plate thickness $t = {{t}}$ mm has ultimate tensile strength $S_u = {{Su}}$ MPa and factor of safety $\\text{FS} = {{FS:1}}$. The longitudinal seam efficiency is $\\eta_l = {{eta_l}}\\%$ and the circumferential seam efficiency is $\\eta_c = {{eta_c}}\\%$.",
+          "parts": [
+            {
+              "ask": "Find the working pressure allowed by the longitudinal seam ($p_l$) and by the circumferential seam ($p_c$) in MPa.",
+              "hint": "$\\sigma_{\\text{all}} = S_u/\\text{FS}$, $p_l = 2t\\sigma_{\\text{all}}\\eta_l/D$, and $p_c = 4t\\sigma_{\\text{all}}\\eta_c/D$.",
+              "work": "$\\sigma_{\\text{all}} = {{Su}}/{{FS:1}} = {{sig_all:2}}\\text{ MPa}$; $p_l = \\frac{2({{t}})({{sig_all:2}})({{eta_l}}/100)}{ {{D:1}}(1000) } = {{p_long:2}}\\text{ MPa}$; $p_c = \\frac{4({{t}})({{sig_all:2}})({{eta_c}}/100)}{ {{D:1}}(1000) } = {{p_circ:2}}\\text{ MPa}$.",
+              "answers": [
+                {
+                  "label": "p_l",
+                  "value": "p_long",
+                  "unit": "MPa",
+                  "dp": 2
+                },
+                {
+                  "label": "p_c",
+                  "value": "p_circ",
+                  "unit": "MPa",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "What is the governing safe working pressure $p_{\\text{safe}}$ in MPa?",
+              "hint": "Take the smaller of $p_l$ and $p_c$.",
+              "work": "$p_{\\text{safe}} = \\min({{p_long:2}}, {{p_circ:2}}) = {{p_safe:2}}\\text{ MPa}$.",
+              "answers": [
+                {
+                  "label": "p_safe",
+                  "value": "p_safe",
+                  "unit": "MPa",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CLP3",
+          "type": "numeric",
+          "vars": {
+            "D": {
+              "min": 10,
+              "max": 30,
+              "step": 2
+            },
+            "H": {
+              "min": 6,
+              "max": 20,
+              "step": 1
+            },
+            "n_rings": {
+              "pick": [
+                3,
+                4,
+                5
+              ]
+            },
+            "sig_all": {
+              "pick": [
+                80,
+                90,
+                100,
+                110,
+                120,
+                140
+              ]
+            },
+            "eta": {
+              "pick": [
+                75,
+                80,
+                85,
+                90,
+                100
+              ]
+            }
+          },
+          "calc": {
+            "h_top": "H / n_rings",
+            "p_top": "9.81 * h_top / 1000",
+            "p_bot": "9.81 * H / 1000",
+            "t_top": "p_top * (D * 1000) / (2 * sig_all * (eta / 100))",
+            "t_bot": "p_bot * (D * 1000) / (2 * sig_all * (eta / 100))"
+          },
+          "ensure": [
+            "t_bot >= 3.0",
+            "t_bot <= 50.0",
+            "(D * 500) / t_bot >= 10"
+          ],
+          "stem": "An open-top vertical cylindrical steel tank of diameter $D = {{D}}$ m and total height $H = {{H}}$ m is filled to the brim with water ($\\gamma = 9.81\\text{ kN/m}^3$) and built in ${{n_rings}}$ equal-height rings. The allowable hoop stress is $\\sigma_{\\text{all}} = {{sig_all}}$ MPa and the joint efficiency is $\\eta = {{eta}}\\%$.",
+          "parts": [
+            {
+              "ask": "Find the hydrostatic gauge pressure at the bottom of the tank ($p_{\\text{bot}}$) in MPa.",
+              "hint": "$p = \\gamma H$, with $1\\text{ kPa} = 0.001\\text{ MPa}$.",
+              "work": "$p_{\\text{bot}} = 9.81({{H}})/1000 = {{p_bot:4}}\\text{ MPa}$.",
+              "answers": [
+                {
+                  "label": "p_bot",
+                  "value": "p_bot",
+                  "unit": "MPa",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find the minimum required plate thickness for the top ring ($t_{\\text{top}}$) and the bottom ring ($t_{\\text{bot}}$) in mm.",
+              "hint": "Size each ring at its lower edge: $h_{\\text{top}} = H/n$, $t = pD/(2\\sigma_{\\text{all}}\\eta)$.",
+              "work": "Top ring lower edge $h = {{h_top:2}}\\text{ m}$ gives $t_{\\text{top}} = \\frac{ {{p_top:5}}({{D}}000) }{ 2({{sig_all}})({{eta}}/100) } = {{t_top:2}}\\text{ mm}$; bottom ring ($h = {{H}}\\text{ m}$) gives $t_{\\text{bot}} = {{t_bot:2}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "t_top",
+                  "value": "t_top",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "t_bot",
+                  "value": "t_bot",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CLP4",
+          "type": "numeric",
+          "vars": {
+            "ri": {
+              "min": 30,
+              "max": 80,
+              "step": 5
+            },
+            "t": {
+              "min": 15,
+              "max": 60,
+              "step": 5
+            },
+            "pi_p": {
+              "min": 20,
+              "max": 80,
+              "step": 5
+            }
+          },
+          "calc": {
+            "ro": "ri + t",
+            "sig_h_in": "pi_p * (ro^2 + ri^2) / (ro^2 - ri^2)",
+            "sig_h_out": "2 * pi_p * ri^2 / (ro^2 - ri^2)",
+            "sig_thin": "pi_p * ri / t",
+            "pct_low": "(sig_h_in - sig_thin) / sig_h_in * 100"
+          },
+          "ensure": [
+            "ro >= ri * 1.25",
+            "ro <= ri * 2.5",
+            "ri / t < 10",
+            "sig_h_in <= 300"
+          ],
+          "stem": "A thick-walled hydraulic pipe has inner radius $r_i = {{ri}}$ mm and outer radius $r_o = {{ro}}$ mm, and carries internal gauge pressure $p_i = {{pi_p}}$ MPa (external pressure $p_o = 0$).",
+          "parts": [
+            {
+              "ask": "Using the Lame equations, find the hoop stress at the inner surface ($\\sigma_{h,\\text{in}}$) and at the outer surface ($\\sigma_{h,\\text{out}}$) in MPa.",
+              "hint": "$\\sigma_{h,\\text{in}} = p_i(r_o^2 + r_i^2)/(r_o^2 - r_i^2)$ and $\\sigma_{h,\\text{out}} = 2p_i r_i^2/(r_o^2 - r_i^2)$.",
+              "work": "$\\sigma_{h,\\text{in}} = {{pi_p}}\\frac{ {{ro}}^2 + {{ri}}^2 }{ {{ro}}^2 - {{ri}}^2 } = {{sig_h_in:2}}\\text{ MPa}$; $\\sigma_{h,\\text{out}} = \\frac{ 2({{pi_p}})({{ri}}^2) }{ {{ro}}^2 - {{ri}}^2 } = {{sig_h_out:2}}\\text{ MPa}$.",
+              "answers": [
+                {
+                  "label": "sigma_h_in",
+                  "value": "sig_h_in",
+                  "unit": "MPa",
+                  "dp": 2
+                },
+                {
+                  "label": "sigma_h_out",
+                  "value": "sig_h_out",
+                  "unit": "MPa",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the thin-wall inside-radius estimate $\\sigma_{h,\\text{thin}} = p_i r_i / t$ in MPa and the percentage by which it underestimates $\\sigma_{h,\\text{in}}$.",
+              "hint": "$t = r_o - r_i$ and $\\text{percent low} = (\\sigma_{h,\\text{in}} - \\sigma_{h,\\text{thin}})/\\sigma_{h,\\text{in}} \\times 100\\%$.",
+              "work": "$t = {{t}}\\text{ mm}$, $\\sigma_{h,\\text{thin}} = {{pi_p}}({{ri}})/{{t}} = {{sig_thin:2}}\\text{ MPa}$; error $= ({{sig_h_in:2}} - {{sig_thin:2}})/{{sig_h_in:2}} \\times 100 = {{pct_low:1}}\\%$.",
+              "answers": [
+                {
+                  "label": "sigma_thin",
+                  "value": "sig_thin",
+                  "unit": "MPa",
+                  "dp": 2
+                },
+                {
+                  "label": "pct_low",
+                  "value": "pct_low",
+                  "unit": "%",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CLP5",
+          "type": "numeric",
+          "vars": {
+            "b": {
+              "min": 200,
+              "max": 400,
+              "step": 25
+            },
+            "h": {
+              "min": 240,
+              "max": 540,
+              "step": 20
+            },
+            "P": {
+              "min": 300,
+              "max": 900,
+              "step": 50
+            },
+            "e": {
+              "min": 60,
+              "max": 160,
+              "step": 10
+            }
+          },
+          "calc": {
+            "A": "b * h",
+            "Z": "b * h^2 / 6",
+            "sig_o": "P * 1000 / A",
+            "sig_b": "P * 1000 * e / Z",
+            "sig_near": "sig_o + sig_b",
+            "sig_far": "sig_o - sig_b",
+            "e_max": "h / 6",
+            "y0": "h^2 / (12 * e)"
+          },
+          "ensure": [
+            "e > h / 6 + 5",
+            "e < h / 2 - 20",
+            "sig_near <= 40"
+          ],
+          "stem": "A short rectangular post of width $b = {{b}}$ mm and depth $h = {{h}}$ mm carries a compressive load $P = {{P}}$ kN at eccentricity $e = {{e}}$ mm along the $h$ direction. Take compressive stress as positive and tensile stress as negative.",
+          "parts": [
+            {
+              "ask": "Find the stress at the near edge ($\\sigma_{\\text{near}}$) and at the far edge ($\\sigma_{\\text{far}}$) in MPa.",
+              "hint": "$\\sigma_o = P/A$, $\\sigma_b = Pe/Z$ with $Z = bh^2/6$, $\\sigma_{\\text{near}} = \\sigma_o + \\sigma_b$, and $\\sigma_{\\text{far}} = \\sigma_o - \\sigma_b$.",
+              "work": "$\\sigma_o = {{P}}000/({{b}}\\times{{h}}) = {{sig_o:2}}\\text{ MPa}$; $\\sigma_b = \\sigma_o(6\\times{{e}}/{{h}}) = {{sig_b:2}}\\text{ MPa}$; $\\sigma_{\\text{near}} = {{sig_near:2}}\\text{ MPa}$, $\\sigma_{\\text{far}} = {{sig_far:2}}\\text{ MPa}$.",
+              "answers": [
+                {
+                  "label": "sigma_near",
+                  "value": "sig_near",
+                  "unit": "MPa",
+                  "dp": 2
+                },
+                {
+                  "label": "sigma_far",
+                  "value": "sig_far",
+                  "unit": "MPa",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the maximum eccentricity that avoids tension ($e_{\\max}$) and the distance of the zero-stress line from the centroid ($y_0$) in mm.",
+              "hint": "For a rectangle, $e_{\\max} = h/6$ and $y_0 = h^2/(12e)$.",
+              "work": "$e_{\\max} = {{h}}/6 = {{e_max:1}}\\text{ mm}$; $y_0 = {{h}}^2/(12\\times{{e}}) = {{y0:1}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "e_max",
+                  "value": "e_max",
+                  "unit": "mm",
+                  "dp": 1
+                },
+                {
+                  "label": "y0",
+                  "value": "y0",
+                  "unit": "mm",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CLP6",
+          "type": "numeric",
+          "vars": {
+            "d": {
+              "min": 16,
+              "max": 48,
+              "step": 2
+            },
+            "P": {
+              "min": 4,
+              "max": 30,
+              "step": 1
+            },
+            "M": {
+              "min": 50,
+              "max": 600,
+              "step": 25
+            },
+            "T": {
+              "min": 40,
+              "max": 500,
+              "step": 20
+            },
+            "Sy": {
+              "pick": [
+                250,
+                300,
+                350,
+                400,
+                450
+              ]
+            }
+          },
+          "calc": {
+            "A": "pi * d^2 / 4",
+            "sig_o": "P * 1000 / A",
+            "sig_b": "32 * M * 1000 / (pi * d^3)",
+            "sig": "sig_o + sig_b",
+            "tau": "16 * T * 1000 / (pi * d^3)",
+            "tau_max": "0.5 * sqrt(sig^2 + 4 * tau^2)",
+            "sig_1": "sig / 2 + tau_max",
+            "N_rankine": "Sy / sig_1",
+            "N_tresca": "(Sy / 2) / tau_max"
+          },
+          "ensure": [
+            "N_tresca >= 1.1",
+            "N_tresca <= 5.0",
+            "sig_1 < Sy"
+          ],
+          "stem": "A solid circular shaft of diameter $d = {{d}}$ mm carries an axial tensile load $P = {{P}}$ kN, a bending moment $M = {{M}}$ N$\\cdot$m, and a steady torque $T = {{T}}$ N$\\cdot$m. The material yield strength is $\\sigma_y = {{Sy}}$ MPa.",
+          "parts": [
+            {
+              "ask": "At the critical tension point on the shaft surface, find the combined normal stress $\\sigma$ and torsional shear stress $\\tau$ in MPa.",
+              "hint": "$\\sigma = P/A + 32M/(\\pi d^3)$ and $\\tau = 16T/(\\pi d^3)$ (convert $P$ to N and $M, T$ to N$\\cdot$mm).",
+              "work": "$\\sigma_o = {{sig_o:2}}\\text{ MPa}$, $\\sigma_b = {{sig_b:2}}\\text{ MPa}$, $\\sigma = {{sig:2}}\\text{ MPa}$; $\\tau = {{tau:2}}\\text{ MPa}$.",
+              "answers": [
+                {
+                  "label": "sigma",
+                  "value": "sig",
+                  "unit": "MPa",
+                  "dp": 2
+                },
+                {
+                  "label": "tau",
+                  "value": "tau",
+                  "unit": "MPa",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the maximum principal stress $\\sigma_1$ and maximum shear stress $\\tau_{\\max}$ in MPa.",
+              "hint": "$\\tau_{\\max} = \\frac{1}{2}\\sqrt{\\sigma^2 + 4\\tau^2}$ and $\\sigma_1 = \\sigma/2 + \\tau_{\\max}$.",
+              "work": "$\\tau_{\\max} = \\frac{1}{2}\\sqrt{ {{sig:2}}^2 + 4({{tau:2}})^2 } = {{tau_max:1}}\\text{ MPa}$; $\\sigma_1 = {{sig:2}}/2 + {{tau_max:1}} = {{sig_1:1}}\\text{ MPa}$.",
+              "answers": [
+                {
+                  "label": "sigma_1",
+                  "value": "sig_1",
+                  "unit": "MPa",
+                  "dp": 1
+                },
+                {
+                  "label": "tau_max",
+                  "value": "tau_max",
+                  "unit": "MPa",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the factor of safety by the maximum normal stress theory ($N_{\\text{Rankine}}$) and by the maximum shear stress theory ($N_{\\text{Tresca}}$).",
+              "hint": "$N_{\\text{Rankine}} = \\sigma_y / \\sigma_1$ and $N_{\\text{Tresca}} = (\\sigma_y / 2) / \\tau_{\\max}$.",
+              "work": "$N_{\\text{Rankine}} = {{Sy}}/{{sig_1:1}} = {{N_rankine:2}}$; $N_{\\text{Tresca}} = ({{Sy}}/2)/{{tau_max:1}} = {{N_tresca:2}}$.",
+              "answers": [
+                {
+                  "label": "N_Rankine",
+                  "value": "N_rankine",
+                  "unit": "",
+                  "dp": 2
+                },
+                {
+                  "label": "N_Tresca",
+                  "value": "N_tresca",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CLP7",
+          "type": "numeric",
+          "vars": {
+            "M": {
+              "min": 0.8,
+              "max": 3.6,
+              "step": 0.2
+            },
+            "T": {
+              "min": 1.0,
+              "max": 4.4,
+              "step": 0.2
+            },
+            "tau_all": {
+              "pick": [
+                45,
+                50,
+                55,
+                60,
+                65,
+                70
+              ]
+            },
+            "sig_all": {
+              "pick": [
+                80,
+                90,
+                100,
+                110,
+                120
+              ]
+            }
+          },
+          "calc": {
+            "Te": "sqrt(M^2 + T^2)",
+            "Me": "0.5 * (M + Te)",
+            "d_shear": "(16 * Te * 1000000 / (pi * tau_all))^(1/3)",
+            "d_norm": "(32 * Me * 1000000 / (pi * sig_all))^(1/3)",
+            "d_gov": "max(d_shear, d_norm)"
+          },
+          "ensure": [
+            "d_gov >= 35",
+            "d_gov <= 120"
+          ],
+          "stem": "A solid circular shaft carries a bending moment $M = {{M:1}}$ kN$\\cdot$m and a torque $T = {{T:1}}$ kN$\\cdot$m. The allowable stresses are $\\tau_{\\text{all}} = {{tau_all}}$ MPa in shear and $\\sigma_{\\text{all}} = {{sig_all}}$ MPa in tension.",
+          "parts": [
+            {
+              "ask": "Find the equivalent twisting moment $T_e$ and equivalent bending moment $M_e$ in kN$\\cdot$m.",
+              "hint": "$T_e = \\sqrt{M^2 + T^2}$ and $M_e = \\frac{1}{2}(M + T_e)$.",
+              "work": "$T_e = \\sqrt{ {{M:1}}^2 + {{T:1}}^2 } = {{Te:2}}\\text{ kN}\\cdot\\text{m}$; $M_e = \\frac{1}{2}({{M:1}} + {{Te:2}}) = {{Me:2}}\\text{ kN}\\cdot\\text{m}$.",
+              "answers": [
+                {
+                  "label": "T_e",
+                  "value": "Te",
+                  "unit": "kN*m",
+                  "dp": 2
+                },
+                {
+                  "label": "M_e",
+                  "value": "Me",
+                  "unit": "kN*m",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the required shaft diameter by shear ($d_{\\text{shear}}$), by normal stress ($d_{\\text{norm}}$), and the governing minimum diameter ($d_{\\text{gov}}$) in mm.",
+              "hint": "$d_{\\text{shear}} = \\sqrt[3]{16T_e/(\\pi\\tau_{\\text{all}})}$ and $d_{\\text{norm}} = \\sqrt[3]{32M_e/(\\pi\\sigma_{\\text{all}})}$, with moments in N$\\cdot$mm; take the larger diameter.",
+              "work": "$d_{\\text{shear}} = \\sqrt[3]{\\frac{16({{Te:2}}\\times 10^6)}{\\pi({{tau_all}})}} = {{d_shear:1}}\\text{ mm}$; $d_{\\text{norm}} = \\sqrt[3]{\\frac{32({{Me:2}}\\times 10^6)}{\\pi({{sig_all}})}} = {{d_norm:1}}\\text{ mm}$; $d_{\\text{gov}} = {{d_gov:1}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "d_shear",
+                  "value": "d_shear",
+                  "unit": "mm",
+                  "dp": 1
+                },
+                {
+                  "label": "d_norm",
+                  "value": "d_norm",
+                  "unit": "mm",
+                  "dp": 1
+                },
+                {
+                  "label": "d_gov",
+                  "value": "d_gov",
+                  "unit": "mm",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CLP8",
+          "type": "numeric",
+          "vars": {
+            "r": {
+              "min": 40,
+              "max": 100,
+              "step": 5
+            },
+            "t": {
+              "min": 2.0,
+              "max": 6.0,
+              "step": 0.5
+            },
+            "p": {
+              "min": 1.2,
+              "max": 4.0,
+              "step": 0.2
+            },
+            "T": {
+              "min": 0.8,
+              "max": 4.0,
+              "step": 0.2
+            },
+            "Sy": {
+              "pick": [
+                200,
+                240,
+                250,
+                280,
+                300
+              ]
+            }
+          },
+          "calc": {
+            "sig_h": "p * r / t",
+            "sig_L": "p * r / (2 * t)",
+            "tau": "T * 1000000 / (2 * pi * r^2 * t)",
+            "sig_avg": "(sig_h + sig_L) / 2",
+            "R": "sqrt(((sig_h - sig_L) / 2)^2 + tau^2)",
+            "sig_1": "sig_avg + R",
+            "sig_2": "sig_avg - R",
+            "tau_abs": "sig_1 / 2",
+            "N_tresca": "(Sy / 2) / tau_abs"
+          },
+          "ensure": [
+            "r / t >= 10",
+            "sig_2 >= 1.0",
+            "N_tresca >= 1.2",
+            "N_tresca <= 6.0"
+          ],
+          "stem": "A closed thin-walled steel tube of mean radius $r = {{r}}$ mm and wall thickness $t = {{t:1}}$ mm carries internal gauge pressure $p = {{p:1}}$ MPa and torque $T = {{T:1}}$ kN$\\cdot$m. The yield strength is $\\sigma_y = {{Sy}}$ MPa.",
+          "parts": [
+            {
+              "ask": "Find the in-plane principal stresses $\\sigma_1$ and $\\sigma_2$ at the outer surface in MPa.",
+              "hint": "Compute $\\sigma_h = pr/t$, $\\sigma_L = pr/(2t)$, and $\\tau = T/(2\\pi r^2 t)$, then $\\sigma_{1,2} = \\frac{\\sigma_h + \\sigma_L}{2} \\pm \\sqrt{(\\frac{\\sigma_h - \\sigma_L}{2})^2 + \\tau^2}$.",
+              "work": "$\\sigma_h = {{sig_h:2}}\\text{ MPa}$, $\\sigma_L = {{sig_L:2}}\\text{ MPa}$, $\\tau = {{tau:2}}\\text{ MPa}$; $\\sigma_{\\text{avg}} = {{sig_avg:2}}$, $R = {{R:2}}$, so $\\sigma_1 = {{sig_1:2}}\\text{ MPa}$ and $\\sigma_2 = {{sig_2:2}}\\text{ MPa}$.",
+              "answers": [
+                {
+                  "label": "sigma_1",
+                  "value": "sig_1",
+                  "unit": "MPa",
+                  "dp": 2
+                },
+                {
+                  "label": "sigma_2",
+                  "value": "sig_2",
+                  "unit": "MPa",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the absolute maximum shear stress $\\tau_{\\text{abs}}$ in MPa and the factor of safety $N_{\\text{Tresca}}$ by the maximum shear stress theory.",
+              "hint": "Because $\\sigma_1 > \\sigma_2 > 0 = \\sigma_3$ at the outer surface, $\\tau_{\\text{abs}} = (\\sigma_1 - 0)/2$ and $N_{\\text{Tresca}} = (\\sigma_y/2)/\\tau_{\\text{abs}}$.",
+              "work": "$\\tau_{\\text{abs}} = {{sig_1:2}}/2 = {{tau_abs:2}}\\text{ MPa}$; $N_{\\text{Tresca}} = ({{Sy}}/2)/{{tau_abs:2}} = {{N_tresca:2}}$.",
+              "answers": [
+                {
+                  "label": "tau_abs",
+                  "value": "tau_abs",
+                  "unit": "MPa",
+                  "dp": 2
+                },
+                {
+                  "label": "N_Tresca",
+                  "value": "N_tresca",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "CLT1",
+          "type": "recall",
+          "ask": "Superposition (of stresses)",
+          "reveal": "For a linear elastic member undergoing small deformations, the total stress at a point equals the algebraic sum of the stresses caused by each load acting alone. Normal stresses add to normal stresses, and shear stresses add to shear stresses on the same face."
+        },
+        {
+          "id": "CLT2",
+          "type": "recall",
+          "ask": "Thin-walled pressure vessel",
+          "reveal": "A closed pressurized shell with $r/t \\ge 10$ (inside radius $r$, wall thickness $t$). Wall stress is treated as uniform through the thickness, radial stress ($-p$ inside to $0$ outside) is neglected, and $p$ is always gauge pressure."
+        },
+        {
+          "id": "CLT3",
+          "type": "recall",
+          "ask": "Hoop (circumferential or tangential) stress ($\\sigma_h$)",
+          "reveal": "The tensile normal stress acting around the circumference of a pressurized cylinder across a longitudinal cut, given by $\\sigma_h = pr/t$. It is twice the longitudinal stress and governs wall thickness."
+        },
+        {
+          "id": "CLT4",
+          "type": "recall",
+          "ask": "Longitudinal (axial) stress ($\\sigma_L$)",
+          "reveal": "The tensile normal stress acting along the axis of a closed pressurized cylinder across a transverse cut, given by $\\sigma_L = pr/(2t)$. It is zero in open-ended vessels or base-supported liquid tanks."
+        },
+        {
+          "id": "CLT5",
+          "type": "recall",
+          "ask": "Joint (seam) efficiency ($\\eta$)",
+          "reveal": "The ratio of the strength of a riveted or welded seam to the strength of the solid plate. Longitudinal seams carry $\\sigma_h$ ($\\eta_l$) while circumferential seams carry $\\sigma_L$ ($\\eta_c$)."
+        },
+        {
+          "id": "CLT6",
+          "type": "recall",
+          "ask": "Thick-walled (Lame) cylinder",
+          "reveal": "A pressurized cylinder with $r/t < 10$, where stress varies through the wall thickness. Hoop stress peaks at the inner surface, radial stress is compressive ($-p_i$ inside to $0$ outside), and $\\sigma_h + \\sigma_r$ is constant across the wall."
+        },
+        {
+          "id": "CLT7",
+          "type": "recall",
+          "ask": "Eccentric axial load and eccentricity ($e$)",
+          "reveal": "An axial force $P$ parallel to a member's longitudinal axis whose line of action is offset by distance $e$ from the centroidal axis. It is statically equivalent to a centred axial load $P$ plus a bending moment $M = Pe$."
+        },
+        {
+          "id": "CLT8",
+          "type": "recall",
+          "ask": "Kern (core) of a cross-section",
+          "reveal": "The central zone of a cross-section ($e \\le Z/A$) within which a compressive axial load produces no tensile stress anywhere in the section (a rhombus of semi-diagonals $b/6, h/6$ for a rectangle, or a circle of radius $d/8$ for a solid circle)."
+        },
+        {
+          "id": "CLT9",
+          "type": "recall",
+          "ask": "Equivalent twisting moment ($T_e$)",
+          "reveal": "The single torque $T_e = \\sqrt{M^2 + T^2}$ that alone produces the same maximum shear stress in a circular shaft as combined bending moment $M$ and torque $T$. Used with the Tresca (Guest) criterion for ductile shafts."
+        },
+        {
+          "id": "CLT10",
+          "type": "recall",
+          "ask": "Equivalent bending moment ($M_e$)",
+          "reveal": "The single bending moment $M_e = \\frac{1}{2}(M + \\sqrt{M^2 + T^2})$ that alone produces the same maximum normal stress in a circular shaft as combined bending moment $M$ and torque $T$. Used with the Rankine criterion for brittle shafts."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "CLC1",
+          "type": "recall",
+          "ask": "Why does a closed thin cylindrical vessel fail first by splitting along a longitudinal line, and why does a sphere need half the wall thickness of a cylinder of the same radius and pressure?",
+          "reveal": "In a closed cylinder, hoop stress ($\\sigma_h = pr/t$) acts across a longitudinal cut and is twice the longitudinal stress ($\\sigma_L = pr/(2t)$), so the cylinder splits longitudinally first. A sphere carries $\\sigma = pr/(2t)$ in every direction, half the cylinder's peak stress, so it needs half the wall thickness."
+        },
+        {
+          "id": "CLC2",
+          "type": "recall",
+          "ask": "Why is the longitudinal seam of a boiler shell built stronger than the circumferential seam, and how do you decide which seam governs safe working pressure?",
+          "reveal": "The longitudinal seam resists the hoop stress ($pr/t$), which is twice the longitudinal stress ($pr/(2t)$) carried by the circumferential seam. Always compute both $p_l = 2t\\sigma_{\\text{all}}\\eta_l/D$ and $p_c = 4t\\sigma_{\\text{all}}\\eta_c/D$, and take the smaller pressure."
+        },
+        {
+          "id": "CLC3",
+          "type": "recall",
+          "ask": "Why is the hoop strain in a closed thin cylinder NOT $\\sigma_h/E$, and how does that shortcut affect the calculated diameter change?",
+          "reveal": "The wall is in biaxial tension, so the longitudinal stress contracts the circumference through Poisson's ratio: $\\varepsilon_h = (\\sigma_h - \\nu\\sigma_L)/E$. For $\\nu = 0.3$, $\\varepsilon_h = 0.85\\,\\sigma_h/E$, so omitting $-\\nu\\sigma_L/E$ overstates radial expansion by about 18%."
+        },
+        {
+          "id": "CLC4",
+          "type": "recall",
+          "ask": "Give two situations where the longitudinal stress $\\sigma_L$ in a thin cylindrical shell is zero.",
+          "reveal": "An open-ended cylinder (or one where the end pressure force is carried externally by a piston rod or tie rods) and an open-top vertical liquid storage tank supported on its base both have $\\sigma_L = 0$."
+        },
+        {
+          "id": "CLC5",
+          "type": "recall",
+          "ask": "Why does the thin-wall formula $pr_i/t$ become unsafe when $r/t < 10$, and where does the peak stress occur in a thick-walled cylinder?",
+          "reveal": "Below $r/t = 10$, hoop stress is no longer uniform and radial compression ($-p_i$ at the inner wall) is non-negligible. The Lame equations show that hoop stress peaks at the inner surface, and $pr_i/t$ underestimates that peak by more than 5% (up to 40% at $r_o/r_i = 2$)."
+        },
+        {
+          "id": "CLC6",
+          "type": "recall",
+          "ask": "For a short rectangular column under an eccentric compressive load, what happens when $e > h/6$, and where does the neutral (zero-stress) axis sit?",
+          "reveal": "Once $e > h/6$ (outside the kern), bending stress exceeds direct compression and tension develops on the far edge. The zero-stress line moves inside the section at distance $y_0 = h^2/(12e)$ from the centroid on the side away from the load."
+        },
+        {
+          "id": "CLC7",
+          "type": "recall",
+          "ask": "Why can normal stress $\\sigma$ and torsional shear stress $\\tau$ on a shaft surface never be added directly, and why does transverse shear $V$ rarely govern a slender shaft?",
+          "reveal": "Normal and shear stresses are orthogonal components on a stress element and must be combined via $\\tau_{\\max} = \\sqrt{(\\sigma/2)^2 + \\tau^2}$. Transverse shear $V$ peaks at the neutral axis where bending stress is zero, and is zero at the outer fibres where bending stress peaks."
+        },
+        {
+          "id": "CLC8",
+          "type": "recall",
+          "ask": "In a closed thin-walled tube carrying internal pressure and torque where both in-plane principal stresses are positive ($\\sigma_1 > \\sigma_2 > 0$), why can in-plane shear $R = (\\sigma_1 - \\sigma_2)/2$ underestimate the Tresca shear stress?",
+          "reveal": "At the outer surface, the radial principal stress is $\\sigma_3 = 0$. Ranking all three principal stresses ($\\sigma_1 > \\sigma_2 > 0$) gives an absolute maximum shear stress of $\\tau_{\\text{abs}} = (\\sigma_1 - 0)/2 = \\sigma_1/2$, which is strictly larger than the in-plane value $(\\sigma_1 - \\sigma_2)/2$."
+        }
+      ]
+    }
+  ]
+}

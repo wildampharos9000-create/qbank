@@ -1,0 +1,782 @@
+{
+  "id": "def-stress-and-strain-transformation",
+  "title": "Stress and Strain Transformation",
+  "lesson": "Stress and Strain Transformation",
+  "subject": "Mechanics of Deformable Bodies",
+  "reviewer": "Stress and Strain Transformation - Reviewer",
+  "solvingGuide": "## Spot it\n- Inclined plane: \"normal and shear stress on an oblique plane\", \"plane at $\\theta$ to the cross-section\".\n- Principal stresses and Mohr's circle: \"principal stresses\", \"maximum shear stress\", \"radius of Mohr's circle\", shaft under bending and torque.\n- Absolute shear: three principal stresses given, or thin-walled cylinder / same-sign plane stress.\n- Shaft equivalent moments: \"equivalent twisting moment\", \"equivalent bending moment\", shaft carrying $M$ and $T$.\n- Strain rosettes: readings at $0^\\circ, 45^\\circ, 90^\\circ$ (rectangular) or $0^\\circ, 60^\\circ, 120^\\circ$ (delta) in microstrain.\n- Failure theories: \"factor of safety against yielding\", Rankine, Guest/Tresca, von Mises, or sizing a bolt/shaft.\n\n## 3-Minute Steps\n1. **Inclined plane:** Axial bar uses $\\sigma = P/A$, $\\sigma_\\theta = \\sigma\\cos^2\\theta$, $\\tau_\\theta = (\\sigma/2)\\sin 2\\theta$. General state uses $C = (\\sigma_x+\\sigma_y)/2$, $D = (\\sigma_x-\\sigma_y)/2$, $\\sigma_{x'} = C + D\\cos 2\\theta + \\tau_{xy}\\sin 2\\theta$, and $\\tau_{x'y'} = -D\\sin 2\\theta + \\tau_{xy}\\cos 2\\theta$.\n2. **Principal stresses and Mohr's circle:** Compute $C = (\\sigma_x+\\sigma_y)/2$, $D = (\\sigma_x-\\sigma_y)/2$, $R = \\sqrt{D^2 + \\tau_{xy}^2}$. Then $\\sigma_1 = C+R$, $\\sigma_2 = C-R$, $\\tau_{\\max,\\text{in-plane}} = R$, and $\\tan 2\\theta_p = 2\\tau_{xy}/(\\sigma_x-\\sigma_y)$.\n3. **Absolute maximum shear:** Rank $(\\sigma_1, \\sigma_2, 0)$ algebraically (include zero for plane stress) and compute $\\tau_{\\text{abs}} = (\\sigma_{\\max}-\\sigma_{\\min})/2$.\n4. **Strain and rosettes:** Reduce rosette readings to $(\\varepsilon_x, \\varepsilon_y, \\gamma_{xy})$, use $\\gamma_{xy}/2$ on the strain circle, then convert to plane-stress values with $\\sigma_x = \\frac{E}{1-\\nu^2}(\\varepsilon_x + \\nu\\varepsilon_y)$ and $\\tau_{xy} = G\\gamma_{xy}$.\n5. **Failure theories and shaft moments:** Match brittle to Rankine ($S_u/N$), ductile to Tresca ($S_y/N = \\sigma_{\\max}-\\sigma_{\\min}$) or von Mises ($\\sigma_{\\text{vm}} = \\sqrt{\\sigma_1^2 - \\sigma_1\\sigma_2 + \\sigma_2^2}$). For shafts under $M$ and $T$: $T_e = \\sqrt{M^2+T^2}$ with $16T_e/(\\pi d^3)$ and $M_e = \\frac{1}{2}(M+T_e)$ with $32M_e/(\\pi d^3)$.\n\n## Traps\n- Using $\\theta$ instead of $2\\theta$ in transformation formulas and Mohr's circle.\n- Forgetting $\\sigma_3 = 0$ in plane stress when computing $\\tau_{\\text{abs}}$ or Tresca for same-sign principal stresses.\n- Forgetting to halve engineering shear strain ($\\gamma_{xy}/2$) on Mohr's circle for strain.\n- Using $\\sigma_x = E\\varepsilon_x$ instead of $\\frac{E}{1-\\nu^2}(\\varepsilon_x + \\nu\\varepsilon_y)$ on a biaxially stressed free surface.\n- Dropping the factor $\\frac{1}{2}$ in $M_e = \\frac{1}{2}(M+T_e)$, or pairing $T_e$ with 32 instead of 16.\n- Writing $-2\\sigma_1\\sigma_2$ in von Mises (that gives Tresca; von Mises has $-\\sigma_1\\sigma_2$).\n\n## Sanity check\n- Invariant check: $\\sigma_{x'} + \\sigma_{y'} = \\sigma_x + \\sigma_y = \\sigma_1 + \\sigma_2$, and $\\sigma_1\\sigma_2 = \\sigma_x\\sigma_y - \\tau_{xy}^2$.\n- $\\tau_{\\text{abs}} \\ge \\tau_{\\max,\\text{in-plane}}$ always.\n- $N_{\\text{Tresca}} \\le N_{\\text{von Mises}} \\le 1.155\\,N_{\\text{Tresca}}$.\n- $T_e \\ge \\max(M, T)$ and $M \\le M_e \\le T_e$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "SSTF1",
+          "type": "recall",
+          "ask": "Plane-stress transformation equations for $\\sigma_{x'}$, $\\tau_{x'y'}$, and $\\sigma_{y'}$ on a plane rotated counterclockwise by $\\theta$",
+          "reveal": "$$\\sigma_{x'} = \\frac{\\sigma_x+\\sigma_y}{2} + \\frac{\\sigma_x-\\sigma_y}{2}\\cos 2\\theta + \\tau_{xy}\\sin 2\\theta$$ $$\\tau_{x'y'} = -\\frac{\\sigma_x-\\sigma_y}{2}\\sin 2\\theta + \\tau_{xy}\\cos 2\\theta$$ and $\\sigma_{y'} = \\sigma_x + \\sigma_y - \\sigma_{x'}$."
+        },
+        {
+          "id": "SSTF2",
+          "type": "recall",
+          "ask": "Normal stress $\\sigma_\\theta$ and shear stress $\\tau_\\theta$ on an inclined plane of an axial bar (normal at angle $\\theta$ to the bar axis)",
+          "reveal": "$$\\sigma_\\theta = \\sigma\\cos^2\\theta, \\qquad \\tau_\\theta = \\frac{\\sigma}{2}\\sin 2\\theta$$ where $\\sigma = P/A$ and $\\tau_{\\max} = \\sigma/2$ at $\\theta = 45^\\circ$."
+        },
+        {
+          "id": "SSTF3",
+          "type": "recall",
+          "ask": "In-plane principal stresses $\\sigma_1, \\sigma_2$ and Mohr's circle centre $C$ and radius $R$",
+          "reveal": "$$\\sigma_{1,2} = C \\pm R = \\frac{\\sigma_x+\\sigma_y}{2} \\pm \\sqrt{\\left(\\frac{\\sigma_x-\\sigma_y}{2}\\right)^2 + \\tau_{xy}^2}$$ with $C = \\frac{\\sigma_x+\\sigma_y}{2}$ and $R = \\sqrt{\\left(\\frac{\\sigma_x-\\sigma_y}{2}\\right)^2 + \\tau_{xy}^2}$."
+        },
+        {
+          "id": "SSTF4",
+          "type": "recall",
+          "ask": "Principal plane orientation ($\\tan 2\\theta_p$) and maximum in-plane shear stress ($\\tau_{\\max}$)",
+          "reveal": "$$\\tan 2\\theta_p = \\frac{2\\tau_{xy}}{\\sigma_x-\\sigma_y}, \\qquad \\tau_{\\max} = R = \\frac{\\sigma_1-\\sigma_2}{2}$$ occurring on planes at $\\theta_s = \\theta_p \\pm 45^\\circ$ with normal stress $\\sigma_{\\text{avg}} = (\\sigma_x+\\sigma_y)/2$."
+        },
+        {
+          "id": "SSTF5",
+          "type": "recall",
+          "ask": "Absolute maximum shear stress $\\tau_{\\text{abs}}$ for a 3D or plane-stress state",
+          "reveal": "$$\\tau_{\\text{abs}} = \\frac{\\sigma_{\\max}-\\sigma_{\\min}}{2}$$ using all three signed principal stresses (including $\\sigma_3 = 0$ for plane stress)."
+        },
+        {
+          "id": "SSTF6",
+          "type": "recall",
+          "ask": "Plane-strain transformation for $\\varepsilon_{x'}$ and $\\gamma_{x'y'}/2$, plus principal strains $\\varepsilon_{1,2}$ and $\\gamma_{\\max}$",
+          "reveal": "$$\\varepsilon_{x'} = \\frac{\\varepsilon_x+\\varepsilon_y}{2} + \\frac{\\varepsilon_x-\\varepsilon_y}{2}\\cos 2\\theta + \\frac{\\gamma_{xy}}{2}\\sin 2\\theta$$ $$\\varepsilon_{1,2} = \\frac{\\varepsilon_x+\\varepsilon_y}{2} \\pm \\sqrt{\\left(\\frac{\\varepsilon_x-\\varepsilon_y}{2}\\right)^2 + \\left(\\frac{\\gamma_{xy}}{2}\\right)^2}$$ and $\\gamma_{\\max} = 2R = \\varepsilon_1 - \\varepsilon_2$."
+        },
+        {
+          "id": "SSTF7",
+          "type": "recall",
+          "ask": "Generalized Hooke's law in plane stress (strains from stresses, out-of-plane strain $\\varepsilon_z$, and inverse stresses from strains)",
+          "reveal": "$$\\varepsilon_x = \\frac{\\sigma_x-\\nu\\sigma_y}{E}, \\quad \\varepsilon_z = -\\frac{\\nu}{E}(\\sigma_x+\\sigma_y), \\quad \\gamma_{xy} = \\frac{\\tau_{xy}}{G}$$ Inverse: $$\\sigma_x = \\frac{E}{1-\\nu^2}(\\varepsilon_x+\\nu\\varepsilon_y), \\quad \\sigma_y = \\frac{E}{1-\\nu^2}(\\varepsilon_y+\\nu\\varepsilon_x), \\quad G = \\frac{E}{2(1+\\nu)}$$."
+        },
+        {
+          "id": "SSTF8",
+          "type": "recall",
+          "ask": "Rectangular ($45^\\circ$) strain rosette reduction formulas for $\\varepsilon_x$, $\\varepsilon_y$, and $\\gamma_{xy}$ from gages $a(0^\\circ), b(45^\\circ), c(90^\\circ)$",
+          "reveal": "$$\\varepsilon_x = \\varepsilon_a, \\qquad \\varepsilon_y = \\varepsilon_c, \\qquad \\gamma_{xy} = 2\\varepsilon_b - \\varepsilon_a - \\varepsilon_c$$."
+        },
+        {
+          "id": "SSTF9",
+          "type": "recall",
+          "ask": "Delta ($60^\\circ$) strain rosette reduction formulas for $\\varepsilon_x$, $\\varepsilon_y$, and $\\gamma_{xy}$ from gages $a(0^\\circ), b(60^\\circ), c(120^\\circ)$",
+          "reveal": "$$\\varepsilon_x = \\varepsilon_a, \\qquad \\varepsilon_y = \\frac{2(\\varepsilon_b+\\varepsilon_c)-\\varepsilon_a}{3}, \\qquad \\gamma_{xy} = \\frac{2(\\varepsilon_b-\\varepsilon_c)}{\\sqrt{3}}$$."
+        },
+        {
+          "id": "SSTF10",
+          "type": "recall",
+          "ask": "Maximum normal stress (Rankine) and maximum shear stress (Tresca / Guest) failure criteria",
+          "reveal": "Rankine: $\\sigma_1 = S_u/N$ (brittle) or $S_y/N$. Tresca (ductile): $\\sigma_{\\max}-\\sigma_{\\min} = S_y/N$ (equivalently $\\tau_{\\text{abs}} = S_y/(2N)$, with $\\sigma_3 = 0$ included)."
+        },
+        {
+          "id": "SSTF11",
+          "type": "recall",
+          "ask": "Maximum distortion energy (von Mises) criterion in principal stresses and in $(\\sigma_x, \\sigma_y, \\tau_{xy})$",
+          "reveal": "$$\\sigma_{\\text{vm}} = \\sqrt{\\sigma_1^2 - \\sigma_1\\sigma_2 + \\sigma_2^2} = \\sqrt{\\sigma_x^2 - \\sigma_x\\sigma_y + \\sigma_y^2 + 3\\tau_{xy}^2} = \\frac{S_y}{N}$$ For shaft bending and torsion ($\\sigma_y=0$): $\\sqrt{\\sigma^2 + 3\\tau^2} = S_y/N$."
+        },
+        {
+          "id": "SSTF12",
+          "type": "recall",
+          "ask": "Equivalent twisting moment $T_e$, equivalent bending moment $M_e$, and von Mises equivalent moment $M_{\\text{vm}}$ for a shaft under $M$ and $T$",
+          "reveal": "$$T_e = \\sqrt{M^2+T^2} \\quad \\left(\\tau_{\\max} = \\frac{16T_e}{\\pi d^3}\\right), \\qquad M_e = \\frac{1}{2}(M+T_e) \\quad \\left(\\sigma_1 = \\frac{32M_e}{\\pi d^3}\\right)$$ and $M_{\\text{vm}} = \\sqrt{M^2 + \\frac{3}{4}T^2}$ with $\\sigma_{\\text{vm}} = \\frac{32M_{\\text{vm}}}{\\pi d^3}$."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "SSTP1",
+          "type": "numeric",
+          "vars": {
+            "sx": {
+              "min": 40,
+              "max": 140,
+              "step": 10
+            },
+            "sy": {
+              "min": -50,
+              "max": 60,
+              "step": 10
+            },
+            "txy": {
+              "min": -50,
+              "max": 60,
+              "step": 10
+            },
+            "theta": {
+              "pick": [
+                15,
+                20,
+                25,
+                30,
+                35,
+                40,
+                50,
+                60
+              ]
+            }
+          },
+          "calc": {
+            "C": "(sx + sy)/2",
+            "D": "(sx - sy)/2",
+            "sx_p": "C + D*cosd(2*theta) + txy*sind(2*theta)",
+            "txy_p": "-D*sind(2*theta) + txy*cosd(2*theta)",
+            "sy_p": "sx + sy - sx_p"
+          },
+          "ensure": [
+            "abs(txy) >= 10",
+            "abs(sx - sy) >= 20",
+            "abs(txy_p) >= 2"
+          ],
+          "stem": "A plane-stress element carries $\\sigma_x = {{sx}}$ MPa, $\\sigma_y = {{sy}}$ MPa, and $\\tau_{xy} = {{txy}}$ MPa. Examine a plane whose normal $x'$ is rotated $\\theta = {{theta}}^\\circ$ counterclockwise from the $x$ axis.",
+          "parts": [
+            {
+              "ask": "Find the transformed normal stress $\\sigma_{x'}$ in MPa.",
+              "hint": "$\\sigma_{x'} = \\frac{\\sigma_x+\\sigma_y}{2} + \\frac{\\sigma_x-\\sigma_y}{2}\\cos 2\\theta + \\tau_{xy}\\sin 2\\theta$",
+              "work": "$C = ({{sx}} + {{sy}})/2 = {{C:2}}$ MPa, $D = ({{sx}} - {{sy}})/2 = {{D:2}}$ MPa, $2\\theta = 2({{theta}}^\\circ)$. $\\sigma_{x'} = {{C:2}} + ({{D:2}})\\cos(2\\cdot{{theta}}^\\circ) + ({{txy}})\\sin(2\\cdot{{theta}}^\\circ) = {{sx_p:2}}$ MPa.",
+              "answers": [
+                {
+                  "label": "\\sigma_{x'}",
+                  "value": "sx_p",
+                  "unit": "MPa",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the transformed shear stress $\\tau_{x'y'}$ and perpendicular normal stress $\\sigma_{y'}$ in MPa.",
+              "hint": "$\\tau_{x'y'} = -D\\sin 2\\theta + \\tau_{xy}\\cos 2\\theta$ and $\\sigma_{y'} = \\sigma_x + \\sigma_y - \\sigma_{x'}$",
+              "work": "$\\tau_{x'y'} = -({{D:2}})\\sin(2\\cdot{{theta}}^\\circ) + ({{txy}})\\cos(2\\cdot{{theta}}^\\circ) = {{txy_p:2}}$ MPa; $\\sigma_{y'} = {{sx}} + ({{sy}}) - ({{sx_p:2}}) = {{sy_p:2}}$ MPa.",
+              "answers": [
+                {
+                  "label": "\\tau_{x'y'}",
+                  "value": "txy_p",
+                  "unit": "MPa",
+                  "dp": 2,
+                  "neg": true
+                },
+                {
+                  "label": "\\sigma_{y'}",
+                  "value": "sy_p",
+                  "unit": "MPa",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SSTP2",
+          "type": "numeric",
+          "vars": {
+            "sx": {
+              "min": -80,
+              "max": 120,
+              "step": 10
+            },
+            "sy": {
+              "min": -40,
+              "max": 80,
+              "step": 10
+            },
+            "txy": {
+              "min": -50,
+              "max": 60,
+              "step": 10
+            }
+          },
+          "calc": {
+            "C": "(sx + sy)/2",
+            "D": "(sx - sy)/2",
+            "R": "sqrt(D^2 + txy^2)",
+            "s1": "C + R",
+            "s2": "C - R",
+            "smax": "max(s1, max(s2, 0))",
+            "smin": "min(s1, min(s2, 0))",
+            "tau_abs": "(smax - smin)/2"
+          },
+          "ensure": [
+            "abs(txy) >= 10",
+            "R >= 15",
+            "abs(s1) >= 10"
+          ],
+          "stem": "A point on the free surface of a machine part is in plane stress with $\\sigma_x = {{sx}}$ MPa, $\\sigma_y = {{sy}}$ MPa, and $\\tau_{xy} = {{txy}}$ MPa.",
+          "parts": [
+            {
+              "ask": "Find the in-plane principal stresses $\\sigma_1$ and $\\sigma_2$ in MPa.",
+              "hint": "$C = (\\sigma_x+\\sigma_y)/2$, $R = \\sqrt{((\\sigma_x-\\sigma_y)/2)^2 + \\tau_{xy}^2}$, $\\sigma_{1,2} = C \\pm R$",
+              "work": "$C = {{C:2}}$ MPa, $D = {{D:2}}$ MPa, $R = \\sqrt{({{D:2}})^2 + ({{txy}})^2} = {{R:2}}$ MPa. $\\sigma_1 = {{C:2}} + {{R:2}} = {{s1:2}}$ MPa, $\\sigma_2 = {{C:2}} - {{R:2}} = {{s2:2}}$ MPa.",
+              "answers": [
+                {
+                  "label": "\\sigma_1",
+                  "value": "s1",
+                  "unit": "MPa",
+                  "dp": 2,
+                  "neg": true
+                },
+                {
+                  "label": "\\sigma_2",
+                  "value": "s2",
+                  "unit": "MPa",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the maximum in-plane shear stress $\\tau_{\\max}$ and the absolute maximum shear stress $\\tau_{\\text{abs}}$ in MPa.",
+              "hint": "$\\tau_{\\max} = R$ and $\\tau_{\\text{abs}} = (\\sigma_{\\max}-\\sigma_{\\min})/2$ including $\\sigma_3 = 0$",
+              "work": "$\\tau_{\\max} = R = {{R:2}}$ MPa. Ranking $(\\sigma_1, \\sigma_2, 0)$ gives $\\sigma_{\\max} = {{smax:2}}$ MPa and $\\sigma_{\\min} = {{smin:2}}$ MPa, so $\\tau_{\\text{abs}} = ({{smax:2}} - ({{smin:2}}))/2 = {{tau_abs:2}}$ MPa.",
+              "answers": [
+                {
+                  "label": "\\tau_{\\max}",
+                  "value": "R",
+                  "unit": "MPa",
+                  "dp": 2
+                },
+                {
+                  "label": "\\tau_{\\text{abs}}",
+                  "value": "tau_abs",
+                  "unit": "MPa",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SSTP3",
+          "type": "numeric",
+          "vars": {
+            "P": {
+              "min": 30,
+              "max": 120,
+              "step": 5
+            },
+            "A": {
+              "min": 250,
+              "max": 800,
+              "step": 50
+            },
+            "theta": {
+              "pick": [
+                20,
+                25,
+                30,
+                35,
+                40,
+                50,
+                55,
+                60
+              ]
+            }
+          },
+          "calc": {
+            "sig": "P*1000/A",
+            "sig_t": "sig*(cosd(theta))^2",
+            "tau_t": "(sig/2)*sind(2*theta)",
+            "tau_max": "sig/2"
+          },
+          "ensure": [
+            "sig >= 50",
+            "sig <= 300"
+          ],
+          "stem": "A steel bar of cross-sectional area $A = {{A}}\\text{ mm}^2$ carries an axial tensile load $P = {{P}}$ kN. Consider an inclined plane whose normal makes an angle $\\theta = {{theta}}^\\circ$ with the bar axis.",
+          "parts": [
+            {
+              "ask": "Find the normal stress $\\sigma_\\theta$ and shear stress $\\tau_\\theta$ on the inclined plane in MPa.",
+              "hint": "$\\sigma = P/A$, $\\sigma_\\theta = \\sigma\\cos^2\\theta$, $\\tau_\\theta = (\\sigma/2)\\sin 2\\theta$",
+              "work": "$\\sigma = ({{P}}\\times 10^3)/{{A}} = {{sig:2}}$ MPa. $\\sigma_\\theta = ({{sig:2}})\\cos^2({{theta}}^\\circ) = {{sig_t:2}}$ MPa, $\\tau_\\theta = ({{sig:2}}/2)\\sin(2\\cdot{{theta}}^\\circ) = {{tau_t:2}}$ MPa.",
+              "answers": [
+                {
+                  "label": "\\sigma_\\theta",
+                  "value": "sig_t",
+                  "unit": "MPa",
+                  "dp": 2
+                },
+                {
+                  "label": "\\tau_\\theta",
+                  "value": "tau_t",
+                  "unit": "MPa",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the maximum shear stress $\\tau_{\\max}$ in the bar in MPa.",
+              "hint": "$\\tau_{\\max} = \\sigma/2$ on planes at $45^\\circ$",
+              "work": "$\\tau_{\\max} = {{sig:2}}/2 = {{tau_max:2}}$ MPa.",
+              "answers": [
+                {
+                  "label": "\\tau_{\\max}",
+                  "value": "tau_max",
+                  "unit": "MPa",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SSTP4",
+          "type": "numeric",
+          "vars": {
+            "W": {
+              "min": 8,
+              "max": 24,
+              "step": 1
+            },
+            "x": {
+              "min": 80,
+              "max": 180,
+              "step": 10
+            },
+            "y": {
+              "min": 100,
+              "max": 200,
+              "step": 10
+            },
+            "d": {
+              "pick": [
+                50,
+                60,
+                70,
+                75,
+                80,
+                90,
+                100
+              ]
+            }
+          },
+          "calc": {
+            "M": "W*1000*x",
+            "T": "W*1000*y",
+            "sb": "32*M/(pi*d^3)",
+            "tau": "16*T/(pi*d^3)",
+            "rad": "0.5*sqrt(sb^2 + 4*tau^2)",
+            "smax": "sb/2 + rad",
+            "tmax": "rad"
+          },
+          "ensure": [
+            "smax >= 20",
+            "smax <= 220"
+          ],
+          "stem": "An overhung crank carries a tangential load $W = {{W}}$ kN on the crank pin. The solid crankshaft has diameter $d = {{d}}$ mm; the load acts at distance $x = {{x}}$ mm from the bearing centre and at crank radius $y = {{y}}$ mm from the shaft axis.",
+          "parts": [
+            {
+              "ask": "Find the bending stress $\\sigma_b$ and torsional shear stress $\\tau$ at the outer surface of the shaft at the bearing centre in MPa.",
+              "hint": "$M = Wx$, $T = Wy$, $\\sigma_b = 32M/(\\pi d^3)$, $\\tau = 16T/(\\pi d^3)$",
+              "work": "$M = {{W}}\\times 10^3({{x}}) = {{M:0}}\\text{ N}\\cdot\\text{mm}$, $T = {{W}}\\times 10^3({{y}}) = {{T:0}}\\text{ N}\\cdot\\text{mm}$. $\\sigma_b = 32({{M:0}})/(\\pi\\cdot {{d}}^3) = {{sb:2}}$ MPa, $\\tau = 16({{T:0}})/(\\pi\\cdot {{d}}^3) = {{tau:2}}$ MPa.",
+              "answers": [
+                {
+                  "label": "\\sigma_b",
+                  "value": "sb",
+                  "unit": "MPa",
+                  "dp": 2
+                },
+                {
+                  "label": "\\tau",
+                  "value": "tau",
+                  "unit": "MPa",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the maximum principal stress $\\sigma_{\\max}$ and maximum shear stress $\\tau_{\\max}$ at the bearing centre in MPa.",
+              "hint": "$\\sigma_{\\max} = \\frac{\\sigma_b}{2} + \\frac{1}{2}\\sqrt{\\sigma_b^2 + 4\\tau^2}$, $\\tau_{\\max} = \\frac{1}{2}\\sqrt{\\sigma_b^2 + 4\\tau^2}$",
+              "work": "$\\tau_{\\max} = \\frac{1}{2}\\sqrt{({{sb:2}})^2 + 4({{tau:2}})^2} = {{tmax:2}}$ MPa; $\\sigma_{\\max} = ({{sb:2}})/2 + {{tmax:2}} = {{smax:2}}$ MPa.",
+              "answers": [
+                {
+                  "label": "\\sigma_{\\max}",
+                  "value": "smax",
+                  "unit": "MPa",
+                  "dp": 2
+                },
+                {
+                  "label": "\\tau_{\\max}",
+                  "value": "tmax",
+                  "unit": "MPa",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SSTP5",
+          "type": "numeric",
+          "vars": {
+            "ea": {
+              "min": 300,
+              "max": 900,
+              "step": 50
+            },
+            "eb": {
+              "min": 50,
+              "max": 650,
+              "step": 50
+            },
+            "ec": {
+              "min": -400,
+              "max": 200,
+              "step": 50
+            },
+            "E_GPa": {
+              "pick": [
+                70,
+                100,
+                200,
+                210
+              ]
+            }
+          },
+          "calc": {
+            "nu": "0.3",
+            "ex": "ea",
+            "ey": "ec",
+            "gxy": "2*eb - ea - ec",
+            "Ce": "(ex + ey)/2",
+            "Re": "sqrt(((ex - ey)/2)^2 + (gxy/2)^2)",
+            "e1": "Ce + Re",
+            "e2": "Ce - Re",
+            "s1": "(E_GPa*1000/(1 - nu^2))*(e1 + nu*e2)/1000000",
+            "s2": "(E_GPa*1000/(1 - nu^2))*(e2 + nu*e1)/1000000"
+          },
+          "ensure": [
+            "abs(gxy) >= 100",
+            "Re >= 100",
+            "s1 >= 15"
+          ],
+          "stem": "A $45^\\circ$ rectangular strain rosette mounted on a free surface ($E = {{E_GPa}}$ GPa, $\\nu = 0.30$) reads $\\varepsilon_a = {{ea}}\\ \\mu$, $\\varepsilon_b = {{eb}}\\ \\mu$, and $\\varepsilon_c = {{ec}}\\ \\mu$ (where $1\\ \\mu = 10^{-6}$).",
+          "parts": [
+            {
+              "ask": "Find the engineering shear strain $\\gamma_{xy}$ in microstrain ($\\mu$).",
+              "hint": "$\\gamma_{xy} = 2\\varepsilon_b - \\varepsilon_a - \\varepsilon_c$",
+              "work": "$\\gamma_{xy} = 2({{eb}}) - ({{ea}}) - ({{ec}}) = {{gxy:1}}\\ \\mu$.",
+              "answers": [
+                {
+                  "label": "\\gamma_{xy}",
+                  "value": "gxy",
+                  "unit": "microstrain",
+                  "dp": 1,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the principal strains $\\varepsilon_1$ and $\\varepsilon_2$ in microstrain ($\\mu$).",
+              "hint": "$\\varepsilon_{1,2} = \\frac{\\varepsilon_x+\\varepsilon_y}{2} \\pm \\sqrt{\\left(\\frac{\\varepsilon_x-\\varepsilon_y}{2}\\right)^2 + \\left(\\frac{\\gamma_{xy}}{2}\\right)^2}$",
+              "work": "$C = ({{ex}} + {{ey}})/2 = {{Ce:1}}\\ \\mu$, $R = \\sqrt{(({{ex}} - ({{ey}}))/2)^2 + ({{gxy:1}}/2)^2} = {{Re:1}}\\ \\mu$. $\\varepsilon_1 = {{e1:1}}\\ \\mu$, $\\varepsilon_2 = {{e2:1}}\\ \\mu$.",
+              "answers": [
+                {
+                  "label": "\\varepsilon_1",
+                  "value": "e1",
+                  "unit": "microstrain",
+                  "dp": 1,
+                  "neg": true
+                },
+                {
+                  "label": "\\varepsilon_2",
+                  "value": "e2",
+                  "unit": "microstrain",
+                  "dp": 1,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the maximum principal stress $\\sigma_1$ in MPa using plane-stress Hooke's law.",
+              "hint": "$\\sigma_1 = \\frac{E}{1-\\nu^2}(\\varepsilon_1 + \\nu\\varepsilon_2)$ with $E$ in MPa and strains in $10^{-6}$",
+              "work": "$\\sigma_1 = \\frac{ {{E_GPa}}\\times 10^3 }{1-0.3^2}({{e1:1}} + 0.3({{e2:1}}))\\times 10^{-6} = {{s1:1}}$ MPa.",
+              "answers": [
+                {
+                  "label": "\\sigma_1",
+                  "value": "s1",
+                  "unit": "MPa",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SSTP6",
+          "type": "numeric",
+          "vars": {
+            "Sy": {
+              "pick": [
+                200,
+                240,
+                250,
+                280,
+                300,
+                350,
+                400
+              ]
+            },
+            "s1": {
+              "min": 60,
+              "max": 160,
+              "step": 10
+            },
+            "s2": {
+              "min": -90,
+              "max": 60,
+              "step": 10
+            }
+          },
+          "calc": {
+            "smax": "max(s1, max(s2, 0))",
+            "smin": "min(s1, min(s2, 0))",
+            "N_tresca": "Sy/(smax - smin)",
+            "svm": "sqrt(s1^2 - s1*s2 + s2^2)",
+            "N_vm": "Sy/svm"
+          },
+          "ensure": [
+            "s1 > s2",
+            "abs(s2) >= 20",
+            "N_tresca >= 1.1",
+            "N_tresca <= 5.0"
+          ],
+          "stem": "A ductile steel component ($S_y = {{Sy}}$ MPa) is in plane stress with in-plane principal stresses $\\sigma_1 = {{s1}}$ MPa and $\\sigma_2 = {{s2}}$ MPa (with $\\sigma_3 = 0$).",
+          "parts": [
+            {
+              "ask": "Find the factor of safety against yielding by the maximum shear stress theory (Tresca).",
+              "hint": "$N_{\\text{Tresca}} = S_y/(\\sigma_{\\max}-\\sigma_{\\min})$ with $\\sigma_3 = 0$ included",
+              "work": "Ranking $({{s1}}, {{s2}}, 0)$ gives $\\sigma_{\\max} = {{smax:1}}$ MPa and $\\sigma_{\\min} = {{smin:1}}$ MPa. $N_{\\text{Tresca}} = {{Sy}}/({{smax:1}} - ({{smin:1}})) = {{N_tresca:2}}$.",
+              "answers": [
+                {
+                  "label": "N_{\\text{Tresca}}",
+                  "value": "N_tresca",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the von Mises equivalent stress $\\sigma_{\\text{vm}}$ (in MPa) and the von Mises factor of safety $N_{\\text{vm}}$.",
+              "hint": "$\\sigma_{\\text{vm}} = \\sqrt{\\sigma_1^2 - \\sigma_1\\sigma_2 + \\sigma_2^2}$ and $N_{\\text{vm}} = S_y/\\sigma_{\\text{vm}}$",
+              "work": "$\\sigma_{\\text{vm}} = \\sqrt{({{s1}})^2 - ({{s1}})({{s2}}) + ({{s2}})^2} = {{svm:1}}$ MPa; $N_{\\text{vm}} = {{Sy}}/{{svm:1}} = {{N_vm:2}}$.",
+              "answers": [
+                {
+                  "label": "\\sigma_{\\text{vm}}",
+                  "value": "svm",
+                  "unit": "MPa",
+                  "dp": 1
+                },
+                {
+                  "label": "N_{\\text{vm}}",
+                  "value": "N_vm",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SSTP7",
+          "type": "numeric",
+          "vars": {
+            "Sy": {
+              "pick": [
+                220,
+                250,
+                280,
+                300,
+                350,
+                400
+              ]
+            },
+            "N": {
+              "pick": [
+                1.5,
+                2,
+                2.5,
+                3
+              ]
+            },
+            "M": {
+              "min": 600,
+              "max": 2400,
+              "step": 200
+            },
+            "T": {
+              "min": 800,
+              "max": 3000,
+              "step": 200
+            }
+          },
+          "calc": {
+            "Te": "sqrt(M^2 + T^2)",
+            "Me": "0.5*(M + Te)",
+            "tau_all": "Sy/(2*N)",
+            "d_tresca": "(16*Te*1000/(pi*tau_all))^(1/3)"
+          },
+          "ensure": [
+            "d_tresca >= 30",
+            "d_tresca <= 120"
+          ],
+          "stem": "A solid ductile steel shaft ($S_y = {{Sy}}$ MPa, factor of safety $N = {{N}}$) carries a bending moment $M = {{M}}\\text{ N}\\cdot\\text{m}$ and a torque $T = {{T}}\\text{ N}\\cdot\\text{m}$.",
+          "parts": [
+            {
+              "ask": "Find the equivalent twisting moment $T_e$ and equivalent bending moment $M_e$ in $\\text{N}\\cdot\\text{m}$.",
+              "hint": "$T_e = \\sqrt{M^2 + T^2}$ and $M_e = \\frac{1}{2}(M + T_e)$",
+              "work": "$T_e = \\sqrt{ {{M}}^2 + {{T}}^2 } = {{Te:1}}\\text{ N}\\cdot\\text{m}$; $M_e = \\frac{1}{2}({{M}} + {{Te:1}}) = {{Me:1}}\\text{ N}\\cdot\\text{m}$.",
+              "answers": [
+                {
+                  "label": "T_e",
+                  "value": "Te",
+                  "unit": "N·m",
+                  "dp": 1
+                },
+                {
+                  "label": "M_e",
+                  "value": "Me",
+                  "unit": "N·m",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the required shaft diameter $d$ in mm using the maximum shear stress theory (Tresca).",
+              "hint": "$\\tau_{\\text{all}} = S_y/(2N)$ and $d = \\left(\\frac{16\\,T_e}{\\pi\\,\\tau_{\\text{all}}}\\right)^{1/3}$ with $T_e$ in $\\text{N}\\cdot\\text{mm}$",
+              "work": "$\\tau_{\\text{all}} = {{Sy}}/(2\\cdot{{N}}) = {{tau_all:2}}$ MPa. $d = \\left(\\frac{16({{Te:1}}\\times 10^3)}{\\pi({{tau_all:2}})}\\right)^{1/3} = {{d_tresca:1}}$ mm.",
+              "answers": [
+                {
+                  "label": "d",
+                  "value": "d_tresca",
+                  "unit": "mm",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "SSTT1",
+          "type": "recall",
+          "ask": "Plane stress",
+          "reveal": "A stress state where all components with a $z$ subscript vanish ($\\sigma_z = \\tau_{xz} = \\tau_{yz} = 0$), fully described by $(\\sigma_x, \\sigma_y, \\tau_{xy})$ as on any unloaded free surface."
+        },
+        {
+          "id": "SSTT2",
+          "type": "recall",
+          "ask": "Principal planes and principal stresses",
+          "reveal": "The two perpendicular planes through a point where shear stress is zero; the normal stresses acting on them ($\\sigma_1$ and $\\sigma_2$) are the algebraic maximum and minimum normal stresses at that point."
+        },
+        {
+          "id": "SSTT3",
+          "type": "recall",
+          "ask": "Complementary shear stress",
+          "reveal": "The requirement from moment equilibrium on a differential element that shear stresses on perpendicular faces are equal in magnitude ($\\tau_{xy} = \\tau_{yx}$) and meet head-to-head or tail-to-tail at corners."
+        },
+        {
+          "id": "SSTT4",
+          "type": "recall",
+          "ask": "Mohr's circle for stress",
+          "reveal": "A graphical circle on $(\\sigma, \\tau)$ axes with centre $C = (\\sigma_x+\\sigma_y)/2$ and radius $R = \\tau_{\\max,\\text{in-plane}}$ where a physical plane rotation $\\theta$ maps to a diameter rotation $2\\theta$ in the same sense."
+        },
+        {
+          "id": "SSTT5",
+          "type": "recall",
+          "ask": "Absolute maximum shear stress ($\\tau_{\\text{abs}}$)",
+          "reveal": "The largest shear stress across all 3D planes through a point, equal to the radius of the largest of the three principal Mohr's circles: $(\\sigma_{\\max}-\\sigma_{\\min})/2$ with $\\sigma_3 = 0$ included in plane stress."
+        },
+        {
+          "id": "SSTT6",
+          "type": "recall",
+          "ask": "Plane strain",
+          "reveal": "A deformation state where all strain components in the $z$ direction are zero ($\\varepsilon_z = \\gamma_{xz} = \\gamma_{yz} = 0$), occurring in long constrained bodies such as dams or thick restrained cylinders."
+        },
+        {
+          "id": "SSTT7",
+          "type": "recall",
+          "ask": "Engineering shear strain ($\\gamma_{xy}$) vs. tensor shear strain ($\\gamma_{xy}/2$)",
+          "reveal": "Engineering shear strain $\\gamma_{xy}$ is the total change in right angle (in radians); half of it ($\\gamma_{xy}/2$) is the tensor shear strain plotted on the vertical axis of Mohr's circle for strain."
+        },
+        {
+          "id": "SSTT8",
+          "type": "recall",
+          "ask": "Strain rosette",
+          "reveal": "An arrangement of three normal-strain gages at known angles at one point (typically $0^\\circ/45^\\circ/90^\\circ$ rectangular or $0^\\circ/60^\\circ/120^\\circ$ delta) used to determine $\\varepsilon_x$, $\\varepsilon_y$, and $\\gamma_{xy}$."
+        },
+        {
+          "id": "SSTT9",
+          "type": "recall",
+          "ask": "Yield locus",
+          "reveal": "The boundary curve in the $(\\sigma_1, \\sigma_2)$ principal-stress plane separating safe elastic states (inside) from yielding states (on or outside): a square for Rankine, a hexagon for Tresca, and an ellipse for von Mises."
+        },
+        {
+          "id": "SSTT10",
+          "type": "recall",
+          "ask": "Equivalent twisting moment ($T_e$) and equivalent bending moment ($M_e$)",
+          "reveal": "Single effective moments for a shaft under combined $M$ and $T$: $T_e = \\sqrt{M^2+T^2}$ produces the same maximum shear stress (Tresca, ductile shafts), while $M_e = \\frac{1}{2}(M+T_e)$ produces the same maximum principal stress (Rankine, brittle shafts)."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "SSTC1",
+          "type": "recall",
+          "ask": "In plane stress ($\\sigma_z = 0$), is the out-of-plane normal strain $\\varepsilon_z$ also zero?",
+          "reveal": "No. Due to Poisson's effect, $\\varepsilon_z = -\\frac{\\nu}{E}(\\sigma_x+\\sigma_y) = -\\frac{\\nu}{1-\\nu}(\\varepsilon_x+\\varepsilon_y)$, which is non-zero whenever $\\sigma_x + \\sigma_y \\ne 0$. Plane stress and plane strain are distinct states."
+        },
+        {
+          "id": "SSTC2",
+          "type": "recall",
+          "ask": "A thin-walled cylinder has outer-surface hoop stress 100 MPa and longitudinal stress 50 MPa. Why is the absolute maximum shear stress 50 MPa rather than 25 MPa?",
+          "reveal": "On the free outer surface, the third principal stress is $\\sigma_3 = 0$. Because $\\sigma_1$ and $\\sigma_2$ have the same sign, the largest Mohr's circle spans from $0$ to $100$ MPa, giving $\\tau_{\\text{abs}} = (100-0)/2 = 50$ MPa, twice the in-plane value of 25 MPa."
+        },
+        {
+          "id": "SSTC3",
+          "type": "recall",
+          "ask": "What does Mohr's circle look like for (a) pure shear $\\tau$ and (b) equal biaxial stress ($\\sigma_x = \\sigma_y = \\sigma, \\tau_{xy} = 0$)?",
+          "reveal": "(a) Pure shear is a circle centred at the origin with radius $\\tau$, giving principal stresses $+\\tau$ and $-\\tau$ at $45^\\circ$. (b) Equal biaxial stress shrinks Mohr's circle to a single point at $(\\sigma, 0)$, so every plane has normal stress $\\sigma$ and zero in-plane shear."
+        },
+        {
+          "id": "SSTC4",
+          "type": "recall",
+          "ask": "Why does $\\sigma_x = E\\varepsilon_x$ fail on a biaxially stressed free surface, and how much error does it cause in equal biaxial tension with $\\nu = 0.3$?",
+          "reveal": "Transverse stress $\\sigma_y$ induces lateral strain $-\\nu\\sigma_y/E$, so plane-stress Hooke's law requires $\\sigma_x = \\frac{E}{1-\\nu^2}(\\varepsilon_x+\\nu\\varepsilon_y)$. For equal biaxial stress, $\\sigma = E\\varepsilon/(1-\\nu) = 1.43\\,E\\varepsilon$ at $\\nu = 0.3$, so $E\\varepsilon$ underestimates stress by 30%."
+        },
+        {
+          "id": "SSTC5",
+          "type": "recall",
+          "ask": "A $45^\\circ$ rectangular rosette reads $\\varepsilon_a = \\varepsilon_b = \\varepsilon_c = 300\\ \\mu$. What is the state of strain?",
+          "reveal": "$\\gamma_{xy} = 2(300) - 300 - 300 = 0$ and $\\varepsilon_x = \\varepsilon_y = 300\\ \\mu$: an equal biaxial strain state whose Mohr's circle is a point, with normal strain $300\\ \\mu$ in every direction and zero in-plane shear strain."
+        },
+        {
+          "id": "SSTC6",
+          "type": "recall",
+          "ask": "Why is Rankine unsafe for ductile metals under opposite-sign principal stresses, and how do Tresca and von Mises compare in pure shear?",
+          "reveal": "Rankine ignores shear and allows much larger opposite-sign states than ductile metals can sustain before yielding. In pure shear, Tresca predicts yielding at $0.500\\,S_y$ while von Mises predicts $0.577\\,S_y$, so Tresca is conservative (up to 13.4% lower allowable shear stress) while von Mises matches ductile test data best."
+        },
+        {
+          "id": "SSTC7",
+          "type": "recall",
+          "ask": "What is the angle between the principal planes and the planes of maximum in-plane shear, and what normal stress acts on the maximum-shear planes?",
+          "reveal": "They are always $45^\\circ$ apart on the element ($90^\\circ$ apart on Mohr's circle). On the planes of maximum in-plane shear, the normal stress is not zero in general; it equals the average normal stress $\\sigma_{\\text{avg}} = (\\sigma_x+\\sigma_y)/2$."
+        },
+        {
+          "id": "SSTC8",
+          "type": "recall",
+          "ask": "For a shaft under bending $M$ and torque $T$, why is $M_e \\le T_e$ always, and why are $M_e$ and $T_e$ not interchangeable?",
+          "reveal": "Because $M \\le \\sqrt{M^2+T^2} = T_e$, the average $M_e = \\frac{1}{2}(M+T_e)$ never exceeds $T_e$ (equality holds only when $T=0$). They belong to different failure theories and stress formulas: $T_e$ pairs with 16 and allowable shear stress, whereas $M_e$ pairs with 32 and allowable tensile stress."
+        }
+      ]
+    }
+  ]
+}

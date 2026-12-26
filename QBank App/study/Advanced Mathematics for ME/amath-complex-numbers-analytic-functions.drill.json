@@ -1,0 +1,710 @@
+{
+  "id": "amath-complex-numbers-analytic-functions",
+  "title": "Complex Numbers, Analytic Functions, and Residue Calculus",
+  "lesson": "Complex Numbers, Analytic Functions, and Residue Calculus",
+  "subject": "Advanced Mathematics for ME",
+  "reviewer": "Complex Numbers, Analytic Functions, and Residue Calculus - Reviewer",
+  "solvingGuide": "## Spot it\n- **Arithmetic, powers, and roots:** Quotients $(a + bi)/(c + di)$, integer powers $(a + bi)^n$, or $n$-th roots $z^{1/n}$.\n- **Elementary complex functions:** $\\operatorname{Ln}(a + bi)$, complex powers $i^i$ or $(a + bi)^c$, and $\\sin(x + iy)$ or $\\cos(x + iy)$.\n- **Analyticity and fields:** Testing if $f(z) = u + iv$ is analytic, finding a harmonic conjugate $v(x, y)$, or building a Mobius map.\n- **Contour and real integrals:** Closed contour integrals $\\oint_C f(z)\\,dz$ over $|z - a| = R$, improper integrals $\\int_{-\\infty}^{\\infty} R(x)\\,dx$ or $\\int_{-\\infty}^{\\infty} R(x)\\cos(ax)\\,dx$, and trig integrals $\\int_0^{2\\pi} \\frac{d\\theta}{a + b\\cos\\theta}$.\n\n## 3-Minute Steps\n1. **De Moivre powers and roots:** Convert $z = x + iy$ to polar $r\\angle\\theta$ with the correct quadrant. For $z^n$, compute $r^n\\angle(n\\theta)$. For $n$-th roots, take $r^{1/n}$, starting angle $\\theta/n$, and add $360^\\circ/n$ for $k = 0, \\dots, n-1$.\n2. **Logs, powers $z^c$, and complex trig:** Use **radians** for $\\theta$ and $x$. Write $\\operatorname{Ln} z = \\ln r + i\\operatorname{Arg} z$ on $(-\\pi, \\pi]$. For $z^c$, evaluate $c\\operatorname{Ln} z = A + iB$ then $e^A(\\cos B + i\\sin B)$. For $\\sin(x+iy)$ or $\\cos(x+iy)$, expand with $\\cosh y$ and $\\sinh y$ in RAD mode.\n3. **Analyticity and harmonic conjugate:** Check $u_x = v_y$ and $u_y = -v_x$ on an open set. To recover $v$ from $u$, integrate $v = \\int u_x\\,dy + h(x)$, differentiate with respect to $x$, equate to $-u_y$, and solve for $h(x)$.\n4. **Closed contour integrals:** List all poles and keep only those strictly inside $C$ ($|z_j - a| < R$). If none lie inside, return $0$. Otherwise sum enclosed residues and multiply by $2\\pi i$ (or $-2\\pi i$ if clockwise).\n5. **Real improper and trig integrals:** For rational or Fourier integrals on $(-\\infty, \\infty)$, keep only upper half-plane poles ($\\operatorname{Im} z > 0$). Replace $\\cos(ax)$ or $\\sin(ax)$ ($a > 0$) with $e^{iaz}$ and take $\\operatorname{Re}$ or $\\operatorname{Im}$ at the end. For $\\int_0^{2\\pi} \\frac{d\\theta}{a + b\\cos\\theta}$ ($a > |b|$), use $\\frac{2\\pi}{\\sqrt{a^2 - b^2}}$ or $z = e^{i\\theta}$ with $|z| < 1$.\n\n## Traps\n- Plugging degrees into $e^{i\\theta}$, $\\operatorname{Ln} z$, or $\\sin(x + iy)$ instead of radians.\n- Accepting calculator $\\arctan(y/x)$ without adjusting for Quadrant II ($+180^\\circ$) or Quadrant III ($-180^\\circ$).\n- Ignoring the branch-cut split on $\\operatorname{Ln} z$ when $\\operatorname{Im}(z) < 0$ (standard $(-\\pi, \\pi]$ vs. older $[0, 2\\pi)$ reviewers).\n- Confusing single-point differentiability (like $|z|^2$ at $z = 0$) with analyticity, or flipping the sign in $u_y = -v_x$.\n- Counting poles outside $C$, omitting $1/(m-1)!$ for order-$m$ poles, or substituting $\\cos(az)$ instead of $e^{iaz}$ in Jordan's Lemma.\n- Forgetting to divide by $2$ when an even improper integral is asked on $[0, \\infty)$ instead of $(-\\infty, \\infty)$.\n\n## Sanity check\n- All $n$ roots of $z$ share the same modulus $r^{1/n}$ and sum to $0$ (for $n \\ge 2$).\n- Harmonic conjugates satisfy $\\nabla^2 u = \\nabla^2 v = 0$ and $\\nabla u \\cdot \\nabla v = 0$.\n- Strictly positive real integrands (like $\\frac{1}{(x^2+a^2)(x^2+b^2)}$ or $\\frac{1}{a+b\\cos\\theta}$ with $a > |b|$) must yield a real, positive answer.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "CN1F1",
+          "type": "recall",
+          "ask": "Four equivalent forms of a complex number $z$, plus conjugate $\\bar{z}$ and modulus squared",
+          "reveal": "$$z = x + iy = r(\\cos\\theta + i\\sin\\theta) = r\\angle\\theta = r e^{i\\theta}$$ with $r = |z| = \\sqrt{x^2 + y^2}$, $\\bar{z} = x - iy$, and $z\\bar{z} = x^2 + y^2 = |z|^2$ ($\\theta$ in radians for $e^{i\\theta}$)."
+        },
+        {
+          "id": "CN1F2",
+          "type": "recall",
+          "ask": "De Moivre's theorem for integer power $z^n$ and the $n$ distinct $n$-th roots $w_k$ of $z = r\\angle\\theta$",
+          "reveal": "$$z^n = r^n[\\cos(n\\theta) + i\\sin(n\\theta)] = r^n\\angle(n\\theta)$$ $$w_k = r^{1/n}\\angle\\left(\\frac{\\theta + 360^\\circ k}{n}\\right), \\quad k = 0, 1, \\dots, n - 1$$"
+        },
+        {
+          "id": "CN1F3",
+          "type": "recall",
+          "ask": "Complex exponential $e^{x + iy}$, its modulus, and its imaginary period",
+          "reveal": "$$e^{x + iy} = e^x(\\cos y + i\\sin y)$$ with $y$ in radians, $|e^z| = e^x > 0$ (never zero), and imaginary period $2\\pi i$ ($e^{z + 2\\pi i} = e^z$)."
+        },
+        {
+          "id": "CN1F4",
+          "type": "recall",
+          "ask": "Multi-valued complex logarithm $\\ln z$, principal logarithm $\\operatorname{Ln} z$, and general complex power $z^c$",
+          "reveal": "$$\\ln z = \\ln r + i(\\theta + 2\\pi k), \\qquad \\operatorname{Ln} z = \\ln r + i\\operatorname{Arg} z \\;(-\\pi < \\operatorname{Arg} z \\le \\pi)$$ $$z^c = e^{c\\ln z} \\quad (\\text{principal value: } e^{c\\operatorname{Ln} z}), \\quad z \\neq 0$$"
+        },
+        {
+          "id": "CN1F5",
+          "type": "recall",
+          "ask": "Complex $\\sin z$ and $\\cos z$ in exponential form, and rectangular expansions of $\\sin(x + iy)$ and $\\cos(x + iy)$",
+          "reveal": "$$\\sin z = \\frac{e^{iz} - e^{-iz}}{2i}, \\qquad \\cos z = \\frac{e^{iz} + e^{-iz}}{2}$$ $$\\sin(x + iy) = \\sin x\\cosh y + i\\cos x\\sinh y, \\qquad \\cos(x + iy) = \\cos x\\cosh y - i\\sin x\\sinh y$$ with $x$ in radians."
+        },
+        {
+          "id": "CN1F6",
+          "type": "recall",
+          "ask": "Circular-hyperbolic bridge identities for $\\cos(iy)$, $\\sin(iy)$, $\\cosh(iy)$, and $\\sinh(iy)$",
+          "reveal": "$$\\cos(iy) = \\cosh y, \\quad \\sin(iy) = i\\sinh y, \\quad \\cosh(iy) = \\cos y, \\quad \\sinh(iy) = i\\sin y$$ for real $y$."
+        },
+        {
+          "id": "CN1F7",
+          "type": "recall",
+          "ask": "Cauchy-Riemann equations in Cartesian and polar forms, plus the derivative $f'(z)$ when analytic",
+          "reveal": "Cartesian: $$u_x = v_y, \\quad u_y = -v_x; \\qquad f'(z) = u_x + iv_x = v_y - iu_y$$ Polar ($r > 0$): $$u_r = \\frac{1}{r}v_\\theta, \\quad v_r = -\\frac{1}{r}u_\\theta; \\qquad f'(z) = e^{-i\\theta}(u_r + iv_r)$$"
+        },
+        {
+          "id": "CN1F8",
+          "type": "recall",
+          "ask": "Mobius (linear fractional) transformation formula, non-degeneracy condition, and cross-ratio invariance",
+          "reveal": "$$w = \\frac{az + b}{cz + d} \\quad (ad - bc \\neq 0)$$ $$\\frac{(w - w_1)(w_2 - w_3)}{(w - w_3)(w_2 - w_1)} = \\frac{(z - z_1)(z_2 - z_3)}{(z - z_3)(z_2 - z_1)}$$"
+        },
+        {
+          "id": "CN1F9",
+          "type": "recall",
+          "ask": "Laurent series expansion of $f(z)$ on an annulus $r_1 < |z - z_0| < r_2$ and the definition of residue",
+          "reveal": "$$f(z) = \\sum_{n=0}^{\\infty} a_n(z - z_0)^n + \\sum_{n=1}^{\\infty} \\frac{b_n}{(z - z_0)^n}$$ where $\\operatorname{Res}(f, z_0) = b_1$ is the coefficient of $(z - z_0)^{-1}$."
+        },
+        {
+          "id": "CN1F10",
+          "type": "recall",
+          "ask": "Fundamental circle integral $\\oint_{|z - z_0| = R} (z - z_0)^n\\,dz$ (counterclockwise) and the ML-inequality",
+          "reveal": "$$\\oint_{|z - z_0| = R} (z - z_0)^n\\,dz = \\begin{cases} 2\\pi i & n = -1 \\\\ 0 & n \\neq -1 \\end{cases}, \\qquad \\left|\\int_C f(z)\\,dz\\right| \\le M L$$ where $|f(z)| \\le M$ along curve $C$ of arc length $L$."
+        },
+        {
+          "id": "CN1F11",
+          "type": "recall",
+          "ask": "Cauchy's Integral Formula for functions and $n$-th derivatives inside a positively oriented contour $C$",
+          "reveal": "$$\\oint_C \\frac{f(z)}{z - z_0}\\,dz = 2\\pi i\\,f(z_0), \\qquad \\oint_C \\frac{f(z)}{(z - z_0)^{n+1}}\\,dz = \\frac{2\\pi i}{n!}\\,f^{(n)}(z_0)$$ for $f(z)$ analytic on and inside $C$ and $z_0$ strictly inside $C$."
+        },
+        {
+          "id": "CN1F12",
+          "type": "recall",
+          "ask": "Cauchy's Residue Theorem, simple-pole and order-$m$ pole residue formulas, and the unit-circle trig integral shortcut",
+          "reveal": "$$\\oint_C f(z)\\,dz = 2\\pi i\\sum_{j=1}^k \\operatorname{Res}(f, z_j)$$ Simple pole: $\\operatorname{Res}(f, z_0) = \\lim_{z \\to z_0}(z - z_0)f(z) = \\frac{p(z_0)}{q'(z_0)}$. Order-$m$ pole: $\\frac{1}{(m-1)!}\\lim_{z \\to z_0}\\frac{d^{m-1}}{dz^{m-1}}[(z - z_0)^m f(z)]$. Unit-circle shortcut ($a > |b|$): $\\int_0^{2\\pi} \\frac{d\\theta}{a + b\\cos\\theta} = \\frac{2\\pi}{\\sqrt{a^2 - b^2}}$."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "CN1P1",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "min": 2,
+              "max": 10,
+              "step": 0.5
+            },
+            "b": {
+              "min": 1,
+              "max": 8,
+              "step": 0.5
+            },
+            "c": {
+              "min": 2,
+              "max": 8,
+              "step": 1
+            },
+            "d": {
+              "min": 1,
+              "max": 7,
+              "step": 1
+            }
+          },
+          "calc": {
+            "denom": "c^2 + d^2",
+            "re": "(a*c + b*d)/denom",
+            "im": "(b*c - a*d)/denom"
+          },
+          "ensure": [
+            "abs(re) > 0.05",
+            "abs(im) > 0.05"
+          ],
+          "stem": "Rationalize the complex quotient $z = \\frac{ {{a:1}} + {{b:1}}i}{ {{c}} + {{d}}i}$ into rectangular form $x + iy$.",
+          "parts": [
+            {
+              "ask": "Find the real part $x$ and imaginary part $y$ of $z$.",
+              "hint": "Multiply numerator and denominator by the conjugate ${{c}} - {{d}}i$: $x = (ac + bd)/(c^2 + d^2)$ and $y = (bc - ad)/(c^2 + d^2)$.",
+              "work": "$c^2 + d^2 = {{c}}^2 + {{d}}^2 = {{denom:0}}$; $x = \\frac{({{a:1}})({{c}}) + ({{b:1}})({{d}})}{ {{denom:0}} } = {{re:4}}$; $y = \\frac{({{b:1}})({{c}}) - ({{a:1}})({{d}})}{ {{denom:0}} } = {{im:4}}$.",
+              "answers": [
+                {
+                  "label": "x",
+                  "value": "re",
+                  "unit": "",
+                  "dp": 4
+                },
+                {
+                  "label": "y",
+                  "value": "im",
+                  "unit": "",
+                  "dp": 4,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CN1P2",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "min": 1,
+              "max": 5,
+              "step": 1
+            },
+            "b": {
+              "min": 1,
+              "max": 5,
+              "step": 1
+            },
+            "n": {
+              "pick": [
+                3,
+                4,
+                5,
+                6
+              ]
+            }
+          },
+          "calc": {
+            "r": "sqrt(a^2 + b^2)",
+            "theta_rad": "atan(-b/a)",
+            "rn": "r^n",
+            "re": "rn * cos(n * theta_rad)",
+            "im": "rn * sin(n * theta_rad)"
+          },
+          "ensure": [
+            "rn < 50000"
+          ],
+          "stem": "Use De Moivre's theorem to evaluate $w = ({{a}} - {{b}}i)^{ {{n}} }$.",
+          "parts": [
+            {
+              "ask": "Find the modulus $|w| = r^n$.",
+              "hint": "$r = \\sqrt{a^2 + b^2}$ and $|w| = r^n$.",
+              "work": "$r = \\sqrt{ {{a}}^2 + {{b}}^2} = {{r:4}}$, so $|w| = ({{r:4}})^{ {{n}} } = {{rn:2}}$.",
+              "answers": [
+                {
+                  "label": "|w|",
+                  "value": "rn",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the real part $x$ and imaginary part $y$ of $w = x + iy$.",
+              "hint": "In Quadrant IV, $\\theta = \\arctan(-b/a)$ (rad), then $x = r^n\\cos(n\\theta)$ and $y = r^n\\sin(n\\theta)$.",
+              "work": "$\\theta = \\arctan(-{{b}}/{{a}}) = {{theta_rad:4}}\\text{ rad}$; $x = {{rn:2}}\\cos({{n}}\\theta) = {{re:2}}$; $y = {{rn:2}}\\sin({{n}}\\theta) = {{im:2}}$.",
+              "answers": [
+                {
+                  "label": "x",
+                  "value": "re",
+                  "unit": "",
+                  "dp": 2,
+                  "neg": true
+                },
+                {
+                  "label": "y",
+                  "value": "im",
+                  "unit": "",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CN1P3",
+          "type": "numeric",
+          "vars": {
+            "x": {
+              "min": 2,
+              "max": 12,
+              "step": 0.5
+            },
+            "y": {
+              "min": 2,
+              "max": 12,
+              "step": 0.5
+            },
+            "n": {
+              "pick": [
+                3,
+                4,
+                5,
+                6
+              ]
+            }
+          },
+          "calc": {
+            "r": "sqrt(x^2 + y^2)",
+            "theta_deg": "180 - atan(y/x)*180/pi",
+            "w_mod": "r^(1/n)",
+            "ang0": "theta_deg / n",
+            "step_deg": "360 / n",
+            "ang1": "ang0 + step_deg"
+          },
+          "ensure": [
+            "theta_deg > 95",
+            "theta_deg < 175"
+          ],
+          "stem": "Consider the Quadrant II complex number $z = -{{x:1}} + {{y:1}}i$. We want all {{n}} distinct ${{n}}$-th roots $w_k = r^{1/n}\\angle\\left(\\frac{\\theta + 360^\\circ k}{n}\\right)$ ($k = 0, \\dots, n - 1$) using $0^\\circ \\le \\theta < 360^\\circ$.",
+          "parts": [
+            {
+              "ask": "Find the common modulus $|w_k| = r^{1/n}$ of every root.",
+              "hint": "$r = \\sqrt{(-x)^2 + y^2}$, then take $r^{1/n}$.",
+              "work": "$r = \\sqrt{({{x:1}})^2 + ({{y:1}})^2} = {{r:4}}$, so $|w_k| = ({{r:4}})^{1/{{n}} } = {{w_mod:4}}$.",
+              "answers": [
+                {
+                  "label": "|w_k|",
+                  "value": "w_mod",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find the polar angles (in degrees) of the first two roots, $w_0$ ($k = 0$) and $w_1$ ($k = 1$).",
+              "hint": "Quadrant II gives $\\theta = 180^\\circ - \\arctan(y/x)$, then $\\phi_0 = \\theta/n$ and $\\phi_1 = \\phi_0 + 360^\\circ/n$.",
+              "work": "$\\theta = 180^\\circ - \\arctan({{y:1}}/{{x:1}}) = {{theta_deg:2}}^\\circ$; $\\phi_0 = {{theta_deg:2}}^\\circ/{{n}} = {{ang0:2}}^\\circ$; $\\phi_1 = {{ang0:2}}^\\circ + {{step_deg:2}}^\\circ = {{ang1:2}}^\\circ$.",
+              "answers": [
+                {
+                  "label": "phi_0",
+                  "value": "ang0",
+                  "unit": "deg",
+                  "dp": 2
+                },
+                {
+                  "label": "phi_1",
+                  "value": "ang1",
+                  "unit": "deg",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CN1P4",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "min": 1,
+              "max": 8,
+              "step": 0.5
+            },
+            "b": {
+              "min": 1,
+              "max": 8,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "r": "sqrt(a^2 + b^2)",
+            "lnr": "ln(r)",
+            "theta": "atan(b/a)",
+            "mag": "exp(-theta)",
+            "re": "mag * cos(lnr)",
+            "im": "mag * sin(lnr)"
+          },
+          "ensure": [
+            "r > 1.2"
+          ],
+          "stem": "Let $z = {{a:1}} + {{b:1}}i$ (Quadrant I). Use the standard principal branch $-\\pi < \\operatorname{Arg} z \\le \\pi$ in radians.",
+          "parts": [
+            {
+              "ask": "Find the real part ($\\ln r$) and imaginary part ($\\operatorname{Arg} z$, in rad) of the principal logarithm $\\operatorname{Ln} z$.",
+              "hint": "$r = \\sqrt{a^2 + b^2}$ and $\\operatorname{Arg} z = \\arctan(b/a)$ in radians.",
+              "work": "$r = \\sqrt{({{a:1}})^2 + ({{b:1}})^2} = {{r:4}}$; $\\ln r = {{lnr:4}}$; $\\operatorname{Arg} z = \\arctan({{b:1}}/{{a:1}}) = {{theta:4}}\\text{ rad}$.",
+              "answers": [
+                {
+                  "label": "Re(Ln z)",
+                  "value": "lnr",
+                  "unit": "",
+                  "dp": 4
+                },
+                {
+                  "label": "Im(Ln z)",
+                  "value": "theta",
+                  "unit": "rad",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find the real and imaginary parts of the principal value of $z^i = e^{i\\operatorname{Ln} z}$.",
+              "hint": "$e^{i(\\ln r + i\\theta)} = e^{-\\theta}[\\cos(\\ln r) + i\\sin(\\ln r)]$ with $\\ln r$ in radians.",
+              "work": "$e^{-\\theta} = e^{-{{theta:4}} } = {{mag:4}}$; $\\operatorname{Re}(z^i) = {{mag:4}}\\cos({{lnr:4}}) = {{re:4}}$; $\\operatorname{Im}(z^i) = {{mag:4}}\\sin({{lnr:4}}) = {{im:4}}$.",
+              "answers": [
+                {
+                  "label": "Re(z^i)",
+                  "value": "re",
+                  "unit": "",
+                  "dp": 4,
+                  "neg": true
+                },
+                {
+                  "label": "Im(z^i)",
+                  "value": "im",
+                  "unit": "",
+                  "dp": 4,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CN1P5",
+          "type": "numeric",
+          "vars": {
+            "x": {
+              "min": 0.3,
+              "max": 2.5,
+              "step": 0.05
+            },
+            "y": {
+              "min": 0.2,
+              "max": 1.5,
+              "step": 0.05
+            }
+          },
+          "calc": {
+            "chy": "(exp(y) + exp(-y))/2",
+            "shy": "(exp(y) - exp(-y))/2",
+            "re": "sin(x) * chy",
+            "im": "cos(x) * shy",
+            "mod": "sqrt(re^2 + im^2)"
+          },
+          "ensure": [
+            "abs(im) > 0.05"
+          ],
+          "stem": "Evaluate the complex sine $\\sin({{x:2}} + {{y:2}}i)$ with the real part in radians.",
+          "parts": [
+            {
+              "ask": "Find the real part and imaginary part of $\\sin({{x:2}} + {{y:2}}i)$.",
+              "hint": "$\\sin(x + iy) = \\sin x\\cosh y + i\\cos x\\sinh y$ with $x$ in radians.",
+              "work": "$\\cosh({{y:2}}) = {{chy:4}}$, $\\sinh({{y:2}}) = {{shy:4}}$; $\\operatorname{Re} = \\sin({{x:2}})({{chy:4}}) = {{re:4}}$; $\\operatorname{Im} = \\cos({{x:2}})({{shy:4}}) = {{im:4}}$.",
+              "answers": [
+                {
+                  "label": "Re",
+                  "value": "re",
+                  "unit": "",
+                  "dp": 4
+                },
+                {
+                  "label": "Im",
+                  "value": "im",
+                  "unit": "",
+                  "dp": 4,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the modulus $|\\sin({{x:2}} + {{y:2}}i)|$.",
+              "hint": "$|\\sin z| = \\sqrt{\\operatorname{Re}^2 + \\operatorname{Im}^2} = \\sqrt{\\sin^2 x + \\sinh^2 y}$.",
+              "work": "$|\\sin z| = \\sqrt{({{re:4}})^2 + ({{im:4}})^2} = {{mod:4}}$.",
+              "answers": [
+                {
+                  "label": "|sin z|",
+                  "value": "mod",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CN1P6",
+          "type": "numeric",
+          "vars": {
+            "k": {
+              "min": 0.5,
+              "max": 2.5,
+              "step": 0.25
+            },
+            "a": {
+              "min": 0.5,
+              "max": 2.0,
+              "step": 0.25
+            },
+            "R": {
+              "pick": [
+                3,
+                4,
+                5
+              ]
+            }
+          },
+          "calc": {
+            "fprime": "k * exp(k * a)",
+            "B": "2 * pi * fprime"
+          },
+          "ensure": [
+            "a < R",
+            "B < 1000"
+          ],
+          "stem": "Evaluate the counterclockwise contour integral $I = \\oint_{|z|={{R}} } \\frac{e^{ {{k:2}}z}}{(z - {{a:2}})^2}\\,dz$ using Cauchy's Integral Formula for Derivatives.",
+          "parts": [
+            {
+              "ask": "With $f(z) = e^{ {{k:2}}z}$, find $f'({{a:2}})$.",
+              "hint": "$f'(z) = k e^{kz}$ evaluated at $z_0 = a$.",
+              "work": "$f'({{a:2}}) = ({{k:2}})e^{({{k:2}})({{a:2}})} = {{fprime:4}}$.",
+              "answers": [
+                {
+                  "label": "f'(a)",
+                  "value": "fprime",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Write the contour integral as $I = B i$ and find the real coefficient $B$.",
+              "hint": "Since $|a| < R$, $z_0 = a$ lies inside $C$ and $I = \\frac{2\\pi i}{1!} f'(a)$.",
+              "work": "$I = 2\\pi i \\cdot f'({{a:2}}) = 2\\pi({{fprime:4}})i = {{B:4}}i$, so $B = {{B:4}}$.",
+              "answers": [
+                {
+                  "label": "B",
+                  "value": "B",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CN1P7",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "min": 1,
+              "max": 5,
+              "step": 1
+            },
+            "b": {
+              "min": 2,
+              "max": 8,
+              "step": 1
+            }
+          },
+          "calc": {
+            "a2": "a^2",
+            "b2": "b^2",
+            "I_full": "pi / (a * b * (a + b))",
+            "I_half": "I_full / 2"
+          },
+          "ensure": [
+            "b > a"
+          ],
+          "stem": "Evaluate the real improper integral $I = \\int_{-\\infty}^{\\infty} \\frac{dx}{(x^2 + {{a2:0}})(x^2 + {{b2:0}})}$ by closing in the upper half-plane (UHP).",
+          "parts": [
+            {
+              "ask": "Find the full-line integral $I = \\int_{-\\infty}^{\\infty} \\frac{dx}{(x^2 + {{a2:0}})(x^2 + {{b2:0}})}$.",
+              "hint": "Simple UHP poles at $z_1 = {{a}}i$ and $z_2 = {{b}}i$ give $I = 2\\pi i[\\operatorname{Res}(f, ai) + \\operatorname{Res}(f, bi)] = \\frac{\\pi}{ab(a + b)}$.",
+              "work": "$I = \\frac{\\pi}{({{a}})({{b}})({{a}} + {{b}})} = {{I_full:4}}$.",
+              "answers": [
+                {
+                  "label": "I",
+                  "value": "I_full",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "By even symmetry, find the half-line integral $\\int_0^{\\infty} \\frac{dx}{(x^2 + {{a2:0}})(x^2 + {{b2:0}})}$.",
+              "hint": "For an even integrand, $\\int_0^{\\infty} f(x)\\,dx = \\frac{1}{2}\\int_{-\\infty}^{\\infty} f(x)\\,dx$.",
+              "work": "$\\int_0^{\\infty} = \\frac{I}{2} = \\frac{ {{I_full:4}} }{2} = {{I_half:4}}$.",
+              "answers": [
+                {
+                  "label": "I_half",
+                  "value": "I_half",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CN1P8",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "min": 4,
+              "max": 12,
+              "step": 1
+            },
+            "b": {
+              "min": 1,
+              "max": 9,
+              "step": 1
+            }
+          },
+          "calc": {
+            "disc": "sqrt(a^2 - b^2)",
+            "z1": "(-a + disc) / b",
+            "I3": "2 * pi / disc"
+          },
+          "ensure": [
+            "a > b + 1"
+          ],
+          "stem": "Evaluate the trigonometric integral $I = \\int_0^{2\\pi} \\frac{d\\theta}{ {{a}} + {{b}}\\cos\\theta}$ using the unit-circle substitution $z = e^{i\\theta}$ ($|z| = 1$).",
+          "parts": [
+            {
+              "ask": "Find the pole $z_1$ of $\\frac{1}{b z^2 + 2a z + b}$ that lies strictly inside the unit circle $|z| < 1$.",
+              "hint": "Roots of $b z^2 + 2a z + b = 0$ are $z = (-a \\pm \\sqrt{a^2 - b^2})/b$; the one with $|z_1| < 1$ uses the $+$ sign.",
+              "work": "$\\sqrt{a^2 - b^2} = \\sqrt{ {{a}}^2 - {{b}}^2} = {{disc:4}}$; $z_1 = \\frac{-{{a}} + {{disc:4}} }{ {{b}} } = {{z1:4}}$.",
+              "answers": [
+                {
+                  "label": "z_1",
+                  "value": "z1",
+                  "unit": "",
+                  "dp": 4,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the value of the definite integral $I$.",
+              "hint": "$I = \\frac{2\\pi}{\\sqrt{a^2 - b^2}}$ (from $2\\pi i \\cdot \\frac{2}{i}\\operatorname{Res}$ at $z_1$).",
+              "work": "$I = \\frac{2\\pi}{\\sqrt{ {{a}}^2 - {{b}}^2}} = \\frac{2\\pi}{ {{disc:4}} } = {{I3:4}}$.",
+              "answers": [
+                {
+                  "label": "I",
+                  "value": "I3",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "CN1T1",
+          "type": "recall",
+          "ask": "Argand plane and complex conjugate $\\bar{z}$",
+          "reveal": "The **Argand plane** plots $x = \\operatorname{Re}(z)$ horizontally and $y = \\operatorname{Im}(z)$ vertically, where multiplying by $i$ rotates $90^\\circ$ counterclockwise. The **complex conjugate** $\\bar{z} = x - iy$ reflects $z$ across the real axis and satisfies $z\\bar{z} = |z|^2$."
+        },
+        {
+          "id": "CN1T2",
+          "type": "recall",
+          "ask": "Modulus ($r$) and principal argument ($\\operatorname{Arg} z$)",
+          "reveal": "The **modulus** $r = |z| = \\sqrt{x^2 + y^2}$ is the distance from the origin to $(x, y)$. The **principal argument** $\\operatorname{Arg} z$ is the unique counterclockwise angle from the positive real axis restricted to $(-\\pi, \\pi]$ radians."
+        },
+        {
+          "id": "CN1T3",
+          "type": "recall",
+          "ask": "Branch point and branch cut of the principal logarithm $\\operatorname{Ln} z$",
+          "reveal": "$z = 0$ is a **branch point** because looping once around $0$ shifts $\\ln z$ by $2\\pi i$ onto a new sheet. The non-positive real ray $(-\\infty, 0]$ is the **branch cut**, where $\\operatorname{Arg} z$ jumps discontinuously between $+\\pi$ and $-\\pi$."
+        },
+        {
+          "id": "CN1T4",
+          "type": "recall",
+          "ask": "Analytic (holomorphic) function vs. entire function",
+          "reveal": "A function is **analytic** at $z_0$ if it is complex-differentiable throughout some open disk $|z - z_0| < \\delta$ around $z_0$. It is **entire** if it is analytic at every finite point of $\\mathbb{C}$ (such as polynomials, $e^z$, $\\sin z$, and $\\cos z$)."
+        },
+        {
+          "id": "CN1T5",
+          "type": "recall",
+          "ask": "Harmonic function and harmonic conjugate",
+          "reveal": "A real function $u(x, y)$ is **harmonic** if it satisfies Laplace's equation $\\nabla^2 u = u_{xx} + u_{yy} = 0$. Its **harmonic conjugate** $v(x, y)$ is a harmonic partner satisfying the Cauchy-Riemann equations so that $f(z) = u + iv$ is analytic."
+        },
+        {
+          "id": "CN1T6",
+          "type": "recall",
+          "ask": "Conformal mapping and critical point",
+          "reveal": "An analytic map $w = f(z)$ is **conformal** wherever $f'(z_0) \\neq 0$, preserving both the magnitude and orientation of angles between intersecting curves. A point where $f'(z_0) = 0$ is a **critical point**, where angles are multiplied by an integer factor."
+        },
+        {
+          "id": "CN1T7",
+          "type": "recall",
+          "ask": "Mobius transformation and Joukowsky transformation",
+          "reveal": "A **Mobius transformation** $w = (az + b)/(cz + d)$ ($ad - bc \\neq 0$) maps circles and lines to circles and lines and is fixed by three point pairs. The **Joukowsky transformation** $w = z + c^2/z$ maps a circular cylinder in 2D potential flow onto an airfoil profile."
+        },
+        {
+          "id": "CN1T8",
+          "type": "recall",
+          "ask": "Analytic part vs. principal part of a Laurent series",
+          "reveal": "In $f(z) = \\sum_{n=0}^{\\infty} a_n(z - z_0)^n + \\sum_{n=1}^{\\infty} b_n(z - z_0)^{-n}$, the non-negative power sum is the **analytic part** and the negative power sum is the **principal part**, which governs the singularity at $z_0$."
+        },
+        {
+          "id": "CN1T9",
+          "type": "recall",
+          "ask": "Three types of isolated singularities (removable, pole of order $m$, essential)",
+          "reveal": "Around an isolated singularity $z_0$: **removable** has zero negative Laurent powers (finite limit); **pole of order $m$** ends at $b_m(z - z_0)^{-m}$ ($|f| \\to \\infty$); **essential** has infinitely many nonzero negative powers (approaches every complex value nearby)."
+        },
+        {
+          "id": "CN1T10",
+          "type": "recall",
+          "ask": "Residue $\\operatorname{Res}(f, z_0)$ and meromorphic function",
+          "reveal": "The **residue** $\\operatorname{Res}(f, z_0) = b_1$ is the coefficient of $(z - z_0)^{-1}$ in the Laurent series about $z_0$, which is the only term surviving contour integration around $z_0$. A **meromorphic** function is analytic on a domain except for isolated poles."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "CN1C1",
+          "type": "recall",
+          "ask": "Why is $f(z) = |z|^2 = x^2 + y^2$ nowhere analytic even though its derivative exists at $z = 0$?",
+          "reveal": "With $u = x^2 + y^2$ and $v = 0$, the Cauchy-Riemann equations give $2x = 0$ and $2y = 0$, which hold only at the isolated point $(0, 0)$. Because no open disk around $0$ satisfies Cauchy-Riemann, $f$ is differentiable at $0$ alone and analytic nowhere."
+        },
+        {
+          "id": "CN1C2",
+          "type": "recall",
+          "ask": "Why are $|\\sin z|$ and $|\\cos z|$ unbounded in $\\mathbb{C}$ even though $|\\sin x| \\le 1$ and $|\\cos x| \\le 1$ on the real axis?",
+          "reveal": "Because $|\\sin(x + iy)|^2 = \\sin^2 x + \\sinh^2 y$ and $|\\cos(x + iy)|^2 = \\cos^2 x + \\sinh^2 y$, both grow like $\\frac{1}{2}e^{|y|}$ as $|y| \\to \\infty$. That is why complex equations such as $\\cos z = 2$ have solutions."
+        },
+        {
+          "id": "CN1C3",
+          "type": "recall",
+          "ask": "Why does the Maclaurin series of $g(x) = \\frac{1}{1 + x^2}$ stop converging at $|x| = 1$ even though $g(x)$ is smooth for all real $x$?",
+          "reveal": "The radius of convergence of a Taylor series equals the distance from $z_0$ to the nearest singularity in $\\mathbb{C}$. In the complex plane, $1/(1 + z^2)$ has poles at $z = \\pm i$, whose distance from $z_0 = 0$ is $R = |\\pm i| = 1$."
+        },
+        {
+          "id": "CN1C4",
+          "type": "recall",
+          "ask": "How do the Cauchy-Riemann equations guarantee that level curves $u = c_1$ and $v = c_2$ intersect orthogonally where $f'(z) \\neq 0$?",
+          "reveal": "Their gradient dot product is $\\nabla u \\cdot \\nabla v = u_x v_x + u_y v_y = u_x(-u_y) + u_y(u_x) = 0$. In 2D engineering fields, this pairs orthogonal equipotentials with streamlines (potential flow) or isotherms with heat-flux lines (conduction)."
+        },
+        {
+          "id": "CN1C5",
+          "type": "recall",
+          "ask": "What is the convention split on the principal logarithm $\\operatorname{Ln} z$ when $\\operatorname{Im}(z) < 0$, and how do you handle it on board exams?",
+          "reveal": "Modern texts define $\\operatorname{Ln} z$ on $-\\pi < \\operatorname{Arg} z \\le \\pi$, while some older Philippine board reviewers use $0 \\le \\theta < 2\\pi$. For points in Quadrants III and IV, the two differ by $2\\pi i$; compute the $(-\\pi, \\pi]$ value first and add $2\\pi i$ only if the MCQ options clearly use $[0, 2\\pi)$."
+        },
+        {
+          "id": "CN1C6",
+          "type": "recall",
+          "ask": "State the Cauchy-Goursat Theorem, Morera's Theorem, and Liouville's Theorem.",
+          "reveal": "**Cauchy-Goursat:** if $f$ is analytic in a simply connected domain $D$, then $\\oint_C f(z)\\,dz = 0$ for every closed contour $C \\subset D$. **Morera:** conversely, if $f$ is continuous on $D$ and every closed contour integral is $0$, $f$ is analytic. **Liouville:** every bounded entire function is constant."
+        },
+        {
+          "id": "CN1C7",
+          "type": "recall",
+          "ask": "When evaluating $\\int_{-\\infty}^{\\infty} R(x)\\cos(ax)\\,dx$ ($a > 0$) by Jordan's Lemma, why must you substitute $e^{iaz}$ instead of $\\cos(az)$?",
+          "reveal": "On the upper half-plane semicircle ($y > 0$), $|e^{iaz}| = e^{-ay} \\le 1$ decays exponentially so the arc integral vanishes as $R \\to \\infty$. In contrast, $|\\cos(az)| \\sim \\frac{1}{2}e^{ay}$ blows up exponentially in the UHP and breaks the semicircular bound."
+        },
+        {
+          "id": "CN1C8",
+          "type": "recall",
+          "ask": "How do the Argument Principle and Rouche's Theorem count zeros, and how does the Argument Principle connect to Nyquist stability?",
+          "reveal": "The **Argument Principle** gives $\\frac{1}{2\\pi}\\Delta_C \\arg f(z) = Z - P$ (zeros minus poles inside $C$); for Nyquist stability, closing clockwise around the unstable right half-plane requires $Z = 0$ so $G(j\\omega)H(j\\omega)$ encircles $-1 + 0j$ counterclockwise $N = P$ times. **Rouche's Theorem** states that if $|g(z)| < |f(z)|$ on $C$, then $f$ and $f + g$ have the same number of zeros inside $C$."
+        }
+      ]
+    }
+  ]
+}

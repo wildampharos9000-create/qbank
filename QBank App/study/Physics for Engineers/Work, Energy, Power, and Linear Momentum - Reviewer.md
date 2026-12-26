@@ -3,6 +3,7 @@ type: reviewer
 area: "Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)"
 subject: Physics for Engineers
 topic: "Work, energy, power & linear momentum"
+drill: phys-work-energy-power-and-linear
 board-subject: MESL
 tags:
   - physics-for-engineers

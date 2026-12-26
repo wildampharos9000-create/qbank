@@ -1,0 +1,974 @@
+{
+  "id": "def-torsion",
+  "title": "Torsion",
+  "lesson": "Torsion",
+  "subject": "Mechanics of Deformable Bodies",
+  "reviewer": "Torsion - Reviewer",
+  "solvingGuide": "## Spot it\n- **Power and shaft sizing:** \"transmits ... kW (hp) at ... rpm\", \"allowable shear stress\", \"minimum diameter\", or \"must not twist more than ... deg in ... m\".\n- **Twist and stepped shafts:** \"angle of twist\", \"angular deflection\", \"degrees per metre\", or multiple torques on segments.\n- **Solid-to-hollow replacement:** \"replace\", \"same material and strength\", \"half the weight\", or \"percentage of weight saved\".\n- **Series, parallel, fixed-fixed, or composite:** \"joined in series\", \"both ends fixed\", \"torque applied at the junction\", or \"bonded core and tube\".\n- **Special cases:** shoulder fillet ($K_t$), elastic-plastic core and residual stress, rectangular/elliptical bars, closed thin-walled tube ($q$, $A_m$), or close-coiled helical spring.\n\n## 3-Minute Steps\n1. **Find torque first (if power and speed are given):** $T = 9549\\,P_{\\text{kW}}/N$ ($\\text{N}\\cdot\\text{m}$) or $T = 63{,}025\\,P_{\\text{hp}}/N$ ($\\text{lb-in}$). Multiply by any stated max-to-mean factor (such as $1.2$, $1.25$, or $1.4$). Convert $\\text{N}\\cdot\\text{m}$ to $\\text{N}\\cdot\\text{mm}$ ($\\times 1000$) when using $\\text{MPa}$ and $\\text{mm}$.\n2. **Stress and twist:** Compute $J = \\pi d^4/32$ (hollow: $\\pi(d_o^4 - d_i^4)/32$). Use $\\tau_{\\max} = Tc/J = 16T/(\\pi d^3)$ and $\\phi = TL/(GJ)$ in **radians**, then multiply by $180/\\pi$ for degrees.\n3. **Strength vs. stiffness sizing:** Compute $d_{\\text{str}} = [16T/(\\pi\\tau_{\\text{all}})]^{1/3}$ and $d_{\\text{stiff}} = [32TL/(\\pi G\\phi_{\\text{rad}})]^{1/4}$ (divide inside the root by $1 - k^4$ for a hollow shaft with $k = d_i/d_o$). Take the **larger** diameter.\n4. **Solid-to-hollow replacement:** Equal strength gives $d_o^3(1 - k^4) = d^3$ (or $d_o^4 - d_i^4 = d^3 d_o$). Weight ratio is $(d_o^2 - d_i^2)/d^2$; weight saved is $1 - \\text{ratio}$.\n5. **Series, parallel, fixed-fixed, composite:** Series shares $T$ and twists add; parallel shares $\\phi$ and torques split by $GJ/L$. Fixed-fixed uniform shaft gives $T_A = Tb/L$ and $T_B = Ta/L$. Bonded composite shares $\\phi$ with $T_1 = T\\,G_1J_1/(G_1J_1 + G_2J_2)$.\n\n## Traps\n- Forgetting the factor of $1000$ between $\\text{N}\\cdot\\text{m}$ from power and $\\text{N}\\cdot\\text{mm}$ in stress/twist formulas.\n- Reading $\\phi = TL/(GJ)$ directly as degrees instead of converting radians to degrees.\n- Writing $J_{\\text{hollow}} = \\frac{\\pi}{32}(d_o - d_i)^4$ instead of $\\frac{\\pi}{32}(d_o^4 - d_i^4)$.\n- Confusing strength scaling ($d^3$) with stiffness scaling ($d^4$): doubling $d$ gives $8\\times$ strength and $16\\times$ stiffness.\n- Assigning the larger reaction to the farther support in a fixed-fixed shaft (the **nearer** support is stiffer and takes more torque).\n- Applying $\\tau = Tc/J$ to a rectangular or square bar (non-circular sections warp).\n\n## Sanity check\n- A $50\\text{ mm}$ steel shaft under $1\\text{ kN}\\cdot\\text{m}$ twists about $1.17^\\circ/\\text{m}$ and carries about $40.7\\text{ MPa}$.\n- A hollow shaft replacing a solid shaft at equal strength always has $d_o > d_{\\text{solid}}$.\n- At $k = 0.5$ (same $d_o$), removing the core cuts weight by $25\\%$ and torque capacity by only $6.25\\%$.\n- Reactions in a fixed-fixed or parallel shaft must sum to the applied torque $T$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "TORF1",
+          "type": "recall",
+          "ask": "Torsion equation for an elastic circular shaft relating torque $T$, polar moment of inertia $J$, shear stress $\\tau$ at radius $\\rho$, shear modulus $G$, angle of twist $\\phi$, and length $L$",
+          "reveal": "$$\\frac{T}{J} = \\frac{\\tau}{\\rho} = \\frac{G\\phi}{L}$$ At the outer surface $\\rho = c = d/2$, $\\tau_{\\max} = Tc/J$ (with $\\phi$ in radians)."
+        },
+        {
+          "id": "TORF2",
+          "type": "recall",
+          "ask": "Polar moment of inertia $J$, polar section modulus $Z_p$, and torque capacity $T$ for solid ($d$) and hollow ($d_o, d_i$, $k = d_i/d_o$) circular shafts",
+          "reveal": "Solid: $$J = \\frac{\\pi d^4}{32}, \\qquad Z_p = \\frac{\\pi d^3}{16}, \\qquad T = \\frac{\\pi}{16}\\tau_{\\max} d^3$$ Hollow: $$J = \\frac{\\pi}{32}(d_o^4 - d_i^4) = \\frac{\\pi d_o^4}{32}(1 - k^4), \\qquad T = \\frac{\\pi}{16}\\tau_{\\max} d_o^3(1 - k^4)$$ with $\\tau_{\\text{inner}} = k\\,\\tau_{\\max}$."
+        },
+        {
+          "id": "TORF3",
+          "type": "recall",
+          "ask": "Angle of twist $\\phi$ for a uniform shaft and a stepped shaft in series, plus torsional rigidity and torsional stiffness $k_t$",
+          "reveal": "$$\\phi = \\frac{TL}{GJ} \\text{ (rad)}, \\qquad \\phi_{\\text{total}} = \\sum \\frac{T_i L_i}{G_i J_i}$$ Torsional rigidity is $GJ$ ($\\text{N}\\cdot\\text{mm}^2$), and torsional stiffness is $k_t = T/\\phi = GJ/L$ ($\\text{N}\\cdot\\text{mm/rad}$)."
+        },
+        {
+          "id": "TORF4",
+          "type": "recall",
+          "ask": "Torsional strain energy $U$ of a uniform shaft and elastic strain energy density $u$ of a solid circular shaft",
+          "reveal": "$$U = \\frac{1}{2}T\\phi = \\frac{T^2 L}{2GJ} = \\frac{GJ\\phi^2}{2L}, \\qquad u = \\frac{\\tau_{\\max}^2}{4G} \\text{ (solid shaft)}$$"
+        },
+        {
+          "id": "TORF5",
+          "type": "recall",
+          "ask": "Power transmission equation $P = T\\omega$ and the working torque formulas for kW/rpm, hp/rpm (lb-in and lb-ft), and W/Hz",
+          "reveal": "$$P = T\\omega = \\frac{2\\pi N T}{60}$$ Working constants: $$T = \\frac{9549\\,P_{\\text{kW}}}{N}\\text{ (N}\\cdot\\text{m)}, \\quad T = \\frac{63{,}025\\,P_{\\text{hp}}}{N}\\text{ (lb-in)}, \\quad T = \\frac{5252\\,P_{\\text{hp}}}{N}\\text{ (lb-ft)}, \\quad T = \\frac{P_{\\text{W}}}{2\\pi f}\\text{ (N}\\cdot\\text{m)}$$"
+        },
+        {
+          "id": "TORF6",
+          "type": "recall",
+          "ask": "Minimum shaft diameter formulas for strength ($\\tau_{\\text{all}}$) and for stiffness ($\\phi_{\\text{all}}$ in radians), for both solid and hollow ($k = d_i/d_o$) shafts",
+          "reveal": "Strength: $$d = \\left(\\frac{16T}{\\pi\\tau_{\\text{all}}}\\right)^{1/3}, \\qquad d_o = \\left(\\frac{16T}{\\pi\\tau_{\\text{all}}(1-k^4)}\\right)^{1/3}$$ Stiffness: $$d = \\left(\\frac{32TL}{\\pi G\\phi_{\\text{all}}}\\right)^{1/4}, \\qquad d_o = \\left(\\frac{32TL}{\\pi G\\phi_{\\text{all}}(1-k^4)}\\right)^{1/4}$$ The larger diameter governs."
+        },
+        {
+          "id": "TORF7",
+          "type": "recall",
+          "ask": "Equal-strength condition and weight ratio $w$ when replacing a solid shaft ($d$) by a hollow shaft ($d_o, d_i, k = d_i/d_o$) of the same material and length",
+          "reveal": "Equal strength: $$d_o^3(1 - k^4) = d^3 \\quad \\text{or} \\quad d_o^4 - d_i^4 = d^3 d_o$$ Weight ratio: $$w = \\frac{d_o^2 - d_i^2}{d^2} = \\frac{d_o^2(1 - k^2)}{d^2}$$ Combining both gives $d_o(1 + k^2) = d/w$."
+        },
+        {
+          "id": "TORF8",
+          "type": "recall",
+          "ask": "Torque sharing formulas for (a) two shafts in parallel, (b) a uniform shaft fixed at both ends with torque $T$ at distance $a$ from $A$ and $b$ from $B$, and (c) a bonded composite shaft",
+          "reveal": "Parallel: $$\\frac{T_1}{T_2} = \\frac{G_1 J_1 / L_1}{G_2 J_2 / L_2}, \\quad T_1 + T_2 = T$$ Fixed-fixed uniform shaft: $$T_A = \\frac{Tb}{L}, \\quad T_B = \\frac{Ta}{L}$$ Bonded composite: $$T_1 = T\\frac{G_1 J_1}{G_1 J_1 + G_2 J_2}$$"
+        },
+        {
+          "id": "TORF9",
+          "type": "recall",
+          "ask": "Shoulder-fillet stress concentration formula and the elastic-plastic torque relations ($T_Y$, $T$ with elastic core $\\rho_Y$, and fully plastic torque $T_p$) for a solid circular shaft",
+          "reveal": "Fillet: $$\\tau_{\\max} = K_t\\frac{Tc}{J} \\text{ (using smaller diameter)}$$ Inelastic solid shaft: $$T_Y = \\frac{\\pi}{2}\\tau_Y c^3, \\qquad T = \\frac{\\pi\\tau_Y}{6}(4c^3 - \\rho_Y^3), \\qquad T_p = \\frac{4}{3}T_Y$$"
+        },
+        {
+          "id": "TORF10",
+          "type": "recall",
+          "ask": "Maximum shear stress and angle of twist for a rectangular bar ($b \\ge t$, coefficients $\\alpha, \\beta$) and an elliptical bar (semi-axes $a, b$)",
+          "reveal": "Rectangle: $$\\tau_{\\max} = \\frac{T}{\\alpha b t^2}, \\qquad \\phi = \\frac{TL}{\\beta b t^3 G}$$ Ellipse: $$\\tau_{\\max} = \\frac{2T}{\\pi a b^2}, \\qquad \\phi = \\frac{TL(a^2 + b^2)}{\\pi a^3 b^3 G}$$"
+        },
+        {
+          "id": "TORF11",
+          "type": "recall",
+          "ask": "Shear flow $q$, Bredt-Batho shear stress $\\tau$, and angle of twist $\\phi$ for a thin-walled closed tube, plus $J_{\\text{eff}}$ for an open thin-walled section",
+          "reveal": "Closed tube: $$q = \\tau t = \\frac{T}{2A_m}, \\qquad \\tau = \\frac{T}{2t A_m}, \\qquad \\phi = \\frac{TL}{4A_m^2 G}\\oint \\frac{ds}{t}$$ Open thin-walled strip section: $$J_{\\text{eff}} = \\sum \\frac{b_i t_i^3}{3}, \\qquad \\tau_{\\max} = \\frac{T t_{\\max}}{J_{\\text{eff}}}$$"
+        },
+        {
+          "id": "TORF12",
+          "type": "recall",
+          "ask": "Close-coiled helical spring wire torsional shear stress $\\tau$, axial deflection $\\delta$, and Wahl curvature-shear factor $K_w$ (spring index $C = D/d$)",
+          "reveal": "$$\\tau = \\frac{8PD}{\\pi d^3}, \\qquad \\delta = \\frac{8PD^3 n}{G d^4}, \\qquad K_w = \\frac{4C - 1}{4C - 4} + \\frac{0.615}{C}$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "TORP1",
+          "type": "numeric",
+          "vars": {
+            "T_kNm": {
+              "min": 1.5,
+              "max": 6.0,
+              "step": 0.5
+            },
+            "do": {
+              "pick": [
+                50,
+                60,
+                70,
+                80,
+                90,
+                100
+              ]
+            },
+            "k": {
+              "pick": [
+                0.5,
+                0.6,
+                0.65,
+                0.7,
+                0.75
+              ]
+            }
+          },
+          "calc": {
+            "di": "round(do*k, 1)",
+            "T": "T_kNm*1000000",
+            "J_sol": "pi*do^4/32",
+            "tau_sol": "16*T/(pi*do^3)",
+            "J_hol": "pi*(do^4 - di^4)/32",
+            "tau_out": "T*(do/2)/J_hol",
+            "tau_in": "T*(di/2)/J_hol"
+          },
+          "ensure": [
+            "tau_sol >= 15",
+            "tau_out <= 180",
+            "di >= 20"
+          ],
+          "stem": "A torque of {{T_kNm:1}} $\\text{kN}\\cdot\\text{m}$ acts on (a) a solid shaft of diameter $d = {{do}}\\text{ mm}$ and (b) a hollow shaft with outside diameter $d_o = {{do}}\\text{ mm}$ and inside diameter $d_i = {{di:1}}\\text{ mm}$.",
+          "parts": [
+            {
+              "ask": "Find the maximum torsional shear stress in the solid shaft (MPa).",
+              "hint": "$\\tau_{\\max} = 16T/(\\pi d^3)$ with $T$ in $\\text{N}\\cdot\\text{mm}$.",
+              "work": "$T = {{T_kNm:1}} \\times 10^6\\text{ N}\\cdot\\text{mm}$, $\\tau_{\\text{solid}} = \\dfrac{16({{T_kNm:1}} \\times 10^6)}{\\pi({{do}})^3} = {{tau_sol:2}}\\text{ MPa}$",
+              "answers": [
+                {
+                  "label": "tau_solid",
+                  "value": "tau_sol",
+                  "unit": "MPa",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the shear stress at the outer surface and at the inner surface of the hollow shaft (MPa).",
+              "hint": "$J_{\\text{hollow}} = \\frac{\\pi}{32}(d_o^4 - d_i^4)$, $\\tau_{\\text{out}} = T(d_o/2)/J$, and $\\tau_{\\text{in}} = (d_i/d_o)\\tau_{\\text{out}}$.",
+              "work": "$J = \\dfrac{\\pi}{32}({{do}}^4 - {{di:1}}^4) = {{J_hol:0}}\\text{ mm}^4$; $\\tau_{\\text{out}} = {{tau_out:2}}\\text{ MPa}$, $\\tau_{\\text{in}} = {{tau_in:2}}\\text{ MPa}$",
+              "answers": [
+                {
+                  "label": "tau_out",
+                  "value": "tau_out",
+                  "unit": "MPa",
+                  "dp": 2
+                },
+                {
+                  "label": "tau_in",
+                  "value": "tau_in",
+                  "unit": "MPa",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TORP2",
+          "type": "numeric",
+          "vars": {
+            "G": {
+              "pick": [
+                75,
+                80,
+                82,
+                84
+              ]
+            },
+            "L_AB": {
+              "min": 0.6,
+              "max": 1.4,
+              "step": 0.1
+            },
+            "d_AB": {
+              "pick": [
+                55,
+                60,
+                65,
+                70,
+                75
+              ]
+            },
+            "L_BC": {
+              "min": 0.4,
+              "max": 1.0,
+              "step": 0.1
+            },
+            "d_BC": {
+              "pick": [
+                35,
+                40,
+                45,
+                50
+              ]
+            },
+            "T_B": {
+              "min": 1.0,
+              "max": 3.0,
+              "step": 0.2
+            },
+            "T_C": {
+              "min": 0.4,
+              "max": 1.4,
+              "step": 0.2
+            }
+          },
+          "calc": {
+            "T_BC": "T_C",
+            "T_AB": "T_B + T_C",
+            "J_AB": "pi*d_AB^4/32",
+            "J_BC": "pi*d_BC^4/32",
+            "tau_AB": "16*(T_AB*1000000)/(pi*d_AB^3)",
+            "tau_BC": "16*(T_BC*1000000)/(pi*d_BC^3)",
+            "phi_AB": "(T_AB*1000000)*(L_AB*1000)/((G*1000)*J_AB)",
+            "phi_BC": "(T_BC*1000000)*(L_BC*1000)/((G*1000)*J_BC)",
+            "phi_C_deg": "(phi_AB + phi_BC)*180/pi"
+          },
+          "ensure": [
+            "d_AB > d_BC",
+            "tau_AB <= 140",
+            "tau_BC <= 140",
+            "phi_C_deg >= 0.5",
+            "phi_C_deg <= 8.0"
+          ],
+          "stem": "A stepped steel shaft $ABC$ ($G = {{G}}\\text{ GPa}$) is fixed at $A$. Segment $AB$ has length {{L_AB:1}} m and diameter {{d_AB}} mm; segment $BC$ has length {{L_BC:1}} m and diameter {{d_BC}} mm. Torques of {{T_B:1}} $\\text{kN}\\cdot\\text{m}$ at $B$ and {{T_C:1}} $\\text{kN}\\cdot\\text{m}$ at $C$ act in the same sense.",
+          "parts": [
+            {
+              "ask": "Find the maximum shear stress in segment $AB$ and in segment $BC$ (MPa).",
+              "hint": "Internal torques are $T_{BC} = T_C$ and $T_{AB} = T_B + T_C$; apply $\\tau = 16T/(\\pi d^3)$ to each segment.",
+              "work": "$T_{AB} = {{T_AB:1}}\\text{ kN}\\cdot\\text{m}$, $T_{BC} = {{T_BC:1}}\\text{ kN}\\cdot\\text{m}$; $\\tau_{AB} = {{tau_AB:2}}\\text{ MPa}$, $\\tau_{BC} = {{tau_BC:2}}\\text{ MPa}$",
+              "answers": [
+                {
+                  "label": "tau_AB",
+                  "value": "tau_AB",
+                  "unit": "MPa",
+                  "dp": 2
+                },
+                {
+                  "label": "tau_BC",
+                  "value": "tau_BC",
+                  "unit": "MPa",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the total angle of twist at the free end $C$ (degrees).",
+              "hint": "$\\phi_C = \\frac{T_{AB}L_{AB}}{G J_{AB}} + \\frac{T_{BC}L_{BC}}{G J_{BC}}$ in radians, then multiply by $180/\\pi$.",
+              "work": "$\\phi_{B/A} = {{phi_AB:5}}\\text{ rad}$, $\\phi_{C/B} = {{phi_BC:5}}\\text{ rad}$; $\\phi_C = ({{phi_AB:5}} + {{phi_BC:5}})(180/\\pi) = {{phi_C_deg:2}}^\\circ$",
+              "answers": [
+                {
+                  "label": "phi_C",
+                  "value": "phi_C_deg",
+                  "unit": "deg",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TORP3",
+          "type": "numeric",
+          "vars": {
+            "P_kW": {
+              "min": 150,
+              "max": 800,
+              "step": 50
+            },
+            "N": {
+              "pick": [
+                100,
+                110,
+                120,
+                150,
+                180,
+                200,
+                240
+              ]
+            },
+            "fm": {
+              "pick": [
+                1.0,
+                1.2,
+                1.25,
+                1.3,
+                1.4
+              ]
+            },
+            "tau_all": {
+              "pick": [
+                50,
+                55,
+                60,
+                63,
+                70,
+                75
+              ]
+            },
+            "phi_deg": {
+              "pick": [
+                1.0,
+                1.2,
+                1.4,
+                1.5,
+                1.8,
+                2.0
+              ]
+            },
+            "L": {
+              "pick": [
+                2.0,
+                2.5,
+                3.0,
+                3.5,
+                4.0
+              ]
+            },
+            "k": {
+              "pick": [
+                0.375,
+                0.5,
+                0.6,
+                0.7
+              ]
+            },
+            "G": {
+              "pick": [
+                80,
+                82,
+                84
+              ]
+            }
+          },
+          "calc": {
+            "T_mean": "60*(P_kW*1000)/(2*pi*N)",
+            "T_max_Nm": "fm*T_mean",
+            "T_max_kNm": "T_max_Nm/1000",
+            "T_max_Nmm": "T_max_Nm*1000",
+            "fac": "1 - k^4",
+            "d_str": "(16*T_max_Nmm/(pi*tau_all*fac))^(1/3)",
+            "phi_rad": "phi_deg*pi/180",
+            "d_stiff": "(32*T_max_Nmm*(L*1000)/(pi*(G*1000)*phi_rad*fac))^(1/4)",
+            "d_gov": "max(d_str, d_stiff)"
+          },
+          "ensure": [
+            "d_gov >= 70",
+            "d_gov <= 280"
+          ],
+          "stem": "A hollow steel shaft with diameter ratio $k = d_i/d_o = {{k:3}}$ transmits {{P_kW}} kW at {{N}} rpm, with maximum torque {{fm:2}} times the mean torque. The shear stress must not exceed {{tau_all}} MPa, and the twist must not exceed {{phi_deg:1}} degrees over a length of {{L:1}} m ($G = {{G}}\\text{ GPa}$).",
+          "parts": [
+            {
+              "ask": "Find the maximum design torque $T_{\\max}$ ($\\text{kN}\\cdot\\text{m}$).",
+              "hint": "$T_{\\text{mean}} = 60P/(2\\pi N)$ and $T_{\\max} = f_m T_{\\text{mean}}$.",
+              "work": "$T_{\\text{mean}} = {{T_mean:1}}\\text{ N}\\cdot\\text{m}$, $T_{\\max} = {{fm:2}}({{T_mean:1}}) = {{T_max_kNm:2}}\\text{ kN}\\cdot\\text{m}$",
+              "answers": [
+                {
+                  "label": "T_max",
+                  "value": "T_max_kNm",
+                  "unit": "kN*m",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the minimum outer diameter for strength ($d_{\\text{str}}$), for stiffness ($d_{\\text{stiff}}$), and the governing minimum outer diameter ($d_{\\text{gov}}$) in mm.",
+              "hint": "$d_{\\text{str}} = [16T_{\\max}/(\\pi\\tau_{\\text{all}}(1-k^4))]^{1/3}$ and $d_{\\text{stiff}} = [32T_{\\max}L/(\\pi G\\phi_{\\text{rad}}(1-k^4))]^{1/4}$; the larger governs.",
+              "work": "$1 - k^4 = {{fac:5}}$, $\\phi = {{phi_rad:5}}\\text{ rad}$; $d_{\\text{str}} = {{d_str:1}}\\text{ mm}$, $d_{\\text{stiff}} = {{d_stiff:1}}\\text{ mm}$, so $d_{\\text{gov}} = {{d_gov:1}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "d_str",
+                  "value": "d_str",
+                  "unit": "mm",
+                  "dp": 1
+                },
+                {
+                  "label": "d_stiff",
+                  "value": "d_stiff",
+                  "unit": "mm",
+                  "dp": 1
+                },
+                {
+                  "label": "d_gov",
+                  "value": "d_gov",
+                  "unit": "mm",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TORP4",
+          "type": "numeric",
+          "vars": {
+            "P_hp": {
+              "min": 15,
+              "max": 120,
+              "step": 5
+            },
+            "N": {
+              "pick": [
+                150,
+                300,
+                600,
+                900,
+                1200,
+                1500,
+                1750,
+                1800
+              ]
+            },
+            "tau_psi": {
+              "pick": [
+                6000,
+                7000,
+                8000,
+                9000,
+                10000,
+                12000
+              ]
+            }
+          },
+          "calc": {
+            "T_lbin": "63025*P_hp/N",
+            "d_in": "(16*T_lbin/(pi*tau_psi))^(1/3)"
+          },
+          "ensure": [
+            "T_lbin >= 400",
+            "T_lbin <= 40000",
+            "d_in >= 0.75",
+            "d_in <= 4.0"
+          ],
+          "stem": "A solid steel shaft transmits {{P_hp}} hp at {{N}} rpm with an allowable shear stress of {{tau_psi}} psi.",
+          "parts": [
+            {
+              "ask": "Find the transmitted torque $T$ (lb-in).",
+              "hint": "Use $T = 63{,}025\\,P_{\\text{hp}}/N$.",
+              "work": "$T = \\dfrac{63{,}025({{P_hp}})}{ {{N}} } = {{T_lbin:1}}\\text{ lb-in}$",
+              "answers": [
+                {
+                  "label": "T",
+                  "value": "T_lbin",
+                  "unit": "lb-in",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the minimum required solid shaft diameter $d$ (in).",
+              "hint": "$d = [16T/(\\pi\\tau_{\\text{all}})]^{1/3}$.",
+              "work": "$d = \\left[\\dfrac{16({{T_lbin:1}})}{\\pi({{tau_psi}})}\\right]^{1/3} = {{d_in:3}}\\text{ in}$",
+              "answers": [
+                {
+                  "label": "d",
+                  "value": "d_in",
+                  "unit": "in",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TORP5",
+          "type": "numeric",
+          "vars": {
+            "d_sol": {
+              "min": 40,
+              "max": 90,
+              "step": 2
+            },
+            "ratio_do": {
+              "pick": [
+                1.2,
+                1.25,
+                1.3,
+                1.35,
+                1.4,
+                1.5
+              ]
+            }
+          },
+          "calc": {
+            "do": "round(d_sol*ratio_do, 0)",
+            "di4": "do^4 - d_sol^3*do",
+            "di": "di4^(1/4)",
+            "w_ratio": "(do^2 - di^2)/(d_sol^2)",
+            "pct_saved": "(1 - w_ratio)*100"
+          },
+          "ensure": [
+            "di4 > 0",
+            "di/do >= 0.5",
+            "di/do <= 0.92",
+            "pct_saved >= 15",
+            "pct_saved <= 75"
+          ],
+          "stem": "A solid shaft of diameter $d = {{d_sol}}\\text{ mm}$ is replaced by a hollow shaft of the same material, length, and torsional strength having an outside diameter of $d_o = {{do:0}}\\text{ mm}$.",
+          "parts": [
+            {
+              "ask": "Find the required inside diameter $d_i$ of the hollow shaft (mm).",
+              "hint": "Equal torsional strength requires $Z_{p,\\text{hollow}} = Z_{p,\\text{solid}}$, so $d_o^4 - d_i^4 = d^3 d_o$.",
+              "work": "$d_i^4 = {{do:0}}^4 - ({{d_sol}})^3({{do:0}}) = {{di4:0}}\\text{ mm}^4$, giving $d_i = {{di:2}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "d_i",
+                  "value": "di",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the percentage of weight saved (%).",
+              "hint": "Weight ratio is $(d_o^2 - d_i^2)/d^2$; percentage saved is $(1 - \\text{ratio}) \\times 100\\%$.",
+              "work": "$w = \\dfrac{ {{do:0}}^2 - {{di:2}}^2}{ {{d_sol}}^2 } = {{w_ratio:4}}$, so weight saved $= (1 - {{w_ratio:4}}) \\times 100\\% = {{pct_saved:2}}\\%$",
+              "answers": [
+                {
+                  "label": "Weight saved",
+                  "value": "pct_saved",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TORP6",
+          "type": "numeric",
+          "vars": {
+            "G": {
+              "pick": [
+                75,
+                80,
+                82,
+                84
+              ]
+            },
+            "d": {
+              "pick": [
+                40,
+                45,
+                50,
+                55,
+                60
+              ]
+            },
+            "L": {
+              "pick": [
+                1.8,
+                2.0,
+                2.4,
+                2.8,
+                3.0
+              ]
+            },
+            "frac_a": {
+              "pick": [
+                0.25,
+                0.3,
+                0.35,
+                0.375,
+                0.4,
+                0.45
+              ]
+            },
+            "T_kNm": {
+              "min": 1.5,
+              "max": 5.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "a": "round(L*frac_a, 2)",
+            "b": "round(L - a, 2)",
+            "T_A": "T_kNm*b/L",
+            "T_B": "T_kNm*a/L",
+            "J": "pi*d^4/32",
+            "tau_max": "16*(max(T_A, T_B)*1000000)/(pi*d^3)",
+            "phi_C_rad": "(T_A*1000000)*(a*1000)/((G*1000)*J)",
+            "phi_C_deg": "phi_C_rad*180/pi"
+          },
+          "ensure": [
+            "a > 0.3",
+            "b > a",
+            "tau_max <= 160",
+            "phi_C_deg >= 0.4",
+            "phi_C_deg <= 6.0"
+          ],
+          "stem": "A uniform steel shaft ($G = {{G}}\\text{ GPa}$) of diameter {{d}} mm and total length {{L:1}} m is fixed at both ends $A$ and $B$. A torque of {{T_kNm:1}} $\\text{kN}\\cdot\\text{m}$ is applied at section $C$, located $a = {{a:2}}\\text{ m}$ from end $A$.",
+          "parts": [
+            {
+              "ask": "Find the support reaction torques $T_A$ and $T_B$ ($\\text{kN}\\cdot\\text{m}$).",
+              "hint": "For a uniform fixed-fixed shaft, $T_A = Tb/L$ and $T_B = Ta/L$ with $b = L - a$.",
+              "work": "$b = {{L:1}} - {{a:2}} = {{b:2}}\\text{ m}$; $T_A = ({{T_kNm:1}})({{b:2}})/{{L:1}} = {{T_A:3}}\\text{ kN}\\cdot\\text{m}$, $T_B = {{T_B:3}}\\text{ kN}\\cdot\\text{m}$",
+              "answers": [
+                {
+                  "label": "T_A",
+                  "value": "T_A",
+                  "unit": "kN*m",
+                  "dp": 3
+                },
+                {
+                  "label": "T_B",
+                  "value": "T_B",
+                  "unit": "kN*m",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the maximum shear stress in the shaft (MPa) and the rotation at section $C$ (degrees).",
+              "hint": "Maximum shear stress occurs in the shorter segment ($AC$); $\\phi_C = T_A a/(GJ)$ in radians.",
+              "work": "$\\tau_{\\max} = \\dfrac{16({{T_A:3}} \\times 10^6)}{\\pi({{d}})^3} = {{tau_max:2}}\\text{ MPa}$; $\\phi_C = {{phi_C_rad:5}}\\text{ rad} = {{phi_C_deg:2}}^\\circ$",
+              "answers": [
+                {
+                  "label": "tau_max",
+                  "value": "tau_max",
+                  "unit": "MPa",
+                  "dp": 2
+                },
+                {
+                  "label": "phi_C",
+                  "value": "phi_C_deg",
+                  "unit": "deg",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TORP7",
+          "type": "numeric",
+          "vars": {
+            "d1": {
+              "pick": [
+                30,
+                35,
+                40,
+                45,
+                50
+              ]
+            },
+            "wall": {
+              "pick": [
+                6,
+                8,
+                10,
+                12
+              ]
+            },
+            "G1": {
+              "pick": [
+                78,
+                80,
+                82
+              ]
+            },
+            "G2": {
+              "pick": [
+                26,
+                28,
+                38,
+                40
+              ]
+            },
+            "T_kNm": {
+              "min": 1.0,
+              "max": 4.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "d2": "d1 + 2*wall",
+            "J1": "pi*d1^4/32",
+            "J2": "pi*(d2^4 - d1^4)/32",
+            "GJ1": "(G1*1000)*J1",
+            "GJ2": "(G2*1000)*J2",
+            "T1": "T_kNm*GJ1/(GJ1 + GJ2)",
+            "T2": "T_kNm*GJ2/(GJ1 + GJ2)",
+            "tau1_max": "(T1*1000000)*(d1/2)/J1",
+            "tau2_max": "(T2*1000000)*(d2/2)/J2",
+            "twist_per_m": "((T1*1000000)/GJ1)*1000*180/pi"
+          },
+          "ensure": [
+            "tau1_max >= 15",
+            "tau1_max <= 150",
+            "tau2_max <= 100"
+          ],
+          "stem": "A solid steel core of diameter $d_1 = {{d1}}\\text{ mm}$ ($G_1 = {{G1}}\\text{ GPa}$) is bonded inside a concentric outer tube of inside diameter {{d1}} mm and outside diameter $d_2 = {{d2}}\\text{ mm}$ ($G_2 = {{G2}}\\text{ GPa}$). The composite shaft carries a torque of {{T_kNm:1}} $\\text{kN}\\cdot\\text{m}$.",
+          "parts": [
+            {
+              "ask": "Find the torque carried by the inner core ($T_1$) and by the outer tube ($T_2$) in $\\text{kN}\\cdot\\text{m}$.",
+              "hint": "Equal twist requires $T_1 = T\\,G_1J_1/(G_1J_1 + G_2J_2)$ and $T_2 = T - T_1$.",
+              "work": "$J_1 = {{J1:0}}\\text{ mm}^4$, $J_2 = {{J2:0}}\\text{ mm}^4$; $T_1 = {{T1:3}}\\text{ kN}\\cdot\\text{m}$, $T_2 = {{T2:3}}\\text{ kN}\\cdot\\text{m}$",
+              "answers": [
+                {
+                  "label": "T_1",
+                  "value": "T1",
+                  "unit": "kN*m",
+                  "dp": 3
+                },
+                {
+                  "label": "T_2",
+                  "value": "T2",
+                  "unit": "kN*m",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the maximum shear stress in the core ($\\tau_{1,\\max}$, MPa), the maximum shear stress in the outer tube ($\\tau_{2,\\max}$, MPa), and the twist per metre ($\\phi/L$, deg/m).",
+              "hint": "$\\tau_{1,\\max} = T_1(d_1/2)/J_1$, $\\tau_{2,\\max} = T_2(d_2/2)/J_2$, and $\\phi/L = T_1/(G_1J_1)$ in rad/mm (multiply by $1000 \\times 180/\\pi$ for deg/m).",
+              "work": "$\\tau_{1,\\max} = {{tau1_max:2}}\\text{ MPa}$, $\\tau_{2,\\max} = {{tau2_max:2}}\\text{ MPa}$, $\\phi/L = {{twist_per_m:2}}^\\circ/\\text{m}$",
+              "answers": [
+                {
+                  "label": "tau_1_max",
+                  "value": "tau1_max",
+                  "unit": "MPa",
+                  "dp": 2
+                },
+                {
+                  "label": "tau_2_max",
+                  "value": "tau2_max",
+                  "unit": "MPa",
+                  "dp": 2
+                },
+                {
+                  "label": "phi/L",
+                  "value": "twist_per_m",
+                  "unit": "deg/m",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TORP8",
+          "type": "numeric",
+          "vars": {
+            "d": {
+              "pick": [
+                40,
+                44,
+                50,
+                56,
+                60,
+                64
+              ]
+            },
+            "tau_Y": {
+              "pick": [
+                120,
+                140,
+                150,
+                160,
+                180,
+                200
+              ]
+            },
+            "frac_core": {
+              "pick": [
+                0.4,
+                0.5,
+                0.55,
+                0.6,
+                0.65,
+                0.7
+              ]
+            }
+          },
+          "calc": {
+            "c": "d/2",
+            "rho_Y": "round(c*frac_core, 1)",
+            "J": "pi*d^4/32",
+            "T_Y": "(tau_Y*J/c)/1000000",
+            "T_p": "(4/3)*T_Y",
+            "T_ep": "(pi*tau_Y/6)*(4*c^3 - rho_Y^3)/1000000",
+            "tau_rec_surf": "(T_ep*1000000)*c/J",
+            "tau_rec_core": "(T_ep*1000000)*rho_Y/J",
+            "tau_res_surf": "tau_Y - tau_rec_surf",
+            "tau_res_core": "tau_Y - tau_rec_core"
+          },
+          "ensure": [
+            "rho_Y >= 6",
+            "rho_Y < c",
+            "tau_rec_surf < 2*tau_Y",
+            "tau_res_surf < -5"
+          ],
+          "stem": "A solid circular shaft of diameter $d = {{d}}\\text{ mm}$ is made of an elastic, perfectly plastic steel with yield shear stress $\\tau_Y = {{tau_Y}}\\text{ MPa}$. It is twisted until an elastic core of radius $\\rho_Y = {{rho_Y:1}}\\text{ mm}$ remains, and then the torque is completely removed.",
+          "parts": [
+            {
+              "ask": "Find the yield torque $T_Y$ and the fully plastic limit torque $T_p$ ($\\text{kN}\\cdot\\text{m}$).",
+              "hint": "$T_Y = \\tau_Y J / c = \\frac{\\pi}{2}\\tau_Y c^3$ and $T_p = \\frac{4}{3}T_Y$.",
+              "work": "$c = {{c:1}}\\text{ mm}$, $T_Y = {{T_Y:3}}\\text{ kN}\\cdot\\text{m}$, $T_p = \\frac{4}{3}({{T_Y:3}}) = {{T_p:3}}\\text{ kN}\\cdot\\text{m}$",
+              "answers": [
+                {
+                  "label": "T_Y",
+                  "value": "T_Y",
+                  "unit": "kN*m",
+                  "dp": 3
+                },
+                {
+                  "label": "T_p",
+                  "value": "T_p",
+                  "unit": "kN*m",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the applied elastic-plastic torque $T$ ($\\text{kN}\\cdot\\text{m}$), the residual shear stress at the outer surface ($\\tau_{\\text{res,surf}}$, MPa, include sign), and the residual shear stress at the core boundary ($\\tau_{\\text{res,core}}$, MPa).",
+              "hint": "$T = \\frac{\\pi\\tau_Y}{6}(4c^3 - \\rho_Y^3)$; elastic unloading subtracts $\\tau_{\\text{rec}} = T\\rho/J$ from $\\tau_Y$.",
+              "work": "$T = {{T_ep:3}}\\text{ kN}\\cdot\\text{m}$; unloading gives $\\tau_{\\text{res,surf}} = {{tau_Y}} - {{tau_rec_surf:1}} = {{tau_res_surf:1}}\\text{ MPa}$ and $\\tau_{\\text{res,core}} = {{tau_Y}} - {{tau_rec_core:1}} = {{tau_res_core:1}}\\text{ MPa}$",
+              "answers": [
+                {
+                  "label": "T",
+                  "value": "T_ep",
+                  "unit": "kN*m",
+                  "dp": 3
+                },
+                {
+                  "label": "tau_res_surf",
+                  "value": "tau_res_surf",
+                  "unit": "MPa",
+                  "dp": 1,
+                  "neg": true
+                },
+                {
+                  "label": "tau_res_core",
+                  "value": "tau_res_core",
+                  "unit": "MPa",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "TORT1",
+          "type": "recall",
+          "ask": "Pure shear (in a twisted shaft)",
+          "reveal": "A stress state at the shaft surface with shear stress $\\tau$ on the cross-sectional and longitudinal faces and zero normal stress; rotated $45^\\circ$, it becomes principal normal stresses $\\sigma_1 = +\\tau$ and $\\sigma_2 = -\\tau$ with zero shear."
+        },
+        {
+          "id": "TORT2",
+          "type": "recall",
+          "ask": "Polar moment of inertia ($J$)",
+          "reveal": "The geometric property $J = \\int_A \\rho^2\\,dA = I_{xx} + I_{yy}$ that measures a circular cross-section's resistance to twisting ($\\pi d^4/32$ for a solid circle, $\\frac{\\pi}{32}(d_o^4 - d_i^4)$ for a hollow circle)."
+        },
+        {
+          "id": "TORT3",
+          "type": "recall",
+          "ask": "Polar section modulus ($Z_p$)",
+          "reveal": "The ratio $Z_p = J/c$ relating torque capacity to maximum shear stress via $T = \\tau_{\\max} Z_p$ ($\\pi d^3/16$ solid; $\\frac{\\pi}{16} d_o^3(1 - k^4)$ hollow)."
+        },
+        {
+          "id": "TORT4",
+          "type": "recall",
+          "ask": "Torsional rigidity ($GJ$)",
+          "reveal": "The product of shear modulus $G$ and polar moment of inertia $J$, equal to the torque required to produce a unit angle of twist per unit length ($T/(\\phi/L)$)."
+        },
+        {
+          "id": "TORT5",
+          "type": "recall",
+          "ask": "Torsional stiffness ($k_t$)",
+          "reveal": "The torque required to produce one radian of twist in a shaft of length $L$, equal to $k_t = T/\\phi = GJ/L$ (the rotational analogue of axial stiffness $AE/L$)."
+        },
+        {
+          "id": "TORT6",
+          "type": "recall",
+          "ask": "Specific angle of twist ($\\phi/L$)",
+          "reveal": "The angle of twist per unit length of shaft, $\\phi/L = T/(GJ)$, commonly constrained in design as degrees per metre or degrees per foot."
+        },
+        {
+          "id": "TORT7",
+          "type": "recall",
+          "ask": "Warping (in non-circular torsion)",
+          "reveal": "Out-of-plane distortion of a non-circular cross-section under torque, which violates the plane-sections assumption and makes $\\tau = Tc/J$ invalid."
+        },
+        {
+          "id": "TORT8",
+          "type": "recall",
+          "ask": "Shear flow ($q$) in a thin-walled closed tube",
+          "reveal": "The shear force per unit perimeter length of the tube wall, $q = \\tau t = T/(2A_m)$, which stays constant around any single-cell closed tube regardless of wall-thickness changes."
+        },
+        {
+          "id": "TORT9",
+          "type": "recall",
+          "ask": "Elastic core and torsional shape factor ($T_p/T_Y$)",
+          "reveal": "In elastic-plastic torsion, the inner region ($\\rho < \\rho_Y$) that remains elastic while the outer shell yields at $\\tau_Y$; the shape factor $T_p/T_Y$ is $4/3$ for a solid circular shaft and smaller for a hollow shaft."
+        },
+        {
+          "id": "TORT10",
+          "type": "recall",
+          "ask": "Torsional stress concentration factor ($K_t$)",
+          "reveal": "The ratio $K_t = \\tau_{\\max}/\\tau_{\\text{nom}}$ quantifying the local shear-stress peak at a shoulder fillet, keyway, groove, or cross hole, evaluated against the nominal stress on the smaller diameter."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "TORC1",
+          "type": "recall",
+          "ask": "Why does a hollow shaft carry nearly as much torque as a solid shaft of the same outside diameter while weighing much less?",
+          "reveal": "Torsional shear stress varies linearly from zero at the centre to $\\tau_{\\max}$ at the outer surface, so the core carries little stress and contributes little torque. Removing the core reduces torque capacity as $1 - k^4$ while reducing weight as $1 - k^2$ (at $k = 0.5$, weight drops $25\\%$ and torque drops only $6.25\\%$)."
+        },
+        {
+          "id": "TORC2",
+          "type": "recall",
+          "ask": "If a solid circular shaft's diameter is doubled at the same torque and length, how do $\\tau_{\\max}$, $\\phi$, and strain energy $U$ change?",
+          "reveal": "$\\tau_{\\max} \\propto 1/d^3$ drops to $1/8$, while both $\\phi \\propto 1/d^4$ and $U = T^2L/(2GJ) \\propto 1/d^4$ drop to $1/16$."
+        },
+        {
+          "id": "TORC3",
+          "type": "recall",
+          "ask": "Why does a brittle shaft (such as cast iron or chalk) break along a $45^\\circ$ helix under torsion, whereas a ductile steel shaft shears across the cross-section?",
+          "reveal": "Pure shear produces principal tensile stress $\\sigma_1 = \\tau$ on $45^\\circ$ planes. Brittle materials are weaker in tension than in shear and crack normal to $\\sigma_1$ along a $45^\\circ$ helix, whereas ductile steel is weaker in shear and fails across the $0^\\circ$/$90^\\circ$ maximum-shear planes."
+        },
+        {
+          "id": "TORC4",
+          "type": "recall",
+          "ask": "Can $\\tau = Tc/J$ be used on a square or rectangular bar if the exact polar moment of inertia is plugged in, and where is the maximum stress?",
+          "reveal": "No. Non-circular cross-sections warp, so shear stress is not proportional to radius. The corners carry zero shear stress, and the maximum shear stress occurs at the middle of the longest side ($\\tau_{\\max} = T/(\\alpha b t^2)$)."
+        },
+        {
+          "id": "TORC5",
+          "type": "recall",
+          "ask": "In a bonded composite shaft (for example, a steel core inside an aluminium tube), is shear strain or shear stress continuous across the interface?",
+          "reveal": "Shear strain $\\gamma = \\rho\\phi/L$ is continuous because the two materials stay bonded and twist together. Shear stress $\\tau = G\\gamma$ jumps at the interface by the ratio of shear moduli ($G_1/G_2$), so the stiffer material carries the higher stress there."
+        },
+        {
+          "id": "TORC6",
+          "type": "recall",
+          "ask": "When a torque is applied at an intermediate section of a uniform shaft fixed at both ends, which support takes the larger reaction torque and why?",
+          "reveal": "The nearer support takes the larger share ($T_A = Tb/L$ for $a < b$) because both segments twist by the same angle and the shorter segment has higher torsional stiffness ($GJ/a > GJ/b$)."
+        },
+        {
+          "id": "TORC7",
+          "type": "recall",
+          "ask": "Why does slitting a closed thin-walled tube along its length cause a huge jump in both shear stress and angle of twist?",
+          "reveal": "A closed tube carries torque by a circulating shear flow around the whole enclosed area $A_m$ (stiffness scales with $A_m^2 t$), whereas a slit tube can only develop shear within its thin wall ($J_{\\text{eff}} = \\sum b_i t_i^3/3$, scaling with $t^3$)."
+        },
+        {
+          "id": "TORC8",
+          "type": "recall",
+          "ask": "When sizing a shaft for both strength and stiffness, which diameter governs, and when is the stress concentration factor $K_t$ applied?",
+          "reveal": "The larger of the strength diameter and stiffness diameter governs (stiffness usually governs long, lightly stressed shafts). $K_t$ is applied for fatigue and brittle materials using the smaller diameter, whereas static ductile design usually relies on local yielding and uses nominal stress."
+        }
+      ]
+    }
+  ]
+}

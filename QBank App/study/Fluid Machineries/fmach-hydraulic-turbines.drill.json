@@ -1,0 +1,873 @@
+{
+  "id": "fmach-hydraulic-turbines",
+  "title": "Hydraulic Turbines",
+  "lesson": "Hydraulic Turbines",
+  "subject": "Fluid Machineries",
+  "reviewer": "Hydraulic Turbines - Reviewer",
+  "solvingGuide": "## Spot it\n- Plant power chain: headwater/tailwater levels, % head loss, flow $Q$, turbine/generator efficiencies.\n- Efficiency chain: mechanical, volumetric, hydraulic, and overall/total efficiencies with effective or total head.\n- Specific speed: $N_s$ given or asked, generator poles (60 Hz), number of identical units, or turbine type selection.\n- Pelton wheel: peripheral coefficient $\\phi$ (0.43 to 0.47), jet velocity $V_1$, wheel diameter $D$, jet ratio $m = D/d$, or number of jets.\n- Reaction runner & draft tube: Francis guide-vane angle $\\alpha_1$ and Euler head $H_e$, similarity/model scaling, draft-tube pressure $p_2/\\gamma$, Thoma factor $\\sigma$, or runaway/water hammer.\n\n## 3-Minute Steps\n1. **Net head & power:** Reaction $h = p/\\gamma + V^2/(2g) + z$ (to tailwater); Impulse ends at nozzle ($h = p/\\gamma + V^2/(2g)$). Water power $P_w = 9.81 Q h$ kW; $BP = e_o P_w$; $e_o = e_h e_m e_v$.\n2. **Specific speed:** Convert to English units for ALCO items ($\\text{hp} = \\text{kW}/0.746$, $h_{\\text{ft}} = 3.281 h_{\\text{m}}$), then use $N_s = N\\sqrt{\\text{hp}}/h_{\\text{ft}}^{5/4}$ (metric $N_s = 3.81 \\times$ English). Poles $= 7200/N$ (round to even integer); units $= P_{\\text{total}}/P_1$ (round up).\n3. **Pelton sizing:** $u = \\phi\\sqrt{2gH}$, $D = 60u/(\\pi N)$, $Z = 15 + m/2$. Bucket force $F = \\rho Q(V_1 - u)(1 + k\\cos\\beta)$, $P = Fu$.\n4. **Francis inlet & scaling:** $u_1 = 2\\pi N r_1/60$, $V_{f1} = Q/(2\\pi r_1 B_1)$, $V_{u1} = u_1 + V_{f1}\\cot\\beta_1$, $\\tan\\alpha_1 = V_{f1}/V_{u1}$, $H_e = u_1 V_{u1}/g$. For head/size changes: $N \\propto \\sqrt{H}/D$, $Q \\propto D^2\\sqrt{H}$, $P \\propto D^2 H^{3/2}$.\n5. **Draft tube & cavitation:** $p_2/\\gamma = H_a - H_s - (V_2^2 - V_3^2)/(2g) + h_f$; $\\sigma = (H_a - H_v - H_s)/H > \\sigma_c$.\n\n## Traps\n- Pelton head ends at the nozzle (do not add tailwater height); reaction head runs down to tailwater via the draft tube.\n- English vs metric specific speed differ by a factor of 3.81; always check units before reading runner bands.\n- Specific speed uses the power of ONE runner, not the whole plant.\n- Carrying rpm without the factor of 60 in $D = 60u/(\\pi N)$ inflates diameter 60-fold.\n- Generator poles must be an even integer; number of identical turbines rounds UP so no unit exceeds $N_s$.\n- Power scales as $H^{3/2}$, while speed and flow scale as $H^{1/2}$.\n\n## Sanity check\n- Plant output is roughly 8.5 to 9 kW per $(\\text{m}^3/\\text{s} \\cdot \\text{m})$.\n- Pelton $u$ is about $0.45\\sqrt{2gH}$, and jet ratio $m = D/d$ is usually 5 to 25.\n- English $N_s$: Pelton < 18, Francis 16 to 105, Kaplan 79 to 288 (metric: Pelton 5 to 70, Francis 60 to 400, Kaplan 300 to 1100).\n- Hydraulic efficiency $e_h$ must exceed overall efficiency $e_o$ and remain below 100%.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "HTF1",
+          "type": "recall",
+          "ask": "Net head $h$ of a reaction turbine at the casing inlet vs. an impulse turbine at the nozzle",
+          "reveal": "Reaction turbine: $$h = \\frac{p}{\\gamma} + \\frac{V^2}{2g} + z$$ with $z$ measured to the **tailwater** surface. Impulse turbine: $$h = \\frac{p}{\\gamma} + \\frac{V^2}{2g}$$ measured at the nozzle (no tailwater elevation $z$)."
+        },
+        {
+          "id": "HTF2",
+          "type": "recall",
+          "ask": "Water power, brake power, and overall (total) efficiency chain of a hydraulic turbine",
+          "reveal": "$$P_w = \\gamma Q h = 9.81 Q h \\text{ (kW)}, \\qquad BP = e_o P_w, \\qquad e_o = e_h e_m e_v$$ where $e_h = h_u/h$, $e_v = (Q - Q_L)/Q$, and $e_m = BP/\\text{blade power}$."
+        },
+        {
+          "id": "HTF3",
+          "type": "recall",
+          "ask": "Euler turbine head $H_e$ and hydraulic efficiency $e_h$ from velocity triangles",
+          "reveal": "$$H_e = \\frac{u_1 V_{u1} - u_2 V_{u2}}{g}, \\qquad e_h = \\frac{H_e}{h}$$ At best design with no outlet whirl ($V_{u2} = 0$), $H_e = u_1 V_{u1}/g$."
+        },
+        {
+          "id": "HTF4",
+          "type": "recall",
+          "ask": "Degree of reaction $R$ of a hydraulic turbine runner",
+          "reveal": "$$R = 1 - \\frac{V_1^2 - V_2^2}{2g H_e}$$ $R = 0$ for an impulse turbine (Pelton) and $0 < R < 1$ for reaction turbines (Francis, Kaplan)."
+        },
+        {
+          "id": "HTF5",
+          "type": "recall",
+          "ask": "Pelton wheel jet velocity $V_1$, peripheral coefficient $\\phi$, and bucket speed ratio",
+          "reveal": "$$V_1 = C_v\\sqrt{2gH}, \\qquad \\phi = \\frac{u}{\\sqrt{2gH}} \\ (0.43\\text{ to }0.47), \\qquad \\frac{u}{V_1} = \\frac{\\phi}{C_v}$$"
+        },
+        {
+          "id": "HTF6",
+          "type": "recall",
+          "ask": "Pelton bucket force $F$, runner power $P$, bucket efficiency $\\eta_b$, and maximum bucket efficiency",
+          "reveal": "$$F = \\rho Q(V_1 - u)(1 + k\\cos\\beta), \\qquad P = Fu$$ $$\\eta_b = 2\\frac{u}{V_1}\\left(1 - \\frac{u}{V_1}\\right)(1 + k\\cos\\beta), \\qquad \\eta_{b,\\max} = \\frac{1 + k\\cos\\beta}{2} \\text{ at } \\frac{u}{V_1} = \\frac{1}{2}$$"
+        },
+        {
+          "id": "HTF7",
+          "type": "recall",
+          "ask": "Pelton wheel pitch diameter $D$, jet ratio $m$, number of buckets $Z$, and flow for $n$ jets",
+          "reveal": "$$D = \\frac{60u}{\\pi N} \\ (N\\text{ in rpm}), \\qquad m = \\frac{D}{d}, \\qquad Z = 15 + \\frac{m}{2}, \\qquad Q = n\\frac{\\pi}{4}d^2 V_1$$"
+        },
+        {
+          "id": "HTF8",
+          "type": "recall",
+          "ask": "Francis runner inlet flow velocity $V_{f1}$, whirl component $V_{u1}$, and shock-free guide-vane angle $\\alpha_1$",
+          "reveal": "$$V_{f1} = \\frac{Q}{\\pi D_1 B_1} = \\frac{Q}{2\\pi r_1 B_1}, \\qquad V_{u1} = u_1 + V_{f1}\\cot\\beta_1, \\qquad \\tan\\alpha_1 = \\frac{V_{f1}}{V_{u1}}$$ with $\\beta_1$ measured from the direction of $u_1$."
+        },
+        {
+          "id": "HTF9",
+          "type": "recall",
+          "ask": "Axial-flow (propeller or Kaplan) runner discharge $Q$ using outer diameter $D_o$, hub diameter $D_b$, and hub ratio $x$",
+          "reveal": "$$Q = \\frac{\\pi}{4}\\left(D_o^2 - D_b^2\\right)V_f = \\frac{\\pi}{4}D_o^2(1 - x^2)V_f, \\qquad x = \\frac{D_b}{D_o}$$"
+        },
+        {
+          "id": "HTF10",
+          "type": "recall",
+          "ask": "Turbine specific speed $N_s$ in English and metric forms, and the conversion factor between them",
+          "reveal": "English (rpm, hp, ft): $$N_{s,\\text{eng}} = \\frac{N\\sqrt{\\text{hp}}}{h_{\\text{ft}}^{5/4}}$$ Metric (rpm, kW, m): $$N_{s,\\text{met}} = \\frac{N\\sqrt{P_{\\text{kW}}}}{h_{\\text{m}}^{5/4}} = 3.81 \\times N_{s,\\text{eng}}$$"
+        },
+        {
+          "id": "HTF11",
+          "type": "recall",
+          "ask": "Unit quantities, geometric similarity invariants, and Moody efficiency step-up formula",
+          "reveal": "Unit quantities: $N_u = N/\\sqrt{H}$, $Q_u = Q/\\sqrt{H}$, $P_u = P/H^{3/2}$. Similar runners: $ND/\\sqrt{H}$, $Q/(D^2\\sqrt{H})$, and $P/(D^2 H^{3/2})$ are constant. Moody: $$1 - \\eta_p = (1 - \\eta_m)\\left(\\frac{D_m}{D_p}\\right)^{1/5}$$"
+        },
+        {
+          "id": "HTF12",
+          "type": "recall",
+          "ask": "Draft-tube efficiency $\\eta_d$, absolute pressure head $p_2/\\gamma$ at the draft-tube top, and Thoma cavitation factor $\\sigma$",
+          "reveal": "$$\\eta_d = \\frac{(V_2^2 - V_3^2)/(2g) - h_f}{V_2^2/(2g)}, \\qquad \\frac{p_2}{\\gamma} = H_a - H_s - \\frac{V_2^2 - V_3^2}{2g} + h_f$$ $$\\sigma = \\frac{H_a - H_v - H_s}{H} > \\sigma_c$$"
+        },
+        {
+          "id": "HTF13",
+          "type": "recall",
+          "ask": "Water hammer Joukowsky pressure rise, head rise, and critical closure time $t_c$",
+          "reveal": "$$\\Delta p = \\rho a \\Delta V, \\qquad \\Delta H = \\frac{a \\Delta V}{g}, \\qquad t_c = \\frac{2L}{a}$$ Full Joukowsky rise occurs when closure time is less than $t_c$."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "HTP1",
+          "type": "numeric",
+          "vars": {
+            "em": {
+              "min": 90,
+              "max": 97,
+              "step": 1
+            },
+            "ev": {
+              "min": 93,
+              "max": 99,
+              "step": 1
+            },
+            "eo": {
+              "min": 74,
+              "max": 86,
+              "step": 1
+            },
+            "h": {
+              "min": 25,
+              "max": 90,
+              "step": 5
+            }
+          },
+          "calc": {
+            "eh_dec": "(eo / 100) / ((em / 100) * (ev / 100))",
+            "eh_pct": "eh_dec * 100",
+            "hu": "eh_dec * h"
+          },
+          "ensure": [
+            "eh_dec > 0.78",
+            "eh_dec < 0.96"
+          ],
+          "stem": "A hydraulic turbine has a mechanical efficiency of {{em}}%, a volumetric efficiency of {{ev}}%, and a total (overall) efficiency of {{eo}}%. The net head supplied to the turbine is {{h}} m.",
+          "parts": [
+            {
+              "ask": "Find the hydraulic efficiency $e_h$ in percent.",
+              "hint": "$e_o = e_h e_m e_v$, so $e_h = e_o / (e_m e_v)$.",
+              "work": "$e_h = \\frac{{{eo}}/100}{({{em}}/100)({{ev}}/100)} = {{eh_dec:4}} = {{eh_pct:2}}\\%$",
+              "answers": [
+                {
+                  "label": "e_h",
+                  "value": "eh_pct",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the utilized head $h_u$ used by the runner in meters.",
+              "hint": "$h_u = e_h h$.",
+              "work": "$h_u = ({{eh_dec:4}})({{h}}) = {{hu:2}}\\text{ m}$",
+              "answers": [
+                {
+                  "label": "h_u",
+                  "value": "hu",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "HTP2",
+          "type": "numeric",
+          "vars": {
+            "H": {
+              "min": 180,
+              "max": 420,
+              "step": 20
+            },
+            "Cv": {
+              "pick": [
+                0.97,
+                0.98,
+                0.99
+              ]
+            },
+            "d_mm": {
+              "min": 60,
+              "max": 120,
+              "step": 10
+            },
+            "phi": {
+              "min": 0.43,
+              "max": 0.47,
+              "step": 0.01
+            },
+            "beta": {
+              "pick": [
+                12,
+                15,
+                18,
+                20
+              ]
+            },
+            "k": {
+              "pick": [
+                0.9,
+                0.92,
+                0.95,
+                0.96
+              ]
+            },
+            "N": {
+              "pick": [
+                300,
+                360,
+                400,
+                450,
+                514,
+                600,
+                720
+              ]
+            }
+          },
+          "calc": {
+            "g": "9.81",
+            "rho": "1000",
+            "v_spout": "sqrt(2 * g * H)",
+            "V1": "Cv * v_spout",
+            "d": "d_mm / 1000",
+            "Q": "(pi / 4) * d^2 * V1",
+            "u": "phi * v_spout",
+            "D": "60 * u / (pi * N)",
+            "F": "rho * Q * (V1 - u) * (1 + k * cosd(beta))",
+            "P_kw": "F * u / 1000",
+            "ratio": "u / V1",
+            "eta_b": "2 * ratio * (1 - ratio) * (1 + k * cosd(beta)) * 100"
+          },
+          "ensure": [
+            "D > 0.6",
+            "D < 3.5",
+            "D / d >= 8",
+            "D / d <= 28"
+          ],
+          "stem": "A Pelton wheel operates under a net head of {{H}} m at the nozzle ($C_v = {{Cv:2}}$) with a jet diameter of {{d_mm}} mm and a peripheral coefficient $\\phi = {{phi:2}}$. The buckets leave an exit angle $\\beta = {{beta}}^\\circ$ with friction factor $k = {{k:2}}$, and the wheel turns at {{N}} rpm (take $\\rho = 1000\\text{ kg/m}^3$, $g = 9.81\\text{ m/s}^2$).",
+          "parts": [
+            {
+              "ask": "Find the jet velocity $V_1$ (m/s) and the wheel pitch diameter $D$ (m).",
+              "hint": "$V_1 = C_v\\sqrt{2gH}$, $u = \\phi\\sqrt{2gH}$, and $D = 60u/(\\pi N)$.",
+              "work": "$\\sqrt{2gH} = {{v_spout:2}}\\text{ m/s}$, $V_1 = ({{Cv:2}})({{v_spout:2}}) = {{V1:2}}\\text{ m/s}$, $u = ({{phi:2}})({{v_spout:2}}) = {{u:2}}\\text{ m/s}$, $D = \\frac{60({{u:2}})}{\\pi({{N}})} = {{D:3}}\\text{ m}$",
+              "answers": [
+                {
+                  "label": "V_1",
+                  "value": "V1",
+                  "unit": "m/s",
+                  "dp": 2
+                },
+                {
+                  "label": "D",
+                  "value": "D",
+                  "unit": "m",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the runner power $P$ (kW) and bucket efficiency $\\eta_b$ (%).",
+              "hint": "$Q = (\\pi/4)d^2 V_1$, $F = \\rho Q(V_1 - u)(1 + k\\cos\\beta)$, $P = Fu$, and $\\eta_b = 2(u/V_1)(1 - u/V_1)(1 + k\\cos\\beta)$.",
+              "work": "$Q = {{Q:4}}\\text{ m}^3/\\text{s}$, $F = {{F:1}}\\text{ N}$, $P = Fu/1000 = {{P_kw:1}}\\text{ kW}$, $\\eta_b = {{eta_b:2}}\\%$",
+              "answers": [
+                {
+                  "label": "P",
+                  "value": "P_kw",
+                  "unit": "kW",
+                  "dp": 1
+                },
+                {
+                  "label": "eta_b",
+                  "value": "eta_b",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "HTP3",
+          "type": "numeric",
+          "vars": {
+            "p": {
+              "min": 180,
+              "max": 600,
+              "step": 15
+            },
+            "V": {
+              "min": 0.3,
+              "max": 4.5,
+              "step": 0.3
+            },
+            "D_mm": {
+              "min": 400,
+              "max": 900,
+              "step": 50
+            },
+            "N": {
+              "min": 360,
+              "max": 720,
+              "step": 20
+            }
+          },
+          "calc": {
+            "g": "9.81",
+            "h": "p / g + V^2 / (2 * g)",
+            "D": "D_mm / 1000",
+            "u": "pi * D * N / 60",
+            "v_spout": "sqrt(2 * g * h)",
+            "phi": "u / v_spout"
+          },
+          "ensure": [
+            "phi >= 0.40",
+            "phi <= 0.95"
+          ],
+          "stem": "Water enters a hydraulic turbine at a velocity of {{V:2}} m/s and a gauge pressure of {{p}} kPa (elevation head neglected). The runner diameter is {{D_mm}} mm and the rotational speed is {{N}} rpm (take $\\gamma = 9.81\\text{ kN/m}^3$, $g = 9.81\\text{ m/s}^2$).",
+          "parts": [
+            {
+              "ask": "Find the head at the turbine entry $h$ in meters.",
+              "hint": "$h = p/\\gamma + V^2/(2g)$.",
+              "work": "$h = \\frac{{{p}}}{9.81} + \\frac{{{V:2}}^2}{2(9.81)} = {{h:3}}\\text{ m}$",
+              "answers": [
+                {
+                  "label": "h",
+                  "value": "h",
+                  "unit": "m",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the turbine speed factor (peripheral coefficient) $\\phi$.",
+              "hint": "$u = \\pi D N / 60$ and $\\phi = u / \\sqrt{2gh}$.",
+              "work": "$u = \\frac{\\pi({{D:3}})({{N}})}{60} = {{u:2}}\\text{ m/s}$, $\\sqrt{2gh} = {{v_spout:2}}\\text{ m/s}$, $\\phi = \\frac{{{u:2}}}{{{v_spout:2}}} = {{phi:3}}$",
+              "answers": [
+                {
+                  "label": "phi",
+                  "value": "phi",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "HTP4",
+          "type": "numeric",
+          "vars": {
+            "N": {
+              "pick": [
+                300,
+                360,
+                450,
+                514,
+                600,
+                720
+              ]
+            },
+            "Q": {
+              "min": 2.5,
+              "max": 8.0,
+              "step": 0.5
+            },
+            "r1": {
+              "min": 0.45,
+              "max": 0.85,
+              "step": 0.05
+            },
+            "B1": {
+              "min": 0.08,
+              "max": 0.2,
+              "step": 0.02
+            },
+            "beta1": {
+              "min": 100,
+              "max": 125,
+              "step": 5
+            }
+          },
+          "calc": {
+            "g": "9.81",
+            "u1": "2 * pi * N * r1 / 60",
+            "Vf1": "Q / (2 * pi * r1 * B1)",
+            "Vu1": "u1 + Vf1 / tand(beta1)",
+            "alpha1": "atan(Vf1 / Vu1) * 180 / pi",
+            "He": "u1 * Vu1 / g",
+            "P_kw": "g * Q * He"
+          },
+          "ensure": [
+            "Vu1 > 10",
+            "alpha1 >= 10",
+            "alpha1 <= 35",
+            "He >= 30",
+            "He <= 260"
+          ],
+          "stem": "A Francis turbine runs at {{N}} rpm and passes {{Q:1}} $\\text{m}^3/\\text{s}$ of water. At the runner inlet, the radius is $r_1 = {{r1:2}}$ m, the blade height is $B_1 = {{B1:2}}$ m, and the blade angle is $\\beta_1 = {{beta1}}^\\circ$ (measured from the direction of $u_1$). Water leaves the runner with zero whirl ($V_{u2} = 0$).",
+          "parts": [
+            {
+              "ask": "Find the shock-free guide-vane angle $\\alpha_1$ in degrees.",
+              "hint": "$u_1 = 2\\pi N r_1 / 60$, $V_{f1} = Q / (2\\pi r_1 B_1)$, $V_{u1} = u_1 + V_{f1}\\cot\\beta_1$, and $\\alpha_1 = \\tan^{-1}(V_{f1}/V_{u1})$.",
+              "work": "$u_1 = {{u1:2}}\\text{ m/s}$, $V_{f1} = {{Vf1:2}}\\text{ m/s}$, $V_{u1} = {{u1:2}} + {{Vf1:2}}\\cot({{beta1}}^\\circ) = {{Vu1:2}}\\text{ m/s}$, $\\alpha_1 = \\tan^{-1}({{Vf1:2}}/{{Vu1:2}}) = {{alpha1:1}}^\\circ$",
+              "answers": [
+                {
+                  "label": "alpha_1",
+                  "value": "alpha1",
+                  "unit": "deg",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the Euler head $H_e$ (m) and the power transferred to the runner $P$ (kW).",
+              "hint": "$H_e = u_1 V_{u1} / g$ and $P = \\gamma Q H_e$ with $\\gamma = 9.81\\text{ kN/m}^3$.",
+              "work": "$H_e = \\frac{({{u1:2}})({{Vu1:2}})}{9.81} = {{He:1}}\\text{ m}$, $P = 9.81({{Q:1}})({{He:1}}) = {{P_kw:0}}\\text{ kW}$",
+              "answers": [
+                {
+                  "label": "H_e",
+                  "value": "He",
+                  "unit": "m",
+                  "dp": 1
+                },
+                {
+                  "label": "P",
+                  "value": "P_kw",
+                  "unit": "kW",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "HTP5",
+          "type": "numeric",
+          "vars": {
+            "P_kw": {
+              "min": 1000,
+              "max": 12000,
+              "step": 200
+            },
+            "N": {
+              "pick": [
+                240,
+                300,
+                360,
+                400,
+                450,
+                514,
+                600,
+                720
+              ]
+            },
+            "h_m": {
+              "min": 20,
+              "max": 180,
+              "step": 5
+            }
+          },
+          "calc": {
+            "hp": "P_kw / 0.746",
+            "h_ft": "h_m * 3.281",
+            "Ns_eng": "N * sqrt(hp) / (h_ft ^ 1.25)",
+            "Ns_met": "N * sqrt(P_kw) / (h_m ^ 1.25)"
+          },
+          "ensure": [
+            "Ns_eng >= 4",
+            "Ns_eng <= 220"
+          ],
+          "stem": "A hydroelectric turbine delivers a brake power of {{P_kw}} kW while running at {{N}} rpm under a net head of {{h_m}} m (use $1\\text{ hp} = 0.746\\text{ kW}$ and $1\\text{ m} = 3.281\\text{ ft}$).",
+          "parts": [
+            {
+              "ask": "Find the English specific speed $N_{s,\\text{eng}}$ (using rpm, hp, and ft).",
+              "hint": "Convert kW to hp and m to ft, then compute $N_s = N\\sqrt{\\text{hp}}/h_{\\text{ft}}^{5/4}$.",
+              "work": "$\\text{hp} = {{P_kw}}/0.746 = {{hp:1}}$, $h_{\\text{ft}} = {{h_m}}(3.281) = {{h_ft:2}}\\text{ ft}$, $N_{s,\\text{eng}} = \\frac{{{N}}\\sqrt{{{hp:1}}}}{{{h_ft:2}}^{1.25}} = {{Ns_eng:2}}$",
+              "answers": [
+                {
+                  "label": "N_s (English)",
+                  "value": "Ns_eng",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the metric specific speed $N_{s,\\text{met}}$ (using rpm, kW, and m).",
+              "hint": "$N_{s,\\text{met}} = N\\sqrt{P_{\\text{kW}}}/h_{\\text{m}}^{5/4}$ (about $3.81 \\times N_{s,\\text{eng}}$).",
+              "work": "$N_{s,\\text{met}} = \\frac{{{N}}\\sqrt{{{P_kw}}}}{{{h_m}}^{1.25}} = {{Ns_met:1}}$",
+              "answers": [
+                {
+                  "label": "N_s (metric)",
+                  "value": "Ns_met",
+                  "unit": "",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "HTP6",
+          "type": "numeric",
+          "vars": {
+            "h_ft": {
+              "min": 800,
+              "max": 2800,
+              "step": 100
+            },
+            "Q_cfs": {
+              "min": 40,
+              "max": 140,
+              "step": 5
+            },
+            "eo": {
+              "min": 82,
+              "max": 90,
+              "step": 1
+            },
+            "Ns": {
+              "min": 3.0,
+              "max": 8.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "hp": "62.4 * Q_cfs * h_ft * (eo / 100) / 550",
+            "N": "Ns * (h_ft ^ 1.25) / sqrt(hp)",
+            "poles_raw": "7200 / N",
+            "poles_even": "round(3600 / N, 0) * 2"
+          },
+          "ensure": [
+            "N >= 180",
+            "N <= 900",
+            "poles_even >= 8",
+            "poles_even <= 40"
+          ],
+          "stem": "A high-head turbine operates under a design head of {{h_ft}} ft with a discharge of {{Q_cfs}} $\\text{ft}^3/\\text{s}$, an overall efficiency of {{eo}}%, and an English specific speed of $N_s = {{Ns:1}}$. It directly drives a 60 Hz generator (use $\\gamma = 62.4\\text{ lb/ft}^3$, $1\\text{ hp} = 550\\text{ ft}\\cdot\\text{lb/s}$).",
+          "parts": [
+            {
+              "ask": "Find the brake power delivered by the turbine in horsepower (hp).",
+              "hint": "$\\text{hp} = \\gamma Q h e_o / 550$.",
+              "work": "$\\text{hp} = \\frac{(62.4)({{Q_cfs}})({{h_ft}})({{eo}}/100)}{550} = {{hp:0}}\\text{ hp}$",
+              "answers": [
+                {
+                  "label": "hp",
+                  "value": "hp",
+                  "unit": "hp",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Find the required rotational speed $N$ in rpm.",
+              "hint": "Rearrange $N_s = N\\sqrt{\\text{hp}}/h^{5/4}$ for $N$.",
+              "work": "$N = \\frac{{{Ns:1}}({{h_ft}})^{1.25}}{\\sqrt{{{hp:0}}}} = {{N:1}}\\text{ rpm}$ (nearest even 60 Hz pole count: $7200/{{N:1}} = {{poles_raw:2}} \\Rightarrow {{poles_even:0}}$ poles)",
+              "answers": [
+                {
+                  "label": "N",
+                  "value": "N",
+                  "unit": "rpm",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "HTP7",
+          "type": "numeric",
+          "vars": {
+            "Dm": {
+              "pick": [
+                0.25,
+                0.3,
+                0.35,
+                0.4
+              ]
+            },
+            "Hm": {
+              "min": 4,
+              "max": 10,
+              "step": 1
+            },
+            "Nm": {
+              "min": 800,
+              "max": 1500,
+              "step": 50
+            },
+            "Qm": {
+              "min": 0.1,
+              "max": 0.3,
+              "step": 0.02
+            },
+            "eta_m": {
+              "min": 80,
+              "max": 88,
+              "step": 1
+            },
+            "scale": {
+              "pick": [
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ]
+            },
+            "Hp": {
+              "min": 35,
+              "max": 95,
+              "step": 5
+            }
+          },
+          "calc": {
+            "Dp": "Dm * scale",
+            "Np": "Nm * (Dm / Dp) * sqrt(Hp / Hm)",
+            "Qp": "Qm * (Dp / Dm)^2 * sqrt(Hp / Hm)",
+            "eta_p": "(1 - (1 - eta_m / 100) * (Dm / Dp)^0.2) * 100"
+          },
+          "ensure": [
+            "Np >= 120",
+            "Np <= 900",
+            "Qp >= 5",
+            "Qp <= 150"
+          ],
+          "stem": "A geometrically similar model runner of diameter $D_m = {{Dm:2}}$ m is tested at a head of {{Hm}} m, running at {{Nm}} rpm with a flow of {{Qm:2}} $\\text{m}^3/\\text{s}$ and an efficiency of {{eta_m}}%. The full-size prototype has diameter $D_p = {{Dp:2}}$ m and operates under a head of {{Hp}} m.",
+          "parts": [
+            {
+              "ask": "Find the prototype speed $N_p$ (rpm) and flow $Q_p$ ($\\text{m}^3/\\text{s}$).",
+              "hint": "$N_p = N_m (D_m/D_p)\\sqrt{H_p/H_m}$ and $Q_p = Q_m (D_p/D_m)^2\\sqrt{H_p/H_m}$.",
+              "work": "$N_p = {{Nm}}({{Dm:2}}/{{Dp:2}})\\sqrt{{{Hp}}/{{Hm}}} = {{Np:1}}\\text{ rpm}$, $Q_p = {{Qm:2}}({{Dp:2}}/{{Dm:2}})^2\\sqrt{{{Hp}}/{{Hm}}} = {{Qp:2}}\\text{ m}^3/\\text{s}$",
+              "answers": [
+                {
+                  "label": "N_p",
+                  "value": "Np",
+                  "unit": "rpm",
+                  "dp": 1
+                },
+                {
+                  "label": "Q_p",
+                  "value": "Qp",
+                  "unit": "m^3/s",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Estimate the prototype efficiency $\\eta_p$ (%) using the Moody step-up formula (exponent 0.2).",
+              "hint": "$1 - \\eta_p = (1 - \\eta_m)(D_m/D_p)^{0.2}$.",
+              "work": "$\\eta_p = \\left[1 - (1 - {{eta_m}}/100)({{Dm:2}}/{{Dp:2}})^{0.2}\\right] \\times 100 = {{eta_p:1}}\\%$",
+              "answers": [
+                {
+                  "label": "eta_p",
+                  "value": "eta_p",
+                  "unit": "%",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "HTP8",
+          "type": "numeric",
+          "vars": {
+            "H": {
+              "min": 30,
+              "max": 70,
+              "step": 5
+            },
+            "Hs": {
+              "min": 2.0,
+              "max": 5.0,
+              "step": 0.5
+            },
+            "V2": {
+              "min": 5.5,
+              "max": 8.5,
+              "step": 0.5
+            },
+            "V3": {
+              "min": 1.0,
+              "max": 2.0,
+              "step": 0.2
+            },
+            "hf": {
+              "min": 0.2,
+              "max": 0.5,
+              "step": 0.05
+            },
+            "sigma_c": {
+              "min": 0.08,
+              "max": 0.16,
+              "step": 0.01
+            }
+          },
+          "calc": {
+            "g": "9.81",
+            "Ha": "10.347",
+            "Hv": "0.239",
+            "vel_rec": "(V2^2 - V3^2) / (2 * g)",
+            "p2_head": "Ha - Hs - vel_rec + hf",
+            "eta_d": "((vel_rec - hf) / (V2^2 / (2 * g))) * 100",
+            "sigma": "(Ha - Hv - Hs) / H",
+            "Hs_max": "Ha - Hv - sigma_c * H"
+          },
+          "ensure": [
+            "p2_head > 1.5",
+            "eta_d > 65",
+            "eta_d < 95",
+            "Hs_max > 0.5"
+          ],
+          "stem": "A Francis turbine under a net head of {{H}} m discharges through a draft tube with the runner outlet set $H_s = {{Hs:1}}$ m above tailwater. The water velocity is $V_2 = {{V2:1}}$ m/s at the draft-tube inlet and $V_3 = {{V3:1}}$ m/s at the exit, with tube friction loss $h_f = {{hf:2}}$ m. Take atmospheric pressure head $H_a = 10.347$ m, water vapor pressure head $H_v = 0.239$ m, and critical Thoma factor $\\sigma_c = {{sigma_c:2}}$.",
+          "parts": [
+            {
+              "ask": "Find the absolute pressure head at the draft-tube top $p_2/\\gamma$ (m) and the draft-tube efficiency $\\eta_d$ (%).",
+              "hint": "$p_2/\\gamma = H_a - H_s - (V_2^2 - V_3^2)/(2g) + h_f$ and $\\eta_d = [(V_2^2 - V_3^2)/(2g) - h_f]/(V_2^2/(2g))$.",
+              "work": "$(V_2^2 - V_3^2)/(2g) = {{vel_rec:3}}\\text{ m}$, $p_2/\\gamma = 10.347 - {{Hs:1}} - {{vel_rec:3}} + {{hf:2}} = {{p2_head:2}}\\text{ m (abs)}$, $\\eta_d = {{eta_d:1}}\\%$",
+              "answers": [
+                {
+                  "label": "p_2/gamma",
+                  "value": "p2_head",
+                  "unit": "m",
+                  "dp": 2
+                },
+                {
+                  "label": "eta_d",
+                  "value": "eta_d",
+                  "unit": "%",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the plant Thoma cavitation factor $\\sigma$ and the maximum allowable setting $H_{s,\\max}$ (m).",
+              "hint": "$\\sigma = (H_a - H_v - H_s)/H$ and $H_{s,\\max} = H_a - H_v - \\sigma_c H$.",
+              "work": "$\\sigma = \\frac{10.347 - 0.239 - {{Hs:1}}}{{{H}}} = {{sigma:3}}$, $H_{s,\\max} = 10.347 - 0.239 - ({{sigma_c:2}})({{H}}) = {{Hs_max:2}}\\text{ m}$",
+              "answers": [
+                {
+                  "label": "sigma",
+                  "value": "sigma",
+                  "unit": "",
+                  "dp": 3
+                },
+                {
+                  "label": "H_{s,max}",
+                  "value": "Hs_max",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "HTT1",
+          "type": "recall",
+          "ask": "Impulse turbine",
+          "reveal": "A turbine in which all available head is converted to kinetic energy in a nozzle before reaching the moving blades, so the jet strikes buckets at atmospheric pressure with the runner only partly filled (for example, a Pelton wheel)."
+        },
+        {
+          "id": "HTT2",
+          "type": "recall",
+          "ask": "Reaction turbine",
+          "reveal": "A turbine whose runner passages run completely full of water under pressure, with pressure dropping across both the guide vanes and the runner (Francis, propeller, and Kaplan turbines; all require a draft tube)."
+        },
+        {
+          "id": "HTT3",
+          "type": "recall",
+          "ask": "Spiral casing (volute)",
+          "reveal": "The casing surrounding a reaction turbine whose cross-section tapers around the circumference so water enters the guide vanes at uniform velocity."
+        },
+        {
+          "id": "HTT4",
+          "type": "recall",
+          "ask": "Wicket gates (guide vanes)",
+          "reveal": "Movable vanes rotated together by the governor that regulate the flow rate into a reaction turbine and set the water entry angle $\\alpha_1$ for shock-free entry."
+        },
+        {
+          "id": "HTT5",
+          "type": "recall",
+          "ask": "Draft tube",
+          "reveal": "An expanding diffuser connecting a reaction turbine runner exit to the tailwater that lets the runner sit above tailwater without losing head and recovers exit kinetic energy as pressure."
+        },
+        {
+          "id": "HTT6",
+          "type": "recall",
+          "ask": "Setting (of a hydraulic turbine)",
+          "reveal": "Either the complete assembly of turbine, draft tube, and related parts, or specifically the elevation height $H_s$ of the reaction runner exit above the tailwater level."
+        },
+        {
+          "id": "HTT7",
+          "type": "recall",
+          "ask": "Specific speed of a turbine ($N_s$)",
+          "reveal": "The speed at which a geometrically similar turbine would run if scaled to deliver unit power under unit head; it classifies runner geometry for a single unit."
+        },
+        {
+          "id": "HTT8",
+          "type": "recall",
+          "ask": "Thoma cavitation factor ($\\sigma$)",
+          "reveal": "The dimensionless ratio $(H_a - H_v - H_s)/H$ comparing available net positive suction head to net turbine head; cavitation is avoided when $\\sigma > \\sigma_c$."
+        },
+        {
+          "id": "HTT9",
+          "type": "recall",
+          "ask": "Runaway speed",
+          "reveal": "The maximum speed a turbine reaches at full gate opening if external load is suddenly lost and the governor fails to act, accelerating until water torque drops to zero."
+        },
+        {
+          "id": "HTT10",
+          "type": "recall",
+          "ask": "Surge tank",
+          "reveal": "A free-surface tank placed at the foot of the headrace to absorb flow changes during gate closure or opening and protect the headrace from water hammer."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "HTC1",
+          "type": "recall",
+          "ask": "Why does a reaction turbine's net head include the height $z$ above tailwater, whereas an impulse turbine's net head ends at the nozzle?",
+          "reveal": "A reaction runner runs full and discharges through a draft tube dipped below tailwater, creating a sub-atmospheric water column that recovers elevation $z$. A Pelton wheel hangs in air above tailwater, so water falls freely after leaving the buckets and that elevation is lost."
+        },
+        {
+          "id": "HTC2",
+          "type": "recall",
+          "ask": "Why does an ideal Pelton wheel reach maximum efficiency at $u/V_1 = 0.5$, and why is real bucket efficiency always below 100%?",
+          "reveal": "At $u = V_1/2$ with a 180-degree frictionless turn, water leaves with zero absolute velocity and carries away no kinetic energy. Real buckets turn the jet only 160 to 170 degrees (so leaving water clears the next bucket) and lose speed to friction ($k < 1$), capping efficiency at $(1 + k\\cos\\beta)/2$."
+        },
+        {
+          "id": "HTC3",
+          "type": "recall",
+          "ask": "Why does a Pelton wheel stay efficient at part load while a fixed-blade propeller turbine drops off, and how does a Kaplan turbine fix this?",
+          "reveal": "A Pelton spear valve reduces flow while keeping jet velocity $V_1$ constant, preserving the velocity triangles. A propeller turbine has fixed blades matched to one flow, causing shock losses off-design; a Kaplan turbine uses a pressure-oil servomotor and cam to adjust runner blade pitch together with the wicket gates (double regulation)."
+        },
+        {
+          "id": "HTC4",
+          "type": "recall",
+          "ask": "How do net head and specific speed separate Pelton, Francis, and Kaplan turbines?",
+          "reveal": "Because $N_s \\propto h^{-5/4}$, high head gives low $N_s$ (Pelton: above ~396 m, metric $N_s$ 5 to 70), medium head gives medium $N_s$ (Francis: ~34 to 244 m, metric $N_s$ 60 to 400), and low head with high discharge gives high $N_s$ (Propeller/Kaplan: up to ~21 m, metric $N_s$ 300 to 1100)."
+        },
+        {
+          "id": "HTC5",
+          "type": "recall",
+          "ask": "Why are reaction runners designed for zero whirl at the outlet ($V_{u2} = 0$)?",
+          "reveal": "Any positive outlet whirl $V_{u2}$ subtracts directly from Euler head $H_e = (u_1 V_{u1} - u_2 V_{u2})/g$ and carries unused kinetic energy out into the draft tube."
+        },
+        {
+          "id": "HTC6",
+          "type": "recall",
+          "ask": "How do higher site altitude, warmer water, and higher specific speed affect the maximum allowable turbine setting $H_s$?",
+          "reveal": "All three force a lower setting (smaller or even negative $H_s$): altitude lowers atmospheric head $H_a$ (~1.2 m per 1000 m), warm water raises vapor pressure head $H_v$, and higher specific speed raises critical Thoma factor $\\sigma_c$."
+        },
+        {
+          "id": "HTC7",
+          "type": "recall",
+          "ask": "During sudden load rejection on a Pelton wheel, why is a jet deflector used instead of slamming the spear valve shut?",
+          "reveal": "Closing the spear valve faster than the critical time $2L/a$ triggers a full Joukowsky water-hammer pressure surge in the penstock. The deflector diverts the jet off the buckets immediately to stop runaway while the spear valve closes slowly."
+        },
+        {
+          "id": "HTC8",
+          "type": "recall",
+          "ask": "What rounding rules apply when solving for generator poles and the number of identical turbines from specific speed?",
+          "reveal": "Generator poles ($P = 120f/N$) must be rounded to the nearest even integer. The number of identical units ($n = P_{\\text{total}}/P_1$) must be rounded UP so that no single unit exceeds the rated specific speed."
+        }
+      ]
+    }
+  ]
+}

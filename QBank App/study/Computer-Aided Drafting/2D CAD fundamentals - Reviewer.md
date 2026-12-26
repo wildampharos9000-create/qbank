@@ -3,6 +3,7 @@ type: reviewer
 area: "Machine Design, Materials and Shop Practice"
 subject: Computer-Aided Drafting
 topic: "2D CAD fundamentals"
+drill: cad-2d-cad-fundamentals
 board-subject: MD
 tags:
   - computer-aided-drafting

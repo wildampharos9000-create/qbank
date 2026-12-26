@@ -3,6 +3,7 @@ type: reviewer
 area: "Mathematics, Engineering Economics and Basic Engineering Sciences"
 subject: DC and AC Machinery
 topic: "DC & AC machinery"
+drill: dcm-dc-and-ac-machinery
 board-subject: MESL
 tags:
   - dc-and-ac-machinery

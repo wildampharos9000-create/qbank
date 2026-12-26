@@ -3,6 +3,7 @@ type: reviewer
 area: "Power and Industrial Plant Engineering"
 subject: Fluid Machineries
 topic: "Hydraulic turbines"
+drill: fmach-hydraulic-turbines
 board-subject: PIPE
 tags:
   - fluid-machineries

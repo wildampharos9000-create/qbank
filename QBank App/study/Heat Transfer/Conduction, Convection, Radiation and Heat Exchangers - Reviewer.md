@@ -3,6 +3,7 @@ type: reviewer
 area: "Power and Industrial Plant Engineering"
 subject: Heat Transfer
 topic: "Conduction"
+drill: ht-conduction-convection-radiation-and
 board-subject: PIPE
 tags:
   - heat-transfer

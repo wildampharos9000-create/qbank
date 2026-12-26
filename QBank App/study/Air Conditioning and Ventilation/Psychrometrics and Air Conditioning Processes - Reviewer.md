@@ -3,6 +3,7 @@ type: reviewer
 area: "Power and Industrial Plant Engineering"
 subject: "Air-conditioning and Ventilation Systems"
 topic: "Psychrometrics"
+drill: acv-psychrometrics-and-air-conditioning
 board-subject: PIPE
 tags:
   - air-conditioning-and-ventilation

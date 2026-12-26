@@ -1,0 +1,901 @@
+{
+  "id": "ht-conduction-convection-radiation-and",
+  "title": "Conduction, Convection, Radiation and Heat Exchangers",
+  "lesson": "Conduction, Convection, Radiation and Heat Exchangers",
+  "subject": "Heat Transfer",
+  "reviewer": "Conduction, Convection, Radiation and Heat Exchangers - Reviewer",
+  "solvingGuide": "## Spot it\nClassify every heat transfer problem into one of three setups: series thermal resistances (plane wall, composite wall, insulated pipe), parallel heat-loss paths (convection plus radiation from a hot surface), or a heat exchanger (two-stream energy balance plus $Q = UA\\Delta t_m$).\n\n## 3-Minute Steps\n1. **Series resistances:** Write per-unit-area resistances for a plane wall ($1/h_i$, $x/k$, $1/h_o$) or full radial resistances for a pipe ($1/(A_i h_i)$, $\\ln(r_2/r_1)/(2\\pi kL)$, $1/(A_o h_o)$). Sum them and divide into the total $\\Delta t$.\n2. **Surface temperatures:** Once flux $q = Q/A$ is known, step outward across any layer with $\\Delta t = q/h$ (film) or $\\Delta t = qx/k$ (slab).\n3. **Parallel convection + radiation:** Add both losses directly: $Q = h_c A(t_s - t_\\infty) + \\varepsilon\\sigma A(T_s^4 - T_{\\text{sur}}^4)$ using absolute temperatures in K and $\\sigma = 5.67 \\times 10^{-8}\\text{ W/(m}^2\\cdot\\text{K}^4)$.\n4. **Heat exchangers:** Balance both streams ($Q = \\dot m_h c_{p,h}\\Delta t_h = \\dot m_c c_{p,c}\\Delta t_c$, or $\\dot m h_{fg}$ for phase change) to find $Q$ and any unknown outlet. Pair end temperatures by flow direction (counterflow: hot out vs. cold in; parallel: hot in vs. cold in; condenser: $t_{\\text{sat}}$ at both ends), compute LMTD (or AMTD if asked), then solve $A = Q/(U\\Delta t_m)$.\n5. **Unknown outlets:** Use effectiveness-NTU ($C_{\\min}$, $C_r = C_{\\min}/C_{\\max}$, $\\text{NTU} = UA/C_{\\min}$) to avoid iterating LMTD.\n\n## Traps\n- Converting a temperature **difference** in $^\\circ\\text{F}$ with $+32$ or $-32$ (differences convert strictly by $5/9$ or $1.8$).\n- Plugging $^\\circ\\text{C}$ instead of K into Stefan-Boltzmann $T^4$ radiation terms.\n- Computing LMTD when the problem asks for AMTD, or swapping counterflow and parallel-flow end pairs.\n- Plugging equal end differences ($\\Delta t_A = \\Delta t_B$) into the LMTD formula ($0/0$); use the common value directly.\n- Mixing kg/h or kg/min with W or kW, or dropping radiation on a hot bare pipe or furnace wall.\n\n## Sanity check\n- The largest thermal resistance takes the largest temperature drop (gas films dominate metal walls).\n- Counterflow always gives a larger LMTD than parallel flow for the same four temperatures.\n- LMTD always lies strictly between $\\Delta t_A$ and $\\Delta t_B$ and never exceeds AMTD.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "HTCCRF1",
+          "type": "recall",
+          "ask": "Fourier's law for steady one-dimensional conduction through a homogeneous plane wall and its thermal resistance $R$",
+          "reveal": "$$Q = \\frac{kA(t_1 - t_2)}{x} = \\frac{t_1 - t_2}{R}, \\qquad R = \\frac{x}{kA}$$ with $Q$ in W, $k$ in $\\text{W/(m}\\cdot\\text{K)}$, $A$ in $\\text{m}^2$, $x$ in m, and $t_1 > t_2$."
+        },
+        {
+          "id": "HTCCRF2",
+          "type": "recall",
+          "ask": "Composite plane wall with inside and outside convective films: overall conductance $U$ and heat transfer rate $Q$",
+          "reveal": "$$U = \\frac{1}{\\dfrac{1}{h_i} + \\sum\\dfrac{x}{k} + \\dfrac{1}{h_o}}, \\qquad Q = UA(t_i - t_o) = \\frac{A(t_i - t_o)}{\\dfrac{1}{h_i} + \\sum\\dfrac{x}{k} + \\dfrac{1}{h_o}}$$ with $U$ and $h$ in $\\text{W/(m}^2\\cdot\\text{K)}$."
+        },
+        {
+          "id": "HTCCRF3",
+          "type": "recall",
+          "ask": "Steady radial conduction through a single cylindrical wall and a composite pipe with inside and outside films",
+          "reveal": "Single cylinder: $$Q = \\frac{2\\pi kL(t_1 - t_2)}{\\ln(r_2/r_1)}$$ Composite pipe: $$Q = \\frac{t_i - t_o}{\\dfrac{1}{A_i h_i} + \\sum\\dfrac{\\ln(r_{j+1}/r_j)}{2\\pi k_j L} + \\dfrac{1}{A_o h_o}}$$ where $A_i = 2\\pi r_1 L$ and $A_o = 2\\pi r_{\\text{outer}} L$."
+        },
+        {
+          "id": "HTCCRF4",
+          "type": "recall",
+          "ask": "Critical radius of insulation for a cylinder and the inside/outside area-basis identity for pipe overall conductance $U$",
+          "reveal": "$$r_c = \\frac{k_{\\text{ins}} }{h_o}, \\qquad U_i A_i = U_o A_o$$ with $k_{\\text{ins}}$ in $\\text{W/(m}\\cdot\\text{K)}$, $h_o$ in $\\text{W/(m}^2\\cdot\\text{K)}$, and $r_c$ in m."
+        },
+        {
+          "id": "HTCCRF5",
+          "type": "recall",
+          "ask": "Newton's law of cooling for convection and the stream energy balance for sensible heat and phase change",
+          "reveal": "$$Q = hA(t_s - t_\\infty), \\qquad Q = \\dot m c_p \\Delta t \\text{ (sensible)}, \\qquad Q = \\dot m h_{fg} \\text{ (condensing or boiling)}$$"
+        },
+        {
+          "id": "HTCCRF6",
+          "type": "recall",
+          "ask": "Definitions of the four convection dimensionless groups: Reynolds, Prandtl, Nusselt, and Grashof numbers",
+          "reveal": "$$N_{\\text{Re}} = \\frac{VD}{\\nu} = \\frac{\\rho VD}{\\mu}, \\qquad N_{\\text{Pr}} = \\frac{\\mu c_p}{k}, \\qquad N_{\\text{Nu}} = \\frac{hD}{k}, \\qquad N_{\\text{Gr}} = \\frac{D^3\\rho^2\\beta g\\Delta t}{\\mu^2}$$"
+        },
+        {
+          "id": "HTCCRF7",
+          "type": "recall",
+          "ask": "Dittus-Boelter correlation for fully turbulent forced convection inside smooth pipes ($N_{\\text{Re}} > 10\\,000$, $0.6 < N_{\\text{Pr}} < 160$)",
+          "reveal": "$$N_{\\text{Nu}} = 0.023\\,N_{\\text{Re}}^{0.8}\\,N_{\\text{Pr}}^{n}$$ with $n = 0.4$ when the fluid is heated and $n = 0.3$ when the fluid is cooled."
+        },
+        {
+          "id": "HTCCRF8",
+          "type": "recall",
+          "ask": "Stefan-Boltzmann net radiation exchange formula and value of $\\sigma$ in SI units (and ALCO J/hr form)",
+          "reveal": "$$Q_r = \\varepsilon\\sigma A(T_1^4 - T_2^4)$$ with $T$ in K and $\\sigma = 5.67 \\times 10^{-8}\\text{ W/(m}^2\\cdot\\text{K}^4)$ (or $20\\,408.4 \\times 10^{-8}\\text{ J/(hr}\\cdot\\text{m}^2\\cdot\\text{K}^4)$ in ALCO)."
+        },
+        {
+          "id": "HTCCRF9",
+          "type": "recall",
+          "ask": "Combined parallel convection and radiation heat loss from a surface and the equivalent radiation coefficient $h_r$",
+          "reveal": "$$Q = h_c A(t_s - t_\\infty) + \\varepsilon\\sigma A(T_s^4 - T_{\\text{sur}}^4) = (h_c + h_r)A(t_s - t_\\infty)$$ $$h_r = \\varepsilon\\sigma(T_s^2 + T_{\\text{sur}}^2)(T_s + T_{\\text{sur}})$$"
+        },
+        {
+          "id": "HTCCRF10",
+          "type": "recall",
+          "ask": "Heat exchanger rate equation, logarithmic mean temperature difference (LMTD), and arithmetic mean temperature difference (AMTD)",
+          "reveal": "$$Q = UA\\Delta t_m, \\qquad \\text{LMTD} = \\frac{\\Delta t_A - \\Delta t_B}{\\ln(\\Delta t_A/\\Delta t_B)}, \\qquad \\text{AMTD} = \\frac{\\Delta t_A + \\Delta t_B}{2}$$"
+        },
+        {
+          "id": "HTCCRF11",
+          "type": "recall",
+          "ask": "End temperature differences ($\\Delta t_A$, $\\Delta t_B$) for counterflow, parallel flow, and a steam condenser",
+          "reveal": "Counterflow: $\\Delta t_A = t_{h,\\text{out}} - t_{c,\\text{in}}$, $\\Delta t_B = t_{h,\\text{in}} - t_{c,\\text{out}}$. Parallel flow: $\\Delta t_A = t_{h,\\text{in}} - t_{c,\\text{in}}$, $\\Delta t_B = t_{h,\\text{out}} - t_{c,\\text{out}}$. Condenser: $\\Delta t_A = t_{\\text{sat}} - t_{c,\\text{in}}$, $\\Delta t_B = t_{\\text{sat}} - t_{c,\\text{out}}$."
+        },
+        {
+          "id": "HTCCRF12",
+          "type": "recall",
+          "ask": "Effectiveness-NTU definitions ($\\varepsilon$, $\\text{NTU}$, $C_r$) and effectiveness relations for counterflow, parallel flow, and condenser/boiler",
+          "reveal": "$$\\varepsilon = \\frac{Q}{C_{\\min}(t_{h,\\text{in}} - t_{c,\\text{in}})}, \\qquad \\text{NTU} = \\frac{UA}{C_{\\min}}, \\qquad C_r = \\frac{C_{\\min}}{C_{\\max}}$$ Counterflow: $\\varepsilon = \\dfrac{1 - e^{-\\text{NTU}(1-C_r)}}{1 - C_r e^{-\\text{NTU}(1-C_r)}}$ (or $\\dfrac{\\text{NTU}}{1+\\text{NTU}}$ for $C_r = 1$). Parallel: $\\varepsilon = \\dfrac{1 - e^{-\\text{NTU}(1+C_r)}}{1+C_r}$. Condenser/boiler ($C_r = 0$): $\\varepsilon = 1 - e^{-\\text{NTU}}$."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "HTCCRP1",
+          "type": "numeric",
+          "vars": {
+            "th": {
+              "min": 950,
+              "max": 1250,
+              "step": 25
+            },
+            "tc": {
+              "min": 35,
+              "max": 85,
+              "step": 5
+            },
+            "hi": {
+              "min": 180,
+              "max": 280,
+              "step": 10
+            },
+            "ho": {
+              "min": 240,
+              "max": 360,
+              "step": 10
+            },
+            "k": {
+              "pick": [
+                45,
+                55,
+                65,
+                90,
+                115,
+                140
+              ]
+            },
+            "twmax": {
+              "min": 480,
+              "max": 640,
+              "step": 15
+            }
+          },
+          "calc": {
+            "q": "hi*(th - twmax)",
+            "Rtot": "(th - tc)/q",
+            "Rwall": "Rtot - 1/hi - 1/ho",
+            "xmm": "k*Rwall*1000",
+            "twc": "tc + q/ho"
+          },
+          "ensure": [
+            "twmax < th - 300",
+            "Rwall > 0.00012",
+            "xmm >= 8",
+            "xmm <= 120",
+            "twc < twmax - 10"
+          ],
+          "stem": "A heat exchanger separates hot gas at {{th}} $^\\circ\\text{C}$ ($h_i = {{hi}}\\text{ W/(m}^2\\cdot\\text{K)}$) from cold gas at {{tc}} $^\\circ\\text{C}$ ($h_o = {{ho}}\\text{ W/(m}^2\\cdot\\text{K)}$) using a metal wall with $k = {{k}}\\text{ W/(m}\\cdot\\text{K)}$. The wall temperature must not exceed {{twmax}} $^\\circ\\text{C}$.",
+          "parts": [
+            {
+              "ask": "Find the limiting heat flux $q$ in $\\text{W/m}^2$ and the cold-face wall temperature $t_{w,c}$ in $^\\circ\\text{C}$.",
+              "hint": "The hottest point is the hot face at $t_{w,\\max}$, so $q = h_i(t_h - t_{w,\\max})$ and $t_{w,c} = t_c + q/h_o$.",
+              "work": "$q = {{hi}}({{th}} - {{twmax}}) = {{q:0}}\\text{ W/m}^2$. Cold face: $t_{w,c} = {{tc}} + {{q:0}}/{{ho}} = {{twc:1}}\\ ^\\circ\\text{C}$.",
+              "answers": [
+                {
+                  "label": "q",
+                  "value": "q",
+                  "unit": "W/m^2",
+                  "dp": 0
+                },
+                {
+                  "label": "t_wc",
+                  "value": "twc",
+                  "unit": "degC",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the maximum allowable wall thickness $x$ in mm.",
+              "hint": "Use $(t_h - t_c)/q = 1/h_i + x/k + 1/h_o$ and solve for $x$.",
+              "work": "$R_{\\text{wall}} = \\frac{ {{th}} - {{tc}} }{ {{q:0}} } - \\frac{1}{ {{hi}} } - \\frac{1}{ {{ho}} } = {{Rwall:6}}\\text{ m}^2\\cdot\\text{K/W}$, so $x = {{k}}({{Rwall:6}})(1000) = {{xmm:1}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "x",
+                  "value": "xmm",
+                  "unit": "mm",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "HTCCRP2",
+          "type": "numeric",
+          "vars": {
+            "x": {
+              "min": 0.12,
+              "max": 0.3,
+              "step": 0.03
+            },
+            "k": {
+              "pick": [
+                0.8,
+                1.0,
+                1.2,
+                1.4,
+                1.6
+              ]
+            },
+            "eps": {
+              "pick": [
+                0.7,
+                0.75,
+                0.8,
+                0.85,
+                0.9
+              ]
+            },
+            "to": {
+              "min": 85,
+              "max": 160,
+              "step": 5
+            },
+            "tinf": {
+              "min": 20,
+              "max": 32,
+              "step": 2
+            },
+            "h": {
+              "min": 12,
+              "max": 28,
+              "step": 2
+            }
+          },
+          "calc": {
+            "sigma": "5.67e-8",
+            "ToK": "to + 273",
+            "TinfK": "tinf + 273",
+            "qc": "h*(to - tinf)",
+            "qr": "eps*sigma*(ToK^4 - TinfK^4)",
+            "q": "qc + qr",
+            "ta": "to + q*x/k"
+          },
+          "ensure": [
+            "to > tinf + 50",
+            "ta < 950",
+            "ta > 180"
+          ],
+          "stem": "A brick furnace wall {{x:2}} m thick ($k = {{k:1}}\\text{ W/(m}\\cdot\\text{K)}$, $\\varepsilon = {{eps:2}}$) has an outer surface temperature of {{to}} $^\\circ\\text{C}$. The surrounding room air and walls are at {{tinf}} $^\\circ\\text{C}$ with a convective film coefficient $h = {{h}}\\text{ W/(m}^2\\cdot\\text{K)}$. Take $\\sigma = 5.67 \\times 10^{-8}\\text{ W/(m}^2\\cdot\\text{K}^4)$ and $T(\\text{K}) = t(^\\circ\\text{C}) + 273$.",
+          "parts": [
+            {
+              "ask": "Find the total outer-surface heat flux $q$ (convection plus radiation) in $\\text{W/m}^2$.",
+              "hint": "Add $q_c = h(t_o - t_\\infty)$ and $q_r = \\varepsilon\\sigma(T_o^4 - T_\\infty^4)$ with temperatures in K.",
+              "work": "$q_c = {{h}}({{to}} - {{tinf}}) = {{qc:1}}\\text{ W/m}^2$; $q_r = {{eps:2}}(5.67\\times 10^{-8})({{ToK}}^4 - {{TinfK}}^4) = {{qr:1}}\\text{ W/m}^2$; $q = {{qc:1}} + {{qr:1}} = {{q:1}}\\text{ W/m}^2$.",
+              "answers": [
+                {
+                  "label": "q",
+                  "value": "q",
+                  "unit": "W/m^2",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the inner surface temperature $t_a$ of the brick wall in $^\\circ\\text{C}$.",
+              "hint": "At steady state, conduction through the brick carries the same flux: $q = k(t_a - t_o)/x$.",
+              "work": "$t_a = {{to}} + \\frac{({{q:1}})({{x:2}})}{ {{k:1}} } = {{ta:1}}\\ ^\\circ\\text{C}$.",
+              "answers": [
+                {
+                  "label": "t_a",
+                  "value": "ta",
+                  "unit": "degC",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "HTCCRP3",
+          "type": "numeric",
+          "vars": {
+            "D1cm": {
+              "pick": [
+                8.89,
+                10.1,
+                11.43,
+                14.13,
+                16.83
+              ]
+            },
+            "tins": {
+              "min": 3.5,
+              "max": 7.5,
+              "step": 0.5
+            },
+            "L": {
+              "min": 80,
+              "max": 200,
+              "step": 10
+            },
+            "k": {
+              "pick": [
+                0.055,
+                0.062,
+                0.069,
+                0.075
+              ]
+            },
+            "ho": {
+              "min": 8.0,
+              "max": 14.0,
+              "step": 0.5
+            },
+            "tair": {
+              "min": 20,
+              "max": 32,
+              "step": 2
+            },
+            "mdot": {
+              "min": 0.1,
+              "max": 0.25,
+              "step": 0.025
+            }
+          },
+          "calc": {
+            "tsat": "213.67",
+            "hf": "914.52",
+            "hfg": "1885.5",
+            "hg": "2800.0",
+            "r1": "D1cm/200",
+            "r2": "r1 + tins/100",
+            "Ao": "2*pi*r2*L",
+            "Rins": "ln(r2/r1)/(2*pi*k*L)",
+            "Rair": "1/(Ao*ho)",
+            "QkW": "((tsat - tair)/(Rins + Rair))/1000",
+            "h2": "hg - QkW/mdot",
+            "qual": "100*(h2 - hf)/hfg"
+          },
+          "ensure": [
+            "qual >= 75",
+            "qual <= 98.5",
+            "QkW > 5"
+          ],
+          "stem": "Dry saturated steam at $2.05\\text{ MPa}$ ($t_{\\text{sat}} = 213.67\\ ^\\circ\\text{C}$, $h_f = 914.52\\text{ kJ/kg}$, $h_{fg} = 1885.5\\text{ kJ/kg}$, $h_g = 2800.0\\text{ kJ/kg}$) flows at {{mdot:3}} kg/s through a {{D1cm:2}} cm diameter pipe of length {{L}} m, covered with {{tins:2}} cm of 85% magnesia insulation ($k = {{k:3}}\\text{ W/(m}\\cdot\\text{K)}$). Ambient air is at {{tair}} $^\\circ\\text{C}$ with $h_o = {{ho:1}}\\text{ W/(m}^2\\cdot\\text{K)}$. Neglect pipe-wall and steam-film resistances.",
+          "parts": [
+            {
+              "ask": "Find the steady heat loss $Q$ from the steam line in kW.",
+              "hint": "Sum the cylindrical insulation resistance $\\ln(r_2/r_1)/(2\\pi kL)$ and outer air film resistance $1/(2\\pi r_2 L h_o)$.",
+              "work": "$r_1 = {{r1:4}}\\text{ m}$, $r_2 = {{r2:4}}\\text{ m}$, $R_{\\text{ins}} = {{Rins:6}}\\text{ K/W}$, $R_{\\text{air}} = {{Rair:6}}\\text{ K/W}$. $Q = \\frac{213.67 - {{tair}} }{({{Rins:6}} + {{Rair:6}})(1000)} = {{QkW:2}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "Q",
+                  "value": "QkW",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the exit steam quality $x$ at the end of the line in %.",
+              "hint": "Subtract $Q/\\dot m$ from $h_g$ to get $h_2$, then compute $x = (h_2 - h_f)/h_{fg}$.",
+              "work": "$h_2 = 2800.0 - {{QkW:2}}/{{mdot:3}} = {{h2:1}}\\text{ kJ/kg}$, so $x = \\frac{ {{h2:1}} - 914.52}{1885.5} \\times 100 = {{qual:1}}\\%$.",
+              "answers": [
+                {
+                  "label": "x",
+                  "value": "qual",
+                  "unit": "%",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "HTCCRP4",
+          "type": "numeric",
+          "vars": {
+            "Dmm": {
+              "min": 50,
+              "max": 150,
+              "step": 10
+            },
+            "ts": {
+              "min": 140,
+              "max": 260,
+              "step": 10
+            },
+            "tinf": {
+              "min": 20,
+              "max": 35,
+              "step": 5
+            },
+            "eps": {
+              "pick": [
+                0.7,
+                0.75,
+                0.8,
+                0.85,
+                0.9
+              ]
+            },
+            "hc": {
+              "min": 10,
+              "max": 22,
+              "step": 1
+            }
+          },
+          "calc": {
+            "sigma": "5.67e-8",
+            "D": "Dmm/1000",
+            "TsK": "ts + 273",
+            "TinfK": "tinf + 273",
+            "qcL": "hc*pi*D*(ts - tinf)",
+            "qrL": "eps*sigma*pi*D*(TsK^4 - TinfK^4)",
+            "qtotL": "qcL + qrL",
+            "hr": "eps*sigma*(TsK^2 + TinfK^2)*(TsK + TinfK)"
+          },
+          "ensure": [
+            "ts > tinf + 100",
+            "qtotL > 200"
+          ],
+          "stem": "An uninsulated steam pipe of {{Dmm}} mm outside diameter has a surface temperature of {{ts}} $^\\circ\\text{C}$ and emissivity $\\varepsilon = {{eps:2}}$. The surrounding room air and walls are at {{tinf}} $^\\circ\\text{C}$, and the free convection coefficient is $h_c = {{hc}}\\text{ W/(m}^2\\cdot\\text{K)}$. Use $\\sigma = 5.67 \\times 10^{-8}\\text{ W/(m}^2\\cdot\\text{K}^4)$ and $T(\\text{K}) = t(^\\circ\\text{C}) + 273$.",
+          "parts": [
+            {
+              "ask": "Find the total heat loss per unit length $Q/L$ in W/m.",
+              "hint": "Add convection $h_c \\pi D(t_s - t_\\infty)$ and radiation $\\varepsilon\\sigma \\pi D(T_s^4 - T_\\infty^4)$.",
+              "work": "$Q_c/L = {{hc}}\\pi({{D:3}})({{ts}} - {{tinf}}) = {{qcL:1}}\\text{ W/m}$; $Q_r/L = {{eps:2}}(5.67\\times 10^{-8})\\pi({{D:3}})({{TsK}}^4 - {{TinfK}}^4) = {{qrL:1}}\\text{ W/m}$; $Q/L = {{qtotL:1}}\\text{ W/m}$.",
+              "answers": [
+                {
+                  "label": "Q/L",
+                  "value": "qtotL",
+                  "unit": "W/m",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the equivalent radiation heat transfer coefficient $h_r$ in $\\text{W/(m}^2\\cdot\\text{K)}$.",
+              "hint": "Use $h_r = \\varepsilon\\sigma(T_s^2 + T_{\\text{sur}}^2)(T_s + T_{\\text{sur}})$ with temperatures in K.",
+              "work": "$h_r = {{eps:2}}(5.67\\times 10^{-8})({{TsK}}^2 + {{TinfK}}^2)({{TsK}} + {{TinfK}}) = {{hr:2}}\\text{ W/(m}^2\\cdot\\text{K)}$.",
+              "answers": [
+                {
+                  "label": "h_r",
+                  "value": "hr",
+                  "unit": "W/(m^2*K)",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "HTCCRP5",
+          "type": "numeric",
+          "vars": {
+            "thi": {
+              "min": 130,
+              "max": 190,
+              "step": 5
+            },
+            "tho": {
+              "min": 95,
+              "max": 135,
+              "step": 5
+            },
+            "tci": {
+              "min": 20,
+              "max": 45,
+              "step": 5
+            },
+            "tco": {
+              "min": 60,
+              "max": 95,
+              "step": 5
+            }
+          },
+          "calc": {
+            "dtA_cf": "tho - tci",
+            "dtB_cf": "thi - tco",
+            "amtd_cf": "(dtA_cf + dtB_cf)/2",
+            "lmtd_cf": "(dtA_cf - dtB_cf)/ln(dtA_cf/dtB_cf)",
+            "dtA_pf": "thi - tci",
+            "dtB_pf": "tho - tco",
+            "lmtd_pf": "(dtA_pf - dtB_pf)/ln(dtA_pf/dtB_pf)"
+          },
+          "ensure": [
+            "thi > tho + 20",
+            "tco > tci + 25",
+            "tho > tco + 10",
+            "abs(dtA_cf - dtB_cf) >= 10",
+            "dtA_pf > dtB_pf + 15"
+          ],
+          "stem": "An oil heater cools a hot heating fluid from {{thi}} $^\\circ\\text{C}$ to {{tho}} $^\\circ\\text{C}$ while warming fuel oil from {{tci}} $^\\circ\\text{C}$ to {{tco}} $^\\circ\\text{C}$.",
+          "parts": [
+            {
+              "ask": "For a counterflow arrangement, find both the AMTD and the LMTD in $^\\circ\\text{C}$.",
+              "hint": "In counterflow, $\\Delta t_A = t_{h,\\text{out}} - t_{c,\\text{in}}$ and $\\Delta t_B = t_{h,\\text{in}} - t_{c,\\text{out}}$.",
+              "work": "$\\Delta t_A = {{tho}} - {{tci}} = {{dtA_cf}}\\ ^\\circ\\text{C}$, $\\Delta t_B = {{thi}} - {{tco}} = {{dtB_cf}}\\ ^\\circ\\text{C}$. $\\text{AMTD} = ({{dtA_cf}} + {{dtB_cf}})/2 = {{amtd_cf:2}}\\ ^\\circ\\text{C}$; $\\text{LMTD} = ({{dtA_cf}} - {{dtB_cf}})/\\ln({{dtA_cf}}/{{dtB_cf}}) = {{lmtd_cf:2}}\\ ^\\circ\\text{C}$.",
+              "answers": [
+                {
+                  "label": "AMTD_cf",
+                  "value": "amtd_cf",
+                  "unit": "degC",
+                  "dp": 2
+                },
+                {
+                  "label": "LMTD_cf",
+                  "value": "lmtd_cf",
+                  "unit": "degC",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "If the same four temperatures occurred in a parallel-flow arrangement, find the parallel-flow LMTD in $^\\circ\\text{C}$.",
+              "hint": "In parallel flow, $\\Delta t_A = t_{h,\\text{in}} - t_{c,\\text{in}}$ and $\\Delta t_B = t_{h,\\text{out}} - t_{c,\\text{out}}$.",
+              "work": "$\\Delta t_A = {{thi}} - {{tci}} = {{dtA_pf}}\\ ^\\circ\\text{C}$, $\\Delta t_B = {{tho}} - {{tco}} = {{dtB_pf}}\\ ^\\circ\\text{C}$. $\\text{LMTD}_{\\text{pf}} = ({{dtA_pf}} - {{dtB_pf}})/\\ln({{dtA_pf}}/{{dtB_pf}}) = {{lmtd_pf:2}}\\ ^\\circ\\text{C}$.",
+              "answers": [
+                {
+                  "label": "LMTD_pf",
+                  "value": "lmtd_pf",
+                  "unit": "degC",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "HTCCRP6",
+          "type": "numeric",
+          "vars": {
+            "ncyl": {
+              "pick": [
+                8,
+                12,
+                16,
+                18,
+                20
+              ]
+            },
+            "mcyl": {
+              "min": 2000,
+              "max": 3600,
+              "step": 200
+            },
+            "tai": {
+              "min": 130,
+              "max": 170,
+              "step": 5
+            },
+            "tao": {
+              "min": 40,
+              "max": 55,
+              "step": 5
+            },
+            "twi": {
+              "min": 25,
+              "max": 32,
+              "step": 1
+            },
+            "dtw": {
+              "min": 6,
+              "max": 14,
+              "step": 1
+            }
+          },
+          "calc": {
+            "two": "twi + dtw",
+            "dtA": "tao - twi",
+            "dtB": "tai - two",
+            "lmtd": "(dtB - dtA)/ln(dtB/dtA)",
+            "mair": "ncyl*mcyl",
+            "mw": "mair*1.0*(tai - tao)/(4.187*dtw)",
+            "Vw": "mw*0.0010056"
+          },
+          "ensure": [
+            "dtA >= 10",
+            "dtB > dtA + 40"
+          ],
+          "stem": "A {{ncyl}}-cylinder turbocharged diesel engine takes {{mcyl}} kg/h of air per cylinder ($c_{p,\\text{air}} = 1.0\\text{ kJ/(kg}\\cdot\\text{K)}$). A counterflow air cooler cools the air from {{tai}} $^\\circ\\text{C}$ to {{tao}} $^\\circ\\text{C}$ using cooling water ($c_{p,w} = 4.187\\text{ kJ/(kg}\\cdot\\text{K)}$, $v_f = 0.0010056\\text{ m}^3\\text{/kg}$) entering at {{twi}} $^\\circ\\text{C}$ and leaving at {{two}} $^\\circ\\text{C}$.",
+          "parts": [
+            {
+              "ask": "Find the counterflow LMTD in $^\\circ\\text{C}$.",
+              "hint": "Pair air outlet with water inlet ($\\Delta t_A$) and air inlet with water outlet ($\\Delta t_B$).",
+              "work": "$\\Delta t_A = {{tao}} - {{twi}} = {{dtA}}\\ ^\\circ\\text{C}$, $\\Delta t_B = {{tai}} - {{two}} = {{dtB}}\\ ^\\circ\\text{C}$. $\\text{LMTD} = ({{dtB}} - {{dtA}})/\\ln({{dtB}}/{{dtA}}) = {{lmtd:2}}\\ ^\\circ\\text{C}$.",
+              "answers": [
+                {
+                  "label": "LMTD",
+                  "value": "lmtd",
+                  "unit": "degC",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the required cooling water volumetric flow rate $\\dot V_w$ in $\\text{m}^3\\text{/h}$.",
+              "hint": "Balance $\\dot m_w c_{p,w} \\Delta t_w = \\dot m_{\\text{air}} c_{p,\\text{air}} \\Delta t_{\\text{air}}$, then multiply $\\dot m_w$ by $v_f$.",
+              "work": "$\\dot m_{\\text{air}} = {{ncyl}} \\times {{mcyl}} = {{mair:0}}\\text{ kg/h}$; $\\dot m_w = \\frac{ {{mair:0}}(1.0)({{tai}} - {{tao}})}{4.187({{dtw}})} = {{mw:0}}\\text{ kg/h}$; $\\dot V_w = {{mw:0}}(0.0010056) = {{Vw:1}}\\text{ m}^3\\text{/h}$.",
+              "answers": [
+                {
+                  "label": "V_w",
+                  "value": "Vw",
+                  "unit": "m^3/h",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "HTCCRP7",
+          "type": "numeric",
+          "vars": {
+            "moil": {
+              "min": 60,
+              "max": 140,
+              "step": 10
+            },
+            "cpoil": {
+              "pick": [
+                2.1,
+                2.3,
+                2.5,
+                2.7
+              ]
+            },
+            "toi": {
+              "min": 25,
+              "max": 45,
+              "step": 5
+            },
+            "too": {
+              "min": 85,
+              "max": 120,
+              "step": 5
+            },
+            "mgas": {
+              "min": 180,
+              "max": 340,
+              "step": 20
+            },
+            "tgi": {
+              "min": 190,
+              "max": 270,
+              "step": 10
+            },
+            "U": {
+              "min": 55,
+              "max": 115,
+              "step": 5
+            }
+          },
+          "calc": {
+            "QkW": "(moil/60)*cpoil*(too - toi)",
+            "tgo": "tgi - QkW/((mgas/60)*1.0)",
+            "dtA": "tgo - toi",
+            "dtB": "tgi - too",
+            "lmtd": "(dtA - dtB)/ln(dtA/dtB)",
+            "A": "QkW/((U/1000)*lmtd)"
+          },
+          "ensure": [
+            "tgo > toi + 20",
+            "tgi > too + 30",
+            "abs(dtA - dtB) >= 6",
+            "A > 5",
+            "A < 180"
+          ],
+          "stem": "A counterflow heater warms {{moil}} kg/min of oil ($c_p = {{cpoil:1}}\\text{ kJ/(kg}\\cdot\\text{K)}$) from {{toi}} $^\\circ\\text{C}$ to {{too}} $^\\circ\\text{C}$ using {{mgas}} kg/min of exhaust gas ($c_p = 1.0\\text{ kJ/(kg}\\cdot\\text{K)}$) entering at {{tgi}} $^\\circ\\text{C}$. The overall heat transfer coefficient is $U = {{U}}\\text{ W/(m}^2\\cdot\\text{K)}$.",
+          "parts": [
+            {
+              "ask": "Find the heat duty $Q$ in kW and the exhaust gas outlet temperature $t_{g,\\text{out}}$ in $^\\circ\\text{C}$.",
+              "hint": "Convert kg/min to kg/s by dividing by 60; equate gas heat loss to oil heat gain.",
+              "work": "$Q = ({{moil}}/60)({{cpoil:1}})({{too}} - {{toi}}) = {{QkW:2}}\\text{ kW}$; $t_{g,\\text{out}} = {{tgi}} - \\frac{ {{QkW:2}} }{({{mgas}}/60)(1.0)} = {{tgo:1}}\\ ^\\circ\\text{C}$.",
+              "answers": [
+                {
+                  "label": "Q",
+                  "value": "QkW",
+                  "unit": "kW",
+                  "dp": 2
+                },
+                {
+                  "label": "t_gout",
+                  "value": "tgo",
+                  "unit": "degC",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the required heating surface area $A$ in $\\text{m}^2$.",
+              "hint": "Compute counterflow LMTD, convert $U$ to $\\text{kW/(m}^2\\cdot\\text{K)}$ by dividing by 1000, and solve $A = Q/(U\\cdot\\text{LMTD})$.",
+              "work": "$\\Delta t_A = {{tgo:1}} - {{toi}} = {{dtA:1}}\\ ^\\circ\\text{C}$, $\\Delta t_B = {{tgi}} - {{too}} = {{dtB:1}}\\ ^\\circ\\text{C}$, $\\text{LMTD} = {{lmtd:2}}\\ ^\\circ\\text{C}$. $A = \\frac{ {{QkW:2}} }{({{U}}/1000)({{lmtd:2}})} = {{A:2}}\\text{ m}^2$.",
+              "answers": [
+                {
+                  "label": "A",
+                  "value": "A",
+                  "unit": "m^2",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "HTCCRP8",
+          "type": "numeric",
+          "vars": {
+            "ms": {
+              "min": 120000,
+              "max": 240000,
+              "step": 12000
+            },
+            "tsat": {
+              "pick": [
+                39.0,
+                40.87,
+                42.5,
+                44.0,
+                45.8
+              ]
+            },
+            "twi": {
+              "min": 25.0,
+              "max": 30.5,
+              "step": 0.5
+            },
+            "dtw": {
+              "min": 6.0,
+              "max": 10.0,
+              "step": 0.5
+            },
+            "qrej": {
+              "pick": [
+                2180,
+                2209.7,
+                2230,
+                2250
+              ]
+            }
+          },
+          "calc": {
+            "two": "twi + dtw",
+            "dtA": "tsat - twi",
+            "dtB": "tsat - two",
+            "lmtdC": "(dtA - dtB)/ln(dtA/dtB)",
+            "lmtdF": "lmtdC*1.8",
+            "QkW": "ms*qrej/3600",
+            "mw_s": "QkW/(3.894*dtw)",
+            "Vw_h": "mw_s*3600/1030"
+          },
+          "ensure": [
+            "dtB >= 2.5",
+            "dtA > dtB + 4.5"
+          ],
+          "stem": "A steam surface condenser receives {{ms}} kg/h of exhaust steam condensing at $t_{\\text{sat}} = {{tsat:2}}\\ ^\\circ\\text{C}$, rejecting {{qrej:1}} kJ per kg of steam condensed to the cooling water. Sea water ($c_p = 3.894\\text{ kJ/(kg}\\cdot\\text{K)}$, $\\text{SG} = 1.03$) enters at {{twi:1}} $^\\circ\\text{C}$ and leaves at {{two:1}} $^\\circ\\text{C}$.",
+          "parts": [
+            {
+              "ask": "Find the condenser LMTD in $^\\circ\\text{C}$ and in $^\\circ\\text{F}$.",
+              "hint": "Hot side is isothermal at $t_{\\text{sat}}$. Convert a temperature difference from $^\\circ\\text{C}$ to $^\\circ\\text{F}$ by multiplying by $1.8$ (no $+32$).",
+              "work": "$\\Delta t_A = {{tsat:2}} - {{twi:1}} = {{dtA:2}}\\ ^\\circ\\text{C}$, $\\Delta t_B = {{tsat:2}} - {{two:1}} = {{dtB:2}}\\ ^\\circ\\text{C}$. $\\text{LMTD} = {{lmtdC:2}}\\ ^\\circ\\text{C} = {{lmtdC:2}} \\times 1.8 = {{lmtdF:2}}\\ ^\\circ\\text{F}$.",
+              "answers": [
+                {
+                  "label": "LMTD_C",
+                  "value": "lmtdC",
+                  "unit": "degC",
+                  "dp": 2
+                },
+                {
+                  "label": "LMTD_F",
+                  "value": "lmtdF",
+                  "unit": "degF",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the required sea water volumetric flow rate $\\dot V_w$ in $\\text{m}^3\\text{/h}$.",
+              "hint": "Find $Q = \\dot m_s q_{\\text{rej}}/3600$ in kW, then $\\dot m_w = Q/(c_p \\Delta t_w)$ in kg/s, and convert to $\\text{m}^3\\text{/h}$ using $\\rho = 1030\\text{ kg/m}^3$.",
+              "work": "$Q = {{ms}}({{qrej:1}})/3600 = {{QkW:0}}\\text{ kW}$; $\\dot m_w = \\frac{ {{QkW:0}} }{3.894({{dtw:1}})} = {{mw_s:1}}\\text{ kg/s}$; $\\dot V_w = {{mw_s:1}}(3600)/1030 = {{Vw_h:0}}\\text{ m}^3\\text{/h}$.",
+              "answers": [
+                {
+                  "label": "V_w",
+                  "value": "Vw_h",
+                  "unit": "m^3/h",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "HTCCRT1",
+          "type": "recall",
+          "ask": "Define the three modes of heat transfer: conduction, convection (free vs. forced), and radiation.",
+          "reveal": "Conduction transfers heat by molecular interaction through bodies in contact; convection carries heat by fluid motion (free/natural from buoyancy density differences, forced from a pump or fan); radiation transfers energy as electromagnetic waves without needing a medium."
+        },
+        {
+          "id": "HTCCRT2",
+          "type": "recall",
+          "ask": "What is thermal conductivity $k$, and how do metals, non-metallic solids, liquids, and gases rank?",
+          "reveal": "Thermal conductivity $k$ (in $\\text{W/(m}\\cdot\\text{K)}$) is the heat conducted per unit area and unit temperature gradient. Metals conduct best (copper $\\approx 390$, steel $45$ to $60$), followed by non-metallic solids (brick $0.6$ to $1.2$, glass $\\approx 1$), liquids (water $\\approx 0.6$), and gases (still air $\\approx 0.026$; magnesia insulation $0.03$ to $0.07$)."
+        },
+        {
+          "id": "HTCCRT3",
+          "type": "recall",
+          "ask": "What is thermal resistance $R$ in a heat transfer circuit?",
+          "reveal": "Thermal resistance is the ratio $R = \\Delta t / Q$ (in K/W). Resistances in series add directly, and at steady state the largest resistance takes the largest share of the total temperature drop."
+        },
+        {
+          "id": "HTCCRT4",
+          "type": "recall",
+          "ask": "What is overall conductance $U$, and what must always be specified when quoting $U$ for a pipe?",
+          "reveal": "Overall conductance $U$ (in $\\text{W/(m}^2\\cdot\\text{K)}$) combines all series wall conduction layers and fluid film resistances into $Q = UA\\Delta t$. On a pipe, $A_i \\neq A_o$, so you must state whether $U$ is based on inside area ($U_i$) or outside area ($U_o$), related by $U_i A_i = U_o A_o$."
+        },
+        {
+          "id": "HTCCRT5",
+          "type": "recall",
+          "ask": "What is the critical radius of insulation $r_c$ for a cylinder?",
+          "reveal": "The critical radius $r_c = k_{\\text{ins}}/h_o$ is the outer insulation radius at which heat loss from a cylinder reaches a maximum. Adding insulation increases heat loss while $r_2 < r_c$ and reduces heat loss once $r_2 > r_c$."
+        },
+        {
+          "id": "HTCCRT6",
+          "type": "recall",
+          "ask": "State the physical meaning of the Reynolds number ($N_{\\text{Re}}$) and Prandtl number ($N_{\\text{Pr}}$).",
+          "reveal": "Reynolds number ($N_{\\text{Re}} = VD/\\nu$) is the ratio of inertia to viscous forces, distinguishing laminar ($< 2300$) from fully turbulent ($> 10\\,000$) pipe flow. Prandtl number ($N_{\\text{Pr}} = \\mu c_p / k$) is the ratio of momentum diffusivity to thermal diffusivity."
+        },
+        {
+          "id": "HTCCRT7",
+          "type": "recall",
+          "ask": "State the physical meaning of the Nusselt number ($N_{\\text{Nu}}$) and Grashof number ($N_{\\text{Gr}}$).",
+          "reveal": "Nusselt number ($N_{\\text{Nu}} = hD/k$) is the ratio of convective to conductive heat transfer across the fluid layer. Grashof number ($N_{\\text{Gr}}$) is the ratio of buoyancy to viscous forces and governs free (natural) convection."
+        },
+        {
+          "id": "HTCCRT8",
+          "type": "recall",
+          "ask": "Define a perfect black body and state the radiation energy balance $a + r + t = 1$.",
+          "reveal": "A perfect black body absorbs all incident radiation ($a = 1$) and reflects none ($r = 0$). For any real body, the fractions of incident radiation absorbed ($a$), reflected ($r$), and transmitted ($t$) satisfy $a + r + t = 1$."
+        },
+        {
+          "id": "HTCCRT9",
+          "type": "recall",
+          "ask": "State Kirchhoff's law and Planck's law of thermal radiation.",
+          "reveal": "Kirchhoff's law states that for bodies in thermal equilibrium with their surroundings, the ratio of total emissive power to absorptivity is identical for all bodies at the same temperature (a good absorber is a good emitter). Planck's law states that the quantity and wavelength distribution of emitted radiation depend on absolute temperature and material."
+        },
+        {
+          "id": "HTCCRT10",
+          "type": "recall",
+          "ask": "Name the five heat exchanger flow classifications in Capote and Mandawe.",
+          "reveal": "1. Steam condenser (hot fluid at constant $t_{\\text{sat}}$); 2. Steam boiler (cold fluid at constant $t_{\\text{sat}}$); 3. Parallel flow (both streams move in the same direction); 4. Counterflow (streams move in opposite directions); 5. Cross-flow (one fluid crosses the other at an angle, as in a tube bank)."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "HTCCRC1",
+          "type": "recall",
+          "ask": "Why does a temperature difference in $^\\circ\\text{F}$ convert to $^\\circ\\text{C}$ by multiplying by $5/9$ without subtracting $32$, whereas radiation calculations require kelvin?",
+          "reveal": "The $+32$ offset cancels when subtracting two temperatures ($t_1 - t_2$), so $\\Delta t(^\\circ\\text{C}) = \\Delta t(\\text{K}) = (5/9)\\Delta t(^\\circ\\text{F})$. In Stefan-Boltzmann radiation, temperatures are raised to the fourth power ($T_1^4 - T_2^4$), so absolute temperatures in K are mandatory."
+        },
+        {
+          "id": "HTCCRC2",
+          "type": "recall",
+          "ask": "In a metal heat-exchanger wall separating two gas streams, where does most of the temperature drop occur and why?",
+          "reveal": "Almost the entire temperature drop occurs across the two gas convection films rather than the metal wall, because gas film coefficients are low ($10$ to $100\\text{ W/(m}^2\\cdot\\text{K)}$) while metal conductivity is high, making $1/h$ much larger than $x/k$."
+        },
+        {
+          "id": "HTCCRC3",
+          "type": "recall",
+          "ask": "Does adding 85% magnesia insulation to an industrial steam pipe ever increase heat loss? Explain using $r_c$.",
+          "reveal": "No. For magnesia insulation ($k \\approx 0.069\\text{ W/(m}\\cdot\\text{K)}$) in air ($h_o \\approx 9\\text{ W/(m}^2\\cdot\\text{K)}$), the critical radius $r_c = k/h_o$ is only about $7\\text{ mm}$, far smaller than any real steam pipe radius, so adding insulation always cuts heat loss."
+        },
+        {
+          "id": "HTCCRC4",
+          "type": "recall",
+          "ask": "How do convection and radiation combine on a bare hot pipe in a room, and why can radiation not be dropped at $200\\ ^\\circ\\text{C}$?",
+          "reveal": "They act as parallel paths between the pipe surface and the room, so their heat rates add ($Q = Q_c + Q_r$). At $200\\ ^\\circ\\text{C}$ against a $25\\ ^\\circ\\text{C}$ room, $h_r$ is about $11\\text{ W/(m}^2\\cdot\\text{K)}$, comparable to natural convection, accounting for roughly 40% of the total heat loss."
+        },
+        {
+          "id": "HTCCRC5",
+          "type": "recall",
+          "ask": "Why is counterflow favored over parallel flow for heating and cooling fluids?",
+          "reveal": "For the same four inlet and outlet temperatures, counterflow maintains a larger mean temperature difference (requiring less surface area), and it is the only arrangement where the cold stream can leave hotter than the hot stream exits."
+        },
+        {
+          "id": "HTCCRC6",
+          "type": "recall",
+          "ask": "How does AMTD compare to LMTD, when are they within 4%, and what happens when $\\Delta t_A = \\Delta t_B$?",
+          "reveal": "AMTD is always greater than or equal to LMTD. They agree within 4% when the larger end difference is less than twice the smaller ($\\Delta t_{\\max}/\\Delta t_{\\min} < 2$). When $\\Delta t_A = \\Delta t_B$, the log formula becomes $0/0$ and $\\Delta t_m$ equals that common end difference directly."
+        },
+        {
+          "id": "HTCCRC7",
+          "type": "recall",
+          "ask": "How do you treat the condensing stream in a steam condenser problem, and how do you convert a condenser vacuum in mm Hg to absolute pressure in kPa?",
+          "reveal": "The condensing steam stays at constant saturation temperature $t_{\\text{sat}}$ at both ends of the condenser, and its heat transfer is $Q = \\dot m h_{fg}$. Convert vacuum to absolute pressure with $p_{\\text{abs}} = 101.325 - (\\text{vac}/760)(101.325)\\text{ kPa}$ before reading $t_{\\text{sat}}$."
+        },
+        {
+          "id": "HTCCRC8",
+          "type": "recall",
+          "ask": "When is the effectiveness-NTU method preferred over the LMTD method, and what do $C_r = 0$ and $C_r = 1$ represent?",
+          "reveal": "Effectiveness-NTU is preferred when outlet temperatures are unknown because LMTD would require iteration. $C_r = 0$ represents a phase-change stream (condenser or boiler, infinite capacity rate), while $C_r = 1$ represents balanced streams with equal $\\dot m c_p$ (parallel temperature lines in counterflow)."
+        }
+      ]
+    }
+  ]
+}

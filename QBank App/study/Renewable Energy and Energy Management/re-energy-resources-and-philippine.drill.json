@@ -1,0 +1,782 @@
+{
+  "id": "re-energy-resources-and-philippine",
+  "title": "Energy resources & Philippine framework",
+  "lesson": "Energy resources & Philippine framework",
+  "subject": "Renewable Energy and Energy Management",
+  "reviewer": "Energy resources & Philippine framework - Reviewer",
+  "solvingGuide": "## Spot it\n- Primary energy accounting: electrical energy in $\\text{GWh}$ or $\\text{MWh}$ with thermal efficiency $\\eta_{\\text{th}}$ asking for $\\text{GJ}$, $\\text{toe}$, or fuel mass.\n- RA 9513: rooftop PV ($\\le 100\\text{ kW}$) Net Metering bill credits (retail rate vs. blended generation charge) or DU annual sales with RPS increment ($2.52\\%/\\text{yr}$).\n- RA 11285: annual electricity ($\\text{kWh}$) plus diesel or boiler fuel ($\\text{L}$ or $\\text{kg}$) asking for total $\\text{kWh}_{\\text{equiv}}$ and Designated Establishment tier (Type 1, 2, or 3).\n- Capacity factor and LCOE: target annual energy, $\\text{CF}$, $\\text{CAPEX}$, $\\text{FOM}$, $\\text{VOM}$, discount rate $i$, lifetime $n$, heat rate, or grid mix emission factors with $\\text{EPBT}$ and $\\text{EROI}$.\n\n## 3-Minute Steps\n1. Convert electrical output to $\\text{GJ}$ ($1\\text{ MWh} = 3.6\\text{ GJ}$); divide by $\\eta_{\\text{th}}$ for thermal primary energy (never divide for IEA 1:1 hydro, wind, or solar), then divide by $41.868\\text{ GJ/toe}$ or $\\text{HHV}$.\n2. For Net Metering, split PV into $E_{\\text{self}}$ (reduces grid import at full retail rate) and $E_{\\text{export}}$ (credited at blended generation charge); for RA 11285, add electricity plus $V_{\\text{fuel}} \\cdot \\text{HV}/3.6$ before checking bands.\n3. For plant sizing, find $\\text{EFLH} = 8{,}760 \\times \\text{CF}$ and $P_{\\text{rated}} = E_{\\text{annual}} / \\text{EFLH}$.\n4. For LCOE, compute $\\text{CRF} = \\frac{i(1+i)^n}{(1+i)^n - 1}$, divide $(\\text{CAPEX}\\cdot\\text{CRF} + \\text{FOM})$ by $(8{,}760\\cdot\\text{CF})$, and add $\\text{VOM} + \\text{HR}\\cdot C_{\\text{fuel}}$.\n5. For emissions and LCA, compute $\\text{EF}_{\\text{grid}} = \\sum w_k \\text{EF}_k$, displaced $\\text{CO}_2 = E_{\\text{RE}}\\cdot\\text{EF}_{\\text{grid}}$, $\\text{EPBT} = E_{\\text{inv}}/E_{\\text{annual}}$, and $\\text{EROI} = n/\\text{EPBT}$.\n\n## Traps\n- Mixing $\\text{kWh}_{\\text{th}}$ and $\\text{kWh}_{\\text{e}}$ when converting $1\\text{ toe} = 11{,}630\\text{ kWh}_{\\text{th}}$.\n- Swapping the two $100\\text{ kW}$ RA 9513 limits: Net Metering caps generator capacity ($\\le 100\\text{ kW}$), while GEOP sets a peak demand floor ($\\ge 100\\text{ kW}$).\n- Omitting standby generator or boiler fuel when classifying a facility under RA 11285, or mixing 2019 statutory bands with 2024 DOE DC2023-12-0037 industrial bands.\n- Dividing $\\text{CAPEX}$ by lifetime $n$ instead of multiplying by $\\text{CRF}$, or confusing hardware availability factor with capacity factor.\n\n## Sanity check\n- Thermal primary energy is $2.5\\times$ to $3.0\\times$ electrical output at $33\\%$ to $40\\%$ efficiency.\n- $1\\text{ L}$ of diesel adds about $10.7\\text{ kWh}_{\\text{equiv}}$; $1\\text{ MW}$ of solar PV ($\\text{CF} \\approx 18\\%$ to $20\\%$) yields $1{,}600$ to $1{,}750\\text{ MWh/yr}$.\n- Utility solar LCOE sits near $\\text{PHP } 3$ to $5/\\text{kWh}$, diesel near $\\text{PHP } 15$ to $20/\\text{kWh}$, and Philippine grid $\\text{EF}$ near $0.65$ to $0.80\\text{ tCO}_2/\\text{MWh}$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "ERF1",
+          "type": "recall",
+          "ask": "Standard PIPE energy conversions for $1\\text{ kWh}$ (in $\\text{MJ}$ and $\\text{Btu}$) and $1\\text{ MWh}$ (in $\\text{GJ}$)",
+          "reveal": "$$1\\text{ kWh} = 3.6\\text{ MJ} = 3{,}412.14\\text{ Btu}, \\qquad 1\\text{ MWh} = 3.6\\text{ GJ}$$"
+        },
+        {
+          "id": "ERF2",
+          "type": "recall",
+          "ask": "IEA standard definition of $1$ tonne of oil equivalent ($\\text{toe}$) in $\\text{GJ}$ and $\\text{kWh}_{\\text{th}}$",
+          "reveal": "$$1\\text{ toe} = 41.868\\text{ GJ} = 11{,}630\\text{ kWh}_{\\text{th}}$$ (Note: $1\\text{ BOE} \\approx 6.118\\text{ GJ} \\approx 1{,}700\\text{ kWh}_{\\text{th}}$.)"
+        },
+        {
+          "id": "ERF3",
+          "type": "recall",
+          "ask": "Primary fuel energy input $E_{\\text{prim}}$ and annual fuel mass $m_{\\text{fuel}}$ for a thermal power plant",
+          "reveal": "$$E_{\\text{prim}} = \\frac{E_{\\text{elec}}}{\\eta_{\\text{th}}}, \\qquad m_{\\text{fuel}} = \\frac{E_{\\text{prim}}}{\\text{HHV}}$$ with $E$ in $\\text{GJ}$, $\\eta_{\\text{th}}$ as a decimal, and $\\text{HHV}$ in $\\text{GJ/t}$ ($1\\text{ MJ/kg} = 1\\text{ GJ/t}$)."
+        },
+        {
+          "id": "ERF4",
+          "type": "recall",
+          "ask": "Net monthly electricity bill under RA 9513 Net Metering (with self-consumed and exported PV energy)",
+          "reveal": "$$\\text{Bill}_{\\text{net}} = (E_{\\text{load}} - E_{\\text{self}}) R_{\\text{retail}} - E_{\\text{export}} R_{\\text{gen}}$$ where $R_{\\text{retail}}$ is the all-in retail tariff and $R_{\\text{gen}}$ is the DU blended generation charge (both in $\\text{PHP/kWh}$)."
+        },
+        {
+          "id": "ERF5",
+          "type": "recall",
+          "ask": "Annual incremental Renewable Energy Certificate ($\\text{REC}$) obligation under RA 9513 RPS",
+          "reveal": "$$\\Delta\\text{RECs} = \\text{RPS}_{\\text{inc}} \\times E_{\\text{sales,MWh}}$$ where $1\\text{ REC} = 1\\text{ MWh}$ of eligible RE and $\\text{RPS}_{\\text{inc}} = 2.52\\%/\\text{yr}$ under DOE DC2022-09-0030."
+        },
+        {
+          "id": "ERF6",
+          "type": "recall",
+          "ask": "Total annual energy consumption $E_{\\text{total}}$ in $\\text{kWh}_{\\text{equiv}}/\\text{yr}$ for RA 11285 Designated Establishment classification",
+          "reveal": "$$E_{\\text{total}} = E_{\\text{elec}} + \\frac{V_{\\text{fuel}} \\cdot \\text{HV}_{\\text{fuel}}}{3.6}$$ with $E_{\\text{elec}}$ in $\\text{kWh}$, $V_{\\text{fuel}}$ in $\\text{L}$, $\\text{HV}_{\\text{fuel}}$ in $\\text{MJ/L}$, and $3.6\\text{ MJ/kWh}$."
+        },
+        {
+          "id": "ERF7",
+          "type": "recall",
+          "ask": "Capacity factor ($\\text{CF}$), Availability factor ($\\text{AF}$), and Equivalent Full-Load Hours ($\\text{EFLH}$)",
+          "reveal": "$$\\text{CF} = \\frac{E_{\\text{actual}}}{P_{\\text{rated}} \\times 8{,}760} = \\frac{P_{\\text{avg}}}{P_{\\text{rated}}}, \\qquad \\text{AF} = \\frac{t_{\\text{avail}}}{T}, \\qquad \\text{EFLH} = 8{,}760 \\times \\text{CF}$$"
+        },
+        {
+          "id": "ERF8",
+          "type": "recall",
+          "ask": "Capital Recovery Factor ($\\text{CRF}$) for real discount rate $i$ and project life $n$ years",
+          "reveal": "$$\\text{CRF} = \\frac{i(1+i)^n}{(1+i)^n - 1}$$ in $\\text{yr}^{-1}$."
+        },
+        {
+          "id": "ERF9",
+          "type": "recall",
+          "ask": "Annualized Levelized Cost of Energy ($\\text{LCOE}$) using $\\text{CRF}$, $\\text{CAPEX}$, $\\text{FOM}$, $\\text{VOM}$, and fuel cost",
+          "reveal": "$$\\text{LCOE} = \\frac{\\text{CAPEX} \\cdot \\text{CRF} + \\text{FOM}}{8{,}760 \\cdot \\text{CF}} + \\text{VOM} + \\text{HR} \\cdot C_{\\text{fuel}}$$ with $\\text{CAPEX}$ in $\\text{PHP/kW}$, $\\text{FOM}$ in $\\text{PHP/(kW}\\cdot\\text{yr)}$, $\\text{VOM}$ in $\\text{PHP/kWh}$, and $\\text{HR} = 3.6/\\eta_{\\text{th}}$ in $\\text{MJ/kWh}$."
+        },
+        {
+          "id": "ERF10",
+          "type": "recall",
+          "ask": "Weighted-average grid emission factor ($\\text{EF}_{\\text{grid}}$) and annual displaced $\\text{CO}_2$",
+          "reveal": "$$\\text{EF}_{\\text{grid}} = \\sum_k w_k \\cdot \\text{EF}_k, \\qquad m_{\\text{CO}_2} = E_{\\text{RE}} \\times \\text{EF}_{\\text{grid}}$$ with $1\\text{ tCO}_2/\\text{MWh} = 1\\text{ kg CO}_2/\\text{kWh}$."
+        },
+        {
+          "id": "ERF11",
+          "type": "recall",
+          "ask": "Energy Payback Time ($\\text{EPBT}$) and Energy Return on Investment ($\\text{EROI}$)",
+          "reveal": "$$\\text{EPBT} = \\frac{E_{\\text{invested}}}{E_{\\text{annual}}}, \\qquad \\text{EROI} = \\frac{E_{\\text{annual}} \\times n}{E_{\\text{invested}}} = \\frac{n}{\\text{EPBT}}$$ with $\\text{EPBT}$ in years and $\\text{EROI}$ dimensionless."
+        },
+        {
+          "id": "ERF12",
+          "type": "recall",
+          "ask": "Ratio of installed nameplate capacities $P_1 / P_2$ for two plants producing equal annual electrical energy",
+          "reveal": "$$\\frac{P_1}{P_2} = \\frac{\\text{CF}_2}{\\text{CF}_1}$$ (Required nameplate capacity is inversely proportional to capacity factor.)"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "ERP1",
+          "type": "numeric",
+          "vars": {
+            "E_gwh": {
+              "min": 60,
+              "max": 240,
+              "step": 10
+            },
+            "eta_pct": {
+              "min": 32,
+              "max": 42,
+              "step": 1
+            },
+            "hhv": {
+              "min": 21.0,
+              "max": 28.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "eta": "eta_pct / 100",
+            "E_elec_gj": "E_gwh * 1000 * 3.6",
+            "E_prim_gj": "E_elec_gj / eta",
+            "E_prim_toe": "E_prim_gj / 41.868",
+            "m_coal": "E_prim_gj / hhv",
+            "ratio": "1 / eta"
+          },
+          "ensure": [
+            "E_prim_toe > 5000",
+            "m_coal > 10000"
+          ],
+          "stem": "A regional utility requires {{E_gwh}} GWh of net electrical energy per year at the generator busbar from a coal-fired power plant with net thermal efficiency {{eta_pct}}% burning coal of $\\text{HHV} = {{hhv:1}}$ MJ/kg. Use $1\\text{ MWh} = 3.6\\text{ GJ}$ and $1\\text{ toe} = 41.868\\text{ GJ}$.",
+          "parts": [
+            {
+              "ask": "Find the annual primary fuel energy input in $\\text{toe}$.",
+              "hint": "$E_{\\text{elec}} = E_{\\text{GWh}} \\times 1000 \\times 3.6\\text{ GJ}$; $E_{\\text{prim}} = E_{\\text{elec}} / \\eta_{\\text{th}}$; divide by $41.868\\text{ GJ/toe}$.",
+              "work": "$E_{\\text{elec}} = {{E_gwh}}(1000)(3.6) = {{E_elec_gj:1}}\\text{ GJ}$; $E_{\\text{prim}} = {{E_elec_gj:1}} / {{eta:2}} = {{E_prim_gj:1}}\\text{ GJ}$; $E_{\\text{prim,toe}} = {{E_prim_gj:1}} / 41.868 = {{E_prim_toe:1}}\\text{ toe}$",
+              "answers": [
+                {
+                  "label": "E_prim",
+                  "value": "E_prim_toe",
+                  "unit": "toe",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the annual coal consumption in metric tonnes ($\\text{t/yr}$).",
+              "hint": "$1\\text{ MJ/kg} = 1\\text{ GJ/t}$, so $m_{\\text{coal}} = E_{\\text{prim,GJ}} / \\text{HHV}$.",
+              "work": "$m_{\\text{coal}} = {{E_prim_gj:1}} / {{hhv:1}} = {{m_coal:1}}\\text{ t/yr}$",
+              "answers": [
+                {
+                  "label": "m_coal",
+                  "value": "m_coal",
+                  "unit": "t/yr",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "What is the ratio of coal primary energy to IEA 1:1 direct-equivalent hydro primary energy for the same electrical output?",
+              "hint": "Under IEA 1:1 accounting, hydro primary energy equals $E_{\\text{elec}}$, so the ratio is $1/\\eta_{\\text{th}}$.",
+              "work": "$\\text{Ratio} = 1 / {{eta:2}} = {{ratio:2}}$",
+              "answers": [
+                {
+                  "label": "Ratio",
+                  "value": "ratio",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ERP2",
+          "type": "numeric",
+          "vars": {
+            "E_load": {
+              "min": 8000,
+              "max": 18000,
+              "step": 500
+            },
+            "E_pv": {
+              "min": 4000,
+              "max": 10000,
+              "step": 200
+            },
+            "f_self_pct": {
+              "min": 55,
+              "max": 85,
+              "step": 5
+            },
+            "R_ret": {
+              "min": 10.2,
+              "max": 13.6,
+              "step": 0.2
+            },
+            "R_gen": {
+              "min": 5.0,
+              "max": 7.4,
+              "step": 0.2
+            }
+          },
+          "calc": {
+            "f_self": "f_self_pct / 100",
+            "E_self": "f_self * E_pv",
+            "E_exp": "E_pv - E_self",
+            "E_imp": "E_load - E_self",
+            "bill_base": "E_load * R_ret",
+            "bill_net": "E_imp * R_ret - E_exp * R_gen",
+            "savings": "bill_base - bill_net"
+          },
+          "ensure": [
+            "E_imp > 1500",
+            "R_ret - R_gen >= 3.0",
+            "bill_net > 5000",
+            "savings > 10000"
+          ],
+          "stem": "A small manufacturing shop with a rooftop solar PV array under RA 9513 Net Metering consumes {{E_load}} kWh total in one month while the PV array generates {{E_pv}} kWh. Exactly {{f_self_pct}}% of the PV output is self-consumed on site and the remainder is exported to the DU. The all-in retail tariff is PHP {{R_ret:2}}/kWh and the blended generation charge (export credit rate) is PHP {{R_gen:2}}/kWh.",
+          "parts": [
+            {
+              "ask": "Compute the net monthly electricity bill in PHP.",
+              "hint": "$E_{\\text{import}} = E_{\\text{load}} - E_{\\text{self}}$; $\\text{Bill}_{\\text{net}} = E_{\\text{import}} R_{\\text{retail}} - E_{\\text{export}} R_{\\text{gen}}$.",
+              "work": "$E_{\\text{self}} = {{f_self:2}}({{E_pv}}) = {{E_self:1}}\\text{ kWh}$; $E_{\\text{export}} = {{E_exp:1}}\\text{ kWh}$; $E_{\\text{import}} = {{E_load}} - {{E_self:1}} = {{E_imp:1}}\\text{ kWh}$; $\\text{Bill}_{\\text{net}} = ({{E_imp:1}})({{R_ret:2}}) - ({{E_exp:1}})({{R_gen:2}}) = \\text{PHP } {{bill_net:2}}$",
+              "answers": [
+                {
+                  "label": "Bill_net",
+                  "value": "bill_net",
+                  "unit": "PHP",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Compute the monthly electricity bill savings compared with having no PV system in PHP.",
+              "hint": "$\\text{Savings} = E_{\\text{load}} R_{\\text{retail}} - \\text{Bill}_{\\text{net}} = E_{\\text{self}} R_{\\text{retail}} + E_{\\text{export}} R_{\\text{gen}}$.",
+              "work": "$\\text{Bill}_{\\text{no PV}} = ({{E_load}})({{R_ret:2}}) = \\text{PHP } {{bill_base:2}}$; $\\text{Savings} = {{bill_base:2}} - {{bill_net:2}} = \\text{PHP } {{savings:2}}$",
+              "answers": [
+                {
+                  "label": "Savings",
+                  "value": "savings",
+                  "unit": "PHP",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ERP3",
+          "type": "numeric",
+          "vars": {
+            "E_elec": {
+              "min": 400000,
+              "max": 1200000,
+              "step": 40000
+            },
+            "V_diesel": {
+              "min": 20000,
+              "max": 90000,
+              "step": 4000
+            },
+            "hv": {
+              "pick": [
+                38.2,
+                38.6,
+                39.0
+              ]
+            }
+          },
+          "calc": {
+            "E_fuel": "V_diesel * hv / 3.6",
+            "E_total": "E_elec + E_fuel",
+            "fuel_share": "100 * E_fuel / E_total"
+          },
+          "ensure": [
+            "E_total > 600000",
+            "E_total < 2500000"
+          ],
+          "stem": "A food-processing plant consumed {{E_elec}} kWh of grid electricity and {{V_diesel}} L of automotive diesel ($\\text{HV} = {{hv:1}}$ MJ/L) during the preceding calendar year. Evaluate its energy consumption for RA 11285 Designated Establishment classification ($1\\text{ kWh} = 3.6\\text{ MJ}$).",
+          "parts": [
+            {
+              "ask": "Convert the annual diesel consumption into equivalent kilowatt-hours ($\\text{kWh}_{\\text{equiv}}$).",
+              "hint": "$E_{\\text{fuel}} = V_{\\text{diesel}} \\cdot \\text{HV} / 3.6$.",
+              "work": "$E_{\\text{fuel}} = ({{V_diesel}})({{hv:1}}) / 3.6 = {{E_fuel:0}}\\text{ kWh}_{\\text{equiv}}$",
+              "answers": [
+                {
+                  "label": "E_fuel",
+                  "value": "E_fuel",
+                  "unit": "kWh_equiv",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Find the plant's total annual energy consumption in $\\text{kWh}_{\\text{equiv}}/\\text{yr}$.",
+              "hint": "$E_{\\text{total}} = E_{\\text{elec}} + E_{\\text{fuel}}$.",
+              "work": "$E_{\\text{total}} = {{E_elec}} + {{E_fuel:0}} = {{E_total:0}}\\text{ kWh}_{\\text{equiv}}/\\text{yr}$",
+              "answers": [
+                {
+                  "label": "E_total",
+                  "value": "E_total",
+                  "unit": "kWh_equiv/yr",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ERP4",
+          "type": "numeric",
+          "vars": {
+            "E_gwh": {
+              "min": 80,
+              "max": 260,
+              "step": 10
+            },
+            "cf_pv_pct": {
+              "min": 16,
+              "max": 22,
+              "step": 1
+            },
+            "cf_geo_pct": {
+              "min": 75,
+              "max": 90,
+              "step": 1
+            }
+          },
+          "calc": {
+            "cf_pv": "cf_pv_pct / 100",
+            "cf_geo": "cf_geo_pct / 100",
+            "eflh_pv": "8760 * cf_pv",
+            "eflh_geo": "8760 * cf_geo",
+            "P_pv": "E_gwh * 1000 / eflh_pv",
+            "P_geo": "E_gwh * 1000 / eflh_geo",
+            "cap_ratio": "P_pv / P_geo"
+          },
+          "ensure": [
+            "cap_ratio > 3.0",
+            "cap_ratio < 6.0"
+          ],
+          "stem": "A provincial grid needs {{E_gwh}} GWh/yr of clean electricity. Compare supplying this annual energy with utility-scale solar PV ($\\text{CF}_{\\text{PV}} = {{cf_pv_pct}}\\%$) versus a baseload geothermal plant ($\\text{CF}_{\\text{geo}} = {{cf_geo_pct}}\\%$). Use a standard year of $8{,}760\\text{ h/yr}$.",
+          "parts": [
+            {
+              "ask": "Find the required solar PV installed nameplate capacity in $\\text{MW}$.",
+              "hint": "$\\text{EFLH}_{\\text{PV}} = 8{,}760 \\times \\text{CF}_{\\text{PV}}$; $P_{\\text{PV}} = E_{\\text{annual,MWh}} / \\text{EFLH}_{\\text{PV}}$.",
+              "work": "$\\text{EFLH}_{\\text{PV}} = 8760({{cf_pv:2}}) = {{eflh_pv:1}}\\text{ h/yr}$; $P_{\\text{PV}} = {{E_gwh}}(1000) / {{eflh_pv:1}} = {{P_pv:2}}\\text{ MW}$",
+              "answers": [
+                {
+                  "label": "P_PV",
+                  "value": "P_pv",
+                  "unit": "MW",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the required geothermal installed nameplate capacity in $\\text{MW}$.",
+              "hint": "$\\text{EFLH}_{\\text{geo}} = 8{,}760 \\times \\text{CF}_{\\text{geo}}$; $P_{\\text{geo}} = E_{\\text{annual,MWh}} / \\text{EFLH}_{\\text{geo}}$.",
+              "work": "$\\text{EFLH}_{\\text{geo}} = 8760({{cf_geo:2}}) = {{eflh_geo:1}}\\text{ h/yr}$; $P_{\\text{geo}} = {{E_gwh}}(1000) / {{eflh_geo:1}} = {{P_geo:2}}\\text{ MW}$",
+              "answers": [
+                {
+                  "label": "P_geo",
+                  "value": "P_geo",
+                  "unit": "MW",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the ratio of required solar PV capacity to geothermal capacity ($P_{\\text{PV}} / P_{\\text{geo}}$).",
+              "hint": "$P_{\\text{PV}} / P_{\\text{geo}} = \\text{CF}_{\\text{geo}} / \\text{CF}_{\\text{PV}}$.",
+              "work": "$P_{\\text{PV}} / P_{\\text{geo}} = {{cf_geo:2}} / {{cf_pv:2}} = {{cap_ratio:2}}$",
+              "answers": [
+                {
+                  "label": "P_PV/P_geo",
+                  "value": "cap_ratio",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ERP5",
+          "type": "numeric",
+          "vars": {
+            "capex": {
+              "min": 40000,
+              "max": 60000,
+              "step": 2000
+            },
+            "fom": {
+              "min": 600,
+              "max": 1100,
+              "step": 50
+            },
+            "i_pct": {
+              "min": 6,
+              "max": 11,
+              "step": 1
+            },
+            "n": {
+              "pick": [
+                20,
+                25,
+                30
+              ]
+            },
+            "cf_pct": {
+              "min": 16,
+              "max": 22,
+              "step": 1
+            }
+          },
+          "calc": {
+            "i": "i_pct / 100",
+            "cf": "cf_pct / 100",
+            "crf": "i * (1 + i)^n / ((1 + i)^n - 1)",
+            "E_ann": "8760 * cf",
+            "lcoe_cap": "capex * crf / E_ann",
+            "lcoe_fom": "fom / E_ann",
+            "lcoe": "lcoe_cap + lcoe_fom"
+          },
+          "ensure": [
+            "lcoe > 1.5",
+            "lcoe < 8.0"
+          ],
+          "stem": "A Philippine utility-scale solar PV plant has overnight $\\text{CAPEX} = \\text{PHP } {{capex}}/\\text{kW}$, annual fixed O&M $\\text{FOM} = \\text{PHP } {{fom}}/(\\text{kW}\\cdot\\text{yr})$, zero variable O&M and fuel cost, lifetime $n = {{n}}$ yr, capacity factor $\\text{CF} = {{cf_pct}}\\%$, and real discount rate $i = {{i_pct}}\\%$.",
+          "parts": [
+            {
+              "ask": "Compute the Capital Recovery Factor ($\\text{CRF}$) in $\\text{yr}^{-1}$.",
+              "hint": "$\\text{CRF} = \\frac{i(1+i)^n}{(1+i)^n - 1}$.",
+              "work": "$\\text{CRF} = \\frac{ {{i:2}}(1+{{i:2}})^{ {{n}} } }{(1+{{i:2}})^{ {{n}} } - 1} = {{crf:5}}\\text{ yr}^{-1}$",
+              "answers": [
+                {
+                  "label": "CRF",
+                  "value": "crf",
+                  "unit": "yr^-1",
+                  "dp": 5
+                }
+              ]
+            },
+            {
+              "ask": "Compute the real Levelized Cost of Energy ($\\text{LCOE}$) in $\\text{PHP/kWh}$.",
+              "hint": "$\\text{LCOE} = (\\text{CAPEX}\\cdot\\text{CRF} + \\text{FOM}) / (8{,}760\\cdot\\text{CF})$.",
+              "work": "$E_{\\text{ann}} = 8760({{cf:2}}) = {{E_ann:1}}\\text{ kWh/(kW}\\cdot\\text{yr)}$; $\\text{LCOE} = [({{capex}})({{crf:5}}) + {{fom}}] / {{E_ann:1}} = \\text{PHP } {{lcoe:2}}/\\text{kWh}$",
+              "answers": [
+                {
+                  "label": "LCOE",
+                  "value": "lcoe",
+                  "unit": "PHP/kWh",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ERP6",
+          "type": "numeric",
+          "vars": {
+            "capex": {
+              "min": 45000,
+              "max": 65000,
+              "step": 2500
+            },
+            "fom": {
+              "min": 1200,
+              "max": 2000,
+              "step": 100
+            },
+            "vom": {
+              "min": 0.5,
+              "max": 0.9,
+              "step": 0.05
+            },
+            "i_pct": {
+              "min": 6,
+              "max": 10,
+              "step": 1
+            },
+            "n": {
+              "pick": [
+                15,
+                20
+              ]
+            },
+            "cf_pct": {
+              "min": 40,
+              "max": 65,
+              "step": 5
+            },
+            "hr": {
+              "min": 8.8,
+              "max": 10.4,
+              "step": 0.1
+            },
+            "p_diesel": {
+              "min": 50.0,
+              "max": 68.0,
+              "step": 2.0
+            }
+          },
+          "calc": {
+            "i": "i_pct / 100",
+            "cf": "cf_pct / 100",
+            "crf": "i * (1 + i)^n / ((1 + i)^n - 1)",
+            "E_ann": "8760 * cf",
+            "c_fuel": "p_diesel / 38.6",
+            "fuel_kwh": "hr * c_fuel",
+            "lcoe_fixed": "(capex * crf + fom) / E_ann",
+            "lcoe": "lcoe_fixed + vom + fuel_kwh",
+            "fuel_share": "100 * fuel_kwh / lcoe"
+          },
+          "ensure": [
+            "lcoe > 10.0",
+            "lcoe < 25.0",
+            "fuel_share > 70"
+          ],
+          "stem": "An off-grid missionary diesel generator plant has $\\text{CAPEX} = \\text{PHP } {{capex}}/\\text{kW}$, $\\text{FOM} = \\text{PHP } {{fom}}/(\\text{kW}\\cdot\\text{yr})$, $\\text{VOM} = \\text{PHP } {{vom:2}}/\\text{kWh}$, lifetime $n = {{n}}$ yr, $\\text{CF} = {{cf_pct}}\\%$, real discount rate $i = {{i_pct}}\\%$, net heat rate $\\text{HR} = {{hr:1}}$ MJ/kWh, and diesel price PHP {{p_diesel:2}}/L ($\\text{HV} = 38.6$ MJ/L).",
+          "parts": [
+            {
+              "ask": "Compute the fuel cost per kilowatt-hour in $\\text{PHP/kWh}$.",
+              "hint": "$C_{\\text{fuel}} = P_{\\text{diesel}} / 38.6\\text{ PHP/MJ}$; fuel cost per $\\text{kWh} = \\text{HR} \\times C_{\\text{fuel}}$.",
+              "work": "$C_{\\text{fuel}} = {{p_diesel:2}} / 38.6 = {{c_fuel:4}}\\text{ PHP/MJ}$; $\\text{Fuel cost} = ({{hr:1}})({{c_fuel:4}}) = \\text{PHP } {{fuel_kwh:3}}/\\text{kWh}$",
+              "answers": [
+                {
+                  "label": "Fuel cost",
+                  "value": "fuel_kwh",
+                  "unit": "PHP/kWh",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Compute the total real LCOE in $\\text{PHP/kWh}$.",
+              "hint": "$\\text{LCOE} = (\\text{CAPEX}\\cdot\\text{CRF} + \\text{FOM})/(8{,}760\\cdot\\text{CF}) + \\text{VOM} + \\text{Fuel cost}$.",
+              "work": "$\\text{CRF} = {{crf:6}}\\text{ yr}^{-1}$; $E_{\\text{ann}} = {{E_ann:1}}\\text{ kWh/(kW}\\cdot\\text{yr)}$; $\\text{LCOE} = {{lcoe_fixed:3}} + {{vom:2}} + {{fuel_kwh:3}} = \\text{PHP } {{lcoe:2}}/\\text{kWh}$",
+              "answers": [
+                {
+                  "label": "LCOE",
+                  "value": "lcoe",
+                  "unit": "PHP/kWh",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "What percentage of the total diesel LCOE is driven by fuel cost?",
+              "hint": "$\\text{Fuel share} = 100 \\times (\\text{Fuel cost per kWh} / \\text{LCOE})$.",
+              "work": "$\\text{Fuel share} = 100 \\times ({{fuel_kwh:3}} / {{lcoe:3}}) = {{fuel_share:1}}\\%$",
+              "answers": [
+                {
+                  "label": "Fuel share",
+                  "value": "fuel_share",
+                  "unit": "%",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ERP7",
+          "type": "numeric",
+          "vars": {
+            "w_coal_pct": {
+              "min": 45,
+              "max": 65,
+              "step": 2
+            },
+            "w_gas_pct": {
+              "min": 18,
+              "max": 30,
+              "step": 2
+            },
+            "w_geo_pct": {
+              "min": 4,
+              "max": 8,
+              "step": 1
+            },
+            "P_mw": {
+              "min": 15,
+              "max": 50,
+              "step": 5
+            },
+            "cf_pct": {
+              "min": 17,
+              "max": 21,
+              "step": 1
+            },
+            "e_emb": {
+              "min": 1.8,
+              "max": 2.8,
+              "step": 0.2
+            },
+            "n": {
+              "pick": [
+                25,
+                30
+              ]
+            }
+          },
+          "calc": {
+            "w_zero_pct": "100 - w_coal_pct - w_gas_pct - w_geo_pct",
+            "ef_grid": "(w_coal_pct / 100) * 0.950 + (w_gas_pct / 100) * 0.420 + (w_geo_pct / 100) * 0.038",
+            "E_ann_mwh": "P_mw * 8760 * (cf_pct / 100)",
+            "co2_disp": "E_ann_mwh * ef_grid",
+            "E_inv": "P_mw * 1000 * e_emb",
+            "epbt": "E_inv / E_ann_mwh",
+            "eroi": "n / epbt"
+          },
+          "ensure": [
+            "w_zero_pct >= 5",
+            "w_zero_pct <= 30",
+            "epbt > 0.8",
+            "epbt < 3.0"
+          ],
+          "stem": "A regional grid has annual generation shares: Coal {{w_coal_pct}}% ($0.950\\text{ tCO}_2/\\text{MWh}$), Natural Gas {{w_gas_pct}}% ($0.420\\text{ tCO}_2/\\text{MWh}$), Geothermal {{w_geo_pct}}% ($0.038\\text{ tCO}_2/\\text{MWh}$), and zero-emission Hydro/Solar/Wind {{w_zero_pct}}% ($0\\text{ tCO}_2/\\text{MWh}$). A new {{P_mw}} MW utility solar PV plant ($\\text{CF} = {{cf_pct}}\\%$, lifetime $n = {{n}}$ yr, cradle-to-grave embodied energy ${{e_emb:1}}\\text{ MWh}_{\\text{e}}\\text{-equiv/kW}$) displaces average grid generation.",
+          "parts": [
+            {
+              "ask": "Compute the weighted-average operational grid emission factor in $\\text{tCO}_2/\\text{MWh}$.",
+              "hint": "$\\text{EF}_{\\text{grid}} = \\sum w_k \\cdot \\text{EF}_k$.",
+              "work": "$\\text{EF}_{\\text{grid}} = ({{w_coal_pct}}\\%)(0.950) + ({{w_gas_pct}}\\%)(0.420) + ({{w_geo_pct}}\\%)(0.038) = {{ef_grid:4}}\\text{ tCO}_2/\\text{MWh}$",
+              "answers": [
+                {
+                  "label": "EF_grid",
+                  "value": "ef_grid",
+                  "unit": "tCO2/MWh",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Compute the annual $\\text{CO}_2$ displaced by the solar PV plant in $\\text{tCO}_2/\\text{yr}$.",
+              "hint": "$E_{\\text{annual}} = P_{\\text{MW}} \\times 8{,}760 \\times \\text{CF}$; $m_{\\text{CO}_2} = E_{\\text{annual}} \\times \\text{EF}_{\\text{grid}}$.",
+              "work": "$E_{\\text{annual}} = {{P_mw}}(8760)({{cf_pct}}\\%) = {{E_ann_mwh:1}}\\text{ MWh/yr}$; $m_{\\text{CO}_2} = ({{E_ann_mwh:1}})({{ef_grid:4}}) = {{co2_disp:1}}\\text{ tCO}_2/\\text{yr}$",
+              "answers": [
+                {
+                  "label": "CO2 displaced",
+                  "value": "co2_disp",
+                  "unit": "tCO2/yr",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Compute the solar PV plant's Energy Payback Time ($\\text{EPBT}$, in years) and Energy Return on Investment ($\\text{EROI}$).",
+              "hint": "$E_{\\text{inv}} = (P_{\\text{MW}} \\times 1000\\text{ kW/MW}) \\times e_{\\text{emb}}$; $\\text{EPBT} = E_{\\text{inv}} / E_{\\text{annual}}$; $\\text{EROI} = n / \\text{EPBT}$.",
+              "work": "$E_{\\text{inv}} = {{E_inv:1}}\\text{ MWh}$; $\\text{EPBT} = {{E_inv:1}} / {{E_ann_mwh:1}} = {{epbt:2}}\\text{ yr}$; $\\text{EROI} = {{n}} / {{epbt:2}} = {{eroi:2}}$",
+              "answers": [
+                {
+                  "label": "EPBT",
+                  "value": "epbt",
+                  "unit": "yr",
+                  "dp": 2
+                },
+                {
+                  "label": "EROI",
+                  "value": "eroi",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "ERT1",
+          "type": "recall",
+          "ask": "Primary, secondary, final, and useful energy",
+          "reveal": "**Primary** is natural energy before conversion (coal, wind, solar). **Secondary** is a converted carrier (busbar electricity, diesel). **Final** is energy delivered to the consumer's meter or tank after T&D/transport losses. **Useful** is the end-use service (shaft torque, cooling, light)."
+        },
+        {
+          "id": "ERT2",
+          "type": "recall",
+          "ask": "EPIRA (RA 9136) four unbundled sectors",
+          "reveal": "**Generation** (competitive, not a public utility), **Transmission** (regulated monopoly: TransCo owns assets, NGCP operates), **Distribution** (regulated franchise monopoly: DUs and ECs), and **Supply** (competitive retail supply for contestable/GEOP customers)."
+        },
+        {
+          "id": "ERT3",
+          "type": "recall",
+          "ask": "Roles of DOE, ERC, IEMOP/WESM, NREB, and NPC-SPUG",
+          "reveal": "**DOE** (RA 7638) sets energy policy/PEP/NREP and awards RE contracts; **ERC** regulates tariffs, FIT, Net Metering, and grid codes; **IEMOP** operates the 5-minute WESM spot market and REM; **NREB** advises DOE/ERC on RE targets and rules; **NPC-SPUG** runs off-grid missionary electrification funded by UC-ME."
+        },
+        {
+          "id": "ERT4",
+          "type": "recall",
+          "ask": "Feed-In Tariff (FIT), FIT-All, and Green Energy Auction Program (GEAP)",
+          "reveal": "**FIT** (RA 9513 Sec. 7) pays eligible utility-scale RE developers a guaranteed fixed rate for 20 years funded by consumers via the **FIT-All** bill surcharge. **GEAP** is the competitive auction mechanism where developers bid below ERC-set GEAR price caps."
+        },
+        {
+          "id": "ERT5",
+          "type": "recall",
+          "ask": "Renewable Portfolio Standards (RPS), Renewable Energy Market (REM), and REC",
+          "reveal": "**RPS** (RA 9513 Sec. 6) mandates DUs and suppliers to source a minimum percentage of supply from eligible RE ($2.52\\%/\\text{yr}$ increment under DOE DC2022-09-0030). Compliance uses **RECs** ($1\\text{ REC} = 1\\text{ MWh}$) traded in the **REM**."
+        },
+        {
+          "id": "ERT6",
+          "type": "recall",
+          "ask": "Green Energy Option Program (GEOP) under RA 9513 Sec. 9",
+          "reveal": "Allows eligible end-users with a **monthly average peak demand of $\\ge 100\\text{ kW}$** (over the past 12 months, per ERC Res. 08 s. 2021) to voluntarily source **100% renewable energy** from a DOE-permitted RE Supplier."
+        },
+        {
+          "id": "ERT7",
+          "type": "recall",
+          "ask": "Net Metering under RA 9513 Sec. 10",
+          "reveal": "Allows qualified end-users to connect an on-site RE generator up to **$100\\text{ kW}$** via a bi-directional meter; exported surplus earns **bill credits** (not cash) valued at the DU's **blended generation charge**."
+        },
+        {
+          "id": "ERT8",
+          "type": "recall",
+          "ask": "Designated Establishment (DE), CECO, CEM, and CEA under RA 11285",
+          "reveal": "A **DE** is a facility whose combined annual electricity and fuel energy exceeds DOE thresholds. Type 1 DEs appoint a **CECO** (Certified Energy Conservation Officer), Type 2 and Type 3 DEs appoint a **CEM** (Certified Energy Manager), and a **CEA** (Certified Energy Auditor) or ESCO conducts mandatory triennial audits."
+        },
+        {
+          "id": "ERT9",
+          "type": "recall",
+          "ask": "Minimum Energy Performance (MEP), PELP, and GEMP under RA 11285",
+          "reveal": "**MEP** sets mandatory minimum efficiency standards below which appliances, motors, or vehicles cannot be sold; **PELP** mandates star-rating energy labels; **GEMP** requires government agencies, LGUs, and GOCCs to cut electricity and fuel use by at least $10\\%$."
+        },
+        {
+          "id": "ERT10",
+          "type": "recall",
+          "ask": "Four phases of Life-Cycle Assessment (LCA) under ISO 14040/14044",
+          "reveal": "1. **Goal and Scope Definition** (boundary and functional unit), 2. **Life-Cycle Inventory (LCI)** (all material, energy, and emission flows), 3. **Life-Cycle Impact Assessment (LCIA)** (converting flows to GWP, etc.), and 4. **Interpretation** (sensitivity and conclusions)."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "ERC1",
+          "type": "recall",
+          "ask": "Why is electricity never classified as primary energy, and why does burning $1\\text{ toe}$ of fuel oil in a $35\\%$ efficient plant yield far less than $11{,}630\\text{ kWh}_{\\text{e}}$?",
+          "reveal": "Electricity must be generated from a natural primary resource, making it a **secondary energy carrier**. $1\\text{ toe} = 11{,}630\\text{ kWh}_{\\text{th}}$ is thermal energy; at $35\\%$ efficiency, only $0.35 \\times 11{,}630 = 4{,}070.5\\text{ kWh}_{\\text{e}}$ becomes electricity and $65\\%$ is rejected as waste heat."
+        },
+        {
+          "id": "ERC2",
+          "type": "recall",
+          "ask": "How does the IEA physical energy content method assign primary energy to hydro, wind, and solar PV compared with geothermal and nuclear?",
+          "reveal": "Hydro, wind, and solar PV use a **1:1 direct equivalent** ($1\\text{ MWh}_{\\text{e}} = 3.6\\text{ GJ}$ primary). Geothermal electricity uses a **$10\\%$** thermal convention ($1\\text{ MWh}_{\\text{e}} \\to 10\\text{ MWh}_{\\text{th}}$) and nuclear uses **$33\\%$** ($1\\text{ MWh}_{\\text{e}} \\to 3.03\\text{ MWh}_{\\text{th}}$)."
+        },
+        {
+          "id": "ERC3",
+          "type": "recall",
+          "ask": "Distinguish the two $100\\text{ kW}$ thresholds in RA 9513 (Net Metering vs. GEOP).",
+          "reveal": "**Net Metering** caps the customer's **installed on-site RE generator capacity** at $\\le 100\\text{ kW}$. **GEOP** sets the customer's **monthly average peak load demand** floor at $\\ge 100\\text{ kW}$."
+        },
+        {
+          "id": "ERC4",
+          "type": "recall",
+          "ask": "State the NREP 2020-2040 RE generation share targets and the three 2022 DOE circulars that accelerated RE deployment.",
+          "reveal": "NREP targets **35% RE share by 2030** and **50% by 2040**. The 2022 circulars raised the RPS increment to **2.52%/yr** (DC2022-09-0030), granted **preferential dispatch** to all RE units in WESM (DC2022-10-0031), and allowed **100% foreign ownership** in solar, wind, hydro, and ocean projects (DC2022-11-0034)."
+        },
+        {
+          "id": "ERC5",
+          "type": "recall",
+          "ask": "List the headline fiscal incentives for registered RE developers under RA 9513 Section 15.",
+          "reveal": "**7-year Income Tax Holiday (ITH)**, **10%** corporate income tax after ITH, **10-year duty-free importation** of RE machinery, **1.5%** special realty tax cap on net book value, **7-year NOLCO** (for losses in first 3 years), and **0% VAT** on RE power/fuel sales."
+        },
+        {
+          "id": "ERC6",
+          "type": "recall",
+          "ask": "Compare the original RA 11285 (2019) DE thresholds with the updated 2024 industrial bands (DOE DC2023-12-0037), and distinguish RA 11285 from RA 8495.",
+          "reveal": "Original 2019 bands: Type 1 is $500\\text{k}$ to $4\\text{M kWh/yr}$, Type 2 is $>4\\text{M kWh/yr}$. Updated 2024 industrial bands: Type 1 is $50\\text{k}$ to $1\\text{M}$, Type 2 is $1\\text{M}$ to $8\\text{M}$, Type 3 is $>8\\text{M kWh/yr}$. RA 11285 classifies by **annual energy consumption ($\\text{kWh/yr}$)**, whereas RA 8495 staffs mechanical plants by **installed power ($\\text{kW}$ or $\\text{hp}$)**."
+        },
+        {
+          "id": "ERC7",
+          "type": "recall",
+          "ask": "How can a solar PV farm have $99\\%$ availability factor yet only $19\\%$ capacity factor, and how do higher $\\text{CF}$ and higher discount rate $i$ affect solar LCOE vs. diesel LCOE?",
+          "reveal": "Hardware is ready to run $99\\%$ of hours ($\\text{AF}$), but nighttime and clouds limit actual output ($\\text{CF}$). Because solar has near-zero fuel/VOM, $\\text{LCOE} \\propto 1/\\text{CF}$ (doubling $\\text{CF}$ halves LCOE), and a higher discount rate $i$ raises $\\text{CRF}$ and penalizes capital-intensive solar far more than fuel-dominated diesel."
+        },
+        {
+          "id": "ERC8",
+          "type": "recall",
+          "ask": "Why do solar PV and wind have non-zero lifecycle GHG emissions in IPCC AR5 despite zero stack emissions, and what are their typical median values compared with coal?",
+          "reveal": "Manufacturing silicon wafers, steel towers, concrete foundations, transport, and decommissioning emit upstream GHGs. IPCC AR5 medians are **$48\\text{ gCO}_2\\text{e/kWh}$** (utility solar PV) and **$11\\text{ gCO}_2\\text{e/kWh}$** (onshore wind), compared with **$820\\text{ gCO}_2\\text{e/kWh}$** for pulverized coal."
+        }
+      ]
+    }
+  ]
+}

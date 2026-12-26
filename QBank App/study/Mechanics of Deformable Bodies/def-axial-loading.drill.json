@@ -1,0 +1,885 @@
+{
+  "id": "def-axial-loading",
+  "title": "Axial Loading",
+  "lesson": "Axial Loading",
+  "subject": "Mechanics of Deformable Bodies",
+  "reviewer": "Axial Loading - Reviewer",
+  "solvingGuide": "## Spot it\nProblems ask for elongation or shortening, minimum diameter for stress and deflection, hanging rods with own weight or taper, parallel compound bars, fixed-fixed indeterminate bars, rigid bars on rods, thermal stress with or without gaps, shrink-fit tyres, stress concentration $K_t$, or elastoplastic limit load and residual stress.\n\n## 3-Minute Steps\n1. Lock one unit system before substituting: N, mm, MPa (with $E$ in N/mm$^2$), or lb, in., psi.\n2. Cut at every load, area change, or material change to get signed internal forces $N_i$ (tension positive), then sum $\\delta = \\sum N_i L_i / (A_i E_i)$.\n3. For indeterminate, parallel, or thermal problems, write the three statements: equilibrium, compatibility of deformation, and $\\delta = PL/(AE) + \\alpha \\Delta T L$.\n4. For sizing with both stress and elongation limits, compute both $A_\\sigma$ and $A_\\delta$ and pick the larger.\n\n## Traps\n- Own weight elongation is $WL/(2AE)$ (half the weight at the tip), not $WL/(AE)$; a hanging cone elongates $\\gamma L^2/(6E)$, one third of a prismatic bar.\n- Mixing kN, mm$^2$, and GPa creates a factor of $10^3$ error.\n- Always check whether a gap $\\Delta$ closes ($\\alpha \\Delta T L > \\Delta$) before computing thermal stress; if it does not close, stress is zero.\n- In a restrained bar, thermal stress $\\sigma = E\\alpha \\Delta T$ is independent of length and area; in a parallel composite bar on heating, the higher-$\\alpha$ material goes into compression.\n- Superposition fails after yielding, though unloading from a plastic state is elastic (slope $E$).\n\n## Sanity check\n- Steel at 100 MPa strains by $5 \\times 10^{-4}$ (0.5 mm per meter).\n- Fully restrained steel develops about 2.3 MPa per $^\\circ$C (or 195 psi per $^\\circ$F).\n- In a uniform fixed-fixed bar, the shorter segment carries the larger reaction ($R_A = Pb/L$), and residual forces after unloading must self-equilibrate at zero external load.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "ALF1",
+          "type": "recall",
+          "ask": "Average normal stress, elastic axial deformation of a prismatic bar, axial rigidity, and axial stiffness",
+          "reveal": "$$\\sigma = \\frac{N}{A}, \\qquad \\delta = \\frac{PL}{AE}$$ Axial rigidity is $AE$, axial stiffness is $k = AE/L = P/\\delta$, and flexibility is $1/k = L/(AE)$. Valid below the proportional limit and away from local load zones."
+        },
+        {
+          "id": "ALF2",
+          "type": "recall",
+          "ask": "Axial deformation of a stepped bar (discrete segments) and of a member with continuously varying force or section",
+          "reveal": "$$\\delta = \\sum_i \\frac{N_i L_i}{A_i E_i}, \\qquad \\delta = \\int_0^L \\frac{N(x)}{A(x)E(x)}\\,dx$$ Each $N_i$ is the signed internal axial force in segment $i$ (tension positive)."
+        },
+        {
+          "id": "ALF3",
+          "type": "recall",
+          "ask": "Total elongation and maximum stress of a vertical prismatic bar hanging under an end load $P$ and its own weight $W = \\gamma AL$",
+          "reveal": "$$\\delta = \\frac{PL}{AE} + \\frac{WL}{2AE} = \\frac{PL}{AE} + \\frac{\\gamma L^2}{2E}, \\qquad \\sigma_{\\max} = \\frac{P + W}{A}$$ Own weight elongates the bar as if half its weight acted at the free end; maximum stress is at the top support."
+        },
+        {
+          "id": "ALF4",
+          "type": "recall",
+          "ask": "Elongation of a linearly tapered round rod (end diameters $d_1$ and $d_2$) under end load $P$, and of a hanging cone under its own weight",
+          "reveal": "$$\\delta_{\\text{taper}} = \\frac{4PL}{\\pi E d_1 d_2}, \\qquad \\delta_{\\text{cone}} = \\frac{\\gamma L^2}{6E}$$ A hanging cone elongates one third as much as a prismatic bar of the same length, material, and base."
+        },
+        {
+          "id": "ALF5",
+          "type": "recall",
+          "ask": "Minimum cross-sectional area when both allowable normal stress $\\sigma_{\\text{allow}}$ and allowable elongation $\\delta_{\\text{allow}}$ are specified",
+          "reveal": "$$A_{\\min} = \\max\\left\\{\\frac{P}{\\sigma_{\\text{allow}} },\\ \\frac{PL}{E\\delta_{\\text{allow}} }\\right\\}$$ Compute both areas and use the larger value to size the rod."
+        },
+        {
+          "id": "ALF6",
+          "type": "recall",
+          "ask": "Load sharing, stress ratio, and elongation of a parallel compound bar of two equal-length materials",
+          "reveal": "$$P_1 = P\\frac{A_1 E_1}{A_1 E_1 + A_2 E_2}, \\qquad \\frac{\\sigma_1}{E_1} = \\frac{\\sigma_2}{E_2}, \\qquad \\delta = \\frac{PL}{A_1 E_1 + A_2 E_2}$$ Load divides in proportion to axial rigidity $AE$, and the modular ratio is $E_1/E_2$."
+        },
+        {
+          "id": "ALF7",
+          "type": "recall",
+          "ask": "End reactions for a uniform bar fixed at both ends with load $P$ at distances $a$ from A and $b$ from B ($a+b=L$), and the displacement-method stiffness relation",
+          "reveal": "$$R_A = \\frac{Pb}{L}, \\qquad R_B = \\frac{Pa}{L}, \\qquad u = \\frac{P}{k_1 + k_2}, \\quad F_i = k_i u$$ with $k_i = A_i E_i / L_i$. For equal $AE$, the shorter segment carries the larger reaction."
+        },
+        {
+          "id": "ALF8",
+          "type": "recall",
+          "ask": "Free thermal strain, free thermal elongation, combined load-plus-temperature elongation, and $\\alpha$ unit conversion",
+          "reveal": "$$\\varepsilon_T = \\alpha \\Delta T, \\qquad \\delta_T = \\alpha \\Delta T L, \\qquad \\delta = \\frac{PL}{AE} + \\alpha \\Delta T L$$ Coefficient conversion: $\\alpha_{/^\\circ\\text{F}} = \\alpha_{/^\\circ\\text{C}} / 1.8$."
+        },
+        {
+          "id": "ALF9",
+          "type": "recall",
+          "ask": "Thermal stress and force in a fully restrained bar, and thermal stress when a small expansion gap $\\Delta$ closes",
+          "reveal": "$$\\sigma_{\\text{full}} = E\\alpha \\Delta T, \\quad F = AE\\alpha \\Delta T, \\qquad \\sigma_{\\text{gap}} = E\\frac{\\alpha \\Delta T L - \\Delta}{L}$$ For the gap case, $\\sigma = 0$ if $\\alpha \\Delta T L \\le \\Delta$. Heating produces compression; cooling produces tension."
+        },
+        {
+          "id": "ALF10",
+          "type": "recall",
+          "ask": "Internal thermal force in parallel composite bars (same length, $\\alpha_1 > \\alpha_2$) and in series bars between rigid walls",
+          "reveal": "$$P_{\\text{parallel}} = \\frac{(\\alpha_1 - \\alpha_2)\\Delta T}{\\dfrac{1}{A_1 E_1} + \\dfrac{1}{A_2 E_2}}, \\qquad P_{\\text{series}}\\sum \\frac{L_i}{A_i E_i} = \\sum \\alpha_i L_i \\Delta T - \\Delta$$ In parallel heating, member 1 (larger $\\alpha$) is in compression and member 2 is in tension."
+        },
+        {
+          "id": "ALF11",
+          "type": "recall",
+          "ask": "Hoop stress and minimum heating temperature rise for shrinking a thin tyre (inner diameter $d$) onto a rigid wheel (diameter $D$)",
+          "reveal": "$$\\sigma = \\frac{E(D - d)}{d}, \\qquad \\Delta T = \\frac{D - d}{\\alpha d}$$ Circumferential strain equals diametral strain, $\\varepsilon = (D - d)/d$."
+        },
+        {
+          "id": "ALF12",
+          "type": "recall",
+          "ask": "Theoretical stress concentration factor $K_t$, permanent plastic strain on unloading, and residual stress relation",
+          "reveal": "$$K_t = \\frac{\\sigma_{\\max}}{\\sigma_{\\text{nom}} }, \\qquad \\varepsilon_{\\text{permanent}} = \\varepsilon_{\\max} - \\frac{\\sigma_{\\max}}{E}, \\qquad \\sigma_{\\text{res}} = \\sigma_{\\text{loaded}} + \\Delta\\sigma_{\\text{elastic unloading}}$$ For a plate with a central circular hole, $\\sigma_{\\text{nom}} = P/[(w - d)t]$."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "ALP1",
+          "type": "numeric",
+          "vars": {
+            "L1": {
+              "pick": [
+                400,
+                500,
+                600
+              ]
+            },
+            "A1": {
+              "pick": [
+                500,
+                600,
+                750
+              ]
+            },
+            "L2": {
+              "pick": [
+                500,
+                600,
+                700
+              ]
+            },
+            "A2": {
+              "pick": [
+                350,
+                400,
+                450
+              ]
+            },
+            "L3": {
+              "pick": [
+                350,
+                400,
+                500
+              ]
+            },
+            "A3": {
+              "pick": [
+                200,
+                250,
+                300
+              ]
+            },
+            "PB": {
+              "min": 40,
+              "max": 80,
+              "step": 5
+            },
+            "PC": {
+              "min": 15,
+              "max": 60,
+              "step": 5
+            },
+            "PD": {
+              "min": 20,
+              "max": 45,
+              "step": 5
+            }
+          },
+          "calc": {
+            "E": "200",
+            "NCD": "PD",
+            "NBC": "PD - PC",
+            "NAB": "PD - PC + PB",
+            "sBC": "NBC * 1000 / A2",
+            "dAB": "NAB * L1 / (A1 * E)",
+            "dBC": "NBC * L2 / (A2 * E)",
+            "dCD": "NCD * L3 / (A3 * E)",
+            "uD": "dAB + dBC + dCD"
+          },
+          "ensure": [
+            "abs(sBC) > 5",
+            "abs(uD) > 0.05",
+            "abs(NAB) * 1000 / A1 < 220",
+            "abs(NCD) * 1000 / A3 < 220"
+          ],
+          "stem": "A steel bar ABCD ($E = 200$ GPa) is fixed at A. Segment AB has $L_1 = {{L1}}$ mm and $A_1 = {{A1}}$ $\\text{mm}^2$; BC has $L_2 = {{L2}}$ mm and $A_2 = {{A2}}$ $\\text{mm}^2$; CD has $L_3 = {{L3}}$ mm and $A_3 = {{A3}}$ $\\text{mm}^2$. Axial loads act as follows: {{PB}} kN to the right at B, {{PC}} kN to the left at C, and {{PD}} kN to the right at D (tension and rightward displacement positive).",
+          "parts": [
+            {
+              "ask": "Find the axial normal stress in segment BC in MPa (positive for tension, negative for compression).",
+              "hint": "Cut segment BC from the free end D: $N_{BC} = P_D - P_C$, then $\\sigma_{BC} = N_{BC}/A_2$.",
+              "work": "$N_{BC} = {{PD}} - {{PC}} = {{NBC:1}}\\text{ kN}$; $\\sigma_{BC} = \\dfrac{({{NBC:1}})(1000)}{ {{A2}} } = {{sBC:2}}\\text{ MPa}$",
+              "answers": [
+                {
+                  "label": "sigma_BC",
+                  "value": "sBC",
+                  "unit": "MPa",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the axial displacement of the free end D in mm (positive to the right, negative to the left).",
+              "hint": "Sum $\\delta_i = N_i L_i / (A_i E)$ over segments AB, BC, and CD with $N$ in kN, $L$ in mm, $A$ in $\\text{mm}^2$, and $E$ in GPa.",
+              "work": "$N_{AB} = {{NAB:1}}\\text{ kN}$, $N_{BC} = {{NBC:1}}\\text{ kN}$, $N_{CD} = {{NCD:1}}\\text{ kN}$; $u_D = {{dAB:4}} + ({{dBC:4}}) + {{dCD:4}} = {{uD:3}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "u_D",
+                  "value": "uD",
+                  "unit": "mm",
+                  "dp": 3,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ALP2",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "min": 20,
+              "max": 60,
+              "step": 5
+            },
+            "d": {
+              "pick": [
+                16,
+                18,
+                20,
+                22,
+                24,
+                25
+              ]
+            },
+            "P": {
+              "min": 8,
+              "max": 24,
+              "step": 2
+            },
+            "E": {
+              "pick": [
+                200,
+                207,
+                210
+              ]
+            }
+          },
+          "calc": {
+            "gamma": "76.5",
+            "A": "pi * d^2 / 4",
+            "W": "gamma * A * L / 1000",
+            "dP": "P * L * 1000 / (A * E)",
+            "dW": "W * L / (2 * A * E)",
+            "dtot": "dP + dW",
+            "smax": "(P * 1000 + W) / A"
+          },
+          "ensure": [
+            "dtot > 1.0",
+            "smax < 180"
+          ],
+          "stem": "A vertical steel rod {{L}} m long and {{d}} mm in diameter hangs from a support and carries a {{P}} kN tensile load at its lower end. Take $E = {{E}}$ GPa and weight density $\\gamma = 76.5$ $\\text{kN/m}^3$. Include the weight of the rod.",
+          "parts": [
+            {
+              "ask": "Find the total elongation of the rod in mm.",
+              "hint": "Compute $A = \\pi d^2/4$ and $W = \\gamma A L$, then $\\delta = PL/(AE) + WL/(2AE)$.",
+              "work": "$A = {{A:2}}\\text{ mm}^2$, $W = {{W:1}}\\text{ N}$; $\\delta = {{dP:3}} + {{dW:3}} = {{dtot:3}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "delta",
+                  "value": "dtot",
+                  "unit": "mm",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the maximum tensile stress at the top support in MPa.",
+              "hint": "$\\sigma_{\\max} = (P + W)/A$ at the upper support.",
+              "work": "$\\sigma_{\\max} = \\dfrac{ {{P}}(1000) + {{W:1}} }{ {{A:2}} } = {{smax:2}}\\text{ MPa}$",
+              "answers": [
+                {
+                  "label": "sigma_max",
+                  "value": "smax",
+                  "unit": "MPa",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ALP3",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "min": 1.0,
+              "max": 3.0,
+              "step": 0.25
+            },
+            "P": {
+              "min": 18,
+              "max": 60,
+              "step": 3
+            },
+            "sallow": {
+              "pick": [
+                100,
+                120,
+                140,
+                150
+              ]
+            },
+            "dallow": {
+              "min": 0.5,
+              "max": 1.8,
+              "step": 0.1
+            },
+            "E": {
+              "pick": [
+                200,
+                210
+              ]
+            }
+          },
+          "calc": {
+            "As": "P * 1000 / sallow",
+            "Ad": "P * L * 1000 / (E * dallow)",
+            "Amin": "max(As, Ad)",
+            "dmin": "sqrt(4 * Amin / pi)"
+          },
+          "ensure": [
+            "Amin > 100",
+            "Amin < 2500",
+            "abs(As - Ad) > 15"
+          ],
+          "stem": "A solid round steel hanger {{L:2}} m long ($E = {{E}}$ GPa) carries a {{P}} kN axial tensile load. The tensile stress must not exceed {{sallow}} MPa and the elongation must not exceed {{dallow:1}} mm. Neglect the weight of the hanger.",
+          "parts": [
+            {
+              "ask": "Find the minimum required cross-sectional area in $\\text{mm}^2$.",
+              "hint": "Check both strength $A_\\sigma = P/\\sigma_{\\text{allow}}$ and stiffness $A_\\delta = PL/(E\\delta_{\\text{allow}})$, and take the larger.",
+              "work": "$A_\\sigma = \\dfrac{ {{P}}(1000)}{ {{sallow}} } = {{As:1}}\\text{ mm}^2$; $A_\\delta = \\dfrac{ {{P}}({{L:2}})(1000)}{({{E}})({{dallow:1}})} = {{Ad:1}}\\text{ mm}^2$; $A_{\\min} = \\max({{As:1}}, {{Ad:1}}) = {{Amin:1}}\\text{ mm}^2$",
+              "answers": [
+                {
+                  "label": "A_min",
+                  "value": "Amin",
+                  "unit": "mm^2",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the corresponding minimum rod diameter in mm.",
+              "hint": "$d = \\sqrt{4 A_{\\min} / \\pi}$.",
+              "work": "$d = \\sqrt{\\dfrac{4({{Amin:1}})}{\\pi}} = {{dmin:2}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "d",
+                  "value": "dmin",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ALP4",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "min": 1.5,
+              "max": 4.0,
+              "step": 0.5
+            },
+            "Ac": {
+              "pick": [
+                250,
+                312.5,
+                400,
+                500,
+                600
+              ]
+            },
+            "As": {
+              "pick": [
+                250,
+                312.5,
+                400,
+                500
+              ]
+            },
+            "P": {
+              "min": 40,
+              "max": 120,
+              "step": 10
+            }
+          },
+          "calc": {
+            "Ec": "105",
+            "Es": "210",
+            "AEtot": "Ac * Ec + As * Es",
+            "Ps": "P * (As * Es) / AEtot",
+            "Pc": "P - Ps",
+            "delta": "P * L * 1000 / AEtot",
+            "ss": "Ps * 1000 / As",
+            "sc": "Pc * 1000 / Ac"
+          },
+          "ensure": [
+            "ss < 220",
+            "sc < 120",
+            "delta > 0.3"
+          ],
+          "stem": "A compound bar {{L:1}} m long consists of a copper bar ($A_c = {{Ac:1}}$ $\\text{mm}^2$, $E_c = 105$ GPa) and a steel bar ($A_s = {{As:1}}$ $\\text{mm}^2$, $E_s = 210$ GPa) placed side by side between rigid end plates. The assembly is stretched by an axial load of {{P}} kN.",
+          "parts": [
+            {
+              "ask": "Find the elongation of the compound bar in mm.",
+              "hint": "For parallel members of equal length, $\\delta = PL / (A_c E_c + A_s E_s)$.",
+              "work": "$A_c E_c + A_s E_s = {{AEtot:1}}\\text{ kN}$; $\\delta = \\dfrac{({{P}})({{L:1}})(1000)}{ {{AEtot:1}} } = {{delta:3}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "delta",
+                  "value": "delta",
+                  "unit": "mm",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the tensile stress in the steel bar in MPa.",
+              "hint": "Find $P_s = P\\, A_s E_s / (A_c E_c + A_s E_s)$, then $\\sigma_s = P_s / A_s$.",
+              "work": "$P_s = {{Ps:2}}\\text{ kN}$; $\\sigma_s = \\dfrac{({{Ps:2}})(1000)}{ {{As:1}} } = {{ss:1}}\\text{ MPa}$",
+              "answers": [
+                {
+                  "label": "sigma_s",
+                  "value": "ss",
+                  "unit": "MPa",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ALP5",
+          "type": "numeric",
+          "vars": {
+            "A1": {
+              "pick": [
+                450,
+                500,
+                600,
+                750
+              ]
+            },
+            "L1": {
+              "pick": [
+                250,
+                300,
+                400,
+                500
+              ]
+            },
+            "A2": {
+              "pick": [
+                300,
+                350,
+                400,
+                500
+              ]
+            },
+            "L2": {
+              "pick": [
+                400,
+                500,
+                600,
+                700
+              ]
+            },
+            "P": {
+              "min": 60,
+              "max": 160,
+              "step": 10
+            }
+          },
+          "calc": {
+            "E": "200",
+            "k1": "A1 * E / L1",
+            "k2": "A2 * E / L2",
+            "uC": "P / (k1 + k2)",
+            "RA": "k1 * uC",
+            "RB": "k2 * uC",
+            "sAC": "RA * 1000 / A1",
+            "sCB": "-RB * 1000 / A2"
+          },
+          "ensure": [
+            "sAC < 220",
+            "abs(sCB) < 220",
+            "uC > 0.05"
+          ],
+          "stem": "A steel bar ($E = 200$ GPa) is rigidly fixed at both ends A and B. Segment AC has $A_1 = {{A1}}$ $\\text{mm}^2$ and length $L_1 = {{L1}}$ mm; segment CB has $A_2 = {{A2}}$ $\\text{mm}^2$ and length $L_2 = {{L2}}$ mm. An axial load of {{P}} kN acts at junction C towards B.",
+          "parts": [
+            {
+              "ask": "Find the reaction magnitude at support A ($R_A$) in kN.",
+              "hint": "Use stiffnesses $k_1 = A_1 E / L_1$ and $k_2 = A_2 E / L_2$; $R_A = P k_1 / (k_1 + k_2)$.",
+              "work": "$k_1 = {{k1:1}}\\text{ kN/mm}$, $k_2 = {{k2:1}}\\text{ kN/mm}$; $u_C = \\dfrac{ {{P}} }{ {{k1:1}} + {{k2:1}} } = {{uC:4}}\\text{ mm}$; $R_A = k_1 u_C = {{RA:2}}\\text{ kN}$",
+              "answers": [
+                {
+                  "label": "R_A",
+                  "value": "RA",
+                  "unit": "kN",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the axial displacement of junction C towards B in mm.",
+              "hint": "$u_C = P / (k_1 + k_2)$.",
+              "work": "$u_C = \\dfrac{ {{P}} }{ {{k1:1}} + {{k2:1}} } = {{uC:4}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "u_C",
+                  "value": "uC",
+                  "unit": "mm",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ALP6",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "pick": [
+                10,
+                12,
+                15,
+                18,
+                20
+              ]
+            },
+            "T1": {
+              "min": 5,
+              "max": 20,
+              "step": 5
+            },
+            "dT": {
+              "min": 35,
+              "max": 60,
+              "step": 5
+            },
+            "gap": {
+              "min": 2.0,
+              "max": 5.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "alpha": "11.7 * 10^(-6)",
+            "E": "200000",
+            "T2": "T1 + dT",
+            "dfree": "alpha * dT * L * 1000",
+            "drest": "dfree - gap",
+            "sigma": "E * drest / (L * 1000)",
+            "Ttouch": "T1 + gap / (alpha * L * 1000)"
+          },
+          "ensure": [
+            "drest > 0.8",
+            "sigma > 10",
+            "sigma < 150"
+          ],
+          "stem": "Steel rails {{L}} m long are laid at {{T1}} $^\\circ$C with an expansion gap of {{gap:1}} mm that each rail must close before contact. Take $\\alpha = 11.7 \\times 10^{-6}$ /$^\\circ$C and $E = 200$ GPa. The temperature rises to {{T2}} $^\\circ$C.",
+          "parts": [
+            {
+              "ask": "Find the temperature in $^\\circ$C at which the rails just touch.",
+              "hint": "Set $\\alpha (T_{\\text{touch}} - T_1) L = \\Delta$.",
+              "work": "$\\Delta T_{\\text{touch}} = \\dfrac{ {{gap:1}} }{(11.7 \\times 10^{-6})({{L}} \\times 1000)} = {{Ttouch:2}} - {{T1}}$; $T_{\\text{touch}} = {{Ttouch:2}}\\ ^\\circ\\text{C}$",
+              "answers": [
+                {
+                  "label": "T_touch",
+                  "value": "Ttouch",
+                  "unit": "deg C",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the compressive thermal stress in MPa at {{T2}} $^\\circ$C.",
+              "hint": "Compute $\\delta_T = \\alpha \\Delta T L$, subtract the gap $\\Delta$, and use $\\sigma = E(\\delta_T - \\Delta)/L$.",
+              "work": "$\\delta_T = {{dfree:3}}\\text{ mm} > {{gap:1}}\\text{ mm}$; prevented expansion $= {{drest:3}}\\text{ mm}$; $\\sigma = 200\\,000\\,\\dfrac{ {{drest:3}} }{ {{L}} \\times 1000} = {{sigma:2}}\\text{ MPa}$",
+              "answers": [
+                {
+                  "label": "sigma",
+                  "value": "sigma",
+                  "unit": "MPa",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ALP7",
+          "type": "numeric",
+          "vars": {
+            "w": {
+              "pick": [
+                80,
+                100,
+                120,
+                150
+              ]
+            },
+            "r": {
+              "pick": [
+                0.15,
+                0.2,
+                0.25,
+                0.3,
+                0.35,
+                0.4
+              ]
+            },
+            "t": {
+              "pick": [
+                8,
+                10,
+                12,
+                15
+              ]
+            },
+            "P": {
+              "min": 25,
+              "max": 75,
+              "step": 5
+            },
+            "sallow": {
+              "pick": [
+                120,
+                150,
+                180
+              ]
+            }
+          },
+          "calc": {
+            "d": "w * r",
+            "snom": "P * 1000 / ((w - d) * t)",
+            "Kt": "3.00 - 3.14 * r + 3.667 * r^2 - 1.527 * r^3",
+            "smax": "Kt * snom",
+            "Pallow": "sallow * (w - d) * t / (Kt * 1000)"
+          },
+          "ensure": [
+            "smax > 30",
+            "smax < 300",
+            "Pallow > 15"
+          ],
+          "stem": "A flat plate of width $w = {{w}}$ mm and thickness $t = {{t}}$ mm has a central circular hole of diameter $d = {{d:1}}$ mm and carries a tensile load $P = {{P}}$ kN. Use the Peterson net-section curve fit $K_t = 3.00 - 3.14(d/w) + 3.667(d/w)^2 - 1.527(d/w)^3$.",
+          "parts": [
+            {
+              "ask": "Find the maximum tensile stress $\\sigma_{\\max}$ at the hole edge in MPa.",
+              "hint": "Compute $\\sigma_{\\text{nom}} = P / [(w - d)t]$ on the net section, then multiply by $K_t$.",
+              "work": "$d/w = {{r:2}}$, $K_t = {{Kt:3}}$; $\\sigma_{\\text{nom}} = \\dfrac{ {{P}}(1000)}{({{w}} - {{d:1}})({{t}})} = {{snom:2}}\\text{ MPa}$; $\\sigma_{\\max} = ({{Kt:3}})({{snom:2}}) = {{smax:1}}\\text{ MPa}$",
+              "answers": [
+                {
+                  "label": "sigma_max",
+                  "value": "smax",
+                  "unit": "MPa",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "If the plate is made of a brittle material with allowable stress {{sallow}} MPa, find the maximum safe tensile load in kN.",
+              "hint": "Set $K_t P_{\\text{allow}} / [(w - d)t] = \\sigma_{\\text{allow}}$.",
+              "work": "$P_{\\text{allow}} = \\dfrac{({{sallow}})({{w}} - {{d:1}})({{t}})}{({{Kt:3}})(1000)} = {{Pallow:2}}\\text{ kN}$",
+              "answers": [
+                {
+                  "label": "P_allow",
+                  "value": "Pallow",
+                  "unit": "kN",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ALP8",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "pick": [
+                800,
+                1000,
+                1200
+              ]
+            },
+            "frac": {
+              "pick": [
+                0.25,
+                0.3,
+                0.35,
+                0.4
+              ]
+            },
+            "A": {
+              "pick": [
+                400,
+                500,
+                600,
+                750
+              ]
+            },
+            "sY": {
+              "pick": [
+                240,
+                250,
+                280,
+                300
+              ]
+            }
+          },
+          "calc": {
+            "a": "L * frac",
+            "b": "L - a",
+            "FY": "sY * A / 1000",
+            "PY": "FY * L / b",
+            "Pp": "2 * FY",
+            "sres": "-sY * (b - a) / L"
+          },
+          "ensure": [
+            "b > a",
+            "abs(sres) < sY"
+          ],
+          "stem": "A uniform elastic-perfectly plastic steel bar of length $L = {{L}}$ mm, area $A = {{A}}$ $\\text{mm}^2$, and yield stress $\\sigma_Y = {{sY}}$ MPa is rigidly fixed at ends A and B. An axial load $P$ acts at C, a distance $a = {{a:0}}$ mm from A (so $b = {{b:0}}$ mm from B), directed towards B.",
+          "parts": [
+            {
+              "ask": "Find the load at first yield $P_Y$ in kN.",
+              "hint": "The shorter segment AC carries $R_A = P(b/L)$ and yields first when $R_A = \\sigma_Y A$.",
+              "work": "$F_Y = \\sigma_Y A = {{FY:1}}\\text{ kN}$; $P_Y = F_Y \\dfrac{L}{b} = {{FY:1}} \\times \\dfrac{ {{L}} }{ {{b:0}} } = {{PY:2}}\\text{ kN}$",
+              "answers": [
+                {
+                  "label": "P_Y",
+                  "value": "PY",
+                  "unit": "kN",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the plastic limit load $P_p$ in kN.",
+              "hint": "Both segments reach $\\sigma_Y A$ at the limit load: $P_p = 2\\sigma_Y A$.",
+              "work": "$P_p = 2\\sigma_Y A = 2({{FY:1}}) = {{Pp:1}}\\text{ kN}$",
+              "answers": [
+                {
+                  "label": "P_p",
+                  "value": "Pp",
+                  "unit": "kN",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the residual stress in both segments in MPa after unloading completely from $P_p$ (positive for tension, negative for compression).",
+              "hint": "Superpose elastic unloading of $-P_p$ on the limit state: $N_{\\text{res}} = \\sigma_Y A - (b/L)P_p$.",
+              "work": "$\\sigma_{\\text{res}} = \\sigma_Y - \\dfrac{b}{L}(2\\sigma_Y) = -\\sigma_Y \\dfrac{b - a}{L} = {{sres:2}}\\text{ MPa}$",
+              "answers": [
+                {
+                  "label": "sigma_res",
+                  "value": "sres",
+                  "unit": "MPa",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "ALT1",
+          "type": "recall",
+          "ask": "Axial member",
+          "reveal": "A structural or machine member carrying a load whose line of action coincides with the centroidal axis, so each cross-section carries a single internal normal force $N$."
+        },
+        {
+          "id": "ALT2",
+          "type": "recall",
+          "ask": "Saint-Venant's principle",
+          "reveal": "The observation that two statically equivalent load systems produce the same stress and strain at points sufficiently far (about one largest cross-section dimension) from the load application region."
+        },
+        {
+          "id": "ALT3",
+          "type": "recall",
+          "ask": "Axial rigidity ($AE$) and axial stiffness ($k$)",
+          "reveal": "Axial rigidity is the product $AE$ (force units) measuring resistance to axial strain; axial stiffness is $k = AE/L = P/\\delta$ (force per unit elongation), and its reciprocal $L/(AE)$ is axial flexibility."
+        },
+        {
+          "id": "ALT4",
+          "type": "recall",
+          "ask": "Principle of superposition",
+          "reveal": "The total stress or deformation from combined loads equals the algebraic sum of the stresses or deformations produced by each load acting separately, valid only for linear-elastic behavior and small deformations."
+        },
+        {
+          "id": "ALT5",
+          "type": "recall",
+          "ask": "Compound (parallel) bar and modular ratio",
+          "reveal": "Two or more members of different materials or sections joined by rigid end connections so they deform with equal elongation; the ratio of their elastic moduli $E_1/E_2$ is the modular ratio."
+        },
+        {
+          "id": "ALT6",
+          "type": "recall",
+          "ask": "Statically indeterminate axial member and redundants",
+          "reveal": "A member with more unknown reactions or member forces than independent equilibrium equations; the excess unknowns are called redundants, and their count is the degree of indeterminacy."
+        },
+        {
+          "id": "ALT7",
+          "type": "recall",
+          "ask": "Compatibility of deformation",
+          "reveal": "The geometric condition linking member elongations enforced by supports or connections (such as zero total elongation between rigid walls, equal elongation in parallel bars, or proportional elongation along a rigid rotating bar)."
+        },
+        {
+          "id": "ALT8",
+          "type": "recall",
+          "ask": "Expansion gap (clearance) and lack of fit",
+          "reveal": "An initial clearance $\\Delta$ between a member and a support, or a member fabricated slightly too long or too short; no restraining force develops until deformation closes the gap."
+        },
+        {
+          "id": "ALT9",
+          "type": "recall",
+          "ask": "Theoretical stress concentration factor ($K_t$)",
+          "reveal": "The dimensionless ratio $K_t = \\sigma_{\\max}/\\sigma_{\\text{nom}}$ capturing the local elastic stress peak at a hole, notch, groove, or fillet; it depends only on geometry and loading type, not on material or overall scale."
+        },
+        {
+          "id": "ALT10",
+          "type": "recall",
+          "ask": "Permanent set and residual stress",
+          "reveal": "Permanent set is the plastic strain remaining after a yielded member is unloaded to zero external load; residual stress is the self-equilibrated internal stress locked in an indeterminate member after partial yielding and elastic unloading."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "ALC1",
+          "type": "recall",
+          "ask": "Steel and aluminum bars of equal length and equal cross-sectional area are loaded in parallel between rigid plates. Which carries more load and higher stress?",
+          "reveal": "Steel carries more load and higher stress. Because both bars have equal strain ($\\delta_1 = \\delta_2$), stress scales with $E$ ($\\sigma_1/E_1 = \\sigma_2/E_2$), so steel ($E \\approx 200$ GPa) takes nearly three times the stress and load of aluminum ($E \\approx 70$ GPa)."
+        },
+        {
+          "id": "ALC2",
+          "type": "recall",
+          "ask": "Does doubling the length of a steel rod rigidly fixed between two immovable walls reduce its thermal stress when heated?",
+          "reveal": "No. For a fully restrained uniform bar, $\\sigma = E\\alpha \\Delta T$ is completely independent of length and cross-sectional area. Only reducing $E$, $\\alpha$, or $\\Delta T$, or introducing a gap or yielding support, lowers the thermal stress."
+        },
+        {
+          "id": "ALC3",
+          "type": "recall",
+          "ask": "An aluminum rod is pinned inside a steel tube of the same length ($\\alpha_{\\text{Al}} > \\alpha_{\\text{steel}}$). Which member is in tension and which is in compression when heated, and when cooled?",
+          "reveal": "On heating, aluminum tries to expand more and is held back, putting aluminum in compression and steel in tension. On cooling, aluminum tries to shrink more, putting aluminum in tension and steel in compression."
+        },
+        {
+          "id": "ALC4",
+          "type": "recall",
+          "ask": "Compare the own-weight elongation and maximum stress of a hanging cone against a hanging prismatic bar of the same length, material, and base area.",
+          "reveal": "Both the elongation and maximum stress of the cone are one third those of the prismatic bar: $\\delta_{\\text{cone}} = \\gamma L^2/(6E)$ vs $\\gamma L^2/(2E)$, and $\\sigma_{\\max} = \\gamma L/3$ vs $\\gamma L$ at the top support."
+        },
+        {
+          "id": "ALC5",
+          "type": "recall",
+          "ask": "When should the stress concentration factor $K_t$ be applied to a plate with a hole: ductile static load, brittle static load, or fatigue loading?",
+          "reveal": "Under static load, $K_t$ is usually neglected for ductile materials (local yielding redistributes the peak) but must be applied for brittle materials (such as cast iron). Under fatigue loading, stress concentration is always applied via $K_f = 1 + q(K_t - 1)$."
+        },
+        {
+          "id": "ALC6",
+          "type": "recall",
+          "ask": "In a thermal gap problem, why must you check $\\alpha \\Delta T L$ against the gap $\\Delta$ before using a stress formula?",
+          "reveal": "No restraining force develops until the bar touches the support. If $\\alpha \\Delta T L \\le \\Delta$, the bar expands freely and the thermal stress is zero; only the excess $\\alpha \\Delta T L - \\Delta$ creates stress."
+        },
+        {
+          "id": "ALC7",
+          "type": "recall",
+          "ask": "When an elastic-perfectly plastic bar is stretched past yield and then unloaded to zero force, what is the slope of the unloading path and does the bar return to its original length?",
+          "reveal": "No, it retains a permanent set ($\\varepsilon_{\\max} - \\sigma_Y/E$). Unloading follows a straight line of slope $E$ parallel to the initial elastic loading line, recovering only the elastic strain $\\sigma_Y/E$."
+        },
+        {
+          "id": "ALC8",
+          "type": "recall",
+          "ask": "How does the plastic limit load $P_p$ compare with the first-yield load $P_Y$ in a determinate member versus a statically indeterminate member?",
+          "reveal": "In a determinate axial member, $P_p = P_Y$ because the whole section yields at once. In a statically indeterminate member, $P_p > P_Y$ because after the highest-stressed part yields, additional load redistributes to the parts still elastic."
+        }
+      ]
+    }
+  ]
+}

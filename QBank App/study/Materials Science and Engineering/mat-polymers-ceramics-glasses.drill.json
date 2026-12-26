@@ -1,0 +1,981 @@
+{
+  "id": "mat-polymers-ceramics-glasses",
+  "title": "Polymers, Ceramics, Glasses, Refractories, and Composite Materials",
+  "lesson": "Polymers, Ceramics, Glasses, Refractories, and Composite Materials",
+  "subject": "Materials Science and Engineering",
+  "reviewer": "Polymers, Ceramics, Glasses, Refractories, and Composite Materials - Reviewer",
+  "solvingGuide": "## Spot it\n- Polymer batch table with $M_i$ and $x_i$ or $w_i$, or density-based crystallinity ($\\rho_a, \\rho_c, \\rho_s$), or Maxwell stress relaxation.\n- Ceramic three-point bending ($b, d, L, F_f$ or $R, L, F_f$) or porosity degradation ($P$ in decimal).\n- Glass thermal shock ($E, \\alpha, \\sigma_f$, with or without $\\nu$) or viscosity reference points.\n- Fiber composite rule of mixtures ($E_f, E_m, V_f$), load sharing, critical fiber length $l_c$, or random-fiber modulus ($K$).\n\n## 3-Minute Steps\n1. **Polymer MW & DP**: If $x_i$ is given, find $\\bar{M}_n = \\sum x_i M_i$, then $w_i = x_i M_i / \\bar{M}_n$, then $\\bar{M}_w = \\sum w_i M_i$; divide by repeat-unit molar mass $m$ for $\\text{DP}_n$ and $\\text{DP}_w$.\n2. **Crystallinity**: Use $\\%\\text{cryst}_{\\text{wt}} = \\frac{\\rho_c(\\rho_s - \\rho_a)}{\\rho_s(\\rho_c - \\rho_a)} \\times 100\\%$ for weight percent; invert with $\\frac{1}{\\rho_s} = \\frac{W_c}{\\rho_c} + \\frac{1 - W_c}{\\rho_a}$.\n3. **Ceramics & Glass**: Work in N and mm for MPa in $\\sigma_{fs} = \\frac{3 F_f L}{2 b d^2}$ or $\\frac{F_f L}{\\pi R^3}$. Convert porosity % to decimal $P$. Match $E$ and $\\sigma_f$ units in $\\Delta T_{\\max} = \\frac{\\sigma_f(1 - \\nu)}{E \\alpha}$ (biaxial) or $\\frac{\\sigma_f}{E \\alpha}$ (uniaxial).\n4. **Composites**: Set $V_m = 1 - V_f$. Compute $E_{cl} = E_f V_f + E_m V_m$, $E_{ct} = \\frac{E_f E_m}{V_f E_m + V_m E_f}$, and $\\sigma_m' = E_m (\\sigma_f^* / E_f)$ for $\\sigma_{cl}^*$. For short fibers, find $l_c = \\frac{\\sigma_f^* d}{2 \\tau_c}$ first to branch between $l > l_c$ and $l < l_c$.\n\n## Traps\n- Never let $\\bar{M}_w < \\bar{M}_n$ ($\\text{PDI} \\ge 1$ always).\n- Do not swap beam width $b$ and load-direction height $d$, or substitute diameter $D$ into $R^3$.\n- Never plug matrix ultimate strength $\\sigma_m^*$ into $\\sigma_{cl}^*$ when $\\sigma_m' = E_m \\varepsilon_f^*$ applies.\n- Distinguish thermoplastic PET from thermosetting unsaturated polyester resin.\n\n## Sanity check\n- Weight crystallinity always exceeds volume crystallinity because $\\rho_c > \\rho_a$.\n- Soda-lime $\\Delta T_{\\max}$ is around 80 to 110 $^\\circ\\text{C}$, borosilicate is 250 to 330 $^\\circ\\text{C}$, and fused silica exceeds 2,000 $^\\circ\\text{C}$.\n- For stiff fibers in a soft matrix, $E_m < E_{ct} \\ll E_{cl} < E_f$ always holds.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "PCG1F1",
+          "type": "recall",
+          "ask": "Number-average molecular weight ($\\bar{M}_n$) and weight-average molecular weight ($\\bar{M}_w$) of a polymer",
+          "reveal": "$$\\bar{M}_n = \\sum_i x_i M_i, \\qquad \\bar{M}_w = \\sum_i w_i M_i$$ where $x_i$ is mole fraction, $w_i = \\frac{x_i M_i}{\\bar{M}_n}$ is mass fraction, and $\\bar{M}_w \\ge \\bar{M}_n$ in $\\text{g/mol}$."
+        },
+        {
+          "id": "PCG1F2",
+          "type": "recall",
+          "ask": "Polydispersity index ($\\text{PDI}$) and degree of polymerization ($\\text{DP}_n$, $\\text{DP}_w$)",
+          "reveal": "$$\\text{PDI} = \\frac{\\bar{M}_w}{\\bar{M}_n} \\ge 1, \\qquad \\text{DP}_n = \\frac{\\bar{M}_n}{m}, \\qquad \\text{DP}_w = \\frac{\\bar{M}_w}{m}$$ where $m$ is the repeat-unit molar mass in $\\text{g/mol}$."
+        },
+        {
+          "id": "PCG1F3",
+          "type": "recall",
+          "ask": "Weight percent crystallinity and volume percent crystallinity of a semicrystalline polymer from density",
+          "reveal": "$$\\text{\\%cryst}_{\\text{wt}} = \\frac{\\rho_c(\\rho_s - \\rho_a)}{\\rho_s(\\rho_c - \\rho_a)} \\times 100\\%, \\qquad \\text{\\%cryst}_{\\text{vol}} = \\frac{\\rho_s - \\rho_a}{\\rho_c - \\rho_a} \\times 100\\%$$ with $\\rho_a < \\rho_s < \\rho_c$ (and inversion $\\frac{1}{\\rho_s} = \\frac{W_c}{\\rho_c} + \\frac{1 - W_c}{\\rho_a}$)."
+        },
+        {
+          "id": "PCG1F4",
+          "type": "recall",
+          "ask": "Viscoelastic relaxation modulus $E_r(t)$ and Maxwell exponential stress relaxation $\\sigma(t)$",
+          "reveal": "$$E_r(t) = \\frac{\\sigma(t)}{\\varepsilon_0}, \\qquad \\sigma(t) = \\sigma_0 \\exp\\!\\left(-\\frac{t}{\\tau_r}\\right)$$ where $\\varepsilon_0$ is constant strain and $\\tau_r = \\eta / E$ is the relaxation time."
+        },
+        {
+          "id": "PCG1F5",
+          "type": "recall",
+          "ask": "Ceramic three-point bending flexural strength (modulus of rupture $\\sigma_{fs}$) for rectangular and circular cross sections",
+          "reveal": "$$\\sigma_{fs} = \\frac{3 F_f L}{2 b d^2} \\text{ (rectangular)}, \\qquad \\sigma_{fs} = \\frac{F_f L}{\\pi R^3} \\text{ (circular)}$$ where $F_f$ is fracture load, $L$ is support span, $d$ is height parallel to the load, and $R = D/2$ is rod radius."
+        },
+        {
+          "id": "PCG1F6",
+          "type": "recall",
+          "ask": "Effect of pore volume fraction $P$ on ceramic elastic modulus $E$ and flexural strength $\\sigma_{fs}$",
+          "reveal": "$$E = E_0 (1 - 1.9 P + 0.9 P^2), \\qquad \\sigma_{fs} = \\sigma_0 \\exp(-n P)$$ where $P$ is decimal pore volume fraction and $n \\approx 4$ to $7$ is an empirical constant."
+        },
+        {
+          "id": "PCG1F7",
+          "type": "recall",
+          "ask": "Maximum quench temperature drop $\\Delta T_{\\max}$ for a biaxial plate vs. a uniaxial bar, and thermal shock resistance parameter ($\\text{TSR}$)",
+          "reveal": "$$\\Delta T_{\\max} = \\frac{\\sigma_f (1 - \\nu)}{E \\alpha} \\text{ (biaxial plate)}, \\qquad \\Delta T_{\\max} = \\frac{\\sigma_f}{E \\alpha} \\text{ (uniaxial bar)}, \\qquad \\text{TSR} = \\frac{\\sigma_f k}{E \\alpha}$$ with $E$ and $\\sigma_f$ in matching stress units."
+        },
+        {
+          "id": "PCG1F8",
+          "type": "recall",
+          "ask": "Longitudinal elastic modulus ($E_{cl}$) and density ($\\rho_c$) of a continuous aligned fiber composite",
+          "reveal": "$$E_{cl} = E_f V_f + E_m V_m, \\qquad \\rho_c = \\rho_f V_f + \\rho_m V_m$$ under isostrain loading with $V_f + V_m = 1$."
+        },
+        {
+          "id": "PCG1F9",
+          "type": "recall",
+          "ask": "Transverse elastic modulus ($E_{ct}$) of a continuous aligned fiber composite",
+          "reveal": "$$\\frac{1}{E_{ct}} = \\frac{V_f}{E_f} + \\frac{V_m}{E_m} \\quad \\Longrightarrow \\quad E_{ct} = \\frac{E_f E_m}{V_f E_m + V_m E_f}$$ under isostress loading (lower bound)."
+        },
+        {
+          "id": "PCG1F10",
+          "type": "recall",
+          "ask": "Fiber-to-matrix load ratio ($F_f / F_m$) and fiber load fraction ($F_f / F_c$) in longitudinal elastic loading",
+          "reveal": "$$\\frac{F_f}{F_m} = \\frac{E_f V_f}{E_m V_m}, \\qquad \\frac{F_f}{F_c} = \\frac{E_f V_f}{E_{cl}}$$"
+        },
+        {
+          "id": "PCG1F11",
+          "type": "recall",
+          "ask": "Longitudinal tensile strength ($\\sigma_{cl}^*$) of a continuous aligned fiber composite",
+          "reveal": "$$\\sigma_{cl}^* = \\sigma_f^* V_f + \\sigma_m'(1 - V_f)$$ where $\\sigma_m' = E_m \\varepsilon_f^* = E_m (\\sigma_f^* / E_f)$ is the matrix stress at fiber fracture strain."
+        },
+        {
+          "id": "PCG1F12",
+          "type": "recall",
+          "ask": "Critical fiber length ($l_c$), discontinuous aligned tensile strength ($l > l_c$ and $l < l_c$), and random-fiber modulus ($E_c$)",
+          "reveal": "$$l_c = \\frac{\\sigma_f^* d}{2 \\tau_c}, \\quad \\sigma_{cd}^* = \\sigma_f^* V_f\\left(1 - \\frac{l_c}{2l}\\right) + \\sigma_m'(1 - V_f) \\text{ ($l > l_c$)}, \\quad \\sigma_{cd}' = \\frac{l \\tau_c}{d} V_f + \\sigma_m'(1 - V_f) \\text{ ($l < l_c$)}, \\quad E_c = K E_f V_f + E_m V_m$$ with $K = 0.375$ (2D planar random) and $K = 0.20$ (3D random)."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "PCG1P1",
+          "type": "numeric",
+          "vars": {
+            "M1": {
+              "min": 15000,
+              "max": 25000,
+              "step": 2500
+            },
+            "M2": {
+              "min": 40000,
+              "max": 60000,
+              "step": 5000
+            },
+            "M3": {
+              "min": 75000,
+              "max": 105000,
+              "step": 5000
+            },
+            "x1": {
+              "min": 0.15,
+              "max": 0.35,
+              "step": 0.05
+            },
+            "x2": {
+              "min": 0.35,
+              "max": 0.55,
+              "step": 0.05
+            }
+          },
+          "calc": {
+            "x3": "round(1 - x1 - x2, 2)",
+            "m_pp": "42.081",
+            "Mn": "x1*M1 + x2*M2 + x3*M3",
+            "w1": "x1*M1/Mn",
+            "w2": "x2*M2/Mn",
+            "w3": "x3*M3/Mn",
+            "Mw": "w1*M1 + w2*M2 + w3*M3",
+            "PDI": "Mw/Mn",
+            "DPn": "Mn/m_pp"
+          },
+          "ensure": [
+            "x3 >= 0.15",
+            "x3 <= 0.45",
+            "PDI > 1.05"
+          ],
+          "stem": "A batch of polypropylene ($\\text{C}_3\\text{H}_6$, repeat-unit molar mass $m = 42.081\\text{ g/mol}$) consists of three chain-length fractions: $M_1 = {{M1}}\\text{ g/mol}$ ($x_1 = {{x1:2}}$), $M_2 = {{M2}}\\text{ g/mol}$ ($x_2 = {{x2:2}}$), and $M_3 = {{M3}}\\text{ g/mol}$ ($x_3 = {{x3:2}}$).",
+          "parts": [
+            {
+              "ask": "Compute the number-average molecular weight $\\bar{M}_n$ in $\\text{g/mol}$ and number-average degree of polymerization $\\text{DP}_n$.",
+              "hint": "$\\bar{M}_n = \\sum x_i M_i$ and $\\text{DP}_n = \\bar{M}_n / m$.",
+              "work": "$\\bar{M}_n = ({{x1:2}})({{M1}}) + ({{x2:2}})({{M2}}) + ({{x3:2}})({{M3}}) = {{Mn:1}}\\text{ g/mol}$; $\\text{DP}_n = {{Mn:1}} / 42.081 = {{DPn:0}}$",
+              "answers": [
+                {
+                  "label": "Mn",
+                  "value": "Mn",
+                  "unit": "g/mol",
+                  "dp": 1
+                },
+                {
+                  "label": "DPn",
+                  "value": "DPn",
+                  "unit": "",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Compute the weight-average molecular weight $\\bar{M}_w$ in $\\text{g/mol}$ and the polydispersity index $\\text{PDI}$.",
+              "hint": "Find $w_i = x_i M_i / \\bar{M}_n$, then $\\bar{M}_w = \\sum w_i M_i$ and $\\text{PDI} = \\bar{M}_w / \\bar{M}_n$.",
+              "work": "$w_1 = {{w1:4}},\\ w_2 = {{w2:4}},\\ w_3 = {{w3:4}}$; $\\bar{M}_w = \\sum w_i M_i = {{Mw:1}}\\text{ g/mol}$; $\\text{PDI} = {{Mw:1}} / {{Mn:1}} = {{PDI:4}}$",
+              "answers": [
+                {
+                  "label": "Mw",
+                  "value": "Mw",
+                  "unit": "g/mol",
+                  "dp": 1
+                },
+                {
+                  "label": "PDI",
+                  "value": "PDI",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PCG1P2",
+          "type": "numeric",
+          "vars": {
+            "rho_s": {
+              "min": 2.04,
+              "max": 2.26,
+              "step": 0.005
+            },
+            "Wc_pct": {
+              "min": 55,
+              "max": 90,
+              "step": 1
+            }
+          },
+          "calc": {
+            "rho_c": "2.301",
+            "rho_a": "2.000",
+            "cryst_wt": "100*rho_c*(rho_s - rho_a)/(rho_s*(rho_c - rho_a))",
+            "cryst_vol": "100*(rho_s - rho_a)/(rho_c - rho_a)",
+            "Wc": "Wc_pct/100",
+            "rho_req": "1/(Wc/rho_c + (1 - Wc)/rho_a)"
+          },
+          "ensure": [
+            "cryst_wt > 10",
+            "cryst_wt < 95",
+            "rho_req > rho_a",
+            "rho_req < rho_c"
+          ],
+          "stem": "Polytetrafluoroethylene (PTFE) has a fully crystalline density $\\rho_c = 2.301\\text{ g/cm}^3$ and a fully amorphous density $\\rho_a = 2.000\\text{ g/cm}^3$. A sintered PTFE bushing has a measured bulk density of $\\rho_s = {{rho_s:3}}\\text{ g/cm}^3$.",
+          "parts": [
+            {
+              "ask": "Find both the weight percent crystallinity and the volume percent crystallinity of the bushing.",
+              "hint": "Weight % includes $\\rho_c / \\rho_s$; volume % is linear in density.",
+              "work": "$\\%\\text{cryst}_{\\text{wt}} = \\frac{2.301({{rho_s:3}} - 2.000)}{ {{rho_s:3}}(2.301 - 2.000)} \\times 100\\% = {{cryst_wt:2}}\\%$; $\\%\\text{cryst}_{\\text{vol}} = \\frac{ {{rho_s:3}} - 2.000}{2.301 - 2.000} \\times 100\\% = {{cryst_vol:2}}\\%$",
+              "answers": [
+                {
+                  "label": "%cryst_wt",
+                  "value": "cryst_wt",
+                  "unit": "%",
+                  "dp": 2
+                },
+                {
+                  "label": "%cryst_vol",
+                  "value": "cryst_vol",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "What bulk density $\\rho_s$ in $\\text{g/cm}^3$ is required to achieve ${{Wc_pct}}\\%$ crystallinity by weight?",
+              "hint": "Use $\\frac{1}{\\rho_s} = \\frac{W_c}{\\rho_c} + \\frac{1 - W_c}{\\rho_a}$.",
+              "work": "$\\frac{1}{\\rho_s} = \\frac{ {{Wc:2}} }{2.301} + \\frac{1 - {{Wc:2}} }{2.000} \\Rightarrow \\rho_s = {{rho_req:4}}\\text{ g/cm}^3$",
+              "answers": [
+                {
+                  "label": "rho_s",
+                  "value": "rho_req",
+                  "unit": "g/cm^3",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PCG1P3",
+          "type": "numeric",
+          "vars": {
+            "eps0": {
+              "pick": [
+                0.04,
+                0.05,
+                0.06,
+                0.08
+              ]
+            },
+            "sig0": {
+              "min": 5.0,
+              "max": 10.0,
+              "step": 0.5
+            },
+            "ratio1": {
+              "min": 0.55,
+              "max": 0.78,
+              "step": 0.02
+            },
+            "t1": {
+              "pick": [
+                20,
+                25,
+                30,
+                40,
+                45
+              ]
+            },
+            "t2": {
+              "pick": [
+                75,
+                90,
+                100,
+                120
+              ]
+            },
+            "sig_min": {
+              "min": 1.5,
+              "max": 3.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "sig1": "round(sig0*ratio1, 2)",
+            "tau_r": "-t1/ln(sig1/sig0)",
+            "sig_t2": "sig0*exp(-t2/tau_r)",
+            "Er_t2": "sig_t2/eps0",
+            "t_retight": "-tau_r*ln(sig_min/sig0)"
+          },
+          "ensure": [
+            "sig1 < sig0 - 0.5",
+            "sig_min < sig1 - 0.5",
+            "tau_r > 20",
+            "tau_r < 250",
+            "t_retight > t1"
+          ],
+          "stem": "A polymer flange gasket is compressed to a constant strain $\\varepsilon_0 = {{eps0:2}}$ at an initial clamping stress $\\sigma_0 = {{sig0:1}}\\text{ MPa}$. After $t_1 = {{t1}}\\text{ days}$, the clamping stress relaxes to ${{sig1:2}}\\text{ MPa}$ following Maxwell exponential relaxation.",
+          "parts": [
+            {
+              "ask": "Find the relaxation time $\\tau_r$ in days.",
+              "hint": "$\\tau_r = -t_1 / \\ln(\\sigma(t_1)/\\sigma_0)$",
+              "work": "$\\tau_r = -\\frac{ {{t1}} }{\\ln({{sig1:2}} / {{sig0:1}})} = {{tau_r:2}}\\text{ days}$",
+              "answers": [
+                {
+                  "label": "tau_r",
+                  "value": "tau_r",
+                  "unit": "days",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Compute the remaining stress $\\sigma({{t2}}\\text{ days})$ and the relaxation modulus $E_r({{t2}}\\text{ days})$ in $\\text{MPa}$.",
+              "hint": "$\\sigma(t) = \\sigma_0 \\exp(-t/\\tau_r)$ and $E_r(t) = \\sigma(t)/\\varepsilon_0$.",
+              "work": "$\\sigma({{t2}}) = {{sig0:1}} \\exp(-{{t2}}/{{tau_r:2}}) = {{sig_t2:3}}\\text{ MPa}$; $E_r({{t2}}) = {{sig_t2:3}} / {{eps0:2}} = {{Er_t2:2}}\\text{ MPa}$",
+              "answers": [
+                {
+                  "label": "sigma(t2)",
+                  "value": "sig_t2",
+                  "unit": "MPa",
+                  "dp": 3
+                },
+                {
+                  "label": "Er(t2)",
+                  "value": "Er_t2",
+                  "unit": "MPa",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "If the flange requires at least ${{sig_min:1}}\\text{ MPa}$ to prevent leakage, after how many days must the bolts be retightened?",
+              "hint": "$t = -\\tau_r \\ln(\\sigma_{\\min}/\\sigma_0)$",
+              "work": "$t = -({{tau_r:2}}) \\ln({{sig_min:1}} / {{sig0:1}}) = {{t_retight:2}}\\text{ days}$",
+              "answers": [
+                {
+                  "label": "t",
+                  "value": "t_retight",
+                  "unit": "days",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PCG1P4",
+          "type": "numeric",
+          "vars": {
+            "b": {
+              "min": 8,
+              "max": 16,
+              "step": 2
+            },
+            "d": {
+              "min": 6,
+              "max": 12,
+              "step": 1
+            },
+            "L1": {
+              "pick": [
+                45,
+                50,
+                60,
+                70,
+                80
+              ]
+            },
+            "Ff1": {
+              "min": 1600,
+              "max": 3600,
+              "step": 100
+            },
+            "R": {
+              "min": 4,
+              "max": 8,
+              "step": 1
+            },
+            "L2": {
+              "pick": [
+                60,
+                70,
+                80,
+                90,
+                100
+              ]
+            }
+          },
+          "calc": {
+            "sig_fs": "3*Ff1*L1/(2*b*d^2)",
+            "Ff2": "sig_fs*pi*R^3/L2"
+          },
+          "ensure": [
+            "sig_fs >= 150",
+            "sig_fs <= 480",
+            "Ff2 >= 500",
+            "Ff2 <= 9000"
+          ],
+          "stem": "A rectangular bar of sintered $\\text{Al}_2\\text{O}_3$ with width $b = {{b}}\\text{ mm}$ and height $d = {{d}}\\text{ mm}$ (parallel to the applied load) breaks at $F_f = {{Ff1}}\\text{ N}$ in three-point bending across a support span $L = {{L1}}\\text{ mm}$.",
+          "parts": [
+            {
+              "ask": "Compute the flexural strength (modulus of rupture) $\\sigma_{fs}$ in $\\text{MPa}$.",
+              "hint": "$\\sigma_{fs} = \\frac{3 F_f L}{2 b d^2}$ with forces in N and dimensions in mm.",
+              "work": "$\\sigma_{fs} = \\frac{3({{Ff1}})({{L1}})}{2({{b}})({{d}})^2} = {{sig_fs:2}}\\text{ MPa}$",
+              "answers": [
+                {
+                  "label": "sigma_fs",
+                  "value": "sig_fs",
+                  "unit": "MPa",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Predict the fracture load $F_f$ in $\\text{N}$ for a circular rod of the same alumina having radius $R = {{R}}\\text{ mm}$ tested across a ${{L2}}\\text{ mm}$ span.",
+              "hint": "Solve $\\sigma_{fs} = \\frac{F_f L}{\\pi R^3}$ for $F_f$.",
+              "work": "$F_f = \\frac{({{sig_fs:2}})\\pi({{R}})^3}{ {{L2}} } = {{Ff2:1}}\\text{ N}$",
+              "answers": [
+                {
+                  "label": "Ff",
+                  "value": "Ff2",
+                  "unit": "N",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PCG1P5",
+          "type": "numeric",
+          "vars": {
+            "E0": {
+              "pick": [
+                370,
+                380,
+                393,
+                400,
+                410
+              ]
+            },
+            "sig0": {
+              "pick": [
+                350,
+                380,
+                400,
+                420,
+                450
+              ]
+            },
+            "n_exp": {
+              "pick": [
+                4.0,
+                4.5,
+                5.0,
+                5.5,
+                6.0
+              ]
+            },
+            "P_pct": {
+              "min": 4,
+              "max": 14,
+              "step": 1
+            },
+            "req_frac": {
+              "pick": [
+                0.7,
+                0.75,
+                0.8,
+                0.85
+              ]
+            }
+          },
+          "calc": {
+            "P": "P_pct/100",
+            "E_P": "E0*(1 - 1.9*P + 0.9*P^2)",
+            "sig_P": "sig0*exp(-n_exp*P)",
+            "sig_req": "round(sig0*req_frac, 0)",
+            "P_max": "-ln(sig_req/sig0)/n_exp",
+            "P_max_pct": "100*P_max",
+            "E_Pmax": "E0*(1 - 1.9*P_max + 0.9*P_max^2)"
+          },
+          "ensure": [
+            "P_max_pct >= 2",
+            "P_max_pct <= 15",
+            "sig_P > 100"
+          ],
+          "stem": "Fully dense sintered $\\text{Al}_2\\text{O}_3$ has elastic modulus $E_0 = {{E0}}\\text{ GPa}$, zero-porosity flexural strength $\\sigma_0 = {{sig0}}\\text{ MPa}$, and porosity exponent $n = {{n_exp:1}}$.",
+          "parts": [
+            {
+              "ask": "Compute $E$ (in $\\text{GPa}$) and $\\sigma_{fs}$ (in $\\text{MPa}$) at ${{P_pct}}\\%$ porosity ($P = {{P:2}}$).",
+              "hint": "$E = E_0(1 - 1.9 P + 0.9 P^2)$ and $\\sigma_{fs} = \\sigma_0 \\exp(-n P)$.",
+              "work": "$E = {{E0}}[1 - 1.9({{P:2}}) + 0.9({{P:2}})^2] = {{E_P:2}}\\text{ GPa}$; $\\sigma_{fs} = {{sig0}}\\exp(-{{n_exp:1}} \\times {{P:2}}) = {{sig_P:2}}\\text{ MPa}$",
+              "answers": [
+                {
+                  "label": "E",
+                  "value": "E_P",
+                  "unit": "GPa",
+                  "dp": 2
+                },
+                {
+                  "label": "sigma_fs",
+                  "value": "sig_P",
+                  "unit": "MPa",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the maximum allowable porosity $P_{\\max}$ (in $\\%$) if the part must maintain $\\sigma_{fs} \\ge {{sig_req:0}}\\text{ MPa}$, and the modulus $E$ (in $\\text{GPa}$) at that limit.",
+              "hint": "$P_{\\max} = -\\ln(\\sigma_{\\text{req}} / \\sigma_0) / n$, then evaluate $E(P_{\\max})$.",
+              "work": "$P_{\\max} = -\\frac{\\ln({{sig_req:0}}/{{sig0}})}{ {{n_exp:1}} } = {{P_max:4}}$ (${{P_max_pct:2}}\\%$); $E(P_{\\max}) = {{E_Pmax:2}}\\text{ GPa}$",
+              "answers": [
+                {
+                  "label": "P_max",
+                  "value": "P_max_pct",
+                  "unit": "%",
+                  "dp": 2
+                },
+                {
+                  "label": "E(P_max)",
+                  "value": "E_Pmax",
+                  "unit": "GPa",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PCG1P6",
+          "type": "numeric",
+          "vars": {
+            "E_gpa": {
+              "min": 60,
+              "max": 76,
+              "step": 2
+            },
+            "alpha_u": {
+              "min": 2.5,
+              "max": 9.5,
+              "step": 0.5
+            },
+            "nu": {
+              "min": 0.17,
+              "max": 0.25,
+              "step": 0.01
+            },
+            "sig_f": {
+              "min": 55,
+              "max": 105,
+              "step": 5
+            }
+          },
+          "calc": {
+            "dT_biax": "sig_f*(1 - nu)/(E_gpa*1000*alpha_u*10^(-6))",
+            "dT_uni": "sig_f/(E_gpa*1000*alpha_u*10^(-6))"
+          },
+          "ensure": [
+            "dT_biax >= 50",
+            "dT_biax <= 600"
+          ],
+          "stem": "A commercial silicate glass has elastic modulus $E = {{E_gpa}}\\text{ GPa}$, linear thermal expansion coefficient $\\alpha = {{alpha_u:1}} \\times 10^{-6}\\text{ /}^\\circ\\text{C}$, Poisson's ratio $\\nu = {{nu:2}}$, and fracture strength $\\sigma_f = {{sig_f}}\\text{ MPa}$.",
+          "parts": [
+            {
+              "ask": "Compute the maximum safe quench temperature drop $\\Delta T_{\\max}$ in $^\\circ\\text{C}$ for a biaxial plate surface quench.",
+              "hint": "Convert $E$ to $\\text{MPa}$ ($\\times 10^3$) and use $\\Delta T_{\\max,\\text{biax}} = \\frac{\\sigma_f(1 - \\nu)}{E \\alpha}$.",
+              "work": "$\\Delta T_{\\max,\\text{biax}} = \\frac{ {{sig_f}}(1 - {{nu:2}})}{({{E_gpa}} \\times 10^3)({{alpha_u:1}} \\times 10^{-6})} = {{dT_biax:1}}^\\circ\\text{C}$",
+              "answers": [
+                {
+                  "label": "dT_max,biax",
+                  "value": "dT_biax",
+                  "unit": "°C",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Compute $\\Delta T_{\\max}$ in $^\\circ\\text{C}$ for a 1D constrained uniaxial bar of the same glass.",
+              "hint": "Omit the $(1 - \\nu)$ factor: $\\Delta T_{\\max,\\text{uni}} = \\frac{\\sigma_f}{E \\alpha}$.",
+              "work": "$\\Delta T_{\\max,\\text{uni}} = \\frac{ {{sig_f}} }{({{E_gpa}} \\times 10^3)({{alpha_u:1}} \\times 10^{-6})} = {{dT_uni:1}}^\\circ\\text{C}$",
+              "answers": [
+                {
+                  "label": "dT_max,uni",
+                  "value": "dT_uni",
+                  "unit": "°C",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PCG1P7",
+          "type": "numeric",
+          "vars": {
+            "Vf": {
+              "min": 0.4,
+              "max": 0.7,
+              "step": 0.05
+            },
+            "Ef": {
+              "min": 180,
+              "max": 280,
+              "step": 10
+            },
+            "Em": {
+              "min": 2.5,
+              "max": 4.5,
+              "step": 0.5
+            },
+            "sig_f": {
+              "min": 2800,
+              "max": 4000,
+              "step": 200
+            },
+            "rho_f": {
+              "min": 1.72,
+              "max": 1.84,
+              "step": 0.02
+            },
+            "rho_m": {
+              "min": 1.15,
+              "max": 1.3,
+              "step": 0.05
+            }
+          },
+          "calc": {
+            "Vm": "round(1 - Vf, 2)",
+            "Ecl": "Ef*Vf + Em*Vm",
+            "Ect": "Ef*Em/(Vf*Em + Vm*Ef)",
+            "rho_c": "rho_f*Vf + rho_m*Vm",
+            "eps_f": "sig_f/(Ef*1000)",
+            "sig_mp": "Em*1000*eps_f",
+            "sig_cl": "sig_f*Vf + sig_mp*Vm",
+            "Ff_Fc_pct": "100*Ef*Vf/Ecl",
+            "spec_E": "Ecl/rho_c"
+          },
+          "ensure": [
+            "Ecl > 60",
+            "Ect > Em",
+            "Ff_Fc_pct > 90"
+          ],
+          "stem": "A unidirectional carbon-fiber / epoxy composite has fiber volume fraction $V_f = {{Vf:2}}$ ($V_m = {{Vm:2}}$). The carbon fibers have $E_f = {{Ef}}\\text{ GPa}$, $\\sigma_f^* = {{sig_f}}\\text{ MPa}$, and $\\rho_f = {{rho_f:2}}\\text{ g/cm}^3$; the epoxy matrix has $E_m = {{Em:1}}\\text{ GPa}$ and $\\rho_m = {{rho_m:2}}\\text{ g/cm}^3$.",
+          "parts": [
+            {
+              "ask": "Compute the longitudinal modulus $E_{cl}$ and transverse modulus $E_{ct}$ in $\\text{GPa}$.",
+              "hint": "$E_{cl} = E_f V_f + E_m V_m$ and $E_{ct} = \\frac{E_f E_m}{V_f E_m + V_m E_f}$.",
+              "work": "$E_{cl} = {{Ef}}({{Vf:2}}) + {{Em:1}}({{Vm:2}}) = {{Ecl:2}}\\text{ GPa}$; $E_{ct} = \\frac{({{Ef}})({{Em:1}})}{({{Vf:2}})({{Em:1}}) + ({{Vm:2}})({{Ef}})} = {{Ect:2}}\\text{ GPa}$",
+              "answers": [
+                {
+                  "label": "E_cl",
+                  "value": "Ecl",
+                  "unit": "GPa",
+                  "dp": 2
+                },
+                {
+                  "label": "E_ct",
+                  "value": "Ect",
+                  "unit": "GPa",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Compute the longitudinal tensile strength $\\sigma_{cl}^*$ in $\\text{MPa}$.",
+              "hint": "Find $\\varepsilon_f^* = \\sigma_f^* / E_f$, then $\\sigma_m' = E_m \\varepsilon_f^*$, and $\\sigma_{cl}^* = \\sigma_f^* V_f + \\sigma_m' V_m$.",
+              "work": "$\\varepsilon_f^* = {{sig_f}} / ({{Ef}} \\times 10^3) = {{eps_f:5}}$, $\\sigma_m' = {{sig_mp:2}}\\text{ MPa}$; $\\sigma_{cl}^* = {{sig_f}}({{Vf:2}}) + {{sig_mp:2}}({{Vm:2}}) = {{sig_cl:1}}\\text{ MPa}$",
+              "answers": [
+                {
+                  "label": "sigma_cl*",
+                  "value": "sig_cl",
+                  "unit": "MPa",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the percentage of longitudinal elastic load carried by the fibers ($F_f / F_c$ in $\\%$) and the longitudinal specific modulus $E_{cl} / \\rho_c$ in $\\text{GPa}/(\\text{g/cm}^3)$.",
+              "hint": "$F_f / F_c = E_f V_f / E_{cl}$ and $\\rho_c = \\rho_f V_f + \\rho_m V_m$.",
+              "work": "$F_f / F_c = \\frac{ {{Ef}}({{Vf:2}})}{ {{Ecl:2}} } \\times 100\\% = {{Ff_Fc_pct:2}}\\%$; $\\rho_c = {{rho_c:3}}\\text{ g/cm}^3$, $E_{cl}/\\rho_c = {{spec_E:1}}\\text{ GPa}/(\\text{g/cm}^3)$",
+              "answers": [
+                {
+                  "label": "Ff/Fc",
+                  "value": "Ff_Fc_pct",
+                  "unit": "%",
+                  "dp": 2
+                },
+                {
+                  "label": "E_cl/rho_c",
+                  "value": "spec_E",
+                  "unit": "GPa/(g/cm^3)",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PCG1P8",
+          "type": "numeric",
+          "vars": {
+            "Vf": {
+              "min": 0.25,
+              "max": 0.45,
+              "step": 0.05
+            },
+            "Ef": {
+              "pick": [
+                68.0,
+                70.0,
+                72.5,
+                76.0,
+                80.0
+              ]
+            },
+            "Em": {
+              "pick": [
+                2.4,
+                2.8,
+                3.0,
+                3.2,
+                3.5
+              ]
+            },
+            "sig_f": {
+              "pick": [
+                3000,
+                3200,
+                3400,
+                3600
+              ]
+            },
+            "sig_mp": {
+              "pick": [
+                35,
+                40,
+                45,
+                50
+              ]
+            },
+            "d_um": {
+              "pick": [
+                10,
+                12,
+                14,
+                15
+              ]
+            },
+            "tau_c": {
+              "pick": [
+                20,
+                22,
+                25,
+                28,
+                30
+              ]
+            },
+            "l_long": {
+              "pick": [
+                3.0,
+                4.0,
+                5.0,
+                6.0
+              ]
+            },
+            "l_short": {
+              "pick": [
+                0.35,
+                0.4,
+                0.45,
+                0.5
+              ]
+            }
+          },
+          "calc": {
+            "Vm": "round(1 - Vf, 2)",
+            "d_mm": "d_um/1000",
+            "lc": "sig_f*d_mm/(2*tau_c)",
+            "sig_long": "sig_f*Vf*(1 - lc/(2*l_long)) + sig_mp*Vm",
+            "sig_short": "(l_short*tau_c/d_mm)*Vf + sig_mp*Vm",
+            "E_2D": "0.375*Ef*Vf + Em*Vm",
+            "E_3D": "0.20*Ef*Vf + Em*Vm"
+          },
+          "ensure": [
+            "lc > l_short + 0.10",
+            "l_long > 2*lc"
+          ],
+          "stem": "Injection-molded Nylon 6,6 ($E_m = {{Em:1}}\\text{ GPa}$, $\\sigma_m' = {{sig_mp}}\\text{ MPa}$) is reinforced with $V_f = {{Vf:2}}$ E-glass fibers ($\\sigma_f^* = {{sig_f}}\\text{ MPa}$, diameter $d = {{d_um}}\\ \\mu\\text{m}$, $E_f = {{Ef:1}}\\text{ GPa}$). The fiber-matrix interfacial shear strength is $\\tau_c = {{tau_c}}\\text{ MPa}$.",
+          "parts": [
+            {
+              "ask": "Find the critical fiber length $l_c$ in $\\text{mm}$.",
+              "hint": "Convert $d$ to mm ($d = {{d_um}} \\times 10^{-3}\\text{ mm}$) and use $l_c = \\frac{\\sigma_f^* d}{2 \\tau_c}$.",
+              "work": "$l_c = \\frac{({{sig_f}})({{d_mm:3}})}{2({{tau_c}})} = {{lc:3}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "l_c",
+                  "value": "lc",
+                  "unit": "mm",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Compute the aligned composite tensile strength in $\\text{MPa}$ for fiber length $l = {{l_long:1}}\\text{ mm}$ ($l > l_c$) and for $l = {{l_short:2}}\\text{ mm}$ ($l < l_c$).",
+              "hint": "For $l > l_c$: $\\sigma_{cd}^* = \\sigma_f^* V_f(1 - l_c/(2l)) + \\sigma_m' V_m$; for $l < l_c$: $\\sigma_{cd}' = (l \\tau_c / d) V_f + \\sigma_m' V_m$.",
+              "work": "$\\sigma_{cd}^* = {{sig_f}}({{Vf:2}})(1 - {{lc:3}}/(2 \\times {{l_long:1}})) + {{sig_mp}}({{Vm:2}}) = {{sig_long:1}}\\text{ MPa}$; $\\sigma_{cd}' = \\frac{({{l_short:2}})({{tau_c}})}{ {{d_mm:3}} }({{Vf:2}}) + {{sig_mp}}({{Vm:2}}) = {{sig_short:1}}\\text{ MPa}$",
+              "answers": [
+                {
+                  "label": "sigma_cd* (l > lc)",
+                  "value": "sig_long",
+                  "unit": "MPa",
+                  "dp": 1
+                },
+                {
+                  "label": "sigma_cd' (l < lc)",
+                  "value": "sig_short",
+                  "unit": "MPa",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Compute the composite elastic modulus in $\\text{GPa}$ if the fibers are randomly oriented in a 2D plane ($K = 0.375$) versus 3D random ($K = 0.20$).",
+              "hint": "$E_c = K E_f V_f + E_m V_m$",
+              "work": "$E_{2\\text{D}} = 0.375({{Ef:1}})({{Vf:2}}) + {{Em:1}}({{Vm:2}}) = {{E_2D:2}}\\text{ GPa}$; $E_{3\\text{D}} = 0.20({{Ef:1}})({{Vf:2}}) + {{Em:1}}({{Vm:2}}) = {{E_3D:2}}\\text{ GPa}$",
+              "answers": [
+                {
+                  "label": "E_2D",
+                  "value": "E_2D",
+                  "unit": "GPa",
+                  "dp": 2
+                },
+                {
+                  "label": "E_3D",
+                  "value": "E_3D",
+                  "unit": "GPa",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "PCG1T1",
+          "type": "recall",
+          "ask": "Addition (chain-growth) vs. condensation (step-growth) polymerization",
+          "reveal": "Addition polymerization opens carbon-carbon double bonds in initiation, propagation, and termination with no byproduct (PE, PP, PVC, PS, PTFE). Condensation polymerization reacts difunctional or multifunctional monomers while expelling a small byproduct such as $\\text{H}_2\\text{O}$ or $\\text{HCl}$ (Nylon 6,6, PET, Bakelite)."
+        },
+        {
+          "id": "PCG1T2",
+          "type": "recall",
+          "ask": "Tacticity (isotactic, syndiotactic, atactic)",
+          "reveal": "Stereoisomeric arrangement of side groups along a vinyl polymer backbone: isotactic places all side groups on the same side (crystallizable), syndiotactic alternates them regularly (crystallizable), and atactic places them randomly (blocks packing, stays amorphous)."
+        },
+        {
+          "id": "PCG1T3",
+          "type": "recall",
+          "ask": "Thermoplastic vs. thermoset vs. elastomer",
+          "reveal": "Thermoplastics have linear or branched chains held by secondary bonds and soften reversibly on heating. Thermosets form irreversible 3D covalent cross-linked networks that char rather than melt. Elastomers are lightly cross-linked amorphous polymers above $T_g$ capable of large elastic recoil (typically $>200\\%$)."
+        },
+        {
+          "id": "PCG1T4",
+          "type": "recall",
+          "ask": "Plasticizer",
+          "reveal": "A low-molecular-weight organic additive wedged between polymer chains to increase free volume, lower the glass transition temperature $T_g$, and raise flexibility (for example, turning rigid PVC into flexible tubing or wire insulation)."
+        },
+        {
+          "id": "PCG1T5",
+          "type": "recall",
+          "ask": "Glass transition temperature ($T_g$) vs. melting temperature ($T_m$)",
+          "reveal": "$T_g$ occurs in amorphous regions where frozen glassy chain segments gain cooperative motion and become leathery or rubbery. $T_m$ occurs only in crystalline lamellae where ordered chains lose lattice order and become a viscous liquid."
+        },
+        {
+          "id": "PCG1T6",
+          "type": "recall",
+          "ask": "Viscoelasticity (creep vs. stress relaxation)",
+          "reveal": "Time- and temperature-dependent deformation combining elastic solid and viscous fluid behavior (shown by plastics, rubber, and heated glass). Creep holds stress constant while strain grows over time; stress relaxation holds strain constant while stress decays over time."
+        },
+        {
+          "id": "PCG1T7",
+          "type": "recall",
+          "ask": "Calcination vs. sintering",
+          "reveal": "Calcination heats raw minerals or ores below their fusion temperature to expel moisture, $\\text{CO}_2$, or volatiles and make them friable. Sintering fires compacted ceramic powders at high temperature so solid-state diffusion bonds the particles together."
+        },
+        {
+          "id": "PCG1T8",
+          "type": "recall",
+          "ask": "Glass viscosity reference points (working, softening, annealing, strain)",
+          "reveal": "Working point ($10^3\\text{ Pa}\\cdot\\text{s}$, easily shaped), softening point ($4 \\times 10^6\\text{ Pa}\\cdot\\text{s}$, max temperature without self-weight sagging), annealing point ($10^{12}\\text{ Pa}\\cdot\\text{s}$, stresses relax in ~15 min), and strain point ($3 \\times 10^{13}\\text{ Pa}\\cdot\\text{s}$, safe cooling threshold below which fracture precedes flow)."
+        },
+        {
+          "id": "PCG1T9",
+          "type": "recall",
+          "ask": "Sagging and the float process in glass forming",
+          "reveal": "Sagging forms shallow dish-shaped or lightly embossed glass articles by letting a heated glass sheet settle under gravity over a contoured refractory mold. The float process produces flat, fire-polished sheet glass by floating molten glass over a bath of molten tin."
+        },
+        {
+          "id": "PCG1T10",
+          "type": "recall",
+          "ask": "Thermal tempering vs. laminated glass",
+          "reveal": "Thermal tempering quenches hot glass surfaces with cold air jets to lock residual surface compression and core tension (shatters into small blunt cubes). Laminated glass bonds a tough polymeric interlayer (typically PVB) between two glass sheets so fragments stay held together on impact."
+        },
+        {
+          "id": "PCG1T11",
+          "type": "recall",
+          "ask": "Cermet, cemented carbide, whiskers, and clad metals",
+          "reveal": "A cermet bonds hard ceramic particles inside a tough metallic matrix; cemented carbide (WC or TiC sintered with a ductile cobalt binder) retains cutting hardness up to ~1000 $^\\circ\\text{C}$. Whiskers are ultra-thin, nearly defect-free vapor-grown single crystals, and clad metals are 2 to 3 bonded metal layers combining surface and core properties."
+        },
+        {
+          "id": "PCG1T12",
+          "type": "recall",
+          "ask": "Grit, carat, emery, novaculite, and mica",
+          "reveal": "Grit measures abrasive particle size (higher grit number means finer grain; 10 to 50 $\\mu\\text{m}$ in abrasive jet machining). One carat equals $200\\text{ mg}$. Emery is natural corundum ($\\text{Al}_2\\text{O}_3$) with magnetite; novaculite is a fine-grained silica oilstone; mica is a layered silicate with the highest dielectric strength among common solid insulators."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "PCG1C1",
+          "type": "recall",
+          "ask": "Why can an injection-molded HDPE housing be remelted and reshaped, whereas a cured Bakelite electrical switch body chars instead of melting?",
+          "reveal": "HDPE is a linear thermoplastic whose chains are held together only by weak secondary van der Waals bonds that loosen reversibly on heating. Bakelite (phenol-formaldehyde) is a thermoset with dense 3D primary covalent cross-links, so heating cannot slide chains past one another before thermal energy breaks covalent bonds and chars the solid."
+        },
+        {
+          "id": "PCG1C2",
+          "type": "recall",
+          "ask": "A calculation yields $\\bar{M}_n = 82{,}000\\text{ g/mol}$ and $\\bar{M}_w = 74{,}000\\text{ g/mol}$ for a polymer batch. How do you know immediately that an error occurred?",
+          "reveal": "Weight-average molecular weight weights heavier chains more strongly than number-average molecular weight, so $\\bar{M}_w \\ge \\bar{M}_n$ and $\\text{PDI} = \\bar{M}_w / \\bar{M}_n \\ge 1$ hold for every molecular-weight distribution. Getting $\\bar{M}_w < \\bar{M}_n$ proves the two averages were swapped or miscomputed."
+        },
+        {
+          "id": "PCG1C3",
+          "type": "recall",
+          "ask": "Does atactic polystyrene exhibit a sharp melting temperature $T_m$? Explain in terms of chain packing.",
+          "reveal": "No. Bulky phenyl side groups sit randomly along both sides of the atactic backbone, blocking chains from folding into ordered crystalline lamellae. Because no crystalline phase forms, atactic polystyrene has a glass transition temperature $T_g$ but no melting temperature $T_m$."
+        },
+        {
+          "id": "PCG1C4",
+          "type": "recall",
+          "ask": "Why can 'polyester' appear as a thermoplastic in one board question and as a thermoset in another?",
+          "reveal": "Polyethylene terephthalate (PET) used in beverage bottles is a linear thermoplastic, whereas unsaturated polyester resin cured with styrene in fiberglass laminates is a cross-linked thermoset. Always check whether the question refers to PET or to thermosetting unsaturated polyester resin."
+        },
+        {
+          "id": "PCG1C5",
+          "type": "recall",
+          "ask": "A rectangular ceramic bar ($10\\text{ mm} \\times 5\\text{ mm}$) is tested in three-point bending. How does its fracture load $F_f$ change when placed on edge ($b = 5\\text{ mm}, d = 10\\text{ mm}$) compared with lying flat ($b = 10\\text{ mm}, d = 5\\text{ mm}$)?",
+          "reveal": "From $F_f = \\frac{2 \\sigma_{fs} b d^2}{3 L}$, fracture load scales with $b d^2$. On edge, $b d^2 = 5(10)^2 = 500\\text{ mm}^3$ versus $10(5)^2 = 250\\text{ mm}^3$ lying flat, so placing the bar on edge doubles the fracture load."
+        },
+        {
+          "id": "PCG1C6",
+          "type": "recall",
+          "ask": "Why does thermal tempering raise the apparent bending strength of soda-lime glass without changing its chemical composition?",
+          "reveal": "Rapid air quenching solidifies the outer skin before the hotter interior contracts, locking the surface in permanent residual compression. Because brittle glass fails only when surface flaws experience net tension, an external bending load must first overcome that compressive prestress before any crack can open."
+        },
+        {
+          "id": "PCG1C7",
+          "type": "recall",
+          "ask": "Why should a basic oxygen steelmaking (BOS) furnace NOT be lined with silica ($\\text{SiO}_2$) refractory bricks?",
+          "reveal": "BOS steelmaking generates a basic slag rich in lime ($\\text{CaO}$) and magnesia ($\\text{MgO}$). Silica is an acid refractory that reacts chemically with basic slags at furnace temperatures to form low-melting silicates and rapidly erodes; basic refractories such as magnesia ($\\text{MgO}$) or magnesia-chromite are used instead."
+        },
+        {
+          "id": "PCG1C8",
+          "type": "recall",
+          "ask": "How does adding an air-entraining agent affect the workability, freeze-thaw durability, and compressive strength of concrete?",
+          "reveal": "Microscopic entrained air bubbles improve workability and provide expansion relief that enhances freeze-thaw durability, but the added air voids reduce the load-bearing solid cross section and decrease compressive strength."
+        }
+      ]
+    }
+  ]
+}

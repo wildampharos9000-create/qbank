@@ -1,0 +1,1107 @@
+{
+  "id": "acv-air-distribution-ductwork-design",
+  "title": "Air Distribution, Ductwork Design, and Industrial Exhaust Ventilation",
+  "lesson": "Air Distribution, Ductwork Design, and Industrial Exhaust Ventilation",
+  "subject": "Air Conditioning and Ventilation",
+  "reviewer": "Air Distribution, Ductwork Design, and Industrial Exhaust Ventilation - Reviewer",
+  "solvingGuide": "## Spot it\n- Straight duct given $D, L, \\rho, f$, and either $C$ or $\\Delta p_f$: Darcy-Weisbach friction drop or velocity.\n- Rectangular duct $a \\times b$ or round $D$ with aspect ratio $AR$: Huebscher $D_e$ vs. hydraulic $D_h$.\n- Expansion or branch take-off ($D_1 \\to D_2$ or $C_1 \\to C_2$): static regain $\\text{SR}$ and Borda-Carnot loss.\n- Full fan-duct system (inlet, coil, fan, diffuser, outlet): FTP, FSP, and fan suction/discharge static pressures.\n- Grille dimensions, $R_{fa}, C_d, K'$, and throw $L$: vena contracta area $A_0$, core velocity $C_c$, airflow, and entrainment.\n- Fan curve plus duct design point: system constant $K$, operating point, and speed/power scaling.\n- Solvent evaporation, PSME refrigerant mass $G$, or capturing hood ($A, x, V_x, F_h$): dilution airflow, PSME exhaust, or DallaValle LEV.\n\n## 3-Minute Steps\n1. Check friction factor magnitude: $f \\ge 0.01$ is Darcy ($\\Delta p_f = f(L/D)p_V$); $f_F < 0.01$ is Fanning ($4 f_F(L/D)p_V$).\n2. For rectangular duct replacement at equal flow and friction, use Huebscher $D_e = 1.30(ab)^{0.625}/(a+b)^{0.25}$; use $D_h = 2ab/(a+b)$ only if hydraulic diameter is specified.\n3. Sum all losses along the single critical path (index run) plus exit $p_V$ to get FTP; subtract fan outlet $p_V$ to get FSP.\n4. For enlargements, separate static regain from total loss: $\\text{SR} = (p_{V1} - p_{V2}) - \\Delta p_L$.\n5. For LEV hoods, multiply by $0.75$ if flanged, check $V_d \\ge V_{\\text{transport}}$, and compute $SP_h = VP_d(1 + F_h)$.\n\n## Traps\n- Mixing Darcy ($f$) and Fanning ($f_F = f/4$) changes pressure drop by a factor of 4.\n- Upstream of a fan, static pressure $p_S = p_T - p_V$ is more negative than total pressure $p_T$.\n- Never sum parallel branch losses to get FTP, and never equate sudden-enlargement static regain to Borda-Carnot head loss.\n- Pressure units: $1\\text{ mm H}_2\\text{O} = 9.81\\text{ Pa}$, $1\\text{ cm H}_2\\text{O} = 98.1\\text{ Pa}$, $1\\text{ in. wg} = 249.1\\text{ Pa}$.\n\n## Sanity check\n- Square duct: $D_e = 1.093\\,a > D_h = a$.\n- Static regain can never exceed $(p_{V1} - p_{V2})$, and $p_{S,\\text{exit}} = 0$ gauge at free discharge.\n- Grille core velocity $C_c < C_{fa} < C_0$; LEV coefficient of entry $C_e$ lies between $0.70$ and $0.98$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "AD1F1",
+          "type": "recall",
+          "ask": "Velocity pressure $p_V$ for general air density $\\rho$ and standard air ($\\rho = 1.2\\text{ kg/m}^3$) in Pa, $\\text{mm H}_2\\text{O}$, and in. wg",
+          "reveal": "$$p_V = \\frac{1}{2}\\rho C^2 = 0.6 C^2\\text{ Pa} = \\left(\\frac{C}{4.04}\\right)^2\\text{ mm H}_2\\text{O} = \\left(\\frac{V_{\\text{fpm}} }{4005}\\right)^2\\text{ in. wg}$$ with $C$ in m/s and $V_{\\text{fpm}}$ in fpm."
+        },
+        {
+          "id": "AD1F2",
+          "type": "recall",
+          "ask": "Fan Total Pressure (FTP), Fan Static Pressure (FSP), and steady duct energy balance with a fan",
+          "reveal": "$$\\text{FTP} = p_{T,\\text{out}} - p_{T,\\text{in}}, \\qquad \\text{FSP} = \\text{FTP} - p_{V,\\text{out}}$$ and along the duct: $$p_{S1} + p_{V1} + \\text{FTP} = p_{S2} + p_{V2} + \\Delta p_L$$"
+        },
+        {
+          "id": "AD1F3",
+          "type": "recall",
+          "ask": "Straight circular duct friction drop (Darcy-Weisbach vs. Fanning) and equivalent length $L_{\\text{eq}}$ of a fitting",
+          "reveal": "$$\\Delta p_f = f\\left(\\frac{L}{D}\\right)\\frac{\\rho C^2}{2} = 4 f_F\\left(\\frac{L}{D}\\right)p_V, \\qquad L_{\\text{eq}} = \\frac{K D}{f}$$ where Darcy $f = 4 f_F$ (Fanning) and $K$ is the fitting loss coefficient."
+        },
+        {
+          "id": "AD1F4",
+          "type": "recall",
+          "ask": "Fritzsche's empirical friction rate for standard air in commercial galvanized iron (GI) circular ducts",
+          "reveal": "$$\\frac{\\Delta p_f}{L} = 0.022243\\,\\frac{\\dot{Q}_v^{1.852}}{D^{4.973}}\\text{ Pa/m} = 0.002268\\,\\frac{\\dot{Q}_v^{1.852}}{D^{4.973}}\\text{ mm H}_2\\text{O/m}$$ with $\\dot{Q}_v$ in $\\text{m}^3/\\text{s}$ and $D$ in m."
+        },
+        {
+          "id": "AD1F5",
+          "type": "recall",
+          "ask": "Huebscher's rectangular equivalent diameter $D_e$ versus hydraulic diameter $D_h$",
+          "reveal": "$$D_e = 1.30\\,\\frac{(ab)^{0.625}}{(a+b)^{0.25}}, \\qquad D_h = \\frac{4A}{P} = \\frac{2ab}{a+b}$$ where $D_e$ matches equal $\\dot{Q}_v$ and $\\Delta p_f/L$, while $D_h$ matches equal velocity $C$ only."
+        },
+        {
+          "id": "AD1F6",
+          "type": "recall",
+          "ask": "Static regain ($\\text{SR}$) and total pressure loss ($\\Delta p_L$) in an enlargement using regain factor $R$",
+          "reveal": "$$\\text{SR} = p_{S2} - p_{S1} = R(p_{V1} - p_{V2}), \\qquad \\Delta p_L = (1 - R)(p_{V1} - p_{V2})$$"
+        },
+        {
+          "id": "AD1F7",
+          "type": "recall",
+          "ask": "Borda-Carnot total pressure loss and exact static regain across a sudden enlargement",
+          "reveal": "$$\\Delta p_L = \\frac{1}{2}\\rho (C_1 - C_2)^2 = \\left(1 - \\frac{A_1}{A_2}\\right)^2 p_{V1}, \\qquad \\text{SR}_{\\text{sudden}} = \\rho C_1^2\\left(\\frac{A_1}{A_2}\\right)\\left(1 - \\frac{A_1}{A_2}\\right)$$"
+        },
+        {
+          "id": "AD1F8",
+          "type": "recall",
+          "ask": "Grille centerline velocity decay $C_x$, throw $L$ (to $0.25\\text{ m/s}$), and circular-jet entrainment ratio $R$",
+          "reveal": "$$C_x = \\frac{K'\\dot{Q}_v}{x\\sqrt{A_c R_{fa} C_d}}, \\qquad L = \\frac{K'\\dot{Q}_v}{0.25\\sqrt{A_c R_{fa} C_d}}, \\qquad R = \\frac{\\dot{Q}_x}{\\dot{Q}_v} = \\frac{2 C_0}{C_x}$$"
+        },
+        {
+          "id": "AD1F9",
+          "type": "recall",
+          "ask": "Duct system resistance curve and equivalent resistance constant $K_{\\text{eq}}$ for ducts in series and in parallel",
+          "reveal": "$$\\Delta p_{\\text{sys}} = K \\dot{Q}_v^2, \\qquad K_{\\text{ser}} = K_1 + K_2, \\qquad \\frac{1}{\\sqrt{K_{\\text{par}} }} = \\frac{1}{\\sqrt{K_1}} + \\frac{1}{\\sqrt{K_2}}$$"
+        },
+        {
+          "id": "AD1F10",
+          "type": "recall",
+          "ask": "ACGIH general dilution ventilation airflow for an evaporating liquid solvent at $25{}^\\circ\\text{C}$ and $1\\text{ atm}$",
+          "reveal": "$$\\dot{Q}_{\\text{air}}\\;(\\text{m}^3/\\text{h}) = \\frac{24.45 \\times 10^6 \\cdot K_{\\text{mix}} \\cdot \\text{SG} \\cdot \\dot{V}_{\\text{liq}}\\;(\\text{L/h})}{\\text{MW} \\cdot \\text{TLV}\\;(\\text{ppm})}$$"
+        },
+        {
+          "id": "AD1F11",
+          "type": "recall",
+          "ask": "PSME Code machinery-room emergency refrigerant exhaust airflow $Q$ and free aperture area $F$",
+          "reveal": "$$Q = 100\\,G_{\\text{lb}}^{0.5}\\text{ cfm}, \\qquad F = \\sqrt{G_{\\text{lb}} }\\text{ ft}^2 = 0.138\\sqrt{G_{\\text{kg}} }\\text{ m}^2$$ where $G$ is the refrigerant charge mass."
+        },
+        {
+          "id": "AD1F12",
+          "type": "recall",
+          "ask": "DallaValle hood capture airflow (unflanged and flanged), hood static pressure $SP_h$, coefficient of entry $C_e$, and exhaust branch rebalance",
+          "reveal": "Unflanged: $\\dot{Q} = V_x(10 x^2 + A)$; Flanged: $\\dot{Q} = 0.75 V_x(10 x^2 + A)$. $$SP_h = VP_d(1 + F_h), \\qquad C_e = \\sqrt{\\frac{VP_d}{SP_h}} = \\frac{1}{\\sqrt{1 + F_h}}, \\qquad \\dot{Q}_{\\text{new}} = \\dot{Q}_{\\text{old}}\\sqrt{\\frac{SP_{\\text{gov}} }{SP_{\\text{calc}} }}$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "AD1P1",
+          "type": "numeric",
+          "vars": {
+            "D1_mm": {
+              "pick": [
+                250,
+                300,
+                350,
+                400,
+                450
+              ]
+            },
+            "L1": {
+              "min": 12,
+              "max": 30,
+              "step": 3
+            },
+            "C1": {
+              "min": 6,
+              "max": 14,
+              "step": 1
+            },
+            "f1": {
+              "pick": [
+                0.016,
+                0.018,
+                0.02,
+                0.022,
+                0.024
+              ]
+            },
+            "rho1": {
+              "pick": [
+                1.1644,
+                1.18,
+                1.2,
+                1.204
+              ]
+            },
+            "D2_mm": {
+              "pick": [
+                350,
+                400,
+                450,
+                500,
+                550
+              ]
+            },
+            "L2": {
+              "min": 15,
+              "max": 35,
+              "step": 5
+            },
+            "dp2": {
+              "min": 200,
+              "max": 500,
+              "step": 25
+            },
+            "f2": {
+              "pick": [
+                0.015,
+                0.016,
+                0.018,
+                0.02
+              ]
+            }
+          },
+          "calc": {
+            "D1": "D1_mm / 1000",
+            "dp1": "f1 * (L1 / D1) * (rho1 * C1^2 / 2)",
+            "D2": "D2_mm / 1000",
+            "C2": "sqrt(2 * D2 * dp2 / (f2 * L2 * rho1))"
+          },
+          "ensure": [
+            "dp1 > 10",
+            "dp1 < 500",
+            "C2 > 8",
+            "C2 < 45"
+          ],
+          "stem": "Consider two straight circular galvanized-iron air ducts carrying air of density $\\rho = {{rho1:4}}\\text{ kg/m}^3$. Duct A has diameter $D_1 = {{D1_mm}}\\text{ mm}$, length $L_1 = {{L1}}\\text{ m}$, Darcy friction factor $f_1 = {{f1:3}}$, and mean air velocity $C_1 = {{C1}}\\text{ m/s}$. Duct B has diameter $D_2 = {{D2_mm}}\\text{ mm}$, length $L_2 = {{L2}}\\text{ m}$, Darcy friction factor $f_2 = {{f2:3}}$, and an available pressure difference of $\\Delta p_2 = {{dp2}}\\text{ Pa}$.",
+          "parts": [
+            {
+              "ask": "Find the frictional pressure drop $\\Delta p_1$ in Duct A (in Pa).",
+              "hint": "Use Darcy-Weisbach: $\\Delta p_f = f (L/D)(\\rho C^2 / 2)$ with $D$ in meters.",
+              "work": "$\\Delta p_1 = ({{f1:3}})\\left(\\frac{ {{L1}} }{ {{D1:3}} }\\right)\\left(\\frac{({{rho1:4}})({{C1}})^2}{2}\\right) = {{dp1:2}}\\text{ Pa}$",
+              "answers": [
+                {
+                  "label": "dp1",
+                  "value": "dp1",
+                  "unit": "Pa",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the mean air velocity $C_2$ in Duct B (in m/s).",
+              "hint": "Invert Darcy-Weisbach: $C = \\sqrt{2 D \\Delta p_f / (f L \\rho)}$.",
+              "work": "$C_2 = \\sqrt{\\frac{2({{D2:3}})({{dp2}})}{({{f2:3}})({{L2}})({{rho1:4}})}} = {{C2:2}}\\text{ m/s}$",
+              "answers": [
+                {
+                  "label": "C2",
+                  "value": "C2",
+                  "unit": "m/s",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "AD1P2",
+          "type": "numeric",
+          "vars": {
+            "D_mm": {
+              "pick": [
+                350,
+                400,
+                457,
+                500,
+                550,
+                600
+              ]
+            },
+            "AR": {
+              "pick": [
+                2,
+                2.5,
+                3,
+                3.5,
+                4
+              ]
+            },
+            "a2": {
+              "pick": [
+                1.0,
+                1.2,
+                1.5,
+                1.8,
+                2.0
+              ]
+            },
+            "b2": {
+              "pick": [
+                0.25,
+                0.3,
+                0.35,
+                0.4,
+                0.5
+              ]
+            }
+          },
+          "calc": {
+            "k_ar": "1.30 * (AR^0.625) / ((AR + 1)^0.25)",
+            "b1_mm": "D_mm / k_ar",
+            "a1_mm": "AR * b1_mm",
+            "De2": "1.30 * ((a2 * b2)^0.625) / ((a2 + b2)^0.25)",
+            "Dh2": "2 * a2 * b2 / (a2 + b2)"
+          },
+          "ensure": [
+            "a2 > b2",
+            "b1_mm > 100",
+            "De2 > Dh2"
+          ],
+          "stem": "(a) A circular duct of diameter $D = {{D_mm}}\\text{ mm}$ is replaced by a rectangular duct of aspect ratio $AR = a/b = {{AR:1}}$ carrying the same airflow at the same friction rate. (b) Separately, an existing rectangular duct measures ${{a2:2}}\\text{ m} \\times {{b2:2}}\\text{ m}$.",
+          "parts": [
+            {
+              "ask": "For part (a), find the shorter side $b$ and longer side $a$ of the replacement rectangular duct (in mm) using Huebscher's equation.",
+              "hint": "Substitute $a = AR\\cdot b$ into $D_e = 1.30 (ab)^{0.625}/(a+b)^{0.25}$ to solve for $b$, then $a = AR\\cdot b$.",
+              "work": "$D_e = 1.30 \\frac{({{AR:1}})^{0.625}}{({{AR:1}} + 1)^{0.25}}\\,b = {{k_ar:4}}\\,b \\implies b = \\frac{ {{D_mm}} }{ {{k_ar:4}} } = {{b1_mm:1}}\\text{ mm}$, $a = ({{AR:1}})({{b1_mm:1}}) = {{a1_mm:1}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "b",
+                  "value": "b1_mm",
+                  "unit": "mm",
+                  "dp": 1
+                },
+                {
+                  "label": "a",
+                  "value": "a1_mm",
+                  "unit": "mm",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "For part (b), compute both the Huebscher equivalent diameter $D_e$ and hydraulic diameter $D_h$ (in m).",
+              "hint": "$D_e = 1.30(ab)^{0.625}/(a+b)^{0.25}$ and $D_h = 2ab/(a+b)$.",
+              "work": "$D_e = 1.30\\frac{(({{a2:2}})({{b2:2}}))^{0.625}}{({{a2:2}} + {{b2:2}})^{0.25}} = {{De2:3}}\\text{ m}$, $D_h = \\frac{2({{a2:2}})({{b2:2}})}{ {{a2:2}} + {{b2:2}} } = {{Dh2:3}}\\text{ m}$",
+              "answers": [
+                {
+                  "label": "De",
+                  "value": "De2",
+                  "unit": "m",
+                  "dp": 3
+                },
+                {
+                  "label": "Dh",
+                  "value": "Dh2",
+                  "unit": "m",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "AD1P3",
+          "type": "numeric",
+          "vars": {
+            "C1": {
+              "min": 14,
+              "max": 24,
+              "step": 2
+            },
+            "C2": {
+              "min": 4,
+              "max": 10,
+              "step": 1
+            },
+            "Kgrad": {
+              "pick": [
+                0.22,
+                0.28,
+                0.35,
+                0.45,
+                0.55
+              ]
+            },
+            "D1": {
+              "pick": [
+                0.2,
+                0.25,
+                0.3
+              ]
+            },
+            "D2": {
+              "pick": [
+                0.4,
+                0.45,
+                0.5,
+                0.6
+              ]
+            },
+            "dPs": {
+              "min": 30,
+              "max": 80,
+              "step": 5
+            }
+          },
+          "calc": {
+            "rho": "1.2",
+            "pV1": "0.5 * rho * C1^2",
+            "pV2": "0.5 * rho * C2^2",
+            "dpL_grad": "Kgrad * (pV1 - pV2)",
+            "SR_grad": "(pV1 - pV2) - dpL_grad",
+            "dpL_abr": "0.5 * rho * (C1 - C2)^2",
+            "SR_abr": "(pV1 - pV2) - dpL_abr",
+            "rho_b": "1.2041",
+            "ratio": "(D1 / D2)^2",
+            "C1_b": "sqrt(dPs / (rho_b * ratio * (1 - ratio)))",
+            "Qv_b": "(pi * D1^2 / 4) * C1_b"
+          },
+          "ensure": [
+            "C1 - C2 >= 6",
+            "D2 > D1 + 0.1",
+            "SR_grad > 20",
+            "SR_abr > 15",
+            "Qv_b > 0.2",
+            "Qv_b < 5"
+          ],
+          "stem": "(a) Standard air ($\\rho = 1.2\\text{ kg/m}^3$) decelerates from $C_1 = {{C1}}\\text{ m/s}$ to $C_2 = {{C2}}\\text{ m/s}$ inside an enlargement. Compare a gradual enlargement with $\\Delta p_L = {{Kgrad:2}}(p_{V1} - p_{V2})$ against an abrupt (Borda-Carnot) enlargement. (b) In a separate sudden enlargement from $D_1 = {{D1:2}}\\text{ m}$ to $D_2 = {{D2:2}}\\text{ m}$ carrying air at $\\rho = 1.2041\\text{ kg/m}^3$, static pressure rises by $p_{S2} - p_{S1} = {{dPs}}\\text{ Pa}$.",
+          "parts": [
+            {
+              "ask": "For part (a), find the gradual-enlargement static regain $\\text{SR}_{\\text{grad}}$ and the abrupt-enlargement static regain $\\text{SR}_{\\text{abr}}$ (in Pa).",
+              "hint": "Compute $p_{V1} = 0.6 C_1^2$, $p_{V2} = 0.6 C_2^2$. Subtract $\\Delta p_{L,\\text{grad}} = K_{\\text{grad}}(p_{V1}-p_{V2})$ and $\\Delta p_{L,\\text{abr}} = 0.5\\rho(C_1 - C_2)^2$ from $(p_{V1} - p_{V2})$.",
+              "work": "$p_{V1} = {{pV1:1}}\\text{ Pa}$, $p_{V2} = {{pV2:1}}\\text{ Pa}$. $\\text{SR}_{\\text{grad}} = ({{pV1:1}} - {{pV2:1}}) - {{dpL_grad:2}} = {{SR_grad:2}}\\text{ Pa}$; $\\text{SR}_{\\text{abr}} = ({{pV1:1}} - {{pV2:1}}) - {{dpL_abr:2}} = {{SR_abr:2}}\\text{ Pa}$",
+              "answers": [
+                {
+                  "label": "SR_grad",
+                  "value": "SR_grad",
+                  "unit": "Pa",
+                  "dp": 2
+                },
+                {
+                  "label": "SR_abr",
+                  "value": "SR_abr",
+                  "unit": "Pa",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "For part (b), find the volumetric airflow rate $\\dot{Q}_v$ (in $\\text{m}^3/\\text{s}$).",
+              "hint": "Use momentum static regain $p_{S2} - p_{S1} = \\rho C_1^2 (A_1/A_2)(1 - A_1/A_2)$, solve for $C_1$, then $\\dot{Q}_v = A_1 C_1$.",
+              "work": "$A_1/A_2 = ({{D1:2}}/{{D2:2}})^2 = {{ratio:4}}$, $C_1 = \\sqrt{\\frac{ {{dPs}} }{1.2041({{ratio:4}})(1-{{ratio:4}})}} = {{C1_b:2}}\\text{ m/s}$, $\\dot{Q}_v = \\frac{\\pi({{D1:2}})^2}{4}({{C1_b:2}}) = {{Qv_b:3}}\\text{ m}^3/\\text{s}$",
+              "answers": [
+                {
+                  "label": "Qv",
+                  "value": "Qv_b",
+                  "unit": "m^3/s",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "AD1P4",
+          "type": "numeric",
+          "vars": {
+            "h_m": {
+              "pick": [
+                0.25,
+                0.3,
+                0.35,
+                0.4
+              ]
+            },
+            "w_m": {
+              "pick": [
+                0.5,
+                0.6,
+                0.7,
+                0.8
+              ]
+            },
+            "Qu": {
+              "min": 2.0,
+              "max": 4.2,
+              "step": 0.2
+            },
+            "frac_b": {
+              "pick": [
+                0.35,
+                0.4,
+                0.45,
+                0.5,
+                0.55
+              ]
+            },
+            "pSu": {
+              "min": 180,
+              "max": 360,
+              "step": 20
+            }
+          },
+          "calc": {
+            "rho": "1.2041",
+            "Am": "h_m * w_m",
+            "Qb": "round(Qu * frac_b, 2)",
+            "Qd": "Qu - Qb",
+            "Vu": "Qu / Am",
+            "Vd": "Qd / Am",
+            "pVu": "0.5 * rho * Vu^2",
+            "pVd": "0.5 * rho * Vd^2",
+            "dp_loss": "0.4 * (1 - Vd / Vu)^2 * pVd",
+            "pSd": "pSu + (pVu - pVd) - dp_loss"
+          },
+          "ensure": [
+            "Vu >= 8",
+            "Vu <= 22",
+            "Vd >= 4",
+            "Qb > 0.5",
+            "Qd > 0.5"
+          ],
+          "stem": "A branch take-off leaves a constant-section ${{h_m:2}}\\text{ m} \\times {{w_m:2}}\\text{ m}$ main duct carrying $20{}^\\circ\\text{C}$ air ($\\rho = 1.2041\\text{ kg/m}^3$). Upstream flow is $\\dot{Q}_u = {{Qu:2}}\\text{ m}^3/\\text{s}$ at static pressure $p_{Su} = {{pSu}}\\text{ Pa}$ gauge, and the branch draws $\\dot{Q}_b = {{Qb:2}}\\text{ m}^3/\\text{s}$. Use the Stoecker-Jones straight-through loss correlation $\\Delta p_{\\text{loss}} = 0.4(1 - V_d/V_u)^2 p_{Vd}$.",
+          "parts": [
+            {
+              "ask": "Find the downstream main-duct velocity $V_d$ (in m/s) and straight-through dynamic loss $\\Delta p_{\\text{loss}}$ (in Pa).",
+              "hint": "$\\dot{Q}_d = \\dot{Q}_u - \\dot{Q}_b$, $V = \\dot{Q}/A$, and $p_{Vd} = 0.5\\rho V_d^2$.",
+              "work": "$A = {{Am:3}}\\text{ m}^2$, $V_u = {{Vu:2}}\\text{ m/s}$, $V_d = \\frac{ {{Qd:2}} }{ {{Am:3}} } = {{Vd:2}}\\text{ m/s}$, $p_{Vd} = {{pVd:2}}\\text{ Pa}$, $\\Delta p_{\\text{loss}} = 0.4(1 - {{Vd:2}}/{{Vu:2}})^2({{pVd:2}}) = {{dp_loss:2}}\\text{ Pa}$",
+              "answers": [
+                {
+                  "label": "Vd",
+                  "value": "Vd",
+                  "unit": "m/s",
+                  "dp": 2
+                },
+                {
+                  "label": "dp_loss",
+                  "value": "dp_loss",
+                  "unit": "Pa",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the downstream main-duct static pressure $p_{Sd}$ (in Pa gauge).",
+              "hint": "Apply Bernoulli with loss: $p_{Sd} = p_{Su} + (p_{Vu} - p_{Vd}) - \\Delta p_{\\text{loss}}$.",
+              "work": "$p_{Sd} = {{pSu}} + ({{pVu:2}} - {{pVd:2}}) - {{dp_loss:2}} = {{pSd:2}}\\text{ Pa}$",
+              "answers": [
+                {
+                  "label": "pSd",
+                  "value": "pSd",
+                  "unit": "Pa",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "AD1P5",
+          "type": "numeric",
+          "vars": {
+            "Qv": {
+              "min": 8.0,
+              "max": 14.0,
+              "step": 0.5
+            },
+            "D1": {
+              "pick": [
+                0.8,
+                0.85,
+                0.9,
+                0.95
+              ]
+            },
+            "L1": {
+              "min": 12,
+              "max": 24,
+              "step": 3
+            },
+            "fF1": {
+              "pick": [
+                0.0035,
+                0.004,
+                0.0045
+              ]
+            },
+            "dp_app": {
+              "min": 12,
+              "max": 22,
+              "step": 2
+            },
+            "w3": {
+              "pick": [
+                0.8,
+                0.85,
+                0.9
+              ]
+            },
+            "h3": {
+              "pick": [
+                0.65,
+                0.7,
+                0.75
+              ]
+            },
+            "D4": {
+              "pick": [
+                0.95,
+                1.0,
+                1.05,
+                1.1
+              ]
+            },
+            "L4": {
+              "min": 45,
+              "max": 75,
+              "step": 5
+            },
+            "fF4": {
+              "pick": [
+                0.003,
+                0.0035,
+                0.004
+              ]
+            }
+          },
+          "calc": {
+            "A1": "pi * D1^2 / 4",
+            "C1": "Qv / A1",
+            "pV1": "(C1 / 4.04)^2",
+            "A3": "w3 * h3",
+            "C3": "Qv / A3",
+            "pV3": "(C3 / 4.04)^2",
+            "A4": "pi * D4^2 / 4",
+            "C4": "Qv / A4",
+            "pV4": "(C4 / 4.04)^2",
+            "dp_ent": "0.5 * pV1",
+            "dp_f1": "4 * fF1 * (L1 / D1) * pV1",
+            "dp_diff": "(1 / 3) * (pV3 - pV4)",
+            "dp_f4": "4 * fF4 * (L4 / D4) * pV4",
+            "sum_dpL": "dp_ent + dp_f1 + dp_app + dp_diff + dp_f4",
+            "FTP": "sum_dpL + pV4",
+            "FSP": "FTP - pV3",
+            "pT2": "-(dp_ent + dp_f1 + dp_app)",
+            "pS2": "pT2 - pV1",
+            "pT3": "pT2 + FTP",
+            "pS3": "pT3 - pV3"
+          },
+          "ensure": [
+            "pV3 > pV4 + 1.5",
+            "C1 > 10",
+            "C1 < 25",
+            "pS3 > 1.0",
+            "pS2 < -15"
+          ],
+          "stem": "A centrifugal fan with a ${{w3:2}}\\text{ m} \\times {{h3:2}}\\text{ m}$ outlet moves $\\dot{Q}_v = {{Qv:1}}\\text{ m}^3/\\text{s}$ of standard air ($p_V = (C/4.04)^2\\text{ mm H}_2\\text{O}$). The circular inlet duct has $D_1 = {{D1:2}}\\text{ m}$, $L_1 = {{L1}}\\text{ m}$, Fanning factor $f_{F1} = {{fF1:4}}$, entry loss $0.5\\,p_{V1}$, and filter/coil drop $\\Delta p_{\\text{app}} = {{dp_app}}\\text{ mm H}_2\\text{O}$. A discharge diffuser with loss $\\frac{1}{3}(p_{V3} - p_{V4})$ feeds a circular outlet duct ($D_4 = {{D4:2}}\\text{ m}$, $L_4 = {{L4}}\\text{ m}$, Fanning factor $f_{F4} = {{fF4:4}}$) discharging freely to atmosphere.",
+          "parts": [
+            {
+              "ask": "Find the Fan Total Pressure (FTP) and Fan Static Pressure (FSP) in $\\text{mm H}_2\\text{O}$.",
+              "hint": "Use Fanning friction $\\Delta p_f = 4 f_F (L/D) p_V$, add all losses plus exit $p_{V4}$ for FTP, then $\\text{FSP} = \\text{FTP} - p_{V3}$.",
+              "work": "$p_{V1} = {{pV1:2}}$, $p_{V3} = {{pV3:2}}$, $p_{V4} = {{pV4:2}}\\text{ mm H}_2\\text{O}$. $\\sum\\Delta p_L = {{dp_ent:2}} + {{dp_f1:2}} + {{dp_app}} + {{dp_diff:2}} + {{dp_f4:2}} = {{sum_dpL:2}}\\text{ mm H}_2\\text{O}$. $\\text{FTP} = {{sum_dpL:2}} + {{pV4:2}} = {{FTP:2}}\\text{ mm H}_2\\text{O}$, $\\text{FSP} = {{FTP:2}} - {{pV3:2}} = {{FSP:2}}\\text{ mm H}_2\\text{O}$",
+              "answers": [
+                {
+                  "label": "FTP",
+                  "value": "FTP",
+                  "unit": "mm H2O",
+                  "dp": 2
+                },
+                {
+                  "label": "FSP",
+                  "value": "FSP",
+                  "unit": "mm H2O",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the static pressure at the fan inlet $p_{S2}$ (include the negative sign for vacuum) and at the fan outlet $p_{S3}$ in $\\text{mm H}_2\\text{O}$.",
+              "hint": "$p_{T2} = -(\\Delta p_{\\text{entry}} + \\Delta p_{f1} + \\Delta p_{\\text{app}})$, $p_{S2} = p_{T2} - p_{V1}$; $p_{T3} = p_{T2} + \\text{FTP}$, $p_{S3} = p_{T3} - p_{V3}$.",
+              "work": "$p_{T2} = {{pT2:2}}\\text{ mm H}_2\\text{O}$, $p_{S2} = {{pT2:2}} - {{pV1:2}} = {{pS2:2}}\\text{ mm H}_2\\text{O}$; $p_{S3} = {{pT3:2}} - {{pV3:2}} = {{pS3:2}}\\text{ mm H}_2\\text{O}$",
+              "answers": [
+                {
+                  "label": "pS2",
+                  "value": "pS2",
+                  "unit": "mm H2O",
+                  "dp": 2,
+                  "neg": true
+                },
+                {
+                  "label": "pS3",
+                  "value": "pS3",
+                  "unit": "mm H2O",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "AD1P6",
+          "type": "numeric",
+          "vars": {
+            "w_g": {
+              "pick": [
+                0.25,
+                0.3,
+                0.35,
+                0.4
+              ]
+            },
+            "h_g": {
+              "pick": [
+                0.4,
+                0.5,
+                0.6,
+                0.7
+              ]
+            },
+            "Rfa": {
+              "pick": [
+                0.8,
+                0.85,
+                0.9
+              ]
+            },
+            "Cd": {
+              "pick": [
+                0.75,
+                0.8,
+                0.85
+              ]
+            },
+            "Kp": {
+              "pick": [
+                4.4,
+                4.7,
+                5.0,
+                5.3
+              ]
+            },
+            "L": {
+              "min": 10,
+              "max": 20,
+              "step": 1
+            }
+          },
+          "calc": {
+            "Cx": "0.25",
+            "Ac": "w_g * h_g",
+            "A0": "Ac * Rfa * Cd",
+            "C0": "Cx * L / (Kp * sqrt(A0))",
+            "Cc": "C0 * Rfa * Cd",
+            "Qv": "Cc * Ac",
+            "R_ent": "2 * C0 / Cx"
+          },
+          "ensure": [
+            "Cc >= 0.8",
+            "Cc <= 4.5",
+            "R_ent >= 8",
+            "R_ent <= 40"
+          ],
+          "stem": "A high-sidewall supply grille has a core size of ${{w_g:2}}\\text{ m} \\times {{h_g:2}}\\text{ m}$, free-area ratio $R_{fa} = {{Rfa:2}}$, discharge coefficient $C_d = {{Cd:2}}$, and throw constant $K' = {{Kp:1}}$. It must achieve a throw of $L = {{L}}\\text{ m}$ at standard terminal velocity $C_x = 0.25\\text{ m/s}$.",
+          "parts": [
+            {
+              "ask": "Find the required grille core velocity $C_c$ (in m/s) and volumetric airflow $\\dot{Q}_v$ (in $\\text{m}^3/\\text{s}$).",
+              "hint": "Find $A_0 = A_c R_{fa} C_d$, solve $C_x/C_0 = K'\\sqrt{A_0}/L$ for $C_0$, then $C_c = C_0 R_{fa} C_d$ and $\\dot{Q}_v = C_c A_c$.",
+              "work": "$A_c = {{Ac:3}}\\text{ m}^2$, $A_0 = {{A0:4}}\\text{ m}^2$, $C_0 = \\frac{0.25({{L}})}{ {{Kp:1}}\\sqrt{ {{A0:4}} }} = {{C0:3}}\\text{ m/s}$, $C_c = {{C0:3}}({{Rfa:2}})({{Cd:2}}) = {{Cc:3}}\\text{ m/s}$, $\\dot{Q}_v = {{Cc:3}}({{Ac:3}}) = {{Qv:4}}\\text{ m}^3/\\text{s}$",
+              "answers": [
+                {
+                  "label": "Cc",
+                  "value": "Cc",
+                  "unit": "m/s",
+                  "dp": 2
+                },
+                {
+                  "label": "Qv",
+                  "value": "Qv",
+                  "unit": "m^3/s",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the circular-jet entrainment ratio $R$ at the end of the throw.",
+              "hint": "For a circular jet, $R = 2 C_0 / C_x$.",
+              "work": "$R = \\frac{2({{C0:3}})}{0.25} = {{R_ent:1}}$",
+              "answers": [
+                {
+                  "label": "R",
+                  "value": "R_ent",
+                  "unit": "",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "AD1P7",
+          "type": "numeric",
+          "vars": {
+            "Q_des": {
+              "pick": [
+                2.5,
+                3.0,
+                3.5,
+                4.0
+              ]
+            },
+            "dp_des": {
+              "min": 400,
+              "max": 680,
+              "step": 20
+            },
+            "P0": {
+              "min": 560,
+              "max": 840,
+              "step": 20
+            },
+            "B0": {
+              "pick": [
+                12,
+                15,
+                18,
+                20
+              ]
+            },
+            "N1": {
+              "pick": [
+                800,
+                900,
+                1000,
+                1100,
+                1200
+              ]
+            },
+            "eta_pct": {
+              "pick": [
+                68,
+                70,
+                72,
+                75,
+                78
+              ]
+            },
+            "scale_pct": {
+              "pick": [
+                110,
+                115,
+                120,
+                125
+              ]
+            }
+          },
+          "calc": {
+            "K_sys": "dp_des / (Q_des^2)",
+            "Q1": "sqrt(P0 / (K_sys + B0))",
+            "pT1": "K_sys * Q1^2",
+            "BP1": "Q1 * pT1 / ((eta_pct / 100) * 1000)",
+            "Q2": "round(Q1 * (scale_pct / 100), 2)",
+            "N2": "N1 * (Q2 / Q1)",
+            "BP2": "BP1 * (N2 / N1)^3"
+          },
+          "ensure": [
+            "P0 > dp_des + 40",
+            "Q1 > 1.5",
+            "Q1 < 5.5",
+            "BP1 > 0.5",
+            "BP2 > BP1 + 0.3"
+          ],
+          "stem": "A duct system has a total pressure loss of ${{dp_des}}\\text{ Pa}$ at $\\dot{Q}_{\\text{des}} = {{Q_des:1}}\\text{ m}^3/\\text{s}$. It is connected to a fan running at $N_1 = {{N1}}\\text{ rpm}$ with total pressure curve $p_{T,\\text{fan}} = {{P0}} - {{B0}}\\,\\dot{Q}_v^2$ (in Pa, $\\dot{Q}_v$ in $\\text{m}^3/\\text{s}$) and total efficiency $\\eta = {{eta_pct}}\\%$.",
+          "parts": [
+            {
+              "ask": "Find the baseline operating airflow $\\dot{Q}_1$ (in $\\text{m}^3/\\text{s}$) and fan brake power $\\text{BP}_1$ (in kW).",
+              "hint": "Compute $K = \\Delta p_{\\text{des}}/\\dot{Q}_{\\text{des}}^2$, equate $p_{T,\\text{fan}} = K\\dot{Q}_1^2$, then $\\text{BP}_1 = \\dot{Q}_1 p_{T1}/(1000\\eta)$.",
+              "work": "$K = \\frac{ {{dp_des}} }{({{Q_des:1}})^2} = {{K_sys:2}}\\text{ Pa}/(\\text{m}^3/\\text{s})^2$, $\\dot{Q}_1 = \\sqrt{\\frac{ {{P0}} }{ {{K_sys:2}} + {{B0}} }} = {{Q1:3}}\\text{ m}^3/\\text{s}$, $p_{T1} = {{pT1:1}}\\text{ Pa}$, $\\text{BP}_1 = \\frac{({{Q1:3}})({{pT1:1}})}{1000({{eta_pct}}/100)} = {{BP1:2}}\\text{ kW}$",
+              "answers": [
+                {
+                  "label": "Q1",
+                  "value": "Q1",
+                  "unit": "m^3/s",
+                  "dp": 2
+                },
+                {
+                  "label": "BP1",
+                  "value": "BP1",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the required fan speed $N_2$ (in rpm) and new brake power $\\text{BP}_2$ (in kW) to raise airflow to $\\dot{Q}_2 = {{Q2:2}}\\text{ m}^3/\\text{s}$ along the same system curve.",
+              "hint": "Apply fan affinity laws: $N_2/N_1 = \\dot{Q}_2/\\dot{Q}_1$ and $\\text{BP}_2/\\text{BP}_1 = (N_2/N_1)^3$.",
+              "work": "$N_2 = {{N1}}\\left(\\frac{ {{Q2:2}} }{ {{Q1:3}} }\\right) = {{N2:1}}\\text{ rpm}$, $\\text{BP}_2 = {{BP1:3}}\\left(\\frac{ {{N2:1}} }{ {{N1}} }\\right)^3 = {{BP2:2}}\\text{ kW}$",
+              "answers": [
+                {
+                  "label": "N2",
+                  "value": "N2",
+                  "unit": "rpm",
+                  "dp": 1
+                },
+                {
+                  "label": "BP2",
+                  "value": "BP2",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "AD1P8",
+          "type": "numeric",
+          "vars": {
+            "Vx": {
+              "pick": [
+                0.5,
+                0.6,
+                0.75,
+                0.9,
+                1.0
+              ]
+            },
+            "x_m": {
+              "pick": [
+                0.25,
+                0.3,
+                0.35,
+                0.4,
+                0.45
+              ]
+            },
+            "A_hood": {
+              "pick": [
+                0.08,
+                0.1,
+                0.12,
+                0.15
+              ]
+            },
+            "Fh": {
+              "min": 0.15,
+              "max": 0.65,
+              "step": 0.05
+            },
+            "Vd": {
+              "min": 18,
+              "max": 23,
+              "step": 1
+            },
+            "SP_calc": {
+              "min": 420,
+              "max": 580,
+              "step": 20
+            },
+            "SP_add": {
+              "min": 40,
+              "max": 100,
+              "step": 10
+            }
+          },
+          "calc": {
+            "Q_unf": "Vx * (10 * x_m^2 + A_hood)",
+            "Q_fl": "0.75 * Q_unf",
+            "VP_d": "0.6 * Vd^2",
+            "SP_h": "VP_d * (1 + Fh)",
+            "Ce": "1 / sqrt(1 + Fh)",
+            "SP_gov": "SP_calc + SP_add",
+            "mismatch": "(SP_gov - SP_calc) / SP_gov",
+            "Q_new": "Q_fl * sqrt(SP_gov / SP_calc)"
+          },
+          "ensure": [
+            "mismatch >= 0.06",
+            "mismatch <= 0.19",
+            "Q_fl > 0.2",
+            "Q_fl < 3.0"
+          ],
+          "stem": "A grinding station needs capture velocity $V_x = {{Vx:2}}\\text{ m/s}$ at distance $x = {{x_m:2}}\\text{ m}$ in front of a capturing hood of face area $A = {{A_hood:2}}\\text{ m}^2$. A flanged tapered hood ($F_h = {{Fh:2}}$) is selected and connected to a branch duct carrying standard air ($\\rho = 1.2\\text{ kg/m}^3$) at $V_d = {{Vd}}\\text{ m/s}$. At the main junction, the governing branch static pressure is $SP_{\\text{gov}} = {{SP_gov}}\\text{ Pa}$ while this branch calculates $SP_{\\text{calc}} = {{SP_calc}}\\text{ Pa}$.",
+          "parts": [
+            {
+              "ask": "Find the required flanged-hood exhaust airflow $\\dot{Q}_{\\text{flanged}}$ (in $\\text{m}^3/\\text{s}$).",
+              "hint": "DallaValle flanged equation: $\\dot{Q}_{\\text{flanged}} = 0.75 V_x(10 x^2 + A)$.",
+              "work": "$\\dot{Q}_{\\text{unflanged}} = {{Vx:2}}[10({{x_m:2}})^2 + {{A_hood:2}}] = {{Q_unf:3}}\\text{ m}^3/\\text{s}$; $\\dot{Q}_{\\text{flanged}} = 0.75({{Q_unf:3}}) = {{Q_fl:3}}\\text{ m}^3/\\text{s}$",
+              "answers": [
+                {
+                  "label": "Q_flanged",
+                  "value": "Q_fl",
+                  "unit": "m^3/s",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the hood static pressure magnitude $SP_h$ (in Pa) and coefficient of entry $C_e$.",
+              "hint": "$VP_d = 0.6 V_d^2$, $SP_h = VP_d(1 + F_h)$, and $C_e = 1/\\sqrt{1 + F_h}$.",
+              "work": "$VP_d = 0.6({{Vd}})^2 = {{VP_d:1}}\\text{ Pa}$, $SP_h = {{VP_d:1}}(1 + {{Fh:2}}) = {{SP_h:1}}\\text{ Pa}$, $C_e = 1/\\sqrt{1 + {{Fh:2}} } = {{Ce:3}}$",
+              "answers": [
+                {
+                  "label": "SP_h",
+                  "value": "SP_h",
+                  "unit": "Pa",
+                  "dp": 1
+                },
+                {
+                  "label": "C_e",
+                  "value": "Ce",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Since the static-pressure mismatch lies between $5\\%$ and $20\\%$, find the rebalanced branch airflow $\\dot{Q}_{\\text{new}}$ (in $\\text{m}^3/\\text{s}$).",
+              "hint": "Scale flow by $\\dot{Q}_{\\text{new}} = \\dot{Q}_{\\text{flanged}}\\sqrt{SP_{\\text{gov}} / SP_{\\text{calc}} }$.",
+              "work": "$\\dot{Q}_{\\text{new}} = {{Q_fl:3}}\\sqrt{\\frac{ {{SP_gov}} }{ {{SP_calc}} }} = {{Q_new:3}}\\text{ m}^3/\\text{s}$",
+              "answers": [
+                {
+                  "label": "Q_new",
+                  "value": "Q_new",
+                  "unit": "m^3/s",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "AD1T1",
+          "type": "recall",
+          "ask": "Static pressure ($p_S$), velocity pressure ($p_V$), and total pressure ($p_T$) in a duct",
+          "reveal": "$p_S$ acts perpendicular to duct walls (positive on discharge, negative on suction); $p_V = \\frac{1}{2}\\rho C^2$ acts in the flow direction and is always positive; $p_T = p_S + p_V$ is total mechanical energy per unit volume."
+        },
+        {
+          "id": "AD1T2",
+          "type": "recall",
+          "ask": "Pitot-static tube",
+          "reveal": "A dual-tap probe that reads total pressure ($p_T$) at the nose tap, static pressure ($p_S$) at the side taps, and velocity pressure ($p_V = p_T - p_S$) across the differential."
+        },
+        {
+          "id": "AD1T3",
+          "type": "recall",
+          "ask": "Huebscher's equivalent diameter ($D_e$) vs. hydraulic diameter ($D_h$)",
+          "reveal": "$D_e$ is the circular duct diameter giving the same $\\Delta p_f/L$ at the same volumetric flow $\\dot{Q}_v$; $D_h = 4A/P$ matches friction only at equal mean velocity $C$."
+        },
+        {
+          "id": "AD1T4",
+          "type": "recall",
+          "ask": "Static regain (SR) and static regain factor ($R$)",
+          "reveal": "Static regain is the static pressure rise ($p_{S2} - p_{S1}$) when an airstream decelerates in an enlargement or after a branch take-off; $R$ is the fraction of $(p_{V1} - p_{V2})$ recovered as static pressure."
+        },
+        {
+          "id": "AD1T5",
+          "type": "recall",
+          "ask": "Critical path (index run)",
+          "reveal": "The single continuous path from the fan to a terminal outlet having the highest total pressure loss, which governs the required Fan Total Pressure (FTP)."
+        },
+        {
+          "id": "AD1T6",
+          "type": "recall",
+          "ask": "Duct pressure classifications (low, medium, high) and leakage allowance",
+          "reveal": "Low pressure: $C < 600\\text{ mpm}$ ($10\\text{ m/s}$) and $p_S \\le 5\\text{ cm H}_2\\text{O}$; medium: up to $15\\text{ cm H}_2\\text{O}$; high: $C > 600\\text{ mpm}$ or $15$ to $25\\text{ cm H}_2\\text{O}$. Typical supply duct leakage outside conditioned spaces is $5\\%$ to $10\\%$."
+        },
+        {
+          "id": "AD1T7",
+          "type": "recall",
+          "ask": "Occupied zone and Air Diffusion Performance Index (ADPI)",
+          "reveal": "The occupied zone spans from the floor to $1.8\\text{ m}$ ($6\\text{ ft}$) high, targeting $0.15\\text{ m/s}$ ($9.1\\text{ mpm}$) air speed. ADPI is the percentage of occupied-zone test points meeting $-1.7{}^\\circ\\text{C} \\le \\Delta t_{\\text{eff}} \\le +1.1{}^\\circ\\text{C}$ and $C \\le 0.35\\text{ m/s}$ (target $\\ge 80\\%$)."
+        },
+        {
+          "id": "AD1T8",
+          "type": "recall",
+          "ask": "Throw (blow), drop, spread, and Coanda effect",
+          "reveal": "Throw is horizontal distance to $C_x = 0.25\\text{ m/s}$ ($50\\text{ fpm}$), sized near $75\\%$ of room length; drop is cold-jet fall; spread is jet divergence angle; Coanda effect keeps jets discharged within $\\approx 300\\text{ mm}$ of a smooth ceiling attached."
+        },
+        {
+          "id": "AD1T9",
+          "type": "recall",
+          "ask": "Grille vs. register",
+          "reveal": "A grille is a louvered outlet covering with fixed or adjustable vanes for throw and spread; a register is a grille equipped with an integral damper for airflow volume control."
+        },
+        {
+          "id": "AD1T10",
+          "type": "recall",
+          "ask": "ASHRAE supply outlet Groups A through E",
+          "reveal": "Group A: ceiling/high-sidewall horizontal (best for cooling); Group B/C: floor vertical non-spreading/spreading (heating); Group D: low-sidewall horizontal (pools cold air); Group E: ceiling vertical downward (troffers, perforated panels)."
+        },
+        {
+          "id": "AD1T11",
+          "type": "recall",
+          "ask": "HEPA filter, laminar-flow clean room, and System Effect Factor (SEF)",
+          "reveal": "HEPA removes $\\ge 99.97\\%$ of $0.3\\ \\mu\\text{m}$ particles; laminar clean rooms push parallel streamlines at $\\approx 0.45\\text{ m/s}$ ($90\\text{ fpm}$). SEF (AMCA 201) is the unmodeled pressure penalty caused by poor fan inlet/outlet duct connections (elbows or transitions too close to the fan)."
+        },
+        {
+          "id": "AD1T12",
+          "type": "recall",
+          "ask": "Capture velocity ($V_x$), minimum transport velocity, and coefficient of entry ($C_e$)",
+          "reveal": "Capture velocity is the air speed at the farthest contaminant source needed to draw it into a hood; minimum transport velocity is the duct speed preventing dust settling ($18$ to $20\\text{ m/s}$ for average dust); $C_e = \\sqrt{VP_d/SP_h}$ measures hood entry streamlining ($0 < C_e \\le 1$)."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "AD1C1",
+          "type": "recall",
+          "ask": "Why can static pressure rise in the direction of airflow inside a passive duct while total pressure cannot?",
+          "reveal": "Deceleration in a diverging transition or after a branch take-off converts velocity pressure into static pressure (static regain). Total pressure measures total mechanical energy per unit volume, which friction and eddies always dissipate irreversibly into heat unless a fan adds work."
+        },
+        {
+          "id": "AD1C2",
+          "type": "recall",
+          "ask": "What happens to the frictional pressure drop if a $4:1$ rectangular duct is replaced by a round duct of equal hydraulic diameter $D_h$ instead of Huebscher's $D_e$ at the same airflow?",
+          "reveal": "Because $D_h$ is much smaller than $D_e$ and friction scales roughly as $D^{-5}$, using $D_h$ produces roughly $3.6$ times higher frictional pressure drop per meter at the same airflow."
+        },
+        {
+          "id": "AD1C3",
+          "type": "recall",
+          "ask": "Why must you check the magnitude of a given duct friction factor before substituting into $\\Delta p_f$?",
+          "reveal": "Darcy friction factor ($f \\approx 0.015$ to $0.04$) uses $\\Delta p_f = f(L/D)p_V$, whereas Fanning friction factor ($f_F \\approx 0.003$ to $0.008$) uses $\\Delta p_f = 4 f_F(L/D)p_V$. Confusing them shifts the pressure drop by a factor of 4."
+        },
+        {
+          "id": "AD1C4",
+          "type": "recall",
+          "ask": "Compare Equal Friction and Static Regain duct sizing for a long multi-branch commercial trunk in terms of sheet-metal cost and balancing dampers.",
+          "reveal": "Static Regain uses larger downstream ducts (higher sheet-metal first cost) so regain cancels losses and keeps branch static pressures uniform without dampers. Equal Friction uses less metal downstream but leaves high excess pressure in short upstream branches, requiring balancing dampers."
+        },
+        {
+          "id": "AD1C5",
+          "type": "recall",
+          "ask": "How do horizontal spread and throw change when a high-sidewall grille uses $45{}^\\circ$ diverging vanes instead of straight vanes?",
+          "reveal": "Horizontal spread widens from about $19{}^\\circ$ to about $60{}^\\circ$, and throw drops by roughly $50\\%$ because the wider jet entrains room air much faster."
+        },
+        {
+          "id": "AD1C6",
+          "type": "recall",
+          "ask": "If air density drops by $15\\%$ in a fixed duct system driven by a constant-speed fan, how do volumetric airflow, static pressure, and brake power change?",
+          "reveal": "Volumetric airflow $\\dot{Q}_v$ stays unchanged because both the fan curve and duct resistance curve scale linearly with $\\rho$, keeping their intersection at the same $\\dot{Q}_v$. Static pressure, mass flow rate, and brake power all drop by $15\\%$."
+        },
+        {
+          "id": "AD1C7",
+          "type": "recall",
+          "ask": "How much straight duct should be placed on a fan discharge before the first elbow to prevent AMCA System Effect, and why?",
+          "reveal": "Provide at least $2.5$ to $3$ equivalent duct diameters of straight duct so the asymmetric discharge velocity profile can equalize before turning; an elbow mounted directly on the fan outlet degrades fan performance and cuts delivered airflow."
+        },
+        {
+          "id": "AD1C8",
+          "type": "recall",
+          "ask": "In DallaValle's capturing hood equation, what happens to capture velocity if a worker moves an unflanged hood twice as far from the source, and what does adding a flange do?",
+          "reveal": "Because $\\dot{Q} = V_x(10 x^2 + A)$, doubling distance $x$ quadruples the $10 x^2$ term and drops capture velocity to roughly one-fourth at constant flow. Adding a flange blocks unproductive rear suction and cuts required exhaust airflow by $25\\%$."
+        },
+        {
+          "id": "AD1C9",
+          "type": "recall",
+          "ask": "Why should an industrial dust collector (cyclone or baghouse) sit upstream of the exhauster fan rather than downstream?",
+          "reveal": "Upstream placement puts the fan on the clean-air side (preventing abrasive wear and buildup on impeller blades) and keeps all contaminated ducts under negative gauge pressure so any seam leak pulls room air inward instead of blowing toxic dust outward."
+        },
+        {
+          "id": "AD1C10",
+          "type": "recall",
+          "ask": "When are blast gates prohibited in industrial exhaust balancing, and why is dedicated make-up air mandatory?",
+          "reveal": "Blast gates are prohibited for explosive dusts, sticky mists, or heavy abrasives (use static-pressure duct resizing instead) because gates catch debris and erode. Dedicated make-up air is mandatory because unreplaced exhaust creates negative building pressure that starves hoods, slams doors, and causes boiler or heater backdrafting."
+        }
+      ]
+    }
+  ]
+}

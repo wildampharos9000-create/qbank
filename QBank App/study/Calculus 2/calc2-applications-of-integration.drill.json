@@ -1,0 +1,684 @@
+{
+  "id": "calc2-applications-of-integration",
+  "title": "Applications of Integration",
+  "lesson": "Applications of Integration",
+  "subject": "Calculus 2",
+  "reviewer": "Applications of Integration - Reviewer",
+  "solvingGuide": "## Spot it\n- Area between curves, volume of revolution (about coordinate or shifted axes), known cross-sections, arc length, surface area of revolution, work (springs, pumping tanks, cables), hydrostatic fluid force, centroids, Pappus-Guldinus (including oblique lines), or moments of inertia.\n\n## 3-Minute Steps\n1. **Plane areas:** Solve intersections first; pick $dx$ if top/bottom curves stay fixed, or $dy$ if right/left curves stay fixed. Split at zeros for total geometric area.\n2. **Volumes of revolution:** Strip perpendicular to axis uses Disk/Washer ($\\pi\\int(R^2-r^2)\\,du$); strip parallel to axis uses Cylindrical Shell ($2\\pi\\int r\\,h\\,du$). For shifted axes ($x=k$ or $y=k$), always write radius as `(larger coord) - (smaller coord)`.\n3. **Arc length & surface area:** Form $ds = \\sqrt{1+(y')^2}\\,dx$ (or in $dy$ if $y'$ blows up). Integrate $\\int ds$ for arc length and $2\\pi\\int r\\,ds$ for surface area.\n4. **Work:** For springs, subtract $L_0$ first ($x = L - L_0$) and use $W = \\frac{1}{2}k(x_2^2 - x_1^2)$. For standard full tanks, use $W = \\gamma V \\bar{d}$; for partial fills, integrate $\\gamma\\pi\\int x^2(y_{\\text{out}}-y)\\,dy$. For cables, integrate $\\int(P + w L(y))\\,dy$ over the actual wound segment.\n5. **Hydrostatic force:** Use $F = \\gamma \\bar{h} A$ directly for rectangles, triangles, circles, and parabolas; otherwise integrate $\\gamma\\int h(y)w(y)\\,dy$.\n6. **Pappus & moments of inertia:** For oblique axis $Ax+By+C=0$, compute $d = |A\\bar{x}+B\\bar{y}+C|/\\sqrt{A^2+B^2}$ and $V = 2\\pi d A$. Always shift inertia from the centroidal axis ($I = \\bar{I} + Ad^2$).\n\n## Traps\n- Integrating signed area instead of splitting at $x$-axis crossings ($\\sin x$ on $[0,2\\pi]$ gives $4$, not $0$).\n- Writing $\\pi(R-r)^2$ instead of $\\pi(R^2-r^2)$ in washers, or dropping $\\sqrt{1+(y')^2}$ in surface area.\n- Plugging total spring length $L$ instead of stretch $x = L - L_0$, or computing $(x_2 - x_1)^2$ instead of $x_2^2 - x_1^2$.\n- Using $\\gamma_w = 9.81\\text{ kg/m}^3$ instead of $9.81\\text{ kN/m}^3$, or measuring hydrostatic depth $\\bar{h}$ from the tank bottom instead of the free surface.\n- Applying the Parallel-Axis Theorem from a non-centroidal axis, or using $y_c^2\\,dA$ instead of $\\frac{1}{3}y^3\\,dx$ on a vertical strip for $I_x$.\n\n## Sanity check\n- Plane area integrand must stay $\\ge 0$; arc length must exceed the straight chord; pumping work must lie between $(\\text{weight})(\\text{min lift})$ and $(\\text{weight})(\\text{max lift})$; any non-centroidal $I$ must exceed $\\bar{I}$ and $k = \\sqrt{I/A}$ must sit inside the shape's dimensions.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "AOI1F1",
+          "type": "recall",
+          "ask": "Plane area between two curves using vertical ($dx$) and horizontal ($dy$) differential strips",
+          "reveal": "Vertical strip: $$A = \\int_a^b (y_U - y_L)\\,dx$$ Horizontal strip: $$A = \\int_c^d (x_R - x_L)\\,dy$$ where $y_U \\ge y_L$ and $x_R \\ge x_L$ across the interval (sq. units)."
+        },
+        {
+          "id": "AOI1F2",
+          "type": "recall",
+          "ask": "Disk and Washer (Circular Ring) volume formulas for a strip perpendicular to the axis of revolution",
+          "reveal": "Disk: $$V = \\pi \\int_a^b [R(u)]^2\\,du$$ Washer: $$V = \\pi \\int_a^b \\left([R(u)]^2 - [r(u)]^2\\right) du$$ where $R(u)$ and $r(u)$ are the outer and inner perpendicular distances from the axis of revolution (cu. units)."
+        },
+        {
+          "id": "AOI1F3",
+          "type": "recall",
+          "ask": "Cylindrical Shell volume formula for a strip parallel to the axis of revolution",
+          "reveal": "$$V = 2\\pi \\int_a^b r(u)\\,h(u)\\,du$$ where $r(u) \\ge 0$ is the perpendicular distance from the strip to the axis of revolution and $h(u)$ is the strip length (cu. units)."
+        },
+        {
+          "id": "AOI1F4",
+          "type": "recall",
+          "ask": "Volume of a solid with known cross-sections $A(x)$, plus $A(s)$ for a square, equilateral triangle, and semicircle of chord $s$",
+          "reveal": "$$V = \\int_a^b A(x)\\,dx$$ with $A_{\\text{sq}} = s^2$, $A_{\\text{eq. tri}} = \\dfrac{\\sqrt{3}}{4}s^2$, and $A_{\\text{semi}} = \\dfrac{\\pi}{8}s^2$ (for diameter $s$)."
+        },
+        {
+          "id": "AOI1F5",
+          "type": "recall",
+          "ask": "Arc length of a smooth plane curve in Cartesian coordinates ($dx$ and $dy$ forms)",
+          "reveal": "$$s = \\int_{x_1}^{x_2} \\sqrt{1 + \\left(\\frac{dy}{dx}\\right)^2}\\,dx = \\int_{y_1}^{y_2} \\sqrt{1 + \\left(\\frac{dx}{dy}\\right)^2}\\,dy$$"
+        },
+        {
+          "id": "AOI1F6",
+          "type": "recall",
+          "ask": "Exact closed-form arc length of a symmetric parabolic segment with span $b$ and central rise $a$",
+          "reveal": "$$L = \\frac{C}{2} + \\frac{b^2}{8a}\\ln\\left(\\frac{4a + C}{b}\\right), \\qquad C = \\sqrt{16a^2 + b^2}$$"
+        },
+        {
+          "id": "AOI1F7",
+          "type": "recall",
+          "ask": "Surface area of revolution of a smooth plane arc about an axis",
+          "reveal": "$$S = 2\\pi \\int r\\,ds$$ where $r \\ge 0$ is the perpendicular distance from the curve to the axis ($|y - k|$ about $y = k$, or $|x - k|$ about $x = k$) and $ds = \\sqrt{1 + (y')^2}\\,dx$ or $\\sqrt{1 + (x')^2}\\,dy$."
+        },
+        {
+          "id": "AOI1F8",
+          "type": "recall",
+          "ask": "Work done stretching a Hooke's Law spring from deformation $x_1$ to $x_2$",
+          "reveal": "$$W = \\int_{x_1}^{x_2} kx\\,dx = \\frac{1}{2}k\\left(x_2^2 - x_1^2\\right)$$ where $k$ is the spring modulus ($\\text{N/m}$ or $\\text{lb/in}$) and $x = L - L_0$ is measured from the unstressed natural length $L_0$."
+        },
+        {
+          "id": "AOI1F9",
+          "type": "recall",
+          "ask": "Work done pumping liquid out of a tank (slice integral, centroid shortcut, and full rim-discharge cylinder/cone/hemisphere shortcuts)",
+          "reveal": "$$W = \\gamma \\int_a^b A(y)(y_{\\text{out}} - y)\\,dy = \\gamma V_{\\text{liq}} \\bar{d}$$ Full rim-discharge shortcuts: cylinder $\\frac{1}{2}\\pi\\gamma r^2 h^2$, inverted cone $\\frac{1}{12}\\pi\\gamma r^2 h^2$, hemisphere $\\frac{1}{4}\\pi\\gamma r^4$."
+        },
+        {
+          "id": "AOI1F10",
+          "type": "recall",
+          "ask": "Hydrostatic fluid force on a submerged vertical plane plate (horizontal strip integral and centroid shortcut)",
+          "reveal": "$$F = \\gamma \\int_a^b h(y)\\,w(y)\\,dy = \\gamma\\,\\bar{h}\\,A$$ where $\\gamma$ is liquid specific weight ($9.81\\text{ kN/m}^3$ or $62.4\\text{ lb/ft}^3$ for water), $A$ is plate area, and $\\bar{h}$ is the vertical depth of the centroid below the free surface."
+        },
+        {
+          "id": "AOI1F11",
+          "type": "recall",
+          "ask": "First and Second Theorems of Pappus-Guldinus and the perpendicular distance to an oblique line $Ax + By + C = 0$",
+          "reveal": "First (surface area): $$S = 2\\pi\\bar{r}L$$ Second (volume): $$V = 2\\pi\\bar{r}A$$ Distance from centroid $(x_0, y_0)$ to $Ax + By + C = 0$: $$\\bar{r} = d = \\frac{|Ax_0 + By_0 + C|}{\\sqrt{A^2 + B^2}}$$"
+        },
+        {
+          "id": "AOI1F12",
+          "type": "recall",
+          "ask": "Vertical-strip moments of inertia ($I_x, I_y$ on $0 \\le y \\le y(x)$), Parallel-Axis Theorem, and radius of gyration",
+          "reveal": "Vertical strip touching $x$-axis: $$I_x = \\frac{1}{3}\\int y^3\\,dx, \\qquad I_y = \\int x^2 y\\,dx$$ Parallel-Axis Theorem: $$I = \\bar{I} + A d^2$$ Radius of gyration: $$k = \\sqrt{\\frac{I}{A}}$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "AOI1P1",
+          "type": "numeric",
+          "vars": {
+            "y1": {
+              "min": -3.5,
+              "max": -0.5,
+              "step": 0.5
+            },
+            "y2": {
+              "min": 1.5,
+              "max": 5.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "b": "y1 + y2",
+            "c": "-y1 * y2",
+            "A": "(y2 - y1)^3 / 6"
+          },
+          "ensure": [
+            "b >= 0.5",
+            "c >= 0.75",
+            "A > 1"
+          ],
+          "stem": "Find the plane area bounded by the parabola $x = y^2$ and the line $x = {{b:1}}y + {{c:2}}$ using horizontal ($dy$) strips.",
+          "parts": [
+            {
+              "ask": "Compute the bounded area $A$ in sq. units.",
+              "hint": "Solve $y^2 = by + c$ for the intersection ordinates $y_1$ and $y_2$, then integrate $A = \\int_{y_1}^{y_2} (by + c - y^2)\\,dy = \\frac{(y_2 - y_1)^3}{6}$.",
+              "work": "Intersections: $y^2 - {{b:1}}y - {{c:2}} = 0$ gives $y_1 = {{y1:1}}$ and $y_2 = {{y2:1}}$. With $x_R = {{b:1}}y + {{c:2}}$ and $x_L = y^2$: $A = \\int_{{{y1:1}}}^{{{y2:1}}} ({{b:1}}y + {{c:2}} - y^2)\\,dy = \\frac{({{y2:1}} - ({{y1:1}}))^3}{6} = {{A:2}}\\text{ sq. units}$.",
+              "answers": [
+                {
+                  "label": "A",
+                  "value": "A",
+                  "unit": "sq. units",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "AOI1P2",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "pick": [
+                1,
+                2,
+                3
+              ]
+            },
+            "c": {
+              "pick": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            "b": {
+              "min": 1.5,
+              "max": 4.0,
+              "step": 0.5
+            },
+            "k": {
+              "pick": [
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          },
+          "calc": {
+            "V": "2 * pi * (a * b^4 / 4 + a * k * b^3 / 3 + c * b^2 / 2 + c * k * b)"
+          },
+          "ensure": [
+            "V > 20",
+            "V < 5000"
+          ],
+          "stem": "The region bounded by $y = {{a}}x^2 + {{c}}$ and the $x$-axis from $x = 0$ to $x = {{b:1}}$ is rotated about the vertical line $x = -{{k}}$.",
+          "parts": [
+            {
+              "ask": "Find the volume $V$ generated in cu. units using the Cylindrical Shell method.",
+              "hint": "The region lies to the right of $x = -k$, so shell radius is $r(x) = x - (-k) = x + k$ and $V = 2\\pi \\int_0^b (x + k)(ax^2 + c)\\,dx$.",
+              "work": "$V = 2\\pi \\int_0^{{{b:1}}} (x + {{k}})({{a}}x^2 + {{c}})\\,dx = 2\\pi\\left[\\frac{{{a}}x^4}{4} + \\frac{{{a}}({{k}})x^3}{3} + \\frac{{{c}}x^2}{2} + {{c}}({{k}})x\\right]_0^{{{b:1}}} = {{V:2}}\\text{ cu. units}$.",
+              "answers": [
+                {
+                  "label": "V",
+                  "value": "V",
+                  "unit": "cu. units",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "AOI1P3",
+          "type": "numeric",
+          "vars": {
+            "D": {
+              "min": 10,
+              "max": 24,
+              "step": 2
+            },
+            "h": {
+              "min": 3,
+              "max": 10,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "R": "D / 2",
+            "u_top": "1 + 4 * h^2 / R^2",
+            "S": "(pi * R^4 / (6 * h^2)) * (u_top^1.5 - 1)"
+          },
+          "ensure": [
+            "S > 50",
+            "S < 2000"
+          ],
+          "stem": "A parabolic automobile headlight reflector is ${{D}}\\text{ cm}$ in diameter across its open rim and ${{h:1}}\\text{ cm}$ deep.",
+          "parts": [
+            {
+              "ask": "Find the curved surface area $S$ of the reflector in $\\text{cm}^2$.",
+              "hint": "Place the vertex at $(0,0)$ with $y = \\frac{h}{R^2}x^2$ ($R = D/2$), then revolve about the $y$-axis: $S = 2\\pi \\int_0^R x\\sqrt{1 + (y')^2}\\,dx = \\frac{\\pi R^4}{6h^2}\\left[\\left(1 + \\frac{4h^2}{R^2}\\right)^{3/2} - 1\\right]$.",
+              "work": "Rim radius $R = {{D}}/2 = {{R:1}}\\text{ cm}$. With $y = \\frac{{{h:1}}}{{{R:1}}^2}x^2$ and $u = 1 + \\frac{4({{h:1}})^2}{{{R:1}}^4}x^2$, the upper limit is $u(R) = {{u_top:4}}$. Thus $S = \\frac{\\pi ({{R:1}})^4}{6({{h:1}})^2}({{u_top:4}}^{3/2} - 1) = {{S:2}}\\text{ cm}^2$.",
+              "answers": [
+                {
+                  "label": "S",
+                  "value": "S",
+                  "unit": "cm^2",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "AOI1P4",
+          "type": "numeric",
+          "vars": {
+            "L0": {
+              "pick": [
+                8,
+                10,
+                12,
+                15,
+                20
+              ]
+            },
+            "dxh": {
+              "pick": [
+                2,
+                3,
+                4,
+                5
+              ]
+            },
+            "Fh": {
+              "min": 6,
+              "max": 30,
+              "step": 3
+            },
+            "dx1": {
+              "pick": [
+                2,
+                3,
+                4
+              ]
+            },
+            "dx2": {
+              "pick": [
+                5,
+                6,
+                7,
+                8,
+                9
+              ]
+            }
+          },
+          "calc": {
+            "Lh": "L0 + dxh",
+            "L1": "L0 + dx1",
+            "L2": "L0 + dx2",
+            "k": "Fh / (dxh / 100)",
+            "W": "0.5 * k * ((dx2 / 100)^2 - (dx1 / 100)^2)"
+          },
+          "ensure": [
+            "dx2 > dx1",
+            "W > 0.05"
+          ],
+          "stem": "A spring has a natural length of ${{L0}}\\text{ cm}$. A force of ${{Fh}}\\text{ N}$ holds it stretched at a total length of ${{Lh}}\\text{ cm}$.",
+          "parts": [
+            {
+              "ask": "Find the spring modulus $k$ in $\\text{N/m}$.",
+              "hint": "Subtract the natural length first: $x_{\\text{hold}} = (L_h - L_0)/100$ in meters, then $k = F_h / x_{\\text{hold}}$.",
+              "work": "$x_{\\text{hold}} = ({{Lh}} - {{L0}})/100 = {{dxh}}\\times 10^{-2}\\text{ m}$, so $k = {{Fh}} / ({{dxh}}/100) = {{k:1}}\\text{ N/m}$.",
+              "answers": [
+                {
+                  "label": "k",
+                  "value": "k",
+                  "unit": "N/m",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the work $W$ in $\\text{N}\\cdot\\text{m}$ required to stretch the spring from a total length of ${{L1}}\\text{ cm}$ to ${{L2}}\\text{ cm}$.",
+              "hint": "Convert stretches $x_1 = L_1 - L_0$ and $x_2 = L_2 - L_0$ to meters, then compute $W = \\frac{1}{2}k(x_2^2 - x_1^2)$.",
+              "work": "$x_1 = {{dx1}}\\text{ cm}$, $x_2 = {{dx2}}\\text{ cm}$. $W = \\frac{1}{2}({{k:1}})\\left[({{dx2}}/100)^2 - ({{dx1}}/100)^2\\right] = {{W:3}}\\text{ N}\\cdot\\text{m}$.",
+              "answers": [
+                {
+                  "label": "W",
+                  "value": "W",
+                  "unit": "N*m",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "AOI1P5",
+          "type": "numeric",
+          "vars": {
+            "R": {
+              "min": 1.5,
+              "max": 3.5,
+              "step": 0.5
+            },
+            "H": {
+              "min": 4,
+              "max": 8,
+              "step": 1
+            },
+            "rho": {
+              "pick": [
+                750,
+                800,
+                850,
+                900,
+                1000
+              ]
+            },
+            "ha": {
+              "pick": [
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          },
+          "calc": {
+            "gamma_kN": "rho * 9.81 / 1000",
+            "V": "pi * R^2 * H / 3",
+            "dbar": "H / 4 + ha",
+            "W": "gamma_kN * V * dbar"
+          },
+          "ensure": [
+            "W > 50",
+            "W < 10000"
+          ],
+          "stem": "An inverted conical tank ${{H}}\\text{ m}$ high with a top radius of ${{R:1}}\\text{ m}$ is completely filled with a liquid of density $\\rho = {{rho}}\\text{ kg/m}^3$. All the liquid is pumped to a discharge point ${{ha}}\\text{ m}$ above the top rim ($g = 9.81\\text{ m/s}^2$).",
+          "parts": [
+            {
+              "ask": "Find the total pumping work $W$ in $\\text{kN}\\cdot\\text{m}$.",
+              "hint": "Convert density to specific weight $\\gamma = \\rho g / 1000\\text{ kN/m}^3$. For a full inverted cone, $V = \\frac{1}{3}\\pi R^2 H$ and the centroid sits $H/4$ below the rim, so $\\bar{d} = H/4 + h_{\\text{above}}$ and $W = \\gamma V \\bar{d}$.",
+              "work": "$\\gamma = ({{rho}})(9.81)/1000 = {{gamma_kN:4}}\\text{ kN/m}^3$, $V = \\frac{1}{3}\\pi({{R:1}})^2({{H}}) = {{V:3}}\\text{ m}^3$, $\\bar{d} = {{H}}/4 + {{ha}} = {{dbar:2}}\\text{ m}$. $W = ({{gamma_kN:4}})({{V:3}})({{dbar:2}}) = {{W:2}}\\text{ kN}\\cdot\\text{m}$.",
+              "answers": [
+                {
+                  "label": "W",
+                  "value": "W",
+                  "unit": "kN*m",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "AOI1P6",
+          "type": "numeric",
+          "vars": {
+            "b": {
+              "min": 4,
+              "max": 12,
+              "step": 1
+            },
+            "H": {
+              "min": 2,
+              "max": 6,
+              "step": 0.5
+            },
+            "gamma": {
+              "pick": [
+                45,
+                50,
+                55,
+                62.4,
+                64
+              ]
+            }
+          },
+          "calc": {
+            "A": "2 * b * H / 3",
+            "hbar": "2 * H / 5",
+            "F": "gamma * hbar * A"
+          },
+          "ensure": [
+            "F > 100",
+            "F < 25000"
+          ],
+          "stem": "The vertical end plate of a trough is a parabolic segment ${{b}}\\text{ ft}$ wide across its flat top and ${{H:1}}\\text{ ft}$ deep. The trough is completely full of a liquid with specific weight $\\gamma = {{gamma:1}}\\text{ lb/ft}^3$.",
+          "parts": [
+            {
+              "ask": "Find the total hydrostatic fluid force $F$ on one end plate in $\\text{lb}$.",
+              "hint": "Use $F = \\gamma \\bar{h} A$ with parabolic segment area $A = \\frac{2}{3}bH$ and centroid depth $\\bar{h} = \\frac{2}{5}H$ below the top surface (equivalently $F = \\frac{4}{15}\\gamma b H^2$).",
+              "work": "$A = \\frac{2}{3}({{b}})({{H:1}}) = {{A:3}}\\text{ ft}^2$ and $\\bar{h} = \\frac{2}{5}({{H:1}}) = {{hbar:2}}\\text{ ft}$. Thus $F = ({{gamma:1}})({{hbar:2}})({{A:3}}) = {{F:1}}\\text{ lb}$.",
+              "answers": [
+                {
+                  "label": "F",
+                  "value": "F",
+                  "unit": "lb",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "AOI1P7",
+          "type": "numeric",
+          "vars": {
+            "h": {
+              "pick": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            "k": {
+              "pick": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            "r": {
+              "pick": [
+                3,
+                4,
+                5,
+                6
+              ]
+            },
+            "C": {
+              "min": 40,
+              "max": 70,
+              "step": 5
+            }
+          },
+          "calc": {
+            "d": "abs(3 * h + 4 * k - C) / 5",
+            "A": "pi * r^2",
+            "V": "2 * pi * d * A"
+          },
+          "ensure": [
+            "d > r + 0.5",
+            "V > 500"
+          ],
+          "stem": "A circle with center $({{h}}, {{k}})$ and radius $r = {{r}}$ is revolved completely about the oblique line $3x + 4y - {{C}} = 0$.",
+          "parts": [
+            {
+              "ask": "Find the perpendicular distance $d$ from the circle's center to the axis of revolution.",
+              "hint": "Use the point-to-line distance formula $d = \\frac{|3h + 4k - C|}{\\sqrt{3^2 + 4^2}}$.",
+              "work": "$d = \\frac{|3({{h}}) + 4({{k}}) - {{C}}|}{\\sqrt{3^2 + 4^2}} = \\frac{|3({{h}}) + 4({{k}}) - {{C}}|}{5} = {{d:2}}\\text{ units}$.",
+              "answers": [
+                {
+                  "label": "d",
+                  "value": "d",
+                  "unit": "units",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Using the Second Theorem of Pappus-Guldinus, find the torus volume $V$ generated in cu. units.",
+              "hint": "$V = 2\\pi d A$ where $A = \\pi r^2$.",
+              "work": "$A = \\pi({{r}})^2 = {{A:2}}$ sq. units, so $V = 2\\pi({{d:2}})({{A:2}}) = {{V:2}}\\text{ cu. units}$.",
+              "answers": [
+                {
+                  "label": "V",
+                  "value": "V",
+                  "unit": "cu. units",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "AOI1P8",
+          "type": "numeric",
+          "vars": {
+            "b": {
+              "min": 6,
+              "max": 18,
+              "step": 2
+            },
+            "h": {
+              "min": 9.0,
+              "max": 21.0,
+              "step": 0.6
+            }
+          },
+          "calc": {
+            "A": "0.5 * b * h",
+            "Ic": "b * h^3 / 36",
+            "Iv": "b * h^3 / 4",
+            "kc": "sqrt(Ic / A)"
+          },
+          "ensure": [
+            "Ic > 50",
+            "kc > 1"
+          ],
+          "stem": "A triangle has base $b = {{b}}\\text{ cm}$ and altitude $h = {{h:1}}\\text{ cm}$.",
+          "parts": [
+            {
+              "ask": "Find its centroidal moment of inertia $\\bar{I}_x$ about the axis parallel to the base (in $\\text{cm}^4$).",
+              "hint": "For a triangle of base $b$ and height $h$, $\\bar{I}_x = \\frac{bh^3}{36}$.",
+              "work": "$\\bar{I}_x = \\frac{({{b}})({{h:1}})^3}{36} = {{Ic:2}}\\text{ cm}^4$.",
+              "answers": [
+                {
+                  "label": "I_c",
+                  "value": "Ic",
+                  "unit": "cm^4",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find its moment of inertia $I_{\\text{vertex}}$ about a line through its vertex parallel to the base (in $\\text{cm}^4$).",
+              "hint": "Shift from the centroidal axis by $d = \\frac{2}{3}h$: $I_{\\text{vertex}} = \\bar{I}_x + A(2h/3)^2 = \\frac{bh^3}{4}$.",
+              "work": "$I_{\\text{vertex}} = \\frac{bh^3}{36} + \\frac{bh}{2}\\left(\\frac{2h}{3}\\right)^2 = \\frac{({{b}})({{h:1}})^3}{4} = {{Iv:2}}\\text{ cm}^4$.",
+              "answers": [
+                {
+                  "label": "I_vertex",
+                  "value": "Iv",
+                  "unit": "cm^4",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find its centroidal radius of gyration $k_c$ in $\\text{cm}$.",
+              "hint": "$k_c = \\sqrt{\\bar{I}_x / A}$ where $A = \\frac{1}{2}bh$.",
+              "work": "$A = \\frac{1}{2}({{b}})({{h:1}}) = {{A:2}}\\text{ cm}^2$, so $k_c = \\sqrt{{{Ic:2}}/{{A:2}}} = {{kc:3}}\\text{ cm}$.",
+              "answers": [
+                {
+                  "label": "k_c",
+                  "value": "kc",
+                  "unit": "cm",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "AOI1T1",
+          "type": "recall",
+          "ask": "Signed definite integral vs. geometric plane area",
+          "reveal": "The definite integral $\\int_a^b f(x)\\,dx$ nets positive area above the $x$-axis against negative area below it; geometric plane area integrates $|f(x)|$ piece by piece so every region contributes positively."
+        },
+        {
+          "id": "AOI1T2",
+          "type": "recall",
+          "ask": "Washer (circular ring) method",
+          "reveal": "A volume-of-revolution method using strips perpendicular to the rotation axis when a gap separates the region from the axis, sweeping annular slices of volume $dV = \\pi(R^2 - r^2)\\,du$."
+        },
+        {
+          "id": "AOI1T3",
+          "type": "recall",
+          "ask": "Cylindrical shell method",
+          "reveal": "A volume-of-revolution method using strips parallel to the rotation axis, sweeping thin hollow cylinders of circumference $2\\pi r$, height $h$, and thickness $du$ ($dV = 2\\pi r h\\,du$)."
+        },
+        {
+          "id": "AOI1T4",
+          "type": "recall",
+          "ask": "Catenary",
+          "reveal": "The hyperbolic cosine curve $y = a\\cosh(x/a)$ formed by a uniform flexible cable or chain hanging freely under its own weight between two supports."
+        },
+        {
+          "id": "AOI1T5",
+          "type": "recall",
+          "ask": "Catenoid",
+          "reveal": "The surface of revolution generated by rotating a catenary about its symmetry axis; it is the only non-planar minimal surface of revolution."
+        },
+        {
+          "id": "AOI1T6",
+          "type": "recall",
+          "ask": "Spring modulus (stiffness $k$) in Hooke's Law",
+          "reveal": "The constant of proportionality $k = F/x$ ($\\text{N/m}$, $\\text{N/mm}$, or $\\text{lb/in}$) relating elastic restoring force $F$ to deformation $x = L - L_0$ measured from natural length $L_0$."
+        },
+        {
+          "id": "AOI1T7",
+          "type": "recall",
+          "ask": "Specific weight ($\\gamma$) vs. mass density ($\\rho$)",
+          "reveal": "Mass density $\\rho$ is mass per unit volume ($1000\\text{ kg/m}^3$ for water), whereas specific weight $\\gamma = \\rho g$ is weight force per unit volume ($9.81\\text{ kN/m}^3 = 9810\\text{ N/m}^3$ or $62.4\\text{ lb/ft}^3$ for water)."
+        },
+        {
+          "id": "AOI1T8",
+          "type": "recall",
+          "ask": "Centroid of a plane area",
+          "reveal": "The geometric balance point $(\\bar{x}, \\bar{y})$ of a homogeneous plane region, obtained by dividing the first moments of area ($M_y, M_x$) by total area $A$."
+        },
+        {
+          "id": "AOI1T9",
+          "type": "recall",
+          "ask": "Second moment of area (area moment of inertia)",
+          "reveal": "The integral $I_x = \\int y^2\\,dA$ or $I_y = \\int x^2\\,dA$ (units $\\text{cm}^4$ or $\\text{m}^4$) measuring how a cross-section's area is distributed relative to an axis; it governs beam bending stiffness and column buckling."
+        },
+        {
+          "id": "AOI1T10",
+          "type": "recall",
+          "ask": "Radius of gyration ($k$)",
+          "reveal": "The distance $k = \\sqrt{I/A}$ from a reference axis at which the entire plane area could be concentrated without changing its second moment of area $I$ about that axis."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "AOI1C1",
+          "type": "recall",
+          "ask": "Why is $\\int_0^{2\\pi} \\sin x\\,dx = 0$ wrong when a problem asks for the total area bounded by $y = \\sin x$ and the $x$-axis on $[0, 2\\pi]$?",
+          "reveal": "The unsplit integral computes net signed area, so the $+2$ arch on $[0, \\pi]$ cancels the $-2$ arch on $[\\pi, 2\\pi]$. Geometric area requires splitting at $x = \\pi$ and integrating $|\\sin x|$, giving $2 + 2 = 4$ sq. units."
+        },
+        {
+          "id": "AOI1C2",
+          "type": "recall",
+          "ask": "Why does $\\pi \\int_0^1 (x - x^2)^2\\,dx$ give the wrong volume when revolving the region between $y = x$ and $y = x^2$ about the $x$-axis?",
+          "reveal": "Because $(R - r)^2 \\neq R^2 - r^2$. A washer slice has area $\\pi(R^2 - r^2) = \\pi(x^2 - x^4)$ (giving $2\\pi/15$), whereas $\\pi(x - x^2)^2$ revolves the height as a solid disk and underestimates by a factor of $4$ ($\\pi/30$)."
+        },
+        {
+          "id": "AOI1C3",
+          "type": "recall",
+          "ask": "How do you write the positive shell or disk radius when revolving a region about a shifted axis $x = k$ or $y = k$?",
+          "reveal": "Always subtract `(larger coordinate) - (smaller coordinate)`: use $x - k$ if the strip lies right of $x = k$, $k - x$ if left of $x = k$, $y - k$ if above $y = k$, and $k - y$ if below $y = k$."
+        },
+        {
+          "id": "AOI1C4",
+          "type": "recall",
+          "ask": "Why is $P = 2\\pi\\sqrt{(a^2 + b^2)/2}$ not exact for an ellipse perimeter, and when should you switch $dx \\leftrightarrow dy$ in an arc length integral?",
+          "reveal": "That radical is Euler's upper-bound approximation (the true perimeter is the complete elliptic integral $4a\\int_0^{\\pi/2}\\sqrt{1 - e^2\\sin^2\\theta}\\,d\\theta$). Switch $dx \\leftrightarrow dy$ whenever $dy/dx$ blows up at a vertical tangent so the integrand stays bounded."
+        },
+        {
+          "id": "AOI1C5",
+          "type": "recall",
+          "ask": "Why is $2\\pi \\int r\\,dx$ wrong for surface area of revolution, and what surface area is keyed when a closed rectangle revolves about one of its sides?",
+          "reveal": "Surface area requires the sloped frustum band $2\\pi r\\,ds$ with $ds = \\sqrt{1 + (y')^2}\\,dx$; omitting the radical collapses the band to a flat ring. For a closed rectangle revolved about one side, board keys use the total cylinder surface area (lateral plus both circular end caps)."
+        },
+        {
+          "id": "AOI1C6",
+          "type": "recall",
+          "ask": "Why is stretching a $10\\text{ in}$ spring from $13\\text{ in}$ to $15\\text{ in}$ equal to $\\frac{1}{2}k(5^2 - 3^2)$ rather than $\\frac{1}{2}k(5 - 3)^2$, and how do 'first $20\\text{ m}$' and 'last $20\\text{ m}$' differ in cable winding?",
+          "reveal": "At $13\\text{ in}$ the spring already carries $3k$ tension, so the work is the trapezoidal area from $x_1 = 3$ to $x_2 = 5$, not from zero force. Winding the first $20\\text{ m}$ of a $60\\text{ m}$ cable lifts $60\\text{ m} \\to 40\\text{ m}$ (avg. $50\\text{ m}$), whereas the last $20\\text{ m}$ lifts $20\\text{ m} \\to 0\\text{ m}$ (avg. $10\\text{ m}$)."
+        },
+        {
+          "id": "AOI1C7",
+          "type": "recall",
+          "ask": "Why can a vertical strip $dA = y\\,dx$ use $dI_y = x^2 y\\,dx$ directly for $I_y$, while $I_x$ requires $dI_x = \\frac{1}{3}y^3\\,dx$ instead of $y_c^2\\,dA$?",
+          "reveal": "All points on a thin vertical strip share the same $x$ (its own centroidal $I_y$ is negligible $O(dx^3)$), but along $y$ the strip spans $0$ to $y$, so its own centroidal inertia $\\frac{1}{12}y^3\\,dx$ adds to $A(y/2)^2 = \\frac{1}{4}y^3\\,dx$ to yield $\\frac{1}{3}y^3\\,dx$."
+        },
+        {
+          "id": "AOI1C8",
+          "type": "recall",
+          "ask": "Why is $I_{\\text{vertex}} = I_{\\text{base}} + A h^2$ wrong for a triangle of base $b$ and height $h$?",
+          "reveal": "The Parallel-Axis Theorem $I = \\bar{I} + A d^2$ must always start from the centroidal axis $\\bar{I}$, never from a non-centroidal axis like the base. Starting from $\\bar{I} = bh^3/36$ with $d = 2h/3$ gives $I_{\\text{vertex}} = bh^3/4$, not $\\frac{7}{12}bh^3$."
+        }
+      ]
+    }
+  ]
+}

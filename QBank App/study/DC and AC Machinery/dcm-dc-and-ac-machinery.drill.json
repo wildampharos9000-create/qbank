@@ -1,0 +1,1290 @@
+{
+  "id": "dcm-dc-and-ac-machinery",
+  "title": "DC & AC machinery",
+  "lesson": "DC & AC machinery",
+  "subject": "DC and AC Machinery",
+  "reviewer": "DC & AC machinery - Reviewer",
+  "solvingGuide": "## Spot it\n- Synchronous speed and slip: given any two of $(f, P, N_s)$ or rotor speed $N_r$ and slip $s$ for an alternator or induction motor.\n- DC machines: given $P, \\Phi, Z, N$, lap or wave winding, terminal voltage $V$, and resistances $R_a, R_{sh}, R_{se}$.\n- Transformers: given turns ratio $a = N_1/N_2$, voltages/currents, or OC/SC test readings $P_i, P_{\\text{cu,FL}}$.\n- Induction power stages: given $P_{\\text{in}}$, stator losses, slip $s$, and friction/windage loss $P_{\\text{fw}}$.\n- Alternator winding factors and regulation: given slots, short pitch, $\\Phi$, or $S, V_L, R_a, X_s$, and PF.\n- Mechanical drives and plant chains: given motor hp/kW, rpm, velocity ratio, diameter, or generator kVA, PF, $\\eta_{\\text{gen}}$, and $\\eta_{\\text{plant}}$.\n\n## 3-Minute Steps\n1. Convert speed to rpm if given in rev/s ($\\text{rpm} = 60 \\times \\text{rps}$) before using $N_s = 120f/P$, $s = (N_s - N_r)/N_s$, and $f_r = sf$.\n2. For DC machines, set $A = P$ (simplex lap) or $A = 2$ (simplex wave); write KCL ($I_a = I_L + I_{sh}$ for generator, $I_a = I_L - I_{sh}$ for motor) and KVL ($E_g = V + I_a R_a + V_{\\text{brush}}$, $E_b = V - I_a R_a - V_{\\text{brush}}$); compute $E = P\\Phi Z N / (60A)$ and $T_a = 9.549\\,E_b I_a / N$.\n3. For transformers, use $V_1/V_2 = N_1/N_2 = I_2/I_1 = a$, compute $Z_{e1} = V_{sc}/I_1$, $R_{e1} = P_{sc}/I_1^2$, $X_{e1} = \\sqrt{Z_{e1}^2 - R_{e1}^2}$, apply $\\text{VR} = I_1(R_{e1}\\cos\\phi \\pm X_{e1}\\sin\\phi)/V_1 \\times 100\\%$ ($+$ lag, $-$ lead), and find max efficiency at $x_{\\max} = \\sqrt{P_i/P_{\\text{cu,FL}}}$.\n4. For induction motor power flow, subtract stator losses to get $P_{\\text{ag}}$, split via $1 : s : (1 - s)$ into $P_{\\text{RCL}} = sP_{\\text{ag}}$ and $P_{\\text{conv}} = (1-s)P_{\\text{ag}}$, subtract $P_{\\text{fw}}$ for $P_{\\text{sh}}$, and use $T_d = P_{\\text{ag}}/\\omega_s$ and $T_{\\text{sh}} = P_{\\text{sh}}/\\omega_r$.\n5. For alternators, compute $k_p = \\cos(\\alpha/2)$, $k_d = \\sin(m\\beta/2)/(m\\sin(\\beta/2))$, $E_{\\text{ph}} = 4.44f\\Phi T_{\\text{ph}} k_p k_d$, and $E_0 = \\sqrt{(V_p\\cos\\phi + I_a R_a)^2 + (V_p\\sin\\phi \\pm I_a X_s)^2}$.\n6. For drives and plant chains, remember motor nameplate is shaft output ($P_{\\text{in}} = P_{\\text{sh}}/\\eta$) and generator nameplate is electrical output ($P_e = S\\cos\\phi$, $P_b = P_e/\\eta_{\\text{gen}}$, $\\dot{Q}_{\\text{fuel}} = P_e/\\eta_{\\text{plant}}$).\n\n## Traps\n- Reversing the $I_a R_a$ sign between DC generator ($+$) and DC motor ($-$), or forgetting $2\\times$ brush drop when given per brush.\n- Mixing up simplex lap ($A = P$) and simplex wave ($A = 2$), or dividing $P_{\\text{ag}}$ by $\\omega_r$ instead of $\\omega_s$ for $T_d$.\n- Inverting ideal transformer current ratio (step-down voltage means step-up current), or applying slip $s$ directly to $P_{\\text{in}}$ instead of $P_{\\text{ag}}$.\n- Dividing by both $\\eta_{\\text{gen}}$ and $\\eta_{\\text{plant}}$ when $\\eta_{\\text{plant}}$ is already overall plant efficiency, or using diameter $D$ instead of radius $r = D/2$ in $F_t = T/r$.\n\n## Sanity check\n- At $60\\text{ Hz}$, valid synchronous speeds are $3600, 1800, 1200, 900, 720, 600, 300\\text{ rpm}$; full-load induction slip is typically $2\\%$ to $5\\%$.\n- DC generator always has $E_g > V$; DC motor always has $E_b < V$ (typically $0.85V$ to $0.98V$).\n- Power transformer efficiency sits between $94\\%$ and $99.5\\%$; thermal plant $\\dot{Q}_{\\text{fuel}}$ is roughly $3$ to $4$ times $P_e$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "DCMF1",
+          "type": "recall",
+          "ask": "Magnetic field energy density $u$ in a linear medium (air gap vs. ferromagnetic core)",
+          "reveal": "$$u = \\frac{B^2}{2\\mu_0 \\mu_r}$$ in $\\text{J/m}^3$, with $\\mu_0 = 4\\pi \\times 10^{-7}\\text{ H/m}$, $\\mu_r = 1$ in air, and $\\mu_r \\approx 1000$ to $5000$ in silicon steel."
+        },
+        {
+          "id": "DCMF2",
+          "type": "recall",
+          "ask": "DC machine generated EMF or back EMF equation (including parallel paths $A$ for simplex lap and simplex wave)",
+          "reveal": "$$E = \\frac{P \\Phi Z N}{60 A} = K_a \\Phi \\omega$$ in V, where $A = P$ for simplex lap winding, $A = 2$ for simplex wave winding, $\\Phi$ is in Wb, and $N$ is in rpm."
+        },
+        {
+          "id": "DCMF3",
+          "type": "recall",
+          "ask": "DC generator and DC motor terminal voltage (KVL) and shunt-machine current (KCL) equations",
+          "reveal": "Generator: $$E_g = V + I_a R_a + V_{\\text{brush}}, \\qquad I_a = I_L + I_{sh}$$ Motor: $$E_b = V - I_a R_a - V_{\\text{brush}}, \\qquad I_a = I_L - I_{sh}$$"
+        },
+        {
+          "id": "DCMF4",
+          "type": "recall",
+          "ask": "DC motor developed armature torque $T_a$, shaft torque $T_{\\text{sh}}$, and speed proportionality",
+          "reveal": "$$T_a = \\frac{P \\Phi Z I_a}{2\\pi A} = \\frac{9.549\\, E_b I_a}{N}, \\qquad T_{\\text{sh}} = \\frac{9.549\\, P_{\\text{out}}}{N}, \\qquad N \\propto \\frac{V - I_a R_a}{\\Phi}$$ with torque in $\\text{N}\\cdot\\text{m}$, power in W, and $N$ in rpm."
+        },
+        {
+          "id": "DCMF5",
+          "type": "recall",
+          "ask": "Transformer RMS EMF equation and ideal transformation ratio $a$ (voltage, current, and impedance)",
+          "reveal": "$$E = 4.44\\, f N \\Phi_m = 4.44\\, f N B_m A_c, \\qquad a = \\frac{N_1}{N_2} = \\frac{V_1}{V_2} = \\frac{I_2}{I_1}, \\qquad Z_1' = a^2 Z_2$$"
+        },
+        {
+          "id": "DCMF6",
+          "type": "recall",
+          "ask": "Transformer approximate voltage regulation (lagging and leading PF) and efficiency at load fraction $x$ (with maximum-efficiency load $x_{\\max}$)",
+          "reveal": "$$\\text{VR} = \\frac{I_1 (R_{e1}\\cos\\phi \\pm X_{e1}\\sin\\phi)}{V_1} \\times 100\\%$$ ($+$ lag, $-$ lead), and $$\\eta = \\frac{x S \\cos\\phi}{x S \\cos\\phi + P_i + x^2 P_{\\text{cu,FL}}} \\times 100\\%, \\qquad x_{\\max} = \\sqrt{\\frac{P_i}{P_{\\text{cu,FL}}}}$$"
+        },
+        {
+          "id": "DCMF7",
+          "type": "recall",
+          "ask": "Open-delta ($V$-$V$) three-phase transformer bank capacity and autotransformer copper-saving fraction",
+          "reveal": "$$S_{VV} = \\frac{1}{\\sqrt{3}}\\,S_{\\Delta\\Delta} = 0.577\\,S_{\\Delta\\Delta}$$ Autotransformer copper saving fraction relative to a two-winding unit of equal kVA: $V_L / V_H$."
+        },
+        {
+          "id": "DCMF8",
+          "type": "recall",
+          "ask": "Three-phase synchronous speed $N_s$, induction motor slip $s$, rotor speed $N_r$, and rotor frequency $f_r$",
+          "reveal": "$$N_s = \\frac{120 f}{P}, \\qquad s = \\frac{N_s - N_r}{N_s}, \\qquad N_r = N_s(1 - s), \\qquad f_r = s f$$ with $N_s, N_r$ in rpm, $f, f_r$ in Hz, and $P$ even."
+        },
+        {
+          "id": "DCMF9",
+          "type": "recall",
+          "ask": "Three-phase induction motor power-stage ratio ($P_{\\text{ag}}, P_{\\text{RCL}}, P_{\\text{conv}}$) and developed torque $T_d$",
+          "reveal": "$$P_{\\text{ag}} : P_{\\text{RCL}} : P_{\\text{conv}} = 1 : s : (1 - s), \\qquad P_{\\text{sh}} = P_{\\text{conv}} - P_{\\text{fw}}, \\qquad T_d = \\frac{P_{\\text{ag}}}{\\omega_s}$$"
+        },
+        {
+          "id": "DCMF10",
+          "type": "recall",
+          "ask": "Three-phase alternator pitch factor $k_p$, distribution factor $k_d$, and RMS phase EMF $E_{\\text{ph}}$",
+          "reveal": "$$k_p = \\cos\\left(\\frac{\\alpha}{2}\\right), \\qquad k_d = \\frac{\\sin(m\\beta/2)}{m\\sin(\\beta/2)}, \\qquad E_{\\text{ph}} = 4.44\\, f \\Phi T_{\\text{ph}} k_p k_d$$ with $E_L = \\sqrt{3}\\,E_{\\text{ph}}$ for a Y-connected stator."
+        },
+        {
+          "id": "DCMF11",
+          "type": "recall",
+          "ask": "Alternator per-phase no-load EMF $E_0$ (synchronous-impedance method) and voltage regulation $\\text{VR}$",
+          "reveal": "$$E_0 = \\sqrt{(V_p\\cos\\phi + I_a R_a)^2 + (V_p\\sin\\phi \\pm I_a X_s)^2}, \\qquad \\text{VR} = \\frac{E_0 - V_p}{V_p} \\times 100\\%$$ using $+$ for lagging PF and $-$ for leading PF."
+        },
+        {
+          "id": "DCMF12",
+          "type": "recall",
+          "ask": "Shaft torque formulas (SI and US customary), peripheral velocity $v$, and engine-generator plant heat rate chain",
+          "reveal": "$$T = \\frac{9549.3\\,P_{\\text{kW}}}{N}\\;[\\text{N}\\cdot\\text{m}] = \\frac{5252.1\\,P_{\\text{hp}}}{N}\\;[\\text{lb}\\cdot\\text{ft}], \\qquad v = \\pi D\\left(\\frac{N}{60}\\right), \\qquad F_t = \\frac{T}{D/2}$$ Plant chain: $P_e = S\\cos\\phi$, $P_b = P_e/\\eta_{\\text{gen}}$, $\\dot{Q}_{\\text{fuel}} = P_e/\\eta_{\\text{plant}}$."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "DCMP1",
+          "type": "numeric",
+          "vars": {
+            "P": {
+              "pick": [
+                4,
+                6,
+                8
+              ]
+            },
+            "Z": {
+              "min": 400,
+              "max": 960,
+              "step": 40
+            },
+            "Phi_mWb": {
+              "min": 15,
+              "max": 45,
+              "step": 5
+            },
+            "N": {
+              "min": 900,
+              "max": 1800,
+              "step": 100
+            },
+            "Vgap_cm3": {
+              "min": 4.5,
+              "max": 12.0,
+              "step": 0.5
+            },
+            "Vcore_cm3": {
+              "min": 800,
+              "max": 2000,
+              "step": 50
+            },
+            "mur": {
+              "pick": [
+                800,
+                1000,
+                1200,
+                1500,
+                2000
+              ]
+            },
+            "B": {
+              "min": 0.9,
+              "max": 1.5,
+              "step": 0.05
+            }
+          },
+          "calc": {
+            "Phi": "Phi_mWb / 1000",
+            "Eg_lap": "P * Phi * Z * N / (60 * P)",
+            "Eg_wave": "P * Phi * Z * N / (60 * 2)",
+            "mu0": "4 * pi / 10^7",
+            "u_gap": "B^2 / (2 * mu0)",
+            "W_gap": "u_gap * Vgap_cm3 / 10^6",
+            "W_core": "(u_gap / mur) * Vcore_cm3 / 10^6",
+            "ratio": "W_gap / W_core"
+          },
+          "ensure": [
+            "Eg_lap >= 100",
+            "Eg_wave <= 3000",
+            "ratio > 1.5",
+            "ratio < 25"
+          ],
+          "stem": "(a) A {{P}}-pole DC generator has $Z = {{Z}}$ armature conductors, a useful flux per pole of $\\Phi = {{Phi_mWb}}\\text{ mWb}$, and rotates at $N = {{N}}\\text{ rpm}$. (b) A rotary machine has an air-gap volume $V_{\\text{gap}} = {{Vgap_cm3:1}}\\text{ cm}^3$ and combined iron core volume $V_{\\text{core}} = {{Vcore_cm3}}\\text{ cm}^3$ ($\\mu_r = {{mur}}$), both carrying uniform flux density $B = {{B:2}}\\text{ T}$.",
+          "parts": [
+            {
+              "ask": "Find the generated EMF for (i) simplex lap winding ($E_{g,\\text{lap}}$) and (ii) simplex wave winding ($E_{g,\\text{wave}}$) in V.",
+              "hint": "Use $E_g = P\\Phi Z N / (60 A)$ with $A = P$ for lap and $A = 2$ for wave.",
+              "work": "$E_{g,\\text{lap}} = ({{P}})({{Phi:3}})({{Z}})({{N}})/(60 \\times {{P}}) = {{Eg_lap:2}}\\text{ V}$; $E_{g,\\text{wave}} = ({{P}})({{Phi:3}})({{Z}})({{N}})/(60 \\times 2) = {{Eg_wave:2}}\\text{ V}$",
+              "answers": [
+                {
+                  "label": "Eg_lap",
+                  "value": "Eg_lap",
+                  "unit": "V",
+                  "dp": 2
+                },
+                {
+                  "label": "Eg_wave",
+                  "value": "Eg_wave",
+                  "unit": "V",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the magnetic field energy stored in the air gap ($W_{\\text{gap}}$) and in the iron cores ($W_{\\text{core}}$) in J.",
+              "hint": "$u_{\\text{gap}} = B^2/(2\\mu_0)$, $W_{\\text{gap}} = u_{\\text{gap}} V_{\\text{gap}}$, and $W_{\\text{core}} = (u_{\\text{gap}}/\\mu_r) V_{\\text{core}}$.",
+              "work": "$u_{\\text{gap}} = {{B:2}}^2 / (2 \\times 4\\pi \\times 10^{-7}) = {{u_gap:1}}\\text{ J/m}^3$; $W_{\\text{gap}} = {{W_gap:2}}\\text{ J}$; $W_{\\text{core}} = {{W_core:2}}\\text{ J}$",
+              "answers": [
+                {
+                  "label": "W_gap",
+                  "value": "W_gap",
+                  "unit": "J",
+                  "dp": 2
+                },
+                {
+                  "label": "W_core",
+                  "value": "W_core",
+                  "unit": "J",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the ratio of air-gap stored energy to iron-core stored energy ($W_{\\text{gap}} / W_{\\text{core}}$).",
+              "hint": "Divide $W_{\\text{gap}}$ by $W_{\\text{core}}$.",
+              "work": "$W_{\\text{gap}} / W_{\\text{core}} = {{W_gap:3}} / {{W_core:3}} = {{ratio:2}}$",
+              "answers": [
+                {
+                  "label": "Ratio",
+                  "value": "ratio",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DCMP2",
+          "type": "numeric",
+          "vars": {
+            "IL": {
+              "min": 20,
+              "max": 80,
+              "step": 5
+            },
+            "V": {
+              "pick": [
+                220,
+                230,
+                240,
+                250
+              ]
+            },
+            "Ra": {
+              "min": 0.04,
+              "max": 0.12,
+              "step": 0.01
+            },
+            "Rse": {
+              "min": 0.1,
+              "max": 0.4,
+              "step": 0.05
+            },
+            "Rsh": {
+              "min": 100,
+              "max": 250,
+              "step": 25
+            },
+            "Vb_per": {
+              "pick": [
+                0.5,
+                1.0,
+                1.5
+              ]
+            },
+            "Prot": {
+              "min": 300,
+              "max": 900,
+              "step": 50
+            }
+          },
+          "calc": {
+            "Vse": "IL * Rse",
+            "Vsh": "V + Vse",
+            "Ish": "Vsh / Rsh",
+            "Ia": "IL + Ish",
+            "Vbrush": "2 * Vb_per",
+            "Eg": "V + Vse + Ia * Ra + Vbrush",
+            "Pout": "V * IL",
+            "Pdev": "Eg * Ia",
+            "Pin": "Pdev + Prot",
+            "eta_e": "(Pout / Pdev) * 100",
+            "eta_c": "(Pout / Pin) * 100"
+          },
+          "ensure": [
+            "eta_c > 68",
+            "eta_c < 96",
+            "Eg > V"
+          ],
+          "stem": "A short-shunt compound DC generator delivers $I_L = {{IL}}\\text{ A}$ at a terminal voltage of $V = {{V}}\\text{ V}$. Resistances are $R_a = {{Ra:2}}\\ \\Omega$, $R_{se} = {{Rse:2}}\\ \\Omega$, and $R_{sh} = {{Rsh}}\\ \\Omega$. Allow ${{Vb_per:1}}\\text{ V}$ per brush (two brush sets in series) and $P_{\\text{rot}} = {{Prot}}\\text{ W}$ for iron, friction, and windage losses.",
+          "parts": [
+            {
+              "ask": "Find the shunt-field current $I_{sh}$ and armature current $I_a$ in A.",
+              "hint": "In short-shunt, $V_{sh} = V + I_L R_{se}$, $I_{sh} = V_{sh}/R_{sh}$, and $I_a = I_L + I_{sh}$.",
+              "work": "$V_{se} = ({{IL}})({{Rse:2}}) = {{Vse:2}}\\text{ V}$, $V_{sh} = {{Vsh:2}}\\text{ V}$, $I_{sh} = {{Vsh:2}}/{{Rsh}} = {{Ish:3}}\\text{ A}$, $I_a = {{IL}} + {{Ish:3}} = {{Ia:2}}\\text{ A}$",
+              "answers": [
+                {
+                  "label": "Ish",
+                  "value": "Ish",
+                  "unit": "A",
+                  "dp": 3
+                },
+                {
+                  "label": "Ia",
+                  "value": "Ia",
+                  "unit": "A",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the generated EMF $E_g$ in V.",
+              "hint": "$E_g = V + I_L R_{se} + I_a R_a + 2 V_{\\text{brush/set}}$.",
+              "work": "$E_g = {{V}} + {{Vse:2}} + ({{Ia:2}})({{Ra:2}}) + {{Vbrush:1}} = {{Eg:2}}\\text{ V}$",
+              "answers": [
+                {
+                  "label": "Eg",
+                  "value": "Eg",
+                  "unit": "V",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the electrical efficiency $\\eta_e$ and overall (commercial) efficiency $\\eta_c$ in %.",
+              "hint": "$P_{\\text{out}} = V I_L$, $P_{\\text{dev}} = E_g I_a$, $P_{\\text{in}} = P_{\\text{dev}} + P_{\\text{rot}}$.",
+              "work": "$P_{\\text{out}} = {{Pout:1}}\\text{ W}$, $P_{\\text{dev}} = {{Pdev:1}}\\text{ W}$, $P_{\\text{in}} = {{Pin:1}}\\text{ W}$; $\\eta_e = {{eta_e:2}}\\%$, $\\eta_c = {{eta_c:2}}\\%$",
+              "answers": [
+                {
+                  "label": "eta_e",
+                  "value": "eta_e",
+                  "unit": "%",
+                  "dp": 2
+                },
+                {
+                  "label": "eta_c",
+                  "value": "eta_c",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DCMP3",
+          "type": "numeric",
+          "vars": {
+            "P": {
+              "pick": [
+                4,
+                6
+              ]
+            },
+            "V": {
+              "pick": [
+                220,
+                230,
+                240,
+                250
+              ]
+            },
+            "Z": {
+              "min": 420,
+              "max": 720,
+              "step": 30
+            },
+            "Ra": {
+              "min": 0.06,
+              "max": 0.16,
+              "step": 0.01
+            },
+            "Phi_mWb": {
+              "min": 20,
+              "max": 40,
+              "step": 2
+            },
+            "IL": {
+              "min": 24,
+              "max": 60,
+              "step": 2
+            },
+            "Ish": {
+              "min": 0.8,
+              "max": 2.0,
+              "step": 0.2
+            },
+            "Pout": {
+              "min": 4000,
+              "max": 12000,
+              "step": 250
+            },
+            "dip_pct": {
+              "pick": [
+                85,
+                88,
+                90,
+                92,
+                95
+              ]
+            }
+          },
+          "calc": {
+            "Phi": "Phi_mWb / 1000",
+            "Ia": "IL - Ish",
+            "Eb": "V - Ia * Ra",
+            "N": "(60 * P * Eb) / (P * Phi * Z)",
+            "omega": "2 * pi * N / 60",
+            "Pdev": "Eb * Ia",
+            "Ta": "Pdev / omega",
+            "Tsh": "Pout / omega",
+            "Pin": "V * IL",
+            "eta": "(Pout / Pin) * 100",
+            "V_new": "V * dip_pct / 100",
+            "IL_new": "Pin / V_new"
+          },
+          "ensure": [
+            "Eb > 0.82 * V",
+            "Pout < Pdev - 200",
+            "eta > 72",
+            "eta < 92",
+            "N > 450",
+            "N < 2400"
+          ],
+          "stem": "A {{P}}-pole, ${{V}}\\text{ V}$ DC shunt motor has $Z = {{Z}}$ simplex lap-wound conductors, $R_a = {{Ra:2}}\\ \\Omega$, and $\\Phi = {{Phi_mWb}}\\text{ mWb}$ per pole. At full load it draws $I_L = {{IL}}\\text{ A}$ (with $I_{sh} = {{Ish:1}}\\text{ A}$) and delivers shaft power $P_{\\text{out}} = {{Pout}}\\text{ W}$ (neglect brush drop).",
+          "parts": [
+            {
+              "ask": "Find the back EMF $E_b$ (V) and shaft speed $N$ (rpm).",
+              "hint": "$I_a = I_L - I_{sh}$, $E_b = V - I_a R_a$, and $N = 60 A E_b / (P \\Phi Z)$ with $A = P$.",
+              "work": "$I_a = {{IL}} - {{Ish:1}} = {{Ia:1}}\\text{ A}$, $E_b = {{V}} - ({{Ia:1}})({{Ra:2}}) = {{Eb:2}}\\text{ V}$, $N = {{N:2}}\\text{ rpm}$",
+              "answers": [
+                {
+                  "label": "Eb",
+                  "value": "Eb",
+                  "unit": "V",
+                  "dp": 2
+                },
+                {
+                  "label": "N",
+                  "value": "N",
+                  "unit": "rpm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the developed armature torque $T_a$ and useful shaft torque $T_{\\text{sh}}$ in $\\text{N}\\cdot\\text{m}$.",
+              "hint": "$\\omega = 2\\pi N/60$, $T_a = E_b I_a / \\omega$, $T_{\\text{sh}} = P_{\\text{out}} / \\omega$.",
+              "work": "$\\omega = {{omega:3}}\\text{ rad/s}$, $P_{\\text{dev}} = {{Pdev:1}}\\text{ W}$; $T_a = {{Ta:2}}\\text{ N}\\cdot\\text{m}$, $T_{\\text{sh}} = {{Tsh:2}}\\text{ N}\\cdot\\text{m}$",
+              "answers": [
+                {
+                  "label": "Ta",
+                  "value": "Ta",
+                  "unit": "N·m",
+                  "dp": 2
+                },
+                {
+                  "label": "Tsh",
+                  "value": "Tsh",
+                  "unit": "N·m",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the overall efficiency $\\eta$ (%) and the new line current $I_{L,\\text{new}}$ (A) if supply voltage drops to ${{dip_pct}}\\%$ of rated at constant input power.",
+              "hint": "$\\eta = (P_{\\text{out}} / V I_L) \\times 100\\%$ and $I_{L,\\text{new}} = P_{\\text{in}} / V_{\\text{new}}$.",
+              "work": "$P_{\\text{in}} = {{Pin:1}}\\text{ W}$, $\\eta = {{eta:2}}\\%$; $V_{\\text{new}} = {{V_new:1}}\\text{ V}$, $I_{L,\\text{new}} = {{Pin:1}}/{{V_new:1}} = {{IL_new:2}}\\text{ A}$",
+              "answers": [
+                {
+                  "label": "eta",
+                  "value": "eta",
+                  "unit": "%",
+                  "dp": 2
+                },
+                {
+                  "label": "IL_new",
+                  "value": "IL_new",
+                  "unit": "A",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DCMP4",
+          "type": "numeric",
+          "vars": {
+            "S_kVA": {
+              "pick": [
+                20,
+                25,
+                30,
+                40,
+                50,
+                75,
+                100
+              ]
+            },
+            "V1": {
+              "pick": [
+                2200,
+                2400,
+                3300,
+                4160,
+                4800
+              ]
+            },
+            "a": {
+              "pick": [
+                5,
+                10,
+                15,
+                20
+              ]
+            },
+            "Poc": {
+              "min": 120,
+              "max": 480,
+              "step": 20
+            },
+            "Psc": {
+              "min": 240,
+              "max": 960,
+              "step": 20
+            },
+            "z_pct": {
+              "min": 2.5,
+              "max": 5.5,
+              "step": 0.5
+            },
+            "PF": {
+              "pick": [
+                0.75,
+                0.8,
+                0.85,
+                0.9
+              ]
+            }
+          },
+          "calc": {
+            "V2": "V1 / a",
+            "Vsc": "V1 * z_pct / 100",
+            "I1": "S_kVA * 1000 / V1",
+            "Ze1": "Vsc / I1",
+            "Re1": "Psc / (I1^2)",
+            "Xe1": "sqrt(Ze1^2 - Re1^2)",
+            "sinphi": "sqrt(1 - PF^2)",
+            "VR_lag": "(I1 * (Re1 * PF + Xe1 * sinphi) / V1) * 100",
+            "VR_lead": "(I1 * (Re1 * PF - Xe1 * sinphi) / V1) * 100",
+            "Pout_FL": "S_kVA * 1000 * PF",
+            "eta_FL": "(Pout_FL / (Pout_FL + Poc + Psc)) * 100",
+            "xmax": "sqrt(Poc / Psc)",
+            "Smax": "S_kVA * xmax",
+            "Pout_max": "Smax * 1000 * PF",
+            "eta_max": "(Pout_max / (Pout_max + 2 * Poc)) * 100"
+          },
+          "ensure": [
+            "Ze1 > 1.3 * Re1",
+            "Psc > 1.2 * Poc",
+            "Psc < 4.0 * Poc",
+            "eta_FL > 94",
+            "eta_FL < 99.6"
+          ],
+          "stem": "A ${{S_kVA}}\\text{ kVA}$, ${{V1}}/{{V2:0}}\\text{ V}$, $60\\text{ Hz}$ single-phase transformer gives: open-circuit test (LV side) $P_{oc} = {{Poc}}\\text{ W}$; short-circuit test (HV side at rated current $I_1 = {{I1:3}}\\text{ A}$) $V_{sc} = {{Vsc:1}}\\text{ V}$, $P_{sc} = {{Psc}}\\text{ W}$.",
+          "parts": [
+            {
+              "ask": "Find the HV primary-referred equivalent resistance $R_{e1}$ and reactance $X_{e1}$ in $\\Omega$.",
+              "hint": "$Z_{e1} = V_{sc}/I_1$, $R_{e1} = P_{sc}/I_1^2$, $X_{e1} = \\sqrt{Z_{e1}^2 - R_{e1}^2}$.",
+              "work": "$Z_{e1} = {{Vsc:1}}/{{I1:3}} = {{Ze1:3}}\\ \\Omega$, $R_{e1} = {{Psc}}/{{I1:3}}^2 = {{Re1:3}}\\ \\Omega$, $X_{e1} = {{Xe1:3}}\\ \\Omega$",
+              "answers": [
+                {
+                  "label": "Re1",
+                  "value": "Re1",
+                  "unit": "ohm",
+                  "dp": 3
+                },
+                {
+                  "label": "Xe1",
+                  "value": "Xe1",
+                  "unit": "ohm",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the full-load approximate voltage regulation at ${{PF:2}}$ lagging PF ($\\text{VR}_{\\text{lag}}$) and at ${{PF:2}}$ leading PF ($\\text{VR}_{\\text{lead}}$) in %.",
+              "hint": "$\\text{VR} = I_1(R_{e1}\\cos\\phi \\pm X_{e1}\\sin\\phi)/V_1 \\times 100\\%$ ($+$ lag, $-$ lead).",
+              "work": "$\\sin\\phi = {{sinphi:4}}$; $\\text{VR}_{\\text{lag}} = {{VR_lag:2}}\\%$, $\\text{VR}_{\\text{lead}} = {{VR_lead:2}}\\%$",
+              "answers": [
+                {
+                  "label": "VR_lag",
+                  "value": "VR_lag",
+                  "unit": "%",
+                  "dp": 2
+                },
+                {
+                  "label": "VR_lead",
+                  "value": "VR_lead",
+                  "unit": "%",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "At ${{PF:2}}$ lagging PF, find the full-load efficiency $\\eta_{\\text{FL}}$ (%), the kVA load for maximum efficiency $S_{\\max}$ (kVA), and the maximum efficiency $\\eta_{\\max}$ (%).",
+              "hint": "$x_{\\max} = \\sqrt{P_i/P_{\\text{cu,FL}}}$, $S_{\\max} = x_{\\max} S$, and total loss at max efficiency is $2 P_i$.",
+              "work": "$\\eta_{\\text{FL}} = {{eta_FL:2}}\\%$; $x_{\\max} = {{xmax:4}}$, $S_{\\max} = {{Smax:2}}\\text{ kVA}$, $\\eta_{\\max} = {{eta_max:2}}\\%$",
+              "answers": [
+                {
+                  "label": "eta_FL",
+                  "value": "eta_FL",
+                  "unit": "%",
+                  "dp": 2
+                },
+                {
+                  "label": "Smax",
+                  "value": "Smax",
+                  "unit": "kVA",
+                  "dp": 2
+                },
+                {
+                  "label": "eta_max",
+                  "value": "eta_max",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DCMP5",
+          "type": "numeric",
+          "vars": {
+            "P": {
+              "pick": [
+                2,
+                4,
+                6,
+                8,
+                10,
+                12
+              ]
+            },
+            "f": {
+              "pick": [
+                50,
+                60
+              ]
+            },
+            "s_pct": {
+              "min": 2.0,
+              "max": 6.0,
+              "step": 0.2
+            },
+            "Pin": {
+              "min": 18.0,
+              "max": 60.0,
+              "step": 2.0
+            },
+            "Pscl": {
+              "min": 0.6,
+              "max": 2.2,
+              "step": 0.1
+            },
+            "Pcore": {
+              "min": 0.4,
+              "max": 1.6,
+              "step": 0.1
+            },
+            "Pfw": {
+              "min": 0.4,
+              "max": 1.4,
+              "step": 0.1
+            }
+          },
+          "calc": {
+            "Ns": "120 * f / P",
+            "s": "s_pct / 100",
+            "Nr": "Ns * (1 - s)",
+            "fr": "s * f",
+            "Pag": "Pin - Pscl - Pcore",
+            "Prcl": "s * Pag",
+            "Pconv": "(1 - s) * Pag",
+            "Psh": "Pconv - Pfw",
+            "ws": "2 * pi * Ns / 60",
+            "wr": "2 * pi * Nr / 60",
+            "Td": "Pag * 1000 / ws",
+            "Tsh": "Psh * 1000 / wr",
+            "eta": "(Psh / Pin) * 100"
+          },
+          "ensure": [
+            "Pscl + Pcore < 0.12 * Pin",
+            "Pfw < 0.06 * Pin",
+            "eta > 78",
+            "eta < 95"
+          ],
+          "stem": "A {{P}}-pole, ${{f}}\\text{ Hz}$, three-phase induction motor runs at $N_r = {{Nr:1}}\\text{ rpm}$ while drawing $P_{\\text{in}} = {{Pin:1}}\\text{ kW}$. Stator copper loss is ${{Pscl:1}}\\text{ kW}$, stator core loss is ${{Pcore:1}}\\text{ kW}$, and combined friction, windage, and stray loss is ${{Pfw:1}}\\text{ kW}$.",
+          "parts": [
+            {
+              "ask": "Find the synchronous speed $N_s$ (rpm), percent slip $s$ (%), and rotor frequency $f_r$ (Hz).",
+              "hint": "$N_s = 120f/P$, $s = (N_s - N_r)/N_s$, and $f_r = sf$.",
+              "work": "$N_s = 120({{f}})/{{P}} = {{Ns:0}}\\text{ rpm}$, $s = {{s_pct:2}}\\%$, $f_r = ({{s:4}})({{f}}) = {{fr:2}}\\text{ Hz}$",
+              "answers": [
+                {
+                  "label": "Ns",
+                  "value": "Ns",
+                  "unit": "rpm",
+                  "dp": 0
+                },
+                {
+                  "label": "s",
+                  "value": "s_pct",
+                  "unit": "%",
+                  "dp": 2
+                },
+                {
+                  "label": "fr",
+                  "value": "fr",
+                  "unit": "Hz",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the air-gap power $P_{\\text{ag}}$, rotor copper loss $P_{\\text{RCL}}$, and shaft output power $P_{\\text{sh}}$ in kW.",
+              "hint": "$P_{\\text{ag}} = P_{\\text{in}} - P_{\\text{SCL}} - P_{\\text{core}}$, $P_{\\text{RCL}} = sP_{\\text{ag}}$, $P_{\\text{conv}} = (1-s)P_{\\text{ag}}$, $P_{\\text{sh}} = P_{\\text{conv}} - P_{\\text{fw}}$.",
+              "work": "$P_{\\text{ag}} = {{Pag:2}}\\text{ kW}$, $P_{\\text{RCL}} = {{Prcl:2}}\\text{ kW}$, $P_{\\text{conv}} = {{Pconv:2}}\\text{ kW}$, $P_{\\text{sh}} = {{Psh:2}}\\text{ kW}$",
+              "answers": [
+                {
+                  "label": "Pag",
+                  "value": "Pag",
+                  "unit": "kW",
+                  "dp": 2
+                },
+                {
+                  "label": "Prcl",
+                  "value": "Prcl",
+                  "unit": "kW",
+                  "dp": 2
+                },
+                {
+                  "label": "Psh",
+                  "value": "Psh",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the developed torque $T_d$ ($\\text{N}\\cdot\\text{m}$), shaft torque $T_{\\text{sh}}$ ($\\text{N}\\cdot\\text{m}$), and overall efficiency $\\eta$ (%).",
+              "hint": "$T_d = P_{\\text{ag}}/\\omega_s$ and $T_{\\text{sh}} = P_{\\text{sh}}/\\omega_r$.",
+              "work": "$\\omega_s = {{ws:3}}\\text{ rad/s}$, $\\omega_r = {{wr:3}}\\text{ rad/s}$; $T_d = {{Td:2}}\\text{ N}\\cdot\\text{m}$, $T_{\\text{sh}} = {{Tsh:2}}\\text{ N}\\cdot\\text{m}$, $\\eta = {{eta:2}}\\%$",
+              "answers": [
+                {
+                  "label": "Td",
+                  "value": "Td",
+                  "unit": "N·m",
+                  "dp": 2
+                },
+                {
+                  "label": "Tsh",
+                  "value": "Tsh",
+                  "unit": "N·m",
+                  "dp": 2
+                },
+                {
+                  "label": "eta",
+                  "value": "eta",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DCMP6",
+          "type": "numeric",
+          "vars": {
+            "P": {
+              "pick": [
+                4,
+                6,
+                8
+              ]
+            },
+            "f": {
+              "pick": [
+                50,
+                60
+              ]
+            },
+            "m": {
+              "pick": [
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ]
+            },
+            "cps": {
+              "pick": [
+                2,
+                4,
+                6,
+                8
+              ]
+            },
+            "short_slots": {
+              "pick": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            "Phi_mWb": {
+              "min": 30,
+              "max": 80,
+              "step": 5
+            }
+          },
+          "calc": {
+            "spp": "3 * m",
+            "S": "P * spp",
+            "beta": "180 / spp",
+            "alpha": "short_slots * beta",
+            "kp": "cosd(alpha / 2)",
+            "kd": "sind(m * beta / 2) / (m * sind(beta / 2))",
+            "kw": "kp * kd",
+            "Zph": "S * cps / 3",
+            "Tph": "Zph / 2",
+            "Phi": "Phi_mWb / 1000",
+            "Eph": "4.44 * f * Phi * Tph * kp * kd",
+            "EL": "sqrt(3) * Eph"
+          },
+          "ensure": [
+            "alpha <= 45",
+            "EL > 200",
+            "EL < 15000"
+          ],
+          "stem": "A {{P}}-pole, 3-phase, ${{f}}\\text{ Hz}$, Y-connected alternator has ${{S:0}}$ stator slots with ${{cps}}$ conductors per slot. The coils are short-pitched by ${{short_slots}}$ slot(s), and sinusoidal useful flux per pole is $\\Phi = {{Phi_mWb}}\\text{ mWb}$.",
+          "parts": [
+            {
+              "ask": "Find the pitch factor $k_p$ and combined winding factor $k_w = k_p k_d$.",
+              "hint": "$\\beta = 180^\\circ/(\\text{slots/pole})$, $\\alpha = (\\text{short slots})\\beta$, $k_p = \\cos(\\alpha/2)$, $k_d = \\sin(m\\beta/2)/(m\\sin(\\beta/2))$, $k_w = k_p k_d$.",
+              "work": "$\\text{slots/pole} = {{spp:0}}$, $m = {{m}}$, $\\beta = {{beta:2}}^\\circ$, $\\alpha = {{alpha:2}}^\\circ$; $k_p = {{kp:4}}$, $k_d = {{kd:4}}$, $k_w = {{kw:4}}$",
+              "answers": [
+                {
+                  "label": "kp",
+                  "value": "kp",
+                  "unit": "",
+                  "dp": 4
+                },
+                {
+                  "label": "kw",
+                  "value": "kw",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find the turns in series per phase $T_{\\text{ph}}$ and induced phase EMF $E_{\\text{ph}}$ in V.",
+              "hint": "$T_{\\text{ph}} = Z_{\\text{ph}}/2$ and $E_{\\text{ph}} = 4.44\\,f\\Phi T_{\\text{ph}} k_p k_d$.",
+              "work": "$Z_{\\text{ph}} = {{Zph:0}}$, $T_{\\text{ph}} = {{Tph:0}}$; $E_{\\text{ph}} = 4.44({{f}})({{Phi:3}})({{Tph:0}})({{kp:4}})({{kd:4}}) = {{Eph:2}}\\text{ V}$",
+              "answers": [
+                {
+                  "label": "Tph",
+                  "value": "Tph",
+                  "unit": "turns",
+                  "dp": 0
+                },
+                {
+                  "label": "Eph",
+                  "value": "Eph",
+                  "unit": "V",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the induced line-to-line voltage $E_L$ in V.",
+              "hint": "For a Y-connected stator, $E_L = \\sqrt{3}\\,E_{\\text{ph}}$.",
+              "work": "$E_L = \\sqrt{3}({{Eph:2}}) = {{EL:2}}\\text{ V}$",
+              "answers": [
+                {
+                  "label": "EL",
+                  "value": "EL",
+                  "unit": "V",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DCMP7",
+          "type": "numeric",
+          "vars": {
+            "S_kVA": {
+              "pick": [
+                500,
+                750,
+                1000,
+                1250,
+                1500,
+                2000
+              ]
+            },
+            "VL": {
+              "pick": [
+                2200,
+                2300,
+                2400,
+                3300,
+                4000,
+                4160,
+                4800,
+                6600,
+                6900,
+                11000,
+                13200,
+                13800
+              ]
+            },
+            "Ra": {
+              "min": 0.2,
+              "max": 0.8,
+              "step": 0.05
+            },
+            "Xs": {
+              "min": 2.5,
+              "max": 8.0,
+              "step": 0.25
+            },
+            "PF": {
+              "pick": [
+                0.75,
+                0.8,
+                0.85,
+                0.9
+              ]
+            }
+          },
+          "calc": {
+            "Vp": "VL / sqrt(3)",
+            "Ia": "S_kVA * 1000 / (sqrt(3) * VL)",
+            "sinphi": "sqrt(1 - PF^2)",
+            "E0_lag": "sqrt((Vp * PF + Ia * Ra)^2 + (Vp * sinphi + Ia * Xs)^2)",
+            "VR_lag": "((E0_lag - Vp) / Vp) * 100",
+            "E0_lead": "sqrt((Vp * PF + Ia * Ra)^2 + (Vp * sinphi - Ia * Xs)^2)",
+            "VR_lead": "((E0_lead - Vp) / Vp) * 100"
+          },
+          "ensure": [
+            "Ia * Xs / Vp > 0.12",
+            "Ia * Xs / Vp < 0.55",
+            "VR_lag > 8",
+            "VR_lag < 45"
+          ],
+          "stem": "A ${{S_kVA}}\\text{ kVA}$, ${{VL}}\\text{ V}$, 3-phase Y-connected alternator has per-phase armature resistance $R_a = {{Ra:2}}\\ \\Omega$ and synchronous reactance $X_s = {{Xs:2}}\\ \\Omega$.",
+          "parts": [
+            {
+              "ask": "Find the rated per-phase terminal voltage $V_p$ (V) and full-load armature current $I_a$ (A).",
+              "hint": "$V_p = V_L/\\sqrt{3}$ and $I_a = S/(\\sqrt{3}\\,V_L)$.",
+              "work": "$V_p = {{VL}}/\\sqrt{3} = {{Vp:2}}\\text{ V}$, $I_a = {{S_kVA}},000/(\\sqrt{3}\\times {{VL}}) = {{Ia:2}}\\text{ A}$",
+              "answers": [
+                {
+                  "label": "Vp",
+                  "value": "Vp",
+                  "unit": "V",
+                  "dp": 2
+                },
+                {
+                  "label": "Ia",
+                  "value": "Ia",
+                  "unit": "A",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the no-load phase EMF $E_0$ (V) and voltage regulation $\\text{VR}_{\\text{lag}}$ (%) at full load and ${{PF:2}}$ lagging PF.",
+              "hint": "$E_0 = \\sqrt{(V_p\\cos\\phi + I_a R_a)^2 + (V_p\\sin\\phi + I_a X_s)^2}$ and $\\text{VR} = (E_0 - V_p)/V_p \\times 100\\%$.",
+              "work": "$E_0 = {{E0_lag:2}}\\text{ V}$, $\\text{VR}_{\\text{lag}} = ({{E0_lag:2}} - {{Vp:2}})/{{Vp:2}} \\times 100\\% = {{VR_lag:2}}\\%$",
+              "answers": [
+                {
+                  "label": "E0",
+                  "value": "E0_lag",
+                  "unit": "V",
+                  "dp": 2
+                },
+                {
+                  "label": "VR_lag",
+                  "value": "VR_lag",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the voltage regulation $\\text{VR}_{\\text{lead}}$ (%) at full load and ${{PF:2}}$ leading PF (include sign).",
+              "hint": "Use the minus sign in the quadrature term: $(V_p\\sin\\phi - I_a X_s)^2$.",
+              "work": "$E_{0,\\text{lead}} = {{E0_lead:2}}\\text{ V}$, $\\text{VR}_{\\text{lead}} = ({{E0_lead:2}} - {{Vp:2}})/{{Vp:2}} \\times 100\\% = {{VR_lead:2}}\\%$",
+              "answers": [
+                {
+                  "label": "VR_lead",
+                  "value": "VR_lead",
+                  "unit": "%",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DCMP8",
+          "type": "numeric",
+          "vars": {
+            "N1": {
+              "pick": [
+                1200,
+                1500,
+                1800,
+                3600
+              ]
+            },
+            "D_mm": {
+              "min": 500,
+              "max": 1000,
+              "step": 50
+            },
+            "VR": {
+              "min": 1.4,
+              "max": 3.0,
+              "step": 0.2
+            },
+            "Php": {
+              "pick": [
+                150,
+                200,
+                250,
+                300,
+                400,
+                500
+              ]
+            },
+            "N_sp": {
+              "pick": [
+                1200,
+                1800,
+                3600
+              ]
+            },
+            "D_in": {
+              "min": 24,
+              "max": 60,
+              "step": 4
+            },
+            "eta_tr_pct": {
+              "min": 80,
+              "max": 94,
+              "step": 1
+            },
+            "S_kVA": {
+              "pick": [
+                5000,
+                6000,
+                7500,
+                9000,
+                10000,
+                12000
+              ]
+            },
+            "PF": {
+              "pick": [
+                0.8,
+                0.85,
+                0.9
+              ]
+            },
+            "eta_gen_pct": {
+              "min": 88,
+              "max": 95,
+              "step": 1
+            },
+            "eta_plant_pct": {
+              "min": 24,
+              "max": 38,
+              "step": 2
+            }
+          },
+          "calc": {
+            "N_blade": "N1 / VR",
+            "v_ms": "pi * (D_mm / 1000) * (N_blade / 60)",
+            "v_fts": "v_ms / 0.3048",
+            "Pout_hp": "Php * (eta_tr_pct / 100)",
+            "Tout_lbft": "Pout_hp * 33000 / (2 * pi * N_sp)",
+            "r_ft": "D_in / 24",
+            "Ft_lb": "Tout_lbft / r_ft",
+            "Pe": "S_kVA * PF",
+            "Pb": "Pe / (eta_gen_pct / 100)",
+            "Qfuel": "Pe / (eta_plant_pct / 100)"
+          },
+          "ensure": [
+            "v_ms > 10",
+            "v_ms < 120",
+            "Ft_lb > 40",
+            "Ft_lb < 2500"
+          ],
+          "stem": "In a plant equipment audit: (a) a ${{N1}}\\text{ rpm}$ motor drives a ${{D_mm}}\\text{ mm}$ diameter circular saw blade through a gear reducer of velocity ratio $\\text{VR} = {{VR:1}}$; (b) a ${{Php}}\\text{ hp}$, ${{N_sp}}\\text{ rpm}$ motor drives a ${{D_in}}\\text{ in}$ diameter chain sprocket at ${{eta_tr_pct}}\\%$ output efficiency; (c) the standby engine-generator is rated ${{S_kVA}}\\text{ kVA}$ at ${{PF:2}}$ PF with $\\eta_{\\text{gen}} = {{eta_gen_pct}}\\%$ and overall plant efficiency $\\eta_{\\text{plant}} = {{eta_plant_pct}}\\%$.",
+          "parts": [
+            {
+              "ask": "Find the saw blade peripheral speed in m/s and ft/s.",
+              "hint": "$N_{\\text{blade}} = N_1/\\text{VR}$, $v = \\pi D (N_{\\text{blade}}/60)$, and $1\\text{ ft} = 0.3048\\text{ m}$.",
+              "work": "$N_{\\text{blade}} = {{N_blade:1}}\\text{ rpm}$; $v = {{v_ms:2}}\\text{ m/s} = {{v_fts:2}}\\text{ ft/s}$",
+              "answers": [
+                {
+                  "label": "v_ms",
+                  "value": "v_ms",
+                  "unit": "m/s",
+                  "dp": 2
+                },
+                {
+                  "label": "v_fts",
+                  "value": "v_fts",
+                  "unit": "ft/s",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the sprocket output power (hp) and tangential chain force $F_t$ (lb).",
+              "hint": "$P_{\\text{out}} = \\eta_{\\text{tr}} P_{\\text{motor}}$, $T = 33,000 P_{\\text{out}}/(2\\pi N)$, $r = D/(2\\times 12)$, $F_t = T/r$.",
+              "work": "$P_{\\text{out}} = {{Pout_hp:1}}\\text{ hp}$, $T_{\\text{out}} = {{Tout_lbft:2}}\\text{ lb}\\cdot\\text{ft}$, $r = {{r_ft:2}}\\text{ ft}$, $F_t = {{Ft_lb:2}}\\text{ lb}$",
+              "answers": [
+                {
+                  "label": "Pout",
+                  "value": "Pout_hp",
+                  "unit": "hp",
+                  "dp": 1
+                },
+                {
+                  "label": "Ft",
+                  "value": "Ft_lb",
+                  "unit": "lb",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the generator real output $P_e$, engine brake power $P_b$, and fuel heat input rate $\\dot{Q}_{\\text{fuel}}$ in kW.",
+              "hint": "$P_e = S\\cos\\phi$, $P_b = P_e/\\eta_{\\text{gen}}$, $\\dot{Q}_{\\text{fuel}} = P_e/\\eta_{\\text{plant}}$ (do not divide by $\\eta_{\\text{gen}}$ again).",
+              "work": "$P_e = {{Pe:1}}\\text{ kW}$, $P_b = {{Pb:1}}\\text{ kW}$, $\\dot{Q}_{\\text{fuel}} = {{Qfuel:2}}\\text{ kW}$",
+              "answers": [
+                {
+                  "label": "Pe",
+                  "value": "Pe",
+                  "unit": "kW",
+                  "dp": 1
+                },
+                {
+                  "label": "Pb",
+                  "value": "Pb",
+                  "unit": "kW",
+                  "dp": 1
+                },
+                {
+                  "label": "Qfuel",
+                  "value": "Qfuel",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "DCMT1",
+          "type": "recall",
+          "ask": "Pole pitch ($Y_p$)",
+          "reveal": "The peripheral space on a stator or armature allocated to one magnetic pole ($Z/P$ conductors or $S/P$ slots); one pole pitch always spans $180^\\circ$ electrical regardless of total pole count."
+        },
+        {
+          "id": "DCMT2",
+          "type": "recall",
+          "ask": "Commutator and carbon brushes",
+          "reveal": "A cylindrical ring of hard-drawn copper segments insulated by mica that mechanically rectifies AC to DC, paired with soft, self-lubricating carbon (or electrographite) brushes that wear in place of the copper and aid sparkless commutation."
+        },
+        {
+          "id": "DCMT3",
+          "type": "recall",
+          "ask": "Simplex lap winding vs. simplex wave winding",
+          "reveal": "Simplex lap gives $A = P$ parallel armature paths (low voltage, high current); simplex wave gives $A = 2$ parallel paths regardless of $P$ (high voltage, low current)."
+        },
+        {
+          "id": "DCMT4",
+          "type": "recall",
+          "ask": "Armature reaction and interpoles",
+          "reveal": "Armature load current creates a cross-flux that shifts the magnetic neutral axis (forward in generators, backward in motors) and demagnetizes the main poles; series-wired interpoles and compensating windings counter this flux to prevent brush sparking."
+        },
+        {
+          "id": "DCMT5",
+          "type": "recall",
+          "ask": "Back EMF (counter-EMF) $E_b$",
+          "reveal": "The voltage induced in a rotating DC motor armature that opposes the applied line voltage ($E_b = V - I_a R_a - V_{\\text{brush}}$), making the motor self-regulating as shaft load varies."
+        },
+        {
+          "id": "DCMT6",
+          "type": "recall",
+          "ask": "Open-circuit (OC) and short-circuit (SC) transformer tests",
+          "reveal": "The OC test (LV side at rated voltage, HV open) measures constant core loss $P_i = P_{oc}$; the SC test (HV side at rated current, LV shorted) measures full-load copper loss $P_{\\text{cu,FL}} = P_{sc}$ and series impedance $Z_{e1}$."
+        },
+        {
+          "id": "DCMT7",
+          "type": "recall",
+          "ask": "Current transformer (CT) and potential transformer (PT)",
+          "reveal": "Instrument transformers that step high grid currents to $5\\text{ A}$ or $1\\text{ A}$ (CT) and high voltages to $110\\text{ V}$ or $120\\text{ V}$ (PT) for safe metering; a CT secondary must never be open-circuited under load."
+        },
+        {
+          "id": "DCMT8",
+          "type": "recall",
+          "ask": "Slip ($s$) in an induction motor",
+          "reveal": "The fractional lag of the rotor speed $N_r$ behind the rotating stator field speed $N_s$: $s = (N_s - N_r)/N_s$, equal to $1$ at standstill and typically $2\\%$ to $5\\%$ at full load."
+        },
+        {
+          "id": "DCMT9",
+          "type": "recall",
+          "ask": "Damper (amortisseur) winding",
+          "reveal": "Short-circuited copper bars embedded in synchronous motor pole faces that let the motor self-start as a squirrel-cage induction motor up to roughly $95\\%$ of $N_s$ before DC excitation pulls it into synchronism, and also damp hunting."
+        },
+        {
+          "id": "DCMT10",
+          "type": "recall",
+          "ask": "Synchronous condenser and V-curve",
+          "reveal": "A V-curve plots synchronous motor armature current $I_a$ against DC field current $I_f$ (minimum $I_a$ at unity PF); an over-excited synchronous motor running at no mechanical load draws leading current to correct plant power factor and is called a synchronous condenser."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "DCMC1",
+          "type": "recall",
+          "ask": "Why does the tiny air gap store most of the coupling magnetic energy in an electrical machine rather than the much larger silicon-steel iron core?",
+          "reveal": "Magnetic energy density is $u = B^2/(2\\mu_0\\mu_r)$. Because silicon steel has $\\mu_r \\approx 1000$ to $5000$ while air has $\\mu_r = 1$, the air gap stores roughly $1000$ times more energy per unit volume at the same flux density $B$."
+        },
+        {
+          "id": "DCMC2",
+          "type": "recall",
+          "ask": "What four conditions must hold simultaneously for a self-excited DC shunt generator to build up terminal voltage from rest?",
+          "reveal": "(1) Residual magnetism in the field poles, (2) correct field polarity reinforcing residual flux, (3) shunt-field resistance below the critical resistance $R_c$, and (4) shaft speed above the critical speed $N_c$."
+        },
+        {
+          "id": "DCMC3",
+          "type": "recall",
+          "ask": "Why must a DC series motor never be started unloaded or driven through a flat belt that could slip off?",
+          "reveal": "In a series motor, $\\Phi \\propto I_a$. If shaft load vanishes, $I_a$ and $\\Phi$ drop toward zero, forcing $N \\propto (V - I_a R_a)/\\Phi$ to climb uncontrollably until centrifugal stresses destroy the rotor."
+        },
+        {
+          "id": "DCMC4",
+          "type": "recall",
+          "ask": "What happens to full-load line current if supply voltage to a loaded shunt or compound DC motor drops to $90\\%$ of rated at constant load power?",
+          "reveal": "Line current increases by roughly $10\\%$ (strictly $1/0.90 - 1 = 11.1\\%$), raising $I^2R$ copper heating and risking motor overheating unless load is reduced."
+        },
+        {
+          "id": "DCMC5",
+          "type": "recall",
+          "ask": "Why can a transformer not operate on steady DC, and why must a current transformer (CT) secondary never be open-circuited under load?",
+          "reveal": "Steady DC produces zero changing flux and zero counter-EMF, so primary current is limited only by tiny winding resistance and burns the coil. Opening a CT secondary removes opposing secondary MMF, driving the core into deep saturation and inducing dangerous high peak voltages."
+        },
+        {
+          "id": "DCMC6",
+          "type": "recall",
+          "ask": "How do you reverse the rotation of a three-phase induction motor, and by what fraction does a Wye-Delta ($Y$-$\\Delta$) starter reduce starting line current and torque?",
+          "reveal": "Interchange any two of the three supply leads to reverse stator phase sequence. Starting a $\\Delta$-rated motor in $Y$ lowers phase voltage to $1/\\sqrt{3}$ ($57.7\\%$) and cuts both starting line current and starting torque to exactly $1/3$ of DOL values."
+        },
+        {
+          "id": "DCMC7",
+          "type": "recall",
+          "ask": "How does increasing rotor resistance $R_2'$ affect a three-phase induction motor's maximum (pull-out) torque $T_{\\max}$ and the slip $s_{\\max}$ at which it occurs?",
+          "reveal": "The magnitude of $T_{\\max}$ is completely independent of $R_2'$; increasing $R_2'$ shifts $s_{\\max}$ toward higher slip (lower speed), which raises starting torque without changing the peak torque height."
+        },
+        {
+          "id": "DCMC8",
+          "type": "recall",
+          "ask": "What four conditions are required to synchronize an alternator to an infinite bus, and which control adjusts real power $P$ vs. reactive power $Q$ afterward?",
+          "reveal": "Synchronizing requires equal voltage magnitude, equal frequency, identical phase sequence, and zero phase angle. Once paralleled on an infinite bus, the prime mover governor controls real power $P$ and DC field excitation $I_f$ controls reactive power $Q$."
+        }
+      ]
+    }
+  ]
+}

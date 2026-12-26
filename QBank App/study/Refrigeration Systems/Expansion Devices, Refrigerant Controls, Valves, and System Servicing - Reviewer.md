@@ -3,6 +3,7 @@ type: reviewer
 area: "Power and Industrial Plant Engineering"
 subject: Refrigeration Systems
 topic: "Refrigerant controls & accessories"
+drill: ref-expansion-devices-refrigerant
 board-subject: PIPE
 tags:
   - refrigeration-systems

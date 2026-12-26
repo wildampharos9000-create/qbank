@@ -3,6 +3,7 @@ type: reviewer
 area: Mathematics, Engineering Economics and Basic Engineering Sciences
 subject: Engineering Economics
 topic: "Engineering economy: costs & decisions"
+drill: econ-replacement-breakeven-and-risk
 board-subject: MESL
 tags:
   - engineering-economics

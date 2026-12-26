@@ -3,6 +3,7 @@ type: reviewer
 area: "Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)"
 subject: Dynamics of Rigid Bodies
 topic: "Kinetics, work-energy & momentum" sub"
+drill: dyn-linear-and-angular-impulse-momentum
 topic: "Impulse & momentum"
 board-subject: MESL
 tags:

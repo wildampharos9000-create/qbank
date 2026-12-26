@@ -3,6 +3,7 @@ type: reviewer
 area: "Mathematics, Engineering Economics and Basic Engineering Sciences"
 subject: Engineering Data Analysis
 topic: "Probability & statistics"
+drill: eda-random-variables-and-discrete
 board-subject: MESL
 tags:
   - engineering-data-analysis

@@ -1,0 +1,1181 @@
+{
+  "id": "re-energy-management-and-auditing",
+  "title": "Energy management & auditing",
+  "lesson": "Energy management & auditing",
+  "subject": "Renewable Energy and Energy Management",
+  "reviewer": "Energy management & auditing - Reviewer",
+  "solvingGuide": "## Spot it\n- Utility bills with electricity (kWh) plus diesel/fuel volume or mass, floor area, production output, CAPEX, and % savings -> Facility baseline, EUI, SEC, RA 11285 tier, SPP/NPV/SIR.\n- Exterior wall WWR, U-values, SF, SC, or luminaire wattage drop in an air-conditioned room -> Facade OTTV, PSVARE LPD compliance, and lighting-to-HVAC interactive savings.\n- Chiller part-load kW/TR or COP at 100%, 75%, 50%, and 25% load -> AHRI 550/590 IPLV (harmonic for kW/TR, linear for COP/EER).\n- Motor nameplate kW, load factor, and old/new efficiency, or fan/pump flow duty cycle -> IEC motor upgrade or VFD affinity laws.\n- Active power kW with initial and target lagging PF -> Shunt capacitor kVAR, kVA demand reduction, and feeder $I^2R$ loss reduction.\n- Compressed air pinhole leak, intake temperature drop, condensate flash tank, or CHP with reference grid/boiler efficiencies -> Choked orifice flow, kelvin intake ratio, flash fraction, or FESR.\n\n## 3-Minute Steps\n1. **Energy baseline and economics:** Convert electricity with $1\\ \\text{kWh} = 0.0036\\ \\text{GJ}$ and fuel mass ($m = V\\rho$) with $E_{\\text{fuel}} = m \\cdot \\text{HHV} / 10^6$ (GJ), then sum in $\\text{kWh}_{\\text{eq}}$ before classifying under RA 11285 / DOE DC2023-12-0037. Compute $\\text{EUI} = E/A$, $\\text{SEC} = E/M$, $\\text{SPP} = C_0/S_{\\text{annual}}$, and $\\text{NPV} = S_{\\text{annual}}(P/A, i, n) - C_0$.\n2. **Envelope, lighting, and chillers:** Sum opaque conduction, glass conduction, and solar glazing for OTTV. Multiply LED electrical savings by $(1 + f_c/\\text{COP})$ for cooled spaces. Convert chiller metrics via $\\text{kW/TR} = 3.51685/\\text{COP} = 12/\\text{EER}$ and use harmonic weighting for $\\text{IPLV}_{\\text{kW/TR}}$.\n3. **Motors, VFDs, and PF:** Compute motor savings with $\\Delta P = L_f P_{\\text{rated}}(1/\\eta_{\\text{old}} - 1/\\eta_{\\text{new}})$, pure-friction VFD power with $P_d(Q/Q_d)^3/\\eta_{\\text{VFD}}$, and capacitors with $Q_c = P(\\tan\\theta_1 - \\tan\\theta_2)$.\n4. **Compressed air, steam, and CHP:** Use absolute pressure ($P_{\\text{gauge}} + 101.325\\ \\text{kPa}$) for choked leaks and steam tables, kelvin for intake cooling $(T_{\\text{old}} - T_{\\text{new}})/T_{\\text{old}}$, $x_f = (h_{f1}-h_{f2})/h_{fg2}$ for flash steam, and $\\text{FESR} = 1 - 1/(\\eta_e/\\eta_{e,\\text{ref}} + \\eta_q/\\eta_{q,\\text{ref}})$ for CHP.\n\n## Traps\n- Omitting fuel $\\text{kWh}_{\\text{eq}}$ when classifying a Designated Establishment under RA 11285, or mixing up 2019 statutory bands vs. 2024 DOE DC2023-12-0037 industrial bands.\n- Taking an arithmetic weighted average of $\\text{kW/TR}$ instead of the harmonic average for AHRI 550/590 IPLV.\n- Subtracting efficiencies ($\\eta_{\\text{new}} - \\eta_{\\text{old}}$) instead of inverse efficiencies ($1/\\eta_{\\text{old}} - 1/\\eta_{\\text{new}}$), or forgetting motor load factor $L_f$.\n- Applying $P \\propto Q^3$ blindly when a pumping system has large static elevation or boiler pressure head.\n- Assuming shunt capacitors reduce active power $P$ (they reduce $Q$, $S$, and line current $I$ only).\n- Plugging Celsius instead of kelvin into the compressor intake-cooling ratio, or using gauge pressure in choked-flow and steam-table formulas.\n\n## Sanity check\n- Chiller $\\text{kW/TR}$ is typically $0.45$ to $0.90$ ($\\text{COP} \\approx 3.9$ to $7.8$); VFD power at $100\\%$ flow is slightly higher than direct-on-line due to inverter loss ($1/\\eta_{\\text{VFD}}$).\n- Every $3\\ ^\\circ\\text{C}$ drop in air compressor intake temperature saves roughly $1\\%$ power; CHP must have $\\text{EUF} < 100\\%$ and $\\text{FESR} > 0$ to save primary fuel.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "EMA1F1",
+          "type": "recall",
+          "ask": "Site electricity-to-GJ conversion and fuel-to-$\\text{kWh}_{\\text{eq}}$ conversion formula",
+          "reveal": "$$1\\ \\text{kWh} = 3{,}600\\ \\text{kJ} = 3.6\\ \\text{MJ} = 0.0036\\ \\text{GJ}$$ and $$E_{\\text{fuel}}\\ (\\text{kWh}_{\\text{eq}}) = \\frac{m_{\\text{fuel}} \\cdot \\text{HHV}}{3{,}600\\ \\text{kJ/kWh}}$$ with $m_{\\text{fuel}} = V\\rho$ in $\\text{kg}$ and $\\text{HHV}$ in $\\text{kJ/kg}$."
+        },
+        {
+          "id": "EMA1F2",
+          "type": "recall",
+          "ask": "Energy Use Intensity (EUI) and Specific Energy Consumption (SEC)",
+          "reveal": "$$\\text{EUI} = \\frac{E_{\\text{annual}}}{A_{\\text{floor}}}, \\qquad \\text{SEC} = \\frac{E_{\\text{annual}}}{M_{\\text{production}}}$$ with EUI in $\\text{kWh}_{\\text{eq}}/(\\text{m}^2\\cdot\\text{yr})$ or $\\text{GJ}/(\\text{m}^2\\cdot\\text{yr})$ and SEC in $\\text{GJ/tonne}$ or $\\text{kWh/unit}$."
+        },
+        {
+          "id": "EMA1F3",
+          "type": "recall",
+          "ask": "Simple Payback Period (SPP), uniform-savings Net Present Value (NPV), and Savings-to-Investment Ratio (SIR)",
+          "reveal": "$$\\text{SPP} = \\frac{C_0}{S_{\\text{annual}}}, \\qquad \\text{NPV} = S_{\\text{annual}}\\left[\\frac{1 - (1+i)^{-n}}{i}\\right] - C_0, \\qquad \\text{SIR} = \\frac{\\text{PV}(\\text{Savings})}{C_0}$$ where an ECM is economically attractive when $\\text{NPV} > 0$ and $\\text{SIR} > 1$."
+        },
+        {
+          "id": "EMA1F4",
+          "type": "recall",
+          "ask": "Overall Thermal Transfer Value (OTTV) for an air-conditioned building exterior wall",
+          "reveal": "$$\\text{OTTV} = (1 - \\text{WWR})\\,U_w\\,\\text{TD}_{\\text{eq}} + \\text{WWR}\\,U_f\\,\\Delta T + \\text{WWR}\\,(\\text{SF})(\\text{SC})$$ in $\\text{W/m}^2$, where $\\text{SC} = \\text{SHGC}/0.87$."
+        },
+        {
+          "id": "EMA1F5",
+          "type": "recall",
+          "ask": "Lighting Power Density (LPD) and total electrical power saved including tropical HVAC cooling interaction",
+          "reveal": "$$\\text{LPD} = \\frac{\\sum P_{\\text{luminaires}}}{A_{\\text{floor}}}\\ (\\text{W/m}^2), \\qquad \\Delta P_{\\text{total}} = \\Delta P_{\\text{light}}\\left(1 + \\frac{f_c}{\\text{COP}_{\\text{system}}}\\right)$$ where $f_c \\approx 0.8$ to $1.0$ is the fraction of lamp heat entering the cooled space."
+        },
+        {
+          "id": "EMA1F6",
+          "type": "recall",
+          "ask": "Chiller efficiency conversions (COP, EER, kW/TR) and AHRI 550/590 IPLV for both COP/EER and kW/TR",
+          "reveal": "$$\\text{EER} = 3.41214\\,\\text{COP}, \\qquad \\frac{\\text{kW}}{\\text{TR}} = \\frac{3.51685}{\\text{COP}} = \\frac{12}{\\text{EER}}$$ $$\\text{IPLV}_{\\text{COP/EER}} = 0.01A + 0.42B + 0.45C + 0.12D, \\qquad \\text{IPLV}_{\\text{kW/TR}} = \\frac{1}{\\frac{0.01}{A} + \\frac{0.42}{B} + \\frac{0.45}{C} + \\frac{0.12}{D}}$$ at $100\\%$ ($A$), $75\\%$ ($B$), $50\\%$ ($C$), and $25\\%$ ($D$) load."
+        },
+        {
+          "id": "EMA1F7",
+          "type": "recall",
+          "ask": "Motor electrical input power and demand reduction when replacing an existing motor with a higher-efficiency motor",
+          "reveal": "$$P_{\\text{in}} = \\frac{L_f P_{\\text{rated}}}{\\eta_m}, \\qquad \\Delta P = L_f P_{\\text{rated}}\\left(\\frac{1}{\\eta_{\\text{old}}} - \\frac{1}{\\eta_{\\text{new}}}\\right)$$ in $\\text{kW}$, where $L_f$ is the fractional load factor."
+        },
+        {
+          "id": "EMA1F8",
+          "type": "recall",
+          "ask": "Centrifugal pump/fan affinity laws and pure-friction VFD electrical input power",
+          "reveal": "$$\\frac{Q_2}{Q_1} = \\frac{N_2}{N_1}, \\quad \\frac{H_2}{H_1} = \\left(\\frac{N_2}{N_1}\\right)^2, \\quad \\frac{P_2}{P_1} = \\left(\\frac{N_2}{N_1}\\right)^3, \\qquad P_{\\text{in, VFD}} = \\frac{P_{\\text{design}}}{\\eta_{\\text{VFD}}}\\left(\\frac{Q}{Q_{\\text{design}}}\\right)^3$$ (valid for purely frictional systems with zero static head)."
+        },
+        {
+          "id": "EMA1F9",
+          "type": "recall",
+          "ask": "Shunt capacitor bank kVAR sizing ($Q_c$), apparent power reduction ($\\Delta S$), and feeder $I^2R$ line-loss reduction",
+          "reveal": "$$Q_c = P(\\tan\\theta_1 - \\tan\\theta_2), \\qquad \\Delta S = P\\left(\\frac{1}{\\text{PF}_1} - \\frac{1}{\\text{PF}_2}\\right), \\qquad \\frac{\\Delta P_{\\text{loss}}}{P_{\\text{loss},1}} = 1 - \\left(\\frac{\\text{PF}_1}{\\text{PF}_2}\\right)^2$$ where $\\theta = \\arccos(\\text{PF})$ and $P$ is constant active power in $\\text{kW}$."
+        },
+        {
+          "id": "EMA1F10",
+          "type": "recall",
+          "ask": "Choked compressed air orifice leak mass flow rate and compressor intake air cooling fractional power reduction",
+          "reveal": "$$\\dot{m}_{\\text{leak}} = C_d A P_{\\text{abs}}\\sqrt{\\frac{k}{RT}}\\left(\\frac{2}{k+1}\\right)^{\\frac{k+1}{2(k-1)}}, \\qquad \\frac{\\Delta P}{P_1} = \\frac{T_{1,\\text{old}} - T_{1,\\text{new}}}{T_{1,\\text{old}}}$$ with $P_{\\text{abs}}$ in $\\text{Pa}$ and $T$ in $\\text{K}$."
+        },
+        {
+          "id": "EMA1F11",
+          "type": "recall",
+          "ask": "Flash steam mass fraction ($x_f$) from high-pressure condensate and boiler fuel power saved",
+          "reveal": "$$x_f = \\frac{h_{f1} - h_{f2}}{h_{fg2}}, \\qquad \\dot{Q}_{\\text{fuel, saved}} = \\frac{\\dot{m}_f(h_{g2} - h_{\\text{mu}})}{\\eta_{\\text{boiler}}}$$ where $\\dot{m}_f = x_f \\dot{m}_c$ and enthalpies are read at absolute pressures."
+        },
+        {
+          "id": "EMA1F12",
+          "type": "recall",
+          "ask": "CHP Energy Utilization Factor (EUF), Power-to-Heat Ratio (PHR), and Fuel Energy Saving Ratio (FESR / PES)",
+          "reveal": "$$\\text{EUF} = \\frac{\\dot{W}_e + \\dot{Q}_u}{\\dot{Q}_f} = \\eta_e + \\eta_q, \\qquad \\text{PHR} = \\frac{\\dot{W}_e}{\\dot{Q}_u} = \\frac{\\eta_e}{\\eta_q}, \\qquad \\text{FESR} = 1 - \\frac{1}{\\frac{\\eta_e}{\\eta_{e,\\text{ref}}} + \\frac{\\eta_q}{\\eta_{q,\\text{ref}}}}$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "EMA1P1",
+          "type": "numeric",
+          "vars": {
+            "Afloor": {
+              "pick": [
+                4500,
+                5000,
+                6000,
+                7500,
+                8000,
+                10000
+              ]
+            },
+            "Mprod": {
+              "pick": [
+                18000,
+                20000,
+                24000,
+                28000,
+                32000
+              ]
+            },
+            "Eelec_MWh": {
+              "min": 1800,
+              "max": 3600,
+              "step": 200
+            },
+            "Vdiesel_kL": {
+              "min": 100,
+              "max": 260,
+              "step": 20
+            },
+            "elec_rate": {
+              "pick": [
+                8.5,
+                9.0,
+                9.5,
+                10.0,
+                10.5
+              ]
+            },
+            "diesel_rate": {
+              "pick": [
+                54,
+                56,
+                58,
+                60,
+                62
+              ]
+            },
+            "capex_M": {
+              "min": 3.0,
+              "max": 6.5,
+              "step": 0.5
+            },
+            "pct_elec": {
+              "pick": [
+                8,
+                10,
+                12,
+                14
+              ]
+            },
+            "pct_diesel": {
+              "pick": [
+                6,
+                8,
+                10,
+                12
+              ]
+            },
+            "n_yr": {
+              "pick": [
+                6,
+                8,
+                10
+              ]
+            },
+            "i_pct": {
+              "pick": [
+                8,
+                10,
+                12
+              ]
+            }
+          },
+          "calc": {
+            "Eelec_kWh": "Eelec_MWh * 1000",
+            "Eelec_GJ": "Eelec_kWh * 0.0036",
+            "mdiesel": "Vdiesel_kL * 1000 * 0.85",
+            "Efuel_GJ": "mdiesel * 45500 / 1000000",
+            "Efuel_kWheq": "Efuel_GJ / 0.0036",
+            "Etot_GJ": "Eelec_GJ + Efuel_GJ",
+            "Etot_kWheq": "Eelec_kWh + Efuel_kWheq",
+            "EUI": "Etot_kWheq / Afloor",
+            "SEC": "Etot_GJ / Mprod",
+            "S_ann": "(pct_elec / 100) * Eelec_kWh * elec_rate + (pct_diesel / 100) * Vdiesel_kL * 1000 * diesel_rate",
+            "C0": "capex_M * 1000000",
+            "SPP": "C0 / S_ann",
+            "i_dec": "i_pct / 100",
+            "PA": "(1 - (1 + i_dec)^(-n_yr)) / i_dec",
+            "PV_sav": "S_ann * PA",
+            "SIR": "PV_sav / C0"
+          },
+          "ensure": [
+            "SPP > 0.5",
+            "SPP < 5.0",
+            "SIR > 1.2"
+          ],
+          "stem": "A food-processing plant with {{Afloor}} $\\text{m}^2$ gross floor area produces {{Mprod}} tonnes/yr. Annual utility records show {{Eelec_MWh}} MWh of electricity at PHP {{elec_rate:2}}/kWh and {{Vdiesel_kL}} kL of diesel fuel ($\\rho = 0.85\\ \\text{kg/L}$, $\\text{HHV} = 45{,}500\\ \\text{kJ/kg}$) at PHP {{diesel_rate}}/L. A Level 2 audit proposes a PHP {{capex_M:1}} million ECM package that cuts electricity by {{pct_elec}}% and diesel by {{pct_diesel}}% over a {{n_yr}}-year life at a {{i_pct}}% discount rate.",
+          "parts": [
+            {
+              "ask": "Find the total annual site energy in GJ/yr and the facility Specific Energy Consumption (SEC) in GJ/tonne.",
+              "hint": "$E_{\\text{elec}} = E_{\\text{kWh}}(0.0036)$, $E_{\\text{fuel}} = V\\rho(\\text{HHV})/10^6$, and $\\text{SEC} = E_{\\text{tot}}/M_{\\text{prod}}$.",
+              "work": "$E_{\\text{elec}} = ({{Eelec_kWh}})(0.0036) = {{Eelec_GJ:2}}\\ \\text{GJ}$; $m_{\\text{diesel}} = ({{Vdiesel_kL}}\\times 10^3)(0.85) = {{mdiesel:0}}\\ \\text{kg}$; $E_{\\text{fuel}} = ({{mdiesel:0}})(45{,}500)/10^6 = {{Efuel_GJ:2}}\\ \\text{GJ}$; $E_{\\text{tot}} = {{Etot_GJ:2}}\\ \\text{GJ/yr}$; $\\text{SEC} = {{Etot_GJ:2}}/{{Mprod}} = {{SEC:4}}\\ \\text{GJ/tonne}$.",
+              "answers": [
+                {
+                  "label": "E_tot",
+                  "value": "Etot_GJ",
+                  "unit": "GJ/yr",
+                  "dp": 1
+                },
+                {
+                  "label": "SEC",
+                  "value": "SEC",
+                  "unit": "GJ/tonne",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the Energy Use Intensity (EUI) in $\\text{kWh}_{\\text{eq}}/(\\text{m}^2\\cdot\\text{yr})$.",
+              "hint": "Convert total GJ to $\\text{kWh}_{\\text{eq}}$ by dividing by $0.0036$, then divide by floor area.",
+              "work": "$E_{\\text{tot, kWh-eq}} = {{Etot_GJ:2}} / 0.0036 = {{Etot_kWheq:0}}\\ \\text{kWh}_{\\text{eq}}/\\text{yr}$; $\\text{EUI} = {{Etot_kWheq:0}} / {{Afloor}} = {{EUI:2}}\\ \\text{kWh}_{\\text{eq}}/(\\text{m}^2\\cdot\\text{yr})$.",
+              "answers": [
+                {
+                  "label": "EUI",
+                  "value": "EUI",
+                  "unit": "kWh_eq/(m^2*yr)",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the Simple Payback Period (SPP) in years and the Savings-to-Investment Ratio (SIR).",
+              "hint": "$\\text{SPP} = C_0/S_{\\text{annual}}$ and $\\text{SIR} = S_{\\text{annual}}[(1-(1+i)^{-n})/i]/C_0$.",
+              "work": "$S_{\\text{annual}} = \\text{PHP } {{S_ann:0}}/\\text{yr}$; $\\text{SPP} = {{C0:0}}/{{S_ann:0}} = {{SPP:3}}\\ \\text{yr}$; $(P/A, {{i_pct}}\\%, {{n_yr}}) = {{PA:4}}$; $\\text{SIR} = ({{S_ann:0}})({{PA:4}})/{{C0:0}} = {{SIR:3}}$.",
+              "answers": [
+                {
+                  "label": "SPP",
+                  "value": "SPP",
+                  "unit": "yr",
+                  "dp": 2
+                },
+                {
+                  "label": "SIR",
+                  "value": "SIR",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EMA1P2",
+          "type": "numeric",
+          "vars": {
+            "Afloor": {
+              "pick": [
+                1500,
+                2000,
+                2500,
+                3000,
+                3500
+              ]
+            },
+            "Nfix": {
+              "min": 250,
+              "max": 600,
+              "step": 50
+            },
+            "Wold": {
+              "pick": [
+                64,
+                72,
+                80,
+                86
+              ]
+            },
+            "Wnew": {
+              "pick": [
+                24,
+                28,
+                32,
+                36
+              ]
+            },
+            "hrs": {
+              "pick": [
+                2500,
+                3000,
+                3500,
+                4000
+              ]
+            },
+            "COP": {
+              "min": 3.0,
+              "max": 4.5,
+              "step": 0.25
+            },
+            "rate": {
+              "pick": [
+                9.5,
+                10.0,
+                10.5,
+                11.0,
+                11.5
+              ]
+            }
+          },
+          "calc": {
+            "Pold_kW": "Nfix * Wold / 1000",
+            "Pnew_kW": "Nfix * Wnew / 1000",
+            "LPD_new": "Nfix * Wnew / Afloor",
+            "dE_light": "(Pold_kW - Pnew_kW) * hrs",
+            "dE_HVAC": "dE_light / COP",
+            "dE_tot": "dE_light + dE_HVAC",
+            "S_ann": "dE_tot * rate"
+          },
+          "ensure": [
+            "LPD_new <= 10.8",
+            "LPD_new >= 3.0",
+            "Wold - Wnew >= 30"
+          ],
+          "stem": "Inside a {{Afloor}} $\\text{m}^2$ air-conditioned office floor operating {{hrs}} h/yr, {{Nfix}} fluorescent luminaires ({{Wold}} W each including ballast) are replaced with {{Wnew}} W LED luminaires. The air-conditioning plant operates at $\\text{COP} = {{COP:2}}$ ($f_c = 1.0$) and electricity costs PHP {{rate:2}}/kWh.",
+          "parts": [
+            {
+              "ask": "Find the new Lighting Power Density (LPD) in $\\text{W/m}^2$ (PSVARE office limit is $10.8\\ \\text{W/m}^2$).",
+              "hint": "$\\text{LPD}_{\\text{new}} = N P_{\\text{new}} / A_{\\text{floor}}$.",
+              "work": "$\\text{LPD}_{\\text{new}} = ({{Nfix}})({{Wnew}}\\ \\text{W}) / {{Afloor}}\\ \\text{m}^2 = {{LPD_new:2}}\\ \\text{W/m}^2$.",
+              "answers": [
+                {
+                  "label": "LPD_new",
+                  "value": "LPD_new",
+                  "unit": "W/m^2",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the total annual electricity saved (lighting plus interactive HVAC cooling) in kWh/yr and the annual cost savings in PHP/yr.",
+              "hint": "$\\Delta E_{\\text{tot}} = \\Delta E_{\\text{light}}(1 + 1/\\text{COP})$.",
+              "work": "$\\Delta E_{\\text{light}} = ({{Pold_kW:2}} - {{Pnew_kW:2}})({{hrs}}) = {{dE_light:1}}\\ \\text{kWh/yr}$; $\\Delta E_{\\text{HVAC}} = {{dE_light:1}}/{{COP:2}} = {{dE_HVAC:1}}\\ \\text{kWh/yr}$; $\\Delta E_{\\text{tot}} = {{dE_tot:1}}\\ \\text{kWh/yr}$; $S = ({{dE_tot:1}})({{rate:2}}) = \\text{PHP } {{S_ann:0}}/\\text{yr}$.",
+              "answers": [
+                {
+                  "label": "dE_tot",
+                  "value": "dE_tot",
+                  "unit": "kWh/yr",
+                  "dp": 0
+                },
+                {
+                  "label": "Savings",
+                  "value": "S_ann",
+                  "unit": "PHP/yr",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EMA1P3",
+          "type": "numeric",
+          "vars": {
+            "TR": {
+              "pick": [
+                200,
+                250,
+                300,
+                350,
+                400,
+                500
+              ]
+            },
+            "EFLH": {
+              "pick": [
+                2000,
+                2200,
+                2400,
+                2800,
+                3000
+              ]
+            },
+            "A1": {
+              "min": 0.72,
+              "max": 0.84,
+              "step": 0.02
+            },
+            "B1": {
+              "min": 0.68,
+              "max": 0.78,
+              "step": 0.02
+            },
+            "C1": {
+              "min": 0.72,
+              "max": 0.82,
+              "step": 0.02
+            },
+            "D1": {
+              "min": 0.86,
+              "max": 0.98,
+              "step": 0.02
+            },
+            "A2": {
+              "min": 0.58,
+              "max": 0.66,
+              "step": 0.02
+            },
+            "B2": {
+              "min": 0.46,
+              "max": 0.54,
+              "step": 0.02
+            },
+            "C2": {
+              "min": 0.4,
+              "max": 0.48,
+              "step": 0.02
+            },
+            "D2": {
+              "min": 0.48,
+              "max": 0.58,
+              "step": 0.02
+            },
+            "rate": {
+              "pick": [
+                9.0,
+                9.5,
+                10.0,
+                10.5,
+                11.0
+              ]
+            },
+            "capex_M": {
+              "min": 4.0,
+              "max": 7.5,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "IPLV1": "1 / (0.01/A1 + 0.42/B1 + 0.45/C1 + 0.12/D1)",
+            "IPLV2": "1 / (0.01/A2 + 0.42/B2 + 0.45/C2 + 0.12/D2)",
+            "COP2": "3.51685 / IPLV2",
+            "TRh": "TR * EFLH",
+            "dE": "TRh * (IPLV1 - IPLV2)",
+            "S_ann": "dE * rate",
+            "SPP": "(capex_M * 1000000) / S_ann"
+          },
+          "ensure": [
+            "IPLV1 - IPLV2 > 0.18",
+            "SPP > 1.0",
+            "SPP < 6.0"
+          ],
+          "stem": "A {{TR}} TR constant-speed water-cooled chiller delivering {{EFLH}} equivalent full-load hours per year has part-load inputs of {{A1:2}}, {{B1:2}}, {{C1:2}}, and {{D1:2}} kW/TR at 100%, 75%, 50%, and 25% load, respectively. A proposed VSD centrifugal chiller costing PHP {{capex_M:1}} million has part-load inputs of {{A2:2}}, {{B2:2}}, {{C2:2}}, and {{D2:2}} kW/TR at the same load points. Electricity costs PHP {{rate:2}}/kWh.",
+          "parts": [
+            {
+              "ask": "Compute the AHRI 550/590 IPLV (in kW/TR) for both the existing and proposed chillers.",
+              "hint": "Use the harmonic weighted mean: $\\text{IPLV}_{\\text{kW/TR}} = 1/(0.01/A + 0.42/B + 0.45/C + 0.12/D)$.",
+              "work": "$\\text{IPLV}_{\\text{old}} = (0.01/{{A1:2}} + 0.42/{{B1:2}} + 0.45/{{C1:2}} + 0.12/{{D1:2}})^{-1} = {{IPLV1:4}}\\ \\text{kW/TR}$; $\\text{IPLV}_{\\text{new}} = (0.01/{{A2:2}} + 0.42/{{B2:2}} + 0.45/{{C2:2}} + 0.12/{{D2:2}})^{-1} = {{IPLV2:4}}\\ \\text{kW/TR}$ ($\\text{COP}_{\\text{new}} = {{COP2:2}}$).",
+              "answers": [
+                {
+                  "label": "IPLV_old",
+                  "value": "IPLV1",
+                  "unit": "kW/TR",
+                  "dp": 3
+                },
+                {
+                  "label": "IPLV_new",
+                  "value": "IPLV2",
+                  "unit": "kW/TR",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the annual electricity savings in kWh/yr and the Simple Payback Period in years.",
+              "hint": "$\\Delta E = (\\text{TR} \\cdot \\text{EFLH})(\\text{IPLV}_{\\text{old}} - \\text{IPLV}_{\\text{new}})$ and $\\text{SPP} = C_0 / (\\Delta E \\cdot \\text{rate})$.",
+              "work": "$\\text{Cooling} = {{TRh:0}}\\ \\text{TR}\\cdot\\text{h/yr}$; $\\Delta E = ({{TRh:0}})({{IPLV1:4}} - {{IPLV2:4}}) = {{dE:0}}\\ \\text{kWh/yr}$; $S = \\text{PHP } {{S_ann:0}}/\\text{yr}$; $\\text{SPP} = {{capex_M:1}}\\times 10^6 / {{S_ann:0}} = {{SPP:2}}\\ \\text{yr}$.",
+              "answers": [
+                {
+                  "label": "dE",
+                  "value": "dE",
+                  "unit": "kWh/yr",
+                  "dp": 0
+                },
+                {
+                  "label": "SPP",
+                  "value": "SPP",
+                  "unit": "yr",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EMA1P4",
+          "type": "numeric",
+          "vars": {
+            "Prated": {
+              "pick": [
+                37,
+                45,
+                55,
+                75,
+                90,
+                110,
+                132
+              ]
+            },
+            "Lf": {
+              "min": 0.65,
+              "max": 0.9,
+              "step": 0.05
+            },
+            "eta1_pct": {
+              "min": 88.5,
+              "max": 91.5,
+              "step": 0.5
+            },
+            "eta2_pct": {
+              "min": 94.0,
+              "max": 96.0,
+              "step": 0.5
+            },
+            "hrs": {
+              "pick": [
+                4500,
+                5000,
+                6000,
+                7000,
+                8000
+              ]
+            },
+            "rate": {
+              "pick": [
+                8.5,
+                9.0,
+                9.5,
+                10.0,
+                10.5
+              ]
+            },
+            "inc_cost": {
+              "min": 90000,
+              "max": 220000,
+              "step": 15000
+            }
+          },
+          "calc": {
+            "Pshaft": "Lf * Prated",
+            "dP": "Pshaft * (1/(eta1_pct/100) - 1/(eta2_pct/100))",
+            "dE": "dP * hrs",
+            "S_ann": "dE * rate",
+            "SPP": "inc_cost / S_ann"
+          },
+          "ensure": [
+            "eta2_pct - eta1_pct >= 3.0",
+            "SPP > 0.3",
+            "SPP < 4.0"
+          ],
+          "stem": "A {{Prated}} kW (shaft-rated) IE1 induction motor drives a continuous process pump at {{Lf:2}} load factor for {{hrs}} h/yr with an efficiency of {{eta1_pct:1}}%. Replacing it upon burnout with an IE3 motor ($\\eta = {{eta2_pct:1}}\\%$ at the same load) carries an incremental cost of PHP {{inc_cost}}. Electricity costs PHP {{rate:2}}/kWh.",
+          "parts": [
+            {
+              "ask": "Find the electrical power saved in kW and the annual energy saved in kWh/yr.",
+              "hint": "$P_{\\text{shaft}} = L_f P_{\\text{rated}}$ and $\\Delta P = P_{\\text{shaft}}(1/\\eta_{\\text{old}} - 1/\\eta_{\\text{new}})$.",
+              "work": "$P_{\\text{shaft}} = ({{Lf:2}})({{Prated}}) = {{Pshaft:2}}\\ \\text{kW}$; $\\Delta P = {{Pshaft:2}}(1/{{eta1_pct:1}}\\% - 1/{{eta2_pct:1}}\\%) = {{dP:3}}\\ \\text{kW}$; $\\Delta E = ({{dP:3}})({{hrs}}) = {{dE:1}}\\ \\text{kWh/yr}$.",
+              "answers": [
+                {
+                  "label": "dP",
+                  "value": "dP",
+                  "unit": "kW",
+                  "dp": 2
+                },
+                {
+                  "label": "dE",
+                  "value": "dE",
+                  "unit": "kWh/yr",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Find the annual cost savings in PHP/yr and the Simple Payback Period on the incremental cost in years.",
+              "hint": "$S_{\\text{annual}} = \\Delta E \\cdot \\text{rate}$ and $\\text{SPP} = C_{\\text{inc}} / S_{\\text{annual}}$.",
+              "work": "$S_{\\text{annual}} = ({{dE:1}})({{rate:2}}) = \\text{PHP } {{S_ann:0}}/\\text{yr}$; $\\text{SPP} = {{inc_cost}} / {{S_ann:0}} = {{SPP:3}}\\ \\text{yr}$.",
+              "answers": [
+                {
+                  "label": "Savings",
+                  "value": "S_ann",
+                  "unit": "PHP/yr",
+                  "dp": 0
+                },
+                {
+                  "label": "SPP",
+                  "value": "SPP",
+                  "unit": "yr",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EMA1P5",
+          "type": "numeric",
+          "vars": {
+            "Pdes": {
+              "pick": [
+                30,
+                40,
+                50,
+                60,
+                75,
+                90
+              ]
+            },
+            "hrs": {
+              "pick": [
+                4500,
+                5000,
+                6000,
+                7000
+              ]
+            },
+            "f1": {
+              "pick": [
+                0.15,
+                0.2,
+                0.25
+              ]
+            },
+            "f2": {
+              "pick": [
+                0.45,
+                0.5,
+                0.55
+              ]
+            },
+            "eta_vfd": {
+              "pick": [
+                0.95,
+                0.96,
+                0.97,
+                0.98
+              ]
+            },
+            "rate": {
+              "pick": [
+                8.5,
+                9.0,
+                9.5,
+                10.0,
+                10.5
+              ]
+            },
+            "capex": {
+              "min": 300000,
+              "max": 600000,
+              "step": 60000
+            }
+          },
+          "calc": {
+            "f3": "1 - f1 - f2",
+            "t1": "f1 * hrs",
+            "t2": "f2 * hrs",
+            "t3": "f3 * hrs",
+            "Edamp": "Pdes * (1.00 * t1 + 0.88 * t2 + 0.74 * t3)",
+            "Evfd": "(Pdes / eta_vfd) * (1.00^3 * t1 + 0.75^3 * t2 + 0.50^3 * t3)",
+            "dE": "Edamp - Evfd",
+            "pct_red": "100 * dE / Edamp",
+            "S_ann": "dE * rate",
+            "SPP": "capex / S_ann"
+          },
+          "ensure": [
+            "f3 >= 0.20",
+            "f3 <= 0.40",
+            "SPP > 0.15",
+            "SPP < 3.0"
+          ],
+          "stem": "A {{Pdes}} kW (full-flow input) centrifugal HVAC supply fan operates {{hrs}} h/yr in a purely friction-dominated duct system: {{t1:0}} h at 100% flow, {{t2:0}} h at 75% flow, and {{t3:0}} h at 50% flow. Under the existing outlet damper, input power fractions are 100%, 88%, and 74% at those flows. A PHP {{capex}} VFD retrofit ($\\eta_{\\text{VFD}} = {{eta_vfd:2}}$) is proposed at PHP {{rate:2}}/kWh.",
+          "parts": [
+            {
+              "ask": "Find the annual energy consumption with the damper and with the VFD, both in kWh/yr.",
+              "hint": "For pure friction, $P_{\\text{VFD}} = (P_{\\text{design}}/\\eta_{\\text{VFD}})(Q/Q_{\\text{design}})^3$ at each bin.",
+              "work": "$E_{\\text{damper}} = {{Pdes}}[1.00({{t1:0}}) + 0.88({{t2:0}}) + 0.74({{t3:0}})] = {{Edamp:0}}\\ \\text{kWh/yr}$; $E_{\\text{VFD}} = ({{Pdes}}/{{eta_vfd:2}})[1.00^3({{t1:0}}) + 0.75^3({{t2:0}}) + 0.50^3({{t3:0}})] = {{Evfd:0}}\\ \\text{kWh/yr}$.",
+              "answers": [
+                {
+                  "label": "E_damper",
+                  "value": "Edamp",
+                  "unit": "kWh/yr",
+                  "dp": 0
+                },
+                {
+                  "label": "E_VFD",
+                  "value": "Evfd",
+                  "unit": "kWh/yr",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Find the percentage energy reduction and the Simple Payback Period in years.",
+              "hint": "$\\%\\ \\text{Red} = 100(E_{\\text{damper}} - E_{\\text{VFD}})/E_{\\text{damper}}$ and $\\text{SPP} = C_0 / (\\Delta E \\cdot \\text{rate})$.",
+              "work": "$\\Delta E = {{dE:0}}\\ \\text{kWh/yr}$ (${{pct_red:2}}\\%$ reduction); $S = \\text{PHP } {{S_ann:0}}/\\text{yr}$; $\\text{SPP} = {{capex}}/{{S_ann:0}} = {{SPP:3}}\\ \\text{yr}$.",
+              "answers": [
+                {
+                  "label": "Reduction",
+                  "value": "pct_red",
+                  "unit": "%",
+                  "dp": 1
+                },
+                {
+                  "label": "SPP",
+                  "value": "SPP",
+                  "unit": "yr",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EMA1P6",
+          "type": "numeric",
+          "vars": {
+            "P": {
+              "min": 250,
+              "max": 800,
+              "step": 50
+            },
+            "PF1": {
+              "min": 0.7,
+              "max": 0.82,
+              "step": 0.02
+            },
+            "PF2": {
+              "pick": [
+                0.92,
+                0.94,
+                0.95,
+                0.96,
+                0.98
+              ]
+            },
+            "dem_rate": {
+              "pick": [
+                380,
+                420,
+                450,
+                480,
+                520
+              ]
+            },
+            "cap_cost": {
+              "pick": [
+                1500,
+                1650,
+                1800,
+                2000,
+                2200
+              ]
+            }
+          },
+          "calc": {
+            "Qc": "P * (tan(acos(PF1)) - tan(acos(PF2)))",
+            "S1": "P / PF1",
+            "S2": "P / PF2",
+            "dS": "S1 - S2",
+            "loss_red_pct": "100 * (1 - (PF1 / PF2)^2)",
+            "S_ann": "dS * dem_rate * 12",
+            "C0": "Qc * cap_cost",
+            "SPP": "C0 / S_ann"
+          },
+          "ensure": [
+            "PF2 - PF1 >= 0.12",
+            "Qc > 50",
+            "SPP > 0.2",
+            "SPP < 2.5"
+          ],
+          "stem": "A manufacturing plant has a peak active load of {{P}} kW at {{PF1:2}} lagging power factor. Its utility bills peak demand on apparent power at PHP {{dem_rate}}/(kVA·month). Management installs an automatic capacitor bank costing PHP {{cap_cost}}/kVAR to raise the power factor to {{PF2:2}} lagging.",
+          "parts": [
+            {
+              "ask": "Find the required capacitor bank rating $Q_c$ in kVAR and the apparent power reduction $\\Delta S$ in kVA.",
+              "hint": "$Q_c = P(\\tan(\\arccos\\text{PF}_1) - \\tan(\\arccos\\text{PF}_2))$ and $\\Delta S = P(1/\\text{PF}_1 - 1/\\text{PF}_2)$.",
+              "work": "$Q_c = {{P}}[\\tan(\\arccos {{PF1:2}}) - \\tan(\\arccos {{PF2:2}})] = {{Qc:2}}\\ \\text{kVAR}$; $\\Delta S = {{S1:2}} - {{S2:2}} = {{dS:2}}\\ \\text{kVA}$.",
+              "answers": [
+                {
+                  "label": "Q_c",
+                  "value": "Qc",
+                  "unit": "kVAR",
+                  "dp": 1
+                },
+                {
+                  "label": "dS",
+                  "value": "dS",
+                  "unit": "kVA",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the percentage reduction in plant feeder $I^2R$ line losses and the Simple Payback Period in years (from demand savings).",
+              "hint": "$\\%\\ \\text{Loss Red} = 100[1 - (\\text{PF}_1/\\text{PF}_2)^2]$ and $\\text{SPP} = (Q_c \\cdot c_{\\text{cap}})/(12\\,\\Delta S \\cdot c_{\\text{dem}})$.",
+              "work": "$\\%\\ \\text{Loss Red} = 100[1 - ({{PF1:2}}/{{PF2:2}})^2] = {{loss_red_pct:2}}\\%$; $S_{\\text{annual}} = \\text{PHP } {{S_ann:0}}/\\text{yr}$; $C_0 = \\text{PHP } {{C0:0}}$; $\\text{SPP} = {{SPP:3}}\\ \\text{yr}$.",
+              "answers": [
+                {
+                  "label": "Loss red.",
+                  "value": "loss_red_pct",
+                  "unit": "%",
+                  "dp": 1
+                },
+                {
+                  "label": "SPP",
+                  "value": "SPP",
+                  "unit": "yr",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EMA1P7",
+          "type": "numeric",
+          "vars": {
+            "Pg": {
+              "pick": [
+                600,
+                650,
+                700,
+                750,
+                800
+              ]
+            },
+            "Nleaks": {
+              "min": 6,
+              "max": 20,
+              "step": 2
+            },
+            "d_mm": {
+              "pick": [
+                2.0,
+                2.5,
+                3.0,
+                3.5,
+                4.0
+              ]
+            },
+            "sp_pwr": {
+              "pick": [
+                5.8,
+                6.0,
+                6.2,
+                6.5,
+                6.8
+              ]
+            },
+            "hrs": {
+              "pick": [
+                4500,
+                5000,
+                6000,
+                7000
+              ]
+            },
+            "rate": {
+              "pick": [
+                8.5,
+                9.0,
+                9.5,
+                10.0
+              ]
+            },
+            "Pcomp": {
+              "pick": [
+                75,
+                90,
+                110,
+                132,
+                150
+              ]
+            },
+            "Told_C": {
+              "min": 36,
+              "max": 44,
+              "step": 2
+            },
+            "Tnew_C": {
+              "min": 24,
+              "max": 30,
+              "step": 2
+            }
+          },
+          "calc": {
+            "Patm_Pa": "101325",
+            "Pabs_Pa": "(Pg + 101.325) * 1000",
+            "Tamb_K": "298.15",
+            "R_air": "287.05",
+            "k_air": "1.4",
+            "A_orf": "pi * (d_mm / 1000)^2 / 4",
+            "crit_fac": "(2 / (k_air + 1))^((k_air + 1) / (2 * (k_air - 1)))",
+            "m_leak1": "0.65 * A_orf * Pabs_Pa * sqrt(k_air / (R_air * Tamb_K)) * crit_fac",
+            "rho_amb": "Patm_Pa / (R_air * Tamb_K)",
+            "VFAD_tot": "Nleaks * (m_leak1 / rho_amb) * 60",
+            "P_leak": "VFAD_tot * sp_pwr",
+            "Cost_leak": "P_leak * hrs * rate",
+            "Told_K": "Told_C + 273.15",
+            "Tnew_K": "Tnew_C + 273.15",
+            "pct_cool": "100 * (Told_K - Tnew_K) / Told_K",
+            "dP_cool": "(pct_cool / 100) * Pcomp"
+          },
+          "ensure": [
+            "Told_C - Tnew_C >= 8",
+            "P_leak > 5",
+            "P_leak < 120"
+          ],
+          "stem": "An ultrasonic audit of a factory air header at {{Pg}} kPa gauge ($P_{\\text{atm}} = 101.325\\ \\text{kPa}$, ambient $T = 25\\ ^\\circ\\text{C}$) finds {{Nleaks}} sharp-edged leaks ($C_d = 0.65$) with an average diameter of {{d_mm:1}} mm. The compressor has a specific power of {{sp_pwr:1}} $\\text{kW}/(\\text{m}^3/\\text{min})$ FAD, runs {{hrs}} h/yr at PHP {{rate:2}}/kWh, and averages {{Pcomp}} kW while drawing {{Told_C}} $^\\circ\\text{C}$ indoor air. Ducting the intake to shaded outdoor air lowers inlet temperature to {{Tnew_C}} $^\\circ\\text{C}$.",
+          "parts": [
+            {
+              "ask": "Find the total leak flow rate in $\\text{m}^3/\\text{min}$ FAD and the wasted electrical power in kW ($k = 1.4$, $R = 287.05\\ \\text{J}/(\\text{kg}\\cdot\\text{K})$).",
+              "hint": "Use choked orifice mass flow with $P_{\\text{abs}}$ in Pa, convert to FAD using $\\rho_{\\text{amb}} = P_{\\text{atm}}/(RT)$, and multiply by $N_{\\text{leaks}}$ and specific power.",
+              "work": "$P_{\\text{abs}} = {{Pabs_Pa:0}}\\ \\text{Pa}$; $\\dot{m}_1 = {{m_leak1:5}}\\ \\text{kg/s}$; $\\rho_{\\text{amb}} = {{rho_amb:4}}\\ \\text{kg/m}^3$; $\\dot{V}_{\\text{FAD, tot}} = {{VFAD_tot:2}}\\ \\text{m}^3/\\text{min}$; $P_{\\text{leak}} = ({{VFAD_tot:2}})({{sp_pwr:1}}) = {{P_leak:2}}\\ \\text{kW}$ (annual leak cost PHP {{Cost_leak:0}}/yr).",
+              "answers": [
+                {
+                  "label": "V_FAD",
+                  "value": "VFAD_tot",
+                  "unit": "m^3/min",
+                  "dp": 2
+                },
+                {
+                  "label": "P_leak",
+                  "value": "P_leak",
+                  "unit": "kW",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the percentage compressor power reduction and kW saved from intake air cooling.",
+              "hint": "Convert both intake temperatures to kelvin: $\\%\\ \\text{Saved} = 100(T_{\\text{old}} - T_{\\text{new}})/T_{\\text{old}}$.",
+              "work": "$T_{\\text{old}} = {{Told_K:2}}\\ \\text{K}$, $T_{\\text{new}} = {{Tnew_K:2}}\\ \\text{K}$; $\\%\\ \\text{Saved} = 100({{Told_K:2}} - {{Tnew_K:2}})/{{Told_K:2}} = {{pct_cool:2}}\\%$; $\\Delta P_{\\text{cool}} = ({{pct_cool:2}}\\%)({{Pcomp}}) = {{dP_cool:2}}\\ \\text{kW}$.",
+              "answers": [
+                {
+                  "label": "Saved %",
+                  "value": "pct_cool",
+                  "unit": "%",
+                  "dp": 2
+                },
+                {
+                  "label": "dP_cool",
+                  "value": "dP_cool",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EMA1P8",
+          "type": "numeric",
+          "vars": {
+            "Qf": {
+              "min": 8.0,
+              "max": 20.0,
+              "step": 0.5
+            },
+            "eta_e_pct": {
+              "min": 28,
+              "max": 36,
+              "step": 1
+            },
+            "eta_q_pct": {
+              "min": 40,
+              "max": 48,
+              "step": 1
+            },
+            "eta_eref": {
+              "pick": [
+                0.38,
+                0.4,
+                0.42,
+                0.45
+              ]
+            },
+            "eta_qref": {
+              "pick": [
+                0.8,
+                0.82,
+                0.85,
+                0.88
+              ]
+            },
+            "hrs": {
+              "pick": [
+                6000,
+                6500,
+                7000,
+                7500,
+                8000
+              ]
+            }
+          },
+          "calc": {
+            "We": "Qf * eta_e_pct / 100",
+            "Qu": "Qf * eta_q_pct / 100",
+            "EUF_pct": "eta_e_pct + eta_q_pct",
+            "PHR": "We / Qu",
+            "Qf_SHP": "We / eta_eref + Qu / eta_qref",
+            "FESR_pct": "100 * (Qf_SHP - Qf) / Qf_SHP",
+            "E_saved": "(Qf_SHP - Qf) * hrs"
+          },
+          "ensure": [
+            "EUF_pct <= 84",
+            "EUF_pct >= 70",
+            "FESR_pct > 10"
+          ],
+          "stem": "A gas-turbine topping CHP plant burns natural gas at {{Qf:2}} MW (LHV basis) to produce {{We:2}} MW of net electricity and {{Qu:2}} MW of process steam via an HRSG for {{hrs}} h/yr. Separate generation uses a reference grid power plant at $\\eta_{e,\\text{ref}} = {{eta_eref:2}}$ and an on-site boiler at $\\eta_{q,\\text{ref}} = {{eta_qref:2}}$.",
+          "parts": [
+            {
+              "ask": "Find the Energy Utilization Factor (EUF) in % and the Power-to-Heat Ratio (PHR).",
+              "hint": "$\\text{EUF} = (\\dot{W}_e + \\dot{Q}_u)/\\dot{Q}_f$ and $\\text{PHR} = \\dot{W}_e / \\dot{Q}_u$.",
+              "work": "$\\eta_e = {{eta_e_pct}}\\%$, $\\eta_q = {{eta_q_pct}}\\%$; $\\text{EUF} = {{EUF_pct:1}}\\%$; $\\text{PHR} = {{We:2}}/{{Qu:2}} = {{PHR:3}}$.",
+              "answers": [
+                {
+                  "label": "EUF",
+                  "value": "EUF_pct",
+                  "unit": "%",
+                  "dp": 1
+                },
+                {
+                  "label": "PHR",
+                  "value": "PHR",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the Fuel Energy Saving Ratio (FESR) in % and the annual primary fuel energy saved in $\\text{MWh}_{\\text{th}}/\\text{yr}$.",
+              "hint": "$\\dot{Q}_{f,\\text{SHP}} = \\dot{W}_e/\\eta_{e,\\text{ref}} + \\dot{Q}_u/\\eta_{q,\\text{ref}}$, $\\text{FESR} = (\\dot{Q}_{f,\\text{SHP}} - \\dot{Q}_f)/\\dot{Q}_{f,\\text{SHP}}$, and $E_{\\text{saved}} = (\\dot{Q}_{f,\\text{SHP}} - \\dot{Q}_f) t$.",
+              "work": "$\\dot{Q}_{f,\\text{SHP}} = {{We:2}}/{{eta_eref:2}} + {{Qu:2}}/{{eta_qref:2}} = {{Qf_SHP:3}}\\ \\text{MW}$; $\\text{FESR} = 100({{Qf_SHP:3}} - {{Qf:2}})/{{Qf_SHP:3}} = {{FESR_pct:2}}\\%$; $E_{\\text{saved}} = ({{Qf_SHP:3}} - {{Qf:2}})({{hrs}}) = {{E_saved:0}}\\ \\text{MWh}_{\\text{th}}/\\text{yr}$.",
+              "answers": [
+                {
+                  "label": "FESR",
+                  "value": "FESR_pct",
+                  "unit": "%",
+                  "dp": 1
+                },
+                {
+                  "label": "E_saved",
+                  "value": "E_saved",
+                  "unit": "MWh_th/yr",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "EMA1T1",
+          "type": "recall",
+          "ask": "ASHRAE Standard 211 Energy Audit Levels 1, 2, and 3",
+          "reveal": "Level 1 is a walk-through preliminary audit ($\\pm 20\\%$ to $30\\%$) for low-cost fixes; Level 2 is an energy survey and engineering analysis ($\\pm 10\\%$ to $15\\%$) with spot metering and SPP/LCC; Level 3 is an Investment-Grade Audit ($\\pm 5\\%$) with sub-metering, calibrated simulation, and bankable bids for ESCO contracts."
+        },
+        {
+          "id": "EMA1T2",
+          "type": "recall",
+          "ask": "Designated Establishment (DE) under RA 11285 and DOE DC2023-12-0037",
+          "reveal": "A facility whose total annual site energy (electricity plus fuel in $\\text{kWh}_{\\text{eq}}$) exceeds DOE thresholds. Original 2019 RA 11285 bands: Type 1 ($500{,}000$ to $4{,}000{,}000\\ \\text{kWh/yr}$, CECO) and Type 2 ($>4{,}000{,}000$, CEM). 2024 DOE DC2023-12-0037 industrial bands: Type 1 ($50{,}001$ to $1{,}000{,}000$, CECO), Type 2 ($1{,}000{,}001$ to $8{,}000{,}000$, CEM), Type 3 ($>8{,}000{,}000$, CEM + CECO)."
+        },
+        {
+          "id": "EMA1T3",
+          "type": "recall",
+          "ask": "ISO 50001:2018 PDCA elements: SEU, EnB, and EnPI",
+          "reveal": "An ISO 50001 Energy Management System uses Plan-Do-Check-Act to identify Significant Energy Uses (SEUs), set a quantitative Energy Baseline (EnB), and track measurable Energy Performance Indicators (EnPIs) for continual improvement."
+        },
+        {
+          "id": "EMA1T4",
+          "type": "recall",
+          "ask": "CUSUM (Cumulative Sum of Differences) chart",
+          "reveal": "A running plot of $\\sum (E_{\\text{actual},k} - E_{\\text{baseline},k})$ over time: a flat slope matches baseline, an upward slope signals drift or excess consumption, and a sustained downward slope confirms verified ECM savings."
+        },
+        {
+          "id": "EMA1T5",
+          "type": "recall",
+          "ask": "Site energy vs. source (primary) energy",
+          "reveal": "Site energy is metered directly at the facility boundary ($1\\ \\text{kWh}_e = 3.6\\ \\text{MJ}$), whereas source energy includes upstream power-plant generation and grid transmission losses (roughly $2.5$ to $3.0\\ \\text{MJ}_{\\text{fuel}}/\\text{MJ}_e$)."
+        },
+        {
+          "id": "EMA1T6",
+          "type": "recall",
+          "ask": "IPMVP Measurement and Verification Options A, B, C, and D",
+          "reveal": "Option A measures key retrofit parameters and stipulates others (e.g., lighting wattage); Option B meters all retrofit parameters continuously (e.g., VFD); Option C uses whole-facility utility meter regression; Option D uses calibrated building/process simulation."
+        },
+        {
+          "id": "EMA1T7",
+          "type": "recall",
+          "ask": "Overall Thermal Transfer Value (OTTV) and Roof Thermal Transfer Value (RTTV)",
+          "reveal": "Area-weighted average rate of thermal heat gain ($\\text{W/m}^2$) entering an air-conditioned building through its exterior walls (OTTV) or roof and skylights (RTTV), combining opaque conduction, glazing conduction, and solar radiation."
+        },
+        {
+          "id": "EMA1T8",
+          "type": "recall",
+          "ask": "IEC 60034-30-1 motor efficiency classes (IE1 to IE4)",
+          "reveal": "Standardized AC induction motor tiers: IE1 (Standard, $\\approx 90\\%$ to $92\\%$ at $75\\ \\text{kW}$), IE2 (High, $93\\%$ to $94\\%$), IE3 (Premium, $94.5\\%$ to $95.5\\%$, standard for new installs), and IE4 (Super Premium, $95.5\\%$ to $96.5\\%$ for 24/7 duty)."
+        },
+        {
+          "id": "EMA1T9",
+          "type": "recall",
+          "ask": "Peak shaving vs. Time-of-Use (TOU) load shifting",
+          "reveal": "Peak shaving reduces the 15- or 30-minute monthly peak demand $P_{\\text{peak}}$ (via staggered starts, standby generators, or storage) without changing total kWh, while TOU load shifting moves flexible loads into lower-rate off-peak hours."
+        },
+        {
+          "id": "EMA1T10",
+          "type": "recall",
+          "ask": "Topping cycle CHP, bottoming cycle CHP, and trigeneration (CCHP)",
+          "reveal": "A topping cycle generates electricity first and recovers exhaust heat for process use; a bottoming cycle supplies high-temperature process heat first and generates electricity from waste exhaust; trigeneration (CCHP) adds an absorption chiller to produce cooling from recovered heat."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "EMA1C1",
+          "type": "recall",
+          "ask": "What are the mandatory annual reporting deadline, periodic audit interval, and personnel notice window for a Designated Establishment under RA 11285?",
+          "reveal": "Submit AEUR and AEECR to the DOE on or before April 15 every year, complete a validated CEA/ESCO energy audit once every 3 years, and notify the DOE within 10 working days of appointing or separating a CECO or CEM."
+        },
+        {
+          "id": "EMA1C2",
+          "type": "recall",
+          "ask": "Why must AHRI 550/590 IPLV use a harmonic weighted average for kW/TR instead of an arithmetic weighted average?",
+          "reveal": "Because kW/TR is inversely proportional to COP ($\\text{kW/TR} = 3.51685/\\text{COP}$); taking an arithmetic average of kW/TR biases the result and disagrees with the COP-weighted average."
+        },
+        {
+          "id": "EMA1C3",
+          "type": "recall",
+          "ask": "Why does an LED lighting retrofit in a tropical office save more electricity than the lamp wattage drop alone, and what happens in a heated winter climate?",
+          "reveal": "In a cooled tropical space, removing lamp heat cuts internal cooling load by $f_c \\Delta P_{\\text{light}}$ and saves an extra $f_c \\Delta P_{\\text{light}}/\\text{COP}$ at the chiller; in a heated winter climate, removing lamp heat creates a heating penalty instead."
+        },
+        {
+          "id": "EMA1C4",
+          "type": "recall",
+          "ask": "How does induction motor efficiency behave with load factor, and why is $\\Delta P = P_{\\text{shaft}}(\\eta_{\\text{new}} - \\eta_{\\text{old}})$ wrong for motor upgrade savings?",
+          "reveal": "Efficiency stays nearly flat from $50\\%$ to $100\\%$ load (peaking near $75\\%$) and drops sharply below $40\\%$ because core and friction losses dominate. Electrical input is $P_{\\text{shaft}}/\\eta$, so exact savings are $P_{\\text{shaft}}(1/\\eta_{\\text{old}} - 1/\\eta_{\\text{new}})$, which is strictly larger than $P_{\\text{shaft}}(\\eta_{\\text{new}} - \\eta_{\\text{old}})$."
+        },
+        {
+          "id": "EMA1C5",
+          "type": "recall",
+          "ask": "Why does a boiler feedwater pump achieve smaller percentage VFD savings at 80% flow than a ducted HVAC fan?",
+          "reveal": "The cubic affinity law $P \\propto Q^3$ holds only in purely friction-dominated systems ($H_{\\text{static}} = 0$). A boiler feedwater pump works against a large fixed static drum pressure, so speed cannot drop linearly with flow and power stays well above the cubic curve."
+        },
+        {
+          "id": "EMA1C6",
+          "type": "recall",
+          "ask": "Which electrical quantities change when shunt capacitors are installed, and why should a plant avoid over-correcting past unity into leading power factor?",
+          "reveal": "Shunt capacitors reduce lagging reactive power $Q$, apparent power $S$, line current $I$, and feeder $I^2R$ losses while active power $P$ stays unchanged. Over-correcting into leading PF can cause voltage rise and harmonic resonance with VFDs."
+        },
+        {
+          "id": "EMA1C7",
+          "type": "recall",
+          "ask": "State the three industrial audit rules of thumb for compressed air discharge pressure, compressor intake temperature, and boiler flue-gas stack temperature.",
+          "reveal": "Cutting compressed air discharge pressure by $14\\ \\text{kPa}$ ($2\\ \\text{psi}$) saves about $1\\%$ power, dropping compressor intake air temperature by $3\\ ^\\circ\\text{C}$ saves about $1\\%$ power (using kelvin in the exact ratio), and lowering boiler stack temperature by $20\\ ^\\circ\\text{C}$ (above the $130\\ ^\\circ\\text{C}$ to $150\\ ^\\circ\\text{C}$ acid dew point) raises boiler efficiency by about $1\\%$."
+        },
+        {
+          "id": "EMA1C8",
+          "type": "recall",
+          "ask": "Why does a high CHP Energy Utilization Factor (e.g., 75%) not automatically guarantee primary fuel savings over separate generation?",
+          "reveal": "EUF treats electricity and low-grade heat equally on a first-law basis. Primary fuel is saved only when $\\text{FESR} > 0$, meaning CHP burns less fuel than a reference grid power plant plus a standalone boiler producing the same electricity and heat."
+        }
+      ]
+    }
+  ]
+}

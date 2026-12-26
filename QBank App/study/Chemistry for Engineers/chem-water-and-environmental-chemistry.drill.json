@@ -1,0 +1,928 @@
+{
+  "id": "chem-water-and-environmental-chemistry",
+  "title": "Water and Environmental Chemistry",
+  "lesson": "Water and Environmental Chemistry",
+  "subject": "Chemistry for Engineers",
+  "reviewer": "Water and Environmental Chemistry - Reviewer",
+  "solvingGuide": "## Spot it\n- Raw-water ion tables ($\\text{Ca}^{2+}, \\text{Mg}^{2+}, \\text{HCO}_3^-$) asking for TH, CH, NCH, or lime-soda doses.\n- Resin volume and capacity ($\\text{kg CaCO}_3/\\text{m}^3$) asking for softener run time and brine volume.\n- Boiler steam rate $S$ with feedwater TDS ($C_F$) and drum limit ($C_B$) asking for COC, blowdown $B$, or $\\text{Na}_2\\text{SO}_3$ scavenging.\n- $300\\text{ mL}$ BOD bottles asking for $\\text{BOD}_5$ and $L_0$, or river-effluent mixing asking for Streeter-Phelps $t_c, x_c, D_c, \\text{DO}_{\\min}$.\n- Coal/oil sulfur mass % and FGD capture efficiency asking for $\\text{SO}_2$, $\\text{CaCO}_3$, gypsum, and $\\text{CO}_2\\text{e}$.\n\n## 3-Minute Steps\n1. **Hardness & Lime-Soda:** Convert ions to $\\text{meq/L} = C/(M/z)$, multiply by $50.045$ (board $50$) for $\\text{mg/L as CaCO}_3$, set $\\text{CH} = \\min(\\text{TH}, \\text{Alk})$ and $\\text{NCH} = \\max(0, \\text{TH} - \\text{CH})$. For lime-soda: $\\text{Lime} = [\\text{CO}_2] + [\\text{Alk}] + [\\text{Mg}^{2+}]$ and $\\text{Soda} = \\text{NCH}$ (in $\\text{meq/L}$), then divide by commercial purity.\n2. **Ion Exchange & Boiler Blowdown:** $C_{\\text{cycle}} = V_{\\text{resin}} \\times \\text{Cap}$, $V_{\\text{water}} = C_{\\text{cycle}} / \\text{TH}_{\\text{kg/m}^3}$, $t_{\\text{run}} = V_{\\text{water}}/Q$. For boilers: $\\text{COC} = C_B/C_F$, $B = S \\cdot C_F/(C_B - C_F)$, $F = S + B$, and $\\text{Na}_2\\text{SO}_3$ needs $7.88\\text{ mg/mg O}_2$ times excess factor.\n3. **BOD & Streeter-Phelps:** $P = V_s/300$, $\\text{BOD}_5 = [(\\text{DO}_i - \\text{DO}_f) - (B_i - B_f)(1 - P)]/P$, $L_0 = \\text{BOD}_5/(1 - e^{-5k_d})$. Mix $Q_w, Q_r$ for $\\text{DO}_0, D_0, L_0$, then solve $t_c$, $x_c = v t_c$, $D_c = (k_d L_0/k_r)e^{-k_d t_c}$, and $\\text{DO}_{\\min} = \\text{DO}_{\\text{sat}} - D_c$.\n4. **FGD & $\\text{CO}_2\\text{e}$:** $\\dot{n}_{\\text{SO}_2,\\text{in}} = \\dot{m}_{\\text{S,ox}}/32.065$, captured moles $= \\eta \\dot{n}_{\\text{SO}_2,\\text{in}}$ (1:1:1 with $\\text{CaCO}_3$, gypsum, scrubber $\\text{CO}_2$), then sum $\\text{CO}_2\\text{e} = \\sum m_i \\text{GWP}_{100,i}$.\n\n## Traps\n- Counting $\\text{Na}^+$ or $\\text{K}^+$ in hardness, or multiplying by purity instead of dividing by purity.\n- Using $B = S(C_F/C_B)$ instead of $B = S \\cdot C_F/(C_B - C_F)$, or forgetting the factor of 2 in $2\\text{Na}_2\\text{SO}_3 + \\text{O}_2$ ($7.88$, not $3.94$).\n- Plugging $\\text{BOD}_5$ into Streeter-Phelps instead of $L_0$, or mixing base-10 and base-$e$ rate constants ($k_e = 2.3026 k_{10}$).\n- Using anhydrous $\\text{CaSO}_4$ ($136.14$) instead of gypsum $\\text{CaSO}_4 \\cdot 2\\text{H}_2\\text{O}$ ($172.17$).\n\n## Sanity check\n- $\\text{CH} + \\text{NCH} = \\text{TH}$; commercial chemical mass is larger than pure stoichiometric mass.\n- $F \\cdot C_F = B \\cdot C_B$ when $C_S = 0$; $L_0 > \\text{BOD}_5$; $D_c \\ge D_0$ when $t_c > 0$; gypsum mass is about $2.69\\times$ captured $\\text{SO}_2$ mass.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "WECF1",
+          "type": "recall",
+          "ask": "Conversion of an ion concentration $C_{\\text{ion}}$ (mg/L) to $\\text{mg/L as CaCO}_3$ via equivalent weight",
+          "reveal": "$$\\text{Conc. (mg/L as CaCO}_3) = \\frac{C_{\\text{ion}}}{EW_{\\text{ion}}} \\times EW_{\\text{CaCO}_3} = \\left(\\frac{C_{\\text{ion}}}{M_{\\text{ion}}/z}\\right) \\times 50.045$$ with $EW_{\\text{CaCO}_3} = 50.045\\text{ g/eq}$ (board rounding $50\\text{ g/eq}$)."
+        },
+        {
+          "id": "WECF2",
+          "type": "recall",
+          "ask": "Partition rules for Total Hardness ($\\text{TH}$), Carbonate Hardness ($\\text{CH}$), and Non-Carbonate Hardness ($\\text{NCH}$)",
+          "reveal": "$$\\text{TH} = [\\text{Ca}^{2+}] + [\\text{Mg}^{2+}], \\qquad \\text{CH} = \\min(\\text{TH}, \\text{Alk}), \\qquad \\text{NCH} = \\max(0, \\text{TH} - \\text{Alk})$$ with all terms in $\\text{mg/L as CaCO}_3$ (or $\\text{meq/L}$)."
+        },
+        {
+          "id": "WECF3",
+          "type": "recall",
+          "ask": "Fouled overall heat-transfer coefficient $U_{\\text{fouled}}$ with mineral scale of thickness $\\delta_{\\text{scale}}$ and conductivity $k_{\\text{scale}}$",
+          "reveal": "$$\\frac{1}{U_{\\text{fouled}}} = \\frac{1}{U_{\\text{clean}}} + R_f = \\frac{1}{U_{\\text{clean}}} + \\frac{\\delta_{\\text{scale}}}{k_{\\text{scale}}}$$ with $U$ in $\\text{W/(m}^2\\cdot{}^\\circ\\text{C)}$, $\\delta_{\\text{scale}}$ in $\\text{m}$, and $k_{\\text{scale}}$ in $\\text{W/(m}\\cdot\\text{K)}$."
+        },
+        {
+          "id": "WECF4",
+          "type": "recall",
+          "ask": "Theoretical hydrated lime ($\\text{Ca(OH)}_2$) and soda ash ($\\text{Na}_2\\text{CO}_3$) demands in lime-soda softening (in $\\text{meq/L}$)",
+          "reveal": "$$\\text{Lime (meq/L)} = [\\text{CO}_2] + [\\text{Alk}] + [\\text{Mg}^{2+}], \\qquad \\text{Soda Ash (meq/L)} = \\text{NCH} = \\max(0, \\text{TH} - \\text{Alk})$$ using $EW_{\\text{Ca(OH)}_2} = 37.05\\text{ mg/meq}$ and $EW_{\\text{Na}_2\\text{CO}_3} = 53.00\\text{ mg/meq}$."
+        },
+        {
+          "id": "WECF5",
+          "type": "recall",
+          "ask": "Boiler Cycles of Concentration ($\\text{COC}$), percent blowdown ($\\%B$), and blowdown mass flow $B$ in terms of steam rate $S$",
+          "reveal": "$$\\text{COC} = \\frac{C_B}{C_F} = \\frac{F}{B}, \\qquad \\%B = \\frac{C_F}{C_B} \\times 100\\%, \\qquad B = S\\left(\\frac{C_F}{C_B - C_F}\\right)$$ with $F = S + B$ and zero salt carryover in steam ($C_S = 0$)."
+        },
+        {
+          "id": "WECF6",
+          "type": "recall",
+          "ask": "Stoichiometric oxygen-scavenging reactions and mass ratios for sodium sulfite ($\\text{Na}_2\\text{SO}_3$) and hydrazine ($\\text{N}_2\\text{H}_4$)",
+          "reveal": "$$2\\text{Na}_2\\text{SO}_3 + \\text{O}_2 \\to 2\\text{Na}_2\\text{SO}_4 \\quad (7.88\\text{ mg Na}_2\\text{SO}_3/\\text{mg O}_2)$$ $$\\text{N}_2\\text{H}_4 + \\text{O}_2 \\to \\text{N}_2(g) + 2\\text{H}_2\\text{O}(l) \\quad (1.00\\text{ mg N}_2\\text{H}_4/\\text{mg O}_2)$$"
+        },
+        {
+          "id": "WECF7",
+          "type": "recall",
+          "ask": "Unseeded and seeded 5-day Biochemical Oxygen Demand ($\\text{BOD}_5$) equations",
+          "reveal": "$$\\text{Unseeded: } \\text{BOD}_5 = \\frac{\\text{DO}_i - \\text{DO}_f}{P}, \\qquad \\text{Seeded: } \\text{BOD}_5 = \\frac{(\\text{DO}_i - \\text{DO}_f) - (B_i - B_f)(1 - P)}{P}$$ where $P = V_{\\text{sample}}/V_{\\text{bottle}}$ ($V_{\\text{bottle}} = 300\\text{ mL}$ standard)."
+        },
+        {
+          "id": "WECF8",
+          "type": "recall",
+          "ask": "First-order carbonaceous BOD exertion equation and relation between $\\text{BOD}_5$ and ultimate BOD ($L_0$)",
+          "reveal": "$$\\text{BOD}_t = L_0(1 - e^{-kt}), \\qquad L_0 = \\frac{\\text{BOD}_5}{1 - e^{-5k}}$$ where $k$ is the base-$e$ deoxygenation constant in $\\text{d}^{-1}$ ($k_e = 2.3026\\,k_{10}$)."
+        },
+        {
+          "id": "WECF9",
+          "type": "recall",
+          "ask": "Streeter-Phelps dissolved oxygen deficit equation $D(t)$ for $k_r \\ne k_d$",
+          "reveal": "$$D(t) = \\frac{k_d L_0}{k_r - k_d}\\left(e^{-k_d t} - e^{-k_r t}\\right) + D_0 e^{-k_r t}$$ where $D(t) = \\text{DO}_{\\text{sat}} - \\text{DO}(t)$ in $\\text{mg/L}$ and $t$ is in days."
+        },
+        {
+          "id": "WECF10",
+          "type": "recall",
+          "ask": "Streeter-Phelps critical time $t_c$, critical deficit $D_c$, and minimum downstream $\\text{DO}_{\\min}$",
+          "reveal": "$$t_c = \\frac{1}{k_r - k_d}\\ln\\left[\\frac{k_r}{k_d}\\left(1 - \\frac{D_0(k_r - k_d)}{k_d L_0}\\right)\\right], \\qquad D_c = \\frac{k_d L_0}{k_r}e^{-k_d t_c}, \\qquad \\text{DO}_{\\min} = \\text{DO}_{\\text{sat}} - D_c$$ with downstream distance $x_c = v_{\\text{river}} t_c$."
+        },
+        {
+          "id": "WECF11",
+          "type": "recall",
+          "ask": "Wet-limestone FGD overall reaction and plant greenhouse-gas carbon footprint ($\\text{CO}_2\\text{e}$)",
+          "reveal": "$$\\text{SO}_2 + \\text{CaCO}_3 + \\frac{1}{2}\\text{O}_2 + 2\\text{H}_2\\text{O} \\to \\text{CaSO}_4\\cdot 2\\text{H}_2\\text{O} + \\text{CO}_2, \\qquad \\text{CO}_2\\text{e} = \\sum_i m_i \\times \\text{GWP}_{100,i}$$ with typical $\\text{GWP}_{100}$ values: $\\text{CO}_2 = 1$, $\\text{CH}_4 = 28$, $\\text{N}_2\\text{O} = 273$."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "WECP1",
+          "type": "numeric",
+          "vars": {
+            "Ca": {
+              "min": 40,
+              "max": 92,
+              "step": 4
+            },
+            "Mg": {
+              "min": 12.0,
+              "max": 30.0,
+              "step": 1.2
+            },
+            "HCO3": {
+              "min": 122,
+              "max": 244,
+              "step": 6.1
+            }
+          },
+          "calc": {
+            "ew_caco3": "50.045",
+            "meq_Ca": "Ca / 20.039",
+            "meq_Mg": "Mg / 12.152",
+            "Ca_caco3": "meq_Ca * ew_caco3",
+            "Mg_caco3": "meq_Mg * ew_caco3",
+            "TH": "Ca_caco3 + Mg_caco3",
+            "Alk": "(HCO3 / 61.017) * ew_caco3",
+            "CH": "min(TH, Alk)",
+            "NCH": "max(0, TH - CH)"
+          },
+          "ensure": [
+            "TH > Alk + 15",
+            "TH < 420"
+          ],
+          "stem": "A raw water analysis at $\\text{pH} = 7.5$ reports $\\text{Ca}^{2+} = {{Ca:1}}\\text{ mg/L}$, $\\text{Mg}^{2+} = {{Mg:1}}\\text{ mg/L}$, and $\\text{HCO}_3^- = {{HCO3:1}}\\text{ mg/L}$ (negligible $\\text{CO}_3^{2-}$ and $\\text{OH}^-$). Use $EW_{\\text{CaCO}_3} = 50.045$, $EW_{\\text{Ca}} = 20.039$, $EW_{\\text{Mg}} = 12.152$, and $EW_{\\text{HCO}_3} = 61.017\\text{ mg/meq}$.",
+          "parts": [
+            {
+              "ask": "Find the Total Hardness ($\\text{TH}$) and Total Alkalinity ($\\text{Alk}$) in $\\text{mg/L as CaCO}_3$.",
+              "hint": "Convert each ion to $\\text{meq/L} = C/EW$ and multiply by $50.045$.",
+              "work": "$\\text{Ca}^{2+} = ({{Ca:1}}/20.039)(50.045) = {{Ca_caco3:2}}$, $\\text{Mg}^{2+} = ({{Mg:1}}/12.152)(50.045) = {{Mg_caco3:2}}$, so $\\text{TH} = {{TH:2}}\\text{ mg/L as CaCO}_3$. $\\text{Alk} = ({{HCO3:1}}/61.017)(50.045) = {{Alk:2}}\\text{ mg/L as CaCO}_3$.",
+              "answers": [
+                {
+                  "label": "TH",
+                  "value": "TH",
+                  "unit": "mg/L as CaCO3",
+                  "dp": 1
+                },
+                {
+                  "label": "Alk",
+                  "value": "Alk",
+                  "unit": "mg/L as CaCO3",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Partition $\\text{TH}$ into Temporary Carbonate Hardness ($\\text{CH}$) and Permanent Non-Carbonate Hardness ($\\text{NCH}$) in $\\text{mg/L as CaCO}_3$.",
+              "hint": "$\\text{CH} = \\min(\\text{TH}, \\text{Alk})$ and $\\text{NCH} = \\text{TH} - \\text{CH}$.",
+              "work": "Since $\\text{Alk} < \\text{TH}$, $\\text{CH} = {{CH:2}}\\text{ mg/L as CaCO}_3$ and $\\text{NCH} = {{TH:2}} - {{CH:2}} = {{NCH:2}}\\text{ mg/L as CaCO}_3$.",
+              "answers": [
+                {
+                  "label": "CH",
+                  "value": "CH",
+                  "unit": "mg/L as CaCO3",
+                  "dp": 1
+                },
+                {
+                  "label": "NCH",
+                  "value": "NCH",
+                  "unit": "mg/L as CaCO3",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "WECP2",
+          "type": "numeric",
+          "vars": {
+            "Q": {
+              "min": 1200,
+              "max": 4000,
+              "step": 200
+            },
+            "CO2": {
+              "min": 11.0,
+              "max": 33.0,
+              "step": 2.2
+            },
+            "Ca": {
+              "min": 60.0,
+              "max": 110.0,
+              "step": 5.0
+            },
+            "Mg": {
+              "min": 14.6,
+              "max": 34.0,
+              "step": 2.425
+            },
+            "HCO3": {
+              "min": 183.0,
+              "max": 305.0,
+              "step": 12.2
+            },
+            "p_lime": {
+              "pick": [
+                85,
+                88,
+                90,
+                92,
+                95
+              ]
+            },
+            "p_soda": {
+              "pick": [
+                95,
+                96,
+                97,
+                98,
+                99
+              ]
+            }
+          },
+          "calc": {
+            "meq_CO2": "CO2 / 22.005",
+            "meq_Ca": "Ca / 20.039",
+            "meq_Mg": "Mg / 12.152",
+            "meq_Alk": "HCO3 / 61.017",
+            "meq_TH": "meq_Ca + meq_Mg",
+            "meq_lime": "meq_CO2 + meq_Alk + meq_Mg",
+            "lime_mgL": "meq_lime * 37.047",
+            "m_lime_comm": "(lime_mgL * Q / 1000) / (p_lime / 100)",
+            "meq_NCH": "max(0, meq_TH - meq_Alk)",
+            "soda_mgL": "meq_NCH * 52.995",
+            "m_soda_comm": "(soda_mgL * Q / 1000) / (p_soda / 100)"
+          },
+          "ensure": [
+            "meq_NCH > 0.5",
+            "m_lime_comm > 100",
+            "m_soda_comm > 30"
+          ],
+          "stem": "An industrial plant softens $Q = {{Q}}\\text{ m}^3/\\text{day}$ of raw water containing $\\text{CO}_2 = {{CO2:1}}\\text{ mg/L}$, $\\text{Ca}^{2+} = {{Ca:1}}\\text{ mg/L}$, $\\text{Mg}^{2+} = {{Mg:1}}\\text{ mg/L}$, and $\\text{HCO}_3^- = {{HCO3:1}}\\text{ mg/L}$. Commercial hydrated lime ($\\text{Ca(OH)}_2$, $EW = 37.047$) is ${{p_lime}}\\%$ pure and soda ash ($\\text{Na}_2\\text{CO}_3$, $EW = 52.995$) is ${{p_soda}}\\%$ pure.",
+          "parts": [
+            {
+              "ask": "Find the required commercial hydrated lime mass flow in $\\text{kg/day}$.",
+              "hint": "$\\text{meq}_{\\text{lime}} = [\\text{CO}_2] + [\\text{Alk}] + [\\text{Mg}^{2+}]$; multiply by $37.047$ and $Q/1000$, then divide by purity.",
+              "work": "$\\text{meq}_{\\text{lime}} = {{meq_CO2:3}} + {{meq_Alk:3}} + {{meq_Mg:3}} = {{meq_lime:3}}\\text{ meq/L}$. Pure dose $= {{lime_mgL:2}}\\text{ mg/L}$. Commercial lime $= ({{lime_mgL:2}})({{Q}}/1000)/({{p_lime}}/100) = {{m_lime_comm:1}}\\text{ kg/day}$.",
+              "answers": [
+                {
+                  "label": "Commercial lime",
+                  "value": "m_lime_comm",
+                  "unit": "kg/day",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the required commercial soda ash mass flow in $\\text{kg/day}$.",
+              "hint": "$\\text{meq}_{\\text{soda}} = \\text{TH} - \\text{Alk}$; multiply by $52.995$ and $Q/1000$, then divide by purity.",
+              "work": "$\\text{NCH} = {{meq_TH:3}} - {{meq_Alk:3}} = {{meq_NCH:3}}\\text{ meq/L}$. Pure dose $= {{soda_mgL:2}}\\text{ mg/L}$. Commercial soda ash $= ({{soda_mgL:2}})({{Q}}/1000)/({{p_soda}}/100) = {{m_soda_comm:1}}\\text{ kg/day}$.",
+              "answers": [
+                {
+                  "label": "Commercial soda ash",
+                  "value": "m_soda_comm",
+                  "unit": "kg/day",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "WECP3",
+          "type": "numeric",
+          "vars": {
+            "Q": {
+              "min": 8.0,
+              "max": 28.0,
+              "step": 1.0
+            },
+            "TH": {
+              "min": 160,
+              "max": 360,
+              "step": 10
+            },
+            "V_res": {
+              "min": 1.2,
+              "max": 4.0,
+              "step": 0.2
+            },
+            "Cap": {
+              "min": 35.0,
+              "max": 60.0,
+              "step": 2.5
+            },
+            "salt_dose": {
+              "pick": [
+                100,
+                110,
+                120,
+                130,
+                140,
+                150
+              ]
+            }
+          },
+          "calc": {
+            "C_cyc": "V_res * Cap",
+            "TH_kgm3": "TH / 1000",
+            "V_water": "C_cyc / TH_kgm3",
+            "t_run": "V_water / Q",
+            "m_NaCl": "V_res * salt_dose",
+            "V_brine": "(m_NaCl / 0.10) / 1.07"
+          },
+          "ensure": [
+            "t_run >= 8",
+            "t_run <= 72"
+          ],
+          "stem": "A sodium-zeolite softener treats $Q = {{Q:1}}\\text{ m}^3/\\text{h}$ of water with $\\text{TH} = {{TH}}\\text{ mg/L as CaCO}_3$. The column holds $V_{\\text{resin}} = {{V_res:2}}\\text{ m}^3$ of resin rated at ${{Cap:1}}\\text{ kg CaCO}_3/\\text{m}^3$ resin, regenerated at ${{salt_dose}}\\text{ kg NaCl/m}^3$ resin using $10\\%\\text{ w/w}$ brine ($\\rho = 1.07\\text{ kg/L}$).",
+          "parts": [
+            {
+              "ask": "Find the total hardness removed per cycle ($\\text{kg as CaCO}_3$) and the volume of water treated per cycle ($\\text{m}^3$).",
+              "hint": "$C_{\\text{cycle}} = V_{\\text{resin}} \\times \\text{Cap}$ and $1\\text{ mg/L} = 0.001\\text{ kg/m}^3$.",
+              "work": "$C_{\\text{cycle}} = ({{V_res:2}})({{Cap:1}}) = {{C_cyc:1}}\\text{ kg as CaCO}_3$. $V_{\\text{water}} = {{C_cyc:1}} / ({{TH}}/1000) = {{V_water:1}}\\text{ m}^3$.",
+              "answers": [
+                {
+                  "label": "C_cycle",
+                  "value": "C_cyc",
+                  "unit": "kg as CaCO3",
+                  "dp": 1
+                },
+                {
+                  "label": "V_water",
+                  "value": "V_water",
+                  "unit": "m^3",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the service run time between regenerations in hours.",
+              "hint": "$t_{\\text{run}} = V_{\\text{water}} / Q$.",
+              "work": "$t_{\\text{run}} = {{V_water:1}} / {{Q:1}} = {{t_run:1}}\\text{ h}$.",
+              "answers": [
+                {
+                  "label": "t_run",
+                  "value": "t_run",
+                  "unit": "h",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the $\\text{NaCl}$ mass ($\\text{kg}$) and $10\\%$ brine volume ($\\text{L}$) required per regeneration.",
+              "hint": "$m_{\\text{NaCl}} = V_{\\text{resin}} \\times \\text{dosage}$, $m_{\\text{brine}} = m_{\\text{NaCl}}/0.10$, $V_{\\text{brine}} = m_{\\text{brine}}/\\rho$.",
+              "work": "$m_{\\text{NaCl}} = ({{V_res:2}})({{salt_dose}}) = {{m_NaCl:1}}\\text{ kg}$. $V_{\\text{brine}} = ({{m_NaCl:1}}/0.10)/1.07 = {{V_brine:1}}\\text{ L}$.",
+              "answers": [
+                {
+                  "label": "m_NaCl",
+                  "value": "m_NaCl",
+                  "unit": "kg",
+                  "dp": 1
+                },
+                {
+                  "label": "V_brine",
+                  "value": "V_brine",
+                  "unit": "L",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "WECP4",
+          "type": "numeric",
+          "vars": {
+            "S": {
+              "min": 10000,
+              "max": 40000,
+              "step": 2000
+            },
+            "CF": {
+              "min": 100,
+              "max": 260,
+              "step": 20
+            },
+            "CB": {
+              "min": 1800,
+              "max": 3500,
+              "step": 100
+            },
+            "O2": {
+              "min": 0.02,
+              "max": 0.1,
+              "step": 0.01
+            },
+            "ex_pct": {
+              "pick": [
+                10,
+                15,
+                20
+              ]
+            }
+          },
+          "calc": {
+            "COC": "CB / CF",
+            "pctB": "(CF / CB) * 100",
+            "B": "S * CF / (CB - CF)",
+            "F": "S + B",
+            "m_O2_gh": "F * O2 / 1000",
+            "ratio_s": "2 * 126.043 / 31.999",
+            "m_sulf_gh": "m_O2_gh * ratio_s * (1 + ex_pct / 100)"
+          },
+          "ensure": [
+            "COC >= 8",
+            "COC <= 30"
+          ],
+          "stem": "A steam boiler delivers $S = {{S}}\\text{ kg/h}$ of dry saturated steam ($C_S = 0$) from feedwater with $\\text{TDS}_F = {{CF}}\\text{ mg/L}$ while holding drum water at $\\text{TDS}_B = {{CB}}\\text{ mg/L}$. Residual dissolved $\\text{O}_2$ after thermal deaeration is ${{O2:3}}\\text{ mg/L}$, scavenged with $\\text{Na}_2\\text{SO}_3$ ($M = 126.043\\text{ g/mol}$) at ${{ex_pct}}\\%$ excess.",
+          "parts": [
+            {
+              "ask": "Find the Cycles of Concentration ($\\text{COC}$) and percent blowdown ($\\%B$ of feedwater).",
+              "hint": "$\\text{COC} = C_B/C_F$ and $\\%B = (C_F/C_B)\\times 100\\%$.",
+              "work": "$\\text{COC} = {{CB}}/{{CF}} = {{COC:2}}$; $\\%B = ({{CF}}/{{CB}})\\times 100\\% = {{pctB:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "COC",
+                  "value": "COC",
+                  "unit": "",
+                  "dp": 2
+                },
+                {
+                  "label": "%B",
+                  "value": "pctB",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the blowdown rate $B$ and feedwater rate $F$ in $\\text{kg/h}$.",
+              "hint": "$B = S \\cdot C_F/(C_B - C_F)$ and $F = S + B$.",
+              "work": "$B = ({{S}})({{CF}})/({{CB}} - {{CF}}) = {{B:1}}\\text{ kg/h}$; $F = {{S}} + {{B:1}} = {{F:1}}\\text{ kg/h}$.",
+              "answers": [
+                {
+                  "label": "B",
+                  "value": "B",
+                  "unit": "kg/h",
+                  "dp": 1
+                },
+                {
+                  "label": "F",
+                  "value": "F",
+                  "unit": "kg/h",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the required $\\text{Na}_2\\text{SO}_3$ dosing rate in $\\text{g/h}$.",
+              "hint": "$\\dot{m}_{\\text{O}_2} = F \\cdot C_{\\text{O}_2}/1000$ (in $\\text{g/h}$), then multiply by $2(126.043)/31.999 = 7.878$ and $(1 + \\text{excess})$.",
+              "work": "$\\dot{m}_{\\text{O}_2} = ({{F:1}})({{O2:3}})/1000 = {{m_O2_gh:3}}\\text{ g/h}$. $\\dot{m}_{\\text{Na}_2\\text{SO}_3} = ({{m_O2_gh:3}})(7.878)(1 + {{ex_pct}}/100) = {{m_sulf_gh:2}}\\text{ g/h}$.",
+              "answers": [
+                {
+                  "label": "Na2SO3 dose",
+                  "value": "m_sulf_gh",
+                  "unit": "g/h",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "WECP5",
+          "type": "numeric",
+          "vars": {
+            "Vs": {
+              "min": 3.0,
+              "max": 12.0,
+              "step": 0.5
+            },
+            "DOi": {
+              "min": 8.2,
+              "max": 9.0,
+              "step": 0.1
+            },
+            "DOf": {
+              "min": 2.4,
+              "max": 5.4,
+              "step": 0.2
+            },
+            "Bi": {
+              "min": 8.4,
+              "max": 9.0,
+              "step": 0.1
+            },
+            "Bf": {
+              "min": 7.6,
+              "max": 8.4,
+              "step": 0.1
+            },
+            "k": {
+              "min": 0.16,
+              "max": 0.3,
+              "step": 0.01
+            }
+          },
+          "calc": {
+            "P": "Vs / 300",
+            "dDO": "DOi - DOf",
+            "dB": "Bi - Bf",
+            "BOD5": "(dDO - dB * (1 - P)) / P",
+            "L0": "BOD5 / (1 - exp(-5 * k))"
+          },
+          "ensure": [
+            "dDO >= 2.5",
+            "dB >= 0.4",
+            "dB <= 1.2",
+            "BOD5 >= 80",
+            "BOD5 <= 600"
+          ],
+          "stem": "A ${{Vs:1}}\\text{ mL}$ wastewater sample is diluted in a standard $300\\text{ mL}$ BOD bottle with aerated, seeded water. Initial $\\text{DO}_i = {{DOi:2}}\\text{ mg/L}$ drops to $\\text{DO}_f = {{DOf:2}}\\text{ mg/L}$ after $5\\text{ days}$ at $20\\ ^\\circ\\text{C}$. A seeded blank drops from $B_i = {{Bi:2}}\\text{ mg/L}$ to $B_f = {{Bf:2}}\\text{ mg/L}$. The first-order base-$e$ deoxygenation constant is $k = {{k:2}}\\text{ d}^{-1}$.",
+          "parts": [
+            {
+              "ask": "Find the dilution factor $P$ and the seeded $\\text{BOD}_5$ in $\\text{mg/L}$.",
+              "hint": "$P = V_s/300$ and $\\text{BOD}_5 = [(\\text{DO}_i - \\text{DO}_f) - (B_i - B_f)(1 - P)]/P$.",
+              "work": "$P = {{Vs:1}}/300 = {{P:4}}$. $\\text{BOD}_5 = [({{DOi:2}} - {{DOf:2}}) - ({{Bi:2}} - {{Bf:2}})(1 - {{P:4}})]/{{P:4}} = {{BOD5:1}}\\text{ mg/L}$.",
+              "answers": [
+                {
+                  "label": "P",
+                  "value": "P",
+                  "unit": "",
+                  "dp": 4
+                },
+                {
+                  "label": "BOD5",
+                  "value": "BOD5",
+                  "unit": "mg/L",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the ultimate carbonaceous BOD ($L_0$) in $\\text{mg/L}$.",
+              "hint": "$L_0 = \\text{BOD}_5 / (1 - e^{-5k})$.",
+              "work": "$L_0 = {{BOD5:1}} / (1 - e^{-5({{k:2}})}) = {{L0:1}}\\text{ mg/L}$.",
+              "answers": [
+                {
+                  "label": "L0",
+                  "value": "L0",
+                  "unit": "mg/L",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "WECP6",
+          "type": "numeric",
+          "vars": {
+            "Qw": {
+              "min": 0.2,
+              "max": 0.5,
+              "step": 0.05
+            },
+            "Qr": {
+              "min": 1.8,
+              "max": 3.4,
+              "step": 0.2
+            },
+            "BODw": {
+              "min": 80,
+              "max": 140,
+              "step": 10
+            },
+            "DOw": {
+              "min": 1.0,
+              "max": 3.0,
+              "step": 0.5
+            },
+            "DOr": {
+              "min": 7.8,
+              "max": 8.8,
+              "step": 0.2
+            },
+            "v": {
+              "min": 0.25,
+              "max": 0.6,
+              "step": 0.05
+            },
+            "kd": {
+              "min": 0.18,
+              "max": 0.3,
+              "step": 0.02
+            },
+            "kr": {
+              "min": 0.44,
+              "max": 0.72,
+              "step": 0.04
+            }
+          },
+          "calc": {
+            "DOsat": "9.09",
+            "BODr": "2.0",
+            "Qmix": "Qw + Qr",
+            "DO0": "(Qw * DOw + Qr * DOr) / Qmix",
+            "D0": "DOsat - DO0",
+            "BOD50": "(Qw * BODw + Qr * BODr) / Qmix",
+            "L0": "BOD50 / (1 - exp(-5 * kd))",
+            "arg": "(kr / kd) * (1 - D0 * (kr - kd) / (kd * L0))",
+            "tc": "ln(arg) / (kr - kd)",
+            "xc": "v * tc * 86.4",
+            "Dc": "(kd * L0 / kr) * exp(-kd * tc)",
+            "DOmin": "DOsat - Dc"
+          },
+          "ensure": [
+            "kr > kd + 0.15",
+            "arg > 1.15",
+            "tc > 0.5",
+            "tc < 6.0",
+            "DOmin > 1.5",
+            "DOmin < 7.5"
+          ],
+          "stem": "A wastewater effluent ($Q_w = {{Qw:2}}\\text{ m}^3/\\text{s}$, $\\text{BOD}_{5,w} = {{BODw}}\\text{ mg/L}$, $\\text{DO}_w = {{DOw:1}}\\text{ mg/L}$) discharges into a river ($Q_r = {{Qr:2}}\\text{ m}^3/\\text{s}$, $\\text{BOD}_{5,r} = 2.0\\text{ mg/L}$, $\\text{DO}_r = {{DOr:1}}\\text{ mg/L}$, mean velocity $v = {{v:2}}\\text{ m/s}$). At $20\\ ^\\circ\\text{C}$, $\\text{DO}_{\\text{sat}} = 9.09\\text{ mg/L}$, $k_d = {{kd:2}}\\text{ d}^{-1}$, and $k_r = {{kr:2}}\\text{ d}^{-1}$ (base $e$).",
+          "parts": [
+            {
+              "ask": "Find the mixed initial $\\text{DO}_0$, initial deficit $D_0$, and ultimate BOD $L_0$ (all in $\\text{mg/L}$).",
+              "hint": "Use flow-weighted averages for $\\text{DO}_0$ and $\\text{BOD}_{5,0}$, then $D_0 = \\text{DO}_{\\text{sat}} - \\text{DO}_0$ and $L_0 = \\text{BOD}_{5,0}/(1 - e^{-5k_d})$.",
+              "work": "$Q_{\\text{mix}} = {{Qmix:2}}\\text{ m}^3/\\text{s}$, $\\text{DO}_0 = {{DO0:2}}\\text{ mg/L}$, $D_0 = 9.09 - {{DO0:2}} = {{D0:2}}\\text{ mg/L}$, $\\text{BOD}_{5,0} = {{BOD50:2}}\\text{ mg/L}$, $L_0 = {{L0:2}}\\text{ mg/L}$.",
+              "answers": [
+                {
+                  "label": "DO0",
+                  "value": "DO0",
+                  "unit": "mg/L",
+                  "dp": 2
+                },
+                {
+                  "label": "D0",
+                  "value": "D0",
+                  "unit": "mg/L",
+                  "dp": 2
+                },
+                {
+                  "label": "L0",
+                  "value": "L0",
+                  "unit": "mg/L",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the critical time $t_c$ (days) and downstream distance $x_c$ (km).",
+              "hint": "$t_c = \\frac{1}{k_r - k_d}\\ln\\left[\\frac{k_r}{k_d}\\left(1 - \\frac{D_0(k_r - k_d)}{k_d L_0}\\right)\\right]$ and $x_c = v \\cdot t_c \\cdot 86.4$.",
+              "work": "$t_c = \\ln({{arg:4}})/({{kr:2}} - {{kd:2}}) = {{tc:2}}\\text{ d}$; $x_c = ({{v:2}})({{tc:2}})(86.4) = {{xc:1}}\\text{ km}$.",
+              "answers": [
+                {
+                  "label": "t_c",
+                  "value": "tc",
+                  "unit": "d",
+                  "dp": 2
+                },
+                {
+                  "label": "x_c",
+                  "value": "xc",
+                  "unit": "km",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the critical deficit $D_c$ and minimum downstream dissolved oxygen $\\text{DO}_{\\min}$ (mg/L).",
+              "hint": "$D_c = (k_d L_0 / k_r)e^{-k_d t_c}$ and $\\text{DO}_{\\min} = \\text{DO}_{\\text{sat}} - D_c$.",
+              "work": "$D_c = ({{kd:2}} \\times {{L0:2}} / {{kr:2}})e^{-({{kd:2}})({{tc:2}})} = {{Dc:2}}\\text{ mg/L}$; $\\text{DO}_{\\min} = 9.09 - {{Dc:2}} = {{DOmin:2}}\\text{ mg/L}$.",
+              "answers": [
+                {
+                  "label": "D_c",
+                  "value": "Dc",
+                  "unit": "mg/L",
+                  "dp": 2
+                },
+                {
+                  "label": "DO_min",
+                  "value": "DOmin",
+                  "unit": "mg/L",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "WECP7",
+          "type": "numeric",
+          "vars": {
+            "m_coal": {
+              "min": 3000,
+              "max": 8000,
+              "step": 500
+            },
+            "wS_pct": {
+              "min": 1.6,
+              "max": 3.4,
+              "step": 0.2
+            },
+            "fox_pct": {
+              "pick": [
+                92,
+                94,
+                95,
+                96,
+                98
+              ]
+            },
+            "eta_pct": {
+              "pick": [
+                88,
+                90,
+                92,
+                94,
+                95
+              ]
+            },
+            "CO2_comb": {
+              "min": 8000,
+              "max": 18000,
+              "step": 800
+            },
+            "m_CH4": {
+              "min": 0.8,
+              "max": 2.4,
+              "step": 0.2
+            },
+            "m_N2O": {
+              "min": 0.12,
+              "max": 0.3,
+              "step": 0.02
+            }
+          },
+          "calc": {
+            "mS_ox": "m_coal * (wS_pct / 100) * (fox_pct / 100)",
+            "n_SO2_in": "mS_ox / 32.065",
+            "m_SO2_in": "n_SO2_in * 64.064",
+            "m_SO2_out": "m_SO2_in * (1 - eta_pct / 100)",
+            "n_cap": "n_SO2_in * (eta_pct / 100)",
+            "m_CaCO3": "n_cap * 100.087",
+            "m_gyp": "n_cap * 172.171",
+            "m_CO2_sc": "n_cap * 44.010",
+            "CO2e": "CO2_comb + m_CO2_sc + m_CH4 * 28 + m_N2O * 273"
+          },
+          "ensure": [
+            "m_SO2_in > 80",
+            "CO2e > 8200"
+          ],
+          "stem": "A boiler burns ${{m_coal}}\\text{ kg/h}$ of coal containing ${{wS_pct:1}}\\%$ sulfur by mass, with ${{fox_pct}}\\%$ oxidizing to $\\text{SO}_2$. A wet-limestone FGD scrubber captures ${{eta_pct}}\\%$ of $\\text{SO}_2$ to form gypsum ($\\text{CaSO}_4\\cdot 2\\text{H}_2\\text{O}$). Alongside ${{CO2_comb}}\\text{ kg/h}$ of combustion $\\text{CO}_2$ and scrubber $\\text{CO}_2$, the stack emits ${{m_CH4:1}}\\text{ kg/h}$ of $\\text{CH}_4$ ($\\text{GWP}_{100} = 28$) and ${{m_N2O:2}}\\text{ kg/h}$ of $\\text{N}_2\\text{O}$ ($\\text{GWP}_{100} = 273$). Use $M_{\\text{S}} = 32.065$, $M_{\\text{SO}_2} = 64.064$, $M_{\\text{CaCO}_3} = 100.087$, $M_{\\text{gypsum}} = 172.171$, $M_{\\text{CO}_2} = 44.010$.",
+          "parts": [
+            {
+              "ask": "Find the $\\text{SO}_2$ mass flow before and after the scrubber in $\\text{kg/h}$.",
+              "hint": "$\\dot{n}_{\\text{SO}_2,\\text{in}} = \\dot{m}_{\\text{S,ox}}/32.065$, then multiply by $64.064$ and $(1 - \\eta)$.",
+              "work": "$\\dot{m}_{\\text{S,ox}} = {{mS_ox:2}}\\text{ kg/h}$, $\\dot{n}_{\\text{SO}_2,\\text{in}} = {{n_SO2_in:4}}\\text{ kmol/h}$, $\\dot{m}_{\\text{SO}_2,\\text{in}} = {{m_SO2_in:1}}\\text{ kg/h}$, $\\dot{m}_{\\text{SO}_2,\\text{out}} = {{m_SO2_out:1}}\\text{ kg/h}$.",
+              "answers": [
+                {
+                  "label": "SO2 in",
+                  "value": "m_SO2_in",
+                  "unit": "kg/h",
+                  "dp": 1
+                },
+                {
+                  "label": "SO2 out",
+                  "value": "m_SO2_out",
+                  "unit": "kg/h",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the stoichiometric $\\text{CaCO}_3$ consumed and gypsum formed in $\\text{kg/h}$.",
+              "hint": "FGD stoichiometry is $1:1:1$ on captured $\\text{SO}_2$ moles.",
+              "work": "$\\dot{n}_{\\text{cap}} = {{n_cap:4}}\\text{ kmol/h}$; $\\dot{m}_{\\text{CaCO}_3} = {{m_CaCO3:1}}\\text{ kg/h}$; $\\dot{m}_{\\text{gypsum}} = {{m_gyp:1}}\\text{ kg/h}$.",
+              "answers": [
+                {
+                  "label": "CaCO3",
+                  "value": "m_CaCO3",
+                  "unit": "kg/h",
+                  "dp": 1
+                },
+                {
+                  "label": "Gypsum",
+                  "value": "m_gyp",
+                  "unit": "kg/h",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the total plant GHG footprint in $\\text{kg CO}_2\\text{e/h}$.",
+              "hint": "Include combustion $\\text{CO}_2$, scrubber $\\text{CO}_2$ ($44.010 \\times \\dot{n}_{\\text{cap}}$), $28\\,m_{\\text{CH}_4}$, and $273\\,m_{\\text{N}_2\\text{O}}$.",
+              "work": "$\\dot{m}_{\\text{CO}_2,\\text{scrubber}} = {{m_CO2_sc:2}}\\text{ kg/h}$; $\\text{CO}_2\\text{e} = {{CO2_comb}} + {{m_CO2_sc:2}} + ({{m_CH4:1}})(28) + ({{m_N2O:2}})(273) = {{CO2e:1}}\\text{ kg CO}_2\\text{e/h}$.",
+              "answers": [
+                {
+                  "label": "CO2e total",
+                  "value": "CO2e",
+                  "unit": "kg CO2e/h",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "WECT1",
+          "type": "recall",
+          "ask": "Turbidity",
+          "reveal": "Optical cloudiness of water caused by finely divided suspended particles of clay, silt, and organic matter that scatter light (measured in $\\text{NTU}$); removed by clarification and filtration."
+        },
+        {
+          "id": "WECT2",
+          "type": "recall",
+          "ask": "Salinity and salimeter (salinometer)",
+          "reveal": "Salinity is the total mass of dissolved inorganic salts (chiefly $\\text{NaCl}$) in water ($\\text{mg/L}$, $\\text{ppm}$, or $\\text{ppt}$). A salimeter is a hydrometer-type instrument calibrated to measure salt density ($0\\text{ to }100\\%$ of $26.4\\%\\text{ w/w}$ saturated brine)."
+        },
+        {
+          "id": "WECT3",
+          "type": "recall",
+          "ask": "Chloride index ($\\text{Cl}^-$) in river monitoring",
+          "reveal": "Elevated chloride concentration is a classic positive indicator of river pollution from domestic sewage or industrial effluent because $\\text{Cl}^-$ is chemically conservative and does not biodegrade downstream."
+        },
+        {
+          "id": "WECT4",
+          "type": "recall",
+          "ask": "Phenolphthalein ($P$) alkalinity vs. Methyl-orange ($M$, total) alkalinity",
+          "reveal": "$P$ alkalinity (titrated to $\\text{pH} \\approx 8.3$) measures $\\text{OH}^-$ plus half of $\\text{CO}_3^{2-}$; total $M$ alkalinity (titrated to $\\text{pH} \\approx 4.5$) measures $\\text{OH}^- + \\text{CO}_3^{2-} + \\text{HCO}_3^-$."
+        },
+        {
+          "id": "WECT5",
+          "type": "recall",
+          "ask": "Total Dissolved Solids (TDS)",
+          "reveal": "Combined concentration of all dissolved inorganic salts and small organics remaining after filtration ($0.45\\text{ or }2.0\\ \\mu\\text{m}$ filter) and evaporation at $180\\ ^\\circ\\text{C}$."
+        },
+        {
+          "id": "WECT6",
+          "type": "recall",
+          "ask": "Temporary (carbonate) hardness vs. Permanent (non-carbonate) hardness",
+          "reveal": "Temporary hardness ($\\text{Ca(HCO}_3)_2, \\text{Mg(HCO}_3)_2$) precipitates as insoluble carbonate scale upon boiling. Permanent hardness ($\\text{CaSO}_4, \\text{MgSO}_4, \\text{CaCl}_2, \\text{MgCl}_2$) stays dissolved on boiling and requires lime-soda softening or ion exchange."
+        },
+        {
+          "id": "WECT7",
+          "type": "recall",
+          "ask": "USGS water hardness classification scale (in $\\text{mg/L as CaCO}_3$)",
+          "reveal": "Soft: $0\\text{ to }60$; Moderately hard: $60\\text{ to }120$; Hard: $120\\text{ to }180$; Very hard: $> 180\\text{ mg/L as CaCO}_3$."
+        },
+        {
+          "id": "WECT8",
+          "type": "recall",
+          "ask": "Foaming, priming, and caustic embrittlement in boilers",
+          "reveal": "Foaming is a persistent surface froth from high TDS, oils, or excess alkalinity; priming is violent boiling carrying liquid water slugs into steam headers; caustic embrittlement is intergranular stress-corrosion cracking caused by concentrated $\\text{NaOH}$ in stressed crevices."
+        },
+        {
+          "id": "WECT9",
+          "type": "recall",
+          "ask": "Biochemical Oxygen Demand ($\\text{BOD}_5$) vs. Chemical Oxygen Demand ($\\text{COD}$)",
+          "reveal": "$\\text{BOD}_5$ measures biodegradable organics oxidized by aerobic microbes over $5\\text{ days}$ at $20\\ ^\\circ\\text{C}$ in the dark. $\\text{COD}$ uses boiling $\\text{K}_2\\text{Cr}_2\\text{O}_7/\\text{H}_2\\text{SO}_4$ ($2\\text{ h}$) to oxidize both biodegradable and most recalcitrant organics ($\\text{COD} \\ge \\text{BOD}_5$)."
+        },
+        {
+          "id": "WECT10",
+          "type": "recall",
+          "ask": "Biosolids and landfill leachates",
+          "reveal": "Biosolids are stabilized, nutrient-rich organic solid wastes from biological wastewater treatment. Landfill leachates are highly concentrated polluted liquids formed as rainwater percolates through decomposing landfill refuse."
+        },
+        {
+          "id": "WECT11",
+          "type": "recall",
+          "ask": "Photochemical smog vs. Acid rain",
+          "reveal": "Photochemical smog consists of ground-level $\\text{O}_3$ and $\\text{PAN}$ formed from $\\text{NO}_x + \\text{VOC} + h\\nu$. Acid rain ($\\text{pH} < 5.0$) consists of weak $\\text{H}_2\\text{SO}_4$, $\\text{HNO}_3$, and $\\text{HCl}$ from stack $\\text{SO}_x$, $\\text{NO}_x$, and $\\text{HCl}$."
+        },
+        {
+          "id": "WECT12",
+          "type": "recall",
+          "ask": "Mycotoxins",
+          "reveal": "Poisonous chemicals (such as aflatoxins) produced by molds (fungi) growing on damp stored biomass or agricultural feed."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "WECC1",
+          "type": "recall",
+          "ask": "Why does boiling remove temporary hardness inside a kettle while leaving permanent hardness dissolved?",
+          "reveal": "Heating drives off dissolved $\\text{CO}_2(g)$, shifting the bicarbonate equilibrium to precipitate insoluble $\\text{CaCO}_3(s)$ and $\\text{MgCO}_3(s)$. Sulfate and chloride anions do not decompose on boiling, so permanent hardness stays in solution."
+        },
+        {
+          "id": "WECC2",
+          "type": "recall",
+          "ask": "Why is aeration used on raw well water, whereas boiler feedwater requires thermal deaeration plus $\\text{Na}_2\\text{SO}_3$ or $\\text{N}_2\\text{H}_4$?",
+          "reveal": "Aeration strips volatile $\\text{CO}_2$ and $\\text{H}_2\\text{S}$ but saturates water with dissolved $\\text{O}_2$, which causes severe boiler pitting corrosion. Boiler feedwater must be heated in a thermal deaerator ($\\text{O}_2 \\le 7\\text{ ppb}$) and polished with a chemical oxygen scavenger."
+        },
+        {
+          "id": "WECC3",
+          "type": "recall",
+          "ask": "Does sodium-zeolite ion exchange lower the Total Dissolved Solids (TDS) of hard water?",
+          "reveal": "No. It swaps each $\\text{Ca}^{2+}$ or $\\text{Mg}^{2+}$ ion for two $\\text{Na}^+$ ions, leaving TDS roughly constant (or slightly higher in $\\text{mg/L}$). Only two-bed demineralization ($\\text{H}^+$/$\\text{OH}^-$) or reverse osmosis lowers TDS."
+        },
+        {
+          "id": "WECC4",
+          "type": "recall",
+          "ask": "How does expected scaling affect steam-coil $U$ selection, and where should steam coils enter a corrosive tank?",
+          "reveal": "Scale exhibits inverse solubility and low thermal conductivity, so designers choose the lower end of the published $U$ range (for example, $550$ in $550\\text{ to }1300\\text{ W/(m}^2\\cdot{}^\\circ\\text{C)}$). Coils in corrosive solutions must enter and exit through the top of the tank so joints stay above the liquid."
+        },
+        {
+          "id": "WECC5",
+          "type": "recall",
+          "ask": "An industrial effluent has $\\text{BOD}_5 = 120\\text{ mg/L}$ and $\\text{COD} = 850\\text{ mg/L}$. What does the $\\text{BOD}_5/\\text{COD}$ ratio indicate about treatment?",
+          "reveal": "$\\text{BOD}_5/\\text{COD} = 0.14 < 0.2$, meaning most organics are recalcitrant (non-biodegradable) or toxic to microbes; biological activated sludge alone will fail, so chemical oxidation, carbon adsorption, or membranes are needed."
+        },
+        {
+          "id": "WECC6",
+          "type": "recall",
+          "ask": "In the Streeter-Phelps model, if a river's reaeration constant $k_r$ doubles while discharge BOD stays fixed, how do $D_c$ and $t_c$ change?",
+          "reveal": "Faster atmospheric $\\text{O}_2$ replenishment lowers the critical deficit $D_c$ (raising $\\text{DO}_{\\min}$) and shortens the critical time $t_c$ so the sag trough occurs closer to the outfall and recovers sooner."
+        },
+        {
+          "id": "WECC7",
+          "type": "recall",
+          "ask": "How do sulfuric acid plant stack emissions differ from gases produced by anaerobic decay of organic matter?",
+          "reveal": "Sulfuric acid plants emit $\\text{SO}_2$, $\\text{SO}_3$, and $\\text{H}_2\\text{SO}_4$ mist (not $\\text{H}_2\\text{S}$). Anaerobic decay of organic matter produces $\\text{CH}_4$, $\\text{NH}_3$, $\\text{H}_2\\text{S}$, and $\\text{CO}_2$ (not $\\text{SO}_2$)."
+        },
+        {
+          "id": "WECC8",
+          "type": "recall",
+          "ask": "Contrast tropospheric vs. stratospheric ozone ($\\text{O}_3$), and state the core RA 8749 limits for ambient $\\text{PM}_{10}$, $\\text{O}_3$, boiler $\\text{SO}_2$, and Section 20.",
+          "reveal": "Stratospheric $\\text{O}_3$ ($12\\text{ to }50\\text{ km}$) shields UV radiation and is catalytically destroyed by CFC-derived $\\cdot\\text{Cl}$ radicals; tropospheric $\\text{O}_3$ is toxic photochemical smog. RA 8749 caps $\\text{PM}_{10}$ at $150\\ \\mu\\text{g/Ncm}$ ($24\\text{ h}$), $\\text{O}_3$ at $140\\ \\mu\\text{g/Ncm}$ ($1\\text{ h}$), boiler $\\text{SO}_2$ at $1.5\\text{ g/Ncm}$ (existing) / $0.7\\text{ g/Ncm}$ (new), and bans toxic incineration under Section 20."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,872 @@
+{
+  "id": "fmach-positive-displacement-pumps",
+  "title": "Positive Displacement Pumps",
+  "lesson": "Positive Displacement Pumps",
+  "subject": "Fluid Machineries",
+  "reviewer": "Positive Displacement Pumps - Reviewer",
+  "solvingGuide": "## Spot it\n- Bore, stroke, rpm, single or double acting, and slip or volumetric efficiency -> displacement and delivery.\n- Measured discharge vs displacement -> slip, percent slip, and $C_d$ (watch for negative slip when $Q > V_D$).\n- Specific gravity, flow, and pressure rise or head -> hydraulic power $P_w$, brake power $P_b$, and efficiency.\n- Closed pressure tank with cut-in and cut-out gauge pressures -> Boyle's law drawdown.\n- Suction lift, pipe length, speed, or boiling liquid in a closed tank -> acceleration head $h_a$ and $\\text{NPSH}_A$.\n\n## 3-Minute Steps\n1. **Displacement:** Single-acting $V_D = \\frac{\\pi}{4}D^2LN$; double-acting $V_D = \\frac{\\pi}{2}D^2LN$, or $\\frac{\\pi}{4}LN(2D^2 - d^2)$ with rod. Multiply by cylinder count $n$.\n2. **Slip and delivery:** $e_v = C_d = 1 - \\%S/100$, and $Q = e_v V_D$.\n3. **Power:** $P_w = Q\\Delta p$ (kW with $\\text{m}^3/\\text{s}$ and kPa) or $P_w = \\gamma Q H$; then $P_b = P_w/e_p$ and $1\\text{ hp} = 0.7457\\text{ kW}$.\n4. **Pressure tank:** Add $101.325\\text{ kPa}$ to gauge pressures, find initial air volume $V_{a1}$, then $V_{a2} = V_{a1}p_1/p_2$ and drawdown $= V_{a2} - V_{a1}$.\n5. **Suction limit:** $h_{a,\\max} = \\frac{\\ell}{g}\\frac{A}{a}\\omega^2 r$ with $r = L/2$, $\\omega = 2\\pi N/60$. Subtract $h_{a,s}$ from $\\text{NPSH}_A$ at start of stroke.\n\n## Traps\n- Steam pump size $3 \\times 4 \\times 6$ is steam bore $\\times$ liquid bore $\\times$ stroke (in inches), so the liquid bore is the second number.\n- Double-acting means two deliveries per revolution: do not double both the area and the rpm.\n- Piston rod reduces only one face (the rod end), so subtract $\\frac{\\pi}{4}d^2LN$ once.\n- Specific gravity cancels in $P_w = Q\\Delta p$; do not multiply by SG twice.\n- Always use absolute pressures in Boyle's law and NPSH; do not add $h_a$ (peaks at stroke start) and $h_f$ (peaks at mid-stroke).\n- Never throttle or start a positive displacement pump against a closed discharge valve without a relief valve.\n\n## Sanity check\n- $\\%S + 100\\,e_v = 100$; normal positive slip gives $C_d < 1$, negative slip gives $C_d > 1$.\n- $1\\text{ L/s}$ at $100\\text{ kPa}$ is $0.1\\text{ kW}$ ($20\\text{ L/s}$ at $175\\text{ kPa}$ is $3.5\\text{ kW}$).\n- Tank drawdown must be less than the initial water volume in the tank.\n- Doubling pump speed multiplies acceleration head $h_a$ by 4.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "PDPF1",
+          "type": "recall",
+          "ask": "Piston displacement rate $V_D$ of a single-acting reciprocating pump (one cylinder)",
+          "reveal": "$$V_D = \\frac{\\pi}{4}D^2 L N$$ with bore $D$, stroke $L$, and speed $N$ in rpm (multiply by $n$ for $n$ cylinders)."
+        },
+        {
+          "id": "PDPF2",
+          "type": "recall",
+          "ask": "Piston displacement rate $V_D$ of a double-acting reciprocating pump (rod neglected and rod considered)",
+          "reveal": "Rod neglected: $$V_D = \\frac{\\pi}{2}D^2 L N$$ Rod considered (rod diameter $d$): $$V_D = \\frac{\\pi}{4}LN(2D^2 - d^2)$$"
+        },
+        {
+          "id": "PDPF3",
+          "type": "recall",
+          "ask": "Slip $S$, percent slip $\\%S$, volumetric efficiency $e_v$, and coefficient of discharge $C_d$",
+          "reveal": "$$S = V_D - Q, \\quad \\%S = \\frac{V_D - Q}{V_D}\\times 100, \\quad e_v = C_d = \\frac{Q}{V_D} = 1 - \\frac{\\%S}{100}$$"
+        },
+        {
+          "id": "PDPF4",
+          "type": "recall",
+          "ask": "Hydraulic (water) power $P_w$, brake power $P_b$, and motor input power $P_i$ of a pump",
+          "reveal": "$$P_w = \\gamma Q H = Q(p_d - p_s), \\quad P_b = \\frac{P_w}{e_p}, \\quad P_i = \\frac{P_b}{e_m}$$ with $P_w$ in kW when $Q$ is in $\\text{m}^3/\\text{s}$ and $\\Delta p$ is in kPa."
+        },
+        {
+          "id": "PDPF5",
+          "type": "recall",
+          "ask": "Indicated power $P_i$ of a reciprocating pump per working face from its indicator diagram",
+          "reveal": "$$P_i = p_m A L N$$ where $p_m$ is the mean effective pressure from the indicator diagram, $A$ is piston area, $L$ is stroke, and $N$ is working cycles per unit time."
+        },
+        {
+          "id": "PDPF6",
+          "type": "recall",
+          "ask": "Volume $V$ displaced by a hydraulic pump lifting a mass $m$ through height $h$ at constant pressure $p$",
+          "reveal": "$$V = \\frac{W_{\\text{load}}}{p} = \\frac{mgh}{p}$$ Divide by overall efficiency $e$ to get actual displaced volume $V_{\\text{actual}} = V/e$."
+        },
+        {
+          "id": "PDPF7",
+          "type": "recall",
+          "ask": "Peak delivery flow of a simplex single-acting pump and a simplex double-acting pump in terms of mean flow $Q_{\\text{mean}}$",
+          "reveal": "Simplex single-acting: $$Q_{\\text{peak}} = \\pi Q_{\\text{mean}} = \\frac{\\pi A L N}{60}$$ Simplex double-acting: $$Q_{\\text{peak}} = \\frac{\\pi}{2} Q_{\\text{mean}}$$"
+        },
+        {
+          "id": "PDPF8",
+          "type": "recall",
+          "ask": "Acceleration head $h_a$ and maximum acceleration head $h_{a,\\max}$ in a reciprocating pump pipe",
+          "reveal": "$$h_a = \\frac{\\ell}{g}\\frac{A}{a}\\omega^2 r \\cos\\theta, \\quad h_{a,\\max} = \\frac{\\ell}{g}\\frac{A}{a}\\omega^2 r$$ where $\\ell$ is pipe length, $A/a$ is piston-to-pipe area ratio, $r = L/2$, and $\\omega = 2\\pi N/60$."
+        },
+        {
+          "id": "PDPF9",
+          "type": "recall",
+          "ask": "Air vessel air volume $V_a$ for an allowable total pressure fluctuation fraction $\\varepsilon$ and pressure-tank drawdown from Boyle's law",
+          "reveal": "Air vessel: $$V_a = \\frac{\\Delta V}{\\varepsilon}$$ where $\\Delta V = k V_s$ ($k = 0.551$ simplex SA, $0.421$ simplex DA, $0.169$ duplex DA, $0.054$ triplex SA). Pressure tank: $$p_1 V_{a1} = p_2 V_{a2}, \\quad V_{\\text{out}} = V_{a2} - V_{a1}$$ using absolute pressures."
+        },
+        {
+          "id": "PDPF10",
+          "type": "recall",
+          "ask": "Net positive suction head available ($\\text{NPSH}_A$) for a reciprocating pump",
+          "reveal": "$$\\text{NPSH}_A = \\frac{p_0 - p_v}{\\gamma} + z_s - h_{f,s} - h_{a,s}$$ where $z_s$ is negative for a suction lift; for a liquid at its boiling point in a closed tank ($p_0 = p_v$), the pressure term drops out."
+        },
+        {
+          "id": "PDPF11",
+          "type": "recall",
+          "ask": "Delivery $Q$ and shaft torque $T$ of a rotary pump with displacement per revolution $V_d$",
+          "reveal": "$$Q = e_v V_d N, \\quad T = \\frac{\\Delta p\\,V_d}{2\\pi e_m}$$ with $V_d$ in $\\text{m}^3/\\text{rev}$, $N$ in $\\text{rev/s}$, and mechanical efficiency $e_m$."
+        },
+        {
+          "id": "PDPF12",
+          "type": "recall",
+          "ask": "Displacement per revolution $V_d$ of a sliding-vane pump and an external gear pump",
+          "reveal": "Sliding vane (casing radius $R$, rotor radius $r$, eccentricity $e = R - r$, width $b$): $$V_d = \\pi b(R^2 - r^2) = \\pi b e (R + r)$$ External gear (outside diameter $D_o$, root diameter $D_i$, width $b$): $$V_d \\approx \\frac{\\pi}{4}(D_o^2 - D_i^2)b$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "PDPP1",
+          "type": "numeric",
+          "vars": {
+            "D_in": {
+              "min": 4.0,
+              "max": 9.0,
+              "step": 0.5
+            },
+            "L_in": {
+              "min": 2.0,
+              "max": 6.0,
+              "step": 0.5
+            },
+            "N": {
+              "min": 180,
+              "max": 360,
+              "step": 20
+            },
+            "ev": {
+              "min": 86,
+              "max": 96,
+              "step": 1
+            }
+          },
+          "calc": {
+            "D_ft": "D_in / 12",
+            "L_ft": "L_in / 12",
+            "A_ft2": "(pi / 4) * D_ft ^ 2",
+            "VD_cfm": "A_ft2 * L_ft * N",
+            "Q_cfm": "(ev / 100) * VD_cfm",
+            "Q_Ls": "Q_cfm * 28.3168 / 60"
+          },
+          "ensure": [
+            "VD_cfm > 3",
+            "VD_cfm < 80",
+            "Q_Ls > 1"
+          ],
+          "stem": "A single-acting piston pump has a {{D_in:1}} in bore and a {{L_in:1}} in stroke and turns at {{N}} rpm. Its volumetric efficiency is {{ev}}%.",
+          "parts": [
+            {
+              "ask": "Find the piston displacement $V_D$ in $\\text{ft}^3/\\text{min}$.",
+              "hint": "Convert bore and stroke to feet, then use $V_D = \\frac{\\pi}{4}D^2 L N$.",
+              "work": "$D = {{D_in:1}}/12 = {{D_ft:4}}\\text{ ft}$, $L = {{L_in:1}}/12 = {{L_ft:4}}\\text{ ft}$, $V_D = \\frac{\\pi}{4}({{D_ft:4}})^2({{L_ft:4}})({{N}}) = {{VD_cfm:2}}\\text{ ft}^3/\\text{min}$",
+              "answers": [
+                {
+                  "label": "V_D",
+                  "value": "VD_cfm",
+                  "unit": "ft^3/min",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the actual delivery $Q$ in $\\text{ft}^3/\\text{min}$ and in $\\text{L/s}$ (use $1\\text{ ft}^3 = 28.3168\\text{ L}$).",
+              "hint": "$Q = e_v V_D$, then multiply by $28.3168/60$ to convert $\\text{ft}^3/\\text{min}$ to $\\text{L/s}$.",
+              "work": "$Q = ({{ev}}/100)({{VD_cfm:3}}) = {{Q_cfm:2}}\\text{ ft}^3/\\text{min}$; $Q = {{Q_cfm:2}} \\times 28.3168 / 60 = {{Q_Ls:2}}\\text{ L/s}$",
+              "answers": [
+                {
+                  "label": "Q",
+                  "value": "Q_cfm",
+                  "unit": "ft^3/min",
+                  "dp": 2
+                },
+                {
+                  "label": "Q",
+                  "value": "Q_Ls",
+                  "unit": "L/s",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PDPP2",
+          "type": "numeric",
+          "vars": {
+            "VD": {
+              "min": 0.015,
+              "max": 0.06,
+              "step": 0.005
+            },
+            "s_raw": {
+              "pick": [
+                -5,
+                -4,
+                -3,
+                -2,
+                -1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                8,
+                10
+              ]
+            }
+          },
+          "calc": {
+            "Q": "round(VD * (1 - s_raw / 100), 4)",
+            "Cd": "Q / VD",
+            "pctS": "(VD - Q) / VD * 100"
+          },
+          "ensure": [
+            "Q > 0",
+            "abs(pctS) >= 0.8"
+          ],
+          "stem": "A reciprocating pump has a piston displacement of {{VD:4}} $\\text{m}^3/\\text{s}$ and delivers a measured discharge of {{Q:4}} $\\text{m}^3/\\text{s}$.",
+          "parts": [
+            {
+              "ask": "Find the coefficient of discharge $C_d$.",
+              "hint": "$C_d = Q / V_D$.",
+              "work": "$C_d = {{Q:4}} / {{VD:4}} = {{Cd:3}}$",
+              "answers": [
+                {
+                  "label": "C_d",
+                  "value": "Cd",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the percent slip $\\%S$ (include the minus sign if negative slip occurs).",
+              "hint": "$\\%S = \\frac{V_D - Q}{V_D}\\times 100$.",
+              "work": "$\\%S = \\frac{ {{VD:4}} - {{Q:4}}}{ {{VD:4}}}\\times 100 = {{pctS:2}}\\%$",
+              "answers": [
+                {
+                  "label": "%S",
+                  "value": "pctS",
+                  "unit": "%",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PDPP3",
+          "type": "numeric",
+          "vars": {
+            "p": {
+              "min": 500,
+              "max": 1200,
+              "step": 50
+            },
+            "m": {
+              "min": 800,
+              "max": 2400,
+              "step": 100
+            },
+            "h": {
+              "min": 1.0,
+              "max": 3.0,
+              "step": 0.25
+            },
+            "eff": {
+              "min": 75,
+              "max": 92,
+              "step": 1
+            }
+          },
+          "calc": {
+            "W_kJ": "m * 9.81 * h / 1000",
+            "V_ideal_L": "(W_kJ / p) * 1000",
+            "V_actual_L": "V_ideal_L / (eff / 100)"
+          },
+          "ensure": [
+            "V_ideal_L > 5",
+            "V_actual_L < 200"
+          ],
+          "stem": "A hydraulic pump holds a constant pressure of {{p}} kPa on its piston while raising a {{m}} kg load through {{h:2}} m. The pump and ram together are {{eff}}% efficient.",
+          "parts": [
+            {
+              "ask": "Find the ideal volume of liquid the pump must displace in L.",
+              "hint": "$W = mgh$ (in kJ) and $V = W/p$ (in $\\text{m}^3$, then multiply by 1000 for L).",
+              "work": "$W = ({{m}})(9.81)({{h:2}})/1000 = {{W_kJ:3}}\\text{ kJ}$; $V = ({{W_kJ:3}}/{{p}})\\times 1000 = {{V_ideal_L:2}}\\text{ L}$",
+              "answers": [
+                {
+                  "label": "V_ideal",
+                  "value": "V_ideal_L",
+                  "unit": "L",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the actual volume displaced at {{eff}}% efficiency in L.",
+              "hint": "$V_{\\text{actual}} = V_{\\text{ideal}} / e$.",
+              "work": "$V_{\\text{actual}} = {{V_ideal_L:2}} / ({{eff}}/100) = {{V_actual_L:2}}\\text{ L}$",
+              "answers": [
+                {
+                  "label": "V_actual",
+                  "value": "V_actual_L",
+                  "unit": "L",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PDPP4",
+          "type": "numeric",
+          "vars": {
+            "D_mm": {
+              "min": 150,
+              "max": 260,
+              "step": 10
+            },
+            "d_mm": {
+              "min": 30,
+              "max": 60,
+              "step": 5
+            },
+            "L_mm": {
+              "min": 200,
+              "max": 400,
+              "step": 25
+            },
+            "N": {
+              "min": 60,
+              "max": 120,
+              "step": 10
+            },
+            "slip": {
+              "min": 2,
+              "max": 8,
+              "step": 1
+            },
+            "H": {
+              "min": 25,
+              "max": 60,
+              "step": 5
+            },
+            "ep": {
+              "min": 76,
+              "max": 88,
+              "step": 2
+            }
+          },
+          "calc": {
+            "D": "D_mm / 1000",
+            "d": "d_mm / 1000",
+            "L": "L_mm / 1000",
+            "VD_m3min": "(pi / 4) * L * N * (2 * D ^ 2 - d ^ 2)",
+            "Q_m3min": "VD_m3min * (1 - slip / 100)",
+            "Q_Ls": "Q_m3min * 1000 / 60",
+            "Pw": "9.81 * (Q_Ls / 1000) * H",
+            "Pb": "Pw / (ep / 100)"
+          },
+          "ensure": [
+            "D_mm > 3 * d_mm",
+            "VD_m3min > 0.5",
+            "Pb < 60"
+          ],
+          "stem": "A double-acting piston pump has a {{D_mm}} mm bore, a {{d_mm}} mm piston rod, and a {{L_mm}} mm stroke, running at {{N}} rpm with {{slip}}% slip. It pumps water ($\\gamma = 9.81\\text{ kN/m}^3$) against a total head of {{H}} m at {{ep}}% pump efficiency.",
+          "parts": [
+            {
+              "ask": "Find the piston displacement $V_D$ (rod considered) in $\\text{m}^3/\\text{min}$.",
+              "hint": "$V_D = \\frac{\\pi}{4}LN(2D^2 - d^2)$.",
+              "work": "$V_D = \\frac{\\pi}{4}({{L:3}})({{N}})[2({{D:3}})^2 - ({{d:3}})^2] = {{VD_m3min:3}}\\text{ m}^3/\\text{min}$",
+              "answers": [
+                {
+                  "label": "V_D",
+                  "value": "VD_m3min",
+                  "unit": "m^3/min",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the actual delivery $Q$ in $\\text{L/s}$.",
+              "hint": "$Q = V_D(1 - \\%S/100)$, then convert $\\text{m}^3/\\text{min}$ to $\\text{L/s}$ by multiplying by $1000/60$.",
+              "work": "$Q = {{VD_m3min:3}}(1 - {{slip}}/100) = {{Q_m3min:3}}\\text{ m}^3/\\text{min} = {{Q_Ls:2}}\\text{ L/s}$",
+              "answers": [
+                {
+                  "label": "Q",
+                  "value": "Q_Ls",
+                  "unit": "L/s",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the brake power $P_b$ in kW.",
+              "hint": "$P_w = \\gamma Q H$ with $Q$ in $\\text{m}^3/\\text{s}$, then $P_b = P_w / e_p$.",
+              "work": "$P_w = (9.81)({{Q_Ls:2}}/1000)({{H}}) = {{Pw:2}}\\text{ kW}$; $P_b = {{Pw:2}} / ({{ep}}/100) = {{Pb:2}}\\text{ kW}$",
+              "answers": [
+                {
+                  "label": "P_b",
+                  "value": "Pb",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PDPP5",
+          "type": "numeric",
+          "vars": {
+            "D_mm": {
+              "min": 90,
+              "max": 140,
+              "step": 10
+            },
+            "dp_mm": {
+              "min": 50,
+              "max": 80,
+              "step": 5
+            },
+            "L_mm": {
+              "min": 120,
+              "max": 200,
+              "step": 10
+            },
+            "N": {
+              "min": 45,
+              "max": 75,
+              "step": 5
+            },
+            "hs": {
+              "min": 1.5,
+              "max": 3.5,
+              "step": 0.25
+            },
+            "ell": {
+              "min": 4.0,
+              "max": 8.0,
+              "step": 0.5
+            },
+            "NPSHR": {
+              "min": 2.0,
+              "max": 3.5,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "A_ratio": "(D_mm / dp_mm) ^ 2",
+            "r": "(L_mm / 1000) / 2",
+            "omega": "2 * pi * N / 60",
+            "ha": "(ell / 9.81) * A_ratio * omega ^ 2 * r",
+            "h_atm_v": "(101.325 - 2.34) / (998.2 * 9.81 / 1000)",
+            "NPSHA": "h_atm_v - hs - ha",
+            "ha_allow": "h_atm_v - hs - NPSHR",
+            "N_max": "N * sqrt(ha_allow / ha)"
+          },
+          "ensure": [
+            "D_mm > dp_mm + 20",
+            "ha > 1.0",
+            "ha < 7.0",
+            "NPSHA > 0.5",
+            "ha_allow > 1.5",
+            "N_max > 25",
+            "N_max < 150"
+          ],
+          "stem": "A single-acting simplex pump has a {{D_mm}} mm bore and {{L_mm}} mm stroke and runs at {{N}} rpm. It lifts water at 20 °C ($p_{\\text{atm}} = 101.325\\text{ kPa}$, $p_v = 2.34\\text{ kPa}$, $\\rho = 998.2\\text{ kg/m}^3$) from a sump {{hs:2}} m below the cylinder through a {{ell:1}} m suction pipe of {{dp_mm}} mm diameter. The pump requires $\\text{NPSH}_R = {{NPSHR:1}}\\text{ m}$.",
+          "parts": [
+            {
+              "ask": "Find the maximum suction acceleration head $h_{a,\\max}$ in m.",
+              "hint": "$h_{a,\\max} = \\frac{\\ell}{g}\\frac{A}{a}\\omega^2 r$ with $A/a = (D/d_p)^2$, $r = L/2$, and $\\omega = 2\\pi N/60$.",
+              "work": "$A/a = ({{D_mm}}/{{dp_mm}})^2 = {{A_ratio:3}}$, $\\omega = 2\\pi({{N}})/60 = {{omega:3}}\\text{ rad/s}$, $r = {{r:3}}\\text{ m}$, $h_{a,\\max} = \\frac{ {{ell:1}} }{9.81}({{A_ratio:3}})({{omega:3}})^2({{r:3}}) = {{ha:2}}\\text{ m}$",
+              "answers": [
+                {
+                  "label": "h_a,max",
+                  "value": "ha",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find $\\text{NPSH}_A$ at the start of the suction stroke in m.",
+              "hint": "$\\text{NPSH}_A = \\frac{p_{\\text{atm}} - p_v}{\\gamma} - h_s - h_{a,\\max}$ (friction is zero at stroke start).",
+              "work": "$\\frac{p_{\\text{atm}} - p_v}{\\gamma} = {{h_atm_v:2}}\\text{ m}$; $\\text{NPSH}_A = {{h_atm_v:2}} - {{hs:2}} - {{ha:2}} = {{NPSHA:2}}\\text{ m}$",
+              "answers": [
+                {
+                  "label": "NPSH_A",
+                  "value": "NPSHA",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the maximum allowable speed $N_{\\max}$ in rpm to meet $\\text{NPSH}_R$.",
+              "hint": "Set $h_{a,\\text{allow}} = \\frac{p_{\\text{atm}} - p_v}{\\gamma} - h_s - \\text{NPSH}_R$ and use $N_{\\max} = N\\sqrt{h_{a,\\text{allow}} / h_{a,\\max}}$.",
+              "work": "$h_{a,\\text{allow}} = {{h_atm_v:2}} - {{hs:2}} - {{NPSHR:1}} = {{ha_allow:2}}\\text{ m}$; $N_{\\max} = {{N}}\\sqrt{ {{ha_allow:2}} / {{ha:2}} } = {{N_max:1}}\\text{ rpm}$",
+              "answers": [
+                {
+                  "label": "N_max",
+                  "value": "N_max",
+                  "unit": "rpm",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PDPP6",
+          "type": "numeric",
+          "vars": {
+            "V_tank": {
+              "min": 150,
+              "max": 500,
+              "step": 25
+            },
+            "water_pct": {
+              "min": 50,
+              "max": 70,
+              "step": 5
+            },
+            "p1_g": {
+              "min": 260,
+              "max": 420,
+              "step": 20
+            },
+            "p2_g": {
+              "min": 120,
+              "max": 220,
+              "step": 20
+            },
+            "Q_m3h": {
+              "min": 2.0,
+              "max": 6.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "Va1": "V_tank * (1 - water_pct / 100)",
+            "p1": "p1_g + 101.325",
+            "p2": "p2_g + 101.325",
+            "Va2": "Va1 * p1 / p2",
+            "V_out": "Va2 - Va1",
+            "V_water": "V_tank * (water_pct / 100)",
+            "t_s": "(V_out / 1000) / Q_m3h * 3600"
+          },
+          "ensure": [
+            "p1_g >= p2_g + 80",
+            "V_out < V_water * 0.9",
+            "V_out > 15"
+          ],
+          "stem": "A {{V_tank}} L closed pressure tank is {{water_pct}}% full of water at the cut-out pressure of {{p1_g}} kPa gauge. The pump cuts back in at {{p2_g}} kPa gauge and delivers {{Q_m3h:1}} $\\text{m}^3/\\text{h}$. Take $p_{\\text{atm}} = 101.325\\text{ kPa}$ and constant air temperature.",
+          "parts": [
+            {
+              "ask": "Find the volume of water that can be drawn between cut-out and cut-in in L.",
+              "hint": "Convert both gauge pressures to absolute, find initial air volume $V_{a1}$, then $V_{a2} = V_{a1}p_1/p_2$ and $V_{\\text{out}} = V_{a2} - V_{a1}$.",
+              "work": "$V_{a1} = {{Va1:1}}\\text{ L}$, $p_1 = {{p1:3}}\\text{ kPa}$, $p_2 = {{p2:3}}\\text{ kPa}$, $V_{a2} = {{Va1:1}}({{p1:3}}/{{p2:3}}) = {{Va2:2}}\\text{ L}$, $V_{\\text{out}} = {{Va2:2}} - {{Va1:1}} = {{V_out:2}}\\text{ L}$",
+              "answers": [
+                {
+                  "label": "V_out",
+                  "value": "V_out",
+                  "unit": "L",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the time required for the pump to refill this volume in s.",
+              "hint": "$t = (V_{\\text{out}} / 1000) / Q \\times 3600$.",
+              "work": "$t = ({{V_out:2}}/1000) / {{Q_m3h:1}} \\times 3600 = {{t_s:1}}\\text{ s}$",
+              "answers": [
+                {
+                  "label": "t",
+                  "value": "t_s",
+                  "unit": "s",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PDPP7",
+          "type": "numeric",
+          "vars": {
+            "Pb_hp": {
+              "pick": [
+                3,
+                5,
+                7.5,
+                10,
+                15,
+                20
+              ]
+            },
+            "SG": {
+              "pick": [
+                0.8,
+                0.82,
+                0.85,
+                0.88,
+                0.9
+              ]
+            },
+            "Q_Ls": {
+              "min": 10,
+              "max": 45,
+              "step": 2.5
+            },
+            "dp_kPa": {
+              "min": 120,
+              "max": 300,
+              "step": 15
+            }
+          },
+          "calc": {
+            "Pw_kW": "(Q_Ls / 1000) * dp_kPa",
+            "Pw_hp": "Pw_kW / 0.7457",
+            "ep_pct": "(Pw_hp / Pb_hp) * 100"
+          },
+          "ensure": [
+            "ep_pct >= 60",
+            "ep_pct <= 95"
+          ],
+          "stem": "A rotary pump is direct-connected to a {{Pb_hp}} hp electric motor running at full load. It delivers oil of specific gravity {{SG:2}} at {{Q_Ls:1}} L/s against a total pressure rise of {{dp_kPa}} kPa. (Take $1\\text{ hp} = 0.7457\\text{ kW}$.)",
+          "parts": [
+            {
+              "ask": "Find the hydraulic horsepower $P_w$ in hp.",
+              "hint": "$P_w = Q\\Delta p$ in kW (specific gravity cancels), then divide by $0.7457$.",
+              "work": "$P_w = ({{Q_Ls:1}}/1000)({{dp_kPa}}) = {{Pw_kW:2}}\\text{ kW} = {{Pw_kW:2}}/0.7457 = {{Pw_hp:2}}\\text{ hp}$",
+              "answers": [
+                {
+                  "label": "P_w",
+                  "value": "Pw_hp",
+                  "unit": "hp",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the pump efficiency $e_p$ in %.",
+              "hint": "$e_p = (P_w / P_b)\\times 100$.",
+              "work": "$e_p = ({{Pw_hp:2}} / {{Pb_hp}})\\times 100 = {{ep_pct:1}}\\%$",
+              "answers": [
+                {
+                  "label": "e_p",
+                  "value": "ep_pct",
+                  "unit": "%",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PDPP8",
+          "type": "numeric",
+          "vars": {
+            "D_bore": {
+              "min": 70,
+              "max": 120,
+              "step": 5
+            },
+            "D_rot": {
+              "min": 50,
+              "max": 95,
+              "step": 5
+            },
+            "b_mm": {
+              "min": 20,
+              "max": 45,
+              "step": 5
+            },
+            "N": {
+              "pick": [
+                960,
+                1150,
+                1450,
+                1750
+              ]
+            },
+            "dp_MPa": {
+              "min": 4.0,
+              "max": 10.0,
+              "step": 0.5
+            },
+            "ev": {
+              "min": 86,
+              "max": 94,
+              "step": 2
+            },
+            "e_ov": {
+              "min": 76,
+              "max": 86,
+              "step": 2
+            }
+          },
+          "calc": {
+            "R_m": "(D_bore / 2) / 1000",
+            "r_m": "(D_rot / 2) / 1000",
+            "e_m": "R_m - r_m",
+            "b_m": "b_mm / 1000",
+            "Vd_m3": "pi * b_m * e_m * (R_m + r_m)",
+            "Vd_cm3": "Vd_m3 * 1000000",
+            "Q_Ls": "Vd_m3 * (N / 60) * (ev / 100) * 1000",
+            "Pw_kW": "(Q_Ls / 1000) * (dp_MPa * 1000)",
+            "Pb_kW": "Pw_kW / (e_ov / 100)",
+            "T_Nm": "(Pb_kW * 1000) / (2 * pi * N / 60)"
+          },
+          "ensure": [
+            "D_bore >= D_rot + 12",
+            "D_bore <= D_rot + 30",
+            "e_ov <= ev - 4",
+            "Pb_kW >= 4",
+            "Pb_kW <= 60"
+          ],
+          "stem": "A sliding-vane rotary pump has a casing bore of {{D_bore}} mm, a rotor diameter of {{D_rot}} mm, and a rotor width of {{b_mm}} mm. It turns at {{N}} rpm against {{dp_MPa:1}} MPa with a volumetric efficiency of {{ev}}% and an overall efficiency of {{e_ov}}%.",
+          "parts": [
+            {
+              "ask": "Find the displacement per revolution $V_d$ in $\\text{cm}^3/\\text{rev}$.",
+              "hint": "$V_d = \\pi b e (R + r)$ where $e = R - r$.",
+              "work": "$R = {{D_bore}}/2\\text{ mm}$, $r = {{D_rot}}/2\\text{ mm}$, $V_d = \\pi({{b_m:3}})({{e_m:3}})({{R_m:3}} + {{r_m:3}})\\times 10^6 = {{Vd_cm3:2}}\\text{ cm}^3/\\text{rev}$",
+              "answers": [
+                {
+                  "label": "V_d",
+                  "value": "Vd_cm3",
+                  "unit": "cm^3/rev",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the actual delivery $Q$ in $\\text{L/s}$.",
+              "hint": "$Q = e_v V_d (N/60)$.",
+              "work": "$Q = ({{ev}}/100)({{Vd_cm3:2}}/1000)({{N}}/60) = {{Q_Ls:2}}\\text{ L/s}$",
+              "answers": [
+                {
+                  "label": "Q",
+                  "value": "Q_Ls",
+                  "unit": "L/s",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the shaft brake power $P_b$ in kW and shaft torque $T$ in $\\text{N}\\cdot\\text{m}$.",
+              "hint": "$P_w = Q\\Delta p$, $P_b = P_w / e$, and $T = P_b / \\omega$ with $\\omega = 2\\pi N/60$.",
+              "work": "$P_w = ({{Q_Ls:2}}/1000)({{dp_MPa:1}}\\times 1000) = {{Pw_kW:2}}\\text{ kW}$; $P_b = {{Pw_kW:2}}/({{e_ov}}/100) = {{Pb_kW:2}}\\text{ kW}$; $T = \\frac{ {{Pb_kW:2}}\\times 1000}{2\\pi({{N}})/60} = {{T_Nm:1}}\\text{ N}\\cdot\\text{m}$",
+              "answers": [
+                {
+                  "label": "P_b",
+                  "value": "Pb_kW",
+                  "unit": "kW",
+                  "dp": 2
+                },
+                {
+                  "label": "T",
+                  "value": "T_Nm",
+                  "unit": "N*m",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "PDPT1",
+          "type": "recall",
+          "ask": "Positive displacement pump",
+          "reveal": "A pump that traps a fixed volume of liquid in a closed working space and forces it into the discharge by moving a boundary (piston, gear tooth, vane, or screw), so flow per cycle is set by geometry."
+        },
+        {
+          "id": "PDPT2",
+          "type": "recall",
+          "ask": "Reciprocating pump",
+          "reveal": "A positive displacement unit in which pumping action is accomplished by the forward and backward movement of a piston, plunger, or diaphragm inside a cylinder fitted with suction and delivery check valves."
+        },
+        {
+          "id": "PDPT3",
+          "type": "recall",
+          "ask": "Rotary pump",
+          "reveal": "A valveless positive displacement pump consisting of a fixed casing containing rotating gears, lobes, vanes, screws, or cams actuated by the drive shaft to carry liquid from suction to discharge."
+        },
+        {
+          "id": "PDPT4",
+          "type": "recall",
+          "ask": "Plunger pump vs. diaphragm pump",
+          "reveal": "A plunger pump uses a solid plunger moving through packing without touching the cylinder wall (for high pressure); a diaphragm pump uses a flexing membrane with no moving seal in contact with the liquid (for sludge, acids, and gritty pulps)."
+        },
+        {
+          "id": "PDPT5",
+          "type": "recall",
+          "ask": "Direct-acting steam pump vs. power pump",
+          "reveal": "A direct-acting steam pump connects a steam piston and liquid piston on a common rod with no crank; a power pump drives the piston through a crank and connecting rod from a motor or engine."
+        },
+        {
+          "id": "PDPT6",
+          "type": "recall",
+          "ask": "Steam reciprocating pump size designation (for example, $3 \\times 4 \\times 6$)",
+          "reveal": "Steam cylinder diameter (in) $\\times$ liquid cylinder diameter (in) $\\times$ stroke (in). In a $3 \\times 4 \\times 6$ pump, the liquid bore is 4 in, steam bore is 3 in, and stroke is 6 in."
+        },
+        {
+          "id": "PDPT7",
+          "type": "recall",
+          "ask": "Slip (positive slip vs. negative slip)",
+          "reveal": "The difference $S = V_D - Q$ between piston displacement and actual discharge. Positive slip ($Q < V_D$, $C_d < 1$) comes from valve and piston leakage; negative slip ($Q > V_D$, $C_d > 1$) happens when suction inertia opens the delivery valve early."
+        },
+        {
+          "id": "PDPT8",
+          "type": "recall",
+          "ask": "Air vessel (air chamber)",
+          "reveal": "A closed chamber partly filled with air, mounted close to a reciprocating pump cylinder to absorb excess flow on delivery peaks and release it on valleys, smoothing pulsation and cutting the accelerated pipe length."
+        },
+        {
+          "id": "PDPT9",
+          "type": "recall",
+          "ask": "Acceleration head ($h_a$)",
+          "reveal": "The head of liquid needed to accelerate (or recovered while decelerating) the liquid column in the suction or delivery pipe of a reciprocating pump; it peaks at the start of each stroke and rises with $N^2$."
+        },
+        {
+          "id": "PDPT10",
+          "type": "recall",
+          "ask": "Rotor (in a rotary pump)",
+          "reveal": "The rotating part mounted on the drive shaft that acts as the principal pumping member (gear, lobe, vaned rotor, or screw)."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "PDPC1",
+          "type": "recall",
+          "ask": "What happens to flow and pressure if you throttle or close the discharge valve of a running positive displacement pump?",
+          "reveal": "Flow stays almost constant (set by displacement and speed), while discharge pressure climbs sharply until the pressure relief valve opens or a component fails. Positive displacement pumps are never started against a closed discharge."
+        },
+        {
+          "id": "PDPC2",
+          "type": "recall",
+          "ask": "Under what three operating conditions does negative slip occur in a reciprocating pump, and how does it affect $C_d$?",
+          "reveal": "A long suction pipe, a short delivery pipe, and high pump speed. The inertia of the moving suction column forces the delivery valve open before the delivery stroke starts, making $Q > V_D$ and increasing $C_d$ above 1."
+        },
+        {
+          "id": "PDPC3",
+          "type": "recall",
+          "ask": "Why does a steam-driven duplex double-acting pump deliver more per minute than a power-driven triplex single-acting pump of the same bore, stroke, and rpm?",
+          "reveal": "A duplex double-acting pump has 2 cylinders $\\times$ 2 working faces = 4 delivery strokes per revolution, whereas a triplex single-acting pump has only 3 delivery strokes per revolution."
+        },
+        {
+          "id": "PDPC4",
+          "type": "recall",
+          "ask": "Why does a triplex single-acting pump produce smoother flow than a duplex double-acting pump?",
+          "reveal": "Three cylinders offset by $120^\\circ$ overlap with a flow ratio between 0.91 and 1.05 of the mean, compared to 0.79 to 1.11 for a duplex double-acting pump. An odd number of cylinders with equal crank offsets fills the valleys more evenly."
+        },
+        {
+          "id": "PDPC5",
+          "type": "recall",
+          "ask": "Why are acceleration head and pipe friction head NOT added together at the same instant in a reciprocating pump suction check?",
+          "reveal": "Acceleration head peaks at the start of the stroke ($\\theta = 0^\\circ$) when piston velocity and friction are zero, while friction head peaks at mid-stroke ($\\theta = 90^\\circ$) when acceleration head is zero."
+        },
+        {
+          "id": "PDPC6",
+          "type": "recall",
+          "ask": "Where should an air vessel be placed, and what happens if its air dissolves into the liquid?",
+          "reveal": "Place it as close to the pump cylinder as possible so only a short column of liquid is accelerated. If the air is lost, the vessel becomes waterlogged, loses its cushion, and full pipe pulsation and acceleration head return."
+        },
+        {
+          "id": "PDPC7",
+          "type": "recall",
+          "ask": "What causes jerky operation in a reciprocating pump?",
+          "reveal": "Small air leaks in the suction line, a suction valve only partly open, or a dirty suction valve, any of which lets air in or starves the cylinder so the liquid column fails to follow the piston."
+        },
+        {
+          "id": "PDPC8",
+          "type": "recall",
+          "ask": "When a rotary gear pump switches from light oil to heavy viscous oil at the same speed and pressure, what happens to volumetric efficiency and shaft power?",
+          "reveal": "Volumetric efficiency rises toward 100% because thicker oil leaks less through the running clearances (lower slip), while shaft power increases due to higher viscous shear and suction/discharge friction."
+        }
+      ]
+    }
+  ]
+}

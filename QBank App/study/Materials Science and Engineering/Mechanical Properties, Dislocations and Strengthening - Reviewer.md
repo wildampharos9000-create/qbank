@@ -3,6 +3,7 @@ type: reviewer
 area: "Machine Design, Materials and Shop Practice"
 subject: Materials Science and Engineering
 topic: "Material properties & testing"
+drill: mat-mechanical-properties-dislocations
 board-subject: MD
 tags:
   - materials-science-and-engineering

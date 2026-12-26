@@ -3,6 +3,7 @@ type: reviewer
 area: Power and Industrial Plant Engineering
 subject: Thermodynamics 1
 topic: "Second law, entropy & availability"
+drill: thermo1-the-second-law-of-thermodynamics
 board-subject: PIPE
 tags:
   - thermodynamics-1

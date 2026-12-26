@@ -1,0 +1,1203 @@
+{
+  "id": "mech-actuators-power-electronics-and",
+  "title": "Actuators, power electronics & drives",
+  "lesson": "Actuators, power electronics & drives",
+  "subject": "Mechatronics Engineering",
+  "reviewer": "Actuators, power electronics & drives - Reviewer",
+  "solvingGuide": "## Spot it\n- **MOSFET loss & thermal sizing:** given $V_s, I_a, D, f_{\\text{sw}}, R_{DS(\\text{on})}, t_r, t_f, \\theta_{JC}, \\theta_{CS}, T_A, T_{J,\\max}$.\n- **PWM H-bridge / BLDC drive:** given $V_s$ or $V_{\\text{bus}}$, $D$, $R_a$ (or $R_{LL}$), $L_a$, $K_e, K_t$, poles $P$, and load $T_L$ or speed $N$.\n- **Stepper + ball screw:** given step angle $\\theta_s$, microstepping $k_\\mu$, lead $p$, speed $v$, thrust $F_a$, and screw efficiency $\\eta_s$.\n- **Servo inertia & RMS sizing:** given $J_L, J_m, N_g, \\eta_g$, friction $T_f$, and a 4-segment trapezoidal cycle $(t_1, t_2, t_3, t_4)$.\n- **Fluid power / solenoid / piezo:** given cylinder $D_p, d_r, P, Q$ (or pneumatic $L, P_g, n$), solenoid $N, I, A, g$, or piezo $n, d_{33}, V, k_p, k_L$.\n\n## 3-Minute Steps\n1. **MOSFET thermal:** $P_{\\text{cond}} = D I_a^2 R_{DS(\\text{on})}$, $P_{\\text{sw}} = 0.5 V_s I_a (t_r + t_f) f_{\\text{sw}}$, then $\\theta_{SA,\\max} = (T_{J,\\max} - T_A)/P_{\\text{tot}} - \\theta_{JC} - \\theta_{CS}$.\n2. **PWM & BLDC:** $V_{\\text{avg}} = D V_s$ (unipolar) or $(2D - 1)V_s$ (bipolar); convert $K_e$ from V/krpm to SI by dividing by $104.72$; $f_e = PN/120$ and $f_{\\text{comm}} = 6 f_e$.\n3. **Stepper & servo:** $\\Delta x = p / (N_{\\text{steps}} k_\\mu)$, $T_{\\text{req}} = F_a p / (2\\pi \\eta_s)$ with $p$ in meters; $N_g^* = \\sqrt{J_L / J_m}$, $J_{\\text{ref}} = J_L / N_g^2$, and $T_{\\text{rms}} = \\sqrt{\\sum T_i^2 t_i / \\sum t_i}$.\n4. **Fluid power & specialty:** $A_{\\text{cap}} = (\\pi/4) D_p^2$, $A_{\\text{rod}} = (\\pi/4)(D_p^2 - d_r^2)$, $Q_{\\text{FAD}} = (A_{\\text{cap}} + A_{\\text{rod}}) L n (P_g + P_{\\text{atm}})/P_{\\text{atm}}$; solenoid $B = \\mu_0 NI / g$, $F = B^2 A / (2\\mu_0)$; piezo $\\Delta L = n d_{33} V \\cdot k_p / (k_p + k_L)$.\n\n## Traps\n- Never drop duty cycle $D$ in $P_{\\text{cond}}$ or the $0.5$ factor in $P_{\\text{sw}}$, and always use the hot $R_{DS(\\text{on})}$.\n- $K_t = K_e$ holds only in SI units ($\\text{N}\\cdot\\text{m/A}$ and $\\text{V/(rad/s)}$), never with V/krpm.\n- Divide load inertia by $N_g^2$ (not $N_g$), and keep dwell time $t_4$ in the $T_{\\text{rms}}$ denominator.\n- Convert screw lead $p$ to meters in $T_{\\text{req}}$, divide $Q$ in L/min by $60{,}000$ for $\\text{m}^3\\text{/s}$, and use absolute pressure ratio $(P_g + P_{\\text{atm}})/P_{\\text{atm}}$ for pneumatic FAD.\n\n## Sanity check\n- Motoring requires $E_b < V_{\\text{avg}}$; worst-case unipolar current ripple occurs at $D = 0.50$.\n- Double-acting retraction is always weaker and faster than extension in the exact ratio $A_{\\text{cap}} / A_{\\text{rod}}$.\n- $T_{\\text{rms}}$ must lie between the smallest and largest $|T_i|$ in the cycle; loaded piezo travel $\\Delta L$ is strictly less than $\\Delta L_0$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "ACTF1",
+          "type": "recall",
+          "ask": "Power MOSFET conduction loss for steady inductive load current $I_a$ at duty cycle $D$",
+          "reveal": "$$P_{\\text{cond}} = I_{\\text{rms}}^2 R_{DS(\\text{on})} = D I_a^2 R_{DS(\\text{on})}$$ in W, using the hot (elevated-$T_J$) value of $R_{DS(\\text{on})}$ in $\\Omega$."
+        },
+        {
+          "id": "ACTF2",
+          "type": "recall",
+          "ask": "Piecewise-linear switching transition loss $P_{\\text{sw}}$ for a hard-switched MOSFET or IGBT",
+          "reveal": "$$P_{\\text{sw}} = \\frac{1}{2} V_s I_a (t_r + t_f) f_{\\text{sw}}$$ in W, with bus voltage $V_s$ in V, load current $I_a$ in A, rise/fall times $t_r, t_f$ in s, and switching frequency $f_{\\text{sw}}$ in Hz."
+        },
+        {
+          "id": "ACTF3",
+          "type": "recall",
+          "ask": "Steady-state junction temperature $T_J$ and maximum allowable heatsink thermal resistance $\\theta_{SA,\\max}$",
+          "reveal": "$$T_J = T_A + P_{\\text{tot}}(\\theta_{JC} + \\theta_{CS} + \\theta_{SA}), \\qquad \\theta_{SA,\\max} = \\frac{T_{J,\\max} - T_A}{P_{\\text{tot}}} - \\theta_{JC} - \\theta_{CS}$$ with temperatures in $^\\circ\\text{C}$, $P_{\\text{tot}} = P_{\\text{cond}} + P_{\\text{sw}}$ in W, and thermal resistances in $^\\circ\\text{C/W}$."
+        },
+        {
+          "id": "ACTF4",
+          "type": "recall",
+          "ask": "Average armature voltage $V_{\\text{avg}}$ for unipolar vs. bipolar (locked anti-phase) H-bridge PWM",
+          "reveal": "Unipolar PWM: $$V_{\\text{avg}} = D V_s$$ (range $0$ to $+V_s$). Bipolar PWM: $$V_{\\text{avg}} = (2D - 1) V_s$$ (range $-V_s$ to $+V_s$, with $V_{\\text{avg}} = 0$ at $D = 0.50$)."
+        },
+        {
+          "id": "ACTF5",
+          "type": "recall",
+          "ask": "Unipolar PWM peak-to-peak armature current ripple $\\Delta I_a$ and worst-case ripple",
+          "reveal": "$$\\Delta I_a = \\frac{V_s D(1 - D)}{L_a f_{\\text{sw}}}$$ in A, reaching its maximum $\\Delta I_{a,\\max} = \\frac{V_s}{4 L_a f_{\\text{sw}}}$ at $D = 0.50$."
+        },
+        {
+          "id": "ACTF6",
+          "type": "recall",
+          "ask": "Ideal continuous-conduction voltage transfer ratios for buck, boost, and buck-boost DC-DC converters",
+          "reveal": "Buck: $$V_{\\text{out}} = D V_{\\text{in}}$$ Boost: $$V_{\\text{out}} = \\frac{V_{\\text{in}}}{1 - D}$$ Buck-boost (inverting): $$V_{\\text{out}} = -\\frac{D}{1 - D} V_{\\text{in}}$$"
+        },
+        {
+          "id": "ACTF7",
+          "type": "recall",
+          "ask": "BLDC electrical frequency $f_e$, six-step commutation frequency $f_{\\text{comm}}$, and SI motor constant conversion from $\\text{V/krpm}$",
+          "reveal": "$$f_e = \\frac{P N}{120}, \\qquad f_{\\text{comm}} = 6 f_e$$ in Hz (with $P$ poles and $N$ in rpm), and $$K_t\\ [\\text{N}\\cdot\\text{m/A}] = K_{e,\\text{SI}}\\ [\\text{V/(rad/s)}] = \\frac{K_{e,\\text{V/krpm}}}{104.72}$$"
+        },
+        {
+          "id": "ACTF8",
+          "type": "recall",
+          "ask": "Three-phase voltage-source inverter (VSI) linear SPWM line-to-line RMS output voltage and SVPWM maximum",
+          "reveal": "Linear SPWM ($m_a \\le 1$): $$V_{LL,\\text{rms}} = \\frac{\\sqrt{3}}{2\\sqrt{2}} m_a V_{\\text{dc}} \\approx 0.612\\, m_a V_{\\text{dc}}$$ Space-vector PWM (SVPWM) raises the linear maximum by $15.5\\%$ to $V_{LL,\\text{rms}} = V_{\\text{dc}} / \\sqrt{2} \\approx 0.707\\, V_{\\text{dc}}$."
+        },
+        {
+          "id": "ACTF9",
+          "type": "recall",
+          "ask": "Stepper step angle $\\theta_s$, microstepped lead-screw resolution $\\Delta x$, and ball-screw required torque $T_{\\text{req}}$",
+          "reveal": "$$\\theta_s = \\frac{360^\\circ}{m N_r}, \\qquad \\Delta x = \\frac{p}{N_{\\text{steps}} k_\\mu}, \\qquad T_{\\text{req}} = \\frac{F_a p}{2\\pi \\eta_s}$$ with $N_{\\text{steps}} = 360^\\circ / \\theta_s$ and screw lead $p$ in m/rev when computing $T_{\\text{req}}$ in $\\text{N}\\cdot\\text{m}$."
+        },
+        {
+          "id": "ACTF10",
+          "type": "recall",
+          "ask": "Servo reflected load inertia $J_{\\text{ref}}$, optimal gear ratio $N_g^*$ for maximum load acceleration, and cycle RMS torque $T_{\\text{rms}}$",
+          "reveal": "$$J_{\\text{ref}} = \\frac{J_L}{N_g^2}, \\qquad N_g^* = \\sqrt{\\frac{J_L}{J_m}}, \\qquad T_{\\text{rms}} = \\sqrt{\\frac{\\sum T_i^2 t_i}{\\sum t_i}}$$ with dwell time included in the denominator $\\sum t_i$."
+        },
+        {
+          "id": "ACTF11",
+          "type": "recall",
+          "ask": "Double-acting cylinder areas, extension/retraction force and speed, hydraulic power, and pneumatic free air delivery (FAD)",
+          "reveal": "$$A_{\\text{cap}} = \\frac{\\pi}{4} D_p^2, \\quad A_{\\text{rod}} = \\frac{\\pi}{4}(D_p^2 - d_r^2), \\quad F = P A \\eta_m, \\quad v = \\frac{Q}{A}, \\quad P_{\\text{hyd}} = P Q$$ and $$Q_{\\text{FAD}} = (A_{\\text{cap}} + A_{\\text{rod}}) L n \\left(\\frac{P_g + P_{\\text{atm}}}{P_{\\text{atm}}}\\right)$$ with $P_{\\text{atm}} = 1.013\\text{ bar}$."
+        },
+        {
+          "id": "ACTF12",
+          "type": "recall",
+          "ask": "Linear solenoid magnetic pull force $F$ and piezoelectric stack free displacement $\\Delta L_0$, blocking force $F_{\\text{block}}$, and loaded displacement $\\Delta L$",
+          "reveal": "Solenoid: $$B = \\frac{\\mu_0 N I}{g}, \\qquad F = \\frac{B^2 A}{2\\mu_0} = \\frac{\\mu_0 A (NI)^2}{2 g^2}$$ Piezo stack: $$\\Delta L_0 = n d_{33} V, \\qquad F_{\\text{block}} = k_p \\Delta L_0, \\qquad \\Delta L = \\Delta L_0 \\left(\\frac{k_p}{k_p + k_L}\\right)$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "ACTP1",
+          "type": "numeric",
+          "vars": {
+            "Vs": {
+              "pick": [
+                24,
+                36,
+                48,
+                60,
+                72
+              ]
+            },
+            "Ia": {
+              "min": 10,
+              "max": 24,
+              "step": 1
+            },
+            "D": {
+              "min": 0.4,
+              "max": 0.85,
+              "step": 0.05
+            },
+            "fsw_kHz": {
+              "pick": [
+                15,
+                20,
+                25,
+                30,
+                40
+              ]
+            },
+            "Rds": {
+              "min": 0.02,
+              "max": 0.06,
+              "step": 0.005
+            },
+            "tr_ns": {
+              "min": 40,
+              "max": 90,
+              "step": 10
+            },
+            "tf_ns": {
+              "min": 50,
+              "max": 110,
+              "step": 10
+            },
+            "thJC": {
+              "min": 0.8,
+              "max": 1.6,
+              "step": 0.2
+            },
+            "thCS": {
+              "min": 0.3,
+              "max": 0.7,
+              "step": 0.1
+            },
+            "TA": {
+              "pick": [
+                30,
+                35,
+                40,
+                45
+              ]
+            },
+            "TJmax": {
+              "pick": [
+                125,
+                135,
+                150
+              ]
+            },
+            "thSA_fac": {
+              "min": 0.55,
+              "max": 0.8,
+              "step": 0.05
+            }
+          },
+          "calc": {
+            "Pcond": "D * Ia^2 * Rds",
+            "Psw": "0.5 * Vs * Ia * (tr_ns + tf_ns) * 1e-9 * fsw_kHz * 1e3",
+            "Ptot": "Pcond + Psw",
+            "thJAmax": "(TJmax - TA) / Ptot",
+            "thSAmax": "thJAmax - thJC - thCS",
+            "thSA": "round(thSAmax * thSA_fac, 1)",
+            "TJ": "TA + Ptot * (thJC + thCS + thSA)"
+          },
+          "ensure": [
+            "Ptot >= 2.0",
+            "Ptot <= 25.0",
+            "thSAmax >= 3.0",
+            "thSAmax <= 25.0",
+            "thSA >= 1.5",
+            "TJ <= TJmax - 8"
+          ],
+          "stem": "A {{Vs}} V DC PWM motor drive uses an $n$-channel power MOSFET carrying a steady inductive motor current of $I_a = {{Ia}}$ A at duty cycle $D = {{D:2}}$ and switching frequency $f_{\\text{sw}} = {{fsw_kHz}}$ kHz. At operating temperature, $R_{DS(\\text{on})} = {{Rds:3}}\\ \\Omega$, $t_r = {{tr_ns}}$ ns, and $t_f = {{tf_ns}}$ ns. Thermal resistances are $\\theta_{JC} = {{thJC:1}}\\ ^\\circ\\text{C/W}$ and $\\theta_{CS} = {{thCS:1}}\\ ^\\circ\\text{C/W}$, with ambient temperature $T_A = {{TA}}\\ ^\\circ\\text{C}$ and $T_{J,\\max} = {{TJmax}}\\ ^\\circ\\text{C}$.",
+          "parts": [
+            {
+              "ask": "Find the conduction loss $P_{\\text{cond}}$ and switching loss $P_{\\text{sw}}$ in W.",
+              "hint": "$P_{\\text{cond}} = D I_a^2 R_{DS(\\text{on})}$ and $P_{\\text{sw}} = 0.5 V_s I_a (t_r + t_f) f_{\\text{sw}}$.",
+              "work": "$P_{\\text{cond}} = ({{D:2}})({{Ia}})^2({{Rds:3}}) = {{Pcond:2}}\\text{ W}$; $P_{\\text{sw}} = 0.5({{Vs}})({{Ia}})({{tr_ns}} + {{tf_ns}})\\times 10^{-9}({{fsw_kHz}}\\times 10^3) = {{Psw:3}}\\text{ W}$; $P_{\\text{tot}} = {{Ptot:3}}\\text{ W}$.",
+              "answers": [
+                {
+                  "label": "P_cond",
+                  "value": "Pcond",
+                  "unit": "W",
+                  "dp": 2
+                },
+                {
+                  "label": "P_sw",
+                  "value": "Psw",
+                  "unit": "W",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the maximum allowable heatsink thermal resistance $\\theta_{SA,\\max}$ in $^\\circ\\text{C/W}$.",
+              "hint": "$\\theta_{SA,\\max} = (T_{J,\\max} - T_A) / P_{\\text{tot}} - \\theta_{JC} - \\theta_{CS}$.",
+              "work": "$\\theta_{SA,\\max} = ({{TJmax}} - {{TA}})/{{Ptot:3}} - {{thJC:1}} - {{thCS:1}} = {{thSAmax:2}}\\ ^\\circ\\text{C/W}$.",
+              "answers": [
+                {
+                  "label": "theta_SA,max",
+                  "value": "thSAmax",
+                  "unit": "C/W",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the actual junction temperature $T_J$ in $^\\circ\\text{C}$ if an extruded heatsink rated at $\\theta_{SA} = {{thSA:1}}\\ ^\\circ\\text{C/W}$ is installed.",
+              "hint": "$T_J = T_A + P_{\\text{tot}}(\\theta_{JC} + \\theta_{CS} + \\theta_{SA})$.",
+              "work": "$T_J = {{TA}} + ({{Ptot:3}})({{thJC:1}} + {{thCS:1}} + {{thSA:1}}) = {{TJ:1}}\\ ^\\circ\\text{C}$.",
+              "answers": [
+                {
+                  "label": "T_J",
+                  "value": "TJ",
+                  "unit": "C",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ACTP2",
+          "type": "numeric",
+          "vars": {
+            "Vs": {
+              "pick": [
+                24,
+                36,
+                48
+              ]
+            },
+            "Ra": {
+              "min": 0.4,
+              "max": 1.2,
+              "step": 0.1
+            },
+            "La_mH": {
+              "min": 1.6,
+              "max": 4.8,
+              "step": 0.4
+            },
+            "K": {
+              "min": 0.065,
+              "max": 0.145,
+              "step": 0.01
+            },
+            "fsw_kHz": {
+              "pick": [
+                8,
+                10,
+                12,
+                15,
+                20
+              ]
+            },
+            "D": {
+              "min": 0.55,
+              "max": 0.85,
+              "step": 0.05
+            },
+            "TL": {
+              "min": 0.24,
+              "max": 0.72,
+              "step": 0.04
+            }
+          },
+          "calc": {
+            "Vavg": "D * Vs",
+            "Ia": "TL / K",
+            "Eb": "Vavg - Ia * Ra",
+            "omega": "Eb / K",
+            "N_rpm": "60 * omega / (2 * pi)",
+            "tau_e_ms": "La_mH / Ra",
+            "dIa": "Vs * D * (1 - D) / (La_mH * 1e-3 * fsw_kHz * 1e3)",
+            "Pelec": "Vavg * Ia",
+            "Pmech": "TL * omega",
+            "eta": "100 * Pmech / Pelec"
+          },
+          "ensure": [
+            "Ia >= 2.0",
+            "Ia <= 10.0",
+            "Eb >= 0.65 * Vavg",
+            "N_rpm >= 600",
+            "N_rpm <= 4500",
+            "dIa / Ia <= 0.25",
+            "tau_e_ms * fsw_kHz >= 10"
+          ],
+          "stem": "A {{Vs}} V unipolar H-bridge drive powers a permanent-magnet DC motor with $R_a = {{Ra:2}}\\ \\Omega$, $L_a = {{La_mH:1}}$ mH, and $K_e = K_t = {{K:3}}\\text{ V/(rad/s)} = {{K:3}}\\text{ N}\\cdot\\text{m/A}$. The drive switches at $f_{\\text{sw}} = {{fsw_kHz}}$ kHz with duty cycle $D = {{D:2}}$ against a steady load torque $T_L = {{TL:2}}\\text{ N}\\cdot\\text{m}$ (neglect brush drop and friction).",
+          "parts": [
+            {
+              "ask": "Compute the average armature voltage $V_{\\text{avg}}$ (V), steady-state current $I_a$ (A), and shaft speed $N$ (rpm).",
+              "hint": "$V_{\\text{avg}} = D V_s$, $I_a = T_L / K_t$, $E_b = V_{\\text{avg}} - I_a R_a$, and $N = 60(E_b/K_e)/(2\\pi)$.",
+              "work": "$V_{\\text{avg}} = ({{D:2}})({{Vs}}) = {{Vavg:2}}\\text{ V}$; $I_a = {{TL:2}}/{{K:3}} = {{Ia:2}}\\text{ A}$; $E_b = {{Vavg:2}} - ({{Ia:2}})({{Ra:2}}) = {{Eb:2}}\\text{ V}$; $\\omega = {{omega:2}}\\text{ rad/s}$, $N = {{N_rpm:1}}\\text{ rpm}$.",
+              "answers": [
+                {
+                  "label": "V_avg",
+                  "value": "Vavg",
+                  "unit": "V",
+                  "dp": 2
+                },
+                {
+                  "label": "I_a",
+                  "value": "Ia",
+                  "unit": "A",
+                  "dp": 2
+                },
+                {
+                  "label": "N",
+                  "value": "N_rpm",
+                  "unit": "rpm",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Compute the electrical time constant $\\tau_e$ (ms) and peak-to-peak armature current ripple $\\Delta I_a$ (A).",
+              "hint": "$\\tau_e = L_a / R_a$ and $\\Delta I_a = V_s D(1-D) / (L_a f_{\\text{sw}})$.",
+              "work": "$\\tau_e = {{La_mH:1}}/{{Ra:2}} = {{tau_e_ms:2}}\\text{ ms}$; $\\Delta I_a = ({{Vs}})({{D:2}})(1 - {{D:2}})/({{La_mH:1}}\\times 10^{-3} \\cdot {{fsw_kHz}}\\times 10^3) = {{dIa:3}}\\text{ A}$.",
+              "answers": [
+                {
+                  "label": "tau_e",
+                  "value": "tau_e_ms",
+                  "unit": "ms",
+                  "dp": 2
+                },
+                {
+                  "label": "Delta I_a",
+                  "value": "dIa",
+                  "unit": "A",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Compute the motor electrical-to-mechanical efficiency $\\eta$ (%).",
+              "hint": "$\\eta = (T_L \\omega) / (V_{\\text{avg}} I_a) \\times 100\\%$.",
+              "work": "$P_{\\text{elec}} = {{Pelec:2}}\\text{ W}$, $P_{\\text{mech}} = {{Pmech:2}}\\text{ W}$, $\\eta = {{eta:1}}\\%$.",
+              "answers": [
+                {
+                  "label": "eta",
+                  "value": "eta",
+                  "unit": "%",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ACTP3",
+          "type": "numeric",
+          "vars": {
+            "P": {
+              "pick": [
+                4,
+                6,
+                8,
+                10,
+                12
+              ]
+            },
+            "Vbus": {
+              "pick": [
+                36,
+                48,
+                60,
+                72
+              ]
+            },
+            "Ke_krpm": {
+              "min": 8.0,
+              "max": 18.0,
+              "step": 1.0
+            },
+            "RLL": {
+              "min": 0.24,
+              "max": 0.6,
+              "step": 0.04
+            },
+            "N_rpm": {
+              "min": 1800,
+              "max": 4200,
+              "step": 200
+            },
+            "D": {
+              "min": 0.7,
+              "max": 0.95,
+              "step": 0.05
+            }
+          },
+          "calc": {
+            "fe": "P * N_rpm / 120",
+            "fcomm": "6 * fe",
+            "Ke_SI": "Ke_krpm / (1000 * 2 * pi / 60)",
+            "Kt": "Ke_SI",
+            "ELL": "Ke_krpm * (N_rpm / 1000)",
+            "Vapp": "D * Vbus",
+            "Ibus": "(Vapp - ELL) / RLL",
+            "Td": "Kt * Ibus",
+            "omega": "2 * pi * N_rpm / 60",
+            "Pd": "Td * omega"
+          },
+          "ensure": [
+            "Vapp > ELL + 2.0",
+            "Ibus >= 4.0",
+            "Ibus <= 30.0",
+            "Pd >= 100",
+            "Pd <= 1500"
+          ],
+          "stem": "A {{P}}-pole, three-phase Y-connected BLDC motor runs off a {{Vbus}} V DC bus via a six-switch MOSFET inverter using six-step trapezoidal commutation. Datasheet parameters are $K_{e,LL} = {{Ke_krpm:1}}\\text{ V/krpm}$ and line-to-line resistance $R_{LL} = {{RLL:2}}\\ \\Omega$. At shaft speed $N = {{N_rpm}}$ rpm and PWM duty cycle $D = {{D:2}}$ (neglecting inverter switch drops):",
+          "parts": [
+            {
+              "ask": "Find the electrical frequency $f_e$ (Hz) and six-step commutation frequency $f_{\\text{comm}}$ (Hz).",
+              "hint": "$f_e = P N / 120$ and $f_{\\text{comm}} = 6 f_e$.",
+              "work": "$f_e = ({{P}})({{N_rpm}})/120 = {{fe:1}}\\text{ Hz}$; $f_{\\text{comm}} = 6({{fe:1}}) = {{fcomm:1}}\\text{ Hz}$.",
+              "answers": [
+                {
+                  "label": "f_e",
+                  "value": "fe",
+                  "unit": "Hz",
+                  "dp": 1
+                },
+                {
+                  "label": "f_comm",
+                  "value": "fcomm",
+                  "unit": "Hz",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the SI torque constant $K_t$ ($\\text{N}\\cdot\\text{m/A}$) and DC bus current $I_{\\text{bus}}$ (A).",
+              "hint": "$K_t = K_{e,\\text{SI}} = K_{e,LL} / (1000 \\cdot 2\\pi / 60)$ and $I_{\\text{bus}} = (D V_{\\text{bus}} - E_{LL}) / R_{LL}$.",
+              "work": "$K_t = {{Ke_krpm:1}} / 104.72 = {{Kt:4}}\\text{ N}\\cdot\\text{m/A}$; $E_{LL} = {{ELL:2}}\\text{ V}$, $V_{\\text{app}} = {{Vapp:2}}\\text{ V}$, $I_{\\text{bus}} = ({{Vapp:2}} - {{ELL:2}})/{{RLL:2}} = {{Ibus:2}}\\text{ A}$.",
+              "answers": [
+                {
+                  "label": "K_t",
+                  "value": "Kt",
+                  "unit": "N*m/A",
+                  "dp": 4
+                },
+                {
+                  "label": "I_bus",
+                  "value": "Ibus",
+                  "unit": "A",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the developed torque $T_d$ ($\\text{N}\\cdot\\text{m}$) and developed mechanical power $P_d$ (W).",
+              "hint": "$T_d = K_t I_{\\text{bus}}$ and $P_d = T_d \\omega = E_{LL} I_{\\text{bus}}$.",
+              "work": "$T_d = ({{Kt:4}})({{Ibus:2}}) = {{Td:3}}\\text{ N}\\cdot\\text{m}$; $P_d = ({{Td:3}})({{omega:2}}) = {{Pd:1}}\\text{ W}$.",
+              "answers": [
+                {
+                  "label": "T_d",
+                  "value": "Td",
+                  "unit": "N*m",
+                  "dp": 3
+                },
+                {
+                  "label": "P_d",
+                  "value": "Pd",
+                  "unit": "W",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ACTP4",
+          "type": "numeric",
+          "vars": {
+            "theta_s": {
+              "pick": [
+                1.8,
+                0.9
+              ]
+            },
+            "k_mu": {
+              "pick": [
+                4,
+                8,
+                16
+              ]
+            },
+            "p_mm": {
+              "pick": [
+                4.0,
+                5.0,
+                8.0,
+                10.0
+              ]
+            },
+            "eta_s": {
+              "pick": [
+                0.85,
+                0.88,
+                0.9,
+                0.92
+              ]
+            },
+            "v_mms": {
+              "min": 20,
+              "max": 80,
+              "step": 5
+            },
+            "Fa": {
+              "min": 200,
+              "max": 700,
+              "step": 20
+            },
+            "SF": {
+              "pick": [
+                1.5,
+                1.75,
+                2.0
+              ]
+            }
+          },
+          "calc": {
+            "N_steps": "360 / theta_s",
+            "N_mu": "N_steps * k_mu",
+            "dx_um": "1000 * p_mm / N_mu",
+            "n_rps": "v_mms / p_mm",
+            "N_rpm": "60 * n_rps",
+            "fpulse_kHz": "n_rps * N_mu / 1000",
+            "Treq": "Fa * (p_mm * 1e-3) / (2 * pi * eta_s)",
+            "Tpullout": "SF * Treq"
+          },
+          "ensure": [
+            "N_rpm >= 150",
+            "N_rpm <= 1200",
+            "fpulse_kHz >= 2.0",
+            "fpulse_kHz <= 60.0",
+            "Treq >= 0.15",
+            "Tpullout <= 3.0"
+          ],
+          "stem": "A 2-phase hybrid stepper motor with full-step angle $\\theta_s = {{theta_s:1}}^\\circ$ is driven by a bipolar chopper set to $1/{{k_mu}}$ microstepping ($k_\\mu = {{k_mu}}$). It couples directly to a ball screw of lead $p = {{p_mm:1}}$ mm/rev and efficiency $\\eta_s = {{eta_s:2}}$. The axis traverses at $v = {{v_mms}}$ mm/s against a steady axial thrust $F_a = {{Fa}}$ N, using a torque safety factor $\\text{SF} = {{SF:2}}$.",
+          "parts": [
+            {
+              "ask": "Find the linear axis resolution $\\Delta x$ in $\\mu\\text{m/microstep}$.",
+              "hint": "$N_{\\text{steps}} = 360^\\circ / \\theta_s$, $N_\\mu = N_{\\text{steps}} k_\\mu$, and $\\Delta x = 1000\\, p / N_\\mu$.",
+              "work": "$N_{\\text{steps}} = {{N_steps:0}}$, $N_\\mu = {{N_mu:0}}\\text{ microsteps/rev}$, $\\Delta x = 1000({{p_mm:1}})/{{N_mu:0}} = {{dx_um:3}}\\ \\mu\\text{m/microstep}$.",
+              "answers": [
+                {
+                  "label": "Delta x",
+                  "value": "dx_um",
+                  "unit": "um/microstep",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the screw speed $N$ (rpm) and driver pulse frequency $f_{\\text{pulse}}$ (kHz).",
+              "hint": "$n = v / p$ (rev/s), $N = 60 n$, and $f_{\\text{pulse}} = n N_\\mu / 1000$ (kHz).",
+              "work": "$n = {{v_mms}}/{{p_mm:1}} = {{n_rps:2}}\\text{ rev/s}$, $N = {{N_rpm:1}}\\text{ rpm}$, $f_{\\text{pulse}} = ({{n_rps:2}})({{N_mu:0}})/1000 = {{fpulse_kHz:2}}\\text{ kHz}$.",
+              "answers": [
+                {
+                  "label": "N",
+                  "value": "N_rpm",
+                  "unit": "rpm",
+                  "dp": 1
+                },
+                {
+                  "label": "f_pulse",
+                  "value": "fpulse_kHz",
+                  "unit": "kHz",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the required motor torque $T_{\\text{req}}$ and minimum pull-out torque $T_{\\text{pull-out,min}}$ in $\\text{N}\\cdot\\text{m}$.",
+              "hint": "$T_{\\text{req}} = F_a p / (2\\pi \\eta_s)$ (with $p$ in meters) and $T_{\\text{pull-out,min}} = \\text{SF} \\cdot T_{\\text{req}}$.",
+              "work": "$T_{\\text{req}} = ({{Fa}})({{p_mm:1}}\\times 10^{-3}) / (2\\pi \\cdot {{eta_s:2}}) = {{Treq:3}}\\text{ N}\\cdot\\text{m}$; $T_{\\text{pull-out,min}} = ({{SF:2}})({{Treq:3}}) = {{Tpullout:3}}\\text{ N}\\cdot\\text{m}$.",
+              "answers": [
+                {
+                  "label": "T_req",
+                  "value": "Treq",
+                  "unit": "N*m",
+                  "dp": 3
+                },
+                {
+                  "label": "T_pull-out,min",
+                  "value": "Tpullout",
+                  "unit": "N*m",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ACTP5",
+          "type": "numeric",
+          "vars": {
+            "JL": {
+              "min": 0.02,
+              "max": 0.06,
+              "step": 0.004
+            },
+            "Jm_e4": {
+              "min": 2.5,
+              "max": 6.0,
+              "step": 0.5
+            },
+            "Tf": {
+              "min": 0.6,
+              "max": 1.6,
+              "step": 0.2
+            },
+            "eta_g": {
+              "pick": [
+                0.88,
+                0.9,
+                0.92,
+                0.95
+              ]
+            },
+            "Ng": {
+              "pick": [
+                8,
+                10,
+                12
+              ]
+            },
+            "wL": {
+              "min": 8.0,
+              "max": 14.0,
+              "step": 1.0
+            },
+            "t1": {
+              "pick": [
+                0.15,
+                0.2,
+                0.25
+              ]
+            },
+            "t2": {
+              "pick": [
+                0.6,
+                0.8,
+                1.0
+              ]
+            },
+            "t4": {
+              "pick": [
+                0.6,
+                0.8,
+                1.0
+              ]
+            }
+          },
+          "calc": {
+            "Jm": "Jm_e4 * 1e-4",
+            "Ng_opt": "sqrt(JL / Jm)",
+            "Jref": "JL / (Ng^2)",
+            "RJ": "Jref / Jm",
+            "alphaL": "wL / t1",
+            "alphaM": "Ng * alphaL",
+            "Tm1": "Jm * alphaM + (JL * alphaL + Tf) / (Ng * eta_g)",
+            "Tm2": "Tf / (Ng * eta_g)",
+            "Tm3": "-Jm * alphaM + (Tf - JL * alphaL) * eta_g / Ng",
+            "tcyc": "t1 + t2 + t1 + t4",
+            "Trms": "sqrt((Tm1^2 * t1 + Tm2^2 * t2 + Tm3^2 * t1) / tcyc)"
+          },
+          "ensure": [
+            "JL * alphaL > Tf + 0.3",
+            "RJ >= 0.4",
+            "RJ <= 3.0",
+            "Tm1 >= 0.25",
+            "Tm1 <= 1.50",
+            "Tm3 <= -0.10"
+          ],
+          "stem": "A rotary indexing table has load inertia $J_L = {{JL:3}}\\text{ kg}\\cdot\\text{m}^2$ and constant friction torque $T_f = {{Tf:1}}\\text{ N}\\cdot\\text{m}$. A servomotor with rotor inertia $J_m = {{Jm_e4:1}} \\times 10^{-4}\\text{ kg}\\cdot\\text{m}^2$ drives it through a standard $N_g = {{Ng}}:1$ gearbox of efficiency $\\eta_g = {{eta_g:2}}$. The table runs a repeating cycle: accelerate from rest to $\\omega_L = {{wL:1}}\\text{ rad/s}$ in $t_1 = {{t1:2}}$ s, cruise for $t_2 = {{t2:2}}$ s, decelerate to rest in $t_3 = {{t1:2}}$ s, and dwell for $t_4 = {{t4:2}}$ s.",
+          "parts": [
+            {
+              "ask": "Compute the optimal gear ratio $N_g^*$ for maximum load acceleration and the inertia mismatch ratio $R_J = J_{\\text{ref}} / J_m$ with the installed ${{Ng}}:1$ gearbox.",
+              "hint": "$N_g^* = \\sqrt{J_L / J_m}$ and $J_{\\text{ref}} = J_L / N_g^2$.",
+              "work": "$N_g^* = \\sqrt{{{JL:3}} / ({{Jm_e4:1}}\\times 10^{-4})} = {{Ng_opt:2}}$; $J_{\\text{ref}} = {{JL:3}}/{{Ng}}^2$, $R_J = J_{\\text{ref}} / J_m = {{RJ:2}}$.",
+              "answers": [
+                {
+                  "label": "N_g*",
+                  "value": "Ng_opt",
+                  "unit": "",
+                  "dp": 2
+                },
+                {
+                  "label": "R_J",
+                  "value": "RJ",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Compute the motor torque during acceleration $T_{m1}$ and during back-driving deceleration $T_{m3}$ in $\\text{N}\\cdot\\text{m}$ (include the negative sign on $T_{m3}$).",
+              "hint": "$\\alpha_L = \\omega_L / t_1$, $\\alpha_m = N_g \\alpha_L$; $T_{m1} = J_m \\alpha_m + (J_L \\alpha_L + T_f)/(N_g \\eta_g)$ and $T_{m3} = -J_m \\alpha_m + (T_f - J_L \\alpha_L)\\eta_g / N_g$.",
+              "work": "$\\alpha_L = {{alphaL:1}}\\text{ rad/s}^2$, $\\alpha_m = {{alphaM:1}}\\text{ rad/s}^2$; $T_{m1} = {{Tm1:3}}\\text{ N}\\cdot\\text{m}$, $T_{m2} = {{Tm2:3}}\\text{ N}\\cdot\\text{m}$, $T_{m3} = {{Tm3:3}}\\text{ N}\\cdot\\text{m}$.",
+              "answers": [
+                {
+                  "label": "T_m1",
+                  "value": "Tm1",
+                  "unit": "N*m",
+                  "dp": 3
+                },
+                {
+                  "label": "T_m3",
+                  "value": "Tm3",
+                  "unit": "N*m",
+                  "dp": 3,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Compute the cycle RMS torque $T_{\\text{rms}}$ in $\\text{N}\\cdot\\text{m}$.",
+              "hint": "$T_{\\text{rms}} = \\sqrt{(T_{m1}^2 t_1 + T_{m2}^2 t_2 + T_{m3}^2 t_3) / (t_1 + t_2 + t_3 + t_4)}$.",
+              "work": "$t_{\\text{cyc}} = {{tcyc:2}}\\text{ s}$; $T_{\\text{rms}} = {{Trms:3}}\\text{ N}\\cdot\\text{m}$.",
+              "answers": [
+                {
+                  "label": "T_rms",
+                  "value": "Trms",
+                  "unit": "N*m",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ACTP6",
+          "type": "numeric",
+          "vars": {
+            "Dp_mm": {
+              "pick": [
+                60,
+                70,
+                80,
+                90,
+                100,
+                110
+              ]
+            },
+            "dr_mm": {
+              "pick": [
+                30,
+                35,
+                40,
+                45,
+                50,
+                55
+              ]
+            },
+            "P_MPa": {
+              "min": 10,
+              "max": 22,
+              "step": 2
+            },
+            "Q_Lpm": {
+              "min": 16,
+              "max": 40,
+              "step": 4
+            }
+          },
+          "calc": {
+            "Acap": "pi / 4 * (Dp_mm * 1e-3)^2",
+            "Arod": "pi / 4 * ((Dp_mm * 1e-3)^2 - (dr_mm * 1e-3)^2)",
+            "Fext_kN": "P_MPa * 1e6 * Acap / 1e3",
+            "Fret_kN": "P_MPa * 1e6 * Arod / 1e3",
+            "Q_m3s": "Q_Lpm / 60000",
+            "vext_mms": "1000 * Q_m3s / Acap",
+            "vret_mms": "1000 * Q_m3s / Arod",
+            "Phyd_kW": "P_MPa * 1e6 * Q_m3s / 1e3"
+          },
+          "ensure": [
+            "dr_mm >= 0.40 * Dp_mm",
+            "dr_mm <= 0.65 * Dp_mm",
+            "vext_mms >= 30",
+            "vret_mms <= 350"
+          ],
+          "stem": "A double-acting hydraulic cylinder has bore diameter $D_p = {{Dp_mm}}$ mm and piston rod diameter $d_r = {{dr_mm}}$ mm. A hydraulic pump supplies oil at $P = {{P_MPa}}$ MPa and flow rate $Q = {{Q_Lpm}}$ L/min. Neglect seal friction and line losses.",
+          "parts": [
+            {
+              "ask": "Find the extension force $F_{\\text{ext}}$ and retraction force $F_{\\text{ret}}$ in kN.",
+              "hint": "$A_{\\text{cap}} = (\\pi/4) D_p^2$, $A_{\\text{rod}} = (\\pi/4)(D_p^2 - d_r^2)$, and $F = P A$.",
+              "work": "$F_{\\text{ext}} = P A_{\\text{cap}} = {{Fext_kN:1}}\\text{ kN}$; $F_{\\text{ret}} = P A_{\\text{rod}} = {{Fret_kN:1}}\\text{ kN}$.",
+              "answers": [
+                {
+                  "label": "F_ext",
+                  "value": "Fext_kN",
+                  "unit": "kN",
+                  "dp": 1
+                },
+                {
+                  "label": "F_ret",
+                  "value": "Fret_kN",
+                  "unit": "kN",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the extension speed $v_{\\text{ext}}$ and retraction speed $v_{\\text{ret}}$ in mm/s.",
+              "hint": "Convert $Q$ to $\\text{m}^3\\text{/s}$ by dividing by $60{,}000$, then $v = Q / A$.",
+              "work": "$Q = {{Q_Lpm}}/60{,}000\\text{ m}^3\\text{/s}$; $v_{\\text{ext}} = {{vext_mms:1}}\\text{ mm/s}$, $v_{\\text{ret}} = {{vret_mms:1}}\\text{ mm/s}$.",
+              "answers": [
+                {
+                  "label": "v_ext",
+                  "value": "vext_mms",
+                  "unit": "mm/s",
+                  "dp": 1
+                },
+                {
+                  "label": "v_ret",
+                  "value": "vret_mms",
+                  "unit": "mm/s",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the hydraulic power $P_{\\text{hyd}}$ delivered to the cylinder in kW.",
+              "hint": "$P_{\\text{hyd}} = P Q$ (in W with Pa and $\\text{m}^3\\text{/s}$, or divide by 1000 for kW).",
+              "work": "$P_{\\text{hyd}} = ({{P_MPa}}\\times 10^6)({{Q_Lpm}}/60{,}000)/1000 = {{Phyd_kW:2}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "P_hyd",
+                  "value": "Phyd_kW",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ACTP7",
+          "type": "numeric",
+          "vars": {
+            "D_mm": {
+              "pick": [
+                40,
+                50,
+                63,
+                80,
+                100
+              ]
+            },
+            "d_mm": {
+              "pick": [
+                16,
+                20,
+                25,
+                32
+              ]
+            },
+            "L_mm": {
+              "min": 150,
+              "max": 400,
+              "step": 50
+            },
+            "Pg_bar": {
+              "min": 5.0,
+              "max": 7.5,
+              "step": 0.5
+            },
+            "n_cpm": {
+              "min": 10,
+              "max": 30,
+              "step": 5
+            }
+          },
+          "calc": {
+            "Patm": "1.013",
+            "Acap": "pi / 4 * (D_mm * 1e-3)^2",
+            "Arod": "pi / 4 * ((D_mm * 1e-3)^2 - (d_mm * 1e-3)^2)",
+            "Vcyc_L": "1000 * (Acap + Arod) * (L_mm * 1e-3)",
+            "QFAD": "Vcyc_L * n_cpm * (Pg_bar + Patm) / Patm"
+          },
+          "ensure": [
+            "d_mm >= 0.25 * D_mm",
+            "d_mm <= 0.50 * D_mm",
+            "QFAD >= 30",
+            "QFAD <= 600"
+          ],
+          "stem": "A double-acting pneumatic cylinder has bore $D = {{D_mm}}$ mm, piston rod $d = {{d_mm}}$ mm, and stroke $L = {{L_mm}}$ mm. It operates at gauge pressure $P_g = {{Pg_bar:1}}$ bar ($P_{\\text{atm}} = 1.013$ bar) at $n = {{n_cpm}}$ full double-acting cycles per minute.",
+          "parts": [
+            {
+              "ask": "Compute the compressed air volume displaced per full cycle $V_{\\text{cyc}}$ in L/cycle.",
+              "hint": "$V_{\\text{cyc}} = (A_{\\text{cap}} + A_{\\text{rod}}) L$ (multiply $\\text{m}^3$ by 1000 for liters).",
+              "work": "$V_{\\text{cyc}} = 1000 \\cdot \\frac{\\pi}{4}[({{D_mm}}\\times 10^{-3})^2 + (({{D_mm}}\\times 10^{-3})^2 - ({{d_mm}}\\times 10^{-3})^2)]({{L_mm}}\\times 10^{-3}) = {{Vcyc_L:4}}\\text{ L/cycle}$.",
+              "answers": [
+                {
+                  "label": "V_cyc",
+                  "value": "Vcyc_L",
+                  "unit": "L/cycle",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Compute the required compressor free air delivery $Q_{\\text{FAD}}$ in L/min.",
+              "hint": "$Q_{\\text{FAD}} = V_{\\text{cyc}} \\cdot n \\cdot (P_g + P_{\\text{atm}}) / P_{\\text{atm}}$.",
+              "work": "$Q_{\\text{FAD}} = ({{Vcyc_L:4}})({{n_cpm}})({{Pg_bar:1}} + 1.013)/1.013 = {{QFAD:1}}\\text{ L/min}$.",
+              "answers": [
+                {
+                  "label": "Q_FAD",
+                  "value": "QFAD",
+                  "unit": "L/min",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ACTP8",
+          "type": "numeric",
+          "vars": {
+            "A_cm2": {
+              "min": 2.5,
+              "max": 6.0,
+              "step": 0.5
+            },
+            "N_turns": {
+              "min": 400,
+              "max": 800,
+              "step": 50
+            },
+            "I_sol": {
+              "min": 1.0,
+              "max": 2.5,
+              "step": 0.25
+            },
+            "g_mm": {
+              "min": 2.0,
+              "max": 4.5,
+              "step": 0.5
+            },
+            "n_layers": {
+              "pick": [
+                150,
+                200,
+                250,
+                300
+              ]
+            },
+            "d33_pC": {
+              "pick": [
+                350,
+                400,
+                450,
+                500,
+                550
+              ]
+            },
+            "kp": {
+              "min": 30,
+              "max": 60,
+              "step": 5
+            },
+            "kL": {
+              "min": 10,
+              "max": 30,
+              "step": 5
+            },
+            "V_piezo": {
+              "pick": [
+                100,
+                120,
+                150,
+                180
+              ]
+            }
+          },
+          "calc": {
+            "mu0": "4 * pi * 1e-7",
+            "B": "mu0 * N_turns * I_sol / (g_mm * 1e-3)",
+            "F_sol": "B^2 * (A_cm2 * 1e-4) / (2 * mu0)",
+            "dL0_um": "n_layers * (d33_pC * 1e-12) * V_piezo * 1e6",
+            "Fblock": "kp * dL0_um",
+            "dL_um": "dL0_um * kp / (kp + kL)",
+            "Fload": "kL * dL_um"
+          },
+          "ensure": [
+            "B >= 0.20",
+            "B <= 1.20",
+            "F_sol >= 8.0",
+            "F_sol <= 150.0",
+            "kL < kp",
+            "dL0_um >= 6.0",
+            "dL0_um <= 30.0"
+          ],
+          "stem": "**Part A (Solenoid):** A cylindrical DC plunger solenoid has pole-face area $A = {{A_cm2:1}}\\text{ cm}^2$, $N = {{N_turns}}$ turns, pull-in current $I = {{I_sol:2}}$ A, and initial air gap $g = {{g_mm:1}}$ mm (neglect iron reluctance and fringing). **Part B (Piezo stack):** A PZT stack has $n = {{n_layers}}$ layers, $d_{33} = {{d33_pC}} \\times 10^{-12}\\text{ m/V}$, and stiffness $k_p = {{kp}}\\text{ N}/\\mu\\text{m}$, driven at $V = {{V_piezo}}$ V against an external flexure of stiffness $k_L = {{kL}}\\text{ N}/\\mu\\text{m}$.",
+          "parts": [
+            {
+              "ask": "For the solenoid, find the air-gap flux density $B$ (T) and magnetic pull force $F$ (N).",
+              "hint": "$B = \\mu_0 N I / g$ and $F = B^2 A / (2\\mu_0)$ with $\\mu_0 = 4\\pi \\times 10^{-7}\\text{ H/m}$.",
+              "work": "$B = (4\\pi\\times 10^{-7})({{N_turns}})({{I_sol:2}})/({{g_mm:1}}\\times 10^{-3}) = {{B:3}}\\text{ T}$; $F = ({{B:3}})^2({{A_cm2:1}}\\times 10^{-4})/(2\\mu_0) = {{F_sol:2}}\\text{ N}$.",
+              "answers": [
+                {
+                  "label": "B",
+                  "value": "B",
+                  "unit": "T",
+                  "dp": 3
+                },
+                {
+                  "label": "F",
+                  "value": "F_sol",
+                  "unit": "N",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "For the piezo stack, find the unloaded free displacement $\\Delta L_0$ ($\\mu\\text{m}$) and blocking force $F_{\\text{block}}$ (N).",
+              "hint": "$\\Delta L_0 = n d_{33} V$ and $F_{\\text{block}} = k_p \\Delta L_0$.",
+              "work": "$\\Delta L_0 = ({{n_layers}})({{d33_pC}}\\times 10^{-12})({{V_piezo}}) = {{dL0_um:2}}\\ \\mu\\text{m}$; $F_{\\text{block}} = ({{kp}})({{dL0_um:2}}) = {{Fblock:1}}\\text{ N}$.",
+              "answers": [
+                {
+                  "label": "Delta L_0",
+                  "value": "dL0_um",
+                  "unit": "um",
+                  "dp": 2
+                },
+                {
+                  "label": "F_block",
+                  "value": "Fblock",
+                  "unit": "N",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the loaded displacement $\\Delta L$ ($\\mu\\text{m}$) and load force $F_{\\text{load}}$ (N) against the flexure $k_L$.",
+              "hint": "$\\Delta L = \\Delta L_0 \\cdot k_p / (k_p + k_L)$ and $F_{\\text{load}} = k_L \\Delta L$.",
+              "work": "$\\Delta L = ({{dL0_um:2}})({{kp}})/({{kp}} + {{kL}}) = {{dL_um:2}}\\ \\mu\\text{m}$; $F_{\\text{load}} = ({{kL}})({{dL_um:2}}) = {{Fload:1}}\\text{ N}$.",
+              "answers": [
+                {
+                  "label": "Delta L",
+                  "value": "dL_um",
+                  "unit": "um",
+                  "dp": 2
+                },
+                {
+                  "label": "F_load",
+                  "value": "Fload",
+                  "unit": "N",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "ACTT1",
+          "type": "recall",
+          "ask": "Freewheeling (flyback) diode",
+          "reveal": "A fast-recovery diode wired in anti-parallel across an inductive load (motor winding, solenoid, or relay coil) to circulate decaying current when the switch opens and clamp destructive $L\\,di/dt$ voltage spikes to one forward drop above the rail."
+        },
+        {
+          "id": "ACTT2",
+          "type": "recall",
+          "ask": "Shoot-through fault and dead time (in an H-bridge)",
+          "reveal": "Shoot-through is the destructive DC-bus short caused when both high-side and low-side switches on the same vertical leg conduct simultaneously; dead time (typically $0.2$ to $2\\ \\mu\\text{s}$) is the hardware blanking delay keeping both switches OFF during transitions."
+        },
+        {
+          "id": "ACTT3",
+          "type": "recall",
+          "ask": "Continuous conduction mode (CCM) in a PWM motor drive",
+          "reveal": "Operating regime where the switching period is much shorter than the armature electrical time constant ($T_{\\text{sw}} \\ll \\tau_e = L_a/R_a$), so armature current never falls to zero during $t_{\\text{off}}$ and oscillates as a small triangle wave around its average."
+        },
+        {
+          "id": "ACTT4",
+          "type": "recall",
+          "ask": "Six-step (trapezoidal) commutation",
+          "reveal": "BLDC switching sequence driven by three Hall sensors $120^\\circ$ electrically apart that divides each electrical cycle into six $60^\\circ$ steps, energizing two stator phases in series while the third floats to match a $120^\\circ$ flat-top trapezoidal back EMF."
+        },
+        {
+          "id": "ACTT5",
+          "type": "recall",
+          "ask": "Field-Oriented Control (FOC)",
+          "reveal": "Vector control method for AC synchronous/PMSM drives that transforms three-phase stator currents into a rotor-locked $(d, q)$ frame so $i_d$ regulates flux (zero for surface PM rotors) and $i_q$ controls torque linearly ($T = K_t i_q$)."
+        },
+        {
+          "id": "ACTT6",
+          "type": "recall",
+          "ask": "Holding torque vs. detent (cogging) torque in a stepper motor",
+          "reveal": "Holding torque ($T_H$) is the maximum static external torque an energized stepper resists at zero speed without slipping poles; detent (cogging) torque is the smaller residual torque from the permanent magnet alone when power is OFF."
+        },
+        {
+          "id": "ACTT7",
+          "type": "recall",
+          "ask": "Pull-in torque vs. pull-out torque in a stepper motor",
+          "reveal": "Pull-in torque is the maximum load torque against which a stepper can start, stop, or reverse instantaneously without losing steps; pull-out torque is the higher maximum torque it can carry in the slew region once ramped smoothly up to speed."
+        },
+        {
+          "id": "ACTT8",
+          "type": "recall",
+          "ask": "Cascaded servo control loops",
+          "reveal": "Three nested feedback loops in an industrial servo amplifier ordered fastest-to-slowest: inner current/torque loop ($1$ to $5\\text{ kHz}$), middle velocity loop ($100$ to $500\\text{ Hz}$), and outer position loop ($10$ to $100\\text{ Hz}$)."
+        },
+        {
+          "id": "ACTT9",
+          "type": "recall",
+          "ask": "ISO 1219 directional control valve notation ($P/S$) and tandem-center 4/3 valve",
+          "reveal": "$P/S$ denotes the number of ports ($P$) over the number of discrete spool positions ($S$); in a tandem-center 4/3 hydraulic valve, actuator ports $A$ and $B$ are blocked (locking the cylinder) while $P$ connects to $T$ so the pump unloads at low pressure."
+        },
+        {
+          "id": "ACTT10",
+          "type": "recall",
+          "ask": "Meter-in vs. meter-out flow control",
+          "reveal": "Meter-in throttles fluid entering a cylinder (suitable only for resistive loads); meter-out throttles exhaust/return fluid leaving the cylinder, creating back-pressure that holds overrunning loads and damps pneumatic stick-slip."
+        },
+        {
+          "id": "ACTT11",
+          "type": "recall",
+          "ask": "Shading ring in an AC solenoid",
+          "reveal": "A short-circuited copper ring embedded in the pole face of an AC solenoid that induces a phase-shifted secondary magnetic flux so total pull force never drops to zero at AC line zero-crossings, preventing audible chatter."
+        },
+        {
+          "id": "ACTT12",
+          "type": "recall",
+          "ask": "Blocking force ($F_{\\text{block}}$) of a piezoelectric stack actuator",
+          "reveal": "The maximum compressive force ($F_{\\text{block}} = k_p \\Delta L_0$) a driven piezo stack exerts when constrained to zero displacement against an infinitely rigid wall."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "ACTC1",
+          "type": "recall",
+          "ask": "Why does raising PWM switching frequency from $5\\text{ kHz}$ to $40\\text{ kHz}$ shrink motor current ripple while making the MOSFET heatsink run hotter?",
+          "reveal": "Current ripple $\\Delta I_a = V_s D(1-D)/(L_a f_{\\text{sw}})$ is inversely proportional to $f_{\\text{sw}}$ (cutting ripple by $8\\times$), whereas switching loss $P_{\\text{sw}} = \\frac{1}{2} V_s I_a (t_r + t_f) f_{\\text{sw}}$ rises linearly with $f_{\\text{sw}}$ ($8\\times$ more transitions/s), raising $P_{\\text{tot}}$ and $T_J$."
+        },
+        {
+          "id": "ACTC2",
+          "type": "recall",
+          "ask": "When should you pick a silicon power MOSFET over an IGBT, and why must you use hot $R_{DS(\\text{on})}$ for thermal sizing?",
+          "reveal": "Silicon MOSFETs dominate below $200$ to $600\\text{ V}$ and at high switching frequencies ($10\\text{ kHz}$ to $1\\text{ MHz}$) due to zero minority-carrier tail, while IGBTs dominate above $600\\text{ V}$ and $10\\text{ kW}$ via a fixed $V_{CE(\\text{sat})}$; silicon $R_{DS(\\text{on})}$ roughly doubles from $25^\\circ\\text{C}$ to $125^\\circ\\text{C}$, so cold values underestimate $T_J$."
+        },
+        {
+          "id": "ACTC3",
+          "type": "recall",
+          "ask": "A $24\\text{ V}$ DC motor runs on a bipolar (locked anti-phase) H-bridge at $D = 0.25$. What is $V_{\\text{avg}}$, which way does it turn, and why use bipolar PWM?",
+          "reveal": "$V_{\\text{avg}} = (2D - 1)V_s = (2(0.25) - 1)(24) = -12.0\\text{ V}$, driving the motor in reverse at half bus voltage. Bipolar PWM eliminates zero-crossing deadband and gives active holding stiffness at $D = 0.50$, at the cost of doubled voltage swing and higher ripple."
+        },
+        {
+          "id": "ACTC4",
+          "type": "recall",
+          "ask": "What happens during regenerative braking on a wall-powered drive fed by a non-regenerative diode rectifier, and what hardware prevents bus overvoltage?",
+          "reveal": "Kinetic energy returned through the H-bridge or inverter diodes cannot flow backward through the input diode bridge into the AC grid, so it charges and spikes the DC bus capacitor unless a braking chopper switches a dump resistor across the bus."
+        },
+        {
+          "id": "ACTC5",
+          "type": "recall",
+          "ask": "Why does a PMSM with FOC run smoother at very low speeds than a six-step BLDC motor of the same frame size?",
+          "reveal": "A six-step BLDC energizes only two phases in discrete $60^\\circ$ blocks, causing torque notches at each commutation step; a PMSM with FOC energizes all three phases continuously with $120^\\circ$ sinusoidal currents locked to a high-resolution encoder, keeping the stator flux vector constant and orthogonal."
+        },
+        {
+          "id": "ACTC6",
+          "type": "recall",
+          "ask": "Does $1/16$ microstepping increase a stepper motor's holding torque or eliminate step loss, and how do you check the datasheet pull-out curve?",
+          "reveal": "No: microstepping smooths motion and damps resonance, but incremental restoring torque per microstep drops sharply and step loss still occurs above the pull-out curve. Always divide microstep pulse rate $f_{\\text{pulse}}$ by $k_\\mu$ to get the full-step equivalent rate before reading the datasheet."
+        },
+        {
+          "id": "ACTC7",
+          "type": "recall",
+          "ask": "How does doubling a servo gearbox ratio $N_g$ change reflected load inertia vs. reflected load torque, and what mistake occurs if dwell time is dropped from $T_{\\text{rms}}$?",
+          "reveal": "Doubling $N_g$ cuts reflected inertia $J_{\\text{ref}} = J_L / N_g^2$ by $4\\times$ while cutting reflected load torque $T_L / (N_g \\eta_g)$ by only $2\\times$. Omitting dwell time from the denominator $\\sum t_i$ artificially inflates $T_{\\text{rms}}$ and oversizes the motor."
+        },
+        {
+          "id": "ACTC8",
+          "type": "recall",
+          "ask": "Why is meter-out flow control preferred on pneumatic cylinders and vertical hydraulic loads, and how does halving a DC solenoid's air gap affect its pull force?",
+          "reveal": "Meter-out throttles exhaust/return flow to build back-pressure that resists overrunning gravity loads and damps pneumatic stick-slip. Because solenoid pull force $F \\propto 1/g^2$ (below iron saturation), halving the air gap increases magnetic pull force by $2^2 = 4\\times$, which is why PWM peak-and-hold cuts coil heating after seating."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,937 @@
+{
+  "id": "fmech-linear-and-angular-momentum-in",
+  "title": "Linear and Angular Momentum in Control Volumes (Jets, Vanes, and Pipe Bends)",
+  "lesson": "Linear and Angular Momentum in Control Volumes (Jets, Vanes, and Pipe Bends)",
+  "subject": "Fluid Mechanics",
+  "reviewer": "Linear and Angular Momentum in Control Volumes (Jets, Vanes, and Pipe Bends) - Reviewer",
+  "solvingGuide": "## Spot it\nLook for fluid forces on pipe bends, wyes, nozzles, plates, vanes, or sluice gates, or shaft torque and Euler head on rotating sprinklers, turbines, and pump impellers.\n\n## 3-Minute Steps\n1. Draw the control volume around the fluid only. Mark every cut face with its velocity arrow $\\mathbf{V}$ and inward gauge pressure force $pA$. For a moving vane or cart, attach the CV to the vane and use $V_{\\text{rel}} = V \\mp u$.\n2. Check if pressure is needed. Free jets in air have $p = 0$ gauge everywhere; enclosed bends, nozzles, and wyes need Bernoulli (with $\\Delta z$ and $h_L$ if given) to find $p_2$.\n3. Write the component linear momentum equation ($\\sum F_x = \\sum \\beta\\dot{m}_{\\text{out}}V_{x,\\text{out}} - \\sum \\beta\\dot{m}_{\\text{in}}V_{x,\\text{in}}$) or angular momentum equation ($\\sum T_z = \\dot{m}(r_2 V_{t2} - r_1 V_{t1})$) and solve for the wall or shaft reaction on the fluid.\n4. Flip the sign ($\\mathbf{F}_{\\text{on structure}} = -\\mathbf{R}$) to report the force or torque of the fluid on the hardware.\n\n## Traps\n- Reporting $\\mathbf{R}$ (wall on fluid) instead of $-\\mathbf{R}$ (fluid on hardware).\n- Using absolute pressure instead of gauge pressure on cut pipe faces.\n- Mixing up single-vane mass flow $\\rho A(V - u)$ (peak at $u/V = 1/3$) with Pelton-series mass flow $\\rho A V$ (peak at $u/V = 1/2$).\n- Confusing total deflection angle $\\theta$ ($1 - k\\cos\\theta$) with acute blade exit angle $\\beta_2 = 180^\\circ - \\theta$ ($1 + k\\cos\\beta_2$).\n- Plugging relative jet speed $V_r$ instead of absolute whirl velocity $V_t$ into the angular momentum equation.\n- Treating a sluice gate as a static dam and ignoring the downstream momentum gain $\\dot{m}(V_2 - V_1)$.\n\n## Sanity check\n- In pipe bends, gauge pressure forces usually dominate the momentum-change term.\n- In a sudden expansion, $p_2 > p_1$ even though Borda-Carnot head loss $h_L > 0$.\n- On a sluice gate, hydrodynamic force $F_g$ is well below the upstream static force $F_1$.\n- Water turning upward pushes the bend downward; water leaving a converging nozzle pulls flange bolts in tension.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "MOMF1",
+          "type": "recall",
+          "ask": "Steady 1D control-volume linear momentum equation with correction factor $\\beta$, and the sign relation for force on the structure",
+          "reveal": "$$\\sum \\mathbf{F} = \\sum_{\\text{out}} \\beta \\dot{m}\\mathbf{V} - \\sum_{\\text{in}} \\beta \\dot{m}\\mathbf{V}, \\qquad \\mathbf{F}_{\\text{on structure}} = -\\mathbf{R}$$ where $\\sum \\mathbf{F}$ includes inward gauge pressure forces $pA$, enclosed fluid weight $\\mathbf{W}$, and wall-on-fluid reaction $\\mathbf{R}$."
+        },
+        {
+          "id": "MOMF2",
+          "type": "recall",
+          "ask": "Definition of momentum-flux correction factor $\\beta$ and standard values for uniform, turbulent, and laminar pipe flow",
+          "reveal": "$$\\beta = \\frac{1}{A}\\int_A \\left(\\frac{v}{V}\\right)^2 dA \\ge 1$$ Standard circular pipe values: $\\beta = 1.00$ (uniform), $\\beta = 1.02$ (fully developed turbulent), and $\\beta = 4/3 \\approx 1.333$ (fully developed laminar Poiseuille)."
+        },
+        {
+          "id": "MOMF3",
+          "type": "recall",
+          "ask": "Borda-Carnot sudden pipe expansion pressure rise $p_2 - p_1$ and head loss $h_L$",
+          "reveal": "$$p_2 - p_1 = \\rho V_2(V_1 - V_2), \\qquad h_L = \\frac{(V_1 - V_2)^2}{2g}$$ with $p$ in Pa, $\\rho$ in $\\text{kg/m}^3$, $V$ in m/s, and $h_L$ in m."
+        },
+        {
+          "id": "MOMF4",
+          "type": "recall",
+          "ask": "Component momentum equations ($x$ and $y$) for a vertical reducing pipe bend turning flow through angle $\\theta$ with enclosed fluid weight $W$",
+          "reveal": "$$p_1 A_1 - p_2 A_2\\cos\\theta + R_x = \\dot{m}(V_2\\cos\\theta - V_1)$$ $$-p_2 A_2\\sin\\theta - W + R_y = \\dot{m}V_2\\sin\\theta$$ Then flip signs for fluid force on the bend: $F_x = -R_x$ and $F_y = -R_y$."
+        },
+        {
+          "id": "MOMF5",
+          "type": "recall",
+          "ask": "Axial tension force on the flange bolts of a frictionless horizontal converging nozzle discharging to atmosphere ($p_2 = 0$ gauge)",
+          "reveal": "$$F_{\\text{bolt}} = p_1 A_1 - \\dot{m}(V_2 - V_1) = \\frac{1}{2}\\rho A_1(V_2 - V_1)^2$$ Always positive (downstream), placing the flange bolts in tension."
+        },
+        {
+          "id": "MOMF6",
+          "type": "recall",
+          "ask": "Normal force $F_n$, force components $F_x, F_y$, and flow split $Q_2, Q_3$ for a horizontal free jet striking a smooth flat plate inclined at angle $\\phi$",
+          "reveal": "$$F_n = \\rho Q V\\sin\\phi, \\qquad F_x = \\rho Q V\\sin^2\\phi, \\qquad F_y = -\\rho Q V\\sin\\phi\\cos\\phi$$ $$Q_2 = \\frac{Q}{2}(1 + \\cos\\phi), \\qquad Q_3 = \\frac{Q}{2}(1 - \\cos\\phi)$$"
+        },
+        {
+          "id": "MOMF7",
+          "type": "recall",
+          "ask": "Horizontal and vertical forces exerted by a free jet on a stationary curved vane with deflection angle $\\theta$ and friction coefficient $k = V_2/V_1$",
+          "reveal": "$$F_x = \\rho Q V_1(1 - k\\cos\\theta), \\qquad F_y = -\\rho Q V_1 k\\sin\\theta$$ where $\\theta$ is the total deflection angle measured from the incoming $+x$ jet direction."
+        },
+        {
+          "id": "MOMF8",
+          "type": "recall",
+          "ask": "Single receding moving vane: horizontal force $F_x$, extracted power $P$, optimum speed ratio $u/V$, and maximum hydraulic efficiency $\\eta_{\\max}$",
+          "reveal": "$$F_x = \\rho A(V - u)^2(1 - k\\cos\\theta), \\qquad P = \\rho A u(V - u)^2(1 - k\\cos\\theta)$$ Optimum at $u/V = 1/3$, giving $\\eta_{\\max} = \\frac{8}{27}(1 - k\\cos\\theta)$ (ideal $16/27 \\approx 59.3\\%$ at $\\theta = 180^\\circ, k = 1$)."
+        },
+        {
+          "id": "MOMF9",
+          "type": "recall",
+          "ask": "Series of moving vanes (Pelton wheel): horizontal force $F_x$, developed power $P$, optimum speed ratio $u/V$, and maximum hydraulic efficiency $\\eta_{\\max}$",
+          "reveal": "$$F_x = \\rho A V(V - u)(1 - k\\cos\\theta), \\qquad P = \\rho A V u(V - u)(1 - k\\cos\\theta)$$ Optimum at $u/V = 1/2$, giving $\\eta_{\\max} = \\frac{1 - k\\cos\\theta}{2}$ (ideal $100\\%$ at $\\theta = 180^\\circ, k = 1$)."
+        },
+        {
+          "id": "MOMF10",
+          "type": "recall",
+          "ask": "Rectangular open-channel sluice gate hydrodynamic force $F_g$ and frictionless vena contracta velocity $V_2$",
+          "reveal": "$$F_g = \\frac{1}{2}\\gamma b(y_1^2 - y_2^2) - \\rho Q(V_2 - V_1), \\qquad V_2 = \\sqrt{\\frac{2g(y_1 - y_2)}{1 - (y_2/y_1)^2}}$$ with $b$ channel width and $y_1, y_2$ upstream and downstream depths."
+        },
+        {
+          "id": "MOMF11",
+          "type": "recall",
+          "ask": "Moment-of-momentum equation and rotating lawn sprinkler driving torque $T_{\\text{drive}}$, free-running speed $\\omega_{\\text{free}}$, and maximum power $P_{\\max}$",
+          "reveal": "$$\\sum T_z = \\sum_{\\text{out}} \\dot{m} r V_t - \\sum_{\\text{in}} \\dot{m} r V_t$$ $$T_{\\text{drive}} = \\dot{m} r(V_r\\cos\\alpha - \\omega r), \\qquad \\omega_{\\text{free}} = \\frac{V_r\\cos\\alpha}{r}, \\qquad P_{\\max} = \\frac{1}{4} T_{\\text{stall}}\\omega_{\\text{free}}$$"
+        },
+        {
+          "id": "MOMF12",
+          "type": "recall",
+          "ask": "Euler turbomachine equations for pump shaft torque $T_{\\text{shaft}}$, ideal power $P_{\\text{shaft}}$, Euler head $h_E$, and outlet whirl velocity $V_{t2}$ (backward-curved blades)",
+          "reveal": "$$T_{\\text{shaft}} = \\dot{m}(r_2 V_{t2} - r_1 V_{t1}), \\qquad P_{\\text{shaft}} = \\dot{m}(U_2 V_{t2} - U_1 V_{t1}), \\qquad h_E = \\frac{U_2 V_{t2} - U_1 V_{t1}}{g}$$ $$U_2 = \\omega r_2, \\qquad V_{r2} = \\frac{Q}{2\\pi r_2 b_2}, \\qquad V_{t2} = U_2 - V_{r2}\\cot\\beta_2$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "MOMP1",
+          "type": "numeric",
+          "vars": {
+            "Q": {
+              "min": 0.04,
+              "max": 0.14,
+              "step": 0.01
+            },
+            "D1": {
+              "pick": [
+                100,
+                125,
+                150,
+                175,
+                200
+              ]
+            },
+            "D2": {
+              "pick": [
+                200,
+                250,
+                300,
+                350,
+                400
+              ]
+            },
+            "p1": {
+              "min": 120,
+              "max": 280,
+              "step": 20
+            }
+          },
+          "calc": {
+            "A1": "pi/4*(D1/1000)^2",
+            "A2": "pi/4*(D2/1000)^2",
+            "V1": "Q/A1",
+            "V2": "Q/A2",
+            "dp": "1000*V2*(V1 - V2)/1000",
+            "p2": "p1 + dp",
+            "hL": "(V1 - V2)^2/(2*9.81)"
+          },
+          "ensure": [
+            "D2 >= D1 + 75",
+            "V1 > 1.5",
+            "V1 < 12.0",
+            "dp > 0.5"
+          ],
+          "stem": "Water ($\\rho = 1000\\text{ kg/m}^3$, $g = 9.81\\text{ m/s}^2$) flows at $Q = {{Q:3}}\\text{ m}^3/\\text{s}$ through a horizontal sudden pipe expansion from $D_1 = {{D1}}\\text{ mm}$ to $D_2 = {{D2}}\\text{ mm}$. The upstream pressure is $p_1 = {{p1}}\\text{ kPa}$ gauge. Assume $\\beta \\approx 1$.",
+          "parts": [
+            {
+              "ask": "Find the downstream gauge pressure $p_2$ in kPa.",
+              "hint": "Find $V_1 = Q/A_1$ and $V_2 = Q/A_2$, then apply $p_2 - p_1 = \\rho V_2(V_1 - V_2)$.",
+              "work": "$V_1 = {{V1:4}}\\text{ m/s}$, $V_2 = {{V2:4}}\\text{ m/s}$. $\\Delta p = (1000)({{V2:4}})({{V1:4}} - {{V2:4}})/1000 = {{dp:3}}\\text{ kPa}$, so $p_2 = {{p1}} + {{dp:3}} = {{p2:2}}\\text{ kPa}$.",
+              "answers": [
+                {
+                  "label": "p2",
+                  "value": "p2",
+                  "unit": "kPa",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the Borda-Carnot head loss $h_L$ across the expansion in m.",
+              "hint": "$h_L = (V_1 - V_2)^2 / (2g)$",
+              "work": "$h_L = ({{V1:4}} - {{V2:4}})^2 / (2 \\times 9.81) = {{hL:4}}\\text{ m}$.",
+              "answers": [
+                {
+                  "label": "hL",
+                  "value": "hL",
+                  "unit": "m",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MOMP2",
+          "type": "numeric",
+          "vars": {
+            "Q": {
+              "min": 0.15,
+              "max": 0.35,
+              "step": 0.025
+            },
+            "D1": {
+              "pick": [
+                300,
+                350,
+                400
+              ]
+            },
+            "D2": {
+              "pick": [
+                175,
+                200,
+                225,
+                250
+              ]
+            },
+            "p1": {
+              "min": 200,
+              "max": 360,
+              "step": 20
+            },
+            "theta": {
+              "pick": [
+                120,
+                135,
+                150
+              ]
+            },
+            "dz": {
+              "min": 0.8,
+              "max": 1.8,
+              "step": 0.2
+            },
+            "hL": {
+              "min": 0.25,
+              "max": 0.65,
+              "step": 0.1
+            },
+            "vol": {
+              "min": 0.1,
+              "max": 0.22,
+              "step": 0.02
+            }
+          },
+          "calc": {
+            "A1": "pi/4*(D1/1000)^2",
+            "A2": "pi/4*(D2/1000)^2",
+            "V1": "Q/A1",
+            "V2": "Q/A2",
+            "mdot": "1000*Q",
+            "p2": "p1 + 0.5*(V1^2 - V2^2) - 9.81*(dz + hL)",
+            "p1A1": "p1*A1",
+            "p2A2": "p2*A2",
+            "W": "9.81*vol",
+            "V2x": "V2*cosd(theta)",
+            "V2y": "V2*sind(theta)",
+            "Rx": "mdot*(V2x - V1)/1000 - p1A1 + p2A2*cosd(theta)",
+            "Ry": "mdot*V2y/1000 + p2A2*sind(theta) + W",
+            "Fx": "-Rx",
+            "Fy": "-Ry",
+            "F": "sqrt(Fx^2 + Fy^2)"
+          },
+          "ensure": [
+            "D1 >= D2 + 75",
+            "p2 > 40",
+            "V2 < 14.0"
+          ],
+          "stem": "Water ($\\rho = 1000\\text{ kg/m}^3$, $\\gamma = 9.81\\text{ kN/m}^3$) enters a vertical reducing bend along $+x$ at $Q = {{Q:3}}\\text{ m}^3/\\text{s}$, $D_1 = {{D1}}\\text{ mm}$, and $p_1 = {{p1}}\\text{ kPa}$ gauge. It turns upward and back through $\\theta = {{theta}}^\\circ$ to an outlet of $D_2 = {{D2}}\\text{ mm}$ at elevation $\\Delta z = {{dz:2}}\\text{ m}$ above the inlet. Bend head loss is $h_L = {{hL:2}}\\text{ m}$ and enclosed water volume is $\\mathcal{V} = {{vol:2}}\\text{ m}^3$.",
+          "parts": [
+            {
+              "ask": "Find the outlet gauge pressure $p_2$ in kPa.",
+              "hint": "Use energy: $p_2 = p_1 + \\frac{1}{2}\\rho(V_1^2 - V_2^2) - \\gamma(\\Delta z + h_L)$ (in consistent units).",
+              "work": "$V_1 = {{V1:4}}\\text{ m/s}$, $V_2 = {{V2:4}}\\text{ m/s}$. $p_2 = {{p1}} + 0.5({{V1:4}}^2 - {{V2:4}}^2) - 9.81({{dz:2}} + {{hL:2}}) = {{p2:2}}\\text{ kPa}$.",
+              "answers": [
+                {
+                  "label": "p2",
+                  "value": "p2",
+                  "unit": "kPa",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the force components $F_x$ and $F_y$ (in kN) exerted by the water on the bend.",
+              "hint": "Solve $p_1 A_1 - p_2 A_2\\cos\\theta + R_x = \\dot{m}(V_{2x} - V_1)$ and $-p_2 A_2\\sin\\theta - W + R_y = \\dot{m}V_{2y}$, then flip signs ($F_x = -R_x, F_y = -R_y$).",
+              "work": "$p_1 A_1 = {{p1A1:3}}\\text{ kN}$, $p_2 A_2 = {{p2A2:3}}\\text{ kN}$, $W = {{W:3}}\\text{ kN}$. Solving gives $R_x = {{Rx:2}}\\text{ kN}$, $R_y = {{Ry:2}}\\text{ kN}$, so $F_x = {{Fx:2}}\\text{ kN}$ and $F_y = {{Fy:2}}\\text{ kN}$.",
+              "answers": [
+                {
+                  "label": "Fx",
+                  "value": "Fx",
+                  "unit": "kN",
+                  "dp": 2,
+                  "neg": true
+                },
+                {
+                  "label": "Fy",
+                  "value": "Fy",
+                  "unit": "kN",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the magnitude of the resultant force $F$ exerted by the water on the bend in kN.",
+              "hint": "$F = \\sqrt{F_x^2 + F_y^2}$",
+              "work": "$F = \\sqrt{({{Fx:2}})^2 + ({{Fy:2}})^2} = {{F:2}}\\text{ kN}$.",
+              "answers": [
+                {
+                  "label": "F",
+                  "value": "F",
+                  "unit": "kN",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MOMP3",
+          "type": "numeric",
+          "vars": {
+            "D1": {
+              "pick": [
+                65,
+                75,
+                90,
+                100
+              ]
+            },
+            "D2": {
+              "pick": [
+                20,
+                25,
+                30,
+                35
+              ]
+            },
+            "V1": {
+              "min": 1.6,
+              "max": 4.2,
+              "step": 0.2
+            }
+          },
+          "calc": {
+            "A1": "pi/4*(D1/1000)^2",
+            "V2": "V1*(D1/D2)^2",
+            "Q": "A1*V1",
+            "mdot": "1000*Q",
+            "p1": "0.5*(V2^2 - V1^2)",
+            "Fbolt": "0.5*1000*A1*(V2 - V1)^2",
+            "Pjet": "0.5*mdot*V2^2/1000"
+          },
+          "ensure": [
+            "D1/D2 >= 2.2",
+            "V2 >= 12.0",
+            "V2 <= 42.0"
+          ],
+          "stem": "A horizontal fire hose of diameter $D_1 = {{D1}}\\text{ mm}$ tapers smoothly to a nozzle of exit diameter $D_2 = {{D2}}\\text{ mm}$ discharging water ($\\rho = 1000\\text{ kg/m}^3$) to the atmosphere. The hose velocity is $V_1 = {{V1:1}}\\text{ m/s}$. Neglect friction inside the nozzle.",
+          "parts": [
+            {
+              "ask": "Find the inlet gauge pressure $p_1$ in kPa.",
+              "hint": "Find $V_2 = V_1(D_1/D_2)^2$, then apply Bernoulli with $p_2 = 0$: $p_1 = \\frac{1}{2}\\rho(V_2^2 - V_1^2)$.",
+              "work": "$V_2 = {{V1:1}}({{D1}}/{{D2}})^2 = {{V2:2}}\\text{ m/s}$. $p_1 = 0.5({{V2:2}}^2 - {{V1:1}}^2) = {{p1:2}}\\text{ kPa}$ gauge.",
+              "answers": [
+                {
+                  "label": "p1",
+                  "value": "p1",
+                  "unit": "kPa",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the axial tension force $F_{\\text{bolt}}$ carried by the nozzle flange bolts in N.",
+              "hint": "$F_{\\text{bolt}} = p_1 A_1 - \\dot{m}(V_2 - V_1) = \\frac{1}{2}\\rho A_1(V_2 - V_1)^2$",
+              "work": "$A_1 = {{A1:6}}\\text{ m}^2$. $F_{\\text{bolt}} = 0.5(1000)({{A1:6}})({{V2:2}} - {{V1:1}})^2 = {{Fbolt:1}}\\text{ N}$.",
+              "answers": [
+                {
+                  "label": "Fbolt",
+                  "value": "Fbolt",
+                  "unit": "N",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the kinetic power $P_{\\text{jet}}$ of the exiting water jet in kW.",
+              "hint": "$P_{\\text{jet}} = \\frac{1}{2}\\dot{m}V_2^2$",
+              "work": "$\\dot{m} = {{mdot:3}}\\text{ kg/s}$. $P_{\\text{jet}} = 0.5({{mdot:3}})({{V2:2}})^2 / 1000 = {{Pjet:2}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "Pjet",
+                  "value": "Pjet",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MOMP4",
+          "type": "numeric",
+          "vars": {
+            "d": {
+              "min": 40,
+              "max": 80,
+              "step": 5
+            },
+            "V": {
+              "min": 16,
+              "max": 32,
+              "step": 2
+            },
+            "phi": {
+              "min": 25,
+              "max": 65,
+              "step": 5
+            }
+          },
+          "calc": {
+            "A": "pi/4*(d/1000)^2",
+            "Q": "A*V",
+            "mdot": "1000*Q",
+            "Fn": "mdot*V*sind(phi)",
+            "Fx": "Fn*sind(phi)",
+            "Fy": "-Fn*cosd(phi)",
+            "Q2": "0.5*Q*(1 + cosd(phi))"
+          },
+          "ensure": [
+            "Fn > 200",
+            "Q2 > 0.01"
+          ],
+          "stem": "A horizontal water jet ($\\rho = 1000\\text{ kg/m}^3$) of diameter $d = {{d}}\\text{ mm}$ and speed $V = {{V}}\\text{ m/s}$ strikes a smooth stationary flat plate inclined at $\\phi = {{phi}}^\\circ$ to the horizontal.",
+          "parts": [
+            {
+              "ask": "Find the normal force $F_n$ exerted by the jet on the plate in N.",
+              "hint": "$F_n = \\rho Q V\\sin\\phi$",
+              "work": "$A = {{A:6}}\\text{ m}^2$, $Q = {{Q:5}}\\text{ m}^3/\\text{s}$. $F_n = (1000)({{Q:5}})({{V}})\\sin({{phi}}^\\circ) = {{Fn:1}}\\text{ N}$.",
+              "answers": [
+                {
+                  "label": "Fn",
+                  "value": "Fn",
+                  "unit": "N",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the horizontal force $F_x$ and vertical force $F_y$ (signed, upward positive) exerted on the plate in N.",
+              "hint": "$F_x = F_n\\sin\\phi$ and $F_y = -F_n\\cos\\phi$.",
+              "work": "$F_x = {{Fn:1}}\\sin({{phi}}^\\circ) = {{Fx:1}}\\text{ N}$, $F_y = -{{Fn:1}}\\cos({{phi}}^\\circ) = {{Fy:1}}\\text{ N}$.",
+              "answers": [
+                {
+                  "label": "Fx",
+                  "value": "Fx",
+                  "unit": "N",
+                  "dp": 1
+                },
+                {
+                  "label": "Fy",
+                  "value": "Fy",
+                  "unit": "N",
+                  "dp": 1,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the volume flow rate $Q_2$ flowing up the plate in $\\text{m}^3/\\text{s}$.",
+              "hint": "$Q_2 = \\frac{Q}{2}(1 + \\cos\\phi)$",
+              "work": "$Q_2 = 0.5({{Q:5}})(1 + \\cos({{phi}}^\\circ)) = {{Q2:4}}\\text{ m}^3/\\text{s}$.",
+              "answers": [
+                {
+                  "label": "Q2",
+                  "value": "Q2",
+                  "unit": "m^3/s",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MOMP5",
+          "type": "numeric",
+          "vars": {
+            "H": {
+              "min": 80,
+              "max": 180,
+              "step": 10
+            },
+            "Cv": {
+              "pick": [
+                0.96,
+                0.97,
+                0.98,
+                0.99
+              ]
+            },
+            "d": {
+              "pick": [
+                40,
+                45,
+                50,
+                55,
+                60
+              ]
+            },
+            "u": {
+              "min": 16,
+              "max": 30,
+              "step": 2
+            },
+            "theta": {
+              "pick": [
+                160,
+                165,
+                170
+              ]
+            },
+            "k": {
+              "pick": [
+                0.85,
+                0.88,
+                0.9,
+                0.92
+              ]
+            }
+          },
+          "calc": {
+            "V": "Cv*sqrt(2*9.81*H)",
+            "A": "pi/4*(d/1000)^2",
+            "Q": "A*V",
+            "mdot": "1000*Q",
+            "dfac": "1 - k*cosd(theta)",
+            "Fx": "mdot*(V - u)*dfac",
+            "P": "Fx*u/1000",
+            "Pjet": "0.5*mdot*V^2/1000",
+            "eta": "100*P/Pjet",
+            "etamax": "100*dfac/2"
+          },
+          "ensure": [
+            "u > 0.30*V",
+            "u < 0.70*V"
+          ],
+          "stem": "A Pelton wheel operates under a net head of $H = {{H}}\\text{ m}$ with nozzle velocity coefficient $C_v = {{Cv:2}}$ and jet diameter $d = {{d}}\\text{ mm}$ ($\\rho = 1000\\text{ kg/m}^3$, $g = 9.81\\text{ m/s}^2$). The buckets move at $u = {{u}}\\text{ m/s}$, deflect the jet through $\\theta = {{theta}}^\\circ$, and have friction factor $k = {{k:2}}$.",
+          "parts": [
+            {
+              "ask": "Find the tangential force $F_x$ on the runner (in N) and the developed shaft power $P$ (in kW).",
+              "hint": "Use full nozzle mass flow $\\dot{m} = \\rho A V$ with $V = C_v\\sqrt{2gH}$: $F_x = \\dot{m}(V - u)(1 - k\\cos\\theta)$ and $P = F_x u$.",
+              "work": "$V = {{V:3}}\\text{ m/s}$, $\\dot{m} = {{mdot:3}}\\text{ kg/s}$, $1 - k\\cos\\theta = {{dfac:4}}$. $F_x = ({{mdot:3}})({{V:3}} - {{u}})({{dfac:4}}) = {{Fx:1}}\\text{ N}$ and $P = {{Fx:1}}({{u}})/1000 = {{P:2}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "Fx",
+                  "value": "Fx",
+                  "unit": "N",
+                  "dp": 1
+                },
+                {
+                  "label": "P",
+                  "value": "P",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the operating hydraulic efficiency $\\eta$ and the maximum possible hydraulic efficiency $\\eta_{\\max}$ (both in %).",
+              "hint": "$\\eta = P / P_{\\text{jet}}$ where $P_{\\text{jet}} = \\frac{1}{2}\\dot{m}V^2$, and $\\eta_{\\max} = (1 - k\\cos\\theta)/2$.",
+              "work": "$P_{\\text{jet}} = {{Pjet:2}}\\text{ kW}$, so $\\eta = 100({{P:2}}/{{Pjet:2}}) = {{eta:2}}\\%$. At $u/V = 1/2$, $\\eta_{\\max} = 100({{dfac:4}}/2) = {{etamax:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "eta",
+                  "value": "eta",
+                  "unit": "%",
+                  "dp": 2
+                },
+                {
+                  "label": "etamax",
+                  "value": "etamax",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MOMP6",
+          "type": "numeric",
+          "vars": {
+            "d": {
+              "pick": [
+                30,
+                35,
+                40,
+                45,
+                50
+              ]
+            },
+            "V": {
+              "min": 18,
+              "max": 32,
+              "step": 2
+            },
+            "u": {
+              "min": 4,
+              "max": 12,
+              "step": 1
+            },
+            "theta": {
+              "pick": [
+                120,
+                135,
+                150,
+                165
+              ]
+            },
+            "k": {
+              "pick": [
+                0.85,
+                0.9,
+                0.95,
+                1.0
+              ]
+            }
+          },
+          "calc": {
+            "A": "pi/4*(d/1000)^2",
+            "Vrel": "V - u",
+            "mrel": "1000*A*Vrel",
+            "dfac": "1 - k*cosd(theta)",
+            "Fx": "mrel*Vrel*dfac",
+            "Pout": "Fx*u/1000"
+          },
+          "ensure": [
+            "Vrel >= 8",
+            "u <= 0.55*V"
+          ],
+          "stem": "A horizontal water jet ($\\rho = 1000\\text{ kg/m}^3$) of diameter $d = {{d}}\\text{ mm}$ and velocity $V = {{V}}\\text{ m/s}$ strikes a single curved vane ($\\theta = {{theta}}^\\circ$, friction factor $k = {{k:2}}$) receding from the nozzle at $u = {{u}}\\text{ m/s}$.",
+          "parts": [
+            {
+              "ask": "Find the effective mass flow rate $\\dot{m}_{\\text{rel}}$ striking the single vane in kg/s.",
+              "hint": "For a single receding vane, $\\dot{m}_{\\text{rel}} = \\rho A(V - u)$.",
+              "work": "$A = {{A:6}}\\text{ m}^2$, $V_{\\text{rel}} = {{V}} - {{u}} = {{Vrel}}\\text{ m/s}$, so $\\dot{m}_{\\text{rel}} = (1000)({{A:6}})({{Vrel}}) = {{mrel:2}}\\text{ kg/s}$.",
+              "answers": [
+                {
+                  "label": "mrel",
+                  "value": "mrel",
+                  "unit": "kg/s",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the horizontal force $F_x$ on the vane (in N) and the extracted power $P_{\\text{out}}$ (in kW).",
+              "hint": "$F_x = \\dot{m}_{\\text{rel}}(V - u)(1 - k\\cos\\theta)$ and $P_{\\text{out}} = F_x u$.",
+              "work": "$F_x = ({{mrel:2}})({{Vrel}})({{dfac:4}}) = {{Fx:1}}\\text{ N}$, and $P_{\\text{out}} = {{Fx:1}}({{u}})/1000 = {{Pout:2}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "Fx",
+                  "value": "Fx",
+                  "unit": "N",
+                  "dp": 1
+                },
+                {
+                  "label": "Pout",
+                  "value": "Pout",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MOMP7",
+          "type": "numeric",
+          "vars": {
+            "b": {
+              "min": 1.5,
+              "max": 4.0,
+              "step": 0.5
+            },
+            "y1": {
+              "min": 1.4,
+              "max": 2.8,
+              "step": 0.2
+            },
+            "y2": {
+              "min": 0.3,
+              "max": 0.75,
+              "step": 0.05
+            }
+          },
+          "calc": {
+            "r": "y2/y1",
+            "V2": "sqrt(2*9.81*(y1 - y2)/(1 - r^2))",
+            "V1": "V2*r",
+            "Q": "b*y2*V2",
+            "F1": "0.5*9.81*b*y1^2",
+            "F2": "0.5*9.81*b*y2^2",
+            "Mflux": "Q*(V2 - V1)",
+            "Fg": "F1 - F2 - Mflux"
+          },
+          "ensure": [
+            "y1 >= 2.2*y2",
+            "Fg > 2.0"
+          ],
+          "stem": "Water ($\\rho = 1000\\text{ kg/m}^3$, $\\gamma = 9.81\\text{ kN/m}^3$, $g = 9.81\\text{ m/s}^2$) flows beneath a vertical sluice gate in a horizontal rectangular channel of width $b = {{b:1}}\\text{ m}$. Upstream depth is $y_1 = {{y1:2}}\\text{ m}$ and vena contracta depth is $y_2 = {{y2:2}}\\text{ m}$. Neglect bed friction.",
+          "parts": [
+            {
+              "ask": "Find the discharge $Q$ beneath the gate in $\\text{m}^3/\\text{s}$.",
+              "hint": "Use $V_2 = \\sqrt{\\frac{2g(y_1 - y_2)}{1 - (y_2/y_1)^2}}$ and $Q = b y_2 V_2$.",
+              "work": "$y_2/y_1 = {{r:4}}$, $V_2 = {{V2:4}}\\text{ m/s}$, $V_1 = {{V1:4}}\\text{ m/s}$, so $Q = ({{b:1}})({{y2:2}})({{V2:4}}) = {{Q:2}}\\text{ m}^3/\\text{s}$.",
+              "answers": [
+                {
+                  "label": "Q",
+                  "value": "Q",
+                  "unit": "m^3/s",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the horizontal hydrodynamic force $F_g$ exerted by the water on the gate in kN.",
+              "hint": "$F_g = \\frac{1}{2}\\gamma b(y_1^2 - y_2^2) - \\rho Q(V_2 - V_1)$.",
+              "work": "$F_1 = {{F1:3}}\\text{ kN}$, $F_2 = {{F2:3}}\\text{ kN}$, $\\dot{m}(V_2 - V_1) = {{Mflux:3}}\\text{ kN}$. Thus $F_g = {{F1:3}} - {{F2:3}} - {{Mflux:3}} = {{Fg:2}}\\text{ kN}$.",
+              "answers": [
+                {
+                  "label": "Fg",
+                  "value": "Fg",
+                  "unit": "kN",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MOMP8",
+          "type": "numeric",
+          "vars": {
+            "Q": {
+              "min": 0.025,
+              "max": 0.08,
+              "step": 0.005
+            },
+            "N": {
+              "pick": [
+                1150,
+                1450,
+                1750,
+                2100
+              ]
+            },
+            "r2": {
+              "min": 0.1,
+              "max": 0.18,
+              "step": 0.01
+            },
+            "b2": {
+              "pick": [
+                14,
+                16,
+                18,
+                20,
+                22,
+                25
+              ]
+            },
+            "beta2": {
+              "pick": [
+                20,
+                25,
+                30,
+                35
+              ]
+            }
+          },
+          "calc": {
+            "w": "2*pi*N/60",
+            "U2": "w*r2",
+            "A2": "2*pi*r2*(b2/1000)",
+            "Vr2": "Q/A2",
+            "Vt2": "U2 - Vr2/tand(beta2)",
+            "mdot": "1000*Q",
+            "T": "mdot*r2*Vt2",
+            "P": "T*w/1000",
+            "hE": "U2*Vt2/9.81"
+          },
+          "ensure": [
+            "Vt2 > 0.35*U2",
+            "Vt2 < 0.90*U2",
+            "Vr2 > 1.0",
+            "hE > 8.0"
+          ],
+          "stem": "A centrifugal water pump ($\\rho = 1000\\text{ kg/m}^3$, $g = 9.81\\text{ m/s}^2$) delivers $Q = {{Q:3}}\\text{ m}^3/\\text{s}$ at $N = {{N}}\\text{ rpm}$ with radial inlet flow ($V_{t1} = 0$). The impeller outlet has radius $r_2 = {{r2:3}}\\text{ m}$, width $b_2 = {{b2}}\\text{ mm}$, and backward-curved blade angle $\\beta_2 = {{beta2}}^\\circ$. Neglect blade thickness and slip.",
+          "parts": [
+            {
+              "ask": "Find the outlet whirl velocity $V_{t2}$ (in m/s) and the shaft torque $T$ (in $\\text{N}\\cdot\\text{m}$).",
+              "hint": "Compute $U_2 = \\omega r_2$, $V_{r2} = Q/(2\\pi r_2 b_2)$, $V_{t2} = U_2 - V_{r2}\\cot\\beta_2$, and $T = \\dot{m} r_2 V_{t2}$.",
+              "work": "$\\omega = {{w:2}}\\text{ rad/s}$, $U_2 = {{U2:3}}\\text{ m/s}$, $V_{r2} = {{Vr2:4}}\\text{ m/s}$. $V_{t2} = {{U2:3}} - {{Vr2:4}}/\\tan({{beta2}}^\\circ) = {{Vt2:2}}\\text{ m/s}$ and $T = ({{mdot:2}})({{r2:3}})({{Vt2:2}}) = {{T:2}}\\text{ N}\\cdot\\text{m}$.",
+              "answers": [
+                {
+                  "label": "Vt2",
+                  "value": "Vt2",
+                  "unit": "m/s",
+                  "dp": 2
+                },
+                {
+                  "label": "T",
+                  "value": "T",
+                  "unit": "N*m",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the ideal shaft power $P$ (in kW) and the theoretical Euler head $h_E$ (in m).",
+              "hint": "$P = T\\omega$ and $h_E = U_2 V_{t2}/g$.",
+              "work": "$P = ({{T:2}})({{w:2}})/1000 = {{P:2}}\\text{ kW}$, and $h_E = ({{U2:3}})({{Vt2:2}})/9.81 = {{hE:2}}\\text{ m}$.",
+              "answers": [
+                {
+                  "label": "P",
+                  "value": "P",
+                  "unit": "kW",
+                  "dp": 2
+                },
+                {
+                  "label": "hE",
+                  "value": "hE",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "MOMT1",
+          "type": "recall",
+          "ask": "Control volume (CV) and control surface (CS)",
+          "reveal": "A fixed or moving region in space drawn around the fluid of interest (CV), bounded by a closed imaginary boundary (CS) across which mass and momentum fluxes are evaluated."
+        },
+        {
+          "id": "MOMT2",
+          "type": "recall",
+          "ask": "Gauge pressure invariance",
+          "reveal": "Because a uniform atmospheric pressure $p_{\\text{atm}}$ integrates to zero over any closed control surface, gauge pressure can be used on every cut boundary and drops to zero at open-air exits."
+        },
+        {
+          "id": "MOMT3",
+          "type": "recall",
+          "ask": "Momentum-flux correction factor ($\\beta$)",
+          "reveal": "A dimensionless factor ($\\beta \\ge 1$) that corrects the 1D momentum flux $\\dot{m}V$ for a non-uniform cross-sectional velocity profile ($1.00$ uniform, $1.02$ turbulent, $4/3$ laminar)."
+        },
+        {
+          "id": "MOMT4",
+          "type": "recall",
+          "ask": "Borda-Carnot sudden expansion",
+          "reveal": "An abrupt pipe enlargement where linear momentum gives the actual pressure rise $p_2 - p_1 = \\rho V_2(V_1 - V_2)$ and the energy equation yields the eddy head loss $h_L = (V_1 - V_2)^2/(2g)$."
+        },
+        {
+          "id": "MOMT5",
+          "type": "recall",
+          "ask": "Blade velocity (friction) coefficient ($k$)",
+          "reveal": "The ratio $k = V_{\\text{rel},2}/V_{\\text{rel},1} \\le 1$ (or $V_2/V_1$ on a stationary vane) accounting for speed loss caused by surface friction along a curved vane or Pelton bucket."
+        },
+        {
+          "id": "MOMT6",
+          "type": "recall",
+          "ask": "Deflection angle ($\\theta$) vs. acute blade exit angle ($\\beta_2$)",
+          "reveal": "The deflection angle $\\theta$ is the total angle turned from the incoming jet (giving $1 - k\\cos\\theta$), whereas the acute exit angle is $\\beta_2 = 180^\\circ - \\theta$ (giving $1 + k\\cos\\beta_2$)."
+        },
+        {
+          "id": "MOMT7",
+          "type": "recall",
+          "ask": "Non-inertial (accelerating) control volume",
+          "reveal": "A control volume attached to an accelerating vehicle (such as a water-jet cart or rocket) that adds the inertial term $-m_{\\text{CV}}\\mathbf{a}_{\\text{CV}}$ to the external force sum."
+        },
+        {
+          "id": "MOMT8",
+          "type": "recall",
+          "ask": "Absolute tangential (whirl) velocity ($V_t$)",
+          "reveal": "The tangential component of the fluid's absolute velocity (measured in the stationary frame, positive in the direction of rotation $\\omega$) required in the moment-of-momentum equation."
+        },
+        {
+          "id": "MOMT9",
+          "type": "recall",
+          "ask": "Stall torque ($T_{\\text{stall}}$) vs. free-running speed ($\\omega_{\\text{free}}$)",
+          "reveal": "For a rotating sprinkler, stall torque is the maximum torque when locked stationary ($\\omega = 0$, $T_{\\text{stall}} = \\dot{m} r V_r\\cos\\alpha$), while free-running speed is the zero-torque speed with no friction ($\\omega_{\\text{free}} = V_r\\cos\\alpha/r$)."
+        },
+        {
+          "id": "MOMT10",
+          "type": "recall",
+          "ask": "Euler head ($h_E$)",
+          "reveal": "The theoretical head imparted to a fluid by a pump impeller (or extracted by a turbine runner) from angular momentum balance: $h_E = (U_2 V_{t2} - U_1 V_{t1})/g$."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "MOMC1",
+          "type": "recall",
+          "ask": "Why does $\\beta = 4/3$ for laminar pipe flow matter in momentum problems?",
+          "reveal": "Because momentum flux integrates $v^2\\,dA$, a parabolic laminar profile carries $33.3\\%$ more momentum per second than a uniform plug flow at the same discharge $Q$; using $\\beta = 1$ underestimates momentum flux by $25\\%$."
+        },
+        {
+          "id": "MOMC2",
+          "type": "recall",
+          "ask": "In a vertical $135^\\circ$ reducing bend (inlet along $+x$), what sign does the outlet pressure force $p_2 A_2$ have in the $x$-momentum equation?",
+          "reveal": "Positive. Pressure always pushes into the control volume across a cut face; since the outlet points up and left ($\\cos 135^\\circ < 0$), the inward pressure force $-p_2 A_2\\cos 135^\\circ$ pushes in the $+x$ direction."
+        },
+        {
+          "id": "MOMC3",
+          "type": "recall",
+          "ask": "Are the flange bolts holding a converging fire-hose nozzle in tension or compression, and why does the firefighter still feel a backward kick?",
+          "reveal": "The flange bolts are always in tension because $F_{\\text{bolt}} = \\frac{1}{2}\\rho A_1(V_2 - V_1)^2 > 0$ pushes the nozzle downstream. The firefighter feels a backward kick ($-\\dot{m}V_2$) on the nozzle-plus-bend assembly that turns the hose."
+        },
+        {
+          "id": "MOMC4",
+          "type": "recall",
+          "ask": "A horizontal jet hits a smooth flat plate inclined at $\\phi = 60^\\circ$. What percentage of the flow goes up the plate vs. down the plate?",
+          "reveal": "Using $Q_2/Q = \\frac{1}{2}(1 + \\cos 60^\\circ) = 0.75$, exactly $75\\%$ goes up the plate and $25\\%$ goes down (whereas at $\\phi = 90^\\circ$, the flow splits $50\\%/50\\%$)."
+        },
+        {
+          "id": "MOMC5",
+          "type": "recall",
+          "ask": "Why does a Pelton wheel achieve peak efficiency at $u/V = 1/2$ while a single receding vane peaks at $u/V = 1/3$?",
+          "reveal": "Consecutive Pelton buckets intercept the full nozzle flow $\\dot{m} = \\rho A V$, giving $P \\propto u(V - u)$ which peaks at $u/V = 1/2$. A single receding vane only intercepts $\\rho A(V - u)$, giving $P \\propto u(V - u)^2$ which peaks at $u/V = 1/3$."
+        },
+        {
+          "id": "MOMC6",
+          "type": "recall",
+          "ask": "How does the thrust on a frictionless cart carrying a $180^\\circ$ vane change when the cart accelerates from rest ($u = 0$) to $u = V/2$?",
+          "reveal": "Because $F = 2\\rho A(V - u)^2$, halving the relative velocity at $u = V/2$ cuts both the jet thrust and the cart acceleration to $1/4$ of their starting values."
+        },
+        {
+          "id": "MOMC7",
+          "type": "recall",
+          "ask": "Why is the hydrodynamic force on a sluice gate much smaller than the hydrostatic difference $\\frac{1}{2}\\gamma b(y_1^2 - y_2^2)$?",
+          "reveal": "Accelerating the water from $V_1$ to $V_2$ beneath the gate requires a net downstream force $\\dot{m}(V_2 - V_1)$, which is supplied by the hydrostatic pressure difference and leaves a smaller residual reaction $F_g = F_1 - F_2 - \\dot{m}(V_2 - V_1)$ on the gate."
+        },
+        {
+          "id": "MOMC8",
+          "type": "recall",
+          "ask": "In a centrifugal pump with backward-curved blades ($\\beta_2 < 90^\\circ$), how does theoretical Euler head $h_E$ change if flow rate $Q$ increases at constant speed $N$?",
+          "reveal": "Higher $Q$ increases $V_{r2} = Q/(2\\pi r_2 b_2)$, which lowers $V_{t2} = U_2 - V_{r2}\\cot\\beta_2$ (since $\\cot\\beta_2 > 0$), so theoretical Euler head $h_E = U_2 V_{t2}/g$ decreases linearly with $Q$."
+        }
+      ]
+    }
+  ]
+}

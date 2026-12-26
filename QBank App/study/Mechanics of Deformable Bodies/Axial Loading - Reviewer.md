@@ -3,6 +3,7 @@ type: reviewer
 area: "Machine Design, Materials and Shop Practice"
 subject: Mechanics of Deformable Bodies
 topic: "Simple stress & strain"
+drill: def-axial-loading
 board-subject: MD
 tags:
   - mechanics-of-deformable-bodies

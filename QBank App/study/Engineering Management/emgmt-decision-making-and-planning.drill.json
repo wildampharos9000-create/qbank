@@ -1,0 +1,778 @@
+{
+  "id": "emgmt-decision-making-and-planning",
+  "title": "Decision Making and Planning",
+  "lesson": "Decision Making and Planning",
+  "subject": "Engineering Management",
+  "reviewer": "Decision Making and Planning - Reviewer",
+  "solvingGuide": "## Spot it\n- Definitions or attributions with no numbers: Delphi, NGT, brainstorming, Simon (bounded rationality, satisficing), Drucker (MBO), Porter (Five Forces), SWOT, planning levels.\n- Payoff table without probabilities: uncertainty criteria (maximax, maximin, Hurwicz, minimax regret, Laplace). With probabilities: EV and EVPI.\n- Two products with limited hours or materials: graphical linear programming (corner points and shadow price).\n- Arrivals per hour and service rate per hour for one server: M/M/1 queue.\n- Demand series asking for next-period forecast or error: SMA, WMA, exponential smoothing, least-squares trend, MAD, MSE.\n\n## 3-Minute Steps\n1. **Payoff tables:** Check profit (higher is better) vs. cost (lower is better). For Hurwicz, multiply $\\alpha$ by the best payoff. Build regret column by column. For EVPI, take the weighted sum of column bests minus the best EV.\n2. **Graphical LP:** Define $x_1, x_2$, write $Z$ and each resource constraint, find intercepts and binding intersections, evaluate $Z$ at every feasible corner, and verify all constraints.\n3. **M/M/1 queue:** Put $\\lambda$ and $\\mu$ in the same time unit and check $\\lambda < \\mu$. Compute $\\rho = \\lambda/\\mu$, $L = \\rho/(1-\\rho)$, $L_q = \\rho L$, $W = 1/(\\mu - \\lambda)$, and $W_q = L_q/\\lambda$.\n4. **Forecasting:** SMA averages the last $N$ demands; WMA sums $w_k D_{t-k}$; ES updates $F_{t+1} = \\alpha D_t + (1-\\alpha)F_t$; trend fits $Y_t = a + bt$.\n\n## Traps\n- Hurwicz $\\alpha$ is the coefficient of optimism and multiplies the best payoff, never the worst.\n- Cost tables reverse every rule: optimist is minimin, pessimist is minimax, and regret subtracts the column minimum.\n- In M/M/1, convert service time in minutes ($s$) to service rate $\\mu = 60/s$ per hour; do not confuse $W$ (system) with $W_q$ (queue only).\n- Vision is the desired future, mission is the purpose, and SWOT is internal (S, W) vs. external (O, T).\n\n## Sanity check\n- Every regret entry is $\\ge 0$ with at least one zero per column; $EVPI \\ge 0$ and equals minimum EOL.\n- In M/M/1, $L - L_q = \\rho$ and $W - W_q = 1/\\mu$.\n- SMA, WMA, and ES forecasts always lag below a steadily rising demand series.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "DMPF1",
+          "type": "recall",
+          "ask": "Weighted decision matrix total score $S_j$ for alternative $j$",
+          "reveal": "$$S_j = \\sum_i w_i r_{ij}, \\quad \\sum_i w_i = 1$$ where $w_i$ is the criterion weight and $r_{ij}$ is the rating of alternative $j$ on criterion $i$."
+        },
+        {
+          "id": "DMPF2",
+          "type": "recall",
+          "ask": "Hurwicz criterion value $H_j$ with coefficient of optimism $\\alpha$",
+          "reveal": "$$H_j = \\alpha(\\text{best})_j + (1 - \\alpha)(\\text{worst})_j, \\quad 0 \\le \\alpha \\le 1$$ with $\\alpha = 1$ giving maximax and $\\alpha = 0$ giving maximin."
+        },
+        {
+          "id": "DMPF3",
+          "type": "recall",
+          "ask": "Regret (opportunity loss) $r_{ij}$ for a profit payoff table and the minimax regret rule",
+          "reveal": "$$r_{ij} = \\max_k a_{kj} - a_{ij}$$ Built column by column; minimax regret selects $\\min_j(\\max_i r_{ij})$. For a cost table, $r_{ij} = a_{ij} - \\min_k a_{kj}$."
+        },
+        {
+          "id": "DMPF4",
+          "type": "recall",
+          "ask": "Expected value ($EV_j$), expected value with perfect information ($EV_{\\text{PI}}$), and $EVPI$",
+          "reveal": "$$EV_j = \\sum_i p_i a_{ij}, \\quad EV_{\\text{PI}} = \\sum_i p_i \\left(\\max_j a_{ij}\\right), \\quad EVPI = EV_{\\text{PI}} - \\max_j EV_j$$ $EVPI$ also equals the minimum expected opportunity loss (EOL)."
+        },
+        {
+          "id": "DMPF5",
+          "type": "recall",
+          "ask": "M/M/1 queue utilization $\\rho$ and probability that the system is empty $P_0$",
+          "reveal": "$$\\rho = \\frac{\\lambda}{\\mu} < 1, \\quad P_0 = 1 - \\rho$$ where $\\lambda$ is the mean arrival rate and $\\mu$ is the mean service rate in the same time unit."
+        },
+        {
+          "id": "DMPF6",
+          "type": "recall",
+          "ask": "M/M/1 probability of exactly $n$ customers ($P_n$) and more than $k$ customers ($P(n > k)$)",
+          "reveal": "$$P_n = (1 - \\rho)\\rho^n, \\quad P(n > k) = \\rho^{k+1}$$ valid for steady state ($\\rho < 1$)."
+        },
+        {
+          "id": "DMPF7",
+          "type": "recall",
+          "ask": "M/M/1 average number of customers in the system ($L$) and in the queue ($L_q$)",
+          "reveal": "$$L = \\frac{\\rho}{1 - \\rho} = \\frac{\\lambda}{\\mu - \\lambda}, \\quad L_q = \\frac{\\rho^2}{1 - \\rho} = \\rho L = \\frac{\\lambda^2}{\\mu(\\mu - \\lambda)}$$ Note that $L - L_q = \\rho$."
+        },
+        {
+          "id": "DMPF8",
+          "type": "recall",
+          "ask": "M/M/1 average time in the system ($W$), average waiting time in the queue ($W_q$), and Little's law",
+          "reveal": "$$W = \\frac{1}{\\mu - \\lambda} = \\frac{L}{\\lambda}, \\quad W_q = \\frac{\\lambda}{\\mu(\\mu - \\lambda)} = \\frac{L_q}{\\lambda}$$ Little's law: $L = \\lambda W$ and $L_q = \\lambda W_q$, with $W - W_q = 1/\\mu$."
+        },
+        {
+          "id": "DMPF9",
+          "type": "recall",
+          "ask": "Simple moving average (SMA) and weighted moving average (WMA) next-period forecasts",
+          "reveal": "$$F_{t+1} = \\frac{1}{N}\\sum_{k=0}^{N-1} D_{t-k} \\quad (\\text{SMA}), \\qquad F_{t+1} = \\sum_{k=0}^{N-1} w_k D_{t-k}, \\; \\sum w_k = 1 \\quad (\\text{WMA})$$"
+        },
+        {
+          "id": "DMPF10",
+          "type": "recall",
+          "ask": "Exponential smoothing forecast $F_{t+1}$ and equivalent $\\alpha$ for an $N$-period moving average",
+          "reveal": "$$F_{t+1} = \\alpha D_t + (1 - \\alpha)F_t = F_t + \\alpha(D_t - F_t), \\qquad \\alpha \\approx \\frac{2}{N + 1}$$ with $0 < \\alpha \\le 1$ and age-$k$ weight $\\alpha(1 - \\alpha)^k$."
+        },
+        {
+          "id": "DMPF11",
+          "type": "recall",
+          "ask": "Forecast error $e_t$, MAD, MSE, MAPE, and tracking signal",
+          "reveal": "$$e_t = D_t - F_t, \\quad \\text{MAD} = \\frac{\\sum |e_t|}{n}, \\quad \\text{MSE} = \\frac{\\sum e_t^2}{n}, \\quad \\text{MAPE} = \\frac{100}{n}\\sum \\frac{|e_t|}{D_t}, \\quad \\text{TS} = \\frac{\\sum e_t}{\\text{MAD}}$$"
+        },
+        {
+          "id": "DMPF12",
+          "type": "recall",
+          "ask": "Least-squares linear trend projection $Y_t = a + b t$ for $t = 1, \\dots, n$",
+          "reveal": "$$b = \\frac{n\\sum tD - (\\sum t)(\\sum D)}{n\\sum t^2 - (\\sum t)^2}, \\qquad a = \\bar{D} - b\\bar{t} = \\frac{\\sum D - b\\sum t}{n}$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "DMPP1",
+          "type": "numeric",
+          "vars": {
+            "w1": {
+              "pick": [
+                0.35,
+                0.4,
+                0.45,
+                0.5
+              ]
+            },
+            "w2": {
+              "pick": [
+                0.2,
+                0.25,
+                0.3
+              ]
+            },
+            "w3": {
+              "pick": [
+                0.15,
+                0.2
+              ]
+            },
+            "dw": {
+              "pick": [
+                0.1,
+                0.15,
+                0.2
+              ]
+            },
+            "r1": {
+              "min": 5,
+              "max": 9,
+              "step": 1
+            },
+            "r2": {
+              "min": 5,
+              "max": 9,
+              "step": 1
+            },
+            "r3": {
+              "min": 5,
+              "max": 9,
+              "step": 1
+            },
+            "r4": {
+              "min": 4,
+              "max": 9,
+              "step": 1
+            }
+          },
+          "calc": {
+            "w4": "round(1 - w1 - w2 - w3, 2)",
+            "S": "w1*r1 + w2*r2 + w3*r3 + w4*r4",
+            "w1_new": "round(w1 - dw, 2)",
+            "w2_new": "round(w2 + dw, 2)",
+            "S_new": "w1_new*r1 + w2_new*r2 + w3*r3 + w4*r4"
+          },
+          "ensure": [
+            "w4 >= 0.05",
+            "w1_new >= 0.15",
+            "abs((r1) - (r2)) > 1e-9"
+          ],
+          "stem": "A plant engineer evaluates a pump seal supplier on four criteria (1 to 10 scale): Cost (weight {{w1:2}}, rating {{r1}}), Reliability (weight {{w2:2}}, rating {{r2}}), Delivery (weight {{w3:2}}, rating {{r3}}), and After-Sales Service (weight {{w4:2}}, rating {{r4}}).",
+          "parts": [
+            {
+              "ask": "Find the supplier's total weighted score $S$.",
+              "hint": "$S = \\sum w_i r_i$",
+              "work": "$S = ({{w1:2}})({{r1}}) + ({{w2:2}})({{r2}}) + ({{w3:2}})({{r3}}) + ({{w4:2}})({{r4}}) = {{S:2}}$",
+              "answers": [
+                {
+                  "label": "S",
+                  "value": "S",
+                  "unit": "pts",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "If Reliability weight increases by {{dw:2}} (to {{w2_new:2}}) while Cost weight decreases by {{dw:2}} (to {{w1_new:2}}), find the revised weighted score $S_{\\text{new}}$.",
+              "hint": "Recompute the weighted sum with the updated Cost and Reliability weights.",
+              "work": "$S_{\\text{new}} = ({{w1_new:2}})({{r1}}) + ({{w2_new:2}})({{r2}}) + ({{w3:2}})({{r3}}) + ({{w4:2}})({{r4}}) = {{S_new:2}}$",
+              "answers": [
+                {
+                  "label": "S_new",
+                  "value": "S_new",
+                  "unit": "pts",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DMPP2",
+          "type": "numeric",
+          "vars": {
+            "a1": {
+              "min": 140,
+              "max": 260,
+              "step": 10
+            },
+            "a2": {
+              "min": 60,
+              "max": 120,
+              "step": 10
+            },
+            "loss": {
+              "min": 20,
+              "max": 100,
+              "step": 10
+            },
+            "alpha": {
+              "pick": [
+                0.3,
+                0.4,
+                0.5,
+                0.6,
+                0.7,
+                0.8
+              ]
+            }
+          },
+          "calc": {
+            "a3": "-loss",
+            "H": "alpha*a1 + (1 - alpha)*a3",
+            "L": "(a1 + a2 + a3)/3"
+          },
+          "ensure": [
+            "a1 > a2",
+            "a2 > a3"
+          ],
+          "stem": "A proposed plant expansion has three possible annual profits (in PHP million) depending on market demand: Strong demand ${{a1}}$, Moderate demand ${{a2}}$, and Weak demand ${{a3}}$. No probabilities are known.",
+          "parts": [
+            {
+              "ask": "Find the Hurwicz value $H$ (in PHP million) using a coefficient of optimism $\\alpha = {{alpha:1}}$.",
+              "hint": "$H = \\alpha(\\text{best}) + (1 - \\alpha)(\\text{worst})$",
+              "work": "$H = ({{alpha:1}})({{a1}}) + (1 - {{alpha:1}})({{a3}}) = {{H:2}}\\text{ PHP million}$",
+              "answers": [
+                {
+                  "label": "H",
+                  "value": "H",
+                  "unit": "PHP M",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the Laplace (equal-likelihood) average payoff $L$ in PHP million.",
+              "hint": "$L = (a_1 + a_2 + a_3)/3$",
+              "work": "$L = ({{a1}} + {{a2}} + ({{a3}}))/3 = {{L:2}}\\text{ PHP million}$",
+              "answers": [
+                {
+                  "label": "L",
+                  "value": "L",
+                  "unit": "PHP M",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DMPP3",
+          "type": "numeric",
+          "vars": {
+            "p1": {
+              "pick": [
+                0.25,
+                0.3,
+                0.35,
+                0.4
+              ]
+            },
+            "p2": {
+              "pick": [
+                0.35,
+                0.4,
+                0.45,
+                0.5
+              ]
+            },
+            "L1": {
+              "min": 180,
+              "max": 240,
+              "step": 10
+            },
+            "L2": {
+              "min": 70,
+              "max": 95,
+              "step": 5
+            },
+            "L3_loss": {
+              "min": 60,
+              "max": 100,
+              "step": 10
+            },
+            "M1": {
+              "min": 120,
+              "max": 160,
+              "step": 10
+            },
+            "M2": {
+              "min": 100,
+              "max": 130,
+              "step": 5
+            },
+            "M3_loss": {
+              "min": 5,
+              "max": 25,
+              "step": 5
+            },
+            "S1": {
+              "min": 60,
+              "max": 90,
+              "step": 10
+            },
+            "S2": {
+              "min": 50,
+              "max": 70,
+              "step": 5
+            },
+            "S3": {
+              "min": 20,
+              "max": 45,
+              "step": 5
+            }
+          },
+          "calc": {
+            "p3": "round(1 - p1 - p2, 2)",
+            "L3": "-L3_loss",
+            "M3": "-M3_loss",
+            "EV_L": "p1*L1 + p2*L2 + p3*L3",
+            "EV_M": "p1*M1 + p2*M2 + p3*M3",
+            "EV_S": "p1*S1 + p2*S2 + p3*S3",
+            "EV_best": "max(EV_L, max(EV_M, EV_S))",
+            "col1": "max(L1, max(M1, S1))",
+            "col2": "max(L2, max(M2, S2))",
+            "col3": "max(L3, max(M3, S3))",
+            "EV_PI": "p1*col1 + p2*col2 + p3*col3",
+            "EVPI": "EV_PI - EV_best"
+          },
+          "ensure": [
+            "p3 >= 0.15",
+            "p3 <= 0.35",
+            "L1 > M1",
+            "M2 > L2",
+            "EV_best > 0",
+            "EVPI > 5"
+          ],
+          "stem": "A company evaluates three plant sizes with annual profits (PHP million) under Strong ($p = {{p1:2}}$), Moderate ($p = {{p2:2}}$), and Weak ($p = {{p3:2}}$) demand: Large ({{L1}}, {{L2}}, {{L3}}); Medium ({{M1}}, {{M2}}, {{M3}}); Small ({{S1}}, {{S2}}, {{S3}}).",
+          "parts": [
+            {
+              "ask": "Find the best expected value $\\max EV$ among the three alternatives (in PHP million).",
+              "hint": "Compute $EV_j = \\sum p_i a_{ij}$ for each plant size and take the largest.",
+              "work": "$EV_L = {{EV_L:2}}$, $EV_M = {{EV_M:2}}$, $EV_S = {{EV_S:2}}$; best $EV = {{EV_best:2}}\\text{ PHP million}$.",
+              "answers": [
+                {
+                  "label": "Best EV",
+                  "value": "EV_best",
+                  "unit": "PHP M",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the Expected Value of Perfect Information ($EVPI$) in PHP million.",
+              "hint": "$EV_{\\text{PI}} = \\sum p_i (\\text{column max})$, then $EVPI = EV_{\\text{PI}} - \\text{best } EV$.",
+              "work": "$EV_{\\text{PI}} = ({{p1:2}})({{col1}}) + ({{p2:2}})({{col2}}) + ({{p3:2}})({{col3}}) = {{EV_PI:2}}$; $EVPI = {{EV_PI:2}} - {{EV_best:2}} = {{EVPI:2}}\\text{ PHP million}$.",
+              "answers": [
+                {
+                  "label": "EVPI",
+                  "value": "EVPI",
+                  "unit": "PHP M",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DMPP4",
+          "type": "numeric",
+          "vars": {
+            "c1": {
+              "min": 36,
+              "max": 60,
+              "step": 2
+            },
+            "c2": {
+              "min": 24,
+              "max": 42,
+              "step": 2
+            },
+            "B1": {
+              "min": 90,
+              "max": 150,
+              "step": 5
+            },
+            "B2": {
+              "min": 65,
+              "max": 110,
+              "step": 5
+            }
+          },
+          "calc": {
+            "x1": "B1 - B2",
+            "x2": "2*B2 - B1",
+            "Z_max": "c1*x1 + c2*x2",
+            "y1": "c1 - c2",
+            "y2": "2*c2 - c1"
+          },
+          "ensure": [
+            "B1 > B2 + 10",
+            "2*B2 > B1 + 10",
+            "c1 > c2 + 4",
+            "2*c2 > c1 + 4"
+          ],
+          "stem": "A machine shop makes Model 1 ($x_1$, profit PHP {{c1}}/unit) and Model 2 ($x_2$, profit PHP {{c2}}/unit). Machining requires $2x_1 + x_2 \\le {{B1}}$ hours, assembly requires $x_1 + x_2 \\le {{B2}}$ hours, and $x_1, x_2 \\ge 0$.",
+          "parts": [
+            {
+              "ask": "Find the maximum weekly profit $Z_{\\max}$ (in PHP) at the optimal corner point.",
+              "hint": "Solve $2x_1 + x_2 = B_1$ and $x_1 + x_2 = B_2$ simultaneously, then compute $Z = c_1 x_1 + c_2 x_2$.",
+              "work": "Subtracting gives $x_1 = {{B1}} - {{B2}} = {{x1}}$ and $x_2 = {{B2}} - {{x1}} = {{x2}}$; $Z_{\\max} = ({{c1}})({{x1}}) + ({{c2}})({{x2}}) = \\text{PHP }{{Z_max:0}}$.",
+              "answers": [
+                {
+                  "label": "Z_max",
+                  "value": "Z_max",
+                  "unit": "PHP",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Find the shadow price of one extra machining hour ($y_1$) and one extra assembly hour ($y_2$) in PHP/h.",
+              "hint": "Solve $2y_1 + y_2 = c_1$ and $y_1 + y_2 = c_2$.",
+              "work": "$y_1 = c_1 - c_2 = {{c1}} - {{c2}} = {{y1:0}}\\text{ PHP/h}$; $y_2 = c_2 - y_1 = {{y2:0}}\\text{ PHP/h}$.",
+              "answers": [
+                {
+                  "label": "y_1",
+                  "value": "y1",
+                  "unit": "PHP/h",
+                  "dp": 0
+                },
+                {
+                  "label": "y_2",
+                  "value": "y2",
+                  "unit": "PHP/h",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DMPP5",
+          "type": "numeric",
+          "vars": {
+            "lam": {
+              "min": 4,
+              "max": 14,
+              "step": 1
+            },
+            "mu": {
+              "min": 7,
+              "max": 20,
+              "step": 1
+            }
+          },
+          "calc": {
+            "rho": "lam/mu",
+            "Lq": "(rho^2)/(1 - rho)",
+            "Wq_min": "60*lam/(mu*(mu - lam))",
+            "Pgt3": "rho^4"
+          },
+          "ensure": [
+            "mu > lam + 1",
+            "rho >= 0.45",
+            "rho <= 0.88"
+          ],
+          "stem": "Mechanics arrive at a single-attendant tool crib at an average rate of $\\lambda = {{lam}}$ per hour (Poisson) and are served at an average rate of $\\mu = {{mu}}$ per hour (exponential, M/M/1 queue).",
+          "parts": [
+            {
+              "ask": "Find the attendant utilization $\\rho$ and the average number of mechanics waiting in the queue $L_q$.",
+              "hint": "$\\rho = \\lambda/\\mu$ and $L_q = \\rho^2/(1 - \\rho)$.",
+              "work": "$\\rho = {{lam}}/{{mu}} = {{rho:3}}$; $L_q = ({{rho:3}})^2/(1 - {{rho:3}}) = {{Lq:2}}$ mechanics.",
+              "answers": [
+                {
+                  "label": "rho",
+                  "value": "rho",
+                  "unit": "",
+                  "dp": 3
+                },
+                {
+                  "label": "L_q",
+                  "value": "Lq",
+                  "unit": "mechanics",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the average waiting time in the queue $W_q$ (in minutes) and the probability of more than 3 mechanics in the crib $P(n > 3)$.",
+              "hint": "$W_q = 60\\lambda/[\\mu(\\mu - \\lambda)]$ in minutes, and $P(n > 3) = \\rho^4$.",
+              "work": "$W_q = 60({{lam}})/[{{mu}}({{mu}} - {{lam}})] = {{Wq_min:2}}\\text{ min}$; $P(n > 3) = ({{rho:3}})^4 = {{Pgt3:4}}$.",
+              "answers": [
+                {
+                  "label": "W_q",
+                  "value": "Wq_min",
+                  "unit": "min",
+                  "dp": 2
+                },
+                {
+                  "label": "P(n>3)",
+                  "value": "Pgt3",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DMPP6",
+          "type": "numeric",
+          "vars": {
+            "lam": {
+              "min": 5,
+              "max": 15,
+              "step": 1
+            },
+            "W_min": {
+              "pick": [
+                10,
+                12,
+                15,
+                20,
+                24,
+                30
+              ]
+            }
+          },
+          "calc": {
+            "W_hr": "W_min/60",
+            "mu": "lam + 1/W_hr",
+            "Wq_min": "60*lam/(mu*(mu - lam))"
+          },
+          "ensure": [
+            "mu > lam",
+            "lam/mu >= 0.35",
+            "lam/mu <= 0.85"
+          ],
+          "stem": "Jobs arrive at a single-server inspection station at an average of $\\lambda = {{lam}}$ per hour (Poisson, M/M/1). Management requires the average total time in the system $W$ not to exceed {{W_min}} minutes.",
+          "parts": [
+            {
+              "ask": "Find the minimum required service rate $\\mu$ in jobs per hour.",
+              "hint": "Convert $W$ to hours ($W = W_{\\min}/60$) and solve $W = 1/(\\mu - \\lambda)$ for $\\mu$.",
+              "work": "$W = {{W_min}}/60 = {{W_hr:3}}\\text{ h}$; $\\mu = \\lambda + 1/W = {{lam}} + 60/{{W_min}} = {{mu:2}}\\text{ jobs/h}$.",
+              "answers": [
+                {
+                  "label": "mu",
+                  "value": "mu",
+                  "unit": "jobs/h",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "At this required service rate $\\mu$, find the resulting average waiting time in the queue $W_q$ in minutes.",
+              "hint": "$W_q = 60\\lambda/[\\mu(\\mu - \\lambda)]$ or $W_q = W - 60/\\mu$ (in minutes).",
+              "work": "$W_q = 60({{lam}})/[({{mu:2}})({{mu:2}} - {{lam}})] = {{Wq_min:2}}\\text{ min}$.",
+              "answers": [
+                {
+                  "label": "W_q",
+                  "value": "Wq_min",
+                  "unit": "min",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DMPP7",
+          "type": "numeric",
+          "vars": {
+            "D8": {
+              "min": 110,
+              "max": 180,
+              "step": 2
+            },
+            "d9": {
+              "min": 2,
+              "max": 14,
+              "step": 1
+            },
+            "d10": {
+              "min": -4,
+              "max": 12,
+              "step": 2
+            },
+            "lag": {
+              "min": 4,
+              "max": 12,
+              "step": 0.5
+            },
+            "alpha": {
+              "pick": [
+                0.2,
+                0.3,
+                0.4,
+                0.5,
+                0.6
+              ]
+            }
+          },
+          "calc": {
+            "D9": "D8 + d9",
+            "D10": "D9 + d10",
+            "F10": "D10 - lag",
+            "F_sma": "(D8 + D9 + D10)/3",
+            "F_wma": "0.5*D10 + 0.3*D9 + 0.2*D8",
+            "F_es": "alpha*D10 + (1 - alpha)*F10"
+          },
+          "ensure": [
+            "D10 > D8",
+            "F10 > 80"
+          ],
+          "stem": "Monthly demand for a machined valve over the last three periods was $D_8 = {{D8}}$, $D_9 = {{D9}}$, and $D_{10} = {{D10}}$ units. The previous exponential smoothing forecast for period 10 was $F_{10} = {{F10:2}}$ units.",
+          "parts": [
+            {
+              "ask": "Forecast period 11 using (a) a 3-period simple moving average ($F_{\\text{SMA}}$) and (b) a 3-period weighted moving average ($F_{\\text{WMA}}$) with weights 0.5 (latest), 0.3, and 0.2.",
+              "hint": "$F_{\\text{SMA}} = (D_8 + D_9 + D_{10})/3$; $F_{\\text{WMA}} = 0.5 D_{10} + 0.3 D_9 + 0.2 D_8$.",
+              "work": "$F_{\\text{SMA}} = ({{D8}} + {{D9}} + {{D10}})/3 = {{F_sma:2}}$; $F_{\\text{WMA}} = 0.5({{D10}}) + 0.3({{D9}}) + 0.2({{D8}}) = {{F_wma:2}}$.",
+              "answers": [
+                {
+                  "label": "F_SMA",
+                  "value": "F_sma",
+                  "unit": "units",
+                  "dp": 2
+                },
+                {
+                  "label": "F_WMA",
+                  "value": "F_wma",
+                  "unit": "units",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Forecast period 11 by exponential smoothing ($F_{\\text{ES}}$) using $\\alpha = {{alpha:1}}$.",
+              "hint": "$F_{11} = \\alpha D_{10} + (1 - \\alpha) F_{10}$",
+              "work": "$F_{11} = ({{alpha:1}})({{D10}}) + (1 - {{alpha:1}})({{F10:2}}) = {{F_es:2}}\\text{ units}$.",
+              "answers": [
+                {
+                  "label": "F_ES",
+                  "value": "F_es",
+                  "unit": "units",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "DMPT1",
+          "type": "recall",
+          "ask": "Programmed decision vs. non-programmed decision",
+          "reveal": "A programmed decision is repetitive and well-structured, handled by a routine rule, procedure, or policy. A non-programmed decision is unique, ill-structured, and requires a custom-made solution and judgment."
+        },
+        {
+          "id": "DMPT2",
+          "type": "recall",
+          "ask": "Bounded rationality and satisficing",
+          "reveal": "Bounded rationality (Herbert Simon) is decision making that is rational but limited by time, information, and cognitive capacity. A boundedly rational manager satisfices by accepting the first alternative that is good enough instead of optimizing."
+        },
+        {
+          "id": "DMPT3",
+          "type": "recall",
+          "ask": "Escalation of commitment",
+          "reveal": "Continuing to commit resources to a failing decision despite evidence that it is wrong, driven by the decision maker's attachment to the original choice."
+        },
+        {
+          "id": "DMPT4",
+          "type": "recall",
+          "ask": "Groupthink",
+          "reveal": "A group dynamic in which the desire for consensus and harmony overrides realistic appraisal of alternatives. Countermeasures include a devil's advocate, outside experts, and anonymous input."
+        },
+        {
+          "id": "DMPT5",
+          "type": "recall",
+          "ask": "Brainstorming, Nominal Group Technique (NGT), and Delphi technique",
+          "reveal": "Brainstorming generates ideas face to face with criticism banned (no decision made). NGT restricts discussion: members write silently, list round-robin, clarify, then privately rank or vote. Delphi uses anonymous rounds of questionnaires among experts who never meet until opinions converge."
+        },
+        {
+          "id": "DMPT6",
+          "type": "recall",
+          "ask": "Binding constraint, slack, surplus, and shadow price (in LP)",
+          "reveal": "A binding constraint is met as an equality at the optimum (zero unused capacity). Slack is the unused portion of a $\\le$ resource; surplus is the excess above a $\\ge$ requirement. Shadow price is the change in optimal $Z$ per unit increase in a binding resource's right-hand side (zero for non-binding constraints)."
+        },
+        {
+          "id": "DMPT7",
+          "type": "recall",
+          "ask": "Kendall notation M/M/1",
+          "reveal": "Arrival process / service-time distribution / number of servers. M stands for Markovian (memoryless): Poisson arrivals, exponential service times, 1 server, infinite queue capacity, and first-come first-served (FCFS) discipline."
+        },
+        {
+          "id": "DMPT8",
+          "type": "recall",
+          "ask": "Single-use plans vs. standing plans",
+          "reveal": "Single-use plans are created for a one-time occasion (programs, projects, budgets) and match non-programmed decisions. Standing plans are used repeatedly (policies, procedures, rules) and match programmed decisions."
+        },
+        {
+          "id": "DMPT9",
+          "type": "recall",
+          "ask": "Vision, mission, and goals (objectives)",
+          "reveal": "Vision is the desired long-term future (what the organization wants to become). Mission is the organization's purpose (why it exists and what business it is in). Goals (objectives) are measurable desired outcomes that form the foundation of planning."
+        },
+        {
+          "id": "DMPT10",
+          "type": "recall",
+          "ask": "Management by Objectives (MBO) and SMART goals",
+          "reveal": "MBO (Peter Drucker) sets specific performance goals jointly between managers and employees, with periodic review and reward by results. SMART stands for Specific, Measurable, Achievable (or Assignable), Realistic (or Relevant), and Time-bound."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "DMPC1",
+          "type": "recall",
+          "ask": "What are the first and last steps of the 7-step rational decision process, and what are Herbert Simon's four phases?",
+          "reveal": "The first step is to identify (define) the problem (cause, not just symptom) and the last step is to evaluate the decision's effectiveness after implementation. Simon's four phases are intelligence, design, choice, and review."
+        },
+        {
+          "id": "DMPC2",
+          "type": "recall",
+          "ask": "How do decisions under certainty, risk, and uncertainty differ, and which quantitative methods apply to each?",
+          "reveal": "Under certainty, outcomes are known (use direct comparison or optimization like LP). Under risk, outcomes are uncertain but probabilities are known (use expected value, decision trees, EVPI). Under uncertainty, probabilities are unknown (use maximax, maximin, Hurwicz, minimax regret, or Laplace)."
+        },
+        {
+          "id": "DMPC3",
+          "type": "recall",
+          "ask": "How do the decision rules under uncertainty change when the payoff table lists costs instead of profits?",
+          "reveal": "Every rule reverses direction because smaller is better: the optimist uses minimin (lowest cost), the pessimist uses minimax (smallest of the largest costs), Hurwicz multiplies $\\alpha$ by the lowest cost, and regret subtracts the column minimum from each cell."
+        },
+        {
+          "id": "DMPC4",
+          "type": "recall",
+          "ask": "Why does the optimum of a linear program always occur at a corner point, and what happens if the iso-profit line is parallel to a binding edge?",
+          "reveal": "Because both the objective and constraints are linear, sliding the iso-profit line outward touches the feasible polygon last at an extreme point (corner). If it is parallel to a binding edge, every point along that edge gives the same optimal $Z$ (alternate optima)."
+        },
+        {
+          "id": "DMPC5",
+          "type": "recall",
+          "ask": "Why must $\\rho = \\lambda/\\mu < 1$ in an M/M/1 queue, and why does a small rise in $\\lambda$ near $\\rho = 0.8$ to $0.9$ sharply increase waiting time?",
+          "reveal": "At $\\rho \\ge 1$, arrivals equal or exceed service capacity so the queue grows without bound and no steady state exists. Because $W = 1/(\\mu - \\lambda)$ and $L = \\rho/(1 - \\rho)$ depend on the shrinking gap $(1 - \\rho)$, moving from $\\rho = 0.8$ to $0.9$ doubles $W$."
+        },
+        {
+          "id": "DMPC6",
+          "type": "recall",
+          "ask": "How do strategic, tactical, and operational plans differ by management level, horizon, and scope?",
+          "reveal": "Strategic plans are made by top management for the long term (about 3 to 5+ years) covering the whole organization. Tactical plans are made by middle management for the intermediate term (about 1 to 3 years) for departments. Operational plans are made by first-line supervisors for the short term (up to 1 year) covering daily schedules and procedures."
+        },
+        {
+          "id": "DMPC7",
+          "type": "recall",
+          "ask": "How does SWOT analysis differ from Porter's Five Forces, and what are Porter's three generic strategies?",
+          "reveal": "SWOT analyzes a specific firm (internal Strengths and Weaknesses; external Opportunities and Threats), whereas Porter's Five Forces analyzes industry attractiveness (new entrants, suppliers, buyers, substitutes, and rivalry) and feeds SWOT's external factors. Porter's three generic strategies are cost leadership, differentiation, and focus."
+        },
+        {
+          "id": "DMPC8",
+          "type": "recall",
+          "ask": "Why do simple moving averages and exponential smoothing lag a rising trend, and how does the choice of $\\alpha$ trade off responsiveness against smoothness?",
+          "reveal": "Both methods average past values only, so they cannot extrapolate growth and persistently under-forecast a rising series (an $N$-period SMA lags a steady trend by $(N - 1)/2$ periods). A large $\\alpha$ responds quickly to real shifts but follows random noise; a small $\\alpha$ smooths noise but reacts slowly."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1015 @@
+{
+  "id": "mech-digital-logic-microcontrollers-and",
+  "title": "Digital logic, microcontrollers & PLCs",
+  "lesson": "Digital logic, microcontrollers & PLCs",
+  "subject": "Mechatronics Engineering",
+  "reviewer": "Digital logic, microcontrollers & PLCs - Reviewer",
+  "solvingGuide": "## Spot it\n- **Codes & combinational logic:** noise margins ($V_{OH}, V_{IH}, V_{IL}, V_{OL}$), absolute encoder Gray-to-binary angle, signed $n$-bit two's complement error, or K-map minterms $\\sum m(\\dots)$.\n- **Sequential timing & counters:** flip-flop $t_{cq}, t_{\\text{comb}}, t_{su}, t_h, t_{\\text{skew}}$ for $f_{\\max}$ and hold check, or $n$-bit counter overflow with prescaler $P$.\n- **MCU peripherals & digital PID:** timer `ARR`, `CCR`, and PWM bit resolution; SAR ADC conversion time; UART packet utilization; or backward-Euler PID with conditional anti-windup.\n- **PLC scan, scaling, ladder & Modbus:** $T_{\\text{scan}}, t_{\\text{in}}, t_{\\text{out}}$ latency and $f_{\\max,\\text{PLC}}$, $4\\text{--}20\\text{ mA}$ raw count scaling, `TON`/`TOF`/`CTU` presets and conveyor throughput, or RS-485 Modbus RTU polling.\n\n## 3-Minute Steps\n1. **Codes & timing:** $NM_H = V_{OH} - V_{IH}$, $NM_L = V_{IL} - V_{OL}$; Gray-to-binary $B_{n-1}=G_{n-1}$, $B_i = B_{i+1} \\oplus G_i$. Setup: $T_{\\min} = t_{cq,\\max} + t_{\\text{comb,max}} + t_{su} + t_{\\text{skew}}$ and $f_{\\max}[\\text{MHz}] = 1000 / T_{\\min}[\\text{ns}]$. Hold: $t_{cq,\\min} + t_{\\text{comb,min}} \\ge t_h + t_{\\text{skew}}$.\n2. **MCU PWM, ADC & UART:** $ARR + 1 = f_{\\text{clk}} / (P f_{\\text{PWM}})$, $N_{\\text{PWM}} = \\log_2(ARR + 1)$, $CCR = (V_{\\text{avg}}/V_{\\text{bus}})(ARR+1)$. UART 8N1 uses $10\\text{ bits/byte}$: $t_{\\text{pkt}} = N_{\\text{bytes}} N_{\\text{bits/frame}} / \\text{Baud}$.\n3. **Digital PID:** Compute $P[k] = K_p e[k]$, $I_{\\text{cand}}[k] = I[k-1] + K_i T_s e[k]$, $D[k] = K_d (e[k] - e[k-1])/T_s$. If $u_{\\text{raw}}[k]$ saturates in the direction of $e[k]$, clamp $u_{\\text{out}}[k]$ and freeze $I[k] = I[k-1]$.\n4. **PLC & Modbus RTU:** $t_{\\text{best}} = T_{\\text{scan}} + t_{\\text{in}} + t_{\\text{out}}$, $t_{\\text{worst}} = 2T_{\\text{scan}} + t_{\\text{in}} + t_{\\text{out}}$, $f_{\\max,\\text{PLC}} = 1/[2(T_{\\text{scan}} + t_{\\text{in}})]$. Scale $4\\text{--}20\\text{ mA}$ using the $16\\text{ mA}$ span. Modbus RTU (11 bits/char): $t_{\\text{char}} = 11/\\text{Baud}$, $t_{3.5} = 3.5 t_{\\text{char}}$, $T_{\\text{poll}} = N_{\\text{slaves}}[(N_{\\text{req}} + N_{\\text{resp}})t_{\\text{char}} + t_{\\text{turn}} + t_{3.5}]$.\n\n## Traps\n- Never include hold time $t_h$ in $T_{\\min}$, and remember slowing the clock never fixes a hold violation.\n- Do not forget `ARR` is zero-indexed ($ARR = \\text{ticks} - 1$), and do not divide UART baud rate by $8$ instead of $10$ (8N1) or $11$ (Modbus 8E1).\n- Use an `XIC` (`-| |-`) instruction, not `XIO`, for a physically Normally Closed (NC) Stop button.\n- Never divide $4\\text{--}20\\text{ mA}$ current by $20\\text{ mA}$; subtract the $4\\text{ mA}$ live-zero baseline first (span $= 16\\text{ mA}$).\n- Place $120\\ \\Omega$ RS-485 termination resistors only at the two physical ends of the trunk cable.\n\n## Sanity check\n- $12\\text{ mA}$ is always the exact $50\\%$ midpoint of a $4\\text{--}20\\text{ mA}$ loop; $< 3.5\\text{ mA}$ means an open wire.\n- Typical MCU `CCR` satisfies $0 \\le CCR \\le ARR$, and UART bus utilization must remain below $100\\%$.\n- RS-485 polling across $10\\text{--}20$ VFDs at $19.2\\text{ kbps}$ typically runs $200\\text{--}500\\text{ ms}$ ($2\\text{--}5\\text{ Hz}$).",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "DLF1",
+          "type": "recall",
+          "ask": "High-state and low-state digital logic noise margins ($NM_H$ and $NM_L$)",
+          "reveal": "$$NM_H = V_{OH} - V_{IH}, \\qquad NM_L = V_{IL} - V_{OL}$$ with all thresholds in V. For $3.3\\text{ V}$ CMOS, $V_{IH} \\approx 0.7\\,V_{DD}$ and $V_{IL} \\approx 0.3\\,V_{DD}$."
+        },
+        {
+          "id": "DLF2",
+          "type": "recall",
+          "ask": "Integer ranges for an $n$-bit unsigned binary word and an $n$-bit two's complement signed word",
+          "reveal": "Unsigned: $[0,\\; 2^n - 1]$. Two's complement signed: $[-2^{n-1},\\; 2^{n-1} - 1]$, where the MSB carries negative weight $-2^{n-1}$."
+        },
+        {
+          "id": "DLF3",
+          "type": "recall",
+          "ask": "Binary-to-Gray and Gray-to-Binary bit conversion equations",
+          "reveal": "Copy MSB ($G_{n-1} = B_{n-1}$), then for $i = n-2, \\dots, 0$: $$G_i = B_{i+1} \\oplus B_i, \\qquad B_i = B_{i+1} \\oplus G_i$$ where $\\oplus$ is XOR."
+        },
+        {
+          "id": "DLF4",
+          "type": "recall",
+          "ask": "De Morgan's two theorems in Boolean algebra",
+          "reveal": "$$\\overline{A \\cdot B} = \\bar{A} + \\bar{B}, \\qquad \\overline{A + B} = \\bar{A} \\cdot \\bar{B}$$"
+        },
+        {
+          "id": "DLF5",
+          "type": "recall",
+          "ask": "Synchronous flip-flop minimum clock period $T_{\\min}$, maximum clock frequency $f_{\\max}$, and hold-time inequality",
+          "reveal": "$$T_{\\min} = t_{cq,\\max} + t_{\\text{comb,max}} + t_{su} + t_{\\text{skew}}, \\qquad f_{\\max} = \\frac{1}{T_{\\min}}$$ Hold check (independent of $T_{\\text{clk}}$): $$t_{cq,\\min} + t_{\\text{comb,min}} \\ge t_h + t_{\\text{skew}}$$"
+        },
+        {
+          "id": "DLF6",
+          "type": "recall",
+          "ask": "$n$-bit binary counter tick frequency $f_{\\text{tick}}$ and full overflow period $T_{\\text{overflow}}$ with prescaler $P$",
+          "reveal": "$$f_{\\text{tick}} = \\frac{f_{\\text{clk}}}{P}, \\qquad T_{\\text{overflow}} = \\frac{2^n}{f_{\\text{tick}}}$$ with $f_{\\text{clk}}, f_{\\text{tick}}$ in Hz and $T_{\\text{overflow}}$ in s."
+        },
+        {
+          "id": "DLF7",
+          "type": "recall",
+          "ask": "Microcontroller hardware timer PWM frequency $f_{\\text{PWM}}$, duty cycle $D$, and bit resolution $N_{\\text{PWM}}$",
+          "reveal": "$$f_{\\text{PWM}} = \\frac{f_{\\text{clk}}}{P(ARR + 1)}, \\qquad D = \\frac{CCR}{ARR + 1}, \\qquad N_{\\text{PWM}} = \\log_2(ARR + 1)\\text{ bits}$$"
+        },
+        {
+          "id": "DLF8",
+          "type": "recall",
+          "ask": "On-chip SAR ADC conversion time $t_{\\text{conv}}$ and UART payload byte rate $R_{\\text{byte}}$ and packet time $t_{\\text{packet}}$",
+          "reveal": "$$t_{\\text{conv}} = \\frac{N_{\\text{samp}} + N_{\\text{bits}} + 0.5}{f_{\\text{ADC}}}, \\qquad R_{\\text{byte}} = \\frac{\\text{Baud}}{N_{\\text{bits/frame}}}, \\qquad t_{\\text{packet}} = \\frac{N_{\\text{bytes}} \\cdot N_{\\text{bits/frame}}}{\\text{Baud}}$$ where 8N1 uses $10\\text{ bits/frame}$ and 8E1 uses $11\\text{ bits/frame}$."
+        },
+        {
+          "id": "DLF9",
+          "type": "recall",
+          "ask": "Positional discrete-time digital PID difference equation (backward Euler) for sample period $T_s$",
+          "reveal": "$$u[k] = K_p e[k] + \\big(I[k-1] + K_i T_s e[k]\\big) + K_d \\frac{e[k] - e[k-1]}{T_s}$$ with $T_s$ in s and $e[k] = r[k] - y[k]$."
+        },
+        {
+          "id": "DLF10",
+          "type": "recall",
+          "ask": "PLC best-case latency, worst-case latency, and maximum guaranteed $50\\%$ duty-cycle input frequency $f_{\\max,\\text{PLC}}$",
+          "reveal": "$$t_{\\text{best}} = T_{\\text{scan}} + t_{\\text{in}} + t_{\\text{out}}, \\qquad t_{\\text{worst}} = 2T_{\\text{scan}} + t_{\\text{in}} + t_{\\text{out}}, \\qquad f_{\\max,\\text{PLC}} = \\frac{1}{2(T_{\\text{scan}} + t_{\\text{in}})}$$"
+        },
+        {
+          "id": "DLF11",
+          "type": "recall",
+          "ask": "Linear engineering-unit scaling for a $4\\text{--}20\\text{ mA}$ loop and raw ADC count $N_{\\text{raw}}$",
+          "reveal": "$$E = E_{\\min} + \\frac{I - 4}{16}(E_{\\max} - E_{\\min}) = E_{\\min} + \\frac{N_{\\text{raw}} - N_{\\min}}{N_{\\max} - N_{\\min}}(E_{\\max} - E_{\\min})$$ with $I$ in mA (live-zero baseline $4\\text{ mA}$, span $16\\text{ mA}$)."
+        },
+        {
+          "id": "DLF12",
+          "type": "recall",
+          "ask": "Half-duplex RS-485 Modbus RTU character time $t_{\\text{char}}$ and total polling period $T_{\\text{poll}}$ across $N_{\\text{slaves}}$ devices",
+          "reveal": "$$t_{\\text{char}} = \\frac{11}{\\text{Baud}}, \\qquad T_{\\text{poll}} = N_{\\text{slaves}}\\big[(N_{\\text{req}} + N_{\\text{resp}})t_{\\text{char}} + t_{\\text{turn}} + 3.5\\,t_{\\text{char}}\\big]$$ using standard 11-bit Modbus framing and the $3.5$-character silent gap."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "DLP1",
+          "type": "numeric",
+          "vars": {
+            "VOH": {
+              "min": 2.7,
+              "max": 3.2,
+              "step": 0.05
+            },
+            "VIH": {
+              "min": 2.0,
+              "max": 2.4,
+              "step": 0.05
+            },
+            "VIL": {
+              "min": 0.8,
+              "max": 1.15,
+              "step": 0.05
+            },
+            "VOL": {
+              "min": 0.15,
+              "max": 0.45,
+              "step": 0.05
+            },
+            "n_enc": {
+              "pick": [
+                4,
+                5,
+                6
+              ]
+            },
+            "sector": {
+              "min": 3,
+              "max": 15,
+              "step": 1
+            },
+            "sp": {
+              "min": 20,
+              "max": 60,
+              "step": 5
+            },
+            "fb": {
+              "min": 35,
+              "max": 95,
+              "step": 3
+            }
+          },
+          "calc": {
+            "NMH": "VOH - VIH",
+            "NML": "VIL - VOL",
+            "dtheta": "360 / (2^n_enc)",
+            "theta": "sector * dtheta",
+            "err": "sp - fb",
+            "twos8": "256 + err"
+          },
+          "ensure": [
+            "NMH >= 0.30",
+            "NML >= 0.30",
+            "sector < 2^n_enc",
+            "err <= -5",
+            "err >= -90"
+          ],
+          "stem": "A digital indexing controller uses logic thresholds $V_{OH} = {{VOH:2}}\\text{ V}$, $V_{IH} = {{VIH:2}}\\text{ V}$, $V_{IL} = {{VIL:2}}\\text{ V}$, and $V_{OL} = {{VOL:2}}\\text{ V}$. Its {{n_enc}}-bit absolute optical encoder decodes from Gray code to natural binary decimal sector ${{sector}}$. Inside an 8-bit signed control loop, the position setpoint is $+{{sp}}$ counts and the encoder feedback is $+{{fb}}$ counts.",
+          "parts": [
+            {
+              "ask": "Find the high-state noise margin $NM_H$ and low-state noise margin $NM_L$ in V.",
+              "hint": "$NM_H = V_{OH} - V_{IH}$ and $NM_L = V_{IL} - V_{OL}$.",
+              "work": "$NM_H = {{VOH:2}} - {{VIH:2}} = {{NMH:2}}\\text{ V}$; $NM_L = {{VIL:2}} - {{VOL:2}} = {{NML:2}}\\text{ V}$.",
+              "answers": [
+                {
+                  "label": "NM_H",
+                  "value": "NMH",
+                  "unit": "V",
+                  "dp": 2
+                },
+                {
+                  "label": "NM_L",
+                  "value": "NML",
+                  "unit": "V",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the shaft angle $\\theta$ in degrees corresponding to sector ${{sector}}$ of the {{n_enc}}-bit encoder.",
+              "hint": "$\\theta = k \\times (360^\\circ / 2^n)$.",
+              "work": "$\\Delta\\theta = 360^\\circ / 2^{{{n_enc}}} = {{dtheta:3}}^\\circ/\\text{sector}$, so $\\theta = {{sector}} \\times {{dtheta:3}}^\\circ = {{theta:2}}^\\circ$.",
+              "answers": [
+                {
+                  "label": "theta",
+                  "value": "theta",
+                  "unit": "deg",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the signed error $e = r - y$ and its unsigned 8-bit two's complement decimal equivalent ($2^8 + e$).",
+              "hint": "For a negative 8-bit two's complement integer $e$, the stored byte value is $256 + e$.",
+              "work": "$e = {{sp}} - {{fb}} = {{err:0}}$ counts; stored 8-bit two's complement unsigned value $= 256 + ({{err:0}}) = {{twos8:0}}$.",
+              "answers": [
+                {
+                  "label": "e",
+                  "value": "err",
+                  "unit": "counts",
+                  "dp": 0,
+                  "neg": true
+                },
+                {
+                  "label": "byte_val",
+                  "value": "twos8",
+                  "unit": "",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DLP2",
+          "type": "numeric",
+          "vars": {
+            "tcq_max": {
+              "min": 4.0,
+              "max": 9.0,
+              "step": 0.5
+            },
+            "tcq_min": {
+              "min": 2.5,
+              "max": 5.0,
+              "step": 0.5
+            },
+            "tcomb_max": {
+              "min": 10.0,
+              "max": 26.0,
+              "step": 1.0
+            },
+            "tcomb_min": {
+              "min": 1.5,
+              "max": 4.0,
+              "step": 0.5
+            },
+            "tsu": {
+              "min": 2.0,
+              "max": 5.0,
+              "step": 0.5
+            },
+            "th": {
+              "min": 1.5,
+              "max": 3.5,
+              "step": 0.5
+            },
+            "tskew": {
+              "min": 0.5,
+              "max": 2.0,
+              "step": 0.5
+            },
+            "fclk_MHz": {
+              "pick": [
+                4,
+                8,
+                12,
+                16,
+                20,
+                24
+              ]
+            },
+            "P": {
+              "pick": [
+                8,
+                16,
+                32,
+                64,
+                128
+              ]
+            }
+          },
+          "calc": {
+            "Tmin": "tcq_max + tcomb_max + tsu + tskew",
+            "fmax_MHz": "1000 / Tmin",
+            "hold_margin": "(tcq_min + tcomb_min) - (th + tskew)",
+            "ftick_kHz": "(fclk_MHz * 1000) / P",
+            "ttick_us": "1000 / ftick_kHz",
+            "Tovf_ms": "65536 / ftick_kHz"
+          },
+          "ensure": [
+            "tcq_min < tcq_max",
+            "tcomb_min < tcomb_max",
+            "hold_margin >= 0.5",
+            "Tmin >= 18",
+            "Tmin <= 45"
+          ],
+          "stem": "A synchronous digital controller stage uses edge-triggered D flip-flops with $t_{cq,\\max} = {{tcq_max:1}}\\text{ ns}$, $t_{cq,\\min} = {{tcq_min:1}}\\text{ ns}$, $t_{su} = {{tsu:1}}\\text{ ns}$, and $t_h = {{th:1}}\\text{ ns}$. The combinational logic between stages has $t_{\\text{comb,max}} = {{tcomb_max:1}}\\text{ ns}$ and $t_{\\text{comb,min}} = {{tcomb_min:1}}\\text{ ns}$, with worst-case clock skew $t_{\\text{skew}} = {{tskew:1}}\\text{ ns}$. Separately, a 16-bit synchronous binary up-counter is clocked at $f_{\\text{clk}} = {{fclk_MHz}}\\text{ MHz}$ through a divide-by-${{P}}$ prescaler.",
+          "parts": [
+            {
+              "ask": "Find the minimum clock period $T_{\\min}$ (ns) and maximum clock frequency $f_{\\max}$ (MHz).",
+              "hint": "$T_{\\min} = t_{cq,\\max} + t_{\\text{comb,max}} + t_{su} + t_{\\text{skew}}$ and $f_{\\max}[\\text{MHz}] = 1000 / T_{\\min}[\\text{ns}]$.",
+              "work": "$T_{\\min} = {{tcq_max:1}} + {{tcomb_max:1}} + {{tsu:1}} + {{tskew:1}} = {{Tmin:2}}\\text{ ns}$; $f_{\\max} = 1000 / {{Tmin:2}} = {{fmax_MHz:2}}\\text{ MHz}$.",
+              "answers": [
+                {
+                  "label": "T_min",
+                  "value": "Tmin",
+                  "unit": "ns",
+                  "dp": 2
+                },
+                {
+                  "label": "f_max",
+                  "value": "fmax_MHz",
+                  "unit": "MHz",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the hold-time margin $(t_{cq,\\min} + t_{\\text{comb,min}}) - (t_h + t_{\\text{skew}})$ in ns.",
+              "hint": "Hold margin $= t_{cq,\\min} + t_{\\text{comb,min}} - t_h - t_{\\text{skew}}$.",
+              "work": "$\\text{Hold margin} = ({{tcq_min:1}} + {{tcomb_min:1}}) - ({{th:1}} + {{tskew:1}}) = {{hold_margin:2}}\\text{ ns}$.",
+              "answers": [
+                {
+                  "label": "Margin_h",
+                  "value": "hold_margin",
+                  "unit": "ns",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "For the 16-bit counter, find the tick resolution $t_{\\text{tick}}$ ($\\mu\\text{s}$) and full overflow period $T_{\\text{overflow}}$ (ms).",
+              "hint": "$f_{\\text{tick}} = f_{\\text{clk}}/P$, $t_{\\text{tick}} = 1/f_{\\text{tick}}$, and $T_{\\text{overflow}} = 2^{16}/f_{\\text{tick}}$.",
+              "work": "$f_{\\text{tick}} = {{fclk_MHz}}\\text{ MHz} / {{P}} = {{ftick_kHz:2}}\\text{ kHz}$, $t_{\\text{tick}} = 1000 / {{ftick_kHz:2}} = {{ttick_us:2}}\\ \\mu\\text{s}$, $T_{\\text{overflow}} = 65536 / {{ftick_kHz:2}} = {{Tovf_ms:3}}\\text{ ms}$.",
+              "answers": [
+                {
+                  "label": "t_tick",
+                  "value": "ttick_us",
+                  "unit": "us",
+                  "dp": 2
+                },
+                {
+                  "label": "T_overflow",
+                  "value": "Tovf_ms",
+                  "unit": "ms",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DLP3",
+          "type": "numeric",
+          "vars": {
+            "fclk_MHz": {
+              "pick": [
+                48,
+                60,
+                72,
+                84,
+                96,
+                120
+              ]
+            },
+            "P": {
+              "pick": [
+                1,
+                2
+              ]
+            },
+            "fPWM_kHz": {
+              "pick": [
+                10,
+                15,
+                20,
+                24,
+                25,
+                30
+              ]
+            },
+            "Vbus": {
+              "pick": [
+                12,
+                24,
+                36,
+                48
+              ]
+            },
+            "D_frac": {
+              "min": 0.2,
+              "max": 0.85,
+              "step": 0.05
+            },
+            "Nbytes": {
+              "min": 8,
+              "max": 20,
+              "step": 2
+            },
+            "Baud": {
+              "pick": [
+                57600,
+                115200,
+                230400
+              ]
+            },
+            "fpkt_Hz": {
+              "pick": [
+                200,
+                250,
+                400,
+                500
+              ]
+            }
+          },
+          "calc": {
+            "ticks": "(fclk_MHz * 1000) / (P * fPWM_kHz)",
+            "ARR": "ticks - 1",
+            "NPWM": "ln(ticks) / ln(2)",
+            "Vavg": "D_frac * Vbus",
+            "CCR": "D_frac * ticks",
+            "tpkt_ms": "(Nbytes * 10 / Baud) * 1000",
+            "U_pct": "(tpkt_ms * fpkt_Hz) / 10"
+          },
+          "ensure": [
+            "abs(ticks - round(ticks, 0)) < 0.0001",
+            "abs(CCR - round(CCR, 0)) < 0.0001",
+            "ticks >= 500",
+            "ticks <= 12000",
+            "U_pct >= 10",
+            "U_pct <= 90"
+          ],
+          "stem": "A 32-bit microcontroller clocked at $f_{\\text{clk}} = {{fclk_MHz}}\\text{ MHz}$ drives a ${{Vbus}}\\text{ V}$ DC motor H-bridge using a hardware timer with prescaler $P = {{P}}$ at $f_{\\text{PWM}} = {{fPWM_kHz}}\\text{ kHz}$ to produce an average armature voltage $V_{\\text{avg}} = {{Vavg:2}}\\text{ V}$. The same MCU streams {{Nbytes}}-byte telemetry packets over UART at ${{Baud}}\\text{ bps}$ (8N1 framing, $10\\text{ bits/byte}$) at ${{fpkt_Hz}}\\text{ Hz}$.",
+          "parts": [
+            {
+              "ask": "Find the required Auto-Reload Register value `ARR` and effective PWM resolution $N_{\\text{PWM}}$ (bits).",
+              "hint": "$ARR + 1 = f_{\\text{clk}} / (P f_{\\text{PWM}})$ and $N_{\\text{PWM}} = \\log_2(ARR + 1)$.",
+              "work": "$ARR + 1 = ({{fclk_MHz}}\\times 10^6) / ({{P}} \\times {{fPWM_kHz}}\\times 10^3) = {{ticks:0}}$, so $ARR = {{ARR:0}}$ and $N_{\\text{PWM}} = \\ln({{ticks:0}})/\\ln(2) = {{NPWM:2}}\\text{ bits}$.",
+              "answers": [
+                {
+                  "label": "ARR",
+                  "value": "ARR",
+                  "unit": "",
+                  "dp": 0
+                },
+                {
+                  "label": "N_PWM",
+                  "value": "NPWM",
+                  "unit": "bits",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the Compare Register value `CCR` needed for $V_{\\text{avg}} = {{Vavg:2}}\\text{ V}$.",
+              "hint": "$D = V_{\\text{avg}} / V_{\\text{bus}}$ and $CCR = D(ARR + 1)$.",
+              "work": "$D = {{Vavg:2}} / {{Vbus}} = {{D_frac:2}}$, so $CCR = ({{D_frac:2}})({{ticks:0}}) = {{CCR:0}}$.",
+              "answers": [
+                {
+                  "label": "CCR",
+                  "value": "CCR",
+                  "unit": "",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Find the single-packet UART transmission time $t_{\\text{packet}}$ (ms) and percentage bus utilization.",
+              "hint": "$t_{\\text{packet}} = 10 N_{\\text{bytes}} / \\text{Baud}$ and $\\text{Utilization} = t_{\\text{packet}} f_{\\text{pkt}} \\times 100\\%$.",
+              "work": "$t_{\\text{packet}} = ({{Nbytes}} \\times 10 / {{Baud}})\\times 1000 = {{tpkt_ms:3}}\\text{ ms}$; $\\text{Utilization} = {{tpkt_ms:3}}\\text{ ms} \\times {{fpkt_Hz}}\\text{ Hz} / 10 = {{U_pct:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "t_packet",
+                  "value": "tpkt_ms",
+                  "unit": "ms",
+                  "dp": 3
+                },
+                {
+                  "label": "Utilization",
+                  "value": "U_pct",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DLP4",
+          "type": "numeric",
+          "vars": {
+            "fs_Hz": {
+              "pick": [
+                250,
+                400,
+                500
+              ]
+            },
+            "Kp": {
+              "min": 3.5,
+              "max": 6.0,
+              "step": 0.5
+            },
+            "Ki": {
+              "min": 30,
+              "max": 80,
+              "step": 10
+            },
+            "Kd": {
+              "pick": [
+                0.004,
+                0.005,
+                0.006,
+                0.008
+              ]
+            },
+            "e1": {
+              "min": 12,
+              "max": 20,
+              "step": 1
+            },
+            "de2": {
+              "min": 2,
+              "max": 5,
+              "step": 1
+            },
+            "de3": {
+              "min": 2,
+              "max": 5,
+              "step": 1
+            }
+          },
+          "calc": {
+            "Ts": "1 / fs_Hz",
+            "e2": "e1 - de2",
+            "e3": "e2 - de3",
+            "P1": "Kp * e1",
+            "I1_cand": "Ki * Ts * e1",
+            "D1": "Kd * e1 / Ts",
+            "u1_raw": "P1 + I1_cand + D1",
+            "P2": "Kp * e2",
+            "I2": "Ki * Ts * e2",
+            "D2": "Kd * (e2 - e1) / Ts",
+            "u2_out": "P2 + I2 + D2",
+            "P3": "Kp * e3",
+            "I3": "I2 + Ki * Ts * e3",
+            "D3": "Kd * (e3 - e2) / Ts",
+            "u3_out": "P3 + I3 + D3"
+          },
+          "ensure": [
+            "e3 >= 3",
+            "u1_raw >= 103",
+            "u1_raw <= 180",
+            "u2_out >= 15",
+            "u2_out <= 90",
+            "u3_out >= 5",
+            "u3_out <= 80"
+          ],
+          "stem": "An embedded PID loop runs at ${{fs_Hz}}\\text{ Hz}$ ($T_s = {{Ts:4}}\\text{ s}$) with $K_p = {{Kp:1}}\\text{ \\%/unit}$, $K_i = {{Ki}}\\text{ \\%/(unit}\\cdot\\text{s)}$, and $K_d = {{Kd:3}}\\text{ \\%}\\cdot\\text{s/unit}$. PWM output is clamped to $[0\\%, 100\\%]$ with conditional anti-windup (freezing $I[k] = I[k-1]$ whenever $u_{\\text{raw}}[k] > 100\\%$ with $e[k] > 0$). Starting from rest ($e[0] = 0$, $I[0] = 0$), the first three error samples are $e[1] = {{e1}}$, $e[2] = {{e2}}$, and $e[3] = {{e3}}$.",
+          "parts": [
+            {
+              "ask": "At $k = 1$, find the unclamped output $u_{\\text{raw}}[1]$ (\\%) before saturation clamps $u_{\\text{out}}[1]$ to $100\\%$ and freezes $I[1] = 0\\%$.",
+              "hint": "$u_{\\text{raw}}[1] = K_p e[1] + K_i T_s e[1] + K_d (e[1] - 0)/T_s$.",
+              "work": "$P[1] = {{P1:2}}\\%$, $I_{\\text{cand}}[1] = {{I1_cand:2}}\\%$, $D[1] = {{D1:2}}\\%$, so $u_{\\text{raw}}[1] = {{u1_raw:2}}\\% > 100\\%$ (clamped to $100\\%$, $I[1] = 0\\%$).",
+              "answers": [
+                {
+                  "label": "u_raw[1]",
+                  "value": "u1_raw",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "At $k = 2$ (with $I[1] = 0\\%$), find the derivative term $D[2]$ (\\%) and output $u_{\\text{out}}[2]$ (\\%).",
+              "hint": "$D[2] = K_d (e[2] - e[1])/T_s$ (negative when error is falling), and $I[2] = 0 + K_i T_s e[2]$.",
+              "work": "$P[2] = {{P2:2}}\\%$, $I[2] = {{I2:2}}\\%$, $D[2] = {{D2:2}}\\%$, giving $u_{\\text{out}}[2] = {{u2_out:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "D[2]",
+                  "value": "D2",
+                  "unit": "%",
+                  "dp": 2,
+                  "neg": true
+                },
+                {
+                  "label": "u_out[2]",
+                  "value": "u2_out",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "At $k = 3$, find the accumulated integral term $I[3]$ (\\%) and output $u_{\\text{out}}[3]$ (\\%).",
+              "hint": "$I[3] = I[2] + K_i T_s e[3]$ and $u_{\\text{out}}[3] = P[3] + I[3] + D[3]$.",
+              "work": "$P[3] = {{P3:2}}\\%$, $I[3] = {{I2:2}} + {{Ki}}({{Ts:4}})({{e3}}) = {{I3:2}}\\%$, $D[3] = {{D3:2}}\\%$, giving $u_{\\text{out}}[3] = {{u3_out:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "I[3]",
+                  "value": "I3",
+                  "unit": "%",
+                  "dp": 2
+                },
+                {
+                  "label": "u_out[3]",
+                  "value": "u3_out",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DLP5",
+          "type": "numeric",
+          "vars": {
+            "Tscan": {
+              "min": 4.0,
+              "max": 14.0,
+              "step": 0.5
+            },
+            "tin": {
+              "min": 1.0,
+              "max": 5.0,
+              "step": 0.5
+            },
+            "tout": {
+              "min": 1.0,
+              "max": 8.0,
+              "step": 0.5
+            },
+            "Emax": {
+              "pick": [
+                10.0,
+                12.0,
+                16.0,
+                20.0,
+                25.0
+              ]
+            },
+            "Nraw": {
+              "min": 410,
+              "max": 3685,
+              "step": 41
+            }
+          },
+          "calc": {
+            "t_best": "Tscan + tin + tout",
+            "t_worst": "2 * Tscan + tin + tout",
+            "fmax_PLC": "1000 / (2 * (Tscan + tin))",
+            "frac": "Nraw / 4095",
+            "I_mA": "4.0 + 16.0 * frac",
+            "P_bar": "Emax * frac"
+          },
+          "ensure": [
+            "fmax_PLC >= 25",
+            "fmax_PLC <= 100",
+            "I_mA >= 5.0",
+            "I_mA <= 19.0"
+          ],
+          "stem": "A plant PLC has a scan time $T_{\\text{scan}} = {{Tscan:1}}\\text{ ms}$, discrete input filter delay $t_{\\text{in}} = {{tin:1}}\\text{ ms}$, and output switching delay $t_{\\text{out}} = {{tout:1}}\\text{ ms}$. A $4\\text{--}20\\text{ mA}$ pressure transmitter calibrated for $0\\text{ to }{{Emax:1}}\\text{ bar}$ feeds a 12-bit analog input card (raw integer range $0\\text{ to }4095$) currently reading $N_{\\text{raw}} = {{Nraw}}$.",
+          "parts": [
+            {
+              "ask": "Find the best-case and worst-case discrete I/O response latencies in ms.",
+              "hint": "$t_{\\text{best}} = T_{\\text{scan}} + t_{\\text{in}} + t_{\\text{out}}$ and $t_{\\text{worst}} = 2T_{\\text{scan}} + t_{\\text{in}} + t_{\\text{out}}$.",
+              "work": "$t_{\\text{best}} = {{Tscan:1}} + {{tin:1}} + {{tout:1}} = {{t_best:1}}\\text{ ms}$; $t_{\\text{worst}} = 2({{Tscan:1}}) + {{tin:1}} + {{tout:1}} = {{t_worst:1}}\\text{ ms}$.",
+              "answers": [
+                {
+                  "label": "t_best",
+                  "value": "t_best",
+                  "unit": "ms",
+                  "dp": 1
+                },
+                {
+                  "label": "t_worst",
+                  "value": "t_worst",
+                  "unit": "ms",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the maximum guaranteed detectable frequency $f_{\\max,\\text{PLC}}$ (Hz) for a $50\\%$ duty-cycle proximity sensor on a standard discrete input.",
+              "hint": "$f_{\\max,\\text{PLC}} = 1 / [2(T_{\\text{scan}} + t_{\\text{in}})]$, converting ms to s.",
+              "work": "$f_{\\max,\\text{PLC}} = 1000 / [2({{Tscan:1}} + {{tin:1}})] = {{fmax_PLC:2}}\\text{ Hz}$.",
+              "answers": [
+                {
+                  "label": "f_max,PLC",
+                  "value": "fmax_PLC",
+                  "unit": "Hz",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the analog loop current $I_{\\text{loop}}$ (mA) and measured pipeline pressure $P$ (bar).",
+              "hint": "Span fraction $f = N_{\\text{raw}}/4095$; $I = 4 + 16 f$ and $P = E_{\\max} f$.",
+              "work": "$f = {{Nraw}}/4095 = {{frac:4}}$; $I_{\\text{loop}} = 4 + 16({{frac:4}}) = {{I_mA:2}}\\text{ mA}$; $P = {{Emax:1}}({{frac:4}}) = {{P_bar:2}}\\text{ bar}$.",
+              "answers": [
+                {
+                  "label": "I_loop",
+                  "value": "I_mA",
+                  "unit": "mA",
+                  "dp": 2
+                },
+                {
+                  "label": "P",
+                  "value": "P_bar",
+                  "unit": "bar",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DLP6",
+          "type": "numeric",
+          "vars": {
+            "v": {
+              "min": 0.25,
+              "max": 0.7,
+              "step": 0.05
+            },
+            "s": {
+              "min": 0.15,
+              "max": 0.35,
+              "step": 0.05
+            },
+            "N_bot": {
+              "pick": [
+                6,
+                8,
+                10,
+                12,
+                16,
+                20,
+                24
+              ]
+            },
+            "t_settle": {
+              "min": 0.3,
+              "max": 1.0,
+              "step": 0.1
+            },
+            "t_push": {
+              "min": 1.0,
+              "max": 2.5,
+              "step": 0.25
+            },
+            "tb_ms": {
+              "pick": [
+                10,
+                100
+              ]
+            }
+          },
+          "calc": {
+            "PRE_TON": "t_settle / (tb_ms / 1000)",
+            "PRE_TOF": "t_push / (tb_ms / 1000)",
+            "r_bot": "v / s",
+            "t_fill": "N_bot / r_bot",
+            "t_cycle": "t_fill + t_settle + t_push",
+            "rate_hr": "3600 / t_cycle"
+          },
+          "ensure": [
+            "abs(PRE_TON - round(PRE_TON, 0)) < 0.0001",
+            "abs(PRE_TOF - round(PRE_TOF, 0)) < 0.0001",
+            "t_cycle >= 4.0",
+            "t_cycle <= 25.0"
+          ],
+          "stem": "A bottling conveyor runs at $v = {{v:2}}\\text{ m/s}$ carrying bottles spaced $s = {{s:2}}\\text{ m}$ center-to-center past a photoelectric sensor. A PLC `CTU` counter counts ${{N_bot}}$ bottles per carton. Once full, the belt stops, a `TON` timer (${{tb_ms}}\\text{ ms}$ time base) waits $t_{\\text{settle}} = {{t_settle:2}}\\text{ s}$, and a `TOF` timer (${{tb_ms}}\\text{ ms}$ time base) holds a pneumatic pusher extended for $t_{\\text{push}} = {{t_push:2}}\\text{ s}$ before restarting the belt.",
+          "parts": [
+            {
+              "ask": "Find the required integer preset values `PRE` for the settling `TON` timer and pusher `TOF` timer.",
+              "hint": "$\\text{PRE} = t_{\\text{delay}} / \\text{Time base}$ (with time base in seconds).",
+              "work": "$\\text{PRE}_{\\text{TON}} = {{t_settle:2}} / ({{tb_ms}}\\times 10^{-3}) = {{PRE_TON:0}}$; $\\text{PRE}_{\\text{TOF}} = {{t_push:2}} / ({{tb_ms}}\\times 10^{-3}) = {{PRE_TOF:0}}$.",
+              "answers": [
+                {
+                  "label": "PRE_TON",
+                  "value": "PRE_TON",
+                  "unit": "ticks",
+                  "dp": 0
+                },
+                {
+                  "label": "PRE_TOF",
+                  "value": "PRE_TOF",
+                  "unit": "ticks",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Find the total cycle time per carton $t_{\\text{cycle}}$ (s) and hourly throughput (cartons/h).",
+              "hint": "$t_{\\text{fill}} = N_{\\text{bottles}} / (v/s)$, $t_{\\text{cycle}} = t_{\\text{fill}} + t_{\\text{settle}} + t_{\\text{push}}$, and $\\text{Throughput} = 3600 / t_{\\text{cycle}}$.",
+              "work": "$r_{\\text{bottle}} = {{v:2}}/{{s:2}} = {{r_bot:2}}\\text{ bottles/s}$, $t_{\\text{fill}} = {{N_bot}}/{{r_bot:2}} = {{t_fill:2}}\\text{ s}$, $t_{\\text{cycle}} = {{t_fill:2}} + {{t_settle:2}} + {{t_push:2}} = {{t_cycle:2}}\\text{ s}$, $\\text{Throughput} = 3600/{{t_cycle:2}} = {{rate_hr:1}}\\text{ cartons/h}$.",
+              "answers": [
+                {
+                  "label": "t_cycle",
+                  "value": "t_cycle",
+                  "unit": "s",
+                  "dp": 2
+                },
+                {
+                  "label": "Throughput",
+                  "value": "rate_hr",
+                  "unit": "cartons/h",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DLP7",
+          "type": "numeric",
+          "vars": {
+            "Nslaves": {
+              "min": 6,
+              "max": 20,
+              "step": 2
+            },
+            "Baud": {
+              "pick": [
+                9600,
+                19200,
+                38400,
+                57600
+              ]
+            },
+            "Nreq": {
+              "pick": [
+                8,
+                10,
+                12
+              ]
+            },
+            "Nresp": {
+              "min": 9,
+              "max": 21,
+              "step": 2
+            },
+            "tturn_ms": {
+              "min": 5.0,
+              "max": 15.0,
+              "step": 1.0
+            }
+          },
+          "calc": {
+            "tchar_ms": "(11 / Baud) * 1000",
+            "t35_ms": "3.5 * tchar_ms",
+            "tslave_ms": "(Nreq + Nresp) * tchar_ms + tturn_ms + t35_ms",
+            "Tpoll_ms": "Nslaves * tslave_ms",
+            "fpoll_Hz": "1000 / Tpoll_ms"
+          },
+          "ensure": [
+            "Tpoll_ms >= 80",
+            "Tpoll_ms <= 900"
+          ],
+          "stem": "A central PLC polls $N_{\\text{slaves}} = {{Nslaves}}$ VFDs over a 2-wire half-duplex RS-485 Modbus RTU bus at ${{Baud}}\\text{ bps}$ using standard 11-bit framing (8E1). Each poll consists of an ${{Nreq}}$-byte master request, a $t_{\\text{turn}} = {{tturn_ms:1}}\\text{ ms}$ slave turnaround delay, a ${{Nresp}}$-byte slave response, and a mandatory $3.5$-character silent gap $t_{3.5}$.",
+          "parts": [
+            {
+              "ask": "Find the total transaction time per VFD $t_{\\text{slave}}$ (ms), including the $3.5$-character silent gap.",
+              "hint": "Compute $t_{\\text{char}} = (11 / \\text{Baud}) \\times 1000\\text{ ms}$, $t_{3.5} = 3.5\\,t_{\\text{char}}$, then $t_{\\text{slave}} = (N_{\\text{req}} + N_{\\text{resp}})t_{\\text{char}} + t_{\\text{turn}} + t_{3.5}$.",
+              "work": "$t_{\\text{char}} = (11/{{Baud}})\\times 1000 = {{tchar_ms:4}}\\text{ ms}$, $t_{3.5} = 3.5({{tchar_ms:4}}) = {{t35_ms:3}}\\text{ ms}$, so $t_{\\text{slave}} = ({{Nreq}} + {{Nresp}})({{tchar_ms:4}}) + {{tturn_ms:1}} + {{t35_ms:3}} = {{tslave_ms:2}}\\text{ ms}$.",
+              "answers": [
+                {
+                  "label": "t_slave",
+                  "value": "tslave_ms",
+                  "unit": "ms",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the full ${{Nslaves}}$-drive polling period $T_{\\text{poll}}$ (ms) and refresh frequency $f_{\\text{poll}}$ (Hz).",
+              "hint": "$T_{\\text{poll}} = N_{\\text{slaves}} t_{\\text{slave}}$ and $f_{\\text{poll}} = 1000 / T_{\\text{poll}}[\\text{ms}]$.",
+              "work": "$T_{\\text{poll}} = {{Nslaves}} \\times {{tslave_ms:2}} = {{Tpoll_ms:2}}\\text{ ms}$; $f_{\\text{poll}} = 1000 / {{Tpoll_ms:2}} = {{fpoll_Hz:2}}\\text{ Hz}$.",
+              "answers": [
+                {
+                  "label": "T_poll",
+                  "value": "Tpoll_ms",
+                  "unit": "ms",
+                  "dp": 2
+                },
+                {
+                  "label": "f_poll",
+                  "value": "fpoll_Hz",
+                  "unit": "Hz",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "DLT1",
+          "type": "recall",
+          "ask": "Noise margin ($NM_H$, $NM_L$)",
+          "reveal": "The voltage gap between what a driving logic gate guarantees ($V_{OH}, V_{OL}$) and what the receiving gate requires ($V_{IH}, V_{IL}$). Transients smaller than the noise margin are rejected without corrupting the logic bit."
+        },
+        {
+          "id": "DLT2",
+          "type": "recall",
+          "ask": "Gray code (unit-distance code)",
+          "reveal": "A reflected binary code in which any two consecutive numerical values differ in exactly one bit. Used on optical absolute rotary encoders to prevent multi-bit misalignment glitches."
+        },
+        {
+          "id": "DLT3",
+          "type": "recall",
+          "ask": "Universal logic gates",
+          "reveal": "NAND and NOR gates, so named because any Boolean logic function can be constructed using only NAND gates or only NOR gates."
+        },
+        {
+          "id": "DLT4",
+          "type": "recall",
+          "ask": "Latch vs. flip-flop",
+          "reveal": "A latch is level-sensitive (transparent whenever its enable is active, used in SR NAND switch debouncing), whereas a flip-flop is edge-triggered and samples its input only on a rising or falling clock edge."
+        },
+        {
+          "id": "DLT5",
+          "type": "recall",
+          "ask": "Metastability",
+          "reveal": "An indeterminate output voltage halfway between logic 0 and logic 1 caused by violating a flip-flop's setup time ($t_{su}$) or hold time ($t_h$) window."
+        },
+        {
+          "id": "DLT6",
+          "type": "recall",
+          "ask": "Moore vs. Mealy finite state machine (FSM)",
+          "reveal": "A Moore machine's outputs depend solely on its current state (glitch-free and preferred for industrial actuators); a Mealy machine's outputs depend on both current state and present inputs."
+        },
+        {
+          "id": "DLT7",
+          "type": "recall",
+          "ask": "Harvard vs. Von Neumann microcontroller architecture",
+          "reveal": "Harvard architecture uses separate physical buses for instructions (Flash) and data (SRAM) for simultaneous fetch and execution; Von Neumann shares a single bus for both."
+        },
+        {
+          "id": "DLT8",
+          "type": "recall",
+          "ask": "Priority inversion and priority inheritance (RTOS)",
+          "reveal": "Priority inversion happens when a high-priority task blocks on a mutex held by a low-priority task that is preempted by a medium-priority task. Priority inheritance fixes it by temporarily boosting the low-priority holder to the high-priority level."
+        },
+        {
+          "id": "DLT9",
+          "type": "recall",
+          "ask": "Integrator windup and conditional clamping",
+          "reveal": "Integrator windup is runaway growth of the PID integral accumulator $I[k]$ while the actuator is saturated, causing large overshoot. Conditional clamping freezes $I[k]$ whenever the output saturates in the same direction as the error."
+        },
+        {
+          "id": "DLT10",
+          "type": "recall",
+          "ask": "PLC four-stage deterministic scan cycle",
+          "reveal": "The repeating loop of Input Scan (latching terminals into the Input Image Table), Program Scan (top-to-bottom rung evaluation), Output Scan (updating physical outputs), and Housekeeping (communications and watchdog)."
+        },
+        {
+          "id": "DLT11",
+          "type": "recall",
+          "ask": "IEC 61131-3 PLC programming languages",
+          "reveal": "Five standardized languages: Ladder Diagram (LD), Function Block Diagram (FBD), Structured Text (ST), Sequential Function Chart (SFC), and deprecated Instruction List (IL)."
+        },
+        {
+          "id": "DLT12",
+          "type": "recall",
+          "ask": "ISA-95 automation pyramid and OPC UA",
+          "reveal": "The five-level factory hierarchy: L0 field devices, L1 control (MCU/PLC), L2 HMI/SCADA, L3 MES, and L4 ERP. OPC UA is the vendor-neutral encrypted protocol bridging OT and IT across a firewalled DMZ."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "DLC1",
+          "type": "recall",
+          "ask": "Why do optical absolute rotary encoders etch Gray code rather than natural binary onto their disks?",
+          "reveal": "In natural binary, transitions like $7$ (`0111`) to $8$ (`1000`) flip multiple bits simultaneously, so slight sensor skew creates large false angle jumps (such as `1111` or `0000`). In Gray code, adjacent sectors differ by only one bit, limiting skew error to the old or new adjacent sector."
+        },
+        {
+          "id": "DLC2",
+          "type": "recall",
+          "ask": "A synchronous flip-flop pipeline fails a hold-time check by $0.8\\text{ ns}$. Will cutting the clock frequency in half fix it?",
+          "reveal": "No. The hold inequality ($t_{cq,\\min} + t_{\\text{comb,min}} \\ge t_h + t_{\\text{skew}}$) does not contain $T_{\\text{clk}}$. Slowing the clock fixes setup violations, whereas hold violations require adding delay on the fast data path or reducing clock skew."
+        },
+        {
+          "id": "DLC3",
+          "type": "recall",
+          "ask": "If you quadruple an MCU timer's PWM frequency while keeping the timer clock fixed, how many bits of PWM duty-cycle resolution do you lose?",
+          "reveal": "Exactly $2\\text{ bits}$. Quadrupling $f_{\\text{PWM}}$ divides $(ARR + 1)$ by $4$, and $\\log_2(1/4) = -2\\text{ bits}$."
+        },
+        {
+          "id": "DLC4",
+          "type": "recall",
+          "ask": "Why should firmware never kick (reset) a hardware watchdog timer inside a periodic timer ISR?",
+          "reveal": "If the main supervisory loop deadlocks while timer interrupts remain enabled, the ISR keeps kicking the watchdog indefinitely and masks a completely frozen machine."
+        },
+        {
+          "id": "DLC5",
+          "type": "recall",
+          "ask": "Why does a physically Normally Closed (NC) Stop pushbutton require an `XIC` (`-| |-`) instruction instead of `XIO` in PLC ladder logic?",
+          "reveal": "At rest, the unbroken NC circuit delivers $24\\text{ V}$ (logic `1`) to the PLC input, so `XIC` evaluates TRUE and permits running. Pressing Stop or breaking a wire drops the input to `0`, turning `XIC` FALSE and stopping the machine fail-safely."
+        },
+        {
+          "id": "DLC6",
+          "type": "recall",
+          "ask": "What happens in a PLC program if two separate `OTE` coils in different rungs address the exact same physical output?",
+          "reveal": "Double-coil syndrome: because the PLC evaluates rungs top-to-bottom and writes the Output Image Table only during the Output Scan, the last rung always overwrites the earlier rung, making the earlier rung ineffective."
+        },
+        {
+          "id": "DLC7",
+          "type": "recall",
+          "ask": "A $4\\text{--}20\\text{ mA}$ level transmitter calibrated for $0\\text{--}10\\text{ m}$ reads $0.0\\text{ mA}$ on a PLC analog card. Does that mean the tank is empty?",
+          "reveal": "No. An empty tank ($0\\text{ m}$) outputs the live-zero baseline of $4.0\\text{ mA}$. A reading of $0.0\\text{ mA}$ (below $3.5\\text{ mA}$) signals a broken wire, blown loop fuse, or dead transmitter."
+        },
+        {
+          "id": "DLC8",
+          "type": "recall",
+          "ask": "Why does RS-485 run up to $1200\\text{ m}$ across a noisy factory floor where RS-232 fails past $15\\text{ m}$, and where must $120\\ \\Omega$ resistors be installed?",
+          "reveal": "RS-485 uses differential twisted-pair signaling ($V_{D+} - V_{D-}$) that cancels common-mode EMI and ground-potential differences, whereas RS-232 is single-ended. Install $120\\ \\Omega$ termination resistors at the two physical trunk ends only; placing them at intermediate nodes overloads the drivers."
+        }
+      ]
+    }
+  ]
+}

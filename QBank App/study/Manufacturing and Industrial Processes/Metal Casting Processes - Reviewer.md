@@ -3,6 +3,7 @@ type: reviewer
 area: Machine Design, Materials and Shop Practice
 subject: Manufacturing and Industrial Processes
 topic: "Casting & foundry"
+drill: mfg-metal-casting-processes
 board-subject: MD
 tags:
   - manufacturing-and-industrial-processes

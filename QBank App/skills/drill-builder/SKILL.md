@@ -107,8 +107,9 @@ If generating multiple drills in one session, use one uniquely named `<id>.drill
 
 ## 4. Allowed Expression Language (for `calc` and `ensure`)
 
-Use **only** the expressions supported by `QBank App/web/js/drill.js`:
-- Operators: `+ - * / ^ ( )` (and comparisons `< <= > >= == != && ||` in `ensure`).
+Use **only** the expressions supported by `QBank App/web/js/drill.js` and all installed Android APKs:
+- Operators: `+ - * / ^ ( )` (and comparisons `< <= > >=` in `ensure`).
+- In `ensure`, write each condition as its own separate string in the `ensure` array (avoid `&&`). Write inequality `a != b` as `abs(a - b) > 1e-9`, equality `a == b` as `abs(a - b) < 1e-9`, and `A || B` as `max(A, B) > 0` so drills run on older installed Android APKs without needing an engine update.
 - Constants: `pi`.
 - Functions: `sqrt`, `ln`, `log`, `exp`, `abs`, `min`, `max`, `round(x, dp)`, `sin`, `cos`, `tan` (radians), `sind`, `cosd`, `tand` (degrees), `asin`, `acos`, `atan`.
 - **Forbidden:** Python-only syntax like `**`, `math.sqrt`, `math.pi`, `and`/`or`, ternary expressions, lists, or string methods.

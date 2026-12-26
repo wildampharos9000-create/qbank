@@ -1,0 +1,913 @@
+{
+  "id": "ctrl-control-systems",
+  "title": "Control systems",
+  "lesson": "Control systems",
+  "subject": "Instrumentation and Control",
+  "reviewer": "Control systems - Reviewer",
+  "solvingGuide": "## Spot it\n- Transmitter span $[PV_{\\min}, PV_{\\max}]$ with mA or psig -> live-zero linear scaling ($4\\text{ to }20\\text{ mA}$ or $3\\text{ to }15\\text{ psig}$).\n- RLC circuit, mass-spring-damper, hydraulic tank, or DC servomotor -> $s$-domain transfer function $G(s) = C(s)/R(s)$.\n- Nested feedback loops, disturbance $D(s)$, or signal-flow graph -> block-diagram reduction or Mason's Gain Formula.\n- First-order lag $K/(\\tau s + 1)$ or canonical second-order $T(s)$ -> $\\tau, t_r, t_s$ or $\\omega_n, \\zeta, \\omega_d, t_p, \\%OS$, and reverse design.\n- Unity-feedback $G(s)$ with step, ramp, or parabolic input -> System Type $N$, $K_p/K_v/K_a$, $e_{ss}$, and sensitivities $S_G^T, S_H^T$.\n- Characteristic polynomial or P/PI/PID offset question -> coefficient sign screen, $PB = 100\\%/K_p$, and Type 0 vs. Type 1 error.\n\n## 3-Minute Steps\n1. **Signal scaling:** Compute fractional span $f = (I - 4)/16$ (or $(P - 3)/12$), then $PV = PV_{\\min} + f(PV_{\\max} - PV_{\\min})$.\n2. **Block reduction & Mason:** Reduce innermost loops first using $G/(1 \\pm GH)$ ($+$ negative, $-$ positive feedback). For disturbance $D(s)$, set $R(s) = 0$ and keep the same loop denominator. For crossing loops, use $T = (1/\\Delta)\\sum P_k \\Delta_k$.\n3. **First-order step:** Normalize the denominator to $(\\tau s + 1)$ to read $\\tau$ and $K$; use $c(t) = c_0 + \\Delta c_{ss}(1 - e^{-t/\\tau})$, $t_r = \\tau\\ln 9 \\approx 2.2\\tau$, $t_s(5\\%) \\approx 3\\tau$, $t_s(2\\%) \\approx 4\\tau$.\n4. **Second-order specs:** Make the $s^2$ coefficient $1$; read $\\omega_n = \\sqrt{a_0}$, $\\sigma = a_1/2$, $\\zeta = \\sigma/\\omega_n$, $\\omega_d = \\omega_n\\sqrt{1-\\zeta^2}$. Compute $t_p = \\pi/\\omega_d$, $\\%OS = 100 e^{-\\pi\\zeta/\\sqrt{1-\\zeta^2}}$, $t_r = (\\pi - \\cos^{-1}\\zeta)/\\omega_d$, $t_s(2\\%) = 4/\\sigma$. For reverse design, get $\\zeta$ from $\\%OS$ first, then $\\sigma = 4/t_s$ and $\\omega_n = \\sigma/\\zeta$.\n5. **Steady-state error & sensitivity:** Verify closed-loop stability first, count integrators $N$ in open-loop $G(s)$, evaluate $K_p, K_v, K_a$, and scale by amplitude $A$. Use $S_G^T = 1/(1 + GH)$ and $S_H^T = -GH/(1 + GH)$.\n6. **Stability & PID:** Screen for missing or negative polynomial coefficients (necessary and sufficient for $n = 2$, necessary only for $n \\ge 3$). Use $PB = 100\\%/K_p$; I action removes Type 0 step offset and D action damps overshoot.\n\n## Traps\n- Never divide a $4\\text{ to }20\\text{ mA}$ signal by $20$ (span is $16\\text{ mA}$); $12\\text{ mA}$ and $9\\text{ psig}$ are always $50\\%$.\n- Never read $\\tau$ from $b/(a_1 s + a_0)$ before dividing by $a_0$ so the constant term is $1$.\n- Use radians (not degrees) for $\\beta = \\cos^{-1}(\\zeta)$ in $t_r = (\\pi - \\beta)/\\omega_d$.\n- Parabolic input $r(t) = A t^2$ equals $\\frac{1}{2}(2A)t^2$, so the amplitude for $e_{ss} = A_{\\text{std}}/K_a$ is $2A$, not $A$.\n- Never apply the Final Value Theorem to an unstable loop, and never apply $K_p, K_v, K_a$ directly when $H(s) \\ne 1$.\n\n## Sanity check\n- First-order step hits $63.2\\%$ at $t = \\tau$ and never overshoots ($0\\%$).\n- Second-order benchmarks: $\\zeta = 0.5 \\Rightarrow \\%OS = 16.3\\%$; $\\zeta = 0.707 \\Rightarrow \\%OS = 4.32\\%$; $\\zeta \\ge 1 \\Rightarrow \\%OS = 0\\%$.\n- High loop gain $|GH| \\gg 1$ makes $|S_G^T| \\ll 1$ (rejects plant drift) while $S_H^T \\approx -1$ (passes sensor drift).",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "CSF1",
+          "type": "recall",
+          "ask": "Linear scaling formulas for $4\\text{ to }20\\text{ mA}$ electronic and $3\\text{ to }15\\text{ psig}$ pneumatic transmitters over process span $[PV_{\\min}, PV_{\\max}]$",
+          "reveal": "$$I = 4 + 16\\left(\\frac{PV - PV_{\\min}}{PV_{\\max} - PV_{\\min}}\\right)\\text{ (mA)}, \\qquad P = 3 + 12\\left(\\frac{PV - PV_{\\min}}{PV_{\\max} - PV_{\\min}}\\right)\\text{ (psig)}$$ with $12\\text{ mA}$ and $9\\text{ psig}$ at $50\\%$ of span."
+        },
+        {
+          "id": "CSF2",
+          "type": "recall",
+          "ask": "Laplace ($s$-domain) electrical impedances $Z_R, Z_L, Z_C$ and the capacitor-output transfer function $V_C(s)/V_i(s)$ of a series $RLC$ circuit",
+          "reveal": "$$Z_R(s) = R, \\quad Z_L(s) = sL, \\quad Z_C(s) = \\frac{1}{sC}, \\qquad \\frac{V_C(s)}{V_i(s)} = \\frac{1}{LC s^2 + RC s + 1} = \\frac{1/(LC)}{s^2 + (R/L)s + 1/(LC)}$$"
+        },
+        {
+          "id": "CSF3",
+          "type": "recall",
+          "ask": "Transfer function $H(s)/Q_i(s)$, static gain $K$, and time constant $\\tau$ of a first-order liquid-level hydraulic tank (area $A$, linear valve resistance $R_h$) and a lumped thermal system ($R_t, C_t$)",
+          "reveal": "$$\\frac{H(s)}{Q_i(s)} = \\frac{R_h}{R_h A s + 1} = \\frac{K}{\\tau s + 1}, \\qquad K = R_h, \\quad \\tau = R_h A$$ For a lumped thermal lag, $\\tau_t = R_t C_t = \\dfrac{m c_p}{h_c A_s}$."
+        },
+        {
+          "id": "CSF4",
+          "type": "recall",
+          "ask": "Speed transfer function $\\Omega(s)/E_a(s)$, motor gain $K_m$, and mechanical time constant $\\tau_m$ of an armature-controlled DC servomotor with negligible inductance ($L_a \\approx 0$)",
+          "reveal": "$$\\frac{\\Omega(s)}{E_a(s)} = \\frac{K_t}{R_a J s + R_a B + K_t K_b} = \\frac{K_m}{\\tau_m s + 1}, \\qquad K_m = \\frac{K_t}{R_a B + K_t K_b}, \\quad \\tau_m = \\frac{R_a J}{R_a B + K_t K_b}$$ with $K_t\\ (\\text{N}\\cdot\\text{m/A}) = K_b\\ (\\text{V}\\cdot\\text{s/rad})$ in SI units."
+        },
+        {
+          "id": "CSF5",
+          "type": "recall",
+          "ask": "Canonical closed-loop transfer function $T(s) = C(s)/R(s)$ for negative feedback and positive feedback",
+          "reveal": "$$T(s) = \\frac{G(s)}{1 + G(s)H(s)} \\text{ (negative feedback)}, \\qquad T(s) = \\frac{G(s)}{1 - G(s)H(s)} \\text{ (positive feedback)}$$ The closed-loop characteristic equation is $1 \\pm G(s)H(s) = 0$."
+        },
+        {
+          "id": "CSF6",
+          "type": "recall",
+          "ask": "Mason's Gain Formula for a signal-flow graph, including the graph determinant $\\Delta$ and path cofactor $\\Delta_k$",
+          "reveal": "$$T = \\frac{1}{\\Delta}\\sum_{k=1}^{N} P_k \\Delta_k, \\qquad \\Delta = 1 - \\sum L_i + \\sum L_i L_j - \\sum L_i L_j L_k + \\dots$$ where $L_i L_j$ sums products of nontouching loop pairs and $\\Delta_k$ drops every loop term touching forward path $P_k$."
+        },
+        {
+          "id": "CSF7",
+          "type": "recall",
+          "ask": "First-order step response $c(t)$ for $G(s) = K/(\\tau s + 1)$ and its $10\\%\\text{ to }90\\%$ rise time $t_r$ and $\\pm 5\\%$ / $\\pm 2\\%$ settling times",
+          "reveal": "$$c(t) = K\\left(1 - e^{-t/\\tau}\\right), \\qquad t_r = \\tau\\ln 9 \\approx 2.2\\tau, \\qquad t_s(5\\%) = \\tau\\ln 20 \\approx 3\\tau, \\qquad t_s(2\\%) = \\tau\\ln 50 \\approx 3.91\\tau \\approx 4\\tau$$ At $t = \\tau$, $c(\\tau) = 0.632K$."
+        },
+        {
+          "id": "CSF8",
+          "type": "recall",
+          "ask": "Canonical second-order transfer function $T(s)$, attenuation $\\sigma$, damped natural frequency $\\omega_d$, and underdamped pole locations",
+          "reveal": "$$T(s) = \\frac{\\omega_n^2}{s^2 + 2\\zeta\\omega_n s + \\omega_n^2}, \\qquad \\sigma = \\zeta\\omega_n, \\quad \\omega_d = \\omega_n\\sqrt{1 - \\zeta^2}, \\quad s_{1,2} = -\\sigma \\pm j\\omega_d$$"
+        },
+        {
+          "id": "CSF9",
+          "type": "recall",
+          "ask": "Peak time $t_p$, $0\\%\\text{ to }100\\%$ rise time $t_r$, and $\\pm 2\\%$ / $\\pm 5\\%$ settling times for an underdamped canonical second-order system",
+          "reveal": "$$t_p = \\frac{\\pi}{\\omega_d}, \\qquad t_r = \\frac{\\pi - \\beta}{\\omega_d}\\ (\\beta = \\cos^{-1}\\zeta\\text{ in rad}), \\qquad t_s(2\\%) \\approx \\frac{4}{\\zeta\\omega_n}, \\qquad t_s(5\\%) \\approx \\frac{3}{\\zeta\\omega_n}$$"
+        },
+        {
+          "id": "CSF10",
+          "type": "recall",
+          "ask": "Percent overshoot $\\%OS$ in terms of $\\zeta$ and the inverse formula for $\\zeta$ from $\\%OS$",
+          "reveal": "$$\\%OS = 100\\exp\\left(-\\frac{\\pi\\zeta}{\\sqrt{1 - \\zeta^2}}\\right), \\qquad \\zeta = \\frac{-\\ln(\\%OS/100)}{\\sqrt{\\pi^2 + [\\ln(\\%OS/100)]^2}}$$"
+        },
+        {
+          "id": "CSF11",
+          "type": "recall",
+          "ask": "Static error constants ($K_p, K_v, K_a$) and steady-state error formulas for step $A u(t)$, ramp $A t$, and parabolic $\\frac{1}{2}A t^2$ inputs (stable unity feedback)",
+          "reveal": "$$K_p = \\lim_{s\\to 0} G(s), \\quad K_v = \\lim_{s\\to 0} sG(s), \\quad K_a = \\lim_{s\\to 0} s^2 G(s)$$ $$e_{ss,\\text{step}} = \\frac{A}{1 + K_p}, \\qquad e_{ss,\\text{ramp}} = \\frac{A}{K_v}, \\qquad e_{ss,\\text{para}} = \\frac{A}{K_a}$$"
+        },
+        {
+          "id": "CSF12",
+          "type": "recall",
+          "ask": "Closed-loop sensitivities $S_G^T$ and $S_H^T$, PID controller transfer function $G_{\\text{PID}}(s)$, and proportional band $PB$",
+          "reveal": "$$S_G^T = \\frac{1}{1 + GH}, \\qquad S_H^T = -\\frac{GH}{1 + GH}$$ $$G_{\\text{PID}}(s) = K_p + \\frac{K_i}{s} + K_d s = K_p\\left(1 + \\frac{1}{T_i s} + T_d s\\right), \\qquad PB = \\frac{100\\%}{K_p}$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "CSP1",
+          "type": "numeric",
+          "vars": {
+            "m": {
+              "min": 1.0,
+              "max": 6.0,
+              "step": 0.5
+            },
+            "b": {
+              "min": 2.0,
+              "max": 12.0,
+              "step": 1.0
+            },
+            "k": {
+              "min": 8.0,
+              "max": 60.0,
+              "step": 2.0
+            }
+          },
+          "calc": {
+            "G0": "1 / k",
+            "wn": "sqrt(k / m)",
+            "zeta": "b / (2 * sqrt(k * m))",
+            "sigma_p": "-zeta * wn",
+            "wd": "wn * sqrt(1 - zeta^2)"
+          },
+          "ensure": [
+            "zeta > 0.15",
+            "zeta < 0.85",
+            "wn >= 1.5",
+            "wn <= 8.0"
+          ],
+          "stem": "A translational mass-spring-damper system has mass $m = {{m:1}}\\text{ kg}$, viscous damping coefficient $b = {{b:1}}\\text{ N}\\cdot\\text{s/m}$, and spring stiffness $k = {{k:1}}\\text{ N/m}$, with zero initial conditions and transfer function $G(s) = X(s)/F(s) = 1/(m s^2 + b s + k)$.",
+          "parts": [
+            {
+              "ask": "Find the DC gain $G(0)$ in $\\text{m/N}$ and the undamped natural frequency $\\omega_n$ in $\\text{rad/s}$.",
+              "hint": "$G(0) = 1/k$ and $\\omega_n = \\sqrt{k/m}$.",
+              "work": "$G(0) = 1/{{k:1}} = {{G0:3}}\\text{ m/N}$; $\\omega_n = \\sqrt{ {{k:1}}/{{m:1}} } = {{wn:3}}\\text{ rad/s}$.",
+              "answers": [
+                {
+                  "label": "G(0)",
+                  "value": "G0",
+                  "unit": "m/N",
+                  "dp": 3
+                },
+                {
+                  "label": "w_n",
+                  "value": "wn",
+                  "unit": "rad/s",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the damping ratio $\\zeta$, the real part $\\sigma_p$ of the closed-loop poles in $\\text{rad/s}$, and the damped natural frequency $\\omega_d$ in $\\text{rad/s}$.",
+              "hint": "$\\zeta = b/(2\\sqrt{km})$, $\\sigma_p = -\\zeta\\omega_n = -b/(2m)$, and $\\omega_d = \\omega_n\\sqrt{1 - \\zeta^2}$.",
+              "work": "$\\zeta = {{b:1}}/(2\\sqrt{({{k:1}})({{m:1}})}) = {{zeta:3}}$; $\\sigma_p = -({{zeta:3}})({{wn:3}}) = {{sigma_p:3}}\\text{ rad/s}$; $\\omega_d = ({{wn:3}})\\sqrt{1 - {{zeta:3}}^2} = {{wd:3}}\\text{ rad/s}$.",
+              "answers": [
+                {
+                  "label": "zeta",
+                  "value": "zeta",
+                  "unit": "",
+                  "dp": 3
+                },
+                {
+                  "label": "Re(p)",
+                  "value": "sigma_p",
+                  "unit": "rad/s",
+                  "dp": 3,
+                  "neg": true
+                },
+                {
+                  "label": "w_d",
+                  "value": "wd",
+                  "unit": "rad/s",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CSP2",
+          "type": "numeric",
+          "vars": {
+            "Ra": {
+              "min": 1.0,
+              "max": 4.0,
+              "step": 0.5
+            },
+            "Kt": {
+              "min": 0.3,
+              "max": 0.9,
+              "step": 0.1
+            },
+            "J": {
+              "min": 0.01,
+              "max": 0.05,
+              "step": 0.005
+            },
+            "B": {
+              "min": 0.02,
+              "max": 0.1,
+              "step": 0.01
+            },
+            "Ea": {
+              "pick": [
+                12,
+                18,
+                24,
+                36,
+                48
+              ]
+            }
+          },
+          "calc": {
+            "denom": "Ra * B + Kt * Kt",
+            "Km": "Kt / denom",
+            "taum": "(Ra * J) / denom",
+            "wss": "Km * Ea",
+            "Nss": "wss * 60 / (2 * pi)"
+          },
+          "ensure": [
+            "taum >= 0.02",
+            "taum <= 0.80",
+            "Nss >= 100",
+            "Nss <= 1500"
+          ],
+          "stem": "An armature-controlled DC servomotor has negligible armature inductance ($L_a \\approx 0$), armature resistance $R_a = {{Ra:1}}\\ \\Omega$, torque and back-emf constants $K_t = {{Kt:1}}\\text{ N}\\cdot\\text{m/A}$ ($K_b = {{Kt:1}}\\text{ V}\\cdot\\text{s/rad}$), rotor inertia $J = {{J:3}}\\text{ kg}\\cdot\\text{m}^2$, and viscous friction $B = {{B:2}}\\text{ N}\\cdot\\text{m}\\cdot\\text{s/rad}$. A step armature voltage $E_a = {{Ea}}\\text{ V}$ is applied with zero load torque.",
+          "parts": [
+            {
+              "ask": "Find the motor gain $K_m$ in $\\text{rad/(s}\\cdot\\text{V)}$ and the mechanical time constant $\\tau_m$ in $\\text{s}$.",
+              "hint": "$K_m = K_t / (R_a B + K_t K_b)$ and $\\tau_m = R_a J / (R_a B + K_t K_b)$.",
+              "work": "$R_a B + K_t K_b = ({{Ra:1}})({{B:2}}) + ({{Kt:1}})^2 = {{denom:4}}$; $K_m = {{Kt:1}}/{{denom:4}} = {{Km:3}}\\text{ rad/(s}\\cdot\\text{V)}$; $\\tau_m = ({{Ra:1}})({{J:3}})/{{denom:4}} = {{taum:3}}\\text{ s}$.",
+              "answers": [
+                {
+                  "label": "K_m",
+                  "value": "Km",
+                  "unit": "rad/(s*V)",
+                  "dp": 3
+                },
+                {
+                  "label": "tau_m",
+                  "value": "taum",
+                  "unit": "s",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the steady-state shaft speed $\\omega_{ss}$ in $\\text{rad/s}$ and $N_{ss}$ in $\\text{rpm}$.",
+              "hint": "$\\omega_{ss} = K_m E_a$ and $N_{ss} = 60\\omega_{ss}/(2\\pi)$.",
+              "work": "$\\omega_{ss} = ({{Km:3}})({{Ea}}) = {{wss:2}}\\text{ rad/s}$; $N_{ss} = 60({{wss:2}})/(2\\pi) = {{Nss:1}}\\text{ rpm}$.",
+              "answers": [
+                {
+                  "label": "w_ss",
+                  "value": "wss",
+                  "unit": "rad/s",
+                  "dp": 2
+                },
+                {
+                  "label": "N_ss",
+                  "value": "Nss",
+                  "unit": "rpm",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CSP3",
+          "type": "numeric",
+          "vars": {
+            "G1": {
+              "min": 1.0,
+              "max": 5.0,
+              "step": 0.5
+            },
+            "G2": {
+              "min": 1.0,
+              "max": 5.0,
+              "step": 0.5
+            },
+            "G3": {
+              "min": 2.0,
+              "max": 6.0,
+              "step": 0.5
+            },
+            "G4": {
+              "min": 1.0,
+              "max": 8.0,
+              "step": 1.0
+            },
+            "H1": {
+              "pick": [
+                0.2,
+                0.25,
+                0.4,
+                0.5,
+                0.6
+              ]
+            },
+            "H2": {
+              "pick": [
+                0.15,
+                0.2,
+                0.25,
+                0.3,
+                0.5
+              ]
+            },
+            "H3": {
+              "pick": [
+                0.05,
+                0.1,
+                0.15,
+                0.2
+              ]
+            }
+          },
+          "calc": {
+            "P1": "G1 * G2 * G3",
+            "P2": "G4",
+            "L1": "-G1 * H1",
+            "L2": "-G3 * H2",
+            "L3": "-G1 * G2 * G3 * H3",
+            "Delta": "1 - (L1 + L2 + L3) + L1 * L2",
+            "Delta2": "1 - L2",
+            "T": "(P1 * 1 + P2 * Delta2) / Delta"
+          },
+          "ensure": [
+            "Delta > 1.5",
+            "Delta < 40",
+            "T > 0.5",
+            "T < 15"
+          ],
+          "stem": "A six-node signal-flow graph has two forward paths from input $x_1$ to output $x_6$: $P_1 = G_1 G_2 G_3$ (touching all three loops) and $P_2 = G_4$ (touching $L_1$ and $L_3$, but not $L_2$). The three negative feedback loops are $L_1 = -G_1 H_1$, $L_2 = -G_3 H_2$, and $L_3 = -G_1 G_2 G_3 H_3$, where $L_1$ and $L_2$ are the only nontouching loop pair. Given $G_1 = {{G1:1}}$, $G_2 = {{G2:1}}$, $G_3 = {{G3:1}}$, $G_4 = {{G4:1}}$, $H_1 = {{H1:2}}$, $H_2 = {{H2:2}}$, and $H_3 = {{H3:2}}$.",
+          "parts": [
+            {
+              "ask": "Find the graph determinant $\\Delta$ and the cofactor $\\Delta_2$ of path $P_2$.",
+              "hint": "$\\Delta = 1 - (L_1 + L_2 + L_3) + L_1 L_2$ and $\\Delta_2 = 1 - L_2$.",
+              "work": "$L_1 = {{L1:3}}$, $L_2 = {{L2:3}}$, $L_3 = {{L3:3}}$; $\\Delta = 1 - ({{L1:3}} + {{L2:3}} + {{L3:3}}) + ({{L1:3}})({{L2:3}}) = {{Delta:3}}$; $\\Delta_2 = 1 - ({{L2:3}}) = {{Delta2:3}}$.",
+              "answers": [
+                {
+                  "label": "Delta",
+                  "value": "Delta",
+                  "unit": "",
+                  "dp": 3
+                },
+                {
+                  "label": "Delta_2",
+                  "value": "Delta2",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Apply Mason's Gain Formula to find the overall transfer gain $T = x_6 / x_1$.",
+              "hint": "$T = (P_1 \\Delta_1 + P_2 \\Delta_2)/\\Delta$ with $\\Delta_1 = 1$.",
+              "work": "$P_1 = {{P1:2}}$, $P_2 = {{P2:1}}$; $T = [({{P1:2}})(1) + ({{P2:1}})({{Delta2:3}})] / {{Delta:3}} = {{T:3}}$.",
+              "answers": [
+                {
+                  "label": "T",
+                  "value": "T",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CSP4",
+          "type": "numeric",
+          "vars": {
+            "tau": {
+              "min": 4.0,
+              "max": 16.0,
+              "step": 1.0
+            },
+            "T0": {
+              "pick": [
+                20,
+                25,
+                30,
+                35
+              ]
+            },
+            "dT": {
+              "min": 120,
+              "max": 260,
+              "step": 20
+            },
+            "t1": {
+              "min": 6.0,
+              "max": 28.0,
+              "step": 2.0
+            },
+            "frac": {
+              "pick": [
+                0.75,
+                0.8,
+                0.85,
+                0.875,
+                0.9
+              ]
+            }
+          },
+          "calc": {
+            "Tf": "T0 + dT",
+            "Tt1": "T0 + dT * (1 - exp(-t1 / tau))",
+            "Ttarget": "T0 + frac * dT",
+            "treq": "-tau * ln(1 - frac)",
+            "tr": "tau * ln(9)",
+            "ts2": "-tau * ln(0.02)"
+          },
+          "ensure": [
+            "t1 >= 0.5 * tau",
+            "t1 <= 3.5 * tau",
+            "Ttarget < Tf"
+          ],
+          "stem": "A thermocouple inside a protective thermowell acts as a first-order lag with time constant $\\tau = {{tau:1}}\\text{ s}$. Initially at $T_0 = {{T0}}\\ ^\\circ\\text{C}$, it is suddenly plunged into a flue-gas duct at $T_f = {{Tf:0}}\\ ^\\circ\\text{C}$.",
+          "parts": [
+            {
+              "ask": "Find the indicated temperature $T({{t1:1}}\\text{ s})$ in $^\\circ\\text{C}$ and the time $t_{\\text{req}}$ in $\\text{s}$ required to reach ${{Ttarget:1}}\\ ^\\circ\\text{C}$.",
+              "hint": "$T(t) = T_0 + (T_f - T_0)(1 - e^{-t/\\tau})$ and $t_{\\text{req}} = -\\tau\\ln[1 - (T_{\\text{target}} - T_0)/(T_f - T_0)]$.",
+              "work": "$T({{t1:1}}) = {{T0}} + {{dT}}(1 - e^{-{{t1:1}}/{{tau:1}} }) = {{Tt1:1}}\\ ^\\circ\\text{C}$; $t_{\\text{req}} = -{{tau:1}}\\ln(1 - {{frac:3}}) = {{treq:2}}\\text{ s}$.",
+              "answers": [
+                {
+                  "label": "T(t_1)",
+                  "value": "Tt1",
+                  "unit": "degC",
+                  "dp": 1
+                },
+                {
+                  "label": "t_req",
+                  "value": "treq",
+                  "unit": "s",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the exact $10\\%\\text{ to }90\\%$ rise time $t_r$ and the exact $\\pm 2\\%$ settling time $t_s(2\\%)$ in $\\text{s}$.",
+              "hint": "$t_r = \\tau\\ln(9)$ and $t_s(2\\%) = -\\tau\\ln(0.02)$.",
+              "work": "$t_r = ({{tau:1}})\\ln(9) = {{tr:2}}\\text{ s}$; $t_s(2\\%) = -({{tau:1}})\\ln(0.02) = {{ts2:2}}\\text{ s}$.",
+              "answers": [
+                {
+                  "label": "t_r",
+                  "value": "tr",
+                  "unit": "s",
+                  "dp": 2
+                },
+                {
+                  "label": "t_s(2%)",
+                  "value": "ts2",
+                  "unit": "s",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CSP5",
+          "type": "numeric",
+          "vars": {
+            "wn": {
+              "min": 3.0,
+              "max": 12.0,
+              "step": 1.0
+            },
+            "a1": {
+              "min": 2.0,
+              "max": 14.0,
+              "step": 1.0
+            }
+          },
+          "calc": {
+            "a0": "wn^2",
+            "sigma": "a1 / 2",
+            "zeta": "sigma / wn",
+            "wd": "wn * sqrt(1 - zeta^2)",
+            "tp": "pi / wd",
+            "OS": "100 * exp(-pi * zeta / sqrt(1 - zeta^2))",
+            "beta": "acos(zeta)",
+            "tr": "(pi - beta) / wd",
+            "ts2": "4 / sigma"
+          },
+          "ensure": [
+            "zeta >= 0.20",
+            "zeta <= 0.85",
+            "OS >= 0.6",
+            "OS <= 55"
+          ],
+          "stem": "A canonical closed-loop second-order servomechanism has transfer function $T(s) = \\dfrac{ {{a0:0}} }{s^2 + {{a1:0}}s + {{a0:0}} }$.",
+          "parts": [
+            {
+              "ask": "Find the damping ratio $\\zeta$ and the damped natural frequency $\\omega_d$ in $\\text{rad/s}$.",
+              "hint": "$\\omega_n = \\sqrt{a_0}$, $\\sigma = a_1/2$, $\\zeta = \\sigma/\\omega_n$, and $\\omega_d = \\omega_n\\sqrt{1 - \\zeta^2}$.",
+              "work": "$\\omega_n = {{wn:2}}\\text{ rad/s}$, $\\sigma = {{a1:0}}/2 = {{sigma:2}}\\text{ s}^{-1}$, $\\zeta = {{sigma:2}}/{{wn:2}} = {{zeta:3}}$, $\\omega_d = {{wn:2}}\\sqrt{1 - {{zeta:3}}^2} = {{wd:3}}\\text{ rad/s}$.",
+              "answers": [
+                {
+                  "label": "zeta",
+                  "value": "zeta",
+                  "unit": "",
+                  "dp": 3
+                },
+                {
+                  "label": "w_d",
+                  "value": "wd",
+                  "unit": "rad/s",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the peak time $t_p$ in $\\text{s}$ and the percent overshoot $\\%OS$.",
+              "hint": "$t_p = \\pi/\\omega_d$ and $\\%OS = 100\\exp(-\\pi\\zeta/\\sqrt{1 - \\zeta^2})$.",
+              "work": "$t_p = \\pi/{{wd:3}} = {{tp:3}}\\text{ s}$; $\\%OS = 100\\exp(-\\pi({{zeta:3}})/\\sqrt{1 - {{zeta:3}}^2}) = {{OS:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "t_p",
+                  "value": "tp",
+                  "unit": "s",
+                  "dp": 3
+                },
+                {
+                  "label": "%OS",
+                  "value": "OS",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the $0\\%\\text{ to }100\\%$ rise time $t_r$ and the $\\pm 2\\%$ settling time $t_s(2\\%)$ in $\\text{s}$.",
+              "hint": "$\\beta = \\cos^{-1}(\\zeta)$ in radians, $t_r = (\\pi - \\beta)/\\omega_d$, and $t_s(2\\%) = 4/\\sigma$.",
+              "work": "$\\beta = \\cos^{-1}({{zeta:3}}) = {{beta:4}}\\text{ rad}$; $t_r = (\\pi - {{beta:4}})/{{wd:3}} = {{tr:3}}\\text{ s}$; $t_s(2\\%) = 4/{{sigma:2}} = {{ts2:3}}\\text{ s}$.",
+              "answers": [
+                {
+                  "label": "t_r",
+                  "value": "tr",
+                  "unit": "s",
+                  "dp": 3
+                },
+                {
+                  "label": "t_s(2%)",
+                  "value": "ts2",
+                  "unit": "s",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CSP6",
+          "type": "numeric",
+          "vars": {
+            "OS": {
+              "pick": [
+                5,
+                8,
+                10,
+                12,
+                15,
+                20,
+                25
+              ]
+            },
+            "ts2": {
+              "min": 0.8,
+              "max": 4.0,
+              "step": 0.4
+            }
+          },
+          "calc": {
+            "L": "ln(OS / 100)",
+            "zeta": "-L / sqrt(pi^2 + L^2)",
+            "sigma": "4 / ts2",
+            "wn": "sigma / zeta",
+            "a": "2 * sigma",
+            "K": "wn^2"
+          },
+          "ensure": [
+            "zeta > 0.3",
+            "zeta < 0.8",
+            "K > 1.0",
+            "K < 200"
+          ],
+          "stem": "A unity-feedback control system has open-loop transfer function $G(s) = \\dfrac{K}{s(s + a)}$. Design $a$ and $K$ so the closed-loop unit-step response achieves percent overshoot $\\%OS = {{OS}}\\%$ and $\\pm 2\\%$ settling time $t_s(2\\%) = {{ts2:1}}\\text{ s}$.",
+          "parts": [
+            {
+              "ask": "Find the required damping ratio $\\zeta$ and undamped natural frequency $\\omega_n$ in $\\text{rad/s}$.",
+              "hint": "$\\zeta = -\\ln(\\%OS/100)/\\sqrt{\\pi^2 + [\\ln(\\%OS/100)]^2}$, $\\sigma = 4/t_s(2\\%)$, and $\\omega_n = \\sigma/\\zeta$.",
+              "work": "$\\ln({{OS}}/100) = {{L:4}} \\implies \\zeta = {{zeta:4}}$; $\\sigma = 4/{{ts2:1}} = {{sigma:3}}\\text{ s}^{-1}$; $\\omega_n = {{sigma:3}}/{{zeta:4}} = {{wn:3}}\\text{ rad/s}$.",
+              "answers": [
+                {
+                  "label": "zeta",
+                  "value": "zeta",
+                  "unit": "",
+                  "dp": 3
+                },
+                {
+                  "label": "w_n",
+                  "value": "wn",
+                  "unit": "rad/s",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the required open-loop parameter $a$ in $\\text{s}^{-1}$ and gain $K$ in $\\text{s}^{-2}$.",
+              "hint": "Closed-loop $T(s) = K/(s^2 + as + K)$, so $a = 2\\zeta\\omega_n = 2\\sigma$ and $K = \\omega_n^2$.",
+              "work": "$a = 2({{sigma:3}}) = {{a:2}}\\text{ s}^{-1}$; $K = ({{wn:3}})^2 = {{K:2}}\\text{ s}^{-2}$.",
+              "answers": [
+                {
+                  "label": "a",
+                  "value": "a",
+                  "unit": "s^-1",
+                  "dp": 2
+                },
+                {
+                  "label": "K",
+                  "value": "K",
+                  "unit": "s^-2",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CSP7",
+          "type": "numeric",
+          "vars": {
+            "G": {
+              "min": 20,
+              "max": 100,
+              "step": 10
+            },
+            "H": {
+              "pick": [
+                0.1,
+                0.2,
+                0.25,
+                0.4,
+                0.5
+              ]
+            },
+            "dropPct": {
+              "pick": [
+                5,
+                10,
+                15,
+                20
+              ]
+            }
+          },
+          "calc": {
+            "GH": "G * H",
+            "Tnom": "G / (1 + GH)",
+            "SG": "1 / (1 + GH)",
+            "SH": "-GH / (1 + GH)",
+            "dT_approx": "SG * (-dropPct)",
+            "Gnew": "G * (1 - dropPct / 100)",
+            "Tnew": "Gnew / (1 + Gnew * H)",
+            "dT_exact": "((Tnew - Tnom) / Tnom) * 100"
+          },
+          "ensure": [
+            "GH >= 4",
+            "GH <= 50"
+          ],
+          "stem": "A negative-feedback control loop has nominal DC plant gain $G = {{G}}$ and feedback sensor gain $H = {{H:2}}$. During service, fouling causes the plant gain $G$ to drop by ${{dropPct}}\\%$.",
+          "parts": [
+            {
+              "ask": "Find the nominal closed-loop gain $T_{\\text{nom}}$, plant sensitivity $S_G^T$, and sensor sensitivity $S_H^T$.",
+              "hint": "$T_{\\text{nom}} = G/(1 + GH)$, $S_G^T = 1/(1 + GH)$, and $S_H^T = -GH/(1 + GH)$.",
+              "work": "$GH = ({{G}})({{H:2}}) = {{GH:2}}$; $T_{\\text{nom}} = {{G}}/(1 + {{GH:2}}) = {{Tnom:3}}$; $S_G^T = 1/(1 + {{GH:2}}) = {{SG:4}}$; $S_H^T = -{{GH:2}}/(1 + {{GH:2}}) = {{SH:4}}$.",
+              "answers": [
+                {
+                  "label": "T_nom",
+                  "value": "Tnom",
+                  "unit": "",
+                  "dp": 3
+                },
+                {
+                  "label": "S_G^T",
+                  "value": "SG",
+                  "unit": "",
+                  "dp": 4
+                },
+                {
+                  "label": "S_H^T",
+                  "value": "SH",
+                  "unit": "",
+                  "dp": 4,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the approximate percent change in $T$ from sensitivity and the exact percent change in $T$ caused by the ${{dropPct}}\\%$ drop in $G$.",
+              "hint": "$(\\Delta T/T)_{\\text{approx}} = S_G^T (\\Delta G/G)$ and $(\\Delta T/T)_{\\text{exact}} = [(T_{\\text{new}} - T_{\\text{nom}})/T_{\\text{nom}}] \\times 100\\%$.",
+              "work": "$(\\Delta T/T)_{\\text{approx}} = ({{SG:4}})(-{{dropPct}}\\%) = {{dT_approx:3}}\\%$; $G_{\\text{new}} = {{Gnew:2}}$, $T_{\\text{new}} = {{Tnew:4}}$, so $(\\Delta T/T)_{\\text{exact}} = {{dT_exact:3}}\\%$.",
+              "answers": [
+                {
+                  "label": "dT_approx",
+                  "value": "dT_approx",
+                  "unit": "%",
+                  "dp": 3,
+                  "neg": true
+                },
+                {
+                  "label": "dT_exact",
+                  "value": "dT_exact",
+                  "unit": "%",
+                  "dp": 3,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CSP8",
+          "type": "numeric",
+          "vars": {
+            "K0": {
+              "min": 1.0,
+              "max": 5.0,
+              "step": 0.5
+            },
+            "tau0": {
+              "min": 2.0,
+              "max": 10.0,
+              "step": 1.0
+            },
+            "Kp": {
+              "min": 2.0,
+              "max": 10.0,
+              "step": 1.0
+            }
+          },
+          "calc": {
+            "PB": "100 / Kp",
+            "Kloop": "Kp * K0",
+            "tau_cl": "tau0 / (1 + Kloop)",
+            "pole": "-(1 + Kloop) / tau0",
+            "ess": "1 / (1 + Kloop)"
+          },
+          "ensure": [
+            "Kloop >= 3",
+            "Kloop <= 40",
+            "tau_cl >= 0.1"
+          ],
+          "stem": "A first-order thermal plant $G_p(s) = \\dfrac{ {{K0:1}} }{ {{tau0:1}}s + 1 }$ is placed in a unity-feedback loop with a proportional-only controller $G_c(s) = K_p = {{Kp:1}}$ and subjected to a unit-step setpoint change.",
+          "parts": [
+            {
+              "ask": "Find the controller proportional band $PB$ in $\\%$ and the steady-state offset $e_{ss}$.",
+              "hint": "$PB = 100\\%/K_p$ and for Type 0 unity feedback, $e_{ss} = 1/(1 + K_p K_0)$.",
+              "work": "$PB = 100/{{Kp:1}} = {{PB:1}}\\%$; $K_p K_0 = {{Kloop:2}}$, so $e_{ss} = 1/(1 + {{Kloop:2}}) = {{ess:3}}$.",
+              "answers": [
+                {
+                  "label": "PB",
+                  "value": "PB",
+                  "unit": "%",
+                  "dp": 1
+                },
+                {
+                  "label": "e_ss",
+                  "value": "ess",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the closed-loop time constant $\\tau_{cl}$ in $\\text{s}$ and the closed-loop pole location $s_{cl}$ in $\\text{s}^{-1}$.",
+              "hint": "$T(s) = K_p K_0 / [\\tau_0 s + (1 + K_p K_0)]$, so $\\tau_{cl} = \\tau_0 / (1 + K_p K_0)$ and $s_{cl} = -1/\\tau_{cl}$.",
+              "work": "$\\tau_{cl} = {{tau0:1}}/(1 + {{Kloop:2}}) = {{tau_cl:3}}\\text{ s}$; $s_{cl} = -(1 + {{Kloop:2}})/{{tau0:1}} = {{pole:2}}\\text{ s}^{-1}$.",
+              "answers": [
+                {
+                  "label": "tau_cl",
+                  "value": "tau_cl",
+                  "unit": "s",
+                  "dp": 3
+                },
+                {
+                  "label": "s_cl",
+                  "value": "pole",
+                  "unit": "s^-1",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "CST1",
+          "type": "recall",
+          "ask": "Plant (process), controlled variable $c(t)$, and manipulated variable $m(t)$",
+          "reveal": "The **plant** is the equipment being regulated (boiler, reactor, motor); the **controlled variable** $c(t)$ (PV) is the measured output; the **manipulated variable** $m(t)$ is the actuator input adjusted to steer the plant."
+        },
+        {
+          "id": "CST2",
+          "type": "recall",
+          "ask": "Reference input (setpoint) $r(t)$, actuating error $e(t)$, and disturbance $d(t)$",
+          "reveal": "**Setpoint** $r(t)$ is the desired output target; **actuating error** is $e(t) = r(t) - b(t)$ ($r(t) - c(t)$ for unity feedback); a **disturbance** $d(t)$ is an external or internal upset pushing $c(t)$ off setpoint."
+        },
+        {
+          "id": "CST3",
+          "type": "recall",
+          "ask": "Regulator vs. servomechanism",
+          "reveal": "A **regulator** holds a controlled variable at a constant setpoint against disturbances (boiler pressure loop, thermostat). A **servomechanism** forces a mechanical position, velocity, or acceleration to track a time-varying command (CNC axis, radar dish)."
+        },
+        {
+          "id": "CST4",
+          "type": "recall",
+          "ask": "Live zero in industrial analog instrumentation",
+          "reveal": "A nonzero lower range value ($4\\text{ mA}$ in $4\\text{ to }20\\text{ mA}$ DC, $1\\text{ V}$ in $1\\text{ to }5\\text{ V}$ DC across $250\\ \\Omega$, or $3\\text{ psig}$ in $3\\text{ to }15\\text{ psig}$) so a $0\\text{ mA}$ or $0\\text{ psig}$ reading immediately flags a broken wire or air failure."
+        },
+        {
+          "id": "CST5",
+          "type": "recall",
+          "ask": "Transfer function $G(s)$, poles, zeros, and characteristic equation",
+          "reveal": "$G(s) = C(s)/R(s)$ is the Laplace output-to-input ratio of an LTI system with **all initial conditions zero**. Numerator roots are **zeros**, denominator roots are **poles**, and setting the denominator to zero gives the **characteristic equation** of order $n$."
+        },
+        {
+          "id": "CST6",
+          "type": "recall",
+          "ask": "Proper vs. strictly proper transfer function and DC gain $G(0)$",
+          "reveal": "A causal system is **proper** when numerator degree $m \\le n$ (denominator degree) and **strictly proper** when $m < n$. The **DC gain** $G(0) = b_0/a_0$ is the steady-state ratio to a constant input when $G(s)$ has no pole at $s = 0$."
+        },
+        {
+          "id": "CST7",
+          "type": "recall",
+          "ask": "Force-voltage vs. force-current mechanical-electrical analogies",
+          "reveal": "**Force-voltage** maps $(f, v, x, m, b, k) \\leftrightarrow (v, i, q, L, R, 1/C)$ (mesh/KVL analog). **Force-current** maps $(f, v, m, b, k) \\leftrightarrow (i, v, C, 1/R, 1/L)$ (nodal/KCL analog)."
+        },
+        {
+          "id": "CST8",
+          "type": "recall",
+          "ask": "System Type $N$ (and how it differs from system order $n$)",
+          "reveal": "**System Type** $N$ is the number of pure integrators ($1/s$) in the **open-loop** transfer function $G(s)$. It is distinct from system **order** $n$ (the degree of the denominator polynomial)."
+        },
+        {
+          "id": "CST9",
+          "type": "recall",
+          "ask": "BIBO stability vs. marginal stability in the $s$-plane",
+          "reveal": "An LTI system is **BIBO stable** iff all closed-loop poles lie strictly in the open left-half plane ($\\text{Re}(p) < 0$). Simple poles on the $j\\omega$-axis with no RHP poles give **marginal stability** (not BIBO stable); RHP or repeated $j\\omega$-axis poles are **unstable**."
+        },
+        {
+          "id": "CST10",
+          "type": "recall",
+          "ask": "Differential gap (hysteresis band) and steady-state offset",
+          "reveal": "The **differential gap** is a deadband around the setpoint in on-off control that prevents rapid relay chattering. **Offset** is the permanent nonzero steady-state step error left by proportional-only control on a Type 0 plant."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "CSC1",
+          "type": "recall",
+          "ask": "Why do process plants prefer $4\\text{ to }20\\text{ mA}$ current loops over voltage signals for long cable runs?",
+          "reveal": "By Kirchhoff's current law, series current is identical everywhere in the loop regardless of cable resistance, so long-wire voltage drop does not attenuate the measurement as long as the loop supply has enough compliance voltage."
+        },
+        {
+          "id": "CSC2",
+          "type": "recall",
+          "ask": "How do feedback control and feedforward control differ, and why are both combined in three-element boiler drum-level control?",
+          "reveal": "Feedback is reactive (waits for an error before acting), while feedforward measures an upstream disturbance (steam flow) and adjusts feedwater preemptively. Combining them gives fast disturbance rejection from feedforward plus zero steady-state drift from drum-level feedback."
+        },
+        {
+          "id": "CSC3",
+          "type": "recall",
+          "ask": "What happens to the closed-loop transfer function denominator when feedback changes from negative to positive, and why is positive feedback avoided in process regulation?",
+          "reveal": "Negative feedback gives $1 + GH$ in the denominator, whereas positive feedback gives $1 - GH$. Positive feedback reinforces deviations and drives the loop toward runaway saturation or oscillation (useful in oscillators, not regulators)."
+        },
+        {
+          "id": "CSC4",
+          "type": "recall",
+          "ask": "Compare the pole locations and step responses of the four canonical second-order damping regimes ($\\zeta = 0$, $0 < \\zeta < 1$, $\\zeta = 1$, $\\zeta > 1$), and state why first-order systems never overshoot.",
+          "reveal": "$\\zeta = 0$: pure imaginary poles $\\pm j\\omega_n$ (sustained oscillation); $0 < \\zeta < 1$: complex LHP poles $-\\sigma \\pm j\\omega_d$ (decaying oscillation with overshoot); $\\zeta = 1$: repeated real pole $-\\omega_n$ (fastest non-oscillatory response); $\\zeta > 1$: two distinct real LHP poles (sluggish monotonic rise). A first-order system has only one real pole ($c(t) = K(1 - e^{-t/\\tau})$), which approaches $K$ monotonically with $0\\%$ overshoot."
+        },
+        {
+          "id": "CSC5",
+          "type": "recall",
+          "ask": "On the $s$-plane, how does moving underdamped poles farther left (larger $\\sigma$) or reducing their angle $\\theta = \\cos^{-1}(\\zeta)$ affect settling time $t_s$ and percent overshoot $\\%OS$?",
+          "reveal": "Moving poles farther left increases $\\sigma = \\zeta\\omega_n$ and shortens settling time ($t_s \\approx 4/\\sigma$). Reducing the angle $\\theta$ from the negative real axis increases $\\zeta = \\cos\\theta$ and reduces percent overshoot $\\%OS$."
+        },
+        {
+          "id": "CSC6",
+          "type": "recall",
+          "ask": "Why must you verify closed-loop stability before applying the Final Value Theorem, and when is the all-positive polynomial coefficient test sufficient?",
+          "reveal": "The Final Value Theorem returns a meaningless finite number if any closed-loop pole lies in the RHP or on the $j\\omega$-axis (where the true error diverges). All-positive coefficients are necessary and sufficient for $n = 1$ and $n = 2$, but only necessary (not sufficient) for $n \\ge 3$."
+        },
+        {
+          "id": "CSC7",
+          "type": "recall",
+          "ask": "Why does high loop gain $|GH| \\gg 1$ protect a closed-loop system against plant wear ($G$) but not against sensor calibration drift ($H$)?",
+          "reveal": "Plant sensitivity is $S_G^T = 1/(1 + GH) \\approx 1/(GH) \\ll 1$, so feedback strongly suppresses plant gain drift. Sensor sensitivity is $S_H^T = -GH/(1 + GH) \\approx -1$, so any calibration error in $H$ passes nearly $100\\%$ straight to the output."
+        },
+        {
+          "id": "CSC8",
+          "type": "recall",
+          "ask": "Why does P-only control leave offset on a Type 0 plant, how does integral (I) action remove it, and why is derivative (D) action never used alone?",
+          "reveal": "On a Type 0 plant, holding a nonzero valve opening requires a nonzero error $e_{ss} = 1/(1 + K_p K_0)$. Integral action adds a pole at $s = 0$, raising System Type from $0$ to $1$ to drive step offset to zero. Derivative action acts only on $de/dt$, so it produces zero output for a constant nonzero error and also amplifies high-frequency noise."
+        }
+      ]
+    }
+  ]
+}

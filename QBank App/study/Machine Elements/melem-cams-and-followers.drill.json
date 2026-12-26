@@ -1,0 +1,784 @@
+{
+  "id": "melem-cams-and-followers",
+  "title": "Cams and Followers",
+  "lesson": "Cams and Followers",
+  "subject": "Machine Elements",
+  "reviewer": "Cams and Followers - Reviewer",
+  "solvingGuide": "## Spot it\n- Peak velocity, acceleration, or jerk of a named motion program (parabolic, SHM, cycloidal, 3-4-5, modified trapezoid), or maximum cam speed for an acceleration limit.\n- Board definitions: pair type (higher pair), cam family (radial vs. cylindrical), pitch point, pressure angle, base vs. prime circle.\n- Involute cam rotation for a given rise, minimum prime circle for a 30-degree pressure-angle limit, flat-faced follower sizing, roller contact width, or spring preload and jump.\n\n## 3-Minute Steps\n1. Convert cam speed to $\\omega = 2\\pi N / 60$ rad/s and segment angle $\\beta$ to radians; compute segment time $T = \\beta/\\omega = \\beta^\\circ/(6N)$ s.\n2. Compute base scales $h/T$ and $h/T^2$, then multiply by $C_v$ and $C_a$ (parabolic: $2, 4$; SHM: $\\pi/2, \\pi^2/2$; cycloidal: $2, 2\\pi$).\n3. For pressure angle: $\\tan\\phi = (ds/d\\theta - \\varepsilon)/(s + \\sqrt{R_p^2 - \\varepsilon^2})$ (limit $30^\\circ$ for translating followers); $R_p = R_b + R_r$.\n4. For involute cam: $\\theta = s/R_b$ rad. For roller wear width: $b = (NP/K_c)(1/r_1 + 1/r_2)$. For spring contact: $N = ma + k(\\delta_0 + s) \\ge 0$.\n\n## Traps\n- Using degrees instead of radians for $\\beta$ or using $360^\\circ$ instead of the rise angle.\n- Confusing roller diameter with roller radius $r_1 = d/2$, or base diameter with base radius $R_b = D_b/2$.\n- Assuming SHM obeys the fundamental law at a dwell (its acceleration jumps at dwell joints, giving infinite jerk) or assuming parabolic is best just because $C_a = 4$ is lowest.\n- Forgetting that $R_p = R_b + R_r$ for a roller follower, while $R_p = R_b$ for knife-edge and flat-faced followers.\n\n## Sanity check\n- Peak acceleration coefficients rank $4 : 4.935 : 6.283$ (parabolic : SHM : cycloidal).\n- A rise equal to the base radius on an involute cam takes $1\\text{ rad} = 57.3^\\circ$.\n- Halving the rise time $T$ or doubling the cam speed quadruples the peak acceleration and inertia force.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "CFF1",
+          "type": "recall",
+          "ask": "Segment duration $T$ of a cam motion segment from angle $\\beta$ and constant cam speed $N$ (rpm) or $\\omega$ (rad/s)",
+          "reveal": "$$T = \\frac{\\beta}{\\omega} = \\frac{\\beta^\\circ}{6N}$$ with $\\omega = \\frac{2\\pi N}{60}$ rad/s, $\\beta$ in radians, and $\\beta^\\circ$ in degrees."
+        },
+        {
+          "id": "CFF2",
+          "type": "recall",
+          "ask": "Follower velocity, acceleration, and jerk from angular derivatives at constant cam angular velocity $\\omega$",
+          "reveal": "$$v = \\omega \\frac{ds}{d\\theta}, \\qquad a = \\omega^2 \\frac{d^2s}{d\\theta^2}, \\qquad j = \\omega^3 \\frac{d^3s}{d\\theta^3}$$"
+        },
+        {
+          "id": "CFF3",
+          "type": "recall",
+          "ask": "Peak velocity, acceleration, and jerk in terms of dimensionless coefficients $C_v$, $C_a$, $C_j$",
+          "reveal": "$$v_{\\max} = C_v \\frac{h\\omega}{\\beta} = C_v \\frac{h}{T}, \\qquad a_{\\max} = C_a \\frac{h\\omega^2}{\\beta^2} = C_a \\frac{h}{T^2}, \\qquad j_{\\max} = C_j \\frac{h\\omega^3}{\\beta^3} = C_j \\frac{h}{T^3}$$"
+        },
+        {
+          "id": "CFF4",
+          "type": "recall",
+          "ask": "Peak velocity and acceleration coefficients ($C_v$, $C_a$) for parabolic, SHM, and cycloidal motion",
+          "reveal": "Parabolic: $C_v = 2$, $C_a = 4$. SHM: $C_v = \\frac{\\pi}{2} \\approx 1.571$, $C_a = \\frac{\\pi^2}{2} \\approx 4.935$. Cycloidal: $C_v = 2$, $C_a = 2\\pi \\approx 6.283$ (and $C_j = 4\\pi^2 \\approx 39.48$)."
+        },
+        {
+          "id": "CFF5",
+          "type": "recall",
+          "ask": "Simple harmonic motion (SHM) rise displacement, velocity, and acceleration in terms of $x = \\theta/\\beta$",
+          "reveal": "$$s = \\frac{h}{2}(1 - \\cos \\pi x), \\qquad v = \\frac{\\pi h\\omega}{2\\beta} \\sin \\pi x, \\qquad a = \\frac{\\pi^2 h\\omega^2}{2\\beta^2} \\cos \\pi x$$"
+        },
+        {
+          "id": "CFF6",
+          "type": "recall",
+          "ask": "Cycloidal rise displacement, velocity, acceleration, and jerk in terms of $x = \\theta/\\beta$",
+          "reveal": "$$s = h\\left(x - \\frac{\\sin 2\\pi x}{2\\pi}\\right), \\quad v = \\frac{h\\omega}{\\beta}(1 - \\cos 2\\pi x), \\quad a = \\frac{2\\pi h\\omega^2}{\\beta^2}\\sin 2\\pi x, \\quad j = \\frac{4\\pi^2 h\\omega^3}{\\beta^3}\\cos 2\\pi x$$"
+        },
+        {
+          "id": "CFF7",
+          "type": "recall",
+          "ask": "3-4-5 polynomial rise displacement equation $s(x)$ for a dwell-rise-dwell segment",
+          "reveal": "$$s = h(10x^3 - 15x^4 + 6x^5)$$ with $C_v = 1.875$, $C_a = 10/\\sqrt{3} \\approx 5.774$, and $C_j = 60$."
+        },
+        {
+          "id": "CFF8",
+          "type": "recall",
+          "ask": "Pressure angle $\\phi$ for a translating roller follower (offset $\\varepsilon$ and radial $\\varepsilon = 0$)",
+          "reveal": "$$\\tan\\phi = \\frac{ds/d\\theta - \\varepsilon}{s + \\sqrt{R_p^2 - \\varepsilon^2}}$$ For a radial follower ($\\varepsilon = 0$): $$\\tan\\phi = \\frac{ds/d\\theta}{R_p + s} = \\frac{v/\\omega}{R_p + s}$$"
+        },
+        {
+          "id": "CFF9",
+          "type": "recall",
+          "ask": "Relationship between prime-circle radius $R_p$, base-circle radius $R_b$, and roller radius $R_r$, plus minimum prime circle for a radial follower",
+          "reveal": "$$R_p = R_b + R_r$$ and $$R_{p,\\min} = \\max_{x \\in [0,1]} \\left[\\frac{ds/d\\theta}{\\tan\\phi_{\\max}} - s\\right]$$ For uniform velocity, $R_{p,\\min} = \\frac{h}{\\beta \\tan\\phi_{\\max}}$."
+        },
+        {
+          "id": "CFF10",
+          "type": "recall",
+          "ask": "Flat-faced translating follower: profile radius of curvature $\\rho$ and minimum face half-width",
+          "reveal": "$$\\rho = R_b + s + \\frac{d^2s}{d\\theta^2} > 0$$ (convexity requires $R_b > -(s + s'')_{\\min}$), and minimum face half-width is $(ds/d\\theta)_{\\max} = C_v h / \\beta$ plus allowance."
+        },
+        {
+          "id": "CFF11",
+          "type": "recall",
+          "ask": "Pitch-curve radius of curvature $\\rho_p$ (polar form), cam profile radius $\\rho_c$, and undercutting condition for a roller follower",
+          "reveal": "$$\\rho_p = \\frac{(r^2 + r'^2)^{3/2}}{r^2 + 2r'^2 - r r''}$$ with $r = R_p + s$, $\\rho_c = \\rho_p - R_r$ on convex regions; undercutting occurs if $\\rho_{p,\\min} < R_r$."
+        },
+        {
+          "id": "CFF12",
+          "type": "recall",
+          "ask": "Roller-cam wear contact width $b$, involute cam rise relation, and spring-closed follower contact force $N$",
+          "reveal": "$$b = \\frac{NP}{K_c}\\left(\\frac{1}{r_1} + \\frac{1}{r_2}\\right), \\qquad s = R_b\\theta, \\qquad N(\\theta) = m a(\\theta) + k[\\delta_0 + s(\\theta)] \\ge 0$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "CFP1",
+          "type": "numeric",
+          "vars": {
+            "N": {
+              "min": 180,
+              "max": 480,
+              "step": 30
+            },
+            "h_mm": {
+              "min": 15,
+              "max": 50,
+              "step": 5
+            },
+            "beta_deg": {
+              "pick": [
+                60,
+                75,
+                90,
+                105,
+                120
+              ]
+            },
+            "x_pct": {
+              "pick": [
+                25,
+                30,
+                33.3333,
+                40,
+                45
+              ]
+            }
+          },
+          "calc": {
+            "omega": "2*pi*N/60",
+            "beta": "beta_deg*pi/180",
+            "h": "h_mm/1000",
+            "v_max": "2*h*omega/beta",
+            "a_max": "2*pi*h*(omega^2)/(beta^2)",
+            "x": "x_pct/100",
+            "theta_deg": "beta_deg*x",
+            "s_mm": "h_mm*(x - sin(2*pi*x)/(2*pi))",
+            "v_at": "(h*omega/beta)*(1 - cos(2*pi*x))"
+          },
+          "ensure": [
+            "v_max > 0.2",
+            "a_max > 5",
+            "s_mm > 0.5"
+          ],
+          "stem": "A dwell-rise-dwell-return disk cam turns at {{N}} rpm. The follower rises {{h_mm}} mm over {{beta_deg}} degrees of cam rotation using cycloidal motion.",
+          "parts": [
+            {
+              "ask": "Find the peak velocity $v_{\\max}$ (m/s) and peak acceleration $a_{\\max}$ ($\\text{m/s}^2$) during the rise.",
+              "hint": "Use $\\omega = 2\\pi N/60$, $\\beta$ in radians, $v_{\\max} = 2h\\omega/\\beta$, and $a_{\\max} = 2\\pi h\\omega^2/\\beta^2$.",
+              "work": "$\\omega = 2\\pi({{N}})/60 = {{omega:3}}\\text{ rad/s}$, $\\beta = {{beta_deg}}^\\circ = {{beta:4}}\\text{ rad}$. $v_{\\max} = 2({{h:3}})({{omega:3}})/{{beta:4}} = {{v_max:3}}\\text{ m/s}$, $a_{\\max} = 2\\pi({{h:3}})({{omega:3}})^2/({{beta:4}})^2 = {{a_max:2}}\\text{ m/s}^2$.",
+              "answers": [
+                {
+                  "label": "v_max",
+                  "value": "v_max",
+                  "unit": "m/s",
+                  "dp": 3
+                },
+                {
+                  "label": "a_max",
+                  "value": "a_max",
+                  "unit": "m/s^2",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the displacement $s$ (mm) and velocity $v$ (m/s) at $\\theta = {{theta_deg:1}}^\\circ$ on the rise.",
+              "hint": "With $x = \\theta/\\beta$, use $s = h(x - \\sin(2\\pi x)/(2\\pi))$ and $v = (h\\omega/\\beta)(1 - \\cos(2\\pi x))$.",
+              "work": "$x = {{theta_deg:1}}/{{beta_deg}} = {{x:4}}$. $s = {{h_mm}}({{x:4}} - \\sin(2\\pi\\cdot{{x:4}})/(2\\pi)) = {{s_mm:2}}\\text{ mm}$, $v = ({{h:3}}\\cdot{{omega:3}}/{{beta:4}})(1 - \\cos(2\\pi\\cdot{{x:4}})) = {{v_at:3}}\\text{ m/s}$.",
+              "answers": [
+                {
+                  "label": "s",
+                  "value": "s_mm",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "v",
+                  "value": "v_at",
+                  "unit": "m/s",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CFP2",
+          "type": "numeric",
+          "vars": {
+            "N": {
+              "min": 120,
+              "max": 360,
+              "step": 20
+            },
+            "h_in": {
+              "min": 1.0,
+              "max": 4.0,
+              "step": 0.25
+            },
+            "beta_deg": {
+              "pick": [
+                60,
+                90,
+                100,
+                120,
+                150
+              ]
+            }
+          },
+          "calc": {
+            "T": "beta_deg/(6*N)",
+            "a_par": "4*h_in/(T^2)",
+            "a_shm": "(pi^2/2)*h_in/(T^2)",
+            "a_cyc": "2*pi*h_in/(T^2)"
+          },
+          "ensure": [
+            "T > 0.02",
+            "a_par > 50"
+          ],
+          "stem": "A radial cam turning at {{N}} rpm raises a follower {{h_in:2}} in. during {{beta_deg}} degrees of cam rotation.",
+          "parts": [
+            {
+              "ask": "Find the rise time $T$ in seconds.",
+              "hint": "$T = \\beta/\\omega = \\beta^\\circ/(6N)$.",
+              "work": "$T = {{beta_deg}}/(6 \\times {{N}}) = {{T:4}}\\text{ s}$.",
+              "answers": [
+                {
+                  "label": "T",
+                  "value": "T",
+                  "unit": "s",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find the peak acceleration $a_{\\max}$ in $\\text{in/s}^2$ for parabolic motion and for simple harmonic motion (SHM).",
+              "hint": "Use $a_{\\max} = C_a h/T^2$ with $C_a = 4$ (parabolic) and $C_a = \\pi^2/2$ (SHM).",
+              "work": "Parabolic: $a_{\\max} = 4({{h_in:2}})/({{T:4}})^2 = {{a_par:1}}\\text{ in/s}^2$. SHM: $a_{\\max} = (\\pi^2/2)({{h_in:2}})/({{T:4}})^2 = {{a_shm:1}}\\text{ in/s}^2$.",
+              "answers": [
+                {
+                  "label": "a_max (parabolic)",
+                  "value": "a_par",
+                  "unit": "in/s^2",
+                  "dp": 1
+                },
+                {
+                  "label": "a_max (SHM)",
+                  "value": "a_shm",
+                  "unit": "in/s^2",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CFP3",
+          "type": "numeric",
+          "vars": {
+            "h_mm": {
+              "min": 20,
+              "max": 60,
+              "step": 5
+            },
+            "beta_deg": {
+              "pick": [
+                75,
+                90,
+                100,
+                120,
+                135
+              ]
+            },
+            "a_lim": {
+              "min": 25,
+              "max": 90,
+              "step": 5
+            }
+          },
+          "calc": {
+            "h": "h_mm/1000",
+            "beta": "beta_deg*pi/180",
+            "omega_cyc": "beta*sqrt(a_lim/(2*pi*h))",
+            "N_cyc": "omega_cyc*60/(2*pi)",
+            "omega_shm": "beta*sqrt(a_lim/((pi^2/2)*h))",
+            "N_shm": "omega_shm*60/(2*pi)"
+          },
+          "ensure": [
+            "N_cyc > 50",
+            "N_shm < 1200"
+          ],
+          "stem": "A cam follower must rise {{h_mm}} mm in {{beta_deg}} degrees of cam rotation without exceeding a peak acceleration of {{a_lim}} $\\text{m/s}^2$.",
+          "parts": [
+            {
+              "ask": "Find the maximum allowable cam speed $N_{\\text{cyc}}$ in rpm for cycloidal motion.",
+              "hint": "Solve $a_{\\max} = C_a h \\omega^2 / \\beta^2$ for $\\omega$ with $C_a = 2\\pi$, then convert to rpm.",
+              "work": "$\\beta = {{beta:4}}\\text{ rad}$, $h = {{h:3}}\\text{ m}$. $\\omega = {{beta:4}}\\sqrt{ {{a_lim}}/(2\\pi \\times {{h:3}}) } = {{omega_cyc:2}}\\text{ rad/s}$, so $N_{\\text{cyc}} = 60\\omega/(2\\pi) = {{N_cyc:1}}\\text{ rpm}$.",
+              "answers": [
+                {
+                  "label": "N_cyc",
+                  "value": "N_cyc",
+                  "unit": "rpm",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the maximum allowable cam speed $N_{\\text{SHM}}$ in rpm if simple harmonic motion is used instead.",
+              "hint": "Use $C_a = \\pi^2/2$ in $\\omega = \\beta\\sqrt{a_{\\max}/(C_a h)}$.",
+              "work": "$\\omega_{\\text{SHM}} = {{beta:4}}\\sqrt{ {{a_lim}}/((\\pi^2/2) \\times {{h:3}}) } = {{omega_shm:2}}\\text{ rad/s}$, so $N_{\\text{SHM}} = {{N_shm:1}}\\text{ rpm}$.",
+              "answers": [
+                {
+                  "label": "N_SHM",
+                  "value": "N_shm",
+                  "unit": "rpm",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CFP4",
+          "type": "numeric",
+          "vars": {
+            "Db": {
+              "min": 2.0,
+              "max": 6.0,
+              "step": 0.5
+            },
+            "s_in": {
+              "min": 0.75,
+              "max": 3.5,
+              "step": 0.25
+            }
+          },
+          "calc": {
+            "Rb": "Db/2",
+            "theta_rad": "s_in/Rb",
+            "theta_deg": "theta_rad*180/pi"
+          },
+          "ensure": [
+            "theta_deg >= 20",
+            "theta_deg <= 240"
+          ],
+          "stem": "An involute cam has a base-circle diameter of {{Db:1}} in. and drives a flat-faced follower tangent to the base circle.",
+          "parts": [
+            {
+              "ask": "Through how many degrees must the cam turn to raise the follower {{s_in:2}} in.?",
+              "hint": "Use $R_b = D_b/2$ and $s = R_b \\theta$ (with $\\theta$ in radians), then convert to degrees.",
+              "work": "$R_b = {{Db:1}}/2 = {{Rb:2}}\\text{ in.}$, $\\theta = {{s_in:2}}/{{Rb:2}} = {{theta_rad:4}}\\text{ rad} = {{theta_deg:2}}^\\circ$.",
+              "answers": [
+                {
+                  "label": "theta",
+                  "value": "theta_deg",
+                  "unit": "deg",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CFP5",
+          "type": "numeric",
+          "vars": {
+            "h": {
+              "min": 20,
+              "max": 40,
+              "step": 5
+            },
+            "beta_deg": {
+              "pick": [
+                75,
+                90,
+                105,
+                120
+              ]
+            },
+            "Rp": {
+              "min": 45,
+              "max": 85,
+              "step": 5
+            },
+            "eps": {
+              "min": 6,
+              "max": 16,
+              "step": 2
+            }
+          },
+          "calc": {
+            "beta": "beta_deg*pi/180",
+            "s_mid": "h/2",
+            "ds_mid": "2*h/beta",
+            "phi_rad": "atan(ds_mid/(Rp + s_mid))*180/pi",
+            "phi_off": "atan((ds_mid - eps)/(s_mid + sqrt(Rp^2 - eps^2)))*180/pi"
+          },
+          "ensure": [
+            "Rp > 2*eps",
+            "ds_mid > eps + 5",
+            "phi_rad < 45",
+            "phi_off > 5"
+          ],
+          "stem": "A roller follower rises {{h}} mm in {{beta_deg}} degrees with cycloidal motion on a cam with prime-circle radius $R_p = {{Rp}}$ mm.",
+          "parts": [
+            {
+              "ask": "At the midpoint of the rise ($x = 0.5$, where $s = h/2$ and $ds/d\\theta = 2h/\\beta$), find the pressure angle $\\phi_{\\text{rad}}$ in degrees for a radial follower ($\\varepsilon = 0$).",
+              "hint": "$\\tan\\phi = (ds/d\\theta)/(R_p + s)$.",
+              "work": "$\\beta = {{beta:4}}\\text{ rad}$, $s = {{s_mid:1}}\\text{ mm}$, $ds/d\\theta = 2({{h}})/{{beta:4}} = {{ds_mid:2}}\\text{ mm/rad}$. $\\phi_{\\text{rad}} = \\arctan({{ds_mid:2}}/({{Rp}} + {{s_mid:1}})) = {{phi_rad:2}}^\\circ$.",
+              "answers": [
+                {
+                  "label": "phi (radial)",
+                  "value": "phi_rad",
+                  "unit": "deg",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the pressure angle $\\phi_{\\text{off}}$ in degrees at $x = 0.5$ if the follower is given a favourable offset of $\\varepsilon = +{{eps}}$ mm.",
+              "hint": "$\\tan\\phi = (ds/d\\theta - \\varepsilon)/(s + \\sqrt{R_p^2 - \\varepsilon^2})$.",
+              "work": "$\\tan\\phi_{\\text{off}} = ({{ds_mid:2}} - {{eps}})/({{s_mid:1}} + \\sqrt{ {{Rp}}^2 - {{eps}}^2 })$, giving $\\phi_{\\text{off}} = {{phi_off:2}}^\\circ$.",
+              "answers": [
+                {
+                  "label": "phi (offset)",
+                  "value": "phi_off",
+                  "unit": "deg",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CFP6",
+          "type": "numeric",
+          "vars": {
+            "h": {
+              "min": 15,
+              "max": 35,
+              "step": 5
+            },
+            "beta_deg": {
+              "pick": [
+                75,
+                90,
+                105,
+                120
+              ]
+            },
+            "Rb": {
+              "min": 50,
+              "max": 95,
+              "step": 5
+            }
+          },
+          "calc": {
+            "beta": "beta_deg*pi/180",
+            "half_w": "2*h/beta",
+            "s_34": "h*(0.75 + 1/(2*pi))",
+            "s_dd_34": "-2*pi*h/(beta^2)",
+            "rho_34": "Rb + s_34 + s_dd_34"
+          },
+          "ensure": [
+            "rho_34 > 8",
+            "half_w > 10"
+          ],
+          "stem": "A flat-faced translating follower rises {{h}} mm with cycloidal motion over {{beta_deg}} degrees on a cam with base-circle radius $R_b = {{Rb}}$ mm.",
+          "parts": [
+            {
+              "ask": "Find the minimum face half-width $(ds/d\\theta)_{\\max}$ in mm (excluding allowance).",
+              "hint": "For cycloidal motion, $C_v = 2$, so $(ds/d\\theta)_{\\max} = 2h/\\beta$.",
+              "work": "$\\beta = {{beta:4}}\\text{ rad}$. $(ds/d\\theta)_{\\max} = 2({{h}})/{{beta:4}} = {{half_w:2}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "half-width",
+                  "value": "half_w",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "At the peak deceleration point $x = 3/4$ (where $\\sin 2\\pi x = -1$), find $s'' = d^2s/d\\theta^2$ ($\\text{mm/rad}^2$, signed) and the cam profile radius of curvature $\\rho$ (mm).",
+              "hint": "For cycloidal rise at $x=3/4$, $s = h(0.75 + 1/(2\\pi))$, $s'' = -2\\pi h/\\beta^2$, and $\\rho = R_b + s + s''$.",
+              "work": "$s = {{s_34:2}}\\text{ mm}$, $s'' = -2\\pi({{h}})/({{beta:4}})^2 = {{s_dd_34:2}}\\text{ mm/rad}^2$, so $\\rho = {{Rb}} + {{s_34:2}} + ({{s_dd_34:2}}) = {{rho_34:2}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "s''",
+                  "value": "s_dd_34",
+                  "unit": "mm/rad^2",
+                  "dp": 2,
+                  "neg": true
+                },
+                {
+                  "label": "rho",
+                  "value": "rho_34",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CFP7",
+          "type": "numeric",
+          "vars": {
+            "d_r": {
+              "pick": [
+                0.5,
+                0.625,
+                0.75,
+                0.875,
+                1.0,
+                1.25
+              ]
+            },
+            "r2": {
+              "min": 1.25,
+              "max": 3.5,
+              "step": 0.25
+            },
+            "P": {
+              "min": 50,
+              "max": 180,
+              "step": 10
+            },
+            "Kc": {
+              "pick": [
+                600,
+                750,
+                800,
+                1000,
+                1200
+              ]
+            },
+            "FS": {
+              "pick": [
+                1.2,
+                1.25,
+                1.5,
+                1.75,
+                2.0
+              ]
+            }
+          },
+          "calc": {
+            "r1": "d_r/2",
+            "curv_sum": "1/r1 + 1/r2",
+            "b": "FS*P*curv_sum/Kc"
+          },
+          "ensure": [
+            "b > 0.1",
+            "b < 3.0"
+          ],
+          "stem": "The normal contact force between a {{d_r:3}}-in.-diameter hardened-steel roller and a cast-iron cam is $P = {{P}}$ lb where the cam profile radius of curvature is {{r2:2}} in. Take load-stress factor $K_c = {{Kc}}$ psi and factor of safety $N = {{FS:2}}$.",
+          "parts": [
+            {
+              "ask": "Find the curvature sum $(1/r_1 + 1/r_2)$ in $\\text{in}^{-1}$ and the minimum contact width $b$ in inches.",
+              "hint": "Use roller radius $r_1 = d_r/2$ (not diameter) and $b = (NP/K_c)(1/r_1 + 1/r_2)$.",
+              "work": "$r_1 = {{d_r:3}}/2 = {{r1:4}}\\text{ in.}$, $1/r_1 + 1/r_2 = {{curv_sum:4}}\\text{ in}^{-1}$. $b = ({{FS:2}})({{P}})({{curv_sum:4}})/{{Kc}} = {{b:3}}\\text{ in.}$",
+              "answers": [
+                {
+                  "label": "1/r1 + 1/r2",
+                  "value": "curv_sum",
+                  "unit": "in^-1",
+                  "dp": 3
+                },
+                {
+                  "label": "b",
+                  "value": "b",
+                  "unit": "in",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CFP8",
+          "type": "numeric",
+          "vars": {
+            "h_mm": {
+              "min": 12,
+              "max": 24,
+              "step": 3
+            },
+            "beta_deg": {
+              "pick": [
+                60,
+                75,
+                90
+              ]
+            },
+            "m": {
+              "min": 0.5,
+              "max": 1.4,
+              "step": 0.1
+            },
+            "k_Nmm": {
+              "min": 3.0,
+              "max": 7.0,
+              "step": 0.5
+            },
+            "d0_mm": {
+              "min": 5,
+              "max": 12,
+              "step": 1
+            },
+            "N": {
+              "min": 200,
+              "max": 360,
+              "step": 20
+            }
+          },
+          "calc": {
+            "omega": "2*pi*N/60",
+            "beta": "beta_deg*pi/180",
+            "h": "h_mm/1000",
+            "F_i_dec": "-m*2*pi*h*(omega^2)/(beta^2)",
+            "s_34_mm": "h_mm*(0.75 + 1/(2*pi))",
+            "F_s_34": "k_Nmm*(d0_mm + s_34_mm)",
+            "N_c": "F_i_dec + F_s_34",
+            "F_top": "k_Nmm*(d0_mm + h_mm)"
+          },
+          "ensure": [
+            "N_c > 3",
+            "N_c < 150",
+            "F_i_dec < -10"
+          ],
+          "stem": "A cycloidal rise of {{h_mm}} mm over {{beta_deg}} degrees drives a follower of effective mass {{m:1}} kg held by a spring of rate $k = {{k_Nmm:1}}$ N/mm with preload compression $\\delta_0 = {{d0_mm}}$ mm. The cam turns at {{N}} rpm (neglect gravity and friction).",
+          "parts": [
+            {
+              "ask": "At the peak deceleration point ($x = 3/4$), find the signed inertia force $m a$ (N) and the cam-follower contact force $N_c$ (N).",
+              "hint": "At $x = 3/4$ on a cycloidal rise, $a = -2\\pi h\\omega^2/\\beta^2$, $s = h(0.75 + 1/(2\\pi))$, and $N_c = ma + k(\\delta_0 + s)$.",
+              "work": "$\\omega = {{omega:3}}\\text{ rad/s}$, $\\beta = {{beta:4}}\\text{ rad}$. $ma = {{F_i_dec:2}}\\text{ N}$, $s = {{s_34_mm:2}}\\text{ mm}$, $F_s = {{k_Nmm:1}}({{d0_mm}} + {{s_34_mm:2}}) = {{F_s_34:2}}\\text{ N}$, so $N_c = {{F_i_dec:2}} + {{F_s_34:2}} = {{N_c:2}}\\text{ N}$.",
+              "answers": [
+                {
+                  "label": "m*a",
+                  "value": "F_i_dec",
+                  "unit": "N",
+                  "dp": 2,
+                  "neg": true
+                },
+                {
+                  "label": "N_c",
+                  "value": "N_c",
+                  "unit": "N",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the spring force $F_{\\text{top}}$ (N) at the top of the stroke.",
+              "hint": "$F_{\\text{top}} = k(\\delta_0 + h)$.",
+              "work": "$F_{\\text{top}} = {{k_Nmm:1}}({{d0_mm}} + {{h_mm}}) = {{F_top:1}}\\text{ N}$.",
+              "answers": [
+                {
+                  "label": "F_top",
+                  "value": "F_top",
+                  "unit": "N",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "CFT1",
+          "type": "recall",
+          "ask": "Higher pair (in a cam-follower mechanism)",
+          "reveal": "A kinematic pair with point or line contact (such as a cam and roller or knife-edge follower), unlike lower pairs (revolute, prismatic) which have surface contact."
+        },
+        {
+          "id": "CFT2",
+          "type": "recall",
+          "ask": "Radial (disk) cam vs. cylindrical (barrel) cam",
+          "reveal": "A radial (disk) cam moves the follower in a plane perpendicular to the cam axis; a cylindrical cam moves the follower in a plane parallel to the cam axis."
+        },
+        {
+          "id": "CFT3",
+          "type": "recall",
+          "ask": "Force closure vs. form closure (positive drive)",
+          "reveal": "Force closure uses an external force (spring or gravity) to keep follower contact; form closure uses a groove or conjugate cam pair to constrain the follower in both directions without a spring."
+        },
+        {
+          "id": "CFT4",
+          "type": "recall",
+          "ask": "Trace point and pitch curve",
+          "reveal": "The trace point is the follower reference point (knife edge, roller center, or spherical-face center). The pitch curve is the path of the trace point relative to the cam."
+        },
+        {
+          "id": "CFT5",
+          "type": "recall",
+          "ask": "Base circle ($R_b$) vs. prime circle ($R_p$)",
+          "reveal": "The base circle is the smallest circle tangent to the cam profile; the prime circle is the smallest circle tangent to the pitch curve ($R_p = R_b + R_r$ for a roller follower, and $R_p = R_b$ for knife-edge or flat-faced followers)."
+        },
+        {
+          "id": "CFT6",
+          "type": "recall",
+          "ask": "Pressure angle ($\\phi$)",
+          "reveal": "The angle between the follower's line of motion (stroke line) and the normal to the pitch curve at the trace point. It controls side thrust and guide friction."
+        },
+        {
+          "id": "CFT7",
+          "type": "recall",
+          "ask": "Pitch point (Philippine board / Khurmi and Gupta vocabulary)",
+          "reveal": "The point on the pitch curve where the pressure angle is maximum."
+        },
+        {
+          "id": "CFT8",
+          "type": "recall",
+          "ask": "Cam angle and angle of action",
+          "reveal": "Cam angle is the angle of cam rotation for a definite follower displacement; the angle of action is the total cam rotation from the start of rise to the end of return (ascent + top dwell + descent)."
+        },
+        {
+          "id": "CFT9",
+          "type": "recall",
+          "ask": "Undercutting",
+          "reveal": "Removal of required cam profile material when the roller radius exceeds the minimum convex pitch-curve radius ($\\rho_{p,\\min} < R_r$), producing a cusp or self-intersecting profile."
+        },
+        {
+          "id": "CFT10",
+          "type": "recall",
+          "ask": "Follower jump",
+          "reveal": "Separation of a spring-closed follower from the cam surface when the negative inertia force during deceleration exceeds the spring force ($N < 0$), followed by a hard impact."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "CFC1",
+          "type": "recall",
+          "ask": "State the fundamental law of cam design and why SHM breaks it at a dwell.",
+          "reveal": "Displacement, velocity, and acceleration must be continuous across the entire cycle (so jerk stays finite everywhere). SHM has nonzero acceleration $\\pm\\pi^2 h\\omega^2/(2\\beta^2)$ at the segment ends, so meeting a dwell ($a=0$) creates an acceleration jump and infinite jerk."
+        },
+        {
+          "id": "CFC2",
+          "type": "recall",
+          "ask": "When is simple harmonic motion (SHM) acceptable without breaking the fundamental law?",
+          "reveal": "In a rise-return (RR) cam with no dwell between rise and return (double-harmonic cam), because the acceleration at the join matches on both sides; SHM is also used at low or moderate speeds where inertia loads are small."
+        },
+        {
+          "id": "CFC3",
+          "type": "recall",
+          "ask": "Why is parabolic motion not ideal for high-speed cams even though it has the lowest peak acceleration coefficient ($C_a = 4$)?",
+          "reveal": "Its acceleration jumps abruptly at the start, midpoint, and end of the rise, producing three infinite-jerk points that excite vibration, noise, and wear."
+        },
+        {
+          "id": "CFC4",
+          "type": "recall",
+          "ask": "Among motion programs that obey the fundamental law, which has the lowest peak acceleration, which has the lowest peak jerk, and which has zero jerk at the dwell joints?",
+          "reveal": "Modified trapezoid has the lowest peak acceleration ($C_a = 4.888$); cycloidal has the lowest peak jerk ($C_j = 39.48$); the 4-5-6-7 polynomial has zero jerk at both ends (at the cost of the highest $C_a = 7.513$)."
+        },
+        {
+          "id": "CFC5",
+          "type": "recall",
+          "ask": "What is the standard maximum pressure angle for a translating follower, and on which stroke does the limit apply?",
+          "reveal": "30 degrees on the driven stroke (rise). On the return stroke, a spring or gravity drives the follower, so larger pressure angles are tolerated."
+        },
+        {
+          "id": "CFC6",
+          "type": "recall",
+          "ask": "How does a favourable follower offset $\\varepsilon$ affect pressure angle on the rise and return?",
+          "reveal": "A favourable offset subtracts $\\varepsilon$ from $ds/d\\theta$ in the numerator of $\\tan\\phi$, lowering the pressure angle on the rise while raising it on the return (which a spring-driven return tolerates)."
+        },
+        {
+          "id": "CFC7",
+          "type": "recall",
+          "ask": "Why does a flat-faced translating follower permit a smaller cam than a roller follower, and what geometric constraint limits it instead?",
+          "reveal": "Its face is perpendicular to the stroke line, so the pressure angle is zero everywhere. Cam size is governed instead by convexity ($\\rho = R_b + s + s'' > 0$, since a flat face cannot follow a concave profile) and adequate face width."
+        },
+        {
+          "id": "CFC8",
+          "type": "recall",
+          "ask": "What design changes stop follower jump without using a stiffer spring, and what happens to inertia force if cam speed doubles?",
+          "reveal": "Lower the inertia force by reducing effective follower mass $m$, choosing a lower-$C_a$ program (such as modified trapezoid), lengthening the rise angle $\\beta$, or switching to positive drive (form closure). Doubling cam speed quadruples the inertia force (it scales as $\\omega^2$)."
+        }
+      ]
+    }
+  ]
+}

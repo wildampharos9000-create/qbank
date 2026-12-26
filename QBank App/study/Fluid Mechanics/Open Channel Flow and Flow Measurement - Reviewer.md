@@ -3,6 +3,7 @@ type: reviewer
 area: "Power and Industrial Plant Engineering"
 subject: Fluid Mechanics
 topic: "Flow measurement"
+drill: fmech-open-channel-flow-and-flow
 board-subject: PIPE
 tags:
   - fluid-mechanics

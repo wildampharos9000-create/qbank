@@ -1,0 +1,680 @@
+{
+  "id": "comb-fuels-and-their-properties",
+  "title": "Fuels and Their Properties",
+  "lesson": "Fuels and Their Properties",
+  "subject": "Combustion Engineering",
+  "reviewer": "Fuels and Their Properties - Reviewer",
+  "solvingGuide": "## Spot it\nFuel-property problems fall into four patterns: coal basis conversion (as-received, dry, daf), liquid fuel gravity and temperature correction (°API, °Bé, SG at $t$), heating value estimation (Dulong, ASME, Bureau of Standards, hydrocarbon formula, HHV to LHV), and calorimeters or gas mixtures.\n\n## 3-Minute Steps\n1. For coal basis conversions, divide every non-removed component (and $Q_h$) by $(1 - M)$ for dry basis or $(1 - M - A)$ for dry ash-free basis, with $M$ and $A$ as mass fractions.\n2. For fuel oils, convert between °API (or °Bé) and $SG_{15.6}$ first. Use $SG_{15.6}$ and °API in heating-value formulas, and apply $SG_t = SG_{15.6}[1 - 0.00072(t - 15.6)]$ only to convert metered volume at $t$ to mass.\n3. Compute HHV from Dulong (coal ultimate analysis), ASME (given °API), Bureau of Standards (given $SG$), or bomb/gas calorimeter energy balance; then subtract $2442(9H + M)$ kJ/kg for LHV.\n4. For gas mixtures, compute $M_{\\text{mix}} = \\sum y_i M_i$ and $\\bar Q = \\sum y_i M_i Q_i$ (kJ/kmol), then divide by $M_{\\text{mix}}$ for kJ/kg or by $\\bar v = R_u T / P$ for kJ/m$^3$.\n\n## Traps\n- Using percentages instead of mass fractions in Dulong's formula (gives 100 times the true value).\n- Using $SG_t$ instead of $SG_{15.6}$ in the API or Bureau of Standards heating-value formulas.\n- Putting a plus sign in the Bureau of Standards formula: the second term is negative ($51{,}716 - 8{,}793.8\\,SG^2$).\n- Forgetting the water equivalent $E$ in bomb calorimeter problems, or forgetting $1\\text{ Btu/lb} = 2.326\\text{ kJ/kg}$ (not 2.236).\n- Holding ash % constant when coal dries: drying raises the percentage of every remaining component.\n\n## Sanity check\n- Petroleum oils have $Q_h \\approx 42{,}000$ to $46{,}000$ kJ/kg; bituminous coals around $25{,}000$ to $33{,}000$ kJ/kg.\n- Higher °API means a lighter oil, lower $SG$, higher hydrogen %, and higher HHV per kg.\n- LHV is always less than HHV (equal only for fuels with no hydrogen or moisture, such as pure C or CO).",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "FPF1",
+          "type": "recall",
+          "ask": "Proximate analysis mass balance and fixed carbon by difference",
+          "reveal": "$$M + VM + FC + A = 100\\%, \\qquad FC = 100 - (M + VM + A)$$ with all four components in percent by mass."
+        },
+        {
+          "id": "FPF2",
+          "type": "recall",
+          "ask": "Converting an as-received coal component or heating value to dry basis and dry ash-free (daf) basis",
+          "reveal": "$$x_{\\text{dry}} = \\frac{x_{\\text{ar}}}{1 - M}, \\qquad x_{\\text{daf}} = \\frac{x_{\\text{ar}}}{1 - M - A}$$ with $M$ and $A$ as mass fractions on the as-received basis."
+        },
+        {
+          "id": "FPF3",
+          "type": "recall",
+          "ask": "Fuel ratio of coal",
+          "reveal": "$$\\text{Fuel ratio} = \\frac{FC}{VM}$$ dimensionless; it has the same value on as-received, dry, and daf bases and rises with coal rank."
+        },
+        {
+          "id": "FPF4",
+          "type": "recall",
+          "ask": "API gravity in terms of $SG_{15.6}$, and inverted for $SG_{15.6}$",
+          "reveal": "$$^{\\circ}\\text{API} = \\frac{141.5}{SG_{15.6}} - 131.5, \\qquad SG_{15.6} = \\frac{141.5}{131.5 + {}^{\\circ}\\text{API}}$$ evaluated at the standard temperature of $15.6^{\\circ}\\text{C}$ ($60^{\\circ}\\text{F}$)."
+        },
+        {
+          "id": "FPF5",
+          "type": "recall",
+          "ask": "Baumé gravity for liquids lighter than water in terms of $SG_{15.6}$, and inverted",
+          "reveal": "$$^{\\circ}\\text{B\\'{e}} = \\frac{140}{SG_{15.6}} - 130, \\qquad SG_{15.6} = \\frac{140}{130 + {}^{\\circ}\\text{B\\'{e}}}$$ (for liquids heavier than water, $^{\\circ}\\text{B\\'{e}} = 145 - 145/SG$)."
+        },
+        {
+          "id": "FPF6",
+          "type": "recall",
+          "ask": "Temperature correction for liquid fuel specific gravity from $15.6^{\\circ}\\text{C}$ ($60^{\\circ}\\text{F}$) to temperature $t$",
+          "reveal": "$$SG_t = SG_{15.6}[1 - 0.00072(t - 15.6)]$$ for $t$ in $^{\\circ}\\text{C}$, or $SG_t = SG_{60}[1 - 0.0004(t - 60)]$ for $t$ in $^{\\circ}\\text{F}$."
+        },
+        {
+          "id": "FPF7",
+          "type": "recall",
+          "ask": "Specific gravity of a gaseous fuel relative to air",
+          "reveal": "$$SG_{\\text{gas}} = \\frac{\\rho_{\\text{gas}}}{\\rho_{\\text{air}}} = \\frac{M_{\\text{gas}}}{28.97}$$ dimensionless, at the same temperature and pressure."
+        },
+        {
+          "id": "FPF8",
+          "type": "recall",
+          "ask": "Lower heating value ($Q_L$) from higher heating value ($Q_h$), hydrogen fraction $H$, and moisture fraction $M$",
+          "reveal": "$$Q_L = Q_h - 2442(9H + M)$$ in kJ/kg, with $H$ and $M$ as mass fractions and $h_{fg} = 2442\\text{ kJ/kg}$ at $25^{\\circ}\\text{C}$."
+        },
+        {
+          "id": "FPF9",
+          "type": "recall",
+          "ask": "Dulong's formula for the higher heating value of solid fuels from ultimate analysis",
+          "reveal": "$$Q_h = 33{,}820\\,C + 144{,}212\\left(H - \\frac{O}{8}\\right) + 9{,}304\\,S$$ in kJ/kg, with $C, H, O, S$ as mass fractions."
+        },
+        {
+          "id": "FPF10",
+          "type": "recall",
+          "ask": "ASME and Bureau of Standards formulas for higher heating value of petroleum oils",
+          "reveal": "ASME: $$Q_h = 41{,}130 + 139.6({}^{\\circ}\\text{API})$$ Bureau of Standards: $$Q_h = 51{,}716 - 8{,}793.8(SG)^2$$ both in kJ/kg using $^{\\circ}\\text{API}$ and $SG$ at $15.6^{\\circ}\\text{C}$."
+        },
+        {
+          "id": "FPF11",
+          "type": "recall",
+          "ask": "Hydrogen percentage of petroleum fuel oil from $SG$, and the Diesel Index formula",
+          "reveal": "$$H = 26 - 15\\,SG\\ (\\%), \\qquad \\text{DI} = \\frac{({}^{\\circ}\\text{API})(\\text{aniline point in }^{\\circ}\\text{F})}{100}$$"
+        },
+        {
+          "id": "FPF12",
+          "type": "recall",
+          "ask": "Higher heating value from a bomb calorimeter and from a continuous gas calorimeter",
+          "reveal": "Bomb calorimeter: $$Q_h = \\frac{(m_w + E)c_w\\Delta T}{m_{\\text{sample}}}$$ (kJ/kg). Gas calorimeter: $$Q_h = \\frac{m_w c_w(t_2 - t_1)}{V_{\\text{gas}}}$$ (kJ/m$^3$), where $E$ is the water equivalent of the bomb apparatus."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "FPP1",
+          "type": "numeric",
+          "vars": {
+            "M": {
+              "min": 4.0,
+              "max": 18.0,
+              "step": 1.0
+            },
+            "VM": {
+              "min": 24.0,
+              "max": 38.0,
+              "step": 0.5
+            },
+            "A": {
+              "min": 7.0,
+              "max": 16.0,
+              "step": 0.5
+            },
+            "Qh_ar": {
+              "min": 22000,
+              "max": 30000,
+              "step": 500
+            }
+          },
+          "calc": {
+            "FC": "100 - M - VM - A",
+            "m_frac": "M / 100",
+            "a_frac": "A / 100",
+            "FC_dry": "FC / (1 - m_frac)",
+            "FC_daf": "FC / (1 - m_frac - a_frac)",
+            "FR": "FC / VM",
+            "Qh_daf": "Qh_ar / (1 - m_frac - a_frac)"
+          },
+          "ensure": [
+            "FC >= 35",
+            "FC <= 62",
+            "1 - m_frac - a_frac > 0.65"
+          ],
+          "stem": "A bituminous coal has an as-received proximate analysis of moisture {{M:1}} %, volatile matter {{VM:1}} %, fixed carbon {{FC:1}} %, and ash {{A:1}} %. Its higher heating value as received is {{Qh_ar}} kJ/kg.",
+          "parts": [
+            {
+              "ask": "Find the fixed carbon on the dry basis ($FC_{\\text{dry}}$) and on the dry, ash-free basis ($FC_{\\text{daf}}$), both in %.",
+              "hint": "$FC_{\\text{dry}} = FC / (1 - M)$ and $FC_{\\text{daf}} = FC / (1 - M - A)$ with $M, A$ as fractions.",
+              "work": "$1 - M = 1 - {{m_frac:3}}$, so $FC_{\\text{dry}} = {{FC:1}} / (1 - {{m_frac:3}}) = {{FC_dry:2}}\\%$. Also $1 - M - A = 1 - {{m_frac:3}} - {{a_frac:3}}$, giving $FC_{\\text{daf}} = {{FC_daf:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "FC_dry",
+                  "value": "FC_dry",
+                  "unit": "%",
+                  "dp": 2
+                },
+                {
+                  "label": "FC_daf",
+                  "value": "FC_daf",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the fuel ratio ($FC/VM$) and the higher heating value on the dry, ash-free basis ($Q_{h,\\text{daf}}$) in kJ/kg.",
+              "hint": "Fuel ratio $= FC / VM$; $Q_{h,\\text{daf}} = Q_{h,\\text{ar}} / (1 - M - A)$.",
+              "work": "$FC/VM = {{FC:1}} / {{VM:1}} = {{FR:2}}$; $Q_{h,\\text{daf}} = {{Qh_ar}} / (1 - {{m_frac:3}} - {{a_frac:3}}) = {{Qh_daf:0}}\\text{ kJ/kg}$.",
+              "answers": [
+                {
+                  "label": "FC/VM",
+                  "value": "FR",
+                  "unit": "",
+                  "dp": 2
+                },
+                {
+                  "label": "Q_h,daf",
+                  "value": "Qh_daf",
+                  "unit": "kJ/kg",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FPP2",
+          "type": "numeric",
+          "vars": {
+            "API": {
+              "min": 18,
+              "max": 38,
+              "step": 1
+            },
+            "Vdot": {
+              "min": 800,
+              "max": 2400,
+              "step": 50
+            },
+            "t": {
+              "min": 24,
+              "max": 52,
+              "step": 2
+            }
+          },
+          "calc": {
+            "SG15": "141.5 / (131.5 + API)",
+            "CF": "1 - 0.00072 * (t - 15.6)",
+            "SGt": "SG15 * CF",
+            "mf": "SGt * Vdot"
+          },
+          "ensure": [
+            "SGt > 0.78",
+            "SGt < 0.98",
+            "mf > 500"
+          ],
+          "stem": "A diesel power plant burns a fuel oil of {{API}} °API. The fuel meter reads {{Vdot}} L/h at a fuel temperature of {{t}} °C. Use $CF = 1 - 0.00072(t - 15.6)$.",
+          "parts": [
+            {
+              "ask": "Find the specific gravity at 15.6 °C ($SG_{15.6}$) and at {{t}} °C ($SG_t$).",
+              "hint": "$SG_{15.6} = 141.5 / (131.5 + {}^{\\circ}\\text{API})$ and $SG_t = SG_{15.6}\\,CF$.",
+              "work": "$SG_{15.6} = 141.5 / (131.5 + {{API}}) = {{SG15:4}}$; $CF = 1 - 0.00072({{t}} - 15.6) = {{CF:5}}$; $SG_t = ({{SG15:4}})({{CF:5}}) = {{SGt:4}}$.",
+              "answers": [
+                {
+                  "label": "SG_15.6",
+                  "value": "SG15",
+                  "unit": "",
+                  "dp": 4
+                },
+                {
+                  "label": "SG_t",
+                  "value": "SGt",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find the mass flow rate of fuel in kg/h.",
+              "hint": "$\\dot m_f = \\rho_t \\dot V = (SG_t \\text{ kg/L})(\\dot V \\text{ L/h})$.",
+              "work": "$\\dot m_f = ({{SGt:4}}\\text{ kg/L})({{Vdot}}\\text{ L/h}) = {{mf:1}}\\text{ kg/h}$.",
+              "answers": [
+                {
+                  "label": "m_f",
+                  "value": "mf",
+                  "unit": "kg/h",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FPP3",
+          "type": "numeric",
+          "vars": {
+            "Be": {
+              "min": 16,
+              "max": 44,
+              "step": 1
+            }
+          },
+          "calc": {
+            "SG15": "140 / (130 + Be)",
+            "API": "141.5 / SG15 - 131.5"
+          },
+          "ensure": [
+            "SG15 > 0.75",
+            "SG15 < 0.98",
+            "API > 15"
+          ],
+          "stem": "A light fuel oil has a Baumé gravity of {{Be}} °Bé at 15.6 °C.",
+          "parts": [
+            {
+              "ask": "Find its specific gravity ($SG_{15.6}$) and its API gravity (°API).",
+              "hint": "$SG_{15.6} = 140 / (130 + {}^{\\circ}\\text{B\\'{e}})$ and $^{\\circ}\\text{API} = 141.5 / SG_{15.6} - 131.5$.",
+              "work": "$SG_{15.6} = 140 / (130 + {{Be}}) = {{SG15:4}}$; $^{\\circ}\\text{API} = 141.5 / {{SG15:4}} - 131.5 = {{API:2}}$.",
+              "answers": [
+                {
+                  "label": "SG_15.6",
+                  "value": "SG15",
+                  "unit": "",
+                  "dp": 4
+                },
+                {
+                  "label": "°API",
+                  "value": "API",
+                  "unit": "°API",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FPP4",
+          "type": "numeric",
+          "vars": {
+            "ms_g": {
+              "min": 0.8,
+              "max": 1.4,
+              "step": 0.05
+            },
+            "mw": {
+              "min": 1.8,
+              "max": 2.6,
+              "step": 0.1
+            },
+            "E": {
+              "min": 0.35,
+              "max": 0.6,
+              "step": 0.05
+            },
+            "dT": {
+              "min": 2.2,
+              "max": 3.8,
+              "step": 0.04
+            }
+          },
+          "calc": {
+            "cw": "4.187",
+            "Q_kJ": "(mw + E) * cw * dT",
+            "ms_kg": "ms_g / 1000",
+            "Qh": "Q_kJ / ms_kg"
+          },
+          "ensure": [
+            "Qh >= 20000",
+            "Qh <= 46000"
+          ],
+          "stem": "A {{ms_g:2}} g sample of coal is burned in a bomb calorimeter. The bucket holds {{mw:1}} kg of water and the water equivalent of the apparatus is {{E:2}} kg. The water temperature rises by {{dT:2}} °C. Take $c_w = 4.187$ kJ/(kg·K) and neglect acid and fuse corrections.",
+          "parts": [
+            {
+              "ask": "Find the higher heating value ($Q_h$) of the coal in kJ/kg.",
+              "hint": "$Q_h = (m_w + E)c_w\\Delta T / m_{\\text{sample}}$, with $m_{\\text{sample}}$ in kg.",
+              "work": "$Q = ({{mw:1}} + {{E:2}})(4.187)({{dT:2}}) = {{Q_kJ:3}}\\text{ kJ}$; $Q_h = {{Q_kJ:3}} / {{ms_kg:5}} = {{Qh:0}}\\text{ kJ/kg}$.",
+              "answers": [
+                {
+                  "label": "Q_h",
+                  "value": "Qh",
+                  "unit": "kJ/kg",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FPP5",
+          "type": "numeric",
+          "vars": {
+            "Cp": {
+              "min": 65.0,
+              "max": 82.0,
+              "step": 0.5
+            },
+            "Hp": {
+              "min": 3.5,
+              "max": 5.5,
+              "step": 0.1
+            },
+            "Op": {
+              "min": 2.0,
+              "max": 9.0,
+              "step": 0.2
+            },
+            "Sp": {
+              "min": 0.6,
+              "max": 3.0,
+              "step": 0.2
+            },
+            "Mp": {
+              "min": 2.0,
+              "max": 10.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "C": "Cp / 100",
+            "H": "Hp / 100",
+            "O": "Op / 100",
+            "S": "Sp / 100",
+            "M": "Mp / 100",
+            "H_avail": "H - O / 8",
+            "Qh": "33820 * C + 144212 * H_avail + 9304 * S",
+            "mw": "9 * H + M",
+            "QL": "Qh - 2442 * mw"
+          },
+          "ensure": [
+            "Cp + Hp + Op + Sp + Mp <= 92",
+            "H_avail > 0.02",
+            "Qh > 24000",
+            "Qh < 36000"
+          ],
+          "stem": "A coal has the as-fired ultimate analysis: C = {{Cp:1}} %, H = {{Hp:1}} %, O = {{Op:1}} %, S = {{Sp:1}} %, and moisture M = {{Mp:1}} % (with the balance being nitrogen and ash).",
+          "parts": [
+            {
+              "ask": "Estimate the higher heating value ($Q_h$) in kJ/kg using Dulong's formula.",
+              "hint": "$Q_h = 33{,}820C + 144{,}212(H - O/8) + 9{,}304S$ with mass fractions.",
+              "work": "$H - O/8 = {{H:4}} - {{O:4}}/8 = {{H_avail:5}}$; $Q_h = 33{,}820({{C:4}}) + 144{,}212({{H_avail:5}}) + 9{,}304({{S:4}}) = {{Qh:1}}\\text{ kJ/kg}$.",
+              "answers": [
+                {
+                  "label": "Q_h",
+                  "value": "Qh",
+                  "unit": "kJ/kg",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the lower heating value ($Q_L$) in kJ/kg from this Dulong HHV (take $h_{fg} = 2442$ kJ/kg).",
+              "hint": "$Q_L = Q_h - 2442(9H + M)$ with $H$ and $M$ as mass fractions.",
+              "work": "$m_w = 9({{H:4}}) + {{M:4}} = {{mw:4}}\\text{ kg/kg}$; $Q_L = {{Qh:1}} - 2442({{mw:4}}) = {{QL:1}}\\text{ kJ/kg}$.",
+              "answers": [
+                {
+                  "label": "Q_L",
+                  "value": "QL",
+                  "unit": "kJ/kg",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FPP6",
+          "type": "numeric",
+          "vars": {
+            "API": {
+              "min": 14,
+              "max": 38,
+              "step": 1
+            },
+            "mf": {
+              "min": 600,
+              "max": 2200,
+              "step": 50
+            }
+          },
+          "calc": {
+            "SG15": "141.5 / (131.5 + API)",
+            "Qh_asme": "41130 + 139.6 * API",
+            "Qh_bos": "51716 - 8793.8 * SG15^2",
+            "H_pct": "26 - 15 * SG15",
+            "QL": "Qh_asme - 2442 * 9 * (H_pct / 100)",
+            "QA": "mf * Qh_asme / 3600"
+          },
+          "ensure": [
+            "H_pct > 10",
+            "H_pct < 15",
+            "QL > 38000"
+          ],
+          "stem": "A {{API}} °API petroleum fuel oil is burned in a plant at a mass flow rate of {{mf}} kg/h.",
+          "parts": [
+            {
+              "ask": "Find the higher heating value by the ASME formula ($Q_{h,\\text{ASME}}$) and by the Bureau of Standards formula ($Q_{h,\\text{BoS}}$), in kJ/kg.",
+              "hint": "ASME: $41{,}130 + 139.6({}^{\\circ}\\text{API})$; Bureau of Standards: $51{,}716 - 8{,}793.8\\,SG_{15.6}^2$.",
+              "work": "$SG_{15.6} = 141.5/(131.5 + {{API}}) = {{SG15:5}}$; $Q_{h,\\text{ASME}} = 41{,}130 + 139.6({{API}}) = {{Qh_asme:1}}\\text{ kJ/kg}$; $Q_{h,\\text{BoS}} = 51{,}716 - 8{,}793.8({{SG15:5}})^2 = {{Qh_bos:1}}\\text{ kJ/kg}$.",
+              "answers": [
+                {
+                  "label": "Q_h (ASME)",
+                  "value": "Qh_asme",
+                  "unit": "kJ/kg",
+                  "dp": 1
+                },
+                {
+                  "label": "Q_h (BoS)",
+                  "value": "Qh_bos",
+                  "unit": "kJ/kg",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Estimate the hydrogen content ($H$ in %), the lower heating value ($Q_L$ in kJ/kg, using the ASME HHV), and the heat supplied ($Q_A$ in kW, on the ASME HHV).",
+              "hint": "$H = 26 - 15\\,SG_{15.6}$ (%); $Q_L = Q_h - 2442(9H/100)$; $Q_A = \\dot m_f Q_h / 3600$.",
+              "work": "$H = 26 - 15({{SG15:5}}) = {{H_pct:2}}\\%$; $Q_L = {{Qh_asme:1}} - 2442(9)({{H_pct:2}}/100) = {{QL:1}}\\text{ kJ/kg}$; $Q_A = ({{mf}})({{Qh_asme:1}})/3600 = {{QA:0}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "H",
+                  "value": "H_pct",
+                  "unit": "%",
+                  "dp": 2
+                },
+                {
+                  "label": "Q_L",
+                  "value": "QL",
+                  "unit": "kJ/kg",
+                  "dp": 1
+                },
+                {
+                  "label": "Q_A",
+                  "value": "QA",
+                  "unit": "kW",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FPP7",
+          "type": "numeric",
+          "vars": {
+            "y1p": {
+              "min": 76,
+              "max": 92,
+              "step": 1
+            },
+            "y2p": {
+              "min": 5,
+              "max": 18,
+              "step": 1
+            }
+          },
+          "calc": {
+            "y3p": "100 - y1p - y2p",
+            "y1": "y1p / 100",
+            "y2": "y2p / 100",
+            "y3": "y3p / 100",
+            "M_mix": "y1 * 16.043 + y2 * 30.070 + y3 * 44.097",
+            "SG_gas": "M_mix / 28.97",
+            "Qbar_h": "y1 * 16.043 * 55530 + y2 * 30.070 * 51900 + y3 * 44.097 * 50330",
+            "Qh_kg": "Qbar_h / M_mix",
+            "v_bar": "8.314 * 298.15 / 101.325",
+            "Qh_m3": "Qbar_h / v_bar"
+          },
+          "ensure": [
+            "y3p >= 2",
+            "y3p <= 12",
+            "M_mix > 16.5",
+            "M_mix < 22.0"
+          ],
+          "stem": "A natural gas has the volumetric analysis: {{y1p}} % $\\text{CH}_4$ ($M = 16.043$, $Q_h = 55{,}530$ kJ/kg), {{y2p}} % $\\text{C}_2\\text{H}_6$ ($M = 30.070$, $Q_h = 51{,}900$ kJ/kg), and {{y3p}} % $\\text{C}_3\\text{H}_8$ ($M = 44.097$, $Q_h = 50{,}330$ kJ/kg). Evaluate properties at 25 °C and 1 atm ($R_u = 8.314$ kJ/(kmol·K), $M_{\\text{air}} = 28.97$ kg/kmol).",
+          "parts": [
+            {
+              "ask": "Find the molar mass of the mixture ($M_{\\text{mix}}$ in kg/kmol) and its specific gravity relative to air ($SG_{\\text{gas}}$).",
+              "hint": "$M_{\\text{mix}} = \\sum y_i M_i$ and $SG_{\\text{gas}} = M_{\\text{mix}} / 28.97$.",
+              "work": "$M_{\\text{mix}} = ({{y1:2}})(16.043) + ({{y2:2}})(30.070) + ({{y3:2}})(44.097) = {{M_mix:3}}\\text{ kg/kmol}$; $SG_{\\text{gas}} = {{M_mix:3}} / 28.97 = {{SG_gas:3}}$.",
+              "answers": [
+                {
+                  "label": "M_mix",
+                  "value": "M_mix",
+                  "unit": "kg/kmol",
+                  "dp": 3
+                },
+                {
+                  "label": "SG_gas",
+                  "value": "SG_gas",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the higher heating value per kg ($Q_h$ in kJ/kg) and per $\\text{m}^3$ at 25 °C and 1 atm ($Q_{h,v}$ in kJ/$\\text{m}^3$).",
+              "hint": "$\\bar Q_h = \\sum y_i M_i Q_{h,i}$; $Q_h = \\bar Q_h / M_{\\text{mix}}$; $Q_{h,v} = \\bar Q_h / \\bar v$ with $\\bar v = R_u T / P$.",
+              "work": "$\\bar Q_h = {{Qbar_h:0}}\\text{ kJ/kmol}$; $Q_h = {{Qbar_h:0}} / {{M_mix:3}} = {{Qh_kg:0}}\\text{ kJ/kg}$; $\\bar v = (8.314)(298.15)/101.325 = {{v_bar:3}}\\text{ m}^3/\\text{kmol}$, so $Q_{h,v} = {{Qh_m3:0}}\\text{ kJ/m}^3$.",
+              "answers": [
+                {
+                  "label": "Q_h (mass)",
+                  "value": "Qh_kg",
+                  "unit": "kJ/kg",
+                  "dp": 0
+                },
+                {
+                  "label": "Q_h (vol)",
+                  "value": "Qh_m3",
+                  "unit": "kJ/m^3",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "FPT1",
+          "type": "recall",
+          "ask": "Fuel and combustion (definitions, and the three combustible elements)",
+          "reveal": "A fuel is any natural or artificial substance that releases heat energy upon combustion. Combustion is rapid oxidation of combustible materials with oxygen to produce a flame and heat; the three combustible elements are carbon, hydrogen, and sulfur."
+        },
+        {
+          "id": "FPT2",
+          "type": "recall",
+          "ask": "Primary (natural) fuels vs. secondary (manufactured) fuels",
+          "reveal": "Primary fuels occur in nature (wood, peat, lignite, coal, crude petroleum, natural gas). Secondary fuels are prepared or manufactured from them (coke, charcoal, briquettes, gasoline, diesel, fuel oils, LPG, producer gas, water gas, coal gas, biogas)."
+        },
+        {
+          "id": "FPT3",
+          "type": "recall",
+          "ask": "Coalification and coal rank sequence",
+          "reveal": "Coalification is the geological alteration of plant matter by heat and pressure over millions of years. Increasing rank order: peat, lignite, sub-bituminous coal, bituminous coal, and anthracite."
+        },
+        {
+          "id": "FPT4",
+          "type": "recall",
+          "ask": "Proximate analysis vs. ultimate analysis of coal",
+          "reveal": "Proximate analysis reports mass percentages of moisture, volatile matter, fixed carbon (by difference), and ash, used for buying coal and judging burning behavior. Ultimate analysis reports C, H, O, N, S, ash, and moisture, used for combustion air, flue gas, and heating value calculations."
+        },
+        {
+          "id": "FPT5",
+          "type": "recall",
+          "ask": "Caking, coking, and Hardgrove grindability index (HGI)",
+          "reveal": "Caking is a coal's tendency to soften and fuse when heated; coking is forming hard, porous coke when heated without air. HGI measures ease of pulverizing coal (higher HGI means easier grinding and lower mill power)."
+        },
+        {
+          "id": "FPT6",
+          "type": "recall",
+          "ask": "Ash fusion temperatures, weathering (slacking), and spontaneous combustion",
+          "reveal": "Ash fusion temperatures track when ash deforms and melts (low-fusing ash forms clinker and slag). Weathering is coal breaking up in air and moisture; spontaneous combustion is self-heating by slow oxidation in storage piles."
+        },
+        {
+          "id": "FPT7",
+          "type": "recall",
+          "ask": "Main petroleum hydrocarbon families and their general formulas",
+          "reveal": "Paraffins ($\\text{C}_n\\text{H}_{2n+2}$, saturated chain), olefins ($\\text{C}_n\\text{H}_{2n}$, unsaturated chain), diolefins ($\\text{C}_n\\text{H}_{2n-2}$, two double bonds), naphthenes ($\\text{C}_n\\text{H}_{2n}$, saturated ring), aromatics ($\\text{C}_n\\text{H}_{2n-6}$, benzene ring), and acetylenes ($\\text{C}_n\\text{H}_{2n-2}$, triple bond)."
+        },
+        {
+          "id": "FPT8",
+          "type": "recall",
+          "ask": "ASTM D396 burner fuel oil grades (No. 1 through No. 6)",
+          "reveal": "No. 1 is a kerosene-type distillate; No. 2 is a diesel-like distillate; No. 4 is a light residual or blend; No. 5 is light/heavy residual; No. 6 (Bunker C) is heavy residual fuel oil requiring preheating for pumping and atomization."
+        },
+        {
+          "id": "FPT9",
+          "type": "recall",
+          "ask": "Flash point, fire point, pour point, and cloud point of fuel oil",
+          "reveal": "Flash point is the lowest temperature where vapor ignites momentarily; fire point is higher and sustains burning for at least 5 seconds. Pour point is the lowest temperature at which oil still flows; cloud point is where wax crystals first appear as a haze."
+        },
+        {
+          "id": "FPT10",
+          "type": "recall",
+          "ask": "Cetane number, octane number, and aniline point",
+          "reveal": "Cetane number rates diesel ignition quality (n-cetane = 100, alpha-methylnaphthalene = 0). Octane number rates gasoline anti-knock quality (isooctane = 100, n-heptane = 0). Aniline point is the lowest temperature at which equal volumes of aniline and oil are completely miscible."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "FPC1",
+          "type": "recall",
+          "ask": "Why is sulfur kept as low as possible in power plant fuels even though it is a combustible element?",
+          "reveal": "Sulfur contributes very little heat (about 9,304 kJ/kg) and burns to $\\text{SO}_2$, which is an air pollutant and causes low-temperature acid corrosion on economizers, air heaters, and stacks."
+        },
+        {
+          "id": "FPC2",
+          "type": "recall",
+          "ask": "How do fixed carbon, moisture, volatile matter, oxygen content, and heating value change as coal rank increases from peat to anthracite?",
+          "reveal": "Fixed carbon rises while moisture, volatile matter, and oxygen fall. Heating value rises from peat through bituminous and semi-anthracite; low-rank coals ignite easily with a long flame, while anthracite is hard to ignite and burns with a short smokeless flame."
+        },
+        {
+          "id": "FPC3",
+          "type": "recall",
+          "ask": "Why must you separate the metering/burning temperature from the $15.6^{\\circ}\\text{C}$ ($60^{\\circ}\\text{F}$) reference temperature in fuel oil problems?",
+          "reveal": "Oil expands when heated, so volume-to-mass conversion requires the density at the actual metering or burning temperature ($SG_t$), whereas API gravity and the ASME or Bureau of Standards heating-value formulas are always defined at $15.6^{\\circ}\\text{C}$."
+        },
+        {
+          "id": "FPC4",
+          "type": "recall",
+          "ask": "Why are cetane number and octane number opposite qualities, and how do straight-chain paraffins compare with aromatics?",
+          "reveal": "Diesel engines need rapid self-ignition after injection (high cetane, favored by straight-chain paraffins), while spark-ignition engines need resistance to premature self-ignition/knock (high octane, favored by branched paraffins and aromatics). A good diesel fuel is therefore a poor gasoline, and vice versa."
+        },
+        {
+          "id": "FPC5",
+          "type": "recall",
+          "ask": "Why do LPG storage rooms require floor-level ventilation while natural gas leaks disperse upward?",
+          "reveal": "Natural gas is mostly methane ($SG \\approx 0.55$ to $0.64$), which is lighter than air and rises. LPG is propane and butane ($SG \\approx 1.52$ to $2.01$), which is heavier than air and settles into pits, basements, and bilges where it can form an explosive mixture."
+        },
+        {
+          "id": "FPC6",
+          "type": "recall",
+          "ask": "Why is the gap between HHV and LHV about 10 % for methane but only about 3.5 % for a typical bituminous coal?",
+          "reveal": "The gap equals the latent heat of the water formed from hydrogen plus fuel moisture, $2442(9H + M)$. Methane is 25 % hydrogen by mass (forming 2.25 kg water per kg fuel), whereas bituminous coal has around 4 to 5 % hydrogen and low moisture."
+        },
+        {
+          "id": "FPC7",
+          "type": "recall",
+          "ask": "Why do steam boiler plants usually charge fuel heat input on the HHV basis while diesel engines and gas turbines often quote efficiency on the LHV basis?",
+          "reveal": "In steam boiler standards and board problems, fuel is charged at HHV and the uncondensed stack vapor latent heat is accounted for as a separate boiler loss. Engine and gas turbine makers quote LHV efficiency because exhaust water cannot be usefully condensed, which yields a higher numerical efficiency for the same plant."
+        },
+        {
+          "id": "FPC8",
+          "type": "recall",
+          "ask": "Why does Dulong's formula subtract $O/8$ from $H$, and why is it less reliable for lignite or wood?",
+          "reveal": "Dulong assumes fuel oxygen is already combined with hydrogen as water (8 kg O per 1 kg H), leaving only $H - O/8$ as available hydrogen. Because it also neglects chemical bond energies, the assumption becomes inaccurate for high-oxygen fuels like lignite and wood."
+        }
+      ]
+    }
+  ]
+}

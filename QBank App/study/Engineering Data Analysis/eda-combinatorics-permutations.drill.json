@@ -1,0 +1,697 @@
+{
+  "id": "eda-combinatorics-permutations",
+  "title": "Combinatorics - Permutations, Combinations, and Counting Principles",
+  "lesson": "Combinatorics - Permutations, Combinations, and Counting Principles",
+  "subject": "Engineering Data Analysis",
+  "reviewer": "Combinatorics - Permutations, Combinations, and Counting Principles - Reviewer",
+  "solvingGuide": "## Spot it\n- Sequential stages, routes, or constrained digits (even/odd, $> 5{,}000$, with/without repetition): Fundamental Counting Principle and case-splitting.\n- Ordered letters, flags, or row seating (together, never adjacent, alternating): Linear permutations, Block Method, or Gap Method.\n- Round table, necklace, bracelet, plain key ring, or opposite seats: Circular permutations and symmetry division.\n- Committees, Lotto, at least/at most $k$, or words from two pools: Combinations, subset totals, or Choose-Then-Arrange.\n- Group partitions, polygon chords/diagonals/triangles, 3-set surveys, identical items in bins, or minimum guaranteed draws: Multinomial, geometric counting, Inclusion-Exclusion, Stars and Bars, or Pigeonhole.\n\n## 3-Minute Steps\n1. Identify structure first: ordered vs. unordered, repetition allowed vs. forbidden, distinct vs. identical objects, and linear vs. circular symmetry.\n2. For digit formation with $0$ and a units restriction, fill the units slot first and split into Case 1 (units $= 0$) and Case 2 (units $\\ne 0$), then add.\n3. For adjacency in a line: glue $k$ together into 1 block for $(n-k+1)!\\,k!$; use complement only for 2 separated items, and use the Gap Method $m!\\,P(m+1,k)$ for 3 or more separated items.\n4. For circles: anchor 1 element to get $(n-1)!$, and divide by $2$ only for flippable rings (necklaces, bracelets, plain key rings) with $n \\ge 3$.\n5. For multi-pool words/lineups, choose first with combinations and arrange last with $(r_1 + r_2)!$. For 3-set Venn diagrams, fill the triple center first and peel outward.\n\n## Traps\n- Forgetting that $0$ cannot sit in the leading digit slot, or forgetting that $0$ re-enters the pool for the hundreds slot in Case 2.\n- Using complement subtraction for 3 or more separated items (leaves pairs still touching).\n- Dividing by $2$ for people at a round table, or multiplying by $2$ for a couple seated opposite each other.\n- Multiplying raw permutations $P(n_1, r_1) \\times P(n_2, r_2)$ across two pools instead of Choose-Then-Arrange.\n- Forgetting to subtract $1$ from $2^n$ for 'at least one' subsets, or forgetting to subtract $n$ sides from $\\binom{n}{2}$ for polygon diagonals.\n- Confusing 'A and B' (full intersection) with 'only A and B' in Venn diagrams, or using Stars and Bars on distinct objects.\n\n## Sanity check\n- Any restricted count must be strictly smaller than the unrestricted count ($n^r$, $n!$, or $(n-1)!$).\n- Check polygon formulas on a square ($n = 4$: 6 pairs, 2 diagonals, 4 triangles).\n- Every individual region in a 3-set Venn diagram must be non-negative and sum to $|A \\cup B \\cup C|$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "CMB1F1",
+          "type": "recall",
+          "ask": "Fundamental Counting Principle (Multiplication Rule) for $k$ sequential stages",
+          "reveal": "$$N = n_1 \\cdot n_2 \\cdot \\dots \\cdot n_k$$ where stage $i$ has $n_i$ choices regardless of earlier selections (AND across sequential stages)."
+        },
+        {
+          "id": "CMB1F2",
+          "type": "recall",
+          "ask": "Number of ordered arrangements of $r$ slots chosen from $n$ options with repetition allowed",
+          "reveal": "$$N = n^r$$ because each of the $r$ independent slots has all $n$ options available."
+        },
+        {
+          "id": "CMB1F3",
+          "type": "recall",
+          "ask": "Linear permutation of $r$ distinct objects taken from $n$ distinct objects ($0 \\le r \\le n$)",
+          "reveal": "$$P(n, r) = {_nP_r} = \\frac{n!}{(n - r)!}$$ When $r = n$, this reduces to $P(n, n) = n!$ with $0! = 1$."
+        },
+        {
+          "id": "CMB1F4",
+          "type": "recall",
+          "ask": "Distinct linear permutations of $n$ objects containing identical groups of sizes $n_1, n_2, \\dots, n_k$",
+          "reveal": "$$P = \\frac{n!}{n_1!\\, n_2!\\, \\dots\\, n_k!}$$ where $n_1 + n_2 + \\dots + n_k = n$."
+        },
+        {
+          "id": "CMB1F5",
+          "type": "recall",
+          "ask": "Block Method formula for arranging $n$ distinct objects in a line when $k$ specific objects must stay together",
+          "reveal": "$$N = (n - k + 1)!\\, k!$$ treating the $k$ glued objects as 1 super-object and multiplying by $k!$ for their internal orderings."
+        },
+        {
+          "id": "CMB1F6",
+          "type": "recall",
+          "ask": "Gap Method formula for arranging $m$ unrestricted objects and $k$ mutually separated objects in a line ($k \\le m + 1$)",
+          "reveal": "$$N = m!\\, P(m + 1, k)$$ arranging the $m$ unrestricted objects first to create $m + 1$ gaps and placing the $k$ separated objects into distinct gaps."
+        },
+        {
+          "id": "CMB1F7",
+          "type": "recall",
+          "ask": "Circular permutation formulas for (a) a round table and (b) a flippable necklace or plain key ring ($n \\ge 3$)",
+          "reveal": "$$P_{\\text{circ}}(n) = (n - 1)!, \\qquad P_{\\text{ring}}(n) = \\frac{(n - 1)!}{2}$$ Round tables divide out $n$ rotations only; flippable rings also divide by $2$ for reflection symmetry."
+        },
+        {
+          "id": "CMB1F8",
+          "type": "recall",
+          "ask": "Combination formula $C(n, r)$, complementary symmetry, and Pascal's identity",
+          "reveal": "$$C(n, r) = \\binom{n}{r} = \\frac{n!}{r!\\,(n - r)!}, \\qquad \\binom{n}{r} = \\binom{n}{n - r}, \\qquad \\binom{n}{r} = \\binom{n - 1}{r - 1} + \\binom{n - 1}{r}$$"
+        },
+        {
+          "id": "CMB1F9",
+          "type": "recall",
+          "ask": "Total subsets and nonempty ('at least one') subsets of an $n$-element set",
+          "reveal": "$$\\text{Total subsets} = \\sum_{r=0}^{n} \\binom{n}{r} = 2^n, \\qquad \\text{Nonempty subsets} = 2^n - 1$$"
+        },
+        {
+          "id": "CMB1F10",
+          "type": "recall",
+          "ask": "Geometric counting formulas for chords (or handshakes), diagonals, and triangles from $n$ vertices of a convex $n$-gon",
+          "reveal": "$$\\text{Chords} = \\binom{n}{2} = \\frac{n(n - 1)}{2}, \\qquad D = \\binom{n}{2} - n = \\frac{n(n - 3)}{2}, \\qquad \\text{Triangles} = \\binom{n}{3}$$"
+        },
+        {
+          "id": "CMB1F11",
+          "type": "recall",
+          "ask": "3-Set Inclusion-Exclusion Principle for finite sets $A$, $B$, and $C$",
+          "reveal": "$$|A \\cup B \\cup C| = |A| + |B| + |C| - |A \\cap B| - |B \\cap C| - |C \\cap A| + |A \\cap B \\cap C|$$"
+        },
+        {
+          "id": "CMB1F12",
+          "type": "recall",
+          "ask": "Stars and Bars (empty allowed vs. at least 1 per bin) for $n$ identical items into $k$ labeled bins, plus Generalized Pigeonhole minimum draws",
+          "reveal": "$$N_{\\text{non-neg}} = \\binom{n + k - 1}{k - 1}, \\qquad N_{\\text{pos}} = \\binom{n - 1}{k - 1} \\;(n \\ge k), \\qquad N_{\\min} = k(m - 1) + 1$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "CMB1P1",
+          "type": "numeric",
+          "vars": {
+            "r1": {
+              "min": 3,
+              "max": 9,
+              "step": 1
+            },
+            "r2": {
+              "min": 4,
+              "max": 10,
+              "step": 1
+            }
+          },
+          "calc": {
+            "N_reuse": "r1 * r2 * r2 * r1",
+            "N_noreuse": "r1 * r2 * (r2 - 1) * (r1 - 1)"
+          },
+          "ensure": [
+            "abs((r1) - (r2)) > 1e-9",
+            "N_noreuse > 0"
+          ],
+          "stem": "Between Station A and Substation B there are {{r1}} distinct roads, and between Substation B and Terminal C there are {{r2}} distinct roads. An engineer makes a round trip from A to C through B and back to A through B.",
+          "parts": [
+            {
+              "ask": "How many round trips are possible if any road may be reused on the return trip?",
+              "hint": "Multiply all four sequential stage counts: $r_1 \\times r_2 \\times r_2 \\times r_1$.",
+              "work": "$N_{\\text{reuse}} = {{r1}} \\times {{r2}} \\times {{r2}} \\times {{r1}} = {{N_reuse}}$",
+              "answers": [
+                {
+                  "label": "N_reuse",
+                  "value": "N_reuse",
+                  "unit": "routes",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "How many round trips are possible if no road may be repeated on the return trip?",
+              "hint": "Each return leg loses the 1 road already used outbound: $r_1 \\times r_2 \\times (r_2 - 1) \\times (r_1 - 1)$.",
+              "work": "$N_{\\text{no reuse}} = {{r1}} \\times {{r2}} \\times ({{r2}} - 1) \\times ({{r1}} - 1) = {{N_noreuse}}$",
+              "answers": [
+                {
+                  "label": "N_no_reuse",
+                  "value": "N_noreuse",
+                  "unit": "routes",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CMB1P2",
+          "type": "numeric",
+          "vars": {
+            "d": {
+              "min": 5,
+              "max": 10,
+              "step": 1
+            },
+            "e": {
+              "min": 1,
+              "max": 4,
+              "step": 1
+            }
+          },
+          "calc": {
+            "odd_cnt": "d - 1 - e",
+            "N1": "(d - 1) * (d - 2) * (d - 3)",
+            "N2": "e * (d - 2) * (d - 2) * (d - 3)",
+            "N_total": "N1 + N2"
+          },
+          "ensure": [
+            "odd_cnt >= 1",
+            "N_total > 0"
+          ],
+          "stem": "A 4-digit even number (leading digit cannot be $0$) is formed without repeating any digit from a pool of {{d}} distinct digits consisting of $0$, {{e}} nonzero even digit(s), and {{odd_cnt}} odd digit(s).",
+          "parts": [
+            {
+              "ask": "How many valid 4-digit even numbers end in a nonzero even digit (Case 2)?",
+              "hint": "Pick the units digit first ($e$ choices), exclude $0$ from the leading slot ($d - 2$ choices), then let $0$ re-enter for the hundreds slot ($d - 2$ choices) and tens slot ($d - 3$ choices).",
+              "work": "$N_2 = ({{d}} - 2)({{d}} - 2)({{d}} - 3)({{e}}) = {{N2}}$",
+              "answers": [
+                {
+                  "label": "N_2",
+                  "value": "N2",
+                  "unit": "numbers",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "What is the total number of 4-digit even numbers that can be formed (Case 1 ending in $0$ plus Case 2)?",
+              "hint": "Compute Case 1 ($N_1 = (d - 1)(d - 2)(d - 3)$) and add Case 2: $N = N_1 + N_2$.",
+              "work": "$N_1 = ({{d}} - 1)({{d}} - 2)({{d}} - 3) = {{N1}}$; $N = {{N1}} + {{N2}} = {{N_total}}$",
+              "answers": [
+                {
+                  "label": "N",
+                  "value": "N_total",
+                  "unit": "numbers",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CMB1P3",
+          "type": "numeric",
+          "vars": {
+            "n": {
+              "min": 6,
+              "max": 18,
+              "step": 1
+            },
+            "c": {
+              "min": 6,
+              "max": 18,
+              "step": 1
+            }
+          },
+          "calc": {
+            "P_officers": "n * (n - 1) * (n - 2)",
+            "N_consec": "(c - 4) * 120"
+          },
+          "ensure": [
+            "P_officers > 0",
+            "N_consec > 0"
+          ],
+          "stem": "A mechanical engineering chapter has {{n}} members eligible for office, and its lecture hall has a front row of {{c}} numbered chairs.",
+          "parts": [
+            {
+              "ask": "In how many ways can a President, Vice President, and Secretary be elected from the {{n}} members if no person holds more than one office?",
+              "hint": "Order matters for titled offices: $P(n, 3) = n(n - 1)(n - 2)$.",
+              "work": "$P({{n}}, 3) = {{n}} \\times ({{n}} - 1) \\times ({{n}} - 2) = {{P_officers}}$",
+              "answers": [
+                {
+                  "label": "P(n,3)",
+                  "value": "P_officers",
+                  "unit": "slates",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "In how many ways can 5 guest speakers be seated in the front row of {{c}} numbered chairs if all 5 must occupy consecutive chairs?",
+              "hint": "Count the valid starting positions for a 5-seat window ($c - 5 + 1 = c - 4$) and multiply by $5! = 120$.",
+              "work": "$N = ({{c}} - 5 + 1) \\times 5! = ({{c}} - 4) \\times 120 = {{N_consec}}$",
+              "answers": [
+                {
+                  "label": "N_consec",
+                  "value": "N_consec",
+                  "unit": "ways",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CMB1P4",
+          "type": "numeric",
+          "vars": {
+            "nc": {
+              "min": 5,
+              "max": 11,
+              "step": 1
+            },
+            "nv": {
+              "min": 3,
+              "max": 7,
+              "step": 1
+            }
+          },
+          "calc": {
+            "C_cons": "nc * (nc - 1) * (nc - 2) * (nc - 3) / 24",
+            "C_vow": "nv * (nv - 1) * (nv - 2) / 6",
+            "N_choose": "C_cons * C_vow",
+            "N_words": "N_choose * 5040"
+          },
+          "ensure": [
+            "N_choose > 0",
+            "N_words > 0"
+          ],
+          "stem": "From {{nc}} distinct consonants and {{nv}} distinct vowels, a coding scheme builds 7-letter words (meaningful or not) containing 4 different consonants and 3 different vowels.",
+          "parts": [
+            {
+              "ask": "How many unordered letter selections (4 consonants and 3 vowels) can be chosen?",
+              "hint": "Use combinations across both pools: $\\binom{n_c}{4} \\times \\binom{n_v}{3}$.",
+              "work": "$N_{\\text{choose}} = \\binom{ {{nc}} }{4} \\times \\binom{ {{nv}} }{3} = {{C_cons}} \\times {{C_vow}} = {{N_choose}}$",
+              "answers": [
+                {
+                  "label": "N_choose",
+                  "value": "N_choose",
+                  "unit": "sets",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "How many distinct 7-letter ordered words can be formed in total?",
+              "hint": "Apply Choose-Then-Arrange: multiply the selection count by $7! = 5{,}040$.",
+              "work": "$N_{\\text{words}} = {{N_choose}} \\times 7! = {{N_choose}} \\times 5040 = {{N_words}}$",
+              "answers": [
+                {
+                  "label": "N_words",
+                  "value": "N_words",
+                  "unit": "words",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CMB1P5",
+          "type": "numeric",
+          "vars": {
+            "f": {
+              "min": 4,
+              "max": 15,
+              "step": 1
+            },
+            "p": {
+              "min": 7,
+              "max": 18,
+              "step": 1
+            }
+          },
+          "calc": {
+            "N_sub": "2^f - 1",
+            "N_lineup": "(p - 1) * (p - 2) * (p - 3) * (p - 4) / 24"
+          },
+          "ensure": [
+            "N_sub > 0",
+            "N_lineup > 0"
+          ],
+          "stem": "Consider two independent selection tasks: (1) an engineer has {{f}} friends and wants to invite at least 1 of them to dinner, and (2) a basketball coach must pick a 5-player starting lineup from {{p}} players including the team captain.",
+          "parts": [
+            {
+              "ask": "In how many ways can the engineer invite 1 or more of the {{f}} friends?",
+              "hint": "Every friend is in or out ($2^f$), minus the 1 empty set: $2^f - 1$.",
+              "work": "$N_{\\text{sub}} = 2^{ {{f}} } - 1 = {{N_sub}}$",
+              "answers": [
+                {
+                  "label": "N_sub",
+                  "value": "N_sub",
+                  "unit": "ways",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "How many 5-player lineups can be formed from the {{p}} players if the captain must be included?",
+              "hint": "Lock in the captain first, then choose 4 players from the remaining $p - 1$ players: $\\binom{p - 1}{4}$.",
+              "work": "$N_{\\text{lineup}} = \\binom{ {{p}} - 1}{4} = {{N_lineup}}$",
+              "answers": [
+                {
+                  "label": "N_lineup",
+                  "value": "N_lineup",
+                  "unit": "lineups",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CMB1P6",
+          "type": "numeric",
+          "vars": {
+            "n": {
+              "min": 5,
+              "max": 18,
+              "step": 1
+            }
+          },
+          "calc": {
+            "chords": "n * (n - 1) / 2",
+            "diags": "n * (n - 3) / 2",
+            "tris": "n * (n - 1) * (n - 2) / 6"
+          },
+          "ensure": [
+            "diags > 0",
+            "tris > 0"
+          ],
+          "stem": "A convex polygon has {{n}} vertices (no three vertices are collinear).",
+          "parts": [
+            {
+              "ask": "How many total line segments (sides plus diagonals) connect pairs of vertices?",
+              "hint": "Every pair of vertices determines one segment: $\\binom{n}{2} = \\frac{n(n-1)}{2}$.",
+              "work": "$\\text{Segments} = \\frac{ {{n}}({{n}} - 1)}{2} = {{chords}}$",
+              "answers": [
+                {
+                  "label": "Segments",
+                  "value": "chords",
+                  "unit": "segments",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "How many diagonals does this convex {{n}}-gon have?",
+              "hint": "Subtract the $n$ perimeter sides from $\\binom{n}{2}$: $D = \\frac{n(n - 3)}{2}$.",
+              "work": "$D = \\frac{ {{n}}({{n}} - 3)}{2} = {{diags}}$",
+              "answers": [
+                {
+                  "label": "D",
+                  "value": "diags",
+                  "unit": "diagonals",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "How many triangles can be formed using these {{n}} vertices?",
+              "hint": "Every triple of non-collinear vertices forms a triangle: $\\binom{n}{3} = \\frac{n(n-1)(n-2)}{6}$.",
+              "work": "$\\text{Triangles} = \\frac{ {{n}}({{n}} - 1)({{n}} - 2)}{6} = {{tris}}$",
+              "answers": [
+                {
+                  "label": "Triangles",
+                  "value": "tris",
+                  "unit": "triangles",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CMB1P7",
+          "type": "numeric",
+          "vars": {
+            "m_only": {
+              "min": 5,
+              "max": 25,
+              "step": 1
+            },
+            "p_only": {
+              "min": 5,
+              "max": 25,
+              "step": 1
+            },
+            "d_only": {
+              "min": 5,
+              "max": 25,
+              "step": 1
+            },
+            "mp_only": {
+              "min": 10,
+              "max": 35,
+              "step": 1
+            },
+            "pd_only": {
+              "min": 10,
+              "max": 35,
+              "step": 1
+            },
+            "md_only": {
+              "min": 10,
+              "max": 35,
+              "step": 1
+            },
+            "all3": {
+              "min": 25,
+              "max": 65,
+              "step": 1
+            }
+          },
+          "calc": {
+            "M": "m_only + mp_only + md_only + all3",
+            "P": "p_only + mp_only + pd_only + all3",
+            "D": "d_only + pd_only + md_only + all3",
+            "MP": "mp_only + all3",
+            "PD": "pd_only + all3",
+            "MD": "md_only + all3",
+            "N_total": "M + P + D - MP - PD - MD + all3",
+            "D_only_ans": "D - (PD - all3) - (MD - all3) - all3"
+          },
+          "ensure": [
+            "N_total > 0",
+            "D_only_ans > 0"
+          ],
+          "stem": "A review center surveyed ME board reviewees on which diagnostic subjects they passed: {{M}} passed MESL ($M$), {{P}} passed PIPE ($P$), and {{D}} passed MDSP ($D$). Pairwise totals were {{MP}} passing both $M$ and $P$, {{PD}} passing both $P$ and $D$, and {{MD}} passing both $M$ and $D$, while {{all3}} passed all three subjects. Every surveyed reviewee passed at least one subject.",
+          "parts": [
+            {
+              "ask": "How many reviewees were surveyed in total?",
+              "hint": "Apply 3-set Inclusion-Exclusion: $|M \\cup P \\cup D| = |M| + |P| + |D| - |M \\cap P| - |P \\cap D| - |M \\cap D| + |M \\cap P \\cap D|$.",
+              "work": "$N = {{M}} + {{P}} + {{D}} - {{MP}} - {{PD}} - {{MD}} + {{all3}} = {{N_total}}$",
+              "answers": [
+                {
+                  "label": "N_total",
+                  "value": "N_total",
+                  "unit": "reviewees",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "How many reviewees passed ONLY MDSP?",
+              "hint": "Subtract the triple center from $|P \\cap D|$ and $|M \\cap D|$ first, then subtract those two petals and the center from $|D|$.",
+              "work": "$|D\\text{ only}| = {{D}} - ({{PD}} - {{all3}}) - ({{MD}} - {{all3}}) - {{all3}} = {{D_only_ans}}$",
+              "answers": [
+                {
+                  "label": "D_only",
+                  "value": "D_only_ans",
+                  "unit": "reviewees",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CMB1P8",
+          "type": "numeric",
+          "vars": {
+            "n": {
+              "min": 5,
+              "max": 18,
+              "step": 1
+            },
+            "k": {
+              "min": 4,
+              "max": 10,
+              "step": 1
+            },
+            "m": {
+              "min": 3,
+              "max": 7,
+              "step": 1
+            }
+          },
+          "calc": {
+            "N_nonneg": "(n + 3) * (n + 2) * (n + 1) / 6",
+            "N_pos": "(n - 1) * (n - 2) * (n - 3) / 6",
+            "N_pigeon": "k * (m - 1) + 1"
+          },
+          "ensure": [
+            "N_pos > 0",
+            "N_pigeon > 0"
+          ],
+          "stem": "A maintenance stockroom needs to distribute {{n}} identical spare bearings into 4 labeled storage bins. Separately, a parts drawer holds loose resistors in {{k}} distinct color codes (with plenty of each color).",
+          "parts": [
+            {
+              "ask": "In how many ways can the {{n}} identical bearings be placed into the 4 labeled bins if empty bins are allowed?",
+              "hint": "Use Stars and Bars for non-negative solutions ($k = 4$): $\\binom{n + 4 - 1}{4 - 1} = \\binom{n + 3}{3}$.",
+              "work": "$N_{\\text{non-neg}} = \\frac{({{n}} + 3)({{n}} + 2)({{n}} + 1)}{6} = {{N_nonneg}}$",
+              "answers": [
+                {
+                  "label": "N_nonneg",
+                  "value": "N_nonneg",
+                  "unit": "ways",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "How many distributions exist if each of the 4 labeled bins must receive at least 1 bearing?",
+              "hint": "Use Stars and Bars for positive solutions ($k = 4$): $\\binom{n - 1}{4 - 1} = \\binom{n - 1}{3}$.",
+              "work": "$N_{\\text{pos}} = \\frac{({{n}} - 1)({{n}} - 2)({{n}} - 3)}{6} = {{N_pos}}$",
+              "answers": [
+                {
+                  "label": "N_pos",
+                  "value": "N_pos",
+                  "unit": "ways",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "What is the minimum number of resistors you must pull blindfolded from the {{k}}-color drawer to guarantee at least {{m}} resistors of the same color?",
+              "hint": "Generalized Pigeonhole Principle: $N_{\\min} = k(m - 1) + 1$.",
+              "work": "$N_{\\min} = {{k}}({{m}} - 1) + 1 = {{N_pigeon}}$",
+              "answers": [
+                {
+                  "label": "N_min",
+                  "value": "N_pigeon",
+                  "unit": "resistors",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "CMB1T1",
+          "type": "recall",
+          "ask": "Fundamental Counting Principle (Multiplication Rule)",
+          "reveal": "A counting rule stating that if a process has sequential stages with $n_1, n_2, \\dots, n_k$ independent branch counts at each stage, the total number of complete outcomes is their product $n_1 n_2 \\cdots n_k$."
+        },
+        {
+          "id": "CMB1T2",
+          "type": "recall",
+          "ask": "Addition Principle (Disjoint Cases)",
+          "reveal": "A counting rule stating that if an outcome can occur through mutually exclusive alternatives with no overlap, the total count is the sum of the individual case counts."
+        },
+        {
+          "id": "CMB1T3",
+          "type": "recall",
+          "ask": "Permutation",
+          "reveal": "An ordered arrangement of objects in which swapping two chosen items creates a different outcome (such as codes, titled offices, or numbered chairs)."
+        },
+        {
+          "id": "CMB1T4",
+          "type": "recall",
+          "ask": "Combination",
+          "reveal": "An unordered selection of objects in which changing the order of the same chosen items does not create a new outcome (such as committees, Lotto numbers, or subsets)."
+        },
+        {
+          "id": "CMB1T5",
+          "type": "recall",
+          "ask": "Block Method",
+          "reveal": "A technique for 'must stay together' constraints: glue the $k$ constrained objects into 1 super-object, arrange all $(n - k + 1)$ units, and multiply by $k!$ for internal arrangements inside the block."
+        },
+        {
+          "id": "CMB1T6",
+          "type": "recall",
+          "ask": "Gap Method",
+          "reveal": "A technique for 'never adjacent' constraints: arrange the $m$ unrestricted objects first ($m!$ ways) to form $m + 1$ gaps, then place the $k$ separated objects into distinct gaps in $P(m + 1, k)$ ways."
+        },
+        {
+          "id": "CMB1T7",
+          "type": "recall",
+          "ask": "Anchoring (in circular permutations)",
+          "reveal": "Fixing one element in a seat or position on a circle to break rotational symmetry, turning the remaining $n - 1$ positions into distinguishable linear slots."
+        },
+        {
+          "id": "CMB1T8",
+          "type": "recall",
+          "ask": "Choose-Then-Arrange workflow",
+          "reveal": "A two-step hybrid method for ordered sequences built from multiple pools: first select items from each pool using combinations, then arrange all selected items together with a single factorial $(r_1 + r_2)!$."
+        },
+        {
+          "id": "CMB1T9",
+          "type": "recall",
+          "ask": "Multinomial partition",
+          "reveal": "Dividing $n$ distinct objects into $k$ labeled groups of fixed sizes $n_1, n_2, \\dots, n_k$, counted by $n! / (n_1!\\, n_2!\\, \\dots\\, n_k!)$."
+        },
+        {
+          "id": "CMB1T10",
+          "type": "recall",
+          "ask": "Stars and Bars",
+          "reveal": "A combinatorial model for distributing $n$ identical (indistinguishable) items into $k$ labeled bins by placing $k - 1$ dividers among $n$ stars, yielding $\\binom{n + k - 1}{k - 1}$ non-negative or $\\binom{n - 1}{k - 1}$ positive solutions."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "CMB1C1",
+          "type": "recall",
+          "ask": "Why must you split into two cases when forming 4-digit even numbers without repetition from a digit pool that includes $0$?",
+          "reveal": "Because $0$ is both an even digit and banned from the leading slot, the number of choices for the leading digit changes depending on whether $0$ was already used in the units slot (Case 1: units $= 0$) or remains in the pool (Case 2: units is nonzero even)."
+        },
+        {
+          "id": "CMB1C2",
+          "type": "recall",
+          "ask": "Why does the complement shortcut ($n! - (n - k + 1)!\\,k!$) fail when $k \\ge 3$ people must all be mutually separated in a line?",
+          "reveal": "Subtracting the single glued block removes only arrangements where all $k$ people sit together as one block, leaving behind invalid arrangements where pairs of them are still adjacent. Use the Gap Method $m!\\,P(m + 1, k)$ instead."
+        },
+        {
+          "id": "CMB1C3",
+          "type": "recall",
+          "ask": "When should you divide a circular permutation $(n - 1)!$ by $2$, and when should you not?",
+          "reveal": "Divide by $2$ only for 3D flippable rings (necklaces, bracelets, plain key rings) with $n \\ge 3$, where flipping reverses clockwise into counterclockwise. Never divide by $2$ for people at a round table because swapping left and right neighbors creates a different seating."
+        },
+        {
+          "id": "CMB1C4",
+          "type": "recall",
+          "ask": "When 10 people sit around an unmarked round table with a married couple directly opposite each other, why is the answer $8!$ and not $2 \\times 8!$?",
+          "reveal": "Anchoring one spouse in any seat breaks rotational symmetry and forces the other spouse into the single seat directly across. Multiplying by $2$ double-counts the same arrangement rotated by $180^\\circ$."
+        },
+        {
+          "id": "CMB1C5",
+          "type": "recall",
+          "ask": "Why is multiplying $P(7, 4) \\times P(5, 3)$ wrong when forming 7-letter words from 4 consonants (out of 7) and 3 vowels (out of 5)?",
+          "reveal": "Multiplying $P(7, 4) \\times P(5, 3)$ orders consonants and vowels separately without counting how the two pools interleave across the 7 positions. You must use Choose-Then-Arrange: $\\binom{7}{4}\\binom{5}{3} \\times 7!$."
+        },
+        {
+          "id": "CMB1C6",
+          "type": "recall",
+          "ask": "How do you decide between the multinomial formula and Stars and Bars when distributing items into labeled bins?",
+          "reveal": "Check whether the items are distinct or identical. Distinct items (people, numbered cards) use the multinomial coefficient $n! / \\prod n_i!$, whereas identical items (indistinguishable bolts or coins) use Stars and Bars $\\binom{n + k - 1}{k - 1}$."
+        },
+        {
+          "id": "CMB1C7",
+          "type": "recall",
+          "ask": "Why does an alternating arrangement of $m$ men and $m$ women include a factor of $2$ in a straight line ($2 \\cdot m!\\,m!$) but not around a round table ($(m - 1)!\\,m!$)?",
+          "reveal": "A straight line has a fixed first chair that can start with either a man or a woman (2 patterns), whereas around a round table rotating by one seat maps one alternating pattern onto the other."
+        },
+        {
+          "id": "CMB1C8",
+          "type": "recall",
+          "ask": "In a multinomial partition into equal-sized groups, how does the count change if $m$ equal-sized groups are unlabeled rather than labeled?",
+          "reveal": "When $m$ groups of the same size are unlabeled (indistinguishable), swapping rosters among those $m$ groups produces the same grouping, so divide the labeled multinomial count by $m!$."
+        }
+      ]
+    }
+  ]
+}

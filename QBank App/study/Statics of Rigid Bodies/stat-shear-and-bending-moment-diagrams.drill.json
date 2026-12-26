@@ -1,0 +1,945 @@
+{
+  "id": "stat-shear-and-bending-moment-diagrams",
+  "title": "Shear and Bending Moment Diagrams for Determinate Beams",
+  "lesson": "Shear and Bending Moment Diagrams for Determinate Beams",
+  "subject": "Statics of Rigid Bodies",
+  "reviewer": "Shear and Bending Moment Diagrams for Determinate Beams - Reviewer",
+  "solvingGuide": "## Spot it\nDeterminate beam (simple span, cantilever, overhang, or Gerber compound beam with internal hinges) asking for reactions, shear/moment equations, critical values, inflection points, inverse SFD loading, or moving-load peaks.\n\n## 3-Minute Steps\n1. Check determinacy ($r = 3 + c$). For compound beams, split at the internal hinge and solve the carried span first, then reverse the hinge shear onto the carrying span.\n2. Solve global reactions with $\\sum M_A = 0$ and $\\sum F_y = 0$ (include CW/CCW external couples in $\\sum M$, even though they add zero vertical force).\n3. Walk left to right for the SFD: jump $+F$ for upward forces, $-P$ for downward forces, slope $-w_0(x)$ under downward distributed loads, and locate zero-shear points $x_0$.\n4. Integrate SFD areas to build the BMD: add $+M_0$ at CW couples and $-M_0$ at CCW couples. For overhangs, compute $M_{\\text{sup}}$ directly from the overhang free body.\n5. For moving wheel trains, use Barre's theorem: place the beam centerline midway between the resultant $R$ and the heaviest wheel $P_{\\max}$, verify all wheels stay on $[0, L]$, and check $V_{\\text{abs,max}}$ with $P_{\\max}$ just inside a support.\n\n## Traps\n- Flipping couple-jump signs: moving left to right, CW couple jumps BMD upward ($+M_0$), CCW couple jumps downward ($-M_0$).\n- Checking only $V = 0$ for $M_{\\max}$ and missing a couple jump or a shear jump through zero.\n- Using $\\frac{2}{3}bh$ on a trapezoidal-load shear diagram where $w_0(0) \\neq 0$ (vertex is not at the boundary).\n- Assuming $V = 0$ at an internal hinge (only $M = 0$ is forced; shear transfers across the pin).\n- Placing the heaviest moving wheel at midspan instead of $e/2$ past midspan.\n\n## Sanity check\n- Does $M(L)$ close to $0$ at a pin, roller, or free end with no applied couple?\n- Does $V(L^-)$ equal $-R_B$ at the right support?\n- For moving loads, is $M_{\\text{abs,max}} \\ge P_{\\max}L/4$?",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "SBF1",
+          "type": "recall",
+          "ask": "Static determinacy condition for a planar beam with $r$ unknown reactions and $c$ internal equations of condition",
+          "reveal": "$$r = 3 + c$$ where $c = 1$ per internal hinge ($M = 0$) or internal roller ($V = 0$), provided supports are geometrically stable."
+        },
+        {
+          "id": "SBF2",
+          "type": "recall",
+          "ask": "Differential relations linking downward distributed load $w_0(x)$, shear $V(x)$, and bending moment $M(x)$",
+          "reveal": "$$\\frac{dV}{dx} = -w_0(x), \\qquad \\frac{dM}{dx} = V(x), \\qquad \\frac{d^2M}{dx^2} = -w_0(x)$$"
+        },
+        {
+          "id": "SBF3",
+          "type": "recall",
+          "ask": "Integral (area) relations for $\\Delta V$ and $\\Delta M$ between $x_1$ and $x_2$ with no concentrated loads or couples inside the interval",
+          "reveal": "$$\\Delta V = V_2 - V_1 = -\\int_{x_1}^{x_2} w_0(x)\\,dx, \\qquad \\Delta M = M_2 - M_1 = \\int_{x_1}^{x_2} V(x)\\,dx$$"
+        },
+        {
+          "id": "SBF4",
+          "type": "recall",
+          "ask": "Jump rules moving left to right across a concentrated force or external couple $M_0$",
+          "reveal": "Upward force $F$: $\\Delta V = +F$. Downward force $P$: $\\Delta V = -P$. CW external couple $M_0$: $\\Delta M = +M_0$ (upward jump). CCW external couple $M_0$: $\\Delta M = -M_0$ (downward jump). SFD is unchanged across a couple."
+        },
+        {
+          "id": "SBF5",
+          "type": "recall",
+          "ask": "Integration rules for Macaulay singularity brackets $\\langle x - a \\rangle^n$ for $n \\ge 0$ and $n < 0$",
+          "reveal": "$$\\int \\langle x - a \\rangle^n\\,dx = \\frac{\\langle x - a \\rangle^{n+1}}{n+1} \\quad (n \\ge 0), \\qquad \\int \\langle x - a \\rangle^n\\,dx = \\langle x - a \\rangle^{n+1} \\quad (n < 0)$$"
+        },
+        {
+          "id": "SBF6",
+          "type": "recall",
+          "ask": "Spandrel area and complement area for $y = kx^n$ over width $b$ and height $h$ with the vertex ($dy/dx = 0$) at one end",
+          "reveal": "$$A_{\\text{spandrel}} = \\frac{bh}{n + 1}, \\qquad A_{\\text{complement}} = \\frac{n}{n + 1}bh$$ For a parabola ($n = 2$), the areas are $\\frac{1}{3}bh$ and $\\frac{2}{3}bh$."
+        },
+        {
+          "id": "SBF7",
+          "type": "recall",
+          "ask": "Simple span of length $L$ with full downward UDL $w$: maximum shear $V_{\\max}$ and maximum moment $M_{\\max}$",
+          "reveal": "$$V_{\\max} = \\frac{wL}{2}, \\qquad M_{\\max} = \\frac{wL^2}{8} \\text{ at } x = \\frac{L}{2}$$"
+        },
+        {
+          "id": "SBF8",
+          "type": "recall",
+          "ask": "Simple span of length $L$ with eccentric point load $P$ at distances $a$ and $b$ ($a + b = L$): $V_{\\max}$ and $M_{\\max}$",
+          "reveal": "$$V_{\\max} = \\frac{\\max(Pa, Pb)}{L}, \\qquad M_{\\max} = \\frac{Pab}{L} \\text{ at } x = a$$ For a center load ($a = b = L/2$), $V_{\\max} = P/2$ and $M_{\\max} = PL/4$."
+        },
+        {
+          "id": "SBF9",
+          "type": "recall",
+          "ask": "Simple span of length $L$ with triangular load rising from $0$ at $A$ to $w_0$ at $B$: reactions, zero-shear location $x_0$, and $M_{\\max}$",
+          "reveal": "$$R_A = \\frac{w_0 L}{6}, \\quad R_B = \\frac{w_0 L}{3}, \\quad x_0 = \\frac{L}{\\sqrt{3}} \\approx 0.5774L, \\quad M_{\\max} = \\frac{w_0 L^2}{9\\sqrt{3}} \\approx 0.06415\\,w_0 L^2$$"
+        },
+        {
+          "id": "SBF10",
+          "type": "recall",
+          "ask": "Cantilever beam of length $L$ fixed at $x = 0$: fixed-end moment $M_{\\max}$ for tip load $P$, full UDL $w$, and triangular load ($w_0$ at wall to $0$ at tip)",
+          "reveal": "Tip load $P$: $M_{\\max} = -PL$. Full UDL $w$: $M_{\\max} = -\\dfrac{wL^2}{2}$. Triangular load ($w_0$ at wall): $M_{\\max} = -\\dfrac{w_0 L^2}{6}$."
+        },
+        {
+          "id": "SBF11",
+          "type": "recall",
+          "ask": "Optimal symmetric double-overhang ratio $a/L$ and balanced peak moment $|M_{\\text{opt}}|$ for a beam of length $L$ under full UDL $w$",
+          "reveal": "$$\\frac{a}{L} = \\frac{\\sqrt{2} - 1}{2} \\approx 0.2071, \\qquad |M_{\\text{opt}}| = \\frac{wa^2}{2} \\approx 0.02145\\,wL^2$$ This cuts peak moment by $82.84\\%$ compared with $wL^2/8$."
+        },
+        {
+          "id": "SBF12",
+          "type": "recall",
+          "ask": "Barre's theorem wheel position $x_{P_i}$ and two-equal-wheel formula for $M_{\\text{abs,max}}$ on a simple span $L$",
+          "reveal": "General wheel $P_i$ at distance $e$ from resultant $R$: $$x_{P_i} = \\frac{L + e}{2}$$ Two equal loads $P$ spaced $d < 0.5858L$: $$M_{\\text{abs,max}} = \\frac{P}{2L}\\left(L - \\frac{d}{2}\\right)^2$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "SBP1",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "pick": [
+                5,
+                6,
+                8,
+                10
+              ]
+            },
+            "a": {
+              "pick": [
+                1.5,
+                2,
+                2.5,
+                3
+              ]
+            },
+            "w": {
+              "min": 200,
+              "max": 600,
+              "step": 50
+            },
+            "P": {
+              "min": 100,
+              "max": 400,
+              "step": 50
+            }
+          },
+          "calc": {
+            "W": "w*L",
+            "RB": "(W*(L/2) + P*a)/L",
+            "RA": "W + P - RB",
+            "V_left": "RA - w*a",
+            "V_right": "V_left - P",
+            "d": "V_right/w",
+            "x0": "a + d",
+            "Ma": "0.5*(RA + V_left)*a",
+            "Mmax": "Ma + 0.5*V_right*d"
+          },
+          "ensure": [
+            "a < L/2",
+            "V_right > 20",
+            "x0 < L - 0.5"
+          ],
+          "stem": "A simply supported beam of span $L = {{L}}$ m carries a uniform downward load $w = {{w}}$ N/m over its entire length and a downward concentrated load $P = {{P}}$ N at $a = {{a}}$ m from the left support $A$.",
+          "parts": [
+            {
+              "ask": "Find the left reaction $R_A$ and right reaction $R_B$ in N.",
+              "hint": "Take $\\sum M_A = 0$ with $W = wL$ at $L/2$, then $\\sum F_y = 0$.",
+              "work": "$R_B = \\dfrac{({{w}})({{L}})({{L}}/2) + ({{P}})({{a}})}{ {{L}} } = {{RB:2}}\\text{ N}$, $R_A = ({{w}})({{L}}) + {{P}} - {{RB:2}} = {{RA:2}}\\text{ N}$",
+              "answers": [
+                {
+                  "label": "R_A",
+                  "value": "RA",
+                  "unit": "N",
+                  "dp": 2
+                },
+                {
+                  "label": "R_B",
+                  "value": "RB",
+                  "unit": "N",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the location of zero shear $x_0$ from $A$ (in m) and the maximum bending moment $M_{\\max}$ (in $\\text{N}\\cdot\\text{m}$).",
+              "hint": "Find $V(a^+) = R_A - wa - P$, then $x_0 = a + V(a^+)/w$ and integrate SFD areas up to $x_0$.",
+              "work": "$V(a^-) = {{V_left:2}}\\text{ N}$, $V(a^+) = {{V_right:2}}\\text{ N}$, $x_0 = {{a}} + {{V_right:2}}/{{w}} = {{x0:3}}\\text{ m}$, $M_{\\max} = \\dfrac{ {{RA:2}}+{{V_left:2}} }{2}({{a}}) + \\dfrac{1}{2}({{V_right:2}})({{d:4}}) = {{Mmax:2}}\\text{ N}\\cdot\\text{m}$",
+              "answers": [
+                {
+                  "label": "x_0",
+                  "value": "x0",
+                  "unit": "m",
+                  "dp": 3
+                },
+                {
+                  "label": "M_max",
+                  "value": "Mmax",
+                  "unit": "N·m",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SBP2",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "pick": [
+                8,
+                10,
+                12
+              ]
+            },
+            "a": {
+              "pick": [
+                2,
+                2.5,
+                3
+              ]
+            },
+            "b": {
+              "pick": [
+                4,
+                5,
+                6
+              ]
+            },
+            "P": {
+              "min": 15,
+              "max": 40,
+              "step": 5
+            },
+            "M0": {
+              "min": 20,
+              "max": 60,
+              "step": 5
+            },
+            "w": {
+              "min": 8,
+              "max": 18,
+              "step": 2
+            }
+          },
+          "calc": {
+            "W": "w*(L - b)",
+            "xW": "b + (L - b)/2",
+            "RB": "(P*a + M0 + W*xW)/L",
+            "RA": "P + W - RB",
+            "Vb": "RA - P",
+            "x0": "b + Vb/w",
+            "Mb_minus": "RA*b - P*(b - a)",
+            "Mb_plus": "Mb_minus + M0",
+            "Mmax": "Mb_plus + 0.5*Vb*(x0 - b)"
+          },
+          "ensure": [
+            "b >= a + 1.5",
+            "L - b >= 3",
+            "Vb > 0.5",
+            "x0 < L - 0.2"
+          ],
+          "stem": "A simply supported beam of span $L = {{L}}$ m (pin at $A$, roller at $B$) carries a downward point load $P = {{P}}$ kN at $x = {{a}}$ m, a clockwise external couple $M_0 = {{M0}}$ $\\text{kN}\\cdot\\text{m}$ at $x = {{b}}$ m, and a downward UDL $w = {{w}}$ kN/m from $x = {{b}}$ m to $x = {{L}}$ m.",
+          "parts": [
+            {
+              "ask": "Find the support reactions $R_A$ and $R_B$ in kN.",
+              "hint": "In CCW-positive $\\sum M_A = 0$, the CW couple enters as $-M_0$.",
+              "work": "$W = ({{w}})({{L}}-{{b}}) = {{W:1}}\\text{ kN}$ at $x = {{xW:2}}\\text{ m}$; $R_B = \\dfrac{({{P}})({{a}}) + {{M0}} + ({{W:1}})({{xW:2}})}{ {{L}} } = {{RB:2}}\\text{ kN}$, $R_A = {{P}} + {{W:1}} - {{RB:2}} = {{RA:2}}\\text{ kN}$",
+              "answers": [
+                {
+                  "label": "R_A",
+                  "value": "RA",
+                  "unit": "kN",
+                  "dp": 2
+                },
+                {
+                  "label": "R_B",
+                  "value": "RB",
+                  "unit": "kN",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the bending moment just left $M(b^-)$ and just right $M(b^+)$ of the CW couple in $\\text{kN}\\cdot\\text{m}$.",
+              "hint": "A CW couple jumps the BMD upward by $+M_0$ moving left to right.",
+              "work": "$M({{b}}^-) = ({{RA:2}})({{b}}) - ({{P}})({{b}}-{{a}}) = {{Mb_minus:2}}\\text{ kN}\\cdot\\text{m}$, $M({{b}}^+) = {{Mb_minus:2}} + {{M0}} = {{Mb_plus:2}}\\text{ kN}\\cdot\\text{m}$",
+              "answers": [
+                {
+                  "label": "M(b-)",
+                  "value": "Mb_minus",
+                  "unit": "kN·m",
+                  "dp": 2
+                },
+                {
+                  "label": "M(b+)",
+                  "value": "Mb_plus",
+                  "unit": "kN·m",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the zero-shear location $x_0$ (in m) and the absolute maximum bending moment $M_{\\max}$ (in $\\text{kN}\\cdot\\text{m}$).",
+              "hint": "Set $V(x) = (R_A - P) - w(x - b) = 0$ and add the positive shear triangle area to $M(b^+)$.",
+              "work": "$V({{b}}) = {{Vb:2}}\\text{ kN}$, $x_0 = {{b}} + {{Vb:2}}/{{w}} = {{x0:3}}\\text{ m}$, $M_{\\max} = {{Mb_plus:2}} + \\dfrac{1}{2}({{Vb:2}})({{x0:3}}-{{b}}) = {{Mmax:2}}\\text{ kN}\\cdot\\text{m}$",
+              "answers": [
+                {
+                  "label": "x_0",
+                  "value": "x0",
+                  "unit": "m",
+                  "dp": 3
+                },
+                {
+                  "label": "M_max",
+                  "value": "Mmax",
+                  "unit": "kN·m",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SBP3",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "pick": [
+                6,
+                8,
+                9,
+                10,
+                12
+              ]
+            },
+            "w1": {
+              "min": 4,
+              "max": 12,
+              "step": 2
+            },
+            "w2": {
+              "min": 14,
+              "max": 30,
+              "step": 2
+            }
+          },
+          "calc": {
+            "W1": "w1*L",
+            "W2": "0.5*(w2 - w1)*L",
+            "RB": "(W1*(L/2) + W2*(2*L/3))/L",
+            "RA": "W1 + W2 - RB",
+            "k": "(w2 - w1)/L",
+            "x0": "(-w1 + sqrt(w1^2 + 2*k*RA))/k",
+            "Mmax": "RA*x0 - 0.5*w1*x0^2 - (k/6)*x0^3"
+          },
+          "ensure": [
+            "w2 - w1 >= 6",
+            "x0 > 0.5",
+            "x0 < L - 0.5"
+          ],
+          "stem": "A simply supported beam of span $L = {{L}}$ m carries a downward trapezoidal load increasing linearly from $w_1 = {{w1}}$ kN/m at $A$ ($x = 0$) to $w_2 = {{w2}}$ kN/m at $B$ ($x = {{L}}$ m).",
+          "parts": [
+            {
+              "ask": "Find the support reactions $R_A$ and $R_B$ in kN.",
+              "hint": "Split into a rectangle ($W_1 = w_1 L$ at $L/2$) and a triangle ($W_2 = \\frac{1}{2}(w_2 - w_1)L$ at $2L/3$).",
+              "work": "$W_1 = {{W1:1}}\\text{ kN}$ at $x = {{L}}/2$, $W_2 = {{W2:1}}\\text{ kN}$ at $2L/3$; $R_B = {{RB:2}}\\text{ kN}$, $R_A = {{RA:2}}\\text{ kN}$",
+              "answers": [
+                {
+                  "label": "R_A",
+                  "value": "RA",
+                  "unit": "kN",
+                  "dp": 2
+                },
+                {
+                  "label": "R_B",
+                  "value": "RB",
+                  "unit": "kN",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the zero-shear location $x_0$ (in m) and the maximum bending moment $M_{\\max}$ (in $\\text{kN}\\cdot\\text{m}$).",
+              "hint": "Solve $V(x) = R_A - w_1 x - \\frac{k}{2}x^2 = 0$ where $k = (w_2 - w_1)/L$, then evaluate $M(x_0) = R_A x_0 - \\frac{w_1}{2}x_0^2 - \\frac{k}{6}x_0^3$.",
+              "work": "$k = {{k:3}}\\text{ kN/m}^2$, $x_0 = \\dfrac{-{{w1}} + \\sqrt{ {{w1}}^2 + 2({{k:3}})({{RA:2}})}}{ {{k:3}} } = {{x0:3}}\\text{ m}$, $M_{\\max} = {{Mmax:2}}\\text{ kN}\\cdot\\text{m}$",
+              "answers": [
+                {
+                  "label": "x_0",
+                  "value": "x0",
+                  "unit": "m",
+                  "dp": 3
+                },
+                {
+                  "label": "M_max",
+                  "value": "Mmax",
+                  "unit": "kN·m",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SBP4",
+          "type": "numeric",
+          "vars": {
+            "L1": {
+              "pick": [
+                6,
+                8,
+                9,
+                10
+              ]
+            },
+            "L2": {
+              "pick": [
+                2,
+                2.5,
+                3,
+                3.5
+              ]
+            },
+            "w": {
+              "min": 8,
+              "max": 20,
+              "step": 2
+            },
+            "P": {
+              "min": 10,
+              "max": 30,
+              "step": 2
+            }
+          },
+          "calc": {
+            "Ltot": "L1 + L2",
+            "W": "w*Ltot",
+            "RB": "(W*(Ltot/2) + P*Ltot)/L1",
+            "RA": "W + P - RB",
+            "x0": "RA/w",
+            "Mpos": "0.5*RA*x0",
+            "MB": "-(P*L2 + 0.5*w*L2^2)",
+            "xinf": "2*x0"
+          },
+          "ensure": [
+            "RA > 10",
+            "xinf < L1 - 0.5",
+            "L2 <= 0.45*L1"
+          ],
+          "stem": "An overhanging beam $ABC$ has a pin at $A$ ($x = 0$), a roller at $B$ ($x = {{L1}}$ m), and a free overhang $BC$ of length {{L2}} m extending to $C$ ($x = {{Ltot:1}}$ m). It carries a downward UDL $w = {{w}}$ kN/m over the entire beam and a downward tip load $P = {{P}}$ kN at $C$.",
+          "parts": [
+            {
+              "ask": "Find the support reactions $R_A$ and $R_B$ in kN.",
+              "hint": "Sum moments about $A$ for $R_B$, then use $\\sum F_y = 0$ for $R_A$.",
+              "work": "$W = ({{w}})({{Ltot:1}}) = {{W:1}}\\text{ kN}$ at $x = {{Ltot:1}}/2$; $R_B = {{RB:2}}\\text{ kN}$, $R_A = {{RA:2}}\\text{ kN}$",
+              "answers": [
+                {
+                  "label": "R_A",
+                  "value": "RA",
+                  "unit": "kN",
+                  "dp": 2
+                },
+                {
+                  "label": "R_B",
+                  "value": "RB",
+                  "unit": "kN",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the maximum positive moment $M_{\\max}^+$ and the negative moment over support $B$ ($M_B$) in $\\text{kN}\\cdot\\text{m}$.",
+              "hint": "$x_0 = R_A / w$, $M_{\\max}^+ = \\frac{1}{2}R_A x_0$, and $M_B = -PL_2 - \\frac{1}{2}wL_2^2$.",
+              "work": "$x_0 = {{RA:2}}/{{w}} = {{x0:3}}\\text{ m}$, $M_{\\max}^+ = \\dfrac{1}{2}({{RA:2}})({{x0:3}}) = {{Mpos:2}}\\text{ kN}\\cdot\\text{m}$, $M_B = -({{P}})({{L2}}) - \\dfrac{1}{2}({{w}})({{L2}})^2 = {{MB:2}}\\text{ kN}\\cdot\\text{m}$",
+              "answers": [
+                {
+                  "label": "M_max+",
+                  "value": "Mpos",
+                  "unit": "kN·m",
+                  "dp": 2
+                },
+                {
+                  "label": "M_B",
+                  "value": "MB",
+                  "unit": "kN·m",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the point of inflection $x_{\\text{inf}}$ on span $AB$ measured from $A$ in m.",
+              "hint": "By symmetry of the UDL moment parabola starting at $M(0) = 0$, $x_{\\text{inf}} = 2x_0$.",
+              "work": "$x_{\\text{inf}} = 2x_0 = 2({{x0:3}}) = {{xinf:3}}\\text{ m}$",
+              "answers": [
+                {
+                  "label": "x_inf",
+                  "value": "xinf",
+                  "unit": "m",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SBP5",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "min": 6,
+              "max": 18,
+              "step": 1
+            },
+            "w": {
+              "min": 6,
+              "max": 24,
+              "step": 2
+            }
+          },
+          "calc": {
+            "a": "((sqrt(2) - 1)/2)*L",
+            "Lint": "L - 2*a",
+            "Mopt": "0.5*w*a^2",
+            "Msup": "-Mopt",
+            "Msimple": "w*L^2/8"
+          },
+          "ensure": [
+            "a > 1",
+            "Mopt > 2"
+          ],
+          "stem": "A beam of total length $L = {{L}}$ m carries a uniform downward load $w = {{w}}$ kN/m over its entire length and rests on two symmetrically placed supports with equal overhangs of length $a$ at both ends.",
+          "parts": [
+            {
+              "ask": "Find the optimal overhang length $a$ and the resulting interior span $L_{\\text{int}}$ (both in m) that minimize $|M_{\\max}|$.",
+              "hint": "Set $|M_{\\text{sup}}| = M_{\\text{mid}}$ to get $a/L = (\\sqrt{2} - 1)/2 \\approx 0.2071$.",
+              "work": "$a = \\dfrac{\\sqrt{2}-1}{2}({{L}}) = {{a:3}}\\text{ m}$, $L_{\\text{int}} = {{L}} - 2({{a:3}}) = {{Lint:3}}\\text{ m}$",
+              "answers": [
+                {
+                  "label": "a",
+                  "value": "a",
+                  "unit": "m",
+                  "dp": 3
+                },
+                {
+                  "label": "L_int",
+                  "value": "Lint",
+                  "unit": "m",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the bending moment over each support $M_{\\text{sup}}$ (signed) and the simple-span benchmark $M_{\\text{simple}} = wL^2/8$ in $\\text{kN}\\cdot\\text{m}$.",
+              "hint": "$M_{\\text{sup}} = -wa^2/2$ and $M_{\\text{simple}} = wL^2/8$.",
+              "work": "$M_{\\text{sup}} = -\\dfrac{({{w}})({{a:3}})^2}{2} = {{Msup:2}}\\text{ kN}\\cdot\\text{m}$, $M_{\\text{simple}} = \\dfrac{({{w}})({{L}})^2}{8} = {{Msimple:2}}\\text{ kN}\\cdot\\text{m}$",
+              "answers": [
+                {
+                  "label": "M_sup",
+                  "value": "Msup",
+                  "unit": "kN·m",
+                  "dp": 2,
+                  "neg": true
+                },
+                {
+                  "label": "M_simple",
+                  "value": "Msimple",
+                  "unit": "kN·m",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SBP6",
+          "type": "numeric",
+          "vars": {
+            "L1": {
+              "pick": [
+                3,
+                4,
+                5,
+                6
+              ]
+            },
+            "L2": {
+              "pick": [
+                4,
+                6,
+                8,
+                10
+              ]
+            },
+            "w": {
+              "min": 4,
+              "max": 16,
+              "step": 2
+            },
+            "P": {
+              "min": 12,
+              "max": 48,
+              "step": 4
+            }
+          },
+          "calc": {
+            "Ltot": "L1 + L2",
+            "WBC": "w*L2",
+            "Cy": "(WBC + P)/2",
+            "By": "Cy",
+            "WAB": "w*L1",
+            "Ay": "WAB + By",
+            "MA_int": "-(WAB*(L1/2) + By*L1)",
+            "Mpos": "Cy*(L2/2) - 0.5*w*(L2/2)^2"
+          },
+          "ensure": [
+            "Ay > Cy",
+            "Mpos > 5"
+          ],
+          "stem": "A compound (Gerber) beam $ABC$ is fixed at $A$ ($x = 0$), has an internal hinge at $B$ ($x = {{L1}}$ m), and rests on a roller at $C$ ($x = {{Ltot}}$ m). A downward UDL $w = {{w}}$ kN/m acts over the entire {{Ltot}} m length, and a downward point load $P = {{P}}$ kN acts at the midpoint of $BC$.",
+          "parts": [
+            {
+              "ask": "Find the roller reaction $C_y$ and the fixed-end vertical reaction $A_y$ in kN.",
+              "hint": "Solve the carried span $BC$ first ($B_y = C_y = (wL_2 + P)/2$), then transfer $B_y$ downward onto cantilever $AB$.",
+              "work": "$C_y = B_y = \\dfrac{({{w}})({{L2}}) + {{P}} }{2} = {{Cy:2}}\\text{ kN}$, $A_y = ({{w}})({{L1}}) + {{By:2}} = {{Ay:2}}\\text{ kN}$",
+              "answers": [
+                {
+                  "label": "C_y",
+                  "value": "Cy",
+                  "unit": "kN",
+                  "dp": 2
+                },
+                {
+                  "label": "A_y",
+                  "value": "Ay",
+                  "unit": "kN",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the internal bending moment at the fixed wall $M(0^+)$ (signed) and the maximum positive moment $M_{\\max}^+$ at the midpoint of $BC$ in $\\text{kN}\\cdot\\text{m}$.",
+              "hint": "A CCW wall moment gives negative internal moment $M(0^+) = -(wL_1^2/2 + B_y L_1)$. On $BC$, $M_{\\max}^+ = wL_2^2/8 + PL_2/4$.",
+              "work": "$M(0^+) = -\\left[({{WAB:1}})({{L1}}/2) + ({{By:2}})({{L1}})\\right] = {{MA_int:2}}\\text{ kN}\\cdot\\text{m}$, $M_{\\max}^+ = ({{Cy:2}})({{L2}}/2) - \\dfrac{1}{2}({{w}})({{L2}}/2)^2 = {{Mpos:2}}\\text{ kN}\\cdot\\text{m}$",
+              "answers": [
+                {
+                  "label": "M(0+)",
+                  "value": "MA_int",
+                  "unit": "kN·m",
+                  "dp": 2,
+                  "neg": true
+                },
+                {
+                  "label": "M_max+",
+                  "value": "Mpos",
+                  "unit": "kN·m",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SBP7",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "pick": [
+                10,
+                12,
+                14,
+                16,
+                18
+              ]
+            },
+            "d": {
+              "pick": [
+                2,
+                2.5,
+                3,
+                3.5,
+                4
+              ]
+            },
+            "P1": {
+              "min": 20,
+              "max": 60,
+              "step": 5
+            },
+            "P2": {
+              "min": 40,
+              "max": 90,
+              "step": 5
+            }
+          },
+          "calc": {
+            "R": "P1 + P2",
+            "e": "P1*d/R",
+            "xP2": "L/2 + e/2",
+            "xR": "L/2 - e/2",
+            "xP1": "xP2 - d",
+            "RB": "R*xR/L",
+            "Mabs": "RB*(L - xP2)",
+            "Msingle": "P2*L/4",
+            "Vabs": "R*(L - e)/L"
+          },
+          "ensure": [
+            "P2 > P1",
+            "xP1 > 0.2",
+            "xP2 < L - 0.2",
+            "Mabs > Msingle + 1"
+          ],
+          "stem": "A simply supported crane girder of span $L = {{L}}$ m carries a moving trolley with two wheel loads $P_1 = {{P1}}$ kN (left) and $P_2 = {{P2}}$ kN (right) spaced $d = {{d}}$ m apart.",
+          "parts": [
+            {
+              "ask": "Find the distance $e$ from the resultant $R$ to the heavier wheel $P_2$ and the position $x_{P2}$ of $P_2$ from the left support $A$ for $M_{\\text{abs,max}}$ (both in m).",
+              "hint": "$e = P_1 d / (P_1 + P_2)$, and by Barre's theorem $x_{P2} = L/2 + e/2$.",
+              "work": "$R = {{R:1}}\\text{ kN}$, $e = \\dfrac{({{P1}})({{d}})}{ {{R:1}} } = {{e:3}}\\text{ m}$, $x_{P2} = \\dfrac{ {{L}} }{2} + \\dfrac{ {{e:3}} }{2} = {{xP2:3}}\\text{ m}$",
+              "answers": [
+                {
+                  "label": "e",
+                  "value": "e",
+                  "unit": "m",
+                  "dp": 3
+                },
+                {
+                  "label": "x_P2",
+                  "value": "xP2",
+                  "unit": "m",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the absolute maximum bending moment $M_{\\text{abs,max}}$ (in $\\text{kN}\\cdot\\text{m}$) and absolute maximum shear $V_{\\text{abs,max}}$ (in kN).",
+              "hint": "$M_{\\text{abs,max}} = R_B (L - x_{P2})$ with $R_B = R x_R / L$; for $V_{\\text{abs,max}}$, place $P_2$ just inside support $B$.",
+              "work": "$R_B = \\dfrac{({{R:1}})({{xR:3}})}{ {{L}} } = {{RB:2}}\\text{ kN}$, $M_{\\text{abs,max}} = ({{RB:2}})({{L}} - {{xP2:3}}) = {{Mabs:2}}\\text{ kN}\\cdot\\text{m}$, $V_{\\text{abs,max}} = \\dfrac{({{R:1}})({{L}} - {{e:3}})}{ {{L}} } = {{Vabs:2}}\\text{ kN}$",
+              "answers": [
+                {
+                  "label": "M_abs,max",
+                  "value": "Mabs",
+                  "unit": "kN·m",
+                  "dp": 2
+                },
+                {
+                  "label": "V_abs,max",
+                  "value": "Vabs",
+                  "unit": "kN",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SBP8",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "pick": [
+                5,
+                6,
+                8,
+                10
+              ]
+            },
+            "a": {
+              "pick": [
+                1.5,
+                2,
+                2.5,
+                3
+              ]
+            },
+            "h": {
+              "pick": [
+                0.4,
+                0.5,
+                0.6,
+                0.75,
+                0.8
+              ]
+            },
+            "F": {
+              "min": 12,
+              "max": 48,
+              "step": 4
+            }
+          },
+          "calc": {
+            "M0": "F*h",
+            "RB": "-M0/L",
+            "RA": "M0/L",
+            "Ma_minus": "RA*a",
+            "Ma_plus": "Ma_minus - M0"
+          },
+          "ensure": [
+            "a < L - 1.5",
+            "M0 >= 6"
+          ],
+          "stem": "A simply supported beam $AB$ of span $L = {{L}}$ m (pin at $A$, roller at $B$) has a rigid vertical bracket extending $h = {{h}}$ m downward from the beam centerline at $C$ ($x = {{a}}$ m). A horizontal force $F = {{F}}$ kN pulls to the right at the tip of the bracket.",
+          "parts": [
+            {
+              "ask": "Find the equivalent CCW couple $M_0$ at $C$ (in $\\text{kN}\\cdot\\text{m}$) and the vertical reactions $R_A$ and $R_B$ (signed, upward positive, in kN).",
+              "hint": "Shifting $F$ upward by $h$ produces a CCW couple $M_0 = Fh$. Then $\\sum M_A = R_B L + M_0 = 0$.",
+              "work": "$M_0 = ({{F}})({{h}}) = {{M0:2}}\\text{ kN}\\cdot\\text{m}$ (CCW); $R_B = -{{M0:2}}/{{L}} = {{RB:2}}\\text{ kN}$, $R_A = {{RA:2}}\\text{ kN}$",
+              "answers": [
+                {
+                  "label": "M_0",
+                  "value": "M0",
+                  "unit": "kN·m",
+                  "dp": 2
+                },
+                {
+                  "label": "R_A",
+                  "value": "RA",
+                  "unit": "kN",
+                  "dp": 2
+                },
+                {
+                  "label": "R_B",
+                  "value": "RB",
+                  "unit": "kN",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the bending moment just left $M(a^-)$ and just right $M(a^+)$ of the bracket attachment at $C$ in $\\text{kN}\\cdot\\text{m}$.",
+              "hint": "Shear is constant at $V = R_A$, and the CCW couple drops the BMD by $-M_0$ at $x = a$.",
+              "work": "$M({{a}}^-) = ({{RA:2}})({{a}}) = {{Ma_minus:2}}\\text{ kN}\\cdot\\text{m}$, $M({{a}}^+) = {{Ma_minus:2}} - {{M0:2}} = {{Ma_plus:2}}\\text{ kN}\\cdot\\text{m}$",
+              "answers": [
+                {
+                  "label": "M(a-)",
+                  "value": "Ma_minus",
+                  "unit": "kN·m",
+                  "dp": 2
+                },
+                {
+                  "label": "M(a+)",
+                  "value": "Ma_plus",
+                  "unit": "kN·m",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "SBT1",
+          "type": "recall",
+          "ask": "Statically determinate beam",
+          "reveal": "A beam whose external support reactions can all be solved from static equilibrium plus internal hinge/roller conditions ($r = 3 + c$) without deformation compatibility equations."
+        },
+        {
+          "id": "SBT2",
+          "type": "recall",
+          "ask": "Positive internal shear ($V > 0$)",
+          "reveal": "Internal transverse shear that pushes the left beam segment upward and the right segment downward, tending to rotate a differential beam slice clockwise."
+        },
+        {
+          "id": "SBT3",
+          "type": "recall",
+          "ask": "Positive internal bending moment (sagging, $M > 0$)",
+          "reveal": "Internal bending moment that compresses the top fibers and stretches the bottom fibers, bending the beam into a concave-up (smile-shaped) curve."
+        },
+        {
+          "id": "SBT4",
+          "type": "recall",
+          "ask": "Negative internal bending moment (hogging, $M < 0$)",
+          "reveal": "Internal bending moment that stretches the top fibers and compresses the bottom fibers, typical over overhanging supports and cantilever walls."
+        },
+        {
+          "id": "SBT5",
+          "type": "recall",
+          "ask": "Point of inflection (point of contraflexure)",
+          "reveal": "A section along a beam where the bending moment $M(x)$ crosses zero and the beam curvature reverses between sagging and hogging."
+        },
+        {
+          "id": "SBT6",
+          "type": "recall",
+          "ask": "Macaulay singularity function $\\langle x - a \\rangle^n$",
+          "reveal": "A pointed-bracket function equal to $0$ for $x < a$ and $(x - a)^n$ for $x \\ge a$ (for $n \\ge 0$) that packs multi-segment beam loads, shear, and moment into one continuous equation."
+        },
+        {
+          "id": "SBT7",
+          "type": "recall",
+          "ask": "Compound (Gerber) beam",
+          "reveal": "Two or more beam segments connected by internal hinges (each enforcing $M = 0$) so the combined multi-support system remains statically determinate ($r = 3 + c$)."
+        },
+        {
+          "id": "SBT8",
+          "type": "recall",
+          "ask": "Carried span vs. carrying span",
+          "reveal": "In a Gerber beam, the carried span is the statically determinate sub-beam supported by an internal hinge and roller (solved first); the carrying span is the cantilever segment that receives the reversed hinge shear."
+        },
+        {
+          "id": "SBT9",
+          "type": "recall",
+          "ask": "Offset-bracket equivalent force-couple system",
+          "reveal": "Replacing an eccentric force $F$ acting at distance $h$ from the beam centerline with a parallel force $F$ at the attachment point plus a concentrated couple $M_0 = Fh$."
+        },
+        {
+          "id": "SBT10",
+          "type": "recall",
+          "ask": "Barre's theorem",
+          "reveal": "The maximum bending moment under a specific wheel $P_i$ of a moving axle train occurs when the beam centerline bisects the distance between $P_i$ and the resultant $R$ of all wheels on the span."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "SBC1",
+          "type": "recall",
+          "ask": "Does choosing upward-positive ($dV/dx = +w$) vs. downward-positive ($dV/dx = -w$) change the shear or moment diagram?",
+          "reveal": "No. Both conventions yield the exact same shear slope ($-w_0$ for a downward gravity load), the exact same SFD, and the exact same BMD."
+        },
+        {
+          "id": "SBC2",
+          "type": "recall",
+          "ask": "Moving left to right, why does a clockwise (CW) external couple cause an upward jump ($+M_0$) in the BMD?",
+          "reveal": "On a free-body cut just right of the CW couple, the internal moment $M(a^+)$ must turn CCW to balance it, and CCW on a right-hand cut face is positive bending moment."
+        },
+        {
+          "id": "SBC3",
+          "type": "recall",
+          "ask": "Is a smooth zero-shear point ($V = 0$) the only place where the absolute maximum bending moment can occur?",
+          "reveal": "No. Peak bending moments also occur where $V$ jumps through zero (under a point load or support) and immediately beside a concentrated couple jump ($M(a^-)$ or $M(a^+)$)."
+        },
+        {
+          "id": "SBC4",
+          "type": "recall",
+          "ask": "What is the concavity of the BMD under any downward distributed load, even in regions where $M < 0$?",
+          "reveal": "Concave downward everywhere under the load, because $d^2M/dx^2 = -w_0(x) < 0$ regardless of whether $M$ is positive, negative, rising, or falling."
+        },
+        {
+          "id": "SBC5",
+          "type": "recall",
+          "ask": "Why can you not directly apply $\\frac{2}{3}R_A x_0$ to find $M_{\\max}$ under a trapezoidal load ($w_1 > 0$ to $w_2 > w_1$)?",
+          "reveal": "The $\\frac{1}{3}bh$ and $\\frac{2}{3}bh$ rules require the parabola's vertex ($dV/dx = 0$, meaning $w_0 = 0$) to lie at an endpoint. Under a trapezoid, $w_0(0) = w_1 \\neq 0$, so you must split $V(x)$ or integrate directly."
+        },
+        {
+          "id": "SBC6",
+          "type": "recall",
+          "ask": "At an internal hinge in a compound beam (with no point load directly on the pin), which internal force is guaranteed to be zero?",
+          "reveal": "Only the bending moment is zero ($M = 0$). The internal shear $V$ is generally non-zero and passes continuously through the hinge from the carried span to the carrying span."
+        },
+        {
+          "id": "SBC7",
+          "type": "recall",
+          "ask": "When reconstructing a beam from a given SFD alone, what type of external loading leaves no footprint on the SFD?",
+          "reveal": "External concentrated couples leave no jump or slope change on the SFD, so an SFD alone uniquely determines vertical forces and distributed loads only if no external couples act."
+        },
+        {
+          "id": "SBC8",
+          "type": "recall",
+          "ask": "What must you check after placing a moving wheel train by Barre's theorem, and what if the check fails?",
+          "reveal": "Verify that every assumed wheel stays inside $[0, L]$. If a trailing wheel rolls off the span, drop it from the resultant $R$ and recompute (or test a single heaviest wheel at midspan, $M = P_{\\max}L/4$)."
+        }
+      ]
+    }
+  ]
+}

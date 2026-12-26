@@ -3,6 +3,7 @@ type: reviewer
 area: "Mathematics, Engineering Economics and Basic Engineering Sciences"
 subject: "ME Laws, Ethics, Codes and Standards"
 topic: "ME laws, codes & professional practice"
+drill: melaw-philippine-mechanical-code
 board-subject: MESL
 tags:
   - me-laws-ethics-codes-and-standards

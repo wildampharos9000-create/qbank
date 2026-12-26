@@ -2,7 +2,9 @@
 type: drill-set
 generated: drill_to_md
 drill: md1-adhesive-shrink-snapfit
+area: Machine Design, Materials and Shop Practice (MDSP)
 subject: Machine Design 1
+semester: 4th Year - 1st Semester
 topic: "Adhesive Bonding, Interference Shrink Fits, and Snap-Fit Joint Design (optional)"
 companion: "[[Adhesive Bonding, Interference Shrink Fits, and Snap-Fit Joint Design (optional)]]"
 tags:

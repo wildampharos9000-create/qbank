@@ -1,0 +1,809 @@
+{
+  "id": "mfg-non-destructive-testing-ndt-weld",
+  "title": "Non-Destructive Testing (NDT), Weld-Casting Inspection, and Metrology Quality Control",
+  "lesson": "Non-Destructive Testing (NDT), Weld-Casting Inspection, and Metrology Quality Control",
+  "subject": "Manufacturing and Industrial Processes",
+  "reviewer": "Non-Destructive Testing (NDT), Weld-Casting Inspection, and Metrology Quality Control - Reviewer",
+  "solvingGuide": "## Spot it\n- NDT selection stems name an alloy (aluminum, 304/316 stainless steel, carbon steel, cast iron) and a flaw type (surface crack, subsurface, internal porosity, lack of fusion).\n- Quantitative stems give eddy current ($f, \\sigma, \\mu_r$), radiography (HVL or $\\mu$, thickness, focal spot $F$, SFD, dose rate $I_1$), ultrasonics ($\\rho, c$, echo time $t$, angle $\\theta$, plate thickness $T$), Gage R&R ($\\sigma_{\\text{EV}}, \\sigma_{\\text{AV}}, \\sigma_{\\text{part}}$, tolerance), or sampling plan $(n, c)$ with AQL/LTPD.\n\n## 3-Minute Steps\n1. **NDT selection:** Filter by flaw depth (surface only: VT/PT; surface + shallow subsurface: MT/ET; internal volume: UT/RT), then eliminate MT for non-ferromagnetic metals (Al, Cu, Ti, 304/316 SS) and ET/MT for non-conductors. Pick UT for internal planar cracks/lack of fusion and RT for volumetric voids or coarse sand castings.\n2. **ET skin depth:** Convert $f$ to Hz and $\\sigma$ to S/m, then compute $\\delta = 1/\\sqrt{\\pi f \\mu_0 \\mu_r \\sigma}$ (multiply by 1000 for mm) or invert $f = 1/(\\pi \\mu_0 \\mu_r \\sigma \\delta^2)$.\n3. **RT equations:** $\\mu = \\ln 2 / \\text{HVL}$, $I/I_0 = (1/2)^{x/\\text{HVL}}$, $d_0 = \\text{SFD} - t$, $U_g = F t / d_0$, and barrier radius $d_2 = d_1 \\sqrt{I_1 / I_2}$.\n4. **UT equations:** $Z = \\rho c$, $R = ((Z_2 - Z_1)/(Z_2 + Z_1))^2$, $T = 1 - R$; straight-beam $d = c t / 2$; angle-beam $S_{1/2} = T \\tan\\theta$, $S = 2 T \\tan\\theta$, $P_1 = T/\\cos\\theta$, $x = P \\sin\\theta$, 1st-leg $d = P \\cos\\theta$, 2nd-leg $d = 2T - P \\cos\\theta$.\n5. **Gage R&R and sampling:** $\\sigma_{\\text{gage}} = \\sqrt{\\sigma_{\\text{EV}}^2 + \\sigma_{\\text{AV}}^2}$, $\\%\\text{Tol} = (6\\sigma_{\\text{gage}}/\\text{Tol})\\times 100\\%$, $\\text{ndc} = \\lfloor 1.41\\,\\sigma_{\\text{part}}/\\sigma_{\\text{gage}} \\rfloor$; binomial $P_a = \\sum_{d=0}^{c} \\binom{n}{d} p^d (1-p)^{n-d}$, $\\alpha = 1 - P_a(\\text{AQL})$, $\\beta = P_a(\\text{LTPD})$, $\\text{AOQ} \\approx P_a(p) \\cdot p$.\n\n## Traps\n- Optical emission spectrometry is chemical analysis, not NDT.\n- MT circular magnetization detects longitudinal flaws; longitudinal magnetization detects transverse flaws.\n- Do not drop the factor of 2 in UT pulse-echo depth ($d = ct/2$), and use $d_0 = \\text{SFD} - t$ (not SFD) in $U_g$.\n- Combine $\\sigma_{\\text{EV}}$ and $\\sigma_{\\text{AV}}$ in quadrature, never by linear addition.\n- Do not swap producer's risk ($\\alpha = 1 - P_a(\\text{AQL})$) and consumer's risk ($\\beta = P_a(\\text{LTPD})$).\n\n## Sanity check\n- At 10 kHz, ET skin depth is about 1 mm in aluminum and 0.1 to 0.2 mm in carbon steel.\n- Every 1 HVL halves beam intensity (3 HVLs = 12.5%); doubling distance quarters dose rate.\n- UT flaw depth must always satisfy $0 \\le d \\le T$; if $P\\cos\\theta > T$, the flaw is on the 2nd leg.\n- $P_a(p)$ decreases monotonically with $p$, and $\\text{AOQ}$ is always less than $p$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "NDTF1",
+          "type": "recall",
+          "ask": "Capillary driving pressure drawing liquid penetrant into a tight surface crack (radius $r$)",
+          "reveal": "$$\\Delta P = \\frac{2\\gamma \\cos\\theta}{r}$$ where $\\gamma$ is surface tension ($\\text{N/m}$), $\\theta$ is contact angle ($\\theta < 90^\\circ$ for wetting), and $r$ is effective crack radius ($\\text{m}$)."
+        },
+        {
+          "id": "NDTF2",
+          "type": "recall",
+          "ask": "Eddy Current Testing (ET) standard depth of penetration (skin depth $\\delta$)",
+          "reveal": "$$\\delta = \\frac{1}{\\sqrt{\\pi f \\mu_0 \\mu_r \\sigma}} \\approx \\frac{503}{\\sqrt{f \\mu_r \\sigma}}\\text{ (in mm)}$$ where $f$ is frequency ($\\text{Hz}$), $\\mu_0 = 4\\pi \\times 10^{-7}\\text{ H/m}$, $\\mu_r$ is relative permeability, and $\\sigma$ is electrical conductivity ($\\text{S/m}$)."
+        },
+        {
+          "id": "NDTF3",
+          "type": "recall",
+          "ask": "Radiographic Beer-Lambert exponential attenuation law and Half-Value Layer (HVL)",
+          "reveal": "$$I = I_0 e^{-\\mu x} = I_0 \\left(\\frac{1}{2}\\right)^{x / \\text{HVL}}, \\qquad \\text{HVL} = \\frac{\\ln 2}{\\mu} \\approx \\frac{0.693}{\\mu}$$ where $\\mu$ is the linear attenuation coefficient ($\\text{mm}^{-1}$) and $x$ is absorber thickness ($\\text{mm}$)."
+        },
+        {
+          "id": "NDTF4",
+          "type": "recall",
+          "ask": "Radiographic geometric unsharpness $U_g$ and ASME Section V limit for thickness under 50 mm",
+          "reveal": "$$U_g = \\frac{F \\cdot t}{d_0}, \\qquad d_0 = \\text{SFD} - t$$ where $F$ is focal spot size, $t$ is object-to-film distance, and $d_0$ is source-to-object distance. ASME Sec. V Art. 2 requires $U_g \\le 0.51\\text{ mm}$ ($0.020\\text{ in.}$) for $t < 50\\text{ mm}$."
+        },
+        {
+          "id": "NDTF5",
+          "type": "recall",
+          "ask": "Inverse-square law for radiation protection dose rate and distance",
+          "reveal": "$$I_1 d_1^2 = I_2 d_2^2 \\implies d_2 = d_1 \\sqrt{\\frac{I_1}{I_2}}$$ where $I_1, I_2$ are dose rates ($\\text{mSv/h}$) at distances $d_1, d_2$ ($\\text{m}$) from a point source."
+        },
+        {
+          "id": "NDTF6",
+          "type": "recall",
+          "ask": "Ultrasonic specific acoustic impedance $Z$ and normal-incidence intensity reflection ($R$) and transmission ($T$)",
+          "reveal": "$$Z = \\rho c, \\qquad R = \\left(\\frac{Z_2 - Z_1}{Z_2 + Z_1}\\right)^2, \\qquad T = 1 - R$$ where $\\rho$ is density ($\\text{kg/m}^3$), $c$ is sound velocity ($\\text{m/s}$), and $Z$ is in $\\text{Rayl}$ ($\\text{kg}/(\\text{m}^2\\cdot\\text{s})$)."
+        },
+        {
+          "id": "NDTF7",
+          "type": "recall",
+          "ask": "Ultrasonic straight-beam pulse-echo reflector depth $d$ from round-trip transit time $t$",
+          "reveal": "$$d = \\frac{c \\cdot t}{2}$$ where $c$ is longitudinal wave speed ($c_L \\approx 5900\\text{ m/s}$ in carbon steel) and $t$ is the round-trip time of flight ($\\text{s}$)."
+        },
+        {
+          "id": "NDTF8",
+          "type": "recall",
+          "ask": "Ultrasonic Snell's law and angle-beam half-skip ($S_{1/2}$), full-skip ($S$), and 1st-leg sound path ($P_1$)",
+          "reveal": "$$\\frac{\\sin\\theta_1}{c_1} = \\frac{\\sin\\theta_2}{c_2}, \\qquad S_{1/2} = T \\tan\\theta, \\qquad S = 2 T \\tan\\theta, \\qquad P_1 = \\frac{T}{\\cos\\theta}$$ for plate thickness $T$ and refracted shear-wave angle $\\theta$."
+        },
+        {
+          "id": "NDTF9",
+          "type": "recall",
+          "ask": "Angle-beam ultrasonic surface distance $x$ and flaw depth $d$ on the 1st leg versus 2nd leg",
+          "reveal": "$$x = P \\sin\\theta$$ On the 1st leg ($P \\le T/\\cos\\theta$): $d = P \\cos\\theta$. On the 2nd leg ($T/\\cos\\theta < P \\le 2T/\\cos\\theta$): $d = 2T - P \\cos\\theta$."
+        },
+        {
+          "id": "NDTF10",
+          "type": "recall",
+          "ask": "The 10:1 Gagemaker's Rule (Rule of Ten) for metrology instrument resolution",
+          "reveal": "$$\\text{Instrument resolution} \\le \\frac{\\text{Tolerance}}{10} = \\frac{\\text{USL} - \\text{LSL}}{10}$$ in the same length units as the drawing tolerance."
+        },
+        {
+          "id": "NDTF11",
+          "type": "recall",
+          "ask": "Gage R&R combined variation ($\\sigma_{\\text{gage}}$), total variation ($\\sigma_{\\text{total}}$), $\\%\\text{Tolerance}$, $\\%\\text{StudyVar}$, and $\\text{ndc}$",
+          "reveal": "$$\\sigma_{\\text{gage}} = \\sqrt{\\sigma_{\\text{EV}}^2 + \\sigma_{\\text{AV}}^2}, \\quad \\sigma_{\\text{total}} = \\sqrt{\\sigma_{\\text{part}}^2 + \\sigma_{\\text{gage}}^2}, \\quad \\%\\text{Tol} = \\frac{6\\sigma_{\\text{gage}} }{\\text{USL}-\\text{LSL}}\\times 100\\%, \\quad \\%\\text{SV} = \\frac{\\sigma_{\\text{gage}} }{\\sigma_{\\text{total}} }\\times 100\\%, \\quad \\text{ndc} = \\left\\lfloor 1.41\\frac{\\sigma_{\\text{part}} }{\\sigma_{\\text{gage}} } \\right\\rfloor$$"
+        },
+        {
+          "id": "NDTF12",
+          "type": "recall",
+          "ask": "Acceptance sampling binomial probability of acceptance $P_a(p)$, producer's risk $\\alpha$, consumer's risk $\\beta$, and rectifying $\\text{AOQ}$",
+          "reveal": "$$P_a(p) = \\sum_{d=0}^{c} \\binom{n}{d} p^d (1-p)^{n-d}, \\qquad \\alpha = 1 - P_a(\\text{AQL}), \\qquad \\beta = P_a(\\text{LTPD}), \\qquad \\text{AOQ} \\approx P_a(p) \\cdot p$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "NDTP1",
+          "type": "numeric",
+          "vars": {
+            "f_kHz": {
+              "min": 5,
+              "max": 40,
+              "step": 5
+            },
+            "sig_MS": {
+              "pick": [
+                15.0,
+                20.0,
+                25.0,
+                30.0,
+                35.0
+              ]
+            },
+            "d_target": {
+              "min": 1.5,
+              "max": 3.5,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "mu0": "4*pi*10^(-7)",
+            "mu_r": "1.0",
+            "f_Hz": "f_kHz*1000",
+            "sig": "sig_MS*10^6",
+            "delta_mm": "1000/sqrt(pi*f_Hz*mu0*mu_r*sig)",
+            "d_m": "d_target/1000",
+            "f_req_kHz": "1/(pi*mu0*mu_r*sig*d_m^2)/1000"
+          },
+          "ensure": [
+            "delta_mm > 0.2",
+            "delta_mm < 5.0",
+            "f_req_kHz > 0.3",
+            "f_req_kHz < 30.0"
+          ],
+          "stem": "An inspector runs Eddy Current Testing (ET) at $f = {{f_kHz}}\\text{ kHz}$ on a non-ferromagnetic aluminum alloy plate ($\\sigma = {{sig_MS:1}} \\times 10^6\\text{ S/m}$, $\\mu_r = 1.0$, $\\mu_0 = 4\\pi \\times 10^{-7}\\text{ H/m}$).",
+          "parts": [
+            {
+              "ask": "Find the standard depth of penetration $\\delta$ in $\\text{mm}$.",
+              "hint": "$\\delta = 1/\\sqrt{\\pi f \\mu_0 \\mu_r \\sigma}$ (convert $\\text{m}$ to $\\text{mm}$).",
+              "work": "$\\delta = \\frac{1000}{\\sqrt{\\pi ({{f_Hz}}) (4\\pi \\times 10^{-7}) (1.0) ({{sig_MS:1}} \\times 10^6)}} = {{delta_mm:2}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "delta",
+                  "value": "delta_mm",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "What excitation frequency in $\\text{kHz}$ is required to obtain a skin depth of $\\delta = {{d_target:1}}\\text{ mm}$ in the same plate?",
+              "hint": "Invert the skin-depth formula: $f = 1/(\\pi \\mu_0 \\mu_r \\sigma \\delta^2)$.",
+              "work": "$f = \\frac{1}{\\pi (4\\pi \\times 10^{-7}) (1.0) ({{sig_MS:1}} \\times 10^6) ({{d_target:1}} \\times 10^{-3})^2} = {{f_req_kHz:2}}\\text{ kHz}$",
+              "answers": [
+                {
+                  "label": "f",
+                  "value": "f_req_kHz",
+                  "unit": "kHz",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "NDTP2",
+          "type": "numeric",
+          "vars": {
+            "t": {
+              "min": 20.0,
+              "max": 48.0,
+              "step": 2.0
+            },
+            "hvl": {
+              "pick": [
+                10.0,
+                12.7,
+                15.0,
+                20.0
+              ]
+            },
+            "F": {
+              "pick": [
+                2.0,
+                2.5,
+                3.0,
+                3.5
+              ]
+            },
+            "SFD": {
+              "min": 600,
+              "max": 1000,
+              "step": 50
+            },
+            "I1": {
+              "min": 80,
+              "max": 240,
+              "step": 20
+            },
+            "I2": {
+              "pick": [
+                0.02,
+                0.025,
+                0.05
+              ]
+            }
+          },
+          "calc": {
+            "mu": "ln(2)/hvl",
+            "trans_pct": "100*exp(-mu*t)",
+            "d0": "SFD - t",
+            "Ug": "F*t/d0",
+            "d2": "1.0*sqrt(I1/I2)"
+          },
+          "ensure": [
+            "trans_pct > 2.0",
+            "trans_pct < 60.0",
+            "Ug > 0.04",
+            "Ug < 0.50",
+            "d2 > 20.0"
+          ],
+          "stem": "A field crew radiographs a $t = {{t:1}}\\text{ mm}$ thick carbon-steel butt weld using a gamma-ray source ($\\text{HVL}_{\\text{steel}} = {{hvl:1}}\\text{ mm}$, focal spot $F = {{F:1}}\\text{ mm}$) placed at a source-to-film distance $\\text{SFD} = {{SFD}}\\text{ mm}$ with the film tight against the back wall. The unshielded dose rate at $d_1 = 1.0\\text{ m}$ is $I_1 = {{I1}}\\text{ mSv/h}$.",
+          "parts": [
+            {
+              "ask": "Find the linear attenuation coefficient $\\mu$ (in $\\text{mm}^{-1}$) and the percentage of incident radiation transmitted through the weld.",
+              "hint": "$\\mu = \\ln 2 / \\text{HVL}$ and $(I/I_0)\\times 100\\% = 100\\,e^{-\\mu t}$.",
+              "work": "$\\mu = \\frac{\\ln 2}{ {{hvl:1}} } = {{mu:4}}\\text{ mm}^{-1}$; $\\frac{I}{I_0} = e^{-({{mu:4}})({{t:1}})} = {{trans_pct:2}}\\%$",
+              "answers": [
+                {
+                  "label": "mu",
+                  "value": "mu",
+                  "unit": "mm^-1",
+                  "dp": 4
+                },
+                {
+                  "label": "I/I0",
+                  "value": "trans_pct",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the geometric unsharpness $U_g$ in $\\text{mm}$.",
+              "hint": "Use $d_0 = \\text{SFD} - t$, then $U_g = F \\cdot t / d_0$.",
+              "work": "$d_0 = {{SFD}} - {{t:1}} = {{d0:1}}\\text{ mm}$; $U_g = \\frac{({{F:1}})({{t:1}})}{ {{d0:1}} } = {{Ug:3}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "Ug",
+                  "value": "Ug",
+                  "unit": "mm",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the minimum unshielded barricade radius $d_2$ (in $\\text{m}$) to keep the boundary dose rate at $I_2 = {{I2:3}}\\text{ mSv/h}$.",
+              "hint": "Inverse-square law: $d_2 = d_1 \\sqrt{I_1 / I_2}$.",
+              "work": "$d_2 = (1.0)\\sqrt{\\frac{ {{I1}} }{ {{I2:3}} }} = {{d2:1}}\\text{ m}$",
+              "answers": [
+                {
+                  "label": "d2",
+                  "value": "d2",
+                  "unit": "m",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "NDTP3",
+          "type": "numeric",
+          "vars": {
+            "rho1": {
+              "pick": [
+                7850,
+                7800,
+                7900,
+                2700,
+                4500
+              ]
+            },
+            "c1": {
+              "pick": [
+                5900,
+                5920,
+                6320,
+                6100
+              ]
+            },
+            "Z2": {
+              "pick": [
+                1.48,
+                1.35,
+                1.6,
+                2.42
+              ]
+            },
+            "t_flaw": {
+              "min": 6.0,
+              "max": 16.0,
+              "step": 0.5
+            },
+            "t_bw": {
+              "min": 14.0,
+              "max": 28.0,
+              "step": 1.0
+            }
+          },
+          "calc": {
+            "Z1": "rho1*c1/10^6",
+            "R": "((Z2 - Z1)/(Z2 + Z1))^2",
+            "T_pct": "100*(1 - R)",
+            "d_flaw": "c1*t_flaw/2000",
+            "T_plate": "c1*t_bw/2000"
+          },
+          "ensure": [
+            "t_bw > t_flaw + 3.0",
+            "T_pct > 5.0",
+            "T_pct < 50.0"
+          ],
+          "stem": "A straight-beam ultrasonic pulse-echo probe inspects a metal plate ($\\rho = {{rho1}}\\text{ kg/m}^3$, longitudinal wave speed $c_L = {{c1}}\\text{ m/s}$) using a liquid couplant with acoustic impedance $Z_2 = {{Z2:2}}\\text{ MRayl}$. A flaw echo arrives at round-trip time $t_{\\text{flaw}} = {{t_flaw:1}}\\,\\mu\\text{s}$ and the back-wall echo arrives at $t_{\\text{bw}} = {{t_bw:1}}\\,\\mu\\text{s}$.",
+          "parts": [
+            {
+              "ask": "Find the metal acoustic impedance $Z_1$ (in $\\text{MRayl}$) and the normal-incidence acoustic intensity transmission $T$ (in $\\%$) across the metal-couplant interface.",
+              "hint": "$Z_1 = \\rho c_L / 10^6$, $R = ((Z_2 - Z_1)/(Z_2 + Z_1))^2$, and $T = (1 - R)\\times 100\\%$.",
+              "work": "$Z_1 = ({{rho1}})({{c1}})/10^6 = {{Z1:2}}\\text{ MRayl}$; $T = \\left[1 - \\left(\\frac{ {{Z2:2}} - {{Z1:2}} }{ {{Z2:2}} + {{Z1:2}} }\\right)^2\\right]\\times 100\\% = {{T_pct:2}}\\%$",
+              "answers": [
+                {
+                  "label": "Z1",
+                  "value": "Z1",
+                  "unit": "MRayl",
+                  "dp": 2
+                },
+                {
+                  "label": "T",
+                  "value": "T_pct",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the flaw depth $d_{\\text{flaw}}$ and total plate thickness $T_{\\text{plate}}$ in $\\text{mm}$.",
+              "hint": "Divide by 2 for the round-trip pulse-echo travel: $d = c_L t / 2$.",
+              "work": "$d_{\\text{flaw}} = \\frac{({{c1}})({{t_flaw:1}} \\times 10^{-6})}{2} \\times 1000 = {{d_flaw:2}}\\text{ mm}$; $T_{\\text{plate}} = \\frac{({{c1}})({{t_bw:1}} \\times 10^{-6})}{2} \\times 1000 = {{T_plate:2}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "d_flaw",
+                  "value": "d_flaw",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "T_plate",
+                  "value": "T_plate",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "NDTP4",
+          "type": "numeric",
+          "vars": {
+            "T": {
+              "min": 18.0,
+              "max": 40.0,
+              "step": 2.0
+            },
+            "ang": {
+              "pick": [
+                45,
+                60,
+                70
+              ]
+            },
+            "leg_frac": {
+              "min": 1.15,
+              "max": 1.85,
+              "step": 0.05
+            }
+          },
+          "calc": {
+            "S_half": "T*tand(ang)",
+            "S_full": "2*T*tand(ang)",
+            "P1": "T/cosd(ang)",
+            "P": "round(P1*leg_frac, 1)",
+            "x": "P*sind(ang)",
+            "d": "2*T - P*cosd(ang)"
+          },
+          "ensure": [
+            "P > P1 + 2.0",
+            "P < 2*P1 - 2.0",
+            "d > 1.0",
+            "d < T - 1.0"
+          ],
+          "stem": "A ${{ang}}^\\circ$ shear-wave angle-beam ultrasonic probe inspects a $T = {{T:1}}\\text{ mm}$ thick carbon-steel butt weld. An internal flaw indication appears at a measured sound path of $P = {{P:1}}\\text{ mm}$.",
+          "parts": [
+            {
+              "ask": "Find the half-skip distance $S_{1/2}$ and full-skip distance $S_{\\text{full}}$ in $\\text{mm}$.",
+              "hint": "$S_{1/2} = T \\tan\\theta$ and $S_{\\text{full}} = 2 T \\tan\\theta$.",
+              "work": "$S_{1/2} = ({{T:1}})\\tan {{ang}}^\\circ = {{S_half:2}}\\text{ mm}$; $S_{\\text{full}} = 2({{S_half:2}}) = {{S_full:2}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "S_1/2",
+                  "value": "S_half",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "S_full",
+                  "value": "S_full",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the horizontal surface distance $x$ from the probe index point and the flaw depth $d$ below the top surface in $\\text{mm}$.",
+              "hint": "Check $P_1 = T/\\cos\\theta$. Since $P_1 < P < 2P_1$, the flaw is on the 2nd leg: $x = P \\sin\\theta$ and $d = 2T - P \\cos\\theta$.",
+              "work": "$P_1 = {{T:1}}/\\cos {{ang}}^\\circ = {{P1:2}}\\text{ mm} < {{P:1}}\\text{ mm}$ (2nd leg); $x = ({{P:1}})\\sin {{ang}}^\\circ = {{x:2}}\\text{ mm}$; $d = 2({{T:1}}) - ({{P:1}})\\cos {{ang}}^\\circ = {{d:2}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "x",
+                  "value": "x",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "d",
+                  "value": "d",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "NDTP5",
+          "type": "numeric",
+          "vars": {
+            "tol_half": {
+              "pick": [
+                0.1,
+                0.12,
+                0.15,
+                0.2,
+                0.25
+              ]
+            },
+            "sig_ev": {
+              "min": 0.0025,
+              "max": 0.006,
+              "step": 0.0005
+            },
+            "sig_av": {
+              "min": 0.0015,
+              "max": 0.0045,
+              "step": 0.0005
+            },
+            "sig_part": {
+              "min": 0.025,
+              "max": 0.055,
+              "step": 0.005
+            }
+          },
+          "calc": {
+            "Tol": "2*tol_half",
+            "sig_gage": "sqrt(sig_ev^2 + sig_av^2)",
+            "sig_total": "sqrt(sig_part^2 + sig_gage^2)",
+            "pct_tol": "6*sig_gage/Tol*100",
+            "pct_sv": "sig_gage/sig_total*100",
+            "ndc_raw": "1.41*sig_part/sig_gage",
+            "ndc": "round(ndc_raw - 0.5, 0)"
+          },
+          "ensure": [
+            "pct_tol > 4.0",
+            "pct_tol < 35.0",
+            "ndc >= 5",
+            "ndc_raw - ndc > 0.05",
+            "ndc_raw - ndc < 0.95"
+          ],
+          "stem": "A machined pump shaft has diameter specification $50.00 \\pm {{tol_half:2}}\\text{ mm}$ ($\\text{Tolerance} = {{Tol:2}}\\text{ mm}$). A Gage R&R study reports repeatability $\\sigma_{\\text{EV}} = {{sig_ev:4}}\\text{ mm}$, reproducibility $\\sigma_{\\text{AV}} = {{sig_av:4}}\\text{ mm}$, and true part-to-part standard deviation $\\sigma_{\\text{part}} = {{sig_part:4}}\\text{ mm}$.",
+          "parts": [
+            {
+              "ask": "Find the combined Gage R&R standard deviation $\\sigma_{\\text{gage}}$ and total observed standard deviation $\\sigma_{\\text{total}}$ in $\\text{mm}$.",
+              "hint": "Combine variances in quadrature: $\\sigma_{\\text{gage}} = \\sqrt{\\sigma_{\\text{EV}}^2 + \\sigma_{\\text{AV}}^2}$ and $\\sigma_{\\text{total}} = \\sqrt{\\sigma_{\\text{part}}^2 + \\sigma_{\\text{gage}}^2}$.",
+              "work": "$\\sigma_{\\text{gage}} = \\sqrt{ {{sig_ev:4}}^2 + {{sig_av:4}}^2} = {{sig_gage:5}}\\text{ mm}$; $\\sigma_{\\text{total}} = \\sqrt{ {{sig_part:4}}^2 + {{sig_gage:5}}^2} = {{sig_total:5}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "sigma_gage",
+                  "value": "sig_gage",
+                  "unit": "mm",
+                  "dp": 5
+                },
+                {
+                  "label": "sigma_total",
+                  "value": "sig_total",
+                  "unit": "mm",
+                  "dp": 5
+                }
+              ]
+            },
+            {
+              "ask": "Find $\\%\\text{Tolerance}$ (on a $6\\sigma$ basis) and $\\%\\text{StudyVar}$ in $\\%$.",
+              "hint": "$\\%\\text{Tol} = (6\\sigma_{\\text{gage}}/\\text{Tol})\\times 100\\%$ and $\\%\\text{SV} = (\\sigma_{\\text{gage}}/\\sigma_{\\text{total}})\\times 100\\%$.",
+              "work": "$\\%\\text{Tol} = \\frac{6({{sig_gage:5}})}{ {{Tol:2}} }\\times 100\\% = {{pct_tol:1}}\\%$; $\\%\\text{SV} = \\frac{ {{sig_gage:5}} }{ {{sig_total:5}} }\\times 100\\% = {{pct_sv:1}}\\%$",
+              "answers": [
+                {
+                  "label": "%Tolerance",
+                  "value": "pct_tol",
+                  "unit": "%",
+                  "dp": 1
+                },
+                {
+                  "label": "%StudyVar",
+                  "value": "pct_sv",
+                  "unit": "%",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the Number of Distinct Categories ($\\text{ndc}$, truncated to an integer).",
+              "hint": "$\\text{ndc} = \\lfloor 1.41\\,\\sigma_{\\text{part}} / \\sigma_{\\text{gage}} \\rfloor$.",
+              "work": "$\\text{ndc} = \\lfloor 1.41 \\times {{sig_part:4}} / {{sig_gage:5}} \\rfloor = \\lfloor {{ndc_raw:2}} \\rfloor = {{ndc}}$",
+              "answers": [
+                {
+                  "label": "ndc",
+                  "value": "ndc",
+                  "unit": "categories",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "NDTP6",
+          "type": "numeric",
+          "vars": {
+            "n": {
+              "pick": [
+                30,
+                40,
+                50,
+                60,
+                80
+              ]
+            },
+            "aql_pct": {
+              "pick": [
+                0.5,
+                1.0,
+                1.5,
+                2.0
+              ]
+            },
+            "ltpd_pct": {
+              "pick": [
+                6.0,
+                8.0,
+                10.0,
+                12.0
+              ]
+            },
+            "p_in_pct": {
+              "pick": [
+                2.0,
+                3.0,
+                4.0,
+                5.0
+              ]
+            }
+          },
+          "calc": {
+            "p1": "aql_pct/100",
+            "p2": "ltpd_pct/100",
+            "pin": "p_in_pct/100",
+            "Pa1": "(1 - p1)^n + n*p1*(1 - p1)^(n - 1)",
+            "Pa1_pct": "100*Pa1",
+            "alpha_pct": "100*(1 - Pa1)",
+            "beta_pct": "100*((1 - p2)^n + n*p2*(1 - p2)^(n - 1))",
+            "Pa_in": "(1 - pin)^n + n*pin*(1 - pin)^(n - 1)",
+            "aoq_pct": "100*Pa_in*pin"
+          },
+          "ensure": [
+            "p2 > p1 + 0.04",
+            "alpha_pct > 1.0",
+            "alpha_pct < 35.0",
+            "beta_pct > 0.5",
+            "beta_pct < 35.0",
+            "aoq_pct > 0.3"
+          ],
+          "stem": "Large incoming lots of cast brackets ($N = 4000$) are inspected under a single attribute sampling plan with sample size $n = {{n}}$ and acceptance number $c = 1$. The contract sets $\\text{AQL} = {{aql_pct:1}}\\%$ and $\\text{LTPD} = {{ltpd_pct:1}}\\%$.",
+          "parts": [
+            {
+              "ask": "Using the exact binomial distribution, find the probability of acceptance $P_a(\\text{AQL})$ and producer's risk $\\alpha$ (both in $\\%$).",
+              "hint": "For $c = 1$, $P_a(p) = (1-p)^n + n p (1-p)^{n-1}$ and $\\alpha = 1 - P_a(\\text{AQL})$.",
+              "work": "$P_a({{p1:3}}) = (1-{{p1:3}})^{ {{n}} } + {{n}}({{p1:3}})(1-{{p1:3}})^{ {{n}}-1} = {{Pa1_pct:2}}\\%$; $\\alpha = 100\\% - {{Pa1_pct:2}}\\% = {{alpha_pct:2}}\\%$",
+              "answers": [
+                {
+                  "label": "Pa(AQL)",
+                  "value": "Pa1_pct",
+                  "unit": "%",
+                  "dp": 2
+                },
+                {
+                  "label": "alpha",
+                  "value": "alpha_pct",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the consumer's risk $\\beta$ at the LTPD in $\\%$.",
+              "hint": "$\\beta = P_a(\\text{LTPD})$.",
+              "work": "$\\beta = (1-{{p2:3}})^{ {{n}} } + {{n}}({{p2:3}})(1-{{p2:3}})^{ {{n}}-1} = {{beta_pct:2}}\\%$",
+              "answers": [
+                {
+                  "label": "beta",
+                  "value": "beta_pct",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Under rectifying inspection ($100\\%$ screening of rejected lots), find the Average Outgoing Quality $\\text{AOQ}$ (in $\\%$) when incoming lots average $p = {{p_in_pct:1}}\\%$ defective.",
+              "hint": "Compute $P_a(p)$ at $p = {{pin:3}}$, then $\\text{AOQ} \\approx P_a(p) \\cdot p$.",
+              "work": "$P_a({{pin:3}}) = {{Pa_in:4}}$; $\\text{AOQ} = ({{Pa_in:4}})({{p_in_pct:1}}\\%) = {{aoq_pct:2}}\\%$",
+              "answers": [
+                {
+                  "label": "AOQ",
+                  "value": "aoq_pct",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "NDTP7",
+          "type": "numeric",
+          "vars": {
+            "gamma_mN": {
+              "min": 22.0,
+              "max": 36.0,
+              "step": 2.0
+            },
+            "theta": {
+              "min": 5,
+              "max": 35,
+              "step": 5
+            },
+            "r_um": {
+              "min": 1.0,
+              "max": 10.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "gamma": "gamma_mN/1000",
+            "r_m": "r_um*10^(-6)",
+            "dP_kPa": "2*gamma*cosd(theta)/r_m/1000"
+          },
+          "ensure": [
+            "dP_kPa > 3.0",
+            "dP_kPa < 100.0"
+          ],
+          "stem": "During Liquid Penetrant Testing (PT), a dye penetrant with surface tension $\\gamma = {{gamma_mN:1}}\\text{ mN/m}$ wets a clean metal surface at a contact angle of $\\theta = {{theta}}^\\circ$ and enters a tight surface-breaking fatigue crack of effective radius $r = {{r_um:1}}\\,\\mu\\text{m}$.",
+          "parts": [
+            {
+              "ask": "Find the capillary driving pressure $\\Delta P$ pulling penetrant into the crack in $\\text{kPa}$.",
+              "hint": "$\\Delta P = 2\\gamma \\cos\\theta / r$ (convert $\\gamma$ to $\\text{N/m}$, $r$ to $\\text{m}$, and Pa to $\\text{kPa}$).",
+              "work": "$\\Delta P = \\frac{2({{gamma_mN:1}} \\times 10^{-3})\\cos {{theta}}^\\circ}{ {{r_um:1}} \\times 10^{-6}} \\div 1000 = {{dP_kPa:2}}\\text{ kPa}$",
+              "answers": [
+                {
+                  "label": "Delta P",
+                  "value": "dP_kPa",
+                  "unit": "kPa",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "NDTT1",
+          "type": "recall",
+          "ask": "Distinguish an indication, a discontinuity, and a defect in NDT codes",
+          "reveal": "An indication is any NDT response (false, non-relevant, or relevant); a discontinuity is a physical interruption in the material; a defect is a discontinuity that exceeds the governing code acceptance criteria and requires rejection or repair."
+        },
+        {
+          "id": "NDTT2",
+          "type": "recall",
+          "ask": "ASNT SNT-TC-1A Levels I, II, and III personnel certification roles",
+          "reveal": "Level I performs routine tests under supervision (cannot accept/reject); Level II calibrates equipment, interprets indications against codes, and signs accept/reject reports; Level III writes and approves NDT procedures and examines Level I/II staff."
+        },
+        {
+          "id": "NDTT3",
+          "type": "recall",
+          "ask": "ASME BPVC Section V versus construction codes (ASME Sec. VIII, AWS D1.1, ASME B31.3)",
+          "reveal": "ASME Section V specifies how to perform each NDT method (equipment, calibration, sensitivity), whereas construction codes such as ASME Section VIII and AWS D1.1 define the acceptance criteria (what discontinuity sizes are acceptable or rejectable)."
+        },
+        {
+          "id": "NDTT4",
+          "type": "recall",
+          "ask": "Six sequential steps of Liquid Penetrant Testing (PT) and the role of the developer",
+          "reveal": "1. Pre-cleaning and drying, 2. Penetrant application and dwell time, 3. Excess surface penetrant removal, 4. Developer application, 5. Inspection (white light or UV-A at 365 nm), 6. Post-cleaning. The developer pulls trapped dye back out via reverse capillary bleed-out and provides high contrast."
+        },
+        {
+          "id": "NDTT5",
+          "type": "recall",
+          "ask": "Magnetic flux leakage field in Magnetic Particle Testing (MT)",
+          "reveal": "When magnetic flux inside a ferromagnetic part hits a surface or shallow subsurface flaw (low permeability gap), flux arches out into the air as a leakage field with local N/S poles that attract and hold fine iron particles along the flaw."
+        },
+        {
+          "id": "NDTT6",
+          "type": "recall",
+          "ask": "Lift-off in Eddy Current Testing (ET)",
+          "reveal": "The air gap between the eddy current probe face and the conductive test surface. Lift-off strongly shifts probe impedance, making it a noise source during crack testing but a direct non-contact gauge for measuring paint or anodized coating thickness."
+        },
+        {
+          "id": "NDTT7",
+          "type": "recall",
+          "ask": "Image Quality Indicator (IQI / penetrameter) and the ASME 2-2T quality level",
+          "reveal": "A small reference plaque or wire set placed on the source side to verify radiographic contrast and resolution. The 2-2T level means the plaque thickness is 2% of weld thickness and the 2T-diameter hole must be clearly visible on the radiograph."
+        },
+        {
+          "id": "NDTT8",
+          "type": "recall",
+          "ask": "Ultrasonic A-scan, B-scan, and C-scan display modes",
+          "reveal": "A-scan plots echo amplitude versus time/distance; B-scan shows a cross-sectional depth profile along a scan line; C-scan maps echo amplitude in a top-down plan view (ideal for laminates and corrosion mapping)."
+        },
+        {
+          "id": "NDTT9",
+          "type": "recall",
+          "ask": "Acoustic Emission (AE) testing and hydrostatic proof testing",
+          "reveal": "AE is a passive NDT method whose bonded sensors listen for high-frequency stress waves emitted only by actively growing cracks under load. Hydrostatic proof testing fills a pressure vessel with incompressible water (typically 1.3 times MAWP in modern ASME Sec. VIII Div. 1) to verify integrity and leak tightness."
+        },
+        {
+          "id": "NDTT10",
+          "type": "recall",
+          "ask": "Repeatability (EV), Reproducibility (AV), and Average Outgoing Quality Limit (AOQL)",
+          "reveal": "Repeatability (EV) is within-operator instrument variation; Reproducibility (AV) is between-operator variation on the same parts. AOQL is the worst-case peak average defective fraction shipped to the customer under rectifying inspection regardless of incoming lot quality."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "NDTC1",
+          "type": "recall",
+          "ask": "Why does Magnetic Particle Testing (MT) fail on aluminum and 304/316 austenitic stainless steel, and what surface NDT replaces it?",
+          "reveal": "MT works strictly on ferromagnetic materials. Aluminum, copper, titanium, and 304/316 austenitic stainless steels (FCC structure) are non-ferromagnetic, so they cannot sustain a magnetic flux leakage field. Use Liquid Penetrant Testing (PT) or Eddy Current Testing (ET) instead."
+        },
+        {
+          "id": "NDTC2",
+          "type": "recall",
+          "ask": "Which flaw orientation is detected by MT circular magnetization versus longitudinal magnetization, and how do AC and DC currents differ?",
+          "reveal": "Flux leakage peaks when flux crosses a crack at 90 degrees. Circular magnetization (head shot or central conductor) detects longitudinal flaws parallel to the axis, while longitudinal magnetization (coil or yoke) detects transverse flaws. AC concentrates at the surface (skin effect) for fine surface cracks, while rectified DC penetrates up to about 3 mm for subsurface flaws."
+        },
+        {
+          "id": "NDTC3",
+          "type": "recall",
+          "ask": "Why is an optical emission spectrometer NOT classified as NDT, and what are the two main physical limits of Liquid Penetrant Testing (PT)?",
+          "reveal": "An optical emission spectrometer performs chemical composition analysis rather than discontinuity inspection. PT detects only discontinuities open to the surface (never buried subsurface flaws) and fails on porous materials because background pores trap dye everywhere."
+        },
+        {
+          "id": "NDTC4",
+          "type": "recall",
+          "ask": "How do gas porosity/slag and tungsten inclusions appear on a developed radiograph, and why?",
+          "reveal": "Gas porosity and low-density slag absorb less radiation than surrounding steel, so more photons reach the film and produce darker spots. High-density tungsten inclusions (from GTAW) and thick weld reinforcement absorb more radiation and appear as brighter (lighter) spots."
+        },
+        {
+          "id": "NDTC5",
+          "type": "recall",
+          "ask": "Why is a liquid couplant mandatory in Ultrasonic Testing (UT), and why is UT preferred over RT for tight internal planar cracks?",
+          "reveal": "Because of the huge acoustic impedance mismatch between steel (46.3 MRayl) and air (0.00041 MRayl), a dry air gap reflects 99.996% of ultrasonic energy; a liquid couplant (about 1.5 MRayl) raises transmission over 3000 times. UT excels at tight planar cracks and lack of fusion because an air-filled crack reflects nearly 100% of the sound beam back, whereas RT can miss tight cracks perpendicular to the beam."
+        },
+        {
+          "id": "NDTC6",
+          "type": "recall",
+          "ask": "Why is Radiographic Testing (RT) generally preferred over conventional UT for inspecting coarse-grained sand castings like gray cast iron or cast austenitic stainless steel?",
+          "reveal": "Graphite flakes in gray cast iron and large dendritic grains in cast austenitic stainless steel strongly scatter and attenuate high-frequency ultrasonic waves into background grass noise. RT penetrates straight through coarse grain boundaries to reveal internal shrinkage cavities and blowholes."
+        },
+        {
+          "id": "NDTC7",
+          "type": "recall",
+          "ask": "Why do AWS D1.1 and ASME Section VIII reject all cracks and lack of fusion while tolerating small isolated pores, and why wait 24 to 48 hours before final MT/UT on high-strength steel welds?",
+          "reveal": "Rounded porosity produces a mild stress concentration (Kt about 2 to 3), whereas sharp planar cracks and lack of fusion act as sharp notches that drive brittle fracture or fatigue. Waiting 24 to 48 hours after cooling catches delayed hydrogen-induced cold cracking (HIC) in the HAZ."
+        },
+        {
+          "id": "NDTC8",
+          "type": "recall",
+          "ask": "What are the AIAG Gage R&R acceptance thresholds, how do you act when reproducibility dominates repeatability, and why does rectifying AOQ drop toward zero as incoming defects approach 100%?",
+          "reveal": "AIAG classifies Gage R&R under 10% as acceptable, 10 to 30% as marginal, and over 30% as unacceptable (with ndc at least 5). When reproducibility (AV) dominates repeatability (EV), retrain inspectors and standardize fixturing rather than buying a new gauge. Under rectifying inspection, very bad lots have Pa near zero, so almost every lot is 100% screened and cleared of defects, driving AOQ = Pa * p back toward zero."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,709 @@
+{
+  "id": "gmath-logarithms-exponents-binomial",
+  "title": "Logarithms, Exponents, Binomial Theorem, and Number Theory",
+  "lesson": "Logarithms, Exponents, Binomial Theorem, and Number Theory",
+  "subject": "General Mathematics",
+  "reviewer": "Logarithms, Exponents, Binomial Theorem, and Number Theory - Reviewer",
+  "solvingGuide": "## Spot it\n- Exponential or log equations: unknown $x$ in an exponent, inside $\\log / \\ln$, or in both base and exponent.\n- Characteristic and mantissa of $\\log_{10} N$ or $\\ln N$, especially for $0 < N < 1$.\n- Binomial terms: $k$-th term, constant term (free of $x$), middle term, unknown $n$, coefficient sum, exponent sum, or trinomial term.\n- Number theory: primality check, GCF/LCM word problems, divisor count $\\tau(n)$, modular remainders of $a^k$, base conversions, or significant figures.\n\n## 3-Minute Steps\n1. Exponential/log equations: rewrite to a shared prime base ($2, 3, 5$) when possible; otherwise take $\\ln$ of both sides. If $x$ is in both base and exponent, let $u = \\log x$ to form a quadratic. Always test every root in the original log arguments.\n2. Characteristic and mantissa: evaluate $y = \\log_b N$, set $C = \\lfloor y \\rfloor$ (round more negative for $0 < N < 1$), then $M = y - C \\in [0, 1)$.\n3. Binomial terms: write $T_{r+1} = \\binom{n}{r}(Ax^p)^{n-r}(Bx^q)^r$ with $r = k - 1$, equate $p(n - r) + qr$ to the target power ($0$ for constant term), and keep the sign inside $B$.\n4. Sums: compute $P(1)$ for total coefficient sum and $P(1) - P(0)$ for variable-only sum when a constant term is present; use $S_{\\text{exp}} = (a + b)n(n+1)/2$ for exponent sums.\n5. Number theory: prime-factor inputs for GCF (min shared exponents), LCM (max exponents), and $\\tau(n) = \\prod(e_i + 1)$. Test primes only up to $\\lfloor\\sqrt{n}\\rfloor$. Reduce large powers using cycle period or $a^{p-1} \\equiv 1 \\pmod{p}$.\n\n## Traps\n- Never write $\\sqrt{-a}\\sqrt{-b} = \\sqrt{ab}$; factor out $i$ first to get $-\\sqrt{ab}$.\n- Never report a negative mantissa from a calculator display, and never apply the base-10 scientific-notation rule to $\\ln N$.\n- Never reject a negative $x$ in a log equation before checking whether the original log argument is positive.\n- Watch off-by-one indexing ($k$-th term uses $r = k - 1$) and the Philippine review-center convention $P(1) - P(0)$ for coefficient sums.\n- Never apply $\\mathrm{GCF} \\cdot \\mathrm{LCM} = \\text{product}$ to three numbers; that identity holds strictly for two integers.\n\n## Sanity check\n- Characteristic and mantissa: confirm $C + M = y$ and $0 \\le M < 1$.\n- Binomial term: exponents $(n - r)$ and $r$ sum to $n$, with integer $0 \\le r \\le n$.\n- GCF divides every input ($\\le \\min$); LCM is divisible by every input ($\\ge \\max$).",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "LEBTF1",
+          "type": "recall",
+          "ask": "Core exponent and radical laws for $a, b > 0$, real $m, n$, and positive integer $q$",
+          "reveal": "$$a^m a^n = a^{m+n}, \\qquad \\frac{a^m}{a^n} = a^{m-n}, \\qquad (a^m)^n = a^{mn}, \\qquad (ab)^m = a^m b^m$$ $$a^0 = 1 \\ (a \\neq 0), \\qquad a^{-n} = \\frac{1}{a^n}, \\qquad a^{p/q} = (\\sqrt[q]{a})^p = \\sqrt[q]{a^p}$$"
+        },
+        {
+          "id": "LEBTF2",
+          "type": "recall",
+          "ask": "Infinite power tower board rule for $x^{x^{x^{\\cdots}}} = k$ and Euler's real convergence interval",
+          "reveal": "$$x^{x^{x^{\\cdots}}} = k \\implies x^k = k \\implies x = k^{1/k}$$ Real convergence holds only for $e^{-e} \\le x \\le e^{1/e} \\approx 1.444668$, restricting the limit to $e^{-1} \\le k \\le e \\approx 2.718282$."
+        },
+        {
+          "id": "LEBTF3",
+          "type": "recall",
+          "ask": "Cyclic powers of $i = \\sqrt{-1}$, four-term sum $\\sum_{k=1}^{4m} i^k$, $(1+i)^2$, and product $\\sqrt{-a}\\sqrt{-b}$ ($a, b > 0$)",
+          "reveal": "$$i^1 = i, \\quad i^2 = -1, \\quad i^3 = -i, \\quad i^4 = 1, \\qquad \\sum_{k=1}^{4m} i^k = 0$$ $$(1 + i)^2 = 2i, \\qquad \\sqrt{-a}\\sqrt{-b} = -\\sqrt{ab} \\quad (a, b > 0)$$"
+        },
+        {
+          "id": "LEBTF4",
+          "type": "recall",
+          "ask": "Logarithm definition, domain restrictions, inverse identity, and change-of-base formula",
+          "reveal": "$$y = \\log_b N \\iff b^y = N \\qquad (b > 0, \\ b \\neq 1, \\ N > 0)$$ $$b^{\\log_b N} = N, \\qquad \\log_b N = \\frac{\\log_c N}{\\log_c b} = \\frac{\\ln N}{\\ln b}$$"
+        },
+        {
+          "id": "LEBTF5",
+          "type": "recall",
+          "ask": "Product, quotient, and power laws for logarithms, plus conversion factors between $\\ln x$ and $\\log_{10} x$",
+          "reveal": "$$\\log_b(MN) = \\log_b M + \\log_b N, \\qquad \\log_b\\left(\\frac{M}{N}\\right) = \\log_b M - \\log_b N, \\qquad \\log_b(M^k) = k\\log_b M$$ $$\\ln x = \\ln(10)\\log_{10} x \\approx 2.302585\\log_{10} x, \\qquad \\log_{10} x = \\log_{10}(e)\\ln x \\approx 0.434294\\ln x$$"
+        },
+        {
+          "id": "LEBTF6",
+          "type": "recall",
+          "ask": "Characteristic $C$, nonnegative mantissa $M$, and antilog definitions for $\\log_b N$",
+          "reveal": "$$\\log_b N = C + M, \\qquad C = \\lfloor \\log_b N \\rfloor \\in \\mathbb{Z}, \\qquad M = \\log_b N - C \\in [0, 1)$$ $$\\mathrm{antilog}_b(y) = b^y$$"
+        },
+        {
+          "id": "LEBTF7",
+          "type": "recall",
+          "ask": "Binomial Theorem expansion of $(x + y)^n$, number of terms, and general $k$-th term formula",
+          "reveal": "$$(x + y)^n = \\sum_{r=0}^{n} \\binom{n}{r} x^{n-r} y^r$$ The expansion has $n + 1$ terms. The $k$-th term uses $r = k - 1$: $$T_{r+1} = \\binom{n}{r} x^{n-r} y^r$$"
+        },
+        {
+          "id": "LEBTF8",
+          "type": "recall",
+          "ask": "Middle term index $r$ of $(x + y)^n$ for even vs. odd $n$, and the next-term coefficient rule for $C x^a y^b$",
+          "reveal": "Even $n$: single middle term at $r = n/2$ (position $k = n/2 + 1$). Odd $n$: two middle terms at $r = (n - 1)/2$ and $r = (n + 1)/2$. For pure $(x + y)^n$: $$C_{\\text{next}} = \\frac{C \\cdot a}{b + 1}$$"
+        },
+        {
+          "id": "LEBTF9",
+          "type": "recall",
+          "ask": "Sum of coefficients of $P(x) = (ax + c)^n$ (both conventions) and sum of exponents of $(c_1 x^a + c_2 y^b)^n$",
+          "reveal": "Total coefficient sum: $P(1) = (a + c)^n$. Variable-only sum (Philippine review convention): $P(1) - P(0) = (a + c)^n - c^n$. Sum of all exponents: $$S_{\\text{exp}} = (a + b)\\frac{n(n + 1)}{2}$$"
+        },
+        {
+          "id": "LEBTF10",
+          "type": "recall",
+          "ask": "Multinomial general term coefficient and total number of distinct terms in $(t_1 + t_2 + \\cdots + t_m)^n$",
+          "reveal": "Coefficient of $t_1^{k_1} t_2^{k_2} \\cdots t_m^{k_m}$ (with $\\sum k_i = n$): $$\\frac{n!}{k_1!\\,k_2!\\cdots k_m!}$$ Total distinct terms (independent variables): $$\\binom{n + m - 1}{m - 1}$$"
+        },
+        {
+          "id": "LEBTF11",
+          "type": "recall",
+          "ask": "GCF, LCM, two-number product identity, and positive divisor count $\\tau(n)$ from prime factorization",
+          "reveal": "For $A = \\prod p_i^{a_i}$ and $B = \\prod p_i^{b_i}$: $$\\mathrm{GCF}(A, B) = \\prod p_i^{\\min(a_i, b_i)}, \\qquad \\mathrm{LCM}(A, B) = \\prod p_i^{\\max(a_i, b_i)}, \\qquad \\mathrm{GCF} \\cdot \\mathrm{LCM} = AB$$ For $n = \\prod p_i^{e_i}$: $$\\tau(n) = (e_1 + 1)(e_2 + 1)\\cdots(e_k + 1)$$"
+        },
+        {
+          "id": "LEBTF12",
+          "type": "recall",
+          "ask": "Fermat's Little Theorem and positional value expansion in number base $b$",
+          "reveal": "Fermat's Little Theorem (prime $p$, $p \\nmid a$): $$a^{p-1} \\equiv 1 \\pmod{p}$$ Base-$b$ value: $$(d_m \\cdots d_1 d_0 . d_{-1} d_{-2} \\cdots)_b = \\sum_k d_k b^k$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "LEBTP1",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "pick": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            "c": {
+              "min": 1,
+              "max": 12,
+              "step": 1
+            }
+          },
+          "calc": {
+            "denom": "9 - 2*a",
+            "x": "3*c / denom",
+            "y": "2*a*c / denom"
+          },
+          "ensure": [
+            "denom > 0",
+            "x > 0.2",
+            "y > 0.2"
+          ],
+          "stem": "Solve the exponential system $8^x = 2^{y + {{c}}}$ and $16^{ {{a}}x - y } = 4^y$ for real $x$ and $y$.",
+          "parts": [
+            {
+              "ask": "Find the value of $x$.",
+              "hint": "Rewrite every base as a power of $2$ to get $3x = y + c$ and $4(ax - y) = 2y$, then solve for $x$.",
+              "work": "Base $2$ gives $3x = y + {{c}}$ and $4({{a}}x - y) = 2y \\implies y = \\frac{2({{a}})}{3}x$. Substituting into $3x - y = {{c}}$ yields $(9 - 2({{a}}))x = 3({{c}}) \\implies x = {{x:3}}$.",
+              "answers": [
+                {
+                  "label": "x",
+                  "value": "x",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the value of $y$.",
+              "hint": "Substitute $x$ into $y = 3x - c$ (or $y = \\frac{2a}{3}x$).",
+              "work": "$y = 3({{x:3}}) - {{c}} = {{y:3}}$",
+              "answers": [
+                {
+                  "label": "y",
+                  "value": "y",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "LEBTP2",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "min": 2,
+              "max": 30,
+              "step": 1
+            },
+            "k": {
+              "pick": [
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          },
+          "calc": {
+            "y": "(-1 + sqrt(1 + 4*a)) / 2",
+            "x": "y / k"
+          },
+          "ensure": [
+            "y > 0.5",
+            "x > 0.1"
+          ],
+          "stem": "Solve for $x$ in the infinite nested radical equation ${{k}}x = \\sqrt{ {{a}} - \\sqrt{ {{a}} - \\sqrt{ {{a}} - \\cdots} } }$.",
+          "parts": [
+            {
+              "ask": "Find the nonnegative value $y = {{k}}x$ of the nested radical.",
+              "hint": "Set $y = \\sqrt{a - y}$ with $y \\ge 0$, square both sides, and take the positive root of $y^2 + y - a = 0$.",
+              "work": "$y^2 + y - {{a}} = 0 \\implies y = \\frac{-1 + \\sqrt{1 + 4({{a}})}}{2} = {{y:3}}$ (rejecting the negative root since $y \\ge 0$).",
+              "answers": [
+                {
+                  "label": "y",
+                  "value": "y",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the value of $x$.",
+              "hint": "Divide $y$ by ${{k}}$.",
+              "work": "$x = \\frac{ {{y:3}} }{ {{k}} } = {{x:3}}$",
+              "answers": [
+                {
+                  "label": "x",
+                  "value": "x",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "LEBTP3",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "min": 1.3,
+              "max": 9.7,
+              "step": 0.2
+            },
+            "k": {
+              "pick": [
+                2,
+                3
+              ]
+            }
+          },
+          "calc": {
+            "N": "a / (10^k)",
+            "y": "ln(N) / ln(10)",
+            "C": "-k",
+            "M": "ln(a) / ln(10)"
+          },
+          "ensure": [
+            "M > 0.05",
+            "M < 0.99",
+            "y < -1"
+          ],
+          "stem": "Consider the common logarithm $\\log_{10}({{N:4}})$.",
+          "parts": [
+            {
+              "ask": "Compute the raw value of $\\log_{10}({{N:4}})$.",
+              "hint": "Evaluate $\\log_{10}({{N:4}}) = \\ln({{N:4}})/\\ln(10)$.",
+              "work": "$\\log_{10}({{N:4}}) = {{y:4}}$",
+              "answers": [
+                {
+                  "label": "log10(N)",
+                  "value": "y",
+                  "unit": "",
+                  "dp": 4,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the nonnegative mantissa $M$ of $\\log_{10}({{N:4}})$.",
+              "hint": "Take the floor characteristic $C = \\lfloor \\log_{10} N \\rfloor$, then compute $M = \\log_{10} N - C \\in [0, 1)$.",
+              "work": "$C = \\lfloor {{y:4}} \\rfloor = {{C}}$, so $M = {{y:4}} - ({{C}}) = {{M:4}}$",
+              "answers": [
+                {
+                  "label": "M",
+                  "value": "M",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "LEBTP4",
+          "type": "numeric",
+          "vars": {
+            "A": {
+              "min": 15.5,
+              "max": 55.5,
+              "step": 2.0
+            },
+            "B": {
+              "min": 2.5,
+              "max": 12.5,
+              "step": 1.0
+            },
+            "c": {
+              "pick": [
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          },
+          "calc": {
+            "x": "(-c * ln(B)) / (ln(A) - ln(B))"
+          },
+          "ensure": [
+            "A > B + 2",
+            "x < -0.2",
+            "x > -20"
+          ],
+          "stem": "Solve the unequal-base exponential equation ${{A:1}}^x = {{B:1}}^{x - {{c}}}$ for $x$.",
+          "parts": [
+            {
+              "ask": "Find the value of $x$.",
+              "hint": "Take $\\ln$ of both sides to get $x\\ln A = (x - c)\\ln B$, then isolate $x$.",
+              "work": "$x(\\ln {{A:1}} - \\ln {{B:1}}) = -{{c}}\\ln {{B:1}} \\implies x = \\frac{-{{c}}\\ln({{B:1}})}{\\ln({{A:1}}) - \\ln({{B:1}})} = {{x:4}}$",
+              "answers": [
+                {
+                  "label": "x",
+                  "value": "x",
+                  "unit": "",
+                  "dp": 4,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "LEBTP5",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "min": 2,
+              "max": 6,
+              "step": 0.5
+            },
+            "b": {
+              "pick": [
+                1,
+                2,
+                3
+              ]
+            }
+          },
+          "calc": {
+            "C": "10^b",
+            "disc": "1 + 4*a*b",
+            "u1": "(1 + sqrt(disc)) / (2*a)",
+            "u2": "(1 - sqrt(disc)) / (2*a)",
+            "x1": "10^u1",
+            "x2": "10^u2"
+          },
+          "ensure": [
+            "x1 > 1",
+            "x1 < 1000",
+            "x2 > 0.01",
+            "x2 < 1"
+          ],
+          "stem": "Solve the equation $x^{ {{a:1}}\\log_{10} x } = {{C}} x$ for all positive real $x$.",
+          "parts": [
+            {
+              "ask": "Find the larger root $x_1$.",
+              "hint": "Take $\\log_{10}$ of both sides and set $u = \\log_{10} x$ to get $au^2 - u - b = 0$, then $x = 10^u$.",
+              "work": "${{a:1}}u^2 - u - {{b}} = 0 \\implies u_1 = \\frac{1 + \\sqrt{1 + 4({{a:1}})({{b}})}}{2({{a:1}})} = {{u1:4}} \\implies x_1 = 10^{ {{u1:4}} } = {{x1:3}}$",
+              "answers": [
+                {
+                  "label": "x_1",
+                  "value": "x1",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the smaller root $x_2$.",
+              "hint": "Use the negative-radical root $u_2$ of $au^2 - u - b = 0$ and compute $x_2 = 10^{u_2}$.",
+              "work": "$u_2 = \\frac{1 - \\sqrt{1 + 4({{a:1}})({{b}})}}{2({{a:1}})} = {{u2:4}} \\implies x_2 = 10^{ {{u2:4}} } = {{x2:4}}$",
+              "answers": [
+                {
+                  "label": "x_2",
+                  "value": "x2",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "LEBTP6",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "pick": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            },
+            "b": {
+              "pick": [
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          },
+          "calc": {
+            "T_const": "84 * (a^3) / (b^6)"
+          },
+          "ensure": [
+            "T_const > 0.005",
+            "T_const < 5000"
+          ],
+          "stem": "Find the constant term (term free of $x$) in the binomial expansion of $\\left({{a}}x^2 - \\frac{1}{ {{b}}x }\\right)^9$.",
+          "parts": [
+            {
+              "ask": "Compute the constant term.",
+              "hint": "Set the $x$-exponent $2(9 - r) - r = 0$ to get $r = 6$ (the 7th term), then evaluate $\\binom{9}{6} a^{9-6}(-1/b)^6$.",
+              "work": "$18 - 3r = 0 \\implies r = 6$. $T_7 = \\binom{9}{6}({{a}})^3\\left(-\\frac{1}{ {{b}} }\\right)^6 = 84 \\cdot \\frac{ {{a}}^3 }{ {{b}}^6 } = {{T_const:4}}$",
+              "answers": [
+                {
+                  "label": "T_7",
+                  "value": "T_const",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "LEBTP7",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "pick": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            "c": {
+              "pick": [
+                1,
+                2,
+                3
+              ]
+            },
+            "n": {
+              "pick": [
+                4,
+                5,
+                6
+              ]
+            }
+          },
+          "calc": {
+            "P1": "(a + c)^n",
+            "P0": "c^n",
+            "S_var": "P1 - P0"
+          },
+          "ensure": [
+            "P1 < 60000",
+            "S_var > 10"
+          ],
+          "stem": "Consider the expanded polynomial $P(x) = ({{a}}x + {{c}})^{ {{n}} }$.",
+          "parts": [
+            {
+              "ask": "Find the total sum of all coefficients (standard convention, constant term included).",
+              "hint": "Evaluate $P(1) = (a + c)^n$.",
+              "work": "$P(1) = ({{a}} + {{c}})^{ {{n}} } = {{P1}}$",
+              "answers": [
+                {
+                  "label": "P(1)",
+                  "value": "P1",
+                  "unit": "",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Find the sum of coefficients of the variable terms only (Philippine review-center convention).",
+              "hint": "Subtract the constant term $P(0) = c^n$ from $P(1)$.",
+              "work": "$P(1) - P(0) = {{P1}} - {{c}}^{ {{n}} } = {{P1}} - {{P0}} = {{S_var}}$",
+              "answers": [
+                {
+                  "label": "Sum_var",
+                  "value": "S_var",
+                  "unit": "",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "LEBTP8",
+          "type": "numeric",
+          "vars": {
+            "a2": {
+              "pick": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            "a3": {
+              "pick": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "a5": {
+              "pick": [
+                1,
+                2
+              ]
+            },
+            "b2": {
+              "pick": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "b3": {
+              "pick": [
+                1,
+                2,
+                3
+              ]
+            },
+            "b5": {
+              "pick": [
+                0,
+                1,
+                2
+              ]
+            }
+          },
+          "calc": {
+            "A": "(2^a2) * (3^a3) * (5^a5)",
+            "B": "(2^b2) * (3^b3) * (5^b5)",
+            "GCF": "(2^min(a2, b2)) * (3^min(a3, b3)) * (5^min(a5, b5))",
+            "LCM": "(2^max(a2, b2)) * (3^max(a3, b3)) * (5^max(a5, b5))",
+            "tauA": "(a2 + 1) * (a3 + 1) * (a5 + 1)"
+          },
+          "ensure": [
+            "abs((A) - (B)) > 1e-9",
+            "GCF > 1",
+            "A <= 2000",
+            "B <= 2000"
+          ],
+          "stem": "Consider the two positive integers $A = {{A}}$ and $B = {{B}}$.",
+          "parts": [
+            {
+              "ask": "Find $\\mathrm{GCF}(A, B)$.",
+              "hint": "Prime-factor $A$ and $B$ into powers of $2, 3, 5$ and take the minimum exponent of each shared prime.",
+              "work": "$A = 2^{ {{a2}} } \\cdot 3^{ {{a3}} } \\cdot 5^{ {{a5}} }$, $B = 2^{ {{b2}} } \\cdot 3^{ {{b3}} } \\cdot 5^{ {{b5}} } \\implies \\mathrm{GCF} = {{GCF}}$",
+              "answers": [
+                {
+                  "label": "GCF",
+                  "value": "GCF",
+                  "unit": "",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Find $\\mathrm{LCM}(A, B)$.",
+              "hint": "Take the maximum exponent of each prime (or compute $A \\cdot B / \\mathrm{GCF}$).",
+              "work": "$\\mathrm{LCM} = \\frac{ {{A}} \\times {{B}} }{ {{GCF}} } = {{LCM}}$",
+              "answers": [
+                {
+                  "label": "LCM",
+                  "value": "LCM",
+                  "unit": "",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Find the total number of positive divisors $\\tau(A)$ of $A = {{A}}$.",
+              "hint": "Use $\\tau(A) = (e_1 + 1)(e_2 + 1)\\cdots(e_k + 1)$ from the prime exponents of $A$.",
+              "work": "$\\tau({{A}}) = ({{a2}} + 1)({{a3}} + 1)({{a5}} + 1) = {{tauA}}$",
+              "answers": [
+                {
+                  "label": "tau(A)",
+                  "value": "tauA",
+                  "unit": "",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "LEBTT1",
+          "type": "recall",
+          "ask": "Surd, pure surd, mixed surd, similar surds, and conjugate",
+          "reveal": "A surd is an irrational root of a rational number ($\\sqrt{3}$). A pure surd has outer coefficient $1$ ($\\sqrt{12}$); a mixed surd factors out perfect powers ($2\\sqrt{3}$). Similar surds share index and radicand. The conjugate of $a\\sqrt{b} + c\\sqrt{d}$ is $a\\sqrt{b} - c\\sqrt{d}$."
+        },
+        {
+          "id": "LEBTT2",
+          "type": "recall",
+          "ask": "Briggsian logarithm vs. Napierian logarithm (and modulus of common logarithms)",
+          "reveal": "Common logarithms ($\\log_{10} x$, base $10$) are Briggsian logarithms. Natural logarithms ($\\ln x$, base $e \\approx 2.718282$) are traditionally called Napierian logarithms in Philippine review decks. The modulus of common logarithms is $\\log_{10}(e) \\approx 0.434294$."
+        },
+        {
+          "id": "LEBTT3",
+          "type": "recall",
+          "ask": "Characteristic, mantissa, and antilog of a logarithm",
+          "reveal": "For $\\log_b N = C + M$, the characteristic $C = \\lfloor \\log_b N \\rfloor$ is the integer floor and the mantissa $M = \\log_b N - C \\in [0, 1)$ is the nonnegative fractional part. The antilog is the inverse operation $\\mathrm{antilog}_b(y) = b^y$."
+        },
+        {
+          "id": "LEBTT4",
+          "type": "recall",
+          "ask": "Fundamental Theorem of Arithmetic (and why $1$ is excluded from primes)",
+          "reveal": "Every integer $n > 1$ factors uniquely into a product of prime powers up to factor order. The integer $1$ is neither prime nor composite; treating $1$ as prime would break unique factorization ($6 = 2 \\cdot 3 = 1 \\cdot 2 \\cdot 3$)."
+        },
+        {
+          "id": "LEBTT5",
+          "type": "recall",
+          "ask": "Coprime (relatively prime) integers and square-free integers",
+          "reveal": "Two integers are coprime if $\\gcd(a, b) = 1$ (no shared prime factor, e.g., $8$ and $15$). An integer is square-free if it is not divisible by $p^2$ for any prime $p$ (e.g., $30 = 2 \\cdot 3 \\cdot 5$ is square-free; $12 = 2^2 \\cdot 3$ is not)."
+        },
+        {
+          "id": "LEBTT6",
+          "type": "recall",
+          "ask": "Perfect, deficient, and abundant numbers, plus an amicable (friendly) pair",
+          "reveal": "Comparing proper-divisor sum $s(n)$ to $n$: perfect has $s(n) = n$ ($6, 28$); deficient has $s(n) < n$ ($25$); abundant has $s(n) > n$ ($12$). An amicable pair $(a, b)$ with $a \\neq b$ satisfies $s(a) = b$ and $s(b) = a$, such as $(220, 284)$."
+        },
+        {
+          "id": "LEBTT7",
+          "type": "recall",
+          "ask": "Twin primes, Mersenne prime, Fermat number, and happy number",
+          "reveal": "Twin primes are $(p, p+2)$ like $(11, 13)$; a Mersenne prime is prime $2^p - 1$ ($3, 7, 31, 127$); a Fermat number is $F_n = 2^{2^n} + 1$ ($n \\ge 0$: $3, 5, 17, 257, 65537$); a happy number reaches $1$ by repeatedly summing squared digits ($91 \\to 82 \\to 68 \\to 100 \\to 1$)."
+        },
+        {
+          "id": "LEBTT8",
+          "type": "recall",
+          "ask": "Congruence modulo $m$ ($a \\equiv b \\pmod{m}$)",
+          "reveal": "Integers $a$ and $b$ are congruent modulo $m$ ($m \\ge 1$) if $m$ divides $a - b$, meaning $a$ and $b$ leave the exact same remainder when divided by $m$."
+        },
+        {
+          "id": "LEBTT9",
+          "type": "recall",
+          "ask": "Named positional number bases ($2, 8, 10, 12, 16$) and the Roman numeral vinculum",
+          "reveal": "Binary/dyadic (base $2$), octal (base $8$), decimal (base $10$), duodecimal (base $12$, $A=10, B=11$), and hexadecimal (base $16$, $A=10$ to $F=15$). A vinculum (bar over a Roman numeral) multiplies its value by $1000$."
+        },
+        {
+          "id": "LEBTT10",
+          "type": "recall",
+          "ask": "Significant-figure rules for nonzero digits, captive zeros, leading zeros, and trailing zeros",
+          "reveal": "Nonzero digits and captive zeros between them are always significant. Leading zeros are never significant (placeholders only). Trailing zeros are significant only when a decimal point is explicitly shown ($0.00300$ has $3$ sig figs; $1200$ without a decimal point is ambiguous)."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "LEBTC1",
+          "type": "recall",
+          "ask": "How does $a^{b^c}$ differ from $(a^b)^c$, and why does $0^0$ have two different conventions?",
+          "reveal": "Exponentiation is right-associative, so $a^{b^c} = a^{(b^c)}$ while $(a^b)^c = a^{bc}$ (for example, $2^{2^3} = 256$ vs. $(2^2)^3 = 64$). In calculus limits $0^0$ is an indeterminate form, whereas in combinatorics and power series $0^0 = 1$ so $\\sum c_k x^k$ evaluates cleanly at $x = 0$."
+        },
+        {
+          "id": "LEBTC2",
+          "type": "recall",
+          "ask": "Why does $\\sqrt{-7}\\sqrt{-10}$ equal $-\\sqrt{70}$ rather than $+\\sqrt{70}$?",
+          "reveal": "The real product rule $\\sqrt{a}\\sqrt{b} = \\sqrt{ab}$ holds only for nonnegative radicands. Pulling out $i = \\sqrt{-1}$ first gives $(i\\sqrt{7})(i\\sqrt{10}) = i^2\\sqrt{70} = -\\sqrt{70}$."
+        },
+        {
+          "id": "LEBTC3",
+          "type": "recall",
+          "ask": "Why is it wrong to read $\\log_{10}(0.0071) \\approx -2.14874$ as characteristic $-2$ and mantissa $-0.14874$, and why does the scientific-notation shortcut fail for $\\ln N$?",
+          "reveal": "A mantissa must lie in $[0, 1)$, so you must step down to the floor $C = -3$ and measure forward to get $M = +0.85126$. The power-of-$10$ exponent in scientific notation gives $C$ only for base-$10$ logarithms, never for base-$e$ natural logs."
+        },
+        {
+          "id": "LEBTC4",
+          "type": "recall",
+          "ask": "Why can combining $\\log A + \\log B = \\log(AB)$ create extraneous roots, yet a negative $x$ must not be rejected automatically?",
+          "reveal": "When $A < 0$ and $B < 0$, the product $AB > 0$ makes $\\log(AB)$ defined even though $\\log A$ and $\\log B$ are undefined. Conversely, a negative $x$ is completely valid if every original log argument evaluates positive (as $x = -1$ does in $\\log_3(x^2 - 8x) = 2$)."
+        },
+        {
+          "id": "LEBTC5",
+          "type": "recall",
+          "ask": "Why does the $k$-th term of $(Ax^p + Bx^q)^n$ use $r = k - 1$, and how do you tell when no constant term exists?",
+          "reveal": "The binomial sum starts at $r = 0$ (the 1st term), so the $k$-th term always corresponds to $r = k - 1$. Setting $p(n - r) + qr = 0$ yields no constant term whenever the solved $r$ is not an integer in $\\{0, 1, \\dots, n\\}$."
+        },
+        {
+          "id": "LEBTC6",
+          "type": "recall",
+          "ask": "How do standard textbooks and Philippine review decks differ on 'sum of coefficients' for $(ax + c)^n$ with $c \\neq 0$?",
+          "reveal": "Standard algebra defines the sum of all coefficients (constant term included) as $P(1) = (a + c)^n$. Philippine review decks frequently ask for variable-term coefficients only, subtracting $P(0) = c^n$ to get $(a + c)^n - c^n$."
+        },
+        {
+          "id": "LEBTC7",
+          "type": "recall",
+          "ask": "Why does $\\mathrm{GCF} \\cdot \\mathrm{LCM} = A \\cdot B$ fail in general for three integers, and how do you pick GCF vs. LCM in word problems?",
+          "reveal": "For two numbers $\\min(a_i, b_i) + \\max(a_i, b_i) = a_i + b_i$ per prime, which does not hold for three exponents. Use GCF when cutting or measuring into the largest equal pieces, and LCM when synchronizing repeating cycles."
+        },
+        {
+          "id": "LEBTC8",
+          "type": "recall",
+          "ask": "Why does primality testing stop at $\\sqrt{n}$, and what is the current proof status of Goldbach's conjecture, Fermat's Last Theorem, and odd perfect numbers?",
+          "reveal": "Any composite $n = ab$ must have at least one factor $\\le \\sqrt{n}$, so checking primes up to $\\lfloor\\sqrt{n}\\rfloor$ is sufficient. Fermat's Last Theorem was proved by Andrew Wiles in 1994, whereas Goldbach's conjecture and the existence of odd perfect numbers remain open problems."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,893 @@
+{
+  "id": "dyn-rotation-and-rigid-body-dynamics",
+  "title": "Rotation & rigid-body dynamics",
+  "lesson": "Rotation & rigid-body dynamics",
+  "subject": "Dynamics of Rigid Bodies",
+  "reviewer": "Rotation & rigid-body dynamics - Reviewer",
+  "solvingGuide": "## Spot it\n- Speed in rpm, torque, revolutions, or flywheel $C_s$: angular kinematics, shaft power, or flywheel energy.\n- Pivoted rod, hanging mass on a massive drum, or crate tipping/slipping: planar equations of motion (FBD + KD).\n- Wheel, cylinder, sphere, or spool on a floor or incline with $\\mu_s$: pure rolling with mandatory static-friction check.\n- Speed after a drop, rotation angle, or spring stretch (no time): rigid-body work-energy.\n- Coaxial clutch lockup or projectile hitting a pivoted bar: angular impulse-momentum and contact-point restitution.\n- Spinning rotor on a turning vehicle, ship, or turntable: 3D transport theorem and gyroscopic precession.\n\n## 3-Minute Steps\n1. Convert every rotational speed to rad/s first: $\\omega = 2\\pi N / 60$.\n2. Pick the governing method before writing equations: IC for planar velocities, FBD + KD for instantaneous accelerations and reactions, work-energy for speed vs. displacement, angular impulse-momentum for clutches and eccentric impacts, and $\\mathbf{M}_G = \\boldsymbol{\\Omega}_p \\times \\mathbf{H}_s$ for gyroscopes.\n3. For fixed-axis rotation about non-centroidal pin $O$, compute $I_O = I_G + m r_G^2$ (or $m k_O^2$) and sum moments about $O$ directly.\n4. For rolling bodies, assume $a_G = R\\alpha$, solve for required static friction $f$, and verify $|f| \\le \\mu_s N$; if violated, drop $a_G = R\\alpha$ and re-solve with $f = \\mu_k N$.\n\n## Traps\n- Never plug rpm directly into $v = r\\omega$, $a_n = r\\omega^2$, $T = \\frac{1}{2}I\\omega^2$, or $P = T\\omega$.\n- Never set $\\mathbf{a}_{\\text{IC}} = \\mathbf{0}$ (IC applies to velocity only; a rolling contact point has $a_C = R\\omega^2$ upward).\n- Never drop the factor of 2 in Coriolis acceleration ($2\\boldsymbol{\\Omega} \\times \\mathbf{v}_{\\text{rel}}$).\n- Never assume $f = \\mu_s N$ on a rolling wheel before checking, and never subtract static friction work in pure rolling ($U_f = 0$).\n- Never conserve linear momentum across a fixed pin during eccentric impact, and apply restitution $e$ at the contact point $C$ ($v_C = d\\omega$), not at $G$.\n- Remember that $\\mathbf{M}_G = \\boldsymbol{\\Omega}_p \\times \\mathbf{H}_s$ is the moment on the rotor; the reaction exerted by the rotor on the bearings or hull is $-\\mathbf{M}_G$.\n\n## Sanity check\n- $1{,}000\\ \\text{rpm} \\approx 104.7\\ \\text{rad/s}$; for a descending mass on a massive drum, cable tension $T$ must be strictly less than $m_b g$.\n- On a $30^\\circ$ incline, a solid cylinder needs $\\mu_s \\ge 0.193$ and a thin hoop needs $\\mu_s \\ge 0.289$ for pure rolling.\n- A rolling body after a vertical drop always has lower linear speed than a frictionless sliding block of the same mass.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "RBDF1",
+          "type": "recall",
+          "ask": "Constant angular acceleration equations and rpm-to-rad/s conversion",
+          "reveal": "$$\\omega_f = \\omega_0 + \\alpha t, \\qquad \\theta = \\omega_0 t + \\frac{1}{2}\\alpha t^2, \\qquad \\omega_f^2 = \\omega_0^2 + 2\\alpha\\theta, \\qquad \\omega = \\frac{2\\pi N}{60}$$ with $\\theta$ in rad, $\\omega$ in rad/s, $\\alpha$ in $\\text{rad/s}^2$, and $N$ in rpm."
+        },
+        {
+          "id": "RBDF2",
+          "type": "recall",
+          "ask": "Linear velocity and normal-tangential acceleration of a point at radius $r$ in fixed-axis rotation",
+          "reveal": "$$v = r\\omega, \\qquad a_t = r\\alpha, \\qquad a_n = r\\omega^2 = \\frac{v^2}{r}, \\qquad a = \\sqrt{a_t^2 + a_n^2}$$ with $r$ in m, $v$ in m/s, and $a$ in $\\text{m/s}^2$."
+        },
+        {
+          "id": "RBDF3",
+          "type": "recall",
+          "ask": "Planar relative velocity equation and Instantaneous Center (IC) speed relation",
+          "reveal": "$$\\mathbf{v}_B = \\mathbf{v}_A + \\boldsymbol{\\omega} \\times \\mathbf{r}_{B/A}, \\qquad v_P = \\omega\\,r_{P/\\text{IC}}$$ where $r_{P/\\text{IC}}$ is the distance from the IC to point $P$ (valid for velocity only)."
+        },
+        {
+          "id": "RBDF4",
+          "type": "recall",
+          "ask": "Rotating-frame acceleration equation and Coriolis acceleration term",
+          "reveal": "$$\\mathbf{a}_B = \\mathbf{a}_A + \\dot{\\boldsymbol{\\Omega}}\\times\\mathbf{r}_{B/A} + \\boldsymbol{\\Omega}\\times(\\boldsymbol{\\Omega}\\times\\mathbf{r}_{B/A}) + 2\\boldsymbol{\\Omega}\\times\\mathbf{v}_{\\text{rel}} + \\mathbf{a}_{\\text{rel}}$$ where the Coriolis acceleration is $\\mathbf{a}_{\\text{Cor}} = 2\\boldsymbol{\\Omega}\\times\\mathbf{v}_{\\text{rel}}$ (in $\\text{m/s}^2$)."
+        },
+        {
+          "id": "RBDF5",
+          "type": "recall",
+          "ask": "Planar Newton-Euler equations of motion and fixed-axis moment equation about pin $O$",
+          "reveal": "$$\\sum F_x = m a_{Gx}, \\qquad \\sum F_y = m a_{Gy}, \\qquad \\sum M_G = I_G\\alpha$$ About a fixed pin $O$: $$\\sum M_O = I_O\\alpha, \\qquad I_O = I_G + m r_G^2$$ with $I$ in $\\text{kg}\\cdot\\text{m}^2$."
+        },
+        {
+          "id": "RBDF6",
+          "type": "recall",
+          "ask": "Slipping vs. tipping acceleration thresholds and normal-force shift for a uniform rectangular block (width $b$, height $h$)",
+          "reveal": "$$a_{\\text{slip}} = \\mu_s g, \\qquad a_{\\text{tip}} = g\\left(\\frac{b}{h}\\right), \\qquad x_N = \\frac{a_G}{g}\\left(\\frac{h}{2}\\right)$$ The smaller of $a_{\\text{slip}}$ and $a_{\\text{tip}}$ governs which mode occurs first."
+        },
+        {
+          "id": "RBDF7",
+          "type": "recall",
+          "ask": "Center of percussion distance $q$ measured from fixed pivot $O$",
+          "reveal": "$$q = \\frac{I_O}{m r_G} = \\frac{k_O^2}{r_G} = r_G + \\frac{k_G^2}{r_G}$$ For a uniform slender rod of length $L$ pivoted at one end, $q = \\frac{2}{3}L$."
+        },
+        {
+          "id": "RBDF8",
+          "type": "recall",
+          "ask": "Pure rolling acceleration $a_G$ and minimum static friction coefficient $\\mu_{s,\\min}$ on an incline of angle $\\theta$",
+          "reveal": "$$a_G = \\frac{g\\sin\\theta}{1 + k_G^2/r^2}, \\qquad \\mu_{s,\\min} = \\frac{\\tan\\theta}{1 + r^2/k_G^2}$$ Valid only when $\\mu_s \\ge \\mu_{s,\\min}$; otherwise the body slips."
+        },
+        {
+          "id": "RBDF9",
+          "type": "recall",
+          "ask": "Total planar kinetic energy of a rigid body in general plane motion (and its fixed-axis and pure-rolling forms)",
+          "reveal": "$$T = \\frac{1}{2}m v_G^2 + \\frac{1}{2}I_G\\omega^2$$ Simplifies to $T = \\frac{1}{2}I_O\\omega^2$ for fixed-axis rotation about $O$ and $T = \\frac{1}{2}I_{\\text{IC}}\\omega^2$ for pure rolling without slipping."
+        },
+        {
+          "id": "RBDF10",
+          "type": "recall",
+          "ask": "Rotational shaft power and flywheel energy fluctuation with coefficient of fluctuation $C_s$",
+          "reveal": "$$P = T\\omega = 2\\pi N T\\ (1\\ \\text{hp} = 0.746\\ \\text{kW})$$ $$\\Delta E = \\frac{1}{2}I(\\omega_{\\max}^2 - \\omega_{\\min}^2) = I\\omega_{\\text{avg}}^2 C_s, \\qquad C_s = \\frac{\\omega_{\\max} - \\omega_{\\min}}{\\omega_{\\text{avg}}}$$"
+        },
+        {
+          "id": "RBDF11",
+          "type": "recall",
+          "ask": "Planar angular impulse-momentum about fixed pin $O$ and eccentric impact restitution at contact point $C$",
+          "reveal": "$$I_O\\omega_1 + \\sum\\int_{t_1}^{t_2} M_O\\,dt = I_O\\omega_2, \\qquad e = \\frac{(v_{C,B})_2 - (v_{C,A})_2}{(v_{C,A})_1 - (v_{C,B})_1}$$ with $v_{C,\\text{rod}} = d\\omega$ at impact distance $d$ from pin $O$."
+        },
+        {
+          "id": "RBDF12",
+          "type": "recall",
+          "ask": "3D compound angular acceleration and steady orthogonal gyroscopic moment",
+          "reveal": "$$\\boldsymbol{\\alpha} = (\\dot{\\boldsymbol{\\omega}})_{xyz} + \\boldsymbol{\\Omega}\\times\\boldsymbol{\\omega}, \\qquad \\mathbf{M}_G = \\boldsymbol{\\Omega}_p \\times \\mathbf{H}_s, \\qquad M_G = I_s\\omega_s\\Omega_p$$ where $\\mathbf{M}_G$ is the moment exerted on the rotor (the reaction on the bearings/hull is $-\\mathbf{M}_G$)."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "RBDP1",
+          "type": "numeric",
+          "vars": {
+            "w0": {
+              "min": 10.0,
+              "max": 22.0,
+              "step": 0.5
+            },
+            "dw": {
+              "min": 1.5,
+              "max": 5.5,
+              "step": 0.5
+            },
+            "t": {
+              "pick": [
+                0.5,
+                0.75,
+                1.0,
+                1.25,
+                1.5
+              ]
+            },
+            "r": {
+              "min": 0.3,
+              "max": 0.75,
+              "step": 0.05
+            }
+          },
+          "calc": {
+            "wf": "w0 - dw",
+            "alpha": "(wf - w0) / t",
+            "theta": "0.5 * (w0 + wf) * t",
+            "rev": "theta / (2 * pi)",
+            "at": "r * abs(alpha)",
+            "an": "r * wf^2",
+            "atot": "sqrt(at^2 + an^2)"
+          },
+          "ensure": [
+            "wf >= 4.0",
+            "abs(alpha) >= 0.5",
+            "rev >= 0.5"
+          ],
+          "stem": "A punching-press flywheel rotates at {{w0:2}} rad/s and slows uniformly to {{wf:2}} rad/s during a punching operation lasting {{t:2}} s. The flywheel rim radius is $r = {{r:2}}\\ \\text{m}$.",
+          "parts": [
+            {
+              "ask": "Compute the angular acceleration $\\alpha$ in $\\text{rad/s}^2$ (include sign, with initial rotation positive).",
+              "hint": "$\\alpha = (\\omega_f - \\omega_0) / t$",
+              "work": "$\\alpha = ({{wf:2}} - {{w0:2}}) / {{t:2}} = {{alpha:2}}\\ \\text{rad/s}^2$",
+              "answers": [
+                {
+                  "label": "alpha",
+                  "value": "alpha",
+                  "unit": "rad/s^2",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the number of revolutions turned during the punch.",
+              "hint": "$\\theta = \\frac{\\omega_0 + \\omega_f}{2}t$ and $\\text{rev} = \\theta / (2\\pi)$",
+              "work": "$\\theta = \\frac{ {{w0:2}} + {{wf:2}} }{2}({{t:2}}) = {{theta:3}}\\ \\text{rad}$, $\\text{rev} = {{theta:3}} / (2\\pi) = {{rev:2}}\\ \\text{rev}$",
+              "answers": [
+                {
+                  "label": "Revolutions",
+                  "value": "rev",
+                  "unit": "rev",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the magnitude of the total acceleration of a rim point at the end of the punch in $\\text{m/s}^2$.",
+              "hint": "$a_t = r|\\alpha|$, $a_n = r\\omega_f^2$, and $a = \\sqrt{a_t^2 + a_n^2}$",
+              "work": "$a_t = ({{r:2}})(|{{alpha:2}}|) = {{at:3}}\\ \\text{m/s}^2$, $a_n = ({{r:2}})({{wf:2}})^2 = {{an:2}}\\ \\text{m/s}^2$, $a = \\sqrt{a_t^2 + a_n^2} = {{atot:2}}\\ \\text{m/s}^2$",
+              "answers": [
+                {
+                  "label": "a",
+                  "value": "atot",
+                  "unit": "m/s^2",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "RBDP2",
+          "type": "numeric",
+          "vars": {
+            "Om": {
+              "min": 2.5,
+              "max": 6.5,
+              "step": 0.5
+            },
+            "Omdot": {
+              "min": 1.0,
+              "max": 4.0,
+              "step": 0.5
+            },
+            "r": {
+              "min": 0.4,
+              "max": 0.9,
+              "step": 0.05
+            },
+            "vrel": {
+              "min": 0.8,
+              "max": 2.4,
+              "step": 0.2
+            },
+            "arel": {
+              "pick": [
+                -1.2,
+                -0.8,
+                -0.4,
+                0.4,
+                0.8
+              ]
+            }
+          },
+          "calc": {
+            "ar": "arel - r * Om^2",
+            "atheta": "r * Omdot + 2 * Om * vrel",
+            "aC": "sqrt(ar^2 + atheta^2)"
+          },
+          "ensure": [
+            "aC > 2.0"
+          ],
+          "stem": "A straight slotted arm rotates counterclockwise in a horizontal plane about fixed pin $O$ with $\\Omega = {{Om:1}}\\ \\text{rad/s}$ and $\\dot{\\Omega} = {{Omdot:1}}\\ \\text{rad/s}^2$. At $r = {{r:2}}\\ \\text{m}$, a collar $C$ slides outward along the arm at $v_{\\text{rel}} = {{vrel:1}}\\ \\text{m/s}$ with relative radial acceleration $a_{\\text{rel}} = {{arel:1}}\\ \\text{m/s}^2$.",
+          "parts": [
+            {
+              "ask": "Find the radial acceleration component $a_r$ (outward positive) and transverse component $a_\\theta$ (CCW positive) in $\\text{m/s}^2$.",
+              "hint": "$a_r = a_{\\text{rel}} - r\\Omega^2$ and $a_\\theta = r\\dot{\\Omega} + 2\\Omega v_{\\text{rel}}$",
+              "work": "$a_r = {{arel:1}} - ({{r:2}})({{Om:1}})^2 = {{ar:2}}\\ \\text{m/s}^2$; $a_\\theta = ({{r:2}})({{Omdot:1}}) + 2({{Om:1}})({{vrel:1}}) = {{atheta:2}}\\ \\text{m/s}^2$",
+              "answers": [
+                {
+                  "label": "a_r",
+                  "value": "ar",
+                  "unit": "m/s^2",
+                  "dp": 2,
+                  "neg": true
+                },
+                {
+                  "label": "a_theta",
+                  "value": "atheta",
+                  "unit": "m/s^2",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Determine the magnitude of the absolute acceleration $a_C$ of the collar in $\\text{m/s}^2$.",
+              "hint": "$a_C = \\sqrt{a_r^2 + a_\\theta^2}$",
+              "work": "$a_C = \\sqrt{({{ar:2}})^2 + ({{atheta:2}})^2} = {{aC:2}}\\ \\text{m/s}^2$",
+              "answers": [
+                {
+                  "label": "a_C",
+                  "value": "aC",
+                  "unit": "m/s^2",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "RBDP3",
+          "type": "numeric",
+          "vars": {
+            "md": {
+              "min": 25,
+              "max": 60,
+              "step": 5
+            },
+            "R": {
+              "pick": [
+                0.2,
+                0.25,
+                0.3,
+                0.35
+              ]
+            },
+            "kRatio": {
+              "pick": [
+                0.7,
+                0.75,
+                0.8,
+                0.85
+              ]
+            },
+            "Mf": {
+              "min": 4,
+              "max": 14,
+              "step": 2
+            },
+            "mb": {
+              "min": 15,
+              "max": 40,
+              "step": 5
+            }
+          },
+          "calc": {
+            "g": "9.81",
+            "kO": "round(R * kRatio, 3)",
+            "IO": "md * kO^2",
+            "alpha": "(mb * g * R - Mf) / (IO + mb * R^2)",
+            "a": "R * alpha",
+            "T": "mb * (g - a)",
+            "Oy": "md * g + T"
+          },
+          "ensure": [
+            "mb * g * R > Mf + 10",
+            "alpha > 2.0",
+            "T > 20.0"
+          ],
+          "stem": "A hoist drum of mass $m_d = {{md}}\\ \\text{kg}$, outer radius $R = {{R:2}}\\ \\text{m}$, and radius of gyration $k_O = {{kO:3}}\\ \\text{m}$ rotates about its fixed horizontal axle $O$ against a constant bearing friction torque $M_f = {{Mf}}\\ \\text{N}\\cdot\\text{m}$. A light inextensible cable wrapped around the drum supports a hanging block of mass $m_b = {{mb}}\\ \\text{kg}$ ($g = 9.81\\ \\text{m/s}^2$). The system is released from rest.",
+          "parts": [
+            {
+              "ask": "Find the drum angular acceleration $\\alpha$ in $\\text{rad/s}^2$ and block downward acceleration $a$ in $\\text{m/s}^2$.",
+              "hint": "$I_O = m_d k_O^2$, $\\alpha = (m_b g R - M_f) / (I_O + m_b R^2)$, and $a = R\\alpha$",
+              "work": "$I_O = ({{md}})({{kO:3}})^2 = {{IO:3}}\\ \\text{kg}\\cdot\\text{m}^2$, $\\alpha = [({{mb}})(9.81)({{R:2}}) - {{Mf}}] / [{{IO:3}} + ({{mb}})({{R:2}})^2] = {{alpha:2}}\\ \\text{rad/s}^2$, $a = ({{R:2}})({{alpha:2}}) = {{a:2}}\\ \\text{m/s}^2$",
+              "answers": [
+                {
+                  "label": "alpha",
+                  "value": "alpha",
+                  "unit": "rad/s^2",
+                  "dp": 2
+                },
+                {
+                  "label": "a",
+                  "value": "a",
+                  "unit": "m/s^2",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the cable tension $T$ and vertical bearing reaction $O_y$ in N.",
+              "hint": "$T = m_b(g - a)$ and $O_y = m_d g + T$",
+              "work": "$T = ({{mb}})(9.81 - {{a:2}}) = {{T:1}}\\ \\text{N}$, $O_y = ({{md}})(9.81) + {{T:1}} = {{Oy:1}}\\ \\text{N}$",
+              "answers": [
+                {
+                  "label": "T",
+                  "value": "T",
+                  "unit": "N",
+                  "dp": 1
+                },
+                {
+                  "label": "O_y",
+                  "value": "Oy",
+                  "unit": "N",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "RBDP4",
+          "type": "numeric",
+          "vars": {
+            "m": {
+              "min": 20,
+              "max": 50,
+              "step": 5
+            },
+            "R": {
+              "pick": [
+                0.3,
+                0.35,
+                0.4,
+                0.45
+              ]
+            },
+            "r": {
+              "pick": [
+                0.12,
+                0.15,
+                0.18,
+                0.2
+              ]
+            },
+            "kRatio": {
+              "pick": [
+                0.55,
+                0.6,
+                0.65,
+                0.7
+              ]
+            },
+            "P": {
+              "min": 60,
+              "max": 130,
+              "step": 10
+            }
+          },
+          "calc": {
+            "g": "9.81",
+            "kG": "round(R * kRatio, 3)",
+            "IG": "m * kG^2",
+            "IC": "IG + m * R^2",
+            "alpha": "P * (R - r) / IC",
+            "aG": "R * alpha",
+            "f": "P - m * aG",
+            "N": "m * g",
+            "fmax": "0.35 * N"
+          },
+          "ensure": [
+            "R - r >= 0.10",
+            "f > 2.0",
+            "f < fmax - 5.0"
+          ],
+          "stem": "A stepped spool of mass $m = {{m}}\\ \\text{kg}$, centroidal radius of gyration $k_G = {{kG:3}}\\ \\text{m}$, outer radius $R = {{R:2}}\\ \\text{m}$, and inner hub radius $r = {{r:2}}\\ \\text{m}$ rests on a rough horizontal floor ($\\mu_s = 0.35$, $g = 9.81\\ \\text{m/s}^2$). A horizontal cord wrapped around the bottom of the inner hub is pulled to the right with force $P = {{P}}\\ \\text{N}$. The spool rolls without slipping.",
+          "parts": [
+            {
+              "ask": "Compute the angular acceleration $\\alpha$ (CW) in $\\text{rad/s}^2$ and mass-center acceleration $a_G$ (right) in $\\text{m/s}^2$.",
+              "hint": "$I_C = m k_G^2 + m R^2$, $\\alpha = P(R - r)/I_C$, and $a_G = R\\alpha$",
+              "work": "$I_G = ({{m}})({{kG:3}})^2 = {{IG:3}}\\ \\text{kg}\\cdot\\text{m}^2$, $I_C = {{IG:3}} + ({{m}})({{R:2}})^2 = {{IC:3}}\\ \\text{kg}\\cdot\\text{m}^2$, $\\alpha = ({{P}})({{R:2}} - {{r:2}}) / {{IC:3}} = {{alpha:2}}\\ \\text{rad/s}^2$, $a_G = ({{R:2}})({{alpha:2}}) = {{aG:2}}\\ \\text{m/s}^2$",
+              "answers": [
+                {
+                  "label": "alpha",
+                  "value": "alpha",
+                  "unit": "rad/s^2",
+                  "dp": 2
+                },
+                {
+                  "label": "a_G",
+                  "value": "aG",
+                  "unit": "m/s^2",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the required static friction force $f$ (acting left) in N.",
+              "hint": "$\\sum F_x = m a_G \\implies f = P - m a_G$",
+              "work": "$f = {{P}} - ({{m}})({{aG:2}}) = {{f:1}}\\ \\text{N}$ (less than $f_{\\max} = {{fmax:1}}\\ \\text{N}$, confirming pure rolling)",
+              "answers": [
+                {
+                  "label": "f",
+                  "value": "f",
+                  "unit": "N",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "RBDP5",
+          "type": "numeric",
+          "vars": {
+            "Tq": {
+              "min": 120,
+              "max": 280,
+              "step": 10
+            },
+            "Nshaft": {
+              "min": 900,
+              "max": 1800,
+              "step": 150
+            },
+            "I": {
+              "min": 120,
+              "max": 320,
+              "step": 20
+            },
+            "N1": {
+              "min": 240,
+              "max": 420,
+              "step": 30
+            },
+            "dN": {
+              "pick": [
+                20,
+                30,
+                40,
+                50
+              ]
+            }
+          },
+          "calc": {
+            "wshaft": "2 * pi * Nshaft / 60",
+            "Pkw": "Tq * wshaft / 1000",
+            "Php": "Pkw / 0.746",
+            "N2": "N1 - dN",
+            "w1": "2 * pi * N1 / 60",
+            "w2": "2 * pi * N2 / 60",
+            "dE": "0.5 * I * (w1^2 - w2^2) / 1000",
+            "Cs": "(N1 - N2) / (0.5 * (N1 + N2))"
+          },
+          "ensure": [
+            "N2 >= 180",
+            "dE >= 5.0"
+          ],
+          "stem": "(a) A drive shaft transmits a steady torque of $T = {{Tq}}\\ \\text{N}\\cdot\\text{m}$ at ${{Nshaft}}\\ \\text{rpm}$ ($1\\ \\text{hp} = 0.746\\ \\text{kW}$). (b) Separately, a punching-press flywheel with $I = {{I}}\\ \\text{kg}\\cdot\\text{m}^2$ slows from ${{N1}}\\ \\text{rpm}$ to ${{N2}}\\ \\text{rpm}$ during a single punching stroke.",
+          "parts": [
+            {
+              "ask": "For part (a), find the transmitted shaft power in kW and in hp.",
+              "hint": "$\\omega = 2\\pi N / 60$, $P = T\\omega / 1000$ kW, and $P_{\\text{hp}} = P_{\\text{kW}} / 0.746$",
+              "work": "$\\omega = 2\\pi({{Nshaft}})/60 = {{wshaft:2}}\\ \\text{rad/s}$, $P = ({{Tq}})({{wshaft:2}})/1000 = {{Pkw:2}}\\ \\text{kW}$, $P_{\\text{hp}} = {{Pkw:2}} / 0.746 = {{Php:2}}\\ \\text{hp}$",
+              "answers": [
+                {
+                  "label": "P (kW)",
+                  "value": "Pkw",
+                  "unit": "kW",
+                  "dp": 2
+                },
+                {
+                  "label": "P (hp)",
+                  "value": "Php",
+                  "unit": "hp",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "For part (b), compute the kinetic energy released $\\Delta E$ in kJ and the coefficient of fluctuation of speed $C_s$.",
+              "hint": "$\\Delta E = \\frac{1}{2}I(\\omega_1^2 - \\omega_2^2)$ and $C_s = (N_1 - N_2) / N_{\\text{avg}}$",
+              "work": "$\\omega_1 = {{w1:2}}\\ \\text{rad/s}$, $\\omega_2 = {{w2:2}}\\ \\text{rad/s}$, $\\Delta E = 0.5({{I}})({{w1:2}}^2 - {{w2:2}}^2)/1000 = {{dE:2}}\\ \\text{kJ}$, $C_s = ({{N1}} - {{N2}}) / [0.5({{N1}} + {{N2}})] = {{Cs:4}}$",
+              "answers": [
+                {
+                  "label": "Delta E",
+                  "value": "dE",
+                  "unit": "kJ",
+                  "dp": 2
+                },
+                {
+                  "label": "C_s",
+                  "value": "Cs",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "RBDP6",
+          "type": "numeric",
+          "vars": {
+            "mA": {
+              "min": 12,
+              "max": 32,
+              "step": 4
+            },
+            "mB": {
+              "min": 4,
+              "max": 16,
+              "step": 2
+            },
+            "mC": {
+              "min": 8,
+              "max": 24,
+              "step": 2
+            },
+            "h": {
+              "min": 1.0,
+              "max": 3.0,
+              "step": 0.25
+            }
+          },
+          "calc": {
+            "g": "9.81",
+            "meff": "1.5 * mA + 0.5 * mB + mC",
+            "U": "mC * g * h",
+            "v": "sqrt(2 * U / meff)",
+            "TA": "0.75 * mA * v^2"
+          },
+          "ensure": [
+            "v >= 1.5",
+            "v <= 8.0"
+          ],
+          "stem": "A uniform solid disk $A$ ($m_A = {{mA}}\\ \\text{kg}$) rolls without slipping on a horizontal floor. A light inextensible cord attached to its axle runs horizontally over a uniform solid-disk pulley $B$ ($m_B = {{mB}}\\ \\text{kg}$) to a hanging block $C$ ($m_C = {{mC}}\\ \\text{kg}$). Starting from rest, block $C$ drops $h = {{h:2}}\\ \\text{m}$ ($g = 9.81\\ \\text{m/s}^2$, frictionless bearings).",
+          "parts": [
+            {
+              "ask": "Find the speed $v$ of block $C$ after dropping ${{h:2}}\\ \\text{m}$ in m/s.",
+              "hint": "Total kinetic energy is $T_2 = \\frac{1}{2}(1.5 m_A + 0.5 m_B + m_C)v^2 = m_C g h$",
+              "work": "$m_{\\text{eff}} = 1.5({{mA}}) + 0.5({{mB}}) + {{mC}} = {{meff:1}}\\ \\text{kg}$, $U = ({{mC}})(9.81)({{h:2}}) = {{U:2}}\\ \\text{J}$, $v = \\sqrt{2({{U:2}})/{{meff:1}}} = {{v:2}}\\ \\text{m/s}$",
+              "answers": [
+                {
+                  "label": "v",
+                  "value": "v",
+                  "unit": "m/s",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Compute the total kinetic energy $T_A$ (translational plus rotational) of the rolling disk $A$ at that instant in J.",
+              "hint": "For a rolling solid disk, $T_A = \\frac{1}{2}m_A v^2 + \\frac{1}{2}(\\frac{1}{2}m_A R_A^2)(v/R_A)^2 = \\frac{3}{4}m_A v^2$",
+              "work": "$T_A = 0.75({{mA}})({{v:2}})^2 = {{TA:1}}\\ \\text{J}$",
+              "answers": [
+                {
+                  "label": "T_A",
+                  "value": "TA",
+                  "unit": "J",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "RBDP7",
+          "type": "numeric",
+          "vars": {
+            "IA": {
+              "min": 0.25,
+              "max": 0.75,
+              "step": 0.05
+            },
+            "IB": {
+              "min": 0.35,
+              "max": 0.95,
+              "step": 0.05
+            },
+            "N1": {
+              "min": 800,
+              "max": 1800,
+              "step": 100
+            },
+            "Mf": {
+              "min": 10,
+              "max": 28,
+              "step": 2
+            }
+          },
+          "calc": {
+            "wA1": "2 * pi * N1 / 60",
+            "wf": "IA * wA1 / (IA + IB)",
+            "t": "IB * wf / Mf",
+            "T1": "0.5 * IA * wA1^2",
+            "T2": "0.5 * (IA + IB) * wf^2",
+            "dTloss": "(T1 - T2) / 1000"
+          },
+          "ensure": [
+            "t >= 0.5",
+            "t <= 8.0",
+            "dTloss >= 0.5"
+          ],
+          "stem": "A flywheel disk $A$ ($I_A = {{IA:2}}\\ \\text{kg}\\cdot\\text{m}^2$) spinning at ${{N1}}\\ \\text{rpm}$ is lowered onto a coaxial stationary disk $B$ ($I_B = {{IB:2}}\\ \\text{kg}\\cdot\\text{m}^2$) on a frictionless vertical shaft. While slipping, the clutch faces transmit a constant friction torque $M_f = {{Mf}}\\ \\text{N}\\cdot\\text{m}$.",
+          "parts": [
+            {
+              "ask": "Determine the common final angular speed $\\omega_f$ in rad/s.",
+              "hint": "Conserve angular momentum: $I_A\\omega_{A1} = (I_A + I_B)\\omega_f$",
+              "work": "$\\omega_{A1} = 2\\pi({{N1}})/60 = {{wA1:2}}\\ \\text{rad/s}$, $\\omega_f = ({{IA:2}})({{wA1:2}}) / ({{IA:2}} + {{IB:2}}) = {{wf:2}}\\ \\text{rad/s}$",
+              "answers": [
+                {
+                  "label": "omega_f",
+                  "value": "wf",
+                  "unit": "rad/s",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the slipping duration $t$ until lockup in s.",
+              "hint": "Apply angular impulse to disk $B$: $M_f t = I_B\\omega_f$",
+              "work": "$t = ({{IB:2}})({{wf:2}}) / {{Mf}} = {{t:2}}\\ \\text{s}$",
+              "answers": [
+                {
+                  "label": "t",
+                  "value": "t",
+                  "unit": "s",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Compute the kinetic energy lost to friction heat $\\Delta T_{\\text{loss}}$ in kJ.",
+              "hint": "$\\Delta T_{\\text{loss}} = \\frac{1}{2}I_A\\omega_{A1}^2 - \\frac{1}{2}(I_A + I_B)\\omega_f^2$",
+              "work": "$T_1 = {{T1:1}}\\ \\text{J}$, $T_2 = {{T2:1}}\\ \\text{J}$, $\\Delta T_{\\text{loss}} = ({{T1:1}} - {{T2:1}})/1000 = {{dTloss:2}}\\ \\text{kJ}$",
+              "answers": [
+                {
+                  "label": "Delta T_loss",
+                  "value": "dTloss",
+                  "unit": "kJ",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "RBDP8",
+          "type": "numeric",
+          "vars": {
+            "m": {
+              "min": 1200,
+              "max": 2600,
+              "step": 200
+            },
+            "ks": {
+              "pick": [
+                0.3,
+                0.35,
+                0.4,
+                0.45
+              ]
+            },
+            "Ns": {
+              "pick": [
+                2400,
+                3000,
+                3600,
+                4200
+              ]
+            },
+            "v": {
+              "min": 8,
+              "max": 16,
+              "step": 2
+            },
+            "R": {
+              "pick": [
+                300,
+                400,
+                500,
+                600
+              ]
+            },
+            "d": {
+              "pick": [
+                1.4,
+                1.6,
+                1.8,
+                2.0
+              ]
+            }
+          },
+          "calc": {
+            "g": "9.81",
+            "Is": "m * ks^2",
+            "ws": "2 * pi * Ns / 60",
+            "Omp": "v / R",
+            "MG": "Is * ws * Omp / 1000",
+            "Fg": "(Is * ws * Omp) / d",
+            "halfW": "m * g / 2",
+            "Az": "(halfW + Fg) / 1000",
+            "Bz": "(halfW - Fg) / 1000"
+          },
+          "ensure": [
+            "MG >= 0.8",
+            "Bz >= 1.5"
+          ],
+          "stem": "A marine steam turbine rotor of mass $m = {{m}}\\ \\text{kg}$ and axial radius of gyration $k_s = {{ks:2}}\\ \\text{m}$ spins at ${{Ns}}\\ \\text{rpm}$ with its angular momentum vector $\\mathbf{H}_s$ directed forward toward the bow ($+x$). The ship executes a steady level turn to port ($\\boldsymbol{\\Omega}_p$ vertically upward along $+z$) at $v = {{v}}\\ \\text{m/s}$ on a turn radius $R = {{R}}\\ \\text{m}$. Aft bearing $A$ and forward bearing $B$ are spaced $d = {{d:2}}\\ \\text{m}$ apart symmetrically about $G$ ($g = 9.81\\ \\text{m/s}^2$).",
+          "parts": [
+            {
+              "ask": "Determine the magnitude of the gyroscopic moment $M_G$ on the rotor in $\\text{kN}\\cdot\\text{m}$.",
+              "hint": "$I_s = m k_s^2$, $\\omega_s = 2\\pi N_s / 60$, $\\Omega_p = v/R$, and $M_G = I_s\\omega_s\\Omega_p$",
+              "work": "$I_s = ({{m}})({{ks:2}})^2 = {{Is:1}}\\ \\text{kg}\\cdot\\text{m}^2$, $\\omega_s = {{ws:2}}\\ \\text{rad/s}$, $\\Omega_p = {{v}}/{{R}} = {{Omp:4}}\\ \\text{rad/s}$, $M_G = ({{Is:1}})({{ws:2}})({{Omp:4}})/1000 = {{MG:2}}\\ \\text{kN}\\cdot\\text{m}$",
+              "answers": [
+                {
+                  "label": "M_G",
+                  "value": "MG",
+                  "unit": "kN*m",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the total upward vertical bearing reactions $A_z$ (aft) and $B_z$ (forward) on the rotor in kN.",
+              "hint": "$F_g = M_G / d$; for $\\mathbf{M}_G = +M_G\\mathbf{j}$ pitching bow down, $A_z = W/2 + F_g$ and $B_z = W/2 - F_g$",
+              "work": "$F_g = ({{MG:2}}\\times 10^3)/{{d:2}} = {{Fg:1}}\\ \\text{N}$, $W/2 = {{halfW:1}}\\ \\text{N}$, $A_z = {{Az:2}}\\ \\text{kN}$, $B_z = {{Bz:2}}\\ \\text{kN}$",
+              "answers": [
+                {
+                  "label": "A_z",
+                  "value": "Az",
+                  "unit": "kN",
+                  "dp": 2
+                },
+                {
+                  "label": "B_z",
+                  "value": "Bz",
+                  "unit": "kN",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "RBDT1",
+          "type": "recall",
+          "ask": "Rigid body (planar motion)",
+          "reveal": "An assembly of particles whose mutual distances stay constant under all loads, with every particle moving in a path parallel to a single fixed reference plane."
+        },
+        {
+          "id": "RBDT2",
+          "type": "recall",
+          "ask": "Curvilinear translation",
+          "reveal": "Planar translation where all particles trace congruent curved paths while every line fixed in the body stays parallel to its original orientation ($\\omega = 0$, $\\alpha = 0$)."
+        },
+        {
+          "id": "RBDT3",
+          "type": "recall",
+          "ask": "Instantaneous Center of Zero Velocity (IC)",
+          "reveal": "The unique point on a body (or its rigid extension) with zero instantaneous linear velocity ($\\mathbf{v}_{\\text{IC}} = \\mathbf{0}$), about which the entire body's velocity field acts like pure rotation ($v_P = \\omega r_{P/\\text{IC}}$)."
+        },
+        {
+          "id": "RBDT4",
+          "type": "recall",
+          "ask": "Coriolis acceleration",
+          "reveal": "The transverse acceleration term $2\\boldsymbol{\\Omega} \\times \\mathbf{v}_{\\text{rel}}$ arising when a body moves with relative velocity $\\mathbf{v}_{\\text{rel}}$ inside a reference frame rotating at angular velocity $\\boldsymbol{\\Omega}$."
+        },
+        {
+          "id": "RBDT5",
+          "type": "recall",
+          "ask": "Kinetic Diagram (KD)",
+          "reveal": "A diagram paired with the Free-Body Diagram showing the effective inertial force vector $m\\mathbf{a}_G$ at the mass center $G$ and the effective couple $I_G\\alpha$, enabling moment summation about any point $P$ via $\\sum M_P = \\sum (M_k)_P$."
+        },
+        {
+          "id": "RBDT6",
+          "type": "recall",
+          "ask": "Center of percussion",
+          "reveal": "The point along line $OG$ at distance $q = I_O / (m r_G)$ from fixed pivot $O$ where a transverse applied force or impact produces zero tangential shear reaction ($O_t = 0$) at the pivot."
+        },
+        {
+          "id": "RBDT7",
+          "type": "recall",
+          "ask": "Rolling without slipping (pure rolling)",
+          "reveal": "Rolling motion where static friction holds the contact point $C$ momentarily stationary relative to the surface, enforcing $a_G = R\\alpha$ with unknown static friction $|f| \\le \\mu_s N$."
+        },
+        {
+          "id": "RBDT8",
+          "type": "recall",
+          "ask": "Coefficient of fluctuation of speed ($C_s$)",
+          "reveal": "The dimensionless ratio $C_s = (\\omega_{\\max} - \\omega_{\\min}) / \\omega_{\\text{avg}}$ measuring a flywheel's allowable fractional speed swing about its mean speed during a machine cycle."
+        },
+        {
+          "id": "RBDT9",
+          "type": "recall",
+          "ask": "Eccentric impact",
+          "reveal": "A collision in which the line of impact does not pass through the mass centers of both colliding bodies, governed by conservation of angular momentum about a fixed pivot (if pinned) and contact-point restitution $e$."
+        },
+        {
+          "id": "RBDT10",
+          "type": "recall",
+          "ask": "Static balance vs. dynamic balance",
+          "reveal": "Static balance requires only that the mass center $G$ lie on the spin axis ($x_G = y_G = 0$). Dynamic balance requires both $G$ on the spin axis and zero products of inertia ($I_{xz} = I_{yz} = 0$) so rotating bearing couples vanish."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "RBDC1",
+          "type": "recall",
+          "ask": "On a wheel rolling without slipping at constant $\\omega$, the bottom contact point $C$ is the IC ($\\mathbf{v}_C = \\mathbf{0}$). Is its acceleration $\\mathbf{a}_C$ also zero?",
+          "reveal": "No. The IC applies to velocity only. From $\\mathbf{a}_C = \\mathbf{a}_G + \\boldsymbol{\\alpha}\\times\\mathbf{r}_{C/G} - \\omega^2\\mathbf{r}_{C/G}$, the contact point has an upward centripetal acceleration $a_C = R\\omega^2$ directed toward the wheel center $G$."
+        },
+        {
+          "id": "RBDC2",
+          "type": "recall",
+          "ask": "In a pure-rolling race down an incline from rest, how do a solid sphere, solid cylinder, hollow spherical shell, and thin hoop rank, and do mass or radius matter?",
+          "reveal": "Mass and radius cancel completely; only the shape factor $c = k_G^2/r^2$ decides the winner (smallest $c$ wins): solid sphere ($c = 2/5$) beats solid cylinder ($1/2$), which beats hollow spherical shell ($2/3$), which beats thin hoop ($1$)."
+        },
+        {
+          "id": "RBDC3",
+          "type": "recall",
+          "ask": "Why must you never assume $f = \\mu_s N$ on a rolling wheel at the start, and what is the three-step rolling protocol?",
+          "reveal": "In pure rolling, static friction $f$ is an unknown reaction usually smaller than $\\mu_s N$. Step 1: assume $a_G = R\\alpha$ and solve for $f$ and $N$. Step 2: check $|f| \\le \\mu_s N$. Step 3: if violated, drop $a_G = R\\alpha$, set $f = \\mu_k N$, and re-solve."
+        },
+        {
+          "id": "RBDC4",
+          "type": "recall",
+          "ask": "Does static friction do work on a wheel rolling without slipping on a stationary surface?",
+          "reveal": "No, static rolling friction does zero work ($U_f = 0$) because the material point in contact with the ground has zero instantaneous velocity ($\\mathbf{v}_C = \\mathbf{0}$). Mechanical energy is conserved unless slipping or external braking occurs."
+        },
+        {
+          "id": "RBDC5",
+          "type": "recall",
+          "ask": "When two coaxial disks lock together via an internal friction clutch on a frictionless shaft, what is conserved and what happens to kinetic energy?",
+          "reveal": "Total angular momentum is strictly conserved ($I_A\\omega_{A1} + I_B\\omega_{B1} = (I_A + I_B)\\omega_f$) because clutch friction is internal. Kinetic energy is not conserved; the lost energy dissipates as heat across the slipping clutch faces."
+        },
+        {
+          "id": "RBDC6",
+          "type": "recall",
+          "ask": "When a projectile strikes a hanging rod pivoted at top pin $O$, why is linear momentum not conserved while angular momentum about $O$ is conserved?",
+          "reveal": "During impact, the fixed pin exerts an unknown external impulsive reaction $\\int O_x\\,dt$ that changes linear momentum. Because that impulse passes directly through $O$, its moment arm about $O$ is zero, so angular momentum $H_O$ stays conserved."
+        },
+        {
+          "id": "RBDC7",
+          "type": "recall",
+          "ask": "If a disk spins at constant speed $\\omega_s$ about a horizontal arm that rotates at constant rate $\\Omega$ about a vertical axis, is its angular acceleration $\\boldsymbol{\\alpha}$ zero?",
+          "reveal": "No. Even though both magnitudes are constant, the spin axis changes direction in space, producing $\\boldsymbol{\\alpha} = \\boldsymbol{\\Omega} \\times \\boldsymbol{\\omega}_s \\ne \\mathbf{0}$ (magnitude $\\Omega\\omega_s$ when perpendicular)."
+        },
+        {
+          "id": "RBDC8",
+          "type": "recall",
+          "ask": "How does the gyroscopic reaction couple exerted by a precessing rotor on its bearings or hull relate to $\\mathbf{M}_G = \\boldsymbol{\\Omega}_p \\times \\mathbf{H}_s$?",
+          "reveal": "$\\mathbf{M}_G = \\boldsymbol{\\Omega}_p \\times \\mathbf{H}_s$ is the moment the bearings must exert on the rotor to maintain precession. By Newton's Third Law, the gyroscopic reaction couple exerted by the rotor on the bearings or hull is $-\\mathbf{M}_G$, opposite in direction."
+        }
+      ]
+    }
+  ]
+}

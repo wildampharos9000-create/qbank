@@ -1,0 +1,892 @@
+{
+  "id": "fmech-dimensional-analysis-and-similitude",
+  "title": "Dimensional Analysis and Similitude",
+  "lesson": "Dimensional Analysis and Similitude",
+  "subject": "Fluid Mechanics",
+  "reviewer": "Dimensional Analysis and Similitude - Reviewer",
+  "solvingGuide": "## Spot it\n- \"model and prototype\", \"dynamically similar\", \"1:n scale\", \"wind tunnel\", \"water tunnel\", \"spillway\", \"how many dimensionless groups\", \"affinity laws\", \"impeller trimmed\".\n\n## 3-Minute Steps\n1. Pick the governing dimensionless group: free surface (ship, spillway, weir, open channel) uses Froude ($Fr$); fully submerged or enclosed viscous flow (pipe, submarine, torpedo, pump, fan, low-speed aircraft) uses Reynolds ($Re$); high-speed gas ($Ma > 0.3$) uses Mach ($Ma$); surface tension uses Weber ($We$); periodic shedding uses Strouhal ($St$); vapor formation uses cavitation number ($\\sigma_c$).\n2. Equate the governing group between model and prototype to get the velocity ratio ($V_m = V_p L_r (\\nu_m/\\nu_p)$ for $Re$; $V_r = \\sqrt{L_r}$ for $Fr$).\n3. Scale the target quantity: under Froude (same fluid), $V_r = T_r = L_r^{1/2}$, $Q_r = L_r^{5/2}$, $F_r = L_r^3$, $P_r = L_r^{7/2}$; under Reynolds, $F_p = F_m (\\rho_p/\\rho_m)(V_p/V_m)^2 L_r^2$ and $\\Delta p_p = \\Delta p_m (\\rho_p/\\rho_m)(V_p/V_m)^2$.\n4. For Buckingham Pi, count $k = n - j$, choose repeating variables (typically $\\rho, V, D$), and solve M, then T, then L exponents to zero.\n5. For pump and fan affinity, compute $r = N_2/N_1$ and $d = D_2/D_1$, then scale $Q \\propto r d^3$, $H \\propto r^2 d^2$, and $P \\propto (\\rho_2/\\rho_1) r^3 d^5$ (use $Q \\propto d$ and $P \\propto d^3$ for the impeller trim shop rule).\n\n## Traps\n- A $1{:}n$ scale means $L_r = L_p/L_m = n$; under Reynolds law in the same fluid, the smaller model needs $n$ times higher speed (not lower), and model force equals prototype force ($F_r = 1$).\n- Froude discharge scales as $L_r^{5/2}$, not $L_r^2$ or $L_r^3$.\n- Use diameter $D$ (not radius) in $Re$, and $D = 4R_H$ for non-circular ducts; use kelvin for $a = \\sqrt{kRT}$.\n- A surface ship is Froude (with friction corrected separately); a deep submerged submarine or closed pipe is Reynolds.\n\n## Sanity check\n- Under Froude, model discharge is a tiny fraction of prototype discharge ($1/7776$ at $1{:}36$) and model time is shorter.\n- Pump power drops as the cube of speed: a 10% speed cut lowers power by about 27%.\n- Water in a household pipe has $Re \\sim 10^4$ to $10^5$; air at 15 deg C has $a \\approx 340$ m/s.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "DASF1",
+          "type": "recall",
+          "ask": "Buckingham Pi theorem: number of independent dimensionless groups $k$ from $n$ variables and $j$ primary dimensions",
+          "reveal": "$$k = n - j, \\qquad \\Pi_1 = f(\\Pi_2, \\Pi_3, \\dots, \\Pi_k)$$ where $j$ is the rank of the dimension matrix (normally $j = 3$ for M, L, T, or $j = 2$ if only L and T appear)."
+        },
+        {
+          "id": "DASF2",
+          "type": "recall",
+          "ask": "Reynolds number $Re$ in terms of $\\mu$ and $\\nu$, plus the characteristic diameter for a non-circular duct",
+          "reveal": "$$Re = \\frac{\\rho V L}{\\mu} = \\frac{V L}{\\nu}$$ with $D = 4 R_H$ (hydraulic diameter) for non-circular sections; it represents the ratio of inertia force to viscous force."
+        },
+        {
+          "id": "DASF3",
+          "type": "recall",
+          "ask": "Froude number $Fr$ and its force ratio",
+          "reveal": "$$Fr = \\frac{V}{\\sqrt{g L}}$$ representing the ratio of inertia force to gravity force (with $L = y$ flow depth for open channels, or waterline length for ships)."
+        },
+        {
+          "id": "DASF4",
+          "type": "recall",
+          "ask": "Euler number $Eu$ and Weber number $We$ definitions",
+          "reveal": "$$Eu = \\frac{\\Delta p}{\\rho V^2} \\quad (\\text{pressure / inertia}), \\qquad We = \\frac{\\rho V^2 L}{\\sigma} \\quad (\\text{inertia / surface tension})$$ (Note: pressure coefficient $C_p = \\Delta p / (\\tfrac{1}{2}\\rho V^2)$ differs from $Eu$ by a factor of 2.)"
+        },
+        {
+          "id": "DASF5",
+          "type": "recall",
+          "ask": "Mach number $Ma$ and speed of sound $a$ in an ideal gas and in a liquid",
+          "reveal": "$$Ma = \\frac{V}{a}, \\qquad a = \\sqrt{k R T} \\ (\\text{gas, } T \\text{ in K}), \\qquad a = \\sqrt{\\frac{E}{\\rho}} \\ (\\text{liquid})$$ where $E$ is the liquid bulk modulus."
+        },
+        {
+          "id": "DASF6",
+          "type": "recall",
+          "ask": "Strouhal number $St$ and cavitation number $\\sigma_c$ definitions",
+          "reveal": "$$St = \\frac{f L}{V}, \\qquad \\sigma_c = \\frac{p - p_v}{\\tfrac{1}{2}\\rho V^2}$$ where $f$ is shedding frequency in Hz, $p$ is absolute undisturbed pressure, and $p_v$ is liquid vapor pressure."
+        },
+        {
+          "id": "DASF7",
+          "type": "recall",
+          "ask": "Reynolds model law velocity ratio $V_r$ and dynamic force scaling $F_p/F_m$",
+          "reveal": "$$V_r = \\frac{V_p}{V_m} = \\frac{\\nu_r}{L_r} \\implies V_m = V_p \\frac{L_p}{L_m} \\frac{\\nu_m}{\\nu_p}, \\qquad F_p = F_m \\frac{\\rho_p}{\\rho_m}\\left(\\frac{V_p}{V_m}\\right)^2\\left(\\frac{L_p}{L_m}\\right)^2$$"
+        },
+        {
+          "id": "DASF8",
+          "type": "recall",
+          "ask": "Froude model law scale ratios (prototype / model, same fluid and $g_r = 1$) for velocity, time, discharge, force, and power",
+          "reveal": "$$V_r = L_r^{1/2}, \\quad T_r = L_r^{1/2}, \\quad Q_r = L_r^{5/2}, \\quad F_r = L_r^{3}, \\quad P_r = L_r^{7/2}$$ (and pressure ratio $p_r = L_r$; multiply $F_r, p_r, P_r$ by $\\rho_r$ if fluids differ)."
+        },
+        {
+          "id": "DASF9",
+          "type": "recall",
+          "ask": "Ship total resistance coefficient split (Froude method) and the ITTC-1957 flat-plate friction line",
+          "reveal": "$$C_T = C_F(Re) + C_R(Fr), \\qquad C_F = \\frac{0.075}{(\\log_{10} Re - 2)^2}$$ where $C_F$ is frictional resistance and $C_R$ is residual (wave-making plus form) resistance."
+        },
+        {
+          "id": "DASF10",
+          "type": "recall",
+          "ask": "Pump and fan affinity laws for flow rate $Q$, head $H$ (or fan $\\Delta p$), and shaft power $P$",
+          "reveal": "$$\\frac{Q_2}{Q_1} = \\frac{N_2}{N_1}\\left(\\frac{D_2}{D_1}\\right)^3, \\qquad \\frac{H_2}{H_1} = \\left(\\frac{N_2}{N_1}\\right)^2\\left(\\frac{D_2}{D_1}\\right)^2, \\qquad \\frac{P_2}{P_1} = \\frac{\\rho_2}{\\rho_1}\\left(\\frac{N_2}{N_1}\\right)^3\\left(\\frac{D_2}{D_1}\\right)^5$$ For fans, $\\Delta p_2/\\Delta p_1 = (\\rho_2/\\rho_1)(N_2/N_1)^2(D_2/D_1)^2$."
+        },
+        {
+          "id": "DASF11",
+          "type": "recall",
+          "ask": "Dimensionless specific speed $N_s$ of a pump",
+          "reveal": "$$N_s = \\frac{\\omega \\sqrt{Q}}{(g H)^{3/4}}$$ with $\\omega$ in rad/s, $Q$ in $\\text{m}^3/\\text{s}$, $g$ in $\\text{m/s}^2$, and $H$ in m."
+        },
+        {
+          "id": "DASF12",
+          "type": "recall",
+          "ask": "Moody efficiency step-up formula for geometrically similar pumps",
+          "reveal": "$$\\frac{1 - \\eta_p}{1 - \\eta_m} = \\left(\\frac{D_m}{D_p}\\right)^{1/4}$$ used to estimate the higher efficiency of a larger prototype from a model test."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "DASP1",
+          "type": "numeric",
+          "vars": {
+            "Ls": {
+              "min": 80,
+              "max": 200,
+              "step": 10
+            },
+            "Vs": {
+              "min": 8,
+              "max": 18,
+              "step": 1
+            },
+            "Va": {
+              "min": 180,
+              "max": 320,
+              "step": 10
+            },
+            "TC": {
+              "min": -60,
+              "max": 25,
+              "step": 5
+            }
+          },
+          "calc": {
+            "g": "9.81",
+            "Fr": "Vs / sqrt(g * Ls)",
+            "TK": "TC + 273.15",
+            "a": "sqrt(1.4 * 287 * TK)",
+            "Ma": "Va / a"
+          },
+          "ensure": [
+            "Fr > 0.15",
+            "Fr < 0.80",
+            "Ma > 0.45",
+            "Ma < 1.20"
+          ],
+          "stem": "Evaluate two classical dimensionless numbers (use $g = 9.81\\text{ m/s}^2$, $k = 1.4$, and $R = 287\\text{ J/(kg}\\cdot\\text{K)}$): (a) a ship with waterline length {{Ls}} m cruises at {{Vs}} m/s; (b) an aircraft flies at {{Va}} m/s where the ambient air temperature is {{TC}} deg C.",
+          "parts": [
+            {
+              "ask": "Find the Froude number $Fr$ of the ship.",
+              "hint": "$Fr = V / \\sqrt{g L}$ using the waterline length.",
+              "work": "$Fr = {{Vs}} / \\sqrt{9.81 \\times {{Ls}}} = {{Fr:3}}$",
+              "answers": [
+                {
+                  "label": "Fr",
+                  "value": "Fr",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the local speed of sound $a$ (m/s) and Mach number $Ma$ of the aircraft.",
+              "hint": "Convert temperature to kelvin ($T = T_C + 273.15$), then compute $a = \\sqrt{k R T}$ and $Ma = V/a$.",
+              "work": "$T = {{TC}} + 273.15 = {{TK:2}}\\text{ K}$; $a = \\sqrt{1.4 \\times 287 \\times {{TK:2}}} = {{a:1}}\\text{ m/s}$; $Ma = {{Va}} / {{a:1}} = {{Ma:3}}$",
+              "answers": [
+                {
+                  "label": "a",
+                  "value": "a",
+                  "unit": "m/s",
+                  "dp": 1
+                },
+                {
+                  "label": "Ma",
+                  "value": "Ma",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DASP2",
+          "type": "numeric",
+          "vars": {
+            "Lr": {
+              "pick": [
+                5,
+                6,
+                8,
+                10,
+                12
+              ]
+            },
+            "Vp": {
+              "min": 18,
+              "max": 42,
+              "step": 2
+            },
+            "FmkN": {
+              "min": 0.8,
+              "max": 3.2,
+              "step": 0.1
+            }
+          },
+          "calc": {
+            "rhop": "1.2",
+            "rhom": "998.2",
+            "nup": "1.5e-5",
+            "num": "1.0e-6",
+            "Vm": "Vp * Lr * (num / nup)",
+            "Fp": "FmkN * 1000 * (rhop / rhom) * (Vp / Vm)^2 * Lr^2"
+          },
+          "ensure": [
+            "Vm >= 6",
+            "Vm <= 35",
+            "Fp >= 100",
+            "Fp <= 2000"
+          ],
+          "stem": "A streamlined prototype body moves through air ($\\rho_p = 1.2\\text{ kg/m}^3$, $\\nu_p = 1.5 \\times 10^{-5}\\text{ m}^2/\\text{s}$) at {{Vp}} m/s. A $1{:}{{Lr}}$ scale model is tested in a water tunnel ($\\rho_m = 998.2\\text{ kg/m}^3$, $\\nu_m = 1.0 \\times 10^{-6}\\text{ m}^2/\\text{s}$) under dynamic similarity, where the measured model drag is {{FmkN:1}} kN.",
+          "parts": [
+            {
+              "ask": "Find the required water tunnel speed $V_m$ in m/s.",
+              "hint": "Fully submerged body: match $Re_m = Re_p$, giving $V_m = V_p L_r (\\nu_m / \\nu_p)$.",
+              "work": "$V_m = ({{Vp}})({{Lr}})(1.0 \\times 10^{-6} / 1.5 \\times 10^{-5}) = {{Vm:2}}\\text{ m/s}$",
+              "answers": [
+                {
+                  "label": "V_m",
+                  "value": "Vm",
+                  "unit": "m/s",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the predicted prototype drag force $F_p$ in N.",
+              "hint": "Match $F/(\\rho V^2 L^2)$: $F_p = F_m (\\rho_p/\\rho_m)(V_p/V_m)^2 L_r^2$.",
+              "work": "$F_p = ({{FmkN:1}} \\times 1000)(1.2 / 998.2)({{Vp}} / {{Vm:2}})^2 ({{Lr}})^2 = {{Fp:1}}\\text{ N}$",
+              "answers": [
+                {
+                  "label": "F_p",
+                  "value": "Fp",
+                  "unit": "N",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DASP3",
+          "type": "numeric",
+          "vars": {
+            "Dp": {
+              "pick": [
+                0.4,
+                0.5,
+                0.6,
+                0.8
+              ]
+            },
+            "Lr": {
+              "pick": [
+                4,
+                5,
+                6,
+                8
+              ]
+            },
+            "Vp": {
+              "min": 1.0,
+              "max": 2.4,
+              "step": 0.2
+            },
+            "rhop": {
+              "pick": [
+                850,
+                870,
+                890,
+                910
+              ]
+            },
+            "dpm": {
+              "min": 0.6,
+              "max": 2.4,
+              "step": 0.1
+            }
+          },
+          "calc": {
+            "rhom": "1000",
+            "nup": "2.0e-5",
+            "num": "1.0e-6",
+            "Dm": "Dp / Lr",
+            "Vm": "Vp * Lr * (num / nup)",
+            "dpp": "dpm * (rhop / rhom) * (Vp / Vm)^2"
+          },
+          "ensure": [
+            "Vm >= 0.20",
+            "Vm <= 1.20",
+            "dpp >= 2.0",
+            "dpp <= 50.0"
+          ],
+          "stem": "An oil pipeline of diameter {{Dp:2}} m carries oil ($\\rho_p = {{rhop}}\\text{ kg/m}^3$, $\\nu_p = 2.0 \\times 10^{-5}\\text{ m}^2/\\text{s}$) at {{Vp:1}} m/s. A $1{:}{{Lr}}$ geometrically similar model pipe runs with water ($\\rho_m = 1000\\text{ kg/m}^3$, $\\nu_m = 1.0 \\times 10^{-6}\\text{ m}^2/\\text{s}$). At dynamic similarity, the pressure drop over a model test section is {{dpm:1}} kPa.",
+          "parts": [
+            {
+              "ask": "Find the required model water velocity $V_m$ in m/s.",
+              "hint": "Pipe flow uses Reynolds similarity: $V_m = V_p L_r (\\nu_m / \\nu_p)$.",
+              "work": "$V_m = ({{Vp:1}})({{Lr}})(1.0 \\times 10^{-6} / 2.0 \\times 10^{-5}) = {{Vm:3}}\\text{ m/s}$",
+              "answers": [
+                {
+                  "label": "V_m",
+                  "value": "Vm",
+                  "unit": "m/s",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the pressure drop $\\Delta p_p$ in kPa over the corresponding prototype pipe length.",
+              "hint": "Equal Euler number gives $\\Delta p_p = \\Delta p_m (\\rho_p / \\rho_m)(V_p / V_m)^2$.",
+              "work": "$\\Delta p_p = ({{dpm:1}})({{rhop}}/1000)({{Vp:1}}/{{Vm:3}})^2 = {{dpp:2}}\\text{ kPa}$",
+              "answers": [
+                {
+                  "label": "dp_p",
+                  "value": "dpp",
+                  "unit": "kPa",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DASP4",
+          "type": "numeric",
+          "vars": {
+            "Lr": {
+              "pick": [
+                16,
+                25,
+                36,
+                49
+              ]
+            },
+            "Qp": {
+              "min": 600,
+              "max": 2400,
+              "step": 100
+            },
+            "Vm": {
+              "min": 1.0,
+              "max": 2.6,
+              "step": 0.1
+            },
+            "Fm": {
+              "min": 12,
+              "max": 45,
+              "step": 3
+            },
+            "tp": {
+              "pick": [
+                40,
+                60,
+                90,
+                120,
+                180
+              ]
+            }
+          },
+          "calc": {
+            "Qr": "Lr^2.5",
+            "Vr": "sqrt(Lr)",
+            "Frat": "Lr^3",
+            "Qm": "Qp / Qr",
+            "Vp": "Vm * Vr",
+            "FpMN": "Fm * Frat / 1e6",
+            "tm": "tp / Vr"
+          },
+          "ensure": [
+            "Qm >= 0.04",
+            "Qm <= 3.0",
+            "FpMN >= 0.05",
+            "FpMN <= 8.0"
+          ],
+          "stem": "A spillway with a design discharge of {{Qp}} $\\text{m}^3/\\text{s}$ is studied with a $1{:}{{Lr}}$ scale model using water ($g_r = 1$, $\\rho_r = 1$). At a test point the model water velocity is {{Vm:1}} m/s, a model gate experiences a force of {{Fm}} N, and a prototype flood wave lasts {{tp}} min.",
+          "parts": [
+            {
+              "ask": "Find the required model discharge $Q_m$ in $\\text{m}^3/\\text{s}$.",
+              "hint": "Free-surface flow uses Froude law: $Q_r = L_r^{5/2}$, so $Q_m = Q_p / L_r^{5/2}$.",
+              "work": "$Q_r = {{Lr}}^{2.5} = {{Qr:1}}$; $Q_m = {{Qp}} / {{Qr:1}} = {{Qm:3}}\\text{ m}^3/\\text{s}$",
+              "answers": [
+                {
+                  "label": "Q_m",
+                  "value": "Qm",
+                  "unit": "m^3/s",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the prototype velocity $V_p$ (m/s) and prototype gate force $F_p$ (MN).",
+              "hint": "Under Froude law (same fluid), $V_p = V_m \\sqrt{L_r}$ and $F_p = F_m L_r^3$.",
+              "work": "$V_p = {{Vm:1}} \\times \\sqrt{{{Lr}}} = {{Vp:2}}\\text{ m/s}$; $F_p = {{Fm}} \\times {{Lr}}^3 / 10^6 = {{FpMN:2}}\\text{ MN}$",
+              "answers": [
+                {
+                  "label": "V_p",
+                  "value": "Vp",
+                  "unit": "m/s",
+                  "dp": 2
+                },
+                {
+                  "label": "F_p",
+                  "value": "FpMN",
+                  "unit": "MN",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the corresponding flood duration $t_m$ in the model in minutes.",
+              "hint": "Time scales as $T_r = \\sqrt{L_r}$, so $t_m = t_p / \\sqrt{L_r}$.",
+              "work": "$t_m = {{tp}} / \\sqrt{{{Lr}}} = {{tm:1}}\\text{ min}$",
+              "answers": [
+                {
+                  "label": "t_m",
+                  "value": "tm",
+                  "unit": "min",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DASP5",
+          "type": "numeric",
+          "vars": {
+            "Vp": {
+              "min": 8,
+              "max": 18,
+              "step": 1
+            },
+            "pp": {
+              "min": 110,
+              "max": 260,
+              "step": 10
+            },
+            "Vm": {
+              "min": 5,
+              "max": 12,
+              "step": 1
+            }
+          },
+          "calc": {
+            "rho": "998.2",
+            "pv": "2.339",
+            "sigc": "((pp - pv) * 1000) / (0.5 * rho * Vp^2)",
+            "pm": "pv + (sigc * 0.5 * rho * Vm^2) / 1000"
+          },
+          "ensure": [
+            "Vm < Vp",
+            "sigc >= 0.6",
+            "sigc <= 6.0",
+            "pm >= 20",
+            "pm <= 220"
+          ],
+          "stem": "A prototype valve passes 20 deg C water ($\\rho = 998.2\\text{ kg/m}^3$, $p_v = 2.339\\text{ kPa}$) at {{Vp}} m/s with an upstream absolute pressure of {{pp}} kPa. A geometrically similar model is tested in the same water at {{Vm}} m/s.",
+          "parts": [
+            {
+              "ask": "Find the prototype cavitation number $\\sigma_c$.",
+              "hint": "$\\sigma_c = (p - p_v) / (\\tfrac{1}{2}\\rho V^2)$ with pressures in Pa.",
+              "work": "$\\sigma_c = \\dfrac{({{pp}} - 2.339) \\times 10^3}{0.5(998.2)({{Vp}})^2} = {{sigc:2}}$",
+              "answers": [
+                {
+                  "label": "sigma_c",
+                  "value": "sigc",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the required model tunnel absolute pressure $p_m$ in kPa for cavitation similarity.",
+              "hint": "Equate $\\sigma_c$: $p_m = p_v + \\sigma_c (\\tfrac{1}{2}\\rho V_m^2) / 1000$.",
+              "work": "$p_m = 2.339 + {{sigc:2}} \\times 0.5(998.2)({{Vm}})^2 / 1000 = {{pm:1}}\\text{ kPa}$",
+              "answers": [
+                {
+                  "label": "p_m",
+                  "value": "pm",
+                  "unit": "kPa",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DASP6",
+          "type": "numeric",
+          "vars": {
+            "N1": {
+              "pick": [
+                1450,
+                1750,
+                1800,
+                2900
+              ]
+            },
+            "N2": {
+              "pick": [
+                1150,
+                1200,
+                1450,
+                1500,
+                2200
+              ]
+            },
+            "Q1": {
+              "min": 0.03,
+              "max": 0.12,
+              "step": 0.01
+            },
+            "H1": {
+              "min": 20,
+              "max": 55,
+              "step": 5
+            },
+            "P1": {
+              "min": 10,
+              "max": 45,
+              "step": 2
+            },
+            "D1": {
+              "pick": [
+                0.25,
+                0.3,
+                0.35,
+                0.4
+              ]
+            },
+            "trimf": {
+              "pick": [
+                0.85,
+                0.88,
+                0.9,
+                0.92
+              ]
+            }
+          },
+          "calc": {
+            "r": "N2 / N1",
+            "Q2": "Q1 * r",
+            "H2": "H1 * r^2",
+            "P2": "P1 * r^3",
+            "D2": "D1 * trimf",
+            "Htrim": "H1 * trimf^2",
+            "Ptrim": "P1 * trimf^3"
+          },
+          "ensure": [
+            "r >= 0.65",
+            "r <= 0.92"
+          ],
+          "stem": "A centrifugal pump with an impeller diameter of {{D1:2}} m runs at {{N1}} rpm, delivering {{Q1:2}} $\\text{m}^3/\\text{s}$ at {{H1}} m head with {{P1}} kW shaft power (same fluid throughout).",
+          "parts": [
+            {
+              "ask": "If the speed is lowered to {{N2}} rpm with the same impeller, find the new flow rate $Q_2$ ($\\text{m}^3/\\text{s}$), head $H_2$ (m), and shaft power $P_2$ (kW).",
+              "hint": "With $r = N_2/N_1$: $Q_2 = Q_1 r$, $H_2 = H_1 r^2$, and $P_2 = P_1 r^3$.",
+              "work": "$r = {{N2}}/{{N1}} = {{r:4}}$; $Q_2 = {{Q1:2}}({{r:4}}) = {{Q2:4}}\\text{ m}^3/\\text{s}$; $H_2 = {{H1}}({{r:4}})^2 = {{H2:1}}\\text{ m}$; $P_2 = {{P1}}({{r:4}})^3 = {{P2:1}}\\text{ kW}$",
+              "answers": [
+                {
+                  "label": "Q_2",
+                  "value": "Q2",
+                  "unit": "m^3/s",
+                  "dp": 4
+                },
+                {
+                  "label": "H_2",
+                  "value": "H2",
+                  "unit": "m",
+                  "dp": 1
+                },
+                {
+                  "label": "P_2",
+                  "value": "P2",
+                  "unit": "kW",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Instead, at the original speed of {{N1}} rpm, the impeller is trimmed to {{D2:3}} m. Using the shop trim rule, find the new head $H_{\\text{trim}}$ (m) and power $P_{\\text{trim}}$ (kW).",
+              "hint": "Shop trim rule at constant speed: $H \\propto (D_2/D_1)^2$ and $P \\propto (D_2/D_1)^3$.",
+              "work": "$D_2/D_1 = {{D2:3}}/{{D1:2}} = {{trimf:2}}$; $H_{\\text{trim}} = {{H1}}({{trimf:2}})^2 = {{Htrim:1}}\\text{ m}$; $P_{\\text{trim}} = {{P1}}({{trimf:2}})^3 = {{Ptrim:1}}\\text{ kW}$",
+              "answers": [
+                {
+                  "label": "H_trim",
+                  "value": "Htrim",
+                  "unit": "m",
+                  "dp": 1
+                },
+                {
+                  "label": "P_trim",
+                  "value": "Ptrim",
+                  "unit": "kW",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DASP7",
+          "type": "numeric",
+          "vars": {
+            "Dp": {
+              "min": 0.4,
+              "max": 1.6,
+              "step": 0.1
+            },
+            "Vp": {
+              "min": 12,
+              "max": 32,
+              "step": 2
+            },
+            "Lr": {
+              "pick": [
+                5,
+                8,
+                10,
+                12,
+                15
+              ]
+            }
+          },
+          "calc": {
+            "St": "0.20",
+            "Dm": "Dp / Lr",
+            "fp": "St * Vp / Dp",
+            "fm": "St * Vp / Dm",
+            "Vmatch": "fp * Dm / St"
+          },
+          "ensure": [
+            "fp >= 2.0",
+            "fp <= 20.0",
+            "fm >= 15.0"
+          ],
+          "stem": "A cylindrical chimney of diameter {{Dp:1}} m stands in a {{Vp}} m/s crosswind where the circular-cylinder Strouhal number is $St = 0.20$. A $1{:}{{Lr}}$ scale model is tested in a wind tunnel.",
+          "parts": [
+            {
+              "ask": "Find the vortex shedding frequency $f_p$ of the prototype chimney in Hz.",
+              "hint": "$St = f D / V \\implies f_p = St \\cdot V_p / D_p$.",
+              "work": "$f_p = 0.20 \\times {{Vp}} / {{Dp:1}} = {{fp:2}}\\text{ Hz}$",
+              "answers": [
+                {
+                  "label": "f_p",
+                  "value": "fp",
+                  "unit": "Hz",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "If the model is tested at the same {{Vp}} m/s wind speed, find its shedding frequency $f_m$ (Hz), and find the model wind speed $V_{m,\\text{match}}$ (m/s) needed to produce the prototype's frequency $f_p$ at equal $St$.",
+              "hint": "At equal $St$ and same $V$, $f_m = f_p L_r$; to match $f_p$ directly, $V_m = V_p / L_r$.",
+              "work": "$f_m = {{fp:2}} \\times {{Lr}} = {{fm:1}}\\text{ Hz}$; $V_{m,\\text{match}} = {{Vp}} / {{Lr}} = {{Vmatch:2}}\\text{ m/s}$",
+              "answers": [
+                {
+                  "label": "f_m",
+                  "value": "fm",
+                  "unit": "Hz",
+                  "dp": 1
+                },
+                {
+                  "label": "V_m,match",
+                  "value": "Vmatch",
+                  "unit": "m/s",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DASP8",
+          "type": "numeric",
+          "vars": {
+            "N1": {
+              "pick": [
+                800,
+                900,
+                1000,
+                1200
+              ]
+            },
+            "N2": {
+              "pick": [
+                1050,
+                1100,
+                1300,
+                1450,
+                1500
+              ]
+            },
+            "Q1": {
+              "min": 2.5,
+              "max": 8.0,
+              "step": 0.5
+            },
+            "dp1": {
+              "min": 400,
+              "max": 900,
+              "step": 50
+            },
+            "P1": {
+              "min": 2.0,
+              "max": 8.0,
+              "step": 0.4
+            },
+            "rho2": {
+              "pick": [
+                0.85,
+                0.9,
+                0.95,
+                1.0,
+                1.05
+              ]
+            }
+          },
+          "calc": {
+            "rho1": "1.20",
+            "r": "N2 / N1",
+            "Q2": "Q1 * r",
+            "dp2": "dp1 * r^2",
+            "P2": "P1 * r^3",
+            "dprho": "dp1 * (rho2 / rho1)",
+            "Prho": "P1 * (rho2 / rho1)"
+          },
+          "ensure": [
+            "r >= 1.12",
+            "r <= 1.50"
+          ],
+          "stem": "A fan at {{N1}} rpm delivers {{Q1:1}} $\\text{m}^3/\\text{s}$ of air ($\\rho_1 = 1.20\\text{ kg/m}^3$) at a pressure rise of {{dp1}} Pa and requires {{P1:1}} kW of shaft power.",
+          "parts": [
+            {
+              "ask": "Find the flow rate $Q_2$ ($\\text{m}^3/\\text{s}$), pressure rise $\\Delta p_2$ (Pa), and power $P_2$ (kW) when speed increases to {{N2}} rpm at the same air density.",
+              "hint": "With $r = N_2/N_1$: $Q \\propto r$, $\\Delta p \\propto r^2$, and $P \\propto r^3$.",
+              "work": "$r = {{N2}}/{{N1}} = {{r:4}}$; $Q_2 = {{Q1:1}}({{r:4}}) = {{Q2:2}}\\text{ m}^3/\\text{s}$; $\\Delta p_2 = {{dp1}}({{r:4}})^2 = {{dp2:0}}\\text{ Pa}$; $P_2 = {{P1:1}}({{r:4}})^3 = {{P2:2}}\\text{ kW}$",
+              "answers": [
+                {
+                  "label": "Q_2",
+                  "value": "Q2",
+                  "unit": "m^3/s",
+                  "dp": 2
+                },
+                {
+                  "label": "dp_2",
+                  "value": "dp2",
+                  "unit": "Pa",
+                  "dp": 0
+                },
+                {
+                  "label": "P_2",
+                  "value": "P2",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "At the original speed of {{N1}} rpm, if the air density drops to {{rho2:2}} $\\text{kg/m}^3$, find the new pressure rise $\\Delta p_{\\rho}$ (Pa) and shaft power $P_{\\rho}$ (kW).",
+              "hint": "At constant speed and fan size, volume flow $Q$ is unchanged while $\\Delta p$ and $P$ scale directly with $\\rho_2/\\rho_1$.",
+              "work": "$\\Delta p_{\\rho} = {{dp1}}({{rho2:2}}/1.20) = {{dprho:0}}\\text{ Pa}$; $P_{\\rho} = {{P1:1}}({{rho2:2}}/1.20) = {{Prho:2}}\\text{ kW}$",
+              "answers": [
+                {
+                  "label": "dp_rho",
+                  "value": "dprho",
+                  "unit": "Pa",
+                  "dp": 0
+                },
+                {
+                  "label": "P_rho",
+                  "value": "Prho",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "DAST1",
+          "type": "recall",
+          "ask": "Dimensional homogeneity",
+          "reveal": "The principle that every additive term in a physically complete equation must have the same dimensions, making the equation valid in any consistent system of units."
+        },
+        {
+          "id": "DAST2",
+          "type": "recall",
+          "ask": "Primary dimensions (in fluid mechanics)",
+          "reveal": "The fundamental physical dimensions from which all other fluid quantities are built: mass (M), length (L), time (T), and temperature ($\\Theta$) when heat transfer enters."
+        },
+        {
+          "id": "DAST3",
+          "type": "recall",
+          "ask": "Repeating variables",
+          "reveal": "The $j$ variables chosen in the Buckingham Pi method (commonly one geometric like $D$, one kinematic like $V$, and one mass-based like $\\rho$) that combine with each remaining variable to form dimensionless $\\Pi$ groups."
+        },
+        {
+          "id": "DAST4",
+          "type": "recall",
+          "ask": "Geometric similarity",
+          "reveal": "The condition in which a model is an exact scaled copy of the prototype: every length ratio $L_r = L_p/L_m$ is identical, all angles match, and relative roughness $\\varepsilon/L$ is equal."
+        },
+        {
+          "id": "DAST5",
+          "type": "recall",
+          "ask": "Kinematic similarity",
+          "reveal": "The condition in which flow patterns are geometrically similar: the velocity ratio $V_r = V_p/V_m$ is constant and velocity directions match at all homologous points, giving similar streamlines and time scale $T_r = L_r/V_r$."
+        },
+        {
+          "id": "DAST6",
+          "type": "recall",
+          "ask": "Dynamic similarity",
+          "reveal": "The condition in which the ratios of all relevant forces (inertia, viscous, gravity, pressure, surface tension) are equal at homologous points, making the force ratio $F_r = F_p/F_m$ constant. It requires both geometric and kinematic similarity."
+        },
+        {
+          "id": "DAST7",
+          "type": "recall",
+          "ask": "Homologous points",
+          "reveal": "Corresponding spatial locations in a model and its geometrically similar prototype (at the same scaled coordinates) where velocities and forces are compared."
+        },
+        {
+          "id": "DAST8",
+          "type": "recall",
+          "ask": "Incomplete (partial) similarity",
+          "reveal": "A model test in which not all governing dimensionless groups can be matched at once; the test matches the dominant group and handles the secondary group by correction, Reynolds independence, or model distortion."
+        },
+        {
+          "id": "DAST9",
+          "type": "recall",
+          "ask": "Distorted hydraulic model",
+          "reveal": "An open-channel or river Froude model whose vertical length scale is exaggerated relative to its horizontal scale to keep water depth large enough to avoid laminar flow and surface-tension errors, with roughness adjusted to match energy loss."
+        },
+        {
+          "id": "DAST10",
+          "type": "recall",
+          "ask": "Specific speed ($N_s$)",
+          "reveal": "A shape parameter obtained by eliminating impeller diameter $D$ between flow coefficient $C_Q$ and head coefficient $C_H$; low $N_s$ indicates a radial (centrifugal) pump, while high $N_s$ indicates mixed or axial flow."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "DASC1",
+          "type": "recall",
+          "ask": "Why does Manning's equation use a constant of 1 in SI units but 1.486 in US customary units?",
+          "reveal": "Manning's equation is an empirical formula that is not dimensionally homogeneous: Manning's $n$ carries dimensions $T L^{-1/3}$, so converting from $\\text{s/m}^{1/3}$ to $\\text{s/ft}^{1/3}$ introduces the unit conversion factor $(1/0.3048)^{1/3} = 1.486$."
+        },
+        {
+          "id": "DASC2",
+          "type": "recall",
+          "ask": "What three rules must a valid set of $j$ repeating variables satisfy in the Buckingham Pi method?",
+          "reveal": "(1) Together they must contain all $j$ primary dimensions, (2) no combination of them can form a dimensionless group on its own, and (3) they must not include the dependent variable."
+        },
+        {
+          "id": "DASC3",
+          "type": "recall",
+          "ask": "Which dimensionless group governs each case: (a) a spillway or surface ship, (b) a submerged submarine or closed pipe, (c) a spray droplet, and (d) a supersonic aircraft?",
+          "reveal": "(a) Froude number ($Fr$, free-surface gravity), (b) Reynolds number ($Re$, viscous shear with no free surface), (c) Weber number ($We$, surface tension), and (d) Mach number ($Ma$, compressibility)."
+        },
+        {
+          "id": "DASC4",
+          "type": "recall",
+          "ask": "When a small scale model is tested in the same fluid at equal Reynolds number, what happens to the required model speed and the prototype-to-model force ratio?",
+          "reveal": "The required model speed rises by the scale factor ($V_m = V_p L_r$), and the prototype force equals the model force ($F_r = \\rho_r L_r^2 V_r^2 = 1 \\cdot L_r^2 (1/L_r)^2 = 1$)."
+        },
+        {
+          "id": "DASC5",
+          "type": "recall",
+          "ask": "Why can a single ship model in water not satisfy both Froude and Reynolds similarity at once, and how does Froude's method solve this?",
+          "reveal": "Matching both requires $\\nu_r = L_r^{3/2}$, which no practical fluid provides. Froude's method runs the model at equal $Fr$, subtracts the calculated flat-plate friction $C_{Fm}(Re_m)$ to isolate residual resistance $C_R(Fr)$, keeps $C_R$ unchanged for the ship, and adds $C_{Fp}(Re_p)$."
+        },
+        {
+          "id": "DASC6",
+          "type": "recall",
+          "ask": "Why can compressibility effects be ignored for gas flows below $Ma = 0.3$?",
+          "reveal": "From the isentropic stagnation density ratio $\\rho_0/\\rho = (1 + \\tfrac{k-1}{2}Ma^2)^{1/(k-1)}$, the density change at $Ma = 0.3$ is only about 4.6% (less than 5%), so incompressible equations like Bernoulli remain accurate."
+        },
+        {
+          "id": "DASC7",
+          "type": "recall",
+          "ask": "When is incomplete similarity harmless (Reynolds-number independence)? Give two examples.",
+          "reveal": "It is harmless when the dimensionless coefficient does not vary with the unmatched group. Examples: sphere/bluff-body drag in the Newton range ($10^3 \\lesssim Re \\lesssim 2 \\times 10^5$, where $C_D \\approx 0.4$ to $0.5$ is nearly constant) and fully rough pipe flow where $f = f(\\varepsilon/D)$ only."
+        },
+        {
+          "id": "DASC8",
+          "type": "recall",
+          "ask": "How does the impeller trimming shop rule differ from strict geometric similarity for a pump, and what happens to fan volume flow when air density drops at constant speed?",
+          "reveal": "Trimming scales $Q \\propto D$, $H \\propto D^2$, and $P \\propto D^3$ (versus $Q \\propto D^3$ and $P \\propto D^5$ for a strictly similar smaller pump). For a fan at constant speed and size, volume flow $Q$ stays unchanged when density drops, while pressure rise $\\Delta p$ and power $P$ drop proportionally to $\\rho$."
+        }
+      ]
+    }
+  ]
+}

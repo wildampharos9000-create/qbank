@@ -1,0 +1,974 @@
+{
+  "id": "emgmt-managing-engineering-operations-and",
+  "title": "Managing Engineering Operations and Innovation",
+  "lesson": "Managing Engineering Operations and Innovation",
+  "subject": "Engineering Management",
+  "reviewer": "Managing Engineering Operations and Innovation - Reviewer",
+  "solvingGuide": "## Spot it\n- Output/input across two periods, design vs. effective capacity, or assembly task times with required output.\n- Annual demand, ordering/setup cost, holding cost (or percent), price breaks, production rate, or lead-time demand variability.\n- Subgroup means/ranges, spec limits (USL/LSL), defect counts, failure rates, series/parallel reliability blocks, OEE logs, or RA 8293 IP terms.\n\n## 3-Minute Steps\n1. Put demand, holding cost, and time on one common base (convert monthly demand to annual; set $H = i c$ if given as a percent).\n2. For EOQ/EPQ: $Q^* = \\sqrt{2DS/H}$, $Q_p^* = \\sqrt{2DS/[H(1 - d/p)]}$; for quantity discounts compare total cost including purchase cost $Dc$.\n3. For ROP: $dL + z\\sigma_L$ with $\\sigma_L = \\sigma_d\\sqrt{L}$ (or $\\sqrt{L\\sigma_d^2 + d^2\\sigma_{LT}^2}$ when lead time varies).\n4. For SPC and capability: read the $R$ chart first, compute $\\bar{\\bar{x}} \\pm A_2\\bar{R}$ and $\\hat{\\sigma} = \\bar{R}/d_2$, then $C_p = (USL - LSL)/(6\\sigma)$ and $C_{pk} = \\min(C_{pu}, C_{pl})$.\n5. For reliability and OEE: collapse parallel groups $1 - \\prod(1 - R_i)$ before multiplying series stages; compute $\\text{OEE} = A \\times P \\times Q$ and $A = \\text{MTBF}/(\\text{MTBF} + \\text{MTTR})$.\n\n## Traps\n- Efficiency uses effective capacity; utilization uses design capacity.\n- Safety stock scales with $\\sqrt{L}$, not $L$.\n- Control limits come from process data; specification limits come from the customer, and $C_{pk} \\le C_p$.\n- At $t = \\text{MTBF}$, exponential reliability is $0.368$ (63.2% failed, not 50%).\n- Under RA 8293, a patent needs inventive step (20 y, non-renewable), a utility model does not (7 y, non-renewable), and only trademarks renew indefinitely.\n\n## Sanity check\n- At EOQ, annual ordering cost equals annual holding cost, and $Q_p^* > Q^*$.\n- Series reliability is below the weakest part; parallel reliability is above the best part.\n- OEE is smaller than the lowest of $A$, $P$, and $Q$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "EOI1F1",
+          "type": "recall",
+          "ask": "Partial productivity, multifactor productivity, and productivity growth",
+          "reveal": "$$P = \\frac{\\text{output}}{\\text{input}}, \\quad P_{\\text{MF}} = \\frac{\\text{output value}}{\\text{total input cost}}, \\quad \\text{Growth} = \\frac{P_2 - P_1}{P_1}$$ Use constant prices when comparing periods."
+        },
+        {
+          "id": "EOI1F2",
+          "type": "recall",
+          "ask": "Capacity utilization and capacity efficiency",
+          "reveal": "$$\\text{Utilization} = \\frac{\\text{actual output}}{\\text{design capacity}}, \\quad \\text{Efficiency} = \\frac{\\text{actual output}}{\\text{effective capacity}}$$ Efficiency is greater than or equal to utilization when effective capacity is at most design capacity."
+        },
+        {
+          "id": "EOI1F3",
+          "type": "recall",
+          "ask": "Assembly line balancing: cycle time, minimum stations, and line efficiency",
+          "reveal": "$$CT = \\frac{\\text{available time}}{\\text{demand}}, \\quad N_{\\min} = \\left\\lceil \\frac{\\sum t}{CT} \\right\\rceil, \\quad \\text{Efficiency} = \\frac{\\sum t}{N \\, CT}$$ where $N$ is the actual number of workstations."
+        },
+        {
+          "id": "EOI1F4",
+          "type": "recall",
+          "ask": "Cost-volume crossover quantity between two facility sites $i$ and $j$",
+          "reveal": "$$Q^* = \\frac{F_j - F_i}{v_i - v_j}$$ from equating $TC = F + vQ$, with $F$ fixed cost (PHP) and $v$ variable cost per unit (PHP/unit)."
+        },
+        {
+          "id": "EOI1F5",
+          "type": "recall",
+          "ask": "Economic Order Quantity ($Q^*$), optimal annual ordering plus holding cost ($TC^*$), and cost ratio at $kQ^*$",
+          "reveal": "$$Q^* = \\sqrt{\\frac{2DS}{H}}, \\quad TC^* = \\sqrt{2DSH}, \\quad \\frac{TC(kQ^*)}{TC^*} = \\frac{1}{2}\\left(k + \\frac{1}{k}\\right)$$ with annual demand $D$, ordering cost $S$, and annual holding cost $H = ic$."
+        },
+        {
+          "id": "EOI1F6",
+          "type": "recall",
+          "ask": "Economic Production Quantity ($Q_p^*$), maximum inventory ($I_{\\max}$), and optimal annual cost ($TC$)",
+          "reveal": "$$Q_p^* = \\sqrt{\\frac{2DS}{H(1 - d/p)}}, \\quad I_{\\max} = Q_p^*\\left(1 - \\frac{d}{p}\\right), \\quad TC = \\sqrt{2DSH(1 - d/p)}$$ where $d$ is daily usage rate and $p$ is daily production rate ($p > d$)."
+        },
+        {
+          "id": "EOI1F7",
+          "type": "recall",
+          "ask": "Reorder point (ROP) and safety stock ($SS$) for constant and variable lead time",
+          "reveal": "$$\\text{ROP} = dL + SS, \\quad SS = z\\sigma_L$$ where $\\sigma_L = \\sigma_d\\sqrt{L}$ for constant lead time $L$, and $\\sigma_L = \\sqrt{L\\sigma_d^2 + d^2\\sigma_{LT}^2}$ when both demand and lead time vary."
+        },
+        {
+          "id": "EOI1F8",
+          "type": "recall",
+          "ask": "Kanban container count ($k$) and takt time",
+          "reveal": "$$k = \\frac{DL(1 + \\alpha)}{C} \\text{ (rounded up)}, \\quad \\text{Takt time} = \\frac{\\text{available time}}{\\text{demand}}$$ where $D$ is usage rate, $L$ is replenishment time, $\\alpha$ is the safety factor, and $C$ is container capacity."
+        },
+        {
+          "id": "EOI1F9",
+          "type": "recall",
+          "ask": "$\\bar{x}$ and $R$ control-chart limits and process standard deviation estimate $\\hat{\\sigma}$",
+          "reveal": "$$\\bar{x}\\text{: } \\bar{\\bar{x}} \\pm A_2\\bar{R}, \\quad R\\text{: } UCL_R = D_4\\bar{R}, \\ LCL_R = D_3\\bar{R}, \\quad \\hat{\\sigma} = \\frac{\\bar{R}}{d_2}$$ For $p$ charts: $\\bar{p} \\pm 3\\sqrt{\\bar{p}(1 - \\bar{p})/n}$ (floor negative LCL at 0)."
+        },
+        {
+          "id": "EOI1F10",
+          "type": "recall",
+          "ask": "Process capability indices $C_p$ and $C_{pk}$, plus DPMO and RTY",
+          "reveal": "$$C_p = \\frac{USL - LSL}{6\\sigma}, \\quad C_{pk} = \\min\\left(\\frac{USL - \\mu}{3\\sigma}, \\frac{\\mu - LSL}{3\\sigma}\\right)$$ $$\\text{DPMO} = \\frac{\\text{defects}}{\\text{units} \\times \\text{opportunities}} \\times 10^6, \\quad RTY = \\prod y_i$$"
+        },
+        {
+          "id": "EOI1F11",
+          "type": "recall",
+          "ask": "Exponential reliability $R(t)$, MTBF, Weibull $R(t)$, and series, parallel, 2-out-of-3, and standby system reliability",
+          "reveal": "$$R(t) = e^{-\\lambda t}, \\quad \\text{MTBF} = \\frac{1}{\\lambda}, \\quad R_{\\text{Weibull}}(t) = \\exp\\left[-\\left(\\frac{t}{\\eta}\\right)^\\beta\\right]$$ Series: $R_s = \\prod R_i$; parallel: $R_p = 1 - \\prod(1 - R_i)$; 2-of-3: $3R^2 - 2R^3$; standby pair: $e^{-\\lambda t}(1 + \\lambda t)$."
+        },
+        {
+          "id": "EOI1F12",
+          "type": "recall",
+          "ask": "Availability ($A$), Overall Equipment Effectiveness (OEE), and Expected Commercial Value (ECV)",
+          "reveal": "$$A = \\frac{\\text{MTBF}}{\\text{MTBF} + \\text{MTTR}}, \\quad \\text{OEE} = A \\times P \\times Q, \\quad \\text{ECV} = [(PV \\cdot P_c - C)P_t] - D$$ where $P_t$ is technical success probability, $P_c$ is commercial success probability, $C$ is launch cost, and $D$ is development cost."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "EOI1P1",
+          "type": "numeric",
+          "vars": {
+            "u1": {
+              "min": 6000,
+              "max": 12000,
+              "step": 400
+            },
+            "h1": {
+              "min": 1500,
+              "max": 3000,
+              "step": 100
+            },
+            "wage": {
+              "pick": [
+                150,
+                160,
+                180,
+                200,
+                220
+              ]
+            },
+            "price": {
+              "pick": [
+                80,
+                90,
+                95,
+                100,
+                110,
+                120
+              ]
+            },
+            "mat1_k": {
+              "min": 180,
+              "max": 360,
+              "step": 12
+            },
+            "ovh1_k": {
+              "min": 60,
+              "max": 140,
+              "step": 8
+            },
+            "du_pct": {
+              "min": 4,
+              "max": 18,
+              "step": 1
+            },
+            "dh_pct": {
+              "min": -4,
+              "max": 12,
+              "step": 1
+            },
+            "dmat_pct": {
+              "min": 4,
+              "max": 16,
+              "step": 1
+            },
+            "dovh_pct": {
+              "min": 2,
+              "max": 15,
+              "step": 1
+            }
+          },
+          "calc": {
+            "mat1": "mat1_k * 1000",
+            "ovh1": "ovh1_k * 1000",
+            "u2": "round(u1 * (1 + du_pct / 100), 0)",
+            "h2": "round(h1 * (1 + dh_pct / 100), 0)",
+            "mat2": "round(mat1 * (1 + dmat_pct / 100), 0)",
+            "ovh2": "round(ovh1 * (1 + dovh_pct / 100), 0)",
+            "out1": "u1 * price",
+            "in1": "h1 * wage + mat1 + ovh1",
+            "out2": "u2 * price",
+            "in2": "h2 * wage + mat2 + ovh2",
+            "Plab1": "u1 / h1",
+            "Plab2": "u2 / h2",
+            "Pmf1": "out1 / in1",
+            "Pmf2": "out2 / in2",
+            "g_lab": "((Plab2 - Plab1) / Plab1) * 100",
+            "g_mf": "((Pmf2 - Pmf1) / Pmf1) * 100"
+          },
+          "ensure": [
+            "Plab1 > 1.5",
+            "Plab1 < 10",
+            "Pmf1 > 0.7",
+            "Pmf1 < 2.5",
+            "abs(g_lab) > 0.5",
+            "abs(g_mf) > 0.3"
+          ],
+          "stem": "A plant sells a machined part at PHP {{price}} per unit in both months. In Month 1, it makes {{u1}} units using {{h1}} labor-hours at PHP {{wage}}/h, materials of PHP {{mat1}}, and energy/overhead of PHP {{ovh1}}. In Month 2, it makes {{u2}} units using {{h2}} labor-hours at the same wage, materials of PHP {{mat2}}, and energy/overhead of PHP {{ovh2}}.",
+          "parts": [
+            {
+              "ask": "Find the growth in labor productivity in percent (use a minus sign if it decreased).",
+              "hint": "$P_{\\text{lab}} = \\text{units}/\\text{labor-hours}$ and growth $= (P_2 - P_1)/P_1 \\times 100\\%$.",
+              "work": "$P_{\\text{lab},1} = {{u1}}/{{h1}} = {{Plab1:4}}$ units/h, $P_{\\text{lab},2} = {{u2}}/{{h2}} = {{Plab2:4}}$ units/h. Growth $= ({{Plab2:4}} - {{Plab1:4}})/{{Plab1:4}} \\times 100\\% = {{g_lab:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "Labor growth",
+                  "value": "g_lab",
+                  "unit": "%",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the growth in multifactor productivity in percent (use constant prices).",
+              "hint": "$P_{\\text{MF}} = (\\text{units} \\times \\text{price})/(\\text{labor} + \\text{materials} + \\text{overhead})$.",
+              "work": "Month 1: $P_{\\text{MF},1} = {{out1}}/{{in1}} = {{Pmf1:4}}$. Month 2: $P_{\\text{MF},2} = {{out2}}/{{in2}} = {{Pmf2:4}}$. Growth $= ({{Pmf2:4}} - {{Pmf1:4}})/{{Pmf1:4}} \\times 100\\% = {{g_mf:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "Multifactor growth",
+                  "value": "g_mf",
+                  "unit": "%",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EOI1P2",
+          "type": "numeric",
+          "vars": {
+            "D": {
+              "min": 4000,
+              "max": 24000,
+              "step": 1000
+            },
+            "c": {
+              "min": 20,
+              "max": 120,
+              "step": 5
+            },
+            "S": {
+              "min": 200,
+              "max": 1200,
+              "step": 50
+            },
+            "i_pct": {
+              "pick": [
+                15,
+                18,
+                20,
+                22,
+                25
+              ]
+            }
+          },
+          "calc": {
+            "H": "(i_pct / 100) * c",
+            "Qstar": "sqrt(2 * D * S / H)",
+            "N": "D / Qstar",
+            "TCstar": "sqrt(2 * D * S * H)"
+          },
+          "ensure": [
+            "Qstar > 100",
+            "Qstar < 10000",
+            "N > 2",
+            "N < 40"
+          ],
+          "stem": "A factory uses {{D}} units per year of a bearing costing PHP {{c}} each. Placing an order costs PHP {{S}}, and annual holding cost is {{i_pct}}% of unit cost.",
+          "parts": [
+            {
+              "ask": "Find the economic order quantity $Q^*$ in units.",
+              "hint": "Compute $H = i c$, then $Q^* = \\sqrt{2DS/H}$.",
+              "work": "$H = ({{i_pct}}/100)({{c}}) = \\text{PHP } {{H:2}}$/unit-yr. $Q^* = \\sqrt{2({{D}})({{S}})/{{H:2}}} = {{Qstar:1}}$ units.",
+              "answers": [
+                {
+                  "label": "Q*",
+                  "value": "Qstar",
+                  "unit": "units",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the number of orders per year $N$ and the minimum annual ordering plus holding cost $TC^*$ in PHP.",
+              "hint": "$N = D/Q^*$ and $TC^* = \\sqrt{2DSH}$.",
+              "work": "$N = {{D}}/{{Qstar:1}} = {{N:2}}$ orders/yr; $TC^* = \\sqrt{2({{D}})({{S}})({{H:2}})} = \\text{PHP } {{TCstar:2}}$.",
+              "answers": [
+                {
+                  "label": "N",
+                  "value": "N",
+                  "unit": "orders/yr",
+                  "dp": 2
+                },
+                {
+                  "label": "TC*",
+                  "value": "TCstar",
+                  "unit": "PHP",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EOI1P3",
+          "type": "numeric",
+          "vars": {
+            "D": {
+              "min": 10000,
+              "max": 30000,
+              "step": 1000
+            },
+            "days": {
+              "pick": [
+                240,
+                250,
+                260,
+                300
+              ]
+            },
+            "p": {
+              "min": 180,
+              "max": 450,
+              "step": 20
+            },
+            "S": {
+              "min": 600,
+              "max": 2000,
+              "step": 100
+            },
+            "H": {
+              "min": 5,
+              "max": 16,
+              "step": 1
+            }
+          },
+          "calc": {
+            "d": "D / days",
+            "factor": "1 - d / p",
+            "Qp": "sqrt(2 * D * S / (H * factor))",
+            "Imax": "Qp * factor",
+            "TCp": "sqrt(2 * D * S * H * factor)"
+          },
+          "ensure": [
+            "d / p > 0.12",
+            "d / p < 0.75",
+            "Qp > 400",
+            "Qp < 12000"
+          ],
+          "stem": "A machine shop manufactures a bracket in-house with annual demand of {{D}} units over {{days}} working days per year. The machine produces at {{p}} units per day. Setup cost is PHP {{S}} per run and holding cost is PHP {{H}} per unit-year.",
+          "parts": [
+            {
+              "ask": "Find the economic production lot size $Q_p^*$ in units.",
+              "hint": "Find $d = D/\\text{days}$, then $Q_p^* = \\sqrt{2DS/[H(1 - d/p)]}$.",
+              "work": "$d = {{D}}/{{days}} = {{d:2}}$ units/day, $1 - d/p = {{factor:4}}$. $Q_p^* = \\sqrt{2({{D}})({{S}})/[{{H}}({{factor:4}})]} = {{Qp:1}}$ units.",
+              "answers": [
+                {
+                  "label": "Qp*",
+                  "value": "Qp",
+                  "unit": "units",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the maximum inventory level $I_{\\max}$ (units) and the minimum annual setup plus holding cost $TC$ (PHP).",
+              "hint": "$I_{\\max} = Q_p^*(1 - d/p)$ and $TC = \\sqrt{2DSH(1 - d/p)}$.",
+              "work": "$I_{\\max} = {{Qp:1}}({{factor:4}}) = {{Imax:1}}$ units; $TC = \\sqrt{2({{D}})({{S}})({{H}})({{factor:4}})} = \\text{PHP } {{TCp:2}}$.",
+              "answers": [
+                {
+                  "label": "Imax",
+                  "value": "Imax",
+                  "unit": "units",
+                  "dp": 1
+                },
+                {
+                  "label": "TC",
+                  "value": "TCp",
+                  "unit": "PHP",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EOI1P4",
+          "type": "numeric",
+          "vars": {
+            "d": {
+              "min": 25,
+              "max": 80,
+              "step": 5
+            },
+            "sd": {
+              "min": 4,
+              "max": 14,
+              "step": 1
+            },
+            "L": {
+              "pick": [
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                12
+              ]
+            },
+            "sLT": {
+              "pick": [
+                1.0,
+                1.5,
+                2.0,
+                2.5
+              ]
+            },
+            "z": {
+              "pick": [
+                1.2816,
+                1.6449,
+                1.96,
+                2.3263
+              ]
+            }
+          },
+          "calc": {
+            "dL": "d * L",
+            "sigL_const": "sd * sqrt(L)",
+            "SS_const": "z * sigL_const",
+            "ROP_const": "dL + SS_const",
+            "sigL_var": "sqrt(L * sd^2 + d^2 * sLT^2)",
+            "SS_var": "z * sigL_var",
+            "ROP_var": "dL + SS_var"
+          },
+          "ensure": [
+            "SS_const > 5",
+            "ROP_var > ROP_const + 20"
+          ],
+          "stem": "Daily demand for a spare seal averages {{d}} units/day with standard deviation $\\sigma_d = {{sd}}$ units/day. Mean replenishment lead time is {{L}} days. Use service-level factor $z = {{z:4}}$.",
+          "parts": [
+            {
+              "ask": "Find the safety stock $SS$ and reorder point ROP when lead time is constant.",
+              "hint": "$\\sigma_L = \\sigma_d\\sqrt{L}$, $SS = z\\sigma_L$, and $\\text{ROP} = dL + SS$.",
+              "work": "$dL = ({{d}})({{L}}) = {{dL}}$ units; $\\sigma_L = {{sd}}\\sqrt{{{L}}} = {{sigL_const:2}}$; $SS = ({{z:4}})({{sigL_const:2}}) = {{SS_const:2}}$; $\\text{ROP} = {{dL}} + {{SS_const:2}} = {{ROP_const:2}}$ units.",
+              "answers": [
+                {
+                  "label": "SS",
+                  "value": "SS_const",
+                  "unit": "units",
+                  "dp": 1
+                },
+                {
+                  "label": "ROP (const L)",
+                  "value": "ROP_const",
+                  "unit": "units",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "If lead time also varies with $\\sigma_{LT} = {{sLT:1}}$ days, find the new reorder point ROP.",
+              "hint": "$\\sigma_L = \\sqrt{L\\sigma_d^2 + d^2\\sigma_{LT}^2}$, then $\\text{ROP} = dL + z\\sigma_L$.",
+              "work": "$\\sigma_L = \\sqrt{{{L}}({{sd}})^2 + ({{d}})^2({{sLT:1}})^2} = {{sigL_var:2}}$; $SS = ({{z:4}})({{sigL_var:2}}) = {{SS_var:2}}$; $\\text{ROP} = {{dL}} + {{SS_var:2}} = {{ROP_var:2}}$ units.",
+              "answers": [
+                {
+                  "label": "ROP (var L)",
+                  "value": "ROP_var",
+                  "unit": "units",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EOI1P5",
+          "type": "numeric",
+          "vars": {
+            "nom": {
+              "pick": [
+                20.0,
+                25.0,
+                30.0,
+                40.0,
+                50.0
+              ]
+            },
+            "tol": {
+              "pick": [
+                0.06,
+                0.08,
+                0.1,
+                0.12
+              ]
+            },
+            "shift": {
+              "min": -0.025,
+              "max": 0.025,
+              "step": 0.005
+            },
+            "Rbar": {
+              "min": 0.032,
+              "max": 0.068,
+              "step": 0.004
+            }
+          },
+          "calc": {
+            "A2": "0.577",
+            "d2": "2.326",
+            "xbarbar": "nom + shift",
+            "UCLx": "xbarbar + A2 * Rbar",
+            "LCLx": "xbarbar - A2 * Rbar",
+            "sigma": "Rbar / d2",
+            "USL": "nom + tol",
+            "LSL": "nom - tol",
+            "Cp": "(USL - LSL) / (6 * sigma)",
+            "Cpu": "(USL - xbarbar) / (3 * sigma)",
+            "Cpl": "(xbarbar - LSL) / (3 * sigma)",
+            "Cpk": "min(Cpu, Cpl)"
+          },
+          "ensure": [
+            "abs(shift) >= 0.005",
+            "Cp > 0.7",
+            "Cp < 3.0",
+            "Cpk > 0.3",
+            "Cpk < Cp - 0.05"
+          ],
+          "stem": "A shaft journal specified at ${{nom:2}} \\pm {{tol:2}}$ mm is monitored using subgroups of size $n = 5$ ($A_2 = 0.577$, $d_2 = 2.326$). A stable process gives grand mean $\\bar{\\bar{x}} = {{xbarbar:3}}$ mm and mean range $\\bar{R} = {{Rbar:4}}$ mm.",
+          "parts": [
+            {
+              "ask": "Find the $\\bar{x}$ chart upper and lower control limits in mm.",
+              "hint": "$UCL_{\\bar{x}} = \\bar{\\bar{x}} + A_2\\bar{R}$ and $LCL_{\\bar{x}} = \\bar{\\bar{x}} - A_2\\bar{R}$.",
+              "work": "$UCL_{\\bar{x}} = {{xbarbar:3}} + 0.577({{Rbar:4}}) = {{UCLx:4}}$ mm; $LCL_{\\bar{x}} = {{xbarbar:3}} - 0.577({{Rbar:4}}) = {{LCLx:4}}$ mm.",
+              "answers": [
+                {
+                  "label": "UCL_xbar",
+                  "value": "UCLx",
+                  "unit": "mm",
+                  "dp": 4
+                },
+                {
+                  "label": "LCL_xbar",
+                  "value": "LCLx",
+                  "unit": "mm",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Using $\\hat{\\sigma} = \\bar{R}/d_2$, find the process capability indices $C_p$ and $C_{pk}$.",
+              "hint": "$C_p = (USL - LSL)/(6\\hat{\\sigma})$ and $C_{pk} = \\min[(USL - \\mu)/(3\\hat{\\sigma}), (\\mu - LSL)/(3\\hat{\\sigma})]$.",
+              "work": "$\\hat{\\sigma} = {{Rbar:4}}/2.326 = {{sigma:5}}$ mm. $C_p = ({{USL:2}} - {{LSL:2}})/(6 \\times {{sigma:5}}) = {{Cp:3}}$. $C_{pu} = {{Cpu:3}}$, $C_{pl} = {{Cpl:3}}$, so $C_{pk} = {{Cpk:3}}$.",
+              "answers": [
+                {
+                  "label": "Cp",
+                  "value": "Cp",
+                  "unit": "",
+                  "dp": 2
+                },
+                {
+                  "label": "Cpk",
+                  "value": "Cpk",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EOI1P6",
+          "type": "numeric",
+          "vars": {
+            "lam_e4": {
+              "min": 1.0,
+              "max": 6.0,
+              "step": 0.5
+            },
+            "t": {
+              "pick": [
+                500,
+                800,
+                1000,
+                1200,
+                1500,
+                2000
+              ]
+            },
+            "RA": {
+              "min": 0.92,
+              "max": 0.99,
+              "step": 0.01
+            },
+            "RB": {
+              "min": 0.82,
+              "max": 0.94,
+              "step": 0.02
+            },
+            "RC": {
+              "min": 0.8,
+              "max": 0.92,
+              "step": 0.02
+            },
+            "RD": {
+              "min": 0.9,
+              "max": 0.98,
+              "step": 0.01
+            }
+          },
+          "calc": {
+            "lam": "lam_e4 / 10000",
+            "MTBF": "1 / lam",
+            "Rt": "exp(-lam * t)",
+            "RBC": "1 - (1 - RB) * (1 - RC)",
+            "Rsys": "RA * RBC * RD"
+          },
+          "ensure": [
+            "Rt > 0.30",
+            "Rt < 0.96",
+            "Rsys > 0.70",
+            "Rsys < 0.98"
+          ],
+          "stem": "(a) A centrifugal pump has a constant failure rate $\\lambda = {{lam:5}}$ per hour. (b) A separate pumping skid consists of subsystem A ($R_A = {{RA:2}}$) in series with a parallel pair B ($R_B = {{RB:2}}$) and C ($R_C = {{RC:2}}$), followed in series by subsystem D ($R_D = {{RD:2}}$).",
+          "parts": [
+            {
+              "ask": "For the pump in (a), find the MTBF (hours) and reliability $R({{t}})$ at $t = {{t}}$ h.",
+              "hint": "$\\text{MTBF} = 1/\\lambda$ and $R(t) = e^{-\\lambda t}$.",
+              "work": "$\\text{MTBF} = 1/{{lam:5}} = {{MTBF:1}}$ h; $R({{t}}) = e^{-({{lam:5}})({{t}})} = {{Rt:4}}$.",
+              "answers": [
+                {
+                  "label": "MTBF",
+                  "value": "MTBF",
+                  "unit": "h",
+                  "dp": 1
+                },
+                {
+                  "label": "R(t)",
+                  "value": "Rt",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "For the mixed system in (b), find the overall system reliability $R_{\\text{sys}}$.",
+              "hint": "Collapse the parallel pair first: $R_{BC} = 1 - (1 - R_B)(1 - R_C)$, then multiply $R_A R_{BC} R_D$.",
+              "work": "$R_{BC} = 1 - (1 - {{RB:2}})(1 - {{RC:2}}) = {{RBC:4}}$; $R_{\\text{sys}} = ({{RA:2}})({{RBC:4}})({{RD:2}}) = {{Rsys:4}}$.",
+              "answers": [
+                {
+                  "label": "R_sys",
+                  "value": "Rsys",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EOI1P7",
+          "type": "numeric",
+          "vars": {
+            "Tplan": {
+              "pick": [
+                450,
+                480,
+                500,
+                540,
+                600
+              ]
+            },
+            "Tdown": {
+              "min": 30,
+              "max": 90,
+              "step": 10
+            },
+            "tideal": {
+              "pick": [
+                0.4,
+                0.5,
+                0.6,
+                0.75,
+                0.8
+              ]
+            },
+            "perf_pct": {
+              "min": 76,
+              "max": 94,
+              "step": 2
+            },
+            "qual_pct": {
+              "min": 90,
+              "max": 98,
+              "step": 1
+            },
+            "MTBF": {
+              "min": 250,
+              "max": 800,
+              "step": 50
+            },
+            "MTTR": {
+              "min": 4,
+              "max": 16,
+              "step": 2
+            }
+          },
+          "calc": {
+            "Top": "Tplan - Tdown",
+            "Ntot": "round((Top / tideal) * (perf_pct / 100), 0)",
+            "Ngood": "round(Ntot * (qual_pct / 100), 0)",
+            "A_oee": "Top / Tplan",
+            "P_oee": "(tideal * Ntot) / Top",
+            "Q_oee": "Ngood / Ntot",
+            "OEE_pct": "A_oee * P_oee * Q_oee * 100",
+            "Avail": "MTBF / (MTBF + MTTR)",
+            "down_yr": "8760 * (1 - Avail)"
+          },
+          "ensure": [
+            "OEE_pct > 50",
+            "OEE_pct < 90",
+            "P_oee <= 0.99",
+            "Q_oee <= 0.995"
+          ],
+          "stem": "(a) A CNC cell has planned production time of {{Tplan}} min, unplanned downtime of {{Tdown}} min, ideal cycle time of {{tideal:2}} min/unit, total output of {{Ntot}} units, and {{Ngood}} good units. (b) Another machine has $\\text{MTBF} = {{MTBF}}$ h and $\\text{MTTR} = {{MTTR}}$ h over an 8,760 h year.",
+          "parts": [
+            {
+              "ask": "Find the Overall Equipment Effectiveness (OEE) of the CNC cell in percent.",
+              "hint": "$A = (T_{\\text{plan}} - T_{\\text{down}})/T_{\\text{plan}}$, $P = t_{\\text{ideal}} N_{\\text{tot}}/T_{\\text{op}}$, $Q = N_{\\text{good}}/N_{\\text{tot}}$, $\\text{OEE} = A \\times P \\times Q$.",
+              "work": "$T_{\\text{op}} = {{Top}}$ min; $A = {{Top}}/{{Tplan}} = {{A_oee:4}}$; $P = ({{tideal:2}})({{Ntot}})/{{Top}} = {{P_oee:4}}$; $Q = {{Ngood}}/{{Ntot}} = {{Q_oee:4}}$; $\\text{OEE} = {{OEE_pct:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "OEE",
+                  "value": "OEE_pct",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "For the machine in (b), find its steady-state availability and expected annual downtime in hours.",
+              "hint": "$A = \\text{MTBF}/(\\text{MTBF} + \\text{MTTR})$ and annual downtime $= 8760(1 - A)$.",
+              "work": "$A = {{MTBF}}/({{MTBF}} + {{MTTR}}) = {{Avail:4}}$; downtime $= 8760(1 - {{Avail:4}}) = {{down_yr:1}}$ h/yr.",
+              "answers": [
+                {
+                  "label": "Availability",
+                  "value": "Avail",
+                  "unit": "",
+                  "dp": 4
+                },
+                {
+                  "label": "Downtime",
+                  "value": "down_yr",
+                  "unit": "h/yr",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EOI1P8",
+          "type": "numeric",
+          "vars": {
+            "Dcost": {
+              "min": 0.6,
+              "max": 2.4,
+              "step": 0.2
+            },
+            "Ccost": {
+              "min": 1.5,
+              "max": 4.5,
+              "step": 0.5
+            },
+            "PV": {
+              "min": 8.0,
+              "max": 20.0,
+              "step": 1.0
+            },
+            "Pt": {
+              "min": 0.45,
+              "max": 0.85,
+              "step": 0.05
+            },
+            "Pc": {
+              "min": 0.25,
+              "max": 0.7,
+              "step": 0.05
+            },
+            "RD_spend": {
+              "min": 40,
+              "max": 180,
+              "step": 8
+            },
+            "sales": {
+              "min": 1500,
+              "max": 5000,
+              "step": 250
+            }
+          },
+          "calc": {
+            "ECV": "((PV * Pc - Ccost) * Pt) - Dcost",
+            "RD_int": "(RD_spend / sales) * 100"
+          },
+          "ensure": [
+            "abs(ECV) > 0.2",
+            "ECV > -3.0",
+            "ECV < 12.0",
+            "RD_int > 1.0",
+            "RD_int < 10.0"
+          ],
+          "stem": "An R&D project requires development cost $D = \\text{PHP } {{Dcost:1}}$ million. If it succeeds technically ($P_t = {{Pt:2}}$), commercial launch costs $C = \\text{PHP } {{Ccost:1}}$ million. If the launch succeeds commercially ($P_c = {{Pc:2}}$), the present value of earnings is $PV = \\text{PHP } {{PV:1}}$ million. Separately, the firm spends PHP {{RD_spend}} million on R&D against annual sales of PHP {{sales}} million.",
+          "parts": [
+            {
+              "ask": "Find the Expected Commercial Value (ECV) in PHP million (include a minus sign if negative).",
+              "hint": "$\\text{ECV} = [(PV \\cdot P_c - C)P_t] - D$.",
+              "work": "$\\text{ECV} = [({{PV:1}} \\times {{Pc:2}} - {{Ccost:1}})({{Pt:2}})] - {{Dcost:1}} = \\text{PHP } {{ECV:2}}$ million.",
+              "answers": [
+                {
+                  "label": "ECV",
+                  "value": "ECV",
+                  "unit": "PHP M",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the firm's R&D intensity in percent.",
+              "hint": "$\\text{R\\&D intensity} = (\\text{R\\&D spending}/\\text{sales}) \\times 100\\%$.",
+              "work": "$\\text{R\\&D intensity} = ({{RD_spend}}/{{sales}}) \\times 100\\% = {{RD_int:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "R&D intensity",
+                  "value": "RD_int",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "EOI1T1",
+          "type": "recall",
+          "ask": "Three decision horizons of operations management",
+          "reveal": "**Strategic** (capacity, location, process, layout), **tactical** (aggregate plan, inventory policy, workforce), and **operational** (scheduling, control)."
+        },
+        {
+          "id": "EOI1T2",
+          "type": "recall",
+          "ask": "Four basic facility layouts and when each is used",
+          "reveal": "**Process** (low volume, high variety; flexible, high WIP), **product/line** (high volume, low variety; low unit cost), **cellular** (part families via group technology; short flow), and **fixed-position** (large stationary product like a ship or bridge)."
+        },
+        {
+          "id": "EOI1T3",
+          "type": "recall",
+          "ask": "Level strategy vs. chase strategy in aggregate planning",
+          "reveal": "**Level** holds output constant and uses inventory to absorb demand swings (holding cost). **Chase** matches output to demand by hiring and laying off workers (workforce-change cost)."
+        },
+        {
+          "id": "EOI1T4",
+          "type": "recall",
+          "ask": "Independent vs. dependent demand and ABC vs. VED classification",
+          "reveal": "**Independent demand** (finished goods, spares) uses EOQ/ROP; **dependent demand** (components) uses MRP. **ABC** ranks items by annual usage value ($D \\times c$; class A is ~10-20% of items, 65-80% of value); **VED** ranks spares by criticality (Vital, Essential, Desirable)."
+        },
+        {
+          "id": "EOI1T5",
+          "type": "recall",
+          "ask": "MRP inputs, low-level coding, MRP II, and ERP",
+          "reveal": "**MRP** is a push system taking the Master Production Schedule (MPS), Bill of Materials (BOM), and inventory records to output planned order releases. **Low-level coding** assigns a component its lowest BOM level so demands sum before netting. **MRP II** adds capacity and money; **ERP** integrates finance, purchasing, and sales."
+        },
+        {
+          "id": "EOI1T6",
+          "type": "recall",
+          "ask": "Seven wastes (muda) and core JIT/lean tools",
+          "reveal": "**Seven wastes:** overproduction, waiting, transportation, over-processing, inventory, motion, defects. Tools: **kanban** (pull card), **heijunka** (level schedule), **jidoka** (stop on defect), **poka-yoke** (mistake-proofing), **SMED** (fast changeover), **andon** (stop signal), **kaizen** (continuous improvement), and **5S** (sort, set in order, shine, standardize, sustain)."
+        },
+        {
+          "id": "EOI1T7",
+          "type": "recall",
+          "ask": "Signature contributions of Shewhart, Deming, Juran, Crosby, Ishikawa, Taguchi, and Shingo",
+          "reveal": "**Shewhart:** control charts (1924). **Deming:** 14 points, PDCA, variation. **Juran:** fitness for use, quality trilogy, Pareto vital few. **Crosby:** zero defects, conformance, Quality Is Free. **Ishikawa:** quality circles, fishbone diagram. **Taguchi:** quadratic loss function $L = k(y - m)^2$. **Shingo:** poka-yoke and SMED."
+        },
+        {
+          "id": "EOI1T8",
+          "type": "recall",
+          "ask": "Four categories of Cost of Quality (COQ) and conformance vs. nonconformance",
+          "reveal": "**Conformance costs:** prevention (training, planning) and appraisal (inspection, testing). **Nonconformance costs:** internal failure (scrap, rework before shipment) and external failure (warranty, returns, recalls)."
+        },
+        {
+          "id": "EOI1T9",
+          "type": "recall",
+          "ask": "Seven basic quality tools and the 6 M's of a fishbone diagram",
+          "reveal": "**Seven tools:** check sheet, histogram, Pareto chart, cause-and-effect (fishbone) diagram, scatter diagram, control chart, and flow chart (or stratification). **6 M's:** machine, method, material, man, measurement, mother nature (environment)."
+        },
+        {
+          "id": "EOI1T10",
+          "type": "recall",
+          "ask": "Six Sigma target (DPMO), DMAIC vs. DMADV, and FMEA RPN",
+          "reveal": "**Six Sigma** targets at most **3.4 DPMO** (including a $1.5\\sigma$ mean shift). **DMAIC** (define, measure, analyze, improve, control) improves existing processes; **DMADV** designs new ones. **FMEA** ranks failure modes by $RPN = \\text{Severity} \\times \\text{Occurrence} \\times \\text{Detection}$ (1 to 10 each)."
+        },
+        {
+          "id": "EOI1T11",
+          "type": "recall",
+          "ask": "Five maintenance strategies (breakdown, preventive, predictive, RCM, TPM)",
+          "reveal": "**Breakdown** runs to failure; **preventive** acts on calendar/hours for wear-out items; **predictive** monitors condition (vibration, oil, thermography); **RCM** bases tasks on failure consequence; **TPM** involves operators in routine care targeting zero breakdowns, defects, and accidents."
+        },
+        {
+          "id": "EOI1T12",
+          "type": "recall",
+          "ask": "Invention vs. innovation, Rogers' adopter shares, and RA 8293 IP terms",
+          "reveal": "**Invention** is a new idea; **innovation** is its first commercial use. **Rogers' shares:** innovators 2.5%, early adopters 13.5%, early majority 34%, late majority 34%, laggards 16%. **RA 8293 terms:** patent 20 y, utility model 7 y, industrial design 5+5+5 y (15 y max), trademark 10 y (renewable), copyright life + 50 y (applied art 25 y)."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "EOI1C1",
+          "type": "recall",
+          "ask": "If annual demand $D$ doubles in an EOQ model with $S$ and $H$ unchanged, by what factor do $Q^*$, orders per year $N$, and $TC^*$ change?",
+          "reveal": "All three increase by $\\sqrt{2}$ (about 41.4%), not by 2: $Q^* = \\sqrt{2DS/H} \\propto \\sqrt{D}$, $N = D/Q^* \\propto \\sqrt{D}$, and $TC^* = \\sqrt{2DSH} \\propto \\sqrt{D}$."
+        },
+        {
+          "id": "EOI1C2",
+          "type": "recall",
+          "ask": "At a plant's current order quantity, annual holding cost is PHP 6,000 and annual ordering cost is PHP 3,000. Is the order quantity too large or too small?",
+          "reveal": "**Too large.** At the EOQ, annual holding cost equals annual ordering cost. Because holding cost exceeds ordering cost, the firm should reduce $Q$."
+        },
+        {
+          "id": "EOI1C3",
+          "type": "recall",
+          "ask": "Why does safety stock for a 16-day constant lead time equal 4 times (not 16 times) the safety stock for a 1-day lead time?",
+          "reveal": "Independent daily demand variances add linearly, so the standard deviation grows as $\\sigma_L = \\sigma_d\\sqrt{L}$, and $\\sqrt{16} = 4$. When lead time itself varies, the $d^2\\sigma_{LT}^2$ term usually dominates."
+        },
+        {
+          "id": "EOI1C4",
+          "type": "recall",
+          "ask": "In EOQ with all-units quantity discounts, why is comparing only ordering plus holding cost wrong, and what happens if a price tier's EOQ falls below its minimum quantity?",
+          "reveal": "Because unit price $c$ changes across tiers, you must compare **total annual cost including purchase cost $Dc$**. An EOQ below its tier minimum is bumped up to that tier's minimum break quantity and evaluated."
+        },
+        {
+          "id": "EOI1C5",
+          "type": "recall",
+          "ask": "How does takt time differ from cycle time?",
+          "reveal": "**Takt time** ($\\text{available time}/\\text{demand}$) is the pace required by customer demand, while **cycle time** is the actual pace at which the process completes a unit. Cycle time must stay at or below takt time to meet demand."
+        },
+        {
+          "id": "EOI1C6",
+          "type": "recall",
+          "ask": "Every point on an $\\bar{x}$ chart lies inside the control limits, yet 12% of parts fail customer tolerances. How is this possible, and what should you check?",
+          "reveal": "**Control limits are not specification limits.** The process is statistically stable (in control) but not capable. Compute $C_p$ and $C_{pk}$: high $C_p$ with low $C_{pk}$ means the process is off-center; low $C_p$ means excessive spread."
+        },
+        {
+          "id": "EOI1C7",
+          "type": "recall",
+          "ask": "Why must you read the $R$ chart before interpreting the $\\bar{x}$ chart?",
+          "reveal": "Because the $\\bar{x}$ chart limits ($\\bar{\\bar{x}} \\pm A_2\\bar{R}$) depend on $\\bar{R}$. If process spread on the $R$ chart is out of control, the $\\bar{x}$ control limits are invalid."
+        },
+        {
+          "id": "EOI1C8",
+          "type": "recall",
+          "ask": "For an exponential failure model, what fraction of units has failed by $t = \\text{MTBF}$, and how do series and parallel system reliabilities compare to individual components?",
+          "reveal": "At $t = \\text{MTBF} = 1/\\lambda$, $R = e^{-1} = 0.368$, so **63.2% have failed** (not 50%). A **series** system is less reliable than its weakest component; a **parallel** system is more reliable than its strongest component."
+        },
+        {
+          "id": "EOI1C9",
+          "type": "recall",
+          "ask": "Does scheduled preventive replacement reduce failures for a component with a constant failure rate ($\\beta = 1$), and what is the first step in planning any PM program?",
+          "reveal": "**No.** A constant failure rate is memoryless (useful-life phase), so preventive replacement only adds cost; age replacement helps only in wear-out ($\\beta > 1$). The **first step** of a PM program is an **inventory of the equipment**."
+        },
+        {
+          "id": "EOI1C10",
+          "type": "recall",
+          "ask": "Under RA 8293, what separates a patent from a utility model, which IP right can last indefinitely, and when does copyright arise?",
+          "reveal": "A **patent** requires an **inventive step** and lasts 20 years (non-renewable), while a **utility model** needs no inventive step and lasts 7 years (non-renewable). Only a **trademark** renews indefinitely (every 10 years while in use). **Copyright** arises automatically on creation without registration."
+        }
+      ]
+    }
+  ]
+}

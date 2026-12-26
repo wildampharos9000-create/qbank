@@ -1,0 +1,716 @@
+{
+  "id": "bosh-workplace-safety-machine-guarding",
+  "title": "Workplace Safety, Machine Guarding, Lockout-Tagout (LOTO), and Confined Spaces",
+  "lesson": "Workplace Safety, Machine Guarding, Lockout-Tagout (LOTO), and Confined Spaces",
+  "subject": "Basic Occupational Safety and Health",
+  "reviewer": "Workplace Safety, Machine Guarding, Lockout-Tagout (LOTO), and Confined Spaces - Reviewer",
+  "solvingGuide": "## Spot it\n- Workroom, guardrail, lanyard/SRL fall clearance, or portable extension ladder setup.\n- Machine guarding clearances (PSME 2,100 mm envelope, grinder gaps), barrier-guard slot width, or light-curtain safety distance.\n- Electrical shock current through dry vs. wet skin, GFCI vs. breaker protection, NFPA 70E boundaries, or LOTO stored-energy bleed-down.\n- Confined-space 4-gas go/no-go order, gas vapor-density stratification, and well-mixed purge ventilation time.\n\n## 3-Minute Steps\n1. **Falls & ladders:** Sum $H_{\\text{clear,min}} = L_{\\text{lanyard}} + L_{\\text{decel}} + H_{\\text{D-ring}} + SF$ (standard 6-ft lanyard needs $5.27\\text{ m}$); for ladders use $d = H/4$, $\\theta \\approx 75.96^\\circ$, and add $0.9\\text{ m}$ ($3\\text{ ft}$) above the landing.\n2. **Machine guarding:** Convert all press/sensor times to seconds, sum $T_{\\text{total}}$, and compute $D_s = K T_{\\text{total}} + D_{pf}$ ($K = 1.6\\text{ m/s}$ ANSI; $2.0\\text{ m/s}$ ISO $\\le 500\\text{ mm}$). For barrier slots in inches, use $W_{\\max} = 0.25 + D/8$.\n3. **Electrical & LOTO:** Compute $I = V/R_{\\text{body}}$ in mA ($4\\text{-}6\\text{ mA}$ GFCI, $10\\text{-}20\\text{ mA}$ let-go, $50\\text{-}200\\text{ mA}$ fibrillation). For VFD capacitors, $\\tau = RC$, $t_{5\\tau} = 5\\tau$, $t_{\\text{safe}} = -\\tau\\ln(50/V_0)$.\n4. **Confined spaces:** Check gas readings in strict 1-2-3 order ($\\text{O}_2 \\in [19.5\\%, 23.5\\%]$, $<10\\%$ LEL or $0\\%$ for Hot Work, toxics $<$ PEL/TLV). Predict layer with $\\text{SG} = M_{\\text{gas}}/28.97$, then purge time $t = (V/Q)\\ln(C_0/C_{\\text{target}})$ or field minimum $t_{7\\text{AC}} = 7V/Q$.\n\n## Traps\n- Do not swap OSHA anchorage ($5,000\\text{ lbf} / 22.2\\text{ kN} / 2,270\\text{ kg}$) with Philippine COSH metal anchor hardware ($6,000\\text{ lb} / 2,730\\text{ kg}$), or general-industry ($1.2\\text{ m}$) vs. construction ($1.8\\text{ m}$) fall triggers.\n- Never plug millimeters directly into $W_{\\max} = 0.25 + D/8$ (inches only) and never mix ms and s in $D_s$.\n- Grinder clearances: work rest $\\le 3\\text{ mm}$ ($1/8\\text{ in.}$), tongue guard $\\le 6\\text{ mm}$ ($1/4\\text{ in.}$).\n- E-stops and PLC switches are NOT LOTO isolation; forced ventilation does NOT allow OSHA 1910.146(c)(7) reclassification.\n\n## Sanity check\n- Standard 6-ft shock-absorbing lanyard always requires $> 5\\text{ m}$ clearance; typical light-curtain $D_s$ is $250\\text{-}600\\text{ mm}$; wet skin at $230\\text{ V}$ gives lethal $200\\text{-}460\\text{ mA}$; $7$ air changes removes $99.9\\%$ of gas.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "WSF1",
+          "type": "recall",
+          "ask": "Minimum required vertical fall clearance for a Personal Fall Arrest System (PFAS)",
+          "reveal": "$$H_{\\text{clear,min}} = L_{\\text{lanyard}} + L_{\\text{decel}} + H_{\\text{D-ring}} + SF$$ with all lengths in $\\text{m}$ (or $\\text{ft}$). Typical standard values ($1.80 + 1.07 + 1.50 + 0.90$) total $5.27\\text{ m}$ ($17.5\\text{ ft}$)."
+        },
+        {
+          "id": "WSF2",
+          "type": "recall",
+          "ask": "Extra vertical drop caused by swing-fall geometry when anchored at horizontal offset $x$ on a lifeline of length $r$",
+          "reveal": "$$\\Delta y_{\\text{swing}} = r - \\sqrt{r^2 - x^2}$$ with $r$ and $x$ in $\\text{m}$."
+        },
+        {
+          "id": "WSF3",
+          "type": "recall",
+          "ask": "Portable extension ladder 4:1 setup rule: base offset $d$, inclination angle $\\theta$, and minimum total length $L_{\\text{total,min}}$",
+          "reveal": "$$d = \\frac{H}{4}, \\qquad \\theta = \\arctan(4) \\approx 75.96^\\circ, \\qquad L_{\\text{total,min}} = \\sqrt{H^2 + d^2} + 0.9\\text{ m}$$ where $H$ is the vertical height to the upper support and $0.9\\text{ m}$ ($3\\text{ ft}$) is the required extension above the landing."
+        },
+        {
+          "id": "WSF4",
+          "type": "recall",
+          "ask": "Maximum permitted barrier-guard feed-slot opening width $W_{\\max}$ vs. distance $D$ to the danger line (OSHA 1910.217 Table O-10)",
+          "reveal": "$$W_{\\max} = \\frac{1}{4}\\text{ in.} + \\frac{D}{8} \\qquad (1.5\\text{ in.} \\le D \\le 31.5\\text{ in.})$$ with both $D$ and $W_{\\max}$ in inches (multiply by $25.4$ to convert to $\\text{mm}$)."
+        },
+        {
+          "id": "WSF5",
+          "type": "recall",
+          "ask": "Minimum safety mounting distance $D_s$ for presence-sensing devices (light curtains) and two-hand controls",
+          "reveal": "$$D_s = K(T_s + T_c + T_r + T_{bm}) + D_{pf}$$ where $K = 1.6\\text{ m/s}$ ($63\\text{ in./s}$) under OSHA/ANSI B11.19 or $K = 2.0\\text{ m/s}$ under ISO 13855 (for $D_s \\le 500\\text{ mm}$), all times are in seconds, and $D_{pf}$ is the depth penetration factor."
+        },
+        {
+          "id": "WSF6",
+          "type": "recall",
+          "ask": "Light-curtain depth penetration factor under ANSI B11.19 ($D_{pf,\\text{ANSI}}$) and ISO 13855 ($C_{\\text{ISO}}$) for beam resolution $S$",
+          "reveal": "$$D_{pf,\\text{ANSI}} = 3.4(S - 7\\text{ mm}) \\quad (S \\le 64\\text{ mm}), \\qquad C_{\\text{ISO}} = 8(S - 14\\text{ mm}) \\quad (14\\text{ mm} < S \\le 40\\text{ mm})$$ with $S$ in $\\text{mm}$."
+        },
+        {
+          "id": "WSF7",
+          "type": "recall",
+          "ask": "Electrical shock current $I$ through the human body from line voltage $V$ and body resistance $R_{\\text{body}}$",
+          "reveal": "$$I = \\frac{V}{R_{\\text{body}}}$$ with $V$ in $\\text{V}$, $R_{\\text{body}}$ in $\\Omega$, and $I$ in $\\text{A}$ (multiply by $10^3$ for $\\text{mA}$). Wet skin drops $R_{\\text{body}}$ to roughly $500\\text{-}1,000\\ \\Omega$."
+        },
+        {
+          "id": "WSF8",
+          "type": "recall",
+          "ask": "VFD DC-bus capacitor discharge time constant $\\tau$, voltage decay $V(t)$, wait time to safe voltage $V_{\\text{safe}}$, and stored electrical energy $E_{\\text{elec}}$",
+          "reveal": "$$\\tau = RC, \\qquad V(t) = V_0 e^{-t/\\tau}, \\qquad t_{\\text{safe}} = -\\tau \\ln\\left(\\frac{V_{\\text{safe}}}{V_0}\\right), \\qquad t_{5\\tau} = 5RC, \\qquad E_{\\text{elec}} = \\frac{1}{2}CV_0^2$$ with $R$ in $\\Omega$, $C$ in $\\text{F}$, $\\tau$ in $\\text{s}$, and $E_{\\text{elec}}$ in $\\text{J}$."
+        },
+        {
+          "id": "WSF9",
+          "type": "recall",
+          "ask": "Isothermal stored pneumatic energy $E_{\\text{pneu}}$ in a compressed-air receiver of volume $V$ at absolute pressure $P_1$",
+          "reveal": "$$E_{\\text{pneu}} = P_1 V \\ln\\left(\\frac{P_1}{P_{\\text{atm}}}\\right) - (P_1 - P_{\\text{atm}})V$$ with $P_1$ and $P_{\\text{atm}}$ in $\\text{kPa abs}$, $V$ in $\\text{m}^3$, and $E_{\\text{pneu}}$ in $\\text{kJ}$."
+        },
+        {
+          "id": "WSF10",
+          "type": "recall",
+          "ask": "Vapor density (specific gravity relative to air) for predicting confined-space gas stratification",
+          "reveal": "$$\\text{SG}_{\\text{vapor}} = \\frac{M_{\\text{gas}}}{28.97}$$ where $M_{\\text{gas}}$ is molar mass in $\\text{g/mol}$ ($\\text{SG} < 1$ rises to top, $\\approx 1$ stays mid-level, $> 1$ pools at bottom)."
+        },
+        {
+          "id": "WSF11",
+          "type": "recall",
+          "ask": "Well-mixed confined-space purge concentration decay $C(t)$ and required purge time $t$ from $C_0$ to $C_{\\text{target}}$",
+          "reveal": "$$C(t) = C_0 e^{-Qt/V} = C_0 e^{-N_{\\text{AC}}}, \\qquad t = \\frac{V}{Q}\\ln\\left(\\frac{C_0}{C_{\\text{target}}}\\right)$$ where $V$ is vessel volume ($\\text{m}^3$), $Q$ is clean-air flow rate ($\\text{m}^3/\\text{min}$), and $N_{\\text{AC}} = Qt/V$ is the number of air changes ($7\\text{ AC}$ removes $99.9\\%$)."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "WSP1",
+          "type": "numeric",
+          "vars": {
+            "H_anch": {
+              "min": 4.8,
+              "max": 6.6,
+              "step": 0.2
+            },
+            "L_lan": {
+              "pick": [
+                1.5,
+                1.8,
+                2.0
+              ]
+            },
+            "L_dec": {
+              "pick": [
+                1.0,
+                1.07,
+                1.2
+              ]
+            },
+            "H_D": {
+              "pick": [
+                1.45,
+                1.5,
+                1.55,
+                1.6
+              ]
+            },
+            "SF": {
+              "pick": [
+                0.9,
+                1.0
+              ]
+            },
+            "r": {
+              "min": 2.6,
+              "max": 4.2,
+              "step": 0.2
+            },
+            "x": {
+              "min": 1.0,
+              "max": 2.4,
+              "step": 0.2
+            }
+          },
+          "calc": {
+            "H_min": "L_lan + L_dec + H_D + SF",
+            "margin": "H_anch - H_min",
+            "dy_swing": "r - sqrt(r^2 - x^2)"
+          },
+          "ensure": [
+            "x < 0.85 * r",
+            "dy_swing >= 0.15",
+            "abs(margin) >= 0.05"
+          ],
+          "stem": "A maintenance technician anchors a shock-absorbing lanyard of length {{L_lan:2}} m ($L_{\\text{decel}} = {{L_dec:2}}\\text{ m}$, $H_{\\text{D-ring}} = {{H_D:2}}\\text{ m}$, $SF = {{SF:2}}\\text{ m}$) to an overhead beam {{H_anch:2}} m above a concrete floor. On a second task, the technician uses a {{r:2}} m self-retracting lifeline (SRL) anchored overhead and steps {{x:2}} m horizontally away from the plumb line.",
+          "parts": [
+            {
+              "ask": "Find the minimum required PFAS fall clearance $H_{\\text{clear,min}}$ and the available clearance margin ($H_{\\text{anch}} - H_{\\text{clear,min}}$) in $\\text{m}$.",
+              "hint": "$H_{\\text{clear,min}} = L_{\\text{lanyard}} + L_{\\text{decel}} + H_{\\text{D-ring}} + SF$; negative margin means clearance is inadequate.",
+              "work": "$H_{\\text{clear,min}} = {{L_lan:2}} + {{L_dec:2}} + {{H_D:2}} + {{SF:2}} = {{H_min:2}}\\text{ m}$; $\\text{Margin} = {{H_anch:2}} - {{H_min:2}} = {{margin:2}}\\text{ m}$.",
+              "answers": [
+                {
+                  "label": "H_clear,min",
+                  "value": "H_min",
+                  "unit": "m",
+                  "dp": 2
+                },
+                {
+                  "label": "Margin",
+                  "value": "margin",
+                  "unit": "m",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Compute the extra vertical swing-fall drop $\\Delta y_{\\text{swing}}$ in $\\text{m}$.",
+              "hint": "$\\Delta y_{\\text{swing}} = r - \\sqrt{r^2 - x^2}$",
+              "work": "$\\Delta y_{\\text{swing}} = {{r:2}} - \\sqrt{({{r:2}})^2 - ({{x:2}})^2} = {{dy_swing:3}}\\text{ m}$.",
+              "answers": [
+                {
+                  "label": "dy_swing",
+                  "value": "dy_swing",
+                  "unit": "m",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "WSP2",
+          "type": "numeric",
+          "vars": {
+            "H": {
+              "min": 3.2,
+              "max": 7.6,
+              "step": 0.2
+            },
+            "L_ext": {
+              "pick": [
+                0.9
+              ]
+            }
+          },
+          "calc": {
+            "d": "H / 4",
+            "L_work": "sqrt(H^2 + d^2)",
+            "L_tot": "L_work + L_ext"
+          },
+          "ensure": [
+            "d >= 0.8",
+            "L_tot > H"
+          ],
+          "stem": "A technician must access an elevated equipment platform {{H:2}} m above the shop floor using a non-conductive fiberglass portable extension ladder set at the OSHA 4:1 ratio with a required {{L_ext:2}} m extension above the upper landing.",
+          "parts": [
+            {
+              "ask": "Find the required horizontal base distance $d$ from the wall in $\\text{m}$.",
+              "hint": "Under the 4:1 rule, $d = H/4$.",
+              "work": "$d = {{H:2}} / 4 = {{d:2}}\\text{ m}$.",
+              "answers": [
+                {
+                  "label": "d",
+                  "value": "d",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the minimum total ladder length $L_{\\text{total,min}}$ in $\\text{m}$.",
+              "hint": "$L_{\\text{total,min}} = \\sqrt{H^2 + d^2} + L_{\\text{ext}}$",
+              "work": "$L_{\\text{total,min}} = \\sqrt{({{H:2}})^2 + ({{d:2}})^2} + {{L_ext:2}} = {{L_work:3}} + {{L_ext:2}} = {{L_tot:2}}\\text{ m}$.",
+              "answers": [
+                {
+                  "label": "L_total,min",
+                  "value": "L_tot",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "WSP3",
+          "type": "numeric",
+          "vars": {
+            "S": {
+              "min": 16,
+              "max": 34,
+              "step": 2
+            },
+            "Ts_ms": {
+              "min": 110,
+              "max": 220,
+              "step": 10
+            },
+            "Tc_ms": {
+              "min": 15,
+              "max": 35,
+              "step": 5
+            },
+            "Tr_ms": {
+              "min": 10,
+              "max": 25,
+              "step": 5
+            },
+            "Tbm_ms": {
+              "pick": [
+                0,
+                5,
+                10,
+                15
+              ]
+            }
+          },
+          "calc": {
+            "T_tot": "(Ts_ms + Tc_ms + Tr_ms + Tbm_ms) / 1000",
+            "Dpf_ansi": "3.4 * (S - 7)",
+            "Ds_ansi": "1600 * T_tot + Dpf_ansi",
+            "C_iso": "8 * (S - 14)",
+            "Ds_iso": "2000 * T_tot + C_iso"
+          },
+          "ensure": [
+            "Ds_ansi > 200",
+            "Ds_iso < 700"
+          ],
+          "stem": "A hydraulic blanking press uses a photoelectric light curtain with beam resolution $S = {{S}}\\text{ mm}$ and sensor response time $T_r = {{Tr_ms}}\\text{ ms}$. The press stopping time is $T_s = {{Ts_ms}}\\text{ ms}$, safety-relay control response time is $T_c = {{Tc_ms}}\\text{ ms}$, and brake-monitor allowance is $T_{bm} = {{Tbm_ms}}\\text{ ms}$.",
+          "parts": [
+            {
+              "ask": "Compute the minimum mounting safety distance $D_{s,\\text{ANSI}}$ in $\\text{mm}$ under OSHA/ANSI B11.19 ($K = 1.6\\text{ m/s}$, $D_{pf} = 3.4(S - 7\\text{ mm})$).",
+              "hint": "Convert total time to seconds, multiply by $1,600\\text{ mm/s}$, and add $D_{pf}$.",
+              "work": "$T_{\\text{total}} = {{T_tot:3}}\\text{ s}$; $D_{pf} = 3.4({{S}} - 7) = {{Dpf_ansi:1}}\\text{ mm}$; $D_{s,\\text{ANSI}} = 1600({{T_tot:3}}) + {{Dpf_ansi:1}} = {{Ds_ansi:1}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "D_s,ANSI",
+                  "value": "Ds_ansi",
+                  "unit": "mm",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Compute the minimum mounting safety distance $D_{s,\\text{ISO}}$ in $\\text{mm}$ under ISO 13855 using $K = 2.0\\text{ m/s}$ and $C = 8(S - 14\\text{ mm})$.",
+              "hint": "Use $K = 2,000\\text{ mm/s}$ and $C = 8(S - 14\\text{ mm})$.",
+              "work": "$C_{\\text{ISO}} = 8({{S}} - 14) = {{C_iso:1}}\\text{ mm}$; $D_{s,\\text{ISO}} = 2000({{T_tot:3}}) + {{C_iso:1}} = {{Ds_iso:1}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "D_s,ISO",
+                  "value": "Ds_iso",
+                  "unit": "mm",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "WSP4",
+          "type": "numeric",
+          "vars": {
+            "D_in": {
+              "min": 2.0,
+              "max": 24.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "W_in": "0.25 + D_in / 8",
+            "W_mm": "W_in * 25.4"
+          },
+          "ensure": [
+            "D_in >= 1.5",
+            "D_in <= 31.5"
+          ],
+          "stem": "A fixed barrier guard on a mechanical power shear is mounted at distance $D = {{D_in:1}}\\text{ in.}$ from the blade pinch line.",
+          "parts": [
+            {
+              "ask": "Compute the maximum permitted feed-slot opening width $W_{\\max}$ under OSHA 1910.217 Table O-10 in inches and in millimeters.",
+              "hint": "$W_{\\max} = 0.25\\text{ in.} + D/8$, then multiply by $25.4\\text{ mm/in.}$",
+              "work": "$W_{\\max} = 0.25 + {{D_in:1}}/8 = {{W_in:4}}\\text{ in.} = {{W_mm:2}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "W_max (in.)",
+                  "value": "W_in",
+                  "unit": "in.",
+                  "dp": 3
+                },
+                {
+                  "label": "W_max (mm)",
+                  "value": "W_mm",
+                  "unit": "mm",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "WSP5",
+          "type": "numeric",
+          "vars": {
+            "V": {
+              "pick": [
+                120,
+                220,
+                230,
+                240,
+                440,
+                480
+              ]
+            },
+            "R_dry": {
+              "min": 8000,
+              "max": 25000,
+              "step": 1000
+            },
+            "R_wet": {
+              "min": 500,
+              "max": 1400,
+              "step": 100
+            }
+          },
+          "calc": {
+            "I_dry_mA": "(V / R_dry) * 1000",
+            "I_wet_mA": "(V / R_wet) * 1000"
+          },
+          "ensure": [
+            "I_dry_mA >= 4",
+            "I_wet_mA >= 80"
+          ],
+          "stem": "A technician contacts an energized {{V}} V RMS (60 Hz) conductor while standing on a grounded shop floor. Hand-to-foot body resistance is $R_{\\text{dry}} = {{R_dry}}\\ \\Omega$ when dry and drops to $R_{\\text{wet}} = {{R_wet}}\\ \\Omega$ when wet.",
+          "parts": [
+            {
+              "ask": "Compute the dry-skin shock current $I_{\\text{dry}}$ in $\\text{mA}$.",
+              "hint": "$I = (V / R_{\\text{dry}}) \\times 10^3$",
+              "work": "$I_{\\text{dry}} = ({{V}} / {{R_dry}}) \\times 1000 = {{I_dry_mA:2}}\\text{ mA}$.",
+              "answers": [
+                {
+                  "label": "I_dry",
+                  "value": "I_dry_mA",
+                  "unit": "mA",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Compute the wet-skin shock current $I_{\\text{wet}}$ in $\\text{mA}$.",
+              "hint": "$I = (V / R_{\\text{wet}}) \\times 10^3$",
+              "work": "$I_{\\text{wet}} = ({{V}} / {{R_wet}}) \\times 1000 = {{I_wet_mA:1}}\\text{ mA}$.",
+              "answers": [
+                {
+                  "label": "I_wet",
+                  "value": "I_wet_mA",
+                  "unit": "mA",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "WSP6",
+          "type": "numeric",
+          "vars": {
+            "C_uF": {
+              "min": 2000,
+              "max": 6800,
+              "step": 200
+            },
+            "R_kohm": {
+              "min": 6,
+              "max": 20,
+              "step": 1
+            },
+            "V0": {
+              "pick": [
+                325,
+                540,
+                620,
+                650,
+                680
+              ]
+            },
+            "V_tank": {
+              "min": 0.25,
+              "max": 1.4,
+              "step": 0.05
+            },
+            "Pg": {
+              "min": 500,
+              "max": 1100,
+              "step": 50
+            }
+          },
+          "calc": {
+            "C_F": "C_uF * 0.000001",
+            "R_ohm": "R_kohm * 1000",
+            "tau": "R_ohm * C_F",
+            "E_elec": "0.5 * C_F * V0^2",
+            "t_safe_min": "(-tau * ln(50 / V0)) / 60",
+            "t_5tau_min": "(5 * tau) / 60",
+            "P_atm": "101.325",
+            "P1": "Pg + P_atm",
+            "E_pneu": "P1 * V_tank * ln(P1 / P_atm) - Pg * V_tank"
+          },
+          "ensure": [
+            "tau >= 12",
+            "t_safe_min >= 0.5",
+            "E_pneu >= 100"
+          ],
+          "stem": "Before LOTO servicing on a motor drive and its pneumatic press, the VFD DC-bus capacitor bank ($C = {{C_uF}}\\ \\mu\\text{F}$, initial voltage $V_0 = {{V0}}\\text{ V}$) discharges through an internal bleed resistor $R = {{R_kohm}}\\text{ k}\\Omega$. Alongside it sits an unbled compressed-air receiver of volume $V = {{V_tank:2}}\\text{ m}^3$ at $P_{\\text{gauge}} = {{Pg}}\\text{ kPa}$ ($P_{\\text{atm}} = 101.325\\text{ kPa}$).",
+          "parts": [
+            {
+              "ask": "Find the discharge time constant $\\tau$ in $\\text{s}$ and the exact wait time $t_{\\text{safe}}$ in $\\text{min}$ for the bus to decay to $50\\text{ V}$.",
+              "hint": "$\\tau = RC$ (with $R$ in $\\Omega$ and $C$ in $\\text{F}$); $t_{\\text{safe}} = -\\tau\\ln(50/V_0)$.",
+              "work": "$\\tau = ({{R_kohm}}\\times 10^3)({{C_uF}}\\times 10^{-6}) = {{tau:2}}\\text{ s}$; $t_{\\text{safe}} = -{{tau:2}}\\ln(50/{{V0}})/60 = {{t_safe_min:2}}\\text{ min}$ ($5\\tau = {{t_5tau_min:2}}\\text{ min}$).",
+              "answers": [
+                {
+                  "label": "tau",
+                  "value": "tau",
+                  "unit": "s",
+                  "dp": 2
+                },
+                {
+                  "label": "t_safe",
+                  "value": "t_safe_min",
+                  "unit": "min",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the initial electrical energy $E_{\\text{elec}}$ stored in the capacitor bank in $\\text{J}$.",
+              "hint": "$E_{\\text{elec}} = \\frac{1}{2}CV_0^2$",
+              "work": "$E_{\\text{elec}} = 0.5({{C_uF}}\\times 10^{-6})({{V0}})^2 = {{E_elec:1}}\\text{ J}$.",
+              "answers": [
+                {
+                  "label": "E_elec",
+                  "value": "E_elec",
+                  "unit": "J",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Compute the isothermal stored pneumatic energy $E_{\\text{pneu}}$ in the air receiver in $\\text{kJ}$.",
+              "hint": "$P_1 = P_{\\text{gauge}} + 101.325\\text{ kPa}$; $E_{\\text{pneu}} = P_1 V\\ln(P_1/P_{\\text{atm}}) - (P_1 - P_{\\text{atm}})V$.",
+              "work": "$P_1 = {{P1:3}}\\text{ kPa}$; $E_{\\text{pneu}} = ({{P1:3}})({{V_tank:2}})\\ln({{P1:3}}/101.325) - ({{Pg}})({{V_tank:2}}) = {{E_pneu:1}}\\text{ kJ}$.",
+              "answers": [
+                {
+                  "label": "E_pneu",
+                  "value": "E_pneu",
+                  "unit": "kJ",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "WSP7",
+          "type": "numeric",
+          "vars": {
+            "D": {
+              "min": 2.5,
+              "max": 5.5,
+              "step": 0.25
+            },
+            "H": {
+              "min": 3.5,
+              "max": 8.0,
+              "step": 0.5
+            },
+            "C0": {
+              "min": 25,
+              "max": 140,
+              "step": 5
+            },
+            "C_tgt": {
+              "pick": [
+                1.0,
+                2.0,
+                5.0
+              ]
+            },
+            "Q": {
+              "min": 8,
+              "max": 24,
+              "step": 1
+            }
+          },
+          "calc": {
+            "V": "(pi / 4) * D^2 * H",
+            "t_1ac": "V / Q",
+            "t_exact": "t_1ac * ln(C0 / C_tgt)",
+            "t_7ac": "7 * t_1ac",
+            "C_7": "C0 * exp(-7)"
+          },
+          "ensure": [
+            "C0 / C_tgt >= 10",
+            "t_exact >= 5",
+            "t_7ac <= 120"
+          ],
+          "stem": "A vertical cylindrical condensate tank ($D = {{D:2}}\\text{ m}$, $H = {{H:2}}\\text{ m}$) contains an initial $\\text{H}_2\\text{S}$ concentration of $C_0 = {{C0:1}}\\text{ ppm}$ near the bottom. A clean-air supply blower rated at $Q = {{Q:1}}\\text{ m}^3/\\text{min}$ purges the tank under well-mixed dilution toward a target concentration of $C_{\\text{target}} = {{C_tgt:1}}\\text{ ppm}$.",
+          "parts": [
+            {
+              "ask": "Compute the tank volume $V$ in $\\text{m}^3$ and the theoretical purge time $t_{\\text{exact}}$ in $\\text{min}$ to reach {{C_tgt:1}} ppm.",
+              "hint": "$V = \\frac{\\pi}{4}D^2 H$ and $t_{\\text{exact}} = (V/Q)\\ln(C_0/C_{\\text{target}})$.",
+              "work": "$V = (\\pi/4)({{D:2}})^2({{H:2}}) = {{V:2}}\\text{ m}^3$; $t_{1\\text{AC}} = {{V:2}}/{{Q:1}} = {{t_1ac:3}}\\text{ min}$; $t_{\\text{exact}} = {{t_1ac:3}}\\ln({{C0:1}}/{{C_tgt:1}}) = {{t_exact:2}}\\text{ min}$.",
+              "answers": [
+                {
+                  "label": "V",
+                  "value": "V",
+                  "unit": "m^3",
+                  "dp": 2
+                },
+                {
+                  "label": "t_exact",
+                  "value": "t_exact",
+                  "unit": "min",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Compute the mandatory 7-air-change field purge time $t_{7\\text{AC}}$ in $\\text{min}$ and the resulting residual concentration $C(7\\text{ AC})$ in $\\text{ppm}$.",
+              "hint": "$t_{7\\text{AC}} = 7V/Q$ and $C(7\\text{ AC}) = C_0 e^{-7}$.",
+              "work": "$t_{7\\text{AC}} = 7({{t_1ac:3}}) = {{t_7ac:2}}\\text{ min}$; $C(7\\text{ AC}) = {{C0:1}} e^{-7} = {{C_7:3}}\\text{ ppm}$.",
+              "answers": [
+                {
+                  "label": "t_7AC",
+                  "value": "t_7ac",
+                  "unit": "min",
+                  "dp": 2
+                },
+                {
+                  "label": "C(7 AC)",
+                  "value": "C_7",
+                  "unit": "ppm",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "WST1",
+          "type": "recall",
+          "ask": "Personal Fall Arrest System (PFAS) ABCD components",
+          "reveal": "**A**nchorage, **B**ody wear (full-body harness only; waist belts are prohibited for fall arrest), **C**onnecting device (energy-absorbing lanyard or SRL), and **D**escent / Rescue plan (to prevent suspension trauma within $15\\text{ min}$)."
+        },
+        {
+          "id": "WST2",
+          "type": "recall",
+          "ask": "Ingoing nip point (pinch point)",
+          "reveal": "A convergence zone where two rotating parts turn in opposite directions (meshing gears, rolls), a belt/chain meets a pulley/sprocket, or a moving part passes close to a fixed frame, drawing fingers or loose clothing into the narrowing gap."
+        },
+        {
+          "id": "WST3",
+          "type": "recall",
+          "ask": "Point of operation vs. power transmission apparatus",
+          "reveal": "The **point of operation** is where the tool cuts, punches, shears, bends, or forms the workpiece; **power transmission apparatus** covers every component transmitting energy from the prime mover to the working head (flywheels, belts, pulleys, gears, shafts, couplings)."
+        },
+        {
+          "id": "WST4",
+          "type": "recall",
+          "ask": "Class A Ground-Fault Circuit Interrupter (GFCI)",
+          "reveal": "A fast-acting electrical safety device that detects a **$4\\text{-}6\\text{ mA}$** current imbalance between hot and neutral conductors and disconnects the circuit in **$\\le 25\\text{ ms}$**, preventing ventricular fibrillation."
+        },
+        {
+          "id": "WST5",
+          "type": "recall",
+          "ask": "NFPA 70E Arc-Flash Boundary",
+          "reveal": "The distance from an exposed energized arc source where incident thermal energy equals **$1.2\\text{ cal/cm}^2$ ($5.0\\text{ J/cm}^2$)**, the threshold for onset of a second-degree burn on bare skin; anyone inside must wear arc-rated clothing."
+        },
+        {
+          "id": "WST6",
+          "type": "recall",
+          "ask": "Energy-isolating device (OSHA 1910.147)",
+          "reveal": "A mechanical device that physically prevents transmission or release of energy (manually operated disconnect switch, circuit breaker, line valve, or slip blind). Push buttons, selector switches, PLC interlocks, and E-stops are control-circuit devices, never valid LOTO isolators."
+        },
+        {
+          "id": "WST7",
+          "type": "recall",
+          "ask": "Double Block and Bleed (DBB) with slip/spectacle blind",
+          "reveal": "Positive process-line isolation using two closed, locked block valves in series with an open, locked bleed valve between them to vent seat leakage visibly, paired with a solid steel slip (pancake) or spectacle (figure-8) blind bolted between pipe flanges."
+        },
+        {
+          "id": "WST8",
+          "type": "recall",
+          "ask": "Group Lockbox (Group LOTO)",
+          "reveal": "A transparent lockbox holding the master keys to all equipment isolation locks on a multi-worker job; every authorized worker attaches their own personal padlock and tag to the lockbox hasp ('one person, one lock, one key') so keys stay trapped until the last worker clears."
+        },
+        {
+          "id": "WST9",
+          "type": "recall",
+          "ask": "Permit-Required Confined Space (PRCS)",
+          "reveal": "A confined space (large enough to enter, limited entry/exit, not designed for continuous occupancy) that also has an actual or potential hazardous atmosphere, engulfment hazard, inward-converging walls, or any other recognized serious safety or health hazard."
+        },
+        {
+          "id": "WST10",
+          "type": "recall",
+          "ask": "Job Safety Analysis (JSA) and SIMOPS cross-referencing",
+          "reveal": "A **JSA** (or JHA) is a task-level pre-job review breaking one specific job into 6-10 steps to identify hazards and assign controls; **SIMOPS cross-referencing** links concurrent permits (LOTO, PRCS, Hot Work) on a central board so incompatible operations cannot run simultaneously."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "WSC1",
+          "type": "recall",
+          "ask": "State the OSHA fall-protection trigger heights (general industry, construction, scaffolds) and the PFAS anchorage strength convention split (OSHA vs. Philippine COSH).",
+          "reveal": "OSHA triggers fall protection at **$1.2\\text{ m}$ ($4\\text{ ft}$)** in general industry, **$1.8\\text{ m}$ ($6\\text{ ft}$)** in construction, and **$3.0\\text{ m}$ ($10\\text{ ft}$)** on scaffolds. OSHA 1926.502 requires **$22.2\\text{ kN}$ ($5,000\\text{ lbf}$ / $2,270\\text{ kg}$)** anchorage per worker (MAF capped at $8.0\\text{ kN}$ / $1,800\\text{ lbf}$), whereas Philippine COSH manuals cite **$2,730\\text{ kg}$ ($6,000\\text{ lb}$)** for harness metal anchor hardware."
+        },
+        {
+          "id": "WSC2",
+          "type": "recall",
+          "ask": "State the PSME Code machine-guarding envelope height, remote lubrication clearance, and OSHA 1910.215 bench-grinder work rest and tongue guard limits.",
+          "reveal": "PSME Code / OSHS Rule 1200 requires guarding exposed power transmission within **$2,100\\text{ mm}$ ($7\\text{ ft}$)** of the floor and keeping live grease fittings at least **$300\\text{ mm}$** from moving parts. On bench/pedestal grinders, the **work rest gap** must be **$\\le 3\\text{ mm}$ ($1/8\\text{ in.}$)** and the **tongue guard gap** must be **$\\le 6\\text{ mm}$ ($1/4\\text{ in.}$)**; always ring-test vitrified wheels before mounting."
+        },
+        {
+          "id": "WSC3",
+          "type": "recall",
+          "ask": "Why can a photoelectric light curtain be used on a hydraulic or part-revolution clutch press, but NEVER as the primary safeguard on a full-revolution mechanical punch press?",
+          "reveal": "A full-revolution mechanical press uses a positive clutch that cannot disengage until the crankshaft completes a full $360^\\circ$ stroke, so interrupting the light beam cannot stop the ram mid-stroke before it crushes the operator's hand."
+        },
+        {
+          "id": "WSC4",
+          "type": "recall",
+          "ask": "Why does a standard 15 A or 20 A circuit breaker fail to protect a worker from fatal electric shock, and what device prevents electrocution?",
+          "reveal": "Ventricular fibrillation begins at **$50\\text{-}200\\text{ mA}$** ($0.05\\text{-}0.20\\text{ A}$), which is far below a $15\\text{ A}$ ($15,000\\text{ mA}$) breaker's trip rating (breakers protect conductors, not people). Only a **Class A GFCI ($4\\text{-}6\\text{ mA}$ in $\\le 25\\text{ ms}$)** interrupts a ground fault before fibrillation starts."
+        },
+        {
+          "id": "WSC5",
+          "type": "recall",
+          "ask": "What are the 3 steps of LOTO restoration and the 3 mandatory conditions before a supervisor may cut an abandoned personal padlock?",
+          "reveal": "Restoration: (1) inspect machine, remove tools/blocks, reinstall guards; (2) clear and notify all affected personnel; (3) each authorized worker removes only their own lock/tag and re-energizes. Emergency lock removal requires: (1) verifying the worker is not at the facility, (2) making all reasonable efforts to contact them, and (3) ensuring they are notified **before** resuming work."
+        },
+        {
+          "id": "WSC6",
+          "type": "recall",
+          "ask": "What is the mandatory 1-2-3 confined-space gas testing order, and why must oxygen be tested before flammable gas (% LEL)?",
+          "reveal": "Test **(1) Oxygen ($19.5\\%\\text{-}23.5\\%$)**, **(2) Flammables ($< 10\\%$ LEL, or $0\\%$ for Hot Work)**, and **(3) Toxics ($\\text{CO}$, $\\text{H}_2\\text{S}$ below PEL/TLV)** at top, middle, and bottom. Catalytic-bead LEL sensors require oxygen to burn sample gas; if $\\text{O}_2 < 16\\%$, the LEL sensor dangerously under-reads flammable vapor."
+        },
+        {
+          "id": "WSC7",
+          "type": "recall",
+          "ask": "Why does continuous forced-air ventilation NOT allow reclassifying a PRCS to a Non-Permit Confined Space under OSHA 1910.146(c)(7)?",
+          "reveal": "Forced-air ventilation only **controls** an atmospheric hazard; it does not eliminate it. Reclassification under 1910.146(c)(7) requires no actual or potential atmospheric hazard and full elimination of physical hazards from outside. A space kept safe solely by continuous forced ventilation qualifies at most for **Alternate Entry under 1910.146(c)(5)**."
+        },
+        {
+          "id": "WSC8",
+          "type": "recall",
+          "ask": "What extra rules apply to Hot Work inside a confined space, and what do Safety Red, Orange, Yellow, Green, and Blue signify under OSHS Rule 1060 / ANSI Z535?",
+          "reveal": "Confined-space Hot Work tightens flammables to **$0\\%$ LEL**, keeps all welding machines and gas cylinders **outside** the vessel, and requires a dedicated PRCS Attendant separate from the roving Fire Watch. Safety colors: **Red** (Danger/Stop/fire/LOTO), **Orange** (Warning/moving machine parts/guard interiors), **Yellow** (Caution/trip-fall/aisles/hazardous piping), **Green** (Safety/first aid/eyewash/egress), **Blue** (Notice/mandatory PPE)."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,766 @@
+{
+  "id": "econ-time-value-of-money-interest-and",
+  "title": "Time Value of Money, Interest and Cash Flow Equivalence",
+  "lesson": "Time Value of Money, Interest and Cash Flow Equivalence",
+  "subject": "Engineering Economics",
+  "reviewer": "Time Value of Money, Interest and Cash Flow Equivalence - Reviewer",
+  "solvingGuide": "## Spot it\nLook for simple vs. compound interest, exact/ordinary/banker's day counts, discounted notes, nominal vs. effective or continuous rates, focal-date equivalence, ordinary/due/deferred annuities, perpetuities, capitalized cost, and arithmetic or geometric gradients.\n\n## 3-Minute Steps\n1. Sketch the cash-flow diagram on a time axis with $t = 0$ as now and $t = n$ as the end of period $n$.\n2. Match the interest rate $i$ to the payment period (convert nominal $r$ with $i = r/m$, or use $i_k = (1 + i_{\\text{eff}})^{1/k} - 1$ when payment and compounding periods differ).\n3. Choose the matching factor: $(F/P)$, $(P/F)$, $(P/A)$, $(A/P)$, $(F/A)$, $(A/F)$, $(P/G)$, $(A/G)$, perpetuity $A/i$, or geometric gradient.\n4. Move all cash flows to one focal date (put the focal date on the unknown when solving an equation of value).\n\n## Traps\n- Ordinary simple interest uses 360 days (larger); exact uses 365 days, or 366 in a leap year (divisible by 4; centuries only if divisible by 400). Banker's rule is actual days over 360.\n- Discount $d = D/F$ is on face value, while interest $i = D/P = d/(1-d)$ is on proceeds; $i > d$ always.\n- Never compare nominal rates with different compounding frequencies; compare effective annual rates $i_{\\text{eff}}$.\n- In an ordinary annuity, $P$ sits one period before the first payment and $F$ sits on the last payment. For a deferred annuity with first payment at period $t$, $m = t - 1$.\n- Arithmetic gradient factors $(P/G)$ and $(A/G)$ cover the increments only (zero in period 1); add the base $A_1$ separately. In a geometric gradient, use $P = nA_1/(1+i)$ when $g = i$.\n\n## Sanity check\n- Exact simple interest is about $360/365$ (1.4% lower) than ordinary interest for the same actual days.\n- For finite $m > 1$, $r < i_{\\text{eff}} < e^r - 1$.\n- For a loan, total paid $nA > P$. Deferred PW is less than ordinary PW; annuity due PW is greater than ordinary PW.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "TVM1F1",
+          "type": "recall",
+          "ask": "Simple interest $I$ and future amount $F$ in terms of principal $P$, annual rate $i$, and time $n$ in years",
+          "reveal": "$$I = Pin \\qquad F = P + I = P(1 + in)$$ with $n = d/360$ for ordinary interest and $n = d/365$ (or $d/366$ in a leap year) for exact interest."
+        },
+        {
+          "id": "TVM1F2",
+          "type": "recall",
+          "ask": "Discount $D$, rate of discount $d$, and the conversion between $d$ and equivalent interest rate $i$ for one period",
+          "reveal": "$$D = F - P, \\quad d = \\frac{D}{F} = \\frac{i}{1+i}, \\quad i = \\frac{d}{1-d}$$ where $d$ is based on face value $F$ and $i$ is based on proceeds $P$."
+        },
+        {
+          "id": "TVM1F3",
+          "type": "recall",
+          "ask": "Single-payment compound amount $F$, present worth $P$, and number of periods $n$ to grow from $P$ to $F$",
+          "reveal": "$$F = P(1+i)^n, \\quad P = F(1+i)^{-n}, \\quad n = \\frac{\\ln(F/P)}{\\ln(1+i)}$$ where $i$ is the rate per compounding period and $n$ is the number of periods."
+        },
+        {
+          "id": "TVM1F4",
+          "type": "recall",
+          "ask": "Effective annual interest rate $i_{\\text{eff}}$ from a nominal annual rate $r$ compounded $m$ times per year",
+          "reveal": "$$i_{\\text{eff}} = \\left(1 + \\frac{r}{m}\\right)^m - 1$$ where $i = r/m$ is the interest rate per compounding period."
+        },
+        {
+          "id": "TVM1F5",
+          "type": "recall",
+          "ask": "Equivalent nominal rate $r_2$ (compounded $m_2$ times per year) and rate per payment period $i_k$ ($k$ payments/year) from $i_{\\text{eff}}$",
+          "reveal": "$$r_2 = m_2\\left[(1 + i_{\\text{eff}})^{1/m_2} - 1\\right] \\qquad i_k = (1 + i_{\\text{eff}})^{1/k} - 1$$"
+        },
+        {
+          "id": "TVM1F6",
+          "type": "recall",
+          "ask": "Continuous compounding formulas for compound amount $F$, present worth $P$, and effective annual rate $i_{\\text{eff}}$",
+          "reveal": "$$F = Pe^{rn}, \\quad P = Fe^{-rn}, \\quad i_{\\text{eff}} = e^r - 1$$ with $r$ as the nominal annual rate and $n$ in years (for $k$ payments per year, $i_k = e^{r/k} - 1$)."
+        },
+        {
+          "id": "TVM1F7",
+          "type": "recall",
+          "ask": "Ordinary annuity present worth $(P/A, i, n)$ and future worth $(F/A, i, n)$ factors",
+          "reveal": "$$P = A\\frac{1 - (1+i)^{-n}}{i}, \\qquad F = A\\frac{(1+i)^n - 1}{i}$$ where $P$ sits one period before the first payment and $F$ sits on the last payment."
+        },
+        {
+          "id": "TVM1F8",
+          "type": "recall",
+          "ask": "Sinking fund $(A/F, i, n)$, capital recovery $(A/P, i, n)$, and the identity linking them",
+          "reveal": "$$(A/F, i, n) = \\frac{i}{(1+i)^n - 1}, \\quad (A/P, i, n) = \\frac{i}{1 - (1+i)^{-n}}, \\quad (A/P, i, n) = (A/F, i, n) + i$$"
+        },
+        {
+          "id": "TVM1F9",
+          "type": "recall",
+          "ask": "Annuity due present worth $P_{\\text{due}}$ and future worth $F_{\\text{due}}$",
+          "reveal": "$$P_{\\text{due}} = A(P/A, i, n)(1+i) = A[1 + (P/A, i, n-1)]$$ $$F_{\\text{due}} = A(F/A, i, n)(1+i) = A[(F/A, i, n+1) - 1]$$"
+        },
+        {
+          "id": "TVM1F10",
+          "type": "recall",
+          "ask": "Deferred annuity present worth (deferred $m$ periods, first of $n$ payments at $t = m + 1$)",
+          "reveal": "$$P = A(P/A, i, n)(P/F, i, m) = A\\frac{1 - (1+i)^{-n}}{i}(1+i)^{-m}$$ equivalently $P = A[(P/A, i, m+n) - (P/A, i, m)]$."
+        },
+        {
+          "id": "TVM1F11",
+          "type": "recall",
+          "ask": "Perpetuity present worth and capitalized cost $CC$ with first cost $FC$, annual $OM$, replacement cost $RC$, salvage $SV$, and life $k$",
+          "reveal": "$$P = \\frac{A}{i} \\qquad CC = FC + \\frac{OM}{i} + \\frac{RC - SV}{(1+i)^k - 1}$$ where $RC - SV$ is the net renewal cost every $k$ years."
+        },
+        {
+          "id": "TVM1F12",
+          "type": "recall",
+          "ask": "Arithmetic gradient $(P/G, i, n)$ and $(A/G, i, n)$, and geometric gradient present worth for $g \\ne i$ and $g = i$",
+          "reveal": "$$(P/G) = \\frac{1}{i}\\left[\\frac{1-(1+i)^{-n}}{i} - \\frac{n}{(1+i)^n}\\right], \\quad (A/G) = \\frac{1}{i} - \\frac{n}{(1+i)^n - 1}$$ Geometric: $P = A_1\\dfrac{1 - [(1+g)/(1+i)]^n}{i - g}$ for $g \\ne i$, and $P = \\dfrac{nA_1}{1+i}$ for $g = i$."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "TVM1P1",
+          "type": "numeric",
+          "vars": {
+            "P": {
+              "min": 2000,
+              "max": 25000,
+              "step": 500
+            },
+            "r_pct": {
+              "min": 8,
+              "max": 18,
+              "step": 1
+            },
+            "d": {
+              "min": 45,
+              "max": 240,
+              "step": 5
+            }
+          },
+          "calc": {
+            "r": "r_pct / 100",
+            "I_exact": "P * r * (d / 365)",
+            "I_ord": "P * r * (d / 360)"
+          },
+          "ensure": [
+            "I_exact > 20",
+            "I_ord > I_exact"
+          ],
+          "stem": "A contractor borrows P{{P}} at {{r_pct}}% simple interest per year for {{d}} actual days during a non-leap year (365 days).",
+          "parts": [
+            {
+              "ask": "Find the exact simple interest in pesos.",
+              "hint": "$I_{\\text{exact}} = P i (d/365)$ in a non-leap year.",
+              "work": "$I_{\\text{exact}} = ({{P}})({{r:4}})({{d}}/365) = \\text{P}{{I_exact:2}}$",
+              "answers": [
+                {
+                  "label": "I_exact",
+                  "value": "I_exact",
+                  "unit": "PHP",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the ordinary simple interest (banker's rule) in pesos.",
+              "hint": "Banker's rule uses actual days over 360: $I_{\\text{ord}} = P i (d/360)$.",
+              "work": "$I_{\\text{ord}} = ({{P}})({{r:4}})({{d}}/360) = \\text{P}{{I_ord:2}}$",
+              "answers": [
+                {
+                  "label": "I_ord",
+                  "value": "I_ord",
+                  "unit": "PHP",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TVM1P2",
+          "type": "numeric",
+          "vars": {
+            "F": {
+              "min": 16000,
+              "max": 60000,
+              "step": 2000
+            },
+            "d_pct": {
+              "min": 6,
+              "max": 16,
+              "step": 0.5
+            },
+            "fee": {
+              "pick": [
+                50,
+                75,
+                85,
+                100,
+                125,
+                150
+              ]
+            }
+          },
+          "calc": {
+            "D": "F * d_pct / 100",
+            "cash": "F - D - fee",
+            "proceeds_ex_fee": "F - D",
+            "d_ans": "D / F * 100",
+            "i_ans": "D / proceeds_ex_fee * 100"
+          },
+          "ensure": [
+            "cash > 5000",
+            "i_ans > d_ans"
+          ],
+          "stem": "A one-year promissory note with a face value of P{{F}} is discounted by a bank so that the borrower receives P{{cash:0}} in cash after the bank also deducts a separate P{{fee}} inspection fee.",
+          "parts": [
+            {
+              "ask": "Find the rate of discount $d$ in percent.",
+              "hint": "Exclude the separate inspection fee from the interest deducted: $D = (F - \\text{cash}) - \\text{fee}$, then $d = D/F$.",
+              "work": "$D = ({{F}} - {{cash:0}}) - {{fee}} = \\text{P}{{D:2}}$, so $d = {{D:2}}/{{F}} = {{d_ans:2}}\\%$",
+              "answers": [
+                {
+                  "label": "d",
+                  "value": "d_ans",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the equivalent annual interest rate $i$ collected in advance, in percent.",
+              "hint": "$i = D / (F - D) = d / (1 - d)$.",
+              "work": "$i = {{D:2}} / ({{F}} - {{D:2}}) = {{D:2}} / {{proceeds_ex_fee:2}} = {{i_ans:2}}\\%$",
+              "answers": [
+                {
+                  "label": "i",
+                  "value": "i_ans",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TVM1P3",
+          "type": "numeric",
+          "vars": {
+            "r1_pct": {
+              "min": 6,
+              "max": 21,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "r1": "r1_pct / 100",
+            "ieff": "(1 + r1 / 12)^12 - 1",
+            "ieff_pct": "ieff * 100",
+            "r2_pct": "4 * ((1 + ieff)^(1/4) - 1) * 100"
+          },
+          "ensure": [
+            "ieff_pct > r1_pct",
+            "r2_pct > r1_pct"
+          ],
+          "stem": "A bank quotes a nominal interest rate of {{r1_pct:1}}% compounded monthly.",
+          "parts": [
+            {
+              "ask": "Find the effective annual interest rate $i_{\\text{eff}}$ in percent.",
+              "hint": "$i_{\\text{eff}} = (1 + r/12)^{12} - 1$.",
+              "work": "$i_{\\text{eff}} = (1 + {{r1:4}}/12)^{12} - 1 = {{ieff_pct:2}}\\%$",
+              "answers": [
+                {
+                  "label": "i_eff",
+                  "value": "ieff_pct",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the equivalent nominal annual rate compounded quarterly, in percent.",
+              "hint": "Set $(1 + r_2/4)^4 = 1 + i_{\\text{eff}}$ and solve for $r_2$.",
+              "work": "$r_2 = 4[(1 + {{ieff:6}})^{1/4} - 1] = {{r2_pct:2}}\\%$",
+              "answers": [
+                {
+                  "label": "r_2",
+                  "value": "r2_pct",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TVM1P4",
+          "type": "numeric",
+          "vars": {
+            "P": {
+              "min": 60000,
+              "max": 200000,
+              "step": 10000
+            },
+            "r_pct": {
+              "min": 8,
+              "max": 16,
+              "step": 1
+            },
+            "C1": {
+              "min": 15000,
+              "max": 50000,
+              "step": 5000
+            },
+            "t1": {
+              "pick": [
+                1,
+                2,
+                3
+              ]
+            },
+            "t2": {
+              "pick": [
+                5,
+                6,
+                7
+              ]
+            }
+          },
+          "calc": {
+            "i": "r_pct / 100",
+            "dt": "t2 - t1",
+            "F_loan": "P * (1 + i)^t2",
+            "F_pay1": "C1 * (1 + i)^dt",
+            "x": "F_loan - F_pay1"
+          },
+          "ensure": [
+            "C1 < 0.6 * P",
+            "x > 20000"
+          ],
+          "stem": "An engineer borrows P{{P}} at {{r_pct}}% compounded annually. He pays P{{C1}} at the end of year {{t1}} and clears the remaining balance with a single final payment at the end of year {{t2}}.",
+          "parts": [
+            {
+              "ask": "Find the final payment at the end of year {{t2}} in pesos.",
+              "hint": "Place the focal date at $t = {{t2}}$: $P(1+i)^{t_2} = C_1(1+i)^{t_2 - t_1} + x$.",
+              "work": "$x = {{P}}(1 + {{i:2}})^{ {{t2}} } - {{C1}}(1 + {{i:2}})^{ {{dt}} } = {{F_loan:2}} - {{F_pay1:2}} = \\text{P}{{x:2}}$",
+              "answers": [
+                {
+                  "label": "x",
+                  "value": "x",
+                  "unit": "PHP",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TVM1P5",
+          "type": "numeric",
+          "vars": {
+            "P": {
+              "min": 150000,
+              "max": 450000,
+              "step": 25000
+            },
+            "r_pct": {
+              "pick": [
+                9,
+                10.5,
+                12,
+                13.5,
+                15
+              ]
+            },
+            "yrs": {
+              "pick": [
+                4,
+                5,
+                6
+              ]
+            },
+            "k": {
+              "pick": [
+                12,
+                18,
+                24,
+                30
+              ]
+            }
+          },
+          "calc": {
+            "i": "r_pct / 100 / 12",
+            "n": "yrs * 12",
+            "rem": "n - k",
+            "A": "P * i / (1 - (1 + i)^(-n))",
+            "tot_int": "n * A - P",
+            "Bk": "A * (1 - (1 + i)^(-rem)) / i"
+          },
+          "ensure": [
+            "rem >= 12",
+            "Bk > 0"
+          ],
+          "stem": "A shop takes a P{{P}} equipment loan at {{r_pct:1}}% compounded monthly, to be repaid in equal end-of-month payments over {{yrs}} years.",
+          "parts": [
+            {
+              "ask": "Find the equal monthly payment $A$ in pesos.",
+              "hint": "Use $i = r/12$, $n = 12 \\times \\text{years}$, and $A = P(A/P, i, n)$.",
+              "work": "$i = {{i:5}}$, $n = {{n}}$, $A = {{P}} \\cdot \\dfrac{ {{i:5}} }{1 - (1 + {{i:5}})^{-{{n}}}} = \\text{P}{{A:2}}$",
+              "answers": [
+                {
+                  "label": "A",
+                  "value": "A",
+                  "unit": "PHP",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the total interest paid over the full {{yrs}}-year term in pesos.",
+              "hint": "Total interest $= nA - P$.",
+              "work": "$I_{\\text{total}} = {{n}}({{A:2}}) - {{P}} = \\text{P}{{tot_int:2}}$",
+              "answers": [
+                {
+                  "label": "Total interest",
+                  "value": "tot_int",
+                  "unit": "PHP",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the unpaid loan balance right after payment {{k}}, in pesos.",
+              "hint": "The balance after $k$ payments is the present worth of the remaining $n - k$ payments: $B_k = A(P/A, i, n - k)$.",
+              "work": "Remaining payments $= {{n}} - {{k}} = {{rem}}$; $B_{ {{k}} } = {{A:2}} \\cdot \\dfrac{1 - (1 + {{i:5}})^{-{{rem}}}}{ {{i:5}} } = \\text{P}{{Bk:2}}$",
+              "answers": [
+                {
+                  "label": "B_k",
+                  "value": "Bk",
+                  "unit": "PHP",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TVM1P6",
+          "type": "numeric",
+          "vars": {
+            "DP": {
+              "min": 20000,
+              "max": 60000,
+              "step": 5000
+            },
+            "A": {
+              "min": 4000,
+              "max": 12000,
+              "step": 1000
+            },
+            "n": {
+              "pick": [
+                6,
+                8,
+                10,
+                12
+              ]
+            },
+            "t_first": {
+              "pick": [
+                5,
+                6,
+                8,
+                9
+              ]
+            },
+            "r_pct": {
+              "pick": [
+                8,
+                10,
+                12,
+                14,
+                16
+              ]
+            }
+          },
+          "calc": {
+            "i": "r_pct / 100 / 4",
+            "m": "t_first - 1",
+            "P_def": "A * ((1 - (1 + i)^(-n)) / i) * (1 + i)^(-m)",
+            "PW": "DP + P_def"
+          },
+          "ensure": [
+            "P_def > 10000",
+            "m >= 4"
+          ],
+          "stem": "A lot is purchased for P{{DP}} down plus {{n}} equal quarterly payments of P{{A}}, with the first quarterly payment due at the end of quarter {{t_first}}. Money is worth {{r_pct}}% compounded quarterly.",
+          "parts": [
+            {
+              "ask": "Find the present worth of the deferred quarterly payments at $t = 0$, in pesos.",
+              "hint": "First payment at quarter {{t_first}} gives deferral $m = {{t_first}} - 1 = {{m}}$. Use $P_{\\text{def}} = A(P/A, i, n)(P/F, i, m)$.",
+              "work": "$i = {{i:4}}$ per quarter, $m = {{m}}$; $P_{\\text{def}} = {{A}} \\cdot \\dfrac{1 - (1 + {{i:4}})^{-{{n}}}}{ {{i:4}} } (1 + {{i:4}})^{-{{m}}} = \\text{P}{{P_def:2}}$",
+              "answers": [
+                {
+                  "label": "P_def",
+                  "value": "P_def",
+                  "unit": "PHP",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the total cash-equivalent price of the lot in pesos.",
+              "hint": "Add the down payment at $t = 0$ without discounting: $PW = DP + P_{\\text{def}}$.",
+              "work": "$PW = {{DP}} + {{P_def:2}} = \\text{P}{{PW:2}}$",
+              "answers": [
+                {
+                  "label": "Cash price",
+                  "value": "PW",
+                  "unit": "PHP",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TVM1P7",
+          "type": "numeric",
+          "vars": {
+            "FC": {
+              "min": 250000,
+              "max": 700000,
+              "step": 50000
+            },
+            "SV": {
+              "min": 20000,
+              "max": 80000,
+              "step": 10000
+            },
+            "OM": {
+              "min": 10000,
+              "max": 35000,
+              "step": 2500
+            },
+            "k": {
+              "pick": [
+                8,
+                10,
+                12,
+                15
+              ]
+            },
+            "i_pct": {
+              "pick": [
+                8,
+                9,
+                10,
+                12
+              ]
+            }
+          },
+          "calc": {
+            "i": "i_pct / 100",
+            "P_om": "OM / i",
+            "P_ren": "(FC - SV) / ((1 + i)^k - 1)",
+            "CC": "FC + P_om + P_ren",
+            "EUAC": "CC * i"
+          },
+          "ensure": [
+            "SV < 0.25 * FC",
+            "CC > FC"
+          ],
+          "stem": "A pumping station has a first cost of P{{FC}}, a useful life of {{k}} years with a salvage value of P{{SV}}, and annual maintenance costs of P{{OM}}. Replacement cost equals the first cost, and money is worth {{i_pct}}% effective per year.",
+          "parts": [
+            {
+              "ask": "Find the capitalized cost $CC$ of the pumping station in pesos.",
+              "hint": "$CC = FC + \\dfrac{OM}{i} + \\dfrac{RC - SV}{(1+i)^k - 1}$ with $RC = FC$.",
+              "work": "$CC = {{FC}} + \\dfrac{ {{OM}} }{ {{i:2}} } + \\dfrac{ {{FC}} - {{SV}} }{(1 + {{i:2}})^{ {{k}} } - 1} = {{FC}} + {{P_om:2}} + {{P_ren:2}} = \\text{P}{{CC:2}}$",
+              "answers": [
+                {
+                  "label": "CC",
+                  "value": "CC",
+                  "unit": "PHP",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the equivalent uniform annual cost ($CC \\cdot i$) in pesos per year.",
+              "hint": "For a perpetual project, $EUAC = CC \\cdot i$.",
+              "work": "$EUAC = ({{CC:2}})({{i:2}}) = \\text{P}{{EUAC:2}}\\text{/yr}$",
+              "answers": [
+                {
+                  "label": "EUAC",
+                  "value": "EUAC",
+                  "unit": "PHP/yr",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TVM1P8",
+          "type": "numeric",
+          "vars": {
+            "A1": {
+              "min": 5000,
+              "max": 18000,
+              "step": 1000
+            },
+            "G": {
+              "min": 500,
+              "max": 3000,
+              "step": 250
+            },
+            "n": {
+              "pick": [
+                6,
+                8,
+                10,
+                12
+              ]
+            },
+            "i_pct": {
+              "pick": [
+                8,
+                10,
+                12,
+                15
+              ]
+            }
+          },
+          "calc": {
+            "i": "i_pct / 100",
+            "PA": "(1 - (1 + i)^(-n)) / i",
+            "PG": "(PA - n / (1 + i)^n) / i",
+            "AG": "1 / i - n / ((1 + i)^n - 1)",
+            "P": "A1 * PA + G * PG",
+            "A_eq": "A1 + G * AG"
+          },
+          "ensure": [
+            "P > A1",
+            "A_eq > A1"
+          ],
+          "stem": "A machine costs P{{A1}} to maintain at the end of year 1, and the maintenance cost increases by P{{G}} each year for {{n}} years. Interest is {{i_pct}}% per year.",
+          "parts": [
+            {
+              "ask": "Find the present worth $P$ of the maintenance costs in pesos.",
+              "hint": "Split into base $A_1$ and gradient $G$: $P = A_1(P/A, i, n) + G(P/G, i, n)$.",
+              "work": "$(P/A) = {{PA:5}}$, $(P/G) = {{PG:5}}$; $P = {{A1}}({{PA:5}}) + {{G}}({{PG:5}}) = \\text{P}{{P:2}}$",
+              "answers": [
+                {
+                  "label": "P",
+                  "value": "P",
+                  "unit": "PHP",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the equivalent uniform annual maintenance cost $A$ in pesos per year.",
+              "hint": "$A = A_1 + G(A/G, i, n)$ where $(A/G, i, n) = \\dfrac{1}{i} - \\dfrac{n}{(1+i)^n - 1}$.",
+              "work": "$(A/G) = {{AG:5}}$; $A = {{A1}} + {{G}}({{AG:5}}) = \\text{P}{{A_eq:2}}\\text{/yr}$",
+              "answers": [
+                {
+                  "label": "A",
+                  "value": "A_eq",
+                  "unit": "PHP/yr",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "TVM1T1",
+          "type": "recall",
+          "ask": "Consumer goods vs. producer goods",
+          "reveal": "Consumer goods (such as food or appliances) are bought by the final user to satisfy a want directly; producer goods (such as lathes, boilers, or pumps) are bought to make other goods or services."
+        },
+        {
+          "id": "TVM1T2",
+          "type": "recall",
+          "ask": "Fixed cost vs. variable cost",
+          "reveal": "Fixed cost does not change with output over the period considered (rent, insurance, plant depreciation), while variable cost changes in proportion to output (raw materials, direct labor, process energy)."
+        },
+        {
+          "id": "TVM1T3",
+          "type": "recall",
+          "ask": "Sunk cost vs. opportunity cost",
+          "reveal": "Sunk cost is money already spent that no current decision can recover and must be ignored; opportunity cost is the benefit foregone by committing a resource to one use instead of its best alternative."
+        },
+        {
+          "id": "TVM1T4",
+          "type": "recall",
+          "ask": "Ordinary simple interest, exact simple interest, and banker's rule",
+          "reveal": "Ordinary simple interest uses a 360-day year; exact simple interest uses actual calendar days over 365 (or 366 in a leap year); the banker's rule uses actual days over 360."
+        },
+        {
+          "id": "TVM1T5",
+          "type": "recall",
+          "ask": "Discount and rate of discount",
+          "reveal": "Discount is interest deducted in advance ($D = F - P$), and the rate of discount is the discount per unit of face value ($d = D/F$)."
+        },
+        {
+          "id": "TVM1T6",
+          "type": "recall",
+          "ask": "Nominal interest rate vs. effective annual interest rate",
+          "reveal": "The nominal rate $r$ is the stated annual rate ignoring compounding, while the effective annual rate $i_{\\text{eff}}$ is the actual annual growth rate after compounding $m$ times per year."
+        },
+        {
+          "id": "TVM1T7",
+          "type": "recall",
+          "ask": "Cash-flow equivalence and focal date",
+          "reveal": "Two cash-flow series are equivalent at a given interest rate if they have the same value at one chosen comparison date called the focal date."
+        },
+        {
+          "id": "TVM1T8",
+          "type": "recall",
+          "ask": "Ordinary annuity, annuity due, and deferred annuity",
+          "reveal": "An ordinary annuity pays at the end of each period, an annuity due pays at the beginning of each period (first at $t = 0$), and a deferred annuity delays its first payment to period $m + 1$."
+        },
+        {
+          "id": "TVM1T9",
+          "type": "recall",
+          "ask": "Perpetuity and capitalized cost",
+          "reveal": "A perpetuity is an annuity that continues indefinitely ($P = A/i$), and capitalized cost is the present worth of a project assumed to last forever, including first cost, perpetual $OM$, and periodic renewals."
+        },
+        {
+          "id": "TVM1T10",
+          "type": "recall",
+          "ask": "Arithmetic gradient vs. geometric gradient",
+          "reveal": "An arithmetic gradient changes each payment by a constant peso amount $G$ per period, whereas a geometric gradient changes each payment by a constant percentage rate $g$ per period."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "TVM1C1",
+          "type": "recall",
+          "ask": "For the same principal, rate, and actual number of days, why is ordinary simple interest always larger than exact simple interest?",
+          "reveal": "Ordinary interest divides the day count by 360 instead of 365 or 366, so the time fraction $n = d/360$ is larger (by about 1.4% in a non-leap year)."
+        },
+        {
+          "id": "TVM1C2",
+          "type": "recall",
+          "ask": "Why is the equivalent interest rate $i$ always higher than the stated rate of discount $d$ on a discounted note?",
+          "reveal": "Discount is divided by the larger face value $F$, while interest is divided by the smaller cash proceeds $P = F - D$. Because $P < F$, $i = D/P = d/(1-d) > d$."
+        },
+        {
+          "id": "TVM1C3",
+          "type": "recall",
+          "ask": "Which deposit earns more: 12% compounded monthly or 12.5% compounded semiannually, and why?",
+          "reveal": "12.5% compounded semiannually earns more ($i_{\\text{eff}} = 1.0625^2 - 1 = 12.89\\%$) than 12% compounded monthly ($i_{\\text{eff}} = 1.01^{12} - 1 = 12.68\\%$). Always compare effective rates, never nominal rates with different $m$."
+        },
+        {
+          "id": "TVM1C4",
+          "type": "recall",
+          "ask": "In an annuity-due problem, why does using $P = A(P/A, i, n)$ give a value that is too low by a factor of $(1+i)$?",
+          "reveal": "The ordinary-annuity factor $(P/A, i, n)$ places $P$ one period before the first payment. Because an annuity due starts at $t = 0$, that formula lands at $t = -1$ and must be moved forward one period by multiplying by $(1+i)$."
+        },
+        {
+          "id": "TVM1C5",
+          "type": "recall",
+          "ask": "Quarterly payments run for 10 years, with the first payment at the end of year 3. What are the deferral $m$ and number of payments $n$?",
+          "reveal": "The first payment is at quarter 12, so $m = 12 - 1 = 11$ quarters of deferral, and $n = 10 \\times 4 = 40$ quarterly payments."
+        },
+        {
+          "id": "TVM1C6",
+          "type": "recall",
+          "ask": "A maintenance cost is $A_1$ in year 1 and rises by $G$ each year for $n$ years. Why is $P = G(P/G, i, n)$ incomplete?",
+          "reveal": "The $(P/G)$ factor converts only the gradient increments ($0, G, 2G, \\dots$), starting at zero in period 1. You must add the base uniform series $A_1(P/A, i, n)$."
+        },
+        {
+          "id": "TVM1C7",
+          "type": "recall",
+          "ask": "What happens to the standard geometric gradient formula when $g = i$, and what expression replaces it?",
+          "reveal": "The denominator $i - g$ becomes zero, so the closed form divides by zero. Every term has present worth $A_1/(1+i)$, giving $P = nA_1/(1+i)$."
+        },
+        {
+          "id": "TVM1C8",
+          "type": "recall",
+          "ask": "An existing machine bought for P600,000 has a book value of P350,000 and a resale value today of P280,000. Which figure enters a keep-or-replace decision?",
+          "reveal": "Only the P280,000 resale value enters as the opportunity cost of keeping the machine. The P600,000 purchase price and P350,000 book value are sunk costs and must be ignored."
+        }
+      ]
+    }
+  ]
+}

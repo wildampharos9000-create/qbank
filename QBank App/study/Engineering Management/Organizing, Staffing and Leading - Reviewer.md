@@ -3,6 +3,7 @@ type: reviewer
 area: "Mathematics, Engineering Economics and Basic Engineering Sciences"
 subject: Engineering Management
 topic: "Management & organization"
+drill: emgmt-organizing-staffing-and-leading
 board-subject: MESL
 tags:
   - engineering-management

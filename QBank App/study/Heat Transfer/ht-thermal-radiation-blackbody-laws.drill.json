@@ -1,0 +1,843 @@
+{
+  "id": "ht-thermal-radiation-blackbody-laws",
+  "title": "Thermal Radiation, Blackbody Laws, and View Factor Enclosures",
+  "lesson": "Thermal Radiation, Blackbody Laws, and View Factor Enclosures",
+  "subject": "Heat Transfer",
+  "reviewer": "Thermal Radiation, Blackbody Laws, and View Factor Enclosures - Reviewer",
+  "solvingGuide": "## Spot it\nLook for high-temperature surfaces, vacuum or air gaps, emissivities $\\varepsilon$, view factors $F_{ij}$, radiation shields, sunlit panels, furnace enclosures, bare steam pipes, or thermocouples in hot ducts.\n\n## 3-Minute Steps\n1. **Classify the problem:** Separate spectral/band emission ($E_{b\\lambda}$, $\\lambda_{\\max}$, $f_\\lambda$), surface balance ($\\alpha + \\rho + \\tau = 1$, solar vs. IR), view factor geometry ($F_{ij}$, crossed-strings), multi-surface enclosure networks (black or Oppenheim gray), or shields and combined convection-radiation.\n2. **Convert all temperatures to absolute scale immediately:** Use $T(\\text{K}) = T(^\\circ\\text{C}) + 273.15$ (or $^\\circ\\text{R} = {}^\\circ\\text{F} + 459.67$) before any $T^4$ or $\\lambda T$ step.\n3. **Check Kirchhoff's law:** Use $\\alpha = \\varepsilon$ only for gray surfaces or similar-temperature sources. Keep $\\alpha_{\\text{sol}}$ and $\\varepsilon_{\\text{IR}}$ strictly separate for sunlit surfaces.\n4. **Solve geometry before the network:** Mark flat or convex surfaces ($F_{ii} = 0$), apply summation ($\\sum F_{ij} = 1$) and reciprocity ($A_i F_{ij} = A_j F_{ji}$), and use Hottel's crossed-strings for 2-D infinitely long cross sections.\n5. **Draw the Oppenheim network and spot shortcuts:** Set $R_{si} = 0$ ($J_i = E_{bi}$) on black surfaces, set $\\dot{Q}_k = 0$ ($J_k = E_{bk}$) on adiabatic reradiating walls (their $\\varepsilon_k$ drops out), and drop the outer surface resistance when a small convex body sits in a large room ($A_1/A_2 \\to 0$).\n\n## Traps\n- Substituting Celsius into $T^4$ or writing $(T_1 - T_2)^4$ instead of $(T_1^4 - T_2^4)$.\n- Setting $F_{ij} = F_{ji}$ when $A_i \\ne A_j$ (always enforce $A_i F_{ij} = A_j F_{ji}$).\n- Setting $J_i = E_{bi}$ on a gray surface with nonzero heat transfer (only true when $\\varepsilon_i = 1$ or $\\dot{Q}_i = 0$).\n- Assuming $\\alpha = \\varepsilon$ for a white roof or solar absorber exposed to sunlight.\n- Forgetting that $A_1/A_2 = r_1/r_2$ for concentric cylinders but $(r_1/r_2)^2$ for concentric spheres.\n\n## Sanity check\n- $0 \\le F_{ij} \\le 1$ and every row of view factors sums to $1$.\n- Doubling absolute temperature multiplies $E_b$ by $2^4 = 16$.\n- Adding $N$ equal-emissivity parallel shields cuts radiation by a factor of $1/(N+1)$; a single polished foil shield ($\\varepsilon \\approx 0.04$) cuts it by over $90\\%$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "RADF1",
+          "type": "recall",
+          "ask": "Electromagnetic wave speed relation, medium refractive index speed, and photon energy",
+          "reveal": "$$c = \\lambda \\nu = \\frac{c_0}{n}, \\qquad e = h\\nu = \\frac{hc}{\\lambda}$$ with $c_0 = 2.998 \\times 10^8\\text{ m/s}$ and $h = 6.626 \\times 10^{-34}\\text{ J}\\cdot\\text{s}$."
+        },
+        {
+          "id": "RADF2",
+          "type": "recall",
+          "ask": "Stefan-Boltzmann law for total blackbody emissive power $E_b$ and the value of $\\sigma$ in SI and English units",
+          "reveal": "$$E_b(T) = \\sigma T^4$$ with $\\sigma = 5.670 \\times 10^{-8}\\text{ W/(m}^2\\cdot\\text{K}^4)$ ($0.1714 \\times 10^{-8}\\text{ Btu/(h}\\cdot\\text{ft}^2\\cdot{}^\\circ\\text{R}^4)$) and $T$ in absolute units (K or $^\\circ\\text{R}$)."
+        },
+        {
+          "id": "RADF3",
+          "type": "recall",
+          "ask": "Planck's distribution law for spectral blackbody emissive power $E_{b\\lambda}(\\lambda, T)$",
+          "reveal": "$$E_{b\\lambda}(\\lambda, T) = \\frac{C_1}{\\lambda^5\\left[\\exp\\!\\left(\\dfrac{C_2}{\\lambda T}\\right) - 1\\right]}$$ with $C_1 = 3.74177 \\times 10^8\\text{ W}\\cdot\\mu\\text{m}^4/\\text{m}^2$, $C_2 = 1.43878 \\times 10^4\\ \\mu\\text{m}\\cdot\\text{K}$, $\\lambda$ in $\\mu\\text{m}$, and $T$ in K."
+        },
+        {
+          "id": "RADF4",
+          "type": "recall",
+          "ask": "Wien's displacement law and the blackbody radiation band fraction $f_{\\lambda_1\\text{-}\\lambda_2}$",
+          "reveal": "$$(\\lambda T)_{\\max} = 2897.8\\ \\mu\\text{m}\\cdot\\text{K}, \\qquad f_{\\lambda_1\\text{-}\\lambda_2}(T) = f_\\lambda(\\lambda_2 T) - f_\\lambda(\\lambda_1 T)$$"
+        },
+        {
+          "id": "RADF5",
+          "type": "recall",
+          "ask": "Surface irradiation energy balance, opaque-surface simplification, and Kirchhoff's law (spectral and total)",
+          "reveal": "$$\\alpha + \\rho + \\tau = 1 \\quad (\\text{opaque: } \\alpha + \\rho = 1), \\qquad \\varepsilon_\\lambda = \\alpha_\\lambda \\text{ (always)}, \\qquad \\varepsilon = \\alpha \\text{ (gray)}$$"
+        },
+        {
+          "id": "RADF6",
+          "type": "recall",
+          "ask": "View factor reciprocity, summation, and self-viewing rules for an $N$-surface enclosure",
+          "reveal": "$$A_i F_{ij} = A_j F_{ji}, \\qquad \\sum_{j=1}^{N} F_{ij} = 1$$ with $F_{ii} = 0$ for flat or convex surfaces and $F_{ii} > 0$ for concave surfaces."
+        },
+        {
+          "id": "RADF7",
+          "type": "recall",
+          "ask": "Hottel's crossed-strings formula for 2-D infinitely long geometries (general and 3-surface triangular duct)",
+          "reveal": "$$F_{1\\to 2} = \\frac{\\sum L_{\\text{crossed}} - \\sum L_{\\text{uncrossed}}}{2 L_1}, \\qquad F_{12} = \\frac{L_1 + L_2 - L_3}{2 L_1} \\text{ (closed 3-side flat duct)}$$"
+        },
+        {
+          "id": "RADF8",
+          "type": "recall",
+          "ask": "Net radiation heat transfer between surfaces $i$ and $j$ in a black enclosure",
+          "reveal": "$$\\dot{Q}_{ij} = A_i F_{ij} \\sigma (T_i^4 - T_j^4), \\qquad \\dot{Q}_i = \\sum_{j=1}^{N} A_i F_{ij} \\sigma (T_i^4 - T_j^4)$$ in W."
+        },
+        {
+          "id": "RADF9",
+          "type": "recall",
+          "ask": "Radiosity $J_i$, surface resistance $R_{si}$, space resistance $R_{ij}$, and Oppenheim node-current equations",
+          "reveal": "$$J_i = \\varepsilon_i E_{bi} + (1 - \\varepsilon_i)G_i, \\qquad R_{si} = \\frac{1 - \\varepsilon_i}{\\varepsilon_i A_i}, \\qquad R_{ij} = \\frac{1}{A_i F_{ij}}$$ with $\\dot{Q}_i = (E_{bi} - J_i)/R_{si}$ and $\\dot{Q}_{ij} = (J_i - J_j)/R_{ij}$."
+        },
+        {
+          "id": "RADF10",
+          "type": "recall",
+          "ask": "General two-surface diffuse-gray enclosure heat transfer rate $\\dot{Q}_{12}$ and its four standard special cases",
+          "reveal": "$$\\dot{Q}_{12} = \\frac{\\sigma(T_1^4 - T_2^4)}{\\dfrac{1 - \\varepsilon_1}{\\varepsilon_1 A_1} + \\dfrac{1}{A_1 F_{12}} + \\dfrac{1 - \\varepsilon_2}{\\varepsilon_2 A_2}}$$ Reduces to: large parallel plates denominator $\\frac{1}{\\varepsilon_1} + \\frac{1}{\\varepsilon_2} - 1$; concentric cylinders $\\frac{1}{\\varepsilon_1} + \\frac{1-\\varepsilon_2}{\\varepsilon_2}(r_1/r_2)$; concentric spheres $\\frac{1}{\\varepsilon_1} + \\frac{1-\\varepsilon_2}{\\varepsilon_2}(r_1/r_2)^2$; small convex body in large room $\\dot{Q}_{12} = \\varepsilon_1 A_1 \\sigma(T_1^4 - T_2^4)$."
+        },
+        {
+          "id": "RADF11",
+          "type": "recall",
+          "ask": "Net radiation heat flux with one parallel radiation shield and the equal-emissivity $N$-shield reduction rule",
+          "reveal": "$$q''_{12,\\text{1 shield}} = \\frac{\\sigma(T_1^4 - T_2^4)}{\\dfrac{1}{\\varepsilon_1} + \\dfrac{1}{\\varepsilon_2} + \\dfrac{1}{\\varepsilon_{3,1}} + \\dfrac{1}{\\varepsilon_{3,2}} - 2}, \\qquad \\frac{\\dot{Q}_{12,N\\text{ shields}}}{\\dot{Q}_{12,\\text{no shield}}} = \\frac{1}{N + 1} \\text{ (all } \\varepsilon \\text{ equal)}$$"
+        },
+        {
+          "id": "RADF12",
+          "type": "recall",
+          "ask": "Linearized radiation heat transfer coefficient $h_{\\text{rad}}$ and bare thermocouple radiation error equation",
+          "reveal": "$$h_{\\text{rad}} = \\varepsilon \\sigma (T_s^2 + T_{\\text{surr}}^2)(T_s + T_{\\text{surr}}), \\qquad T_{\\text{gas}} = T_{\\text{tc}} + \\frac{\\varepsilon \\sigma}{h}(T_{\\text{tc}}^4 - T_{\\text{wall}}^4)$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "RADP1",
+          "type": "numeric",
+          "vars": {
+            "D_cm": {
+              "min": 12,
+              "max": 36,
+              "step": 2
+            },
+            "T": {
+              "min": 650,
+              "max": 1150,
+              "step": 25
+            },
+            "t_min": {
+              "min": 3,
+              "max": 12,
+              "step": 1
+            },
+            "lam": {
+              "pick": [
+                2.0,
+                2.5,
+                3.0,
+                3.5,
+                4.0,
+                4.5,
+                5.0
+              ]
+            }
+          },
+          "calc": {
+            "sigma": "5.67e-8",
+            "C1": "3.74177e8",
+            "C2": "1.43878e4",
+            "D": "D_cm / 100",
+            "A": "pi * D^2",
+            "Eb_W": "sigma * T^4",
+            "Eb_kW": "Eb_W / 1000",
+            "Qdot": "Eb_W * A",
+            "Q_kJ": "Qdot * (t_min * 60) / 1000",
+            "Eb_lam": "C1 / (lam^5 * (exp(C2 / (lam * T)) - 1))"
+          },
+          "ensure": [
+            "Eb_kW > 5",
+            "Q_kJ > 50",
+            "Eb_lam > 100",
+            "Eb_lam < 200000"
+          ],
+          "stem": "A {{D_cm}}-cm-diameter spherical ball at $T = {{T}}\\text{ K}$ is suspended in air and modeled as a blackbody ($\\sigma = 5.67 \\times 10^{-8}\\text{ W/(m}^2\\cdot\\text{K}^4)$, $C_1 = 3.74177 \\times 10^8\\text{ W}\\cdot\\mu\\text{m}^4/\\text{m}^2$, $C_2 = 1.43878 \\times 10^4\\ \\mu\\text{m}\\cdot\\text{K}$).",
+          "parts": [
+            {
+              "ask": "Find the total blackbody emissive power $E_b$ in $\\text{kW/m}^2$.",
+              "hint": "$E_b = \\sigma T^4$; divide by $1000$ to convert $\\text{W/m}^2$ to $\\text{kW/m}^2$.",
+              "work": "$E_b = (5.67 \\times 10^{-8})({{T}})^4 = {{Eb_W:1}}\\text{ W/m}^2 = {{Eb_kW:2}}\\text{ kW/m}^2$",
+              "answers": [
+                {
+                  "label": "E_b",
+                  "value": "Eb_kW",
+                  "unit": "kW/m^2",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the total radiation energy $Q$ emitted by the ball in {{t_min}} min, in kJ.",
+              "hint": "Sphere area $A = \\pi D^2$ with $D$ in m, then $Q = E_b A \\Delta t$.",
+              "work": "$A = \\pi({{D:2}})^2 = {{A:5}}\\text{ m}^2$; $\\dot{Q} = ({{Eb_W:1}})({{A:5}}) = {{Qdot:1}}\\text{ W}$; $Q = ({{Qdot:1}})({{t_min}} \\times 60)/1000 = {{Q_kJ:1}}\\text{ kJ}$",
+              "answers": [
+                {
+                  "label": "Q",
+                  "value": "Q_kJ",
+                  "unit": "kJ",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the spectral blackbody emissive power $E_{b\\lambda}$ at $\\lambda = {{lam:1}}\\ \\mu\\text{m}$, in $\\text{W/(m}^2\\cdot\\mu\\text{m)}$.",
+              "hint": "Use Planck's distribution law $E_{b\\lambda} = C_1 / [\\lambda^5 (\\exp(C_2/(\\lambda T)) - 1)]$.",
+              "work": "$E_{b\\lambda} = \\dfrac{3.74177 \\times 10^8}{({{lam:1}})^5[\\exp(14387.8/({{lam:1}} \\times {{T}})) - 1]} = {{Eb_lam:1}}\\text{ W/(m}^2\\cdot\\mu\\text{m)}$",
+              "answers": [
+                {
+                  "label": "E_{b\\lambda}",
+                  "value": "Eb_lam",
+                  "unit": "W/(m^2*um)",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "RADP2",
+          "type": "numeric",
+          "vars": {
+            "alpha_sol": {
+              "min": 0.12,
+              "max": 0.3,
+              "step": 0.03
+            },
+            "eps_ir": {
+              "min": 0.75,
+              "max": 0.95,
+              "step": 0.05
+            },
+            "G_sol": {
+              "min": 650,
+              "max": 1050,
+              "step": 50
+            },
+            "T_surr": {
+              "min": 285,
+              "max": 310,
+              "step": 5
+            }
+          },
+          "calc": {
+            "sigma": "5.67e-8",
+            "T_eq": "(T_surr^4 + (alpha_sol * G_sol) / (eps_ir * sigma))^(1/4)",
+            "lam_max": "2897.8 / T_eq"
+          },
+          "ensure": [
+            "T_eq > T_surr + 5",
+            "T_eq < 450"
+          ],
+          "stem": "An insulated flat roof panel has solar absorptivity $\\alpha_{\\text{sol}} = {{alpha_sol:2}}$ and infrared emissivity $\\varepsilon_{\\text{IR}} = {{eps_ir:2}}$. It receives solar irradiation $G_{\\text{sol}} = {{G_sol}}\\text{ W/m}^2$ while exchanging infrared radiation with surroundings at $T_{\\text{surr}} = {{T_surr}}\\text{ K}$. Neglect convection.",
+          "parts": [
+            {
+              "ask": "Find the steady-state equilibrium temperature $T_{\\text{eq}}$ of the panel in K.",
+              "hint": "Balance absorbed solar flux against net IR emission: $\\alpha_{\\text{sol}} G_{\\text{sol}} = \\varepsilon_{\\text{IR}} \\sigma (T_{\\text{eq}}^4 - T_{\\text{surr}}^4)$.",
+              "work": "$T_{\\text{eq}} = \\left[{{T_surr}}^4 + \\dfrac{({{alpha_sol:2}})({{G_sol}})}{({{eps_ir:2}})(5.67 \\times 10^{-8})}\\right]^{1/4} = {{T_eq:2}}\\text{ K}$",
+              "answers": [
+                {
+                  "label": "T_{eq}",
+                  "value": "T_eq",
+                  "unit": "K",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the peak emission wavelength $\\lambda_{\\max}$ of the panel at $T_{\\text{eq}}$, in $\\mu\\text{m}$.",
+              "hint": "Use Wien's displacement law: $\\lambda_{\\max} = 2897.8 / T_{\\text{eq}}$.",
+              "work": "$\\lambda_{\\max} = \\dfrac{2897.8}{{{T_eq:2}}} = {{lam_max:2}}\\ \\mu\\text{m}$",
+              "answers": [
+                {
+                  "label": "\\lambda_{\\max}",
+                  "value": "lam_max",
+                  "unit": "um",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "RADP3",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "min": 8,
+              "max": 20,
+              "step": 2
+            },
+            "b": {
+              "min": 4,
+              "max": 12,
+              "step": 1
+            },
+            "c": {
+              "min": 4,
+              "max": 12,
+              "step": 1
+            }
+          },
+          "calc": {
+            "L3": "c",
+            "L4": "sqrt((a - b)^2 + c^2)",
+            "L5": "sqrt(b^2 + c^2)",
+            "L6": "sqrt(a^2 + c^2)",
+            "F12": "((L5 + L6) - (L3 + L4)) / (2 * a)",
+            "F21": "F12 * a / b"
+          },
+          "ensure": [
+            "a > b + 2",
+            "F12 > 0.08",
+            "F12 < 0.85",
+            "F21 > 0.15",
+            "F21 < 0.95"
+          ],
+          "stem": "Two infinitely long parallel plates of widths $a = {{a}}\\text{ cm}$ (surface $1$) and $b = {{b}}\\text{ cm}$ (surface $2$) are separated by a perpendicular distance $c = {{c}}\\text{ cm}$ and aligned along their left edges.",
+          "parts": [
+            {
+              "ask": "Use Hottel's crossed-strings method to find the view factor $F_{1\\to 2}$.",
+              "hint": "Uncrossed strings are $L_3 = c$ and $L_4 = \\sqrt{(a-b)^2 + c^2}$; crossed strings are $L_5 = \\sqrt{b^2 + c^2}$ and $L_6 = \\sqrt{a^2 + c^2}$.",
+              "work": "$L_3 = {{L3:2}}\\text{ cm}$, $L_4 = {{L4:3}}\\text{ cm}$, $L_5 = {{L5:3}}\\text{ cm}$, $L_6 = {{L6:3}}\\text{ cm}$; $F_{1\\to 2} = \\dfrac{({{L5:3}} + {{L6:3}}) - ({{L3:2}} + {{L4:3}})}{2({{a}})} = {{F12:3}}$",
+              "answers": [
+                {
+                  "label": "F_{12}",
+                  "value": "F12",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the reciprocal view factor $F_{2\\to 1}$.",
+              "hint": "Use reciprocity per unit depth: $a F_{1\\to 2} = b F_{2\\to 1}$.",
+              "work": "$F_{2\\to 1} = \\dfrac{a}{b} F_{1\\to 2} = \\dfrac{{{a}}}{{{b}}}({{F12:3}}) = {{F21:3}}$",
+              "answers": [
+                {
+                  "label": "F_{21}",
+                  "value": "F21",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "RADP4",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "min": 3,
+              "max": 7,
+              "step": 1
+            },
+            "T1": {
+              "min": 700,
+              "max": 1000,
+              "step": 50
+            },
+            "T2": {
+              "min": 1100,
+              "max": 1600,
+              "step": 100
+            },
+            "T3": {
+              "min": 400,
+              "max": 650,
+              "step": 50
+            }
+          },
+          "calc": {
+            "sigma": "5.67e-8",
+            "A1": "L^2",
+            "F12": "0.20",
+            "F13": "0.80",
+            "Q13": "A1 * F13 * sigma * (T1^4 - T3^4) / 1000",
+            "Q12": "A1 * F12 * sigma * (T1^4 - T2^4) / 1000",
+            "Q1": "Q12 + Q13"
+          },
+          "ensure": [
+            "T2 > T1 + 150",
+            "T1 > T3 + 150",
+            "abs(Q1) > 10"
+          ],
+          "stem": "A ${{L}}\\text{ m} \\times {{L}}\\text{ m} \\times {{L}}\\text{ m}$ cubical furnace has black interior surfaces. The base (surface $1$) is at $T_1 = {{T1}}\\text{ K}$, the top (surface $2$) is at $T_2 = {{T2}}\\text{ K}$, and all four side walls combined (surface $3$) are at $T_3 = {{T3}}\\text{ K}$. Use the standard chart view factor $F_{12} = 0.20$ between opposite faces of a cube.",
+          "parts": [
+            {
+              "ask": "Find the net radiation heat transfer rate $\\dot{Q}_{13}$ from the base to the four side walls, in kW.",
+              "hint": "Base is flat ($F_{11} = 0$), so $F_{13} = 1 - F_{12} = 0.80$; $\\dot{Q}_{13} = A_1 F_{13} \\sigma (T_1^4 - T_3^4)$.",
+              "work": "$A_1 = {{L}}^2 = {{A1}}\\text{ m}^2$; $\\dot{Q}_{13} = ({{A1}})(0.80)(5.67 \\times 10^{-8})({{T1}}^4 - {{T3}}^4)/1000 = {{Q13:1}}\\text{ kW}$",
+              "answers": [
+                {
+                  "label": "\\dot{Q}_{13}",
+                  "value": "Q13",
+                  "unit": "kW",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the net radiation heat transfer rate $\\dot{Q}_{12}$ from the base to the top wall, in kW (include sign).",
+              "hint": "$\\dot{Q}_{12} = A_1 F_{12} \\sigma (T_1^4 - T_2^4)$; negative means the base receives net heat from the hotter top.",
+              "work": "$\\dot{Q}_{12} = ({{A1}})(0.20)(5.67 \\times 10^{-8})({{T1}}^4 - {{T2}}^4)/1000 = {{Q12:1}}\\text{ kW}$",
+              "answers": [
+                {
+                  "label": "\\dot{Q}_{12}",
+                  "value": "Q12",
+                  "unit": "kW",
+                  "dp": 1,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the total net radiation heat transfer rate $\\dot{Q}_1$ leaving the base, in kW (include sign).",
+              "hint": "Sum the pairwise exchanges: $\\dot{Q}_1 = \\dot{Q}_{12} + \\dot{Q}_{13}$.",
+              "work": "$\\dot{Q}_1 = {{Q12:1}} + {{Q13:1}} = {{Q1:1}}\\text{ kW}$",
+              "answers": [
+                {
+                  "label": "\\dot{Q}_1",
+                  "value": "Q1",
+                  "unit": "kW",
+                  "dp": 1,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "RADP5",
+          "type": "numeric",
+          "vars": {
+            "r1": {
+              "min": 0.1,
+              "max": 0.25,
+              "step": 0.05
+            },
+            "r2": {
+              "min": 0.25,
+              "max": 0.55,
+              "step": 0.05
+            },
+            "eps1": {
+              "min": 0.4,
+              "max": 0.85,
+              "step": 0.05
+            },
+            "eps2": {
+              "min": 0.3,
+              "max": 0.8,
+              "step": 0.05
+            },
+            "T1": {
+              "min": 600,
+              "max": 950,
+              "step": 50
+            },
+            "T2": {
+              "min": 300,
+              "max": 500,
+              "step": 50
+            }
+          },
+          "calc": {
+            "sigma": "5.67e-8",
+            "A1": "4 * pi * r1^2",
+            "ratio": "(r1 / r2)^2",
+            "F21": "ratio",
+            "F22": "1 - F21",
+            "denom": "(1 / eps1) + ((1 - eps2) / eps2) * ratio",
+            "Q12": "A1 * sigma * (T1^4 - T2^4) / denom"
+          },
+          "ensure": [
+            "r2 >= r1 + 0.10",
+            "T1 >= T2 + 150",
+            "Q12 > 100",
+            "Q12 < 50000"
+          ],
+          "stem": "Two concentric diffuse-gray spheres have inner radius $r_1 = {{r1:2}}\\text{ m}$ ($\\varepsilon_1 = {{eps1:2}}$, $T_1 = {{T1}}\\text{ K}$) and outer radius $r_2 = {{r2:2}}\\text{ m}$ ($\\varepsilon_2 = {{eps2:2}}$, $T_2 = {{T2}}\\text{ K}$).",
+          "parts": [
+            {
+              "ask": "Find the view factors $F_{21}$ and $F_{22}$ for the inner wall of the outer sphere.",
+              "hint": "$F_{12} = 1$, $F_{21} = (A_1/A_2)F_{12} = (r_1/r_2)^2$, and $F_{22} = 1 - F_{21}$.",
+              "work": "$F_{21} = ({{r1:2}}/{{r2:2}})^2 = {{F21:4}}$; $F_{22} = 1 - {{F21:4}} = {{F22:4}}$",
+              "answers": [
+                {
+                  "label": "F_{21}",
+                  "value": "F21",
+                  "unit": "",
+                  "dp": 4
+                },
+                {
+                  "label": "F_{22}",
+                  "value": "F22",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find the net radiation heat transfer rate $\\dot{Q}_{12}$ from sphere $1$ to sphere $2$, in W.",
+              "hint": "Use $\\dot{Q}_{12} = A_1 \\sigma (T_1^4 - T_2^4) / [1/\\varepsilon_1 + ((1-\\varepsilon_2)/\\varepsilon_2)(r_1/r_2)^2]$ with $A_1 = 4\\pi r_1^2$.",
+              "work": "$A_1 = 4\\pi({{r1:2}})^2 = {{A1:5}}\\text{ m}^2$; $\\text{denom} = 1/{{eps1:2}} + ((1-{{eps2:2}})/{{eps2:2}})({{ratio:4}}) = {{denom:4}}$; $\\dot{Q}_{12} = {{Q12:1}}\\text{ W}$",
+              "answers": [
+                {
+                  "label": "\\dot{Q}_{12}",
+                  "value": "Q12",
+                  "unit": "W",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "RADP6",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "min": 0.8,
+              "max": 2.0,
+              "step": 0.2
+            },
+            "T1": {
+              "min": 500,
+              "max": 750,
+              "step": 50
+            },
+            "T2": {
+              "min": 900,
+              "max": 1300,
+              "step": 50
+            },
+            "eps1": {
+              "min": 0.45,
+              "max": 0.85,
+              "step": 0.05
+            }
+          },
+          "calc": {
+            "sigma": "5.67e-8",
+            "A": "L",
+            "Rs1": "(1 - eps1) / (eps1 * A)",
+            "Rspace": "1 / (A * 0.5)",
+            "Rspace_eq": "1 / (1 / Rspace + 1 / (2 * Rspace))",
+            "Rtot": "Rs1 + Rspace_eq",
+            "Eb1": "sigma * T1^4",
+            "Eb2": "sigma * T2^4",
+            "Q21_W": "(Eb2 - Eb1) / Rtot",
+            "Q21_kW": "Q21_W / 1000",
+            "J1": "Eb1 + Q21_W * Rs1",
+            "Eb3": "(J1 + Eb2) / 2",
+            "T3": "(Eb3 / sigma)^(1/4)"
+          },
+          "ensure": [
+            "T2 >= T1 + 200",
+            "Q21_kW > 5",
+            "T3 > T1 + 50",
+            "T3 < T2 - 20"
+          ],
+          "stem": "A very long furnace has an equilateral triangular cross section of side length $L = {{L:1}}\\text{ m}$. The base (surface $1$) is diffuse-gray at $T_1 = {{T1}}\\text{ K}$ with $\\varepsilon_1 = {{eps1:2}}$. The left wall (surface $2$) is black at $T_2 = {{T2}}\\text{ K}$. The right wall (surface $3$) is well insulated (reradiating, $\\dot{Q}_3 = 0$).",
+          "parts": [
+            {
+              "ask": "Find the net rate of radiation heat transfer $\\dot{Q}_{21}$ from surface $2$ to surface $1$ per meter of furnace length, in kW/m.",
+              "hint": "By symmetry $F_{12} = F_{13} = F_{23} = 0.5$, $R_{s2} = 0$, and $R_{13} + R_{23}$ is in parallel with $R_{12}$ so $R_{\\text{space,eq}} = \\frac{4}{3L}$.",
+              "work": "$R_{s1} = {{Rs1:4}}\\text{ m}^{-2}$, $R_{\\text{space,eq}} = {{Rspace_eq:4}}\\text{ m}^{-2}$, $R_{\\text{tot}} = {{Rtot:4}}\\text{ m}^{-2}$; $\\dot{Q}_{21}/L = ({{Eb2:1}} - {{Eb1:1}})/({{Rtot:4}} \\times 1000) = {{Q21_kW:2}}\\text{ kW/m}$",
+              "answers": [
+                {
+                  "label": "\\dot{Q}_{21}/L",
+                  "value": "Q21_kW",
+                  "unit": "kW/m",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the equilibrium temperature $T_3$ of the insulated reradiating wall in K.",
+              "hint": "Find $J_1 = E_{b1} + \\dot{Q}_{21} R_{s1}$; by symmetry $E_{b3} = J_3 = (J_1 + E_{b2})/2$, then $T_3 = (E_{b3}/\\sigma)^{1/4}$.",
+              "work": "$J_1 = {{J1:1}}\\text{ W/m}^2$; $E_{b3} = ({{J1:1}} + {{Eb2:1}})/2 = {{Eb3:1}}\\text{ W/m}^2$; $T_3 = ({{Eb3:1}}/5.67 \\times 10^{-8})^{1/4} = {{T3:1}}\\text{ K}$",
+              "answers": [
+                {
+                  "label": "T_3",
+                  "value": "T3",
+                  "unit": "K",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "RADP7",
+          "type": "numeric",
+          "vars": {
+            "eps1": {
+              "min": 0.25,
+              "max": 0.75,
+              "step": 0.05
+            },
+            "eps2": {
+              "min": 0.4,
+              "max": 0.9,
+              "step": 0.05
+            },
+            "eps3": {
+              "pick": [
+                0.03,
+                0.04,
+                0.05,
+                0.06,
+                0.08,
+                0.1,
+                0.12
+              ]
+            },
+            "T1": {
+              "min": 700,
+              "max": 1100,
+              "step": 50
+            },
+            "T2": {
+              "min": 350,
+              "max": 550,
+              "step": 50
+            }
+          },
+          "calc": {
+            "R_no": "1 / eps1 + 1 / eps2 - 1",
+            "R_13": "1 / eps1 + 1 / eps3 - 1",
+            "R_32": "1 / eps3 + 1 / eps2 - 1",
+            "R_with": "R_13 + R_32",
+            "pct_red": "(1 - R_no / R_with) * 100",
+            "T3": "((R_32 * T1^4 + R_13 * T2^4) / R_with)^(1/4)"
+          },
+          "ensure": [
+            "T1 >= T2 + 200",
+            "pct_red > 50",
+            "pct_red < 99.5"
+          ],
+          "stem": "Two large parallel plates with emissivities $\\varepsilon_1 = {{eps1:2}}$ and $\\varepsilon_2 = {{eps2:2}}$ are maintained at $T_1 = {{T1}}\\text{ K}$ and $T_2 = {{T2}}\\text{ K}$. A thin radiation shield with emissivity $\\varepsilon_3 = {{eps3:2}}$ on both sides is placed between them.",
+          "parts": [
+            {
+              "ask": "Find the percentage reduction in radiation heat transfer caused by the shield.",
+              "hint": "Compare dimensionless denominators: $R_{\\text{no}} = 1/\\varepsilon_1 + 1/\\varepsilon_2 - 1$ and $R_{\\text{with}} = 1/\\varepsilon_1 + 1/\\varepsilon_2 + 2/\\varepsilon_3 - 2$.",
+              "work": "$R_{\\text{no}} = {{R_no:4}}$, $R_{\\text{with}} = {{R_with:4}}$; $\\text{Reduction} = (1 - {{R_no:4}}/{{R_with:4}}) \\times 100\\% = {{pct_red:1}}\\%$",
+              "answers": [
+                {
+                  "label": "\\text{Reduction}",
+                  "value": "pct_red",
+                  "unit": "%",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the steady-state equilibrium temperature $T_3$ of the radiation shield in K.",
+              "hint": "Equate flux across both gaps: $(T_1^4 - T_3^4)/R_{13} = (T_3^4 - T_2^4)/R_{32}$.",
+              "work": "$R_{13} = {{R_13:4}}$, $R_{32} = {{R_32:4}}$; $T_3 = \\left(\\dfrac{{{R_32:4}}({{T1}}^4) + {{R_13:4}}({{T2}}^4)}{{{R_with:4}}}\\right)^{1/4} = {{T3:1}}\\text{ K}$",
+              "answers": [
+                {
+                  "label": "T_3",
+                  "value": "T3",
+                  "unit": "K",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "RADP8",
+          "type": "numeric",
+          "vars": {
+            "D_mm": {
+              "min": 50,
+              "max": 120,
+              "step": 10
+            },
+            "Ts_C": {
+              "min": 150,
+              "max": 300,
+              "step": 10
+            },
+            "Tinf_C": {
+              "min": 20,
+              "max": 35,
+              "step": 5
+            },
+            "eps": {
+              "min": 0.65,
+              "max": 0.9,
+              "step": 0.05
+            },
+            "h_conv": {
+              "min": 10,
+              "max": 24,
+              "step": 2
+            }
+          },
+          "calc": {
+            "sigma": "5.67e-8",
+            "D": "D_mm / 1000",
+            "A": "pi * D",
+            "Ts_K": "Ts_C + 273.15",
+            "Tinf_K": "Tinf_C + 273.15",
+            "Q_conv": "h_conv * A * (Ts_C - Tinf_C)",
+            "Q_rad": "eps * A * sigma * (Ts_K^4 - Tinf_K^4)",
+            "Q_tot": "Q_conv + Q_rad",
+            "h_rad": "Q_rad / (A * (Ts_C - Tinf_C))"
+          },
+          "ensure": [
+            "Ts_C >= Tinf_C + 100",
+            "Q_tot > 200"
+          ],
+          "stem": "A bare horizontal steam pipe of outside diameter $D = {{D_mm}}\\text{ mm}$ has surface temperature $T_s = {{Ts_C}}^\\circ\\text{C}$ and emissivity $\\varepsilon = {{eps:2}}$. It passes through a large room where both the air and walls are at $T_\\infty = T_{\\text{surr}} = {{Tinf_C}}^\\circ\\text{C}$, with outer convection coefficient $h_{\\text{conv}} = {{h_conv}}\\text{ W/(m}^2\\cdot\\text{K)}$.",
+          "parts": [
+            {
+              "ask": "Find the convective heat loss $\\dot{Q}_{\\text{conv}}/L$ and radiative heat loss $\\dot{Q}_{\\text{rad}}/L$ per meter of pipe, in W/m.",
+              "hint": "Area per meter is $A = \\pi D$; convert temperatures to Kelvin ($+273.15$) for the $T^4$ radiation term.",
+              "work": "$A = \\pi({{D:3}}) = {{A:5}}\\text{ m}^2/\\text{m}$; $\\dot{Q}_{\\text{conv}}/L = ({{h_conv}})({{A:5}})({{Ts_C}} - {{Tinf_C}}) = {{Q_conv:1}}\\text{ W/m}$; $\\dot{Q}_{\\text{rad}}/L = ({{eps:2}})({{A:5}})(5.67 \\times 10^{-8})({{Ts_K:2}}^4 - {{Tinf_K:2}}^4) = {{Q_rad:1}}\\text{ W/m}$",
+              "answers": [
+                {
+                  "label": "\\dot{Q}_{conv}/L",
+                  "value": "Q_conv",
+                  "unit": "W/m",
+                  "dp": 1
+                },
+                {
+                  "label": "\\dot{Q}_{rad}/L",
+                  "value": "Q_rad",
+                  "unit": "W/m",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the total heat loss per meter $\\dot{Q}_{\\text{tot}}/L$ (W/m) and the linearized radiation coefficient $h_{\\text{rad}}$ in $\\text{W/(m}^2\\cdot\\text{K)}$.",
+              "hint": "$\\dot{Q}_{\\text{tot}}/L = \\dot{Q}_{\\text{conv}}/L + \\dot{Q}_{\\text{rad}}/L$ and $h_{\\text{rad}} = (\\dot{Q}_{\\text{rad}}/L) / [A(T_s - T_\\infty)]$.",
+              "work": "$\\dot{Q}_{\\text{tot}}/L = {{Q_conv:1}} + {{Q_rad:1}} = {{Q_tot:1}}\\text{ W/m}$; $h_{\\text{rad}} = {{Q_rad:1}} / [({{A:5}})({{Ts_C}} - {{Tinf_C}})] = {{h_rad:2}}\\text{ W/(m}^2\\cdot\\text{K)}$",
+              "answers": [
+                {
+                  "label": "\\dot{Q}_{tot}/L",
+                  "value": "Q_tot",
+                  "unit": "W/m",
+                  "dp": 1
+                },
+                {
+                  "label": "h_{rad}",
+                  "value": "h_rad",
+                  "unit": "W/(m^2*K)",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "RADT1",
+          "type": "recall",
+          "ask": "Thermal radiation (mechanism and wavelength band)",
+          "reveal": "Electromagnetic wave emission from matter above $0\\text{ K}$ that requires no intervening medium and spans $0.1\\text{ to }100\\ \\mu\\text{m}$ (UV $0.1\\text{ to }0.4$, visible $0.40\\text{ to }0.76$, and IR $0.76\\text{ to }100\\ \\mu\\text{m}$)."
+        },
+        {
+          "id": "RADT2",
+          "type": "recall",
+          "ask": "Prevost's theory of heat exchange",
+          "reveal": "Every body above $0\\text{ K}$ continuously emits thermal radiation regardless of neighboring temperatures; at thermal equilibrium, emission equals absorption so net exchange is zero."
+        },
+        {
+          "id": "RADT3",
+          "type": "recall",
+          "ask": "Blackbody",
+          "reveal": "An idealized surface that absorbs all incident radiation at every wavelength and angle ($\\alpha = 1$), emits the maximum possible energy at a given $T$ and $\\lambda$ ($\\varepsilon = 1$), and radiates diffusely; approximated in practice by an isothermal cavity with a small opening."
+        },
+        {
+          "id": "RADT4",
+          "type": "recall",
+          "ask": "Emissivity ($\\varepsilon$) and gray surface",
+          "reveal": "Emissivity is the ratio of actual emissive power to blackbody emissive power at the same temperature ($0 \\le \\varepsilon \\le 1$). A gray surface has wavelength-independent radiative properties ($\\varepsilon_\\lambda = \\varepsilon$, $\\alpha_\\lambda = \\alpha$)."
+        },
+        {
+          "id": "RADT5",
+          "type": "recall",
+          "ask": "Irradiation ($G$) and the properties $\\alpha, \\rho, \\tau$",
+          "reveal": "Irradiation $G$ ($\\text{W/m}^2$) is the total radiation flux incident on a surface from all directions and wavelengths; it splits into absorbed ($\\alpha G$), reflected ($\\rho G$), and transmitted ($\\tau G$) portions with $\\alpha + \\rho + \\tau = 1$."
+        },
+        {
+          "id": "RADT6",
+          "type": "recall",
+          "ask": "Specular reflection vs. diffuse reflection",
+          "reveal": "Specular reflection is mirror-like (angle of reflection equals angle of incidence), whereas diffuse reflection scatters incoming radiation equally in all directions (typical of matte and rough surfaces)."
+        },
+        {
+          "id": "RADT7",
+          "type": "recall",
+          "ask": "Greenhouse effect (spectral mechanism)",
+          "reveal": "Ordinary glass transmits short-wave solar radiation ($0.3\\text{ to }3\\ \\mu\\text{m}$, $\\tau \\approx 0.85\\text{ to }0.90$) but absorbs long-wave infrared radiation ($\\lambda > 3\\ \\mu\\text{m}$, peaking near $10\\ \\mu\\text{m}$) emitted by indoor surfaces, trapping heat inside."
+        },
+        {
+          "id": "RADT8",
+          "type": "recall",
+          "ask": "View factor (configuration factor) $F_{ij}$",
+          "reveal": "The purely geometric fraction of diffuse radiation leaving surface $i$ that strikes surface $j$ directly ($0 \\le F_{ij} \\le 1$), independent of surface temperature or emissivity."
+        },
+        {
+          "id": "RADT9",
+          "type": "recall",
+          "ask": "Radiosity ($J_i$)",
+          "reveal": "The total radiation flux ($\\text{W/m}^2$) leaving surface $i$ per unit area, equal to its emitted flux plus the reflected portion of incoming irradiation: $J_i = \\varepsilon_i E_{bi} + (1 - \\varepsilon_i)G_i$."
+        },
+        {
+          "id": "RADT10",
+          "type": "recall",
+          "ask": "Reradiating surface and radiation shield",
+          "reveal": "A reradiating surface is an adiabatic enclosure wall ($\\dot{Q}_k = 0$) where $J_k = E_{bk}$ regardless of its emissivity. A radiation shield is a thin, low-emissivity sheet placed between radiating surfaces to add two surface resistances and one space resistance in series."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "RADC1",
+          "type": "recall",
+          "ask": "Why is thermal radiation treated as a surface phenomenon for opaque solids and liquids, even though emission originates inside the volume?",
+          "reveal": "In opaque solids and most liquids, photons emitted more than a few micrometers below the surface are reabsorbed before escaping, so only a thin skin of roughly $1\\ \\mu\\text{m}$ communicates with the surroundings."
+        },
+        {
+          "id": "RADC2",
+          "type": "recall",
+          "ask": "Why does white paint stay much cooler in sunlight than polished aluminum, even though both have roughly $\\alpha_{\\text{sol}} \\approx 0.15$?",
+          "reveal": "White paint has high infrared emissivity ($\\varepsilon_{\\text{IR}} \\approx 0.90$) so it radiates absorbed heat away readily at room temperature, whereas polished aluminum has very low infrared emissivity ($\\varepsilon_{\\text{IR}} \\approx 0.05$) and traps the absorbed heat."
+        },
+        {
+          "id": "RADC3",
+          "type": "recall",
+          "ask": "Why do only about $25\\%$ of a blackbody's emitted photons lie below the Wien peak wavelength $\\lambda_{\\max}$?",
+          "reveal": "Planck's spectral curve is strongly skewed with a long right-hand tail at longer wavelengths, so $f_\\lambda(2897.8\\ \\mu\\text{m}\\cdot\\text{K}) \\approx 0.25$ and roughly $75\\%$ of total energy lies at wavelengths longer than $\\lambda_{\\max}$."
+        },
+        {
+          "id": "RADC4",
+          "type": "recall",
+          "ask": "Why does the wall emissivity $\\varepsilon_2$ of a large room drop out when computing radiation heat loss from a small steam pipe inside it?",
+          "reveal": "Because $A_1 / A_2 \\to 0$, the outer surface resistance $(1 - \\varepsilon_2)/(\\varepsilon_2 A_2)$ vanishes relative to $R_{s1}$ and $R_{12}$, so any large enclosure behaves like a blackbody cavity at $T_2$."
+        },
+        {
+          "id": "RADC5",
+          "type": "recall",
+          "ask": "Why does neither the net heat transfer $\\dot{Q}_{12}$ nor the equilibrium temperature $T_3$ of an insulated reradiating wall depend on its emissivity $\\varepsilon_3$?",
+          "reveal": "Because the wall is adiabatic ($\\dot{Q}_3 = 0$), zero current passes through its surface resistance $R_{s3} = (1 - \\varepsilon_3)/(\\varepsilon_3 A_3)$, giving $J_3 = E_{b3}$ regardless of $\\varepsilon_3$."
+        },
+        {
+          "id": "RADC6",
+          "type": "recall",
+          "ask": "When does $F_{ij} = F_{ji}$ hold, and how do $F_{21}$ formulas differ between concentric cylinders and concentric spheres?",
+          "reveal": "$F_{ij} = F_{ji}$ holds only when $A_i = A_j$. By reciprocity ($A_1 F_{12} = A_2 F_{21}$ with $F_{12} = 1$), $F_{21} = r_1/r_2$ for long concentric cylinders, whereas $F_{21} = (r_1/r_2)^2$ for concentric spheres."
+        },
+        {
+          "id": "RADC7",
+          "type": "recall",
+          "ask": "Why does a bare thermocouple in a hot gas duct with cooler walls read lower than the true gas temperature, and how do engineers reduce this error?",
+          "reveal": "The bead loses heat by radiation to the cooler walls, so it settles below $T_{\\text{gas}}$ until convective heating from the gas balances the radiative loss. Engineers add a polished low-emissivity radiation shield or increase gas velocity over the bead (aspiration pyrometer) to raise $h$."
+        },
+        {
+          "id": "RADC8",
+          "type": "recall",
+          "ask": "What happens to the spectral emission curve and total emissive power of a blackbody when its absolute temperature doubles?",
+          "reveal": "Total emissive power increases by $2^4 = 16$ times ($E_b = \\sigma T^4$), the curve rises at every wavelength, and the peak wavelength $\\lambda_{\\max} = 2897.8/T$ shifts to half its previous value (toward shorter wavelengths)."
+        }
+      ]
+    }
+  ]
+}

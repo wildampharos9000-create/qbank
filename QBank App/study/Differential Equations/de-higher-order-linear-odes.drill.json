@@ -1,0 +1,968 @@
+{
+  "id": "de-higher-order-linear-odes",
+  "title": "Higher-Order Linear ODEs",
+  "lesson": "Higher-Order Linear ODEs",
+  "subject": "Differential Equations",
+  "reviewer": "Higher-Order Linear ODEs - Reviewer",
+  "solvingGuide": "## Spot it\n- Constant-coefficient homogeneous ODE $a y'' + b y' + c y = 0$ or factored $P(D)y = 0$.\n- Nonhomogeneous $f(D)y = g(x)$ with polynomial, exponential, or sinusoidal forcing (use UC or $1/f(D)$), or with $\\sec x, \\tan x, \\csc x, \\ln x, 1/x$ (use Variation of Parameters).\n- Cauchy-Euler form $a x^2 y'' + b x y' + c y = G(x)$ or nonlinear 2nd-order ODE missing $y$ or missing $x$.\n\n## 3-Minute Steps\n1. Normalize to monic form ($a_n = 1$) before existence intervals, Abel's identity, reduction of order, or Variation of Parameters.\n2. For constant coefficients, solve $P(r) = 0$, pool repeated roots across all factors, and write $y_c$ first.\n3. For $y_p$, use $1/f(D)$ shortcuts ($D \\to a$ for $e^{ax}$, $D^2 \\to -a^2$ for $\\sin ax/\\cos ax$, ascending powers of $D$ for polynomials) or UC with the $x^s$ duplication rule; switch to Variation of Parameters ($u_1' = -y_2 g/W$, $u_2' = y_1 g/W$) when no finite annihilator exists.\n4. For nonhomogeneous IVPs, impose $y(x_0), y'(x_0)$ only on the complete solution $y = y_c + y_p$.\n5. For Cauchy-Euler, solve $a r^2 + (b - a)r + c = 0$ (or substitute $x = e^t$); for missing $y$ set $y'' = dp/dx$, and for missing $x$ set $y'' = p\\,dp/dy$.\n\n## Traps\n- Forgetting monic normalization ($g = G/a_n$) before Variation of Parameters or Abel's identity.\n- Applying initial conditions to $y_c$ before adding $y_p$, or forgetting the duplication factor $x^s$.\n- Failing to pool repeated roots across separate factors in $P(D)y = 0$.\n- Omitting either $\\cos\\beta x$ or $\\sin\\beta x$ in UC, or replacing $D$ instead of $D^2$ by $-a^2$.\n- Writing $a r^2 + b r + c = 0$ instead of $a r^2 + (b - a)r + c = 0$ for Cauchy-Euler.\n\n## Sanity check\n- Count arbitrary constants in $y_c$: the total must equal the ODE order $n$.\n- Plug $y_p$ back into $L[y_p] = g(x)$, and check $y(x_0), y'(x_0)$ on the final IVP solution.\n- In Variation of Parameters, verify $u_1' y_1 + u_2' y_2 = 0$ and $u_1' y_1' + u_2' y_2' = g(x)$ before integrating.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "HLOF1",
+          "type": "recall",
+          "ask": "Monic standard form of an $n$-th order linear ODE",
+          "reveal": "$$y^{(n)} + p_{n-1}(x)y^{(n-1)} + \\dots + p_1(x)y' + p_0(x)y = g(x)$$ obtained by dividing $a_n(x)y^{(n)} + \\dots + a_0(x)y = G(x)$ by $a_n(x) \\neq 0$, so $p_k = a_k/a_n$ and $g = G/a_n$."
+        },
+        {
+          "id": "HLOF2",
+          "type": "recall",
+          "ask": "Second-order Wronskian $W(y_1, y_2)$ and Abel's identity for $W(x)$",
+          "reveal": "$$W(y_1, y_2) = y_1 y_2' - y_2 y_1', \\qquad W(x) = W(x_0)\\exp\\!\\left(-\\int_{x_0}^{x} p_{n-1}(s)\\,ds\\right)$$ where $p_{n-1}(x)$ is taken from the monic form ($a_n = 1$)."
+        },
+        {
+          "id": "HLOF3",
+          "type": "recall",
+          "ask": "Reduction-of-order formula for a second independent solution $y_2(x)$ of $y'' + p(x)y' + q(x)y = 0$",
+          "reveal": "$$y_2(x) = y_1(x)\\int \\frac{e^{-\\int p(x)\\,dx}}{[y_1(x)]^2}\\,dx$$ given one known nontrivial solution $y_1(x)$, with $p(x)$ from the monic form."
+        },
+        {
+          "id": "HLOF4",
+          "type": "recall",
+          "ask": "Characteristic equation and the three root cases for $a y'' + b y' + c y = 0$",
+          "reveal": "Solve $a r^2 + b r + c = 0$ ($\\Delta = b^2 - 4ac$): distinct real $r_1 \\neq r_2 \\implies C_1 e^{r_1 x} + C_2 e^{r_2 x}$; repeated real $r \\implies (C_1 + C_2 x)e^{rx}$; complex $\\alpha \\pm \\beta i \\implies e^{\\alpha x}(C_1\\cos\\beta x + C_2\\sin\\beta x)$."
+        },
+        {
+          "id": "HLOF5",
+          "type": "recall",
+          "ask": "Amplitude-phase conversion for $y(t) = e^{\\alpha t}(A\\cos\\beta t + B\\sin\\beta t)$",
+          "reveal": "$$y(t) = R e^{\\alpha t}\\cos(\\beta t - \\delta), \\qquad R = \\sqrt{A^2 + B^2}, \\qquad \\cos\\delta = \\frac{A}{R}, \\quad \\sin\\delta = \\frac{B}{R}$$ Always check the signs of both $A$ and $B$ to place $\\delta$ in the correct quadrant."
+        },
+        {
+          "id": "HLOF6",
+          "type": "recall",
+          "ask": "Higher-order homogeneous solution blocks for a real root $r$ (mult. $k$) and a complex pair $\\alpha \\pm \\beta i$ (mult. $k$)",
+          "reveal": "Real root $r$ (mult. $k$): $$(C_1 + C_2 x + \\dots + C_k x^{k-1})e^{rx}$$ Complex pair $\\alpha \\pm \\beta i$ (mult. $k$): $$e^{\\alpha x}\\big[(C_1 + \\dots + C_k x^{k-1})\\cos\\beta x + (D_1 + \\dots + D_k x^{k-1})\\sin\\beta x\\big]$$"
+        },
+        {
+          "id": "HLOF7",
+          "type": "recall",
+          "ask": "Lowest-order constant-coefficient annihilator operators $A(D)$ for $x^m$, $x^m e^{\\alpha x}$, and $x^m e^{\\alpha x}\\cos\\beta x$ (or $\\sin\\beta x$)",
+          "reveal": "$$x^m \\to D^{m+1}, \\qquad x^m e^{\\alpha x} \\to (D - \\alpha)^{m+1}, \\qquad x^m e^{\\alpha x}\\{\\cos\\beta x, \\sin\\beta x\\} \\to \\big[(D - \\alpha)^2 + \\beta^2\\big]^{m+1}$$"
+        },
+        {
+          "id": "HLOF8",
+          "type": "recall",
+          "ask": "Exponential shift theorem for constant-coefficient differential operators $f(D)$ and $1/f(D)$",
+          "reveal": "$$f(D)\\big[e^{ax} V(x)\\big] = e^{ax}\\,f(D + a)\\big[V(x)\\big], \\qquad \\frac{1}{f(D)}\\big[e^{ax} V(x)\\big] = e^{ax}\\,\\frac{1}{f(D + a)}\\,V(x)$$"
+        },
+        {
+          "id": "HLOF9",
+          "type": "recall",
+          "ask": "Inverse operator $1/f(D)$ rules for $e^{ax}$ and $\\sin(ax)$ (or $\\cos(ax)$), including zero-denominator fallbacks",
+          "reveal": "$$\\frac{1}{f(D)}e^{ax} = \\frac{1}{f(a)}e^{ax} \\;\\; (f(a)\\neq 0); \\quad \\text{if } f(D)=(D-a)^s h(D):\\; \\frac{x^s}{s!\\,h(a)}e^{ax}$$ $$\\frac{1}{f(D^2)}\\sin(ax) = \\frac{1}{f(-a^2)}\\sin(ax) \\;\\; (f(-a^2)\\neq 0); \\quad \\text{fallback: } x\\frac{1}{f'(D)}\\sin(ax)$$"
+        },
+        {
+          "id": "HLOF10",
+          "type": "recall",
+          "ask": "Variation of Parameters formulas for second-order and $n$-th order monic linear ODEs",
+          "reveal": "For $n = 2$: $$u_1' = -\\frac{y_2 g}{W}, \\quad u_2' = \\frac{y_1 g}{W}, \\quad y_p = u_1 y_1 + u_2 y_2$$ For general $n$: $u_k' = W_k / W$ and $y_p = \\sum_{k=1}^n u_k y_k$, where $W_k$ replaces column $k$ of $W$ with $[0, \\dots, 0, g]^T$."
+        },
+        {
+          "id": "HLOF11",
+          "type": "recall",
+          "ask": "Second-order Cauchy-Euler indicial equation, $x = e^t$ derivative substitutions, and homogeneous root forms on $x > 0$",
+          "reveal": "For $a x^2 y'' + b x y' + c y = 0$: $$a r(r - 1) + b r + c = a r^2 + (b - a)r + c = 0$$ With $x = e^t$: $x y' = Y'$, $x^2 y'' = Y'' - Y'$. Roots give $C_1 x^{r_1} + C_2 x^{r_2}$ (distinct), $(C_1 + C_2\\ln x)x^r$ (repeated), or $x^\\alpha[C_1\\cos(\\beta\\ln x) + C_2\\sin(\\beta\\ln x)]$ (complex)."
+        },
+        {
+          "id": "HLOF12",
+          "type": "recall",
+          "ask": "Reduction substitutions for nonlinear second-order ODEs missing $y$ vs. missing $x$",
+          "reveal": "Missing $y$ ($F(x, y', y'') = 0$): set $p = y'$ and $y'' = \\dfrac{dp}{dx}$. Missing $x$ ($F(y, y', y'') = 0$): set $p = y'$ and $y'' = p\\dfrac{dp}{dy}$."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "HLOP1",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "pick": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            "b": {
+              "pick": [
+                -4,
+                -3,
+                -2,
+                -1,
+                1,
+                2,
+                3,
+                4,
+                6
+              ]
+            },
+            "c": {
+              "pick": [
+                2,
+                3,
+                4,
+                5,
+                6
+              ]
+            },
+            "t0": {
+              "pick": [
+                1,
+                2
+              ]
+            },
+            "t1": {
+              "pick": [
+                2,
+                3,
+                4,
+                5
+              ]
+            },
+            "W0": {
+              "pick": [
+                2,
+                3,
+                4,
+                5,
+                6,
+                8
+              ]
+            }
+          },
+          "calc": {
+            "k": "b/a",
+            "W1": "W0*(t1/t0)^(-k)"
+          },
+          "ensure": [
+            "abs((t1) - (t0)) > 1e-9",
+            "W1 > 0.05",
+            "W1 < 500"
+          ],
+          "stem": "Two solutions $y_1(t)$ and $y_2(t)$ of ${{a}}t y'' + ({{b}})y' + {{c}}t y = 0$ on $t > 0$ satisfy $W({{t0}}) = {{W0}}$.",
+          "parts": [
+            {
+              "ask": "Find the normalized coefficient $k$ in the monic form $p(t) = k/t$.",
+              "hint": "Divide the ODE by the leading coefficient $a_2(t) = a t$.",
+              "work": "$p(t) = \\frac{{{b}}}{{{a}}t} = \\frac{{{k:3}}}{t} \\implies k = {{k:3}}$",
+              "answers": [
+                {
+                  "label": "k",
+                  "value": "k",
+                  "unit": "",
+                  "dp": 3,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Use Abel's identity to find $W({{t1}})$ without solving for $y_1$ or $y_2$.",
+              "hint": "$W(t) = W(t_0)\\exp\\left(-\\int_{t_0}^{t} \\frac{k}{s}\\,ds\\right) = W(t_0)(t/t_0)^{-k}$",
+              "work": "$W({{t1}}) = {{W0}}\\left(\\frac{{{t1}}}{{{t0}}}\\right)^{-({{k:3}})} = {{W1:3}}$",
+              "answers": [
+                {
+                  "label": "W(t1)",
+                  "value": "W1",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "HLOP2",
+          "type": "numeric",
+          "vars": {
+            "m1": {
+              "pick": [
+                1,
+                2,
+                3
+              ]
+            },
+            "m2": {
+              "pick": [
+                2,
+                3,
+                4,
+                5,
+                6
+              ]
+            },
+            "y0": {
+              "min": 2,
+              "max": 10,
+              "step": 1
+            },
+            "v0": {
+              "min": -24,
+              "max": -4,
+              "step": 2
+            },
+            "t1": {
+              "pick": [
+                0.2,
+                0.4,
+                0.5,
+                0.8,
+                1.0
+              ]
+            }
+          },
+          "calc": {
+            "r1": "-m1",
+            "r2": "-m2",
+            "b": "m1 + m2",
+            "c": "m1*m2",
+            "C2": "(v0 - r1*y0)/(r2 - r1)",
+            "C1": "y0 - C2",
+            "yt1": "C1*exp(r1*t1) + C2*exp(r2*t1)"
+          },
+          "ensure": [
+            "m2 > m1",
+            "abs(C1) > 0.25",
+            "abs(C2) > 0.25"
+          ],
+          "stem": "Solve the homogeneous IVP $y'' + {{b}}y' + {{c}}y = 0$ with $y(0) = {{y0}}$ and $y'(0) = {{v0}}$, writing the solution as $y(t) = C_1 e^{r_1 t} + C_2 e^{r_2 t}$ where $r_1 > r_2$.",
+          "parts": [
+            {
+              "ask": "Find the constants $C_1$ (for the larger root $r_1$) and $C_2$ (for the smaller root $r_2$).",
+              "hint": "Solve $r^2 + b r + c = 0$ for $r_1 > r_2$, then solve $C_1 + C_2 = y(0)$ and $r_1 C_1 + r_2 C_2 = y'(0)$.",
+              "work": "Roots $r_1 = {{r1}}, r_2 = {{r2}}$. $C_2 = \\frac{{{v0}} - ({{r1}})({{y0}})}{{{r2}} - ({{r1}})} = {{C2:3}}$, $C_1 = {{y0}} - ({{C2:3}}) = {{C1:3}}$.",
+              "answers": [
+                {
+                  "label": "C_1",
+                  "value": "C1",
+                  "unit": "",
+                  "dp": 3,
+                  "neg": true
+                },
+                {
+                  "label": "C_2",
+                  "value": "C2",
+                  "unit": "",
+                  "dp": 3,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Evaluate $y({{t1:1}})$.",
+              "hint": "Substitute $t = {{t1:1}}$ into $y(t) = C_1 e^{r_1 t} + C_2 e^{r_2 t}$.",
+              "work": "$y({{t1:1}}) = ({{C1:3}})e^{({{r1}})({{t1:1}})} + ({{C2:3}})e^{({{r2}})({{t1:1}})} = {{yt1:3}}$",
+              "answers": [
+                {
+                  "label": "y(t1)",
+                  "value": "yt1",
+                  "unit": "",
+                  "dp": 3,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "HLOP3",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "pick": [
+                1,
+                2,
+                3
+              ]
+            },
+            "beta": {
+              "pick": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            "y0": {
+              "min": 1,
+              "max": 6,
+              "step": 1
+            },
+            "v0": {
+              "min": 1,
+              "max": 12,
+              "step": 1
+            }
+          },
+          "calc": {
+            "b": "2*a",
+            "c": "a^2 + beta^2",
+            "A": "y0",
+            "B": "(v0 + a*y0)/beta",
+            "R": "sqrt(A^2 + B^2)",
+            "delta": "atan(B/A)"
+          },
+          "ensure": [
+            "A > 0",
+            "B > 0"
+          ],
+          "stem": "Solve the IVP $y'' + {{b}}y' + {{c}}y = 0$ with $y(0) = {{y0}}$ and $y'(0) = {{v0}}$, and express the solution in both standard form $y(t) = e^{\\alpha t}(A\\cos\\beta t + B\\sin\\beta t)$ and amplitude-phase form $y(t) = R e^{\\alpha t}\\cos(\\beta t - \\delta)$ ($\\beta > 0$).",
+          "parts": [
+            {
+              "ask": "Find the coefficients $A$ and $B$.",
+              "hint": "Characteristic roots are $r = -a \\pm \\beta i$; at $t = 0$, $y(0) = A$ and $y'(0) = -a A + \\beta B$.",
+              "work": "$r = -{{a}} \\pm {{beta}}i$. $A = {{y0}}$, $B = \\frac{{{v0}} + ({{a}})({{y0}})}{{{beta}}} = {{B:3}}$.",
+              "answers": [
+                {
+                  "label": "A",
+                  "value": "A",
+                  "unit": "",
+                  "dp": 3
+                },
+                {
+                  "label": "B",
+                  "value": "B",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the amplitude $R$ and the Quadrant-I phase angle $\\delta$ in radians.",
+              "hint": "$R = \\sqrt{A^2 + B^2}$ and $\\delta = \\arctan(B/A)$ since $A > 0$ and $B > 0$.",
+              "work": "$R = \\sqrt{({{A:3}})^2 + ({{B:3}})^2} = {{R:3}}$, $\\delta = \\arctan\\left(\\frac{{{B:3}}}{{{A:3}}}\\right) = {{delta:4}}\\text{ rad}$.",
+              "answers": [
+                {
+                  "label": "R",
+                  "value": "R",
+                  "unit": "",
+                  "dp": 3
+                },
+                {
+                  "label": "delta",
+                  "value": "delta",
+                  "unit": "rad",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "HLOP4",
+          "type": "numeric",
+          "vars": {
+            "p": {
+              "pick": [
+                -3,
+                -2,
+                -1,
+                1,
+                2,
+                3
+              ]
+            },
+            "q": {
+              "pick": [
+                -4,
+                -3,
+                -2,
+                -1,
+                2,
+                3,
+                5
+              ]
+            },
+            "w": {
+              "pick": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            "F": {
+              "pick": [
+                -24,
+                -20,
+                -16,
+                -12,
+                10,
+                12,
+                15,
+                20,
+                24
+              ]
+            }
+          },
+          "calc": {
+            "u": "q - w^2",
+            "v": "p*w",
+            "den": "u^2 + v^2",
+            "A": "(-v*F)/den",
+            "B": "(u*F)/den"
+          },
+          "ensure": [
+            "den > 1",
+            "abs(A) > 0.05",
+            "abs(B) > 0.05"
+          ],
+          "stem": "Use undetermined coefficients to find the particular solution $y_p(t) = A\\cos({{w}}t) + B\\sin({{w}}t)$ of $y'' + ({{p}})y' + ({{q}})y = {{F}}\\sin({{w}}t)$.",
+          "parts": [
+            {
+              "ask": "Find the cosine coefficient $A$.",
+              "hint": "Substitute $y_p$ into the ODE to get $(q - w^2)A + (p w)B = 0$ and $(-p w)A + (q - w^2)B = F$.",
+              "work": "$q - w^2 = {{u}}$, $p w = {{v}}$, $\\Delta = ({{u}})^2 + ({{v}})^2 = {{den}}$. $A = \\frac{-({{v}})({{F}})}{{{den}}} = {{A:4}}$.",
+              "answers": [
+                {
+                  "label": "A",
+                  "value": "A",
+                  "unit": "",
+                  "dp": 4,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the sine coefficient $B$.",
+              "hint": "$B = \\dfrac{(q - w^2)F}{(q - w^2)^2 + (p w)^2}$",
+              "work": "$B = \\frac{({{u}})({{F}})}{{{den}}} = {{B:4}}$",
+              "answers": [
+                {
+                  "label": "B",
+                  "value": "B",
+                  "unit": "",
+                  "dp": 4,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "HLOP5",
+          "type": "numeric",
+          "vars": {
+            "m": {
+              "pick": [
+                0.5,
+                1,
+                2
+              ]
+            },
+            "a": {
+              "pick": [
+                2,
+                3,
+                4,
+                5
+              ]
+            },
+            "K": {
+              "min": 4,
+              "max": 20,
+              "step": 2
+            },
+            "x0": {
+              "min": 1,
+              "max": 5,
+              "step": 1
+            },
+            "v0": {
+              "pick": [
+                -4,
+                -2,
+                0,
+                2,
+                4
+              ]
+            },
+            "t1": {
+              "pick": [
+                0.2,
+                0.5,
+                0.8,
+                1.0
+              ]
+            }
+          },
+          "calc": {
+            "b": "2*m*a",
+            "c": "m*a^2",
+            "xp": "K/c",
+            "C1": "x0 - xp",
+            "C2": "v0 + a*C1",
+            "xt1": "(C1 + C2*t1)*exp(-a*t1) + xp"
+          },
+          "ensure": [
+            "abs(C1) > 0.1",
+            "abs(C2) > 0.1"
+          ],
+          "stem": "Solve the nonhomogeneous IVP ${{m:1}}x'' + {{b:1}}x' + {{c:1}}x = {{K}}$ with $x(0) = {{x0}}$ and $x'(0) = {{v0}}$, writing the complete solution as $x(t) = (C_1 + C_2 t)e^{-at} + x_p$.",
+          "parts": [
+            {
+              "ask": "Find the constant particular solution $x_p$.",
+              "hint": "For constant forcing $K$, set $x_p = K/c$.",
+              "work": "$x_p = \\frac{{{K}}}{{{c:1}}} = {{xp:4}}$",
+              "answers": [
+                {
+                  "label": "x_p",
+                  "value": "xp",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Apply the initial conditions to the complete solution $x = x_c + x_p$ to find $C_1$ and $C_2$.",
+              "hint": "Repeated root is $r = -a$; use $x(0) = C_1 + x_p$ and $x'(0) = -a C_1 + C_2$.",
+              "work": "$r = -{{a}}$ (double). $C_1 = {{x0}} - {{xp:4}} = {{C1:4}}$, $C_2 = {{v0}} + ({{a}})({{C1:4}}) = {{C2:4}}$.",
+              "answers": [
+                {
+                  "label": "C_1",
+                  "value": "C1",
+                  "unit": "",
+                  "dp": 4,
+                  "neg": true
+                },
+                {
+                  "label": "C_2",
+                  "value": "C2",
+                  "unit": "",
+                  "dp": 4,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Evaluate $x({{t1:1}})$.",
+              "hint": "Substitute $t = {{t1:1}}$ into $x(t) = (C_1 + C_2 t)e^{-at} + x_p$.",
+              "work": "$x({{t1:1}}) = [{{C1:4}} + ({{C2:4}})({{t1:1}})]e^{-({{a}})({{t1:1}})} + {{xp:4}} = {{xt1:4}}$",
+              "answers": [
+                {
+                  "label": "x(t1)",
+                  "value": "xt1",
+                  "unit": "",
+                  "dp": 4,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "HLOP6",
+          "type": "numeric",
+          "vars": {
+            "r1": {
+              "pick": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            },
+            "r2": {
+              "pick": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ]
+            },
+            "K": {
+              "pick": [
+                -12,
+                -9,
+                -6,
+                -4,
+                4,
+                6,
+                8,
+                9,
+                12
+              ]
+            },
+            "x1": {
+              "pick": [
+                0.2,
+                0.4,
+                0.5,
+                0.6
+              ]
+            }
+          },
+          "calc": {
+            "h": "r2 - r1",
+            "A": "K/h",
+            "ypx1": "A*x1*exp(r2*x1)"
+          },
+          "ensure": [
+            "abs((r1) - (r2)) > 1e-9",
+            "abs(ypx1) < 500"
+          ],
+          "stem": "Use the inverse operator $1/f(D)$ resonant fallback to find the particular solution $y_p(x) = A x e^{{{r2}}x}$ of $(D - {{r1}})(D - {{r2}})y = {{K}}e^{{{r2}}x}$.",
+          "parts": [
+            {
+              "ask": "Find the coefficient $A$.",
+              "hint": "For multiplicity $s = 1$ at $a = r_2$, $y_p = K \\dfrac{x^1}{1!\\,h(r_2)}e^{r_2 x}$ where $h(D) = D - r_1$.",
+              "work": "$h({{r2}}) = {{r2}} - {{r1}} = {{h}}$, so $A = \\frac{{{K}}}{{{h}}} = {{A:4}}$.",
+              "answers": [
+                {
+                  "label": "A",
+                  "value": "A",
+                  "unit": "",
+                  "dp": 4,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Evaluate $y_p({{x1:1}})$.",
+              "hint": "Substitute $x = {{x1:1}}$ into $y_p(x) = A x e^{r_2 x}$.",
+              "work": "$y_p({{x1:1}}) = ({{A:4}})({{x1:1}})e^{({{r2}})({{x1:1}})} = {{ypx1:3}}$",
+              "answers": [
+                {
+                  "label": "y_p(x1)",
+                  "value": "ypx1",
+                  "unit": "",
+                  "dp": 3,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "HLOP7",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "pick": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            "w": {
+              "pick": [
+                1,
+                2,
+                3
+              ]
+            },
+            "K": {
+              "pick": [
+                1,
+                2,
+                3,
+                4,
+                6,
+                8,
+                9,
+                12
+              ]
+            },
+            "x1": {
+              "pick": [
+                0.15,
+                0.2,
+                0.25,
+                0.3,
+                0.35
+              ]
+            }
+          },
+          "calc": {
+            "c": "a*w^2",
+            "W": "w",
+            "u2p": "K/(a*w)",
+            "ypx1": "(K/(a*w^2))*cos(w*x1)*ln(cos(w*x1)) + (K/(a*w))*x1*sin(w*x1)"
+          },
+          "ensure": [
+            "w*x1 < 1.2",
+            "abs(ypx1) > 0.005"
+          ],
+          "stem": "Use Variation of Parameters with $y_1 = \\cos({{w}}x)$ and $y_2 = \\sin({{w}}x)$ to find the particular solution $y_p(x)$ of ${{a}}y'' + {{c}}y = {{K}}\\sec({{w}}x)$ on $|{{w}}x| < \\pi/2$ (drop integration constants).",
+          "parts": [
+            {
+              "ask": "Find the Wronskian $W(y_1, y_2)$ and the constant derivative $u_2'(x)$ after normalizing to monic form.",
+              "hint": "Divide by $a$ so $g(x) = (K/a)\\sec(wx)$, compute $W = y_1 y_2' - y_2 y_1' = w$, and use $u_2' = y_1 g / W$.",
+              "work": "$W = {{w}}(\\cos^2 {{w}}x + \\sin^2 {{w}}x) = {{W}}$. Monic $g(x) = \\frac{{{K}}}{{{a}}}\\sec({{w}}x)$, so $u_2' = \\frac{\\cos({{w}}x) \\cdot ({{K}}/{{a}})\\sec({{w}}x)}{{{W}}} = {{u2p:4}}$.",
+              "answers": [
+                {
+                  "label": "W",
+                  "value": "W",
+                  "unit": "",
+                  "dp": 3
+                },
+                {
+                  "label": "u_2'",
+                  "value": "u2p",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Evaluate $y_p({{x1:2}})$ (with $x$ in radians).",
+              "hint": "$u_1 = \\dfrac{K}{a w^2}\\ln|\\cos(wx)|$ and $u_2 = \\dfrac{K}{a w}x$; assemble $y_p = u_1 y_1 + u_2 y_2$.",
+              "work": "$y_p({{x1:2}}) = \\frac{{{K}}}{{{c}}}\\cos({{w}}\\cdot {{x1:2}})\\ln|\\cos({{w}}\\cdot {{x1:2}})| + {{u2p:4}}({{x1:2}})\\sin({{w}}\\cdot {{x1:2}}) = {{ypx1:4}}$",
+              "answers": [
+                {
+                  "label": "y_p(x1)",
+                  "value": "ypx1",
+                  "unit": "",
+                  "dp": 4,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "HLOP8",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "pick": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            "b": {
+              "pick": [
+                2,
+                3,
+                4,
+                5,
+                6,
+                8,
+                9
+              ]
+            },
+            "c": {
+              "pick": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            "K": {
+              "pick": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ]
+            },
+            "L": {
+              "pick": [
+                1,
+                2,
+                3,
+                4,
+                6
+              ]
+            }
+          },
+          "calc": {
+            "bshift": "b - a",
+            "A": "K/(b + c)",
+            "B": "L/c",
+            "C": "-bshift*B/c"
+          },
+          "ensure": [
+            "abs((b) - (a)) > 1e-9",
+            "b + c > 0",
+            "abs(C) > 0.05"
+          ],
+          "stem": "Consider the nonhomogeneous Cauchy-Euler equation ${{a}}t^2 y'' + {{b}}t y' + {{c}}y = {{K}}t + {{L}}\\ln t$ on $t > 0$. Substitute $t = e^z$ to find a particular solution of the form $y_p(t) = A t + B\\ln t + C$.",
+          "parts": [
+            {
+              "ask": "Find the coefficient $(b - a)$ of $r$ in the indicial equation $a r^2 + (b - a)r + c = 0$.",
+              "hint": "Using $t^2 y'' = Y'' - Y'$ and $t y' = Y'$, the constant-coefficient ODE is $a Y'' + (b - a)Y' + c Y = K e^z + L z$.",
+              "work": "$b - a = {{b}} - {{a}} = {{bshift}}$",
+              "answers": [
+                {
+                  "label": "b - a",
+                  "value": "bshift",
+                  "unit": "",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the coefficients $A$, $B$, and $C$ in $y_p(t) = A t + B\\ln t + C$.",
+              "hint": "Substitute $Y_p(z) = A e^z + B z + C$ into $a Y'' + (b - a)Y' + c Y = K e^z + L z$ and match coefficients of $e^z$, $z$, and $1$.",
+              "work": "$(b+c)A = K \\implies A = \\frac{{{K}}}{{{b}}+{{c}}} = {{A:4}}$; $c B = L \\implies B = \\frac{{{L}}}{{{c}}} = {{B:4}}$; $(b-a)B + c C = 0 \\implies C = \\frac{-({{bshift}})({{B:4}})}{{{c}}} = {{C:4}}$.",
+              "answers": [
+                {
+                  "label": "A",
+                  "value": "A",
+                  "unit": "",
+                  "dp": 4
+                },
+                {
+                  "label": "B",
+                  "value": "B",
+                  "unit": "",
+                  "dp": 4
+                },
+                {
+                  "label": "C",
+                  "value": "C",
+                  "unit": "",
+                  "dp": 4,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "HLOT1",
+          "type": "recall",
+          "ask": "Monic standard form (and homogeneous vs. nonhomogeneous linear ODE)",
+          "reveal": "An $n$-th order linear ODE divided by its leading coefficient $a_n(x) \\neq 0$: $y^{(n)} + p_{n-1}(x)y^{(n-1)} + \\dots + p_0(x)y = g(x)$. It is homogeneous when $g(x) \\equiv 0$ and nonhomogeneous otherwise."
+        },
+        {
+          "id": "HLOT2",
+          "type": "recall",
+          "ask": "Existence-uniqueness interval for a linear IVP",
+          "reveal": "The largest open interval containing $x_0$ on which every normalized coefficient $p_0(x), \\dots, p_{n-1}(x)$ and $g(x)$ is continuous, guaranteeing a unique solution on that entire interval."
+        },
+        {
+          "id": "HLOT3",
+          "type": "recall",
+          "ask": "Principle of superposition (homogeneous and nonhomogeneous forms)",
+          "reveal": "Any linear combination $C_1 y_1 + \\dots + C_k y_k$ of solutions to $L[y] = 0$ also solves $L[y] = 0$. For $L[y] = g_1 + g_2$, adding individual particular solutions gives $y_p = y_{p1} + y_{p2}$."
+        },
+        {
+          "id": "HLOT4",
+          "type": "recall",
+          "ask": "Linear independence and fundamental set of solutions",
+          "reveal": "Functions $y_1, \\dots, y_n$ are linearly independent on $I$ if $c_1 y_1 + \\dots + c_n y_n \\equiv 0$ forces all $c_i = 0$. A set of $n$ linearly independent solutions of $L[y] = 0$ on $I$ forms a fundamental set that spans every homogeneous solution."
+        },
+        {
+          "id": "HLOT5",
+          "type": "recall",
+          "ask": "Wronskian determinant and Abel's identity",
+          "reveal": "The $n \\times n$ determinant $W(y_1, \\dots, y_n)$ built from the functions and their first $n-1$ derivatives. By Abel's identity, $W(x) = W(x_0)\\exp(-\\int_{x_0}^x p_{n-1}(s)\\,ds)$, so $W(x)$ is either identically zero or never zero on $I$."
+        },
+        {
+          "id": "HLOT6",
+          "type": "recall",
+          "ask": "Reduction of order",
+          "reveal": "A method that replaces a constant multiplier with a function $y_2(x) = v(x)y_1(x)$ to find a second linearly independent solution of $y'' + p(x)y' + q(x)y = 0$ from one known solution $y_1(x)$."
+        },
+        {
+          "id": "HLOT7",
+          "type": "recall",
+          "ask": "Characteristic (auxiliary) equation",
+          "reveal": "The $n$-th degree polynomial $P(r) = a_n r^n + \\dots + a_1 r + a_0 = 0$ obtained by substituting $y = e^{rx}$ into a constant-coefficient homogeneous ODE. Its $n$ roots (with multiplicity) completely determine $y_c(x)$."
+        },
+        {
+          "id": "HLOT8",
+          "type": "recall",
+          "ask": "Duplication (modification) rule in undetermined coefficients",
+          "reveal": "If a forcing term's root matches a characteristic root of $P(r) = 0$ with multiplicity $s$, multiply that entire trial block $y_{pi}(x)$ by $x^s$ so no trial term is annihilated by $L$."
+        },
+        {
+          "id": "HLOT9",
+          "type": "recall",
+          "ask": "Annihilator operator $A(D)$",
+          "reveal": "A constant-coefficient differential operator satisfying $A(D)[g(x)] = 0$. Applying $A(D)$ to $P(D)[y] = g(x)$ converts it into the homogeneous ODE $A(D)P(D)[y] = 0$, automatically generating the duplication-corrected form of $y_p$."
+        },
+        {
+          "id": "HLOT10",
+          "type": "recall",
+          "ask": "Cauchy-Euler (equidimensional) equation",
+          "reveal": "A variable-coefficient linear ODE $a_n x^n y^{(n)} + \\dots + a_1 x y' + a_0 y = G(x)$ where each derivative $y^{(k)}$ is multiplied by $x^k$. Setting $y = x^r$ gives an algebraic indicial equation, and setting $x = e^t$ converts it to constant coefficients."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "HLOC1",
+          "type": "recall",
+          "ask": "Why is checking $W(x_0) \\neq 0$ at a single point $x_0 \\in I$ enough to prove linear independence of solutions to $L[y] = 0$ on the entire interval $I$?",
+          "reveal": "By Abel's identity, $W(x) = W(x_0)\\exp(-\\int_{x_0}^x p_{n-1}(s)\\,ds)$. Because the exponential factor is strictly positive everywhere on $I$, $W(x)$ is either never zero or identically zero on $I$."
+        },
+        {
+          "id": "HLOC2",
+          "type": "recall",
+          "ask": "Why does a repeated real root $r$ of $a r^2 + b r + c = 0$ give $(C_1 + C_2 x)e^{rx}$ instead of $C_1 e^{rx} + C_2 e^{rx}$?",
+          "reveal": "$C_1 e^{rx} + C_2 e^{rx} = (C_1 + C_2)e^{rx}$ collapses to one arbitrary constant because $W(e^{rx}, e^{rx}) \\equiv 0$. Reduction of order with $p = -2r$ produces the second independent solution $y_2 = x e^{rx}$."
+        },
+        {
+          "id": "HLOC3",
+          "type": "recall",
+          "ask": "In $D^2(D^2 + 2D + 1)^3(D^2 + 3D + 2)y = 0$, what is the total multiplicity of $r = -1$, and how many arbitrary constants must $y_c$ contain?",
+          "reveal": "Factoring completely gives $r^2(r + 1)^7(r + 2) = 0$. You must pool identical roots across factors: $r = -1$ has multiplicity $6 + 1 = 7$ (terms $e^{-x}$ through $x^6 e^{-x}$), and $y_c$ has $2 + 7 + 1 = 10$ arbitrary constants."
+        },
+        {
+          "id": "HLOC4",
+          "type": "recall",
+          "ask": "Why is $(C_1 + C_2 x)e^{\\alpha x}(C_3\\cos\\beta x + C_4\\sin\\beta x)$ wrong for a repeated complex pair $\\alpha \\pm \\beta i$?",
+          "reveal": "Multiplying two pairs of constants creates nonlinear products of constants rather than a linear combination of four independent basis functions. The correct form is $e^{\\alpha x}[(C_1 + C_2 x)\\cos\\beta x + (C_3 + C_4 x)\\sin\\beta x]$."
+        },
+        {
+          "id": "HLOC5",
+          "type": "recall",
+          "ask": "In a nonhomogeneous IVP, why does applying $y(x_0), y'(x_0)$ to $y_c$ before adding $y_p$ produce the wrong answer?",
+          "reveal": "The initial conditions belong to the full solution $y = y_c + y_p$, so $y(x_0) = y_c(x_0) + y_p(x_0)$. Solving for $C_k$ from $y_c$ alone ignores $y_p(x_0)$ and $y_p'(x_0)$ and fails unless both are zero."
+        },
+        {
+          "id": "HLOC6",
+          "type": "recall",
+          "ask": "Why does Undetermined Coefficients fail for forcing terms like $\\sec x$, $\\tan x$, $\\ln x$, or $1/x$, and what method replaces it?",
+          "reveal": "Repeated differentiation of $\\sec x, \\tan x, \\ln x$, or $1/x$ generates infinitely many linearly independent functions, so no finite-order constant-coefficient annihilator exists. Switch to Variation of Parameters."
+        },
+        {
+          "id": "HLOC7",
+          "type": "recall",
+          "ask": "In Variation of Parameters for $a_2(x)y'' + a_1(x)y' + a_0(x)y = G(x)$, what error occurs if you plug $G(x)$ directly into $u_1' = -y_2 g/W$ and $u_2' = y_1 g/W$?",
+          "reveal": "The Cramer system $u_1' y_1' + u_2' y_2' = g(x)$ requires monic form ($a_2 = 1$). Using $G(x)$ instead of $g(x) = G(x)/a_2(x)$ scales $y_p$ by the wrong factor $a_2(x)$."
+        },
+        {
+          "id": "HLOC8",
+          "type": "recall",
+          "ask": "Why does a missing-$x$ nonlinear ODE $F(y, y', y'') = 0$ use $y'' = p\\,dp/dy$ instead of $dp/dx$, and what solution must you check before dividing by $p$?",
+          "reveal": "By the chain rule, $y'' = (dp/dy)(dy/dx) = p\\,dp/dy$, which eliminates $x$ completely and yields a first-order ODE in $(y, p)$. Before dividing by $p$, check the singular factor $p = 0$, which gives constant solutions $y = C$."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,982 @@
+{
+  "id": "mshop-drilling-boring-reaming-shaping",
+  "title": "Drilling, Boring, Reaming, Shaping, Planing, and Broaching",
+  "lesson": "Drilling, Boring, Reaming, Shaping, Planing, and Broaching",
+  "subject": "Machine Shop Theory",
+  "reviewer": "Drilling, Boring, Reaming, Shaping, Planing, and Broaching - Reviewer",
+  "solvingGuide": "## Spot it\nIdentify the operation family first: (1) Drilling (diameter $D$, plate thickness or depth $L$, cutting speed $V$, feed $f$, point angle $\\theta$, specific energy $u$); (2) Reaming or Tapping (base drilling speed, nominal thread $\\text{M}D \\times p$ or $D$-TPI, depth $L$, rpm $N$); (3) Shaping or Planing (stroke $L_s$, width $W$, cross-feed $f$ in mm/stroke or in/stroke, $V_c$, $V_r$ or crank geometry $r, C$); (4) Broaching (work length $L_w$, width $w$, depth $H$, rise per tooth $t_c$, specific energy $u$, speed $V_b$).\n\n## 3-Minute Steps\n1. **Drilling:** Find $N = 1000V/(\\pi D)$ (SI) or $12V/(\\pi D)$ (US). Add cone approach $A = D/[2\\tan(\\theta/2)]$ ($0.30D$ for $118^\\circ$) for through-holes only; blind holes to the full-diameter shoulder use $L_{\\text{eff}} = L$. Compute $t_m = L_{\\text{eff}}/(fN)$, $\\text{MRR} = (\\pi D^2/4)fN$, $P_c = u \\cdot \\text{MRR}$, $P_m = P_c/\\eta_m$, and $T = 60P_c/(2\\pi N)$.\n2. **Reaming and Tapping:** Metric $\\text{TDS} = D - p$; US $75\\%$ thread $\\text{TDS} = D - 75/(76.98 \\times \\text{TPI})$. Tapping time is $t_{\\text{tap}} = L/(pN)$ with $p = 25.4/\\text{TPI}$ (mm). Ream at $50\\%$ to $65\\%$ of drilling speed and $2\\times$ drilling feed.\n3. **Shaping and Planing:** If crank geometry is given, $\\alpha_r = 2\\arccos(r/C)$, $\\alpha_c = 360^\\circ - \\alpha_r$, $R_t = \\alpha_c/\\alpha_r$, and $V_r = R_t V_c$. Compute $t_{\\text{stroke}} = L_s/V_c + L_s/V_r$ (matching length units), $n_{\\text{strokes}} = W_{\\text{eff}}/f$, and $t_m = n_{\\text{strokes}} \\cdot t_{\\text{stroke}}$.\n4. **Broaching:** Pitch $p \\approx 1.75\\sqrt{L_w}$ (mm), $n_{e,\\max} = \\lceil L_w/p \\rceil$, $n_{\\text{rough}} = \\lceil H_{\\text{rough}}/t_c \\rceil$, $F_{\\max} = n_{e,\\max} w t_c u$, $P_b = F_{\\max} V_b$, and $t_b = (n_{\\text{total}} p + L_w)/V_b$.\n\n## Traps\n- Adding cone approach $A$ to a blind hole measured to the cylindrical shoulder, or forgetting $A$ on a through-hole.\n- Mixing $L_s$ in mm with $V_c$ in m/min, or inverting the $3:2$ cutting-to-return time ratio ($V_r > V_c$).\n- Computing broaching force for one tooth instead of $n_{e,\\max}$ simultaneously engaged teeth, or omitting $L_w$ from total stroke length.\n- Plugging TPI directly into $t_{\\text{tap}} = L/(pN)$ instead of pitch $p = 1/\\text{TPI}$.\n\n## Sanity check\n- HSS drilling $20$ to $25$ mm in mild steel runs $350$ to $500$ rpm ($A \\approx 6$ to $7.5$ mm) and takes $15$ to $35$ s.\n- Shaper stroke rate $N_s$ is typically $20$ to $60$ strokes/min; heavy planers run $4$ to $15$ strokes/min.\n- A steel keyway broach pulls $5$ to $30$ kN at $3$ to $10$ m/min and finishes in $5$ to $20$ s.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "DBRF1",
+          "type": "recall",
+          "ask": "Drilling spindle speed $N$ in SI and US customary units",
+          "reveal": "$$N = \\frac{1000 V}{\\pi D} \\quad (\\text{SI: } V \\text{ in m/min, } D \\text{ in mm}) \\qquad \\text{or} \\qquad N = \\frac{12 V}{\\pi D} \\quad (\\text{US: } V \\text{ in fpm, } D \\text{ in in})$$"
+        },
+        {
+          "id": "DBRF2",
+          "type": "recall",
+          "ask": "Drill cone approach allowance $A$ for point angle $\\theta$ (and shop rule for $118^\\circ$)",
+          "reveal": "$$A = \\frac{D}{2\\tan(\\theta/2)}$$ For the standard $\\theta = 118^\\circ$ point ($\\theta/2 = 59^\\circ$), $A \\approx 0.30\\,D$."
+        },
+        {
+          "id": "DBRF3",
+          "type": "recall",
+          "ask": "Drilling machining time $t_m$ for a through-hole vs. a blind hole measured to the full-diameter shoulder",
+          "reveal": "$$t_{m,\\text{through}} = \\frac{L + A}{f N} \\qquad \\text{and} \\qquad t_{m,\\text{blind}} = \\frac{L}{f N}$$ with $L$ and $A$ in mm, $f$ in mm/rev, $N$ in rpm, and $t_m$ in min."
+        },
+        {
+          "id": "DBRF4",
+          "type": "recall",
+          "ask": "Drilling material removal rate ($\\text{MRR}$), cutting power ($P_c$), motor power ($P_m$), and spindle torque ($T$)",
+          "reveal": "$$\\text{MRR} = \\frac{\\pi D^2}{4} f N, \\quad P_c = u \\cdot \\text{MRR}, \\quad P_m = \\frac{P_c}{\\eta_m}, \\quad T = \\frac{60 P_c}{2\\pi N}$$ with $P_c$ in W, $N$ in rpm, and $T$ in $\\text{N}\\cdot\\text{m}$."
+        },
+        {
+          "id": "DBRF5",
+          "type": "recall",
+          "ask": "Metric and US Unified ($60^\\circ$) tap drill size ($\\text{TDS}$) formulas",
+          "reveal": "$$\\text{TDS}_{\\text{metric}} \\approx D - p \\quad (\\text{mm}) \\qquad \\text{and} \\qquad \\text{TDS}_{\\text{US}} = D - \\frac{n_{\\%}}{76.98 \\times \\text{TPI}} \\approx D - \\frac{1}{\\text{TPI}} \\quad (\\text{in, } n_{\\%} = 75)$$"
+        },
+        {
+          "id": "DBRF6",
+          "type": "recall",
+          "ask": "Forward internal tapping machining time $t_{\\text{tap}}$",
+          "reveal": "$$t_{\\text{tap}} = \\frac{L}{p N}$$ where pitch $p$ is in mm ($p = 25.4/\\text{TPI}$ for inch threads), $L$ is thread depth in mm, and $N$ is spindle speed in rpm."
+        },
+        {
+          "id": "DBRF7",
+          "type": "recall",
+          "ask": "Crank-and-slotted-lever quick-return angle $\\alpha_r$ and cutting-to-return time ratio $R_t$",
+          "reveal": "$$\\cos\\!\\left(\\frac{\\alpha_r}{2}\\right) = \\frac{r}{C}, \\quad \\alpha_c = 360^\\circ - \\alpha_r, \\quad R_t = \\frac{t_c}{t_r} = \\frac{\\alpha_c}{\\alpha_r} = \\frac{V_r}{V_c}$$ Standard shop shapers operate near $R_t = 3:2 = 1.5$."
+        },
+        {
+          "id": "DBRF8",
+          "type": "recall",
+          "ask": "Time per double stroke $t_{\\text{stroke}}$ and stroke rate $N_s$ for a shaper or planer",
+          "reveal": "$$t_{\\text{stroke}} = \\frac{L_s}{V_c} + \\frac{L_s}{V_r} = \\frac{L_s}{V_c}\\left(1 + \\frac{1}{R_t}\\right) \\qquad \\text{and} \\qquad N_s = \\frac{1}{t_{\\text{stroke}}}$$ with $L_s = L_{\\text{work}} + a + o$ in the same length unit as $V_c$ and $V_r$."
+        },
+        {
+          "id": "DBRF9",
+          "type": "recall",
+          "ask": "Shaping or planing pass machining time $t_m$ and cutting-stroke $\\text{MRR}_c$",
+          "reveal": "$$t_m = \\left(\\frac{W_{\\text{eff}}}{f}\\right) t_{\\text{stroke}} = \\frac{W_{\\text{eff}} L_s}{f V_c}\\left(1 + \\frac{V_c}{V_r}\\right) \\qquad \\text{and} \\qquad \\text{MRR}_c = V_c f d$$ with $W_{\\text{eff}}$ and cross-feed $f$ in the same length unit."
+        },
+        {
+          "id": "DBRF10",
+          "type": "recall",
+          "ask": "Empirical broach tooth pitch $p$ and simultaneously engaged teeth $n_e$",
+          "reveal": "$$p \\approx 1.75\\sqrt{L_w} \\quad (\\text{mm}) \\qquad \\text{or} \\qquad p \\approx 0.35\\sqrt{L_w} \\quad (\\text{in}), \\qquad n_{e,\\max} = \\left\\lceil \\frac{L_w}{p} \\right\\rceil$$ Keep $n_e \\ge 2$ to $3$ teeth engaged at all times."
+        },
+        {
+          "id": "DBRF11",
+          "type": "recall",
+          "ask": "Peak broaching pulling force $F_{\\max}$ and broaching power $P_b$",
+          "reveal": "$$F_{\\max} = n_{e,\\max}\\, w\\, t_c\\, u \\qquad \\text{and} \\qquad P_b = F_{\\max} V_b$$ where $w$ is cut width, $t_c$ is rise per tooth, $u$ is specific cutting energy ($\\text{J/mm}^3 = 1000\\text{ N/mm}^2$), and $V_b$ is broaching speed."
+        },
+        {
+          "id": "DBRF12",
+          "type": "recall",
+          "ask": "Active broaching cutting stroke time $t_b$",
+          "reveal": "$$t_b = \\frac{L_{\\text{stroke}}}{V_b} = \\frac{n_{\\text{total}}\\, p + L_w}{V_b}$$ where $L_{\\text{toothed}} = n_{\\text{total}} p$ and $L_w$ is the workpiece length of cut."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "DBRP1",
+          "type": "numeric",
+          "vars": {
+            "D": {
+              "min": 14,
+              "max": 30,
+              "step": 2
+            },
+            "theta": {
+              "pick": [
+                118,
+                135,
+                90
+              ]
+            },
+            "V": {
+              "min": 20,
+              "max": 36,
+              "step": 2
+            },
+            "f": {
+              "min": 0.15,
+              "max": 0.35,
+              "step": 0.05
+            },
+            "L_thru": {
+              "min": 24,
+              "max": 50,
+              "step": 2
+            },
+            "L_blind": {
+              "min": 20,
+              "max": 40,
+              "step": 2
+            }
+          },
+          "calc": {
+            "N": "1000 * V / (pi * D)",
+            "vf": "f * N",
+            "A": "D / (2 * tand(theta / 2))",
+            "Leff": "L_thru + A",
+            "t_thru_s": "(Leff / vf) * 60",
+            "t_blind_s": "(L_blind / vf) * 60"
+          },
+          "ensure": [
+            "N > 150",
+            "t_thru_s > 5",
+            "t_blind_s > 4"
+          ],
+          "stem": "A {{D}} mm diameter HSS twist drill with a {{theta}}$^\\circ$ point drills into mild steel at a cutting speed of $V = {{V}}$ m/min and feed $f = {{f:2}}$ mm/rev (zero air-gap approach).",
+          "parts": [
+            {
+              "ask": "Find the spindle speed $N$ in rpm and the cone approach allowance $A$ in mm.",
+              "hint": "$N = 1000V/(\\pi D)$ and $A = D/[2\\tan(\\theta/2)]$.",
+              "work": "$N = 1000({{V}})/(\\pi \\times {{D}}) = {{N:1}}\\text{ rpm}$; $A = {{D}}/[2\\tan({{theta}}/2^\\circ)] = {{A:2}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "N",
+                  "value": "N",
+                  "unit": "rpm",
+                  "dp": 1
+                },
+                {
+                  "label": "A",
+                  "value": "A",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the machining time in seconds for a {{L_thru}} mm thick through-hole and for a {{L_blind}} mm deep blind hole measured to the full-diameter shoulder.",
+              "hint": "Use $t_m = (L + A)/(fN)$ for the through-hole and $t_m = L/(fN)$ for the blind hole, then multiply minutes by $60$.",
+              "work": "$v_f = ({{f:2}})({{N:1}}) = {{vf:2}}\\text{ mm/min}$; $t_{\\text{through}} = 60({{L_thru}} + {{A:2}})/{{vf:2}} = {{t_thru_s:1}}\\text{ s}$; $t_{\\text{blind}} = 60({{L_blind}})/{{vf:2}} = {{t_blind_s:1}}\\text{ s}$.",
+              "answers": [
+                {
+                  "label": "t_through",
+                  "value": "t_thru_s",
+                  "unit": "s",
+                  "dp": 1
+                },
+                {
+                  "label": "t_blind",
+                  "value": "t_blind_s",
+                  "unit": "s",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DBRP2",
+          "type": "numeric",
+          "vars": {
+            "D": {
+              "min": 16,
+              "max": 32,
+              "step": 2
+            },
+            "V": {
+              "min": 22,
+              "max": 36,
+              "step": 2
+            },
+            "f": {
+              "min": 0.18,
+              "max": 0.32,
+              "step": 0.02
+            },
+            "u": {
+              "pick": [
+                1.8,
+                2.0,
+                2.2,
+                2.5,
+                2.8
+              ]
+            },
+            "eta": {
+              "pick": [
+                0.75,
+                0.8,
+                0.85
+              ]
+            }
+          },
+          "calc": {
+            "N": "1000 * V / (pi * D)",
+            "MRR_min": "(pi * D^2 / 4) * f * N",
+            "MRR_s": "MRR_min / 60",
+            "Pc_W": "u * MRR_s",
+            "Pc_kW": "Pc_W / 1000",
+            "Pm_kW": "Pc_kW / eta",
+            "T": "60 * Pc_W / (2 * pi * N)"
+          },
+          "ensure": [
+            "Pc_kW > 0.3",
+            "T > 5"
+          ],
+          "stem": "A {{D}} mm diameter twist drill cuts steel at $V = {{V}}$ m/min and feed $f = {{f:2}}$ mm/rev. The specific cutting energy is $u = {{u:1}}$ $\\text{W}\\cdot\\text{s/mm}^3$ and machine drive efficiency is $\\eta_m = {{eta:2}}$.",
+          "parts": [
+            {
+              "ask": "Find the steady material removal rate $\\text{MRR}$ in $\\text{mm}^3/\\text{s}$ and the spindle cutting power $P_c$ in kW.",
+              "hint": "$N = 1000V/(\\pi D)$, $\\text{MRR} = (\\pi D^2/4)fN / 60$, and $P_c = u \\cdot \\text{MRR}$.",
+              "work": "$N = {{N:2}}\\text{ rpm}$; $\\text{MRR} = [\\pi({{D}})^2/4]({{f:2}})({{N:2}})/60 = {{MRR_s:1}}\\text{ mm}^3/\\text{s}$; $P_c = ({{u:1}})({{MRR_s:1}})/1000 = {{Pc_kW:2}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "MRR",
+                  "value": "MRR_s",
+                  "unit": "mm^3/s",
+                  "dp": 1
+                },
+                {
+                  "label": "P_c",
+                  "value": "Pc_kW",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the required motor power $P_m$ in kW and the spindle torque $T$ in $\\text{N}\\cdot\\text{m}$.",
+              "hint": "$P_m = P_c / \\eta_m$ and $T = 60 P_c / (2\\pi N)$ with $P_c$ in W.",
+              "work": "$P_m = {{Pc_kW:2}}/{{eta:2}} = {{Pm_kW:2}}\\text{ kW}$; $T = 60({{Pc_W:1}})/(2\\pi \\times {{N:2}}) = {{T:1}}\\text{ N}\\cdot\\text{m}$.",
+              "answers": [
+                {
+                  "label": "P_m",
+                  "value": "Pm_kW",
+                  "unit": "kW",
+                  "dp": 2
+                },
+                {
+                  "label": "T",
+                  "value": "T",
+                  "unit": "N*m",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DBRP3",
+          "type": "numeric",
+          "vars": {
+            "D_ream": {
+              "min": 12,
+              "max": 28,
+              "step": 2
+            },
+            "allow": {
+              "pick": [
+                0.2,
+                0.25,
+                0.3,
+                0.35
+              ]
+            },
+            "V_drill": {
+              "min": 24,
+              "max": 36,
+              "step": 2
+            },
+            "k_v": {
+              "pick": [
+                0.5,
+                0.55,
+                0.6,
+                0.65
+              ]
+            },
+            "f_drill": {
+              "min": 0.15,
+              "max": 0.3,
+              "step": 0.05
+            },
+            "k_f": {
+              "pick": [
+                2.0,
+                2.5
+              ]
+            },
+            "L": {
+              "min": 25,
+              "max": 55,
+              "step": 5
+            },
+            "A_ream": {
+              "pick": [
+                1.5,
+                2.0,
+                2.5
+              ]
+            }
+          },
+          "calc": {
+            "D_pre": "D_ream - allow",
+            "V_ream": "k_v * V_drill",
+            "f_ream": "k_f * f_drill",
+            "N_ream": "1000 * V_ream / (pi * D_ream)",
+            "t_ream_s": "((L + A_ream) / (f_ream * N_ream)) * 60",
+            "kv_pct": "k_v * 100"
+          },
+          "ensure": [
+            "D_pre > 10",
+            "t_ream_s > 5"
+          ],
+          "stem": "A {{D_ream:1}} mm H7 through-hole is machine-reamed in a {{L}} mm thick steel plate. Base HSS drilling parameters are $V_{\\text{drill}} = {{V_drill}}$ m/min and $f_{\\text{drill}} = {{f_drill:2}}$ mm/rev. Use a {{allow:2}} mm diameter reaming allowance, {{kv_pct:0}}% of drilling speed, {{k_f:1}} times drilling feed, and a {{A_ream:1}} mm reamer chamfer approach.",
+          "parts": [
+            {
+              "ask": "Find the pre-drill diameter $D_{\\text{pre}}$ in mm and the reaming spindle speed $N_{\\text{ream}}$ in rpm.",
+              "hint": "$D_{\\text{pre}} = D_{\\text{ream}} - \\text{allowance}$ and $N_{\\text{ream}} = 1000 V_{\\text{ream}} / (\\pi D_{\\text{ream}})$.",
+              "work": "$D_{\\text{pre}} = {{D_ream:1}} - {{allow:2}} = {{D_pre:2}}\\text{ mm}$; $V_{\\text{ream}} = ({{k_v:2}})({{V_drill}}) = {{V_ream:2}}\\text{ m/min}$; $N_{\\text{ream}} = 1000({{V_ream:2}})/(\\pi \\times {{D_ream:1}}) = {{N_ream:1}}\\text{ rpm}$.",
+              "answers": [
+                {
+                  "label": "D_pre",
+                  "value": "D_pre",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "N_ream",
+                  "value": "N_ream",
+                  "unit": "rpm",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the reaming machining time $t_{\\text{ream}}$ in seconds.",
+              "hint": "$t_{\\text{ream}} = 60(L + A_{\\text{ream}})/(f_{\\text{ream}} N_{\\text{ream}})$.",
+              "work": "$f_{\\text{ream}} = ({{k_f:1}})({{f_drill:2}}) = {{f_ream:2}}\\text{ mm/rev}$; $t_{\\text{ream}} = 60({{L}} + {{A_ream:1}})/[({{f_ream:2}})({{N_ream:1}})] = {{t_ream_s:1}}\\text{ s}$.",
+              "answers": [
+                {
+                  "label": "t_ream",
+                  "value": "t_ream_s",
+                  "unit": "s",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DBRP4",
+          "type": "numeric",
+          "vars": {
+            "D_m": {
+              "pick": [
+                10,
+                12,
+                14,
+                16,
+                18,
+                20,
+                22,
+                24
+              ]
+            },
+            "p_m": {
+              "pick": [
+                1.5,
+                1.75,
+                2.0,
+                2.5
+              ]
+            },
+            "L_tap": {
+              "min": 20,
+              "max": 44,
+              "step": 4
+            },
+            "N_tap": {
+              "min": 80,
+              "max": 160,
+              "step": 10
+            },
+            "D_us": {
+              "pick": [
+                0.5,
+                0.625,
+                0.75,
+                0.875,
+                1.0
+              ]
+            },
+            "TPI": {
+              "pick": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13
+              ]
+            }
+          },
+          "calc": {
+            "TDS_m": "D_m - p_m",
+            "t_tap_s": "(L_tap / (p_m * N_tap)) * 60",
+            "TDS_us": "D_us - 75 / (76.98 * TPI)"
+          },
+          "ensure": [
+            "p_m < 0.25 * D_m",
+            "1 / TPI < 0.25 * D_us"
+          ],
+          "stem": "A shop prepares internal threads for two fasteners: a metric $\\text{M}{{D_m}} \\times {{p_m:2}}$ thread (tapped to a depth of {{L_tap}} mm at {{N_tap}} rpm) and a US Unified ${{D_us:3}}\\text{-}{{TPI}}$ UNC thread at 75% thread engagement.",
+          "parts": [
+            {
+              "ask": "Find the metric tap drill size $\\text{TDS}_{\\text{metric}}$ in mm and the forward tapping time $t_{\\text{tap}}$ in seconds.",
+              "hint": "$\\text{TDS}_{\\text{metric}} = D - p$ and $t_{\\text{tap}} = 60L/(pN)$.",
+              "work": "$\\text{TDS}_{\\text{metric}} = {{D_m}} - {{p_m:2}} = {{TDS_m:2}}\\text{ mm}$; $t_{\\text{tap}} = 60({{L_tap}})/[({{p_m:2}})({{N_tap}})] = {{t_tap_s:2}}\\text{ s}$.",
+              "answers": [
+                {
+                  "label": "TDS_metric",
+                  "value": "TDS_m",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "t_tap",
+                  "value": "t_tap_s",
+                  "unit": "s",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the US Unified tap drill size $\\text{TDS}_{\\text{US}}$ in inches (75% formula).",
+              "hint": "$\\text{TDS}_{\\text{US}} = D - 75/(76.98 \\times \\text{TPI})$.",
+              "work": "$\\text{TDS}_{\\text{US}} = {{D_us:3}} - 75/(76.98 \\times {{TPI}}) = {{TDS_us:4}}\\text{ in}$.",
+              "answers": [
+                {
+                  "label": "TDS_US",
+                  "value": "TDS_us",
+                  "unit": "in",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DBRP5",
+          "type": "numeric",
+          "vars": {
+            "r": {
+              "min": 90,
+              "max": 150,
+              "step": 10
+            },
+            "C": {
+              "min": 220,
+              "max": 360,
+              "step": 20
+            },
+            "L_w": {
+              "min": 200,
+              "max": 320,
+              "step": 20
+            },
+            "ao": {
+              "pick": [
+                30,
+                40,
+                50
+              ]
+            },
+            "W": {
+              "min": 140,
+              "max": 240,
+              "step": 20
+            },
+            "sc": {
+              "pick": [
+                8,
+                10,
+                12
+              ]
+            },
+            "Vc": {
+              "min": 14,
+              "max": 24,
+              "step": 2
+            },
+            "f": {
+              "min": 0.3,
+              "max": 0.6,
+              "step": 0.05
+            },
+            "d": {
+              "min": 1.5,
+              "max": 3.5,
+              "step": 0.5
+            },
+            "u": {
+              "pick": [
+                1.4,
+                1.6,
+                1.8,
+                2.0
+              ]
+            },
+            "eta": {
+              "pick": [
+                0.75,
+                0.8,
+                0.85
+              ]
+            }
+          },
+          "calc": {
+            "alpha_r": "2 * acos(r / C) * 180 / pi",
+            "alpha_c": "360 - alpha_r",
+            "Rt": "alpha_c / alpha_r",
+            "Vr": "Rt * Vc",
+            "Ls_m": "(L_w + ao) / 1000",
+            "t_stroke": "Ls_m / Vc + Ls_m / Vr",
+            "Ns": "1 / t_stroke",
+            "W_eff": "W + 2 * sc",
+            "n_strokes": "W_eff / f",
+            "tm": "n_strokes * t_stroke",
+            "Vc_mms": "Vc * 1000 / 60",
+            "MRR_c": "Vc_mms * f * d",
+            "Pm_kW": "(u * MRR_c / eta) / 1000"
+          },
+          "ensure": [
+            "r / C >= 0.25",
+            "r / C <= 0.65",
+            "tm > 2"
+          ],
+          "stem": "A horizontal crank shaper has crank radius $r = {{r}}$ mm and pivot-to-bull-gear center distance $C = {{C}}$ mm. It shapes a cast-iron block {{L_w}} mm long and {{W}} mm wide with {{ao}} mm total approach plus overtravel and {{sc}} mm side clearance on each side. Cutting parameters are $V_c = {{Vc}}$ m/min, $f = {{f:2}}$ mm/stroke, $d = {{d:1}}$ mm, $u = {{u:1}}$ $\\text{W}\\cdot\\text{s/mm}^3$, and $\\eta_m = {{eta:2}}$.",
+          "parts": [
+            {
+              "ask": "Find the bull-gear return angle $\\alpha_r$ in degrees and the cutting-to-return time ratio $R_t$.",
+              "hint": "$\\cos(\\alpha_r/2) = r/C$, $\\alpha_c = 360^\\circ - \\alpha_r$, and $R_t = \\alpha_c/\\alpha_r$.",
+              "work": "$\\alpha_r = 2\\arccos({{r}}/{{C}}) = {{alpha_r:2}}^\\circ$; $\\alpha_c = 360^\\circ - {{alpha_r:2}}^\\circ = {{alpha_c:2}}^\\circ$; $R_t = {{alpha_c:2}}/{{alpha_r:2}} = {{Rt:3}}$.",
+              "answers": [
+                {
+                  "label": "alpha_r",
+                  "value": "alpha_r",
+                  "unit": "deg",
+                  "dp": 1
+                },
+                {
+                  "label": "R_t",
+                  "value": "Rt",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the stroke rate $N_s$ in strokes/min and the one-pass machining time $t_m$ in min.",
+              "hint": "$V_r = R_t V_c$, $t_{\\text{stroke}} = L_s/V_c + L_s/V_r$ (with $L_s$ in m), $N_s = 1/t_{\\text{stroke}}$, and $t_m = (W_{\\text{eff}}/f) t_{\\text{stroke}}$.",
+              "work": "$V_r = {{Vr:2}}\\text{ m/min}$, $L_s = {{Ls_m:3}}\\text{ m}$, $t_{\\text{stroke}} = {{t_stroke:5}}\\text{ min/stroke}$, $N_s = {{Ns:1}}\\text{ strokes/min}$; $W_{\\text{eff}} = {{W_eff}}\\text{ mm}$, $n = {{n_strokes:1}}$, $t_m = {{tm:2}}\\text{ min}$.",
+              "answers": [
+                {
+                  "label": "N_s",
+                  "value": "Ns",
+                  "unit": "strokes/min",
+                  "dp": 1
+                },
+                {
+                  "label": "t_m",
+                  "value": "tm",
+                  "unit": "min",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the required drive motor power $P_m$ in kW during the cutting stroke.",
+              "hint": "Convert $V_c$ to mm/s, then $\\text{MRR}_c = V_c f d$ and $P_m = u \\cdot \\text{MRR}_c / (1000\\eta_m)$.",
+              "work": "$V_c = {{Vc_mms:1}}\\text{ mm/s}$, $\\text{MRR}_c = {{MRR_c:1}}\\text{ mm}^3/\\text{s}$, $P_m = ({{u:1}})({{MRR_c:1}})/(1000 \\times {{eta:2}}) = {{Pm_kW:3}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "P_m",
+                  "value": "Pm_kW",
+                  "unit": "kW",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DBRP6",
+          "type": "numeric",
+          "vars": {
+            "L_ft": {
+              "min": 3.5,
+              "max": 7.0,
+              "step": 0.5
+            },
+            "ao_ft": {
+              "pick": [
+                0.5,
+                0.75,
+                1.0
+              ]
+            },
+            "W_in": {
+              "min": 16,
+              "max": 36,
+              "step": 2
+            },
+            "sc_in": {
+              "pick": [
+                0.5,
+                1.0,
+                1.5
+              ]
+            },
+            "Vc": {
+              "min": 30,
+              "max": 55,
+              "step": 5
+            },
+            "Vr": {
+              "min": 60,
+              "max": 110,
+              "step": 10
+            },
+            "f_in": {
+              "pick": [
+                0.05,
+                0.0625,
+                0.08,
+                0.1,
+                0.125
+              ]
+            },
+            "passes": {
+              "pick": [
+                2,
+                3
+              ]
+            }
+          },
+          "calc": {
+            "Ls_ft": "L_ft + ao_ft",
+            "W_eff": "W_in + 2 * sc_in",
+            "t_stroke": "Ls_ft / Vc + Ls_ft / Vr",
+            "n_strokes": "W_eff / f_in",
+            "t_one": "n_strokes * t_stroke",
+            "t_total": "passes * t_one"
+          },
+          "ensure": [
+            "Vr > Vc * 1.3",
+            "t_total > 20"
+          ],
+          "stem": "A cast-iron machine bed {{L_ft:1}} ft long and {{W_in}} in wide is planed on a double-housing planer using a single tool head. Approach plus overtravel is {{ao_ft:2}} ft, side clearance is {{sc_in:1}} in on each side, $V_c = {{Vc}}$ fpm, $V_r = {{Vr}}$ fpm, and cross-feed is $f = {{f_in:4}}$ in/stroke. Neglect reversal pause.",
+          "parts": [
+            {
+              "ask": "Find the time per double stroke $t_{\\text{stroke}}$ in min/stroke and the number of strokes per pass.",
+              "hint": "$t_{\\text{stroke}} = L_s/V_c + L_s/V_r$ (with $L_s$ in ft) and $n_{\\text{strokes}} = W_{\\text{eff}}/f$ (both in in).",
+              "work": "$L_s = {{Ls_ft:2}}\\text{ ft}$, $t_{\\text{stroke}} = {{Ls_ft:2}}/{{Vc}} + {{Ls_ft:2}}/{{Vr}} = {{t_stroke:4}}\\text{ min/stroke}$; $W_{\\text{eff}} = {{W_eff:1}}\\text{ in}$, $n_{\\text{strokes}} = {{W_eff:1}}/{{f_in:4}} = {{n_strokes:1}}$.",
+              "answers": [
+                {
+                  "label": "t_stroke",
+                  "value": "t_stroke",
+                  "unit": "min/stroke",
+                  "dp": 4
+                },
+                {
+                  "label": "n_strokes",
+                  "value": "n_strokes",
+                  "unit": "strokes",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the total machining time for {{passes}} passes in minutes.",
+              "hint": "$t_{\\text{total}} = \\text{passes} \\times n_{\\text{strokes}} \\times t_{\\text{stroke}}$.",
+              "work": "$t_{1\\text{ pass}} = ({{n_strokes:1}})({{t_stroke:4}}) = {{t_one:2}}\\text{ min}$; $t_{\\text{total}} = {{passes}}({{t_one:2}}) = {{t_total:1}}\\text{ min}$.",
+              "answers": [
+                {
+                  "label": "t_total",
+                  "value": "t_total",
+                  "unit": "min",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DBRP7",
+          "type": "numeric",
+          "vars": {
+            "w": {
+              "min": 6,
+              "max": 14,
+              "step": 2
+            },
+            "H": {
+              "min": 3.0,
+              "max": 6.0,
+              "step": 0.5
+            },
+            "Lw": {
+              "min": 35,
+              "max": 120,
+              "step": 5
+            },
+            "tc": {
+              "pick": [
+                0.05,
+                0.06,
+                0.075,
+                0.08,
+                0.1
+              ]
+            },
+            "n_semi": {
+              "pick": [
+                2,
+                3
+              ]
+            },
+            "tc_semi": {
+              "pick": [
+                0.02,
+                0.025
+              ]
+            },
+            "n_fin": {
+              "pick": [
+                3,
+                4,
+                5
+              ]
+            },
+            "u": {
+              "pick": [
+                2.2,
+                2.5,
+                2.8,
+                3.0
+              ]
+            },
+            "Vb": {
+              "min": 4.0,
+              "max": 9.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "p_raw": "1.75 * sqrt(Lw)",
+            "p": "round(p_raw + 0.4999, 0)",
+            "ne_max": "round(Lw / p + 0.4999, 0)",
+            "H_rough": "H - n_semi * tc_semi",
+            "n_rough": "round(H_rough / tc + 0.4999, 0)",
+            "n_total": "n_rough + n_semi + n_fin",
+            "F_max_kN": "ne_max * w * tc * u",
+            "Vb_s": "Vb / 60",
+            "P_b": "F_max_kN * Vb_s",
+            "L_stroke_m": "(n_total * p + Lw) / 1000",
+            "t_b": "L_stroke_m / Vb_s"
+          },
+          "ensure": [
+            "ne_max >= 3",
+            "H_rough > 1.0",
+            "abs(p_raw - round(p_raw, 0)) > 0.005",
+            "abs(Lw / p - round(Lw / p, 0)) > 0.005",
+            "abs(H_rough / tc - round(H_rough / tc, 0)) > 0.005"
+          ],
+          "stem": "An internal keyway $w = {{w}}$ mm wide and $H = {{H:2}}$ mm deep is pull-broached through a steel hub of length $L_w = {{Lw}}$ mm. Roughing teeth take rise per tooth $t_c = {{tc:3}}$ mm/tooth, followed by {{n_semi}} semi-finishing teeth at {{tc_semi:3}} mm/tooth each and {{n_fin}} finishing teeth at zero rise. Specific cutting energy is $u = {{u:1}}$ $\\text{J/mm}^3$ and broaching speed is $V_b = {{Vb:1}}$ m/min.",
+          "parts": [
+            {
+              "ask": "Find the empirical tooth pitch $p$ rounded up to the nearest mm and the maximum simultaneously engaged teeth $n_{e,\\max}$.",
+              "hint": "$p = \\lceil 1.75\\sqrt{L_w} \\rceil$ and $n_{e,\\max} = \\lceil L_w / p \\rceil$.",
+              "work": "$p_{\\text{calc}} = 1.75\\sqrt{ {{Lw}} } = {{p_raw:2}}\\text{ mm} \\Rightarrow p = {{p:0}}\\text{ mm}$; $n_{e,\\max} = \\lceil {{Lw}}/{{p:0}} \\rceil = {{ne_max:0}}\\text{ teeth}$.",
+              "answers": [
+                {
+                  "label": "p",
+                  "value": "p",
+                  "unit": "mm",
+                  "dp": 0
+                },
+                {
+                  "label": "n_e,max",
+                  "value": "ne_max",
+                  "unit": "teeth",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Find the total number of teeth $n_{\\text{total}}$ on the broach and the peak pulling force $F_{\\max}$ in kN.",
+              "hint": "$n_{\\text{rough}} = \\lceil H_{\\text{rough}}/t_c \\rceil$, $n_{\\text{total}} = n_{\\text{rough}} + n_{\\text{semi}} + n_{\\text{fin}}$, and $F_{\\max} = n_{e,\\max} w t_c u$ (in kN when $u$ is in $\\text{J/mm}^3$).",
+              "work": "$H_{\\text{rough}} = {{H_rough:3}}\\text{ mm}$, $n_{\\text{rough}} = {{n_rough:0}}$, $n_{\\text{total}} = {{n_total:0}}\\text{ teeth}$; $F_{\\max} = ({{ne_max:0}})({{w}})({{tc:3}})({{u:1}}) = {{F_max_kN:2}}\\text{ kN}$.",
+              "answers": [
+                {
+                  "label": "n_total",
+                  "value": "n_total",
+                  "unit": "teeth",
+                  "dp": 0
+                },
+                {
+                  "label": "F_max",
+                  "value": "F_max_kN",
+                  "unit": "kN",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the broaching cutting power $P_b$ in kW and the active cutting stroke time $t_b$ in seconds.",
+              "hint": "Convert $V_b$ to m/s ($\\div 60$), then $P_b = F_{\\max} V_b$ and $t_b = (n_{\\text{total}} p + L_w)/(1000 V_b)$.",
+              "work": "$V_b = {{Vb_s:4}}\\text{ m/s}$, $P_b = ({{F_max_kN:2}})({{Vb_s:4}}) = {{P_b:2}}\\text{ kW}$; $L_{\\text{stroke}} = {{L_stroke_m:3}}\\text{ m}$, $t_b = {{L_stroke_m:3}}/{{Vb_s:4}} = {{t_b:2}}\\text{ s}$.",
+              "answers": [
+                {
+                  "label": "P_b",
+                  "value": "P_b",
+                  "unit": "kW",
+                  "dp": 2
+                },
+                {
+                  "label": "t_b",
+                  "value": "t_b",
+                  "unit": "s",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "DBRT1",
+          "type": "recall",
+          "ask": "Sensitive drill press",
+          "reveal": "A hand-fed drill press with no power feed, used for small holes ($\\le 12$ mm) so the operator can feel cutting torque spikes and avoid snapping fragile drills."
+        },
+        {
+          "id": "DBRT2",
+          "type": "recall",
+          "ask": "Drift (in drilling machines)",
+          "reveal": "A tapered steel wedge driven through the spindle or sleeve slot above the tang to eject a Morse taper-shank drill without damaging the tool or spindle."
+        },
+        {
+          "id": "DBRT3",
+          "type": "recall",
+          "ask": "Margin and body clearance (on a twist drill)",
+          "reveal": "The margin is the narrow full-diameter cylindrical strip along each land that sizes and guides the hole; body clearance is the relieved smaller diameter behind it that prevents rubbing and overheating."
+        },
+        {
+          "id": "DBRT4",
+          "type": "recall",
+          "ask": "Chisel edge and web thinning",
+          "reveal": "The chisel edge is the flat center line at the tip of the drill web where cutting speed is zero; web thinning grinds a notch at the flute base after resharpening to keep the chisel edge narrow and limit axial thrust."
+        },
+        {
+          "id": "DBRT5",
+          "type": "recall",
+          "ask": "Counterboring vs. spotfacing vs. countersinking",
+          "reveal": "Counterboring cuts a deep flat-bottomed $90^\\circ$ recess for a cap screw; spotfacing squares a thin flat bearing pad on a rough casting; countersinking cuts a conical bevel ($82^\\circ$ US, $90^\\circ$ metric, $60^\\circ$ center)."
+        },
+        {
+          "id": "DBRT6",
+          "type": "recall",
+          "ask": "Trepanning",
+          "reveal": "A rotary hole-making operation using a hollow cutter with peripheral teeth that cuts an annular groove for large holes ($> 50$ mm), leaving a solid salvageable center core."
+        },
+        {
+          "id": "DBRT7",
+          "type": "recall",
+          "ask": "Three-tap set (taper, plug, bottoming)",
+          "reveal": "Taper tap has 8 to 10 chamfered threads to start cuts easily; plug tap has 3 to 5 chamfered threads for general/through-holes; bottoming tap has 1 to 1.5 chamfered threads to finish blind holes to the bottom."
+        },
+        {
+          "id": "DBRT8",
+          "type": "recall",
+          "ask": "Clapper box",
+          "reveal": "A hinged toolholder block on a shaper or planer that locks solidly during the forward cut and pivots outward on the return stroke so the cutting edge lifts clear of the workpiece."
+        },
+        {
+          "id": "DBRT9",
+          "type": "recall",
+          "ask": "Divided-table planer",
+          "reveal": "A planer with two separate worktables on one bed so the operator can set up a second heavy casting while the first is being machined, cutting idle setup time."
+        },
+        {
+          "id": "DBRT10",
+          "type": "recall",
+          "ask": "Chip gullet and rise per tooth (RPT) on a broach",
+          "reveal": "Rise per tooth is the height step between consecutive broach teeth that sets uncut chip thickness; the chip gullet is the curved space between teeth that holds the curled chip across the full workpiece length."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "DBRC1",
+          "type": "recall",
+          "ask": "A drilled hole is 0.5 mm off its blueprint centerline. Can a machine reamer correct its position?",
+          "reveal": "No. A multi-flute reamer is guided by the existing hole walls and improves only diameter, roundness, and finish (IT6 to IT7). Only single-point boring aligns the hole axis to the machine spindle."
+        },
+        {
+          "id": "DBRC2",
+          "type": "recall",
+          "ask": "Why do machine spiral-fluted reamers use left-hand spirals, and why must you never reverse the spindle on withdrawal?",
+          "reveal": "Left-hand spirals oppose right-hand rotation so the reamer does not corkscrew into the work and chatter. Reversing on withdrawal wedges chips under the land, chipping the edges and scoring the bore."
+        },
+        {
+          "id": "DBRC3",
+          "type": "recall",
+          "ask": "What hole defect results from unequal drill lip lengths or angles, and what fails first if spindle rpm is too high?",
+          "reveal": "Unequal lip lengths or angles shift the chisel edge off-center and sweep an oversize hole. Excessive rpm burns the outer corners of the lips first because peripheral speed $V = \\pi D N/1000$ peaks at the outer diameter."
+        },
+        {
+          "id": "DBRC4",
+          "type": "recall",
+          "ask": "How are cutting torque and axial thrust distributed between a twist drill's main lips and chisel edge?",
+          "reveal": "The two main cutting lips generate roughly 80% to 85% of the cutting torque, while the blunt chisel edge produces only about 10% of the torque but 50% to 60% of the total axial thrust force."
+        },
+        {
+          "id": "DBRC5",
+          "type": "recall",
+          "ask": "How do primary cutting motion and feed motion differ between a horizontal shaper and a planer?",
+          "reveal": "In a shaper, the tool (ram) reciprocates and the workpiece (table) feeds transversely. In a planer, the heavy worktable reciprocates and the stationary tool head feeds transversely."
+        },
+        {
+          "id": "DBRC6",
+          "type": "recall",
+          "ask": "When does cross-feed occur on a shaper or planer, and how do their tool clearance angles compare to lathe tools?",
+          "reveal": "Cross-feed indexes strictly at the end of the return stroke while the tool is clear of the work. Shaper and planer tools use smaller front and side clearance ($3^\\circ$ to $5^\\circ$) to withstand intermittent entry impact."
+        },
+        {
+          "id": "DBRC7",
+          "type": "recall",
+          "ask": "Why are pull broaches preferred over push broaches for long internal cuts, and what is the rise per tooth of the finishing teeth?",
+          "reveal": "Pull broaches load the slender bar in tension, avoiding column buckling so they can be longer and take deeper cuts. Finishing (sizing) teeth have zero rise per tooth (identical height) to maintain final hole accuracy."
+        },
+        {
+          "id": "DBRC8",
+          "type": "recall",
+          "ask": "What happens if a coarse 6 TPI power saw blade is used to cut 1.5 mm thick steel tubing?",
+          "reveal": "It violates the 2-to-3 engaged teeth rule: the thin tube wall falls between adjacent teeth, catches, and strips the teeth off the blade. Use a fine 18 to 32 TPI blade (wavy set) for thin tubing."
+        }
+      ]
+    }
+  ]
+}

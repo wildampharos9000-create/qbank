@@ -1,0 +1,775 @@
+{
+  "id": "ref-refrigerants-ashrae-numbering",
+  "title": "Refrigerants - ASHRAE Numbering, Properties, Safety Groups, Brines, and Phase-Out Protocols",
+  "lesson": "Refrigerants - ASHRAE Numbering, Properties, Safety Groups, Brines, and Phase-Out Protocols",
+  "subject": "Refrigeration Systems",
+  "reviewer": "Refrigerants - ASHRAE Numbering, Properties, Safety Groups, Brines, and Phase-Out Protocols - Reviewer",
+  "solvingGuide": "## Spot it\n- ASHRAE Standard 34 decoding or encoding (000 to 1000 series, 90-rule), compressor selection by NBP and suction volume per ton, safety groups (A1 to B3, A2L, B2L), compatibility/lubricant/leak tests, 400 vs. 500 blends, CaCl2/NaCl brine sizing, or ODP/GWP/TEWI and treaty dates.\n\n## 3-Minute Steps\n1. **ASHRAE 34 decoding:** Check series first (`700s`: $M = \\text{code} - 700$; `600s`: R-600 n-butane, R-600a isobutane; `400s`: zeotropic; `500s`: azeotropic). For `000-299`, add 90 to get $[m][n][p]$ (C, H, F) and $q = 2m + 2 - n - p$. For `1000s`, drop the leading 1, add 90, and use $q = 2m - n - p$.\n2. **Compressor matching:** Convert tons using $1\\text{ TR} = 3.516\\text{ kW}$, compute $\\dot{m} = \\dot{Q}_L/q_0$, $\\text{VRC} = q_0/v_1$, and $\\dot{V}/\\text{TR} = 12{,}657.6/\\text{VRC}$. High NBP ($>0{}^\\circ\\text{C}$, $\\dot{V}/\\text{TR} > 30$) takes a centrifugal compressor; low NBP ($<-25{}^\\circ\\text{C}$, $\\dot{V}/\\text{TR} < 12$) takes reciprocating, scroll, or screw.\n3. **Blends:** Take a $1\\text{ kg}$ basis, compute $n_i = w_i/M_i$, $y_i = n_i/\\sum n_j$, and $M_{\\text{eff}} = 1/\\sum n_j$.\n4. **Brines:** Require $T_{\\text{freeze}} \\le T_{\\text{evap}} - 5{}^\\circ\\text{C}$, stay below eutectic ($23.3\\text{ wt\\%}$ NaCl at $-21.1{}^\\circ\\text{C}$; $29.9\\text{ wt\\%}$ $\\text{CaCl}_2$ at $-55.0{}^\\circ\\text{C}$), then compute $\\dot{m} = \\dot{Q}/(c_p\\Delta T)$ and $\\dot{V} = \\dot{m}/(1000\\cdot\\text{SG})$.\n5. **TEWI:** Sum $\\text{Direct} = \\text{GWP}\\cdot m[Ln + (1 - \\alpha_{\\text{rec}})]$ and $\\text{Indirect} = (\\dot{Q}/\\text{COP})(\\text{h/yr})\\beta n$, keeping $L$ and $\\alpha_{\\text{rec}}$ as decimals.\n\n## Traps\n- Never apply the 90-rule to 400-, 500-, 600-, or 700-series codes.\n- For 1000-series HFOs (R-1234yf), use $q = 2m - n - p$, not $2m + 2 - n - p$.\n- Lowercase suffixes (`a`, `b`) mark molecular isomers; uppercase (`A`, `B`, `C`) mark blend mass-ratio variants.\n- Ammonia (R-717) is B2L (B2 in pre-2010 texts), attacks copper when moist, uses steel piping, and is detected by a burning sulfur candle (white fumes).\n- Always charge 400-series zeotropes in the liquid phase; use POE oil for stationary HFC/HFO systems (never mineral oil) and electronic detectors (not a halide torch) for chlorine-free HFCs.\n- Never over-concentrate brine past its eutectic point, and never use water's $c_p = 4.187\\text{ kJ/(kg}\\cdot\\text{K)}$ for salt brine.\n\n## Sanity check\n- Standard cycle $\\dot{V}/\\text{TR}$: R-410A $\\approx 4.1$, R-717 $\\approx 6.1$, R-22 $\\approx 6.7$, R-134a $\\approx 10.9$, R-123 $\\approx 79.3\\text{ m}^3/(\\text{h}\\cdot\\text{TR})$.\n- Brine mass flow is always larger than chilled-water mass flow for the same TR and $\\Delta T$.\n- Indirect electricity emissions typically make up 75% to 98% of total TEWI in commercial chillers.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "RF1F1",
+          "type": "recall",
+          "ask": "Valence balance for saturated open-chain halocarbons and hydrocarbons ($\\text{C}_m\\text{H}_n\\text{F}_p\\text{Cl}_q$)",
+          "reveal": "$$n + p + q = 2m + 2$$ where $m$ = carbon, $n$ = hydrogen, $p$ = fluorine, and $q$ = chlorine atoms (so $q = 2m + 2 - n - p$)."
+        },
+        {
+          "id": "RF1F2",
+          "type": "recall",
+          "ask": "Valence balance for mono-unsaturated organics (1000-series HFOs/alkenes) and cyclic C-series compounds",
+          "reveal": "$$n + p + q = 2m$$ One carbon-carbon double bond or closed ring removes two single-bond sites, so $q = 2m - n - p$."
+        },
+        {
+          "id": "RF1F3",
+          "type": "recall",
+          "ask": "ASHRAE Standard 34 forward numbering rule for saturated organic compounds (000 to 300 series)",
+          "reveal": "$$\\text{R-}(m-1)(n+1)(p)$$ Drop the leading zero when $m = 1$ (methane series); prefix `1` for one double bond (1000 series) or `C` for a cyclic ring."
+        },
+        {
+          "id": "RF1F4",
+          "type": "recall",
+          "ask": "ASHRAE Standard 34 reverse decoding rule (the 90-rule)",
+          "reveal": "$$\\text{R-number} + 90 = [m][n][p]$$ Valid for 000 to 300 series (and the last three digits of 1000-series compounds). The three digits give C, H, and F counts in order."
+        },
+        {
+          "id": "RF1F5",
+          "type": "recall",
+          "ask": "ASHRAE Standard 34 numbering rule for 700-series inorganic refrigerants",
+          "reveal": "$$\\text{R-}(700 + M)$$ where $M$ is the rounded molecular mass in $\\text{kg/kmol}$ (e.g., $\\text{NH}_3$: R-717, $\\text{H}_2\\text{O}$: R-718, $\\text{CO}_2$: R-744)."
+        },
+        {
+          "id": "RF1F6",
+          "type": "recall",
+          "ask": "Integrated Clausius-Clapeyron vapor-pressure relation between two saturation states",
+          "reveal": "$$\\ln\\left(\\frac{P_2}{P_1}\\right) = \\frac{h_{fg}}{R}\\left(\\frac{1}{T_1} - \\frac{1}{T_2}\\right)$$ with absolute temperatures $T_1, T_2$ in K, $R = \\bar{R}/M$ in $\\text{kJ/(kg}\\cdot\\text{K)}$, and $h_{fg}$ in $\\text{kJ/kg}$."
+        },
+        {
+          "id": "RF1F7",
+          "type": "recall",
+          "ask": "Trouton number (Badylkes thermodynamic similarity parameter) at the normal boiling point $T_s$",
+          "reveal": "$$q_{\\text{Trouton}} = \\frac{M(h_{fg})_s}{T_s}$$ where $T_s$ is the absolute normal boiling point in K and $(h_{fg})_s$ is latent heat at 1 atm in $\\text{kJ/kg}$."
+        },
+        {
+          "id": "RF1F8",
+          "type": "recall",
+          "ask": "Volumetric refrigerating capacity (VRC) in terms of refrigerating effect $q_0$ and suction vapor specific volume $v_1$",
+          "reveal": "$$\\text{VRC} = \\frac{q_0}{v_1}$$ in $\\text{kJ/m}^3$, where $q_0$ is in $\\text{kJ/kg}$ and $v_1$ is in $\\text{m}^3/\\text{kg}$."
+        },
+        {
+          "id": "RF1F9",
+          "type": "recall",
+          "ask": "Suction vapor volume flow rate per ton of refrigeration ($\\dot{V}/\\text{TR}$) using $1\\text{ TR} = 3.516\\text{ kW}$",
+          "reveal": "$$\\frac{\\dot{V}}{\\text{TR}} = \\frac{3.516 \\times 3600 \\times v_1}{q_0} = \\frac{12{,}657.6}{\\text{VRC}}$$ in $\\text{m}^3/(\\text{h}\\cdot\\text{TR})$."
+        },
+        {
+          "id": "RF1F10",
+          "type": "recall",
+          "ask": "Component mole fraction $y_i$ and effective molecular mass $M_{\\text{eff}}$ of a refrigerant blend from mass fractions $w_i$",
+          "reveal": "$$y_i = \\frac{w_i/M_i}{\\sum (w_j/M_j)}, \\qquad M_{\\text{eff}} = \\frac{1}{\\sum (w_j/M_j)}$$ with $M_i$ and $M_{\\text{eff}}$ in $\\text{kg/kmol}$."
+        },
+        {
+          "id": "RF1F11",
+          "type": "recall",
+          "ask": "Temperature glide $\\Delta T_{\\text{glide}}$ of a refrigerant blend at constant pressure, and sensible heat load of a secondary brine loop",
+          "reveal": "$$\\Delta T_{\\text{glide}} = t_D - t_B \\quad \\text{(at constant } P\\text{)}, \\qquad \\dot{Q} = \\dot{m} c_p \\Delta T = \\rho \\dot{V} c_p \\Delta T$$ with $\\dot{Q}$ in kW, $c_p$ in $\\text{kJ/(kg}\\cdot\\text{K)}$, and $\\rho = 1000\\cdot\\text{SG}$ in $\\text{kg/m}^3$."
+        },
+        {
+          "id": "RF1F12",
+          "type": "recall",
+          "ask": "Total Equivalent Warming Impact (TEWI) combining direct refrigerant emissions and indirect electrical emissions",
+          "reveal": "$$\\text{TEWI} = \\text{GWP}\\cdot m\\bigl[L\\,n + (1 - \\alpha_{\\text{rec}})\\bigr] + E_{\\text{annual}}\\,\\beta\\,n$$ in $\\text{kg CO}_2\\text{e}$, with charge $m$ in kg, annual leak fraction $L$, recovery fraction $\\alpha_{\\text{rec}}$, lifetime $n$ in yr, and grid factor $\\beta$ in $\\text{kg CO}_2/\\text{kWh}$."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "RF1P1",
+          "type": "numeric",
+          "vars": {
+            "m": {
+              "min": 1,
+              "max": 3,
+              "step": 1
+            },
+            "n": {
+              "min": 0,
+              "max": 8,
+              "step": 1
+            },
+            "p": {
+              "min": 0,
+              "max": 7,
+              "step": 1
+            }
+          },
+          "calc": {
+            "q": "2*m + 2 - n - p",
+            "Rcode": "100*(m - 1) + 10*(n + 1) + p",
+            "M": "12.011*m + 1.008*n + 18.998*p + 35.45*q"
+          },
+          "ensure": [
+            "q >= 0",
+            "n + p >= 1",
+            "Rcode >= 10"
+          ],
+          "stem": "A saturated open-chain halocarbon or hydrocarbon refrigerant has the molecular formula $\\text{C}_{{{m}}}\\text{H}_{{{n}}}\\text{F}_{{{p}}}\\text{Cl}_{{{q}}}$. Use atomic weights $\\text{C} = 12.011$, $\\text{H} = 1.008$, $\\text{F} = 18.998$, and $\\text{Cl} = 35.45\\text{ kg/kmol}$.",
+          "parts": [
+            {
+              "ask": "Find its numeric ASHRAE Standard 34 R-code (digits only, omitting the R- prefix).",
+              "hint": "$\\text{R-code} = 100(m-1) + 10(n+1) + p$",
+              "work": "$\\text{R-code} = 100({{m}} - 1) + 10({{n}} + 1) + {{p}} = {{Rcode}}$ (check: ${{Rcode}} + 90$ gives $m={{m}}, n={{n}}, p={{p}}$ and $q = 2({{m}})+2-{{n}}-{{p}} = {{q}}$)",
+              "answers": [
+                {
+                  "label": "R-code",
+                  "value": "Rcode",
+                  "unit": "",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Find the molar mass $M$ of this compound in $\\text{kg/kmol}$.",
+              "hint": "$M = 12.011m + 1.008n + 18.998p + 35.45q$",
+              "work": "$M = 12.011({{m}}) + 1.008({{n}}) + 18.998({{p}}) + 35.45({{q}}) = {{M:2}}\\text{ kg/kmol}$",
+              "answers": [
+                {
+                  "label": "M",
+                  "value": "M",
+                  "unit": "kg/kmol",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "RF1P2",
+          "type": "numeric",
+          "vars": {
+            "TR": {
+              "min": 40,
+              "max": 300,
+              "step": 10
+            },
+            "q0": {
+              "min": 135,
+              "max": 215,
+              "step": 5
+            },
+            "v1": {
+              "min": 0.05,
+              "max": 0.85,
+              "step": 0.01
+            }
+          },
+          "calc": {
+            "QL": "TR * 3.516",
+            "mdot": "QL / q0",
+            "VRC": "q0 / v1",
+            "Vdot": "mdot * v1",
+            "VperTR": "Vdot * 3600 / TR"
+          },
+          "ensure": [
+            "VRC >= 150",
+            "VRC <= 4000",
+            "VperTR >= 3.0",
+            "VperTR <= 90.0"
+          ],
+          "stem": "A {{TR}} TR refrigeration plant ($1\\text{ TR} = 3.516\\text{ kW}$) uses a refrigerant with refrigerating effect $q_0 = {{q0:1}}\\text{ kJ/kg}$ and compressor suction vapor specific volume $v_1 = {{v1:3}}\\text{ m}^3/\\text{kg}$.",
+          "parts": [
+            {
+              "ask": "Find the refrigerant mass flow rate $\\dot{m}$ ($\\text{kg/s}$) and volumetric refrigerating capacity $\\text{VRC}$ ($\\text{kJ/m}^3$).",
+              "hint": "$\\dot{m} = \\dot{Q}_L/q_0$ and $\\text{VRC} = q_0/v_1$",
+              "work": "$\\dot{Q}_L = ({{TR}})(3.516) = {{QL:2}}\\text{ kW}$; $\\dot{m} = {{QL:2}}/{{q0:1}} = {{mdot:3}}\\text{ kg/s}$; $\\text{VRC} = {{q0:1}}/{{v1:3}} = {{VRC:1}}\\text{ kJ/m}^3$",
+              "answers": [
+                {
+                  "label": "mdot",
+                  "value": "mdot",
+                  "unit": "kg/s",
+                  "dp": 3
+                },
+                {
+                  "label": "VRC",
+                  "value": "VRC",
+                  "unit": "kJ/m^3",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the total suction volume flow rate $\\dot{V}$ ($\\text{m}^3/\\text{s}$) and suction volume flow per ton $\\dot{V}/\\text{TR}$ ($\\text{m}^3/(\\text{h}\\cdot\\text{TR})$).",
+              "hint": "$\\dot{V} = \\dot{m}v_1$ and $\\dot{V}/\\text{TR} = 3600\\,\\dot{V}/\\text{TR} = 12{,}657.6/\\text{VRC}$",
+              "work": "$\\dot{V} = ({{mdot:3}})({{v1:3}}) = {{Vdot:3}}\\text{ m}^3/\\text{s}$; $\\dot{V}/\\text{TR} = ({{Vdot:3}})(3600)/{{TR}} = {{VperTR:2}}\\text{ m}^3/(\\text{h}\\cdot\\text{TR})$",
+              "answers": [
+                {
+                  "label": "Vdot",
+                  "value": "Vdot",
+                  "unit": "m^3/s",
+                  "dp": 3
+                },
+                {
+                  "label": "Vdot/TR",
+                  "value": "VperTR",
+                  "unit": "m^3/(h*TR)",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "RF1P3",
+          "type": "numeric",
+          "vars": {
+            "ts": {
+              "min": -48,
+              "max": -12,
+              "step": 2
+            },
+            "M": {
+              "min": 52,
+              "max": 138,
+              "step": 2
+            },
+            "hfg": {
+              "min": 160,
+              "max": 360,
+              "step": 5
+            },
+            "tamb": {
+              "min": 22,
+              "max": 42,
+              "step": 2
+            }
+          },
+          "calc": {
+            "R": "8.3145 / M",
+            "Ts": "273.15 + ts",
+            "Tamb": "273.15 + tamb",
+            "qT": "M * hfg / Ts",
+            "Pest": "1.01325 * exp((hfg / R) * (1/Ts - 1/Tamb))"
+          },
+          "ensure": [
+            "qT >= 75",
+            "qT <= 105",
+            "Pest >= 2.5",
+            "Pest <= 35.0"
+          ],
+          "stem": "A refrigerant has a normal boiling point of $t_s = {{ts}}{}^\\circ\\text{C}$ at $P_s = 1.01325\\text{ bar}$, molar mass $M = {{M}}\\text{ kg/kmol}$, and latent heat of vaporization at 1 atm of $(h_{fg})_s = {{hfg}}\\text{ kJ/kg}$. Use $\\bar{R} = 8.3145\\text{ kJ/(kmol}\\cdot\\text{K)}$.",
+          "parts": [
+            {
+              "ask": "Find the specific gas constant $R$ in $\\text{kJ/(kg}\\cdot\\text{K)}$.",
+              "hint": "$R = \\bar{R}/M$",
+              "work": "$R = 8.3145 / {{M}} = {{R:5}}\\text{ kJ/(kg}\\cdot\\text{K)}$",
+              "answers": [
+                {
+                  "label": "R",
+                  "value": "R",
+                  "unit": "kJ/(kg*K)",
+                  "dp": 5
+                }
+              ]
+            },
+            {
+              "ask": "Using the integrated Clausius-Clapeyron relation, estimate the standing saturation pressure $P_{\\text{est}}$ at an ambient temperature of ${{tamb}}{}^\\circ\\text{C}$ in bar.",
+              "hint": "$P_{\\text{est}} = P_s \\exp\\left[\\frac{(h_{fg})_s}{R}\\left(\\frac{1}{T_s} - \\frac{1}{T_{\\text{amb}}}\\right)\\right]$ with $T$ in K",
+              "work": "$T_s = {{Ts:2}}\\text{ K}$, $T_{\\text{amb}} = {{Tamb:2}}\\text{ K}$; $P_{\\text{est}} = 1.01325\\exp\\left[\\frac{{{hfg}}}{{{R:5}}}\\left(\\frac{1}{{{Ts:2}}} - \\frac{1}{{{Tamb:2}}}\\right)\\right] = {{Pest:2}}\\text{ bar}$",
+              "answers": [
+                {
+                  "label": "P_est",
+                  "value": "Pest",
+                  "unit": "bar",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "RF1P4",
+          "type": "numeric",
+          "vars": {
+            "w1_pct": {
+              "min": 25,
+              "max": 75,
+              "step": 2
+            },
+            "M1": {
+              "pick": [
+                52.024,
+                66.05,
+                84.04,
+                86.47
+              ]
+            },
+            "M2": {
+              "pick": [
+                102.03,
+                114.04,
+                120.02,
+                154.47
+              ]
+            }
+          },
+          "calc": {
+            "w2_pct": "100 - w1_pct",
+            "n1": "(w1_pct / 100) / M1",
+            "n2": "(w2_pct / 100) / M2",
+            "ntot": "n1 + n2",
+            "y1_pct": "(n1 / ntot) * 100",
+            "y2_pct": "(n2 / ntot) * 100",
+            "Meff": "1 / ntot"
+          },
+          "ensure": [
+            "M2 > M1 + 10"
+          ],
+          "stem": "A binary refrigerant blend consists of {{w1_pct}}% by mass of Component 1 ($M_1 = {{M1:3}}\\text{ kg/kmol}$) and {{w2_pct}}% by mass of Component 2 ($M_2 = {{M2:2}}\\text{ kg/kmol}$).",
+          "parts": [
+            {
+              "ask": "Find the mole percentages of Component 1 ($y_1$) and Component 2 ($y_2$).",
+              "hint": "Take a 1 kg basis: $n_i = w_i/M_i$ and $y_i = n_i/(n_1 + n_2)$",
+              "work": "$n_1 = {{w1_pct}}/(100 \\times {{M1:3}}) = {{n1:6}}\\text{ kmol}$, $n_2 = {{w2_pct}}/(100 \\times {{M2:2}}) = {{n2:6}}\\text{ kmol}$, $n_{\\text{tot}} = {{ntot:6}}\\text{ kmol}$; $y_1 = {{y1_pct:1}}\\%$, $y_2 = {{y2_pct:1}}\\%$",
+              "answers": [
+                {
+                  "label": "y_1",
+                  "value": "y1_pct",
+                  "unit": "%",
+                  "dp": 1
+                },
+                {
+                  "label": "y_2",
+                  "value": "y2_pct",
+                  "unit": "%",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the effective molecular mass $M_{\\text{eff}}$ of the blend in $\\text{kg/kmol}$.",
+              "hint": "$M_{\\text{eff}} = 1 / (n_1 + n_2)$ on a 1 kg basis",
+              "work": "$M_{\\text{eff}} = 1 / {{ntot:6}} = {{Meff:2}}\\text{ kg/kmol}$",
+              "answers": [
+                {
+                  "label": "M_eff",
+                  "value": "Meff",
+                  "unit": "kg/kmol",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "RF1P5",
+          "type": "numeric",
+          "vars": {
+            "w1_pct": {
+              "min": 15,
+              "max": 35,
+              "step": 1
+            },
+            "w2_pct": {
+              "min": 15,
+              "max": 40,
+              "step": 1
+            }
+          },
+          "calc": {
+            "w3_pct": "100 - w1_pct - w2_pct",
+            "n1": "(w1_pct / 100) / 52.024",
+            "n2": "(w2_pct / 100) / 120.02",
+            "n3": "(w3_pct / 100) / 102.03",
+            "ntot": "n1 + n2 + n3",
+            "y1_pct": "(n1 / ntot) * 100",
+            "y2_pct": "(n2 / ntot) * 100",
+            "y3_pct": "(n3 / ntot) * 100",
+            "Meff": "1 / ntot"
+          },
+          "ensure": [
+            "w3_pct >= 25",
+            "w3_pct <= 65"
+          ],
+          "stem": "A ternary R-407-family zeotropic blend contains {{w1_pct}}% R-32 ($M = 52.024\\text{ kg/kmol}$), {{w2_pct}}% R-125 ($M = 120.02\\text{ kg/kmol}$), and {{w3_pct}}% R-134a ($M = 102.03\\text{ kg/kmol}$) by mass.",
+          "parts": [
+            {
+              "ask": "Find the mole percentages of R-32 ($y_{32}$) and R-134a ($y_{134a}$).",
+              "hint": "Use a 1 kg basis: $n_i = w_i/M_i$ and $y_i = 100\\,n_i/n_{\\text{tot}}$",
+              "work": "$n_{32} = {{n1:6}}$, $n_{125} = {{n2:6}}$, $n_{134a} = {{n3:6}}$, $n_{\\text{tot}} = {{ntot:6}}\\text{ kmol}$; $y_{32} = {{y1_pct:1}}\\%$, $y_{134a} = {{y3_pct:1}}\\%$",
+              "answers": [
+                {
+                  "label": "y_32",
+                  "value": "y1_pct",
+                  "unit": "%",
+                  "dp": 1
+                },
+                {
+                  "label": "y_134a",
+                  "value": "y3_pct",
+                  "unit": "%",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the effective molecular mass $M_{\\text{eff}}$ of the ternary blend in $\\text{kg/kmol}$.",
+              "hint": "$M_{\\text{eff}} = 1 / n_{\\text{tot}}$",
+              "work": "$M_{\\text{eff}} = 1 / {{ntot:6}} = {{Meff:2}}\\text{ kg/kmol}$",
+              "answers": [
+                {
+                  "label": "M_eff",
+                  "value": "Meff",
+                  "unit": "kg/kmol",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "RF1P6",
+          "type": "numeric",
+          "vars": {
+            "TR": {
+              "min": 25,
+              "max": 180,
+              "step": 5
+            },
+            "Tevap": {
+              "min": -26,
+              "max": -8,
+              "step": 1
+            },
+            "margin": {
+              "min": 5,
+              "max": 8,
+              "step": 1
+            },
+            "dT": {
+              "min": 3.0,
+              "max": 6.5,
+              "step": 0.5
+            },
+            "cp": {
+              "min": 2.75,
+              "max": 3.55,
+              "step": 0.05
+            },
+            "SG": {
+              "min": 1.1,
+              "max": 1.28,
+              "step": 0.01
+            }
+          },
+          "calc": {
+            "Tfreeze_max": "Tevap - margin",
+            "Q": "TR * 3.516",
+            "mdot_b": "Q / (cp * dT)",
+            "Vdot_Ls": "(mdot_b / (SG * 1000)) * 1000",
+            "Vdot_m3h": "Vdot_Ls * 3.6",
+            "mdot_w": "Q / (4.1868 * dT)",
+            "pct_more_m": "((mdot_b / mdot_w) - 1) * 100"
+          },
+          "ensure": [
+            "Tfreeze_max <= -13",
+            "Tfreeze_max >= -34",
+            "pct_more_m >= 15"
+          ],
+          "stem": "A {{TR}} TR industrial chiller ($1\\text{ TR} = 3.516\\text{ kW}$) evaporates ammonia at ${{Tevap}}{}^\\circ\\text{C}$ and cools a $\\text{CaCl}_2$ brine loop across a temperature drop of $\\Delta T = {{dT:1}}\\text{ K}$. The selected brine has $c_p = {{cp:2}}\\text{ kJ/(kg}\\cdot\\text{K)}$ and $\\text{SG} = {{SG:2}}$. A freeze margin of at least ${{margin}}{}^\\circ\\text{C}$ below the evaporator temperature is required.",
+          "parts": [
+            {
+              "ask": "Find the maximum allowable brine freezing temperature $T_{\\text{freeze,max}}$ in ${}^\\circ\\text{C}$.",
+              "hint": "$T_{\\text{freeze,max}} = T_{\\text{evap}} - \\text{margin}$",
+              "work": "$T_{\\text{freeze,max}} = ({{Tevap}}) - {{margin}} = {{Tfreeze_max:1}}{}^\\circ\\text{C}$",
+              "answers": [
+                {
+                  "label": "T_freeze,max",
+                  "value": "Tfreeze_max",
+                  "unit": "degC",
+                  "dp": 1,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the required brine mass flow rate $\\dot{m}_{\\text{brine}}$ ($\\text{kg/s}$) and volumetric flow rate $\\dot{V}_{\\text{brine}}$ ($\\text{L/s}$).",
+              "hint": "$\\dot{m} = \\dot{Q}/(c_p\\Delta T)$ and $\\dot{V} = \\dot{m}/\\rho$ with $\\rho = 1000\\cdot\\text{SG}$",
+              "work": "$\\dot{Q} = ({{TR}})(3.516) = {{Q:2}}\\text{ kW}$; $\\dot{m}_{\\text{brine}} = {{Q:2}}/({{cp:2}} \\times {{dT:1}}) = {{mdot_b:2}}\\text{ kg/s}$; $\\dot{V}_{\\text{brine}} = {{mdot_b:2}}/{{SG:2}} = {{Vdot_Ls:2}}\\text{ L/s}$",
+              "answers": [
+                {
+                  "label": "mdot_brine",
+                  "value": "mdot_b",
+                  "unit": "kg/s",
+                  "dp": 2
+                },
+                {
+                  "label": "Vdot_brine",
+                  "value": "Vdot_Ls",
+                  "unit": "L/s",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the volumetric flow rate in $\\text{m}^3/\\text{h}$ and the percent increase in mass flow rate compared with chilled water ($c_{p,w} = 4.1868\\text{ kJ/(kg}\\cdot\\text{K)}$) over the same $\\Delta T$.",
+              "hint": "$\\dot{V}_{\\text{m}^3/\\text{h}} = 3.6\\,\\dot{V}_{\\text{L/s}}$ and $\\%\\text{ increase} = (c_{p,w}/c_p - 1)\\times 100$",
+              "work": "$\\dot{V} = ({{Vdot_Ls:2}})(3.6) = {{Vdot_m3h:2}}\\text{ m}^3/\\text{h}$; $\\dot{m}_w = {{mdot_w:2}}\\text{ kg/s}$, increase $= ({{mdot_b:2}}/{{mdot_w:2}} - 1)\\times 100 = {{pct_more_m:1}}\\%$",
+              "answers": [
+                {
+                  "label": "Vdot (m^3/h)",
+                  "value": "Vdot_m3h",
+                  "unit": "m^3/h",
+                  "dp": 2
+                },
+                {
+                  "label": "Mass flow increase",
+                  "value": "pct_more_m",
+                  "unit": "%",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "RF1P7",
+          "type": "numeric",
+          "vars": {
+            "Qcool": {
+              "min": 60,
+              "max": 300,
+              "step": 10
+            },
+            "hrs": {
+              "min": 2000,
+              "max": 4500,
+              "step": 250
+            },
+            "n": {
+              "min": 10,
+              "max": 20,
+              "step": 1
+            },
+            "beta": {
+              "min": 0.45,
+              "max": 0.85,
+              "step": 0.05
+            },
+            "L_pct": {
+              "min": 2,
+              "max": 9,
+              "step": 1
+            },
+            "alpha_pct": {
+              "min": 65,
+              "max": 90,
+              "step": 5
+            },
+            "GWP": {
+              "pick": [
+                466,
+                675,
+                1430,
+                1774,
+                2088,
+                3922
+              ]
+            },
+            "m": {
+              "min": 12,
+              "max": 50,
+              "step": 2
+            },
+            "COP": {
+              "min": 2.8,
+              "max": 4.6,
+              "step": 0.1
+            }
+          },
+          "calc": {
+            "L": "L_pct / 100",
+            "alpha": "alpha_pct / 100",
+            "Dir_t": "(GWP * m * (L * n + (1 - alpha))) / 1000",
+            "Eann": "(Qcool / COP) * hrs",
+            "Ind_t": "(Eann * beta * n) / 1000",
+            "TEWI_t": "Dir_t + Ind_t",
+            "Ind_share": "(Ind_t / TEWI_t) * 100"
+          },
+          "ensure": [
+            "TEWI_t >= 50",
+            "Ind_share >= 50",
+            "Ind_share <= 99.5"
+          ],
+          "stem": "A {{Qcool}} kW commercial chiller runs {{hrs}} h/yr over a {{n}}-year service life on a power grid with $\\beta = {{beta:2}}\\text{ kg CO}_2/\\text{kWh}$. It holds $m = {{m}}\\text{ kg}$ of refrigerant ($\\text{GWP} = {{GWP}}$) at seasonal $\\text{COP} = {{COP:1}}$, with an annual leak rate $L = {{L_pct}}\\%/\\text{yr}$ and end-of-life recovery $\\alpha_{\\text{rec}} = {{alpha_pct}}\\%$.",
+          "parts": [
+            {
+              "ask": "Find the direct refrigerant emissions and indirect electrical emissions in metric tons of $\\text{CO}_2\\text{e}$ ($\\text{t CO}_2\\text{e}$).",
+              "hint": "$\\text{Direct} = \\text{GWP}\\cdot m[Ln + (1-\\alpha_{\\text{rec}})]/1000$; $\\text{Indirect} = (\\dot{Q}/\\text{COP})(\\text{hrs})\\beta n/1000$",
+              "work": "$\\text{Direct} = ({{GWP}})({{m}})[({{L:2}})({{n}}) + (1 - {{alpha:2}})]/1000 = {{Dir_t:2}}\\text{ t CO}_2\\text{e}$; $E_{\\text{annual}} = ({{Qcool}}/{{COP:1}})({{hrs}}) = {{Eann:1}}\\text{ kWh/yr}$; $\\text{Indirect} = ({{Eann:1}})({{beta:2}})({{n}})/1000 = {{Ind_t:1}}\\text{ t CO}_2\\text{e}$",
+              "answers": [
+                {
+                  "label": "Direct",
+                  "value": "Dir_t",
+                  "unit": "t CO2e",
+                  "dp": 2
+                },
+                {
+                  "label": "Indirect",
+                  "value": "Ind_t",
+                  "unit": "t CO2e",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the total lifetime TEWI ($\\text{t CO}_2\\text{e}$) and the indirect share (%).",
+              "hint": "$\\text{TEWI} = \\text{Direct} + \\text{Indirect}$ and $\\text{Share} = 100\\times\\text{Indirect}/\\text{TEWI}$",
+              "work": "$\\text{TEWI} = {{Dir_t:2}} + {{Ind_t:1}} = {{TEWI_t:1}}\\text{ t CO}_2\\text{e}$; indirect share $= ({{Ind_t:1}}/{{TEWI_t:1}})\\times 100 = {{Ind_share:1}}\\%$",
+              "answers": [
+                {
+                  "label": "TEWI",
+                  "value": "TEWI_t",
+                  "unit": "t CO2e",
+                  "dp": 1
+                },
+                {
+                  "label": "Indirect share",
+                  "value": "Ind_share",
+                  "unit": "%",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "RF1T1",
+          "type": "recall",
+          "ask": "Primary refrigerant vs. secondary refrigerant (secondary coolant)",
+          "reveal": "A primary refrigerant absorbs latent heat ($h_{fg}$) by boiling inside the cycle (R-134a, R-717). A secondary refrigerant is cooled in a central chiller and pumped out to absorb sensible heat ($c_p\\Delta T$) without changing phase (chilled water, brines, glycols)."
+        },
+        {
+          "id": "RF1T2",
+          "type": "recall",
+          "ask": "Distinction among CFCs, HCFCs, HFCs, and HFOs",
+          "reveal": "CFCs contain C, Cl, F with no H (high ODP, banned). HCFCs add H (low ODP, transitional). HFCs have no Cl (zero ODP, high GWP). HFOs are unsaturated chlorine-free fluids with a $\\text{C}=\\text{C}$ double bond (zero ODP, $\\text{GWP} < 1$)."
+        },
+        {
+          "id": "RF1T3",
+          "type": "recall",
+          "ask": "Normal boiling point (NBP) of a refrigerant",
+          "reveal": "The saturation temperature at $1\\text{ atm}$ ($1.01325\\text{ bar}$). Low NBP ($<-25{}^\\circ\\text{C}$) gives high pressure and small suction volume; high NBP ($>0{}^\\circ\\text{C}$) gives low/vacuum pressure and large suction volume."
+        },
+        {
+          "id": "RF1T4",
+          "type": "recall",
+          "ask": "ASHRAE Standard 34 toxicity classes A and B",
+          "reveal": "Class A (lower toxicity) has an 8-hour Occupational Exposure Limit $\\text{OEL} \\ge 400\\text{ ppm}$ by volume; Class B (higher toxicity) has $\\text{OEL} < 400\\text{ ppm}$."
+        },
+        {
+          "id": "RF1T5",
+          "type": "recall",
+          "ask": "ASHRAE Standard 34 flammability classes 1, 2L, 2, and 3",
+          "reveal": "Class 1: no flame propagation. Class 2L (mildly flammable): $\\text{LFL} > 0.10\\text{ kg/m}^3$, heat of combustion $< 19\\text{ MJ/kg}$, and burning velocity $v_b \\le 10\\text{ cm/s}$. Class 2: same LFL and heat limits with $v_b > 10\\text{ cm/s}$. Class 3: $\\text{LFL} \\le 0.10\\text{ kg/m}^3$ or heat of combustion $\\ge 19\\text{ MJ/kg}$."
+        },
+        {
+          "id": "RF1T6",
+          "type": "recall",
+          "ask": "Zeotropic blend (400-series) vs. azeotropic blend (500-series)",
+          "reveal": "Zeotropic blends (400-series, e.g., R-407C, R-410A) have $\\Delta T_{\\text{glide}} = t_D - t_B > 0$ and fractionate on vapor leaks. Azeotropic blends (500-series, e.g., R-502, R-507A, R-513A) have $y_V = x_L$, $\\Delta T_{\\text{glide}} = 0$, and boil isothermally like a pure fluid."
+        },
+        {
+          "id": "RF1T7",
+          "type": "recall",
+          "ask": "Fractionation in a refrigerant blend",
+          "reveal": "The shift in blend composition when the more volatile (lower-boiling) component escapes preferentially during a vapor-phase leak or vapor-phase charging of a zeotropic (400-series) mixture."
+        },
+        {
+          "id": "RF1T8",
+          "type": "recall",
+          "ask": "Eutectic point of a salt-water brine (with values for $\\text{CaCl}_2$ and $\\text{NaCl}$)",
+          "reveal": "The unique salt concentration giving the lowest possible freezing temperature: $29.9\\text{ wt\\%}$ at $-55.0{}^\\circ\\text{C}$ for $\\text{CaCl}_2$, and $23.3\\text{ wt\\%}$ at $-21.1{}^\\circ\\text{C}$ for $\\text{NaCl}$."
+        },
+        {
+          "id": "RF1T9",
+          "type": "recall",
+          "ask": "Ozone Depletion Potential (ODP) and Global Warming Potential (GWP) reference baselines",
+          "reveal": "ODP measures stratospheric ozone degradation per unit mass relative to R-11 ($\\text{ODP} = 1.0$). GWP measures 100-year infrared heat trapping per unit mass relative to carbon dioxide, $\\text{CO}_2$ ($\\text{GWP} = 1.0$)."
+        },
+        {
+          "id": "RF1T10",
+          "type": "recall",
+          "ask": "Roles of the Montreal Protocol (1987), Kyoto Protocol (1997), and Kigali Amendment (2016)",
+          "reveal": "Montreal phases out ozone-depleting substances (CFCs and HCFCs). Kyoto lists HFCs among six regulated greenhouse gases. Kigali amends Montreal to phase down high-GWP HFCs by 80% to 85% (Philippine freeze 2024, 80% cut by 2045)."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "RF1C1",
+          "type": "recall",
+          "ask": "Why should a refrigerant's normal boiling point (NBP) be lower than the required evaporator temperature?",
+          "reveal": "Having $\\text{NBP} < T_{\\text{evap}}$ keeps the evaporator pressure above $1\\text{ atm}$ ($P_e > 1\\text{ atm}$). Operating under vacuum risks drawing air and moisture into the system through seals and joints, which raises head pressure and causes moisture choking."
+        },
+        {
+          "id": "RF1C2",
+          "type": "recall",
+          "ask": "Ammonia's latent heat ($q_0 \\approx 1103\\text{ kJ/kg}$) is nearly seven times R-22's ($163\\text{ kJ/kg}$). Why does ammonia not need a seven-times smaller compressor?",
+          "reveal": "Ammonia's suction vapor specific volume ($0.512\\text{ m}^3/\\text{kg}$) is also nearly seven times larger than R-22's ($0.0775\\text{ m}^3/\\text{kg}$), so their volumetric refrigerating capacities and suction volumes per ton ($6.12$ vs. $6.67\\text{ m}^3/(\\text{h}\\cdot\\text{TR})$) are nearly equal."
+        },
+        {
+          "id": "RF1C3",
+          "type": "recall",
+          "ask": "Why does a 300 TR R-123 chiller use a centrifugal compressor while a 300 TR R-717 plant uses screw or reciprocating compressors?",
+          "reveal": "R-123 has a high NBP ($+27.8{}^\\circ\\text{C}$) and very large suction volume per ton ($79.3\\text{ m}^3/(\\text{h}\\cdot\\text{TR})$), matching wide centrifugal impeller passages. R-717 has a low NBP ($-33.3{}^\\circ\\text{C}$) and compact suction volume ($6.12\\text{ m}^3/(\\text{h}\\cdot\\text{TR})$), suited to positive-displacement compressors."
+        },
+        {
+          "id": "RF1C4",
+          "type": "recall",
+          "ask": "Why is ammonia (R-717) barred from standard hermetic compressors and direct-expansion comfort AC coils?",
+          "reveal": "First, moist ammonia corrodes copper, brass, and bronze, destroying copper motor windings (ammonia requires steel or iron piping). Second, ammonia is ASHRAE safety class B2L (higher toxicity, mildly flammable), restricting it to industrial machinery rooms."
+        },
+        {
+          "id": "RF1C5",
+          "type": "recall",
+          "ask": "Match the refrigerant family to its required lubricant: CFCs/HCs, HCFCs (R-22), stationary HFCs/HFOs, automotive HFC/HFO, and R-717.",
+          "reveal": "CFCs and HCs use mineral oil (MO); R-22 uses MO or alkylbenzene (AB); stationary HFCs/HFOs require hygroscopic polyol ester (POE); automotive open compressors use polyalkylene glycol (PAG); immiscible R-717 requires a discharge oil separator."
+        },
+        {
+          "id": "RF1C6",
+          "type": "recall",
+          "ask": "How do a halide torch and a burning sulfur candle indicate leaks, and why does a halide torch fail on R-134a?",
+          "reveal": "A halide torch flame turns bluish-green for chlorinated halocarbons (CFC/HCFC); a burning sulfur candle produces dense white ammonium sulfite fumes for ammonia (R-717). Because R-134a contains no chlorine, it does not trigger the halide torch reaction reliably."
+        },
+        {
+          "id": "RF1C7",
+          "type": "recall",
+          "ask": "Why must 400-series zeotropic blends such as R-407C always be charged in the liquid phase rather than the vapor phase?",
+          "reveal": "In a zeotropic blend, the equilibrium vapor is richer in the more volatile component ($y_V \\ne x_L$). Drawing vapor preferentially pulls out lighter R-32, causing fractionation and leaving an off-spec mixture in both the cylinder and the system."
+        },
+        {
+          "id": "RF1C8",
+          "type": "recall",
+          "ask": "What happens if an operator adds extra salt to push an NaCl brine from 20 wt% to 25 wt% hoping for a lower freezing point?",
+          "reveal": "It crosses the NaCl eutectic point ($23.3\\text{ wt\\%}$ at $-21.1{}^\\circ\\text{C}$) into the hypereutectic region, where the crystallization temperature actually rises to $-8.8{}^\\circ\\text{C}$ and solid salt precipitates out, clogging tubes and valves."
+        },
+        {
+          "id": "RF1C9",
+          "type": "recall",
+          "ask": "Why does R-744 ($\\text{CO}_2$) operate on a transcritical cycle in Philippine ambient temperatures, and why is propylene glycol chosen over ethylene glycol in food plants?",
+          "reveal": "$\\text{CO}_2$ has a critical temperature of only $31.1{}^\\circ\\text{C}$, below tropical outdoor air ($32\\text{-}40{}^\\circ\\text{C}$), so heat rejection occurs above critical pressure in a gas cooler without condensation. Propylene glycol is food-grade (GRAS/non-toxic), whereas ethylene glycol is toxic."
+        }
+      ]
+    }
+  ]
+}

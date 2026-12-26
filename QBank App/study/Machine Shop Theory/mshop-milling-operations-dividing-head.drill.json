@@ -1,0 +1,965 @@
+{
+  "id": "mshop-milling-operations-dividing-head",
+  "title": "Milling Operations, Dividing-Head Indexing, Grinding, and CNC Fundamentals",
+  "lesson": "Milling Operations, Dividing-Head Indexing, Grinding, and CNC Fundamentals",
+  "subject": "Machine Shop Theory",
+  "reviewer": "Milling Operations, Dividing-Head Indexing, Grinding, and CNC Fundamentals - Reviewer",
+  "solvingGuide": "## Spot it\n- **Milling speed, time, and power:** Given cutter diameter $D$, cutting speed $V$ (or rpm $N$), teeth $n_t$, feed per tooth $f_t$, length $L$, width $W$, depth $d$, specific energy $u$, and efficiency $\\eta_m$.\n- **Dividing head:** Given divisions $N_{\\text{div}}$ or angle $\\theta$ on a 40:1 Brown & Sharpe head.\n- **Grinding and centerless feed:** Given a 5-element wheel code (`51A 46L 5V 23`), wheel speed $V_s$ (m/s) and $D_s$, or regulating wheel $(d_r, N_r, \\alpha_r)$.\n- **CNC resolution and G-code:** Given ballscrew pitch $p_{\\text{screw}}$, gear ratio $g_r$, steps/rev $n_s$, or `G00`/`G01`/`G02`/`G03` blocks.\n\n## 3-Minute Steps\n1. **Milling:** Find $N = 1000V/(\\pi D)$ (SI) or $12V/(\\pi D)$ (US), then $f_m = f_t n_t N$, approach $A = \\sqrt{d(D-d)}$ (slab) or $A_{\\min} = \\frac{1}{2}(D - \\sqrt{D^2 - W^2})$ (face), $t_m = (L + A + O)/f_m$, $\\text{MRR} = W d f_m$, and $P_m = u(\\text{MRR}/60)/\\eta_m$.\n2. **Indexing:** Simple $T = 40/N_{\\text{div}}$; angular $T = \\theta^\\circ/9^\\circ = \\theta'/540'$; differential $R = 40(N' - N_{\\text{div}})/N'$ ($R>0$: 1 idler, same direction; $R<0$: 2 idlers, opposite).\n3. **Grinding:** Read 5 core positions (**A**brasive, **G**rit, **G**rade, **S**tructure, **B**ond); wheel speed $N_s = 60{,}000 V_s / (\\pi D_s)$; centerless feed $v_f = \\pi d_r N_r \\sin\\alpha_r$.\n4. **CNC:** $\\text{BLU} = p_{\\text{screw}}/(g_r n_s)$, $f_p = f_m/(60\\cdot\\text{BLU})$, and arc center $(X_c, Y_c) = (X_{\\text{start}} + I, Y_{\\text{start}} + J)$.\n\n## Traps\n- Grinding wheel speed $V_s$ is in m/s (use $60{,}000$, not $1000$). Milling $V$ is in m/min (use $1000$).\n- Never drop $n_t$ from $f_m = f_t n_t N$, and never forget to divide SI $\\text{MRR}$ ($\\text{mm}^3/\\text{min}$) by $60$ before multiplying by $u$.\n- Count hole spaces (not holes) on an index plate; 3 spaces on a 27-hole circle equals $1^\\circ$.\n- Hard workpiece needs a soft-grade wheel; soft workpiece needs a hard-grade wheel.\n- `I` and `J` arc offsets are incremental from the arc start point even in `G90` absolute mode.\n\n## Sanity check\n- Typical milling cuts draw 1 to 15 kW; a 2 in. keyway takes seconds (around 8 to 15 s).\n- A 300 to 400 mm grinding wheel at 30 m/s spins at 1400 to 1900 rpm.\n- Industrial CNC BLU typically lies between 0.001 and 0.025 mm/pulse.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "MMGF1",
+          "type": "recall",
+          "ask": "Milling spindle speed $N$ in both SI ($V$ in m/min, $D$ in mm) and US customary ($V$ in fpm, $D$ in in.) units",
+          "reveal": "$$N = \\frac{1000\\,V}{\\pi D} \\quad (\\text{SI}) \\qquad\\text{and}\\qquad N = \\frac{12\\,V}{\\pi D} \\approx \\frac{4V}{D} \\quad (\\text{US})$$ where $N$ is in rpm."
+        },
+        {
+          "id": "MMGF2",
+          "type": "recall",
+          "ask": "Milling table feed rate $f_m$ from feed per tooth $f_t$, cutter tooth count $n_t$, and spindle speed $N$",
+          "reveal": "$$f_m = f_t\\,n_t\\,N = f_{\\text{rev}}\\,N$$ in $\\text{mm/min}$ (or $\\text{in./min}$)."
+        },
+        {
+          "id": "MMGF3",
+          "type": "recall",
+          "ask": "Approach distance $A$ for plain (slab) milling and for centered face milling ($A_{\\min}$ for $W < D$ and $A_{\\text{full}}$)",
+          "reveal": "Slab milling: $$A = \\sqrt{d(D - d)}$$ Centered face milling: $$A_{\\min} = \\frac{1}{2}\\left(D - \\sqrt{D^2 - W^2}\\right), \\qquad A_{\\text{full}} = \\frac{D}{2}$$"
+        },
+        {
+          "id": "MMGF4",
+          "type": "recall",
+          "ask": "Milling machining time $t_m$ for one pass across length $L$ with approach $A$ and overtravel $O$ (plus the board keyway shortcut)",
+          "reveal": "$$t_m = \\frac{L + A + O}{f_m}$$ in minutes. For Philippine board keyway problems that omit cutter diameter $D$ and depth $d$, set $A = O = 0$ so $t_m = L / (f_t n_t N)$."
+        },
+        {
+          "id": "MMGF5",
+          "type": "recall",
+          "ask": "Milling material removal rate $\\text{MRR}$, net cutting power $P_c$, and motor power $P_m$ in SI units",
+          "reveal": "$$\\text{MRR} = W\\,d\\,f_m \\quad (\\text{mm}^3/\\text{min}), \\qquad P_c = u\\left(\\frac{\\text{MRR}}{60}\\right) \\quad (\\text{W}), \\qquad P_m = \\frac{P_c}{\\eta_m}$$ with $u$ in $\\text{J/mm}^3$ and machine efficiency $\\eta_m$ (typically $0.75$ to $0.85$)."
+        },
+        {
+          "id": "MMGF6",
+          "type": "recall",
+          "ask": "Simple indexing and angular indexing crank turns $T$ on a standard 40:1 universal dividing head",
+          "reveal": "Simple indexing: $$T = \\frac{40}{N_{\\text{div}}}$$ Angular indexing (1 full crank turn $= 9^\\circ = 540'$): $$T = \\frac{\\theta^\\circ}{9^\\circ} = \\frac{\\theta'}{540'}$$"
+        },
+        {
+          "id": "MMGF7",
+          "type": "recall",
+          "ask": "Differential indexing change-gear ratio $R$ and the idler-gear direction rule",
+          "reveal": "$$R = \\frac{\\text{Driver (on spindle)}}{\\text{Driven (on worm shaft)}} = \\frac{40(N' - N_{\\text{div}})}{N'}$$ If $R > 0$ ($N' > N_{\\text{div}}$), use 1 idler gear (plate rotates with crank). If $R < 0$ ($N' < N_{\\text{div}}$), use 2 idler gears (plate rotates opposite to crank)."
+        },
+        {
+          "id": "MMGF8",
+          "type": "recall",
+          "ask": "Helical (spiral) milling machine lead $L_m$, change-gear ratio, and table swivel angle $\\psi$",
+          "reveal": "$$L_m = 40\\,p_{\\text{ls}} \\; (\\text{typically } 10\\text{ in.}), \\qquad \\frac{\\text{Driven}}{\\text{Driver}} = \\frac{L_w}{L_m}, \\qquad \\tan\\psi = \\frac{\\pi D}{L_w}$$"
+        },
+        {
+          "id": "MMGF9",
+          "type": "recall",
+          "ask": "Grinding wheel spindle speed $N_s$ (rpm) from peripheral surface speed $V_s$ (m/s) and wheel outside diameter $D_s$ (mm)",
+          "reveal": "$$N_s = \\frac{60{,}000\\,V_s}{\\pi D_s}$$ (derived from $V_s = \\pi D_s N_s / 60{,}000$)."
+        },
+        {
+          "id": "MMGF10",
+          "type": "recall",
+          "ask": "Surface grinding material removal rate $\\text{MRR}_g$ and dimensionless grinding ratio ($G$-ratio)",
+          "reveal": "$$\\text{MRR}_g = b\\,d\\,(1000\\,v_w) \\quad (\\text{mm}^3/\\text{min}), \\qquad G = \\frac{V_{\\text{work}}}{V_{\\text{wheel}}}$$ where $b$ and $d$ are in mm and table speed $v_w$ is in m/min."
+        },
+        {
+          "id": "MMGF11",
+          "type": "recall",
+          "ask": "Centerless through-feed axial workpiece velocity $v_f$ from regulating wheel diameter $d_r$, speed $N_r$, and tilt angle $\\alpha_r$",
+          "reveal": "$$v_f = \\pi\\,d_r\\,N_r\\,\\sin\\alpha_r$$ in $\\text{mm/min}$ (when $d_r$ is in mm and $N_r$ is in rpm)."
+        },
+        {
+          "id": "MMGF12",
+          "type": "recall",
+          "ask": "CNC Basic Length Unit ($\\text{BLU}$) and required pulse frequency $f_p$ (Hz) for programmed table feed $f_m$ (mm/min)",
+          "reveal": "$$\\text{BLU} = \\frac{p_{\\text{screw}}}{g_r \\cdot n_s} \\quad (\\text{mm/pulse}), \\qquad f_p = \\frac{f_m}{60 \\cdot \\text{BLU}} \\quad (\\text{Hz})$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "MMGP1",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "min": 250,
+              "max": 550,
+              "step": 25
+            },
+            "W": {
+              "min": 50,
+              "max": 120,
+              "step": 10
+            },
+            "d": {
+              "min": 2.0,
+              "max": 6.0,
+              "step": 0.5
+            },
+            "D": {
+              "pick": [
+                80,
+                100,
+                125,
+                150
+              ]
+            },
+            "nt": {
+              "pick": [
+                8,
+                10,
+                12,
+                14,
+                16
+              ]
+            },
+            "V": {
+              "min": 22,
+              "max": 42,
+              "step": 2
+            },
+            "ft": {
+              "min": 0.08,
+              "max": 0.18,
+              "step": 0.02
+            },
+            "O": {
+              "pick": [
+                5,
+                10,
+                15
+              ]
+            },
+            "u": {
+              "min": 2.2,
+              "max": 3.4,
+              "step": 0.2
+            },
+            "eta": {
+              "pick": [
+                0.75,
+                0.8,
+                0.85
+              ]
+            }
+          },
+          "calc": {
+            "N": "1000*V/(pi*D)",
+            "fm": "ft*nt*N",
+            "A": "sqrt(d*(D - d))",
+            "tm": "(L + A + O)/fm",
+            "MRR": "W*d*fm",
+            "Pc": "u*(MRR/60)/1000",
+            "Pm": "Pc/eta",
+            "etaPct": "eta*100"
+          },
+          "ensure": [
+            "D > 4*d",
+            "tm > 0.5",
+            "tm < 15",
+            "Pm > 0.5",
+            "Pm < 20"
+          ],
+          "stem": "A mild steel block $L = {{L}}$ mm long and $W = {{W}}$ mm wide is slab-milled in one pass at depth $d = {{d:1}}$ mm using a $D = {{D}}$ mm diameter plain helical cutter with $n_t = {{nt}}$ teeth. Cutting speed is $V = {{V}}$ m/min, feed per tooth is $f_t = {{ft:2}}$ mm/tooth, overtravel is $O = {{O}}$ mm, specific cutting energy is $u = {{u:1}}$ $\\text{J/mm}^3$, and machine efficiency is $\\eta_m = {{etaPct:0}}\\%$.",
+          "parts": [
+            {
+              "ask": "Find the spindle speed $N$ (rpm) and table feed rate $f_m$ (mm/min).",
+              "hint": "$N = 1000V/(\\pi D)$ and $f_m = f_t n_t N$.",
+              "work": "$N = 1000({{V}})/(\\pi \\cdot {{D}}) = {{N:1}}\\text{ rpm}$; $f_m = ({{ft:2}})({{nt}})({{N:2}}) = {{fm:1}}\\text{ mm/min}$.",
+              "answers": [
+                {
+                  "label": "N",
+                  "value": "N",
+                  "unit": "rpm",
+                  "dp": 1
+                },
+                {
+                  "label": "f_m",
+                  "value": "fm",
+                  "unit": "mm/min",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the slab-milling approach distance $A$ (mm) and single-pass machining time $t_m$ (min).",
+              "hint": "$A = \\sqrt{d(D - d)}$ and $t_m = (L + A + O)/f_m$.",
+              "work": "$A = \\sqrt{({{d:1}})({{D}} - {{d:1}})} = {{A:2}}\\text{ mm}$; $t_m = ({{L}} + {{A:2}} + {{O}})/{{fm:2}} = {{tm:2}}\\text{ min}$.",
+              "answers": [
+                {
+                  "label": "A",
+                  "value": "A",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "t_m",
+                  "value": "tm",
+                  "unit": "min",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the required motor power $P_m$ (kW).",
+              "hint": "$\\text{MRR} = W d f_m$, $P_c = u(\\text{MRR}/60)/1000$, and $P_m = P_c / \\eta_m$.",
+              "work": "$\\text{MRR} = ({{W}})({{d:1}})({{fm:2}}) = {{MRR:0}}\\text{ mm}^3/\\text{min}$; $P_c = ({{u:1}})({{MRR:0}}/60)/1000 = {{Pc:2}}\\text{ kW}$; $P_m = {{Pc:3}}/{{eta:2}} = {{Pm:2}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "P_m",
+                  "value": "Pm",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MMGP2",
+          "type": "numeric",
+          "vars": {
+            "D": {
+              "pick": [
+                120,
+                150,
+                180,
+                200
+              ]
+            },
+            "W": {
+              "min": 70,
+              "max": 140,
+              "step": 10
+            },
+            "L": {
+              "min": 200,
+              "max": 450,
+              "step": 25
+            },
+            "d": {
+              "min": 2.0,
+              "max": 4.5,
+              "step": 0.5
+            },
+            "nt": {
+              "pick": [
+                6,
+                8,
+                10,
+                12
+              ]
+            },
+            "N": {
+              "min": 140,
+              "max": 260,
+              "step": 20
+            },
+            "ft": {
+              "min": 0.15,
+              "max": 0.35,
+              "step": 0.025
+            },
+            "u": {
+              "min": 2.6,
+              "max": 4.0,
+              "step": 0.2
+            },
+            "eta": {
+              "pick": [
+                0.75,
+                0.8,
+                0.85
+              ]
+            }
+          },
+          "calc": {
+            "fm": "ft*nt*N",
+            "Amin": "0.5*(D - sqrt(D^2 - W^2))",
+            "tfull": "(L + D)/fm",
+            "MRRs": "W*d*fm/60",
+            "Pc": "u*MRRs/1000",
+            "Pm": "Pc/eta",
+            "hpm": "Pm/0.7457",
+            "etaPct": "eta*100"
+          },
+          "ensure": [
+            "W < 0.85*D",
+            "W > 0.45*D",
+            "Pm > 2",
+            "Pm < 30"
+          ],
+          "stem": "A {{nt}}-tooth face milling cutter of diameter $D = {{D}}$ mm runs centered over a steel block ($W = {{W}}$ mm, $L = {{L}}$ mm, $d = {{d:1}}$ mm) at $N = {{N}}$ rpm with feed $f_t = {{ft:3}}$ mm/tooth. Specific cutting energy is $u = {{u:1}}$ $\\text{J/mm}^3$ and drive efficiency is $\\eta_m = {{etaPct:0}}\\%$.",
+          "parts": [
+            {
+              "ask": "Find the table feed rate $f_m$ (mm/min) and minimum centered approach $A_{\\min}$ (mm).",
+              "hint": "$f_m = f_t n_t N$ and $A_{\\min} = \\frac{1}{2}(D - \\sqrt{D^2 - W^2})$.",
+              "work": "$f_m = ({{ft:3}})({{nt}})({{N}}) = {{fm:1}}\\text{ mm/min}$; $A_{\\min} = 0.5({{D}} - \\sqrt{({{D}})^2 - ({{W}})^2}) = {{Amin:2}}\\text{ mm}$.",
+              "answers": [
+                {
+                  "label": "f_m",
+                  "value": "fm",
+                  "unit": "mm/min",
+                  "dp": 1
+                },
+                {
+                  "label": "A_min",
+                  "value": "Amin",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the full pass-through machining time $t_{m,\\text{full}}$ (min) with $A = O = D/2$.",
+              "hint": "Total table travel is $L + D$, so $t_{m,\\text{full}} = (L + D)/f_m$.",
+              "work": "$t_{m,\\text{full}} = ({{L}} + {{D}})/{{fm:1}} = {{tfull:3}}\\text{ min}$.",
+              "answers": [
+                {
+                  "label": "t_m,full",
+                  "value": "tfull",
+                  "unit": "min",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the required motor power $P_m$ in kW and in hp ($1\\text{ hp} = 0.7457\\text{ kW}$).",
+              "hint": "$\\text{MRR}_s = W d f_m / 60$, $P_c = u \\cdot \\text{MRR}_s / 1000$, $P_m = P_c / \\eta_m$.",
+              "work": "$\\text{MRR}_s = ({{W}})({{d:1}})({{fm:1}})/60 = {{MRRs:1}}\\text{ mm}^3/\\text{s}$; $P_c = ({{u:1}})({{MRRs:1}})/1000 = {{Pc:2}}\\text{ kW}$; $P_m = {{Pc:2}}/{{eta:2}} = {{Pm:2}}\\text{ kW} = {{hpm:2}}\\text{ hp}$.",
+              "answers": [
+                {
+                  "label": "P_m (kW)",
+                  "value": "Pm",
+                  "unit": "kW",
+                  "dp": 2
+                },
+                {
+                  "label": "P_m (hp)",
+                  "value": "hpm",
+                  "unit": "hp",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MMGP3",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "min": 1.5,
+              "max": 4.5,
+              "step": 0.25
+            },
+            "nt": {
+              "pick": [
+                12,
+                16,
+                18,
+                20,
+                24
+              ]
+            },
+            "N": {
+              "min": 60,
+              "max": 180,
+              "step": 10
+            },
+            "ft": {
+              "min": 0.003,
+              "max": 0.008,
+              "step": 0.001
+            }
+          },
+          "calc": {
+            "fm": "ft*nt*N",
+            "tmin": "L/fm",
+            "tsec": "tmin*60"
+          },
+          "ensure": [
+            "tsec > 4",
+            "tsec < 90"
+          ],
+          "stem": "A shaft keyway $L = {{L:2}}$ in. long is milled in a single pass using a {{nt}}-tooth cutter running at $N = {{N}}$ rpm with feed per tooth $f_t = {{ft:3}}$ in./tooth (using the standard board shortcut that neglects approach and overtravel).",
+          "parts": [
+            {
+              "ask": "Find the table feed rate $f_m$ (in./min).",
+              "hint": "$f_m = f_t n_t N$.",
+              "work": "$f_m = ({{ft:3}})({{nt}})({{N}}) = {{fm:2}}\\text{ in./min}$.",
+              "answers": [
+                {
+                  "label": "f_m",
+                  "value": "fm",
+                  "unit": "in./min",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the keyway milling time $t_m$ in seconds.",
+              "hint": "$t_m = (L / f_m) \\times 60$.",
+              "work": "$t_m = ({{L:2}} / {{fm:2}}) \\times 60 = {{tsec:1}}\\text{ s}$.",
+              "answers": [
+                {
+                  "label": "t_m",
+                  "value": "tsec",
+                  "unit": "s",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MMGP4",
+          "type": "numeric",
+          "vars": {
+            "deg": {
+              "min": 12,
+              "max": 54,
+              "step": 2
+            },
+            "mins": {
+              "pick": [
+                0,
+                20,
+                40
+              ]
+            },
+            "Ndiv": {
+              "pick": [
+                51,
+                53,
+                57,
+                59,
+                61,
+                67,
+                71,
+                73,
+                79,
+                83,
+                89,
+                97
+              ]
+            },
+            "dN": {
+              "pick": [
+                -4,
+                -3,
+                -2,
+                -1,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          },
+          "calc": {
+            "thetaMin": "deg*60 + mins",
+            "Tang": "thetaMin/540",
+            "Nprime": "Ndiv + dN",
+            "R": "40*(Nprime - Ndiv)/Nprime"
+          },
+          "ensure": [
+            "Nprime >= 48",
+            "Nprime <= 100",
+            "abs(R) >= 0.4",
+            "abs(R) <= 4.0"
+          ],
+          "stem": "Two indexing jobs are set up on a standard 40:1 Brown & Sharpe universal dividing head: (a) an angular spacing of $\\theta = {{deg}}^\\circ {{mins}}'$ and (b) differential indexing of $N_{\\text{div}} = {{Ndiv}}$ divisions using a nearby indexable number $N' = {{Nprime}}$.",
+          "parts": [
+            {
+              "ask": "For job (a), find the required number of index crank turns $T$ (as a decimal).",
+              "hint": "Convert $\\theta$ to minutes ($60 \\times \\text{deg} + \\text{min}$) and divide by $540'$ per crank turn.",
+              "work": "$\\theta = ({{deg}})(60') + {{mins}}' = {{thetaMin}}'$; $T = {{thetaMin}} / 540 = {{Tang:3}}\\text{ turns}$.",
+              "answers": [
+                {
+                  "label": "T",
+                  "value": "Tang",
+                  "unit": "turns",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "For job (b), find the signed change-gear ratio $R = 40(N' - N_{\\text{div}})/N'$ (positive means plate rotates with crank; negative means opposite).",
+              "hint": "$R = 40(N' - N_{\\text{div}})/N'$. Keep the sign.",
+              "work": "$R = 40({{Nprime}} - {{Ndiv}}) / {{Nprime}} = {{R:3}}$.",
+              "answers": [
+                {
+                  "label": "R",
+                  "value": "R",
+                  "unit": "ratio",
+                  "dp": 3,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MMGP5",
+          "type": "numeric",
+          "vars": {
+            "Ds": {
+              "pick": [
+                250,
+                300,
+                350,
+                400
+              ]
+            },
+            "Ts": {
+              "pick": [
+                25,
+                40,
+                50,
+                60
+              ]
+            },
+            "Vs": {
+              "min": 24,
+              "max": 36,
+              "step": 2
+            },
+            "b": {
+              "min": 15,
+              "max": 35,
+              "step": 5
+            },
+            "d": {
+              "min": 0.015,
+              "max": 0.04,
+              "step": 0.005
+            },
+            "vw": {
+              "min": 8,
+              "max": 18,
+              "step": 2
+            },
+            "Vwork": {
+              "min": 30000,
+              "max": 90000,
+              "step": 10000
+            },
+            "dD": {
+              "min": 0.04,
+              "max": 0.14,
+              "step": 0.02
+            }
+          },
+          "calc": {
+            "DsAfter": "Ds - dD",
+            "Ns": "60000*Vs/(pi*Ds)",
+            "MRRg": "b*d*1000*vw",
+            "Vwheel": "(pi/4)*(Ds^2 - DsAfter^2)*Ts",
+            "G": "Vwork/Vwheel"
+          },
+          "ensure": [
+            "G >= 10",
+            "G <= 120",
+            "Ns >= 1000",
+            "Ns <= 3000"
+          ],
+          "stem": "A surface grinder uses an aluminum-oxide wheel of diameter $D_s = {{Ds}}$ mm and face width $T_s = {{Ts}}$ mm running at peripheral speed $V_s = {{Vs}}$ m/s. It grinds steel at cross-feed width $b = {{b}}$ mm, downfeed $d = {{d:3}}$ mm, and table speed $v_w = {{vw}}$ m/min. After removing $V_{\\text{work}} = {{Vwork}}$ $\\text{mm}^3$ of steel, the wheel diameter wears uniformly from ${{Ds:2}}$ mm to ${{DsAfter:2}}$ mm.",
+          "parts": [
+            {
+              "ask": "Find the required wheel spindle speed $N_s$ (rpm).",
+              "hint": "$V_s$ is in m/s and $D_s$ is in mm, so $N_s = 60{,}000 V_s / (\\pi D_s)$.",
+              "work": "$N_s = 60{,}000({{Vs}})/(\\pi \\cdot {{Ds}}) = {{Ns:1}}\\text{ rpm}$.",
+              "answers": [
+                {
+                  "label": "N_s",
+                  "value": "Ns",
+                  "unit": "rpm",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the surface grinding material removal rate $\\text{MRR}_g$ ($\\text{mm}^3/\\text{min}$).",
+              "hint": "$\\text{MRR}_g = b\\,d\\,(1000\\,v_w)$.",
+              "work": "$\\text{MRR}_g = ({{b}})({{d:3}})(1000 \\times {{vw}}) = {{MRRg:0}}\\text{ mm}^3/\\text{min}$.",
+              "answers": [
+                {
+                  "label": "MRR_g",
+                  "value": "MRRg",
+                  "unit": "mm^3/min",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Find the wheel wear volume $V_{\\text{wheel}}$ ($\\text{mm}^3$) and the grinding ratio $G$.",
+              "hint": "$V_{\\text{wheel}} = (\\pi/4)(D_s^2 - D_{s,\\text{after}}^2)T_s$ and $G = V_{\\text{work}}/V_{\\text{wheel}}$.",
+              "work": "$V_{\\text{wheel}} = (\\pi/4)({{Ds:2}}^2 - {{DsAfter:2}}^2)({{Ts}}) = {{Vwheel:1}}\\text{ mm}^3$; $G = {{Vwork}} / {{Vwheel:1}} = {{G:1}}$.",
+              "answers": [
+                {
+                  "label": "V_wheel",
+                  "value": "Vwheel",
+                  "unit": "mm^3",
+                  "dp": 1
+                },
+                {
+                  "label": "G",
+                  "value": "G",
+                  "unit": "",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MMGP6",
+          "type": "numeric",
+          "vars": {
+            "Lpin": {
+              "min": 60,
+              "max": 180,
+              "step": 15
+            },
+            "dr": {
+              "pick": [
+                200,
+                225,
+                250,
+                300
+              ]
+            },
+            "Nr": {
+              "min": 20,
+              "max": 55,
+              "step": 5
+            },
+            "alpha": {
+              "min": 1.5,
+              "max": 4.5,
+              "step": 0.5
+            },
+            "nbatch": {
+              "pick": [
+                30,
+                40,
+                50,
+                60,
+                80,
+                100
+              ]
+            }
+          },
+          "calc": {
+            "vf": "pi*dr*Nr*sind(alpha)",
+            "tpinSec": "(Lpin/vf)*60",
+            "tbatchMin": "nbatch*(Lpin/vf)"
+          },
+          "ensure": [
+            "vf > 400",
+            "vf < 4000",
+            "tpinSec > 1.5",
+            "tpinSec < 25"
+          ],
+          "stem": "Hardened dowel pins $L_{\\text{pin}} = {{Lpin}}$ mm long are finish-ground end-to-end on a through-feed centerless grinder with zero slip. The rubber-bonded regulating wheel has diameter $d_r = {{dr}}$ mm, rotates at $N_r = {{Nr}}$ rpm, and is tilted at $\\alpha_r = {{alpha:1}}^\\circ$. A batch of {{nbatch}} pins is fed continuously.",
+          "parts": [
+            {
+              "ask": "Find the axial through-feed velocity $v_f$ (mm/min).",
+              "hint": "$v_f = \\pi\\,d_r\\,N_r\\,\\sin\\alpha_r$.",
+              "work": "$v_f = \\pi({{dr}})({{Nr}})\\sin({{alpha:1}}^\\circ) = {{vf:1}}\\text{ mm/min}$.",
+              "answers": [
+                {
+                  "label": "v_f",
+                  "value": "vf",
+                  "unit": "mm/min",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the grinding time per pin $t_{\\text{pin}}$ (s) and total batch time $t_{\\text{batch}}$ (min).",
+              "hint": "$t_{\\text{pin}} = (L_{\\text{pin}}/v_f)\\times 60$ s and $t_{\\text{batch}} = N_{\\text{batch}}(L_{\\text{pin}}/v_f)$ min.",
+              "work": "$t_{\\text{pin}} = ({{Lpin}}/{{vf:1}})\\times 60 = {{tpinSec:2}}\\text{ s}$; $t_{\\text{batch}} = {{nbatch}}({{Lpin}}/{{vf:1}}) = {{tbatchMin:2}}\\text{ min}$.",
+              "answers": [
+                {
+                  "label": "t_pin",
+                  "value": "tpinSec",
+                  "unit": "s",
+                  "dp": 2
+                },
+                {
+                  "label": "t_batch",
+                  "value": "tbatchMin",
+                  "unit": "min",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MMGP7",
+          "type": "numeric",
+          "vars": {
+            "pscrew": {
+              "pick": [
+                4.0,
+                5.0,
+                6.0,
+                8.0,
+                10.0
+              ]
+            },
+            "gr": {
+              "pick": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            "ns": {
+              "pick": [
+                200,
+                250,
+                400,
+                500
+              ]
+            },
+            "fm": {
+              "min": 300,
+              "max": 900,
+              "step": 60
+            },
+            "Lx": {
+              "min": 60,
+              "max": 120,
+              "step": 10
+            },
+            "Ly": {
+              "min": 40,
+              "max": 80,
+              "step": 10
+            },
+            "R": {
+              "pick": [
+                10,
+                15,
+                20,
+                25
+              ]
+            }
+          },
+          "calc": {
+            "BLU": "pscrew/(gr*ns)",
+            "fp": "fm/(60*BLU)",
+            "Nmotor": "(fm/pscrew)*gr",
+            "Lcontour": "Lx + (Ly - R) + (pi*R/2) + (Lx - R) + Ly",
+            "tcontour": "(Lcontour/fm)*60"
+          },
+          "ensure": [
+            "BLU >= 0.002",
+            "BLU <= 0.05",
+            "R < Ly - 10",
+            "fp >= 100",
+            "fp <= 5000"
+          ],
+          "stem": "A CNC vertical mill table is driven by a stepper motor with $n_s = {{ns}}$ steps/rev through a $g_r = {{gr}}$:1 gear reduction onto a ballscrew of pitch $p_{\\text{screw}} = {{pscrew:1}}$ mm/rev. The cutter traces a closed rectangular contour of $L_x = {{Lx}}$ mm by $L_y = {{Ly}}$ mm with one corner replaced by a quarter-circle `G03` fillet of radius $R = {{R}}$ mm at programmed feed $f_m = {{fm}}$ mm/min.",
+          "parts": [
+            {
+              "ask": "Find the Basic Length Unit ($\\text{BLU}$) in mm/pulse.",
+              "hint": "$\\text{BLU} = p_{\\text{screw}} / (g_r \\cdot n_s)$.",
+              "work": "$\\text{BLU} = {{pscrew:1}} / ({{gr}} \\times {{ns}}) = {{BLU:4}}\\text{ mm/pulse}$.",
+              "answers": [
+                {
+                  "label": "BLU",
+                  "value": "BLU",
+                  "unit": "mm/pulse",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find the required pulse frequency $f_p$ (Hz) and motor speed $N_{\\text{motor}}$ (rpm).",
+              "hint": "$f_p = f_m / (60 \\cdot \\text{BLU})$ and $N_{\\text{motor}} = (f_m / p_{\\text{screw}}) g_r$.",
+              "work": "$f_p = {{fm}} / (60 \\times {{BLU:4}}) = {{fp:1}}\\text{ Hz}$; $N_{\\text{motor}} = ({{fm}}/{{pscrew:1}})({{gr}}) = {{Nmotor:1}}\\text{ rpm}$.",
+              "answers": [
+                {
+                  "label": "f_p",
+                  "value": "fp",
+                  "unit": "Hz",
+                  "dp": 1
+                },
+                {
+                  "label": "N_motor",
+                  "value": "Nmotor",
+                  "unit": "rpm",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the total XY contour length $L_{\\text{contour}}$ (mm) and contour cutting time $t_{\\text{contour}}$ (s).",
+              "hint": "Sum the four straight sides plus quarter-circle arc $\\pi R / 2$, then divide by $f_m$ and multiply by 60.",
+              "work": "$L_{\\text{contour}} = {{Lx}} + ({{Ly}} - {{R}}) + \\pi({{R}})/2 + ({{Lx}} - {{R}}) + {{Ly}} = {{Lcontour:2}}\\text{ mm}$; $t_{\\text{contour}} = ({{Lcontour:2}}/{{fm}})\\times 60 = {{tcontour:2}}\\text{ s}$.",
+              "answers": [
+                {
+                  "label": "L_contour",
+                  "value": "Lcontour",
+                  "unit": "mm",
+                  "dp": 2
+                },
+                {
+                  "label": "t_contour",
+                  "value": "tcontour",
+                  "unit": "s",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "MMGT1",
+          "type": "recall",
+          "ask": "Overarm (horizontal milling machine)",
+          "reveal": "A heavy beam sliding on dovetail ways atop the column that carries arbor supports to steady the outer end of the horizontal milling arbor against deflection and chatter."
+        },
+        {
+          "id": "MMGT2",
+          "type": "recall",
+          "ask": "Universal horizontal milling machine",
+          "reveal": "A horizontal column-and-knee mill whose work table can swivel up to $\\pm 45^\\circ$ in the horizontal plane so the feed aligns with the helix angle for cutting helical gears and spiral flutes."
+        },
+        {
+          "id": "MMGT3",
+          "type": "recall",
+          "ask": "Straddle milling vs. gang milling",
+          "reveal": "Straddle milling mounts two side milling cutters spaced by collars on one arbor to cut two parallel opposite vertical faces simultaneously; gang milling mounts a group of two or more different cutters on one arbor to machine a complex multi-stepped profile in one pass."
+        },
+        {
+          "id": "MMGT4",
+          "type": "recall",
+          "ask": "Form-relieved milling cutter",
+          "reveal": "A profiled cutter (such as an involute gear cutter) manufactured with eccentric relief behind each tooth so its cross-sectional contour stays constant when resharpened on the front face of the teeth."
+        },
+        {
+          "id": "MMGT5",
+          "type": "recall",
+          "ask": "Universal dividing head and sector arms",
+          "reveal": "A 40:1 worm-and-worm-wheel indexing attachment that rotates a workpiece through exact angular increments; adjustable sector arms bracket the required number of hole spaces on the index plate so the operator does not have to recount holes."
+        },
+        {
+          "id": "MMGT6",
+          "type": "recall",
+          "ask": "Glazing vs. loading of a grinding wheel",
+          "reveal": "Glazing is the shiny, smooth dulling of abrasive grain tips that causes rubbing and burn (from too hard a grade, too fine a grit, or too high a speed). Loading is the clogging of wheel pores with adhering chips of soft, ductile metal."
+        },
+        {
+          "id": "MMGT7",
+          "type": "recall",
+          "ask": "Dressing vs. truing of a grinding wheel",
+          "reveal": "Dressing cleans the wheel face to remove glazed grains and loaded metal and restore sharp cutting edges; truing reshapes the wheel periphery with a fixed diamond tool so it runs concentric with the spindle and holds the exact required profile."
+        },
+        {
+          "id": "MMGT8",
+          "type": "recall",
+          "ask": "Honing vs. lapping",
+          "reveal": "Honing uses bonded abrasive sticks rotating and reciprocating inside bores (removing $< 0.125$ mm) to produce tight tolerances and an oil-retaining cross-hatch lay. Lapping uses a loose abrasive slurry charged into a softer lap (cast iron, copper, or lead) for extreme flatness and size accuracy ($R_a < 0.1\\ \\mu\\text{m}$)."
+        },
+        {
+          "id": "MMGT9",
+          "type": "recall",
+          "ask": "Polishing vs. buffing",
+          "reveal": "Polishing uses fine abrasive glued to a flexible wheel to remove scratches and tool marks; buffing uses an ultra-fine compound (rouge, tripoli, lime) on a soft cotton or muslin wheel with virtually zero stock removal to produce a mirror-bright luster."
+        },
+        {
+          "id": "MMGT10",
+          "type": "recall",
+          "ask": "Jig vs. fixture (and slip bushings)",
+          "reveal": "A jig holds and locates the workpiece AND guides the cutting tool via hardened drill bushings (interchangeable slip bushings are used when multiple tools such as a drill and reamer pass through the same hole). A fixture holds and locates the workpiece rigidly without guiding the cutting tool."
+        },
+        {
+          "id": "MMGT11",
+          "type": "recall",
+          "ask": "Basic Length Unit (BLU) and Manual Data Input (MDI)",
+          "reveal": "BLU is the smallest programmable linear increment a CNC axis can move per motor pulse or encoder count. MDI is a CNC console mode that lets the operator type and execute short G/M-code blocks directly at the machine."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "MMGC1",
+          "type": "recall",
+          "ask": "Why is down (climb) milling avoided on older manual milling machines that lack a backlash eliminator?",
+          "reveal": "In climb milling, the horizontal cutting force pulls the workpiece in the same direction as the table feed. Any leadscrew-nut backlash lets the cutter snatch the table forward into the teeth, causing sudden overload, gouging, or cutter breakage."
+        },
+        {
+          "id": "MMGC2",
+          "type": "recall",
+          "ask": "Compare up (conventional) milling and down (climb) milling in terms of chip thickness progression, vertical force direction, and chatter tendency.",
+          "reveal": "Up milling starts at zero chip thickness and peaks at exit, exerts an upward lifting force on the workpiece, and has the highest chatter tendency (especially with a straight-tooth cutter). Down milling enters at maximum chip thickness, tapers to zero at exit, pushes the workpiece downward onto the table, and yields smoother finish on backlash-free machines."
+        },
+        {
+          "id": "MMGC3",
+          "type": "recall",
+          "ask": "Which surface is ground when resharpening a form-relieved gear cutter versus a conventional profile-sharpened cutter, and on what machine?",
+          "reveal": "Form-relieved cutters are always resharpened strictly on the front face of the teeth so the profile stays unchanged, whereas conventional profile-sharpened cutters are sharpened on the clearance (flank) land behind each edge; both are sharpened on a tool and cutter grinder."
+        },
+        {
+          "id": "MMGC4",
+          "type": "recall",
+          "ask": "On a 40:1 dividing head, what angle is indexed by 3 holes on a 27-hole circle, and what is the common counting mistake?",
+          "reveal": "Because 1 full crank turn equals $9^\\circ$, moving $3/27 = 1/9$ of a turn rotates the workpiece by $(1/9)(9^\\circ) = 1^\\circ$. Always count hole spaces (not holes): 3 spaces span 4 holes including the starting pin hole."
+        },
+        {
+          "id": "MMGC5",
+          "type": "recall",
+          "ask": "Decode `51A 46L 5V 23` and state when to choose aluminum oxide (`A`) versus silicon carbide (`C`).",
+          "reveal": "`51` is a factory prefix, `A` is aluminum oxide abrasive, `46` is medium grit, `L` is medium grade (bond hardness), `5` is structure (grain spacing), `V` is vitrified bond, and `23` is a factory record. Choose `A` for high-tensile steels and `C` for low-tensile materials (cast iron, brass, aluminum, carbides)."
+        },
+        {
+          "id": "MMGC6",
+          "type": "recall",
+          "ask": "State the golden rule of grinding wheel grade selection and explain the physical reason behind it.",
+          "reveal": "Use a soft-grade wheel for hard materials and a hard-grade wheel for soft materials. Hard metals dull grains quickly, so a softer bond lets dulled grains fracture away to expose fresh sharp edges (self-sharpening) and prevent glazing or burn."
+        },
+        {
+          "id": "MMGC7",
+          "type": "recall",
+          "ask": "In centerless grinding, why is the workpiece set slightly above wheel centers, and in internal cylindrical grinding, how do the wheel and workpiece rotate?",
+          "reveal": "Elevating the workpiece slightly above the line of centers ensures high spots are progressively ground away for true roundness (on-center allows 3-lobed tri-lobing). In internal grinding, wheel and workpiece rotate in opposite directions so the wheel does not climb and grab inside the bore."
+        },
+        {
+          "id": "MMGC8",
+          "type": "recall",
+          "ask": "How does the 3-2-1 locating principle constrain a workpiece, and why can a gear shaper cut internal gears whereas a gear hobber cannot?",
+          "reveal": "3 primary base pins constrain 3 DOF ($T_z, R_x, R_y$), 2 secondary side pins constrain 2 DOF ($T_y, R_z$), and 1 tertiary end pin constrains 1 DOF ($T_x$), locking all 6 DOF. A Fellows gear shaper uses a reciprocating pinion cutter that works inside a bore, whereas a rotating cylindrical hob needs axial overtravel and cannot fit inside an internal blank."
+        },
+        {
+          "id": "MMGC9",
+          "type": "recall",
+          "ask": "Contrast open-loop and closed-loop CNC control, state the Right-Hand Rule $+Z$ convention, and give the meaning of `G00`, `G01`, `G02`, `G03`, `G90`, `G91`, `M03`, `M06`, `M08`, and `M30`.",
+          "reveal": "Open-loop CNC uses stepper motors with no position feedback (missed steps go undetected); closed-loop CNC uses servo motors with encoders or glass scales for continuous error correction. $+Z$ always runs parallel to the main spindle and retracts the tool away from the work. `G00` rapid, `G01` linear cut, `G02` CW arc, `G03` CCW arc, `G90` absolute, `G91` incremental, `M03` spindle CW, `M06` tool change, `M08` coolant ON, `M30` end and rewind."
+        }
+      ]
+    }
+  ]
+}

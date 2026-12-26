@@ -3,6 +3,7 @@ type: reviewer
 area: "Mathematics, Engineering Economics and Basic Engineering Sciences"
 subject: "ME Laws, Ethics, Codes and Standards"
 topic: "RA 8495, contracts & international codes"
+drill: melaw-ra-8495-contracts-and-international
 board-subject: MESL
 tags:
   - me-laws-ethics-codes-and-standards

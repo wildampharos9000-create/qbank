@@ -3,6 +3,7 @@ type: reviewer
 area: "Mathematics, Engineering Economics and Basic Engineering Sciences"
 subject: General Mathematics
 topic: "Analytic geometry"
+drill: gmath-analytic-geometry
 board-subject: MESL
 tags:
   - general-mathematics

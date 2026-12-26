@@ -2,7 +2,9 @@
 type: drill-set
 generated: drill_to_md
 drill: md1-combined-stress
+area: Machine Design, Materials and Shop Practice (MDSP)
 subject: Machine Design 1
+semester: 4th Year - 1st Semester
 topic: "Machine Design 1"
 companion: "[[Combined Stress, Notch Sensitivity, Stress Concentrations, and Failure Theories in Design]]"
 tags:

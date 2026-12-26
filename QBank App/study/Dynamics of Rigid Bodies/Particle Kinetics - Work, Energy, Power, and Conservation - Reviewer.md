@@ -3,6 +3,7 @@ type: reviewer
 area: "Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)"
 subject: Dynamics of Rigid Bodies
 topic: "Kinetics, work-energy & momentum"
+drill: dyn-particle-kinetics-work-energy-power
 board-subject: MESL
 tags:
   - dynamics-of-rigid-bodies

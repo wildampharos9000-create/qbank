@@ -1,0 +1,831 @@
+{
+  "id": "dyn-particle-kinetics-work-energy-power",
+  "title": "Particle Kinetics - Work, Energy, Power, and Conservation",
+  "lesson": "Particle Kinetics - Work, Energy, Power, and Conservation",
+  "subject": "Dynamics of Rigid Bodies",
+  "reviewer": "Particle Kinetics - Work, Energy, Power, and Conservation - Reviewer",
+  "solvingGuide": "## Spot it\n- Speed after a displacement, stopping distance, or $\\mu_k$ with no time asked: single-particle work-energy ($T_1 + \\sum U_{1\\to 2} = T_2$).\n- Two or more blocks linked by one inextensible cord over pulleys: system work-energy using cord-length displacement and speed ratios.\n- Motor rating (kW or hp), hoisting time, accelerating hoist, or multi-stage drivetrain: power ($P = Fv$ or $U/\\Delta t$) and cascaded efficiency.\n- Smooth chute, rough horizontal floor, and bumper spring (or rebound): general energy balance $T_1 + V_1 + U_{1\\to 2}^{\\text{nc}} = T_2 + V_2$.\n- Curved track normal force $N$, loop minimum height, dome separation, or circular guide-rod collar: energy for $v_2^2$ coupled with $\\sum F_n = mv_2^2/\\rho$.\n\n## 3-Minute Steps\n1. Pick a datum ($y = 0$) and list every force doing work; drop fixed pins and perpendicular normal reactions.\n2. For pulley systems, write the cord-length constraint (such as $s_A + 2s_B = L$) to get $\\Delta s_A / \\Delta s_B$ and $v_A / v_B$, then omit internal cord tension in $\\sum T_1 + \\sum U_{1\\to 2} = \\sum T_2$.\n3. For hoists, compute resisting force $F$ along the path (add $+ma$ if accelerating), find $P_{\\text{out}} = Fv$ or $U/\\Delta t$, multiply series efficiencies ($\\eta_{\\text{overall}} = \\eta_1 \\eta_2 \\cdots$), and divide $P_{\\text{in}} = P_{\\text{out}}/\\eta_{\\text{overall}}$.\n4. For multi-stage tracks with friction, subtract $|U_f| = \\mu_k N d$ for each pass across a rough zone.\n5. For curved tracks, solve energy directly for $v_2^2$, draw the FBD at State 2 with $+n$ toward the center of curvature, and substitute into $\\sum F_n = mv_2^2/\\rho$ (set $N = 0$ for loss of contact).\n\n## Traps\n- Never write $U_s = -\\frac{1}{2}k(s_2 - s_1)^2$ for a pre-stretched spring; use $-\\frac{1}{2}k(s_2^2 - s_1^2)$ with $s = l - l_0$.\n- Never double-count gravity or spring work inside $U_{1\\to 2}^{\\text{nc}}$ when $V_g$ and $V_e$ are already in $V_1$ and $V_2$.\n- Never square-forget pulley speed ratios: if $v_A = 2v_B$, then $\\frac{1}{2}m_A v_A^2 = \\frac{1}{2}(4m_A)v_B^2$, not $2m_A$.\n- Never multiply $P_{\\text{out}}$ by $\\eta$ to get motor input ($P_{\\text{in}} = P_{\\text{out}}/\\eta > P_{\\text{out}}$) and never average series efficiencies.\n- Never plug weight in $\\text{lb}_f$ directly as mass in $T = \\frac{1}{2}mv^2$ (use $m = W/g$ with $g = 32.2\\ \\text{ft/s}^2$), and watch $1\\ \\text{ft}\\cdot\\text{lb}_f = 1.35582\\ \\text{J}$, $1\\ \\text{mech hp} = 745.7\\ \\text{W}$, $1\\ \\text{metric hp} = 735.5\\ \\text{W}$.\n- Never set $v_{\\text{top}} = 0$ at the crest of a vertical loop ($h = 2R$ loses contact early; minimum is $v_{\\text{top}} = \\sqrt{gR}$ and $h_{\\min} = 2.5R$).\n\n## Sanity check\n- Lifting $1{,}000\\ \\text{kg}$ vertically at $1\\ \\text{m/s}$ needs about $10\\ \\text{kW}$ output (about $13\\ \\text{hp}$).\n- Stored spring energy $\\frac{1}{2}k\\delta^2$ must be strictly less than initial $mgh$ whenever friction acts.\n- Universal smooth benchmarks from rest: hemispherical dome separation is always $\\theta = \\arccos(2/3) = 48.2^\\circ$; vertical loop minimum release height is always $h_{\\min} = 2.5R$ (giving $N_{\\text{bot}} = 6mg$).",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "WEF1",
+          "type": "recall",
+          "ask": "Differential work $dU$ and scalar line integral $U_{1\\to 2}$ of a force along a 3D curvilinear path (with SI and English unit conversion)",
+          "reveal": "$$dU = \\mathbf{F}\\cdot d\\mathbf{r} = F\\,ds\\cos\\theta, \\qquad U_{1\\to 2} = \\int_{\\mathbf{r}_1}^{\\mathbf{r}_2} \\mathbf{F}\\cdot d\\mathbf{r} = \\int_{x_1}^{x_2} F_x\\,dx + \\int_{y_1}^{y_2} F_y\\,dy + \\int_{z_1}^{z_2} F_z\\,dz = \\int_{s_1}^{s_2} F\\cos\\theta\\,ds$$ with $1\\ \\text{J} = 1\\ \\text{N}\\cdot\\text{m}$ and $1\\ \\text{ft}\\cdot\\text{lb}_f = 1.35582\\ \\text{J}$."
+        },
+        {
+          "id": "WEF2",
+          "type": "recall",
+          "ask": "Closed-form work of a constant force $\\mathbf{F}_c$ and of weight $W = mg$ over vertical change $\\Delta y = y_2 - y_1$",
+          "reveal": "$$U_c = \\mathbf{F}_c\\cdot(\\mathbf{r}_2 - \\mathbf{r}_1) = F_c\\,\\Delta s\\cos\\theta, \\qquad U_W = -W(y_2 - y_1) = -mg\\,\\Delta y$$ Weight work is path-independent: positive moving down and negative moving up."
+        },
+        {
+          "id": "WEF3",
+          "type": "recall",
+          "ask": "Work done by a linear elastic spring ($F_s = ks$) moving from deformation $s_1$ to $s_2$",
+          "reveal": "$$U_s = -\\frac{1}{2}k(s_2^2 - s_1^2), \\qquad s = l - l_0$$ where $l_0$ is the unstretched (free) length, $k$ is in $\\text{N/m}$ or $\\text{lb}_f/\\text{ft}$, and $U_s < 0$ when $|s_2| > |s_1|$."
+        },
+        {
+          "id": "WEF4",
+          "type": "recall",
+          "ask": "Work done by kinetic dry friction ($F_f = \\mu_k N$) along path length $s$",
+          "reveal": "$$U_f = -\\int_0^s \\mu_k N\\,ds = -\\mu_k N s \\quad (\\text{for constant } N)$$ Always negative ($U_f \\le 0$) and depends on total path length $s$, never just endpoints."
+        },
+        {
+          "id": "WEF5",
+          "type": "recall",
+          "ask": "Translational kinetic energy $T$ (mass and weight forms) and its first derivatives with respect to velocity and time",
+          "reveal": "$$T = \\frac{1}{2}mv^2 = \\frac{Wv^2}{2g}, \\qquad \\frac{dT}{dv} = mv = p \\ (\\text{linear momentum}), \\qquad \\frac{dT}{dt} = F_t v = P \\ (\\text{net power})$$ with $g = 9.81\\ \\text{m/s}^2$ or $32.2\\ \\text{ft/s}^2$."
+        },
+        {
+          "id": "WEF6",
+          "type": "recall",
+          "ask": "Principle of Work and Energy for a single particle and for a system of connected particles",
+          "reveal": "$$T_1 + \\sum U_{1\\to 2} = T_2 \\quad (\\text{single particle}), \\qquad \\sum T_1 + \\sum U_{1\\to 2} = \\sum T_2 \\quad (\\text{system of particles})$$ Internal tension work cancels in an inextensible cord over massless, frictionless pulleys."
+        },
+        {
+          "id": "WEF7",
+          "type": "recall",
+          "ask": "Instantaneous power $P$, average power $P_{\\text{avg}}$, and mechanical vs. metric horsepower conversions",
+          "reveal": "$$P = \\frac{dU}{dt} = \\mathbf{F}\\cdot\\mathbf{v} = Fv\\cos\\theta, \\qquad P_{\\text{avg}} = \\frac{U_{1\\to 2}}{\\Delta t} = \\frac{\\Delta T}{\\Delta t}$$ Units: $1\\ \\text{W} = 1\\ \\text{J/s}$; $1\\ \\text{mech hp} = 550\\ \\text{ft}\\cdot\\text{lb}_f/\\text{s} = 745.7\\ \\text{W}$; $1\\ \\text{metric hp} = 735.5\\ \\text{W}$."
+        },
+        {
+          "id": "WEF8",
+          "type": "recall",
+          "ask": "Mechanical efficiency $\\eta$, cascaded (series) efficiency, and cable force for an accelerating incline hoist",
+          "reveal": "$$\\eta = \\frac{P_{\\text{out}}}{P_{\\text{in}}} = \\frac{U_{\\text{out}}}{U_{\\text{in}}} \\le 1, \\qquad \\eta_{\\text{overall}} = \\eta_1 \\eta_2 \\cdots \\eta_n, \\qquad P_{\\text{in}} = \\frac{P_{\\text{out}}}{\\eta_{\\text{overall}}}$$ Accelerating hoist cable force: $F = mg\\sin\\theta + F_f + F_{\\text{drag}} + ma_t$, with $P_{\\text{out}} = Fv$."
+        },
+        {
+          "id": "WEF9",
+          "type": "recall",
+          "ask": "Conservative force gradient relation, conservative work from potential energy, and the curl test",
+          "reveal": "$$\\mathbf{F} = -\\nabla V = -\\left(\\frac{\\partial V}{\\partial x}\\mathbf{i} + \\frac{\\partial V}{\\partial y}\\mathbf{j} + \\frac{\\partial V}{\\partial z}\\mathbf{k}\\right), \\qquad U_{1\\to 2}^{\\text{cons}} = V_1 - V_2, \\qquad \\nabla\\times\\mathbf{F} = \\mathbf{0}$$ In 2D, the curl test reduces to $\\dfrac{\\partial F_x}{\\partial y} = \\dfrac{\\partial F_y}{\\partial x}$."
+        },
+        {
+          "id": "WEF10",
+          "type": "recall",
+          "ask": "Gravitational and elastic potential energies and the general energy balance with non-conservative work",
+          "reveal": "$$V_g = mgy = Wy, \\qquad V_e = +\\frac{1}{2}ks^2 \\ge 0, \\qquad T_1 + V_1 + U_{1\\to 2}^{\\text{nc}} = T_2 + V_2$$ When $U_{1\\to 2}^{\\text{nc}} = 0$, mechanical energy is conserved: $T_1 + V_1 = T_2 + V_2$."
+        },
+        {
+          "id": "WEF11",
+          "type": "recall",
+          "ask": "Coupled energy conservation and normal-tangential ($n$-$t$) kinetics equation for curved-track reactions",
+          "reveal": "Solve $T_1 + V_1 + U_{1\\to 2}^{\\text{nc}} = T_2 + V_2$ for $v_2^2$, orient $+n$ toward the center of curvature, and substitute into: $$\\sum F_n = \\frac{mv_2^2}{\\rho}$$ Set $N = 0$ for loss of contact on a one-sided track."
+        },
+        {
+          "id": "WEF12",
+          "type": "recall",
+          "ask": "Universal smooth-track contact-loss benchmarks from rest: vertical circular loop minimum release height and hemispherical dome separation angle",
+          "reveal": "Vertical loop of radius $R$: $v_{\\text{top,min}} = \\sqrt{gR}$, $h_{\\min} = 2.5R$, $v_{\\text{bot}} = \\sqrt{5gR}$, and $N_{\\text{bot}} = 6mg$. Smooth hemispherical dome from apex: $\\theta_{\\text{sep}} = \\arccos(2/3) = 48.2^\\circ$ and $v_{\\text{sep}} = \\sqrt{\\frac{2}{3}gR}$."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "WEP1",
+          "type": "numeric",
+          "vars": {
+            "F": {
+              "min": 120,
+              "max": 360,
+              "step": 20
+            },
+            "theta": {
+              "pick": [
+                18,
+                22,
+                25,
+                28,
+                30,
+                32,
+                35,
+                38,
+                40
+              ]
+            },
+            "s": {
+              "min": 1.5,
+              "max": 6.0,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "U_ftlb": "F*s*cosd(theta)",
+            "U_J": "U_ftlb*1.35582"
+          },
+          "ensure": [
+            "U_ftlb > 100",
+            "U_J < 3500"
+          ],
+          "stem": "A constant force of {{F}} $\\text{lb}_f$ acts on a block at an angle of {{theta}}$^\\circ$ with respect to the horizontal. The block is pushed {{s:1}} ft horizontally. Use $1\\ \\text{ft}\\cdot\\text{lb}_f = 1.35582\\ \\text{J}$.",
+          "parts": [
+            {
+              "ask": "Compute the work done by the force in $\\text{ft}\\cdot\\text{lb}_f$.",
+              "hint": "$U = F\\,\\Delta s\\cos\\theta$",
+              "work": "$U = ({{F}})({{s:1}})\\cos({{theta}}^\\circ) = {{U_ftlb:2}}\\ \\text{ft}\\cdot\\text{lb}_f$",
+              "answers": [
+                {
+                  "label": "U",
+                  "value": "U_ftlb",
+                  "unit": "ft*lbf",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Convert this work to joules (J).",
+              "hint": "Multiply $\\text{ft}\\cdot\\text{lb}_f$ by $1.35582\\ \\text{J}/(\\text{ft}\\cdot\\text{lb}_f)$.",
+              "work": "$U = ({{U_ftlb:2}})(1.35582) = {{U_J:2}}\\ \\text{J}$",
+              "answers": [
+                {
+                  "label": "U",
+                  "value": "U_J",
+                  "unit": "J",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "WEP2",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "pick": [
+                0.2,
+                0.25,
+                0.3,
+                0.4
+              ]
+            },
+            "x2": {
+              "pick": [
+                2.5,
+                3.0,
+                3.5,
+                4.0,
+                4.5
+              ]
+            },
+            "cx": {
+              "min": 8,
+              "max": 20,
+              "step": 2
+            },
+            "cy": {
+              "min": 4,
+              "max": 12,
+              "step": 2
+            },
+            "k": {
+              "min": 250,
+              "max": 600,
+              "step": 50
+            },
+            "s1": {
+              "pick": [
+                0.1,
+                0.15,
+                0.2
+              ]
+            },
+            "s2": {
+              "pick": [
+                0.35,
+                0.4,
+                0.45,
+                0.5,
+                0.55
+              ]
+            }
+          },
+          "calc": {
+            "y2": "a*x2^2",
+            "U_F": "0.5*cx*x2^2 + 0.5*cy*y2^2",
+            "U_s": "-0.5*k*(s2^2 - s1^2)",
+            "U_tot": "U_F + U_s"
+          },
+          "ensure": [
+            "s2 > s1 + 0.15",
+            "U_tot > 15",
+            "U_tot < 800"
+          ],
+          "stem": "A collar moves along the smooth horizontal parabolic path $y = {{a:2}}x^2$ (coordinates in meters) from $x_1 = 0\\ \\text{m}$ to $x_2 = {{x2:1}}\\ \\text{m}$ under the variable force $\\mathbf{F} = ({{cx}}x\\,\\mathbf{i} + {{cy}}y\\,\\mathbf{j})\\ \\text{N}$. At the same time, an attached linear spring ($k = {{k}}\\ \\text{N/m}$) stretches from an initial stretch of $s_1 = {{s1:2}}\\ \\text{m}$ to a final stretch of $s_2 = {{s2:2}}\\ \\text{m}$.",
+          "parts": [
+            {
+              "ask": "Find the work done on the collar by the pre-stretched spring $U_s$ (include the sign).",
+              "hint": "$U_s = -\\frac{1}{2}k(s_2^2 - s_1^2)$, not $-\\frac{1}{2}k(s_2 - s_1)^2$.",
+              "work": "$U_s = -\\frac{1}{2}({{k}})({{s2:2}}^2 - {{s1:2}}^2) = {{U_s:2}}\\ \\text{J}$",
+              "answers": [
+                {
+                  "label": "U_s",
+                  "value": "U_s",
+                  "unit": "J",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the total work $\\sum U_{1\\to 2}$ done on the collar by $\\mathbf{F}$ and the spring.",
+              "hint": "Evaluate $y_2 = {{a:2}}x_2^2$, integrate $U_F = \\int_0^{x_2} {{cx}}x\\,dx + \\int_0^{y_2} {{cy}}y\\,dy$, and add $U_s$.",
+              "work": "$y_2 = {{a:2}}({{x2:1}})^2 = {{y2:3}}\\ \\text{m}$; $U_F = \\frac{1}{2}({{cx}})({{x2:1}})^2 + \\frac{1}{2}({{cy}})({{y2:3}})^2 = {{U_F:2}}\\ \\text{J}$; $\\sum U = {{U_F:2}} + ({{U_s:2}}) = {{U_tot:2}}\\ \\text{J}$",
+              "answers": [
+                {
+                  "label": "U_tot",
+                  "value": "U_tot",
+                  "unit": "J",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "WEP3",
+          "type": "numeric",
+          "vars": {
+            "W": {
+              "min": 25,
+              "max": 75,
+              "step": 5
+            },
+            "v1": {
+              "min": 3.0,
+              "max": 6.5,
+              "step": 0.5
+            },
+            "d_cm": {
+              "min": 1.0,
+              "max": 3.0,
+              "step": 0.25
+            }
+          },
+          "calc": {
+            "g": "9.81",
+            "m": "W/g",
+            "T1": "0.5*m*v1^2",
+            "d_m": "d_cm/100",
+            "R_avg": "T1/d_m"
+          },
+          "ensure": [
+            "R_avg > 500",
+            "R_avg < 15000"
+          ],
+          "stem": "A lead hammer weighs {{W}} N and strikes a nail horizontally with an impact speed of {{v1:1}} m/s, driving the nail {{d_cm:2}} cm into a wood block before coming to rest. Use $g = 9.81\\ \\text{m/s}^2$ and neglect gravity over the penetration distance.",
+          "parts": [
+            {
+              "ask": "Compute the initial kinetic energy $T_1$ of the hammer at impact in J.",
+              "hint": "Find mass $m = W/g$, then $T_1 = \\frac{1}{2}mv_1^2$.",
+              "work": "$m = {{W}}/9.81 = {{m:3}}\\ \\text{kg}$; $T_1 = \\frac{1}{2}({{m:3}})({{v1:1}})^2 = {{T1:2}}\\ \\text{J}$",
+              "answers": [
+                {
+                  "label": "T_1",
+                  "value": "T1",
+                  "unit": "J",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Determine the average resisting force $R_{\\text{avg}}$ of the wood block in N.",
+              "hint": "From $T_1 - R_{\\text{avg}} d = 0$, $R_{\\text{avg}} = T_1/d$ with $d$ in meters.",
+              "work": "$R_{\\text{avg}} = {{T1:2}}/{{d_m:4}} = {{R_avg:1}}\\ \\text{N}$",
+              "answers": [
+                {
+                  "label": "R_avg",
+                  "value": "R_avg",
+                  "unit": "N",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "WEP4",
+          "type": "numeric",
+          "vars": {
+            "mA": {
+              "min": 25,
+              "max": 55,
+              "step": 5
+            },
+            "mB": {
+              "min": 65,
+              "max": 120,
+              "step": 5
+            },
+            "theta": {
+              "pick": [
+                20,
+                25,
+                30,
+                35
+              ]
+            },
+            "mu": {
+              "pick": [
+                0.15,
+                0.18,
+                0.2,
+                0.22,
+                0.25
+              ]
+            },
+            "dB": {
+              "min": 1.0,
+              "max": 2.5,
+              "step": 0.25
+            }
+          },
+          "calc": {
+            "g": "9.81",
+            "dA": "2*dB",
+            "NA": "mA*g*cosd(theta)",
+            "FfA": "mu*NA",
+            "U_WB": "mB*g*dB",
+            "U_WA": "-mA*g*dA*sind(theta)",
+            "U_fA": "-FfA*dA",
+            "U_net": "U_WB + U_WA + U_fA",
+            "vB": "sqrt(2*U_net/(4*mA + mB))",
+            "vA": "2*vB"
+          },
+          "ensure": [
+            "U_net > 80",
+            "vB > 0.6",
+            "vA < 8.0"
+          ],
+          "stem": "Block A ($m_A = {{mA}}\\ \\text{kg}$) rests on a rough {{theta}}$^\\circ$ incline ($\\mu_k = {{mu:2}}$) and is connected by an inextensible cord over a fixed pulley and a 2-to-1 movable pulley ($s_A + 2s_B = L$) to hanging Block B ($m_B = {{mB}}\\ \\text{kg}$). The system is released from rest. Neglect pulley mass and friction, and use $g = 9.81\\ \\text{m/s}^2$.",
+          "parts": [
+            {
+              "ask": "Determine the speed $v_B$ of Block B after it descends $\\Delta s_B = {{dB:2}}\\ \\text{m}$.",
+              "hint": "Use $\\Delta s_A = 2\\Delta s_B$, $v_A = 2v_B$, and $\\sum U = \\frac{1}{2}(4m_A + m_B)v_B^2$.",
+              "work": "$\\Delta s_A = {{dA:2}}\\ \\text{m}$; $F_{f,A} = {{FfA:2}}\\ \\text{N}$; $\\sum U = {{U_WB:2}} + ({{U_WA:2}}) + ({{U_fA:2}}) = {{U_net:2}}\\ \\text{J}$; $v_B = \\sqrt{2({{U_net:2}})/(4({{mA}})+{{mB}})} = {{vB:3}}\\ \\text{m/s}$",
+              "answers": [
+                {
+                  "label": "v_B",
+                  "value": "vB",
+                  "unit": "m/s",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Determine the corresponding speed $v_A$ of Block A up the incline.",
+              "hint": "From $s_A + 2s_B = L$, $v_A = 2v_B$.",
+              "work": "$v_A = 2({{vB:3}}) = {{vA:3}}\\ \\text{m/s}$",
+              "answers": [
+                {
+                  "label": "v_A",
+                  "value": "vA",
+                  "unit": "m/s",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "WEP5",
+          "type": "numeric",
+          "vars": {
+            "m": {
+              "min": 8000,
+              "max": 18000,
+              "step": 1000
+            },
+            "v1": {
+              "min": 7500,
+              "max": 10500,
+              "step": 250
+            },
+            "v2": {
+              "min": 4000,
+              "max": 6000,
+              "step": 250
+            },
+            "dt": {
+              "min": 30,
+              "max": 60,
+              "step": 6
+            }
+          },
+          "calc": {
+            "dT": "0.5*m*(v1^2 - v2^2)",
+            "P_ftlbs": "dT/dt",
+            "P_Mhp": "P_ftlbs/(550*1000000)"
+          },
+          "ensure": [
+            "v1 - v2 >= 2000",
+            "P_Mhp > 3",
+            "P_Mhp < 40"
+          ],
+          "stem": "A rocket of mass {{m}} slugs moves through a vacuum and decelerates from {{v1}} ft/s to {{v2}} ft/s in {{dt}} s. Use $1\\ \\text{hp} = 550\\ \\text{ft}\\cdot\\text{lb}_f/\\text{s}$.",
+          "parts": [
+            {
+              "ask": "Compute the magnitude of the average power required in millions of horsepower ($10^6\\ \\text{hp}$).",
+              "hint": "$P_{\\text{avg}} = |\\Delta T|/\\Delta t = \\frac{m(v_1^2 - v_2^2)}{2\\Delta t}$, then divide by $550 \\times 10^6$.",
+              "work": "$|\\Delta T| = \\frac{1}{2}({{m}})({{v1}}^2 - {{v2}}^2)$; $P_{\\text{avg}} = |\\Delta T|/({{dt}} \\times 550 \\times 10^6) = {{P_Mhp:2}} \\times 10^6\\ \\text{hp}$",
+              "answers": [
+                {
+                  "label": "P_avg",
+                  "value": "P_Mhp",
+                  "unit": "10^6 hp",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "WEP6",
+          "type": "numeric",
+          "vars": {
+            "m": {
+              "min": 1200,
+              "max": 2600,
+              "step": 200
+            },
+            "theta": {
+              "pick": [
+                18,
+                20,
+                22,
+                25,
+                28,
+                30
+              ]
+            },
+            "mu": {
+              "pick": [
+                0.1,
+                0.12,
+                0.15,
+                0.18
+              ]
+            },
+            "eta_m": {
+              "pick": [
+                0.82,
+                0.85,
+                0.88,
+                0.9
+              ]
+            },
+            "eta_g": {
+              "pick": [
+                0.84,
+                0.86,
+                0.88,
+                0.9,
+                0.92
+              ]
+            },
+            "v": {
+              "min": 1.5,
+              "max": 3.5,
+              "step": 0.25
+            },
+            "a": {
+              "min": 0.4,
+              "max": 1.2,
+              "step": 0.2
+            }
+          },
+          "calc": {
+            "g": "9.81",
+            "eta_tot": "eta_m*eta_g",
+            "W_par": "m*g*sind(theta)",
+            "Ff": "mu*m*g*cosd(theta)",
+            "F_a": "W_par + Ff",
+            "P_out_a": "F_a*v/1000",
+            "P_in_a": "P_out_a/eta_tot",
+            "F_b": "F_a + m*a",
+            "P_out_b": "F_b*v/1000",
+            "P_in_b": "P_out_b/eta_tot"
+          },
+          "ensure": [
+            "P_in_a > 10",
+            "P_in_b < 120"
+          ],
+          "stem": "A mine hoist pulls a {{m}} kg loaded skip up a {{theta}}$^\\circ$ incline ($\\mu_k = {{mu:2}}$) at $v = {{v:2}}\\ \\text{m/s}$. The drive chain consists of an electric motor ($\\eta_m = {{eta_m:2}}$) coupled in series to a gear reducer ($\\eta_g = {{eta_g:2}}$). Use $g = 9.81\\ \\text{m/s}^2$.",
+          "parts": [
+            {
+              "ask": "Find the required electrical input power $P_{\\text{in},a}$ in kW when the skip moves at constant speed.",
+              "hint": "$\\eta_{\\text{overall}} = \\eta_m \\eta_g$, $F_a = mg(\\sin\\theta + \\mu_k\\cos\\theta)$, and $P_{\\text{in},a} = F_a v / (1000\\,\\eta_{\\text{overall}})$.",
+              "work": "$\\eta_{\\text{overall}} = {{eta_tot:4}}$; $F_a = {{W_par:1}} + {{Ff:1}} = {{F_a:1}}\\ \\text{N}$; $P_{\\text{out},a} = {{P_out_a:2}}\\ \\text{kW}$; $P_{\\text{in},a} = {{P_out_a:2}}/{{eta_tot:4}} = {{P_in_a:2}}\\ \\text{kW}$",
+              "answers": [
+                {
+                  "label": "P_in,a",
+                  "value": "P_in_a",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the required electrical input power $P_{\\text{in},b}$ in kW when the skip is accelerating up the incline at $a = {{a:2}}\\ \\text{m/s}^2$ at the same speed.",
+              "hint": "Add $+ma$ to the cable force before multiplying by $v$ and dividing by $\\eta_{\\text{overall}}$.",
+              "work": "$F_b = {{F_a:1}} + ({{m}})({{a:2}}) = {{F_b:1}}\\ \\text{N}$; $P_{\\text{out},b} = {{P_out_b:2}}\\ \\text{kW}$; $P_{\\text{in},b} = {{P_out_b:2}}/{{eta_tot:4}} = {{P_in_b:2}}\\ \\text{kW}$",
+              "answers": [
+                {
+                  "label": "P_in,b",
+                  "value": "P_in_b",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "WEP7",
+          "type": "numeric",
+          "vars": {
+            "m": {
+              "min": 6,
+              "max": 20,
+              "step": 2
+            },
+            "h": {
+              "min": 2.5,
+              "max": 5.5,
+              "step": 0.5
+            },
+            "d": {
+              "min": 2.5,
+              "max": 5.0,
+              "step": 0.5
+            },
+            "mu": {
+              "pick": [
+                0.15,
+                0.2,
+                0.22,
+                0.25,
+                0.28
+              ]
+            },
+            "k": {
+              "min": 800,
+              "max": 2400,
+              "step": 200
+            }
+          },
+          "calc": {
+            "g": "9.81",
+            "Vg1": "m*g*h",
+            "Uf_pass": "mu*m*g*d",
+            "Ve3": "Vg1 - Uf_pass",
+            "delta_max": "sqrt(2*Ve3/k)",
+            "h_reb": "h - 2*mu*d"
+          },
+          "ensure": [
+            "h_reb > 0.35",
+            "delta_max > 0.15",
+            "delta_max < 1.5"
+          ],
+          "stem": "A {{m}} kg crate starts from rest at the top of a smooth chute of vertical height $h = {{h:1}}\\ \\text{m}$, slides across a {{d:1}} m rough horizontal floor ($\\mu_k = {{mu:2}}$), and strikes a horizontal bumper spring ($k = {{k}}\\ \\text{N/m}$) mounted on a smooth pad. Use $g = 9.81\\ \\text{m/s}^2$.",
+          "parts": [
+            {
+              "ask": "Determine the maximum compression $\\delta_{\\max}$ of the spring in m.",
+              "hint": "Apply $mgh - \\mu_k mgd = \\frac{1}{2}k\\delta_{\\max}^2$.",
+              "work": "$V_{g1} = {{Vg1:2}}\\ \\text{J}$; $|U_{f,\\text{pass}}| = {{Uf_pass:2}}\\ \\text{J}$; $V_{e3} = {{Ve3:2}}\\ \\text{J}$; $\\delta_{\\max} = \\sqrt{2({{Ve3:2}})/{{k}}} = {{delta_max:3}}\\ \\text{m}$",
+              "answers": [
+                {
+                  "label": "delta_max",
+                  "value": "delta_max",
+                  "unit": "m",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Determine the rebound height $h_{\\text{rebound}}$ the crate reaches back up the smooth chute after crossing the rough floor a second time.",
+              "hint": "Subtract a second rough-floor pass $|U_{f,\\text{pass}}|$ from $V_{e3}$, or directly $h_{\\text{rebound}} = h - 2\\mu_k d$.",
+              "work": "$h_{\\text{rebound}} = {{h:1}} - 2({{mu:2}})({{d:1}}) = {{h_reb:2}}\\ \\text{m}$",
+              "answers": [
+                {
+                  "label": "h_rebound",
+                  "value": "h_reb",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "WEP8",
+          "type": "numeric",
+          "vars": {
+            "m": {
+              "min": 2.5,
+              "max": 6.5,
+              "step": 0.5
+            },
+            "R": {
+              "pick": [
+                0.5,
+                0.55,
+                0.6,
+                0.65,
+                0.7,
+                0.75
+              ]
+            },
+            "k": {
+              "min": 40,
+              "max": 120,
+              "step": 10
+            },
+            "l0": {
+              "pick": [
+                0.3,
+                0.35,
+                0.4,
+                0.45,
+                0.5
+              ]
+            }
+          },
+          "calc": {
+            "g": "9.81",
+            "l1": "R*sqrt(2)",
+            "s1": "l1 - l0",
+            "l2": "2*R",
+            "s2": "l2 - l0",
+            "VgA": "m*g*R",
+            "VeA": "0.5*k*s1^2",
+            "VeB": "0.5*k*s2^2",
+            "TB": "VgA + VeA - VeB",
+            "vB": "sqrt(2*TB/m)",
+            "FsB": "k*s2",
+            "NB": "m*vB^2/R + m*g - FsB"
+          },
+          "ensure": [
+            "l0 < R - 0.05",
+            "TB > 3.0",
+            "vB > 1.0",
+            "vB < 6.0"
+          ],
+          "stem": "A {{m:1}} kg collar slides without friction along a vertical circular guide rod of radius $R = {{R:2}}\\ \\text{m}$. A linear spring ($k = {{k}}\\ \\text{N/m}$, unstretched length $l_0 = {{l0:2}}\\ \\text{m}$) connects the collar to a fixed pin $P$ at the top of the circle. The collar is released from rest at State A (horizontal level of the circle center $O$). Use $g = 9.81\\ \\text{m/s}^2$.",
+          "parts": [
+            {
+              "ask": "Determine the speed $v_B$ of the collar as it passes the bottom point B in m/s.",
+              "hint": "Find $l_1 = R\\sqrt{2}$, $l_2 = 2R$, $s_i = l_i - l_0$, then solve $mgR + \\frac{1}{2}ks_1^2 = \\frac{1}{2}mv_B^2 + \\frac{1}{2}ks_2^2$.",
+              "work": "$s_1 = {{s1:4}}\\ \\text{m}$, $s_2 = {{s2:4}}\\ \\text{m}$; $T_B = {{VgA:2}} + {{VeA:2}} - {{VeB:2}} = {{TB:2}}\\ \\text{J}$; $v_B = \\sqrt{2({{TB:2}})/{{m:1}}} = {{vB:3}}\\ \\text{m/s}$",
+              "answers": [
+                {
+                  "label": "v_B",
+                  "value": "vB",
+                  "unit": "m/s",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Determine the normal force $N_B$ exerted by the guide rod on the collar at B (take upward toward $O$ as positive; enter a negative value if downward).",
+              "hint": "At B, $N_B + F_{s,B} - mg = mv_B^2/R$ with $F_{s,B} = ks_2$.",
+              "work": "$F_{s,B} = {{FsB:2}}\\ \\text{N}$; $N_B = ({{m:1}})({{vB:3}})^2/{{R:2}} + ({{m:1}})(9.81) - {{FsB:2}} = {{NB:2}}\\ \\text{N}$",
+              "answers": [
+                {
+                  "label": "N_B",
+                  "value": "NB",
+                  "unit": "N",
+                  "dp": 1,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "WET1",
+          "type": "recall",
+          "ask": "Work ($U_{1\\to 2}$) in engineering dynamics",
+          "reveal": "The scalar line integral $\\int_{\\mathbf{r}_1}^{\\mathbf{r}_2} \\mathbf{F}\\cdot d\\mathbf{r}$ measuring energy transferred by a force along a path. Engineering dynamics writes $U_{1\\to 2}$ instead of $W$ so weight keeps the symbol $W = mg$."
+        },
+        {
+          "id": "WET2",
+          "type": "recall",
+          "ask": "Zero-work force",
+          "reveal": "Any force whose point of application does not move (such as a fixed hinge or pin reaction) or whose line of action stays perpendicular to the particle velocity at every instant (such as normal force $N$ on a fixed smooth track or centripetal tension in a circular orbit)."
+        },
+        {
+          "id": "WET3",
+          "type": "recall",
+          "ask": "Translational kinetic energy ($T$)",
+          "reveal": "The nonnegative scalar energy of motion $T = \\frac{1}{2}mv^2 = Wv^2/(2g)$, which depends only on the particle's mass and speed, never on its direction of travel."
+        },
+        {
+          "id": "WET4",
+          "type": "recall",
+          "ask": "Internal cord tension in a connected pulley system",
+          "reveal": "Tension in an inextensible cord routed over massless, frictionless pulleys; when the system boundary encloses all connected blocks, the positive and negative work done by cord tension sums to zero."
+        },
+        {
+          "id": "WET5",
+          "type": "recall",
+          "ask": "Instantaneous power ($P$) vs. average power ($P_{\\text{avg}}$)",
+          "reveal": "Instantaneous power is the time rate of doing work at a single instant ($P = dU/dt = \\mathbf{F}\\cdot\\mathbf{v}$), whereas average power divides total work done over a finite interval by elapsed time ($P_{\\text{avg}} = U_{1\\to 2}/\\Delta t$)."
+        },
+        {
+          "id": "WET6",
+          "type": "recall",
+          "ask": "Mechanical efficiency ($\\eta$) and cascaded (series) efficiency",
+          "reveal": "Efficiency is the dimensionless ratio of useful output to total input ($\\eta = P_{\\text{out}}/P_{\\text{in}} \\le 1$). Across series stages (motor, gearbox, drum), efficiencies multiply: $\\eta_{\\text{overall}} = \\eta_1 \\eta_2 \\cdots \\eta_n$."
+        },
+        {
+          "id": "WET7",
+          "type": "recall",
+          "ask": "Conservative force",
+          "reveal": "A position-dependent force whose work between two points is path-independent ($\\oint \\mathbf{F}\\cdot d\\mathbf{r} = 0$, $\\nabla\\times\\mathbf{F} = \\mathbf{0}$, and $\\mathbf{F} = -\\nabla V$), such as gravity and an ideal linear elastic spring."
+        },
+        {
+          "id": "WET8",
+          "type": "recall",
+          "ask": "Potential energy ($V$)",
+          "reveal": "A scalar function of position that stores the work capacity of conservative forces so that $U_{1\\to 2}^{\\text{cons}} = V_1 - V_2$, consisting of gravitational potential energy ($V_g = mgy$) and elastic potential energy ($V_e = \\frac{1}{2}ks^2$)."
+        },
+        {
+          "id": "WET9",
+          "type": "recall",
+          "ask": "Non-conservative work ($U_{1\\to 2}^{\\text{nc}}$)",
+          "reveal": "Work done by path-dependent or external forces that cannot be represented by a potential function, such as kinetic dry friction, fluid drag, or an external motor or cable pull."
+        },
+        {
+          "id": "WET10",
+          "type": "recall",
+          "ask": "One-sided track constraint vs. two-sided guide-rod constraint",
+          "reveal": "A one-sided track or dome can only push on a particle ($N \\ge 0$) and loses contact when $N = 0$. A two-sided guide rod or slot captures a collar so $N$ can act inward or outward and simply flips sign without separation."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "WEC1",
+          "type": "recall",
+          "ask": "Why does writing $U_s = -\\frac{1}{2}k(s_2 - s_1)^2$ underestimate the work of a pre-stretched spring?",
+          "reveal": "Because $F_s = ks$ starts at $ks_1$ rather than zero, so the area under the force-stretch graph from $s_1$ to $s_2$ is a trapezoid of area $\\frac{1}{2}k(s_2^2 - s_1^2)$. Using $\\frac{1}{2}k(s_2 - s_1)^2$ drops the rectangular base $ks_1(s_2 - s_1)$."
+        },
+        {
+          "id": "WEC2",
+          "type": "recall",
+          "ask": "In a 2-to-1 movable-pulley system ($s_A + 2s_B = L$), why does cord tension cancel in the system work-energy equation, and what happens to the speed ratio inside kinetic energy?",
+          "reveal": "Block A moves twice as far as Block B under tension $T$ ($+T\\cdot 2\\Delta s_B$) while two strands pull Block B with $2T$ over $\\Delta s_B$ ($-2T\\Delta s_B$), summing to zero. Inside kinetic energy, $v_A = 2v_B$ squares to $v_A^2 = 4v_B^2$, so $\\frac{1}{2}m_A v_A^2 = \\frac{1}{2}(4m_A)v_B^2$."
+        },
+        {
+          "id": "WEC3",
+          "type": "recall",
+          "ask": "A block of ice slides from rest down a frictionless $30^\\circ$ incline of vertical height $h$. Does changing the slope angle change its final speed at the foot?",
+          "reveal": "No. By energy conservation $mgh = \\frac{1}{2}mv^2$, so $v = \\sqrt{2gh}$ depends only on vertical drop $h$. Changing the slope angle changes the acceleration and descent time, not the final speed."
+        },
+        {
+          "id": "WEC4",
+          "type": "recall",
+          "ask": "Why must you never include $-mg\\Delta y$ or $U_s$ inside $U_{1\\to 2}^{\\text{nc}}$ when applying $T_1 + V_1 + U_{1\\to 2}^{\\text{nc}} = T_2 + V_2$?",
+          "reveal": "Because $V_1 - V_2$ already accounts for all conservative work of gravity and springs. Including them again in $U_{1\\to 2}^{\\text{nc}}$ double-counts those forces."
+        },
+        {
+          "id": "WEC5",
+          "type": "recall",
+          "ask": "Can elastic potential energy $V_e = \\frac{1}{2}ks^2$ be negative when a spring is compressed, and how does shifting the horizontal datum affect gravitational potential energy $V_g = mgy$?",
+          "reveal": "Elastic potential energy is always nonnegative ($V_e \\ge 0$) whether stretched ($s > 0$) or compressed ($s < 0$). Shifting the $y = 0$ datum can make $V_g$ positive, zero, or negative, but adds the same constant to $V_1$ and $V_2$ so the physical result is unchanged."
+        },
+        {
+          "id": "WEC6",
+          "type": "recall",
+          "ask": "Why does releasing a car from $h = 2R$ on a smooth vertical loop fail to clear the crest, and what apparent load does it experience at the bottom when released from $h_{\\min} = 2.5R$?",
+          "reveal": "At $h = 2R$, energy conservation gives $v_{\\text{top}} = 0$, so the car loses contact before reaching the top; staying on the track requires $N_{\\text{top}} \\ge 0 \\implies v_{\\text{top}} \\ge \\sqrt{gR}$ and $h_{\\min} = 2.5R$. At the bottom, $v_{\\text{bot}}^2 = 5gR$, giving $N_{\\text{bot}} = mg + 5mg = 6mg$ ($6g$ apparent load)."
+        },
+        {
+          "id": "WEC7",
+          "type": "recall",
+          "ask": "Why is the separation angle $\\theta = \\arccos(2/3) \\approx 48.2^\\circ$ for a particle sliding from rest at the apex of a smooth hemispherical dome independent of mass $m$ and radius $R$?",
+          "reveal": "Energy gives $v^2 = 2gR(1 - \\cos\\theta)$ and radial kinetics at $N = 0$ gives $mg\\cos\\theta = mv^2/R$. Both $m$ and $gR$ cancel out completely, leaving $3\\cos\\theta = 2$."
+        },
+        {
+          "id": "WEC8",
+          "type": "recall",
+          "ask": "How do work and torque differ despite sharing the SI dimension $\\text{N}\\cdot\\text{m}$, and why does an accelerating incline hoist require more input power than one at the same constant speed?",
+          "reveal": "Work is a scalar dot product ($\\mathbf{F}\\cdot d\\mathbf{r}$) expressed in joules, whereas torque is a vector cross product ($\\mathbf{r}\\times\\mathbf{F}$) expressed in $\\text{N}\\cdot\\text{m}$. An accelerating hoist must supply an extra inertia force $+ma_t$ in the cable, increasing $P_{\\text{out}} = Fv$ and therefore $P_{\\text{in}} = P_{\\text{out}}/\\eta_{\\text{overall}}$."
+        }
+      ]
+    }
+  ]
+}

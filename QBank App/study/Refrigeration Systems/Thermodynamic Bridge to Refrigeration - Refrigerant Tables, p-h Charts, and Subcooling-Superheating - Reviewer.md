@@ -3,6 +3,7 @@ type: reviewer
 area: "Power and Industrial Plant Engineering"
 subject: Refrigeration Systems
 topic: "Vapor-compression cycle"
+drill: ref-thermodynamic-bridge-to
 board-subject: PIPE
 tags:
   - pipe

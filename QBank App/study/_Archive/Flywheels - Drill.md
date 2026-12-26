@@ -2,12 +2,9 @@
 type: drill-set
 generated: drill_to_md
 drill: md2-flywheels
-area: Machine Design, Materials and Shop Practice
 subject: Machine Design 2
-semester: 4th Year - 2nd Semester
 topic: "Khurmi Ch. 22 Flywheel"
 companion: "[[Flywheels]]"
-board-subject: MD
 tags:
   - drill
 ---

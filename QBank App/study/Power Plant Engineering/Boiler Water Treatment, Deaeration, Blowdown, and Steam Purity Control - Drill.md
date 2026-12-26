@@ -2,7 +2,9 @@
 type: drill-set
 generated: drill_to_md
 drill: ppe-boiler-water-treatment
+area: Power and Industrial Plant Engineering (PIPE)
 subject: Power Plant Design with Renewable Energy
+semester: 4th Year - 1st Semester
 topic: "Boiler Water Treatment, Deaeration, Blowdown, and Steam Purity Control"
 companion: "[[Boiler Water Treatment, Deaeration, Blowdown, and Steam Purity Control]]"
 tags:

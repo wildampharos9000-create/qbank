@@ -1,0 +1,890 @@
+{
+  "id": "econ-replacement-breakeven-and-risk",
+  "title": "Replacement, Breakeven and Risk",
+  "lesson": "Replacement, Breakeven and Risk",
+  "subject": "Engineering Economics",
+  "reviewer": "Replacement, Breakeven and Risk - Reviewer",
+  "solvingGuide": "## Spot it\n- Replacement: \"replace existing\", \"trade-in\", \"book value\", \"market value\", \"economic service life\", \"marginal cost\".\n- Breakeven and make-or-buy: \"break even\", \"minimum number of units\", \"margin of safety\", \"same overall cost\", \"buy instead of produce\", \"highest price\", \"breakeven timing\".\n- Sensitivity, inflation, and risk: \"spider plot\", \"tornado\", \"year-zero pesos\", \"adjusted for inflation\", \"replacement fund\", \"expected value\", \"decision tree\", \"EVPI\".\n\n## 3-Minute Steps\n1. Replacement: set defender first cost to current market value (ignore sunk cost $\\text{BV} - \\text{MV}$); deduct trade-in excess above market value from challenger list price. Compare $\\text{EUAC}$ or test $\\text{MC}_k < \\text{EUAC}^*_C$.\n2. Breakeven (CVP): sum all fixed costs $C_F$, sum unit variable costs $v$, then compute $x_{BE} = C_F / (p - v)$ (round up for minimum whole units; test conditional bonuses after trial $x_{BE}$).\n3. Two alternatives / make-or-buy / timing: include capital recovery $P(A/P,i,n) - S(A/F,i,n)$ in annual fixed cost, set total costs equal for $x^*$, or equate present worths for $n = \\ln(D/s)/\\ln(1+i)$.\n4. Inflation: keep constant pesos with real rate $i$ and actual pesos with combined rate $i_f = i + f + if$. For a replacement sinking fund, inflate future cost by $(1+f)^n$, subtract scrap, and multiply by $(A/F, i_m, n)$.\n5. Risk and decision trees: fold trees back right to left (max at decision squares, expected value $\\sum p_j x_j$ at chance circles); compute $\\text{EVPI} = \\text{EV}_{\\text{perfect}} - \\text{EV}_{\\text{best}}$.\n\n## Traps\n- Using book value or original cost as the defender's first cost, or counting a trade-in allowance excess as extra value for the defender.\n- Omitting forgone interest $i S_{k-1}$ in one-year-later marginal cost $\\text{MC}_k$.\n- Mixing constant pesos with combined rate $i_f$ (understates PW), or dropping the cross term $if$ in $i_f = i + f + if$.\n- Misreading \"adjusted for inflation\": year-zero value deflates at $(1+i_f)^n/(1+f)^n$, whereas an inflation-adjusted asset price with real rate $i$ compounds at $(1+i_f)^n$.\n- Forgetting to test conditional bonuses at break-even sales, or forgetting that make-or-buy order problems assume 8-hour days rounded up to whole days.\n\n## Sanity check\n- At $x_{BE}$, revenue $px$ equals total cost $C_F + vx$, and $x_{BE}$ is below plant capacity.\n- Lower fixed cost wins below $x^*$; lower variable cost wins above $x^*$.\n- With $f > 0$, year-zero value is smaller than actual future value, and $i_f > i + f$.\n- In a replacement table, defender $\\text{EUAC}$ lies between its yearly marginal costs, and $\\text{EVPI} \\ge 0$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "RBRF1",
+          "type": "recall",
+          "ask": "Sunk cost of an existing asset (defender) in a replacement study",
+          "reveal": "$$\\text{Sunk cost} = \\text{BV} - \\text{MV}$$ where $\\text{BV}$ is current book value and $\\text{MV}$ is current open-market value (in pesos). Sunk cost is excluded from future cost comparisons."
+        },
+        {
+          "id": "RBRF2",
+          "type": "recall",
+          "ask": "Equivalent uniform annual cost ($\\text{EUAC}_k$) for holding an asset $k$ years (with first cost $P$, year-$k$ salvage $S_k$, and annual operating cost $\\text{AOC}_k$)",
+          "reveal": "$$\\text{EUAC}_k = P(A/P,i,k) - S_k(A/F,i,k) + \\text{AOC}_k$$ equivalently $(P - S_k)(A/P,i,k) + iS_k + \\text{AOC}_k$, in pesos per year. For linear gradient $G$, $\\text{AOC}_k = M_1 + G(A/G,i,k)$."
+        },
+        {
+          "id": "RBRF3",
+          "type": "recall",
+          "ask": "One-year-later marginal cost ($\\text{MC}_k$) of keeping an asset through year $k$",
+          "reveal": "$$\\text{MC}_k = (S_{k-1} - S_k) + iS_{k-1} + M_k$$ with $S_0 = P$ for a new asset (or current market value for a defender), $S_k$ market value at year $k$, and $M_k$ year-$k$ O&M cost (pesos/yr)."
+        },
+        {
+          "id": "RBRF4",
+          "type": "recall",
+          "ask": "Break-even output ($x_{BE}$) and break-even sales ($S_{BE}$) in cost-volume-profit analysis",
+          "reveal": "$$x_{BE} = \\frac{C_F}{p - v}, \\qquad S_{BE} = px_{BE} = \\frac{C_F}{\\text{CM}} = \\frac{C_F}{1 - r}$$ where $\\text{CM} = (p - v)/p$ is the contribution margin ratio and $r = v/p$ is variable cost as a fraction of sales."
+        },
+        {
+          "id": "RBRF5",
+          "type": "recall",
+          "ask": "Profit at output $x$, target-profit output for profit $T$, and margin of safety",
+          "reveal": "$$\\text{Profit} = (p - v)x - C_F, \\qquad x = \\frac{C_F + T}{p - v}$$ Margin of safety $= x - x_{BE}$ (units) or $(x - x_{BE})/x$ (fraction of actual sales)."
+        },
+        {
+          "id": "RBRF6",
+          "type": "recall",
+          "ask": "Variable cost per unit $v$ and fixed cost $C_F$ from two total-cost points $(x_1, C_1)$ and $(x_2, C_2)$",
+          "reveal": "$$v = \\frac{C_2 - C_1}{x_2 - x_1}, \\qquad C_F = C_1 - v x_1$$ assuming linear total cost $C = C_F + vx$ over the range."
+        },
+        {
+          "id": "RBRF7",
+          "type": "recall",
+          "ask": "Break-even volume $x^*$ between two cost alternatives and for a make-or-buy decision",
+          "reveal": "$$x^* = \\frac{C_{F1} - C_{F2}}{v_2 - v_1}, \\qquad x^*_{\\text{make/buy}} = \\frac{C_{F,\\text{make}}}{p_{\\text{buy}} - v_{\\text{make}}}$$ With capital, include annual capital recovery $P(A/P,i,n) - S(A/F,i,n)$ in $C_F$."
+        },
+        {
+          "id": "RBRF8",
+          "type": "recall",
+          "ask": "Break-even time $n$ for deferring an outlay $D$ when the immediate saving is $s$ at interest rate $i$",
+          "reveal": "$$n = \\frac{\\ln(D / s)}{\\ln(1 + i)}$$ derived from equating present worths: $s = D(1+i)^{-n}$ (in years)."
+        },
+        {
+          "id": "RBRF9",
+          "type": "recall",
+          "ask": "Combined (market) interest rate $i_f$ and real interest rate $i$ under annual inflation rate $f$",
+          "reveal": "$$i_f = i + f + if, \\qquad i = \\frac{i_f - f}{1 + f} = \\frac{1 + i_f}{1 + f} - 1$$ equivalently $1 + i_f = (1 + i)(1 + f)$."
+        },
+        {
+          "id": "RBRF10",
+          "type": "recall",
+          "ask": "Converting between actual (then-current) pesos and real (constant-value) pesos at year $t$, plus replacement sinking fund with inflation",
+          "reveal": "$$F_t^{\\text{real}} = \\frac{F_t^{\\text{actual}}}{(1+f)^t}, \\qquad F_t^{\\text{actual}} = F_t^{\\text{real}}(1+f)^t$$ Replacement fund deposit: $A = \\left[C(1+f)^n - S\\right](A/F, i_m, n)$, where $i_m$ is the rate earned by the fund."
+        },
+        {
+          "id": "RBRF11",
+          "type": "recall",
+          "ask": "Expected value $\\text{E}[X]$, variance $\\sigma^2$, and standard deviation $\\sigma$ for discrete outcomes $x_j$ with probabilities $p_j$",
+          "reveal": "$$\\text{E}[X] = \\sum_j p_j x_j, \\qquad \\sigma^2 = \\sum_j p_j (x_j - \\text{E}[X])^2, \\qquad \\sigma = \\sqrt{\\sigma^2}$$ with $\\sum_j p_j = 1$ and units matching $X$."
+        },
+        {
+          "id": "RBRF12",
+          "type": "recall",
+          "ask": "Expected value of perfect information ($\\text{EVPI}$) in a decision tree",
+          "reveal": "$$\\text{EVPI} = \\text{EV}_{\\text{perfect}} - \\text{EV}_{\\text{best}}$$ where $\\text{EV}_{\\text{perfect}}$ is the expected payoff when picking the best action after knowing each state of nature, and $\\text{EV}_{\\text{best}}$ is the best expected payoff without that information."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "RBRP1",
+          "type": "numeric",
+          "vars": {
+            "BV": {
+              "min": 260000,
+              "max": 480000,
+              "step": 20000
+            },
+            "MV": {
+              "min": 140000,
+              "max": 300000,
+              "step": 20000
+            },
+            "TI_extra": {
+              "min": 20000,
+              "max": 100000,
+              "step": 20000
+            },
+            "P_list": {
+              "min": 750000,
+              "max": 1200000,
+              "step": 50000
+            },
+            "S_d": {
+              "min": 20000,
+              "max": 80000,
+              "step": 10000
+            },
+            "OM_d": {
+              "min": 70000,
+              "max": 130000,
+              "step": 5000
+            },
+            "n_d": {
+              "pick": [
+                4,
+                5,
+                6,
+                7
+              ]
+            },
+            "i_pct": {
+              "pick": [
+                8,
+                10,
+                12,
+                15
+              ]
+            }
+          },
+          "calc": {
+            "TI": "MV + TI_extra",
+            "sunk": "BV - MV",
+            "P_chal": "P_list - TI_extra",
+            "i": "i_pct / 100",
+            "AP_d": "(i * (1 + i)^n_d) / ((1 + i)^n_d - 1)",
+            "AF_d": "i / ((1 + i)^n_d - 1)",
+            "EUAC_d": "MV * AP_d - S_d * AF_d + OM_d"
+          },
+          "ensure": [
+            "BV > MV + 30000",
+            "MV > S_d + 50000",
+            "P_chal > MV + 200000"
+          ],
+          "stem": "An existing machine has a current book value of P{{BV:0}} and an open-market value today of P{{MV:0}}. It can serve {{n_d}} more years with annual operating cost of P{{OM_d:0}} and a salvage value of P{{S_d:0}} at the end of year {{n_d}}. A challenger lists at P{{P_list:0}}, and the dealer offers a trade-in allowance of P{{TI:0}} for the old machine. Money is worth {{i_pct}}% per year.",
+          "parts": [
+            {
+              "ask": "Find the sunk cost and the true outsider-viewpoint first cost of the challenger (in pesos).",
+              "hint": "$\\text{Sunk cost} = \\text{BV} - \\text{MV}$; deduct the trade-in excess $(\\text{TI} - \\text{MV})$ from the challenger's list price.",
+              "work": "$\\text{Sunk cost} = {{BV:0}} - {{MV:0}} = {{sunk:0}}\\text{ P}$; excess $= {{TI:0}} - {{MV:0}} = {{TI_extra:0}}\\text{ P}$; $P_{\\text{chal}} = {{P_list:0}} - {{TI_extra:0}} = {{P_chal:0}}\\text{ P}$",
+              "answers": [
+                {
+                  "label": "Sunk cost",
+                  "value": "sunk",
+                  "unit": "P",
+                  "dp": 0
+                },
+                {
+                  "label": "True challenger price",
+                  "value": "P_chal",
+                  "unit": "P",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Compute the equivalent uniform annual cost ($\\text{EUAC}_D$) of keeping the defender using the outsider viewpoint.",
+              "hint": "$\\text{EUAC}_D = \\text{MV}(A/P, i, n_d) - S_d(A/F, i, n_d) + \\text{OM}_d$",
+              "work": "$(A/P, {{i_pct}}\\%, {{n_d}}) = {{AP_d:6}}$, $(A/F, {{i_pct}}\\%, {{n_d}}) = {{AF_d:6}}$; $\\text{EUAC}_D = {{MV:0}}({{AP_d:6}}) - {{S_d:0}}({{AF_d:6}}) + {{OM_d:0}} = {{EUAC_d:2}}\\text{ P/yr}$",
+              "answers": [
+                {
+                  "label": "EUAC_D",
+                  "value": "EUAC_d",
+                  "unit": "P/yr",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "RBRP2",
+          "type": "numeric",
+          "vars": {
+            "S_prev": {
+              "min": 120000,
+              "max": 320000,
+              "step": 20000
+            },
+            "drop": {
+              "min": 25000,
+              "max": 75000,
+              "step": 5000
+            },
+            "M_k": {
+              "min": 110000,
+              "max": 220000,
+              "step": 10000
+            },
+            "i_pct": {
+              "pick": [
+                8,
+                10,
+                12,
+                15
+              ]
+            },
+            "EUAC_c": {
+              "min": 180000,
+              "max": 260000,
+              "step": 5000
+            }
+          },
+          "calc": {
+            "S_curr": "S_prev - drop",
+            "i": "i_pct / 100",
+            "int_cost": "i * S_prev",
+            "MC": "drop + int_cost + M_k",
+            "delta": "MC - EUAC_c"
+          },
+          "ensure": [
+            "S_curr >= 20000",
+            "abs(delta) >= 2000"
+          ],
+          "stem": "A defender can be sold for P{{S_prev:0}} at the start of the coming year and for P{{S_curr:0}} at the end of that year. Its operating cost for the year is P{{M_k:0}}, and money is worth {{i_pct}}% per year. The best challenger has a minimum EUAC of P{{EUAC_c:0}} per year at its economic service life.",
+          "parts": [
+            {
+              "ask": "Find the defender's one-year-later marginal cost ($\\text{MC}$) for the coming year.",
+              "hint": "$\\text{MC} = (S_{k-1} - S_k) + iS_{k-1} + M_k$",
+              "work": "$\\text{MC} = ({{S_prev:0}} - {{S_curr:0}}) + ({{i:2}})({{S_prev:0}}) + {{M_k:0}} = {{drop:0}} + {{int_cost:0}} + {{M_k:0}} = {{MC:2}}\\text{ P/yr}$",
+              "answers": [
+                {
+                  "label": "MC",
+                  "value": "MC",
+                  "unit": "P/yr",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the difference $\\text{MC} - \\text{EUAC}^*_C$ in pesos per year (negative means keep the defender for this year; positive means replace now).",
+              "hint": "Subtract $\\text{EUAC}^*_C$ from $\\text{MC}$.",
+              "work": "$\\text{MC} - \\text{EUAC}^*_C = {{MC:2}} - {{EUAC_c:0}} = {{delta:2}}\\text{ P/yr}$",
+              "answers": [
+                {
+                  "label": "MC - EUAC_C",
+                  "value": "delta",
+                  "unit": "P/yr",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "RBRP3",
+          "type": "numeric",
+          "vars": {
+            "cap": {
+              "min": 4000,
+              "max": 12000,
+              "step": 1000
+            },
+            "util_pct": {
+              "pick": [
+                65,
+                70,
+                75,
+                80,
+                85,
+                90
+              ]
+            },
+            "p": {
+              "min": 250,
+              "max": 500,
+              "step": 10
+            },
+            "v": {
+              "min": 90,
+              "max": 220,
+              "step": 10
+            },
+            "CF": {
+              "min": 400000,
+              "max": 1200000,
+              "step": 50000
+            }
+          },
+          "calc": {
+            "cm": "p - v",
+            "x_BE": "CF / cm",
+            "S_BE": "p * x_BE",
+            "x_act": "cap * util_pct / 100",
+            "profit": "cm * x_act - CF",
+            "mos_pct": "(x_act - x_BE) / x_act * 100"
+          },
+          "ensure": [
+            "cm >= 80",
+            "x_BE >= 1000",
+            "x_act > x_BE + 400"
+          ],
+          "stem": "A manufacturing plant has an annual capacity of {{cap:0}} units and is operating at {{util_pct}}% of capacity. Each unit sells for P{{p:0}} and has a variable cost of P{{v:0}}. Annual fixed costs are P{{CF:0}}.",
+          "parts": [
+            {
+              "ask": "Find the break-even output $x_{BE}$ (in units) and break-even sales $S_{BE}$ (in pesos).",
+              "hint": "$x_{BE} = C_F / (p - v)$ and $S_{BE} = p x_{BE}$.",
+              "work": "$p - v = {{p:0}} - {{v:0}} = {{cm:0}}\\text{ P/unit}$; $x_{BE} = {{CF:0}} / {{cm:0}} = {{x_BE:2}}\\text{ units}$; $S_{BE} = {{p:0}}({{x_BE:2}}) = {{S_BE:2}}\\text{ P}$",
+              "answers": [
+                {
+                  "label": "x_BE",
+                  "value": "x_BE",
+                  "unit": "units",
+                  "dp": 2
+                },
+                {
+                  "label": "S_BE",
+                  "value": "S_BE",
+                  "unit": "P",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the annual profit (in pesos) and the margin of safety as a percentage of actual sales (%).",
+              "hint": "$x = \\text{capacity} \\times \\text{utilization}$, $\\text{Profit} = (p - v)x - C_F$, and $\\text{MOS}\\% = (x - x_{BE})/x \\times 100$.",
+              "work": "$x = {{cap:0}}({{util_pct}}/100) = {{x_act:0}}\\text{ units}$; $\\text{Profit} = {{cm:0}}({{x_act:0}}) - {{CF:0}} = {{profit:2}}\\text{ P}$; $\\text{MOS} = ({{x_act:0}} - {{x_BE:2}})/{{x_act:0}} \\times 100 = {{mos_pct:2}}\\%$",
+              "answers": [
+                {
+                  "label": "Profit",
+                  "value": "profit",
+                  "unit": "P",
+                  "dp": 2
+                },
+                {
+                  "label": "Margin of safety",
+                  "value": "mos_pct",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "RBRP4",
+          "type": "numeric",
+          "vars": {
+            "P1": {
+              "min": 700000,
+              "max": 1200000,
+              "step": 50000
+            },
+            "S1": {
+              "min": 60000,
+              "max": 140000,
+              "step": 20000
+            },
+            "CF_op1": {
+              "min": 45000,
+              "max": 85000,
+              "step": 5000
+            },
+            "v1": {
+              "min": 10,
+              "max": 20,
+              "step": 2
+            },
+            "P2": {
+              "min": 200000,
+              "max": 450000,
+              "step": 50000
+            },
+            "S2": {
+              "min": 10000,
+              "max": 40000,
+              "step": 10000
+            },
+            "CF_op2": {
+              "min": 15000,
+              "max": 35000,
+              "step": 5000
+            },
+            "v2": {
+              "min": 32,
+              "max": 52,
+              "step": 2
+            },
+            "n": {
+              "pick": [
+                6,
+                8,
+                10
+              ]
+            },
+            "i_pct": {
+              "pick": [
+                8,
+                10,
+                12,
+                15
+              ]
+            }
+          },
+          "calc": {
+            "i": "i_pct / 100",
+            "AP": "(i * (1 + i)^n) / ((1 + i)^n - 1)",
+            "AF": "i / ((1 + i)^n - 1)",
+            "A1": "P1 * AP - S1 * AF + CF_op1",
+            "A2": "P2 * AP - S2 * AF + CF_op2",
+            "x_star": "(A1 - A2) / (v2 - v1)"
+          },
+          "ensure": [
+            "P1 > P2 + 250000",
+            "v2 - v1 >= 14",
+            "A1 > A2 + 50000",
+            "x_star >= 1500",
+            "x_star <= 30000"
+          ],
+          "stem": "Two processes are compared over an equal life of {{n}} years at {{i_pct}}% interest. Process 1 costs P{{P1:0}}, has salvage value P{{S1:0}}, annual fixed operating cost P{{CF_op1:0}}, and variable cost P{{v1:0}}/unit. Process 2 costs P{{P2:0}}, has salvage value P{{S2:0}}, annual fixed operating cost P{{CF_op2:0}}, and variable cost P{{v2:0}}/unit.",
+          "parts": [
+            {
+              "ask": "Find the total annual fixed cost (capital recovery plus fixed operating cost) of Process 1 ($A_1$) and Process 2 ($A_2$).",
+              "hint": "$A = P(A/P, i, n) - S(A/F, i, n) + C_{F,\\text{op}}$",
+              "work": "$(A/P,{{i_pct}}\\%,{{n}}) = {{AP:6}}$, $(A/F,{{i_pct}}\\%,{{n}}) = {{AF:6}}$; $A_1 = {{P1:0}}({{AP:6}}) - {{S1:0}}({{AF:6}}) + {{CF_op1:0}} = {{A1:2}}\\text{ P/yr}$; $A_2 = {{P2:0}}({{AP:6}}) - {{S2:0}}({{AF:6}}) + {{CF_op2:0}} = {{A2:2}}\\text{ P/yr}$",
+              "answers": [
+                {
+                  "label": "A_1",
+                  "value": "A1",
+                  "unit": "P/yr",
+                  "dp": 2
+                },
+                {
+                  "label": "A_2",
+                  "value": "A2",
+                  "unit": "P/yr",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the break-even annual output $x^*$ (in units/yr) at which the two processes have equal annual cost.",
+              "hint": "$x^* = (A_1 - A_2) / (v_2 - v_1)$",
+              "work": "$x^* = ({{A1:2}} - {{A2:2}}) / ({{v2:0}} - {{v1:0}}) = {{x_star:1}}\\text{ units/yr}$",
+              "answers": [
+                {
+                  "label": "x*",
+                  "value": "x_star",
+                  "unit": "units/yr",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "RBRP5",
+          "type": "numeric",
+          "vars": {
+            "P_A": {
+              "min": 4500000,
+              "max": 8500000,
+              "step": 250000
+            },
+            "saving_now": {
+              "min": 800000,
+              "max": 2400000,
+              "step": 100000
+            },
+            "mult": {
+              "min": 1.35,
+              "max": 2.6,
+              "step": 0.05
+            },
+            "i_pct": {
+              "pick": [
+                6,
+                8,
+                10,
+                12,
+                15
+              ]
+            }
+          },
+          "calc": {
+            "P_B1": "P_A - saving_now",
+            "P_B2": "round(saving_now * mult / 50000, 0) * 50000",
+            "i": "i_pct / 100",
+            "n_be": "ln(P_B2 / saving_now) / ln(1 + i)"
+          },
+          "ensure": [
+            "P_B1 >= 2000000",
+            "P_B2 > saving_now * 1.2",
+            "n_be >= 2.0",
+            "n_be <= 15.0"
+          ],
+          "stem": "Plan A requires a single outlay of P{{P_A:0}} today. Plan B requires P{{P_B1:0}} today plus a deferred outlay of P{{P_B2:0}} after $n$ years. Money is worth {{i_pct}}% per year.",
+          "parts": [
+            {
+              "ask": "Find the break-even deferral time $n$ (in years) at which Plan A and Plan B have the same present worth.",
+              "hint": "Equate present worths: $P_A = P_{B1} + P_{B2}(1+i)^{-n}$, so $n = \\ln(P_{B2} / (P_A - P_{B1})) / \\ln(1+i)$.",
+              "work": "Initial saving $s = {{P_A:0}} - {{P_B1:0}} = {{saving_now:0}}\\text{ P}$; $n = \\ln({{P_B2:0}} / {{saving_now:0}}) / \\ln(1 + {{i:2}}) = {{n_be:2}}\\text{ years}$",
+              "answers": [
+                {
+                  "label": "n",
+                  "value": "n_be",
+                  "unit": "yr",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "RBRP6",
+          "type": "numeric",
+          "vars": {
+            "C": {
+              "min": 350000,
+              "max": 900000,
+              "step": 50000
+            },
+            "S": {
+              "min": 30000,
+              "max": 100000,
+              "step": 10000
+            },
+            "f_pct": {
+              "min": 4,
+              "max": 9,
+              "step": 1
+            },
+            "im_pct": {
+              "min": 5,
+              "max": 12,
+              "step": 1
+            },
+            "n": {
+              "pick": [
+                6,
+                8,
+                10,
+                12
+              ]
+            }
+          },
+          "calc": {
+            "f": "f_pct / 100",
+            "im": "im_pct / 100",
+            "F_new": "C * (1 + f)^n",
+            "needed": "F_new - S",
+            "AF": "im / ((1 + im)^n - 1)",
+            "A_dep": "needed * AF",
+            "i_real_pct": "((im - f) / (1 + f)) * 100"
+          },
+          "ensure": [
+            "F_new > S + 150000",
+            "abs(im_pct - f_pct) >= 1"
+          ],
+          "stem": "A machine costs P{{C:0}} today and will have a stated scrap value of P{{S:0}} at the end of {{n}} years. Annual inflation is {{f_pct}}%, and a replacement sinking fund earns {{im_pct}}% per year (market rate).",
+          "parts": [
+            {
+              "ask": "Find the inflated replacement price of an identical machine in year {{n}} and the required end-of-year sinking-fund deposit $A$ (in pesos).",
+              "hint": "$F = C(1+f)^n$ and $A = (F - S)(A/F, i_m, n)$.",
+              "work": "$F = {{C:0}}(1 + {{f:2}})^{ {{n}} } = {{F_new:2}}\\text{ P}$; needed $= {{F_new:2}} - {{S:0}} = {{needed:2}}\\text{ P}$; $(A/F, {{im_pct}}\\%, {{n}}) = {{AF:6}}$; $A = {{needed:2}}({{AF:6}}) = {{A_dep:2}}\\text{ P/yr}$",
+              "answers": [
+                {
+                  "label": "Inflated price",
+                  "value": "F_new",
+                  "unit": "P",
+                  "dp": 2
+                },
+                {
+                  "label": "Annual deposit",
+                  "value": "A_dep",
+                  "unit": "P/yr",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the real interest rate $i$ (in %) earned by the sinking fund.",
+              "hint": "$i = (i_m - f) / (1 + f)$",
+              "work": "$i = ({{im:2}} - {{f:2}}) / (1 + {{f:2}}) = {{i_real_pct:2}}\\%$",
+              "answers": [
+                {
+                  "label": "Real rate",
+                  "value": "i_real_pct",
+                  "unit": "%",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "RBRP7",
+          "type": "numeric",
+          "vars": {
+            "p_low": {
+              "pick": [
+                0.2,
+                0.25,
+                0.3,
+                0.35
+              ]
+            },
+            "p_med": {
+              "pick": [
+                0.4,
+                0.45,
+                0.5
+              ]
+            },
+            "pw_low": {
+              "min": -0.9,
+              "max": -0.2,
+              "step": 0.1
+            },
+            "pw_med": {
+              "min": 0.8,
+              "max": 1.6,
+              "step": 0.2
+            },
+            "pw_high": {
+              "min": 2.0,
+              "max": 3.4,
+              "step": 0.2
+            }
+          },
+          "calc": {
+            "p_high": "1 - p_low - p_med",
+            "E_PW": "p_low * pw_low + p_med * pw_med + p_high * pw_high",
+            "var_PW": "p_low * (pw_low - E_PW)^2 + p_med * (pw_med - E_PW)^2 + p_high * (pw_high - E_PW)^2",
+            "sd_PW": "sqrt(var_PW)"
+          },
+          "ensure": [
+            "p_high >= 0.15",
+            "p_high <= 0.40",
+            "sd_PW > 0.3"
+          ],
+          "stem": "A proposed project has present worth (in P million) of {{pw_low:1}} under low demand (probability {{p_low:2}}), {{pw_med:1}} under medium demand (probability {{p_med:2}}), and {{pw_high:1}} under high demand (probability {{p_high:2}}).",
+          "parts": [
+            {
+              "ask": "Compute the expected present worth $\\text{E}[\\text{PW}]$ and standard deviation $\\sigma$ (both in P million).",
+              "hint": "$\\text{E}[\\text{PW}] = \\sum p_j x_j$ and $\\sigma = \\sqrt{\\sum p_j (x_j - \\text{E}[\\text{PW}])^2}$.",
+              "work": "$\\text{E}[\\text{PW}] = {{p_low:2}}({{pw_low:1}}) + {{p_med:2}}({{pw_med:1}}) + {{p_high:2}}({{pw_high:1}}) = {{E_PW:3}}\\text{ M}$; $\\sigma^2 = {{var_PW:4}}$; $\\sigma = {{sd_PW:3}}\\text{ M}$",
+              "answers": [
+                {
+                  "label": "E[PW]",
+                  "value": "E_PW",
+                  "unit": "P million",
+                  "dp": 3,
+                  "neg": true
+                },
+                {
+                  "label": "sigma",
+                  "value": "sd_PW",
+                  "unit": "P million",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "RBRP8",
+          "type": "numeric",
+          "vars": {
+            "p_hi": {
+              "pick": [
+                0.45,
+                0.5,
+                0.55,
+                0.6,
+                0.65,
+                0.7
+              ]
+            },
+            "L_hi": {
+              "min": 4.4,
+              "max": 6.4,
+              "step": 0.2
+            },
+            "L_lo": {
+              "min": -2.4,
+              "max": -0.8,
+              "step": 0.2
+            },
+            "S_lo": {
+              "min": 0.6,
+              "max": 1.6,
+              "step": 0.2
+            },
+            "S_exp": {
+              "min": 3.2,
+              "max": 4.4,
+              "step": 0.2
+            },
+            "S_no": {
+              "min": 1.8,
+              "max": 2.8,
+              "step": 0.2
+            }
+          },
+          "calc": {
+            "p_lo": "1 - p_hi",
+            "D2": "max(S_exp, S_no)",
+            "EV_large": "p_hi * L_hi + p_lo * L_lo",
+            "EV_small": "p_hi * D2 + p_lo * S_lo",
+            "EV_best": "max(EV_large, max(EV_small, 0))",
+            "EV_perf": "p_hi * max(L_hi, D2) + p_lo * max(L_lo, max(S_lo, 0))",
+            "EVPI": "EV_perf - EV_best"
+          },
+          "ensure": [
+            "L_hi >= S_exp + 0.6",
+            "S_exp >= S_no + 0.6",
+            "EV_best > 0.5",
+            "EVPI > 0.1"
+          ],
+          "stem": "A firm can build a large plant, build a small plant, or do nothing (PW = 0). Demand is high with probability {{p_hi:2}} and low with probability {{p_lo:2}}. The large plant yields PW of P{{L_hi:1}}M at high demand and P{{L_lo:1}}M at low demand. The small plant yields P{{S_lo:1}}M at low demand; at high demand the firm can expand (PW P{{S_exp:1}}M) or not expand (PW P{{S_no:1}}M).",
+          "parts": [
+            {
+              "ask": "Fold back the decision tree to find the expected PW of the large plant ($\\text{EV}_{\\text{large}}$) and the small plant ($\\text{EV}_{\\text{small}}$) in P million.",
+              "hint": "At the later expansion node choose $\\max(\\text{expand}, \\text{no expand})$, then take expected values at each chance node.",
+              "work": "$D_2 = \\max({{S_exp:1}}, {{S_no:1}}) = {{D2:1}}$; $\\text{EV}_{\\text{large}} = {{p_hi:2}}({{L_hi:1}}) + {{p_lo:2}}({{L_lo:1}}) = {{EV_large:2}}\\text{ M}$; $\\text{EV}_{\\text{small}} = {{p_hi:2}}({{D2:1}}) + {{p_lo:2}}({{S_lo:1}}) = {{EV_small:2}}\\text{ M}$",
+              "answers": [
+                {
+                  "label": "EV_large",
+                  "value": "EV_large",
+                  "unit": "P million",
+                  "dp": 2,
+                  "neg": true
+                },
+                {
+                  "label": "EV_small",
+                  "value": "EV_small",
+                  "unit": "P million",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the expected value of perfect information ($\\text{EVPI}$) on demand in P million.",
+              "hint": "$\\text{EV}_{\\text{perfect}} = p_{\\text{hi}}(\\text{best at high}) + p_{\\text{lo}}(\\text{best at low})$, and $\\text{EVPI} = \\text{EV}_{\\text{perfect}} - \\text{EV}_{\\text{best}}$.",
+              "work": "$\\text{EV}_{\\text{best}} = {{EV_best:2}}\\text{ M}$; $\\text{EV}_{\\text{perfect}} = {{p_hi:2}}({{L_hi:1}}) + {{p_lo:2}}({{S_lo:1}}) = {{EV_perf:2}}\\text{ M}$; $\\text{EVPI} = {{EV_perf:2}} - {{EV_best:2}} = {{EVPI:2}}\\text{ M}$",
+              "answers": [
+                {
+                  "label": "EVPI",
+                  "value": "EVPI",
+                  "unit": "P million",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "RBRT1",
+          "type": "recall",
+          "ask": "Defender and challenger",
+          "reveal": "The defender is the existing asset currently in service; the challenger is the best available replacement asset."
+        },
+        {
+          "id": "RBRT2",
+          "type": "recall",
+          "ask": "Outsider viewpoint",
+          "reveal": "Evaluating a replacement study as a stranger who owns neither asset, so the defender's first cost is its current open-market value rather than its book value or original purchase price."
+        },
+        {
+          "id": "RBRT3",
+          "type": "recall",
+          "ask": "Sunk cost",
+          "reveal": "Money already spent and unrecoverable by any present decision, equal to book value minus current market value for a defender. It is excluded from future comparisons."
+        },
+        {
+          "id": "RBRT4",
+          "type": "recall",
+          "ask": "Economic service life (ESL)",
+          "reveal": "The holding period $k^*$ that minimizes an asset's equivalent uniform annual cost ($\\text{EUAC}$), yielding the lowest annual cost of ownership and operation."
+        },
+        {
+          "id": "RBRT5",
+          "type": "recall",
+          "ask": "Contribution margin",
+          "reveal": "The excess of selling price over variable cost per unit ($p - v$), which goes first toward covering fixed costs and thereafter directly into profit."
+        },
+        {
+          "id": "RBRT6",
+          "type": "recall",
+          "ask": "Margin of safety",
+          "reveal": "The amount by which actual output or sales exceed the break-even level, expressed as $x - x_{BE}$ units or $(x - x_{BE})/x$ of actual sales."
+        },
+        {
+          "id": "RBRT7",
+          "type": "recall",
+          "ask": "Spider plot vs. tornado diagram",
+          "reveal": "A spider plot graphs a measure of worth against percent change in each input (steeper slope means higher sensitivity and shows zero-crossing breakeven); a tornado diagram ranks inputs from widest to narrowest horizontal output swing for one fixed percent change."
+        },
+        {
+          "id": "RBRT8",
+          "type": "recall",
+          "ask": "Real (constant-value) pesos vs. actual (then-current) pesos",
+          "reveal": "Real pesos are expressed in base-year (usually year-0) purchasing power; actual pesos are the nominal pesos actually paid or received in the year each cash flow occurs."
+        },
+        {
+          "id": "RBRT9",
+          "type": "recall",
+          "ask": "Decision tree (squares, circles, and fold-back)",
+          "reveal": "A time-ordered diagram of decisions (squares, where the best branch is chosen) and uncertain events (circles, where expected value is taken), evaluated by folding back from right to left."
+        },
+        {
+          "id": "RBRT10",
+          "type": "recall",
+          "ask": "Monte Carlo simulation",
+          "reveal": "A numerical risk method that assigns probability distributions to uncertain inputs, draws thousands of random trial combinations to compute present worth, and estimates the output mean, spread, percentiles, and loss probability."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "RBRC1",
+          "type": "recall",
+          "ask": "How should a dealer's trade-in allowance that exceeds the defender's open-market value be treated in a replacement study?",
+          "reveal": "Treat the excess over market value as a price discount on the challenger (reducing the challenger's first cost), while keeping the defender valued at its open-market value. Never count the excess as extra value for the defender."
+        },
+        {
+          "id": "RBRC2",
+          "type": "recall",
+          "ask": "Why does an asset's $\\text{EUAC}$ curve reach a minimum at the economic service life instead of falling forever?",
+          "reveal": "Capital recovery falls at a decreasing rate as first cost is spread over more years, while annual operating cost rises with age. Once the drop in capital recovery is smaller than the rise in average operating cost, total $\\text{EUAC}$ turns upward, right where marginal cost crosses $\\text{EUAC}$ from below."
+        },
+        {
+          "id": "RBRC3",
+          "type": "recall",
+          "ask": "State the year-by-year replacement rule comparing a defender's marginal cost against a challenger.",
+          "reveal": "Keep the defender while its one-year-later marginal cost $\\text{MC}_k$ is below the challenger's minimum annual cost $\\text{EUAC}^*_C$, and replace it at the end of the last year in which $\\text{MC}_k < \\text{EUAC}^*_C$."
+        },
+        {
+          "id": "RBRC4",
+          "type": "recall",
+          "ask": "In a two-alternative cost-volume comparison, which alternative is cheaper below the break-even volume $x^*$ and which is cheaper above it?",
+          "reveal": "The alternative with the lower fixed cost is cheaper below $x^*$; the alternative with the lower variable cost per unit is cheaper above $x^*$."
+        },
+        {
+          "id": "RBRC5",
+          "type": "recall",
+          "ask": "Why are sunk costs and unavoidable fixed overhead excluded from a make-or-buy decision?",
+          "reveal": "Only incremental costs that change with the decision (variable make cost and avoidable fixed costs such as set-up, tooling, or dedicated machine time) affect the comparison against the purchase price."
+        },
+        {
+          "id": "RBRC6",
+          "type": "recall",
+          "ask": "What error occurs if constant-peso cash flows are discounted at the combined (market) rate $i_f$, and in which direction does it bias present worth?",
+          "reveal": "Inflation is removed twice (once by stating flows in constant pesos and again by using $i_f$), which understates the present worth of future benefits."
+        },
+        {
+          "id": "RBRC7",
+          "type": "recall",
+          "ask": "How do the two board-exam readings of \"adjusted for inflation\" differ when both an interest rate and an inflation rate are given?",
+          "reveal": "When asked for value in year-zero (today's) pesos, the stated rate is the market rate $i_f$ and the future sum is deflated as $P(1+i_f)^n/(1+f)^n$. When asked for an asset's inflation-adjusted future price with a real rate $i$, it compounds at the combined rate $P[(1+i)(1+f)]^n$."
+        },
+        {
+          "id": "RBRC8",
+          "type": "recall",
+          "ask": "Why is expected value alone not enough to judge a single risky engineering project, and what should accompany it?",
+          "reveal": "Expected value is a long-run average and hides downside dispersion; pair it with standard deviation $\\sigma$ and the probability of a loss (PW $< 0$) to capture risk."
+        }
+      ]
+    }
+  ]
+}

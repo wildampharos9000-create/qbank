@@ -3,6 +3,7 @@ type: reviewer
 area: Power and Industrial Plant Engineering
 subject: Control Engineering
 topic: "Control systems"
+drill: ctrl-control-systems
 board-subject: PIPE
 tags:
   - control-engineering
