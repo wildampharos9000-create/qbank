@@ -3,6 +3,7 @@ type: reviewer
 area: "Mathematics, Engineering Economics and Basic Engineering Sciences"
 subject: DC and AC Machinery
 topic: "Transformers"
+drill: dcm-single-phase-and-three-phase
 board-subject: MESL
 tags:
   - dc-and-ac-machinery

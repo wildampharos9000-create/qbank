@@ -1,0 +1,714 @@
+{
+  "id": "calc1-curve-sketching-rates-and",
+  "title": "Curve Sketching, Rates and Optimization",
+  "lesson": "Curve Sketching, Rates and Optimization",
+  "subject": "Calculus 1",
+  "reviewer": "Curve Sketching, Rates and Optimization - Reviewer",
+  "solvingGuide": "## Spot it\n- Local extrema, inflection points, concavity, or closed-interval global extrema of $y = f(x)$.\n- Curve tracing: domain, intercepts, symmetry, vertical/horizontal/slant asymptotes, and $f'$/$f''$ sign charts.\n- Related rates: filling/draining cylinders or cones, expanding spheres, lamp-post shadows, sliding ladders, moving vehicles, or revolving beams.\n- Optimization: fences, folded boxes, storage vessels, inscribed shapes, cost per mile, beam strength/stiffness, shortest distance, or minimum wire/time paths.\n\n## 3-Minute Steps\n1. **Extrema and inflection:** find $f'(x)$ and $f''(x)$; solve $f'(x) = 0$ (plus domain points where $f'$ DNE), test with $f''(x)$ (or $f'$ sign chart if $f'' = 0$), and check $f''$ sign change for inflection ($x = -b/(3a)$ for cubics). On $[a, b]$, compare interior critical points with endpoints $f(a)$ and $f(b)$.\n2. **Related rates:** keep all changing variables symbolic, eliminate extra variables via similar triangles ($r/h = R/H$ for cones, $s/h = (x+s)/H$ for shadows), convert units (`km/h` to `m/s`, `rev/s` to `rad/s` via $\\times 2\\pi$), differentiate with respect to $t$, then plug in snapshot values.\n3. **Geometric optimization:** match verified proportions when conditions fit (3-sided fence $x = 2y$, closed cylinder $h = 2r$, open cylinder $h = r$, rectangle in ellipse $A = 2ab$, cylinder in sphere $h = 2R/\\sqrt{3}$); otherwise write objective and constraint, eliminate one variable, and solve $Q' = 0$.\n4. **Cost, beams, and paths:** divide hourly cost by speed $v$ for cost per mile; use $d = \\sqrt{2}\\,b$ (strength $bd^2$) vs. $d = \\sqrt{3}\\,b$ (stiffness $bd^3$); minimize $D^2$ for shortest distance; always test domain endpoints.\n\n## Traps\n- Plugging snapshot numbers into a related-rates equation before differentiating with respect to $t$.\n- Measuring conical funnel water depth from the top rim instead of the bottom vertex ($h = H - d_{\\text{top}}$).\n- Confusing shadow lengthening rate $ds/dt$ with shadow-tip speed $dx/dt + ds/dt$, or forgetting $2\\pi$ when converting `rev/s` to `rad/s`.\n- Treating $f''(c) = 0$ as an automatic inflection point ($y = x^4$ has a local min), or calling an asymptote a critical number.\n- Skipping domain endpoints or $Q''$ checks (circular-lake interior root $\\theta = 30^\\circ$ maximizes time; endpoint $\\theta = 90^\\circ$ minimizes it).\n- Applying closed-box ($x^3 = V$) or equal-cost formulas to open-top ($x^3 = 2V$) or weighted-cost vessels, or minimizing hourly cost instead of cost per mile.\n\n## Sanity check\n- For cubics with both extrema, verify $x_{\\text{ip}} = (x_{\\max} + x_{\\min})/2$.\n- Check signs and units in related rates (draining gives $dh/dt < 0$; $\\text{ft}^3/\\text{min} \\div \\text{ft}^2 = \\text{ft/min}$).\n- Confirm $Q'' < 0$ for a maximum or $Q'' > 0$ for a minimum, and compare against boundary endpoints.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "CS1F1",
+          "type": "recall",
+          "ask": "Condition for a critical number $c$ of $f$ and the First Derivative Test sign changes for local extrema",
+          "reveal": "A number $c$ in the domain of $f$ is a critical number if $$f'(c) = 0 \\quad \\text{or} \\quad f'(c) \\text{ does not exist.}$$ First Derivative Test across $c$: $f'$ changes $+ \\to -$ gives a local maximum; $- \\to +$ gives a local minimum; no sign change gives neither."
+        },
+        {
+          "id": "CS1F2",
+          "type": "recall",
+          "ask": "Second Derivative Test at a stationary point $f'(c) = 0$ and its inconclusive case",
+          "reveal": "When $f'(c) = 0$: $$f''(c) < 0 \\implies \\text{local max}, \\qquad f''(c) > 0 \\implies \\text{local min}, \\qquad f''(c) = 0 \\implies \\text{inconclusive.}$$ Fall back to the First Derivative Test when $f''(c) = 0$."
+        },
+        {
+          "id": "CS1F3",
+          "type": "recall",
+          "ask": "Inflection point $x$-coordinate for a general cubic polynomial $y = ax^3 + bx^2 + cx + d$ ($a \\neq 0$)",
+          "reveal": "$$x = -\\frac{b}{3a}$$ obtained from $y'' = 6ax + 2b = 0$. When both extrema exist, this is also the exact midpoint $(x_{\\max} + x_{\\min})/2$."
+        },
+        {
+          "id": "CS1F4",
+          "type": "recall",
+          "ask": "Asymptote rules for a reduced rational function $f(x) = P(x)/Q(x)$ (vertical, horizontal, and slant)",
+          "reveal": "Vertical asymptotes at $Q(x) = 0$; horizontal asymptote $$y = \\lim_{x \\to \\pm\\infty} f(x)$$ when finite; slant asymptote $y = mx + b$ by polynomial long division when $\\deg(P) = \\deg(Q) + 1$."
+        },
+        {
+          "id": "CS1F5",
+          "type": "recall",
+          "ask": "Related-rates equations for a cylindrical tank (constant radius $r$) and a sphere ($dV/dt$ and $dS/dt$ in terms of $dV/dt$)",
+          "reveal": "Cylinder: $$V = \\pi r^2 h \\implies \\frac{dV}{dt} = \\pi r^2 \\frac{dh}{dt}$$ Sphere: $$\\frac{dV}{dt} = 4\\pi r^2 \\frac{dr}{dt}, \\qquad \\frac{dS}{dt} = 8\\pi r \\frac{dr}{dt} = \\frac{2}{r}\\frac{dV}{dt}$$"
+        },
+        {
+          "id": "CS1F6",
+          "type": "recall",
+          "ask": "Volume and time-rate formula for water in a conical tank of top radius $R$ and total height $H$ at water depth $h$",
+          "reveal": "Using similar triangles $r/h = R/H$: $$V = \\frac{1}{3}\\pi\\left(\\frac{R}{H}\\right)^2 h^3 \\implies \\frac{dV}{dt} = \\pi\\left(\\frac{R}{H}\\right)^2 h^2 \\frac{dh}{dt}$$"
+        },
+        {
+          "id": "CS1F7",
+          "type": "recall",
+          "ask": "Lamp-post shadow length $s$, shadow lengthening rate $ds/dt$, and shadow-tip speed $v_{\\text{tip}}$ (lamp height $H$, person height $h$, distance $x$)",
+          "reveal": "$$s = \\frac{h}{H - h}x, \\qquad \\frac{ds}{dt} = \\frac{h}{H - h}\\frac{dx}{dt}, \\qquad v_{\\text{tip}} = \\frac{dx}{dt} + \\frac{ds}{dt}$$"
+        },
+        {
+          "id": "CS1F8",
+          "type": "recall",
+          "ask": "Right-triangle related-rates relation ($x^2 + y^2 = s^2$) and revolving lighthouse beam speed along a straight shore at distance $D$",
+          "reveal": "Right triangle: $$x\\frac{dx}{dt} + y\\frac{dy}{dt} = s\\frac{ds}{dt}$$ Revolving beam ($x = D\\tan\\theta$, $\\theta$ in rad): $$\\frac{dx}{dt} = D\\sec^2\\theta\\,\\frac{d\\theta}{dt}$$"
+        },
+        {
+          "id": "CS1F9",
+          "type": "recall",
+          "ask": "Optimal proportions for a 3-sided rectangular fence along a wall (fixed area $A$) and an open box folded from an $a \\times a$ square sheet",
+          "reveal": "Three-sided fence: $$x = 2y, \\qquad L_{\\min} = 2\\sqrt{2A}$$ Open box from $a \\times a$ sheet ($V(x) = x(a - 2x)^2$): optimal corner cut $$x = \\frac{a}{6}$$"
+        },
+        {
+          "id": "CS1F10",
+          "type": "recall",
+          "ask": "Minimum-surface-area proportions for fixed volume $V$: open vs. closed square-base box and open vs. closed cylinder",
+          "reveal": "Square-base box: open top $x^3 = 2V$ ($x = 2y$); closed $x^3 = V$ (cube). Cylinder: open top $h = r$; closed $h = 2r$ with $$r^3 = \\frac{V}{2\\pi}$$"
+        },
+        {
+          "id": "CS1F11",
+          "type": "recall",
+          "ask": "Maximum-area rectangle inscribed in a semicircle ($R$) or ellipse ($a, b$), and maximum-volume cylinder inscribed in a sphere ($R$) or cone ($r, h$)",
+          "reveal": "Semicircle: $A_{\\max} = R^2$ (width $R\\sqrt{2}$, height $R/\\sqrt{2}$). Ellipse: $A_{\\max} = 2ab$. Cylinder in sphere: $$h = \\frac{2R}{\\sqrt{3}}, \\quad V_c = \\frac{1}{\\sqrt{3}}V_{\\text{sphere}}$$ Cylinder in cone: $$h_c = \\frac{h}{3}, \\quad r_c = \\frac{2}{3}r, \\quad V_c = \\frac{4}{9}V_{\\text{cone}}$$"
+        },
+        {
+          "id": "CS1F12",
+          "type": "recall",
+          "ask": "Optimal depth-to-breadth ratios for strongest ($bd^2$) vs. stiffest ($bd^3$) beam from a circular log, and minimum-wire stake distance $x$ between posts $h_1, h_2$ spaced $a$ apart",
+          "reveal": "Beams from log ($b^2 + d^2 = D^2$): strongest gives $d = \\sqrt{2}\\,b$; stiffest gives $d = \\sqrt{3}\\,b$. Minimum wire between posts: $$x = \\frac{a h_1}{h_1 + h_2}$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "CS1P1",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "pick": [
+                1,
+                2
+              ]
+            },
+            "k": {
+              "min": 1,
+              "max": 6,
+              "step": 0.5
+            },
+            "c": {
+              "min": 2,
+              "max": 24,
+              "step": 2
+            }
+          },
+          "calc": {
+            "b": "3*a*k",
+            "x_min": "2*k",
+            "y_min": "c - 4*a*k^3",
+            "x_ip": "k",
+            "y_ip": "c - 2*a*k^3"
+          },
+          "ensure": [
+            "b > 0"
+          ],
+          "stem": "Consider the cubic curve $y = {{a}}x^3 - {{b:1}}x^2 + {{c}}$.",
+          "parts": [
+            {
+              "ask": "Find the coordinates $(x_{\\min}, y_{\\min})$ of the local minimum.",
+              "hint": "Solve $y' = 3ax^2 - 2bx = 0$ and pick the root where $y'' > 0$.",
+              "work": "$y' = {{a}}(3x^2 - 6({{k:1}})x) = 3({{a}})x(x - {{x_min:1}}) = 0$. At $x = {{x_min:1}}$, $y'' > 0$, giving $y_{\\min} = {{a}}({{x_min:1}})^3 - {{b:1}}({{x_min:1}})^2 + {{c}} = {{y_min:2}}$.",
+              "answers": [
+                {
+                  "label": "x_min",
+                  "value": "x_min",
+                  "unit": "",
+                  "dp": 2
+                },
+                {
+                  "label": "y_min",
+                  "value": "y_min",
+                  "unit": "",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the coordinates $(x_{\\text{ip}}, y_{\\text{ip}})$ of the point of inflection.",
+              "hint": "Set $y'' = 6ax - 2b = 0$, or use $x_{\\text{ip}} = -(-b)/(3a)$.",
+              "work": "$y'' = 6({{a}})x - 2({{b:1}}) = 0 \\implies x_{\\text{ip}} = {{x_ip:2}}$. Substituting into $y$ gives $y_{\\text{ip}} = {{y_ip:2}}$.",
+              "answers": [
+                {
+                  "label": "x_ip",
+                  "value": "x_ip",
+                  "unit": "",
+                  "dp": 2
+                },
+                {
+                  "label": "y_ip",
+                  "value": "y_ip",
+                  "unit": "",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CS1P2",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "min": 2,
+              "max": 7,
+              "step": 1
+            },
+            "b": {
+              "min": 1,
+              "max": 6,
+              "step": 1
+            },
+            "c": {
+              "min": 1,
+              "max": 10,
+              "step": 1
+            },
+            "L": {
+              "min": 2,
+              "max": 5,
+              "step": 1
+            }
+          },
+          "calc": {
+            "x2": "2*b/(3*a)",
+            "f_negL": "a*(-L)^3 - b*(-L)^2 + c",
+            "f_0": "c",
+            "f_x2": "a*x2^3 - b*x2^2 + c",
+            "f_posL": "a*L^3 - b*L^2 + c",
+            "f_min": "min(min(f_negL, f_0), min(f_x2, f_posL))",
+            "f_max": "max(max(f_negL, f_0), max(f_x2, f_posL))"
+          },
+          "ensure": [
+            "x2 > 0.05",
+            "x2 < L - 0.1"
+          ],
+          "stem": "Find the absolute extrema of $f(x) = {{a}}x^3 - {{b}}x^2 + {{c}}$ on the closed interval $[-{{L}}, {{L}}]$.",
+          "parts": [
+            {
+              "ask": "Find the nonzero interior critical number $x_2$ inside $(-{{L}}, {{L}})$.",
+              "hint": "Differentiate $f'(x) = 3ax^2 - 2bx = x(3ax - 2b) = 0$.",
+              "work": "$f'(x) = 3({{a}})x^2 - 2({{b}})x = 0 \\implies x_2 = \\frac{2({{b}})}{3({{a}})} = {{x2:3}}$.",
+              "answers": [
+                {
+                  "label": "x_2",
+                  "value": "x2",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the absolute minimum value and absolute maximum value of $f(x)$ on $[-{{L}}, {{L}}]$.",
+              "hint": "Evaluate $f(x)$ at $x = -L, 0, x_2, L$ and compare.",
+              "work": "$f(-{{L}}) = {{f_negL:2}}$, $f(0) = {{f_0:2}}$, $f({{x2:3}}) = {{f_x2:3}}$, $f({{L}}) = {{f_posL:2}}$. Thus $f_{\\min} = {{f_min:2}}$ and $f_{\\max} = {{f_max:2}}$.",
+              "answers": [
+                {
+                  "label": "f_min",
+                  "value": "f_min",
+                  "unit": "",
+                  "dp": 2,
+                  "neg": true
+                },
+                {
+                  "label": "f_max",
+                  "value": "f_max",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CS1P3",
+          "type": "numeric",
+          "vars": {
+            "dVdt": {
+              "min": 0.5,
+              "max": 6.0,
+              "step": 0.5
+            },
+            "V": {
+              "min": 40,
+              "max": 400,
+              "step": 10
+            }
+          },
+          "calc": {
+            "r": "(3*V/(4*pi))^(1/3)",
+            "dSdt": "(2/r)*dVdt"
+          },
+          "ensure": [
+            "r > 1"
+          ],
+          "stem": "A spherical balloon is inflated with air at a constant rate of ${{dVdt:1}}\\text{ ft}^3/\\text{s}$. Consider the instant when its volume reaches $V = {{V}}\\text{ ft}^3$.",
+          "parts": [
+            {
+              "ask": "Find the instantaneous radius $r$ of the balloon in ft.",
+              "hint": "Solve $V = \\frac{4}{3}\\pi r^3$ for $r$.",
+              "work": "$r = \\left(\\frac{3({{V}})}{4\\pi}\\right)^{1/3} = {{r:3}}\\text{ ft}$.",
+              "answers": [
+                {
+                  "label": "r",
+                  "value": "r",
+                  "unit": "ft",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the rate of change of the surface area $dS/dt$ in $\\text{ft}^2/\\text{s}$.",
+              "hint": "Use $\\frac{dS}{dt} = \\frac{2}{r}\\frac{dV}{dt}$.",
+              "work": "$\\frac{dS}{dt} = \\frac{2}{{{r:3}}}({{dVdt:1}}) = {{dSdt:3}}\\text{ ft}^2/\\text{s}$.",
+              "answers": [
+                {
+                  "label": "dS/dt",
+                  "value": "dSdt",
+                  "unit": "ft^2/s",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CS1P4",
+          "type": "numeric",
+          "vars": {
+            "R": {
+              "min": 3,
+              "max": 8,
+              "step": 0.5
+            },
+            "H": {
+              "min": 8,
+              "max": 20,
+              "step": 1
+            },
+            "d_top": {
+              "min": 1,
+              "max": 6,
+              "step": 0.5
+            },
+            "Q_out": {
+              "min": 1,
+              "max": 8,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "h": "H - d_top",
+            "dhdt": "-Q_out / (pi * (R/H)^2 * h^2)"
+          },
+          "ensure": [
+            "h >= 3",
+            "H >= 1.5*R"
+          ],
+          "stem": "Water drains out of an inverted conical funnel of top radius $R = {{R:1}}\\text{ in}$ and total height $H = {{H}}\\text{ in}$ at a constant rate of ${{Q_out:1}}\\text{ in}^3/\\text{s}$. Consider the instant when the water surface is ${{d_top:1}}\\text{ in}$ below the top rim.",
+          "parts": [
+            {
+              "ask": "Find the water depth $h$ measured upward from the bottom vertex in inches.",
+              "hint": "Subtract the empty distance from the total funnel height: $h = H - d_{\\text{top}}$.",
+              "work": "$h = {{H}} - {{d_top:1}} = {{h:1}}\\text{ in}$.",
+              "answers": [
+                {
+                  "label": "h",
+                  "value": "h",
+                  "unit": "in",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the rate of change of the water level $dh/dt$ (include the negative sign for dropping) in $\\text{in/s}$.",
+              "hint": "From $r/h = R/H$, differentiate $V = \\frac{1}{3}\\pi(R/H)^2 h^3$ with $dV/dt = -Q_{\\text{out}}$.",
+              "work": "$\\frac{dh}{dt} = \\frac{-{{Q_out:1}}}{\\pi({{R:1}}/{{H}})^2({{h:1}})^2} = {{dhdt:4}}\\text{ in/s}$.",
+              "answers": [
+                {
+                  "label": "dh/dt",
+                  "value": "dhdt",
+                  "unit": "in/s",
+                  "dp": 4,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CS1P5",
+          "type": "numeric",
+          "vars": {
+            "h0": {
+              "min": 40,
+              "max": 120,
+              "step": 5
+            },
+            "vh": {
+              "min": 2.0,
+              "max": 8.0,
+              "step": 0.5
+            },
+            "v_kmh": {
+              "min": 40,
+              "max": 110,
+              "step": 5
+            },
+            "t": {
+              "min": 1,
+              "max": 5,
+              "step": 1
+            }
+          },
+          "calc": {
+            "vx": "v_kmh*1000/3600",
+            "h": "h0 + vh*t",
+            "x": "vx*t",
+            "s": "sqrt(x^2 + h^2)",
+            "dsdt": "(x*vx + h*vh)/s"
+          },
+          "ensure": [
+            "s > 0"
+          ],
+          "stem": "A helicopter rises vertically at ${{vh:1}}\\text{ m/s}$. When it is ${{h0}}\\text{ m}$ above the ground, a jeep passes directly beneath it at a constant ${{v_kmh}}\\text{ km/h}$ along a straight level road.",
+          "parts": [
+            {
+              "ask": "Find the straight-line distance $s$ between the helicopter and the jeep ${{t}}\\text{ s}$ later, in meters.",
+              "hint": "Convert the jeep speed to $\\text{m/s}$, compute $x = v_x t$ and $h = h_0 + v_h t$, then use $s = \\sqrt{x^2 + h^2}$.",
+              "work": "$v_x = {{v_kmh}}/3.6 = {{vx:3}}\\text{ m/s}$, $x = {{x:3}}\\text{ m}$, $h = {{h0}} + ({{vh:1}})({{t}}) = {{h:2}}\\text{ m}$, so $s = \\sqrt{{{x:3}}^2 + {{h:2}}^2} = {{s:2}}\\text{ m}$.",
+              "answers": [
+                {
+                  "label": "s",
+                  "value": "s",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the rate $ds/dt$ at which the distance between them is changing at $t = {{t}}\\text{ s}$, in $\\text{m/s}$.",
+              "hint": "Differentiate $s^2 = x^2 + h^2$ to get $ds/dt = (x v_x + h v_h)/s$.",
+              "work": "$\\frac{ds}{dt} = \\frac{({{x:3}})({{vx:3}}) + ({{h:2}})({{vh:1}})}{{{s:2}}} = {{dsdt:2}}\\text{ m/s}$.",
+              "answers": [
+                {
+                  "label": "ds/dt",
+                  "value": "dsdt",
+                  "unit": "m/s",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CS1P6",
+          "type": "numeric",
+          "vars": {
+            "D": {
+              "min": 100,
+              "max": 400,
+              "step": 25
+            },
+            "N_revs": {
+              "min": 0.1,
+              "max": 0.7,
+              "step": 0.05
+            },
+            "x": {
+              "min": 50,
+              "max": 300,
+              "step": 25
+            }
+          },
+          "calc": {
+            "omega": "2*pi*N_revs",
+            "sec2": "1 + (x/D)^2",
+            "dxdt": "D*sec2*omega"
+          },
+          "ensure": [
+            "dxdt > 0"
+          ],
+          "stem": "A lighthouse located $D = {{D}}\\text{ ft}$ offshore from a straight shoreline revolves at ${{N_revs:2}}\\text{ rev/s}$.",
+          "parts": [
+            {
+              "ask": "Convert the rotational rate to angular speed $d\\theta/dt$ in $\\text{rad/s}$.",
+              "hint": "Multiply revolutions per second by $2\\pi$.",
+              "work": "$\\frac{d\\theta}{dt} = 2\\pi({{N_revs:2}}) = {{omega:3}}\\text{ rad/s}$.",
+              "answers": [
+                {
+                  "label": "dtheta/dt",
+                  "value": "omega",
+                  "unit": "rad/s",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find how fast the light beam moves along the shore ($dx/dt$) at a point $x = {{x}}\\text{ ft}$ from the nearest shore point, in $\\text{ft/s}$.",
+              "hint": "Differentiate $x = D\\tan\\theta$ to get $dx/dt = D\\sec^2\\theta\\,(d\\theta/dt)$ with $\\sec^2\\theta = 1 + (x/D)^2$.",
+              "work": "$\\sec^2\\theta = 1 + ({{x}}/{{D}})^2 = {{sec2:4}}$, so $\\frac{dx}{dt} = ({{D}})({{sec2:4}})({{omega:3}}) = {{dxdt:2}}\\text{ ft/s}$.",
+              "answers": [
+                {
+                  "label": "dx/dt",
+                  "value": "dxdt",
+                  "unit": "ft/s",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CS1P7",
+          "type": "numeric",
+          "vars": {
+            "V": {
+              "min": 1000,
+              "max": 6000,
+              "step": 250
+            },
+            "k_end": {
+              "pick": [
+                1.5,
+                2,
+                2.5,
+                3
+              ]
+            }
+          },
+          "calc": {
+            "r": "(3*V/(4*pi*(3*k_end - 2)))^(1/3)",
+            "L": "V/(pi*r^2) - (4/3)*r"
+          },
+          "ensure": [
+            "r > 0",
+            "L > 0"
+          ],
+          "stem": "A storage tank of total volume $V = {{V}}\\text{ ft}^3$ consists of a right circular cylindrical body of length $L$ and two hemispherical ends of radius $r$. Fabricating the hemispherical ends costs ${{k_end:1}}$ times as much per square foot as the cylindrical wall.",
+          "parts": [
+            {
+              "ask": "Find the radius $r$ that minimizes total fabrication cost, in ft.",
+              "hint": "Eliminate $L = \\frac{V}{\\pi r^2} - \\frac{4}{3}r$ into $C(r) \\propto 2\\pi r L + k_{\\text{end}}(4\\pi r^2)$ and set $C'(r) = 0$.",
+              "work": "$r^3 = \\frac{3V}{4\\pi(3k_{\\text{end}} - 2)} = \\frac{3({{V}})}{4\\pi(3({{k_end:1}}) - 2)}$, giving $r = {{r:3}}\\text{ ft}$.",
+              "answers": [
+                {
+                  "label": "r",
+                  "value": "r",
+                  "unit": "ft",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the optimal cylindrical body length $L$ in ft.",
+              "hint": "Substitute the optimal $r$ back into $L = \\frac{V}{\\pi r^2} - \\frac{4}{3}r$ (or use $L = 4(k_{\\text{end}} - 1)r$).",
+              "work": "$L = \\frac{{{V}}}{\\pi({{r:3}})^2} - \\frac{4}{3}({{r:3}}) = {{L:2}}\\text{ ft}$.",
+              "answers": [
+                {
+                  "label": "L",
+                  "value": "L",
+                  "unit": "ft",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CS1P8",
+          "type": "numeric",
+          "vars": {
+            "v0": {
+              "min": 20,
+              "max": 40,
+              "step": 5
+            },
+            "Cf0": {
+              "min": 20,
+              "max": 80,
+              "step": 5
+            },
+            "F": {
+              "min": 80,
+              "max": 320,
+              "step": 20
+            }
+          },
+          "calc": {
+            "k": "Cf0/(v0^2)",
+            "v_opt": "sqrt(F/k)",
+            "C_min": "k*v_opt + F/v_opt"
+          },
+          "ensure": [
+            "v_opt >= 20",
+            "v_opt <= 100"
+          ],
+          "stem": "The hourly fuel cost for a locomotive is proportional to the square of its speed $v$ and equals PHP ${{Cf0}}/\\text{h}$ at $v = {{v0}}\\text{ mph}$. Other fixed operating costs are PHP ${{F}}/\\text{h}$ regardless of speed.",
+          "parts": [
+            {
+              "ask": "Find the speed $v$ that minimizes operating cost per mile, in mph.",
+              "hint": "Find $k = C_{f0}/v_0^2$, divide hourly cost $kv^2 + F$ by $v$ to get $C_{\\text{mi}}(v) = kv + F/v$, and set $C_{\\text{mi}}'(v) = 0$.",
+              "work": "$k = {{Cf0}}/{{v0}}^2 = {{k:4}}$. Setting $C_{\\text{mi}}'(v) = k - F/v^2 = 0$ gives $v = \\sqrt{{{F}}/{{k:4}}} = {{v_opt:2}}\\text{ mph}$.",
+              "answers": [
+                {
+                  "label": "v",
+                  "value": "v_opt",
+                  "unit": "mph",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the minimum operating cost per mile in PHP/mi.",
+              "hint": "Substitute $v_{\\text{opt}}$ back into $C_{\\text{mi}}(v) = kv + F/v$.",
+              "work": "$C_{\\min} = ({{k:4}})({{v_opt:2}}) + \\frac{{{F}}}{{{v_opt:2}}} = {{C_min:2}}\\text{ PHP/mi}$.",
+              "answers": [
+                {
+                  "label": "C_min",
+                  "value": "C_min",
+                  "unit": "PHP/mi",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "CS1T1",
+          "type": "recall",
+          "ask": "Critical number and critical point",
+          "reveal": "A critical number is a value $c$ in the domain of $f$ where $f'(c) = 0$ or $f'(c)$ does not exist; $(c, f(c))$ is the critical point. Points outside the domain (such as vertical asymptotes) are excluded."
+        },
+        {
+          "id": "CS1T2",
+          "type": "recall",
+          "ask": "Local (relative) extremum vs. absolute (global) extremum",
+          "reveal": "A local extremum is the highest or lowest value of $f(x)$ on some open interval around $c$; an absolute extremum is the largest or smallest value of $f(x)$ over the entire domain or closed interval."
+        },
+        {
+          "id": "CS1T3",
+          "type": "recall",
+          "ask": "Closed Interval Method",
+          "reveal": "For a continuous function $f$ on $[a, b]$, evaluate $f$ at every interior critical number in $(a, b)$ and at both endpoints $a$ and $b$; the largest result is the absolute maximum and the smallest is the absolute minimum."
+        },
+        {
+          "id": "CS1T4",
+          "type": "recall",
+          "ask": "Monotonicity (strictly increasing and strictly decreasing)",
+          "reveal": "A function is strictly increasing on an open interval $I$ where $f'(x) > 0$, and strictly decreasing on $I$ where $f'(x) < 0$."
+        },
+        {
+          "id": "CS1T5",
+          "type": "recall",
+          "ask": "Concave upward vs. concave downward",
+          "reveal": "A curve is concave upward where $f''(x) > 0$ (the graph lies above its tangent lines) and concave downward where $f''(x) < 0$ (the graph lies below its tangent lines)."
+        },
+        {
+          "id": "CS1T6",
+          "type": "recall",
+          "ask": "Point of inflection",
+          "reveal": "A point $(c, f(c))$ on a continuous curve where concavity changes sign (from concave up to concave down, or vice versa), occurring only where $f''(c) = 0$ or $f''(c)$ does not exist and $f''$ reverses sign."
+        },
+        {
+          "id": "CS1T7",
+          "type": "recall",
+          "ask": "Vertical, horizontal, and slant (oblique) asymptotes",
+          "reveal": "Lines approached by a curve: vertical $x = a$ where $f(x) \\to \\pm\\infty$, horizontal $y = L$ where $f(x) \\to L$ as $x \\to \\pm\\infty$, and slant $y = mx + b$ for rational functions when numerator degree exceeds denominator degree by $1$."
+        },
+        {
+          "id": "CS1T8",
+          "type": "recall",
+          "ask": "Related rates (time-rates)",
+          "reveal": "Coupled instantaneous rates of change ($dx/dt, dy/dt, \\dots$) obtained by differentiating a geometric or physical constraint equation implicitly with respect to time $t$ via the chain rule."
+        },
+        {
+          "id": "CS1T9",
+          "type": "recall",
+          "ask": "Objective function and constraint equation",
+          "reveal": "In optimization, the objective function $Q$ is the quantity to maximize or minimize, while the constraint equation links the variables so $Q$ can be reduced to a single independent variable."
+        },
+        {
+          "id": "CS1T10",
+          "type": "recall",
+          "ask": "Elimination by comparison (implicit optimization)",
+          "reveal": "An optimization method that differentiates both the objective ($dQ/dx = 0$) and the constraint implicitly with respect to $x$, equates the resulting expressions for $dy/dx$, and avoids introducing square roots."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "CS1C1",
+          "type": "recall",
+          "ask": "Why is $x = 0$ NOT a critical number of $y = x + 1/x$, even though $y' = 1 - 1/x^2$ is undefined at $x = 0$?",
+          "reveal": "A critical number must lie in the domain of $f$. Because $y = x + 1/x$ has a vertical asymptote at $x = 0$ and $f(0)$ is undefined, $0$ is not a critical number (though it still divides the sign chart)."
+        },
+        {
+          "id": "CS1C2",
+          "type": "recall",
+          "ask": "If $f'(c) = 0$ and $f''(c) = 0$, can you conclude that $(c, f(c))$ is a point of inflection?",
+          "reveal": "No. $f''(c) = 0$ makes the Second Derivative Test inconclusive and does not guarantee a concavity reversal. For example, $f(x) = x^4$ has $f'(0) = f''(0) = 0$, yet $(0, 0)$ is a local minimum because $f''(x) = 12x^2 > 0$ on both sides."
+        },
+        {
+          "id": "CS1C3",
+          "type": "recall",
+          "ask": "Can a graph cross a vertical asymptote? Can it cross a horizontal or slant asymptote?",
+          "reveal": "A graph can never cross a vertical asymptote because $x = a$ is outside its domain. It can cross a horizontal or slant asymptote at finite $x$ (for example, $y = \\sin(x)/x$ crosses $y = 0$ infinitely often)."
+        },
+        {
+          "id": "CS1C4",
+          "type": "recall",
+          "ask": "Why is substituting a snapshot length (such as $x = 6\\text{ m}$ for a sliding ladder) before differentiating wrong in related rates?",
+          "reveal": "Substituting a time-varying quantity before taking $d/dt$ freezes it as a constant and forces its derivative to zero. Only true geometric constants (like ladder length $L$) may be substituted early."
+        },
+        {
+          "id": "CS1C5",
+          "type": "recall",
+          "ask": "In the lamp-post shadow problem, how does shadow lengthening rate differ from shadow-tip speed, and do they depend on the walker's current distance $x$?",
+          "reveal": "Shadow lengthening rate is $ds/dt = \\frac{h}{H - h}\\frac{dx}{dt}$, while shadow-tip speed relative to the lamp post is $dx/dt + ds/dt$. For constant walking speed $dx/dt$, neither rate depends on the current distance $x$."
+        },
+        {
+          "id": "CS1C6",
+          "type": "recall",
+          "ask": "When water drains from an $8\\text{ in}$ deep inverted conical funnel and the surface is $2\\text{ in}$ from the top rim, what value of $h$ enters $dV/dt = \\pi(R/H)^2 h^2 (dh/dt)$?",
+          "reveal": "Use $h = 8 - 2 = 6\\text{ in}$, because $h$ in the cone volume formula $V = \\frac{1}{3}\\pi r^2 h$ is measured upward from the bottom vertex, not downward from the top rim."
+        },
+        {
+          "id": "CS1C7",
+          "type": "recall",
+          "ask": "In the circular-lake problem (row at $3\\text{ mph}$, jog at $6\\text{ mph}$), why does setting $T'(\\theta) = 0$ fail to give the shortest travel time?",
+          "reveal": "Solving $T'(\\theta) = 0$ yields $\\theta = 30^\\circ$, where $T''(30^\\circ) < 0$, which is a local maximum of travel time rather than a minimum. Checking the endpoints $\\theta \\in [0, 90^\\circ]$ shows $\\theta = 90^\\circ$ (jogging the whole shore) gives the minimum time."
+        },
+        {
+          "id": "CS1C8",
+          "type": "recall",
+          "ask": "How does maximizing beam flexural strength differ from maximizing beam stiffness when cutting a rectangular beam from a circular log of diameter $D$?",
+          "reveal": "Strength is proportional to $bd^2$ (giving $d = \\sqrt{2}\\,b$), whereas stiffness is proportional to $bd^3$ (giving $d = \\sqrt{3}\\,b$). Weighting depth to the third power favors a taller, narrower cross-section."
+        }
+      ]
+    }
+  ]
+}

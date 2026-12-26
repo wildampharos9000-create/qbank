@@ -1,0 +1,742 @@
+{
+  "id": "calc1-differential-geometry-of-plane",
+  "title": "Differential Geometry of Plane Curves and Foundational Theorems",
+  "lesson": "Differential Geometry of Plane Curves and Foundational Theorems",
+  "subject": "Calculus 1",
+  "reviewer": "Differential Geometry of Plane Curves and Foundational Theorems - Reviewer",
+  "solvingGuide": "## Spot it\n- Tangent/normal line equations, tangency constant $C$, or tangents from an external point.\n- Subtangent $S_T$, subnormal $S_N$, segment lengths $L_T, L_N$, angle of intersection $\\phi$, or orthogonal curves.\n- Curvature $\\kappa$, radius of curvature $R$, center of curvature $(a, b)$, osculating circle, evolutes, or envelopes.\n- Verify Rolle's Theorem, Lagrange's MVT, or Cauchy's MVT and find $c \\in (a, b)$.\n\n## 3-Minute Steps\n1. **Tangents/normals:** plug $(x_1, y_1)$ into the curve first to verify it lies on the curve; differentiate (explicitly or implicitly) for $m_t$, then use $y - y_1 = m_t(x - x_1)$ or $m_n = -1/m_t$. For external points, solve $(f(a) - y_0)/(a - x_0) = f'(a)$.\n2. **Subtangent/subnormal & angles:** compute $S_T = |y_1/m_t|$ and $S_N = |m_t y_1|$. For two curves, solve simultaneously for $(x_0, y_0)$, evaluate $m_1, m_2$, and use $\\tan\\phi = |(m_1 - m_2)/(1 + m_1 m_2)|$ (or $m_1 m_2 = -1$ for orthogonal).\n3. **Curvature & center:** compute $y'$ and $y''$ numerically at $(x_1, y_1)$, then $R = [1 + (y')^2]^{3/2}/|y''|$. For center $(a, b)$, keep the actual sign of $y''$.\n4. **Foundational theorems:** check continuity on $[a, b]$ and differentiability on $(a, b)$ (watch for corners, cusps, or asymptotes), solve for $c$, and keep only roots strictly inside $(a, b)$.\n\n## Traps\n- Treating an external point as a point of tangency without checking the curve equation.\n- Swapping subtangent ($|y_1/m_t|$) and subnormal ($|m_t y_1|$), or leaving the calculator in radian mode for degree answers.\n- Using exponent $1/2$ instead of $3/2$ in $R$, or putting absolute value bars on $y''$ in center-of-curvature formulas $(a, b)$.\n- Keeping a Rolle/MVT root $c$ outside $(a, b)$ or applying the theorems across a discontinuity or corner.\n\n## Sanity check\n- Plug $(x_1, y_1)$ into your line equation to confirm it equals $0$, and check $m_t m_n = -1$.\n- Check $S_T \\cdot S_N = y_1^2$, $0^\\circ \\le \\phi \\le 90^\\circ$, $\\sqrt{(x_1 - a)^2 + (y_1 - b)^2} = R$, and $a < c < b$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "DG1F1",
+          "type": "recall",
+          "ask": "Equations of the tangent line and normal line to a curve at $P_1(x_1, y_1)$ with slope $m_t \\neq 0$",
+          "reveal": "Tangent: $$y - y_1 = m_t(x - x_1)$$ Normal: $$y - y_1 = -\\frac{1}{m_t}(x - x_1)$$ If $m_t = 0$, the tangent is $y = y_1$ and the normal is $x = x_1$."
+        },
+        {
+          "id": "DG1F2",
+          "type": "recall",
+          "ask": "Conditions for two curves $f_1(x)$ and $f_2(x)$ to be tangent at $x_0$, and the condition for a tangent from an external point $P_0(x_0, y_0)$",
+          "reveal": "Two curves tangent at $x_0$: $$f_1(x_0) = f_2(x_0) \\quad \\text{and} \\quad f_1'(x_0) = f_2'(x_0)$$ External-point tangent to $y = f(x)$ at contact point $(a, f(a))$: $$\\frac{f(a) - y_0}{a - x_0} = f'(a)$$"
+        },
+        {
+          "id": "DG1F3",
+          "type": "recall",
+          "ask": "Lengths of the subtangent $S_T$ and subnormal $S_N$, and the altitude identity connecting them",
+          "reveal": "$$S_T = \\left|\\frac{y_1}{m_t}\\right|, \\qquad S_N = |m_t y_1|, \\qquad S_T \\cdot S_N = y_1^2$$"
+        },
+        {
+          "id": "DG1F4",
+          "type": "recall",
+          "ask": "Lengths of the tangent segment $L_T$ and normal segment $L_N$ at $P_1(x_1, y_1)$",
+          "reveal": "$$L_T = \\sqrt{S_T^2 + y_1^2} = \\left|\\frac{y_1}{m_t}\\right|\\sqrt{1 + m_t^2}, \\qquad L_N = \\sqrt{S_N^2 + y_1^2} = |y_1|\\sqrt{1 + m_t^2}$$"
+        },
+        {
+          "id": "DG1F5",
+          "type": "recall",
+          "ask": "Polar subtangent and polar subnormal for a polar curve $r = f(\\theta)$",
+          "reveal": "Polar subtangent: $$\\frac{r^2}{dr/d\\theta}$$ Polar subnormal: $$\\frac{dr}{d\\theta}$$"
+        },
+        {
+          "id": "DG1F6",
+          "type": "recall",
+          "ask": "Acute angle of intersection $\\phi$ between two curves with slopes $m_1$ and $m_2$, plus the orthogonality condition",
+          "reveal": "$$\\tan\\phi = \\left|\\frac{m_1 - m_2}{1 + m_1 m_2}\\right| \\quad (0^\\circ \\le \\phi \\le 90^\\circ)$$ Orthogonal curves: $m_1 m_2 = -1$ (or one horizontal and one vertical tangent)."
+        },
+        {
+          "id": "DG1F7",
+          "type": "recall",
+          "ask": "Intrinsic definition of curvature $\\kappa$, Cartesian formula for $y = f(x)$, and radius of curvature $R$",
+          "reveal": "$$\\kappa = \\left|\\frac{d\\phi}{ds}\\right| = \\frac{|y''|}{\\left[1 + (y')^2\\right]^{3/2}}, \\qquad R = \\frac{1}{\\kappa} = \\frac{\\left[1 + (y')^2\\right]^{3/2}}{|y''|}$$"
+        },
+        {
+          "id": "DG1F8",
+          "type": "recall",
+          "ask": "Curvature $\\kappa$ and radius of curvature $R$ for a parametric curve $x(t), y(t)$",
+          "reveal": "$$\\kappa = \\frac{|\\dot{x}\\ddot{y} - \\dot{y}\\ddot{x}|}{\\left[(\\dot{x})^2 + (\\dot{y})^2\\right]^{3/2}}, \\qquad R = \\frac{\\left[(\\dot{x})^2 + (\\dot{y})^2\\right]^{3/2}}{|\\dot{x}\\ddot{y} - \\dot{y}\\ddot{x}|}$$"
+        },
+        {
+          "id": "DG1F9",
+          "type": "recall",
+          "ask": "Curvature $\\kappa$ and radius of curvature $R$ for a polar curve $r = f(\\theta)$",
+          "reveal": "$$\\kappa = \\frac{\\left|r^2 + 2(r')^2 - r r''\\right|}{\\left[r^2 + (r')^2\\right]^{3/2}}, \\qquad R = \\frac{\\left[r^2 + (r')^2\\right]^{3/2}}{\\left|r^2 + 2(r')^2 - r r''\\right|}$$"
+        },
+        {
+          "id": "DG1F10",
+          "type": "recall",
+          "ask": "Coordinates $(a, b)$ of the center of curvature and equation of the circle of curvature",
+          "reveal": "$$a = x - \\frac{y'\\left[1 + (y')^2\\right]}{y''}, \\qquad b = y + \\frac{1 + (y')^2}{y''}$$ Circle of curvature: $(X - a)^2 + (Y - b)^2 = R^2$."
+        },
+        {
+          "id": "DG1F11",
+          "type": "recall",
+          "ask": "Algebraic equations for the envelope of a one-parameter family $F(x, y, c) = 0$ and the arc length property of an evolute",
+          "reveal": "Envelope: eliminate $c$ from $$F(x, y, c) = 0 \\quad \\text{and} \\quad \\frac{\\partial F}{\\partial c}(x, y, c) = 0$$ Evolute arc length along monotonic $R$: $\\Delta s_E = |R_2 - R_1|$."
+        },
+        {
+          "id": "DG1F12",
+          "type": "recall",
+          "ask": "Conclusion equations of Rolle's Theorem, Lagrange's MVT, and Cauchy's Generalized MVT on $[a, b]$",
+          "reveal": "Rolle ($f(a)=f(b)$): $f'(c) = 0$. Lagrange MVT: $$f'(c) = \\frac{f(b) - f(a)}{b - a}$$ Cauchy MVT ($g' \\neq 0$): $$\\frac{f'(c)}{g'(c)} = \\frac{f(b) - f(a)}{g(b) - g(a)}$$ for some $c \\in (a, b)$."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "DG1P1",
+          "type": "numeric",
+          "vars": {
+            "A": {
+              "pick": [
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ]
+            },
+            "x1": {
+              "min": 1,
+              "max": 4,
+              "step": 1
+            },
+            "y1": {
+              "pick": [
+                -4,
+                -3,
+                -2,
+                -1,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          },
+          "calc": {
+            "B": "A*x1 - y1^2",
+            "mt": "A/(2*y1)",
+            "mn": "-1/mt",
+            "bt": "y1 - mt*x1",
+            "bn": "y1 - mn*x1"
+          },
+          "ensure": [
+            "B > 0",
+            "abs(mt) > 0.1"
+          ],
+          "stem": "Consider the implicit parabola $y^2 = {{A}}x - {{B}}$ at the point $P_1({{x1}}, {{y1}})$ on the curve.",
+          "parts": [
+            {
+              "ask": "Find the slope of the tangent line $m_t$ and the slope of the normal line $m_n$ at $P_1$.",
+              "hint": "Differentiate implicitly: $2y\\,y' = A \\implies m_t = A/(2y_1)$ and $m_n = -1/m_t$.",
+              "work": "$m_t = \\dfrac{{{A}}}{2({{y1}})} = {{mt:3}}$, and $m_n = -\\dfrac{1}{{{mt:3}}} = {{mn:3}}$.",
+              "answers": [
+                {
+                  "label": "m_t",
+                  "value": "mt",
+                  "unit": "",
+                  "dp": 3,
+                  "neg": true
+                },
+                {
+                  "label": "m_n",
+                  "value": "mn",
+                  "unit": "",
+                  "dp": 3,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the $y$-intercept $b_t$ of the tangent line and the $y$-intercept $b_n$ of the normal line.",
+              "hint": "From $y - y_1 = m(x - x_1)$, the $y$-intercept is $b = y_1 - m x_1$.",
+              "work": "$b_t = {{y1}} - ({{mt:3}})({{x1}}) = {{bt:3}}$; $b_n = {{y1}} - ({{mn:3}})({{x1}}) = {{bn:3}}$.",
+              "answers": [
+                {
+                  "label": "b_t",
+                  "value": "bt",
+                  "unit": "",
+                  "dp": 3,
+                  "neg": true
+                },
+                {
+                  "label": "b_n",
+                  "value": "bn",
+                  "unit": "",
+                  "dp": 3,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DG1P2",
+          "type": "numeric",
+          "vars": {
+            "m": {
+              "min": 2,
+              "max": 14,
+              "step": 2
+            },
+            "b": {
+              "min": 1,
+              "max": 12,
+              "step": 1
+            },
+            "k": {
+              "pick": [
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          },
+          "calc": {
+            "xc": "m/(2*k)",
+            "yc": "m*xc + b",
+            "C": "yc - k*xc^2"
+          },
+          "ensure": [
+            "xc > 0",
+            "C > 0"
+          ],
+          "stem": "The line $y_1 = {{m}}x + {{b}}$ is tangent to the parabola $y_2 = {{k}}x^2 + C$.",
+          "parts": [
+            {
+              "ask": "Find the $x$-coordinate $x_c$ of the point of tangency.",
+              "hint": "Equate derivatives: $y_1' = y_2' \\implies m = 2kx_c$.",
+              "work": "$2({{k}})x_c = {{m}} \\implies x_c = \\dfrac{{{m}}}{2({{k}})} = {{xc:3}}$.",
+              "answers": [
+                {
+                  "label": "x_c",
+                  "value": "xc",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the constant $C$.",
+              "hint": "Evaluate $y_1(x_c)$ and solve $y_1(x_c) = k x_c^2 + C$.",
+              "work": "$y_c = {{m}}({{xc:3}}) + {{b}} = {{yc:3}}$, so $C = {{yc:3}} - {{k}}({{xc:3}})^2 = {{C:3}}$.",
+              "answers": [
+                {
+                  "label": "C",
+                  "value": "C",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DG1P3",
+          "type": "numeric",
+          "vars": {
+            "k": {
+              "pick": [
+                2,
+                3,
+                4,
+                5,
+                6,
+                8
+              ]
+            },
+            "x1": {
+              "min": 2,
+              "max": 12,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "y1": "x1^2/k",
+            "m1": "2*x1/k",
+            "ST": "abs(y1/m1)",
+            "SN": "abs(m1*y1)",
+            "LT": "sqrt(ST^2 + y1^2)",
+            "LN": "sqrt(SN^2 + y1^2)"
+          },
+          "ensure": [
+            "y1 >= 1",
+            "y1 <= 36",
+            "SN <= 150"
+          ],
+          "stem": "For the parabola $y = \\dfrac{x^2}{{{k}}}$ at the point $P({{x1}}, {{y1:3}})$:",
+          "parts": [
+            {
+              "ask": "Find the length of the subtangent $S_T$ and the length of the subnormal $S_N$.",
+              "hint": "$m_1 = 2x_1/k$, $S_T = |y_1/m_1|$, and $S_N = |m_1 y_1|$.",
+              "work": "$m_1 = \\dfrac{2({{x1}})}{{{k}}} = {{m1:3}}$. $S_T = \\dfrac{{{y1:3}}}{{{m1:3}}} = {{ST:3}}$, $S_N = ({{m1:3}})({{y1:3}}) = {{SN:3}}$.",
+              "answers": [
+                {
+                  "label": "S_T",
+                  "value": "ST",
+                  "unit": "",
+                  "dp": 3
+                },
+                {
+                  "label": "S_N",
+                  "value": "SN",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the length of the tangent segment $L_T$ and the normal segment $L_N$.",
+              "hint": "$L_T = \\sqrt{S_T^2 + y_1^2}$ and $L_N = \\sqrt{S_N^2 + y_1^2}$.",
+              "work": "$L_T = \\sqrt{{{ST:3}}^2 + {{y1:3}}^2} = {{LT:3}}$; $L_N = \\sqrt{{{SN:3}}^2 + {{y1:3}}^2} = {{LN:3}}$.",
+              "answers": [
+                {
+                  "label": "L_T",
+                  "value": "LT",
+                  "unit": "",
+                  "dp": 3
+                },
+                {
+                  "label": "L_N",
+                  "value": "LN",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DG1P4",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "pick": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            "b": {
+              "pick": [
+                1,
+                2,
+                3,
+                4,
+                6,
+                8,
+                9
+              ]
+            }
+          },
+          "calc": {
+            "x0": "(b/(a^2))^(1/3)",
+            "y0": "a*x0^2",
+            "m1": "2*a*x0",
+            "m2": "b/(2*y0)",
+            "tanphi": "abs((m1 - m2)/(1 + m1*m2))",
+            "phi": "atan(tanphi)*180/pi"
+          },
+          "ensure": [
+            "x0 > 0.2",
+            "phi > 5",
+            "phi < 85"
+          ],
+          "stem": "The curves $C_1: y = {{a}}x^2$ and $C_2: y^2 = {{b}}x$ intersect in the first quadrant at $P(x_0, y_0)$ (away from the origin).",
+          "parts": [
+            {
+              "ask": "Find the tangent slopes $m_1$ (for $C_1$) and $m_2$ (for $C_2$) at the first-quadrant intersection.",
+              "hint": "Solve $a^2 x_0^4 = b x_0$ for $x_0 = (b/a^2)^{1/3}$, then $m_1 = 2a x_0$ and $m_2 = b/(2y_0)$.",
+              "work": "$x_0 = ({{b}}/{{a}}^2)^{1/3} = {{x0:3}}$, $y_0 = {{y0:3}}$. Thus $m_1 = {{m1:3}}$ and $m_2 = {{m2:3}}$.",
+              "answers": [
+                {
+                  "label": "m_1",
+                  "value": "m1",
+                  "unit": "",
+                  "dp": 3
+                },
+                {
+                  "label": "m_2",
+                  "value": "m2",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the acute angle of intersection $\\phi$ in degrees.",
+              "hint": "$\\phi = \\arctan\\left|\\dfrac{m_1 - m_2}{1 + m_1 m_2}\\right|$ in degrees.",
+              "work": "$\\tan\\phi = \\left|\\dfrac{{{m1:3}} - {{m2:3}}}{1 + ({{m1:3}})({{m2:3}})}\\right| = {{tanphi:4}} \\implies \\phi = {{phi:2}}^\\circ$.",
+              "answers": [
+                {
+                  "label": "\\phi",
+                  "value": "phi",
+                  "unit": "deg",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DG1P5",
+          "type": "numeric",
+          "vars": {
+            "p": {
+              "pick": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            },
+            "t": {
+              "min": 1.0,
+              "max": 3.5,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "k4p": "4*p",
+            "x1": "p*t^2",
+            "y1": "2*p*t",
+            "yp": "2*p/y1",
+            "ypp": "-(yp^2)/y1",
+            "R": "(1 + yp^2)^(3/2)/abs(ypp)",
+            "a": "x1 - yp*(1 + yp^2)/ypp",
+            "b": "y1 + (1 + yp^2)/ypp"
+          },
+          "ensure": [
+            "R > 1",
+            "R < 500"
+          ],
+          "stem": "Consider the parabola $y^2 = {{k4p}}x$ at the first-quadrant point $P({{x1:2}}, {{y1:2}})$.",
+          "parts": [
+            {
+              "ask": "Find the radius of curvature $R$ at $P$.",
+              "hint": "$y' = 2p/y_1$, $y'' = -(y')^2/y_1$, and $R = [1 + (y')^2]^{3/2}/|y''|$.",
+              "work": "$y' = {{yp:3}}$, $y'' = {{ypp:4}}$, so $R = \\dfrac{(1 + {{yp:3}}^2)^{3/2}}{|{{ypp:4}}|} = {{R:3}}$.",
+              "answers": [
+                {
+                  "label": "R",
+                  "value": "R",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the coordinates $(a, b)$ of the center of curvature at $P$.",
+              "hint": "Keep the sign of $y''$: $a = x_1 - y'[1 + (y')^2]/y''$ and $b = y_1 + [1 + (y')^2]/y''$.",
+              "work": "$a = {{x1:2}} - \\dfrac{{{yp:3}}(1 + {{yp:3}}^2)}{{{ypp:4}}} = {{a:3}}$; $b = {{y1:2}} + \\dfrac{1 + {{yp:3}}^2}{{{ypp:4}}} = {{b:3}}$.",
+              "answers": [
+                {
+                  "label": "a",
+                  "value": "a",
+                  "unit": "",
+                  "dp": 3
+                },
+                {
+                  "label": "b",
+                  "value": "b",
+                  "unit": "",
+                  "dp": 3,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DG1P6",
+          "type": "numeric",
+          "vars": {
+            "A": {
+              "min": 2,
+              "max": 10,
+              "step": 1
+            },
+            "th": {
+              "pick": [
+                0,
+                30,
+                45,
+                60,
+                90,
+                120
+              ]
+            }
+          },
+          "calc": {
+            "r": "A*(1 + cosd(th))",
+            "rp": "-A*sind(th)",
+            "rpp": "-A*cosd(th)",
+            "num": "abs(r^2 + 2*rp^2 - r*rpp)",
+            "den": "(r^2 + rp^2)^(3/2)",
+            "kappa": "num/den",
+            "R": "den/num"
+          },
+          "ensure": [
+            "r > 0.5",
+            "num > 0.1"
+          ],
+          "stem": "Consider the polar cardioid $r = {{A}}(1 + \\cos\\theta)$ evaluated at $\\theta = {{th}}^\\circ$.",
+          "parts": [
+            {
+              "ask": "Find the curvature $\\kappa$ and radius of curvature $R$ at $\\theta = {{th}}^\\circ$.",
+              "hint": "Use $r' = -A\\sin\\theta$, $r'' = -A\\cos\\theta$, and $\\kappa = |r^2 + 2(r')^2 - r r''|/[r^2 + (r')^2]^{3/2}$.",
+              "work": "$r = {{r:3}}$, $r' = {{rp:3}}$, $r'' = {{rpp:3}}$. $\\kappa = {{num:3}}/{{den:3}} = {{kappa:4}}$, so $R = 1/\\kappa = {{R:3}}$.",
+              "answers": [
+                {
+                  "label": "\\kappa",
+                  "value": "kappa",
+                  "unit": "",
+                  "dp": 4
+                },
+                {
+                  "label": "R",
+                  "value": "R",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DG1P7",
+          "type": "numeric",
+          "vars": {
+            "k": {
+              "min": 1,
+              "max": 6,
+              "step": 1
+            },
+            "a": {
+              "min": 1,
+              "max": 9,
+              "step": 1
+            },
+            "b": {
+              "min": 3,
+              "max": 25,
+              "step": 1
+            }
+          },
+          "calc": {
+            "msec": "k/(sqrt(b) + sqrt(a))",
+            "c": "((sqrt(a) + sqrt(b))/2)^2"
+          },
+          "ensure": [
+            "b >= a + 2",
+            "c > a",
+            "c < b"
+          ],
+          "stem": "Apply Lagrange's Mean Value Theorem to $f(x) = {{k}}\\sqrt{x}$ on the closed interval $[{{a}}, {{b}}]$.",
+          "parts": [
+            {
+              "ask": "Find the secant slope $m_{\\text{sec}} = \\dfrac{f(b) - f(a)}{b - a}$.",
+              "hint": "Evaluate $f(b) = k\\sqrt{b}$ and $f(a) = k\\sqrt{a}$ and divide their difference by $b - a$.",
+              "work": "$m_{\\text{sec}} = \\dfrac{{{k}}(\\sqrt{{{b}}} - \\sqrt{{{a}}})}{{{b}} - {{a}}} = {{msec:4}}$.",
+              "answers": [
+                {
+                  "label": "m_{\\text{sec}}",
+                  "value": "msec",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find the value $c \\in ({{a}}, {{b}})$ guaranteed by the Mean Value Theorem.",
+              "hint": "Set $f'(c) = \\dfrac{k}{2\\sqrt{c}} = m_{\\text{sec}}$ and solve for $c$.",
+              "work": "$\\dfrac{{{k}}}{2\\sqrt{c}} = {{msec:4}} \\implies c = \\left(\\dfrac{\\sqrt{{{a}}} + \\sqrt{{{b}}}}{2}\\right)^2 = {{c:3}}$.",
+              "answers": [
+                {
+                  "label": "c",
+                  "value": "c",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DG1P8",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "min": 1,
+              "max": 5,
+              "step": 1
+            },
+            "b": {
+              "min": 2,
+              "max": 9,
+              "step": 1
+            }
+          },
+          "calc": {
+            "ratio": "(b + a)/(b^2 + a*b + a^2)",
+            "c": "2/(3*ratio)"
+          },
+          "ensure": [
+            "b > a",
+            "c > a",
+            "c < b"
+          ],
+          "stem": "Apply Cauchy's Generalized Mean Value Theorem to $f(x) = x^2$ and $g(x) = x^3$ on the interval $[{{a}}, {{b}}]$.",
+          "parts": [
+            {
+              "ask": "Find the secant ratio $\\dfrac{f(b) - f(a)}{g(b) - g(a)}$ and the shared point $c \\in ({{a}}, {{b}})$.",
+              "hint": "Set $\\dfrac{f'(c)}{g'(c)} = \\dfrac{2c}{3c^2} = \\dfrac{2}{3c} = \\dfrac{b^2 - a^2}{b^3 - a^3}$.",
+              "work": "Ratio $= \\dfrac{{{b}}^2 - {{a}}^2}{{{b}}^3 - {{a}}^3} = {{ratio:4}}$. Solving $\\dfrac{2}{3c} = {{ratio:4}}$ gives $c = {{c:3}}$.",
+              "answers": [
+                {
+                  "label": "\\text{ratio}",
+                  "value": "ratio",
+                  "unit": "",
+                  "dp": 4
+                },
+                {
+                  "label": "c",
+                  "value": "c",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "DG1T1",
+          "type": "recall",
+          "ask": "Tangent line vs. normal line at a point $P_1(x_1, y_1)$ on a smooth curve",
+          "reveal": "The tangent line passes through $P_1$ with slope $m_t = dy/dx$; the normal line passes through $P_1$ perpendicular to the tangent line, with slope $m_n = -1/m_t$."
+        },
+        {
+          "id": "DG1T2",
+          "type": "recall",
+          "ask": "Subtangent ($S_T$)",
+          "reveal": "The projection onto the $x$-axis of the tangent segment $TP$ between the $x$-intercept $T$ of the tangent line and the point of tangency $P(x_1, y_1)$."
+        },
+        {
+          "id": "DG1T3",
+          "type": "recall",
+          "ask": "Subnormal ($S_N$)",
+          "reveal": "The projection onto the $x$-axis of the normal segment $PN$ between $P(x_1, y_1)$ and the $x$-intercept $N$ of the normal line."
+        },
+        {
+          "id": "DG1T4",
+          "type": "recall",
+          "ask": "Angle of intersection ($\\phi$) between two plane curves",
+          "reveal": "The acute angle ($0^\\circ \\le \\phi \\le 90^\\circ$) between their tangent lines at a common point of intersection."
+        },
+        {
+          "id": "DG1T5",
+          "type": "recall",
+          "ask": "Orthogonal curves",
+          "reveal": "Two curves that intersect at $90^\\circ$, satisfying $m_1 m_2 = -1$ (or one having a horizontal tangent and the other a vertical tangent at the intersection)."
+        },
+        {
+          "id": "DG1T6",
+          "type": "recall",
+          "ask": "Curvature ($\\kappa$)",
+          "reveal": "The magnitude $|d\\phi/ds|$ of the rate at which the tangent inclination angle $\\phi$ turns per unit arc length $s$ (units: $\\text{m}^{-1}$ or $\\text{rad/m}$)."
+        },
+        {
+          "id": "DG1T7",
+          "type": "recall",
+          "ask": "Radius of curvature ($R$)",
+          "reveal": "The reciprocal $1/\\kappa$ of nonzero curvature (units of length). For a straight line, $\\kappa = 0$ and $R = \\infty$; for a circle of radius $r$, $R = r$."
+        },
+        {
+          "id": "DG1T8",
+          "type": "recall",
+          "ask": "Center of curvature $C(a, b)$ and osculating circle",
+          "reveal": "The point located distance $R$ from $P$ along the inward normal toward the concave side, and the circle centered at $C$ with radius $R$ that matches $y, y', y''$ at $P$."
+        },
+        {
+          "id": "DG1T9",
+          "type": "recall",
+          "ask": "Evolute and involute",
+          "reveal": "The evolute is the locus of all centers of curvature of a curve $C$ (and the envelope of its normals). If $E$ is the evolute of $C$, then $C$ is an involute of $E$, traced by the end of a taut string unwinding from $E$."
+        },
+        {
+          "id": "DG1T10",
+          "type": "recall",
+          "ask": "Envelope of a one-parameter family of curves (and caustic)",
+          "reveal": "A curve tangent to every member of the family $F(x, y, c) = 0$. In optics, the envelope of reflected or refracted light rays is called a caustic."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "DG1C1",
+          "type": "recall",
+          "ask": "Why must you plug the given point $(x_1, y_1)$ into the curve equation before differentiating in a tangent-line problem?",
+          "reveal": "To check whether $(x_1, y_1)$ actually lies on the curve. If it does not, it is an external point, so $f'(x_1)$ is wrong and you must solve $(f(a) - y_1)/(a - x_1) = f'(a)$ for the contact point $(a, f(a))$."
+        },
+        {
+          "id": "DG1C2",
+          "type": "recall",
+          "ask": "Two curves meet at a point where $C_1$ has slope $m_1 = 0$ and $C_2$ has a vertical tangent. What is their angle of intersection?",
+          "reveal": "$90^\\circ$ (they are orthogonal). A horizontal line and a vertical line are perpendicular directly by geometry; do not plug $m_2 = \\infty$ into the tangent formula."
+        },
+        {
+          "id": "DG1C3",
+          "type": "recall",
+          "ask": "What happens to curvature $\\kappa$, radius of curvature $R$, and the osculating circle at an inflection point where $y'' = 0$?",
+          "reveal": "$\\kappa = 0$ and $R \\to \\infty$. The curve is instantaneously flat and the center-of-curvature formulas divide by $y'' = 0$, so no finite osculating circle exists there."
+        },
+        {
+          "id": "DG1C4",
+          "type": "recall",
+          "ask": "Why do the center-of-curvature formulas $(a, b)$ omit absolute value bars on $y''$, unlike the formula for $R$?",
+          "reveal": "Keeping the sign of $y''$ automatically directs the center of curvature along the inward normal toward the concave side (above the curve when $y'' > 0$, below when $y'' < 0$)."
+        },
+        {
+          "id": "DG1C5",
+          "type": "recall",
+          "ask": "Name the classic evolutes of a parabola, an ellipse, a cycloid, and a circle.",
+          "reveal": "Parabola: semicubical parabola; ellipse: four-cusped astroid; cycloid: a congruent shifted cycloid; circle: a single point (its center)."
+        },
+        {
+          "id": "DG1C6",
+          "type": "recall",
+          "ask": "What are the two hypotheses of the Extreme Value Theorem (EVT), and what happens if either fails?",
+          "reveal": "$f$ must be continuous on a closed, bounded interval $[a, b]$. On an open interval $(a, b)$ or with a discontinuity, the function can approach bounds without ever attaining a global maximum or minimum."
+        },
+        {
+          "id": "DG1C7",
+          "type": "recall",
+          "ask": "Does Fermat's Theorem guarantee that $f'(c) = 0$ implies a local extremum, or that every local extremum has $f'(c) = 0$?",
+          "reveal": "Neither. $f'(c) = 0$ can occur at an inflection point ($f(x) = x^3$ at $x = 0$), and local extrema can occur where $f'(c)$ does not exist ($|x|$ at $x = 0$) or at interval endpoints."
+        },
+        {
+          "id": "DG1C8",
+          "type": "recall",
+          "ask": "Why does $f(x) = |x - 2|$ on $[0, 4]$ fail Rolle's Theorem despite $f(0) = f(4) = 2$, and why is Cauchy's MVT stronger than applying Lagrange's MVT twice?",
+          "reveal": "$|x - 2|$ is not differentiable at the corner $x = 2 \\in (0, 4)$, so $f'(c) = 0$ never occurs. Cauchy's MVT guarantees a single shared point $c \\in (a, b)$ for $f'(c)/g'(c)$, whereas applying Lagrange's MVT separately yields two different points $c_1 \\neq c_2$."
+        }
+      ]
+    }
+  ]
+}

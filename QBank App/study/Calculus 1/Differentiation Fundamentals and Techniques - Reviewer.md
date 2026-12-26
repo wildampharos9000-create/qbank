@@ -3,6 +3,7 @@ type: reviewer
 area: "Mathematics, Engineering Economics and Basic Engineering Sciences"
 subject: Calculus 1
 topic: "Differential calculus"
+drill: calc1-differentiation-fundamentals-and
 board-subject: MESL
 tags:
   - calculus-1

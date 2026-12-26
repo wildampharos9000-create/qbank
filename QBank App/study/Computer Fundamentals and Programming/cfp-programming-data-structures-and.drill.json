@@ -1,0 +1,857 @@
+{
+  "id": "cfp-programming-data-structures-and",
+  "title": "Programming, data structures & engineering computing",
+  "lesson": "Programming, data structures & engineering computing",
+  "subject": "Computer Fundamentals and Programming",
+  "reviewer": "Programming, data structures & engineering computing - Reviewer",
+  "solvingGuide": "## Spot it\n- C expressions with mixed int/double, %, &&/||, switch, or nested loops; 2D array row-major vs. column-major addresses and pointer arithmetic; stack/queue traces, binary search, or sorting comparisons; bisection bounds, Newton-Raphson updates, or Trapezoidal and Simpson's 1/3 integrals.\n\n## 3-Minute Steps\n1. **C expressions and loops:** Apply operator precedence (`*`, `/`, `%` before `+`, `-`; `&&` before `||`; `=` last). Truncate `int / int` toward zero before widening to `double`. Trace loop variables in a compact table.\n2. **Arrays and pointers:** Convert 1-based MATLAB/Fortran indices `(r, c)` to 0-based `(i, j) = (r - 1, c - 1)`. Use row-major $B + (iN + j)s$ (C) or column-major $B + (jM + i)s$ (MATLAB). Scale `p + k` by `sizeof(T)` and add 1 byte for `'\\0'` on C strings.\n3. **Data structures and complexity:** Stack is LIFO; Queue is FIFO. Binary search takes at most $\\lfloor \\log_2 n \\rfloor + 1$ comparisons on a sorted array; quadratic sorts take $n(n - 1)/2$ comparisons worst case vs. $n \\log_2 n$ for merge sort.\n4. **Root-finding and integration:** For bisection, check $f(a)f(b) < 0$ and compute $n \\ge \\lceil \\log_2((b - a)/E_{\\text{tol}}) \\rceil$. For Newton-Raphson, update $x_{k+1} = x_k - f(x_k)/f'(x_k)$ and compute $\\varepsilon_a$ relative to $x_{k+1}$. For quadrature, use $h = (b - a)/n$ with weights `1, 2, ..., 2, 1` ($h/2$) for Trapezoidal and `1, 4, 2, ..., 4, 1` ($h/3$, even $n$ only) for Simpson's 1/3.\n\n## Traps\n- Never forget that `5 / 2` truncates to `2` in C even when assigned to a `double`.\n- Do not swap $M$ (rows) and $N$ (columns) in 2D address formulas: row-major multiplies $i$ by $N$; column-major multiplies $j$ by $M$.\n- Do not add raw integer `k` bytes to a typed pointer `T *p`; always multiply `k` by `sizeof(T)`.\n- Never use $\\ln$ instead of $\\log_2$ in the bisection bound, and never divide by $x_k$ instead of $x_{k+1}$ in $\\varepsilon_a$.\n- Never apply Composite Simpson's 1/3 Rule to an odd number of subintervals $n$.\n\n## Sanity check\n- Every valid 2D array element address must satisfy $B \\le \\text{Addr} < B + M N s$.\n- For $n = 1{,}024 = 2^{10}$, binary search takes at most $11$ steps, $n \\log_2 n \\approx 10^4$, and $n^2 \\approx 10^6$.\n- A numerical integral must sit near $(b - a) \\cdot f_{\\text{avg}}$, and the weights times $h/2$ (or $h/3$) always sum to $b - a$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "PDEC1F1",
+          "type": "recall",
+          "ask": "Byte address of element $A[k]$ in a 0-based 1D array with base address $B$ and element size $s$",
+          "reveal": "$$\\text{Addr}(A[k]) = B + k\\,s$$ where $k = 0, 1, \\dots, n - 1$ and $s = \\texttt{sizeof(element)}$ in bytes."
+        },
+        {
+          "id": "PDEC1F2",
+          "type": "recall",
+          "ask": "2D array byte address in row-major order (C, C++, NumPy) for an $M \\times N$ matrix at 0-based $(i, j)$",
+          "reveal": "$$\\text{Addr}_{\\text{row-major}}(i, j) = B + (i\\,N + j)\\,s$$ where $N$ is the number of columns and $s$ is the element size in bytes."
+        },
+        {
+          "id": "PDEC1F3",
+          "type": "recall",
+          "ask": "2D array byte address in column-major order (MATLAB, Fortran) for an $M \\times N$ matrix at 0-based $(i, j)$",
+          "reveal": "$$\\text{Addr}_{\\text{col-major}}(i, j) = B + (j\\,M + i)\\,s$$ where $M$ is the number of rows; for 1-based $(r, c)$, set $i = r - 1$ and $j = c - 1$."
+        },
+        {
+          "id": "PDEC1F4",
+          "type": "recall",
+          "ask": "Scaled C pointer arithmetic for `p + k` on `T *p`, and byte size of a C string of $L$ characters",
+          "reveal": "$$\\text{Addr}(p + k) = \\text{Addr}(p) + k \\cdot \\texttt{sizeof}(T), \\qquad \\text{Bytes}_{\\text{string}} = L + 1$$ (the extra 1 byte holds the null terminator `'\\0'`)."
+        },
+        {
+          "id": "PDEC1F5",
+          "type": "recall",
+          "ask": "Maximum number of comparisons for binary search on a sorted array of $n$ elements",
+          "reveal": "$$C_{\\max} = \\lfloor \\log_2 n \\rfloor + 1$$ which scales as $O(\\log n)$."
+        },
+        {
+          "id": "PDEC1F6",
+          "type": "recall",
+          "ask": "Worst-case comparison count for Insertion Sort or Selection Sort on $n$ elements",
+          "reveal": "$$C_{\\max} = \\frac{n(n - 1)}{2}$$ which scales as $O(n^2)$."
+        },
+        {
+          "id": "PDEC1F7",
+          "type": "recall",
+          "ask": "True relative percent error $\\varepsilon_t$ and approximate relative percent error $\\varepsilon_a$",
+          "reveal": "$$\\varepsilon_t = \\left|\\frac{x_{\\text{true}} - x_{\\text{approx}}}{x_{\\text{true}}}\\right| \\times 100\\%, \\qquad \\varepsilon_a = \\left|\\frac{x^{(k)} - x^{(k-1)}}{x^{(k)}}\\right| \\times 100\\%$$"
+        },
+        {
+          "id": "PDEC1F8",
+          "type": "recall",
+          "ask": "Scarborough's stopping criterion $\\varepsilon_s$ to guarantee at least $m$ significant figures",
+          "reveal": "$$\\varepsilon_s = (0.5 \\times 10^{2 - m})\\%$$ Stop iterating once $\\varepsilon_a < \\varepsilon_s$."
+        },
+        {
+          "id": "PDEC1F9",
+          "type": "recall",
+          "ask": "IEEE 754 machine epsilon $\\epsilon_{\\text{mach}}$ for 32-bit `float` and 64-bit `double`",
+          "reveal": "$$\\epsilon_{\\text{single}} = 2^{-23} \\approx 1.19 \\times 10^{-7}, \\qquad \\epsilon_{\\text{double}} = 2^{-52} \\approx 2.22 \\times 10^{-16}$$"
+        },
+        {
+          "id": "PDEC1F10",
+          "type": "recall",
+          "ask": "Minimum number of bisection iterations $n$ on bracket $[a, b]$ to guarantee error $\\le E_{\\text{tol}}$",
+          "reveal": "$$n \\ge \\left\\lceil \\log_2\\!\\left(\\frac{b - a}{E_{\\text{tol}}}\\right) \\right\\rceil$$ assuming continuous $f(x)$ with $f(a)f(b) < 0$."
+        },
+        {
+          "id": "PDEC1F11",
+          "type": "recall",
+          "ask": "Newton-Raphson iterative root-finding update formula",
+          "reveal": "$$x_{k+1} = x_k - \\frac{f(x_k)}{f'(x_k)}$$ requiring $f'(x_k) \\ne 0$ (quadratic convergence near a simple root)."
+        },
+        {
+          "id": "PDEC1F12",
+          "type": "recall",
+          "ask": "Composite Trapezoidal Rule and Composite Simpson's 1/3 Rule with step width $h = (b - a)/n$",
+          "reveal": "$$I_{\\text{trap}} = \\frac{h}{2}\\left[f(x_0) + 2\\sum_{k=1}^{n-1} f(x_k) + f(x_n)\\right]$$ $$I_{\\text{Simp}} = \\frac{h}{3}\\left[f(x_0) + 4\\sum_{k\\text{ odd}} f(x_k) + 2\\sum_{k\\text{ even}} f(x_k) + f(x_n)\\right]$$ Trapezoidal works for any $n \\ge 1$ ($O(h^2)$); Simpson's 1/3 requires even $n$ ($O(h^4)$)."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "PDEC1P1",
+          "type": "numeric",
+          "vars": {
+            "q": {
+              "min": 2,
+              "max": 9,
+              "step": 1
+            },
+            "b": {
+              "pick": [
+                2,
+                3,
+                4,
+                5
+              ]
+            },
+            "r": {
+              "min": 1,
+              "max": 4,
+              "step": 1
+            },
+            "c": {
+              "min": 2.0,
+              "max": 6.0,
+              "step": 0.5
+            },
+            "k": {
+              "min": 2,
+              "max": 6,
+              "step": 1
+            }
+          },
+          "calc": {
+            "a": "q * b + r",
+            "E1": "q * c",
+            "E2": "(a / b) * c",
+            "E3": "a + b * k - r"
+          },
+          "ensure": [
+            "r < b",
+            "r >= 1",
+            "E2 > E1"
+          ],
+          "stem": "In C, given `int a = {{a}}, b = {{b}};` and `double c = {{c:1}};`, evaluate the three expressions: $E_1 = \\texttt{(a / b) * c}$, $E_2 = \\texttt{((double)a / b) * c}$, and $E_3 = \\texttt{a + b * {{k}} - a \\% b}$.",
+          "parts": [
+            {
+              "ask": "Find $E_1$ (with integer division `a / b` first) and $E_2$ (with floating-point cast).",
+              "hint": "Integer division `a / b` truncates the fractional part before multiplying by `c`; `(double)a / b` keeps the exact quotient.",
+              "work": "`{{a}} / {{b}}` truncates to `{{q}}`, so $E_1 = ({{q}})({{c:1}}) = {{E1:2}}$. With cast, $E_2 = ({{a}} / {{b}})({{c:1}}) = {{E2:3}}$.",
+              "answers": [
+                {
+                  "label": "E1",
+                  "value": "E1",
+                  "unit": "",
+                  "dp": 2
+                },
+                {
+                  "label": "E2",
+                  "value": "E2",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find $E_3 = \\texttt{a + b * {{k}} - a \\% b}$.",
+              "hint": "Multiplicative operators (`*` and `%`) bind before `+` and `-`.",
+              "work": "$E_3 = {{a}} + ({{b}})({{k}}) - ({{a}} \\bmod {{b}}) = {{a}} + {{b}} \\times {{k}} - {{r}} = {{E3:0}}$.",
+              "answers": [
+                {
+                  "label": "E3",
+                  "value": "E3",
+                  "unit": "",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PDEC1P2",
+          "type": "numeric",
+          "vars": {
+            "x": {
+              "min": 4,
+              "max": 20,
+              "step": 2
+            },
+            "y": {
+              "min": 2,
+              "max": 7,
+              "step": 1
+            },
+            "offset": {
+              "min": 1,
+              "max": 9,
+              "step": 1
+            },
+            "base": {
+              "pick": [
+                2,
+                3
+              ]
+            },
+            "exp_val": {
+              "min": 3,
+              "max": 7,
+              "step": 1
+            }
+          },
+          "calc": {
+            "x_new": "x * y + offset",
+            "p_val": "base ^ exp_val",
+            "calls": "exp_val + 1"
+          },
+          "ensure": [
+            "p_val <= 2500"
+          ],
+          "stem": "In C, `int x = {{x}}, y = {{y}};` is followed by `swap_val(x, y)` (call-by-value) and `scale_ref(&x, y)`, where `scale_ref(int *p, int k)` executes `*p = (*p) * k + {{offset}};`. Separately, a recursive function `power(base, exp)` returns `1` when `exp == 0` and `base * power(base, exp - 1)` otherwise, called as `power({{base}}, {{exp_val}})`.",
+          "parts": [
+            {
+              "ask": "Find the final value of `x` in `main()` after both `swap_val` and `scale_ref` return.",
+              "hint": "Call-by-value leaves `x` and `y` unchanged; `scale_ref` modifies `x` through pointer `*p`.",
+              "work": "$x_{\\text{new}} = ({{x}})({{y}}) + {{offset}} = {{x_new:0}}$ (while `y` stays `{{y}}`).",
+              "answers": [
+                {
+                  "label": "x_new",
+                  "value": "x_new",
+                  "unit": "",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Find the returned value of `power({{base}}, {{exp_val}})` and the total number of calls (max stack depth) to `power`.",
+              "hint": "Recursive calls run for `exp` $= {{exp_val}}, \\dots, 1, 0$, including the base case.",
+              "work": "$\\text{power}({{base}}, {{exp_val}}) = {{base}}^{{{exp_val}}} = {{p_val:0}}$; total calls $= {{exp_val}} + 1 = {{calls:0}}$.",
+              "answers": [
+                {
+                  "label": "power",
+                  "value": "p_val",
+                  "unit": "",
+                  "dp": 0
+                },
+                {
+                  "label": "Calls",
+                  "value": "calls",
+                  "unit": "calls",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PDEC1P3",
+          "type": "numeric",
+          "vars": {
+            "M": {
+              "min": 4,
+              "max": 10,
+              "step": 1
+            },
+            "N": {
+              "min": 5,
+              "max": 12,
+              "step": 1
+            },
+            "s": {
+              "pick": [
+                4,
+                8
+              ]
+            },
+            "B": {
+              "pick": [
+                1000,
+                2048,
+                4096,
+                8192
+              ]
+            },
+            "i": {
+              "min": 1,
+              "max": 8,
+              "step": 1
+            },
+            "j": {
+              "min": 1,
+              "max": 10,
+              "step": 1
+            }
+          },
+          "calc": {
+            "r": "i + 1",
+            "c": "j + 1",
+            "sz": "M * N * s",
+            "addr_row": "B + (i * N + j) * s",
+            "addr_col": "B + (j * M + i) * s"
+          },
+          "ensure": [
+            "i < M",
+            "j < N",
+            "abs(addr_row - addr_col) > 0"
+          ],
+          "stem": "A ${{M}} \\times {{N}}$ matrix $A$ of ${{s}}$-byte numeric elements starts at decimal base address $B = {{B}}$. Consider the element at 0-based index `A[{{i}}][{{j}}]` (equivalent to 1-based MATLAB index `A({{r}},{{c}})`).",
+          "parts": [
+            {
+              "ask": "Find the total memory size of matrix $A$ in bytes.",
+              "hint": "$\\text{Size} = M \\times N \\times s$.",
+              "work": "$\\text{Size} = ({{M}})({{N}})({{s}}) = {{sz:0}}\\text{ bytes}$.",
+              "answers": [
+                {
+                  "label": "Size",
+                  "value": "sz",
+                  "unit": "bytes",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Find the decimal byte address of this element in row-major order (C) and in column-major order (MATLAB).",
+              "hint": "Row-major: $B + (iN + j)s$; Column-major: $B + (jM + i)s$ using 0-based $(i, j) = ({{i}}, {{j}})$.",
+              "work": "Row-major: ${{B}} + ({{i}} \\times {{N}} + {{j}})({{s}}) = {{addr_row:0}}$; Column-major: ${{B}} + ({{j}} \\times {{M}} + {{i}})({{s}}) = {{addr_col:0}}$.",
+              "answers": [
+                {
+                  "label": "Row-major",
+                  "value": "addr_row",
+                  "unit": "bytes",
+                  "dp": 0
+                },
+                {
+                  "label": "Col-major",
+                  "value": "addr_col",
+                  "unit": "bytes",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PDEC1P4",
+          "type": "numeric",
+          "vars": {
+            "B": {
+              "pick": [
+                4096,
+                8192,
+                12288,
+                16384
+              ]
+            },
+            "k": {
+              "min": 2,
+              "max": 12,
+              "step": 1
+            },
+            "N": {
+              "min": 200,
+              "max": 800,
+              "step": 50
+            },
+            "Sk": {
+              "min": 50,
+              "max": 250,
+              "step": 25
+            },
+            "ch": {
+              "pick": [
+                2,
+                3,
+                4,
+                5
+              ]
+            },
+            "csv_b": {
+              "min": 28,
+              "max": 56,
+              "step": 4
+            }
+          },
+          "calc": {
+            "addr_pk": "B + k * 8",
+            "mib": "(N * N * 8) / 1048576",
+            "mb_bin": "(Sk * 1000 * ch * 8) / 1000000",
+            "mb_csv": "(Sk * 1000 * csv_b) / 1000000"
+          },
+          "ensure": [
+            "csv_b > ch * 8"
+          ],
+          "stem": "In a 64-bit C program (`sizeof(double) = 8` bytes): (a) pointer `double *p` holds decimal address {{B}}; (b) a dense ${{N}} \\times {{N}}$ `double` stiffness matrix is allocated on the heap; (c) a dynamometer logs {{Sk}},000 samples, each with {{ch}} `double` channels, compared against an ASCII CSV averaging {{csv_b}} bytes/row.",
+          "parts": [
+            {
+              "ask": "Find the decimal byte address of `p + {{k}}`.",
+              "hint": "Pointer arithmetic scales by `sizeof(double) = 8` bytes: $\\text{Addr}(p + k) = B + 8k$.",
+              "work": "$\\text{Addr}(p + {{k}}) = {{B}} + ({{k}})(8) = {{addr_pk:0}}$.",
+              "answers": [
+                {
+                  "label": "Addr(p+k)",
+                  "value": "addr_pk",
+                  "unit": "bytes",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Find the heap memory required for the ${{N}} \\times {{N}}$ matrix in MiB ($1\\text{ MiB} = 2^{20}\\text{ bytes} = 1{,}048{,}576\\text{ bytes}$).",
+              "hint": "$\\text{MiB} = (N^2 \\times 8) / 1{,}048{,}576$.",
+              "work": "$\\text{Size} = ({{N}}^2 \\times 8) / 1{,}048{,}576 = {{mib:3}}\\text{ MiB}$.",
+              "answers": [
+                {
+                  "label": "Heap",
+                  "value": "mib",
+                  "unit": "MiB",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the binary file size and the ASCII CSV file size in SI megabytes ($1\\text{ MB} = 10^6\\text{ bytes}$).",
+              "hint": "Binary uses $8 \\times \\text{channels}$ bytes per sample; CSV uses `csv_b` bytes per row.",
+              "work": "Binary: $({{Sk}} \\times 10^3)({{ch}} \\times 8) / 10^6 = {{mb_bin:2}}\\text{ MB}$; CSV: $({{Sk}} \\times 10^3)({{csv_b}}) / 10^6 = {{mb_csv:2}}\\text{ MB}$.",
+              "answers": [
+                {
+                  "label": "Binary",
+                  "value": "mb_bin",
+                  "unit": "MB",
+                  "dp": 2
+                },
+                {
+                  "label": "CSV",
+                  "value": "mb_csv",
+                  "unit": "MB",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PDEC1P5",
+          "type": "numeric",
+          "vars": {
+            "Qp": {
+              "min": 0.02,
+              "max": 0.08,
+              "step": 0.005
+            },
+            "H": {
+              "min": 15,
+              "max": 45,
+              "step": 5
+            },
+            "eta_p": {
+              "min": 0.68,
+              "max": 0.84,
+              "step": 0.02
+            },
+            "Qf": {
+              "min": 1.5,
+              "max": 5.0,
+              "step": 0.5
+            },
+            "dP": {
+              "min": 300,
+              "max": 750,
+              "step": 50
+            },
+            "eta_f": {
+              "min": 0.64,
+              "max": 0.8,
+              "step": 0.02
+            }
+          },
+          "calc": {
+            "P_pump": "(1000 * 9.81 * Qp * H) / (eta_p * 1000)",
+            "P_fan": "(Qf * dP) / (eta_f * 1000)",
+            "P_tot": "P_pump + P_fan"
+          },
+          "ensure": [
+            "P_pump > 1",
+            "P_fan > 0.5"
+          ],
+          "stem": "A polymorphic `FluidMachine` list holds `pump1` (`CentrifugalPump`: water $\\rho = 1{,}000\\text{ kg/m}^3$, $Q = {{Qp:3}}\\text{ m}^3/\\text{s}$, $H = {{H}}\\text{ m}$, $\\eta = {{eta_p:2}}$, $g = 9.81\\text{ m/s}^2$) and `fan1` (`AxialFan`: air $Q = {{Qf:1}}\\text{ m}^3/\\text{s}$, $\\Delta P = {{dP}}\\text{ Pa}$, $\\eta = {{eta_f:2}}$). A loop accumulates `machines[k]->calcPower()`.",
+          "parts": [
+            {
+              "ask": "Find the dispatched shaft power of `pump1` and `fan1` in kW.",
+              "hint": "$P_{\\text{pump}} = \\rho g Q H / (1000\\,\\eta)$ and $P_{\\text{fan}} = Q \\Delta P / (1000\\,\\eta)$.",
+              "work": "$P_{\\text{pump}} = (1000)(9.81)({{Qp:3}})({{H}})/(1000 \\times {{eta_p:2}}) = {{P_pump:2}}\\text{ kW}$; $P_{\\text{fan}} = ({{Qf:1}})({{dP}})/(1000 \\times {{eta_f:2}}) = {{P_fan:3}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "P_pump",
+                  "value": "P_pump",
+                  "unit": "kW",
+                  "dp": 2
+                },
+                {
+                  "label": "P_fan",
+                  "value": "P_fan",
+                  "unit": "kW",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the total accumulated shaft power in kW.",
+              "hint": "Sum the two polymorphic power outputs.",
+              "work": "$P_{\\text{total}} = {{P_pump:2}} + {{P_fan:3}} = {{P_tot:2}}\\text{ kW}$.",
+              "answers": [
+                {
+                  "label": "P_total",
+                  "value": "P_tot",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PDEC1P6",
+          "type": "numeric",
+          "vars": {
+            "n_sort": {
+              "min": 400,
+              "max": 2400,
+              "step": 100
+            },
+            "p_bs": {
+              "min": 8,
+              "max": 16,
+              "step": 1
+            }
+          },
+          "calc": {
+            "C_ins": "n_sort * (n_sort - 1) / 2",
+            "C_merge": "n_sort * ln(n_sort) / ln(2)",
+            "ratio": "C_ins / C_merge",
+            "n_bs": "2 ^ p_bs",
+            "C_bs": "p_bs + 1"
+          },
+          "ensure": [
+            "ratio > 10"
+          ],
+          "stem": "An engineering utility sorts ${{n_sort}}$ sensor records and later runs binary search on a sorted material-property table of ${{n_bs:0}}$ entries ($2^{{{p_bs}}}$).",
+          "parts": [
+            {
+              "ask": "Find the worst-case comparison count of Insertion Sort, $C_{\\text{ins}} = n(n - 1)/2$, and its ratio to Merge Sort scaling $n \\log_2 n$.",
+              "hint": "Compute $\\log_2 n = \\ln(n)/\\ln(2)$, then divide $C_{\\text{ins}}$ by $n \\log_2 n$.",
+              "work": "$C_{\\text{ins}} = ({{n_sort}})({{n_sort}} - 1)/2 = {{C_ins:0}}$; $n \\log_2 n = {{C_merge:1}}$; ratio $= {{C_ins:0}} / {{C_merge:1}} = {{ratio:1}}$.",
+              "answers": [
+                {
+                  "label": "C_ins",
+                  "value": "C_ins",
+                  "unit": "comparisons",
+                  "dp": 0
+                },
+                {
+                  "label": "Ratio",
+                  "value": "ratio",
+                  "unit": "x",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the maximum number of comparisons required by binary search on the sorted table of ${{n_bs:0}}$ entries.",
+              "hint": "$C_{\\max} = \\lfloor \\log_2 n \\rfloor + 1$.",
+              "work": "Since ${{n_bs:0}} = 2^{{{p_bs}}}$, $C_{\\max} = {{p_bs}} + 1 = {{C_bs:0}}$ comparisons.",
+              "answers": [
+                {
+                  "label": "C_max",
+                  "value": "C_bs",
+                  "unit": "comparisons",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PDEC1P7",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "pick": [
+                1,
+                2,
+                3
+              ]
+            },
+            "b": {
+              "min": 4,
+              "max": 10,
+              "step": 1
+            },
+            "x0": {
+              "pick": [
+                2.0,
+                2.2,
+                2.5
+              ]
+            },
+            "width": {
+              "pick": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            "tol_exp": {
+              "pick": [
+                3,
+                4,
+                5
+              ]
+            }
+          },
+          "calc": {
+            "Etol": "10 ^ (-tol_exp)",
+            "raw_n": "ln(width / Etol) / ln(2)",
+            "n_bisect": "round(raw_n + 0.4999, 0)",
+            "f0": "x0^3 - a * x0 - b",
+            "df0": "3 * x0^2 - a",
+            "x1": "x0 - f0 / df0",
+            "f1": "x1^3 - a * x1 - b",
+            "df1": "3 * x1^2 - a",
+            "x2": "x1 - f1 / df1",
+            "ea": "abs((x2 - x1) / x2) * 100"
+          },
+          "ensure": [
+            "abs(raw_n - round(raw_n, 0)) > 0.005",
+            "abs(df0) > 2",
+            "abs(df1) > 2",
+            "x1 > 1",
+            "x2 > 1",
+            "abs(x2 - x1) > 1e-6",
+            "ea < 20"
+          ],
+          "stem": "Consider root-finding on $f(x) = x^3 - {{a}}x - {{b}} = 0$. (a) A valid bisection bracket has width $b - a = {{width}}$ and target absolute error tolerance $E_{\\text{tol}} = 10^{-{{tol_exp}}}$. (b) Newton-Raphson starts from $x_0 = {{x0:1}}$.",
+          "parts": [
+            {
+              "ask": "Find the minimum number of bisection iterations $n$ required to guarantee error $\\le 10^{-{{tol_exp}}}$.",
+              "hint": "$n \\ge \\lceil \\log_2((b - a)/E_{\\text{tol}}) \\rceil$ with $\\log_2 u = \\ln u / \\ln 2$.",
+              "work": "$\\log_2({{width}} / 10^{-{{tol_exp}}}) = {{raw_n:4}}$, so rounding up gives $n = {{n_bisect:0}}$ iterations.",
+              "answers": [
+                {
+                  "label": "n",
+                  "value": "n_bisect",
+                  "unit": "iterations",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Perform two iterations of Newton-Raphson from $x_0 = {{x0:1}}$ to find $x_1$, $x_2$, and the approximate relative error $\\varepsilon_a$ (%) after Iteration 2.",
+              "hint": "$f'(x) = 3x^2 - {{a}}$, $x_{k+1} = x_k - f(x_k)/f'(x_k)$, and $\\varepsilon_a = |(x_2 - x_1)/x_2| \\times 100\\%$.",
+              "work": "Iter 1: $x_1 = {{x0:1}} - ({{f0:4}})/({{df0:4}}) = {{x1:6}}$. Iter 2: $x_2 = {{x1:6}} - ({{f1:6}})/({{df1:6}}) = {{x2:6}}$; $\\varepsilon_a = {{ea:3}}\\%$.",
+              "answers": [
+                {
+                  "label": "x1",
+                  "value": "x1",
+                  "unit": "",
+                  "dp": 4
+                },
+                {
+                  "label": "x2",
+                  "value": "x2",
+                  "unit": "",
+                  "dp": 4
+                },
+                {
+                  "label": "ea",
+                  "value": "ea",
+                  "unit": "%",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PDEC1P8",
+          "type": "numeric",
+          "vars": {
+            "b": {
+              "min": 0.8,
+              "max": 2.0,
+              "step": 0.2
+            },
+            "k": {
+              "min": 0.5,
+              "max": 2.0,
+              "step": 0.25
+            }
+          },
+          "calc": {
+            "h": "b / 4",
+            "x1": "h",
+            "x2": "2 * h",
+            "x3": "3 * h",
+            "x4": "b",
+            "f0": "1",
+            "f1": "exp(-k * x1^2)",
+            "f2": "exp(-k * x2^2)",
+            "f3": "exp(-k * x3^2)",
+            "f4": "exp(-k * x4^2)",
+            "I_trap": "(h / 2) * (f0 + 2 * (f1 + f2 + f3) + f4)",
+            "I_simp": "(h / 3) * (f0 + 4 * (f1 + f3) + 2 * f2 + f4)"
+          },
+          "ensure": [
+            "I_trap > 0.2",
+            "I_simp > 0.2"
+          ],
+          "stem": "Approximate the definite integral $I = \\int_0^{{{b:1}}} e^{-{{k:2}} x^2}\\,dx$ using $n = 4$ equal subintervals ($h = {{h:3}}$).",
+          "parts": [
+            {
+              "ask": "Find the Composite Trapezoidal Rule estimate $I_{\\text{trap}}$.",
+              "hint": "$I_{\\text{trap}} = (h/2)[f(x_0) + 2(f(x_1) + f(x_2) + f(x_3)) + f(x_4)]$.",
+              "work": "$f = [1.0000, {{f1:4}}, {{f2:4}}, {{f3:4}}, {{f4:4}}]$; $I_{\\text{trap}} = ({{h:3}}/2)[1 + 2({{f1:4}} + {{f2:4}} + {{f3:4}}) + {{f4:4}}] = {{I_trap:4}}$.",
+              "answers": [
+                {
+                  "label": "I_trap",
+                  "value": "I_trap",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find the Composite Simpson's 1/3 Rule estimate $I_{\\text{Simp}}$.",
+              "hint": "$I_{\\text{Simp}} = (h/3)[f(x_0) + 4(f(x_1) + f(x_3)) + 2f(x_2) + f(x_4)]$ (valid because $n = 4$ is even).",
+              "work": "$I_{\\text{Simp}} = ({{h:3}}/3)[1 + 4({{f1:4}} + {{f3:4}}) + 2({{f2:4}}) + {{f4:4}}] = {{I_simp:4}}$.",
+              "answers": [
+                {
+                  "label": "I_Simp",
+                  "value": "I_simp",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "PDEC1T1",
+          "type": "recall",
+          "ask": "Four sequential stages of the C build pipeline",
+          "reveal": "1. Preprocessor (`#include`/`#define` expansion), 2. Compiler (C to assembly), 3. Assembler (assembly to `.o` object file), 4. Linker (combines object files and libraries like `libm` into the executable)."
+        },
+        {
+          "id": "PDEC1T2",
+          "type": "recall",
+          "ask": "Static vs. dynamic typing, and typical 64-bit C widths for `char`, `int`, `float`, and `double`",
+          "reveal": "Static typing (C, Java) binds variable types at compile time; dynamic typing (MATLAB, Python) attaches types to values at runtime. Sizes: `char` = 1 B, `int` = 4 B, `float` = 4 B ($\\approx 7$ digits), `double` = 8 B ($\\approx 15$ to 17 digits; MATLAB default)."
+        },
+        {
+          "id": "PDEC1T3",
+          "type": "recall",
+          "ask": "Short-circuit evaluation (`&&` and `||`) and assignment (`=`) vs. equality (`==`)",
+          "reveal": "In `A && B` (when `A` is false) and `A || B` (when `A` is true), `B` is skipped, which guards against divide-by-zero crashes. In C, `=` assigns a value while `==` tests equality."
+        },
+        {
+          "id": "PDEC1T4",
+          "type": "recall",
+          "ask": "Pre-test vs. post-test loops, plus `break` vs. `continue`",
+          "reveal": "`for` and `while` are pre-test loops (0 to $N$ runs, $N + 1$ checks); `do-while` is post-test ($\\ge 1$ run, $N$ checks). `break` exits the innermost loop or `switch`; `continue` jumps to the next iteration check."
+        },
+        {
+          "id": "PDEC1T5",
+          "type": "recall",
+          "ask": "Call-by-value vs. call-by-reference in C, and how array arguments behave",
+          "reveal": "Call-by-value passes a copy so the caller's variable is untouched; pointer-based call-by-reference (`&x`, `*p`) modifies the caller's variable directly. Passing an array name decays to `&arr[0]`, allowing direct element edits."
+        },
+        {
+          "id": "PDEC1T6",
+          "type": "recall",
+          "ask": "Difference between a C `struct` (with alignment padding) and a `union`",
+          "reveal": "A `struct` stores mixed-type fields sequentially and may add alignment padding bytes (order largest to smallest to minimize size). A `union` overlays all members at the same starting address, sized to its largest aligned member."
+        },
+        {
+          "id": "PDEC1T7",
+          "type": "recall",
+          "ask": "Four regions of a running process's virtual memory map",
+          "reveal": "Text (read-only compiled instructions), Data/BSS (global and `static` variables), Heap (dynamic memory via `malloc`/`calloc`/`free`), and Stack (LIFO function activation frames and local variables)."
+        },
+        {
+          "id": "PDEC1T8",
+          "type": "recall",
+          "ask": "Memory leak vs. dangling pointer in dynamic heap management",
+          "reveal": "A memory leak happens when heap memory from `malloc`/`calloc` is never released with `free` and its pointer is lost. A dangling pointer still holds the address of freed memory or a destroyed local variable (set `ptr = NULL` after `free`)."
+        },
+        {
+          "id": "PDEC1T9",
+          "type": "recall",
+          "ask": "Four pillars of Object-Oriented Programming (OOP) and composition",
+          "reveal": "Encapsulation (private fields with validated public methods), Abstraction (expose interface only), Inheritance ('is-a' reuse from a base class), and Polymorphism (runtime dynamic dispatch). Composition ('has-a') assembles complex machines from parts."
+        },
+        {
+          "id": "PDEC1T10",
+          "type": "recall",
+          "ask": "Core Abstract Data Types: Stack, Queue, Singly Linked List, Balanced BST, and Hash Table",
+          "reveal": "Stack is LIFO ($O(1)$ push/pop); Queue is FIFO ($O(1)$ enqueue/dequeue); Singly linked list gives $O(1)$ head insert and $O(n)$ indexing; Balanced BST gives $O(\\log n)$ search/insert; Hash table gives $O(1)$ average and $O(n)$ worst-case lookup."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "PDEC1C1",
+          "type": "recall",
+          "ask": "In C, what value does `double x = 9 / 4 + 0.5;` store, and how do you fix it to get `2.75`?",
+          "reveal": "It stores `2.5` because `9 / 4` performs integer division and truncates to `2` before adding `0.5`. Fix it by casting an operand or using a floating-point literal: `9.0 / 4 + 0.5` or `(double)9 / 4 + 0.5`."
+        },
+        {
+          "id": "PDEC1C2",
+          "type": "recall",
+          "ask": "Why does recursion without a reachable base case crash with a stack overflow while an infinite `while (1)` loop hangs silently?",
+          "reveal": "An infinite loop reuses a single stack frame ($O(1)$ memory), whereas each recursive call pushes a new activation frame onto the finite call stack ($O(n)$ memory) until the OS stack limit is exhausted."
+        },
+        {
+          "id": "PDEC1C3",
+          "type": "recall",
+          "ask": "Why should inner loops traverse columns in C (`A[i][j]`) but rows in MATLAB (`A(i, j)`) for large matrices?",
+          "reveal": "C uses row-major order and MATLAB uses column-major order. Stepping along the contiguous memory dimension maximizes CPU cache spatial locality and minimizes cache misses."
+        },
+        {
+          "id": "PDEC1C4",
+          "type": "recall",
+          "ask": "When should you store large floating-point sensor logs as binary (`.bin`) instead of ASCII CSV (`.csv`)?",
+          "reveal": "Use binary files when storage size and exact precision matter: binary stores compact raw IEEE 754 bit patterns (8 bytes per `double`) with zero round-trip rounding loss, whereas CSV files are larger and can lose least-significant bits during text formatting."
+        },
+        {
+          "id": "PDEC1C5",
+          "type": "recall",
+          "ask": "In MATLAB, how does `A * B` differ from `A .* B`, and why is `A \\ b` preferred over `inv(A) * b`?",
+          "reveal": "`A * B` is linear-algebraic matrix multiplication while `A .* B` multiplies element by element. `A \\ b` uses Gaussian elimination / LU factorization with partial pivoting, which is faster and far more numerically accurate than forming an explicit inverse."
+        },
+        {
+          "id": "PDEC1C6",
+          "type": "recall",
+          "ask": "You frequently insert new sensor timestamps at the front of a list and never access elements by random index. Array or singly linked list?",
+          "reveal": "Singly linked list: inserting at the head takes $O(1)$ time by updating one pointer, whereas inserting at index `0` of a contiguous array requires shifting all $n$ elements in $O(n)$ time."
+        },
+        {
+          "id": "PDEC1C7",
+          "type": "recall",
+          "ask": "What is catastrophic cancellation, and how do you avoid it when evaluating $\\sqrt{x^2 + 1} - x$ for very large $x$?",
+          "reveal": "Catastrophic cancellation destroys significant digits when subtracting two nearly equal floating-point numbers. Rationalize the expression to $1 / (\\sqrt{x^2 + 1} + x)$ so it uses addition instead of subtraction."
+        },
+        {
+          "id": "PDEC1C8",
+          "type": "recall",
+          "ask": "Why can Composite Simpson's 1/3 Rule not be applied directly to $n = 5$ subintervals, and what polynomial degree does it integrate exactly?",
+          "reveal": "Simpson's 1/3 fits quadratic parabolas across pairs of subintervals, so it strictly requires an even number of intervals $n$ (an odd number of points). By symmetry of the cubic error term, it integrates polynomials up to degree 3 (cubics) with zero truncation error."
+        }
+      ]
+    }
+  ]
+}

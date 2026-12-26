@@ -3,6 +3,7 @@ type: reviewer
 area: Power and Industrial Plant Engineering
 subject: Thermodynamics 1
 topic: "Ideal gases & processes"
+drill: thermo1-equations-of-state-ideal-and-real
 lesson: "Equations of State; Ideal and Real Gases"
 board-subject: PIPE
 tags:

@@ -3,6 +3,7 @@ type: reviewer
 area: "Mathematics, Engineering Economics and Basic Engineering Sciences"
 subject: Basic Electronics
 topic: "Electronics & instrumentation devices"
+drill: belec-semiconductor-diodes-rectifiers
 lesson: "Semiconductor Diodes, Rectifiers, Power Supplies, and Transistors (BJT and FET)"
 board-subject: MESL
 tags:

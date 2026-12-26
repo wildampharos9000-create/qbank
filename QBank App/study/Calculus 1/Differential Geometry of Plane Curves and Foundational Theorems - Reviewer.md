@@ -3,6 +3,7 @@ type: reviewer
 area: "Mathematics, Engineering Economics and Basic Engineering Sciences"
 subject: Calculus 1
 topic: "Differential calculus"
+drill: calc1-differential-geometry-of-plane
 board-subject: MESL
 tags:
   - calculus-1

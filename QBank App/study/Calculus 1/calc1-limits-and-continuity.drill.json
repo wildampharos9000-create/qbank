@@ -1,0 +1,661 @@
+{
+  "id": "calc1-limits-and-continuity",
+  "title": "Limits and Continuity",
+  "lesson": "Limits and Continuity",
+  "subject": "Calculus 1",
+  "reviewer": "Limits and Continuity - Reviewer",
+  "solvingGuide": "## Spot it\n- Finite $0/0$ limits of polynomial ratios, radical differences, or compound fractions.\n- One-sided limits for piecewise functions, $|x - a|/(x - a)$, or variable exponents like $4^{1/x}$.\n- Trig or exponential limits at $0$ ($\\sin kx$, $\\tan kx$, $1 - \\cos kx$, $e^{kx} - 1$, $\\ln(1 + kx)$) and $e$-forms $(1 + k/x)^x$.\n- Limits at $\\pm\\infty$, vertical/horizontal/slant asymptotes, continuity parameter $k$, or IVT root location.\n\n## 3-Minute Steps\n1. Try direct substitution first; if the denominator is nonzero and the function is defined, stop.\n2. For $0/0$: factor and cancel $(x - a)$ on polynomials, multiply by the conjugate on square roots, or match the argument $kx$ to the denominator on trig and exponential limits.\n3. For $x \\to \\pm\\infty$: compare degrees of rational functions (less gives $0$, equal gives $a_m/b_n$, top = bottom + 1 gives slant asymptote by long division), or conjugate $\\sqrt{\\phantom{x}} - x$ forms.\n4. For continuity with parameter $k$: compute left limit, right limit, and $f(a)$, set all three equal, and solve for $k$. For IVT roots, verify continuity on $[a, b]$ and opposite signs of $f(a)$ and $f(b)$.\n\n## Traps\n- Treating $f(a)$ as the limit, or calling $0/0$ an undefined limit instead of simplifying.\n- Inverting a rational quotient (for example, $1/7$ versus $7$) or canceling a zero and calling the hole a vertical asymptote.\n- Evaluating trig limits in DEG mode instead of RAD mode, or forgetting the scaling factor $k$ in $\\sin(kx)/x \\to k$.\n- Dropping the minus sign in $(1 - e^{kx})/x \\to -k$, or confusing $(1 - \\cos x)/x \\to 0$ with $(1 - \\cos x)/x^2 \\to 1/2$.\n- Forgetting $\\sqrt{x^2} = |x| = -x$ as $x \\to -\\infty$, or confusing $\\cos(1/x) \\to 1$ at $\\infty$ with DNE at $0$.\n\n## Sanity check\n- Evaluate the original expression at $x = a \\pm 0.001$ (or $x = 1000$ for $x \\to \\infty$) in RAD mode.\n- Plug the continuity parameter $k$ back into both branches at the join to confirm they match.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "LC1F1",
+          "type": "recall",
+          "ask": "Two-sided limit existence theorem in terms of one-sided limits",
+          "reveal": "$$\\lim_{x \\to a} f(x) = L \\iff \\lim_{x \\to a^-} f(x) = L \\text{ and } \\lim_{x \\to a^+} f(x) = L$$ Both one-sided limits must exist and equal the same finite real number $L$."
+        },
+        {
+          "id": "LC1F2",
+          "type": "recall",
+          "ask": "Formal $\\varepsilon$-$\\delta$ definition of $\\lim_{x \\to a} f(x) = L$",
+          "reveal": "For every $\\varepsilon > 0$ there exists $\\delta > 0$ such that $$0 < |x - a| < \\delta \\implies |f(x) - L| < \\varepsilon.$$"
+        },
+        {
+          "id": "LC1F3",
+          "type": "recall",
+          "ask": "Basic algebraic limit laws when $\\lim_{x \\to a} f = L$ and $\\lim_{x \\to a} g = M$ exist",
+          "reveal": "$$\\lim(f \\pm g) = L \\pm M, \\quad \\lim(cf) = cL, \\quad \\lim(fg) = LM, \\quad \\lim\\frac{f}{g} = \\frac{L}{M}\\;(M \\neq 0)$$ Also $\\lim f^n = L^n$ and $\\lim \\sqrt[n]{f} = \\sqrt[n]{L}$ ($L > 0$ for even $n$)."
+        },
+        {
+          "id": "LC1F4",
+          "type": "recall",
+          "ask": "Squeeze (sandwich) theorem for limits",
+          "reveal": "If $g(x) \\le f(x) \\le h(x)$ for all $x$ near $a$ (except possibly at $a$) and $$\\lim_{x \\to a} g(x) = \\lim_{x \\to a} h(x) = L,$$ then $\\lim_{x \\to a} f(x) = L$."
+        },
+        {
+          "id": "LC1F5",
+          "type": "recall",
+          "ask": "Special trigonometric limits at $x = 0$ for $\\sin x / x$, $\\tan x / x$, and $\\sin(kx)/(kx)$ ($x$ in radians)",
+          "reveal": "$$\\lim_{x \\to 0}\\frac{\\sin x}{x} = 1, \\qquad \\lim_{x \\to 0}\\frac{\\tan x}{x} = 1, \\qquad \\lim_{x \\to 0}\\frac{\\sin(kx)}{kx} = 1$$"
+        },
+        {
+          "id": "LC1F6",
+          "type": "recall",
+          "ask": "Special cosine limits at $x = 0$: $(1 - \\cos x)/x$ and $(1 - \\cos x)/x^2$",
+          "reveal": "$$\\lim_{x \\to 0}\\frac{1 - \\cos x}{x} = 0, \\qquad \\lim_{x \\to 0}\\frac{1 - \\cos x}{x^2} = \\frac{1}{2}$$"
+        },
+        {
+          "id": "LC1F7",
+          "type": "recall",
+          "ask": "Limit definitions of $e$ and the scaled form $\\lim_{x \\to \\infty}(1 + k/x)^x$",
+          "reveal": "$$\\lim_{x \\to \\infty}\\left(1 + \\frac{1}{x}\\right)^x = \\lim_{x \\to 0}(1 + x)^{1/x} = e \\approx 2.71828, \\qquad \\lim_{x \\to \\infty}\\left(1 + \\frac{k}{x}\\right)^x = e^k$$"
+        },
+        {
+          "id": "LC1F8",
+          "type": "recall",
+          "ask": "Special exponential and logarithmic limits at $x = 0$: $(e^x - 1)/x$, $\\ln(1 + x)/x$, and $(a^x - 1)/x$",
+          "reveal": "$$\\lim_{x \\to 0}\\frac{e^x - 1}{x} = 1, \\qquad \\lim_{x \\to 0}\\frac{\\ln(1 + x)}{x} = 1, \\qquad \\lim_{x \\to 0}\\frac{a^x - 1}{x} = \\ln a$$"
+        },
+        {
+          "id": "LC1F9",
+          "type": "recall",
+          "ask": "Degree rule for $\\lim_{x \\to \\pm\\infty} \\frac{a_m x^m + \\cdots}{b_n x^n + \\cdots}$ ($a_m, b_n \\neq 0$)",
+          "reveal": "If $m < n$: limit is $0$ (HA $y = 0$). If $m = n$: limit is $a_m/b_n$ (HA $y = a_m/b_n$). If $m = n + 1$: limit is $\\pm\\infty$ with a slant asymptote by long division. If $m > n + 1$: limit is $\\pm\\infty$ with no linear asymptote."
+        },
+        {
+          "id": "LC1F10",
+          "type": "recall",
+          "ask": "Three conditions for a function $f$ to be continuous at $x = a$",
+          "reveal": "1. $f(a)$ is defined; 2. $\\lim_{x \\to a} f(x)$ exists; 3. $\\lim_{x \\to a} f(x) = f(a)$."
+        },
+        {
+          "id": "LC1F11",
+          "type": "recall",
+          "ask": "Intermediate Value Theorem (IVT) and its root-existence corollary",
+          "reveal": "If $f$ is continuous on $[a, b]$ and $N$ lies strictly between $f(a)$ and $f(b)$, there is at least one $c \\in (a, b)$ with $f(c) = N$. In particular, if $f(a)$ and $f(b)$ have opposite signs, $f$ has at least one root in $(a, b)$."
+        },
+        {
+          "id": "LC1F12",
+          "type": "recall",
+          "ask": "Interval width after $k$ halvings of $[a, b]$ in the bisection method",
+          "reveal": "$$\\text{Width after } k \\text{ steps} = \\frac{b - a}{2^k}$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "LC1P1",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "min": 1,
+              "max": 7,
+              "step": 1
+            },
+            "d": {
+              "min": 2,
+              "max": 12,
+              "step": 1
+            }
+          },
+          "calc": {
+            "a2": "a^2",
+            "b": "d - a",
+            "cabs": "a * d",
+            "L": "(2 * a) / (a + d)"
+          },
+          "ensure": [
+            "d > a",
+            "a + d > 0"
+          ],
+          "stem": "Evaluate the rational limit $$\\lim_{x \\to {{a}} } \\frac{x^2 - {{a2}} }{x^2 + {{b}}x - {{cabs}} }.$$",
+          "parts": [
+            {
+              "ask": "Find the exact numerical value of the limit.",
+              "hint": "Direct substitution gives $0/0$. Factor both polynomials and cancel $(x - {{a}})$.",
+              "work": "$\\frac{(x - {{a}})(x + {{a}})}{(x - {{a}})(x + {{d}})} = \\frac{x + {{a}} }{x + {{d}} } \\to \\frac{ {{a}} + {{a}} }{ {{a}} + {{d}} } = {{L:4}}$",
+              "answers": [
+                {
+                  "label": "L",
+                  "value": "L",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "LC1P2",
+          "type": "numeric",
+          "vars": {
+            "k": {
+              "min": 2,
+              "max": 8,
+              "step": 1
+            },
+            "r": {
+              "min": 2,
+              "max": 9,
+              "step": 1
+            },
+            "m": {
+              "min": 2,
+              "max": 5,
+              "step": 1
+            }
+          },
+          "calc": {
+            "r2": "r^2",
+            "L": "k / (2 * m * r)"
+          },
+          "ensure": [
+            "L > 0.01",
+            "L < 10"
+          ],
+          "stem": "Evaluate the radical limit $$\\lim_{x \\to 0} \\frac{\\sqrt{ {{k}}x + {{r2}} } - {{r}} }{ {{m}}x}.$$",
+          "parts": [
+            {
+              "ask": "Find the numerical value of the limit.",
+              "hint": "Multiply top and bottom by the conjugate $\\sqrt{ {{k}}x + {{r2}} } + {{r}}$, cancel $x$, then substitute $x = 0$.",
+              "work": "$\\frac{({{k}}x + {{r2}}) - {{r2}} }{ {{m}}x(\\sqrt{ {{k}}x + {{r2}} } + {{r}})} = \\frac{ {{k}} }{ {{m}}(\\sqrt{ {{k}}x + {{r2}} } + {{r}})} \\to \\frac{ {{k}} }{2({{m}})({{r}})} = {{L:4}}$",
+              "answers": [
+                {
+                  "label": "L",
+                  "value": "L",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "LC1P3",
+          "type": "numeric",
+          "vars": {
+            "k": {
+              "min": 2,
+              "max": 9,
+              "step": 1
+            },
+            "m": {
+              "min": 2,
+              "max": 8,
+              "step": 1
+            },
+            "c": {
+              "min": 1.0,
+              "max": 4.5,
+              "step": 0.25
+            }
+          },
+          "calc": {
+            "L1": "-k / m",
+            "L2": "exp(c)"
+          },
+          "ensure": [
+            "abs(k - m) > 1e-9",
+            "L2 > 1"
+          ],
+          "stem": "Evaluate two exponential limits: (a) $\\displaystyle\\lim_{x \\to 0} \\frac{1 - e^{ {{k}}x}}{ {{m}}x}$ and (b) $\\displaystyle\\lim_{x \\to \\infty} \\left(1 + \\frac{ {{c:2}} }{x}\\right)^x$.",
+          "parts": [
+            {
+              "ask": "Find the limit in (a) (watch the sign).",
+              "hint": "Rewrite $1 - e^{ {{k}}x} = -(e^{ {{k}}x} - 1)$ and use $\\lim_{u \\to 0}(e^u - 1)/u = 1$.",
+              "work": "$\\frac{1 - e^{ {{k}}x}}{ {{m}}x} = -\\frac{ {{k}} }{ {{m}} }\\cdot\\frac{e^{ {{k}}x} - 1}{ {{k}}x} \\to -\\frac{ {{k}} }{ {{m}} } = {{L1:4}}$",
+              "answers": [
+                {
+                  "label": "L_a",
+                  "value": "L1",
+                  "unit": "",
+                  "dp": 4,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the numerical limit in (b).",
+              "hint": "Use $\\lim_{x \\to \\infty}(1 + c/x)^x = e^c$.",
+              "work": "$\\lim_{x \\to \\infty}\\left(1 + \\frac{ {{c:2}} }{x}\\right)^x = e^{ {{c:2}} } = {{L2:3}}$",
+              "answers": [
+                {
+                  "label": "L_b",
+                  "value": "L2",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "LC1P4",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "min": 2,
+              "max": 9,
+              "step": 1
+            },
+            "b": {
+              "min": 2,
+              "max": 8,
+              "step": 1
+            },
+            "p": {
+              "min": 2,
+              "max": 8,
+              "step": 1
+            },
+            "q": {
+              "min": 2,
+              "max": 7,
+              "step": 1
+            }
+          },
+          "calc": {
+            "L1": "a / b",
+            "L2": "(p^2) / (2 * q)"
+          },
+          "ensure": [
+            "abs(a - b) > 1e-9",
+            "abs(p - q) > 1e-9"
+          ],
+          "stem": "Evaluate two trigonometric limits with $x$ in radians: (a) $\\displaystyle\\lim_{x \\to 0} {{a}}x \\csc({{b}}x)$ and (b) $\\displaystyle\\lim_{x \\to 0} \\frac{1 - \\cos({{p}}x)}{ {{q}}x^2}$.",
+          "parts": [
+            {
+              "ask": "Find the limit in (a).",
+              "hint": "Write $\\csc({{b}}x) = 1/\\sin({{b}}x)$ and match the argument ${{b}}x$.",
+              "work": "${{a}}x \\csc({{b}}x) = \\frac{ {{a}} }{ {{b}} }\\cdot\\frac{ {{b}}x}{\\sin({{b}}x)} \\to \\frac{ {{a}} }{ {{b}} } = {{L1:4}}$",
+              "answers": [
+                {
+                  "label": "L_a",
+                  "value": "L1",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find the limit in (b).",
+              "hint": "Let $u = {{p}}x$ so $x^2 = u^2/{{p}}^2$, and use $\\lim_{u \\to 0}(1 - \\cos u)/u^2 = 1/2$.",
+              "work": "$\\frac{1 - \\cos({{p}}x)}{ {{q}}x^2} = \\frac{ {{p}}^2}{ {{q}} }\\cdot\\frac{1 - \\cos({{p}}x)}{({{p}}x)^2} \\to \\frac{ {{p}}^2}{2({{q}})} = {{L2:4}}$",
+              "answers": [
+                {
+                  "label": "L_b",
+                  "value": "L2",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "LC1P5",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "pick": [
+                -9,
+                -8,
+                -7,
+                -6,
+                -5,
+                -4,
+                -3,
+                -2,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ]
+            },
+            "b": {
+              "min": 1,
+              "max": 9,
+              "step": 1
+            },
+            "c": {
+              "min": 2,
+              "max": 7,
+              "step": 1
+            },
+            "d": {
+              "min": 2,
+              "max": 12,
+              "step": 1
+            }
+          },
+          "calc": {
+            "HA": "a / c",
+            "VA": "d / c",
+            "num_at_va": "a * d + b * c"
+          },
+          "ensure": [
+            "abs(num_at_va) > 0.5",
+            "abs(d - c) > 1e-9"
+          ],
+          "stem": "Consider the rational function $$y = \\frac{ {{a}}x + {{b}} }{ {{c}}x - {{d}} }.$$",
+          "parts": [
+            {
+              "ask": "Find the value $y = L$ of the horizontal asymptote.",
+              "hint": "Equal degrees: divide numerator and denominator by $x$ and take the ratio of leading coefficients.",
+              "work": "$\\lim_{x \\to \\pm\\infty} \\frac{ {{a}}x + {{b}} }{ {{c}}x - {{d}} } = \\frac{ {{a}} }{ {{c}} } = {{HA:4}}$",
+              "answers": [
+                {
+                  "label": "y_HA",
+                  "value": "HA",
+                  "unit": "",
+                  "dp": 4,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the location $x = x_v$ of the vertical asymptote.",
+              "hint": "Set the denominator ${{c}}x - {{d}} = 0$ and verify that the numerator is nonzero there.",
+              "work": "${{c}}x - {{d}} = 0 \\implies x_v = \\frac{ {{d}} }{ {{c}} } = {{VA:4}}$ (numerator is nonzero at $x_v$, so it is a vertical asymptote, not a hole).",
+              "answers": [
+                {
+                  "label": "x_VA",
+                  "value": "VA",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "LC1P6",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "min": 2,
+              "max": 6,
+              "step": 1
+            },
+            "b": {
+              "min": 1,
+              "max": 12,
+              "step": 1
+            },
+            "c": {
+              "min": 1,
+              "max": 12,
+              "step": 1
+            },
+            "r": {
+              "min": 1,
+              "max": 6,
+              "step": 1
+            }
+          },
+          "calc": {
+            "k": "a * r - b",
+            "R": "a * r^2 - b * r + c"
+          },
+          "ensure": [
+            "abs(R) > 0.5",
+            "abs(k) > 0.5"
+          ],
+          "stem": "Perform polynomial long division on $$f(x) = \\frac{ {{a}}x^2 - {{b}}x + {{c}} }{x - {{r}} }$$ to write $f(x) = {{a}}x + k + \\dfrac{R}{x - {{r}} }$ and find its slant asymptote $y = {{a}}x + k$.",
+          "parts": [
+            {
+              "ask": "Find the y-intercept $k$ of the slant asymptote $y = {{a}}x + k$.",
+              "hint": "Use synthetic or polynomial division by $(x - {{r}})$: the constant term of the quotient is $k = ({{a}})({{r}}) - {{b}}$.",
+              "work": "$k = ({{a}})({{r}}) - {{b}} = {{k:0}}$",
+              "answers": [
+                {
+                  "label": "k",
+                  "value": "k",
+                  "unit": "",
+                  "dp": 0,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the remainder $R$ in $f(x) = {{a}}x + k + \\dfrac{R}{x - {{r}} }$.",
+              "hint": "By the Remainder Theorem, $R$ equals the numerator evaluated at $x = {{r}}$.",
+              "work": "$R = {{a}}({{r}})^2 - {{b}}({{r}}) + {{c}} = {{R:0}}$ (since $R \\neq 0$, $x = {{r}}$ is a vertical asymptote).",
+              "answers": [
+                {
+                  "label": "R",
+                  "value": "R",
+                  "unit": "",
+                  "dp": 0,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "LC1P7",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "min": 2,
+              "max": 6,
+              "step": 1
+            },
+            "b": {
+              "min": 2,
+              "max": 24,
+              "step": 1
+            },
+            "c": {
+              "min": 1,
+              "max": 15,
+              "step": 1
+            }
+          },
+          "calc": {
+            "a2": "a^2",
+            "L": "b / (2 * a)"
+          },
+          "ensure": [
+            "L > 0.1"
+          ],
+          "stem": "Evaluate the $\\infty - \\infty$ radical limit $$\\lim_{x \\to \\infty} \\left(\\sqrt{ {{a2}}x^2 + {{b}}x + {{c}} } - {{a}}x\\right).$$",
+          "parts": [
+            {
+              "ask": "Find the numerical value of the limit.",
+              "hint": "Multiply and divide by the conjugate $\\sqrt{ {{a2}}x^2 + {{b}}x + {{c}} } + {{a}}x$, then divide top and bottom by $x$ ($x > 0$).",
+              "work": "$\\frac{ {{b}}x + {{c}} }{\\sqrt{ {{a2}}x^2 + {{b}}x + {{c}} } + {{a}}x} = \\frac{ {{b}} + {{c}}/x}{\\sqrt{ {{a2}} + {{b}}/x + {{c}}/x^2} + {{a}} } \\to \\frac{ {{b}} }{2({{a}})} = {{L:4}}$",
+              "answers": [
+                {
+                  "label": "L",
+                  "value": "L",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "LC1P8",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "min": 2,
+              "max": 15,
+              "step": 1
+            },
+            "c": {
+              "min": 1,
+              "max": 15,
+              "step": 1
+            }
+          },
+          "calc": {
+            "a2": "a^2",
+            "L_left": "2 * a",
+            "k": "(2 * a + c) / a"
+          },
+          "ensure": [
+            "a > 1"
+          ],
+          "stem": "Consider the piecewise function $$f(x) = \\begin{cases} \\dfrac{x^2 - {{a2}} }{x - {{a}} }, & x < {{a}} \\\\ kx - {{c}}, & x \\ge {{a}} \\end{cases}$$",
+          "parts": [
+            {
+              "ask": "Find the left-hand limit $\\lim_{x \\to {{a}}^-} f(x)$.",
+              "hint": "Factor $x^2 - {{a2}} = (x - {{a}})(x + {{a}})$, cancel $(x - {{a}})$, and substitute $x = {{a}}$.",
+              "work": "$\\lim_{x \\to {{a}}^-} (x + {{a}}) = 2({{a}}) = {{L_left:0}}$",
+              "answers": [
+                {
+                  "label": "L_left",
+                  "value": "L_left",
+                  "unit": "",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Find the constant $k$ that makes $f(x)$ continuous at $x = {{a}}$.",
+              "hint": "Set the right-hand limit and value $f({{a}}) = {{a}}k - {{c}}$ equal to the left-hand limit.",
+              "work": "${{a}}k - {{c}} = {{L_left:0}} \\implies k = \\frac{ {{L_left:0}} + {{c}} }{ {{a}} } = {{k:4}}$",
+              "answers": [
+                {
+                  "label": "k",
+                  "value": "k",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "LC1T1",
+          "type": "recall",
+          "ask": "Limit of a function ($\\lim_{x \\to a} f(x) = L$)",
+          "reveal": "The single real number $L$ that $f(x)$ approaches as $x$ gets arbitrarily close to $a$ with $x \\neq a$; the value $f(a)$ plays no part."
+        },
+        {
+          "id": "LC1T2",
+          "type": "recall",
+          "ask": "Left-hand limit ($\\lim_{x \\to a^-} f(x)$) and right-hand limit ($\\lim_{x \\to a^+} f(x)$)",
+          "reveal": "The limit approaching $a$ using only $x < a$ (left-hand) or only $x > a$ (right-hand). Both must exist and agree for the two-sided limit to exist."
+        },
+        {
+          "id": "LC1T3",
+          "type": "recall",
+          "ask": "Indeterminate form (and the seven standard forms)",
+          "reveal": "A substitution outcome that does not determine the limit until the expression is rewritten: $0/0$, $\\infty/\\infty$, $0 \\cdot \\infty$, $\\infty - \\infty$, $0^0$, $\\infty^0$, and $1^\\infty$."
+        },
+        {
+          "id": "LC1T4",
+          "type": "recall",
+          "ask": "Conjugate (in limit evaluation)",
+          "reveal": "The paired expression formed by flipping the sign between two terms (such as $\\sqrt{A} + B$ for $\\sqrt{A} - B$) so $(A - B)(A + B) = A^2 - B^2$ clears square roots in $0/0$ or $\\infty - \\infty$ forms."
+        },
+        {
+          "id": "LC1T5",
+          "type": "recall",
+          "ask": "Vertical asymptote (versus a hole)",
+          "reveal": "A vertical line $x = a$ where at least one one-sided limit is $+\\infty$ or $-\\infty$. For a rational function in lowest terms, uncancelled denominator zeros give vertical asymptotes, whereas a cancelled factor leaves a removable hole."
+        },
+        {
+          "id": "LC1T6",
+          "type": "recall",
+          "ask": "Horizontal asymptote and slant (oblique) asymptote",
+          "reveal": "A horizontal asymptote $y = L$ occurs when $\\lim_{x \\to \\pm\\infty} f(x) = L$. A slant asymptote $y = mx + b$ occurs for a rational function whose numerator degree is exactly $1$ greater than its denominator degree, found by polynomial long division."
+        },
+        {
+          "id": "LC1T7",
+          "type": "recall",
+          "ask": "Continuity on a closed interval $[a, b]$",
+          "reveal": "A function is continuous on $[a, b]$ if it is continuous at every interior point in $(a, b)$, right-continuous at $a$ ($\\lim_{x \\to a^+} f = f(a)$), and left-continuous at $b$ ($\\lim_{x \\to b^-} f = f(b)$)."
+        },
+        {
+          "id": "LC1T8",
+          "type": "recall",
+          "ask": "Removable discontinuity",
+          "reveal": "A discontinuity at $x = a$ where the finite two-sided limit $\\lim_{x \\to a} f(x)$ exists, but $f(a)$ is either undefined or unequal to the limit; it can be repaired by redefining $f(a)$."
+        },
+        {
+          "id": "LC1T9",
+          "type": "recall",
+          "ask": "Jump discontinuity",
+          "reveal": "A discontinuity at $x = a$ where both one-sided limits exist as finite numbers, but $\\lim_{x \\to a^-} f(x) \\neq \\lim_{x \\to a^+} f(x)$ (for example, $|x|/x$ at $x = 0$)."
+        },
+        {
+          "id": "LC1T10",
+          "type": "recall",
+          "ask": "Infinite discontinuity and oscillating discontinuity",
+          "reveal": "An infinite discontinuity occurs when one or both one-sided limits are $\\pm\\infty$ (such as $1/x$ at $0$). An oscillating discontinuity occurs when values keep swinging and never settle on either side (such as $\\sin(1/x)$ at $0$)."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "LC1C1",
+          "type": "recall",
+          "ask": "If $\\lim_{x \\to 4^-} f(x) = 5$ and $\\lim_{x \\to 4^+} f(x) = 5$ while $f(4) = 7$, what is $\\lim_{x \\to 4} f(x)$, and is $f$ continuous at $4$?",
+          "reveal": "The limit is $5$ because both one-sided limits equal $5$ and $f(4)$ does not affect the limit. However, $f$ is not continuous at $4$ because $\\lim_{x \\to 4} f(x) \\neq f(4)$ (removable discontinuity)."
+        },
+        {
+          "id": "LC1C2",
+          "type": "recall",
+          "ask": "Does getting $0/0$ by direct substitution mean the limit does not exist?",
+          "reveal": "No. $0/0$ is an indeterminate form, not a proof of nonexistence; it means you must simplify (factor, rationalize, or apply special limits) to cancel the zero factor before substituting again."
+        },
+        {
+          "id": "LC1C3",
+          "type": "recall",
+          "ask": "Why does $\\lim_{x \\to 0} |x|/x$ not exist while $\\lim_{x \\to 0} x^2/|x|$ does?",
+          "reveal": "$|x|/x$ equals $+1$ for $x > 0$ and $-1$ for $x < 0$, so the one-sided limits disagree. In contrast, $x^2/|x| = |x|$ for $x \\neq 0$, which approaches $0$ from both sides."
+        },
+        {
+          "id": "LC1C4",
+          "type": "recall",
+          "ask": "Why does $\\lim_{x \\to 0} 4^{1/x}$ not exist?",
+          "reveal": "As $x \\to 0^+$, $1/x \\to +\\infty$ so $4^{1/x} \\to +\\infty$; as $x \\to 0^-$, $1/x \\to -\\infty$ so $4^{1/x} \\to 0$. Because the two sides disagree, the two-sided limit does not exist."
+        },
+        {
+          "id": "LC1C5",
+          "type": "recall",
+          "ask": "Why can you not apply the product law to $\\lim_{x \\to 0} x\\sin(1/x)$, and how do you evaluate it?",
+          "reveal": "The product law requires both factor limits to exist, and $\\lim_{x \\to 0} \\sin(1/x)$ does not exist due to oscillation. Use the squeeze theorem with $-|x| \\le x\\sin(1/x) \\le |x|$ to force the limit to $0$."
+        },
+        {
+          "id": "LC1C6",
+          "type": "recall",
+          "ask": "Contrast $\\lim_{x \\to \\infty} \\cos(1/x)$ with $\\lim_{x \\to 0} \\cos(1/x)$.",
+          "reveal": "As $x \\to \\infty$, $1/x \\to 0$, and since cosine is continuous at $0$, $\\lim_{x \\to \\infty} \\cos(1/x) = \\cos 0 = 1$. As $x \\to 0$, $1/x \\to \\pm\\infty$, so $\\cos(1/x)$ oscillates endlessly between $-1$ and $1$ and has no limit."
+        },
+        {
+          "id": "LC1C7",
+          "type": "recall",
+          "ask": "Why must you write $\\sqrt{x^2} = |x|$ rather than $x$ when evaluating a radical limit as $x \\to -\\infty$?",
+          "reveal": "For $x < 0$, $\\sqrt{x^2}$ is positive, so $\\sqrt{x^2} = |x| = -x$. Dropping the minus sign when factoring $x$ out of a square root flips the sign of the limit at $-\\infty$."
+        },
+        {
+          "id": "LC1C8",
+          "type": "recall",
+          "ask": "What does the Intermediate Value Theorem guarantee about roots, and what does it NOT guarantee?",
+          "reveal": "Given continuity on the closed interval $[a, b]$ and opposite signs of $f(a)$ and $f(b)$, the IVT guarantees that at least one root exists in $(a, b)$. It does not tell you how many roots exist or their exact location."
+        }
+      ]
+    }
+  ]
+}

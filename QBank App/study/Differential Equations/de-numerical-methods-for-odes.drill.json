@@ -1,0 +1,909 @@
+{
+  "id": "de-numerical-methods-for-odes",
+  "title": "Numerical Methods for ODEs",
+  "lesson": "Numerical Methods for ODEs",
+  "subject": "Differential Equations",
+  "reviewer": "Numerical Methods for ODEs - Reviewer",
+  "solvingGuide": "## Spot it\n- Hand-stepping an IVP $y' = f(t, y)$, $y(t_0) = y_0$ with step size $h$ (or $N$ steps) using Euler, Heun (Improved Euler), Modified Euler (Midpoint), Taylor, RK4, or AB2-AM2 PECE.\n- Conceptual or scaling questions on LTE vs. GTE, global order $p$, step-halving ($h \\to h/2$), or Richardson error estimation.\n- Rewriting a 2nd-order ODE as a 1st-order system for vector RK4, or finding stiffness ratio $S$ and explicit stability limit $h_{\\text{crit}}$.\n\n## 3-Minute Steps\n1. **Mesh setup:** compute $h = (t_N - t_0)/N$ if $N$ is given, and track $(t_n, y_n, f_n)$ in a clean table.\n2. **Euler ($p = 1$):** $y_{n+1} = y_n + h f(t_n, y_n)$ using the old point only.\n3. **RK2 ($p = 2$):** find $K_1 = f(t_n, y_n)$. For **Heun**, $K_2 = f(t_n + h, y_n + hK_1)$ and $y_{n+1} = y_n + \\frac{h}{2}(K_1 + K_2)$. For **Midpoint**, $K_2 = f(t_n + \\frac{h}{2}, y_n + \\frac{h}{2}K_1)$ and $y_{n+1} = y_n + hK_2$.\n4. **Classical RK4 ($p = 4$):** compute $K_1$ at $(t_n, y_n)$, $K_2$ at $(t_n + \\frac{h}{2}, y_n + \\frac{h}{2}K_1)$, $K_3$ at $(t_n + \\frac{h}{2}, y_n + \\frac{h}{2}K_2)$, $K_4$ at $(t_n + h, y_n + hK_3)$, then $y_{n+1} = y_n + \\frac{h}{6}(K_1 + 2K_2 + 2K_3 + K_4)$.\n5. **Errors and stability:** $\\text{LTE} = O(h^{p+1})$, $\\text{GTE} = O(h^p)$, Richardson $E_{h/2} \\approx (y_{h/2} - y_h)/(2^p - 1)$; for real $\\lambda_j < 0$, $h_{\\text{crit}} = 2/|\\lambda_{\\max}|$ (Euler/RK2) or $2.7853/|\\lambda_{\\max}|$ (RK4).\n\n## Traps\n- Confusing LTE ($O(h^{p+1})$) with GTE ($O(h^p)$) when stating a method's order $p$.\n- Using $h$ instead of $h/2$ inside RK4's $K_2$ and $K_3$, reusing $K_1$ instead of $K_2$ in $K_3$, or forgetting to divide by $6$.\n- Dropping $f_y f$ in $y'' = f_t + f_y f$ for Taylor series methods.\n- Updating $y_1$ before finishing all components of $\\mathbf{K}_j$ in a coupled system.\n- Using $|\\lambda_{\\min}|$ instead of $|\\lambda_{\\max}|$ for $h_{\\text{crit}}$, or rounding intermediate RK4 stages too early.\n\n## Sanity check\n- Concavity check for Euler: $y'' > 0$ underestimates; $y'' < 0$ overestimates.\n- On any linear ODE $y' = at + by + c$, Heun and Midpoint must give the exact same value.\n- RK4's weighted slope $\\frac{1}{6}(K_1 + 2K_2 + 2K_3 + K_4)$ must lie strictly between $\\min(K_i)$ and $\\max(K_i)$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "NM1F1",
+          "type": "recall",
+          "ask": "Uniform mesh step size $h$ and grid points $t_n$ on $[t_0, t_0 + T]$ with $N$ equal subintervals",
+          "reveal": "$$h = \\frac{T}{N} = \\frac{t_N - t_0}{N}, \\qquad t_n = t_0 + nh \\quad (n = 0, 1, \\dots, N)$$ Only $(t_0, y_0)$ is exact; every later $y_n$ approximates $y(t_n)$."
+        },
+        {
+          "id": "NM1F2",
+          "type": "recall",
+          "ask": "Forward Euler recursion for $y' = f(t, y)$ and its concavity bias rule",
+          "reveal": "$$y_{n+1} = y_n + h\\,f(t_n, y_n), \\qquad t_{n+1} = t_n + h$$ Order $1$ (LTE $O(h^2)$, GTE $O(h)$, 1 eval/step). If $y'' = f_t + f_y f > 0$ (concave up), Euler underestimates; if $y'' < 0$ (concave down), it overestimates."
+        },
+        {
+          "id": "NM1F3",
+          "type": "recall",
+          "ask": "Heun's method (Improved Euler) predictor, slopes $K_1, K_2$, and trapezoidal corrector",
+          "reveal": "$$K_1 = f(t_n, y_n), \\qquad y_{n+1}^* = y_n + hK_1, \\qquad K_2 = f(t_n + h, y_{n+1}^*)$$ $$y_{n+1} = y_n + \\frac{h}{2}(K_1 + K_2)$$ Order $2$ (LTE $O(h^3)$, GTE $O(h^2)$, 2 evals/step)."
+        },
+        {
+          "id": "NM1F4",
+          "type": "recall",
+          "ask": "Modified Euler's method (Explicit midpoint method) slopes and update formula",
+          "reveal": "$$K_1 = f(t_n, y_n), \\qquad K_2 = f\\!\\left(t_n + \\frac{h}{2},\\; y_n + \\frac{h}{2}K_1\\right), \\qquad y_{n+1} = y_n + hK_2$$ Order $2$ (LTE $O(h^3)$, GTE $O(h^2)$, 2 evals/step)."
+        },
+        {
+          "id": "NM1F5",
+          "type": "recall",
+          "ask": "General 2-stage RK2 family update and parameter relations for $A_1, A_2, \\alpha$",
+          "reveal": "$$y_{n+1} = y_n + h(A_1 K_1 + A_2 K_2), \\qquad K_2 = f(t_n + \\alpha h,\\; y_n + \\alpha h K_1)$$ $$A_1 + A_2 = 1, \\qquad \\alpha A_2 = \\frac{1}{2}$$ Heun uses $\\alpha = 1$; Midpoint uses $\\alpha = 1/2$; Ralston uses $\\alpha = 2/3$ ($A_1 = 1/4, A_2 = 3/4$)."
+        },
+        {
+          "id": "NM1F6",
+          "type": "recall",
+          "ask": "Chain-rule formulas for $y''$ and $y'''$ from $y' = f(t, y)$",
+          "reveal": "$$y'' = f_t + f_y f$$ $$y''' = f_{tt} + 2f_{ty}f + f_{yy}f^2 + f_y f_t + f_y^2 f$$ Subscripts denote partial derivatives evaluated at $(t, y)$."
+        },
+        {
+          "id": "NM1F7",
+          "type": "recall",
+          "ask": "Taylor series method of order $p$ for $y' = f(t, y)$",
+          "reveal": "$$y_{n+1} = y_n + h y'_n + \\frac{h^2}{2!}y''_n + \\frac{h^3}{3!}y'''_n + \\dots + \\frac{h^p}{p!}y^{(p)}_n$$ Order $p = 1$ recovers Forward Euler; order $p$ gives LTE $O(h^{p+1})$ and GTE $O(h^p)$."
+        },
+        {
+          "id": "NM1F8",
+          "type": "recall",
+          "ask": "Classical 3-stage, 3rd-order Runge-Kutta (RK3) stages and update",
+          "reveal": "$$K_1 = f(t_n, y_n), \\quad K_2 = f\\!\\left(t_n + \\frac{h}{2},\\, y_n + \\frac{h}{2}K_1\\right), \\quad K_3 = f(t_n + h,\\, y_n - hK_1 + 2hK_2)$$ $$y_{n+1} = y_n + \\frac{h}{6}(K_1 + 4K_2 + K_3)$$ Order $3$ (LTE $O(h^4)$, GTE $O(h^3)$, 3 evals/step)."
+        },
+        {
+          "id": "NM1F9",
+          "type": "recall",
+          "ask": "Classical 4-stage, 4th-order Runge-Kutta (RK4) stages $K_1$ to $K_4$ and update",
+          "reveal": "$$K_1 = f(t_n, y_n), \\qquad K_2 = f\\!\\left(t_n + \\frac{h}{2},\\; y_n + \\frac{h}{2}K_1\\right)$$ $$K_3 = f\\!\\left(t_n + \\frac{h}{2},\\; y_n + \\frac{h}{2}K_2\\right), \\qquad K_4 = f(t_n + h,\\; y_n + hK_3)$$ $$y_{n+1} = y_n + \\frac{h}{6}(K_1 + 2K_2 + 2K_3 + K_4)$$ Order $4$ (LTE $O(h^5)$, GTE $O(h^4)$, 4 evals/step)."
+        },
+        {
+          "id": "NM1F10",
+          "type": "recall",
+          "ask": "Adams-Bashforth-Moulton 2nd-order (AB2/AM2) and 4th-order (AB4/AM4) formulas",
+          "reveal": "AB2/AM2: $$y_{n+1}^* = y_n + \\frac{h}{2}(3f_n - f_{n-1}), \\qquad y_{n+1} = y_n + \\frac{h}{2}(f_{n+1}^* + f_n)$$ AB4/AM4: $$y_{n+1}^* = y_n + \\frac{h}{24}(55f_n - 59f_{n-1} + 37f_{n-2} - 9f_{n-3})$$ $$y_{n+1} = y_n + \\frac{h}{24}(9f_{n+1}^* + 19f_n - 5f_{n-1} + f_{n-2})$$ Weights inside every Adams formula always sum to $1$ after factoring out $h$."
+        },
+        {
+          "id": "NM1F11",
+          "type": "recall",
+          "ask": "Richardson error estimator for step-halving ($h$ vs. $h/2$) on a $p$-th order solver",
+          "reveal": "$$y(t^*) - y_{h/2} \\approx \\frac{y_{h/2} - y_h}{2^p - 1}$$ Denominator $2^p - 1$ equals $1$ for Euler ($p = 1$), $3$ for Heun/Midpoint ($p = 2$), and $15$ for RK4 ($p = 4$)."
+        },
+        {
+          "id": "NM1F12",
+          "type": "recall",
+          "ask": "Explicit stability bounds $h_{\\text{crit}}$, Backward Euler update and $R(z)$, and stiffness ratio $S$",
+          "reveal": "For real $\\lambda_j < 0$: Forward Euler and RK2 require $h < 2/|\\lambda_{\\max}|$; RK4 requires $h < 2.7853/|\\lambda_{\\max}|$. Backward Euler is $y_{n+1} = y_n + h f(t_{n+1}, y_{n+1})$ with $R(z) = 1/(1 - z)$ (A-stable for all $\\operatorname{Re}(z) < 0$). Stiffness ratio: $$S = \\frac{|\\operatorname{Re}(\\lambda_{\\max})|}{|\\operatorname{Re}(\\lambda_{\\min})|}$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "NM1P1",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "pick": [
+                0.5,
+                1,
+                1.5,
+                2
+              ]
+            },
+            "b": {
+              "pick": [
+                0.5,
+                1,
+                1.5,
+                2
+              ]
+            },
+            "t0": {
+              "min": 1.0,
+              "max": 3.0,
+              "step": 0.5
+            },
+            "y0": {
+              "min": 0.5,
+              "max": 2.5,
+              "step": 0.5
+            },
+            "h": {
+              "pick": [
+                0.1,
+                0.2
+              ]
+            }
+          },
+          "calc": {
+            "t1": "t0 + h",
+            "t2": "t0 + 2*h",
+            "t3": "t0 + 3*h",
+            "f0": "a*t0^2 + b*y0",
+            "y1": "y0 + h*f0",
+            "f1": "a*t1^2 + b*y1",
+            "y2": "y1 + h*f1",
+            "f2": "a*t2^2 + b*y2",
+            "y3": "y2 + h*f2"
+          },
+          "ensure": [
+            "y3 > y0",
+            "y3 < 50"
+          ],
+          "stem": "Apply three steps of Forward Euler's method with step size $h = {{h:1}}$ to the initial value problem $y' = {{a:1}}t^2 + {{b:1}}y$, $y({{t0:1}}) = {{y0:1}}$.",
+          "parts": [
+            {
+              "ask": "Find $y_1 \\approx y({{t1:1}})$ and $y_2 \\approx y({{t2:1}})$.",
+              "hint": "Use $y_{n+1} = y_n + h\\,f(t_n, y_n)$, always evaluating $f$ at the previous grid point.",
+              "work": "$f_0 = {{a:1}}({{t0:1}})^2 + {{b:1}}({{y0:1}}) = {{f0:4}} \\implies y_1 = {{y0:1}} + {{h:1}}({{f0:4}}) = {{y1:4}}$; $f_1 = {{a:1}}({{t1:1}})^2 + {{b:1}}({{y1:4}}) = {{f1:4}} \\implies y_2 = {{y1:4}} + {{h:1}}({{f1:4}}) = {{y2:4}}$.",
+              "answers": [
+                {
+                  "label": "y_1",
+                  "value": "y1",
+                  "unit": "",
+                  "dp": 4
+                },
+                {
+                  "label": "y_2",
+                  "value": "y2",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find $y_3 \\approx y({{t3:1}})$.",
+              "hint": "Evaluate $f_2 = f(t_2, y_2)$ and advance one more step of length $h$.",
+              "work": "$f_2 = {{a:1}}({{t2:1}})^2 + {{b:1}}({{y2:4}}) = {{f2:4}} \\implies y_3 = {{y2:4}} + {{h:1}}({{f2:4}}) = {{y3:4}}$.",
+              "answers": [
+                {
+                  "label": "y_3",
+                  "value": "y3",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "NM1P2",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "min": 1.0,
+              "max": 3.0,
+              "step": 0.5
+            },
+            "b": {
+              "min": 0.5,
+              "max": 2.0,
+              "step": 0.5
+            },
+            "x0": {
+              "pick": [
+                0,
+                0.2,
+                0.5,
+                1.0
+              ]
+            },
+            "y0": {
+              "min": 0.5,
+              "max": 2.0,
+              "step": 0.25
+            },
+            "h": {
+              "pick": [
+                0.1,
+                0.2
+              ]
+            }
+          },
+          "calc": {
+            "x1": "x0 + h",
+            "xm": "x0 + 0.5*h",
+            "K1": "a*x0 + b*y0^2",
+            "ystar": "y0 + h*K1",
+            "K2h": "a*x1 + b*ystar^2",
+            "y_heun": "y0 + 0.5*h*(K1 + K2h)",
+            "ym": "y0 + 0.5*h*K1",
+            "K2m": "a*xm + b*ym^2",
+            "y_mid": "y0 + h*K2m"
+          },
+          "ensure": [
+            "y_heun > y0",
+            "y_heun < 25",
+            "abs(y_heun - y_mid) > 0.0001"
+          ],
+          "stem": "Consider the nonlinear IVP $y' = {{a:1}}x + {{b:1}}y^2$, $y({{x0:1}}) = {{y0:2}}$, with step size $h = {{h:1}}$.",
+          "parts": [
+            {
+              "ask": "Compute one step $y_1 \\approx y({{x1:1}})$ using Heun's method (Improved Euler).",
+              "hint": "Find $K_1 = f(x_0, y_0)$, predictor $y_1^* = y_0 + hK_1$, $K_2 = f(x_0 + h, y_1^*)$, then $y_1 = y_0 + \\frac{h}{2}(K_1 + K_2)$.",
+              "work": "$K_1 = {{K1:4}}$, $y_1^* = {{y0:2}} + {{h:1}}({{K1:4}}) = {{ystar:4}}$, $K_2 = {{a:1}}({{x1:1}}) + {{b:1}}({{ystar:4}})^2 = {{K2h:4}}$, so $y_1 = {{y0:2}} + \\frac{ {{h:1}} }{2}({{K1:4}} + {{K2h:4}}) = {{y_heun:4}}$.",
+              "answers": [
+                {
+                  "label": "y_1 (Heun)",
+                  "value": "y_heun",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Compute one step $y_1 \\approx y({{x1:1}})$ using Modified Euler's method (Explicit Midpoint).",
+              "hint": "Take a half-step to $(x_0 + h/2,\\; y_0 + \\frac{h}{2}K_1)$, evaluate $K_2$ there, and set $y_1 = y_0 + hK_2$.",
+              "work": "$x_{\\text{mid}} = {{xm:2}}$, $y_{\\text{mid}} = {{y0:2}} + 0.5({{h:1}})({{K1:4}}) = {{ym:4}}$, $K_2 = {{a:1}}({{xm:2}}) + {{b:1}}({{ym:4}})^2 = {{K2m:4}}$, so $y_1 = {{y0:2}} + {{h:1}}({{K2m:4}}) = {{y_mid:4}}$.",
+              "answers": [
+                {
+                  "label": "y_1 (Midpoint)",
+                  "value": "y_mid",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "NM1P3",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "pick": [
+                1,
+                2,
+                3
+              ]
+            },
+            "b": {
+              "pick": [
+                1,
+                2,
+                3
+              ]
+            },
+            "t0": {
+              "pick": [
+                0,
+                0.2,
+                0.5,
+                1.0
+              ]
+            },
+            "y0": {
+              "min": 0.5,
+              "max": 2.5,
+              "step": 0.5
+            },
+            "h": {
+              "pick": [
+                0.1,
+                0.2
+              ]
+            }
+          },
+          "calc": {
+            "t1": "t0 + h",
+            "yp0": "a*t0^2 + b*y0",
+            "ypp0": "2*a*t0 + b*yp0",
+            "yppp0": "2*a + b*ypp0",
+            "y1_t2": "y0 + h*yp0 + (h^2/2)*ypp0",
+            "y1_t3": "y1_t2 + (h^3/6)*yppp0"
+          },
+          "ensure": [
+            "y1_t3 > y0",
+            "y1_t3 < 30"
+          ],
+          "stem": "For the IVP $y' = {{a}}t^2 + {{b}}y$, $y({{t0:1}}) = {{y0:1}}$, take one step of size $h = {{h:1}}$ using Taylor series methods.",
+          "parts": [
+            {
+              "ask": "Find $y''({{t0:1}})$ and the 2nd-order Taylor approximation $y_1^{(2)} \\approx y({{t1:1}})$.",
+              "hint": "Differentiate $y' = at^2 + by$ using the chain rule: $y'' = 2at + by'$, then substitute into $y_1^{(2)} = y_0 + hy'_0 + \\frac{h^2}{2}y''_0$.",
+              "work": "$y'_0 = {{a}}({{t0:1}})^2 + {{b}}({{y0:1}}) = {{yp0:4}}$, $y''_0 = 2({{a}})({{t0:1}}) + {{b}}({{yp0:4}}) = {{ypp0:4}}$, so $y_1^{(2)} = {{y0:1}} + {{h:1}}({{yp0:4}}) + \\frac{ {{h:1}}^2}{2}({{ypp0:4}}) = {{y1_t2:5}}$.",
+              "answers": [
+                {
+                  "label": "y''_0",
+                  "value": "ypp0",
+                  "unit": "",
+                  "dp": 4
+                },
+                {
+                  "label": "y_1 (Order 2)",
+                  "value": "y1_t2",
+                  "unit": "",
+                  "dp": 5
+                }
+              ]
+            },
+            {
+              "ask": "Find the 3rd-order Taylor approximation $y_1^{(3)} \\approx y({{t1:1}})$.",
+              "hint": "Differentiate again: $y''' = 2a + by''$, then add $\\frac{h^3}{6}y'''_0$ to $y_1^{(2)}$.",
+              "work": "$y'''_0 = 2({{a}}) + {{b}}({{ypp0:4}}) = {{yppp0:4}}$, so $y_1^{(3)} = {{y1_t2:5}} + \\frac{ {{h:1}}^3}{6}({{yppp0:4}}) = {{y1_t3:5}}$.",
+              "answers": [
+                {
+                  "label": "y_1 (Order 3)",
+                  "value": "y1_t3",
+                  "unit": "",
+                  "dp": 5
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "NM1P4",
+          "type": "numeric",
+          "vars": {
+            "p": {
+              "pick": [
+                1,
+                2,
+                4
+              ]
+            },
+            "yh": {
+              "min": 1.2,
+              "max": 4.8,
+              "step": 0.3
+            },
+            "delta": {
+              "pick": [
+                -0.012,
+                -0.009,
+                -0.006,
+                -0.003,
+                0.003,
+                0.006,
+                0.009,
+                0.015,
+                0.024
+              ]
+            },
+            "E0": {
+              "min": 0.0012,
+              "max": 0.008,
+              "step": 0.0004
+            },
+            "k": {
+              "pick": [
+                2,
+                3,
+                4
+              ]
+            }
+          },
+          "calc": {
+            "yh2": "round(yh + delta, 6)",
+            "denom": "2^p - 1",
+            "E_rich": "(yh2 - yh)/denom",
+            "E_scaled": "E0 / (k^p)"
+          },
+          "ensure": [
+            "abs(E_rich) >= 0.0001",
+            "E_scaled >= 0.000001"
+          ],
+          "stem": "A $p = {{p}}$-order numerical ODE solver is tested at $t^*$ using step halving. At step size $h$, it returns $y_h = {{yh:6}}$; at step size $h/2$, it returns $y_{h/2} = {{yh2:6}}$. In a separate test with the same order-$p$ solver, the global error at step size $h$ is $E_h = {{E0:4}}$.",
+          "parts": [
+            {
+              "ask": "Use Richardson error estimation to approximate the signed error $E_{h/2} = y(t^*) - y_{h/2}$.",
+              "hint": "$E_{h/2} \\approx \\frac{y_{h/2} - y_h}{2^p - 1}$.",
+              "work": "$E_{h/2} \\approx \\frac{ {{yh2:6}} - {{yh:6}} }{2^{ {{p}} } - 1} = \\frac{ {{delta:6}} }{ {{denom}} } = {{E_rich:6}}$.",
+              "answers": [
+                {
+                  "label": "E_{h/2}",
+                  "value": "E_rich",
+                  "unit": "",
+                  "dp": 6,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Estimate the global error if the step size is reduced from $h$ to $h/{{k}}$.",
+              "hint": "Global truncation error scales as $O(h^p)$, so dividing $h$ by $k$ divides the error by $k^p$.",
+              "work": "$E_{h/{{k}} } \\approx \\frac{E_h}{ {{k}}^{ {{p}} }} = \\frac{ {{E0:4}} }{ {{k}}^{ {{p}} }} = {{E_scaled:6}}$.",
+              "answers": [
+                {
+                  "label": "E_{h/k}",
+                  "value": "E_scaled",
+                  "unit": "",
+                  "dp": 6
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "NM1P5",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "pick": [
+                -2,
+                -1,
+                1,
+                2,
+                3
+              ]
+            },
+            "b": {
+              "pick": [
+                -2,
+                -1,
+                1,
+                2
+              ]
+            },
+            "t0": {
+              "pick": [
+                0,
+                0.2,
+                0.5,
+                1.0
+              ]
+            },
+            "y0": {
+              "min": 0.5,
+              "max": 2.5,
+              "step": 0.5
+            },
+            "h": {
+              "pick": [
+                0.1,
+                0.2,
+                0.5
+              ]
+            }
+          },
+          "calc": {
+            "t1": "t0 + h",
+            "tm": "t0 + 0.5*h",
+            "K1": "a*t0 + b*y0",
+            "K2": "a*tm + b*(y0 + 0.5*h*K1)",
+            "K3": "a*tm + b*(y0 + 0.5*h*K2)",
+            "K4": "a*t1 + b*(y0 + h*K3)",
+            "y1": "y0 + (h/6)*(K1 + 2*K2 + 2*K3 + K4)"
+          },
+          "ensure": [
+            "abs(K1) > 0.1",
+            "abs(y1) < 25",
+            "abs(K2 - K3) > 0.0005"
+          ],
+          "stem": "Execute one step of classical 4th-order Runge-Kutta (RK4) with $h = {{h:1}}$ on the IVP $y' = {{a}}t + ({{b}})y$, $y({{t0:1}}) = {{y0:1}}$.",
+          "parts": [
+            {
+              "ask": "Find the two midpoint stage slopes $K_2$ and $K_3$.",
+              "hint": "Compute $K_1 = f(t_0, y_0)$, then $K_2 = f(t_0 + \\frac{h}{2}, y_0 + \\frac{h}{2}K_1)$ and $K_3 = f(t_0 + \\frac{h}{2}, y_0 + \\frac{h}{2}K_2)$.",
+              "work": "$K_1 = {{K1:5}}$, $K_2 = {{a}}({{tm:2}}) + ({{b}})[{{y0:1}} + 0.5({{h:1}})({{K1:5}})] = {{K2:5}}$, $K_3 = {{a}}({{tm:2}}) + ({{b}})[{{y0:1}} + 0.5({{h:1}})({{K2:5}})] = {{K3:5}}$.",
+              "answers": [
+                {
+                  "label": "K_2",
+                  "value": "K2",
+                  "unit": "",
+                  "dp": 4,
+                  "neg": true
+                },
+                {
+                  "label": "K_3",
+                  "value": "K3",
+                  "unit": "",
+                  "dp": 4,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find $y_1 \\approx y({{t1:1}})$.",
+              "hint": "Compute $K_4 = f(t_0 + h, y_0 + hK_3)$ and combine $y_1 = y_0 + \\frac{h}{6}(K_1 + 2K_2 + 2K_3 + K_4)$.",
+              "work": "$K_4 = {{K4:5}}$, so $y_1 = {{y0:1}} + \\frac{ {{h:1}} }{6}[{{K1:5}} + 2({{K2:5}}) + 2({{K3:5}}) + {{K4:5}}] = {{y1:5}}$.",
+              "answers": [
+                {
+                  "label": "y_1",
+                  "value": "y1",
+                  "unit": "",
+                  "dp": 5,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "NM1P6",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "pick": [
+                0.5,
+                1.0,
+                1.5,
+                2.0
+              ]
+            },
+            "c": {
+              "pick": [
+                1.0,
+                1.5,
+                2.0,
+                2.5
+              ]
+            },
+            "y0": {
+              "min": 0.5,
+              "max": 2.0,
+              "step": 0.25
+            },
+            "h": {
+              "pick": [
+                0.1,
+                0.2
+              ]
+            }
+          },
+          "calc": {
+            "t0": "0",
+            "t1": "h",
+            "t2": "2*h",
+            "K1": "y0 - a*t0^2 + c",
+            "K2": "(y0 + 0.5*h*K1) - a*(0.5*h)^2 + c",
+            "K3": "(y0 + 0.5*h*K2) - a*(0.5*h)^2 + c",
+            "K4": "(y0 + h*K3) - a*t1^2 + c",
+            "y1": "round(y0 + (h/6)*(K1 + 2*K2 + 2*K3 + K4), 6)",
+            "f0": "y0 - a*t0^2 + c",
+            "f1": "y1 - a*t1^2 + c",
+            "y2_pred": "y1 + 0.5*h*(3*f1 - f0)",
+            "f2_pred": "y2_pred - a*t2^2 + c",
+            "y2_corr": "y1 + 0.5*h*(f2_pred + f1)"
+          },
+          "ensure": [
+            "y2_corr > y1",
+            "y2_corr < 15"
+          ],
+          "stem": "For the IVP $y' = y - {{a:1}}t^2 + {{c:1}}$, $y(0) = {{y0:2}}$ with step size $h = {{h:1}}$, an RK4 startup step gives $y_1 = {{y1:6}}$ at $t_1 = {{t1:1}}$. Run one PECE step of the 2nd-order Adams-Bashforth-Moulton (AB2-AM2) pair to approximate $y({{t2:1}})$.",
+          "parts": [
+            {
+              "ask": "Find the AB2 predicted value $y_2^*$.",
+              "hint": "Compute $f_0 = f(0, y_0)$ and $f_1 = f(t_1, y_1)$, then $y_2^* = y_1 + \\frac{h}{2}(3f_1 - f_0)$.",
+              "work": "$f_0 = {{f0:6}}$, $f_1 = {{f1:6}}$, so $y_2^* = {{y1:6}} + \\frac{ {{h:1}} }{2}[3({{f1:6}}) - {{f0:6}}] = {{y2_pred:5}}$.",
+              "answers": [
+                {
+                  "label": "y_2^*",
+                  "value": "y2_pred",
+                  "unit": "",
+                  "dp": 5
+                }
+              ]
+            },
+            {
+              "ask": "Evaluate $f_2^* = f(t_2, y_2^*)$ and find the AM2 corrected value $y_2$.",
+              "hint": "Use the trapezoidal corrector $y_2 = y_1 + \\frac{h}{2}(f_2^* + f_1)$.",
+              "work": "$f_2^* = {{y2_pred:6}} - {{a:1}}({{t2:1}})^2 + {{c:1}} = {{f2_pred:6}}$, so $y_2 = {{y1:6}} + \\frac{ {{h:1}} }{2}({{f2_pred:6}} + {{f1:6}}) = {{y2_corr:5}}$.",
+              "answers": [
+                {
+                  "label": "y_2",
+                  "value": "y2_corr",
+                  "unit": "",
+                  "dp": 5
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "NM1P7",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "pick": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            "b": {
+              "pick": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            "c": {
+              "pick": [
+                -4,
+                -2,
+                0,
+                2,
+                4
+              ]
+            },
+            "y0": {
+              "pick": [
+                0,
+                0.5,
+                1.0
+              ]
+            },
+            "v0": {
+              "pick": [
+                -1.0,
+                0.5,
+                1.0,
+                2.0
+              ]
+            },
+            "h": {
+              "pick": [
+                0.1,
+                0.2
+              ]
+            }
+          },
+          "calc": {
+            "k1_1": "v0",
+            "k1_2": "c - a*v0 - b*y0",
+            "y_s2": "y0 + 0.5*h*k1_1",
+            "v_s2": "v0 + 0.5*h*k1_2",
+            "k2_1": "v_s2",
+            "k2_2": "c - a*v_s2 - b*y_s2",
+            "y_s3": "y0 + 0.5*h*k2_1",
+            "v_s3": "v0 + 0.5*h*k2_2",
+            "k3_1": "v_s3",
+            "k3_2": "c - a*v_s3 - b*y_s3",
+            "y_s4": "y0 + h*k3_1",
+            "v_s4": "v0 + h*k3_2",
+            "k4_1": "v_s4",
+            "k4_2": "c - a*v_s4 - b*y_s4",
+            "y_next": "y0 + (h/6)*(k1_1 + 2*k2_1 + 2*k3_1 + k4_1)",
+            "v_next": "v0 + (h/6)*(k1_2 + 2*k2_2 + 2*k3_2 + k4_2)"
+          },
+          "ensure": [
+            "abs(k1_2) > 0.5",
+            "abs(y_next) < 20",
+            "abs(v_next) < 20"
+          ],
+          "stem": "Rewrite the 2nd-order IVP $y'' + {{a}}y' + {{b}}y = {{c}}$ with $y(0) = {{y0:1}}$ and $y'(0) = {{v0:1}}$ as a first-order system ($y_1 = y$, $y_2 = y'$), and take one step of vector RK4 with $h = {{h:1}}$.",
+          "parts": [
+            {
+              "ask": "Find the vector RK4 estimate of $y({{h:1}})$.",
+              "hint": "Compute both components of each stage $\\mathbf{K}_j = [y_2,\\; c - ay_2 - by_1]^T$ before advancing to $\\mathbf{K}_{j+1}$.",
+              "work": "$\\mathbf{K}_1 = [{{k1_1:4}}, {{k1_2:4}}]^T$, $\\mathbf{K}_2 = [{{k2_1:4}}, {{k2_2:4}}]^T$, $\\mathbf{K}_3 = [{{k3_1:4}}, {{k3_2:4}}]^T$, $\\mathbf{K}_4 = [{{k4_1:4}}, {{k4_2:4}}]^T$. Thus $y({{h:1}}) \\approx {{y0:1}} + \\frac{ {{h:1}} }{6}[{{k1_1:4}} + 2({{k2_1:4}}) + 2({{k3_1:4}}) + {{k4_1:4}}] = {{y_next:5}}$.",
+              "answers": [
+                {
+                  "label": "y(h)",
+                  "value": "y_next",
+                  "unit": "",
+                  "dp": 5,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the vector RK4 estimate of $y'({{h:1}})$.",
+              "hint": "Combine the second components of $\\mathbf{K}_1$ through $\\mathbf{K}_4$ with weights $\\frac{h}{6}(1, 2, 2, 1)$.",
+              "work": "$y'({{h:1}}) \\approx {{v0:1}} + \\frac{ {{h:1}} }{6}[{{k1_2:4}} + 2({{k2_2:4}}) + 2({{k3_2:4}}) + {{k4_2:4}}] = {{v_next:5}}$.",
+              "answers": [
+                {
+                  "label": "y'(h)",
+                  "value": "v_next",
+                  "unit": "",
+                  "dp": 5,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "NM1P8",
+          "type": "numeric",
+          "vars": {
+            "r1": {
+              "min": 80,
+              "max": 400,
+              "step": 20
+            },
+            "r2": {
+              "pick": [
+                1,
+                2,
+                4,
+                5
+              ]
+            },
+            "h_be": {
+              "pick": [
+                0.05,
+                0.1,
+                0.2,
+                0.5
+              ]
+            }
+          },
+          "calc": {
+            "a": "r1 + r2",
+            "b": "r1 * r2",
+            "S": "r1 / r2",
+            "h_euler": "2 / r1",
+            "h_rk4": "2.7853 / r1",
+            "R_be": "1 / (1 + h_be * r1)"
+          },
+          "ensure": [
+            "S >= 20",
+            "h_be > h_euler"
+          ],
+          "stem": "A heavily damped mechanical system obeys $y'' + {{a}}y' + {{b}}y = 0$, whose characteristic roots are $\\lambda_1 = -{{r1}}$ and $\\lambda_2 = -{{r2}}$.",
+          "parts": [
+            {
+              "ask": "Find the stiffness ratio $S$ and the critical step size $h_{\\text{crit}}$ for Forward Euler.",
+              "hint": "$S = |\\lambda_{\\max}|/|\\lambda_{\\min}|$, and Forward Euler requires $h < 2/|\\lambda_{\\max}|$.",
+              "work": "$S = \\frac{ {{r1}} }{ {{r2}} } = {{S:1}}$; $h_{\\text{crit, Euler}} = \\frac{2}{ {{r1}} } = {{h_euler:5}}$.",
+              "answers": [
+                {
+                  "label": "S",
+                  "value": "S",
+                  "unit": "",
+                  "dp": 1
+                },
+                {
+                  "label": "h_crit (Euler)",
+                  "value": "h_euler",
+                  "unit": "",
+                  "dp": 5
+                }
+              ]
+            },
+            {
+              "ask": "Find the critical step size $h_{\\text{crit}}$ for classical RK4 and the Backward Euler amplification factor $R_{\\text{BE}}(h\\lambda_1)$ at $h = {{h_be:2}}$.",
+              "hint": "RK4 requires $h < 2.7853/|\\lambda_{\\max}|$; Backward Euler has $R(z) = 1/(1 - h\\lambda_1)$.",
+              "work": "$h_{\\text{crit, RK4}} = \\frac{2.7853}{ {{r1}} } = {{h_rk4:5}}$; $R_{\\text{BE}} = \\frac{1}{1 - ({{h_be:2}})(-{{r1}})} = {{R_be:5}} < 1$.",
+              "answers": [
+                {
+                  "label": "h_crit (RK4)",
+                  "value": "h_rk4",
+                  "unit": "",
+                  "dp": 5
+                },
+                {
+                  "label": "R_BE",
+                  "value": "R_be",
+                  "unit": "",
+                  "dp": 5
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "NM1T1",
+          "type": "recall",
+          "ask": "Uniform mesh (uniform partition) and step size $h$",
+          "reveal": "Division of $[t_0, t_0 + T]$ into $N$ equal subintervals of length $h = T/N = (t_N - t_0)/N$, with grid points $t_n = t_0 + nh$."
+        },
+        {
+          "id": "NM1T2",
+          "type": "recall",
+          "ask": "Exact solution value $y(t_n)$ vs. numerical value $y_n$",
+          "reveal": "$y(t_n)$ is the true analytical solution evaluated at $t_n$, while $y_n$ is the computed numerical approximation. They are guaranteed equal only at the initial condition $y_0 = y(t_0)$."
+        },
+        {
+          "id": "NM1T3",
+          "type": "recall",
+          "ask": "Increment function $\\phi(t_n, y_n; h)$",
+          "reveal": "The effective average slope across $[t_n, t_{n+1}]$ in a general explicit one-step method $y_{n+1} = y_n + h\\,\\phi(t_n, y_n; h)$."
+        },
+        {
+          "id": "NM1T4",
+          "type": "recall",
+          "ask": "Local truncation error (LTE)",
+          "reveal": "The single-step error $T_{n+1} = y(t_{n+1}) - [y(t_n) + h\\,\\phi(t_n, y(t_n); h)]$ made when starting exactly on the true curve at $(t_n, y(t_n))$. A $p$-th order method has $\\text{LTE} = O(h^{p+1})$."
+        },
+        {
+          "id": "NM1T5",
+          "type": "recall",
+          "ask": "Global truncation error (GTE)",
+          "reveal": "The total accumulated error $E_n = y(t_n) - y_n$ at $t_n$ after marching $n$ steps from $(t_0, y_0)$. A $p$-th order method has $\\text{GTE} = O(h^p)$."
+        },
+        {
+          "id": "NM1T6",
+          "type": "recall",
+          "ask": "Explicit vs. implicit numerical method",
+          "reveal": "An explicit method computes $y_{n+1}$ directly from already-known values; an implicit method places $y_{n+1}$ inside $f(t_{n+1}, y_{n+1})$, requiring algebraic or Newton-Raphson solving at every step."
+        },
+        {
+          "id": "NM1T7",
+          "type": "recall",
+          "ask": "One-step vs. linear multistep method",
+          "reveal": "One-step methods (Euler, Heun, Midpoint, Taylor, RK4) need only $(t_n, y_n)$ and are self-starting. Multistep methods (Adams-Bashforth-Moulton) reuse past slopes $f_{n-1}, f_{n-2}, \\dots$ and require a one-step startup."
+        },
+        {
+          "id": "NM1T8",
+          "type": "recall",
+          "ask": "PECE (Predict-Evaluate-Correct-Evaluate) cycle",
+          "reveal": "A multistep marching loop that predicts $y_{n+1}^*$ explicitly (P), evaluates $f_{n+1}^*$ (E), corrects $y_{n+1}$ implicitly (C), and evaluates $f_{n+1}$ for storage (E), costing 2 function evaluations per step."
+        },
+        {
+          "id": "NM1T9",
+          "type": "recall",
+          "ask": "Absolute stability and A-stability",
+          "reveal": "On the Dahlquist test equation $y' = \\lambda y$ ($\\operatorname{Re}(\\lambda) < 0$), a method is absolutely stable at $z = h\\lambda$ if its stability function satisfies $|R(z)| < 1$. It is A-stable if $|R(z)| < 1$ across the entire left half-plane $\\operatorname{Re}(z) < 0$."
+        },
+        {
+          "id": "NM1T10",
+          "type": "recall",
+          "ask": "Stiff ODE and stiffness ratio $S$",
+          "reveal": "An ODE system with widely separated decay timescales, measured by $S = |\\operatorname{Re}(\\lambda_{\\max})|/|\\operatorname{Re}(\\lambda_{\\min})| \\gg 10$, where fast-decaying modes restrict explicit step size long after vanishing."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "NM1C1",
+          "type": "recall",
+          "ask": "How does concavity ($y''$) tell you whether Forward Euler underestimates or overestimates the exact solution?",
+          "reveal": "Because Forward Euler follows the tangent line at each step, a concave-up curve ($y'' > 0$) curves above its tangents so Euler underestimates $y(t)$, while a concave-down curve ($y'' < 0$) curves below its tangents so Euler overestimates $y(t)$."
+        },
+        {
+          "id": "NM1C2",
+          "type": "recall",
+          "ask": "Why do Heun's method and Modified Euler's method give identical values on any linear ODE $y' = at + by + c$, yet differ on nonlinear ODEs?",
+          "reveal": "On a linear ODE, all 2nd-order Runge-Kutta methods simplify to the exact same quadratic polynomial update in $h$. On nonlinear ODEs (like $y' = y^2$), their $O(h^3)$ local error terms have different coefficients."
+        },
+        {
+          "id": "NM1C3",
+          "type": "recall",
+          "ask": "When $y' = f(t)$ depends only on $t$, what quadrature rules do Euler, Heun, Modified Euler, and RK4 reduce to?",
+          "reveal": "Euler becomes the left Riemann sum, Heun becomes the trapezoidal rule, Modified Euler becomes the midpoint rule, and classical RK4 becomes Simpson's $1/3$ rule."
+        },
+        {
+          "id": "NM1C4",
+          "type": "recall",
+          "ask": "Why does shrinking $h$ indefinitely not drive total numerical error to zero on a computer or calculator?",
+          "reveal": "Total error combines truncation error ($\\propto h^p$, which shrinks as $h \\to 0$) and accumulated round-off error ($\\propto \\epsilon_{\\text{mach}}/h$, which grows with step count $N = T/h$). Below an optimal $h$, round-off dominates and total error rises."
+        },
+        {
+          "id": "NM1C5",
+          "type": "recall",
+          "ask": "Why does a $p$-th order one-step method lose one power of $h$ between local truncation error and global truncation error?",
+          "reveal": "Marching across a fixed interval $[t_0, t_0 + T]$ requires $N = T/h$ steps, each injecting a local error of size $O(h^{p+1})$. Accumulating $O(1/h)$ such errors under Lipschitz continuity yields a global error of $O(h^p)$."
+        },
+        {
+          "id": "NM1C6",
+          "type": "recall",
+          "ask": "Why can AB4-AM4 not start from $(t_0, y_0)$ alone, and why should you start it with RK4 instead of Euler?",
+          "reveal": "AB4 needs four consecutive slopes $(f_0, f_1, f_2, f_3)$, so three startup steps are required first. Starting with 1st-order Euler would inject $O(h)$ error into $y_1, y_2, y_3$ that pollutes the entire 4th-order run, so matching-order RK4 is used."
+        },
+        {
+          "id": "NM1C7",
+          "type": "recall",
+          "ask": "In vector RK4 for a coupled system, why must all components of $\\mathbf{K}_j$ be computed before starting $\\mathbf{K}_{j+1}$?",
+          "reveal": "Each stage evaluates $\\mathbf{f}$ at the same intermediate time and state vector $\\mathbf{y}_n + \\alpha h\\mathbf{K}_{j-1}$. Advancing $y_1$ early mixes two different time levels and breaks the coupled Taylor matching of the system."
+        },
+        {
+          "id": "NM1C8",
+          "type": "recall",
+          "ask": "Why do stiff ODEs cripple explicit solvers like RK4, and what is the trade-off of switching to Backward Euler?",
+          "reveal": "An explicit solver's stability ceiling $h < C/|\\lambda_{\\max}|$ is locked to the fastest decay mode even after that transient dies out. Backward Euler is A-stable (stable for any $h > 0$ when $\\operatorname{Re}(\\lambda) < 0$), at the cost of solving an algebraic or Newton-Raphson equation for $y_{n+1}$ at each step."
+        }
+      ]
+    }
+  ]
+}

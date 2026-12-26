@@ -1,0 +1,1131 @@
+{
+  "id": "dcm-single-phase-and-three-phase",
+  "title": "Single-Phase and Three-Phase Transformers - Equivalent Circuits, Regulation, and Efficiency",
+  "lesson": "Single-Phase and Three-Phase Transformers - Equivalent Circuits, Regulation, and Efficiency",
+  "subject": "DC and AC Machinery",
+  "reviewer": "Single-Phase and Three-Phase Transformers - Equivalent Circuits, Regulation, and Efficiency - Reviewer",
+  "solvingGuide": "## Spot it\n- EMF and no-load: given $f, N_1, N_2, A_c, B_m$, or no-load readings $(V_1, I_0, P_0)$.\n- OC and SC shop tests: given transformer kVA, $V_1/V_2$, OC readings $(V_{oc}, I_{oc}, P_{oc})$, and SC readings $(V_{sc}, I_{sc}, P_{sc})$.\n- Voltage regulation: given $\\%R, \\%X$ (or $R_e, X_e$) and lagging, unity, or leading load PF.\n- Losses and efficiency: given $P_i$ at two frequencies, or $S_{\\text{rated}}, P_i, P_{\\text{cu,FL}}$ and a 24-hour load schedule.\n- Autotransformers, parallel banks, and 3-phase: given two-winding reconnection, parallel $\\%Z$ on different kVA bases, $\\Delta$-$Y$ / $Y$-$\\Delta$ banks, or open-delta ($V$-$V$) derating.\n\n## 3-Minute Steps\n1. **EMF and no-load:** Apply $E = 4.44 f N B_m A_c$ (using net iron area $A_c = k_s A_{\\text{gross}}$ in $\\text{m}^2$), then decompose $I_w = P_0/V_1$ and $I_\\mu = \\sqrt{I_0^2 - I_w^2}$.\n2. **OC/SC tests and referral:** Extract $R_c = V_{oc}^2/P_{oc}$ and $X_m = V_{oc}/I_\\mu$ on the OC (LV) side; extract $Z_e = V_{sc}/I_{sc}$, $R_e = P_{sc}/I_{sc}^2$, $X_e = \\sqrt{Z_e^2 - R_e^2}$ on the SC (HV) side. Refer across $a = N_1/N_2$ using $a^2$ (HV impedances are always larger) and scale $P_{\\text{cu,FL}} = P_{sc}(I_{\\text{FL}}/I_{sc})^2$ if $I_{sc} \\ne I_{\\text{FL}}$.\n3. **Regulation and efficiency:** Compute $\\text{VR} \\approx x(\\%R\\cos\\phi \\pm \\%X\\sin\\phi)$ ($+$ lag, $-$ lead), peak efficiency at $x_{\\max} = \\sqrt{P_i/P_{\\text{cu,FL}}}$ (total loss $= 2P_i$), and all-day efficiency by converting every kW block to kVA ($S_k = P_k/\\text{PF}_k$) with $24 P_i$ iron energy.\n4. **Autotransformer, 3-phase, and open-delta:** For additive autotransformers use $S_{\\text{auto}} = S_{2\\text{w}} V_H/(V_H - V_L)$ and $S_{\\text{cond}} = (V_L/V_H) S_{\\text{auto}}$. For $\\Delta$-$Y$ or $Y$-$\\Delta$, convert to phase voltage ($V_L/\\sqrt{3}$ on $Y$ side) before computing $a_{\\text{ph}}$. For $V$-$V$, use $S_{V\\text{-}V} = \\sqrt{3} S_{\\text{unit}}$ and $S_{\\text{unit}} = S_L/\\sqrt{3}$.\n\n## Traps\n- Confusing turns ratio $a = N_1/N_2$ with Theraja's $K = N_2/N_1$ (check that HV-side impedance is always larger).\n- Mixing LV-side OC parameters with HV-side SC parameters without referring through $a^2$, or forgetting to scale $P_{sc}$ when $I_{sc} \\ne I_{\\text{FL}}$.\n- Using $+$ instead of $-$ in voltage regulation for a leading PF, or using gross area instead of $A_c = k_s A_{\\text{gross}}$ in the EMF equation.\n- Scaling all-day copper loss by kW instead of kVA ($S = P/\\text{PF}$), or omitting core loss during no-load hours ($E_{\\text{iron}} = 24 P_i$ always).\n- Using line-to-line voltage ratio as $a_{\\text{ph}}$ in $\\Delta$-$Y$ / $Y$-$\\Delta$ banks, or dividing an open-delta load by $2$ instead of $\\sqrt{3}$.\n\n## Sanity check\n- Typical power-transformer efficiency is $95\\%$ to $99\\%$, and full-load VR at $0.8$ lagging PF is $1\\%$ to $6\\%$.\n- All-day efficiency is always slightly lower than commercial full-load efficiency.\n- In an autotransformer reconnection, $S_{\\text{ind}}$ must equal the original two-winding rating $S_{2\\text{w}}$.\n- Removing one unit from a $\\Delta$-$\\Delta$ bank leaves $57.74\\%$ bank capacity and increases load per remaining unit by $73.2\\%$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "TXF1",
+          "type": "recall",
+          "ask": "Transformer RMS EMF equation in terms of frequency $f$, turns $N$, peak flux $\\Phi_m$, peak flux density $B_m$, and net iron area $A_c$",
+          "reveal": "$$E = 4.44\\, f N \\Phi_m = 4.44\\, f N B_m A_c$$ with $E$ in V, $f$ in Hz, $\\Phi_m$ in Wb, $B_m$ in T, and $A_c = k_s A_{\\text{gross}}$ in $\\text{m}^2$."
+        },
+        {
+          "id": "TXF2",
+          "type": "recall",
+          "ask": "Ideal transformer turns ratio $a$, voltage/current scaling, and secondary impedance referred to primary $\\mathbf{Z}_2'$",
+          "reveal": "$$a = \\frac{N_1}{N_2} = \\frac{E_1}{E_2} = \\frac{V_1}{V_2} = \\frac{I_2}{I_1}, \\qquad \\mathbf{Z}_2' = a^2 \\mathbf{Z}_2$$ (Note: Theraja defines $K = N_2/N_1 = 1/a$, so $\\mathbf{Z}_2' = \\mathbf{Z}_2/K^2$; HV-side impedance is always larger.)"
+        },
+        {
+          "id": "TXF3",
+          "type": "recall",
+          "ask": "No-load current decomposition into core-loss current $I_w$ and magnetizing current $I_\\mu$",
+          "reveal": "$$I_w = I_0 \\cos\\phi_0 = \\frac{P_0}{V_1}, \\qquad I_\\mu = I_0 \\sin\\phi_0 = \\sqrt{I_0^2 - I_w^2}, \\qquad I_0 = \\sqrt{I_w^2 + I_\\mu^2}$$ with currents in A, $P_0$ in W, and $V_1$ in V."
+        },
+        {
+          "id": "TXF4",
+          "type": "recall",
+          "ask": "Equivalent series resistance and reactance referred to primary ($R_{e1}, X_{e1}$) and secondary ($R_{e2}, X_{e2}$)",
+          "reveal": "$$R_{e1} = R_1 + a^2 R_2, \\qquad X_{e1} = X_1 + a^2 X_2, \\qquad Z_{e1} = \\sqrt{R_{e1}^2 + X_{e1}^2}$$ $$R_{e2} = R_2 + \\frac{R_1}{a^2} = \\frac{R_{e1}}{a^2}, \\qquad X_{e2} = X_2 + \\frac{X_1}{a^2} = \\frac{X_{e1}}{a^2}, \\qquad Z_{e2} = \\frac{Z_{e1}}{a^2}$$"
+        },
+        {
+          "id": "TXF5",
+          "type": "recall",
+          "ask": "Open-circuit (OC) and short-circuit (SC) test parameter formulas, plus scaling $P_{sc}$ to full-load copper loss $P_{\\text{cu,FL}}$",
+          "reveal": "OC test (LV side): $$P_i = P_{oc}, \\quad \\cos\\phi_0 = \\frac{P_{oc}}{V_{oc} I_{oc}}, \\quad R_c = \\frac{V_{oc}^2}{P_{oc}}, \\quad X_m = \\frac{V_{oc}}{I_{oc}\\sin\\phi_0}$$ SC test (HV side): $$Z_e = \\frac{V_{sc}}{I_{sc}}, \\quad R_e = \\frac{P_{sc}}{I_{sc}^2}, \\quad X_e = \\sqrt{Z_e^2 - R_e^2}, \\quad P_{\\text{cu,FL}} = P_{sc}\\left(\\frac{I_{\\text{FL}}}{I_{sc}}\\right)^2$$"
+        },
+        {
+          "id": "TXF6",
+          "type": "recall",
+          "ask": "Percentage resistance $\\%R$, reactance $\\%X$, impedance $\\%Z$, and symmetrical bolted short-circuit fault current $I_{\\text{fault}}$",
+          "reveal": "$$\\%R = \\frac{I_1 R_{e1}}{V_1}\\times 100\\%, \\quad \\%X = \\frac{I_1 X_{e1}}{V_1}\\times 100\\%, \\quad \\%Z = \\sqrt{(\\%R)^2 + (\\%X)^2}$$ $$I_{\\text{fault}} = \\frac{I_{\\text{FL}}}{Z_{\\text{pu}}} = I_{\\text{FL}} \\cdot \\frac{100}{\\%Z}$$"
+        },
+        {
+          "id": "TXF7",
+          "type": "recall",
+          "ask": "Approximate voltage regulation (at load fraction $x$) and conditions for maximum regulation $\\text{VR}_{\\max}$ and zero regulation $\\text{VR} = 0$",
+          "reveal": "$$\\text{VR} \\approx x(\\%R\\cos\\phi \\pm \\%X\\sin\\phi) = \\frac{I_2(R_{e2}\\cos\\phi \\pm X_{e2}\\sin\\phi)}{V_2}\\times 100\\%$$ ($+$ for lagging PF, $-$ for leading PF). Maximum VR: $\\text{VR}_{\\max} = \\%Z$ at lagging $\\tan\\phi_{\\max} = X_e/R_e$ ($\\cos\\phi_{\\max} = R_e/Z_e$). Zero VR: leading $\\tan\\phi_{\\text{zero}} = R_e/X_e$ ($\\cos\\phi_{\\text{zero}} = X_e/Z_e$)."
+        },
+        {
+          "id": "TXF8",
+          "type": "recall",
+          "ask": "Core-loss separation into hysteresis loss $P_h$ and eddy-current loss $P_e$ at constant peak flux density $B_m$",
+          "reveal": "$$P_i = P_h + P_e = k_h f B_m^{1.6} + k_e f^2 B_m^2 t^2$$ At constant $B_m$ (constant $V/f$): $$P_i = A f + B f^2 \\implies \\frac{P_i}{f} = A + B f$$ with $A$ in W/Hz and $B$ in $\\text{W/Hz}^2$."
+        },
+        {
+          "id": "TXF9",
+          "type": "recall",
+          "ask": "Commercial efficiency $\\eta$, load fraction $x_{\\max}$ and kVA $S_{\\max}$ for maximum efficiency, and maximum efficiency $\\eta_{\\max}$",
+          "reveal": "$$\\eta = \\frac{x S_{\\text{rated}}\\cos\\phi}{x S_{\\text{rated}}\\cos\\phi + P_i + x^2 P_{\\text{cu,FL}}}\\times 100\\%$$ $$x_{\\max} = \\sqrt{\\frac{P_i}{P_{\\text{cu,FL}}}}, \\qquad S_{\\max} = x_{\\max} S_{\\text{rated}}, \\qquad \\eta_{\\max} = \\frac{S_{\\max}\\cos\\phi}{S_{\\max}\\cos\\phi + 2 P_i}\\times 100\\%$$"
+        },
+        {
+          "id": "TXF10",
+          "type": "recall",
+          "ask": "24-hour all-day (energy) efficiency $\\eta_{\\text{all-day}}$ of a distribution transformer",
+          "reveal": "$$\\eta_{\\text{all-day}} = \\frac{\\sum P_k t_k}{\\sum P_k t_k + 24 P_i + \\sum x_k^2 P_{\\text{cu,FL}} t_k}\\times 100\\%$$ where $\\sum t_k = 24\\text{ h}$, $x_k = S_k/S_{\\text{rated}} = P_k/(S_{\\text{rated}}\\text{PF}_k)$, and energies are in kWh."
+        },
+        {
+          "id": "TXF11",
+          "type": "recall",
+          "ask": "Autotransformer kVA boost $S_{\\text{auto}}$ from a two-winding unit $S_{2\\text{w}}$, conductive/inductive power split, and copper saving",
+          "reveal": "$$S_{\\text{auto}} = S_{2\\text{w}}\\left(\\frac{V_H}{V_H - V_L}\\right), \\qquad S_{\\text{cond}} = \\frac{V_L}{V_H} S_{\\text{auto}}, \\qquad S_{\\text{ind}} = \\left(1 - \\frac{V_L}{V_H}\\right) S_{\\text{auto}} = S_{2\\text{w}}$$ $$\\text{Copper saving} = \\frac{V_L}{V_H}\\times 100\\%$$"
+        },
+        {
+          "id": "TXF12",
+          "type": "recall",
+          "ask": "Parallel transformer complex load sharing (on a common kVA base) and open-delta ($V$-$V$) bank rating and unit load",
+          "reveal": "Parallel sharing (same turns ratio): $$\\mathbf{S}_A = \\mathbf{S}_L\\left(\\frac{\\mathbf{Z}_B}{\\mathbf{Z}_A + \\mathbf{Z}_B}\\right)^*, \\qquad \\%Z_{\\text{new}} = \\%Z_{\\text{old}}\\frac{S_{\\text{base}}}{S_{\\text{unit}}}$$ Open-delta ($V$-$V$): $$S_{V\\text{-}V} = \\sqrt{3}\\, S_{\\text{unit}} = 0.5774\\, S_{\\Delta\\text{-}\\Delta}, \\qquad S_{\\text{unit}} = \\frac{S_L}{\\sqrt{3}}$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "TXP1",
+          "type": "numeric",
+          "vars": {
+            "N1": {
+              "pick": [
+                300,
+                350,
+                400,
+                450,
+                500,
+                600
+              ]
+            },
+            "N2": {
+              "pick": [
+                800,
+                900,
+                1000,
+                1200,
+                1500
+              ]
+            },
+            "Ac": {
+              "min": 45,
+              "max": 85,
+              "step": 5
+            },
+            "f": {
+              "pick": [
+                50,
+                60
+              ]
+            },
+            "V1": {
+              "min": 440,
+              "max": 640,
+              "step": 20
+            },
+            "I0": {
+              "min": 0.4,
+              "max": 1.2,
+              "step": 0.05
+            },
+            "P0": {
+              "min": 60,
+              "max": 180,
+              "step": 10
+            }
+          },
+          "calc": {
+            "a": "N1 / N2",
+            "E2": "V1 / a",
+            "Bm": "V1 / (4.44 * f * N1 * Ac * 0.0001)",
+            "Iw": "P0 / V1",
+            "pf0": "Iw / I0",
+            "Imu": "sqrt(I0^2 - Iw^2)"
+          },
+          "ensure": [
+            "Bm >= 0.75",
+            "Bm <= 1.55",
+            "pf0 >= 0.15",
+            "pf0 <= 0.45",
+            "I0 - Iw > 0.05"
+          ],
+          "stem": "A single-phase transformer has $N_1 = {{N1}}$ primary turns, $N_2 = {{N2}}$ secondary turns, and a net silicon-steel core cross-sectional area $A_c = {{Ac}}\\text{ cm}^2$. The primary is energized at $V_1 = {{V1}}\\text{ V}$, $f = {{f}}\\text{ Hz}$ on no-load, drawing $I_0 = {{I0:2}}\\text{ A}$ and $P_0 = {{P0}}\\text{ W}$. Assume $E_1 \\approx V_1$.",
+          "parts": [
+            {
+              "ask": "Calculate the induced secondary voltage $E_2$ (V) and peak core flux density $B_m$ (T).",
+              "hint": "Use $a = N_1/N_2$, $E_2 = E_1/a$, and $E_1 = 4.44 f N_1 B_m A_c$ with $A_c$ converted to $\\text{m}^2$.",
+              "work": "$a = {{N1}}/{{N2}} = {{a:4}}$, so $E_2 = {{V1}}/{{a:4}} = {{E2:1}}\\text{ V}$. With $A_c = {{Ac}}\\times 10^{-4}\\text{ m}^2$, $B_m = {{V1}}/(4.44\\times {{f}}\\times {{N1}}\\times {{Ac}}\\times 10^{-4}) = {{Bm:3}}\\text{ T}$.",
+              "answers": [
+                {
+                  "label": "E_2",
+                  "value": "E2",
+                  "unit": "V",
+                  "dp": 1
+                },
+                {
+                  "label": "B_m",
+                  "value": "Bm",
+                  "unit": "T",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the core-loss current $I_w$ (A), magnetizing current $I_\\mu$ (A), and no-load power factor $\\cos\\phi_0$.",
+              "hint": "$I_w = P_0/V_1$, $\\cos\\phi_0 = I_w/I_0$, and $I_\\mu = \\sqrt{I_0^2 - I_w^2}$.",
+              "work": "$I_w = {{P0}}/{{V1}} = {{Iw:3}}\\text{ A}$, $\\cos\\phi_0 = {{Iw:3}}/{{I0:2}} = {{pf0:3}}$, and $I_\\mu = \\sqrt{{{I0:2}}^2 - {{Iw:3}}^2} = {{Imu:3}}\\text{ A}$.",
+              "answers": [
+                {
+                  "label": "I_w",
+                  "value": "Iw",
+                  "unit": "A",
+                  "dp": 3
+                },
+                {
+                  "label": "I_\\mu",
+                  "value": "Imu",
+                  "unit": "A",
+                  "dp": 3
+                },
+                {
+                  "label": "\\cos\\phi_0",
+                  "value": "pf0",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TXP2",
+          "type": "numeric",
+          "vars": {
+            "V1": {
+              "pick": [
+                200,
+                220,
+                230,
+                240
+              ]
+            },
+            "k_step": {
+              "pick": [
+                2,
+                2.5,
+                3,
+                4
+              ]
+            },
+            "Ioc": {
+              "min": 0.6,
+              "max": 1.4,
+              "step": 0.1
+            },
+            "Poc": {
+              "min": 60,
+              "max": 140,
+              "step": 10
+            },
+            "Vsc": {
+              "min": 14,
+              "max": 36,
+              "step": 2
+            },
+            "Isc": {
+              "min": 8,
+              "max": 16,
+              "step": 2
+            },
+            "Psc": {
+              "min": 60,
+              "max": 180,
+              "step": 10
+            },
+            "Pload": {
+              "min": 4.0,
+              "max": 9.0,
+              "step": 0.5
+            },
+            "pf2": {
+              "pick": [
+                0.75,
+                0.8,
+                0.85,
+                0.9
+              ]
+            }
+          },
+          "calc": {
+            "V2": "V1 * k_step",
+            "a": "V1 / V2",
+            "pf0": "Poc / (V1 * Ioc)",
+            "sin0": "sqrt(1 - pf0^2)",
+            "Iw": "Ioc * pf0",
+            "Imu": "Ioc * sin0",
+            "Rc": "V1 / Iw",
+            "Xm": "V1 / Imu",
+            "Ze2": "Vsc / Isc",
+            "Re2": "Psc / (Isc^2)",
+            "Xe2": "sqrt(Ze2^2 - Re2^2)",
+            "Re1": "a^2 * Re2",
+            "Xe1": "a^2 * Xe2",
+            "sin2": "sqrt(1 - pf2^2)",
+            "I2": "(Pload * 1000) / (V2 * pf2)",
+            "dV2": "I2 * (Re2 * pf2 + Xe2 * sin2)",
+            "V2_load": "V2 - dV2"
+          },
+          "ensure": [
+            "pf0 >= 0.25",
+            "pf0 <= 0.65",
+            "Ze2 > Re2 * 1.25",
+            "dV2 > 5",
+            "dV2 < V2 * 0.12"
+          ],
+          "stem": "A ${{V1}}/{{V2:0}}\\text{ V}$, $50\\text{ Hz}$ single-phase step-up transformer gives the following test readings: OC test on the LV primary side: $V_{oc} = {{V1}}\\text{ V}$, $I_{oc} = {{Ioc:2}}\\text{ A}$, $P_{oc} = {{Poc}}\\text{ W}$; SC test on the HV secondary side: $V_{sc} = {{Vsc}}\\text{ V}$, $I_{sc} = {{Isc}}\\text{ A}$, $P_{sc} = {{Psc}}\\text{ W}$.",
+          "parts": [
+            {
+              "ask": "Find the shunt core parameters $R_c$ and $X_m$ (in $\\Omega$) referred to the LV primary side.",
+              "hint": "Compute $\\cos\\phi_0 = P_{oc}/(V_{oc}I_{oc})$, then $I_w = I_{oc}\\cos\\phi_0$, $I_\\mu = I_{oc}\\sin\\phi_0$, $R_c = V_{oc}/I_w$, $X_m = V_{oc}/I_\\mu$.",
+              "work": "$\\cos\\phi_0 = {{Poc}}/({{V1}}\\times {{Ioc:2}}) = {{pf0:4}}$, $\\sin\\phi_0 = {{sin0:4}}$, $I_w = {{Iw:4}}\\text{ A}$, $I_\\mu = {{Imu:4}}\\text{ A}$, giving $R_c = {{V1}}/{{Iw:4}} = {{Rc:1}}\\ \\Omega$ and $X_m = {{V1}}/{{Imu:4}} = {{Xm:1}}\\ \\Omega$.",
+              "answers": [
+                {
+                  "label": "R_c",
+                  "value": "Rc",
+                  "unit": "ohm",
+                  "dp": 1
+                },
+                {
+                  "label": "X_m",
+                  "value": "Xm",
+                  "unit": "ohm",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the equivalent series parameters $R_{e1}$ and $X_{e1}$ (in $\\Omega$) referred to the LV primary side.",
+              "hint": "Compute $Z_{e2} = V_{sc}/I_{sc}$, $R_{e2} = P_{sc}/I_{sc}^2$, $X_{e2} = \\sqrt{Z_{e2}^2 - R_{e2}^2}$, then multiply by $a^2 = (V_1/V_2)^2$.",
+              "work": "$Z_{e2} = {{Vsc}}/{{Isc}} = {{Ze2:3}}\\ \\Omega$, $R_{e2} = {{Psc}}/{{Isc}}^2 = {{Re2:4}}\\ \\Omega$, $X_{e2} = {{Xe2:4}}\\ \\Omega$. With $a = {{V1}}/{{V2:0}} = {{a:4}}$, $R_{e1} = a^2 R_{e2} = {{Re1:4}}\\ \\Omega$ and $X_{e1} = a^2 X_{e2} = {{Xe1:4}}\\ \\Omega$.",
+              "answers": [
+                {
+                  "label": "R_{e1}",
+                  "value": "Re1",
+                  "unit": "ohm",
+                  "dp": 4
+                },
+                {
+                  "label": "X_{e1}",
+                  "value": "Xe1",
+                  "unit": "ohm",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Estimate the secondary terminal voltage $V_2$ (V) when supplying a ${{Pload:1}}\\text{ kW}$ load at ${{pf2:2}}$ lagging PF with $V_1 = {{V1}}\\text{ V}$.",
+              "hint": "Use $I_2 \\approx P_{\\text{load}}/(E_2\\cos\\phi_2)$ with $E_2 = {{V2:0}}\\text{ V}$, then $V_2 = E_2 - I_2(R_{e2}\\cos\\phi_2 + X_{e2}\\sin\\phi_2)$.",
+              "work": "$I_2 = ({{Pload:1}}\\times 1000)/({{V2:0}}\\times {{pf2:2}}) = {{I2:3}}\\text{ A}$, $\\Delta V_2 = {{I2:3}}[({{Re2:4}})({{pf2:2}}) + ({{Xe2:4}})({{sin2:4}})] = {{dV2:2}}\\text{ V}$, so $V_2 = {{V2:0}} - {{dV2:2}} = {{V2_load:1}}\\text{ V}$.",
+              "answers": [
+                {
+                  "label": "V_2",
+                  "value": "V2_load",
+                  "unit": "V",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TXP3",
+          "type": "numeric",
+          "vars": {
+            "pR": {
+              "min": 1.0,
+              "max": 3.5,
+              "step": 0.25
+            },
+            "pX": {
+              "min": 3.0,
+              "max": 7.5,
+              "step": 0.5
+            },
+            "pf": {
+              "pick": [
+                0.7,
+                0.75,
+                0.8,
+                0.85,
+                0.9
+              ]
+            }
+          },
+          "calc": {
+            "sinp": "sqrt(1 - pf^2)",
+            "VR_lag": "pR * pf + pX * sinp",
+            "VR_lead": "pR * pf - pX * sinp",
+            "VR_max": "sqrt(pR^2 + pX^2)",
+            "PF_max": "pR / VR_max",
+            "PF_zero": "pX / VR_max"
+          },
+          "ensure": [
+            "pX > pR * 1.2"
+          ],
+          "stem": "A single-phase transformer has a full-load percentage resistance drop $\\%R = {{pR:2}}\\%$ and percentage reactance drop $\\%X = {{pX:1}}\\%$.",
+          "parts": [
+            {
+              "ask": "Find the full-load voltage regulation (%) at ${{pf:2}}$ lagging PF and at ${{pf:2}}$ leading PF.",
+              "hint": "Use $\\text{VR} = \\%R\\cos\\phi \\pm \\%X\\sin\\phi$ ($+$ lag, $-$ lead).",
+              "work": "With $\\sin\\phi = \\sqrt{1 - {{pf:2}}^2} = {{sinp:4}}$, $\\text{VR}_{\\text{lag}} = ({{pR:2}})({{pf:2}}) + ({{pX:1}})({{sinp:4}}) = {{VR_lag:2}}\\%$ and $\\text{VR}_{\\text{lead}} = ({{pR:2}})({{pf:2}}) - ({{pX:1}})({{sinp:4}}) = {{VR_lead:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "\\text{VR}_{\\text{lag}}",
+                  "value": "VR_lag",
+                  "unit": "%",
+                  "dp": 2
+                },
+                {
+                  "label": "\\text{VR}_{\\text{lead}}",
+                  "value": "VR_lead",
+                  "unit": "%",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the maximum full-load voltage regulation $\\text{VR}_{\\max}$ (%) and the lagging power factor at which it occurs.",
+              "hint": "$\\text{VR}_{\\max} = \\%Z = \\sqrt{(\\%R)^2 + (\\%X)^2}$ at lagging $\\cos\\phi_{\\max} = \\%R/\\%Z$.",
+              "work": "$\\text{VR}_{\\max} = \\sqrt{{{pR:2}}^2 + {{pX:1}}^2} = {{VR_max:2}}\\%$ at lagging $\\text{PF}_{\\max} = {{pR:2}}/{{VR_max:3}} = {{PF_max:3}}$.",
+              "answers": [
+                {
+                  "label": "\\text{VR}_{\\max}",
+                  "value": "VR_max",
+                  "unit": "%",
+                  "dp": 2
+                },
+                {
+                  "label": "\\text{PF}_{\\max}",
+                  "value": "PF_max",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the leading power factor that produces zero voltage regulation.",
+              "hint": "Zero VR occurs at leading $\\tan\\phi_{\\text{zero}} = \\%R/\\%X$, so $\\cos\\phi_{\\text{zero}} = \\%X/\\%Z$.",
+              "work": "$\\text{PF}_{\\text{zero}} = \\%X/\\%Z = {{pX:1}}/{{VR_max:3}} = {{PF_zero:3}}$ leading.",
+              "answers": [
+                {
+                  "label": "\\text{PF}_{\\text{zero}}",
+                  "value": "PF_zero",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TXP4",
+          "type": "numeric",
+          "vars": {
+            "S_rated": {
+              "pick": [
+                100,
+                125,
+                150,
+                200,
+                250,
+                300
+              ]
+            },
+            "f1": {
+              "pick": [
+                40,
+                45
+              ]
+            },
+            "f2": {
+              "pick": [
+                65,
+                70,
+                75
+              ]
+            },
+            "f3": {
+              "pick": [
+                50,
+                60
+              ]
+            },
+            "A": {
+              "min": 10,
+              "max": 28,
+              "step": 2
+            },
+            "B": {
+              "min": 0.12,
+              "max": 0.36,
+              "step": 0.04
+            },
+            "Pcu_FL": {
+              "min": 1.2,
+              "max": 3.6,
+              "step": 0.2
+            },
+            "x_part": {
+              "pick": [
+                0.4,
+                0.5,
+                0.6,
+                0.75
+              ]
+            },
+            "pf_part": {
+              "pick": [
+                0.75,
+                0.8,
+                0.85,
+                0.9
+              ]
+            }
+          },
+          "calc": {
+            "Pi1": "A * f1 + B * f1^2",
+            "Pi2": "A * f2 + B * f2^2",
+            "Ph": "A * f3",
+            "Pe": "B * f3^2",
+            "Pi_W": "Ph + Pe",
+            "Pi_kW": "Pi_W / 1000",
+            "xmax": "sqrt(Pi_kW / Pcu_FL)",
+            "Smax": "xmax * S_rated",
+            "eta_max": "(Smax / (Smax + 2 * Pi_kW)) * 100",
+            "Pout_part": "x_part * S_rated * pf_part",
+            "Pcu_part": "(x_part^2) * Pcu_FL",
+            "eta_part": "(Pout_part / (Pout_part + Pi_kW + Pcu_part)) * 100"
+          },
+          "ensure": [
+            "xmax >= 0.50",
+            "xmax <= 0.98",
+            "eta_max >= 95.0",
+            "eta_max <= 99.3"
+          ],
+          "stem": "A ${{S_rated}}\\text{ kVA}$, ${{f3}}\\text{ Hz}$ single-phase transformer has a full-load copper loss $P_{\\text{cu,FL}} = {{Pcu_FL:1}}\\text{ kW}$. At constant peak flux density $B_m$, its core loss measures ${{Pi1:1}}\\text{ W}$ at ${{f1}}\\text{ Hz}$ and ${{Pi2:1}}\\text{ W}$ at ${{f2}}\\text{ Hz}$.",
+          "parts": [
+            {
+              "ask": "Separate the core loss at ${{f3}}\\text{ Hz}$ into hysteresis loss $P_h$ (W) and eddy-current loss $P_e$ (W).",
+              "hint": "Use $P_i/f = A + Bf$ at both frequencies to solve for $A$ and $B$, then $P_h = A f_3$ and $P_e = B f_3^2$.",
+              "work": "$B = ({{Pi2:1}}/{{f2}} - {{Pi1:1}}/{{f1}})/({{f2}} - {{f1}}) = {{B:2}}\\text{ W/Hz}^2$ and $A = {{Pi1:1}}/{{f1}} - B({{f1}}) = {{A:1}}\\text{ W/Hz}$. At ${{f3}}\\text{ Hz}$, $P_h = ({{A:1}})({{f3}}) = {{Ph:1}}\\text{ W}$ and $P_e = ({{B:2}})({{f3}})^2 = {{Pe:1}}\\text{ W}$ (total $P_i = {{Pi_kW:3}}\\text{ kW}$).",
+              "answers": [
+                {
+                  "label": "P_h",
+                  "value": "Ph",
+                  "unit": "W",
+                  "dp": 1
+                },
+                {
+                  "label": "P_e",
+                  "value": "Pe",
+                  "unit": "W",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Using the ${{f3}}\\text{ Hz}$ core loss $P_i$, find the kVA load for maximum efficiency $S_{\\max}$ (kVA) and maximum efficiency $\\eta_{\\max}$ (%) at unity PF.",
+              "hint": "$S_{\\max} = S_{\\text{rated}}\\sqrt{P_i/P_{\\text{cu,FL}}}$, and total loss at peak efficiency is $2 P_i$.",
+              "work": "$x_{\\max} = \\sqrt{{{Pi_kW:3}}/{{Pcu_FL:1}}} = {{xmax:4}}$, $S_{\\max} = ({{xmax:4}})({{S_rated}}) = {{Smax:2}}\\text{ kVA}$, and $\\eta_{\\max} = {{Smax:2}}/({{Smax:2}} + 2\\times {{Pi_kW:3}})\\times 100\\% = {{eta_max:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "S_{\\max}",
+                  "value": "Smax",
+                  "unit": "kVA",
+                  "dp": 2
+                },
+                {
+                  "label": "\\eta_{\\max}",
+                  "value": "eta_max",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the commercial efficiency $\\eta$ (%) at load fraction $x = {{x_part:2}}$ and ${{pf_part:2}}$ PF.",
+              "hint": "$P_{\\text{out}} = x S_{\\text{rated}}\\cos\\phi$ and $P_{\\text{cu}} = x^2 P_{\\text{cu,FL}}$.",
+              "work": "$P_{\\text{out}} = ({{x_part:2}})({{S_rated}})({{pf_part:2}}) = {{Pout_part:2}}\\text{ kW}$, $P_{\\text{cu}} = ({{x_part:2}})^2({{Pcu_FL:1}}) = {{Pcu_part:3}}\\text{ kW}$, so $\\eta = {{Pout_part:2}}/({{Pout_part:2}} + {{Pi_kW:3}} + {{Pcu_part:3}})\\times 100\\% = {{eta_part:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "\\eta",
+                  "value": "eta_part",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TXP5",
+          "type": "numeric",
+          "vars": {
+            "S_rated": {
+              "pick": [
+                300,
+                400,
+                500,
+                600,
+                750
+              ]
+            },
+            "Pcu_FL": {
+              "min": 3.0,
+              "max": 6.5,
+              "step": 0.5
+            },
+            "Pi": {
+              "min": 2.0,
+              "max": 4.5,
+              "step": 0.5
+            },
+            "x1": {
+              "pick": [
+                0.9,
+                0.95,
+                1.0
+              ]
+            },
+            "pf1": {
+              "pick": [
+                0.8,
+                0.85,
+                0.9
+              ]
+            },
+            "t1": {
+              "pick": [
+                5,
+                6,
+                7,
+                8
+              ]
+            },
+            "x2": {
+              "pick": [
+                0.65,
+                0.7,
+                0.75,
+                0.8
+              ]
+            },
+            "pf2": {
+              "pick": [
+                0.75,
+                0.8,
+                0.85
+              ]
+            },
+            "t2": {
+              "pick": [
+                8,
+                9,
+                10
+              ]
+            },
+            "x3": {
+              "pick": [
+                0.2,
+                0.25,
+                0.3
+              ]
+            },
+            "pf3": {
+              "pick": [
+                0.8,
+                0.85
+              ]
+            },
+            "t3": {
+              "pick": [
+                3,
+                4,
+                5
+              ]
+            }
+          },
+          "calc": {
+            "t4": "24 - t1 - t2 - t3",
+            "P1": "x1 * S_rated * pf1",
+            "P2": "x2 * S_rated * pf2",
+            "P3": "x3 * S_rated * pf3",
+            "E_out": "P1 * t1 + P2 * t2 + P3 * t3",
+            "E_cu": "Pcu_FL * (t1 * x1^2 + t2 * x2^2 + t3 * x3^2)",
+            "E_iron": "24 * Pi",
+            "eta_allday": "(E_out / (E_out + E_iron + E_cu)) * 100"
+          },
+          "ensure": [
+            "t4 >= 2",
+            "t4 <= 6",
+            "Pi < Pcu_FL",
+            "eta_allday >= 93.0",
+            "eta_allday <= 99.0"
+          ],
+          "stem": "A ${{S_rated}}\\text{ kVA}$ distribution transformer has full-load copper loss $P_{\\text{cu,FL}} = {{Pcu_FL:1}}\\text{ kW}$ and constant core loss $P_i = {{Pi:1}}\\text{ kW}$. Over 24 hours it serves: ${{P1:1}}\\text{ kW}$ at ${{pf1:2}}$ PF for ${{t1}}\\text{ h}$; ${{P2:1}}\\text{ kW}$ at ${{pf2:2}}$ PF for ${{t2}}\\text{ h}$; ${{P3:1}}\\text{ kW}$ at ${{pf3:2}}$ PF for ${{t3}}\\text{ h}$; and no-load for ${{t4}}\\text{ h}$.",
+          "parts": [
+            {
+              "ask": "Find the 24-hour output energy $E_{\\text{out}}$ (kWh) and 24-hour copper energy loss $E_{\\text{cu}}$ (kWh).",
+              "hint": "Convert each block from kW to kVA ($S_k = P_k/\\text{PF}_k$, $x_k = S_k/S_{\\text{rated}}$) before computing $E_{\\text{cu}} = \\sum t_k x_k^2 P_{\\text{cu,FL}}$.",
+              "work": "$E_{\\text{out}} = ({{t1}})({{P1:1}}) + ({{t2}})({{P2:1}}) + ({{t3}})({{P3:1}}) = {{E_out:1}}\\text{ kWh}$. Load fractions are $x_1 = {{x1:2}}$, $x_2 = {{x2:2}}$, $x_3 = {{x3:2}}$, giving $E_{\\text{cu}} = {{Pcu_FL:1}}[({{t1}})({{x1:2}})^2 + ({{t2}})({{x2:2}})^2 + ({{t3}})({{x3:2}})^2] = {{E_cu:2}}\\text{ kWh}$.",
+              "answers": [
+                {
+                  "label": "E_{\\text{out}}",
+                  "value": "E_out",
+                  "unit": "kWh",
+                  "dp": 1
+                },
+                {
+                  "label": "E_{\\text{cu}}",
+                  "value": "E_cu",
+                  "unit": "kWh",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Compute the 24-hour all-day efficiency $\\eta_{\\text{all-day}}$ (%).",
+              "hint": "Core loss runs for all 24 hours: $E_{\\text{iron}} = 24 P_i$, and $\\eta_{\\text{all-day}} = E_{\\text{out}}/(E_{\\text{out}} + E_{\\text{iron}} + E_{\\text{cu}})\\times 100\\%$.",
+              "work": "$E_{\\text{iron}} = 24({{Pi:1}}) = {{E_iron:1}}\\text{ kWh}$, so $\\eta_{\\text{all-day}} = {{E_out:1}}/({{E_out:1}} + {{E_iron:1}} + {{E_cu:2}})\\times 100\\% = {{eta_allday:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "\\eta_{\\text{all-day}}",
+                  "value": "eta_allday",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TXP6",
+          "type": "numeric",
+          "vars": {
+            "S2w": {
+              "min": 40,
+              "max": 220,
+              "step": 10
+            },
+            "VL": {
+              "pick": [
+                2400,
+                4800,
+                6900,
+                11500,
+                13200
+              ]
+            },
+            "Vser": {
+              "pick": [
+                240,
+                480,
+                1200,
+                2300,
+                2400
+              ]
+            }
+          },
+          "calc": {
+            "VH": "VL + Vser",
+            "S_auto": "S2w * (VH / (VH - VL))",
+            "S_cond": "(VL / VH) * S_auto",
+            "S_ind": "S_auto - S_cond",
+            "Cu_save": "(VL / VH) * 100"
+          },
+          "ensure": [
+            "VL / VH >= 0.55",
+            "VL / VH <= 0.94"
+          ],
+          "stem": "A ${{S2w}}\\text{ kVA}$, ${{VL}}/{{Vser}}\\text{ V}$ two-winding transformer is reconnected as an additive step-down autotransformer supplying ${{VL}}\\text{ V}$ from a ${{VH:0}}\\text{ V}$ line.",
+          "parts": [
+            {
+              "ask": "Find the new autotransformer kVA rating $S_{\\text{auto}}$ (kVA) and the percentage copper saving relative to a two-winding unit of the same rating.",
+              "hint": "$S_{\\text{auto}} = S_{2\\text{w}} \\cdot V_H/(V_H - V_L)$ and copper saving $= (V_L/V_H)\\times 100\\%$.",
+              "work": "$S_{\\text{auto}} = ({{S2w}})({{VH:0}}/{{Vser}}) = {{S_auto:1}}\\text{ kVA}$ and copper saving $= ({{VL}}/{{VH:0}})\\times 100\\% = {{Cu_save:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "S_{\\text{auto}}",
+                  "value": "S_auto",
+                  "unit": "kVA",
+                  "dp": 1
+                },
+                {
+                  "label": "\\text{Cu saving}",
+                  "value": "Cu_save",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the conductively transferred power $S_{\\text{cond}}$ (kVA) and inductively transferred power $S_{\\text{ind}}$ (kVA).",
+              "hint": "$S_{\\text{cond}} = (V_L/V_H)S_{\\text{auto}}$ and $S_{\\text{ind}} = S_{\\text{auto}} - S_{\\text{cond}} = S_{2\\text{w}}$.",
+              "work": "$S_{\\text{cond}} = ({{VL}}/{{VH:0}})({{S_auto:1}}) = {{S_cond:1}}\\text{ kVA}$ and $S_{\\text{ind}} = {{S_auto:1}} - {{S_cond:1}} = {{S_ind:1}}\\text{ kVA}$.",
+              "answers": [
+                {
+                  "label": "S_{\\text{cond}}",
+                  "value": "S_cond",
+                  "unit": "kVA",
+                  "dp": 1
+                },
+                {
+                  "label": "S_{\\text{ind}}",
+                  "value": "S_ind",
+                  "unit": "kVA",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TXP7",
+          "type": "numeric",
+          "vars": {
+            "S_MVA": {
+              "pick": [
+                1.5,
+                2.0,
+                2.5,
+                3.0,
+                4.0,
+                5.0
+              ]
+            },
+            "VL1_kV": {
+              "pick": [
+                22.0,
+                33.0,
+                34.5,
+                66.0
+              ]
+            },
+            "VL2_kV": {
+              "pick": [
+                4.16,
+                6.6,
+                11.0,
+                13.8
+              ]
+            },
+            "R1": {
+              "min": 4.0,
+              "max": 12.0,
+              "step": 1.0
+            },
+            "R2": {
+              "min": 0.05,
+              "max": 0.16,
+              "step": 0.01
+            },
+            "pZ": {
+              "min": 5.0,
+              "max": 8.5,
+              "step": 0.5
+            },
+            "pf": {
+              "pick": [
+                0.75,
+                0.8,
+                0.85,
+                0.9
+              ]
+            }
+          },
+          "calc": {
+            "Vph1": "VL1_kV * 1000",
+            "Vph2": "(VL2_kV * 1000) / sqrt(3)",
+            "a_ph": "Vph1 / Vph2",
+            "IL2": "(S_MVA * 1000000) / (sqrt(3) * VL2_kV * 1000)",
+            "Re2": "R2 + R1 / (a_ph^2)",
+            "Ze2": "(pZ / 100) * (Vph2 / IL2)",
+            "Xe2": "sqrt(Ze2^2 - Re2^2)",
+            "sinp": "sqrt(1 - pf^2)",
+            "dVph2": "IL2 * (Re2 * pf + Xe2 * sinp)",
+            "Vph2_load": "Vph2 - dVph2",
+            "VL2_load": "(sqrt(3) * Vph2_load) / 1000",
+            "VR": "(dVph2 / Vph2) * 100"
+          },
+          "ensure": [
+            "VL1_kV > VL2_kV * 2.0",
+            "Ze2 > Re2 * 2.0",
+            "VR >= 2.0",
+            "VR <= 9.0"
+          ],
+          "stem": "A ${{S_MVA:1}}\\text{ MVA}$, ${{VL1_kV:1}}/{{VL2_kV:2}}\\text{ kV}$, $\\Delta$-$Y$ three-phase transformer has primary winding resistance $R_1 = {{R1:1}}\\ \\Omega/\\text{phase}$ (HV $\\Delta$ side), secondary winding resistance $R_2 = {{R2:2}}\\ \\Omega/\\text{phase}$ (LV $Y$ side), and percentage impedance $\\%Z = {{pZ:1}}\\%$. It operates at full load and ${{pf:2}}$ lagging PF.",
+          "parts": [
+            {
+              "ask": "Find the per-phase winding turns ratio $a_{\\text{ph}}$ and full-load secondary line current $I_{L2}$ (A).",
+              "hint": "On the $\\Delta$ primary, $V_{\\text{ph1}} = V_{L1}$; on the $Y$ secondary, $V_{\\text{ph2}} = V_{L2}/\\sqrt{3}$. Then $a_{\\text{ph}} = V_{\\text{ph1}}/V_{\\text{ph2}}$ and $I_{L2} = S_{3\\phi}/(\\sqrt{3} V_{L2})$.",
+              "work": "$V_{\\text{ph2}} = {{VL2_kV:2}}\\times 10^3/\\sqrt{3} = {{Vph2:1}}\\text{ V}$, $a_{\\text{ph}} = {{Vph1:0}}/{{Vph2:1}} = {{a_ph:3}}$, and $I_{L2} = ({{S_MVA:1}}\\times 10^6)/(\\sqrt{3}\\times {{VL2_kV:2}}\\times 10^3) = {{IL2:2}}\\text{ A}$.",
+              "answers": [
+                {
+                  "label": "a_{\\text{ph}}",
+                  "value": "a_ph",
+                  "unit": "",
+                  "dp": 3
+                },
+                {
+                  "label": "I_{L2}",
+                  "value": "IL2",
+                  "unit": "A",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the equivalent resistance $R_{e2}$ and reactance $X_{e2}$ per phase (in $\\Omega$) referred to the secondary.",
+              "hint": "$R_{e2} = R_2 + R_1/a_{\\text{ph}}^2$, $Z_{e2} = (\\%Z/100)(V_{\\text{ph2}}/I_{L2})$, and $X_{e2} = \\sqrt{Z_{e2}^2 - R_{e2}^2}$.",
+              "work": "$R_{e2} = {{R2:2}} + {{R1:1}}/{{a_ph:3}}^2 = {{Re2:4}}\\ \\Omega$, $Z_{e2} = ({{pZ:1}}/100)({{Vph2:1}}/{{IL2:2}}) = {{Ze2:4}}\\ \\Omega$, so $X_{e2} = \\sqrt{{{Ze2:4}}^2 - {{Re2:4}}^2} = {{Xe2:4}}\\ \\Omega$.",
+              "answers": [
+                {
+                  "label": "R_{e2}",
+                  "value": "Re2",
+                  "unit": "ohm",
+                  "dp": 4
+                },
+                {
+                  "label": "X_{e2}",
+                  "value": "Xe2",
+                  "unit": "ohm",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Calculate the loaded secondary line voltage $V_{L2,\\text{load}}$ (kV) and full-load percentage voltage regulation $\\text{VR}$ (%).",
+              "hint": "$\\Delta V_{\\text{ph2}} = I_{L2}(R_{e2}\\cos\\phi + X_{e2}\\sin\\phi)$, $V_{L2,\\text{load}} = \\sqrt{3}(V_{\\text{ph2}} - \\Delta V_{\\text{ph2}})$, and $\\text{VR} = (\\Delta V_{\\text{ph2}}/V_{\\text{ph2}})\\times 100\\%$.",
+              "work": "$\\Delta V_{\\text{ph2}} = {{IL2:2}}[({{Re2:4}})({{pf:2}}) + ({{Xe2:4}})({{sinp:4}})] = {{dVph2:1}}\\text{ V}$, $V_{L2,\\text{load}} = \\sqrt{3}({{Vph2:1}} - {{dVph2:1}})/1000 = {{VL2_load:3}}\\text{ kV}$, and $\\text{VR} = ({{dVph2:1}}/{{Vph2:1}})\\times 100\\% = {{VR:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "V_{L2,\\text{load}}",
+                  "value": "VL2_load",
+                  "unit": "kV",
+                  "dp": 3
+                },
+                {
+                  "label": "\\text{VR}",
+                  "value": "VR",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TXP8",
+          "type": "numeric",
+          "vars": {
+            "S_unit": {
+              "pick": [
+                10,
+                15,
+                20,
+                25,
+                30,
+                37.5,
+                45,
+                50,
+                60,
+                75,
+                100,
+                125
+              ]
+            },
+            "load_frac": {
+              "min": 0.6,
+              "max": 0.88,
+              "step": 0.02
+            }
+          },
+          "calc": {
+            "S_dd_rated": "3 * S_unit",
+            "S_L": "round(load_frac * S_dd_rated, 1)",
+            "S_vv_unit": "S_L / sqrt(3)",
+            "pct_rated": "(S_vv_unit / S_unit) * 100",
+            "S_vv_rated": "sqrt(3) * S_unit",
+            "pct_overload": "pct_rated - 100"
+          },
+          "ensure": [
+            "S_vv_unit > S_unit * 1.02",
+            "S_L < S_dd_rated"
+          ],
+          "stem": "A $\\Delta$-$\\Delta$ bank of three identical ${{S_unit:1}}\\text{ kVA}$ single-phase transformers supplies a balanced ${{S_L:1}}\\text{ kVA}$ three-phase load. One unit is removed for maintenance and the remaining two continue operating in open-delta ($V$-$V$).",
+          "parts": [
+            {
+              "ask": "Find the kVA carried by each remaining unit $S_{\\text{unit},V\\text{-}V}$ (kVA) and its percentage of rated load (%).",
+              "hint": "In open-delta ($V$-$V$), each unit supplies $S_L/\\sqrt{3}$ (not $S_L/2$).",
+              "work": "$S_{\\text{unit},V\\text{-}V} = {{S_L:1}}/\\sqrt{3} = {{S_vv_unit:2}}\\text{ kVA}$, which is $({{S_vv_unit:2}}/{{S_unit:1}})\\times 100\\% = {{pct_rated:1}}\\%$ of rated load.",
+              "answers": [
+                {
+                  "label": "S_{\\text{unit},V\\text{-}V}",
+                  "value": "S_vv_unit",
+                  "unit": "kVA",
+                  "dp": 2
+                },
+                {
+                  "label": "\\%\\text{ rated load}",
+                  "value": "pct_rated",
+                  "unit": "%",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the safe kVA rating of the $V$-$V$ bank $S_{V\\text{-}V,\\text{rated}}$ (kVA) and the percentage overload on each remaining unit (%).",
+              "hint": "$S_{V\\text{-}V,\\text{rated}} = \\sqrt{3} S_{\\text{unit}}$ and $\\%\\text{ overload} = \\%\\text{ rated load} - 100\\%$.",
+              "work": "$S_{V\\text{-}V,\\text{rated}} = \\sqrt{3}({{S_unit:1}}) = {{S_vv_rated:2}}\\text{ kVA}$, and each unit is overloaded by ${{pct_rated:1}}\\% - 100\\% = {{pct_overload:1}}\\%$.",
+              "answers": [
+                {
+                  "label": "S_{V\\text{-}V,\\text{rated}}",
+                  "value": "S_vv_rated",
+                  "unit": "kVA",
+                  "dp": 2
+                },
+                {
+                  "label": "\\%\\text{ overload}",
+                  "value": "pct_overload",
+                  "unit": "%",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "TXT1",
+          "type": "recall",
+          "ask": "Core-type vs. shell-type transformer construction",
+          "reveal": "Core-type has two limbs, one closed flux loop, and concentric cylindrical LV/HV coils (easier cooling and repair at high voltage). Shell-type has three limbs (center limb double area), interleaved pancake coils on the center limb, and two parallel flux paths ($\\Phi_m/2$ each outer limb) for stronger short-circuit bracing."
+        },
+        {
+          "id": "TXT2",
+          "type": "recall",
+          "ask": "Silicon-steel laminations and stacking factor ($k_s$)",
+          "reveal": "Adding $3\\%$ to $4\\%$ silicon narrows the hysteresis loop to cut hysteresis loss, while thin varnished laminations ($0.30$ to $0.50\\text{ mm}$) cut eddy-current loss ($P_e \\propto t^2$). Because varnish occupies part of the stack, net iron area is $A_c = k_s A_{\\text{gross}}$ with $k_s \\approx 0.90$."
+        },
+        {
+          "id": "TXT3",
+          "type": "recall",
+          "ask": "Turns ratio ($a$) vs. Theraja's transformation ratio ($K$)",
+          "reveal": "IEEE/ANSI defines turns ratio as $a = N_1/N_2 = V_1/V_2$ (so $\\mathbf{Z}_2' = a^2\\mathbf{Z}_2$), whereas Theraja defines $K = N_2/N_1 = 1/a$ (so $\\mathbf{Z}_2' = \\mathbf{Z}_2/K^2$). Regardless of notation, impedances referred to the HV side are always larger than on the LV side."
+        },
+        {
+          "id": "TXT4",
+          "type": "recall",
+          "ask": "No-load exciting current ($I_0$) and its two components",
+          "reveal": "Typically $2\\%$ to $5\\%$ of full-load current at a low lagging power factor ($\\cos\\phi_0 \\approx 0.15$ to $0.35$). It decomposes into core-loss current $I_w$ (in phase with $V_1$) and magnetizing current $I_\\mu$ (in phase with $\\Phi_m$, lagging $V_1$ by $90^\\circ$)."
+        },
+        {
+          "id": "TXT5",
+          "type": "recall",
+          "ask": "Open-circuit (OC) test vs. short-circuit (SC) test",
+          "reveal": "The OC test applies rated voltage at rated frequency to the LV side (HV open) to measure core loss $P_i = P_{oc}$, $R_c$, and $X_m$. The SC test applies reduced voltage ($3\\%$ to $10\\%$) to the HV side (LV shorted) at rated current to measure full-load copper loss $P_{\\text{cu,FL}} = P_{sc}$, $R_e$, and $X_e$."
+        },
+        {
+          "id": "TXT6",
+          "type": "recall",
+          "ask": "Percentage impedance ($\\%Z$) of a transformer",
+          "reveal": "The percentage of rated voltage needed in a short-circuit test to circulate rated full-load current: $\\%Z = (I_{\\text{FL}} Z_e / V_{\\text{rated}})\\times 100\\% = \\sqrt{(\\%R)^2 + (\\%X)^2}$. It is identical from either side and directly sets bolted fault current ($I_{\\text{fault}} = I_{\\text{FL}}/Z_{\\text{pu}}$)."
+        },
+        {
+          "id": "TXT7",
+          "type": "recall",
+          "ask": "Voltage regulation (VR): IEEE 'regulation up' vs. British/Theraja 'regulation down'",
+          "reveal": "Percentage change in secondary voltage from no-load to full-load at constant $V_1$ and PF. IEEE uses full-load voltage $V_{2,\\text{FL}}$ in the denominator; Theraja uses no-load voltage $E_2$. Both yield the same approximate expression $x(\\%R\\cos\\phi \\pm \\%X\\sin\\phi)$."
+        },
+        {
+          "id": "TXT8",
+          "type": "recall",
+          "ask": "Commercial efficiency vs. all-day (energy) efficiency",
+          "reveal": "Commercial efficiency is the instantaneous power ratio $P_{\\text{out}}/P_{\\text{in}}$ at steady load. All-day efficiency is the 24-hour energy ratio (kWh out / kWh in) used for distribution transformers whose primaries remain energized continuously all day."
+        },
+        {
+          "id": "TXT9",
+          "type": "recall",
+          "ask": "Autotransformer (common winding, series winding, and conductive/inductive transfer)",
+          "reveal": "A single tapped winding providing no galvanic isolation, where the common winding carries the difference current $I_2 - I_1$. Part of the kVA flows conductively ($V_L/V_H$) and only the remainder ($1 - V_L/V_H$) is transformed inductively, saving copper and reducing losses."
+        },
+        {
+          "id": "TXT10",
+          "type": "recall",
+          "ask": "Instrument transformers: Potential Transformer (PT) vs. Current Transformer (CT)",
+          "reveal": "PTs connect in parallel across high-voltage lines to step voltage down to $110\\text{ V}$ or $120\\text{ V}$ for meters and relays. CTs connect in series with power lines to step high current down to $5\\text{ A}$ or $1\\text{ A}$."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "TXC1",
+          "type": "recall",
+          "ask": "What happens if a $60\\text{ Hz}$ transformer is connected to a $50\\text{ Hz}$ supply at the same rated voltage, or to steady DC?",
+          "reveal": "Since $B_m \\propto V/f$, dropping frequency from $60\\text{ Hz}$ to $50\\text{ Hz}$ at fixed $V$ raises peak flux density by $60/50 = 1.20$ ($+20\\%$), pushing the core into saturation with excessive magnetizing current and heating. On steady DC ($f = 0$), induced counter-EMF is zero, so current is limited only by tiny $R_1$ and burns out the winding."
+        },
+        {
+          "id": "TXC2",
+          "type": "recall",
+          "ask": "Why are transformers rated in kVA rather than kW?",
+          "reveal": "Core loss depends on voltage ($V^2/R_c$) and copper loss depends on current ($I^2R$). Neither loss depends on load power factor $\\cos\\phi$, so total heat generation and temperature rise are governed by apparent power $S = VI$ (kVA)."
+        },
+        {
+          "id": "TXC3",
+          "type": "recall",
+          "ask": "Why is the OC test normally performed on the LV side and the SC test on the HV side?",
+          "reveal": "The OC test requires rated voltage, which is safer to supply and produces a larger, easier-to-read no-load current on the LV side. The SC test requires rated current at low voltage ($3\\%$ to $10\\%$), which gives a smaller, easier-to-control current and measurable voltage drop on the HV side."
+        },
+        {
+          "id": "TXC4",
+          "type": "recall",
+          "ask": "When can transformer voltage regulation become zero or negative?",
+          "reveal": "Only at a leading (capacitive) power factor. Zero regulation occurs when $\\tan\\phi_{\\text{lead}} = R_e/X_e$ ($\\cos\\phi = X_e/Z_e$), and any more-capacitive leading PF gives negative regulation, meaning secondary terminal voltage rises above no-load voltage under load."
+        },
+        {
+          "id": "TXC5",
+          "type": "recall",
+          "ask": "Why are distribution transformers designed for peak efficiency near $50\\%$ to $60\\%$ load, unlike power transformers ($75\\%$ to $85\\%$)?",
+          "reveal": "Distribution transformers stay energized 24 hours a day even during light overnight demand, so constant core loss accumulates as $24 P_i$. Designing them with low core loss ($P_i < P_{\\text{cu,FL}}$) places $x_{\\max} = \\sqrt{P_i/P_{\\text{cu,FL}}}$ near $50\\%$ to $60\\%$ load and maximizes all-day energy efficiency."
+        },
+        {
+          "id": "TXC6",
+          "type": "recall",
+          "ask": "Why are autotransformers restricted to near-unity voltage ratios ($V_L/V_H \\ge 0.5$)?",
+          "reveal": "Because primary and secondary share a direct metallic connection with no galvanic isolation. If the common winding opens on a high-ratio step-down autotransformer, the full high-side voltage $V_H$ appears directly across the low-voltage load."
+        },
+        {
+          "id": "TXC7",
+          "type": "recall",
+          "ask": "What are the two essential and two desirable conditions for parallel operation of single-phase transformers?",
+          "reveal": "Essential: (1) same polarity (opposite polarity causes a dead-short $2E_2$ circulating current) and (2) same no-load voltage ratio (unequal ratios drive continuous no-load circulating current). Desirable: (3) same $\\%Z$ on each unit's own kVA base (proportional kVA sharing) and (4) same $X/R$ ratio (same operating PF)."
+        },
+        {
+          "id": "TXC8",
+          "type": "recall",
+          "ask": "Why must an energized CT secondary never be open-circuited, and what capacity ratios govern an open-delta ($V$-$V$) bank?",
+          "reveal": "Opening an energized CT secondary removes opposing secondary demagnetizing MMF so full feeder current magnetizes and violently saturates the core, inducing lethal voltage spikes across the open terminals. In an open-delta ($V$-$V$) bank, bank capacity drops to $1/\\sqrt{3} = 57.74\\%$ of the $\\Delta$-$\\Delta$ rating, the two remaining units run at $86.60\\%$ utilization ($\\cos 30^\\circ$), and removing one unit from a $\\Delta$-$\\Delta$ bank increases load per remaining unit by $73.2\\%$."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,805 @@
+{
+  "id": "gmath-sequences-series-and-progressions",
+  "title": "Sequences, Series, and Progressions",
+  "lesson": "Sequences, Series, and Progressions",
+  "subject": "General Mathematics",
+  "reviewer": "Sequences, Series, and Progressions - Reviewer",
+  "solvingGuide": "## Spot it\n- Given two terms or three expressions in $x$: identify AP ($a_3 - a_2 = a_2 - a_1$), GP ($a_3/a_2 = a_2/a_1$), or HP (reciprocals form an AP).\n- Multiples in an interval: AP with $d = k$.\n- Dropped bouncing ball or infinite sum: infinite GP with $|r| < 1$.\n- Coupled AP-GP three-term system or mean relation: symmetric setup $(m - d), m, (m + d)$ and $GM^2 = AM \\cdot HM$.\n\n## 3-Minute Steps\n1. For AP from two terms: find $d = (a_k - a_m)/(k - m)$, then $a_1 = a_m - (m - 1)d$ and $S_n = \\frac{n}{2}(a_1 + a_n)$.\n2. For multiples of $k$ in an interval: locate first multiple $a_1$ and last multiple $a_n$, count $n = (a_n - a_1)/k + 1$, then sum.\n3. For GP from two terms: solve $r^{k-m} = a_k/a_m$, recover $a_1$, and apply $S_n = a_1(r^n - 1)/(r - 1)$ or $S_{\\infty} = a_1/(1 - r)$ when $|r| < 1$.\n4. For bouncing ball: $D_{\\text{total}} = H + 2\\left(\\frac{rH}{1 - r}\\right) = H\\left(\\frac{1 + r}{1 - r}\\right)$.\n5. For HP: invert every given term into an AP, solve in AP space, and invert back at the end ($h_n = 1/a_n$).\n\n## Traps\n- Infinite GP requires $|r| < 1$ ($-1 < r < 1$), not just $r < 1$.\n- Inserting $k$ means creates $n = k + 2$ terms and $k + 1$ steps.\n- Counting multiples in an interval needs $+1$: $n = (a_n - a_1)/k + 1$.\n- Never double the initial drop $H$ in bouncing-ball problems.\n- Never forget to invert back in HP problems, and never sum an HP as $1/S_{\\text{AP}}$.\n\n## Sanity check\n- Check $a_m + (k - m)d = a_k$ for AP or $a_m r^{k-m} = a_k$ for GP.\n- For two positive numbers, confirm $AM \\ge GM \\ge HM$ and $GM^2 = AM \\cdot HM$.\n- For a bouncing ball with $r = 0.5$, total distance must equal $3H$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "SSPF1",
+          "type": "recall",
+          "ask": "The $n$th term of an arithmetic progression (AP) from $a_1$ and from any known term $a_m$, plus the common difference $d$",
+          "reveal": "$$a_n = a_1 + (n - 1)d = a_m + (n - m)d, \\qquad d = \\frac{a_n - a_m}{n - m}$$"
+        },
+        {
+          "id": "SSPF2",
+          "type": "recall",
+          "ask": "Sum $S_n$ of the first $n$ terms of a finite arithmetic progression (both forms)",
+          "reveal": "$$S_n = \\frac{n}{2}(a_1 + a_n) = \\frac{n}{2}\\left[2a_1 + (n - 1)d\\right]$$"
+        },
+        {
+          "id": "SSPF3",
+          "type": "recall",
+          "ask": "Arithmetic mean (AM) of two numbers $a$ and $b$, and the step $d$ when inserting $k$ arithmetic means between $a$ and $b$",
+          "reveal": "$$AM = \\frac{a + b}{2}, \\qquad d = \\frac{b - a}{k + 1}$$ Inserting $k$ means produces $n = k + 2$ total terms."
+        },
+        {
+          "id": "SSPF4",
+          "type": "recall",
+          "ask": "The $n$th term of a geometric progression (GP) from $a_1$ and from any known term $a_m$, plus the ratio relation",
+          "reveal": "$$a_n = a_1 r^{n-1} = a_m r^{n-m}, \\qquad r^{n-m} = \\frac{a_n}{a_m}$$ for $r \\neq 0$."
+        },
+        {
+          "id": "SSPF5",
+          "type": "recall",
+          "ask": "Sum $S_n$ of the first $n$ terms of a finite geometric progression (for $r \\neq 1$ and $r = 1$)",
+          "reveal": "$$S_n = \\frac{a_1(1 - r^n)}{1 - r} = \\frac{a_1(r^n - 1)}{r - 1} = \\frac{a_1 - r a_n}{1 - r} \\quad (r \\neq 1)$$ When $r = 1$, $S_n = n a_1$."
+        },
+        {
+          "id": "SSPF6",
+          "type": "recall",
+          "ask": "Geometric mean (GM) of two positive numbers $a$ and $b$, and the common ratio $r$ when inserting $k$ geometric means between $a$ and $b$",
+          "reveal": "$$GM = \\sqrt{ab}, \\qquad r = \\left(\\frac{b}{a}\\right)^{\\frac{1}{k+1}}$$ Inserting $k$ means produces $n = k + 2$ total terms."
+        },
+        {
+          "id": "SSPF7",
+          "type": "recall",
+          "ask": "Sum of an infinite geometric progression $S_{\\infty}$ and its exact convergence condition",
+          "reveal": "$$S_{\\infty} = \\frac{a_1}{1 - r}$$ Converges if and only if $|r| < 1$ (that is, $-1 < r < 1$)."
+        },
+        {
+          "id": "SSPF8",
+          "type": "recall",
+          "ask": "Total vertical distance $D_{\\text{total}}$ traveled by a ball dropped from height $H$ that rebounds to fraction $r$ ($0 < r < 1$) on each bounce",
+          "reveal": "$$D_{\\text{total}} = H + 2\\left(\\frac{rH}{1 - r}\\right) = H\\left(\\frac{1 + r}{1 - r}\\right)$$ The first drop $H$ occurs once; every rebound travels up and down."
+        },
+        {
+          "id": "SSPF9",
+          "type": "recall",
+          "ask": "Harmonic mean (HM) of two nonzero numbers $a$ and $b$, and of $n$ nonzero numbers $x_1, \\dots, x_n$",
+          "reveal": "$$HM = \\frac{2ab}{a + b} \\quad (a + b \\neq 0), \\qquad HM = \\frac{n}{\\sum_{i=1}^{n} \\frac{1}{x_i}}$$"
+        },
+        {
+          "id": "SSPF10",
+          "type": "recall",
+          "ask": "Mean identity and inequality ordering linking $AM$, $GM$, and $HM$ for two positive numbers $a$ and $b$",
+          "reveal": "$$GM^2 = AM \\cdot HM \\qquad \\text{and} \\qquad AM \\ge GM \\ge HM$$ with equality if and only if $a = b$."
+        },
+        {
+          "id": "SSPF11",
+          "type": "recall",
+          "ask": "Closed-form formula for the $n$th square pyramidal number $P_n$",
+          "reveal": "$$P_n = \\sum_{k=1}^{n} k^2 = \\frac{n(n + 1)(2n + 1)}{6}$$ giving $1, 5, 14, 30, 55, 91, \\dots$"
+        },
+        {
+          "id": "SSPF12",
+          "type": "recall",
+          "ask": "Exact sum of the factorial infinite series starting at $n = 1$: $\\frac{1}{1!} + \\frac{1}{2!} + \\frac{1}{3!} + \\dots$",
+          "reveal": "$$\\sum_{n=1}^{\\infty} \\frac{1}{n!} = e - 1 \\approx 1.7183$$ because $e = \\sum_{n=0}^{\\infty} \\frac{1}{n!} = \\frac{1}{0!} + \\sum_{n=1}^{\\infty} \\frac{1}{n!}$ and $1/0! = 1$."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "SSPP1",
+          "type": "numeric",
+          "vars": {
+            "a1": {
+              "min": -6,
+              "max": 10,
+              "step": 1
+            },
+            "d": {
+              "min": 2,
+              "max": 7,
+              "step": 1
+            },
+            "m": {
+              "pick": [
+                4,
+                5,
+                6
+              ]
+            },
+            "gap": {
+              "pick": [
+                4,
+                5,
+                6,
+                7
+              ]
+            },
+            "n": {
+              "pick": [
+                15,
+                16,
+                18,
+                20,
+                24,
+                25
+              ]
+            }
+          },
+          "calc": {
+            "k": "m + gap",
+            "am": "a1 + (m - 1)*d",
+            "ak": "a1 + (k - 1)*d",
+            "d_calc": "(ak - am)/(k - m)",
+            "a1_calc": "am - (m - 1)*d_calc",
+            "an": "ak + (n - k)*d_calc",
+            "Sn": "(n/2)*(a1_calc + an)"
+          },
+          "ensure": [
+            "n > k",
+            "an > 0",
+            "Sn > 0"
+          ],
+          "stem": "The {{m}}th term of an arithmetic progression is {{am}} and the {{k}}th term is {{ak}}.",
+          "parts": [
+            {
+              "ask": "Find the {{n}}th term $a_{ {{n}} }$.",
+              "hint": "Find $d = (a_k - a_m)/(k - m)$, then $a_n = a_k + (n - k)d$.",
+              "work": "$d = ({{ak}} - {{am}})/({{k}} - {{m}}) = {{d_calc}}$; $a_{ {{n}} } = {{ak}} + ({{n}} - {{k}})({{d_calc}}) = {{an}}$",
+              "answers": [
+                {
+                  "label": "a_n",
+                  "value": "an",
+                  "unit": "",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Find the sum of the first {{n}} terms $S_{ {{n}} }$.",
+              "hint": "Recover $a_1 = a_m - (m - 1)d$, then use $S_n = \\frac{n}{2}(a_1 + a_n)$.",
+              "work": "$a_1 = {{am}} - ({{m}} - 1)({{d_calc}}) = {{a1_calc}}$; $S_{ {{n}} } = \\frac{ {{n}} }{2}({{a1_calc}} + {{an}}) = {{Sn}}$",
+              "answers": [
+                {
+                  "label": "S_n",
+                  "value": "Sn",
+                  "unit": "",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SSPP2",
+          "type": "numeric",
+          "vars": {
+            "k": {
+              "pick": [
+                4,
+                6,
+                7,
+                8,
+                9,
+                11
+              ]
+            },
+            "q1": {
+              "min": 10,
+              "max": 22,
+              "step": 1
+            },
+            "q2": {
+              "min": 35,
+              "max": 55,
+              "step": 1
+            },
+            "offL": {
+              "min": 1,
+              "max": 3,
+              "step": 1
+            },
+            "offU": {
+              "min": 1,
+              "max": 3,
+              "step": 1
+            }
+          },
+          "calc": {
+            "a1": "q1 * k",
+            "an": "q2 * k",
+            "L": "a1 - offL",
+            "U": "an + offU",
+            "n": "(an - a1)/k + 1",
+            "Sn": "(n/2)*(a1 + an)"
+          },
+          "ensure": [
+            "L > 20",
+            "U > L + 50",
+            "n >= 10"
+          ],
+          "stem": "Consider all positive integers divisible by {{k}} strictly between {{L}} and {{U}}.",
+          "parts": [
+            {
+              "ask": "How many qualifying integers $n$ are in this interval?",
+              "hint": "Find the smallest multiple $a_1 > L$ and largest multiple $a_n < U$, then compute $n = (a_n - a_1)/k + 1$.",
+              "work": "$a_1 = {{a1}}$, $a_n = {{an}}$; $n = ({{an}} - {{a1}})/{{k}} + 1 = {{n}}$",
+              "answers": [
+                {
+                  "label": "n",
+                  "value": "n",
+                  "unit": "",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Find the sum $S_n$ of all these integers.",
+              "hint": "Use $S_n = \\frac{n}{2}(a_1 + a_n)$.",
+              "work": "$S_n = \\frac{ {{n}} }{2}({{a1}} + {{an}}) = {{Sn}}$",
+              "answers": [
+                {
+                  "label": "S_n",
+                  "value": "Sn",
+                  "unit": "",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SSPP3",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "min": -10,
+              "max": 20,
+              "step": 2
+            },
+            "k": {
+              "min": 3,
+              "max": 7,
+              "step": 1
+            },
+            "d": {
+              "pick": [
+                -6,
+                -5,
+                -4,
+                -3,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            }
+          },
+          "calc": {
+            "b": "a + (k + 1)*d",
+            "d_calc": "(b - a)/(k + 1)",
+            "m1": "a + d_calc",
+            "mk": "a + k*d_calc"
+          },
+          "ensure": [
+            "abs(b - a) > 5"
+          ],
+          "stem": "Insert {{k}} arithmetic means between {{a}} and {{b}}.",
+          "parts": [
+            {
+              "ask": "Find the common difference $d$.",
+              "hint": "Inserting $k$ means gives $n = k + 2$ terms and $k + 1$ steps: $d = (b - a)/(k + 1)$.",
+              "work": "$d = ({{b}} - ({{a}}))/({{k}} + 1) = {{d_calc}}$",
+              "answers": [
+                {
+                  "label": "d",
+                  "value": "d_calc",
+                  "unit": "",
+                  "dp": 0,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the first inserted arithmetic mean $m_1$ and the last inserted arithmetic mean $m_k$.",
+              "hint": "$m_1 = a + d$ and $m_k = a + kd = b - d$.",
+              "work": "$m_1 = {{a}} + ({{d_calc}}) = {{m1}}$; $m_k = {{a}} + {{k}}({{d_calc}}) = {{mk}}$",
+              "answers": [
+                {
+                  "label": "m_1",
+                  "value": "m1",
+                  "unit": "",
+                  "dp": 0,
+                  "neg": true
+                },
+                {
+                  "label": "m_k",
+                  "value": "mk",
+                  "unit": "",
+                  "dp": 0,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SSPP4",
+          "type": "numeric",
+          "vars": {
+            "a1": {
+              "min": 1,
+              "max": 10,
+              "step": 1
+            },
+            "r": {
+              "pick": [
+                2,
+                3,
+                4
+              ]
+            },
+            "m": {
+              "pick": [
+                2,
+                3
+              ]
+            },
+            "gap": {
+              "pick": [
+                2,
+                3
+              ]
+            },
+            "n": {
+              "pick": [
+                5,
+                6,
+                7
+              ]
+            }
+          },
+          "calc": {
+            "k": "m + gap",
+            "am": "a1 * r^(m - 1)",
+            "ak": "a1 * r^(k - 1)",
+            "r_calc": "(ak / am)^(1 / (k - m))",
+            "a1_calc": "am / (r_calc^(m - 1))",
+            "Sn": "a1_calc * (r_calc^n - 1) / (r_calc - 1)"
+          },
+          "ensure": [
+            "r_calc > 1",
+            "Sn < 500000"
+          ],
+          "stem": "In a geometric progression with positive terms, term $m = {{m}}$ is $a_{ {{m}} } = {{am}}$ and term $k = {{k}}$ is $a_{ {{k}} } = {{ak}}$.",
+          "parts": [
+            {
+              "ask": "Find the common ratio $r$ and the first term $a_1$.",
+              "hint": "Use $r^{k-m} = a_k / a_m$, then $a_1 = a_m / r^{m-1}$.",
+              "work": "$r^{ {{k}}-{{m}} } = {{ak}}/{{am}} \\implies r = {{r_calc}}$; $a_1 = {{am}}/({{r_calc}}^{ {{m}}-1}) = {{a1_calc}}$",
+              "answers": [
+                {
+                  "label": "r",
+                  "value": "r_calc",
+                  "unit": "",
+                  "dp": 0
+                },
+                {
+                  "label": "a_1",
+                  "value": "a1_calc",
+                  "unit": "",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Find the sum of the first {{n}} terms $S_{ {{n}} }$.",
+              "hint": "Use $S_n = \\frac{a_1(r^n - 1)}{r - 1}$.",
+              "work": "$S_{ {{n}} } = \\frac{ {{a1_calc}}({{r_calc}}^{ {{n}} } - 1)}{ {{r_calc}} - 1} = {{Sn}}$",
+              "answers": [
+                {
+                  "label": "S_n",
+                  "value": "Sn",
+                  "unit": "",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SSPP5",
+          "type": "numeric",
+          "vars": {
+            "H": {
+              "min": 10,
+              "max": 50,
+              "step": 2
+            },
+            "r": {
+              "pick": [
+                0.4,
+                0.5,
+                0.6,
+                0.65,
+                0.7,
+                0.75,
+                0.8
+              ]
+            }
+          },
+          "calc": {
+            "h1": "r * H",
+            "Sup": "h1 / (1 - r)",
+            "Dtot": "H + 2 * Sup"
+          },
+          "ensure": [
+            "r > 0",
+            "r < 1",
+            "Dtot > H"
+          ],
+          "stem": "A rubber ball is dropped from a height of {{H}} m. After each bounce, it rebounds to a fraction $r = {{r:2}}$ of the height from which it fell.",
+          "parts": [
+            {
+              "ask": "Find the sum of all upward rebound distances $S_{\\text{up}}$ in m.",
+              "hint": "The first rebound height is $h_1 = rH$, and $S_{\\text{up}} = \\frac{h_1}{1 - r}$.",
+              "work": "$h_1 = ({{r:2}})({{H}}) = {{h1:2}}\\text{ m}$; $S_{\\text{up}} = \\frac{ {{h1:2}} }{1 - {{r:2}} } = {{Sup:2}}\\text{ m}$",
+              "answers": [
+                {
+                  "label": "S_up",
+                  "value": "Sup",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the total vertical distance $D_{\\text{total}}$ traveled by the ball before coming to rest.",
+              "hint": "Count the initial drop $H$ once and every rebound twice: $D_{\\text{total}} = H + 2S_{\\text{up}}$.",
+              "work": "$D_{\\text{total}} = {{H}} + 2({{Sup:2}}) = {{Dtot:2}}\\text{ m}$",
+              "answers": [
+                {
+                  "label": "D_total",
+                  "value": "Dtot",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SSPP6",
+          "type": "numeric",
+          "vars": {
+            "a1": {
+              "min": 1,
+              "max": 8,
+              "step": 1
+            },
+            "d": {
+              "min": 2,
+              "max": 6,
+              "step": 1
+            },
+            "m": {
+              "pick": [
+                4,
+                5,
+                6
+              ]
+            },
+            "gap": {
+              "pick": [
+                3,
+                4,
+                5
+              ]
+            },
+            "n": {
+              "pick": [
+                12,
+                14,
+                15,
+                16,
+                18,
+                20
+              ]
+            }
+          },
+          "calc": {
+            "k": "m + gap",
+            "am": "a1 + (m - 1)*d",
+            "ak": "a1 + (k - 1)*d",
+            "d_ap": "(ak - am)/(k - m)",
+            "an": "ak + (n - k)*d_ap",
+            "hn": "1 / an"
+          },
+          "ensure": [
+            "n > k",
+            "an > 0",
+            "hn > 0.005"
+          ],
+          "stem": "The {{m}}th term of a harmonic progression is $1/{{am}}$ and the {{k}}th term is $1/{{ak}}$.",
+          "parts": [
+            {
+              "ask": "Find the {{n}}th term $a_{ {{n}} }$ of the corresponding reciprocal arithmetic progression.",
+              "hint": "Invert the given HP terms to get $a_m$ and $a_k$, solve $d = (a_k - a_m)/(k - m)$, then find $a_n$.",
+              "work": "$a_{ {{m}} } = {{am}}$, $a_{ {{k}} } = {{ak}}$, $d = ({{ak}} - {{am}})/({{k}} - {{m}}) = {{d_ap}}$; $a_{ {{n}} } = {{ak}} + ({{n}} - {{k}})({{d_ap}}) = {{an}}$",
+              "answers": [
+                {
+                  "label": "a_n",
+                  "value": "an",
+                  "unit": "",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Find the {{n}}th term $h_{ {{n}} }$ of the harmonic progression (as a decimal to 4 decimal places).",
+              "hint": "Invert the AP term back: $h_n = 1 / a_n$.",
+              "work": "$h_{ {{n}} } = 1/{{an}} = {{hn:4}}$",
+              "answers": [
+                {
+                  "label": "h_n",
+                  "value": "hn",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SSPP7",
+          "type": "numeric",
+          "vars": {
+            "a": {
+              "min": 2,
+              "max": 18,
+              "step": 2
+            },
+            "b": {
+              "min": 10,
+              "max": 48,
+              "step": 2
+            }
+          },
+          "calc": {
+            "AM": "(a + b)/2",
+            "GM": "sqrt(a * b)",
+            "HM": "2 * a * b / (a + b)"
+          },
+          "ensure": [
+            "b > a + 3"
+          ],
+          "stem": "Consider the two positive numbers $a = {{a}}$ and $b = {{b}}$.",
+          "parts": [
+            {
+              "ask": "Find their arithmetic mean $AM$ and geometric mean $GM$.",
+              "hint": "$AM = (a + b)/2$ and $GM = \\sqrt{ab}$.",
+              "work": "$AM = ({{a}} + {{b}})/2 = {{AM:2}}$; $GM = \\sqrt{({{a}})({{b}})} = {{GM:3}}$",
+              "answers": [
+                {
+                  "label": "AM",
+                  "value": "AM",
+                  "unit": "",
+                  "dp": 2
+                },
+                {
+                  "label": "GM",
+                  "value": "GM",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find their harmonic mean $HM$.",
+              "hint": "Use $HM = \\frac{2ab}{a + b}$ (or $HM = GM^2 / AM$).",
+              "work": "$HM = \\frac{2({{a}})({{b}})}{ {{a}} + {{b}} } = {{HM:3}}$",
+              "answers": [
+                {
+                  "label": "HM",
+                  "value": "HM",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SSPP8",
+          "type": "numeric",
+          "vars": {
+            "a1": {
+              "pick": [
+                -24,
+                -18,
+                -15,
+                -12,
+                -9,
+                9,
+                12,
+                15,
+                18,
+                24,
+                30
+              ]
+            },
+            "r": {
+              "pick": [
+                -0.75,
+                -0.6,
+                -0.5,
+                -0.4,
+                -0.25,
+                -0.2
+              ]
+            }
+          },
+          "calc": {
+            "a2": "a1 * r",
+            "a3": "a2 * r",
+            "Sinf": "a1 / (1 - r)"
+          },
+          "ensure": [
+            "abs(r) < 1",
+            "abs(Sinf) > 1"
+          ],
+          "stem": "An alternating infinite geometric series begins with $a_1 = {{a1}}$, $a_2 = {{a2:2}}$, and $a_3 = {{a3:2}}$.",
+          "parts": [
+            {
+              "ask": "Find the common ratio $r$.",
+              "hint": "Compute $r = a_2 / a_1$ and confirm $|r| < 1$.",
+              "work": "$r = {{a2:2}} / {{a1}} = {{r:2}}$ (convergent because $|r| < 1$)",
+              "answers": [
+                {
+                  "label": "r",
+                  "value": "r",
+                  "unit": "",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the sum of the infinite series $S_{\\infty}$.",
+              "hint": "Use $S_{\\infty} = \\frac{a_1}{1 - r}$ and watch the minus sign on $r$.",
+              "work": "$S_{\\infty} = \\frac{ {{a1}} }{1 - ({{r:2}})} = {{Sinf:2}}$",
+              "answers": [
+                {
+                  "label": "S_inf",
+                  "value": "Sinf",
+                  "unit": "",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "SSPT1",
+          "type": "recall",
+          "ask": "Sequence",
+          "reveal": "An ordered succession of numbers $a_1, a_2, a_3, \\dots$ arranged according to a definite rule or pattern, indexed by positive integers $n = 1, 2, 3, \\dots$."
+        },
+        {
+          "id": "SSPT2",
+          "type": "recall",
+          "ask": "Series and $N$-th partial sum ($S_N$)",
+          "reveal": "A series is the indicated sum of the terms of a sequence; the $N$-th partial sum $S_N = \\sum_{n=1}^{N} a_n$ is the finite sum of its first $N$ terms."
+        },
+        {
+          "id": "SSPT3",
+          "type": "recall",
+          "ask": "Arithmetic progression (AP) and common difference ($d$)",
+          "reveal": "A sequence in which each term after the first is obtained by adding a fixed constant $d = a_{k+1} - a_k$ (the common difference) to the preceding term."
+        },
+        {
+          "id": "SSPT4",
+          "type": "recall",
+          "ask": "Geometric progression (GP) and common ratio ($r$)",
+          "reveal": "A sequence of nonzero numbers in which each term after the first is obtained by multiplying the preceding term by a fixed nonzero constant $r = a_{k+1}/a_k$ (the common ratio)."
+        },
+        {
+          "id": "SSPT5",
+          "type": "recall",
+          "ask": "Harmonic progression (HP)",
+          "reveal": "A sequence of nonzero numbers whose reciprocals ($1/h_1, 1/h_2, 1/h_3, \\dots$) form an arithmetic progression."
+        },
+        {
+          "id": "SSPT6",
+          "type": "recall",
+          "ask": "Arithmetic mean (AM), geometric mean (GM), and harmonic mean (HM) of two numbers",
+          "reveal": "The single number placed between two endpoints so the three numbers form an AP ($AM$), a GP ($GM$), or an HP ($HM$)."
+        },
+        {
+          "id": "SSPT7",
+          "type": "recall",
+          "ask": "Convergent vs. divergent infinite series (standard mathematical definition)",
+          "reveal": "An infinite series converges if its sequence of partial sums $S_N$ approaches a finite limit $S$ as $N \\to \\infty$; otherwise (if $S_N$ grows without bound or oscillates), it diverges."
+        },
+        {
+          "id": "SSPT8",
+          "type": "recall",
+          "ask": "Absolute convergence",
+          "reveal": "An infinite series $\\sum_{n=1}^{\\infty} a_n$ is absolutely convergent if the series of absolute values $\\sum_{n=1}^{\\infty} |a_n|$ converges."
+        },
+        {
+          "id": "SSPT9",
+          "type": "recall",
+          "ask": "Fibonacci sequence",
+          "reveal": "The sequence $1, 1, 2, 3, 5, 8, 13, 21, \\dots$ where $F_1 = F_2 = 1$ and every subsequent term equals the sum of the two preceding terms ($F_n = F_{n-1} + F_{n-2}$)."
+        },
+        {
+          "id": "SSPT10",
+          "type": "recall",
+          "ask": "Square pyramidal numbers",
+          "reveal": "The cumulative sums of the square numbers ($1, 5, 14, 30, 55, 91, \\dots$), representing the number of spheres stacked in a square-base pyramid of $n$ layers."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "SSPC1",
+          "type": "recall",
+          "ask": "Why is checking only $r < 1$ insufficient for an infinite geometric series to converge?",
+          "reveal": "Negative ratios with $r \\le -1$ (such as $r = -2$) satisfy $r < 1$ yet make $r^n$ oscillate without bound. Convergence requires $|r| < 1$ (that is, $-1 < r < 1$)."
+        },
+        {
+          "id": "SSPC2",
+          "type": "recall",
+          "ask": "How does the Philippine MESL conceptual MCQ wording for convergent and divergent series differ from standard calculus?",
+          "reveal": "Older MESL conceptual MCQs call a sequence with succeeding term greater than preceding term a divergent series and one with succeeding term lesser than preceding term a convergent series, whereas rigorous calculus tests whether $\\lim_{N\\to\\infty} S_N$ is finite."
+        },
+        {
+          "id": "SSPC3",
+          "type": "recall",
+          "ask": "Why does the harmonic series $1 + \\frac{1}{2} + \\frac{1}{3} + \\frac{1}{4} + \\dots$ diverge even though its terms decrease strictly toward zero?",
+          "reveal": "Having decreasing terms or $a_n \\to 0$ is necessary but not sufficient for convergence. Grouping terms by powers of two shows each block exceeds $1/2$, so the partial sums grow without bound."
+        },
+        {
+          "id": "SSPC4",
+          "type": "recall",
+          "ask": "Why does $\\frac{1}{1!} + \\frac{1}{2!} + \\frac{1}{3!} + \\dots$ equal $e - 1$ rather than $e$?",
+          "reveal": "The Maclaurin series for $e$ starts at $n = 0$ with $1/0! = 1$, so omitting the $n = 0$ term reduces the sum from $e$ to $e - 1 \\approx 1.7183$."
+        },
+        {
+          "id": "SSPC5",
+          "type": "recall",
+          "ask": "In a dropped bouncing-ball problem, why is $2\\left(\\frac{H}{1 - r}\\right)$ wrong?",
+          "reveal": "Doubling the entire series starting from $H$ counts an extra upward stroke of height $H$ before the first drop. Only the rebounds ($rH, r^2H, \\dots$) occur twice; the initial drop $H$ occurs once."
+        },
+        {
+          "id": "SSPC6",
+          "type": "recall",
+          "ask": "When inserting $k$ arithmetic or geometric means between $a$ and $b$, why is the step based on $k + 1$ rather than $k$?",
+          "reveal": "Including both endpoints $a$ and $b$ creates $n = k + 2$ total terms and $k + 1$ equal intervals, so $d = (b - a)/(k + 1)$ for AP and $r = (b/a)^{1/(k+1)}$ for GP."
+        },
+        {
+          "id": "SSPC7",
+          "type": "recall",
+          "ask": "Why can you not sum a harmonic progression by taking the reciprocal of the sum of its underlying arithmetic progression ($1/S_{\\text{AP}}$)?",
+          "reveal": "The sum of reciprocals is not equal to the reciprocal of the sum ($\\sum 1/a_i \\neq 1/\\sum a_i$). An HP has no simple closed-form sum formula and must be summed term by term."
+        },
+        {
+          "id": "SSPC8",
+          "type": "recall",
+          "ask": "Why is it useful to write three unknown AP terms as $(m - d), m, (m + d)$ and three unknown GP terms as $m/r, m, mr$?",
+          "reveal": "In an AP with a given sum, adding $(m - d) + m + (m + d) = 3m$ cancels $d$ immediately; in a GP with a given product, multiplying $(m/r)(m)(mr) = m^3$ cancels $r$ immediately."
+        }
+      ]
+    }
+  ]
+}

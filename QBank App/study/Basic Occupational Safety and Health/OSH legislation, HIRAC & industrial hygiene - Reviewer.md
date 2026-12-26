@@ -3,6 +3,7 @@ type: reviewer
 area: "Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)"
 subject: Basic Occupational Safety and Health
 topic: "OSH legislation, HIRAC & industrial hygiene"
+drill: bosh-osh-legislation-hirac-and
 board-subject: MESL
 tags:
   - basic-occupational-safety-and-health

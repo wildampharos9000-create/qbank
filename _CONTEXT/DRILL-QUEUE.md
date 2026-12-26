@@ -1,6 +1,6 @@
 # DRILL-QUEUE.md: Interactive Lesson Drill Build Queue
 
-Inventory of all **375 reading packs** in `My Drive/ME REVIEW/READINGS/` against **286 active `.drill.json` files** in `QBank App/study/` (**282 pack-matched DONE**, **17 REQUIRED pending**, **76 OPTIONAL pending**).
+Inventory of all **375 reading packs** in `My Drive/ME REVIEW/READINGS/` against **303 active `.drill.json` files** in `QBank App/study/` (**299 pack-matched DONE**, **0 REQUIRED pending**, **76 OPTIONAL pending**).
 
 Note: some courses (like Power Plant Engineering) also hold extra ALCO/formula-set drill files beyond 1:1 pack matches, so active `.drill.json` count exceeds matched packs.
 
@@ -32,31 +32,31 @@ Ordered with **REQUIRED packs first (highest Topic Web level down to Level 0)**,
 | L10 | PIPE | Fluid Machineries | 9 | 7 | 0 | 2 |
 | L10 | PIPE | Heat Transfer | 8 | 6 | 0 | 2 |
 | L10 | MDSP | Mechatronics Engineering | 8 | 6 | 0 | 2 |
-| L9 | MESL | Dynamics of Rigid Bodies | 8 | 5 | 1 | 2 |
+| L9 | MESL | Dynamics of Rigid Bodies | 8 | 6 | 0 | 2 |
 | L9 | MDSP | Machine Elements | 8 | 6 | 0 | 2 |
-| L9 | PIPE | Thermodynamics 1 | 12 | 9 | 1 | 2 |
+| L9 | PIPE | Thermodynamics 1 | 12 | 10 | 0 | 2 |
 | L9 | PIPE | Thermodynamics 2 | 9 | 7 | 0 | 2 |
 | L8 | MESL | Advanced Mathematics for ME | 7 | 5 | 0 | 2 |
 | L8 | PIPE | Combustion Engineering | 6 | 4 | 0 | 2 |
 | L8 | MDSP | Computer-Aided Drafting | 6 | 4 | 0 | 2 |
-| L8 | MESL | DC and AC Machinery | 6 | 3 | 1 | 2 |
-| L8 | MESL | Differential Equations | 12 | 9 | 1 | 2 |
+| L8 | MESL | DC and AC Machinery | 6 | 4 | 0 | 2 |
+| L8 | MESL | Differential Equations | 12 | 10 | 0 | 2 |
 | L8 | PIPE | Fluid Mechanics | 11 | 9 | 0 | 2 |
 | L7 | MESL | Engineering Management | 9 | 7 | 0 | 2 |
 | L7 | MESL | Statics of Rigid Bodies | 11 | 9 | 0 | 2 |
-| L6 | MESL | Basic Occupational Safety and Health | 5 | 2 | 1 | 2 |
+| L6 | MESL | Basic Occupational Safety and Health | 5 | 3 | 0 | 2 |
 | L6 | MESL | Calculus 2 | 9 | 7 | 0 | 2 |
-| L6 | MDSP | Engineering Drawing | 6 | 3 | 1 | 2 |
+| L6 | MDSP | Engineering Drawing | 6 | 4 | 0 | 2 |
 | L6 | MESL | Engineering Economics | 8 | 6 | 0 | 2 |
-| L6 | MESL | Physics for Engineers | 13 | 10 | 1 | 2 |
+| L6 | MESL | Physics for Engineers | 13 | 11 | 0 | 2 |
 | L6 | MDSP | Workshop Theory and Practice | 5 | 3 | 0 | 2 |
-| L5 | MESL | Basic Electrical Engineering | 5 | 2 | 1 | 2 |
-| L5 | MESL | Basic Electronics | 5 | 2 | 1 | 2 |
-| L5 | MESL | Chemistry for Engineers | 11 | 7 | 2 | 2 |
-| L5 | MESL | Computer Fundamentals and Programming | 5 | 2 | 1 | 2 |
+| L5 | MESL | Basic Electrical Engineering | 5 | 3 | 0 | 2 |
+| L5 | MESL | Basic Electronics | 5 | 3 | 0 | 2 |
+| L5 | MESL | Chemistry for Engineers | 11 | 9 | 0 | 2 |
+| L5 | MESL | Computer Fundamentals and Programming | 5 | 3 | 0 | 2 |
 | L5 | MESL | Engineering Data Analysis | 6 | 4 | 0 | 2 |
-| L3 | MESL | Calculus 1 | 9 | 3 | 4 | 2 |
-| L3 | MESL | General Mathematics | 10 | 7 | 1 | 2 |
+| L3 | MESL | Calculus 1 | 9 | 7 | 0 | 2 |
+| L3 | MESL | General Mathematics | 10 | 8 | 0 | 2 |
 | L3 | MESL | ME Laws, Ethics, Codes and Standards | 6 | 4 | 0 | 2 |
 
 ## Full Queue (Required First, Then Optional)
@@ -248,11 +248,11 @@ Ordered with **REQUIRED packs first (highest Topic Web level down to Level 0)**,
 | 183 | REQUIRED | L5 | MESL | Calculus 2 | Applications of Integration | `calc2-applications-of-integration` | `calculus-2` | DONE |
 | 184 | REQUIRED | L5 | PIPE | Combustion Engineering | Fuels and Their Properties | `comb-fuels-and-their-properties` | `combustion-engineering` | DONE |
 | 185 | REQUIRED | L5 | MDSP | Computer-Aided Drafting | 3D parametric & assembly modeling | `cad-3d-parametric-and-assembly-modeling` | `computer-aided-drafting` | DONE |
-| 186 | REQUIRED | L5 | MESL | DC and AC Machinery | Single-Phase and Three-Phase Transformers - Equivalent Circuits, Regulation, and Efficiency | `dcm-single-phase-and-three-phase` | `dc-and-ac-machinery` | PENDING |
+| 186 | REQUIRED | L5 | MESL | DC and AC Machinery | Single-Phase and Three-Phase Transformers - Equivalent Circuits, Regulation, and Efficiency | `dcm-single-phase-and-three-phase` | `dc-and-ac-machinery` | DONE |
 | 187 | REQUIRED | L5 | MESL | Differential Equations | First-Order ODEs | `de-first-order-odes` | `differential-equations` | DONE |
 | 188 | REQUIRED | L5 | MESL | Differential Equations | Formation of ODEs by Elimination of Arbitrary Constants and Orthogonal Trajectories | `de-formation-of-odes-by-elimination-of` | `differential-equations` | DONE |
-| 189 | REQUIRED | L5 | MESL | Differential Equations | Numerical Methods for ODEs | `de-numerical-methods-for-odes` | `differential-equations` | PENDING |
-| 190 | REQUIRED | L5 | MESL | Dynamics of Rigid Bodies | Kinetics, work-energy & momentum | `dyn-kinetics-work-energy-and-momentum` | `dynamics-of-rigid-bodies` | PENDING |
+| 189 | REQUIRED | L5 | MESL | Differential Equations | Numerical Methods for ODEs | `de-numerical-methods-for-odes` | `differential-equations` | DONE |
+| 190 | REQUIRED | L5 | MESL | Dynamics of Rigid Bodies | Kinetics, work-energy & momentum | `dyn-kinetics-work-energy-and-momentum` | `dynamics-of-rigid-bodies` | DONE |
 | 191 | REQUIRED | L5 | MESL | Dynamics of Rigid Bodies | Particle Kinetics - Work, Energy, Power, and Conservation | `dyn-particle-kinetics-work-energy-power` | `dynamics-of-rigid-bodies` | DONE |
 | 192 | REQUIRED | L5 | MDSP | Engineering Drawing | Descriptive Geometry, Intersections, and Sheet-Metal Developments | `edraw-descriptive-geometry-intersections` | `engineering-drawing` | DONE |
 | 193 | REQUIRED | L5 | MDSP | Engineering Drawing | Dimensioning Conventions, Welding-Fastener Symbols, and Assembly Working Drawings | `edraw-dimensioning-conventions-welding` | `engineering-drawing` | DONE |
@@ -296,10 +296,10 @@ Ordered with **REQUIRED packs first (highest Topic Web level down to Level 0)**,
 | 231 | REQUIRED | L4 | MDSP | Workshop Theory and Practice | Hand tools & bench work | `wshop-hand-tools-and-bench-work` | `workshop-theory-and-practice` | DONE |
 | 232 | REQUIRED | L3 | MESL | Basic Electrical Engineering | DC Network Theorems, Kirchhoff's Laws, Capacitors, Inductors, and Magnetic Circuits | `bee-dc-network-theorems-kirchhoff-s` | `basic-electrical-engineering` | DONE |
 | 233 | REQUIRED | L3 | MESL | Basic Electronics | Electronics & instrumentation devices | `belec-electronics-and-instrumentation` | `basic-electronics` | DONE |
-| 234 | REQUIRED | L3 | MESL | Basic Electronics | Semiconductor Diodes, Rectifiers, Power Supplies, and Transistors (BJT and FET) | `belec-semiconductor-diodes-rectifiers` | `basic-electronics` | PENDING |
+| 234 | REQUIRED | L3 | MESL | Basic Electronics | Semiconductor Diodes, Rectifiers, Power Supplies, and Transistors (BJT and FET) | `belec-semiconductor-diodes-rectifiers` | `basic-electronics` | DONE |
 | 235 | REQUIRED | L3 | MESL | Calculus 2 | Foundations of Integration | `calc2-foundations-of-integration` | `calculus-2` | DONE |
-| 236 | REQUIRED | L3 | MESL | Chemistry for Engineers | Chemical Kinetics, Equilibrium, and Acid-Base Chemistry | `chem-chemical-kinetics-equilibrium-and` | `chemistry-for-engineers` | PENDING |
-| 237 | REQUIRED | L3 | MDSP | Engineering Drawing | Engineering drawing & standards | `edraw-engineering-drawing-and-standards` | `engineering-drawing` | PENDING |
+| 236 | REQUIRED | L3 | MESL | Chemistry for Engineers | Chemical Kinetics, Equilibrium, and Acid-Base Chemistry | `chem-chemical-kinetics-equilibrium-and` | `chemistry-for-engineers` | DONE |
+| 237 | REQUIRED | L3 | MDSP | Engineering Drawing | Engineering drawing & standards | `edraw-engineering-drawing-and-standards` | `engineering-drawing` | DONE |
 | 238 | REQUIRED | L3 | MESL | Engineering Economics | Annuities, Perpetuities, Capitalized Cost, and Bond Valuation | `econ-annuities-perpetuities-capitalized` | `engineering-economics` | DONE |
 | 239 | REQUIRED | L3 | MESL | Engineering Economics | Evaluating Engineering Alternatives | `econ-evaluating-engineering-alternatives` | `engineering-economics` | DONE |
 | 240 | REQUIRED | L3 | MESL | Engineering Management | Engineering Microeconomics - Supply, Demand, Market Structures, and Business Organizations | `emgmt-engineering-microeconomics-supply` | `engineering-management` | DONE |
@@ -308,16 +308,16 @@ Ordered with **REQUIRED packs first (highest Topic Web level down to Level 0)**,
 | 243 | REQUIRED | L3 | MDSP | Materials Science and Engineering | Atomic Structure, Bonding and Crystallography | `mat-atomic-structure-bonding-and` | `materials-science-and-engineering` | DONE |
 | 244 | REQUIRED | L3 | MESL | Physics for Engineers | Newton's Laws of Motion and Particle Dynamics | `phys-newton-s-laws-of-motion-and` | `physics-for-engineers` | DONE |
 | 245 | REQUIRED | L3 | MESL | Statics of Rigid Bodies | Force Vectors and Particle Equilibrium | `stat-force-vectors-and-particle` | `statics-of-rigid-bodies` | DONE |
-| 246 | REQUIRED | L3 | PIPE | Thermodynamics 1 | Equations of State; Ideal and Real Gases | `thermo1-equations-of-state-ideal-and-real` | `thermodynamics-1` | PENDING |
+| 246 | REQUIRED | L3 | PIPE | Thermodynamics 1 | Equations of State; Ideal and Real Gases | `thermo1-equations-of-state-ideal-and-real` | `thermodynamics-1` | DONE |
 | 247 | REQUIRED | L2 | MESL | Advanced Mathematics for ME | Advanced math- matrices, vectors & complex numbers | `amath-advanced-math-matrices-vectors-and` | `advanced-mathematics-for-me` | DONE |
-| 248 | REQUIRED | L2 | MESL | Basic Electrical Engineering | Electrical fundamentals & circuits | `bee-electrical-fundamentals-and-circuits` | `basic-electrical-engineering` | PENDING |
-| 249 | REQUIRED | L2 | MESL | Basic Occupational Safety and Health | OSH legislation, HIRAC & industrial hygiene | `bosh-osh-legislation-hirac-and` | `basic-occupational-safety-and-health` | PENDING |
-| 250 | REQUIRED | L2 | MESL | Calculus 1 | Curve Sketching, Rates and Optimization | `calc1-curve-sketching-rates-and` | `calculus-1` | PENDING |
-| 251 | REQUIRED | L2 | MESL | Calculus 1 | Differential Geometry of Plane Curves and Foundational Theorems | `calc1-differential-geometry-of-plane` | `calculus-1` | PENDING |
+| 248 | REQUIRED | L2 | MESL | Basic Electrical Engineering | Electrical fundamentals & circuits | `bee-electrical-fundamentals-and-circuits` | `basic-electrical-engineering` | DONE |
+| 249 | REQUIRED | L2 | MESL | Basic Occupational Safety and Health | OSH legislation, HIRAC & industrial hygiene | `bosh-osh-legislation-hirac-and` | `basic-occupational-safety-and-health` | DONE |
+| 250 | REQUIRED | L2 | MESL | Calculus 1 | Curve Sketching, Rates and Optimization | `calc1-curve-sketching-rates-and` | `calculus-1` | DONE |
+| 251 | REQUIRED | L2 | MESL | Calculus 1 | Differential Geometry of Plane Curves and Foundational Theorems | `calc1-differential-geometry-of-plane` | `calculus-1` | DONE |
 | 252 | REQUIRED | L2 | MESL | Calculus 1 | Differentials, Newton-Raphson and Indeterminate Forms | `calc1-differentials-newton-raphson-and` | `calculus-1` | DONE |
 | 253 | REQUIRED | L2 | MESL | Calculus 1 | Partial Differentiation | `calc1-partial-differentiation` | `calculus-1` | DONE |
 | 254 | REQUIRED | L2 | MESL | Calculus 1 | Transcendental Functions - Trigonometric, Exponential, Logarithmic, and Hyperbolic Derivatives | `calc1-transcendental-functions` | `calculus-1` | DONE |
-| 255 | REQUIRED | L2 | MESL | Chemistry for Engineers | Energy, Thermochemistry, and Chemical Thermodynamics | `chem-energy-thermochemistry-and-chemical` | `chemistry-for-engineers` | PENDING |
+| 255 | REQUIRED | L2 | MESL | Chemistry for Engineers | Energy, Thermochemistry, and Chemical Thermodynamics | `chem-energy-thermochemistry-and-chemical` | `chemistry-for-engineers` | DONE |
 | 256 | REQUIRED | L2 | MESL | Chemistry for Engineers | Gas Laws, Non-Ideal Gas Chemistry, and Solution Concentrations (Molarity, Molality, Normality) | `chem-gas-laws-non-ideal-gas-chemistry` | `chemistry-for-engineers` | DONE |
 | 257 | REQUIRED | L2 | MESL | Engineering Data Analysis | Combinatorics - Permutations, Combinations, and Counting Principles | `eda-combinatorics-permutations` | `engineering-data-analysis` | DONE |
 | 258 | REQUIRED | L2 | MESL | Engineering Data Analysis | Probability & statistics | `eda-probability-and-statistics` | `engineering-data-analysis` | DONE |
@@ -329,22 +329,22 @@ Ordered with **REQUIRED packs first (highest Topic Web level down to Level 0)**,
 | 264 | REQUIRED | L2 | MESL | ME Laws, Ethics, Codes and Standards | Philippine Mechanical Code Technical Rules and Environmental Statutes (RA 8749, RA 9275, RA 9003) | `melaw-philippine-mechanical-code` | `me-laws-ethics-codes-and-standards` | DONE |
 | 265 | REQUIRED | L2 | MESL | Physics for Engineers | Vectors and Kinematics | `phys-vectors-and-kinematics` | `physics-for-engineers` | DONE |
 | 266 | REQUIRED | L2 | PIPE | Thermodynamics 1 | Properties of Pure Compressible Substances | `thermo1-properties-of-pure-compressible` | `thermodynamics-1` | DONE |
-| 267 | REQUIRED | L1 | MESL | Calculus 1 | Differentiation Fundamentals and Techniques | `calc1-differentiation-fundamentals-and` | `calculus-1` | PENDING |
+| 267 | REQUIRED | L1 | MESL | Calculus 1 | Differentiation Fundamentals and Techniques | `calc1-differentiation-fundamentals-and` | `calculus-1` | DONE |
 | 268 | REQUIRED | L1 | MESL | Chemistry for Engineers | Chemical Equations, Stoichiometry, Gases, and Solutions | `chem-chemical-equations-stoichiometry` | `chemistry-for-engineers` | DONE |
 | 269 | REQUIRED | L1 | MESL | Chemistry for Engineers | Hydrocarbons, Engineering Materials, and Fuels | `chem-hydrocarbons-engineering-materials` | `chemistry-for-engineers` | DONE |
 | 270 | REQUIRED | L1 | MESL | Chemistry for Engineers | Nuclear Chemistry and Radiochemistry | `chem-nuclear-chemistry-and-radiochemistry` | `chemistry-for-engineers` | DONE |
 | 271 | REQUIRED | L1 | MESL | Computer Fundamentals and Programming | Number Systems, Binary Arithmetic, Boolean Algebra, and Flowcharting | `cfp-number-systems-binary-arithmetic` | `computer-fundamentals-and-programming` | DONE |
-| 272 | REQUIRED | L1 | MESL | Computer Fundamentals and Programming | Programming, data structures & engineering computing | `cfp-programming-data-structures-and` | `computer-fundamentals-and-programming` | PENDING |
+| 272 | REQUIRED | L1 | MESL | Computer Fundamentals and Programming | Programming, data structures & engineering computing | `cfp-programming-data-structures-and` | `computer-fundamentals-and-programming` | DONE |
 | 273 | REQUIRED | L1 | MESL | Engineering Management | Organizing, Staffing and Leading | `emgmt-organizing-staffing-and-leading` | `engineering-management` | DONE |
 | 274 | REQUIRED | L1 | PIPE | Fluid Mechanics | Fluid Properties and Fundamentals | `fmech-fluid-properties-and-fundamentals` | `fluid-mechanics` | DONE |
 | 275 | REQUIRED | L1 | MESL | General Mathematics | Algebraic Word Problems and Rate-Mixture-Clock Modeling | `gmath-algebraic-word-problems-and-rate` | `general-mathematics` | DONE |
 | 276 | REQUIRED | L1 | MESL | General Mathematics | Logarithms, Exponents, Binomial Theorem, and Number Theory | `gmath-logarithms-exponents-binomial` | `general-mathematics` | DONE |
 | 277 | REQUIRED | L1 | MESL | General Mathematics | Plane and Spherical Trigonometry | `gmath-plane-and-spherical-trigonometry` | `general-mathematics` | DONE |
-| 278 | REQUIRED | L1 | MESL | General Mathematics | Sequences, Series, and Progressions | `gmath-sequences-series-and-progressions` | `general-mathematics` | PENDING |
+| 278 | REQUIRED | L1 | MESL | General Mathematics | Sequences, Series, and Progressions | `gmath-sequences-series-and-progressions` | `general-mathematics` | DONE |
 | 279 | REQUIRED | L1 | MESL | ME Laws, Ethics, Codes and Standards | RA 8495, contracts & international codes | `melaw-ra-8495-contracts-and-international` | `me-laws-ethics-codes-and-standards` | DONE |
-| 280 | REQUIRED | L1 | MESL | Physics for Engineers | Units, Dimensions, Conversions, and Measurement | `phys-units-dimensions-conversions-and` | `physics-for-engineers` | PENDING |
+| 280 | REQUIRED | L1 | MESL | Physics for Engineers | Units, Dimensions, Conversions, and Measurement | `phys-units-dimensions-conversions-and` | `physics-for-engineers` | DONE |
 | 281 | REQUIRED | L1 | PIPE | Thermodynamics 1 | Temperature and the Zeroth Law | `thermo1-temperature-and-the-zeroth-law` | `thermodynamics-1` | DONE |
-| 282 | REQUIRED | L0 | MESL | Calculus 1 | Limits and Continuity | `calc1-limits-and-continuity` | `calculus-1` | PENDING |
+| 282 | REQUIRED | L0 | MESL | Calculus 1 | Limits and Continuity | `calc1-limits-and-continuity` | `calculus-1` | DONE |
 | 283 | REQUIRED | L0 | MESL | Chemistry for Engineers | Matter, Atomic Structure, Periodicity, and Chemical Bonding | `chem-matter-atomic-structure-periodicity` | `chemistry-for-engineers` | DONE |
 | 284 | REQUIRED | L0 | MESL | Computer Fundamentals and Programming | Computer fundamentals | `cfp-computer-fundamentals` | `computer-fundamentals-and-programming` | DONE |
 | 285 | REQUIRED | L0 | MESL | Engineering Management | Foundations of Engineering Management | `emgmt-foundations-of-engineering` | `engineering-management` | DONE |

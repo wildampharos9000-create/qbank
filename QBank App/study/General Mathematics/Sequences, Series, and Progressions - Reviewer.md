@@ -3,6 +3,7 @@ type: reviewer
 area: "Mathematics, Engineering Economics and Basic Engineering Sciences"
 subject: General Mathematics
 topic: "Sequences, series & progressions"
+drill: gmath-sequences-series-and-progressions
 board-subject: MESL
 tags:
   - general-mathematics

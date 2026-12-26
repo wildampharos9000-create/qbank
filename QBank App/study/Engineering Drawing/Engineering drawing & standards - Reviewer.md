@@ -3,6 +3,7 @@ type: reviewer
 area: "Machine Design, Materials and Shop Practice"
 subject: Engineering Drawing
 topic: "Engineering drawing & standards"
+drill: edraw-engineering-drawing-and-standards
 board-subject: MD
 tags:
   - engineering-drawing

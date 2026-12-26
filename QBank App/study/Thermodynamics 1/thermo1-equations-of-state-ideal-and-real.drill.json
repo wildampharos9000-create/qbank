@@ -1,0 +1,785 @@
+{
+  "id": "thermo1-equations-of-state-ideal-and-real",
+  "title": "Equations of State; Ideal and Real Gases",
+  "lesson": "Equations of State; Ideal and Real Gases",
+  "subject": "Thermodynamics 1",
+  "reviewer": "Equations of State; Ideal and Real Gases - Reviewer",
+  "solvingGuide": "## Spot it\n- Rigid tank, tire, cylinder, or vented/charged vessel with changing $(P, V, T)$ or mass bleed.\n- Given any two of $(M, R, c_p, c_v, k)$ and asked for the remaining properties or $\\Delta U, \\Delta H, \\Delta S$.\n- High-pressure gas or vapor near saturation with $(P_{\\text{cr}}, T_{\\text{cr}})$ using compressibility factor $Z$, $v_R$, or Van der Waals / Redlich-Kwong / Beattie-Bridgeman / BWR EOS.\n- Nonreacting gas mixtures given by mass (gravimetric) or by volume/mole (molar) asking for $P_i$, $M_m$, $R_m$, $c_{p,m}$, $c_{v,m}$, $k_m$, or Kay's rule volume.\n\n## 3-Minute Steps\n1. Convert every pressure to absolute ($P_{\\text{abs}} = P_{\\text{atm}} + P_{\\text{gage}}$) and every temperature to Kelvin ($t + 273.15$ or $+273$) or Rankine ($t + 460$).\n2. Check if mass is fixed: if sealed, use $P_1 V_1 / T_1 = P_2 V_2 / T_2$; if gas is bled or added, solve $m_1 = P_1 V / (R T_1)$ and $m_2 = P_2 V / (R T_2)$ separately and subtract.\n3. Link gas constants and specific heats with $R = R_u / M$, $c_p - c_v = R$, $c_v = R/(k - 1)$, $c_p = kR/(k - 1)$; compute $\\Delta U = m c_v \\Delta T$ and $\\Delta H = m c_p \\Delta T$ for any ideal-gas process.\n4. For real gases, compute $P_R = P/P_{\\text{cr}}$, $T_R = T/T_{\\text{cr}}$ (or $v_R = v/(RT_{\\text{cr}}/P_{\\text{cr}})$), apply $v = Z RT / P$, or evaluate Van der Waals $a = 27 R^2 T_{\\text{cr}}^2 / (64 P_{\\text{cr}})$ and $b = R T_{\\text{cr}} / (8 P_{\\text{cr}})$.\n5. For mixtures, remember volumetric = mole = pressure fraction ($y_i$); if given mass fractions, assume $100\\ \\text{kg}$ (or $1\\ \\text{kg}$), divide by $M_i$ to get $N_i$, then get $y_i = N_i/N_m$, $P_i = y_i P_m$, and mass-weighted $c_{p,m} = \\sum \\text{mf}_i c_{p,i}$.\n\n## Traps\n- Plugging gauge pressure (`kPag`, `psig`) or relative temperature ($^\\circ\\text{C}$, $^\\circ\\text{F}$) directly into $PV = mRT$ or gas-law ratios.\n- Applying $P_1 V_1 / T_1 = P_2 V_2 / T_2$ to a leaking, vented, or charged tank where $m_1 \\neq m_2$.\n- Confusing $R_u = 0.08206$ with $0.821\\ \\text{L}\\cdot\\text{atm}/(\\text{mol}\\cdot\\text{K})$, or forgetting that $1545.37\\ \\text{ft}\\cdot\\text{lbf}/(\\text{lbmol}\\cdot{}^\\circ\\text{R})$ is per lbmol (divide by $M$).\n- Multiplying total pressure by mass fraction instead of mole fraction to find $P_i$, or multiplying mass-based $c_{p,i}$ by mole fraction.\n- Normalizing pseudo-reduced volume $v_R$ by $v_{\\text{cr}}$ instead of $R T_{\\text{cr}} / P_{\\text{cr}}$.\n\n## Sanity check\n- Air at $300\\ \\text{K}$: $M = 28.97$, $R = 0.287\\ \\text{kJ/(kg}\\cdot\\text{K)}$, $c_p = 1.005$, $c_v = 0.718$, $k = 1.40$.\n- Always verify $c_p > c_v$, $k > 1$, and $c_p - c_v = R$.\n- Mixture $M_m$ must lie strictly between the smallest and largest $M_i$; lighter gases always have a larger mole fraction than mass fraction.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "EOS1F1",
+          "type": "recall",
+          "ask": "Four equivalent forms of the ideal-gas equation of state (unit-mass, total-mass, molar, and molar specific volume)",
+          "reveal": "$$Pv = RT, \\qquad PV = mRT, \\qquad PV = N R_u T, \\qquad P\\bar{v} = R_u T$$ with absolute $P$ (kPa or psia), $V$ ($\\text{m}^3$ or $\\text{ft}^3$), absolute $T$ (K or ${}^\\circ\\text{R}$), and $\\bar{v} = V/N$."
+        },
+        {
+          "id": "EOS1F2",
+          "type": "recall",
+          "ask": "Characteristic gas constant $R$ from $R_u$ and $M$, mass-mole relation $m = MN$, and key values of $R_u$",
+          "reveal": "$$R = \\frac{R_u}{M}, \\qquad m = M N$$ $R_u = 8.31447\\ \\text{kJ/(kmol}\\cdot\\text{K)} = 0.08206\\ \\text{L}\\cdot\\text{atm/(mol}\\cdot\\text{K)} = 1545.37\\ \\text{ft}\\cdot\\text{lbf/(lbmol}\\cdot{}^\\circ\\text{R)} = 1.98588\\ \\text{Btu/(lbmol}\\cdot{}^\\circ\\text{R)}$."
+        },
+        {
+          "id": "EOS1F3",
+          "type": "recall",
+          "ask": "Combined (general) gas law and the three fixed-mass classical gas laws (Boyle, Charles, Gay-Lussac)",
+          "reveal": "$$\\frac{P_1 V_1}{T_1} = \\frac{P_2 V_2}{T_2}$$ Boyle ($T = C$): $P_1 V_1 = P_2 V_2$; Charles ($P = C$): $V_1 / T_1 = V_2 / T_2$; Gay-Lussac ($V = C$): $P_1 / T_1 = P_2 / T_2$ (fixed mass, absolute $P$ and $T$)."
+        },
+        {
+          "id": "EOS1F4",
+          "type": "recall",
+          "ask": "Avogadro's law mass ratio and characteristic gas-constant ratio at identical $P$, $T$, and $V$",
+          "reveal": "$$N_1 = N_2 \\implies \\frac{m_1}{m_2} = \\frac{M_1}{M_2}, \\qquad \\frac{R_1}{R_2} = \\frac{M_2}{M_1}$$ Equal volumes at the same $P$ and $T$ hold equal moles; heavier gases carry more mass and have smaller $R$."
+        },
+        {
+          "id": "EOS1F5",
+          "type": "recall",
+          "ask": "Mayer's relation, specific heat ratio $k$, and explicit formulas for $c_v$ and $c_p$ in terms of $R$ and $k$",
+          "reveal": "$$c_p - c_v = R, \\qquad k = \\frac{c_p}{c_v}, \\qquad c_v = \\frac{R}{k - 1}, \\qquad c_p = \\frac{k R}{k - 1}$$ Molar form: $\\bar{c}_p - \\bar{c}_v = R_u$. All specific heats and $R$ share the same unit, such as $\\text{kJ/(kg}\\cdot\\text{K)}$."
+        },
+        {
+          "id": "EOS1F6",
+          "type": "recall",
+          "ask": "Ideal-gas changes in internal energy $\\Delta U$, enthalpy $\\Delta H$, and entropy $\\Delta S$ (constant specific heats)",
+          "reveal": "$$\\Delta U = m c_v (T_2 - T_1), \\qquad \\Delta H = m c_p (T_2 - T_1)$$ $$\\Delta S = m c_v \\ln\\frac{T_2}{T_1} + m R \\ln\\frac{V_2}{V_1} = m c_p \\ln\\frac{T_2}{T_1} - m R \\ln\\frac{P_2}{P_1}$$ All three hold for any ideal-gas process."
+        },
+        {
+          "id": "EOS1F7",
+          "type": "recall",
+          "ask": "Compressibility factor $Z$, reduced pressure $P_R$, reduced temperature $T_R$, and pseudo-reduced specific volume $v_R$",
+          "reveal": "$$Z = \\frac{Pv}{RT} = \\frac{v_{\\text{actual}}}{v_{\\text{ideal}}}, \\qquad P_R = \\frac{P}{P_{\\text{cr}}}, \\qquad T_R = \\frac{T}{T_{\\text{cr}}}, \\qquad v_R = \\frac{v_{\\text{actual}}}{R T_{\\text{cr}} / P_{\\text{cr}}}$$ All four ratios are dimensionless and use absolute $P$ and $T$."
+        },
+        {
+          "id": "EOS1F8",
+          "type": "recall",
+          "ask": "Van der Waals equation of state and its constants $a$ and $b$ from critical properties",
+          "reveal": "$$\\left(P + \\frac{a}{v^2}\\right)(v - b) = RT, \\qquad a = \\frac{27 R^2 T_{\\text{cr}}^2}{64 P_{\\text{cr}}}, \\qquad b = \\frac{R T_{\\text{cr}}}{8 P_{\\text{cr}}}$$ with $a$ in $\\text{kPa}\\cdot\\text{m}^6/\\text{kg}^2$ and $b$ in $\\text{m}^3/\\text{kg}$ on a mass basis."
+        },
+        {
+          "id": "EOS1F9",
+          "type": "recall",
+          "ask": "Redlich-Kwong equation of state and its constants $a$ and $b$ from critical properties",
+          "reveal": "$$P = \\frac{RT}{v - b} - \\frac{a}{T^{1/2} v(v + b)}, \\qquad a = \\frac{0.42748 R^2 T_{\\text{cr}}^{2.5}}{P_{\\text{cr}}}, \\qquad b = \\frac{0.08664 R T_{\\text{cr}}}{P_{\\text{cr}}}$$ Two-constant gas-phase EOS with temperature-dependent attraction term."
+        },
+        {
+          "id": "EOS1F10",
+          "type": "recall",
+          "ask": "Gas-mixture mass fraction $\\text{mf}_i$, mole fraction $y_i$, conversion between them, apparent molar mass $M_m$, and mixture gas constant $R_m$",
+          "reveal": "$$\\text{mf}_i = \\frac{m_i}{m_m} = y_i \\frac{M_i}{M_m}, \\qquad y_i = \\frac{N_i}{N_m}, \\qquad M_m = \\sum y_i M_i = \\frac{1}{\\sum (\\text{mf}_i / M_i)}, \\qquad R_m = \\frac{R_u}{M_m} = \\sum \\text{mf}_i R_i$$"
+        },
+        {
+          "id": "EOS1F11",
+          "type": "recall",
+          "ask": "Dalton's law of additive pressures, Amagat's law of additive volumes, and the ideal-gas fraction identity",
+          "reveal": "$$P_m = \\sum_{i=1}^{k} P_i(T_m, V_m), \\qquad V_m = \\sum_{i=1}^{k} V_i(T_m, P_m)$$ For ideal-gas mixtures: $$\\frac{P_i}{P_m} = \\frac{V_i}{V_m} = \\frac{N_i}{N_m} = y_i \\implies P_i = y_i P_m, \\quad V_i = y_i V_m$$"
+        },
+        {
+          "id": "EOS1F12",
+          "type": "recall",
+          "ask": "Mass-weighted mixture specific heats ($c_{p,m}, c_{v,m}, k_m$), Kay's rule pseudocritical properties, and entropy of mixing $\\Delta S_{\\text{mix}}$",
+          "reveal": "$$c_{p,m} = \\sum \\text{mf}_i c_{p,i}, \\quad c_{v,m} = \\sum \\text{mf}_i c_{v,i}, \\quad k_m = \\frac{c_{p,m}}{c_{v,m}}$$ $$P'_{\\text{cr},m} = \\sum y_i P_{\\text{cr},i}, \\quad T'_{\\text{cr},m} = \\sum y_i T_{\\text{cr},i}, \\quad \\Delta S_{\\text{mix}} = -R_u \\sum N_i \\ln y_i > 0$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "EOS1P1",
+          "type": "numeric",
+          "vars": {
+            "Pg1": {
+              "min": 180,
+              "max": 260,
+              "step": 5
+            },
+            "dPg": {
+              "min": 8,
+              "max": 30,
+              "step": 2
+            },
+            "Patm": {
+              "pick": [
+                92,
+                95,
+                98,
+                100,
+                101.3
+              ]
+            },
+            "t1": {
+              "min": 15,
+              "max": 35,
+              "step": 2
+            }
+          },
+          "calc": {
+            "Pg2": "Pg1 + dPg",
+            "P1": "Pg1 + Patm",
+            "P2": "Pg2 + Patm",
+            "T1": "t1 + 273",
+            "T2": "T1 * P2 / P1",
+            "t2": "T2 - 273"
+          },
+          "ensure": [
+            "T2 > T1",
+            "t2 < 90"
+          ],
+          "stem": "The gage pressure of an automobile tire is {{Pg1}} kPa before a trip and {{Pg2}} kPa after the trip at a location where atmospheric pressure is {{Patm}} kPa. Assuming constant tire volume, fixed air mass, and an initial air temperature of {{t1}} $^\\circ\\text{C}$ (use $T(\\text{K}) = t(^\\circ\\text{C}) + 273$), find the final air temperature.",
+          "parts": [
+            {
+              "ask": "Find the final absolute temperature $T_2$ in K and Celsius temperature $t_2$ in $^\\circ\\text{C}$.",
+              "hint": "Convert both pressures to absolute ($P = P_{\\text{gage}} + P_{\\text{atm}}$) and use Gay-Lussac's law $T_2 = T_1 (P_2 / P_1)$.",
+              "work": "$P_1 = {{Pg1}} + {{Patm}} = {{P1:1}}\\ \\text{kPa}$, $P_2 = {{Pg2}} + {{Patm}} = {{P2:1}}\\ \\text{kPa}$, $T_1 = {{t1}} + 273 = {{T1}}\\ \\text{K}$. $T_2 = {{T1}} \\times ({{P2:1}} / {{P1:1}}) = {{T2:2}}\\ \\text{K}$, so $t_2 = {{T2:2}} - 273 = {{t2:2}}\\ ^\\circ\\text{C}$.",
+              "answers": [
+                {
+                  "label": "T_2",
+                  "value": "T2",
+                  "unit": "K",
+                  "dp": 1
+                },
+                {
+                  "label": "t_2",
+                  "value": "t2",
+                  "unit": "degC",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EOS1P2",
+          "type": "numeric",
+          "vars": {
+            "V": {
+              "min": 0.8,
+              "max": 3.0,
+              "step": 0.1
+            },
+            "P1": {
+              "min": 450,
+              "max": 900,
+              "step": 25
+            },
+            "P2": {
+              "min": 150,
+              "max": 350,
+              "step": 10
+            },
+            "t1": {
+              "min": 20,
+              "max": 45,
+              "step": 1
+            },
+            "t2": {
+              "min": 10,
+              "max": 30,
+              "step": 1
+            }
+          },
+          "calc": {
+            "Ru": "8.31447",
+            "M": "32",
+            "R": "Ru / M",
+            "T1": "t1 + 273.15",
+            "T2": "t2 + 273.15",
+            "m1": "P1 * V / (R * T1)",
+            "m2": "P2 * V / (R * T2)",
+            "dm": "m1 - m2",
+            "pct": "100 * dm / m1"
+          },
+          "ensure": [
+            "P1 > P2 + 100",
+            "dm > 0.5",
+            "pct > 15",
+            "pct < 90"
+          ],
+          "stem": "A rigid {{V:1}} $\\text{m}^3$ tank holds oxygen ($\\text{O}_2$, $M = 32\\ \\text{kg/kmol}$, $R_u = 8.31447\\ \\text{kJ/(kmol}\\cdot\\text{K)}$) at {{P1}} kPaa and {{t1}} $^\\circ\\text{C}$. Oxygen is bled until the final state settles at {{P2}} kPaa and {{t2}} $^\\circ\\text{C}$. (Use $T(\\text{K}) = t(^\\circ\\text{C}) + 273.15$.)",
+          "parts": [
+            {
+              "ask": "Find the initial mass $m_1$ and the mass of oxygen discharged $\\Delta m_{\\text{out}}$ in kg.",
+              "hint": "Mass changes, so compute $R = R_u / M$, then evaluate $m_1 = P_1 V / (R T_1)$ and $m_2 = P_2 V / (R T_2)$ separately.",
+              "work": "$R = 8.31447 / 32 = {{R:4}}\\ \\text{kJ/(kg}\\cdot\\text{K)}$. $m_1 = ({{P1}})({{V:1}}) / (({{R:4}})({{T1:2}})) = {{m1:3}}\\ \\text{kg}$; $m_2 = ({{P2}})({{V:1}}) / (({{R:4}})({{T2:2}})) = {{m2:3}}\\ \\text{kg}$; $\\Delta m_{\\text{out}} = {{m1:3}} - {{m2:3}} = {{dm:3}}\\ \\text{kg}$.",
+              "answers": [
+                {
+                  "label": "m_1",
+                  "value": "m1",
+                  "unit": "kg",
+                  "dp": 3
+                },
+                {
+                  "label": "dm_out",
+                  "value": "dm",
+                  "unit": "kg",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the percentage of initial oxygen discharged.",
+              "hint": "$\\text{Percent removed} = (\\Delta m_{\\text{out}} / m_1) \\times 100\\%$",
+              "work": "$\\text{Percent removed} = ({{dm:3}} / {{m1:3}}) \\times 100 = {{pct:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "Percent removed",
+                  "value": "pct",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EOS1P3",
+          "type": "numeric",
+          "vars": {
+            "m": {
+              "min": 1.5,
+              "max": 6.0,
+              "step": 0.5
+            },
+            "R": {
+              "min": 0.2,
+              "max": 0.44,
+              "step": 0.02
+            },
+            "k": {
+              "min": 1.28,
+              "max": 1.42,
+              "step": 0.01
+            },
+            "t1": {
+              "min": 20,
+              "max": 180,
+              "step": 10
+            },
+            "t2": {
+              "min": 30,
+              "max": 220,
+              "step": 10
+            }
+          },
+          "calc": {
+            "cv": "R / (k - 1)",
+            "cp": "k * R / (k - 1)",
+            "dT": "t2 - t1",
+            "dU": "m * cv * dT",
+            "dH": "m * cp * dT"
+          },
+          "ensure": [
+            "abs(dT) >= 40"
+          ],
+          "stem": "A closed system contains {{m:1}} kg of an ideal gas with $R = {{R:3}}\\ \\text{kJ/(kg}\\cdot\\text{K)}$ and $k = {{k:2}}$. Its temperature changes from {{t1}} $^\\circ\\text{C}$ to {{t2}} $^\\circ\\text{C}$.",
+          "parts": [
+            {
+              "ask": "Find the constant-volume specific heat $c_v$ and constant-pressure specific heat $c_p$ in $\\text{kJ/(kg}\\cdot\\text{K)}$.",
+              "hint": "$c_v = R / (k - 1)$ and $c_p = k R / (k - 1) = c_v + R$.",
+              "work": "$c_v = {{R:3}} / ({{k:2}} - 1) = {{cv:4}}\\ \\text{kJ/(kg}\\cdot\\text{K)}$; $c_p = ({{k:2}})({{cv:4}}) = {{cp:4}}\\ \\text{kJ/(kg}\\cdot\\text{K)}$.",
+              "answers": [
+                {
+                  "label": "c_v",
+                  "value": "cv",
+                  "unit": "kJ/(kg*K)",
+                  "dp": 4
+                },
+                {
+                  "label": "c_p",
+                  "value": "cp",
+                  "unit": "kJ/(kg*K)",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find the internal energy change $\\Delta U$ and enthalpy change $\\Delta H$ in kJ (include sign if cooling).",
+              "hint": "$\\Delta U = m c_v (T_2 - T_1)$ and $\\Delta H = m c_p (T_2 - T_1)$ hold for any ideal-gas process.",
+              "work": "$\\Delta T = {{t2}} - {{t1}} = {{dT}}\\ \\text{K}$. $\\Delta U = ({{m:1}})({{cv:4}})({{dT}}) = {{dU:2}}\\ \\text{kJ}$; $\\Delta H = ({{m:1}})({{cp:4}})({{dT}}) = {{dH:2}}\\ \\text{kJ}$.",
+              "answers": [
+                {
+                  "label": "dU",
+                  "value": "dU",
+                  "unit": "kJ",
+                  "dp": 2,
+                  "neg": true
+                },
+                {
+                  "label": "dH",
+                  "value": "dH",
+                  "unit": "kJ",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EOS1P4",
+          "type": "numeric",
+          "vars": {
+            "P_MPa": {
+              "min": 0.8,
+              "max": 2.4,
+              "step": 0.1
+            },
+            "t": {
+              "min": 40,
+              "max": 96,
+              "step": 2
+            },
+            "Z": {
+              "min": 0.74,
+              "max": 0.92,
+              "step": 0.02
+            }
+          },
+          "calc": {
+            "R": "0.0815",
+            "Pcr": "4.059",
+            "Tcr": "374.2",
+            "T": "t + 273",
+            "P_kPa": "P_MPa * 1000",
+            "PR": "P_MPa / Pcr",
+            "TR": "T / Tcr",
+            "v_ideal": "R * T / P_kPa",
+            "v_real": "Z * v_ideal"
+          },
+          "ensure": [
+            "PR > 0.1",
+            "TR > 0.8"
+          ],
+          "stem": "Refrigerant-134a ($R = 0.0815\\ \\text{kPa}\\cdot\\text{m}^3/(\\text{kg}\\cdot\\text{K})$, $P_{\\text{cr}} = 4.059\\ \\text{MPa}$, $T_{\\text{cr}} = 374.2\\ \\text{K}$) is at {{P_MPa:1}} MPa and {{t}} $^\\circ\\text{C}$ (use $T = t + 273$). At this reduced state, the generalized compressibility chart gives $Z = {{Z:2}}$.",
+          "parts": [
+            {
+              "ask": "Find the reduced pressure $P_R$ and reduced temperature $T_R$.",
+              "hint": "$P_R = P / P_{\\text{cr}}$ and $T_R = T / T_{\\text{cr}}$ with absolute $T$ in K.",
+              "work": "$P_R = {{P_MPa:1}} / 4.059 = {{PR:3}}$; $T = {{t}} + 273 = {{T}}\\ \\text{K}$, so $T_R = {{T}} / 374.2 = {{TR:3}}$.",
+              "answers": [
+                {
+                  "label": "P_R",
+                  "value": "PR",
+                  "unit": "",
+                  "dp": 3
+                },
+                {
+                  "label": "T_R",
+                  "value": "TR",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the ideal-gas specific volume $v_{\\text{ideal}}$ and the $Z$-corrected specific volume $v$ in $\\text{m}^3/\\text{kg}$.",
+              "hint": "$v_{\\text{ideal}} = R T / P$ (with $P$ in kPa) and $v = Z v_{\\text{ideal}}$.",
+              "work": "$v_{\\text{ideal}} = (0.0815)({{T}}) / {{P_kPa:0}} = {{v_ideal:5}}\\ \\text{m}^3/\\text{kg}$; $v = ({{Z:2}})({{v_ideal:5}}) = {{v_real:5}}\\ \\text{m}^3/\\text{kg}$.",
+              "answers": [
+                {
+                  "label": "v_ideal",
+                  "value": "v_ideal",
+                  "unit": "m^3/kg",
+                  "dp": 5
+                },
+                {
+                  "label": "v",
+                  "value": "v_real",
+                  "unit": "m^3/kg",
+                  "dp": 5
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EOS1P5",
+          "type": "numeric",
+          "vars": {
+            "tF": {
+              "min": 520,
+              "max": 760,
+              "step": 10
+            },
+            "v": {
+              "min": 0.36,
+              "max": 0.84,
+              "step": 0.02
+            }
+          },
+          "calc": {
+            "R": "0.5956",
+            "Pcr": "3200",
+            "Tcr": "1164.8",
+            "T": "tF + 460",
+            "P_ideal": "R * T / v",
+            "vR": "v * Pcr / (R * Tcr)",
+            "TR": "T / Tcr"
+          },
+          "ensure": [
+            "P_ideal > 500",
+            "P_ideal < 2500"
+          ],
+          "stem": "Water vapor ($R = 0.5956\\ \\text{psia}\\cdot\\text{ft}^3/(\\text{lbm}\\cdot{}^\\circ\\text{R})$, $P_{\\text{cr}} = 3200\\ \\text{psia}$, $T_{\\text{cr}} = 1164.8\\ {}^\\circ\\text{R}$) is at {{tF}} $^\\circ\\text{F}$ and $v = {{v:2}}\\ \\text{ft}^3/\\text{lbm}$ (use $T({}^\\circ\\text{R}) = t({}^\\circ\\text{F}) + 460$).",
+          "parts": [
+            {
+              "ask": "Find the ideal-gas pressure estimate $P_{\\text{ideal}}$ in psia.",
+              "hint": "$P_{\\text{ideal}} = R T / v$ with $T$ in ${}^\\circ\\text{R}$.",
+              "work": "$T = {{tF}} + 460 = {{T}}\\ {}^\\circ\\text{R}$; $P_{\\text{ideal}} = (0.5956)({{T}}) / {{v:2}} = {{P_ideal:1}}\\ \\text{psia}$.",
+              "answers": [
+                {
+                  "label": "P_ideal",
+                  "value": "P_ideal",
+                  "unit": "psia",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the pseudo-reduced specific volume $v_R$ and reduced temperature $T_R$ needed to read the compressibility chart without iteration.",
+              "hint": "$v_R = v / (R T_{\\text{cr}} / P_{\\text{cr}})$ and $T_R = T / T_{\\text{cr}}$.",
+              "work": "$v_R = ({{v:2}})(3200) / ((0.5956)(1164.8)) = {{vR:3}}$; $T_R = {{T}} / 1164.8 = {{TR:3}}$.",
+              "answers": [
+                {
+                  "label": "v_R",
+                  "value": "vR",
+                  "unit": "",
+                  "dp": 3
+                },
+                {
+                  "label": "T_R",
+                  "value": "TR",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EOS1P6",
+          "type": "numeric",
+          "vars": {
+            "T": {
+              "min": 150,
+              "max": 240,
+              "step": 5
+            },
+            "v": {
+              "min": 0.00325,
+              "max": 0.0065,
+              "step": 0.00025
+            }
+          },
+          "calc": {
+            "R": "0.2968",
+            "Tcr": "126.2",
+            "Pcr": "3390",
+            "a": "27 * R^2 * Tcr^2 / (64 * Pcr)",
+            "b": "R * Tcr / (8 * Pcr)",
+            "P_ideal": "R * T / v",
+            "P_vdw": "R * T / (v - b) - a / (v^2)"
+          },
+          "ensure": [
+            "v > 2.1 * b",
+            "P_vdw > 1500"
+          ],
+          "stem": "Nitrogen gas ($\\text{N}_2$: $R = 0.2968\\ \\text{kPa}\\cdot\\text{m}^3/(\\text{kg}\\cdot\\text{K})$, $T_{\\text{cr}} = 126.2\\ \\text{K}$, $P_{\\text{cr}} = 3390\\ \\text{kPa}$) is at $T = {{T}}\\ \\text{K}$ and $v = {{v:5}}\\ \\text{m}^3/\\text{kg}$.",
+          "parts": [
+            {
+              "ask": "Predict the pressure $P_{\\text{ideal}}$ in kPa using the ideal-gas equation.",
+              "hint": "$P_{\\text{ideal}} = R T / v$.",
+              "work": "$P_{\\text{ideal}} = (0.2968)({{T}}) / {{v:5}} = {{P_ideal:1}}\\ \\text{kPa}$.",
+              "answers": [
+                {
+                  "label": "P_ideal",
+                  "value": "P_ideal",
+                  "unit": "kPa",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Predict the pressure $P_{\\text{vdW}}$ in kPa using the Van der Waals equation of state.",
+              "hint": "Compute $a = 27 R^2 T_{\\text{cr}}^2 / (64 P_{\\text{cr}})$ and $b = R T_{\\text{cr}} / (8 P_{\\text{cr}})$, then $P = RT/(v - b) - a/v^2$.",
+              "work": "$a = {{a:5}}\\ \\text{m}^6\\cdot\\text{kPa}/\\text{kg}^2$, $b = {{b:6}}\\ \\text{m}^3/\\text{kg}$. $P_{\\text{vdW}} = (0.2968)({{T}})/({{v:5}} - {{b:6}}) - {{a:5}}/({{v:5}})^2 = {{P_vdw:1}}\\ \\text{kPa}$.",
+              "answers": [
+                {
+                  "label": "P_vdW",
+                  "value": "P_vdw",
+                  "unit": "kPa",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EOS1P7",
+          "type": "numeric",
+          "vars": {
+            "m1": {
+              "min": 2,
+              "max": 8,
+              "step": 1
+            },
+            "m2": {
+              "min": 3,
+              "max": 10,
+              "step": 1
+            },
+            "m3": {
+              "min": 6,
+              "max": 16,
+              "step": 1
+            }
+          },
+          "calc": {
+            "Ru": "8.314",
+            "mm": "m1 + m2 + m3",
+            "N1": "m1 / 32",
+            "N2": "m2 / 28",
+            "N3": "m3 / 16",
+            "Nm": "N1 + N2 + N3",
+            "y3": "N3 / Nm",
+            "Mm": "mm / Nm",
+            "Rm": "Ru / Mm"
+          },
+          "ensure": [
+            "Mm > 17",
+            "Mm < 28"
+          ],
+          "stem": "A nonreacting gas mixture consists of {{m1}} kg of $\\text{O}_2$ ($M = 32$), {{m2}} kg of $\\text{N}_2$ ($M = 28$), and {{m3}} kg of $\\text{CH}_4$ ($M = 16$). Use $R_u = 8.314\\ \\text{kJ/(kmol}\\cdot\\text{K)}$.",
+          "parts": [
+            {
+              "ask": "Find the mole fraction of methane $y_{\\text{CH}_4}$.",
+              "hint": "Compute $N_i = m_i / M_i$ for each gas, sum $N_m = \\sum N_i$, then $y_{\\text{CH}_4} = N_{\\text{CH}_4} / N_m$.",
+              "work": "$N_{\\text{O}_2} = {{m1}}/32 = {{N1:4}}$, $N_{\\text{N}_2} = {{m2}}/28 = {{N2:4}}$, $N_{\\text{CH}_4} = {{m3}}/16 = {{N3:4}}$; $N_m = {{Nm:4}}\\ \\text{kmol}$, so $y_{\\text{CH}_4} = {{N3:4}} / {{Nm:4}} = {{y3:4}}$.",
+              "answers": [
+                {
+                  "label": "y_CH4",
+                  "value": "y3",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find the apparent molar mass $M_m$ in kg/kmol and the mixture gas constant $R_m$ in $\\text{kJ/(kg}\\cdot\\text{K)}$.",
+              "hint": "$M_m = m_m / N_m$ and $R_m = R_u / M_m$.",
+              "work": "$m_m = {{mm}}\\ \\text{kg}$; $M_m = {{mm}} / {{Nm:4}} = {{Mm:2}}\\ \\text{kg/kmol}$; $R_m = 8.314 / {{Mm:2}} = {{Rm:3}}\\ \\text{kJ/(kg}\\cdot\\text{K)}$.",
+              "answers": [
+                {
+                  "label": "M_m",
+                  "value": "Mm",
+                  "unit": "kg/kmol",
+                  "dp": 2
+                },
+                {
+                  "label": "R_m",
+                  "value": "Rm",
+                  "unit": "kJ/(kg*K)",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EOS1P8",
+          "type": "numeric",
+          "vars": {
+            "w1_pct": {
+              "min": 18,
+              "max": 66,
+              "step": 2
+            },
+            "Pm": {
+              "min": 95,
+              "max": 250,
+              "step": 5
+            }
+          },
+          "calc": {
+            "w2_pct": "100 - w1_pct",
+            "mf1": "w1_pct / 100",
+            "mf2": "1 - mf1",
+            "N1": "mf1 / 44",
+            "N2": "mf2 / 28",
+            "Nm": "N1 + N2",
+            "y1": "N1 / Nm",
+            "P_CO2": "y1 * Pm",
+            "cpm": "mf1 * 0.846 + mf2 * 1.039",
+            "cvm": "mf1 * 0.657 + mf2 * 0.743",
+            "km": "cpm / cvm"
+          },
+          "ensure": [
+            "P_CO2 > 10",
+            "km > 1.28"
+          ],
+          "stem": "An ideal-gas mixture at {{Pm}} kPaa has a gravimetric (mass) analysis of {{w1_pct}}% $\\text{CO}_2$ ($M = 44$, $c_p = 0.846$, $c_v = 0.657\\ \\text{kJ/(kg}\\cdot\\text{K)}$) and {{w2_pct}}% $\\text{N}_2$ ($M = 28$, $c_p = 1.039$, $c_v = 0.743\\ \\text{kJ/(kg}\\cdot\\text{K)}$).",
+          "parts": [
+            {
+              "ask": "Find the mole fraction $y_{\\text{CO}_2}$ and partial pressure $P_{\\text{CO}_2}$ in kPaa.",
+              "hint": "On a 1 kg basis, $N_i = \\text{mf}_i / M_i$, $y_{\\text{CO}_2} = N_{\\text{CO}_2} / N_m$, and $P_{\\text{CO}_2} = y_{\\text{CO}_2} P_m$.",
+              "work": "$N_{\\text{CO}_2} = {{mf1:2}}/44 = {{N1:6}}$, $N_{\\text{N}_2} = {{mf2:2}}/28 = {{N2:6}}$, $N_m = {{Nm:6}}$; $y_{\\text{CO}_2} = {{y1:4}}$ and $P_{\\text{CO}_2} = ({{y1:4}})({{Pm}}) = {{P_CO2:2}}\\ \\text{kPaa}$.",
+              "answers": [
+                {
+                  "label": "y_CO2",
+                  "value": "y1",
+                  "unit": "",
+                  "dp": 4
+                },
+                {
+                  "label": "P_CO2",
+                  "value": "P_CO2",
+                  "unit": "kPaa",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the mixture constant-pressure specific heat $c_{p,m}$ in $\\text{kJ/(kg}\\cdot\\text{K)}$ and specific heat ratio $k_m$.",
+              "hint": "Weight mass-based specific heats by mass fractions: $c_{p,m} = \\sum \\text{mf}_i c_{p,i}$, $c_{v,m} = \\sum \\text{mf}_i c_{v,i}$, $k_m = c_{p,m}/c_{v,m}$.",
+              "work": "$c_{p,m} = ({{mf1:2}})(0.846) + ({{mf2:2}})(1.039) = {{cpm:4}}\\ \\text{kJ/(kg}\\cdot\\text{K)}$; $c_{v,m} = ({{mf1:2}})(0.657) + ({{mf2:2}})(0.743) = {{cvm:4}}\\ \\text{kJ/(kg}\\cdot\\text{K)}$; $k_m = {{cpm:4}}/{{cvm:4}} = {{km:3}}$.",
+              "answers": [
+                {
+                  "label": "c_p,m",
+                  "value": "cpm",
+                  "unit": "kJ/(kg*K)",
+                  "dp": 4
+                },
+                {
+                  "label": "k_m",
+                  "value": "km",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "EOS1T1",
+          "type": "recall",
+          "ask": "Equation of state",
+          "reveal": "Any mathematical relation $f(P, v, T) = 0$ connecting the pressure, specific volume, and temperature of a substance at equilibrium states."
+        },
+        {
+          "id": "EOS1T2",
+          "type": "recall",
+          "ask": "Ideal (perfect) gas",
+          "reveal": "An idealized substance that strictly obeys $Pv = RT$ and Boyle's and Charles' laws at all temperatures and pressures, with internal energy depending on temperature alone."
+        },
+        {
+          "id": "EOS1T3",
+          "type": "recall",
+          "ask": "Molar mass ($M$)",
+          "reveal": "The mass of one mole of a substance ($m = MN$). It has the same numerical value in SI ($\\text{kg/kmol}$) and English ($\\text{lbm/lbmol}$) units."
+        },
+        {
+          "id": "EOS1T4",
+          "type": "recall",
+          "ask": "Universal vs. characteristic gas constant ($R_u$ vs. $R$)",
+          "reveal": "$R_u$ is the molar proportionality constant identical for all ideal gases, whereas $R = R_u / M$ is the mass-basis proportionality constant for one specific gas."
+        },
+        {
+          "id": "EOS1T5",
+          "type": "recall",
+          "ask": "Compressibility factor ($Z$)",
+          "reveal": "The dimensionless ratio $Z = Pv/(RT) = v_{\\text{actual}}/v_{\\text{ideal}}$ measuring deviation from ideal-gas behavior ($Z = 1$ for an ideal gas)."
+        },
+        {
+          "id": "EOS1T6",
+          "type": "recall",
+          "ask": "Principle of Corresponding States",
+          "reveal": "All gases have approximately the same compressibility factor $Z$ when evaluated at the same reduced pressure $P_R = P/P_{\\text{cr}}$ and reduced temperature $T_R = T/T_{\\text{cr}}$."
+        },
+        {
+          "id": "EOS1T7",
+          "type": "recall",
+          "ask": "Pseudo-reduced specific volume ($v_R$)",
+          "reveal": "Specific volume normalized by $R T_{\\text{cr}} / P_{\\text{cr}}$ (not by $v_{\\text{cr}}$) so $P_R$ or $T_R$ can be read directly from the generalized compressibility chart without trial-and-error."
+        },
+        {
+          "id": "EOS1T8",
+          "type": "recall",
+          "ask": "Gravimetric vs. molar (volumetric) analysis",
+          "reveal": "Gravimetric analysis specifies gas-mixture composition by mass fractions ($\\text{mf}_i = m_i/m_m$), whereas molar or volumetric analysis specifies it by mole fractions ($y_i = N_i/N_m$)."
+        },
+        {
+          "id": "EOS1T9",
+          "type": "recall",
+          "ask": "Dalton's law vs. Amagat's law",
+          "reveal": "Dalton's law sums component pressures evaluated at $(T_m, V_m)$, whereas Amagat's law sums component volumes evaluated at $(T_m, P_m)$. Both are exact for ideal-gas mixtures."
+        },
+        {
+          "id": "EOS1T10",
+          "type": "recall",
+          "ask": "Kay's rule",
+          "reveal": "A real-gas mixture approximation (within about $10\\%$) that treats the mixture as a pseudopure gas using mole-weighted pseudocritical properties $P'_{\\text{cr},m} = \\sum y_i P_{\\text{cr},i}$ and $T'_{\\text{cr},m} = \\sum y_i T_{\\text{cr},i}$."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "EOS1C1",
+          "type": "recall",
+          "ask": "Why is $\\Delta u = c_{v,\\text{avg}}(T_2 - T_1)$ still valid during a constant-pressure expansion of an ideal gas?",
+          "reveal": "For an ideal gas, internal energy is a state property depending on temperature alone ($u = u(T)$). The subscript $v$ identifies $du/dT$, not a restriction on the process path; only heat transfer $Q$ depends on the path."
+        },
+        {
+          "id": "EOS1C2",
+          "type": "recall",
+          "ask": "When can water vapor be modeled as an ideal gas within $0.1\\%$ error, and why does $Pv = RT$ fail for boiler steam?",
+          "reveal": "Below $10\\ \\text{kPa}$ (such as atmospheric humidity in psychrometrics), water vapor obeys $Pv = RT$ within $0.1\\%$. High-pressure boiler steam sits close to saturation and the critical point, where ideal-gas error reaches $20$ to $150\\%$."
+        },
+        {
+          "id": "EOS1C3",
+          "type": "recall",
+          "ask": "What physical effects cause $Z < 1$ versus $Z > 1$, and in which reduced-property regions does $Z \\approx 1$?",
+          "reveal": "Intermolecular attraction pulls molecules closer so $v < v_{\\text{ideal}}$ ($Z < 1$), whereas finite molecular volume resists compression at high pressure so $v > v_{\\text{ideal}}$ ($Z > 1$). Gases approach $Z \\approx 1$ at very low pressure ($P_R \\ll 1$) or high temperature ($T_R > 2$)."
+        },
+        {
+          "id": "EOS1C4",
+          "type": "recall",
+          "ask": "An air tank at $30\\ \\text{psig}$ and $50{}^\\circ\\text{F}$ warms to $100{}^\\circ\\text{F}$ at constant volume. Why does its gage pressure NOT double?",
+          "reveal": "Both pressure and temperature must be absolute. Absolute temperature rises only from $510{}^\\circ\\text{R}$ to $560{}^\\circ\\text{R}$ (under $10\\%$), and $P_1 = 44.7\\ \\text{psia}$ rises to $49.08\\ \\text{psia}$ ($34.4\\ \\text{psig}$), not $60\\ \\text{psig}$."
+        },
+        {
+          "id": "EOS1C5",
+          "type": "recall",
+          "ask": "What do constants $a$ and $b$ represent in the Van der Waals EOS, and why is solving for $v$ harder than solving for $P$?",
+          "reveal": "$a/v^2$ corrects for intermolecular attraction and $b$ corrects for the finite volume occupied by molecules. Given $(T, v)$, $P$ is explicit, whereas given $(P, T)$, the equation is cubic (implicit) in $v$ and requires iteration."
+        },
+        {
+          "id": "EOS1C6",
+          "type": "recall",
+          "ask": "In an ideal-gas mixture of $50\\%$ $\\text{H}_2$ ($M = 2$) and $50\\%$ $\\text{O}_2$ ($M = 32$) by mass, which gas exerts the higher partial pressure?",
+          "reveal": "Hydrogen, by a $16:1$ ratio ($y_{\\text{H}_2} = 16/17 = 94.1\\%$). Equal mass yields $16$ times as many moles of light $\\text{H}_2$, and partial pressure tracks mole fraction, never mass fraction."
+        },
+        {
+          "id": "EOS1C7",
+          "type": "recall",
+          "ask": "Why do mixture $c_{p,m}$ and $c_{v,m}$ (in $\\text{kJ/(kg}\\cdot\\text{K)}$) use mass fractions while partial pressure $P_i$ and $M_m$ use mole fractions?",
+          "reveal": "Mass-basis intensive properties ($u_m, h_m, c_{p,m}, c_{v,m}, R_m$) weight per-kg component values by each component's share of total mass ($\\text{mf}_i$), whereas $P_i$, $V_i$, and $M_m = \\sum y_i M_i$ count molecules via mole fractions ($y_i$)."
+        },
+        {
+          "id": "EOS1C8",
+          "type": "recall",
+          "ask": "For real-gas mixtures at high pressure, why is Amagat's law with individual $Z_i(T_m, P_m)$ usually more accurate than Dalton's law with $Z_i(T_m, V_m)$?",
+          "reveal": "Evaluating each $Z_i$ at total mixture pressure $P_m$ under Amagat's law reflects the tighter intermolecular spacing caused by all molecules present, whereas Dalton's law ignores other species when evaluating $Z_i$ at $(T_m, V_m)$."
+        }
+      ]
+    }
+  ]
+}

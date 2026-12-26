@@ -1,0 +1,1189 @@
+{
+  "id": "belec-semiconductor-diodes-rectifiers",
+  "title": "Semiconductor Diodes, Rectifiers, Power Supplies, and Transistors (BJT and FET)",
+  "lesson": "Semiconductor Diodes, Rectifiers, Power Supplies, and Transistors (BJT and FET)",
+  "subject": "Basic Electronics",
+  "reviewer": "Semiconductor Diodes, Rectifiers, Power Supplies, and Transistors (BJT and FET) - Reviewer",
+  "solvingGuide": "## Spot it\n- Diode circuit with $V_B$, bulk resistance $r_B$, forward current $I_D$, clipper reference $V_{\\text{ref}}$, or clamper capacitor $C$.\n- Rectifier (half-wave, center-tap, bridge, or 3-phase) with transformer $V_{\\text{rms}}$ and load $R_L$, plus optional shunt filter $C$ or Zener regulator ($V_Z, r_z, R_S$).\n- BJT with $\\alpha, \\beta, I_{CBO}$, relay-driver saturation switch, bias network ($R_B, R_C, R_E$) with or without $C_E$, or JFET/E-MOSFET with $I_{DSS}, V_{GS(\\text{off})}$ or $V_{GS(\\text{th})}$.\n\n## 3-Minute Steps\n1. **Diodes & Wave Shaping:** Use $I_D = (V_S - V_B)/(R + r_B)$, $r_j = \\eta V_T / I_D$ ($V_T \\approx 25\\text{ mV}$), and $r_{\\text{ac}} = r_j + r_B$. For clampers, start on the forward-bias half-cycle to find $V_C = V_m - V_B$, then add $V_C$ on the reverse half-cycle.\n2. **Rectifiers, Filters & Zeners:** Convert $V_{sm} = \\sqrt{2}\\,V_{s,\\text{rms}}$ first (half-winding for center-tap). Apply $I_{\\text{dc}} = I_m/\\pi$ (HW) or $2I_m/\\pi$ (FW), scale ideal efficiency ($40.53\\%$ or $81.06\\%$) by $R_L/(R_L + R_{\\text{on}})$, and use $f_r = 2f_{\\text{in}} = 120\\text{ Hz}$ for FW filters ($V_{r(\\text{pp})} = I_{\\text{dc}}/(f_r C)$, $V_{\\text{dc}} = V_m - V_{r(\\text{pp})}/2$). For Zeners, write $I_S = I_Z + I_L$ and check both extremes.\n3. **BJTs & FETs:** Convert $\\beta = \\alpha/(1-\\alpha)$ and $I_{CEO} = (\\beta+1)I_{CBO}$. For saturation switches, compute $I_{C(\\text{sat})} = (V_{CC}-0.2)/R_C$, divide by $\\beta_{\\min}$, and apply the overdrive factor. For CE amps, solve DC first (capacitors open), then $r'_e = 25\\text{ mV}/I_E$ and $r_L = R_C \\parallel R_L$. For FETs, set $I_G = 0$, apply Shockley or $I_D = k(V_{GS} - V_{GS(\\text{th})})^2$, and check saturation ($V_{DS} \\ge V_{GS} - V_{GS(\\text{th})}$).\n\n## Traps\n- Never plug $V_{\\text{rms}}$ directly into $2V_{sm}/\\pi$; always multiply by $\\sqrt{2}$ first. Center-tap $\\text{PIV} = 2V_{sm}$, bridge $\\text{PIV} = V_{sm}$, and capacitor-filtered half-wave $\\text{PIV} = 2V_{sm}$.\n- Use $f_r = 120\\text{ Hz}$ (not $60\\text{ Hz}$) for a $60\\text{ Hz}$ full-wave filter, and check maximum Zener power at minimum (or zero) load current.\n- Never apply $I_C = \\beta I_B$ in BJT saturation, and never confuse BJT saturation (closed switch, low $V_{CE}$) with FET saturation (constant-current amplifier plateau, high $V_{DS}$).\n\n## Sanity check\n- Unfiltered single-phase FW $V_{\\text{dc}} \\approx 0.90\\,V_{s,\\text{rms}}$; capacitor-filtered $V_{\\text{dc}}$ sits slightly below $V_m$ and well above $0.637\\,V_m$.\n- BJT $\\alpha < 1$, $I_E = I_B + I_C$, and active-region $0.2\\text{ V} < V_{CEQ} < V_{CC}$; JFET $0 \\le I_D \\le I_{DSS}$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "SDR1F1",
+          "type": "recall",
+          "ask": "Shockley p-n junction diode current equation with thermal voltage $V_T$ and emission coefficient $\\eta$",
+          "reveal": "$$I_D = I_S\\left(e^{V_D/(\\eta V_T)} - 1\\right)$$ where $V_T = kT/q \\approx 25\\text{ mV}$ at $290\\text{ K}$ ($26\\text{ mV}$ at $300\\text{ K}$)."
+        },
+        {
+          "id": "SDR1F2",
+          "type": "recall",
+          "ask": "Diode small-signal junction dynamic resistance $r_j$, total AC resistance $r_{\\text{ac}}$, and static DC resistance $R_D$",
+          "reveal": "$$r_j = \\frac{\\eta V_T}{I_D}, \\qquad r_{\\text{ac}} = r_j + r_B, \\qquad R_D = \\frac{V_D}{I_D}$$ where $r_B$ is the ohmic bulk resistance of the semiconductor body and contacts."
+        },
+        {
+          "id": "SDR1F3",
+          "type": "recall",
+          "ask": "Piecewise-linear DC diode loop current $I_D$, terminal voltage $V_D$, and LED series current-limiting resistor $R$",
+          "reveal": "$$I_D = \\frac{V_S - V_B}{R + r_B}, \\qquad V_D = V_B + I_D r_B, \\qquad R = \\frac{V_S - V_{\\text{LED}}}{I_{\\text{LED}}}$$ with $V_B \\approx 0.7\\text{ V}$ (Si) or $0.3\\text{ V}$ (Ge)."
+        },
+        {
+          "id": "SDR1F4",
+          "type": "recall",
+          "ask": "Unfiltered rectifier ripple factor $\\gamma$ and rectification efficiency $\\eta$ in terms of $I_{\\text{dc}}$, $I_{\\text{rms}}$, $R_L$, and $R_{\\text{on}}$",
+          "reveal": "$$\\gamma = \\frac{I_{r(\\text{rms})}}{I_{\\text{dc}}} = \\sqrt{\\left(\\frac{I_{\\text{rms}}}{I_{\\text{dc}}}\\right)^2 - 1}, \\qquad \\eta = \\frac{P_{\\text{dc}}}{P_{\\text{ac}}} = \\frac{I_{\\text{dc}}^2 R_L}{I_{\\text{rms}}^2 (R_L + R_{\\text{on}})}$$"
+        },
+        {
+          "id": "SDR1F5",
+          "type": "recall",
+          "ask": "Unfiltered half-wave (HW) and single-phase full-wave (FW) rectifier $I_{\\text{dc}}$, $I_{\\text{rms}}$, $\\gamma$, $\\eta_{\\max}$, and ripple frequency $f_r$",
+          "reveal": "Half-wave: $$I_{\\text{dc}} = \\frac{I_m}{\\pi}, \\quad I_{\\text{rms}} = \\frac{I_m}{2}, \\quad \\gamma = 1.211, \\quad \\eta_{\\max} = 40.53\\%, \\quad f_r = f_{\\text{in}}$$ Full-wave: $$I_{\\text{dc}} = \\frac{2I_m}{\\pi}, \\quad I_{\\text{rms}} = \\frac{I_m}{\\sqrt{2}}, \\quad \\gamma = 0.483, \\quad \\eta_{\\max} = 81.06\\%, \\quad f_r = 2f_{\\text{in}}$$"
+        },
+        {
+          "id": "SDR1F6",
+          "type": "recall",
+          "ask": "Three-phase six-pulse bridge rectifier ideal DC output voltage $V_{\\text{dc}}$, ripple factor $\\gamma$, ripple frequency $f_r$, and diode PIV",
+          "reveal": "$$V_{\\text{dc}} = \\frac{3\\sqrt{2}}{\\pi}V_{LL,\\text{rms}} \\approx 1.35\\,V_{LL,\\text{rms}}, \\qquad \\gamma = 0.042\\ (4.2\\%), \\qquad f_r = 6f_{\\text{in}}, \\qquad \\text{PIV} = \\sqrt{2}\\,V_{LL,\\text{rms}}$$"
+        },
+        {
+          "id": "SDR1F7",
+          "type": "recall",
+          "ask": "Shunt-capacitor filter triangular-ripple approximations for $V_{r(\\text{pp})}$, $V_{\\text{dc}}$, $V_{r(\\text{rms})}$, and percent ripple",
+          "reveal": "$$V_{r(\\text{pp})} \\approx \\frac{I_{\\text{dc}}}{f_r C}, \\qquad V_{\\text{dc}} \\approx V_m - \\frac{V_{r(\\text{pp})}}{2}, \\qquad V_{r(\\text{rms})} = \\frac{V_{r(\\text{pp})}}{2\\sqrt{3}}, \\qquad \\text{\\% Ripple} = \\frac{V_{r(\\text{rms})}}{V_{\\text{dc}}} \\times 100\\%$$"
+        },
+        {
+          "id": "SDR1F8",
+          "type": "recall",
+          "ask": "Percentage voltage regulation ($\\%VR$) and practical Zener diode load voltage with dynamic resistance $r_z$",
+          "reveal": "$$\\%VR = \\frac{V_{\\text{NL}} - V_{\\text{FL}}}{V_{\\text{FL}}} \\times 100\\%, \\qquad V_L = V_{Z,\\text{test}} + (I_Z - I_{Z,\\text{test}})r_z$$ with KCL node current $I_S = I_Z + I_L$."
+        },
+        {
+          "id": "SDR1F9",
+          "type": "recall",
+          "ask": "BJT terminal KCL, $\\alpha$-$\\beta$ conversion identities, and common-emitter collector current including leakage ($I_{CBO}$, $I_{CEO}$)",
+          "reveal": "$$I_E = I_B + I_C, \\qquad \\beta = \\frac{\\alpha}{1 - \\alpha}, \\qquad \\alpha = \\frac{\\beta}{\\beta + 1}$$ $$I_{CEO} = (\\beta + 1)I_{CBO} = \\frac{I_{CBO}}{1 - \\alpha}, \\qquad I_C = \\beta I_B + I_{CEO}$$"
+        },
+        {
+          "id": "SDR1F10",
+          "type": "recall",
+          "ask": "BJT saturation switch collector current $I_{C(\\text{sat})}$, DC load line equation, and thermal stability factor $S$",
+          "reveal": "$$I_{C(\\text{sat})} = \\frac{V_{CC} - V_{CE(\\text{sat})}}{R_C}, \\qquad V_{CE} = V_{CC} - I_C(R_C + R_E), \\qquad S = \\frac{\\beta + 1}{1 + \\beta\\left(\\dfrac{R_E}{R_E + R_B}\\right)}$$"
+        },
+        {
+          "id": "SDR1F11",
+          "type": "recall",
+          "ask": "Common-emitter (CE) small-signal emitter resistance $r'_e$, AC load $r_L$, and voltage gain $|A_v|$ with and without bypass capacitor $C_E$",
+          "reveal": "$$r'_e = \\frac{25\\text{ mV}}{I_{EQ}}, \\qquad r_L = R_C \\parallel R_L$$ Bypassed ($C_E$ present): $$|A_v| = \\frac{r_L}{r'_e}, \\quad r_{\\text{in}} = R_B \\parallel (\\beta r'_e)$$ Unbypassed (no $C_E$): $$|A_v| = \\frac{r_L}{r'_e + R_E}, \\quad r_{\\text{in}} = R_B \\parallel [\\beta(r'_e + R_E)]$$"
+        },
+        {
+          "id": "SDR1F12",
+          "type": "recall",
+          "ask": "JFET and D-MOSFET Shockley drain-current equation, transconductance $g_m$, and maximum transconductance $g_{m0}$",
+          "reveal": "$$I_D = I_{DSS}\\left(1 - \\frac{V_{GS}}{V_{GS(\\text{off})}}\\right)^2, \\qquad g_m = g_{m0}\\left(1 - \\frac{V_{GS}}{V_{GS(\\text{off})}}\\right), \\qquad g_{m0} = \\frac{2I_{DSS}}{|V_{GS(\\text{off})}|}$$"
+        },
+        {
+          "id": "SDR1F13",
+          "type": "recall",
+          "ask": "E-MOSFET saturation drain current $I_D$, conduction parameter $k$, transconductance $g_m$, and saturation condition",
+          "reveal": "$$I_D = k\\left(V_{GS} - V_{GS(\\text{th})}\\right)^2, \\qquad k = \\frac{I_{D(\\text{on})}}{\\left(V_{GS(\\text{on})} - V_{GS(\\text{th})}\\right)^2}, \\qquad g_m = 2k\\left(V_{GS} - V_{GS(\\text{th})}\\right)$$ Valid in saturation when $V_{GS} > V_{GS(\\text{th})}$ and $V_{DS} \\ge V_{GS} - V_{GS(\\text{th})}$."
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "SDR1P1",
+          "type": "numeric",
+          "vars": {
+            "IF": {
+              "min": 50,
+              "max": 200,
+              "step": 10
+            },
+            "VF": {
+              "min": 0.95,
+              "max": 1.65,
+              "step": 0.05
+            },
+            "VR": {
+              "pick": [
+                10,
+                12,
+                15,
+                20,
+                25,
+                30
+              ]
+            },
+            "IR": {
+              "pick": [
+                0.5,
+                1.0,
+                1.5,
+                2.0,
+                2.5,
+                4.0
+              ]
+            },
+            "ID1": {
+              "min": 1.5,
+              "max": 5.0,
+              "step": 0.5
+            },
+            "ID2": {
+              "min": 15,
+              "max": 50,
+              "step": 5
+            }
+          },
+          "calc": {
+            "VB": "0.7",
+            "VT": "25",
+            "rB": "(VF - VB) / (IF / 1000)",
+            "RR": "VR / IR",
+            "rj1": "VT / ID1",
+            "rac1": "rj1 + rB",
+            "rj2": "VT / ID2",
+            "rac2": "rj2 + rB"
+          },
+          "ensure": [
+            "rB >= 1.5",
+            "rB <= 15",
+            "RR >= 2.5",
+            "rac1 > rac2 + 3"
+          ],
+          "stem": "A silicon diode ($V_B = 0.7\\text{ V}$, $V_T = 25\\text{ mV}$, $\\eta = 1$) carries a forward current of $I_F = {{IF}}\\text{ mA}$ at $V_F = {{VF:2}}\\text{ V}$, and a reverse leakage current of $I_R = {{IR:1}}\\ \\mu\\text{A}$ at $V_R = {{VR}}\\text{ V}$.",
+          "parts": [
+            {
+              "ask": "Find its bulk resistance $r_B$ (in $\\Omega$) and its reverse DC resistance $R_R$ (in $\\text{M}\\Omega$).",
+              "hint": "$r_B = (V_F - V_B)/I_F$ and $R_R = V_R / I_R$ (with $I_R$ in $\\mu\\text{A}$, $V_R / I_R$ gives $\\text{M}\\Omega$ directly).",
+              "work": "$r_B = ({{VF:2}} - 0.7)/({{IF}} \\times 10^{-3}) = {{rB:2}}\\,\\Omega$; $R_R = {{VR}} / ({{IR:1}} \\times 10^{-6}) = {{RR:2}}\\text{ M}\\Omega$",
+              "answers": [
+                {
+                  "label": "r_B",
+                  "value": "rB",
+                  "unit": "ohm",
+                  "dp": 2
+                },
+                {
+                  "label": "R_R",
+                  "value": "RR",
+                  "unit": "Mohm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the total AC dynamic resistance $r_{\\text{ac}}$ (in $\\Omega$) at forward currents $I_{D1} = {{ID1:1}}\\text{ mA}$ and $I_{D2} = {{ID2}}\\text{ mA}$.",
+              "hint": "$r_j = V_T / I_D$ and $r_{\\text{ac}} = r_j + r_B$.",
+              "work": "At ${{ID1:1}}\\text{ mA}$: $r_j = 25/{{ID1:1}} = {{rj1:2}}\\,\\Omega$, $r_{\\text{ac}} = {{rj1:2}} + {{rB:2}} = {{rac1:2}}\\,\\Omega$. At ${{ID2}}\\text{ mA}$: $r_j = 25/{{ID2}} = {{rj2:2}}\\,\\Omega$, $r_{\\text{ac}} = {{rj2:2}} + {{rB:2}} = {{rac2:2}}\\,\\Omega$.",
+              "answers": [
+                {
+                  "label": "r_ac (at I_D1)",
+                  "value": "rac1",
+                  "unit": "ohm",
+                  "dp": 2
+                },
+                {
+                  "label": "r_ac (at I_D2)",
+                  "value": "rac2",
+                  "unit": "ohm",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SDR1P2",
+          "type": "numeric",
+          "vars": {
+            "VS": {
+              "min": 9,
+              "max": 24,
+              "step": 1
+            },
+            "R": {
+              "pick": [
+                220,
+                330,
+                470,
+                560,
+                680,
+                820,
+                1000
+              ]
+            },
+            "rB": {
+              "pick": [
+                5,
+                10,
+                15,
+                20
+              ]
+            },
+            "Vm_clip": {
+              "min": 12,
+              "max": 24,
+              "step": 1
+            },
+            "Vref": {
+              "min": 3,
+              "max": 8,
+              "step": 0.5
+            },
+            "Vm_clamp": {
+              "min": 8,
+              "max": 18,
+              "step": 1
+            }
+          },
+          "calc": {
+            "VB": "0.7",
+            "ID_mA": "((VS - VB) / (R + rB)) * 1000",
+            "VD": "VB + (ID_mA / 1000) * rB",
+            "PD_mW": "VD * ID_mA",
+            "vout_max_clip": "Vref + VB",
+            "vout_min_clip": "-Vm_clip",
+            "VC": "Vm_clamp - VB",
+            "vout_max_clamp": "Vm_clamp + VC"
+          },
+          "ensure": [
+            "Vm_clip > Vref + 3",
+            "ID_mA >= 8",
+            "ID_mA <= 100"
+          ],
+          "stem": "Evaluate three silicon diode circuits ($V_B = 0.7\\text{ V}$): (a) a DC loop with $V_S = {{VS}}\\text{ V}$, series resistor $R = {{R}}\\,\\Omega$, and diode bulk resistance $r_B = {{rB}}\\,\\Omega$; (b) a biased positive shunt clipper driven by $v_{\\text{in}}(t) = {{Vm_clip}}\\sin(\\omega t)\\text{ V}$ with cathode tied to $V_{\\text{ref}} = +{{Vref:1}}\\text{ V}$; and (c) an unbiased positive clamper ($R_L C \\gg T$) driven by a $\\pm {{Vm_clamp}}\\text{ V}$ AC wave.",
+          "parts": [
+            {
+              "ask": "For the DC loop (a), find diode current $I_D$ (mA), terminal voltage $V_D$ (V), and diode power $P_D$ (mW).",
+              "hint": "$I_D = (V_S - V_B)/(R + r_B)$, $V_D = V_B + I_D r_B$, $P_D = V_D I_D$.",
+              "work": "$I_D = ({{VS}} - 0.7)/({{R}} + {{rB}}) = {{ID_mA:2}}\\text{ mA}$, $V_D = 0.7 + ({{ID_mA:2}}\\times 10^{-3})({{rB}}) = {{VD:3}}\\text{ V}$, $P_D = ({{VD:3}})({{ID_mA:2}}) = {{PD_mW:2}}\\text{ mW}$",
+              "answers": [
+                {
+                  "label": "I_D",
+                  "value": "ID_mA",
+                  "unit": "mA",
+                  "dp": 2
+                },
+                {
+                  "label": "V_D",
+                  "value": "VD",
+                  "unit": "V",
+                  "dp": 3
+                },
+                {
+                  "label": "P_D",
+                  "value": "PD_mW",
+                  "unit": "mW",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "For the biased positive shunt clipper (b), find $v_{\\text{out,max}}$ and $v_{\\text{out,min}}$ (in V).",
+              "hint": "The diode clamps the positive peak at $V_{\\text{ref}} + V_B$ and stays open on the negative half-cycle.",
+              "work": "$v_{\\text{out,max}} = {{Vref:1}} + 0.7 = {{vout_max_clip:1}}\\text{ V}$; $v_{\\text{out,min}} = -{{Vm_clip}}\\text{ V}$",
+              "answers": [
+                {
+                  "label": "v_out,max",
+                  "value": "vout_max_clip",
+                  "unit": "V",
+                  "dp": 1
+                },
+                {
+                  "label": "v_out,min",
+                  "value": "vout_min_clip",
+                  "unit": "V",
+                  "dp": 1,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "For the positive clamper (c), find steady-state capacitor voltage $V_C$ and maximum output voltage $v_{\\text{out,max}}$ (in V).",
+              "hint": "$V_C = V_m - V_B$ on the negative half-cycle; on the positive peak, $v_{\\text{out,max}} = V_m + V_C$.",
+              "work": "$V_C = {{Vm_clamp}} - 0.7 = {{VC:1}}\\text{ V}$; $v_{\\text{out,max}} = {{Vm_clamp}} + {{VC:1}} = {{vout_max_clamp:1}}\\text{ V}$",
+              "answers": [
+                {
+                  "label": "V_C",
+                  "value": "VC",
+                  "unit": "V",
+                  "dp": 1
+                },
+                {
+                  "label": "v_out,max",
+                  "value": "vout_max_clamp",
+                  "unit": "V",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SDR1P3",
+          "type": "numeric",
+          "vars": {
+            "Vs": {
+              "min": 120,
+              "max": 360,
+              "step": 20
+            },
+            "rd": {
+              "pick": [
+                10,
+                15,
+                20,
+                25,
+                30,
+                40
+              ]
+            },
+            "RL": {
+              "pick": [
+                500,
+                600,
+                800,
+                1000,
+                1200,
+                1500
+              ]
+            }
+          },
+          "calc": {
+            "Vsm": "sqrt(2) * Vs",
+            "ILM_mA": "(Vsm / (RL + rd)) * 1000",
+            "Idc_mA": "(2 * ILM_mA) / pi",
+            "Vdc": "(Idc_mA / 1000) * RL",
+            "Irms_mA": "ILM_mA / sqrt(2)",
+            "gamma": "sqrt((pi / (2 * sqrt(2)))^2 - 1)",
+            "Vr_rms": "gamma * Vdc",
+            "eta_pct": "(8 / (pi^2)) * (RL / (RL + rd)) * 100",
+            "PIV": "2 * Vsm"
+          },
+          "ensure": [
+            "ILM_mA >= 100",
+            "ILM_mA <= 1000",
+            "eta_pct >= 72",
+            "eta_pct <= 81"
+          ],
+          "stem": "A single-phase full-wave center-tap rectifier uses two diodes, each with forward dynamic resistance $r_d = {{rd}}\\,\\Omega$. The transformer secondary is rated ${{Vs}}\\text{-}0\\text{-}{{Vs}}\\text{ V}$ (rms) and feeds a purely resistive load $R_L = {{RL}}\\,\\Omega$. Neglect the $0.7\\text{ V}$ knee drop.",
+          "parts": [
+            {
+              "ask": "Find the peak load current $I_{LM}$ (mA), DC load current $I_{\\text{dc}}$ (mA), and DC load voltage $V_{\\text{dc}}$ (V).",
+              "hint": "$V_{sm} = \\sqrt{2}\\,V_s$, $I_{LM} = V_{sm}/(R_L + r_d)$, $I_{\\text{dc}} = 2I_{LM}/\\pi$, $V_{\\text{dc}} = I_{\\text{dc}}R_L$.",
+              "work": "$V_{sm} = \\sqrt{2}({{Vs}}) = {{Vsm:2}}\\text{ V}$, $I_{LM} = {{Vsm:2}}/({{RL}}+{{rd}}) = {{ILM_mA:1}}\\text{ mA}$, $I_{\\text{dc}} = 2({{ILM_mA:1}})/\\pi = {{Idc_mA:1}}\\text{ mA}$, $V_{\\text{dc}} = {{Vdc:2}}\\text{ V}$",
+              "answers": [
+                {
+                  "label": "I_LM",
+                  "value": "ILM_mA",
+                  "unit": "mA",
+                  "dp": 1
+                },
+                {
+                  "label": "I_dc",
+                  "value": "Idc_mA",
+                  "unit": "mA",
+                  "dp": 1
+                },
+                {
+                  "label": "V_dc",
+                  "value": "Vdc",
+                  "unit": "V",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the rms load current $I_{\\text{rms}}$ (mA) and exact rms ripple voltage $V_{r(\\text{rms})}$ (V).",
+              "hint": "$I_{\\text{rms}} = I_{LM}/\\sqrt{2}$ and $V_{r(\\text{rms})} = \\gamma V_{\\text{dc}}$ with exact $\\gamma = \\sqrt{(\\pi/(2\\sqrt{2}))^2 - 1} \\approx 0.4834$.",
+              "work": "$I_{\\text{rms}} = {{ILM_mA:1}}/\\sqrt{2} = {{Irms_mA:1}}\\text{ mA}$; $V_{r(\\text{rms})} = (0.4834)({{Vdc:2}}) = {{Vr_rms:2}}\\text{ V}$",
+              "answers": [
+                {
+                  "label": "I_rms",
+                  "value": "Irms_mA",
+                  "unit": "mA",
+                  "dp": 1
+                },
+                {
+                  "label": "V_r(rms)",
+                  "value": "Vr_rms",
+                  "unit": "V",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the rectification efficiency $\\eta$ (%) and the required diode PIV (V).",
+              "hint": "$\\eta = (8/\\pi^2)\\,[R_L/(R_L + r_d)] \\times 100\\%$ and center-tap $\\text{PIV} = 2V_{sm}$.",
+              "work": "$\\eta = 81.06\\% \\times {{RL}}/({{RL}}+{{rd}}) = {{eta_pct:2}}\\%$; $\\text{PIV} = 2({{Vsm:2}}) = {{PIV:2}}\\text{ V}$",
+              "answers": [
+                {
+                  "label": "eta",
+                  "value": "eta_pct",
+                  "unit": "%",
+                  "dp": 2
+                },
+                {
+                  "label": "PIV",
+                  "value": "PIV",
+                  "unit": "V",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SDR1P4",
+          "type": "numeric",
+          "vars": {
+            "Vm": {
+              "min": 12,
+              "max": 28,
+              "step": 2
+            },
+            "C_uF": {
+              "pick": [
+                470,
+                680,
+                1000,
+                1500,
+                2200
+              ]
+            },
+            "Idc_mA": {
+              "min": 80,
+              "max": 240,
+              "step": 20
+            },
+            "VZ_test": {
+              "pick": [
+                5.1,
+                6.2,
+                6.8,
+                9.1,
+                12.0
+              ]
+            },
+            "IZ_test": {
+              "pick": [
+                30,
+                40,
+                50
+              ]
+            },
+            "rz": {
+              "pick": [
+                2,
+                3,
+                4,
+                5
+              ]
+            },
+            "Itot": {
+              "min": 120,
+              "max": 200,
+              "step": 10
+            },
+            "IL_FL": {
+              "min": 90,
+              "max": 150,
+              "step": 10
+            },
+            "IL_LL": {
+              "pick": [
+                10,
+                15,
+                20
+              ]
+            }
+          },
+          "calc": {
+            "fr": "120",
+            "Vr_pp": "(Idc_mA / 1000) / (fr * C_uF * 1e-6)",
+            "Vdc": "Vm - Vr_pp / 2",
+            "Vr_rms": "Vr_pp / (2 * sqrt(3))",
+            "ripple_pct": "(Vr_rms / Vdc) * 100",
+            "IZ_FL": "Itot - IL_FL",
+            "IZ_LL": "Itot - IL_LL",
+            "VL_FL": "VZ_test + ((IZ_FL - IZ_test) / 1000) * rz",
+            "VL_LL": "VZ_test + ((IZ_LL - IZ_test) / 1000) * rz",
+            "VR_pct": "((VL_LL - VL_FL) / VL_FL) * 100",
+            "PZ_max_mW": "VL_LL * IZ_LL"
+          },
+          "ensure": [
+            "Vr_pp >= 0.3",
+            "Vr_pp <= 3.5",
+            "ripple_pct <= 10",
+            "IZ_FL >= 15",
+            "IZ_LL >= IZ_test + 20",
+            "VL_LL > VL_FL"
+          ],
+          "stem": "(a) A $60\\text{ Hz}$ full-wave bridge rectifier delivers peak voltage $V_m = {{Vm:1}}\\text{ V}$ into a $C = {{C_uF}}\\ \\mu\\text{F}$ shunt filter capacitor supplying steady load current $I_{\\text{dc}} = {{Idc_mA}}\\text{ mA}$. (b) Separately, a Zener shunt regulator uses a diode rated $V_Z = {{VZ_test:1}}\\text{ V}$ at $I_{Z,\\text{test}} = {{IZ_test}}\\text{ mA}$ with dynamic resistance $r_z = {{rz}}\\,\\Omega$, fed by a constant total current $I_{\\text{tot}} = I_Z + I_L = {{Itot}}\\text{ mA}$ as the load varies from light load $I_{L,\\text{LL}} = {{IL_LL}}\\text{ mA}$ to full load $I_{L,\\text{FL}} = {{IL_FL}}\\text{ mA}$.",
+          "parts": [
+            {
+              "ask": "For filter (a), find peak-to-peak ripple $V_{r(\\text{pp})}$ (V), DC output $V_{\\text{dc}}$ (V), and percent ripple (%).",
+              "hint": "Full-wave $f_r = 120\\text{ Hz}$; $V_{r(\\text{pp})} = I_{\\text{dc}}/(f_r C)$, $V_{\\text{dc}} = V_m - V_{r(\\text{pp})}/2$, $V_{r(\\text{rms})} = V_{r(\\text{pp})}/(2\\sqrt{3})$.",
+              "work": "$V_{r(\\text{pp})} = ({{Idc_mA}}\\times 10^{-3})/(120 \\times {{C_uF}}\\times 10^{-6}) = {{Vr_pp:3}}\\text{ V}$, $V_{\\text{dc}} = {{Vm:1}} - {{Vr_pp:3}}/2 = {{Vdc:3}}\\text{ V}$, $V_{r(\\text{rms})} = {{Vr_rms:3}}\\text{ V}$, ripple $= {{ripple_pct:2}}\\%$",
+              "answers": [
+                {
+                  "label": "V_r(pp)",
+                  "value": "Vr_pp",
+                  "unit": "V",
+                  "dp": 3
+                },
+                {
+                  "label": "V_dc",
+                  "value": "Vdc",
+                  "unit": "V",
+                  "dp": 3
+                },
+                {
+                  "label": "Ripple",
+                  "value": "ripple_pct",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "For Zener regulator (b), find the load voltage at full load $V_{L,\\text{FL}}$ and at light load $V_{L,\\text{LL}}$ (in V).",
+              "hint": "$I_Z = I_{\\text{tot}} - I_L$ and $V_L = V_{Z,\\text{test}} + (I_Z - I_{Z,\\text{test}})r_z$.",
+              "work": "At full load, $I_Z = {{IZ_FL}}\\text{ mA}$, $V_{L,\\text{FL}} = {{VZ_test:1}} + ({{IZ_FL}}-{{IZ_test}})(10^{-3})({{rz}}) = {{VL_FL:2}}\\text{ V}$. At light load, $I_Z = {{IZ_LL}}\\text{ mA}$, $V_{L,\\text{LL}} = {{VL_LL:2}}\\text{ V}$.",
+              "answers": [
+                {
+                  "label": "V_L,FL",
+                  "value": "VL_FL",
+                  "unit": "V",
+                  "dp": 2
+                },
+                {
+                  "label": "V_L,LL",
+                  "value": "VL_LL",
+                  "unit": "V",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "For Zener regulator (b), find the standard percentage voltage regulation $\\%VR$ (using $V_{L,\\text{FL}}$ base) and maximum Zener power $P_{Z,\\max}$ (mW).",
+              "hint": "$\\%VR = [(V_{L,\\text{LL}} - V_{L,\\text{FL}})/V_{L,\\text{FL}}] \\times 100\\%$ and $P_{Z,\\max} = V_{L,\\text{LL}} I_{Z,\\max}$ at light load.",
+              "work": "$\\%VR = [({{VL_LL:2}} - {{VL_FL:2}})/{{VL_FL:2}}] \\times 100\\% = {{VR_pct:2}}\\%$; $P_{Z,\\max} = ({{VL_LL:2}})({{IZ_LL}}) = {{PZ_max_mW:1}}\\text{ mW}$",
+              "answers": [
+                {
+                  "label": "%VR",
+                  "value": "VR_pct",
+                  "unit": "%",
+                  "dp": 2
+                },
+                {
+                  "label": "P_Z,max",
+                  "value": "PZ_max_mW",
+                  "unit": "mW",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SDR1P5",
+          "type": "numeric",
+          "vars": {
+            "IE_mA": {
+              "min": 2.0,
+              "max": 6.0,
+              "step": 0.5
+            },
+            "alpha_tgt": {
+              "pick": [
+                0.96,
+                0.975,
+                0.98,
+                0.985,
+                0.99,
+                0.992
+              ]
+            },
+            "ICBO_mA": {
+              "pick": [
+                0.005,
+                0.01,
+                0.015,
+                0.02
+              ]
+            },
+            "IB_uA": {
+              "min": 20,
+              "max": 60,
+              "step": 5
+            },
+            "VCC": {
+              "pick": [
+                12,
+                18,
+                24
+              ]
+            },
+            "RC": {
+              "pick": [
+                80,
+                100,
+                120,
+                150,
+                200,
+                240
+              ]
+            },
+            "Vin": {
+              "pick": [
+                3.3,
+                5.0
+              ]
+            },
+            "beta_min": {
+              "pick": [
+                40,
+                50,
+                60,
+                80
+              ]
+            }
+          },
+          "calc": {
+            "IC_cb_mA": "alpha_tgt * IE_mA + ICBO_mA",
+            "alpha": "(IC_cb_mA - ICBO_mA) / IE_mA",
+            "beta": "alpha / (1 - alpha)",
+            "ICEO_mA": "(beta + 1) * ICBO_mA",
+            "IC_ce_mA": "beta * (IB_uA / 1000) + ICEO_mA",
+            "IC_sat_mA": "((VCC - 0.2) / RC) * 1000",
+            "IB_des_mA": "2 * (IC_sat_mA / beta_min)",
+            "RB_max": "(Vin - 0.7) / (IB_des_mA / 1000)",
+            "Psat_mW": "0.2 * IC_sat_mA"
+          },
+          "ensure": [
+            "IC_sat_mA >= 50",
+            "IC_sat_mA <= 350",
+            "RB_max >= 150",
+            "RB_max <= 3000"
+          ],
+          "stem": "(a) In a common-base test, a BJT measures $I_C = {{IC_cb_mA:4}}\\text{ mA}$ and $I_E = {{IE_mA:2}}\\text{ mA}$ with reverse leakage $I_{CBO} = {{ICBO_mA:3}}\\text{ mA}$. It is then wired in common-emitter mode with $I_B = {{IB_uA}}\\ \\mu\\text{A}$. (b) Separately, an NPN switch ($\\beta_{\\min} = {{beta_min}}$, $V_{BE(\\text{sat})} = 0.7\\text{ V}$, $V_{CE(\\text{sat})} = 0.2\\text{ V}$) drives a $V_{CC} = {{VCC}}\\text{ V}$, $R_C = {{RC}}\\,\\Omega$ relay coil from a $V_{\\text{in}} = {{Vin:1}}\\text{ V}$ logic output with an overdrive factor of $2$.",
+          "parts": [
+            {
+              "ask": "For test (a), find $\\alpha$, $\\beta$, and open-base leakage current $I_{CEO}$ (mA).",
+              "hint": "$\\alpha = (I_C - I_{CBO})/I_E$, $\\beta = \\alpha/(1-\\alpha)$, $I_{CEO} = (\\beta + 1)I_{CBO}$.",
+              "work": "$\\alpha = ({{IC_cb_mA:4}} - {{ICBO_mA:3}})/{{IE_mA:2}} = {{alpha:4}}$, $\\beta = {{alpha:4}}/(1-{{alpha:4}}) = {{beta:1}}$, $I_{CEO} = ({{beta:1}}+1)({{ICBO_mA:3}}) = {{ICEO_mA:2}}\\text{ mA}$",
+              "answers": [
+                {
+                  "label": "alpha",
+                  "value": "alpha",
+                  "unit": "",
+                  "dp": 4
+                },
+                {
+                  "label": "beta",
+                  "value": "beta",
+                  "unit": "",
+                  "dp": 1
+                },
+                {
+                  "label": "I_CEO",
+                  "value": "ICEO_mA",
+                  "unit": "mA",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "For test (a) in common-emitter mode with $I_B = {{IB_uA}}\\ \\mu\\text{A}$, find the collector current $I_C$ (mA).",
+              "hint": "$I_C = \\beta I_B + I_{CEO}$.",
+              "work": "$I_C = ({{beta:1}})({{IB_uA}} \\times 10^{-3}) + {{ICEO_mA:2}} = {{IC_ce_mA:2}}\\text{ mA}$",
+              "answers": [
+                {
+                  "label": "I_C",
+                  "value": "IC_ce_mA",
+                  "unit": "mA",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "For relay switch (b), find $I_{C(\\text{sat})}$ (mA), maximum base resistor $R_{B,\\max}$ ($\\Omega$), and saturation collector-emitter power $P_{\\text{sat}}$ (mW).",
+              "hint": "$I_{C(\\text{sat})} = (V_{CC}-0.2)/R_C$, $I_{B(\\text{des})} = 2\\,I_{C(\\text{sat})}/\\beta_{\\min}$, $R_{B,\\max} = (V_{\\text{in}} - 0.7)/I_{B(\\text{des})}$, $P_{\\text{sat}} = 0.2\\,I_{C(\\text{sat})}$.",
+              "work": "$I_{C(\\text{sat})} = ({{VCC}}-0.2)/{{RC}} = {{IC_sat_mA:2}}\\text{ mA}$, $I_{B(\\text{des})} = {{IB_des_mA:3}}\\text{ mA}$, $R_{B,\\max} = ({{Vin:1}}-0.7)/({{IB_des_mA:3}}\\times 10^{-3}) = {{RB_max:1}}\\,\\Omega$, $P_{\\text{sat}} = 0.2({{IC_sat_mA:2}}) = {{Psat_mW:1}}\\text{ mW}$",
+              "answers": [
+                {
+                  "label": "I_C(sat)",
+                  "value": "IC_sat_mA",
+                  "unit": "mA",
+                  "dp": 2
+                },
+                {
+                  "label": "R_B,max",
+                  "value": "RB_max",
+                  "unit": "ohm",
+                  "dp": 1
+                },
+                {
+                  "label": "P_sat",
+                  "value": "Psat_mW",
+                  "unit": "mW",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SDR1P6",
+          "type": "numeric",
+          "vars": {
+            "VCC": {
+              "pick": [
+                20,
+                24,
+                28,
+                30,
+                36
+              ]
+            },
+            "RB_M": {
+              "pick": [
+                1.0,
+                1.5,
+                2.0,
+                2.5,
+                3.0
+              ]
+            },
+            "RC_k": {
+              "pick": [
+                6,
+                8,
+                10,
+                12
+              ]
+            },
+            "RE_k": {
+              "pick": [
+                4,
+                6,
+                8,
+                10
+              ]
+            },
+            "RL_k": {
+              "pick": [
+                10,
+                15,
+                20,
+                30
+              ]
+            },
+            "beta": {
+              "pick": [
+                80,
+                100,
+                120,
+                150
+              ]
+            }
+          },
+          "calc": {
+            "RB_k": "RB_M * 1000",
+            "IB_uA": "(VCC / (RB_k + beta * RE_k)) * 1000",
+            "IC_mA": "beta * IB_uA / 1000",
+            "VCE": "VCC - IC_mA * (RC_k + RE_k)",
+            "re_p": "25 / IC_mA",
+            "rL_k": "(RC_k * RL_k) / (RC_k + RL_k)",
+            "rin_byp_k": "(RB_k * (beta * re_p / 1000)) / (RB_k + (beta * re_p / 1000))",
+            "Av_byp": "(rL_k * 1000) / re_p",
+            "Gp_dB": "10 * log(beta * Av_byp)",
+            "Av_unbyp": "(rL_k * 1000) / (re_p + RE_k * 1000)",
+            "S": "(beta + 1) / (1 + beta * (RE_k / (RE_k + RB_k)))"
+          },
+          "ensure": [
+            "VCE >= 4",
+            "IC_mA >= 0.4",
+            "IC_mA <= 2.5",
+            "Av_byp >= 80",
+            "Av_byp <= 600"
+          ],
+          "stem": "An emitter-feedback common-emitter amplifier has $V_{CC} = {{VCC}}\\text{ V}$, $R_B = {{RB_M:1}}\\text{ M}\\Omega$, $R_C = {{RC_k}}\\text{ k}\\Omega$, $R_E = {{RE_k}}\\text{ k}\\Omega$, AC-coupled load $R_L = {{RL_k}}\\text{ k}\\Omega$, and $\\beta = {{beta}}$. Use the first-order DC approximation ($V_{BE} \\approx 0\\text{ V}$, $I_E \\approx I_C$, $V_T = 25\\text{ mV}$, $A_i \\approx \\beta$).",
+          "parts": [
+            {
+              "ask": "Find DC base current $I_B$ ($\\mu\\text{A}$), collector current $I_C$ (mA), and emitter dynamic resistance $r'_e$ ($\\Omega$).",
+              "hint": "$I_B = V_{CC}/(R_B + \\beta R_E)$, $I_C = \\beta I_B$, $r'_e = 25\\text{ mV}/I_C$.",
+              "work": "$I_B = {{VCC}}/({{RB_k}} + {{beta}}\\times{{RE_k}}) = {{IB_uA:2}}\\ \\mu\\text{A}$, $I_C = {{IC_mA:3}}\\text{ mA}$, $r'_e = 25/{{IC_mA:3}} = {{re_p:2}}\\,\\Omega$",
+              "answers": [
+                {
+                  "label": "I_B",
+                  "value": "IB_uA",
+                  "unit": "uA",
+                  "dp": 2
+                },
+                {
+                  "label": "I_C",
+                  "value": "IC_mA",
+                  "unit": "mA",
+                  "dp": 3
+                },
+                {
+                  "label": "r'_e",
+                  "value": "re_p",
+                  "unit": "ohm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "With emitter bypass capacitor $C_E$ connected, find AC input resistance $r_{\\text{in}}$ (k$\\Omega$), voltage gain $|A_v|$, and power gain $G_p$ (dB).",
+              "hint": "$r_L = R_C \\parallel R_L$, $r_{\\text{in}} = R_B \\parallel (\\beta r'_e)$, $|A_v| = r_L / r'_e$, $G_p = 10\\log_{10}(\\beta |A_v|)$.",
+              "work": "$r_L = {{rL_k:3}}\\text{ k}\\Omega$, $r_{\\text{in}} = {{rin_byp_k:2}}\\text{ k}\\Omega$, $|A_v| = {{Av_byp:1}}$, $G_p = 10\\log_{10}({{beta}} \\times {{Av_byp:1}}) = {{Gp_dB:2}}\\text{ dB}$",
+              "answers": [
+                {
+                  "label": "r_in",
+                  "value": "rin_byp_k",
+                  "unit": "kohm",
+                  "dp": 2
+                },
+                {
+                  "label": "|A_v|",
+                  "value": "Av_byp",
+                  "unit": "",
+                  "dp": 1
+                },
+                {
+                  "label": "G_p",
+                  "value": "Gp_dB",
+                  "unit": "dB",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Without $C_E$, find the unbypassed voltage gain $|A_v|$, and find the DC thermal stability factor $S$.",
+              "hint": "$|A_v| = r_L / (r'_e + R_E)$ and $S = (\\beta + 1)/[1 + \\beta R_E/(R_E + R_B)]$.",
+              "work": "$|A_v| = {{rL_k:3}}\\,\\text{k}\\Omega / ({{re_p:2}}\\,\\Omega + {{RE_k}}\\,\\text{k}\\Omega) = {{Av_unbyp:3}}$; $S = ({{beta}}+1)/[1 + {{beta}}({{RE_k}}/({{RE_k}}+{{RB_k}}))] = {{S:2}}$",
+              "answers": [
+                {
+                  "label": "|A_v| (unbypassed)",
+                  "value": "Av_unbyp",
+                  "unit": "",
+                  "dp": 3
+                },
+                {
+                  "label": "S",
+                  "value": "S",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SDR1P7",
+          "type": "numeric",
+          "vars": {
+            "VDD1": {
+              "pick": [
+                12,
+                15,
+                18,
+                20
+              ]
+            },
+            "RD1_k": {
+              "pick": [
+                1.0,
+                1.2,
+                1.5,
+                1.8,
+                2.0
+              ]
+            },
+            "RS1": {
+              "pick": [
+                300,
+                400,
+                500,
+                600,
+                750
+              ]
+            },
+            "ID1_mA": {
+              "min": 2.5,
+              "max": 6.0,
+              "step": 0.5
+            },
+            "Vth": {
+              "pick": [
+                1.5,
+                2.0,
+                2.5
+              ]
+            },
+            "Vgs_on": {
+              "pick": [
+                4.5,
+                5.0,
+                5.5
+              ]
+            },
+            "ID_on": {
+              "min": 4.0,
+              "max": 8.0,
+              "step": 1.0
+            },
+            "Vgs": {
+              "pick": [
+                5.5,
+                6.0,
+                6.5
+              ]
+            },
+            "VDD2": {
+              "pick": [
+                15,
+                18,
+                20,
+                24
+              ]
+            },
+            "RD2_k": {
+              "pick": [
+                0.8,
+                1.0,
+                1.2
+              ]
+            }
+          },
+          "calc": {
+            "VS1": "ID1_mA * RS1 / 1000",
+            "VD1": "VDD1 - ID1_mA * RD1_k",
+            "VDS1": "VD1 - VS1",
+            "VGS1": "-VS1",
+            "k": "ID_on / ((Vgs_on - Vth)^2)",
+            "ID2": "k * ((Vgs - Vth)^2)",
+            "VDS2": "VDD2 - ID2 * RD2_k",
+            "VDS_sat": "Vgs - Vth"
+          },
+          "ensure": [
+            "VDS1 >= 2.0",
+            "Vgs_on > Vth + 1.5",
+            "Vgs > Vgs_on",
+            "VDS2 >= VDS_sat + 0.2",
+            "VDS2 <= VDD2 - 2.0"
+          ],
+          "stem": "(a) An n-channel JFET self-bias amplifier has $V_{DD} = {{VDD1}}\\text{ V}$, $R_D = {{RD1_k:1}}\\text{ k}\\Omega$, $R_S = {{RS1}}\\,\\Omega$, and measured drain current $I_D = {{ID1_mA:1}}\\text{ mA}$ ($V_G = 0\\text{ V}$). (b) Separately, an n-channel E-MOSFET has $V_{GS(\\text{th})} = {{Vth:1}}\\text{ V}$ and $I_{D(\\text{on})} = {{ID_on:1}}\\text{ mA}$ at $V_{GS(\\text{on})} = {{Vgs_on:1}}\\text{ V}$, biased at $V_{GS} = {{Vgs:1}}\\text{ V}$ with $V_{DD} = {{VDD2}}\\text{ V}$, $R_D = {{RD2_k:1}}\\text{ k}\\Omega$, and $R_S = 0\\,\\Omega$.",
+          "parts": [
+            {
+              "ask": "For JFET (a), find $V_S$, $V_{DS}$, and $V_{GS}$ (in V).",
+              "hint": "$V_S = I_D R_S$, $V_D = V_{DD} - I_D R_D$, $V_{DS} = V_D - V_S$, and $V_{GS} = -V_S$.",
+              "work": "$V_S = ({{ID1_mA:1}}\\text{ mA})({{RS1}}\\,\\Omega) = {{VS1:2}}\\text{ V}$, $V_D = {{VD1:2}}\\text{ V}$, $V_{DS} = {{VDS1:2}}\\text{ V}$, $V_{GS} = {{VGS1:2}}\\text{ V}$",
+              "answers": [
+                {
+                  "label": "V_S",
+                  "value": "VS1",
+                  "unit": "V",
+                  "dp": 2
+                },
+                {
+                  "label": "V_DS",
+                  "value": "VDS1",
+                  "unit": "V",
+                  "dp": 2
+                },
+                {
+                  "label": "V_GS",
+                  "value": "VGS1",
+                  "unit": "V",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "For E-MOSFET (b), find the conduction parameter $k$ ($\\text{mA/V}^2$) and drain current $I_D$ (mA).",
+              "hint": "$k = I_{D(\\text{on})}/(V_{GS(\\text{on})} - V_{GS(\\text{th})})^2$ and $I_D = k(V_{GS} - V_{GS(\\text{th})})^2$.",
+              "work": "$k = {{ID_on:1}}/({{Vgs_on:1}} - {{Vth:1}})^2 = {{k:4}}\\text{ mA/V}^2$; $I_D = ({{k:4}})({{Vgs:1}} - {{Vth:1}})^2 = {{ID2:2}}\\text{ mA}$",
+              "answers": [
+                {
+                  "label": "k",
+                  "value": "k",
+                  "unit": "mA/V^2",
+                  "dp": 4
+                },
+                {
+                  "label": "I_D",
+                  "value": "ID2",
+                  "unit": "mA",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "For E-MOSFET (b), find $V_{DS}$ and the saturation boundary $V_{DS(\\text{sat})} = V_{GS} - V_{GS(\\text{th})}$ (in V).",
+              "hint": "$V_{DS} = V_{DD} - I_D R_D$; saturation holds if $V_{DS} \\ge V_{DS(\\text{sat})}$.",
+              "work": "$V_{DS} = {{VDD2}} - ({{ID2:2}})({{RD2_k:1}}) = {{VDS2:2}}\\text{ V}$; $V_{DS(\\text{sat})} = {{Vgs:1}} - {{Vth:1}} = {{VDS_sat:2}}\\text{ V}$",
+              "answers": [
+                {
+                  "label": "V_DS",
+                  "value": "VDS2",
+                  "unit": "V",
+                  "dp": 2
+                },
+                {
+                  "label": "V_DS(sat)",
+                  "value": "VDS_sat",
+                  "unit": "V",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "SDR1T1",
+          "type": "recall",
+          "ask": "Intrinsic vs. extrinsic semiconductor (n-type and p-type)",
+          "reveal": "Pure (intrinsic) silicon ($E_g \\approx 1.1\\text{ eV}$) has equal free electrons and holes ($n_i = p_i$) and a negative temperature coefficient of resistance. Pentavalent donors (P, As, Sb) create n-type silicon (electron majority); trivalent acceptors (B, Al, Ga, In) create p-type silicon (hole majority), and both remain electrically neutral overall."
+        },
+        {
+          "id": "SDR1T2",
+          "type": "recall",
+          "ask": "Depletion region and barrier potential ($V_B$)",
+          "reveal": "Carrier diffusion and recombination across a p-n junction leave behind immobile positive donor ions on the n-side and negative acceptor ions on the p-side, forming a carrier-free depletion region whose internal electric field settles at $V_B \\approx 0.7\\text{ V}$ (Si) or $0.3\\text{ V}$ (Ge) at $25\\,^\\circ\\text{C}$."
+        },
+        {
+          "id": "SDR1T3",
+          "type": "recall",
+          "ask": "Static (DC) resistance vs. dynamic (AC) resistance of a diode",
+          "reveal": "Static DC resistance is the ratio $R_D = V_D / I_D$ at a single operating point, whereas small-signal dynamic AC resistance is the local slope $r_{\\text{ac}} = dV_D/dI_D = \\eta V_T/I_D + r_B$, which is typically much smaller than $R_D$."
+        },
+        {
+          "id": "SDR1T4",
+          "type": "recall",
+          "ask": "Clipper (limiter) vs. clamper (DC restorer)",
+          "reveal": "A clipper uses diodes and resistors (no capacitor) to slice off waveform peaks above or below a threshold, reducing the peak-to-peak swing. A clamper adds a series capacitor ($R_L C \\gg T$) to preserve the full peak-to-peak swing while shifting the DC baseline vertically."
+        },
+        {
+          "id": "SDR1T5",
+          "type": "recall",
+          "ask": "Zener diode and its two reverse breakdown mechanisms",
+          "reveal": "A heavily doped diode built to operate safely in reverse breakdown at a sharp Zener voltage $V_Z$ for voltage regulation and clamping: below about $5\\text{ V}$ it relies on Zener quantum tunneling, and above about $6\\text{ V}$ it relies on avalanche multiplication."
+        },
+        {
+          "id": "SDR1T6",
+          "type": "recall",
+          "ask": "LED vs. photodiode",
+          "reveal": "An LED is a forward-biased direct-bandgap diode ($1.8\\text{–}3.6\\text{ V}$) that emits photons during carrier recombination and requires a series current-limiting resistor. A photodiode operates in reverse (or zero) bias so incident photons create electron-hole pairs in the depletion region, generating photocurrent proportional to light irradiance."
+        },
+        {
+          "id": "SDR1T7",
+          "type": "recall",
+          "ask": "Schottky, varactor (varicap), and tunnel (Esaki) diodes",
+          "reveal": "A Schottky diode is a metal-to-n-type junction with low forward drop ($0.2\\text{–}0.4\\text{ V}$) and fast majority-carrier switching; a varactor acts as a reverse-biased voltage-controlled capacitor for RF tuning; a tunnel diode uses ultra-heavy doping to create a negative-resistance region for microwave oscillators."
+        },
+        {
+          "id": "SDR1T8",
+          "type": "recall",
+          "ask": "Peak Inverse Voltage (PIV) of a rectifier diode",
+          "reveal": "The maximum reverse-bias voltage a blocking diode must withstand without breaking down during the non-conducting half-cycle ($V_{sm}$ for resistive half-wave and bridge, $2V_{sm}$ for center-tap full-wave and capacitor-filtered half-wave)."
+        },
+        {
+          "id": "SDR1T9",
+          "type": "recall",
+          "ask": "Four operating regions of a Bipolar Junction Transistor (BJT)",
+          "reveal": "Cutoff (BE reverse, CB reverse: open switch), Active (BE forward, CB reverse: linear amplifier, $I_C = \\beta I_B$), Saturation (BE forward, CB forward: closed switch, $V_{CE(\\text{sat})} \\approx 0.2\\text{ V}$), and Reverse-active (BE reverse, CB forward: low $\\beta_R$)."
+        },
+        {
+          "id": "SDR1T10",
+          "type": "recall",
+          "ask": "Common-Base (CB), Common-Emitter (CE), and Common-Collector (CC) BJT configurations",
+          "reveal": "CB has low input impedance, unity current gain, high voltage gain, and no inversion; CE has moderate input impedance, high voltage and current gain, and $180^\\circ$ phase inversion; CC (emitter follower) has high input impedance, low output impedance, and $A_v \\approx 1$ for buffering."
+        },
+        {
+          "id": "SDR1T11",
+          "type": "recall",
+          "ask": "Thermal runaway and thermal stability factor ($S$)",
+          "reveal": "Thermal runaway is a self-reinforcing rise in junction temperature and collector current $I_C$ that can destroy a BJT. The stability factor $S = \\partial I_C / \\partial I_{CBO}$ measures bias sensitivity, ranging from $1$ (ideal) to $\\beta + 1$ (unstabilized fixed bias)."
+        },
+        {
+          "id": "SDR1T12",
+          "type": "recall",
+          "ask": "JFET vs. D-MOSFET vs. E-MOSFET",
+          "reveal": "All three are unipolar, voltage-controlled transistors with $I_G \\approx 0$. A JFET conducts strictly in depletion mode via a reverse-biased p-n gate; a D-MOSFET has an insulated $\\text{SiO}_2$ gate and a built-in channel usable in both depletion and enhancement modes; an E-MOSFET has no channel at $V_{GS} = 0\\text{ V}$ and conducts only when $V_{GS} > V_{GS(\\text{th})}$."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "SDR1C1",
+          "type": "recall",
+          "ask": "How does raising junction temperature affect a silicon diode's barrier potential $V_B$ and reverse saturation current $I_S$?",
+          "reveal": "At constant forward current, $V_B$ drops by about $2\\text{ mV}/^\\circ\\text{C}$, while reverse saturation current $I_S$ approximately doubles for every $10\\,^\\circ\\text{C}$ temperature rise."
+        },
+        {
+          "id": "SDR1C2",
+          "type": "recall",
+          "ask": "Why does adding a shunt filter capacitor double the diode PIV in a half-wave rectifier, while bridge rectifier PIV stays at $V_{sm}$?",
+          "reveal": "In a capacitor-filtered half-wave rectifier, the capacitor holds the cathode near $+V_{sm}$ while the transformer secondary swings to $-V_{sm}$ on the negative peak, placing $2V_{sm}$ across the single diode. In a bridge rectifier, the conducting diode pair clamps the blocking diodes to at most $V_{sm}$."
+        },
+        {
+          "id": "SDR1C3",
+          "type": "recall",
+          "ask": "Under what combination of input voltage and load current does a Zener shunt regulator dissipate its maximum power?",
+          "reveal": "At maximum input voltage $V_{\\text{in,max}}$ and minimum (or zero, no-load) load current $I_{L,\\min}$, because both conditions maximize $I_Z = (V_{\\text{in}} - V_Z)/R_S - I_L$ and force the Zener to absorb all of the series current."
+        },
+        {
+          "id": "SDR1C4",
+          "type": "recall",
+          "ask": "Why can two discrete p-n junction diodes connected back-to-back not function as a BJT?",
+          "reveal": "Transistor action requires an ultra-thin, lightly doped shared base layer so $98\\text{–}99.5\\%$ of carriers injected by the emitter diffuse across to the reverse-biased collector junction before recombining. In two discrete diodes, carriers recombine in the thick bulk and wire connection."
+        },
+        {
+          "id": "SDR1C5",
+          "type": "recall",
+          "ask": "Why must a flyback (freewheeling) diode be wired in reverse-parallel across a relay coil driven by a BJT switch?",
+          "reveal": "When the BJT switches off, the collapsing magnetic field in the coil generates a high-voltage spike ($v = L\\,di/dt$) that can punch through the collector-emitter junction; the flyback diode provides a safe circulating path to clamp that spike."
+        },
+        {
+          "id": "SDR1C6",
+          "type": "recall",
+          "ask": "Why does $I_C = \\beta I_B$ fail once a BJT enters saturation?",
+          "reveal": "In saturation, both junctions are forward-biased and $V_{CE}$ hits its floor $V_{CE(\\text{sat})} \\approx 0.2\\text{ V}$, so collector current is capped by the external supply and load resistor at $I_{C(\\text{sat})} = (V_{CC} - 0.2)/R_C$ regardless of extra base current."
+        },
+        {
+          "id": "SDR1C7",
+          "type": "recall",
+          "ask": "If the emitter bypass capacitor $C_E$ in a common-emitter amplifier opens up, what happens to the DC Q-point, AC voltage gain $|A_v|$, and AC input resistance $r_{\\text{in}}$?",
+          "reveal": "The DC Q-point does not change (capacitors are already open to DC), AC voltage gain $|A_v|$ drops sharply from $r_L/r'_e$ to $r_L/(r'_e + R_E)$, and AC input resistance $r_{\\text{in}}$ increases sharply from $R_B \\parallel (\\beta r'_e)$ to $R_B \\parallel [\\beta(r'_e + R_E)]$."
+        },
+        {
+          "id": "SDR1C8",
+          "type": "recall",
+          "ask": "What is the key difference between the 'saturation' region of a BJT and the 'saturation' region of a JFET or MOSFET?",
+          "reveal": "In a BJT, saturation is the low-$V_{CE}$ closed-switch ON state ($V_{CE} \\approx 0.2\\text{ V}$). In a FET, saturation (pinch-off) is the high-$V_{DS}$ constant-current plateau used for linear amplification, whereas the low-$V_{DS}$ switch-ON state is called the ohmic (triode/linear) region."
+        },
+        {
+          "id": "SDR1C9",
+          "type": "recall",
+          "ask": "Why can power MOSFETs be paralleled directly for higher current without severe thermal runaway, unlike BJTs?",
+          "reveal": "Power MOSFETs have a positive temperature coefficient of on-resistance $R_{DS(\\text{on})}$, so a hotter MOSFET increases its resistance and automatically sheds current to cooler parallel devices."
+        }
+      ]
+    }
+  ]
+}

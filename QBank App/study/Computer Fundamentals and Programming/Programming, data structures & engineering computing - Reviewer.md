@@ -3,6 +3,7 @@ type: reviewer
 area: "Mathematics, Engineering Economics and Basic Engineering Sciences"
 subject: Computer Fundamentals and Programming
 topic: "Programming, data structures & engineering computing"
+drill: cfp-programming-data-structures-and
 board-subject: MESL
 tags:
   - computer-fundamentals-and-programming

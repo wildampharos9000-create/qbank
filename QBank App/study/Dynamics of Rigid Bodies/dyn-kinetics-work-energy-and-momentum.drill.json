@@ -1,0 +1,821 @@
+{
+  "id": "dyn-kinetics-work-energy-and-momentum",
+  "title": "Kinetics, work-energy & momentum",
+  "lesson": "Kinetics, work-energy & momentum",
+  "subject": "Dynamics of Rigid Bodies",
+  "reviewer": "Kinetics, work-energy & momentum - Reviewer",
+  "solvingGuide": "## Spot it\n- Acceleration, cable tension, distance in the n-th second, or movable pulley: Force & Acceleration ($\\sum \\mathbf{F} = m\\mathbf{a}$ or D'Alembert REF).\n- Vertical loop tension, centrifugal force, banked highway curve, or rotating slotted arm: curvilinear $n$-$t$ or cylindrical ($r$-$\\theta$-$z$) kinetics.\n- Speed after a displacement, flywheel energy, winch power/efficiency, or spring-friction track (no time): Work & Energy ($T_1 + \\sum U_{1\\to 2} = T_2$).\n- Collisions, restitution $e$, 2D oblique impact, fluid jets on vanes, or central-force orbits: Impulse & Momentum.\n\n## 3-Minute Steps\n1. Convert units first: $\\text{km/h} \\div 3.6 \\to \\text{m/s}$, $\\text{mph} \\times (88/60) \\to \\text{ft/s}$, $\\text{rpm} \\times (2\\pi/60) \\to \\text{rad/s}$, and $m = W/32.2$ in English units.\n2. Match the method to the givens: $\\sum \\mathbf{F} = m\\mathbf{a}$ for instantaneous forces/accelerations, $T_1 + V_1 + U^{\\text{nc}} = T_2 + V_2$ for position-speed paths, and impulse-momentum for time/impact.\n3. For movable pulleys, differentiate the constant cord length twice to link accelerations (or once for speed ratios in system work-energy).\n4. For curved-track normal force $N$, solve energy conservation for $v_2^2$ first, then plug into $\\sum F_n = m v_2^2 / \\rho$.\n5. For 2D smooth oblique impact, freeze both $t$-components and solve 1D momentum + restitution strictly along the $n$-axis.\n\n## Traps\n- Never double-count inertia by placing $\\mathbf{F}_{\\text{REF}}$ on the FBD and still writing $= ma$ on the right.\n- Never use weight in $\\text{lb}_f$ directly as mass $m$; divide by $g = 32.2\\ \\text{ft/s}^2$.\n- Remember $\\mathbf{F}_{\\text{REF}}$ opposes acceleration, not velocity (during braking, it points forward).\n- Never multiply $P_{\\text{out}}$ by $\\eta$ to get input power ($P_{\\text{in}} = P_{\\text{out}}/\\eta > P_{\\text{out}}$).\n- Never conserve kinetic energy across an inelastic collision ($e < 1$), and apply $e$ only to normal ($n$) velocity components.\n- For a single moving vane, use $v_{\\text{rel}} = v_j - u$ in both $\\dot{m}_{\\text{rel}} = \\rho A v_{\\text{rel}}$ and the velocity change.\n\n## Sanity check\n- Upward elevator acceleration makes cable tension strictly greater than total weight; downward acceleration makes it smaller.\n- For a rough banked curve at impending outward skid, $\\tan(\\theta + \\phi)$ must exceed $\\tan\\theta$.\n- After any isolated collision, total linear momentum is unchanged and $T_2 \\le T_1$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "KWMF1",
+          "type": "recall",
+          "ask": "Newton's Second Law in rectangular coordinates, D'Alembert's Reversed Effective Force (REF), and system mass-center motion",
+          "reveal": "$$\\sum F_x = m a_x, \\qquad \\sum F_y = m a_y, \\qquad \\sum F_z = m a_z, \\qquad F_{\\text{REF}} = ma = \\frac{W}{g}a, \\qquad \\sum \\mathbf{F}_{\\text{ext}} = m_{\\text{tot}} \\mathbf{a}_G$$ with $g = 9.81\\ \\text{m/s}^2$ (SI) or $32.2\\ \\text{ft/s}^2$ (English), and $\\mathbf{F}_{\\text{REF}}$ directed opposite to $\\mathbf{a}$."
+        },
+        {
+          "id": "KWMF2",
+          "type": "recall",
+          "ask": "Normal-tangential ($n$-$t$-$b$) equations of motion and vertical circular loop top/bottom tensions and minimum crest speed",
+          "reveal": "$$\\sum F_t = m\\dot{v}, \\qquad \\sum F_n = \\frac{mv^2}{\\rho}, \\qquad \\sum F_b = 0$$ Vertical loop of radius $R$: $$T_{\\text{top}} = \\frac{mv^2}{R} - W, \\qquad T_{\\text{bot}} = \\frac{mv^2}{R} + W, \\qquad v_{\\min} = \\sqrt{gR}$$"
+        },
+        {
+          "id": "KWMF3",
+          "type": "recall",
+          "ask": "Three governing formulas for flat, ideally banked, and rough banked highway curves at impending outward skid",
+          "reveal": "Flat curve: $$\\mu = \\frac{v^2}{gR}$$ Ideal bank (zero side friction): $$\\tan\\theta = \\frac{v^2}{gR}$$ Rough bank (maximum speed): $$\\tan(\\theta + \\phi) = \\frac{v^2}{gR}, \\qquad \\phi = \\arctan\\mu$$"
+        },
+        {
+          "id": "KWMF4",
+          "type": "recall",
+          "ask": "Cylindrical ($r$-$\\theta$-$z$) equations of motion and normal angle $\\psi$ for a polar guide curve $r = f(\\theta)$",
+          "reveal": "$$\\sum F_r = m(\\ddot{r} - r\\dot{\\theta}^2), \\qquad \\sum F_\\theta = m(r\\ddot{\\theta} + 2\\dot{r}\\dot{\\theta}), \\qquad \\sum F_z = m\\ddot{z}, \\qquad \\tan\\psi = \\frac{r}{dr/d\\theta}$$ with $\\dot{\\theta}$ in $\\text{rad/s}$ and $2\\dot{r}\\dot{\\theta}$ as the Coriolis acceleration."
+        },
+        {
+          "id": "KWMF5",
+          "type": "recall",
+          "ask": "Principle of Work and Energy and closed-form work expressions for constant force, weight, linear spring, and kinetic friction",
+          "reveal": "$$T_1 + \\sum U_{1\\to 2} = T_2, \\qquad T = \\frac{1}{2}mv^2 = \\frac{Wv^2}{2g}$$ Constant force: $U = F_c s\\cos\\theta$; weight: $U_W = -mg\\Delta y$; spring: $U_s = -\\frac{1}{2}k(s_2^2 - s_1^2)$; dry friction: $U_f = -\\mu_k N s$ ($1\\ \\text{ft}\\cdot\\text{lb}_f = 1.35582\\ \\text{J}$)."
+        },
+        {
+          "id": "KWMF6",
+          "type": "recall",
+          "ask": "Rotational kinetic energy, mass moment of inertia, radius of gyration, and parallel-axis theorem",
+          "reveal": "$$T_{\\text{rot}} = \\frac{1}{2}I\\omega^2, \\qquad I = \\int r^2\\,dm = mk^2, \\qquad k = \\sqrt{\\frac{I}{m}}, \\qquad I = I_G + md^2$$ with $\\omega = 2\\pi N_{\\text{rpm}}/60\\ \\text{rad/s}$ and $I$ in $\\text{kg}\\cdot\\text{m}^2$."
+        },
+        {
+          "id": "KWMF7",
+          "type": "recall",
+          "ask": "Centroidal mass moments of inertia $I_G$ for a thin ring, solid disk, hollow cylinder, solid sphere, and slender rod (center and end)",
+          "reveal": "Thin ring: $mR^2$; solid disk/cylinder: $\\frac{1}{2}mR^2$; hollow cylinder: $\\frac{1}{2}m(R^2 + r^2)$; solid sphere: $\\frac{2}{5}mR^2$; thin hollow sphere: $\\frac{2}{3}mR^2$; slender rod: $\\frac{1}{12}mL^2$ (center) and $\\frac{1}{3}mL^2$ (end)."
+        },
+        {
+          "id": "KWMF8",
+          "type": "recall",
+          "ask": "Translational, shaft, hydraulic, and fuel power formulas, mechanical efficiency, and board hp/kWh conversions",
+          "reveal": "$$P = Fv\\cos\\theta = \\tau\\omega = 2\\pi\\tau N_{\\text{rps}}, \\qquad P_w = \\gamma Q H, \\qquad P_f = \\dot{m}_f Q_H, \\qquad \\eta = \\frac{P_{\\text{out}}}{P_{\\text{in}}}$$ Conversions: $1\\ \\text{hp} = 550\\ \\text{ft}\\cdot\\text{lb}_f/\\text{s} = 0.746\\ \\text{kW}$; $1\\ \\text{kWh} = 3{,}600\\ \\text{kJ}$."
+        },
+        {
+          "id": "KWMF9",
+          "type": "recall",
+          "ask": "Conservative force gradient relation, potential energy functions $V_g$ and $V_e$, and general mechanical energy balance",
+          "reveal": "$$\\mathbf{F} = -\\nabla V, \\qquad U_{1\\to 2}^{\\text{cons}} = V_1 - V_2, \\qquad V_g = mgy, \\qquad V_e = \\frac{1}{2}ks^2$$ General balance: $$T_1 + V_{g1} + V_{e1} + U_{1\\to 2}^{\\text{nc}} = T_2 + V_{g2} + V_{e2}$$"
+        },
+        {
+          "id": "KWMF10",
+          "type": "recall",
+          "ask": "Principle of Linear Impulse and Momentum, momentum conservation, and coefficient of restitution $e$ (including drop-rebound form)",
+          "reveal": "$$m\\mathbf{v}_1 + \\sum \\int_{t_1}^{t_2} \\mathbf{F}\\,dt = m\\mathbf{v}_2, \\qquad \\sum m_i \\mathbf{v}_{i1} = \\sum m_i \\mathbf{v}_{i2}$$ Restitution ($0 \\le e \\le 1$): $$e = \\frac{(v_{B2})_n - (v_{A2})_n}{(v_{A1})_n - (v_{B1})_n}, \\qquad e = \\sqrt{\\frac{h_2}{h_1}}$$"
+        },
+        {
+          "id": "KWMF11",
+          "type": "recall",
+          "ask": "Four scalar equations for 2D oblique central impact of two smooth bodies along the $n$ and $t$ axes",
+          "reveal": "Plane of contact ($t$): $$(v_{A2})_t = (v_{A1})_t, \\qquad (v_{B2})_t = (v_{B1})_t$$ Line of impact ($n$): $$m_A(v_{A1})_n + m_B(v_{B1})_n = m_A(v_{A2})_n + m_B(v_{B2})_n, \\qquad (v_{B2})_n - (v_{A2})_n = e\\big[(v_{A1})_n - (v_{B1})_n\\big]$$"
+        },
+        {
+          "id": "KWMF12",
+          "type": "recall",
+          "ask": "Steady fluid-jet force on a vane, angular momentum $\\mathbf{H}_O$, moment-angular momentum law, and central-force conservation",
+          "reveal": "Fluid jet: $$\\mathbf{F}_{\\text{on vane}} = \\dot{m}(\\mathbf{v}_{\\text{in}} - \\mathbf{v}_{\\text{out}}), \\quad \\dot{m}_{\\text{rel}} = \\rho A(v_j - u)$$ Angular momentum: $$\\mathbf{H}_O = \\mathbf{r} \\times m\\mathbf{v}, \\qquad \\sum \\mathbf{M}_O = \\dot{\\mathbf{H}}_O, \\qquad r_1 v_1 \\sin\\phi_1 = r_2 v_2 \\sin\\phi_2$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "KWMP1",
+          "type": "numeric",
+          "vars": {
+            "We": {
+              "min": 1400,
+              "max": 3200,
+              "step": 100
+            },
+            "Wm": {
+              "min": 140,
+              "max": 240,
+              "step": 10
+            },
+            "a": {
+              "min": 2.0,
+              "max": 6.5,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "g": "32.2",
+            "Wtot": "We + Wm",
+            "Fref": "Wtot*a/g",
+            "T": "Wtot + Fref",
+            "Nman": "Wm*(1 + a/g)"
+          },
+          "ensure": [
+            "T > Wtot",
+            "Nman > Wm"
+          ],
+          "stem": "An elevator weighing {{We}} lb moves vertically upward with an acceleration of {{a:1}} $\\text{ft/s}^2$. A passenger standing inside weighs {{Wm}} lb. Use $g = 32.2\\ \\text{ft/s}^2$.",
+          "parts": [
+            {
+              "ask": "Compute the supporting cable tension $T$ in lb.",
+              "hint": "Include both the elevator and passenger in $W_{\\text{tot}}$ and add the downward $F_{\\text{REF}} = (W_{\\text{tot}}/g)a$.",
+              "work": "$W_{\\text{tot}} = {{We}} + {{Wm}} = {{Wtot}}\\ \\text{lb}$; $F_{\\text{REF}} = ({{Wtot}}/32.2)({{a:1}}) = {{Fref:2}}\\ \\text{lb}$; $T = {{Wtot}} + {{Fref:2}} = {{T:1}}\\ \\text{lb}$.",
+              "answers": [
+                {
+                  "label": "T",
+                  "value": "T",
+                  "unit": "lb",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the apparent weight $N_{\\text{man}}$ of the passenger on the elevator floor in lb.",
+              "hint": "$N_{\\text{man}} = W_{\\text{man}}(1 + a/g)$",
+              "work": "$N_{\\text{man}} = ({{Wm}})(1 + {{a:1}}/32.2) = {{Nman:1}}\\ \\text{lb}$.",
+              "answers": [
+                {
+                  "label": "N_man",
+                  "value": "Nman",
+                  "unit": "lb",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "KWMP2",
+          "type": "numeric",
+          "vars": {
+            "mA": {
+              "min": 6,
+              "max": 18,
+              "step": 2
+            },
+            "mB": {
+              "min": 4,
+              "max": 14,
+              "step": 1
+            },
+            "mu": {
+              "pick": [
+                0.15,
+                0.2,
+                0.25,
+                0.3,
+                0.35
+              ]
+            }
+          },
+          "calc": {
+            "g": "9.81",
+            "aA": "(2*mB - mu*mA)*g/(mA + 4*mB)",
+            "aB": "2*aA",
+            "T": "mB*(g - aB)"
+          },
+          "ensure": [
+            "aA > 0.5",
+            "aB < 9.0",
+            "T > 5"
+          ],
+          "stem": "Block $A$ ($m_A = {{mA}}$ kg) rests on a rough horizontal table ($\\mu_k = {{mu:2}}$) and carries a light movable pulley on its right face. A single inextensible cord is anchored to the right wall, wraps around the movable pulley on $A$, passes over a smooth fixed corner pulley, and supports hanging block $B$ ($m_B = {{mB}}$ kg). The system is released from rest ($g = 9.81\\ \\text{m/s}^2$).",
+          "parts": [
+            {
+              "ask": "Determine the accelerations $a_A$ and $a_B$ in $\\text{m/s}^2$.",
+              "hint": "Cord length $2(d - x_A) + y_B = L$ gives $a_B = 2a_A$, and $2T - \\mu_k m_A g = m_A a_A$ with $m_B g - T = m_B a_B$.",
+              "work": "$a_A = \\frac{(2({{mB}}) - {{mu:2}}({{mA}}))(9.81)}{{{mA}} + 4({{mB}})} = {{aA:2}}\\ \\text{m/s}^2$; $a_B = 2 a_A = {{aB:2}}\\ \\text{m/s}^2$.",
+              "answers": [
+                {
+                  "label": "a_A",
+                  "value": "aA",
+                  "unit": "m/s^2",
+                  "dp": 2
+                },
+                {
+                  "label": "a_B",
+                  "value": "aB",
+                  "unit": "m/s^2",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the cord tension $T$ in N.",
+              "hint": "$T = m_B(g - a_B)$",
+              "work": "$T = ({{mB}})(9.81 - {{aB:2}}) = {{T:1}}\\ \\text{N}$.",
+              "answers": [
+                {
+                  "label": "T",
+                  "value": "T",
+                  "unit": "N",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "KWMP3",
+          "type": "numeric",
+          "vars": {
+            "R": {
+              "min": 400,
+              "max": 900,
+              "step": 50
+            },
+            "slope": {
+              "min": 0.08,
+              "max": 0.24,
+              "step": 0.01
+            },
+            "Vmph": {
+              "min": 45,
+              "max": 75,
+              "step": 5
+            }
+          },
+          "calc": {
+            "g": "32.2",
+            "v": "Vmph*88/60",
+            "tanTot": "v^2/(g*R)",
+            "totDeg": "atan(tanTot)*180/pi",
+            "thetaDeg": "atan(slope)*180/pi",
+            "phiDeg": "totDeg - thetaDeg",
+            "mu": "tand(phiDeg)"
+          },
+          "ensure": [
+            "phiDeg > 3",
+            "mu > 0.05",
+            "mu < 0.85"
+          ],
+          "stem": "A concrete highway curve of radius $R = {{R}}$ ft is banked to a lateral slope of $\\tan\\theta = {{slope:2}}$. A vehicle travels around the curve at {{Vmph}} mph ($g = 32.2\\ \\text{ft/s}^2$).",
+          "parts": [
+            {
+              "ask": "Find the banking angle $\\theta$ in degrees.",
+              "hint": "$\\theta = \\arctan(\\tan\\theta)$",
+              "work": "$\\theta = \\arctan({{slope:2}}) = {{thetaDeg:2}}^\\circ$.",
+              "answers": [
+                {
+                  "label": "theta",
+                  "value": "thetaDeg",
+                  "unit": "deg",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Determine the limiting coefficient of friction $\\mu$ at which outward skidding impends.",
+              "hint": "Convert mph to ft/s, solve $\\tan(\\theta + \\phi) = v^2/(gR)$, then $\\mu = \\tan\\phi$.",
+              "work": "$v = {{Vmph}}(88/60) = {{v:2}}\\ \\text{ft/s}$; $\\tan(\\theta+\\phi) = ({{v:2}})^2/(32.2\\times{{R}}) = {{tanTot:4}} \\implies \\theta+\\phi = {{totDeg:2}}^\\circ$; $\\phi = {{totDeg:2}}^\\circ - {{thetaDeg:2}}^\\circ = {{phiDeg:2}}^\\circ$; $\\mu = \\tan({{phiDeg:2}}^\\circ) = {{mu:3}}$.",
+              "answers": [
+                {
+                  "label": "mu",
+                  "value": "mu",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "KWMP4",
+          "type": "numeric",
+          "vars": {
+            "m": {
+              "min": 0.4,
+              "max": 1.6,
+              "step": 0.1
+            },
+            "r": {
+              "min": 0.3,
+              "max": 0.8,
+              "step": 0.05
+            },
+            "omega": {
+              "min": 2.5,
+              "max": 6.0,
+              "step": 0.5
+            },
+            "rdot": {
+              "pick": [
+                -0.9,
+                -0.75,
+                -0.6,
+                -0.45,
+                -0.3,
+                0.3,
+                0.45,
+                0.6
+              ]
+            }
+          },
+          "calc": {
+            "ar": "-r*omega^2",
+            "atheta": "2*rdot*omega",
+            "Tcord": "m*r*omega^2",
+            "Narm": "m*atheta"
+          },
+          "ensure": [
+            "Tcord > 0.5",
+            "abs(Narm) > 0.5"
+          ],
+          "stem": "A {{m:1}} kg collar slides along a smooth horizontal slotted arm rotating counterclockwise at constant angular velocity $\\dot{\\theta} = {{omega:1}}$ rad/s. A light cord through pivot $O$ controls the collar at constant radial velocity $\\dot{r} = {{rdot:2}}$ m/s (negative means inward). Consider the instant $r = {{r:2}}$ m.",
+          "parts": [
+            {
+              "ask": "Find the inward cord tension $T_{\\text{cord}}$ in N.",
+              "hint": "With $\\ddot{r} = 0$, $-T_{\\text{cord}} = m(-r\\dot{\\theta}^2)$.",
+              "work": "$a_r = -({{r:2}})({{omega:1}})^2 = {{ar:2}}\\ \\text{m/s}^2$; $T_{\\text{cord}} = ({{m:1}})({{r:2}})({{omega:1}})^2 = {{Tcord:2}}\\ \\text{N}$.",
+              "answers": [
+                {
+                  "label": "T_cord",
+                  "value": "Tcord",
+                  "unit": "N",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the signed transverse normal force $N_{\\text{arm}}$ exerted by the slot wall on the collar (positive along $+\\mathbf{u}_\\theta$ CCW) in N.",
+              "hint": "With $\\ddot{\\theta} = 0$, $N_{\\text{arm}} = m(2\\dot{r}\\dot{\\theta})$.",
+              "work": "$a_\\theta = 2({{rdot:2}})({{omega:1}}) = {{atheta:2}}\\ \\text{m/s}^2$; $N_{\\text{arm}} = ({{m:1}})({{atheta:2}}) = {{Narm:2}}\\ \\text{N}$.",
+              "answers": [
+                {
+                  "label": "N_arm",
+                  "value": "Narm",
+                  "unit": "N",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "KWMP5",
+          "type": "numeric",
+          "vars": {
+            "m": {
+              "min": 800,
+              "max": 2800,
+              "step": 200
+            },
+            "h": {
+              "min": 12,
+              "max": 40,
+              "step": 2
+            },
+            "t": {
+              "min": 15,
+              "max": 60,
+              "step": 5
+            },
+            "etaPct": {
+              "pick": [
+                55,
+                60,
+                65,
+                70,
+                75,
+                80,
+                85
+              ]
+            }
+          },
+          "calc": {
+            "g": "9.81",
+            "Uout_kJ": "m*g*h/1000",
+            "Pout": "Uout_kJ/t",
+            "eta": "etaPct/100",
+            "Pin": "Pout/eta",
+            "Ein_kWh": "(Uout_kJ/eta)/3600"
+          },
+          "ensure": [
+            "Pout > 2",
+            "Pin < 200",
+            "Ein_kWh > 0.02"
+          ],
+          "stem": "A winch lifts a mass of {{m}} kg vertically through a height of {{h}} m at constant speed in {{t}} s. The mechanical efficiency of the winch is {{etaPct}}% ($g = 9.81\\ \\text{m/s}^2$).",
+          "parts": [
+            {
+              "ask": "Calculate the useful output power $P_{\\text{out}}$ and the electrical input power $P_{\\text{in}}$ in kW.",
+              "hint": "$P_{\\text{out}} = mgh/(1000t)$ and $P_{\\text{in}} = P_{\\text{out}}/\\eta$.",
+              "work": "$U_{\\text{out}} = ({{m}})(9.81)({{h}})/1000 = {{Uout_kJ:2}}\\ \\text{kJ}$; $P_{\\text{out}} = {{Uout_kJ:2}}/{{t}} = {{Pout:2}}\\ \\text{kW}$; $P_{\\text{in}} = {{Pout:2}}/{{eta:2}} = {{Pin:2}}\\ \\text{kW}$.",
+              "answers": [
+                {
+                  "label": "P_out",
+                  "value": "Pout",
+                  "unit": "kW",
+                  "dp": 2
+                },
+                {
+                  "label": "P_in",
+                  "value": "Pin",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the total electrical energy consumed $E_{\\text{in}}$ in kWh.",
+              "hint": "$E_{\\text{in}} = (U_{\\text{out}}/\\eta)/3600$",
+              "work": "$E_{\\text{in}} = ({{Uout_kJ:2}}/{{eta:2}})/3600 = {{Ein_kWh:4}}\\ \\text{kWh}$.",
+              "answers": [
+                {
+                  "label": "E_in",
+                  "value": "Ein_kWh",
+                  "unit": "kWh",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "KWMP6",
+          "type": "numeric",
+          "vars": {
+            "m": {
+              "min": 1.5,
+              "max": 4.5,
+              "step": 0.5
+            },
+            "k": {
+              "min": 600,
+              "max": 1400,
+              "step": 100
+            },
+            "delta": {
+              "min": 0.3,
+              "max": 0.6,
+              "step": 0.05
+            },
+            "R": {
+              "min": 0.6,
+              "max": 1.2,
+              "step": 0.1
+            }
+          },
+          "calc": {
+            "g": "9.81",
+            "Ve1": "0.5*k*delta^2",
+            "Vg2": "m*g*(2*R)",
+            "T2": "Ve1 - Vg2",
+            "vtop": "sqrt(2*T2/m)",
+            "Ntop": "m*vtop^2/R - m*g"
+          },
+          "ensure": [
+            "T2 > 5",
+            "Ntop > 5"
+          ],
+          "stem": "A {{m:1}} kg collar is pressed against a horizontal spring ($k = {{k}}$ N/m) by $\\delta = {{delta:2}}$ m and released from rest on a smooth track entering a vertical circular loop of radius $R = {{R:2}}$ m ($g = 9.81\\ \\text{m/s}^2$).",
+          "parts": [
+            {
+              "ask": "Determine the speed of the collar $v_{\\text{top}}$ at the top of the loop in m/s.",
+              "hint": "Set $y = 0$ at the bottom so $\\frac{1}{2}k\\delta^2 = \\frac{1}{2}mv_{\\text{top}}^2 + mg(2R)$.",
+              "work": "$V_{e1} = 0.5({{k}})({{delta:2}})^2 = {{Ve1:2}}\\ \\text{J}$; $V_{g2} = ({{m:1}})(9.81)(2\\times{{R:2}}) = {{Vg2:2}}\\ \\text{J}$; $T_2 = {{T2:2}}\\ \\text{J}$; $v_{\\text{top}} = \\sqrt{2({{T2:2}})/{{m:1}}} = {{vtop:2}}\\ \\text{m/s}$.",
+              "answers": [
+                {
+                  "label": "v_top",
+                  "value": "vtop",
+                  "unit": "m/s",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the downward normal force $N_{\\text{top}}$ exerted by the track on the collar at the crest in N.",
+              "hint": "$N_{\\text{top}} + mg = mv_{\\text{top}}^2/R$",
+              "work": "$N_{\\text{top}} = ({{m:1}})({{vtop:2}})^2/({{R:2}}) - ({{m:1}})(9.81) = {{Ntop:1}}\\ \\text{N}$.",
+              "answers": [
+                {
+                  "label": "N_top",
+                  "value": "Ntop",
+                  "unit": "N",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "KWMP7",
+          "type": "numeric",
+          "vars": {
+            "mA": {
+              "min": 1.5,
+              "max": 4.0,
+              "step": 0.5
+            },
+            "mB": {
+              "min": 1.5,
+              "max": 4.5,
+              "step": 0.5
+            },
+            "vA1": {
+              "min": 4.0,
+              "max": 9.0,
+              "step": 0.5
+            },
+            "vB1": {
+              "min": 3.0,
+              "max": 7.0,
+              "step": 0.5
+            },
+            "thA": {
+              "pick": [
+                20,
+                25,
+                30,
+                35,
+                40,
+                45
+              ]
+            },
+            "thB": {
+              "pick": [
+                110,
+                120,
+                130,
+                135,
+                140,
+                150
+              ]
+            },
+            "e": {
+              "pick": [
+                0.5,
+                0.6,
+                0.7,
+                0.75,
+                0.8,
+                0.85
+              ]
+            }
+          },
+          "calc": {
+            "vA1n": "vA1*cosd(thA)",
+            "vA1t": "vA1*sind(thA)",
+            "vB1n": "vB1*cosd(thB)",
+            "vB1t": "vB1*sind(thB)",
+            "P_n": "mA*vA1n + mB*vB1n",
+            "sep": "e*(vA1n - vB1n)",
+            "vA2n": "(P_n - mB*sep)/(mA + mB)",
+            "vB2n": "vA2n + sep",
+            "vA2": "sqrt(vA2n^2 + vA1t^2)",
+            "vB2": "sqrt(vB2n^2 + vB1t^2)",
+            "T1": "0.5*mA*vA1^2 + 0.5*mB*vB1^2",
+            "T2": "0.5*mA*vA2^2 + 0.5*mB*vB2^2",
+            "lossPct": "100*(T1 - T2)/T1"
+          },
+          "ensure": [
+            "vA1n - vB1n > 2.0",
+            "lossPct > 5",
+            "lossPct < 75"
+          ],
+          "stem": "Two smooth disks undergo 2D oblique central impact on a frictionless plane. Disk $A$ ($m_A = {{mA:1}}$ kg) approaches at $v_{A1} = {{vA1:1}}$ m/s directed ${{thA}}^\\circ$ above the $+n$ line of impact. Disk $B$ ($m_B = {{mB:1}}$ kg) approaches at $v_{B1} = {{vB1:1}}$ m/s directed ${{thB}}^\\circ$ from the $+n$ axis. The coefficient of restitution is $e = {{e:2}}$.",
+          "parts": [
+            {
+              "ask": "Find the signed post-impact normal velocity components $(v_{A2})_n$ and $(v_{B2})_n$ along $+n$ in m/s.",
+              "hint": "Solve $m_A(v_{A2})_n + m_B(v_{B2})_n = m_A(v_{A1})_n + m_B(v_{B1})_n$ with $(v_{B2})_n - (v_{A2})_n = e[(v_{A1})_n - (v_{B1})_n]$.",
+              "work": "$(v_{A1})_n = {{vA1n:3}}$, $(v_{B1})_n = {{vB1n:3}}$; $m_A(v_{A1})_n + m_B(v_{B1})_n = {{P_n:3}}$; $(v_{B2})_n - (v_{A2})_n = {{sep:3}}$; giving $(v_{A2})_n = {{vA2n:2}}\\ \\text{m/s}$ and $(v_{B2})_n = {{vB2n:2}}\\ \\text{m/s}$.",
+              "answers": [
+                {
+                  "label": "(v_A2)_n",
+                  "value": "vA2n",
+                  "unit": "m/s",
+                  "dp": 2,
+                  "neg": true
+                },
+                {
+                  "label": "(v_B2)_n",
+                  "value": "vB2n",
+                  "unit": "m/s",
+                  "dp": 2,
+                  "neg": true
+                }
+              ]
+            },
+            {
+              "ask": "Find the post-impact speed $v_{A2}$ in m/s and the percentage of total kinetic energy lost.",
+              "hint": "Tangential speeds stay unchanged: $v_{A2} = \\sqrt{(v_{A2})_n^2 + (v_{A1})_t^2}$, then $\\text{Loss} = 100(T_1 - T_2)/T_1$.",
+              "work": "$(v_{A2})_t = {{vA1t:3}}\\ \\text{m/s} \\implies v_{A2} = {{vA2:2}}\\ \\text{m/s}$; $T_1 = {{T1:2}}\\ \\text{J}$, $T_2 = {{T2:2}}\\ \\text{J}$, loss $= {{lossPct:1}}\\%$.",
+              "answers": [
+                {
+                  "label": "v_A2",
+                  "value": "vA2",
+                  "unit": "m/s",
+                  "dp": 2
+                },
+                {
+                  "label": "KE loss",
+                  "value": "lossPct",
+                  "unit": "%",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "KWMP8",
+          "type": "numeric",
+          "vars": {
+            "m": {
+              "min": 0.4,
+              "max": 2.0,
+              "step": 0.2
+            },
+            "r1": {
+              "min": 0.5,
+              "max": 1.2,
+              "step": 0.1
+            },
+            "ratio": {
+              "pick": [
+                0.4,
+                0.5,
+                0.6,
+                0.65,
+                0.7,
+                0.75
+              ]
+            },
+            "v1": {
+              "min": 1.5,
+              "max": 4.5,
+              "step": 0.5
+            }
+          },
+          "calc": {
+            "r2": "r1*ratio",
+            "v2": "v1*r1/r2",
+            "T2": "m*v2^2/r2",
+            "Upull": "0.5*m*(v2^2 - v1^2)"
+          },
+          "ensure": [
+            "r2 >= 0.20",
+            "Upull > 0.5"
+          ],
+          "stem": "A {{m:1}} kg puck orbits on a smooth horizontal table at radius $r_1 = {{r1:2}}$ m and speed $v_1 = {{v1:1}}$ m/s, tethered by a cord passing through a smooth center hole $O$. The cord is pulled slowly downward until the puck orbits at radius $r_2 = {{r2:2}}$ m.",
+          "parts": [
+            {
+              "ask": "Find the new orbital speed $v_2$ in m/s and the new cord tension $T_2$ in N.",
+              "hint": "Central force conserves $H_O = mrv$, so $v_2 = v_1(r_1/r_2)$ and $T_2 = mv_2^2/r_2$.",
+              "work": "$v_2 = ({{v1:1}})({{r1:2}}/{{r2:2}}) = {{v2:2}}\\ \\text{m/s}$; $T_2 = ({{m:1}})({{v2:2}})^2/({{r2:2}}) = {{T2:1}}\\ \\text{N}$.",
+              "answers": [
+                {
+                  "label": "v_2",
+                  "value": "v2",
+                  "unit": "m/s",
+                  "dp": 2
+                },
+                {
+                  "label": "T_2",
+                  "value": "T2",
+                  "unit": "N",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Compute the mechanical work $U_{\\text{pull}}$ done by the pulling force in J.",
+              "hint": "$U_{\\text{pull}} = \\frac{1}{2}m(v_2^2 - v_1^2)$",
+              "work": "$U_{\\text{pull}} = 0.5({{m:1}})[({{v2:2}})^2 - ({{v1:1}})^2] = {{Upull:2}}\\ \\text{J}$.",
+              "answers": [
+                {
+                  "label": "U_pull",
+                  "value": "Upull",
+                  "unit": "J",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "KWMT1",
+          "type": "recall",
+          "ask": "Kinetics",
+          "reveal": "The branch of dynamics that relates unbalanced external forces acting on a body to the resulting change in its motion (acceleration, velocity, or momentum) via $\\sum \\mathbf{F} = m\\mathbf{a}$."
+        },
+        {
+          "id": "KWMT2",
+          "type": "recall",
+          "ask": "Reversed effective force (REF)",
+          "reveal": "The fictitious inertia vector $\\mathbf{F}_{\\text{REF}} = -m\\mathbf{a} = -(W/g)\\mathbf{a}$ placed opposite to a body's acceleration so D'Alembert's dynamic equilibrium takes the static form $\\sum \\mathbf{F} + \\mathbf{F}_{\\text{REF}} = \\mathbf{0}$."
+        },
+        {
+          "id": "KWMT3",
+          "type": "recall",
+          "ask": "Centripetal force vs. centrifugal force",
+          "reveal": "Centripetal force is the real inward net force ($\\sum F_n = mv^2/\\rho$) pulling a body onto a curved path. Centrifugal force ($F_c = mv^2/\\rho = mr\\omega^2$) is its radially outward D'Alembert reversed effective force."
+        },
+        {
+          "id": "KWMT4",
+          "type": "recall",
+          "ask": "Engineering dynamics symbols $U_{1\\to 2}$, $T$, and $W$",
+          "reveal": "Engineering dynamics reserves $W$ for weight ($mg$), so it uses $U_{1\\to 2} = \\int \\mathbf{F}\\cdot d\\mathbf{r}$ for work and $T = \\frac{1}{2}mv^2$ for kinetic energy."
+        },
+        {
+          "id": "KWMT5",
+          "type": "recall",
+          "ask": "Mass moment of inertia ($I$) and radius of gyration ($k$)",
+          "reveal": "Mass moment of inertia $I = \\int r^2\\,dm$ measures rotational resistance about an axis ($\\text{kg}\\cdot\\text{m}^2$); radius of gyration $k = \\sqrt{I/m}$ is the radial distance where all mass could be concentrated with the same $I$."
+        },
+        {
+          "id": "KWMT6",
+          "type": "recall",
+          "ask": "Mechanical efficiency ($\\eta$)",
+          "reveal": "The dimensionless ratio of useful output power (or work) to total input power (or work), $\\eta = P_{\\text{out}}/P_{\\text{in}} = U_{\\text{out}}/U_{\\text{in}} \\le 1$, so input power is always $P_{\\text{in}} = P_{\\text{out}}/\\eta$."
+        },
+        {
+          "id": "KWMT7",
+          "type": "recall",
+          "ask": "Conservative force and potential energy ($V$)",
+          "reveal": "A conservative force does path-independent work depending only on endpoints ($\\mathbf{F} = -\\nabla V$, $U_{1\\to 2}^{\\text{cons}} = V_1 - V_2$), such as gravity ($V_g = mgy$) and ideal linear springs ($V_e = \\frac{1}{2}ks^2$)."
+        },
+        {
+          "id": "KWMT8",
+          "type": "recall",
+          "ask": "Coefficient of restitution ($e$) and its three impact regimes",
+          "reveal": "The ratio of relative separation speed to relative approach speed along the line of impact ($0 \\le e \\le 1$): $e = 1$ is perfectly elastic (KE conserved), $0 < e < 1$ is inelastic (partial KE loss), and $e = 0$ is perfectly plastic (bodies stick together)."
+        },
+        {
+          "id": "KWMT9",
+          "type": "recall",
+          "ask": "Line of impact ($n$-axis) vs. plane of contact ($t$-axis)",
+          "reveal": "The line of impact ($n$) connects the mass centers at contact and carries all impulsive normal forces; the plane of contact ($t$) is tangent to both surfaces and carries zero impulsive force for smooth bodies."
+        },
+        {
+          "id": "KWMT10",
+          "type": "recall",
+          "ask": "Central force and angular momentum ($\\mathbf{H}_O$)",
+          "reveal": "A central force always passes through a fixed center $O$, producing zero moment ($\\sum \\mathbf{M}_O = \\mathbf{0}$) and strictly conserving angular momentum $\\mathbf{H}_O = \\mathbf{r} \\times m\\mathbf{v}$."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "KWMC1",
+          "type": "recall",
+          "ask": "A truck moving forward slams on its brakes and decelerates uniformly. Which way does $\\mathbf{F}_{\\text{REF}}$ point, and why must you never write both $\\mathbf{F}_{\\text{REF}}$ and $= ma$ in the same equation?",
+          "reveal": "$\\mathbf{F}_{\\text{REF}} = -m\\mathbf{a}$ points forward because deceleration points backward. Putting $\\mathbf{F}_{\\text{REF}}$ on the left and $ma$ on the right double-counts inertia; use either $\\sum F = ma$ or $\\sum F + F_{\\text{REF}} = 0$."
+        },
+        {
+          "id": "KWMC2",
+          "type": "recall",
+          "ask": "If you double the mass of a block sliding down a rough incline of angle $\\theta$ and friction $\\mu_k$, how does its downward acceleration change?",
+          "reveal": "It does not change. From $a = g(\\sin\\theta - \\mu_k\\cos\\theta)$, mass cancels out of every term when only gravity and dry Coulomb friction act."
+        },
+        {
+          "id": "KWMC3",
+          "type": "recall",
+          "ask": "A thin-walled ring ($I_G = mR^2$) and a solid disk ($I_G = \\frac{1}{2}mR^2$) have the same mass $m$, outer radius $R$, and angular speed $\\omega$. Which carries more rotational kinetic energy, and by what ratio?",
+          "reveal": "The thin-walled ring carries twice as much rotational kinetic energy ($T_{\\text{ring}}/T_{\\text{solid}} = I_{\\text{ring}}/I_{\\text{solid}} = 2$), because all its mass sits at the outer radius $R$."
+        },
+        {
+          "id": "KWMC4",
+          "type": "recall",
+          "ask": "Why can you apply the Principle of Work and Energy to a coupled two-block pulley system without ever solving for cord tension $T$?",
+          "reveal": "For an inextensible cord over massless, frictionless pulleys, the positive tension work on one block equals the negative tension work on the other (even with movable pulleys, $2T\\cdot s_A = T\\cdot s_B$), so internal tension work cancels identically."
+        },
+        {
+          "id": "KWMC5",
+          "type": "recall",
+          "ask": "Why can you not find the track normal force $N$ at the top of a smooth vertical loop using energy conservation alone?",
+          "reveal": "Because the smooth normal force $N$ is always perpendicular to velocity and does zero work, so it never appears in the energy equation. Use energy conservation to find $v_{\\text{top}}$, then substitute into $\\sum F_n = mv_{\\text{top}}^2/R$."
+        },
+        {
+          "id": "KWMC6",
+          "type": "recall",
+          "ask": "In a 2D oblique central impact of two smooth disks with $e = 0.6$, which quantities are conserved and which are not?",
+          "reveal": "Conserved: total system linear momentum along the line of impact ($n$-axis) and each disk's individual velocity along the plane of contact ($t$-axis). Not conserved: total kinetic energy (because $e < 1$)."
+        },
+        {
+          "id": "KWMC7",
+          "type": "recall",
+          "ask": "Why does a single vane moving away from a water jet at speed $u$ experience a smaller intercepted mass flow rate than a Pelton wheel with a series of buckets?",
+          "reveal": "As a single vane retreats, the jet overtakes it at $v_{\\text{rel}} = v_j - u$, reducing intercepted flow to $\\dot{m}_{\\text{rel}} = \\rho A(v_j - u)$. On a Pelton wheel, consecutive buckets continually enter the jet so every drop is intercepted at full $\\dot{m} = \\rho A v_j$."
+        },
+        {
+          "id": "KWMC8",
+          "type": "recall",
+          "ask": "A tethered puck on a smooth table is pulled inward through a center hole to half its radius ($r_2 = r_1/2$). Is its linear momentum conserved? Is its angular momentum conserved? What happens to its kinetic energy and tension?",
+          "reveal": "Linear momentum is not conserved (the inward tension changes velocity), but angular momentum $H_O$ is conserved ($\\sum M_O = 0$). Halving $r$ doubles speed ($2v_1$), quadruples kinetic energy ($4T_1$, supplied by the pulling work), and multiplies cord tension by 8."
+        }
+      ]
+    }
+  ]
+}

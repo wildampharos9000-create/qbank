@@ -3,6 +3,7 @@ type: reviewer
 area: "Mathematics, Engineering Economics and Basic Engineering Sciences"
 subject: Differential Equations
 topic: "Numerical methods & series solutions for ODEs"
+drill: de-numerical-methods-for-odes
 board-subject: MESL
 tags:
   - differential-equations

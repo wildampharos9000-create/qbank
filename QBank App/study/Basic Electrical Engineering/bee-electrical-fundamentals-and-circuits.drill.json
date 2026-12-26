@@ -1,0 +1,959 @@
+{
+  "id": "bee-electrical-fundamentals-and-circuits",
+  "title": "Electrical fundamentals & circuits",
+  "lesson": "Electrical fundamentals & circuits",
+  "subject": "Basic Electrical Engineering",
+  "reviewer": "Electrical fundamentals & circuits - Reviewer",
+  "solvingGuide": "## Spot it\n- DC fundamentals: coulombs $Q$, wire diameter $d$, resistivity $\\rho$, copper temperature rise ($T_0 = -234.5^\\circ\\text{C}$), series-parallel dividers, Thevenin/Max Power, Joule heating, or hoist efficiency.\n- Fields and transients: Coulomb force, series/parallel capacitors, RC or RL time constant $\\tau$, toroidal magnetic circuit ($\\mathcal{F}, \\mathcal{R}_m, \\Phi, B, L$).\n- AC and three-phase: $V_{\\text{rms}}$ and $f$ with $R, L, C$, power triangle ($P, Q, S, \\text{PF}$), shunt capacitor $C_{\\text{corr}}$, resonance $f_0$, balanced $Y$/$\\Delta$, or two-wattmeter readings.\n\n## 3-Minute Steps\n1. Convert all inputs to base SI units first ($\\text{s}$, $\\text{m}$, $\\text{H}$, $\\text{F}$, $\\text{J}$, $\\text{W}$); remember $1\\text{ hp} = 746\\text{ W}$ and $1\\text{ kWh} = 3.6\\text{ MJ}$.\n2. For DC networks, reduce innermost pairs first; for maximum power, open $R_L$, find $V_{\\text{th}}$ and $R_{\\text{th}}$, and compute $P_{\\max} = V_{\\text{th}}^2 / (4 R_{\\text{th}})$.\n3. For single-phase AC, get $\\omega = 2\\pi f$, $X_L = \\omega L$, $X_C = 1/(\\omega C)$, $Z = \\sqrt{R^2 + (X_L - X_C)^2}$, then $P = VI\\cos\\theta$ and $Q_c = P(\\tan\\theta_1 - \\tan\\theta_2)$.\n4. For balanced three-phase, convert to per-phase first ($Y$: $V_p = V_L/\\sqrt{3}$, $I_L = I_p$; $\\Delta$: $V_p = V_L$, $I_L = \\sqrt{3} I_p$), then use $P = \\sqrt{3} V_L I_L \\cos\\theta$.\n\n## Traps\n- Capacitor series/parallel rules are reversed from resistors (series shrinks $C_{\\text{eq}}$).\n- Current divider puts the opposite branch resistor in the numerator ($I_1 = I_T R_2 / (R_1 + R_2)$).\n- Nameplate AC voltage (such as $220\\text{ V}$) is already RMS; do not divide by $\\sqrt{2}$ again.\n- Superposition cannot add power directly because $P = I^2 R$ is quadratic.\n- In three-phase power $P = \\sqrt{3} V_L I_L \\cos\\theta$, $\\theta$ is the phase impedance angle, not the $30^\\circ$ line-to-phase shift.\n\n## Sanity check\n- Parallel $R_{\\text{eq}}$ (and series $C_{\\text{eq}}$) must be smaller than the smallest branch element.\n- Motor efficiency $\\eta < 100\\%$; apparent power $S \\ge P$; switching identical impedances from $Y$ to $\\Delta$ triples $I_L$ and $P$.",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "BEE1F1",
+          "type": "recall",
+          "ask": "Wire resistance in terms of resistivity $\\rho$, length $L$, and circular diameter $d$, plus diameter scaling for two wires of the same material and length",
+          "reveal": "$$R = \\rho\\frac{L}{A} = \\frac{4\\rho L}{\\pi d^2}, \\qquad \\frac{R_1}{R_2} = \\left(\\frac{d_2}{d_1}\\right)^2$$ with $R$ in $\\Omega$, $\\rho$ in $\\Omega\\cdot\\text{m}$, and $L, d$ in $\\text{m}$."
+        },
+        {
+          "id": "BEE1F2",
+          "type": "recall",
+          "ask": "Temperature effect on resistance and the inferred zero-resistance ratio for annealed copper",
+          "reveal": "$$R_2 = R_1\\left[1 + \\alpha_1(T_2 - T_1)\\right], \\qquad \\frac{R_2}{R_1} = \\frac{234.5 + T_2}{234.5 + T_1}$$ where $T_1, T_2$ are in $^\\circ\\text{C}$ and $\\alpha_1$ is in $^\\circ\\text{C}^{-1}$."
+        },
+        {
+          "id": "BEE1F3",
+          "type": "recall",
+          "ask": "Series voltage divider rule and two-branch parallel current divider rule",
+          "reveal": "$$V_k = V_s\\frac{R_k}{R_{\\text{tot}}}, \\qquad I_1 = I_T\\frac{R_2}{R_1 + R_2}$$ Notice the current divider puts the opposite resistor $R_2$ in the numerator."
+        },
+        {
+          "id": "BEE1F4",
+          "type": "recall",
+          "ask": "Delta-to-Wye ($\\Delta \\to Y$) and Wye-to-Delta ($Y \\to \\Delta$) resistance transformations (and equal-resistor shortcut)",
+          "reveal": "$$R_1 = \\frac{R_b R_c}{R_a + R_b + R_c}, \\qquad R_a = \\frac{R_1 R_2 + R_2 R_3 + R_3 R_1}{R_1}$$ For three identical resistors, $R_\\Delta = 3 R_Y$."
+        },
+        {
+          "id": "BEE1F5",
+          "type": "recall",
+          "ask": "Maximum Power Transfer condition, maximum load power $P_{\\max}$, and efficiency $\\eta$ for a DC Thevenin network",
+          "reveal": "$$R_L = R_{\\text{th}}, \\qquad P_{\\max} = \\frac{V_{\\text{th}}^2}{4 R_{\\text{th}}}, \\qquad \\eta = 50\\%$$"
+        },
+        {
+          "id": "BEE1F6",
+          "type": "recall",
+          "ask": "DC electrical power relations, Joule heating of water, and electrical horsepower conversion",
+          "reveal": "$$P = VI = I^2 R = \\frac{V^2}{R}, \\qquad \\eta_{\\text{th}} I^2 R t = m c_p \\Delta T$$ with $1\\text{ hp} = 746\\text{ W}$, $1\\text{ kWh} = 3.6\\text{ MJ}$, and $c_p = 4187\\text{ J/(kg}\\cdot\\text{K)}$ for water."
+        },
+        {
+          "id": "BEE1F7",
+          "type": "recall",
+          "ask": "Coulomb's law, parallel-plate capacitance, and energy stored in a capacitor",
+          "reveal": "$$F = \\frac{q_1 q_2}{4\\pi\\varepsilon_0\\varepsilon_r d^2}, \\qquad C = \\frac{\\varepsilon_0\\varepsilon_r A}{d}, \\qquad W_C = \\frac{1}{2}CV^2 = \\frac{Q^2}{2C}$$ with $\\varepsilon_0 = 8.854 \\times 10^{-12}\\text{ F/m}$."
+        },
+        {
+          "id": "BEE1F8",
+          "type": "recall",
+          "ask": "First-order RC and RL time constants and charging/discharging exponential equations",
+          "reveal": "$$\\tau_{RC} = RC, \\qquad \\tau_{RL} = \\frac{L}{R}$$ Charging: $y(t) = Y_{\\infty}(1 - e^{-t/\\tau})$; discharging: $y(t) = Y_0 e^{-t/\\tau}$ ($63.2\\%$ at $1\\tau$, $99.3\\%$ at $5\\tau$)."
+        },
+        {
+          "id": "BEE1F9",
+          "type": "recall",
+          "ask": "Magnetic circuit Ohm's law analogy, coil self-inductance $L$, Faraday's law, and stored magnetic energy $W_L$",
+          "reveal": "$$\\mathcal{F} = NI, \\quad \\mathcal{R}_m = \\frac{\\ell}{\\mu_0\\mu_r A}, \\quad \\Phi = \\frac{\\mathcal{F}}{\\mathcal{R}_m}, \\quad L = \\frac{N^2}{\\mathcal{R}_m}, \\quad e = -N\\frac{d\\Phi}{dt} = -L\\frac{di}{dt}, \\quad W_L = \\frac{1}{2}LI^2$$ with $\\mu_0 = 4\\pi \\times 10^{-7}\\text{ H/m}$."
+        },
+        {
+          "id": "BEE1F10",
+          "type": "recall",
+          "ask": "Sinusoidal RMS value, half-cycle average value, form factor, and crest factor",
+          "reveal": "$$V_{\\text{rms}} = \\frac{V_m}{\\sqrt{2}} \\approx 0.707 V_m, \\qquad V_{\\text{avg}} = \\frac{2 V_m}{\\pi} \\approx 0.637 V_m$$ Form factor $= 1.11$; Crest (peak) factor $= \\sqrt{2} \\approx 1.414$."
+        },
+        {
+          "id": "BEE1F11",
+          "type": "recall",
+          "ask": "Series RLC impedance magnitude $Z$, resonant frequency $f_0$, AC power triangle, and shunt-capacitor PF correction",
+          "reveal": "$$Z = \\sqrt{R^2 + (X_L - X_C)^2}, \\quad f_0 = \\frac{1}{2\\pi\\sqrt{LC}}, \\quad P = VI\\cos\\theta, \\quad Q_c = P(\\tan\\theta_1 - \\tan\\theta_2), \\quad C_{\\text{corr}} = \\frac{Q_c}{\\omega V^2}$$"
+        },
+        {
+          "id": "BEE1F12",
+          "type": "recall",
+          "ask": "Balanced three-phase Wye and Delta line-to-phase relations, total power, and two-wattmeter phase angle formula",
+          "reveal": "Wye: $V_L = \\sqrt{3}V_p,\\; I_L = I_p$; Delta: $V_L = V_p,\\; I_L = \\sqrt{3}I_p$. $$P = \\sqrt{3}V_L I_L \\cos\\theta = W_1 + W_2, \\qquad \\tan\\theta = \\sqrt{3}\\frac{W_1 - W_2}{W_1 + W_2}$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "BEE1P1",
+          "type": "numeric",
+          "vars": {
+            "RA": {
+              "min": 8,
+              "max": 20,
+              "step": 2
+            },
+            "RB": {
+              "min": 4,
+              "max": 16,
+              "step": 2
+            },
+            "dA": {
+              "min": 3.0,
+              "max": 8.0,
+              "step": 0.5
+            },
+            "R1": {
+              "min": 25,
+              "max": 60,
+              "step": 5
+            },
+            "T1": {
+              "pick": [
+                15,
+                20,
+                25
+              ]
+            },
+            "T2": {
+              "min": 55,
+              "max": 95,
+              "step": 5
+            }
+          },
+          "calc": {
+            "dB": "dA * sqrt(RA / RB)",
+            "R2": "R1 * (234.5 + T2) / (234.5 + T1)"
+          },
+          "ensure": [
+            "abs(RA - RB) > 1e-9",
+            "T2 - T1 >= 30"
+          ],
+          "stem": "(a) Two circular wires of the same length and material have resistances $R_A = {{RA}}\\;\\Omega$ and $R_B = {{RB}}\\;\\Omega$, with wire A having diameter $d_A = {{dA:1}}\\text{ mm}$. (b) An annealed copper motor winding ($T_0 = -234.5^\\circ\\text{C}$) has a resistance of $R_1 = {{R1}}\\;\\Omega$ at $T_1 = {{T1}}^\\circ\\text{C}$ and heats up to $T_2 = {{T2}}^\\circ\\text{C}$.",
+          "parts": [
+            {
+              "ask": "Find the diameter $d_B$ of wire B in $\\text{mm}$.",
+              "hint": "$R_A / R_B = (d_B / d_A)^2 \\implies d_B = d_A \\sqrt{R_A / R_B}$",
+              "work": "$d_B = ({{dA:1}})\\sqrt{{{RA}} / {{RB}}} = {{dB:2}}\\text{ mm}$",
+              "answers": [
+                {
+                  "label": "d_B",
+                  "value": "dB",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the winding resistance $R_2$ at ${{T2}}^\\circ\\text{C}$ in $\\Omega$.",
+              "hint": "$R_2 = R_1 (234.5 + T_2) / (234.5 + T_1)$",
+              "work": "$R_2 = ({{R1}})\\frac{234.5 + {{T2}}}{234.5 + {{T1}}} = {{R2:2}}\\;\\Omega$",
+              "answers": [
+                {
+                  "label": "R_2",
+                  "value": "R2",
+                  "unit": "ohm",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "BEE1P2",
+          "type": "numeric",
+          "vars": {
+            "R1": {
+              "min": 4,
+              "max": 12,
+              "step": 1
+            },
+            "R2": {
+              "min": 6,
+              "max": 18,
+              "step": 1
+            },
+            "R3": {
+              "min": 8,
+              "max": 24,
+              "step": 2
+            },
+            "Vs": {
+              "pick": [
+                60,
+                100,
+                110,
+                120,
+                220,
+                240
+              ]
+            }
+          },
+          "calc": {
+            "Rpar": "R1 * R2 / (R1 + R2)",
+            "Req": "Rpar + R3",
+            "IT": "Vs / Req",
+            "I1": "IT * R2 / (R1 + R2)"
+          },
+          "ensure": [
+            "abs(R1 - R2) > 1e-9",
+            "IT > 1.0",
+            "IT < 30.0"
+          ],
+          "stem": "Resistors $R_1 = {{R1}}\\;\\Omega$ and $R_2 = {{R2}}\\;\\Omega$ are connected in parallel, and this combination is connected in series with $R_3 = {{R3}}\\;\\Omega$ across a ${{Vs}}\\text{ V}$ DC supply.",
+          "parts": [
+            {
+              "ask": "Find the total equivalent resistance $R_{\\text{eq}}$ in $\\Omega$.",
+              "hint": "$R_{\\text{eq}} = \\frac{R_1 R_2}{R_1 + R_2} + R_3$",
+              "work": "$R_{\\text{par}} = \\frac{({{R1}})({{R2}})}{{{R1}} + {{R2}}} = {{Rpar:4}}\\;\\Omega$, so $R_{\\text{eq}} = {{Rpar:4}} + {{R3}} = {{Req:2}}\\;\\Omega$",
+              "answers": [
+                {
+                  "label": "R_eq",
+                  "value": "Req",
+                  "unit": "ohm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the total supply current $I_T$ and the current $I_1$ through $R_1$ in $\\text{A}$.",
+              "hint": "$I_T = V_s / R_{\\text{eq}}$ and $I_1 = I_T R_2 / (R_1 + R_2)$",
+              "work": "$I_T = {{Vs}} / {{Req:4}} = {{IT:2}}\\text{ A}$; $I_1 = ({{IT:4}})\\frac{{{R2}}}{{{R1}} + {{R2}}} = {{I1:2}}\\text{ A}$",
+              "answers": [
+                {
+                  "label": "I_T",
+                  "value": "IT",
+                  "unit": "A",
+                  "dp": 2
+                },
+                {
+                  "label": "I_1",
+                  "value": "I1",
+                  "unit": "A",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "BEE1P3",
+          "type": "numeric",
+          "vars": {
+            "Vs": {
+              "pick": [
+                18,
+                24,
+                30,
+                36,
+                48,
+                60
+              ]
+            },
+            "R1": {
+              "min": 4,
+              "max": 12,
+              "step": 2
+            },
+            "R2": {
+              "min": 6,
+              "max": 18,
+              "step": 2
+            },
+            "R3": {
+              "min": 2,
+              "max": 10,
+              "step": 2
+            },
+            "RL": {
+              "min": 6,
+              "max": 20,
+              "step": 2
+            }
+          },
+          "calc": {
+            "Vth": "Vs * R2 / (R1 + R2)",
+            "Rth": "(R1 * R2 / (R1 + R2)) + R3",
+            "IL": "Vth / (Rth + RL)",
+            "PL": "IL^2 * RL",
+            "Pmax": "Vth^2 / (4 * Rth)"
+          },
+          "ensure": [
+            "abs(RL - Rth) > 0.5",
+            "Pmax > 2.0",
+            "Pmax < 250.0"
+          ],
+          "stem": "A ${{Vs}}\\text{ V}$ ideal DC source feeds $R_1 = {{R1}}\\;\\Omega$ connected to node A. Resistor $R_2 = {{R2}}\\;\\Omega$ connects node A to ground (terminal b), and $R_3 = {{R3}}\\;\\Omega$ connects node A to output terminal a. A load resistor $R_L = {{RL}}\\;\\Omega$ is placed across terminals a-b.",
+          "parts": [
+            {
+              "ask": "Find the Thevenin voltage $V_{\\text{th}}$ (in $\\text{V}$) and Thevenin resistance $R_{\\text{th}}$ (in $\\Omega$) seen by $R_L$.",
+              "hint": "With $R_L$ removed, $V_{\\text{th}} = V_s R_2 / (R_1 + R_2)$ and $R_{\\text{th}} = (R_1 \\parallel R_2) + R_3$.",
+              "work": "$V_{\\text{th}} = ({{Vs}})\\frac{{{R2}}}{{{R1}} + {{R2}}} = {{Vth:2}}\\text{ V}$; $R_{\\text{th}} = \\frac{({{R1}})({{R2}})}{{{R1}} + {{R2}}} + {{R3}} = {{Rth:2}}\\;\\Omega$",
+              "answers": [
+                {
+                  "label": "V_th",
+                  "value": "Vth",
+                  "unit": "V",
+                  "dp": 2
+                },
+                {
+                  "label": "R_th",
+                  "value": "Rth",
+                  "unit": "ohm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the load current $I_L$ (in $\\text{A}$) and load power $P_L$ (in $\\text{W}$) for $R_L = {{RL}}\\;\\Omega$.",
+              "hint": "$I_L = V_{\\text{th}} / (R_{\\text{th}} + R_L)$ and $P_L = I_L^2 R_L$.",
+              "work": "$I_L = \\frac{{{Vth:2}}}{{{Rth:2}} + {{RL}}} = {{IL:3}}\\text{ A}$; $P_L = ({{IL:3}})^2({{RL}}) = {{PL:2}}\\text{ W}$",
+              "answers": [
+                {
+                  "label": "I_L",
+                  "value": "IL",
+                  "unit": "A",
+                  "dp": 3
+                },
+                {
+                  "label": "P_L",
+                  "value": "PL",
+                  "unit": "W",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the maximum possible power $P_{\\max}$ (in $\\text{W}$) when $R_L$ is matched to $R_{\\text{th}}$.",
+              "hint": "$P_{\\max} = V_{\\text{th}}^2 / (4 R_{\\text{th}})$",
+              "work": "$P_{\\max} = \\frac{({{Vth:2}})^2}{4({{Rth:2}})} = {{Pmax:2}}\\text{ W}$",
+              "answers": [
+                {
+                  "label": "P_max",
+                  "value": "Pmax",
+                  "unit": "W",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "BEE1P4",
+          "type": "numeric",
+          "vars": {
+            "V": {
+              "pick": [
+                220,
+                240,
+                250,
+                440
+              ]
+            },
+            "I": {
+              "min": 8,
+              "max": 24,
+              "step": 2
+            },
+            "m": {
+              "min": 600,
+              "max": 2000,
+              "step": 100
+            },
+            "v": {
+              "min": 0.15,
+              "max": 0.45,
+              "step": 0.05
+            }
+          },
+          "calc": {
+            "Pin": "V * I",
+            "Pin_hp": "Pin / 746",
+            "Pout": "m * 9.81 * v",
+            "eta": "(Pout / Pin) * 100"
+          },
+          "ensure": [
+            "eta >= 65",
+            "eta <= 94"
+          ],
+          "stem": "A DC hoist motor draws ${{I}}\\text{ A}$ from ${{V}}\\text{ V}$ mains while lifting a ${{m}}\\text{ kg}$ load vertically at a steady speed of ${{v:2}}\\text{ m/s}$. Use $g = 9.81\\text{ m/s}^2$ and $1\\text{ hp} = 746\\text{ W}$.",
+          "parts": [
+            {
+              "ask": "Find the electrical power input $P_{\\text{in}}$ in $\\text{W}$ and in electrical horsepower ($\\text{hp}$).",
+              "hint": "$P_{\\text{in}} = VI$ and $P_{\\text{hp}} = P_{\\text{in}} / 746$.",
+              "work": "$P_{\\text{in}} = ({{V}})({{I}}) = {{Pin:1}}\\text{ W}$; $P_{\\text{hp}} = {{Pin:1}} / 746 = {{Pin_hp:3}}\\text{ hp}$",
+              "answers": [
+                {
+                  "label": "P_in",
+                  "value": "Pin",
+                  "unit": "W",
+                  "dp": 1
+                },
+                {
+                  "label": "P_in (hp)",
+                  "value": "Pin_hp",
+                  "unit": "hp",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the mechanical power output $P_{\\text{out}}$ (in $\\text{W}$) and overall efficiency $\\eta$ (in $\\%$).",
+              "hint": "$P_{\\text{out}} = mgv$ and $\\eta = (P_{\\text{out}} / P_{\\text{in}}) \\times 100\\%$.",
+              "work": "$P_{\\text{out}} = ({{m}})(9.81)({{v:2}}) = {{Pout:1}}\\text{ W}$; $\\eta = \\frac{{{Pout:1}}}{{{Pin:1}}} \\times 100\\% = {{eta:2}}\\%$",
+              "answers": [
+                {
+                  "label": "P_out",
+                  "value": "Pout",
+                  "unit": "W",
+                  "dp": 1
+                },
+                {
+                  "label": "eta",
+                  "value": "eta",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "BEE1P5",
+          "type": "numeric",
+          "vars": {
+            "C_uF": {
+              "min": 20,
+              "max": 100,
+              "step": 10
+            },
+            "R_k": {
+              "min": 5,
+              "max": 25,
+              "step": 2.5
+            },
+            "Vs": {
+              "min": 40,
+              "max": 240,
+              "step": 10
+            },
+            "pct": {
+              "pick": [
+                75,
+                80,
+                85,
+                90,
+                95
+              ]
+            }
+          },
+          "calc": {
+            "tau": "(R_k * 1000) * (C_uF * 1e-6)",
+            "Vc_tau": "Vs * (1 - exp(-1))",
+            "Vtarget": "Vs * pct / 100",
+            "t_target": "-tau * ln(1 - pct / 100)",
+            "W_mJ": "0.5 * (C_uF * 1e-6) * Vs^2 * 1000"
+          },
+          "ensure": [
+            "tau >= 0.1",
+            "tau <= 3.0"
+          ],
+          "stem": "An uncharged ${{C_uF}}\\;\\mu\\text{F}$ capacitor is connected in series with a ${{R_k:1}}\\text{ k}\\Omega$ resistor across a ${{Vs}}\\text{ V}$ DC supply.",
+          "parts": [
+            {
+              "ask": "Find the RC time constant $\\tau$ (in $\\text{s}$) and the capacitor voltage at $t = 1\\tau$ (in $\\text{V}$).",
+              "hint": "$\\tau = RC$ and $v_C(\\tau) = V_s(1 - e^{-1}) \\approx 0.6321 V_s$.",
+              "work": "$\\tau = ({{R_k:1}} \\times 10^3)({{C_uF}} \\times 10^{-6}) = {{tau:3}}\\text{ s}$; $v_C(\\tau) = {{Vs}}(1 - e^{-1}) = {{Vc_tau:2}}\\text{ V}$",
+              "answers": [
+                {
+                  "label": "tau",
+                  "value": "tau",
+                  "unit": "s",
+                  "dp": 3
+                },
+                {
+                  "label": "v_C(tau)",
+                  "value": "Vc_tau",
+                  "unit": "V",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the time $t$ (in $\\text{s}$) required for the capacitor voltage to reach ${{Vtarget:1}}\\text{ V}$ (${{pct}}\\%$ of $V_s$).",
+              "hint": "$v_C(t) = V_s(1 - e^{-t/\\tau}) \\implies t = -\\tau \\ln(1 - V_{\\text{target}}/V_s)$.",
+              "work": "$t = -({{tau:3}})\\ln(1 - {{pct}}/100) = {{t_target:2}}\\text{ s}$",
+              "answers": [
+                {
+                  "label": "t",
+                  "value": "t_target",
+                  "unit": "s",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the steady-state energy $W$ stored in the capacitor in $\\text{mJ}$.",
+              "hint": "$W = \\frac{1}{2} C V_s^2$ (multiply joules by $1000$ for $\\text{mJ}$).",
+              "work": "$W = \\frac{1}{2}({{C_uF}} \\times 10^{-6})({{Vs}})^2 \\times 1000 = {{W_mJ:1}}\\text{ mJ}$",
+              "answers": [
+                {
+                  "label": "W",
+                  "value": "W_mJ",
+                  "unit": "mJ",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "BEE1P6",
+          "type": "numeric",
+          "vars": {
+            "ell": {
+              "min": 0.3,
+              "max": 0.6,
+              "step": 0.05
+            },
+            "A_cm2": {
+              "min": 3.0,
+              "max": 8.0,
+              "step": 0.5
+            },
+            "mur": {
+              "pick": [
+                500,
+                600,
+                800,
+                1000,
+                1200
+              ]
+            },
+            "N": {
+              "min": 300,
+              "max": 700,
+              "step": 50
+            },
+            "I": {
+              "min": 0.8,
+              "max": 2.0,
+              "step": 0.2
+            },
+            "dt": {
+              "pick": [
+                0.01,
+                0.02,
+                0.025,
+                0.04,
+                0.05
+              ]
+            }
+          },
+          "calc": {
+            "mu0": "4 * pi * 1e-7",
+            "A": "A_cm2 * 1e-4",
+            "F_mmf": "N * I",
+            "Rm": "ell / (mu0 * mur * A)",
+            "Phi_mWb": "(F_mmf / Rm) * 1000",
+            "B": "(F_mmf / Rm) / A",
+            "L": "N^2 / Rm",
+            "WL": "0.5 * L * I^2",
+            "e_avg": "L * I / dt"
+          },
+          "ensure": [
+            "B >= 0.4",
+            "B <= 2.2",
+            "L >= 0.05",
+            "L <= 2.0"
+          ],
+          "stem": "A toroidal iron core has mean magnetic path length $\\ell = {{ell:2}}\\text{ m}$, uniform cross-sectional area $A = {{A_cm2:1}} \\times 10^{-4}\\text{ m}^2$, and relative permeability $\\mu_r = {{mur}}$. A coil of $N = {{N}}$ turns carries a DC current $I = {{I:1}}\\text{ A}$. Use $\\mu_0 = 4\\pi \\times 10^{-7}\\text{ H/m}$.",
+          "parts": [
+            {
+              "ask": "Find the magnetomotive force $\\mathcal{F}$ (in $\\text{A-t}$), magnetic flux $\\Phi$ (in $\\text{mWb}$), and flux density $B$ (in $\\text{T}$).",
+              "hint": "$\\mathcal{F} = NI$, $\\mathcal{R}_m = \\ell/(\\mu_0 \\mu_r A)$, $\\Phi = \\mathcal{F}/\\mathcal{R}_m$, and $B = \\Phi / A$.",
+              "work": "$\\mathcal{F} = ({{N}})({{I:1}}) = {{F_mmf:1}}\\text{ A-t}$; $\\mathcal{R}_m = {{Rm:0}}\\text{ A-t/Wb}$; $\\Phi = {{Phi_mWb:3}}\\text{ mWb}$; $B = {{B:2}}\\text{ T}$",
+              "answers": [
+                {
+                  "label": "F",
+                  "value": "F_mmf",
+                  "unit": "A-t",
+                  "dp": 1
+                },
+                {
+                  "label": "Phi",
+                  "value": "Phi_mWb",
+                  "unit": "mWb",
+                  "dp": 3
+                },
+                {
+                  "label": "B",
+                  "value": "B",
+                  "unit": "T",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the coil self-inductance $L$ (in $\\text{H}$) and stored magnetic energy $W_L$ (in $\\text{J}$).",
+              "hint": "$L = N^2 / \\mathcal{R}_m$ and $W_L = \\frac{1}{2} L I^2$.",
+              "work": "$L = {{N}}^2 / {{Rm:0}} = {{L:3}}\\text{ H}$; $W_L = \\frac{1}{2}({{L:3}})({{I:1}})^2 = {{WL:3}}\\text{ J}$",
+              "answers": [
+                {
+                  "label": "L",
+                  "value": "L",
+                  "unit": "H",
+                  "dp": 3
+                },
+                {
+                  "label": "W_L",
+                  "value": "WL",
+                  "unit": "J",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "If the current drops uniformly to zero in $\\Delta t = {{dt:3}}\\text{ s}$, find the average induced emf $e_{\\text{avg}}$ (in $\\text{V}$).",
+              "hint": "$e_{\\text{avg}} = L (\\Delta I / \\Delta t)$",
+              "work": "$e_{\\text{avg}} = ({{L:3}})({{I:1}} / {{dt:3}}) = {{e_avg:2}}\\text{ V}$",
+              "answers": [
+                {
+                  "label": "e_avg",
+                  "value": "e_avg",
+                  "unit": "V",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "BEE1P7",
+          "type": "numeric",
+          "vars": {
+            "V": {
+              "pick": [
+                220,
+                230,
+                240
+              ]
+            },
+            "f": {
+              "pick": [
+                50,
+                60
+              ]
+            },
+            "R": {
+              "min": 10,
+              "max": 25,
+              "step": 2.5
+            },
+            "L_mH": {
+              "min": 60,
+              "max": 140,
+              "step": 10
+            },
+            "C_uF": {
+              "min": 100,
+              "max": 250,
+              "step": 25
+            },
+            "PF2": {
+              "pick": [
+                0.9,
+                0.92,
+                0.95
+              ]
+            }
+          },
+          "calc": {
+            "w": "2 * pi * f",
+            "XL": "w * (L_mH * 1e-3)",
+            "XC": "1 / (w * C_uF * 1e-6)",
+            "Xnet": "XL - XC",
+            "Z": "sqrt(R^2 + Xnet^2)",
+            "I": "V / Z",
+            "PF1": "R / Z",
+            "P_W": "V * I * PF1",
+            "P_kW": "P_W / 1000",
+            "Q1": "V * I * (Xnet / Z)",
+            "f0": "1 / (2 * pi * sqrt((L_mH * 1e-3) * (C_uF * 1e-6)))",
+            "tan2": "sqrt(1 - PF2^2) / PF2",
+            "Q2": "P_W * tan2",
+            "Qc": "Q1 - Q2",
+            "Ccorr_uF": "(Qc / (w * V^2)) * 1e6"
+          },
+          "ensure": [
+            "Xnet > 5",
+            "PF1 >= 0.55",
+            "PF1 <= PF2 - 0.06",
+            "Ccorr_uF >= 5"
+          ],
+          "stem": "A single-phase ${{V}}\\text{ V}$ (RMS), ${{f}}\\text{ Hz}$ supply feeds a series RLC load with $R = {{R:1}}\\;\\Omega$, $L = {{L_mH}}\\text{ mH}$, and $C = {{C_uF}}\\;\\mu\\text{F}$.",
+          "parts": [
+            {
+              "ask": "Find the total impedance magnitude $Z$ (in $\\Omega$), line current $I$ (in $\\text{A}$), and lagging power factor $\\text{PF}_1$.",
+              "hint": "$X_L = 2\\pi f L$, $X_C = 1/(2\\pi f C)$, $Z = \\sqrt{R^2 + (X_L - X_C)^2}$, $I = V/Z$, and $\\text{PF}_1 = R/Z$.",
+              "work": "$X_L = {{XL:2}}\\;\\Omega$, $X_C = {{XC:2}}\\;\\Omega$, $Z = {{Z:2}}\\;\\Omega$, $I = {{I:2}}\\text{ A}$, $\\text{PF}_1 = {{PF1:3}}$",
+              "answers": [
+                {
+                  "label": "Z",
+                  "value": "Z",
+                  "unit": "ohm",
+                  "dp": 2
+                },
+                {
+                  "label": "I",
+                  "value": "I",
+                  "unit": "A",
+                  "dp": 2
+                },
+                {
+                  "label": "PF_1",
+                  "value": "PF1",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the real power $P$ (in $\\text{kW}$) and the series resonant frequency $f_0$ (in $\\text{Hz}$).",
+              "hint": "$P = VI\\cos\\theta$ and $f_0 = 1 / (2\\pi\\sqrt{LC})$.",
+              "work": "$P = ({{V}})({{I:2}})({{PF1:3}}) / 1000 = {{P_kW:2}}\\text{ kW}$; $f_0 = \\frac{1}{2\\pi\\sqrt{({{L_mH}}\\times 10^{-3})({{C_uF}}\\times 10^{-6})}} = {{f0:2}}\\text{ Hz}$",
+              "answers": [
+                {
+                  "label": "P",
+                  "value": "P_kW",
+                  "unit": "kW",
+                  "dp": 2
+                },
+                {
+                  "label": "f_0",
+                  "value": "f0",
+                  "unit": "Hz",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the shunt capacitance $C_{\\text{corr}}$ (in $\\mu\\text{F}$) placed across the supply to raise the power factor to ${{PF2:2}}$ lagging.",
+              "hint": "$Q_c = Q_1 - P\\tan\\theta_2$ and $C_{\\text{corr}} = Q_c / (\\omega V^2)$.",
+              "work": "$Q_c = {{Q1:1}} - {{Q2:1}} = {{Qc:1}}\\text{ VAR}$; $C_{\\text{corr}} = \\frac{{{Qc:1}}}{({{w:2}})({{V}})^2} \\times 10^6 = {{Ccorr_uF:1}}\\;\\mu\\text{F}$",
+              "answers": [
+                {
+                  "label": "C_corr",
+                  "value": "Ccorr_uF",
+                  "unit": "uF",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "BEE1P8",
+          "type": "numeric",
+          "vars": {
+            "VL": {
+              "pick": [
+                220,
+                380,
+                400,
+                440,
+                480
+              ]
+            },
+            "Rp": {
+              "min": 8,
+              "max": 24,
+              "step": 2
+            },
+            "Xp": {
+              "min": 6,
+              "max": 18,
+              "step": 3
+            }
+          },
+          "calc": {
+            "Zp": "sqrt(Rp^2 + Xp^2)",
+            "pf": "Rp / Zp",
+            "Vp_Y": "VL / sqrt(3)",
+            "IL_Y": "Vp_Y / Zp",
+            "PY_kW": "(sqrt(3) * VL * IL_Y * pf) / 1000",
+            "Ip_D": "VL / Zp",
+            "IL_D": "sqrt(3) * Ip_D",
+            "PD_kW": "(sqrt(3) * VL * IL_D * pf) / 1000"
+          },
+          "ensure": [
+            "pf >= 0.55",
+            "pf <= 0.92",
+            "PY_kW >= 1.5"
+          ],
+          "stem": "Three identical coils, each with phase impedance $\\mathbf{Z}_p = {{Rp}} + j{{Xp}}\\;\\Omega$, are connected to a balanced three-phase ${{VL}}\\text{ V}$ (line-to-line), $60\\text{ Hz}$ supply.",
+          "parts": [
+            {
+              "ask": "When connected in Wye ($Y$), find the line current $I_{L,Y}$ (in $\\text{A}$) and total real power $P_Y$ (in $\\text{kW}$).",
+              "hint": "In Wye, $V_p = V_L / \\sqrt{3}$, $I_L = I_p = V_p / Z_p$, and $P_Y = \\sqrt{3} V_L I_L (R_p / Z_p)$.",
+              "work": "$Z_p = {{Zp:2}}\\;\\Omega$, $V_p = {{Vp_Y:2}}\\text{ V}$, $I_{L,Y} = {{IL_Y:2}}\\text{ A}$, $P_Y = {{PY_kW:2}}\\text{ kW}$",
+              "answers": [
+                {
+                  "label": "I_L (Y)",
+                  "value": "IL_Y",
+                  "unit": "A",
+                  "dp": 2
+                },
+                {
+                  "label": "P_Y",
+                  "value": "PY_kW",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "When reconnected in Delta ($\\Delta$) across the same ${{VL}}\\text{ V}$ line, find the line current $I_{L,\\Delta}$ (in $\\text{A}$) and total real power $P_\\Delta$ (in $\\text{kW}$).",
+              "hint": "In Delta, $V_p = V_L$, $I_p = V_L / Z_p$, $I_L = \\sqrt{3} I_p$, and $P_\\Delta = 3 P_Y$.",
+              "work": "$I_p = {{Ip_D:2}}\\text{ A}$, $I_{L,\\Delta} = \\sqrt{3}({{Ip_D:2}}) = {{IL_D:2}}\\text{ A}$, $P_\\Delta = 3({{PY_kW:2}}) = {{PD_kW:2}}\\text{ kW}$",
+              "answers": [
+                {
+                  "label": "I_L (Delta)",
+                  "value": "IL_D",
+                  "unit": "A",
+                  "dp": 2
+                },
+                {
+                  "label": "P_Delta",
+                  "value": "PD_kW",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "BEE1T1",
+          "type": "recall",
+          "ask": "Conductance ($G$) and its SI unit",
+          "reveal": "The reciprocal of resistance ($G = 1/R$), measuring how readily an element conducts electric current, expressed in Siemens ($\\text{S} = \\Omega^{-1}$)."
+        },
+        {
+          "id": "BEE1T2",
+          "type": "recall",
+          "ask": "Temperature coefficient of resistance ($\\alpha_1$)",
+          "reveal": "The fractional change in resistance per degree Celsius rise above reference temperature $T_1$; positive for pure metals and negative for carbon, electrolytes, and semiconductors."
+        },
+        {
+          "id": "BEE1T3",
+          "type": "recall",
+          "ask": "Thevenin equivalent circuit",
+          "reveal": "A single voltage source $V_{\\text{th}}$ (open-circuit terminal voltage) in series with resistance $R_{\\text{th}}$ (resistance looking into the terminals with independent sources killed) that matches a linear two-terminal network."
+        },
+        {
+          "id": "BEE1T4",
+          "type": "recall",
+          "ask": "System load (in an electric power system)",
+          "reveal": "The simultaneous demand of all customers required at a specified point in an electric power system."
+        },
+        {
+          "id": "BEE1T5",
+          "type": "recall",
+          "ask": "Primary cell vs. secondary cell",
+          "reveal": "A primary cell converts chemical energy to electrical energy irreversibly and is discarded once spent (e.g., alkaline, mercury-oxide); a secondary cell is rechargeable by reversing the reaction (e.g., lead-acid, lithium-ion)."
+        },
+        {
+          "id": "BEE1T6",
+          "type": "recall",
+          "ask": "Hydrometer (in battery maintenance)",
+          "reveal": "An instrument that checks a lead-acid battery's state of charge by measuring the specific gravity of its dilute sulfuric acid electrolyte (about $1.26$ to $1.28$ fully charged, falling toward $1.12$ discharged)."
+        },
+        {
+          "id": "BEE1T7",
+          "type": "recall",
+          "ask": "Retentivity ($B_r$) and coercivity ($H_c$)",
+          "reveal": "Retentivity $B_r$ is the residual magnetic flux density remaining in a ferromagnetic core when magnetizing force $H$ drops to zero; coercivity $H_c$ is the reverse $H$ required to bring $B$ back to zero."
+        },
+        {
+          "id": "BEE1T8",
+          "type": "recall",
+          "ask": "Reluctance ($\\mathcal{R}_m$)",
+          "reveal": "The opposition of a magnetic path to the establishment of magnetic flux, analogous to electrical resistance: $\\mathcal{R}_m = \\ell / (\\mu_0 \\mu_r A)$ in $\\text{A-t/Wb}$."
+        },
+        {
+          "id": "BEE1T9",
+          "type": "recall",
+          "ask": "Phasor",
+          "reveal": "A complex number in polar form representing a fixed-frequency sinusoid, whose magnitude is the RMS value (in power engineering) and whose angle is the waveform's phase shift $\\phi$."
+        },
+        {
+          "id": "BEE1T10",
+          "type": "recall",
+          "ask": "Power factor (PF)",
+          "reveal": "The ratio of real power $P$ to apparent power $S$ ($\\text{PF} = P/S = \\cos\\theta$), indicating the fraction of supplied volt-amperes that performs useful work."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "BEE1C1",
+          "type": "recall",
+          "ask": "If a copper wire is drawn through a die to $n$ times its original length at constant volume, how does its resistance change?",
+          "reveal": "Resistance increases by $n^2$ (for example, doubling length halves cross-sectional area $A$, giving $4R$)."
+        },
+        {
+          "id": "BEE1C2",
+          "type": "recall",
+          "ask": "Why cannot the Superposition Theorem be used to find total resistor power by adding the powers from each source acting alone?",
+          "reveal": "Power is quadratic ($P = I^2 R$), not linear, so $(I_1 + I_2)^2 R$ includes a cross term $2 I_1 I_2 R$ missed by $P_1 + P_2$. Superpose currents or voltages first, then compute power once."
+        },
+        {
+          "id": "BEE1C3",
+          "type": "recall",
+          "ask": "How are independent voltage sources and independent current sources deactivated when computing $R_{\\text{th}}$?",
+          "reveal": "Replace independent voltage sources with short circuits ($V = 0$) and independent current sources with open circuits ($I = 0$)."
+        },
+        {
+          "id": "BEE1C4",
+          "type": "recall",
+          "ask": "What happens to electric charge placed on a dielectric (insulator) compared with a metallic conductor?",
+          "reveal": "On a dielectric, electrons are tightly bound so the charge stays confined to the region where it was placed; on a conductor, free electrons repel and spread the charge over the outer surface."
+        },
+        {
+          "id": "BEE1C5",
+          "type": "recall",
+          "ask": "How do an ideal capacitor and an ideal inductor behave in steady-state DC?",
+          "reveal": "An ideal capacitor acts as an open circuit ($i = C\\,dv/dt = 0$); an ideal inductor acts as a short circuit ($v = L\\,di/dt = 0$)."
+        },
+        {
+          "id": "BEE1C6",
+          "type": "recall",
+          "ask": "Why can two magnetic field lines never intersect?",
+          "reveal": "An intersection would require the magnetic field to point in two different directions at the same point simultaneously, which is physically impossible."
+        },
+        {
+          "id": "BEE1C7",
+          "type": "recall",
+          "ask": "How do impedance and current behave at series RLC resonance versus parallel RLC resonance?",
+          "reveal": "At series resonance ($X_L = X_C$), impedance is minimum ($Z = R$) and current is maximum ($I = V/R$). At parallel resonance, impedance is maximum and line current is minimum."
+        },
+        {
+          "id": "BEE1C8",
+          "type": "recall",
+          "ask": "In the two-wattmeter method on a balanced three-phase load, what do $W_1$ and $W_2$ read at $\\text{PF} = 1.0$, $\\text{PF} = 0.5$, and $\\text{PF} < 0.5$?",
+          "reveal": "At $\\text{PF} = 1.0$ ($\\theta = 0^\\circ$), $W_1 = W_2$. At $\\text{PF} = 0.5$ ($\\theta = 60^\\circ$), $W_2 = 0$. Below $\\text{PF} = 0.5$ ($\\theta > 60^\\circ$), $W_2$ reverses sign and its magnitude subtracts from $W_1$."
+        }
+      ]
+    }
+  ]
+}
