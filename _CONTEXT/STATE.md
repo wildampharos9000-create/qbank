@@ -1,4 +1,4 @@
-# STATE (written by tools\context.py at 2026-12-26 04:35; do not edit, it is rewritten every sync)
+# STATE (written by tools\context.py at 2026-12-26 09:43; do not edit, it is rewritten every sync)
 
 ## Question bank (bank/*.json)
 - **24537 cards** in 154 sheets; workbook saved 2026-12-23 05:54
@@ -8,17 +8,16 @@
 - _QUARANTINE sheet: 0 rows
 
 ## App
-- web/manifest.json version **20261226-043448** (built 2026-12-26T04:34:48.630Z, minShell 2, 3214 files); note: Add 218 interactive lesson drills across 38 subjects
+- web/manifest.json version **20261226-094240** (built 2026-12-26T09:42:40.036Z, minShell 2, 3214 files); note: Complete all 299 required lesson drills (303 total drills)
   (a direct publish from a chat puts a newer version on GitHub than this until the PC publishes again)
-- phone-edits.json from 2026-12-26 04:28: 0 edits, 6 tag changes
+- phone-edits.json from 2026-12-26 09:32: 0 edits, 6 tag changes
 
 ## Tools on the PC
-- study vault: 375 reading packs, 291 reviewers, 286 drills
+- study vault: 375 reading packs, 291 reviewers, 303 drills
 
 ## Changes seen at this run
-- changed `web/js/drill.js` (md5 b3e530b0b96f5524e6b643e92bcebeba, was ee732a4f; file time 2026-12-26 04:28)
-- app published as version 20261226-043448 (was 20261223-060019); note: Add 218 interactive lesson drills across 38 subjects
-- vault drills: 68 -> 286
+- app published as version 20261226-094240 (was 20261226-043448); note: Complete all 299 required lesson drills (303 total drills)
+- vault drills: 286 -> 303
 
 ## File fingerprints (QBank App)
 | File | md5 | Modified |
