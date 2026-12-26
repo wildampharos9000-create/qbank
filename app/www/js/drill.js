@@ -210,16 +210,27 @@ var QBDrill = (function () {
       if ((m = /^\s+/.exec(rest))) { i += m[0].length; continue; }
       if ((m = /^(\d+\.?\d*|\.\d+)([eE][-+]?\d+)?/.exec(rest))) { toks.push({ t: 'n', v: parseFloat(m[0]) }); i += m[0].length; continue; }
       if ((m = /^[A-Za-z_][A-Za-z0-9_]*/.exec(rest))) { toks.push({ t: 'id', v: m[0] }); i += m[0].length; continue; }
-      if ((m = /^(<=|>=|[-+*\/^(),<>])/.exec(rest))) { toks.push({ t: 'o', v: m[0] }); i += m[0].length; continue; }
+      if ((m = /^(<=|>=|==|!=|&&|\|\||[-+*\/^(),<>])/.exec(rest))) { toks.push({ t: 'o', v: m[0] }); i += m[0].length; continue; }
       return NaN;
     }
     var p = 0;
     function is(v) { return toks[p] && toks[p].t === 'o' && toks[p].v === v; }
+    function logicOr() {
+      var v = logicAnd();
+      while (is('||')) { var r = (p++, logicAnd()); v = (v > 0 || r > 0) ? 1 : 0; }
+      return v;
+    }
+    function logicAnd() {
+      var v = cmp();
+      while (is('&&')) { var r = (p++, cmp()); v = (v > 0 && r > 0) ? 1 : 0; }
+      return v;
+    }
     function cmp() {
       var v = sum();
-      while (is('<') || is('>') || is('<=') || is('>=')) {
+      while (is('<') || is('>') || is('<=') || is('>=') || is('==') || is('!=')) {
         var o = toks[p++].v, r = sum();
-        v = (o === '<' ? v < r : o === '>' ? v > r : o === '<=' ? v <= r : v >= r) ? 1 : 0;
+        v = (o === '<' ? v < r : o === '>' ? v > r : o === '<=' ? v <= r : o === '>=' ? v >= r :
+          o === '==' ? Math.abs(v - r) < 1e-12 : Math.abs(v - r) >= 1e-12) ? 1 : 0;
       }
       return v;
     }
@@ -247,13 +258,13 @@ var QBDrill = (function () {
       var t = toks[p++];
       if (!t) throw new Error('ended early');
       if (t.t === 'n') return t.v;
-      if (t.t === 'o' && t.v === '(') { var v = cmp(); if (!is(')')) throw new Error('missing )'); p++; return v; }
+      if (t.t === 'o' && t.v === '(') { var v = logicOr(); if (!is(')')) throw new Error('missing )'); p++; return v; }
       if (t.t === 'id') {
         if (is('(')) {
           var f = FN[t.v]; if (!f) throw new Error('unknown function ' + t.v);
           p++;
           var args = [];
-          if (!is(')')) { args.push(cmp()); while (is(',')) { p++; args.push(cmp()); } }
+          if (!is(')')) { args.push(logicOr()); while (is(',')) { p++; args.push(logicOr()); } }
           if (!is(')')) throw new Error('missing )'); p++;
           return f.apply(null, args);
         }
@@ -264,7 +275,7 @@ var QBDrill = (function () {
       throw new Error('unexpected ' + t.v);
     }
     try {
-      var out = cmp();
+      var out = logicOr();
       if (p < toks.length) return NaN;
       return typeof out === 'number' && isFinite(out) ? out : NaN;
     } catch (e) { return NaN; }
